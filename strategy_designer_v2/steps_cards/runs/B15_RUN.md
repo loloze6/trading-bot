@@ -46,4 +46,41 @@ not of new ideas.
 - An hourly strategy runs on the coins that have an hourly file (19 of our coins): as in its stored record.
 
 ## Reading
-(after the run)
+(2026-11-28, about 14:50 Paris; `topics/b15_review/read.py` on the 30 files of `draws/`, its table in `reading.csv`)
+
+**Outcome: T1, with a part of T2.** A test on 8 drawn coins confirms a real effect on 3 draws of 4; it is not what
+explains "1 confirmed of 61".
+
+The run: three sessions, 3 to 4 hours each (10:50 to about 14:40 Paris); 30 strategies, 3,600 draws, none without a
+verdict. **29 of the 30 are confirmed again on the 25 coins** (and all 29 also as a run does, with the direction check);
+1 is not (013-01 rising-month: stored t 2.25 on 462 coin-windows, rerun t 1.88 on 457, the windows the count now
+leaves out): it is shown apart, not in the shares. No T4.
+
+**Share of draws that confirm (29 strategies, 40 draws each):**
+| Strategies | Number | 8 coins | 12 coins | 16 coins |
+|---|---|---|---|---|
+| All | 29 | 75 % | 90 % | 98 % |
+| Strong on the 25 coins (t at least 4) | 13 | 90 % | 99 % | 100 % |
+| Weaker on the 25 coins (t from 2 to 4) | 16 | 62 % | 82 % | 96 % |
+| Daily | 21 | 73 % | 88 % | 97 % |
+| Four-hour and hourly | 8 | 79 % | 93 % | 99 % |
+| Profitable enough (step 6) | 21 | 75 % | 93 % | 100 % |
+Strategies confirmed on at least 32 of their 40 draws: 16 of 29 with 8 coins, 23 with 12, 27 with 16.
+
+- **Why a draw fails:** the measure's t falls under 2 with fewer coins (the median t of a strategy on 8 coins is about
+  two thirds of its t on 25). The direction check stops almost nothing: 3 draws of 1,160 at 8 coins.
+- **The two weakest** (t 2.07 and 2.10 on the 25 coins) confirm on about half of the draws at every size, 16 coins
+  included: at the limit, more coins do not help.
+- **Against the search's result:** nights 7 to 9 confirmed 1 idea in 3. If the new search's 61 ideas held real effects
+  at even half that rate (10), a test that sees 62 to 75 % of them would have confirmed 6 or 7. It confirmed 1. So
+  the ideas of the pilot and of night 10 mostly had no effect on these coins: the boxes (falling markets, shorts), not
+  the number of coins.
+- **The limit said before the run stands:** these 29 are mostly long strategies in rising markets, found on the old 6
+  coins and kept because the 25 coins confirmed them. The measure says the test sees such effects; it does not say an
+  effect exists in the falling boxes.
+
+**Step back: what one change would a practitioner make?** The test is not blind, so the next search should change
+where it looks, not only how many coins it uses. On the coins: 12 in place of 8 lifts the weaker effects, the kind a
+new search finds first, from 62 % to 82 % of draws, for one and a half times the engine time and no model cost.
+**Proposed to the operator: 12 coins per run** (`common/data_use.md`, 1.2; `coins.RESEARCH_SIZE`); 16 gains little
+more (96 %) for twice the time. The operator decides.
