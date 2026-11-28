@@ -1,6 +1,6 @@
 # Night 11 (2026-11-28 to 29): the short versions of the effects the mirror test confirms (PREPARED, not launched)
 
-**State:** prepared on 2026-11-28, about 22:30 Paris, while B18 and B19 run. **Nothing is launched before the two
+**State:** prepared on 2026-11-28, about 22:05 Paris, while B18 and B19 run. **Nothing is launched before the two
 readings and the operator's word** (the operator: "in any case I will tell you before going for the night").
 Standing rules: `NIGHT_RULES.md`.
 
@@ -57,7 +57,7 @@ each session's own token cost; the results on the calmer and the wilder half of 
 - `run_brief`'s options read on its card; `--data-use 2` writes the run's 12 coins.
 - The pilot rule (NIGHT_RULES, before the night, 3): no step changed since night 10; what changed is the number of
   coins (8 to 12) and night 10's merged measures. One real call on 12 coins: see below.
-- **One real call on 12 coins (done, about 22:45 Paris):** step 4 on night 10's plan `089-01_calm-decline-up-volume-share_1d`
+- **One real call on 12 coins (done, about 22:05 Paris):** step 4 on night 10's plan `089-01_calm-decline-up-volume-share_1d`
   with the data use `run_brief` would write for `night11_mirror_a_run` (12 coins: BCH, ADA, XMR, CRV, GRT, DOGE, DOT,
   BTC, ATOM, ETH, AAVE, INJ): 195 coin-windows run in 4.6 minutes; on the 5 coins shared with night 10's own run, 91 of
   91 `metrics.json` identical; step 5 with the stored `measure.py` runs on the record (999 bars against 699 on 8
