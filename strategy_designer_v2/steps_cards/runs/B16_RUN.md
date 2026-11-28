@@ -71,3 +71,8 @@ stop paying for search in the falling years and put the effort into making the e
 record, the decisions waiting on it (A2: leverage and the Calmar-only candidates), then the final test when the
 operator wants it. A new search is worth opening again when a new kind of data arrives (funding, order flow), not
 before.
+
+**Corrected the same day (the operator's remarks):** this measure was made by the designer's own script, outside the
+bot's backtest: weaker evidence than a backtest record, and nothing a strategy could be built from as it is. The
+recommendation above (stop searching the falling years) is withdrawn: 4 candidates short in falling markets exist (2
+pay on the 25 coins), and the mirror of the rising-market strategies has never been tested. `B17_RUN.md` follows.
