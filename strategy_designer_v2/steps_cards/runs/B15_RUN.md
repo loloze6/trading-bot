@@ -84,3 +84,44 @@ where it looks, not only how many coins it uses. On the coins: 12 in place of 8 
 new search finds first, from 62 % to 82 % of draws, for one and a half times the engine time and no model cost.
 **Proposed to the operator: 12 coins per run** (`common/data_use.md`, 1.2; `coins.RESEARCH_SIZE`); 16 gains little
 more (96 %) for twice the time. The operator decides.
+
+## After the reading: could another change explain the low success? (the operator's question, 2026-11-28)
+B15 clears the test. The records answer most of the rest: **the candidates of the recent nights are weak when measured
+on the 25 coins, and they were each night's best.**
+
+The 120 candidates with a common record and a box (`orchestration/combine/boxes.csv`, each in the box where it is most
+present; t = step 5's statistic on the 25 coins):
+| Night the candidate comes from | Candidates | Median t on 25 coins | Confirmed on 25 | In a falling or choppy box |
+|---|---|---|---|---|
+| 4 | 14 | 4.89 | 13 | 0 |
+| 6 | 29 | 3.23 | 25 | 4 |
+| 7 | 25 | 2.57 | 17 | 9 |
+| 8 | 8 | 2.53 | 5 | 6 |
+| 9 (its 11 records, all short in falling or choppy markets) | 11 | 1.6 to 2.2 by run | 5 | 11 |
+| reruns and retests of earlier finds | 44 | 4.92 | 43 | 3 |
+
+| Main box | Candidates | Median t | Confirmed on 25 | t of 4 or more | Pay on 25 coins |
+|---|---|---|---|---|---|
+| rising, long | 97 | 3.74 | 88 | 45 | 79 |
+| falling, long | 16 | 2.39 | 9 | 4 | 1 |
+| falling, short | 4 | 3.48 | 3 | 2 | 2 |
+| choppy, long | 2 | 5.01 | 2 | 2 | 0 |
+| rising, short | 1 | 4.76 | 1 | 1 | 0 |
+
+- Nights 8 and 9 searched the same boxes as night 10 (falling calm, falling agitated, choppy) in the old data use and
+  confirmed 1 idea in 3 there (night 9, falling calm short: 15 of 28). Measured on 25 coins, the best of those finds
+  stand at a t of about 2: at the limit. B15 shows what the test does with such an effect: confirmed on about half of
+  the draws, at 8, 12 or 16 coins.
+- So the fall from 1 in 3 to 1 in 39 is mostly this: **the old test confirmed on the 6 coins the analysts had also
+  explored; the new test asks the effect on coins and years the analysts did not see.** In the falling and choppy
+  boxes the effects found so far are weak at best. In rising markets, long, they are strong (97 candidates, 79 pay).
+- **Not separated by any record:** whether the new way of producing ideas (the analysts read only the years before
+  2022, 9 coins) also lowers the yield. A run on rising-market ground in the new data use would say; it is not needed
+  to decide the next step, since rising-long is where the portfolio is already full.
+
+**Step back, the designer's recommendation:** stop the night searches of the falling and choppy boxes with single-coin
+daily price and volume ideas (about 250 ideas over nights 8 to 10 and the pilot; best result a t of about 2 on 25
+coins). The portfolio's gap is the falling years (2022, 2025, 2026: it protects, it does not earn). A different source
+is needed there, and it is measured before anything is built: first, with no model call and no engine change, whether
+an effect **between coins** exists in the falling years on the 25 coins' daily files (the stronger coins of the last
+weeks against the weaker ones); it earns without needing the market to rise. Noted as next steps B16.

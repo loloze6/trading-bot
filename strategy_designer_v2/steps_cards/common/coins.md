@@ -18,8 +18,8 @@ Left out on 2026-11-26 by rule 3: STORJ (14k USD a day), OCEAN (18k), YFI (23k),
 (82k). **32 coins remain.**
 
 ## The universe's rule from 2026-11-28 (next steps A13; the operator's go, "Go for all", then "Ok, continue")
-**Decided; applied in `coins.py`, the common records and the portfolio once the two coins' files are fetched and the
-records' rerun has the operator's go (after B15's answer).** Until then the code and the lists below are those of
+**Decided; applied in `coins.py`, the common records and the portfolio the next time the common records are rerun
+anyway (postponed 2026-11-28: 2 thin coins do not justify 25 to 30 engine hours).** Until then the code and the lists below are those of
 2026-11-26.
 
 Why: the universe was "the coins we have a file for" (39, of which 20 asked for by the designer). The coins the work
