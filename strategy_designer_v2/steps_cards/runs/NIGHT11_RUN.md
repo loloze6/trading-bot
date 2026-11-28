@@ -65,3 +65,14 @@ each session's own token cost; the results on the calmer and the wilder half of 
 - **Not secured, and why:** step 3 writing a short strategy for each theme (a model call: only a run shows it; night
   10's short boxes ran without a failed step); the measures a theme needs that do not exist yet (the components step
   builds them, at a cost: night 10 spent at least 6.9 USD of 56.6 on builds).
+
+## After B18 and B19 (2026-11-29, about 00:40 Paris)
+- B19: 1 of 12 confirmed on turned prices. **By the rule written above (fewer than 3): no night of mirror runs.**
+- B18: no coin rule (`B18_RUN.md`).
+- **Proposed to the operator in its place, as a new decision (not launched):** two runs, 15 USD each, 12 coins, no box,
+  on the two things B19's table points to in a fall:
+  | Run | Theme | Where it comes from |
+  |---|---|---|
+  | `night11_spike_run` | theme 3 above, as written before the results: "In a coin that has fallen over the last 30 days, a large one-day rise, measured in its usual daily moves, is given back over the next 4 days; sold short." | the one mirror confirmed (t 4.97) |
+  | `night11_lowrebound_run` | "A coin below its close of 28 days ago, closing near its lowest close of those 28 days, rises over the following days, most at a new closing low; bought." | the strongest reversed mirror (t 4.89 the other way). Written after the result: the run's own test on real prices judges it; chosen as the most extreme of 12, so expect less than 4.89 |
+  Expected outcomes: as N1 to N4 above, per run.

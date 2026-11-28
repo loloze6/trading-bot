@@ -38,4 +38,42 @@ Also read: the calmer half against the wilder half (if the mirror holds only on 
 mirror are one and the same fact).
 
 ## Reading
-(after the run)
+(2026-11-29, about 00:35 Paris; the 12 files of `topics/b19_review/turned/`; one session, about 4 h 30, no crash; the
+hourly strategies' early windows the engine stops on, as in their stored records on real prices)
+
+**Outcome: R3, the mirror does not hold.** On prices turned upside down, **1 of the 12 strategies is confirmed**, 2 are
+unclear, 9 show no effect.
+
+| Kind of effect | Strategy (bar) | t on real prices | t on turned prices | Verdict on turned prices |
+|---|---|---|---|---|
+| A sharp move against the trend comes back | plunge rebound in uptrends (1h) | 4.08 | **+4.97** | confirmed |
+| | deep dips in uptrends rebound (4h) | 3.59 | **+3.20** | unclear (its plan's own second condition) |
+| | pullback inside a rising week (4h) | 5.14 | -1.31 | no effect |
+| | flat day after a strong rise (1d) | 3.52 | -0.73 | no effect |
+| The trend continues | monthly rise, weekly continuation (1h) | 5.90 | +1.83 | unclear |
+| | wide day extends an up run (1d) | 3.07 | -0.01 | no effect |
+| | high RSI, trend continuation (1d) | 7.70 | -0.46 | no effect |
+| | scaled up-week continuation (1d) | 3.63 | -0.72 | no effect |
+| | break above the 20-day high continues (1d) | 2.57 | -0.93 | no effect |
+| | nearness to the 52-week high (1d) | 4.07 | -1.07 | no effect |
+| | weekly momentum in a rising month (1d) | 2.25 | **-2.34** | no effect (reversed) |
+| | new closing high continuation (1d) | 2.76 | **-4.89** | no effect (reversed) |
+
+- **"The trend continues" does not turn over: 0 of 8.** A rising coin keeps rising (these 8 are confirmed on real
+  prices, t 2.3 to 7.7); a falling coin does not keep falling the same way. Two are even reversed: turned over, "near
+  its 28-day closing high, it keeps rising" becomes, on real prices, "near its 28-day closing low in a falling month,
+  it **rises**" (t 4.89 in that direction, the strongest number of the table), and the same for a falling week in a
+  falling month (2.34). In a fall, weakness is followed by a rebound, not by more weakness.
+- **"A sharp move against the trend comes back" turns over in part: 1 confirmed and 1 strong of 4.** A sharp rise
+  inside a 30-day fall is given back (t 4.97; 3.20). Night 9's own find (a bounce in a falling market fades, 074) is
+  of this kind.
+- **Calmer against wilder coins:** no pattern (the confirmed one holds on both halves: 3.03 and 3.71). B17's finding
+  and the mirror are not one fact.
+- **Step 6 on turned prices** reads "not profitable enough" for all 12: information only, as said before the run.
+- Limits: 12 strategies; one sample; the two kinds were named after seeing the first results, not before.
+
+**Step back: what does it show, and what one change would a practitioner make?** The operator's logic was testable and
+the test answers: for our strategies a falling market is not a rising market turned over. What a fall holds instead,
+by this table, is two things: sharp rises inside it are given back (a short, of the kind night 9 found), and its lows
+are followed by rebounds (a long). A practitioner would stop looking for "momentum, short" and test those two, on real
+prices, with the workflow: one run each.
