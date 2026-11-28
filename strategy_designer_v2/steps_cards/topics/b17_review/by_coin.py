@@ -105,6 +105,7 @@ def main():
     table = coin_table()
     d, fam = strategy_days(table)
     counts = pd.Series(fam).value_counts()
+    (HERE / "families.json").write_text(json.dumps(dict(sorted(fam.items())), indent=1) + "\n")
     print("strategies by family:", counts.to_dict(), "| coin-days in a position:", len(d))
     out = []
     for name in [n for n in counts.index if n != "other"]:
