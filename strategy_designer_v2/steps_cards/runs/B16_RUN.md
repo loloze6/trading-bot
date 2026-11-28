@@ -38,4 +38,36 @@ anything (the engine trades one coin at a time), measure whether the effect is t
 Also read: whether the gain comes from the long leg or the short leg (the short leg needs perpetuals and funding).
 
 ## Reading
-(after the measurement)
+(2026-11-28, about 15:30 Paris; `topics/b16_review/between_coins.csv`)
+
+**Outcome: M4, no effect.** Ranked on the last 28 days, the book of stronger against weaker coins earns nothing: over
+467 weeks its weekly mean after costs is -0.06 % (t -0.24); before costs it loses too. The two other lookbacks say the
+same (7 days: t +0.01; 84 days: t +0.28).
+
+| Year | Coins (median) | Book's return after costs, ranked on 28 days | Ranked on 7 days | Ranked on 84 days | Holding all the coins |
+|---|---|---|---|---|---|
+| 2018 | 7 | -51.8 % | -28.0 % | -68.8 % | -84 % |
+| 2019 | 8 | +45.8 % | +5.2 % | +70.7 % | +13 % |
+| 2020 | 11 | +26.5 % | +18.8 % | -10.3 % | +218 % |
+| 2021 | 17 | -38.6 % | -44.7 % | +100.9 % | +447 % |
+| **2022** | 19 | **-11.1 %** | +5.6 % | -24.8 % | -70 % |
+| 2023 | 21 | +15.0 % | -16.3 % | +23.1 % | +112 % |
+| 2024 | 23 | +1.2 % | +22.2 % | +35.2 % | +142 % |
+| **2025** | 25 | **+31.3 %** | +22.2 % | +3.9 % | -42 % |
+| **2026** (34 weeks) | 25 | **-7.7 %** | -5.7 % | -6.7 % | -24 % |
+(2017: 16 weeks on 6 coins, -49 %; in the csv.)
+
+- In the three falling years the portfolio needs: positive in 1 of 3 (2025), and no year's t reaches 2 at 28 days.
+- Neither leg carries an effect: top third against all coins -0.10 % a week, all coins against the bottom third
+  +0.18 % a week (28 days), both inside the noise.
+- Costs are not the cause: the 28-day book loses 44.9 % before costs.
+- Not measured: other horizons than a week's hold, rankings on anything but past return (volume, swings), funding.
+
+**Step back: what does it show, and what one change would a practitioner make?** Two different sources now say the
+same about the falling years: single-coin ideas (about 250 tested, a t of about 2 at best on 25 coins) and the
+simplest between-coins book (no effect). What the records do show is that the portfolio already does the useful thing
+there: it stays near zero (+6.7, -1.7, +0.8 %) while holding the coins loses 70, 42 and 24 %. A practitioner would
+stop paying for search in the falling years and put the effort into making the existing portfolio real: its forward
+record, the decisions waiting on it (A2: leverage and the Calmar-only candidates), then the final test when the
+operator wants it. A new search is worth opening again when a new kind of data arrives (funding, order flow), not
+before.

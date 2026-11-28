@@ -29,7 +29,7 @@ def closes():
         d = pd.read_csv(coins.DATA / f"kraken_{c}USD_1d.csv", usecols=["timestamp", "close"])
         d["timestamp"] = pd.to_datetime(d["timestamp"].astype(str).str[:10])
         s = d.set_index("timestamp")["close"].astype(float)
-        first = s.index[0] + pd.Timedelta(days=coins.LISTING_DAYS)       # a coin counts from its 91st day
+        first = pd.Timestamp(s.index[0]) + pd.Timedelta(days=coins.LISTING_DAYS)       # a coin counts from its 91st day
         cols[c] = s[s.index >= first]
     px = pd.DataFrame(cols).sort_index()
     px = px.reindex(pd.date_range(px.index[0], px.index[-1])).ffill(limit=1)   # a hole of one day is ignored
