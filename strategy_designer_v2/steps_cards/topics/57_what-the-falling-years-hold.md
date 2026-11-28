@@ -1,0 +1,53 @@
+# Topic 57: what the falling years hold, and whether a run's test can see it
+
+Status: open  
+Where: the search (next steps B15 to B19, night 11)  
+Opened: 2026-11-28, by the designer and the operator, from night 10's result (39 ideas tested, 1 confirmed, 0 profitable)
+
+## Question
+**The portfolio earns in rising years and nothing in falling ones (2022, 2025, 2026). Is that because the test cannot
+see real effects, because we look in the wrong place, or because a falling market does not behave as we assumed?**
+
+## The words used here (each defined once; none is used by a rule of the workflow yet)
+| Word | What it is |
+|---|---|
+| A real effect | a strategy step 5 confirms on its common record (the 25 portfolio coins) |
+| A draw of n coins | n coins drawn by the research draw's rule (`common/coins.md`), the seed a name |
+| A family | a strategy's main box read as trend and side: rising long; falling long; falling or choppy short (`b17_review/families.json`) |
+| A coin's swing | the standard deviation of its daily returns over the last 365 days, known at the day's close |
+| The calmer half, the wilder half | among the coins present, those under and over the median swing |
+| Turned prices (the mirror) | every price p replaced by K / p: a rise becomes a fall, a high a low, a long position a short; volumes kept |
+
+## Seen (all 2026-11-28; each in its run file, with its purpose written before)
+| Measure | Question | Result | File |
+|---|---|---|---|
+| B15 | Does a test on 8 drawn coins confirm a real effect? | 29 real effects, 40 draws each: 75 % of draws at 8 coins, 90 % at 12, 98 % at 16 (weaker effects, t 2 to 4: 62, 82, 96 %). The test is not blind | `runs/B15_RUN.md` |
+| B15, after | Why did earlier nights confirm 1 idea in 3? | Their best finds in falling and choppy markets stand at t about 2 on 25 coins (night 9's 11: 5 confirmed, 0 pay): the old test confirmed on the 6 coins the analysts had explored | `runs/B15_RUN.md` |
+| B16 | Does "stronger coins against weaker ones" earn? | No (t -0.24 over 467 weeks). Made by the designer's own script outside the bot's backtest: weak evidence | `runs/B16_RUN.md` |
+| B17 | Does a criterion known in advance tell on which coins a family earns? | Rising long: the coin does not matter. Shorts: more earned on the calmer half (16.9 against 2.2 bps a day, t -3.12), from the saved records | `runs/B17_RUN.md` |
+| B18 | Do the 13 short candidates confirm and pay on the calmer half (the bot's backtest)? | No: 3 of 13 confirmed, 0 pay (wilder half 2 and 1; all coins 6 and 0) | `runs/B18_RUN.md` |
+| B19 | Is a falling market a rising one turned over for our strategies? | No: 1 of 12 confirmed on turned prices. "The trend continues": 0 of 8, two reversed. "A sharp move against the trend comes back": 1 confirmed, 1 strong, of 4 | `runs/B19_RUN.md` |
+
+## Why it matters
+Without it the search keeps paying for ideas in falling markets without knowing whether the test, the place or the
+kind of idea is at fault.
+
+## Decisions
+| Date | Decision | By | Why | Rejected, and why |
+|---|---|---|---|---|
+| 2026-11-28 | A research run draws 12 coins (8 before) | the operator ("Ok for 12"), on B15 | weaker real effects confirm on 82 % of draws of 12 against 62 % of 8, for 1.5 times the engine time | 16 coins: 96 %, little more for twice the time |
+| 2026-11-28 | BAT and MANA enter the universe by rule; applied the next time the common records are rerun anyway | the operator (agreed with the step back) | 2 thin coins do not justify rerunning 131 records whole (25 to 30 engine hours) | rerun now |
+| 2026-11-28 | No recommendation is drawn from a measure made outside the bot's backtest | the operator, on B16 | such a measure cannot become a strategy and is weaker evidence | the designer's "stop searching the falling years" (withdrawn) |
+| 2026-11-28 | Criteria are picked by a reason written before the measure, never in the dark | the operator, on B17 | a criterion without a reason is a guess | |
+| 2026-11-28 | No rule "a short strategy trades the calmer coins" | the designer, on B18 | the judges see no difference; nothing pays there | |
+| 2026-11-29 | Night 11: three runs, 50 USD, on what the mirror test points to in a fall (a sharp rise is given back, twice; a new low rebounds) | the operator ("Go", "Go") | B19's table; cheap; each tests a behaviour a measure supports | a night of four mirror runs (the rule written before asked 3 confirmed of 12; 1 was) |
+
+## Status and next
+Open. Night 11's reading (`runs/NIGHT11_RUN.md`) answers whether the two behaviours give strategies on real prices.
+Not separated by any record: whether the new way of producing ideas (the analysts read only the years before 2022, on
+9 coins) lowers the yield.
+
+## Links
+`runs/B15_RUN.md` to `B19_RUN.md`, `runs/NIGHT10_RUN.md`, `runs/NIGHT11_RUN.md`; working files `b15_review/` to
+`b19_review/` (to move under `57_review/`: the clean-up list of 2026-11-29); `common/data_use.md` 1.2;
+`common/coins.md` (the universe's rule).
