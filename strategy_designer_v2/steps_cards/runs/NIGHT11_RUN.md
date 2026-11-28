@@ -82,3 +82,5 @@ The two runs above, as written: `night11_spike_run` (branch `night11-spike`) and
 `night11-lowrebound`), each its own Sonnet session, `run_brief --theme "<its theme>" --data-use 2 --budget 15`, no
 box, 12 coins. 30 USD. The operator asked what else could bring the night to 50 USD: a third run is proposed to them
 (theme 4 above, the second strong mirror, t 3.20, on 4-hour bars, 20 USD); it starts only on their word.
+- **Third run launched (about 00:45 Paris; the operator: "Go"):** `night11_riserun_run` (branch `night11-riserun`),
+  theme 4 above as written before the results, `--budget 20`. The night: 50 USD.
