@@ -76,3 +76,9 @@ each session's own token cost; the results on the calmer and the wilder half of 
   | `night11_spike_run` | theme 3 above, as written before the results: "In a coin that has fallen over the last 30 days, a large one-day rise, measured in its usual daily moves, is given back over the next 4 days; sold short." | the one mirror confirmed (t 4.97) |
   | `night11_lowrebound_run` | "A coin below its close of 28 days ago, closing near its lowest close of those 28 days, rises over the following days, most at a new closing low; bought." | the strongest reversed mirror (t 4.89 the other way). Written after the result: the run's own test on real prices judges it; chosen as the most extreme of 12, so expect less than 4.89 |
   Expected outcomes: as N1 to N4 above, per run.
+
+## Launched (2026-11-29, about 00:45 Paris; the operator: "Go")
+The two runs above, as written: `night11_spike_run` (branch `night11-spike`) and `night11_lowrebound_run` (branch
+`night11-lowrebound`), each its own Sonnet session, `run_brief --theme "<its theme>" --data-use 2 --budget 15`, no
+box, 12 coins. 30 USD. The operator asked what else could bring the night to 50 USD: a third run is proposed to them
+(theme 4 above, the second strong mirror, t 3.20, on 4-hour bars, 20 USD); it starts only on their word.
