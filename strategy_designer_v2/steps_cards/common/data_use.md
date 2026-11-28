@@ -39,9 +39,12 @@ categories are listed there.
 |---|---|---|---|
 | **Final** | the one confirmation before live | one coin per category, drawn at random among the category's coins with at least 4 years of data; the seed is written in `common/coins.md` | only after it has been used (rule 6): a new draw, the used coins join the portfolio group |
 | **Portfolio** | every candidate's common record; building and adjusting the portfolio | every coin not in the final group | when the final group changes |
-| **Research, for one run** | finding and checking strategies | 8 coins drawn at random among the **drawable** coins of the portfolio group (1.3): one in each category that has a drawable coin, the rest among all the remaining drawable coins; the seed is the run's name | at the start of every run, written in the run's `data_use.json`; a run already started keeps its coins |
+| **Research, for one run** | finding and checking strategies | 12 coins drawn at random among the **drawable** coins of the portfolio group (1.3): one in each category that has a drawable coin, the rest among all the remaining drawable coins; the seed is the run's name | at the start of every run, written in the run's `data_use.json`; a run already started keeps its coins |
 
-Why 8 coins per run and not all: 25 coins in every backtest would make each idea about 6 times longer to test; a new
+Why 12 coins per run and not all: 25 coins in every backtest would make each idea about 3 times longer to test
+(counted in usable coin-windows); **why 12 and not 8** (8 until 2026-11-28; the operator, 2026-11-28, on B15's measure,
+`runs/B15_RUN.md`): of 29 effects confirmed on the 25 coins, a draw of 8 coins confirms 75 % (the weaker ones, t 2 to
+4: 62 %), a draw of 12 confirms 90 % (82 %), a draw of 16 98 % (96 %) for twice the engine time of 8; a new
 draw at every run makes a strategy work on changing coins (the operator, 2026-11-26: "random in a recurrent way"),
 and step 9 then measures every candidate on all the portfolio coins.
 
@@ -118,11 +121,11 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
 | 1 | Brief, or a target box (next steps B2) | none | — | a run is launched |
 | 2 | Ideas | none | — | the brief |
 | 3 | Test plan | none | — | each idea, in `select_next`'s order |
-| 4 | Backtest | the run's 8 research coins, both halves | — | the plan |
+| 4 | Backtest | the run's 12 research coins, both halves | — | the plan |
 | 5 | Is the effect real? | the same; a "yes" must point the same way on the check half alone | confirmed or not | step 4 |
 | 6 | Does it pay? | the same | profitable or not | step 5 |
 | 7 | Similarity check | the same | the nearest held strategy (information) | step 6 |
-| 8 | Analysts | the run's 8 coins, **explore half only** | new ideas, back to 2 | step 6 |
+| 8 | Analysts | the run's 12 coins, **explore half only** | new ideas, back to 2 | step 6 |
 | 9 | The candidate's common record | **all portfolio coins**, the 32 windows | — | the strategy becomes a candidate |
 | 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates changed** |
 | 11 | Ready for the final test? | the version on the portfolio coins | it earns more than holding those coins (equal weight, the same days) | each new version |
@@ -142,7 +145,7 @@ it, each branch holds only its own candidates). No person builds a version; ever
 ## 6. What it replaces
 | Today | With this card |
 |---|---|
-| 6 fixed coins (BTC, ETH, LTC, XMR, XRP, ZEC: the 6 with data before 2018) | 8 coins drawn per run from the portfolio group |
+| 6 fixed coins (BTC, ETH, LTC, XMR, XRP, ZEC: the 6 with data before 2018) | 12 coins drawn per run from the portfolio group (8 until 2026-11-28) |
 | folds A to D, 2018 to 2025 | 2016 to the last complete window; explore 2016-2021, check 2022 onward |
 | each strategy tested on 2016-17, 2026 and the other coins (`unseen_dates.md`, `unseen_coins.md`) | removed; step 9 gives every candidate one record on all portfolio coins |
 | the frozen holdout (a future half-year, empty today; the one before it was opened on 2026-11-18) | removed; the final coins are the last test (a clean-up list for the operator: the guard code, the policy file, CLAUDE.md's rule) |

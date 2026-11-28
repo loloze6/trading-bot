@@ -112,6 +112,24 @@ turn, and every message from a session is a turn. The account's 7-day usage show
   records: how often does each confirm on 8 drawn coins, and on 12 or 16? No model call. If a real effect confirms
   rarely on 8 coins, a run needs more coins; if it confirms as on 25, the boxes are the cause.
 
+## The nights compared, and where night 10's money went (2026-11-28, the operator's question)
+| Night | Data use | Research calls (USD) | Ideas tested | Confirmed | Confirmed and profitable | USD per tested idea |
+|---|---|---|---|---|---|---|
+| 8 (`NIGHT8_RUN.md`) | old (6 fixed coins) | 241.55 | 179 | 48 | 8 | 1.35 |
+| 9 (`NIGHT9_RUN.md`) | old | 256.10 | 184 | 58 | 11 | 1.39 |
+| 10 | new (8 drawn coins) | 56.63 | 39 | 1 | 0 | 1.45 |
+- The cost of a tested idea did not move; the share confirmed did (about 1 in 3 or 4, then 1 in 39).
+- The sessions' own token cost is recorded for night 10 only (8.16 USD for six sessions, table above): no comparison
+  with nights 8 and 9 is possible. The designer's session was the large cost (774,000 tokens read at every turn);
+  the fresh session of 2026-11-28 cost about 2.5 USD in its first two hours.
+
+| Where night 10's research money went without a result | Cost | Possible change (none built, none decided) |
+|---|---|---|
+| Measures built for 9 ideas stopped at step 3, most not tested after the build | at least 6.9 USD of 56.6 | build a measure only when its idea would be the next one tested (next steps E14) |
+| One 7.c call of 21 minutes for one idea | 4.45 USD | topic 29 (a model call that runs away): the operator's decision on a time limit |
+| 31 of 39 ideas "no effect" | about 45 USD | B15 (`B15_RUN.md`): the test sees 3 real effects of 4 on 8 coins, so the ideas, not the test; 12 coins per run from 2026-11-28 |
+| Designer turns caused by the sessions' messages | not measured | done: a session writes at its start, on the unexpected, at its end |
+
 ## The morning merge (2026-11-28, about 09:40 Paris; the operator's go, "Go for all")
 `night_merge` on the four branches, in the night's order (A, B, C, D), onto `ccr-6624e33e-aakrpv` at `d040bf5374`:
 | Branch | Conflicts resolved by rule |

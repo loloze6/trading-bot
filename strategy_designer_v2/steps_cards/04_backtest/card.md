@@ -112,7 +112,7 @@ record on other coins is not the plan's own). Used to test an idea on coins its 
 (`common/unseen_coins.md`). A coin without data in a window is skipped there, as in-sample.
 
 **The new data use** (`--data-use FILE`, 2026-11-26, `runs/BUILD_A4_RESEARCH.md`; `common/data_use.md`): the run's
-`data_use.json` decides the data in place of the plan's coins and folds: its 8 research coins, on the windows of its
+`data_use.json` decides the data in place of the plan's coins and folds: its 12 research coins, on the windows of its
 windows file (`windows/research_2016.json`, 32 windows, `w1` to `w32` in the file's order), one call per coin. Before the
 engine runs, a coin is left out of a window by `data_use.md`'s section 3 (`common/coins.py`, `left_out`: one count,
 the same in steps 9 and 12): the window starts before the coin's 91st day; or the coin's history is shorter than the

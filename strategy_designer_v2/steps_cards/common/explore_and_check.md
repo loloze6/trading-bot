@@ -38,7 +38,7 @@ from finding the effects the portfolio already holds (they are real in every yea
 reads a bar after its close.
 
 ## In the new data use (`data_use.md`; built 2026-11-26, `runs/BUILD_A4_RESEARCH.md`)
-A run started with `run_brief --data-use 2` backtests every plan on its 8 research coins over the 32 research windows
+A run started with `run_brief --data-use 2` backtests every plan on its 12 research coins over the 32 research windows
 (`04_backtest/windows/research_2016.json`, named `w1` to `w32` in that file's order); the record holds the run's
 `data_use.json`. The same rule, on halves in place of folds:
 - **The explore half: the windows before 2022** (`w1` to `w18`, 2016 to 2021). Step 7 explores only these; it is told

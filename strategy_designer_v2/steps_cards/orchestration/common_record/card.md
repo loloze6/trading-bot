@@ -6,7 +6,7 @@
 **What does a candidate do on every portfolio coin, over every research window, so that every candidate is measured
 on the same data and the portfolio is built from records that compare?**
 
-Why (`common/data_use.md`, 1.2 and 4): each run finds and checks its strategies on its own 8 coins; a portfolio built
+Why (`common/data_use.md`, 1.2 and 4): each run finds and checks its strategies on its own 12 coins; a portfolio built
 from records on different coins compares strategies on different markets. Step 9 gives every candidate one record on
 the same 25 coins and the same windows. It records; it decides nothing (steps 10 to 12 read it).
 

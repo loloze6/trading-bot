@@ -11,7 +11,7 @@ def test_groups_split_the_universe():
 def test_research_draw_is_fixed_by_the_run_name_and_takes_one_coin_per_category_that_has_a_drawable_one():
     pool = [c for c in coins.portfolio_group() if c not in ("TAO", "PEPE", "SUI")]      # AI has no drawable coin
     a = coins.research_draw("night10_example_run", pool)
-    assert a == coins.research_draw("night10_example_run", pool) and len(a) == 8 == len(set(a))
+    assert a == coins.research_draw("night10_example_run", pool) and len(a) == coins.RESEARCH_SIZE == 12 == len(set(a))
     assert set(a) <= set(pool) and not set(a) & set(coins.FINAL)
     assert all(any(c in v for c in a) for k, v in coins.CATEGORIES.items() if k != "ai")
     assert "DOGE" in a                                   # the only drawable meme coin is in every draw

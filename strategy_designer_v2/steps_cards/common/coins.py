@@ -23,7 +23,7 @@ CATEGORIES = {
 }
 FINAL = ["XLM", "SOL", "DASH", "UNI", "LINK", "FET", "SHIB"]
 LISTING_DAYS = 90          # data_use.md: a coin's first 90 days are never used
-RESEARCH_SIZE = 8          # data_use.md: coins per research run
+RESEARCH_SIZE = 12         # data_use.md, 1.2: coins per research run (8 until 2026-11-28; runs/B15_RUN.md)
 DRAW_SHARE = 0.5           # data_use.md, 1.3: a research coin can be tested on at least this share of the check half's windows
 
 
@@ -33,7 +33,7 @@ def portfolio_group():
 
 
 def research_draw(run_name, drawable):
-    """The run's 8 research coins among the drawable portfolio coins (data_use.md, 1.3): one per category that has a
+    """The run's research coins (RESEARCH_SIZE) among the drawable portfolio coins (data_use.md, 1.3): one per category that has a
     drawable coin (the categories in the table's order, coins sorted by name), then the rest drawn among all the
     remaining drawable coins; random.Random(run_name), so the same run always draws the same coins."""
     rng, pool = random.Random(run_name), set(drawable) & set(portfolio_group())
@@ -73,7 +73,7 @@ def data_use_file(run):
 
 
 def new_data_use(run, python):
-    """What a run in the new data use is backtested on: its 8 research coins, drawn among the drawable portfolio coins
+    """What a run in the new data use is backtested on: its research coins, drawn among the drawable portfolio coins
     (data_use.md, 1.3), and the research windows (the file's path relative to steps_cards/). The draw's count is kept
     beside them: the warm-up it was counted with and each portfolio coin's testable windows of the check half."""
     seconds = detector_warmup(python)

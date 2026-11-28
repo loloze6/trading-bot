@@ -81,10 +81,10 @@ coin until the next final draw.
 XMR, CRV, AAVE, INJ, LDO, ONDO, FIL, GRT, TAO, DOGE, PEPE.
 
 ## The research draw, at each run
-8 coins among the **drawable** coins of the portfolio group (`data_use.md`, 1.3: a coin that can be tested on at least
+12 coins (8 until 2026-11-28: `runs/B15_RUN.md`) among the **drawable** coins of the portfolio group (`data_use.md`, 1.3: a coin that can be tested on at least
 half of the check half's windows, counted with the market-profile detector's warm-up): first one per category that has
 a drawable coin, drawn at random within it (the categories in the table's order, coins sorted by name), then the rest
-drawn among all the remaining drawable coins; `random.Random(<the run's name>)`; the 8 coins and the count they were
+drawn among all the remaining drawable coins; `random.Random(<the run's name>)`; the coins and the count they were
 drawn from are written in the run's `data_use.json`. A run already started (its `data_use.json` exists) keeps its coins.
 
 **Drawable on 2026-11-27 (19 of 25, 6 categories; check-half windows testable, of 14):**
@@ -98,7 +98,7 @@ drawn from are written in the run's `data_use.json`. A run already started (its 
 | AI | | TAO 0 |
 | Meme | DOGE 13 | PEPE 3 |
 
-So a run draws 6 coins by category and 2 among the 13 left; DOGE is in every run (the only drawable meme coin) and no
+So a run draws 6 coins by category and 6 among the 13 left (12 of the 19 drawable); DOGE is in every run (the only drawable meme coin) and no
 run has an AI coin. The list is counted again at each run's start (a coin becomes drawable as its history grows).
 
 ## Data notes (the data session, `runs/DATA_COINS_RUN.md`)
