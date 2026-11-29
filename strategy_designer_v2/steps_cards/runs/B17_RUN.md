@@ -25,7 +25,7 @@ behave differently, for these reasons:
 **among the coins present on the same day** (the day's higher half against its lower half), never old years against
 new ones.
 
-## Method (`topics/b17_review/by_coin.py`)
+## Method (`topics/57_review/b17/by_coin.py`)
 - **Data:** the 131 candidates' common records (`chart_bars.csv.gz`: each coin's position and value, day by day, from
   the bot's backtest on the 25 coins). A strategy's return on a coin-day is what its position held at the close
   earned the next day; only days in a position count.
@@ -48,7 +48,7 @@ C1 would lead to a test with the bot's backtest (the family's strategies limited
 at once. C2 or C3: the 25-coin test stays as it is.
 
 ## Reading
-(2026-11-28, about 16:40 Paris; `topics/b17_review/by_coin.csv`, `by_category.csv`; 131 candidates, 2,029,021 coin-days
+(2026-11-28, about 16:40 Paris; `topics/57_review/b17/by_coin.csv`, `by_category.csv`; 131 candidates, 2,029,021 coin-days
 in a position; families: rising long 81, falling long 17, falling or choppy short 13, other 20 not compared)
 
 **Outcome: C3 for the rising-market strategies, one near C1 for the shorts.** By the rule written before: no

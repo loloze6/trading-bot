@@ -10,8 +10,8 @@ bot's backtest and by steps 5 and 6, the workflow's own judges.
 
 On the 25 coins together: 6 of the 13 are confirmed, **0 pay** (their common records).
 
-## Method (`topics/b18_review/shorts_by_swing.py`)
-- The 13: the family "falling or choppy markets, short" of `topics/b17_review/families.json` (11 of night 9, 1 of
+## Method (`topics/57_review/b18/shorts_by_swing.py`)
+- The 13: the family "falling or choppy markets, short" of `topics/57_review/b17/families.json` (11 of night 9, 1 of
   night 8, 1 hourly weekend strategy).
 - For each: step 4 rerun on the 25 portfolio coins (the common record's own code); then, **window by window**, the
   coins that ran it are ranked by their swing over the 365 days before the window's first day and split at the median:
@@ -33,7 +33,7 @@ success on the calmer half partly repeats that. What is new here is the judges (
 those 6 that fall in the calmer half as years pass.
 
 ## Reading
-(2026-11-28, about 23:55 Paris; the 13 files of `topics/b18_review/halves/`; one session, about 2 hours, no crash)
+(2026-11-28, about 23:55 Paris; the 13 files of `topics/57_review/b18/halves/`; one session, about 2 hours, no crash)
 
 **Outcome: S3, no difference that the judges see. No rule is proposed.**
 

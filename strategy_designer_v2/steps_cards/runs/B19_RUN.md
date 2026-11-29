@@ -19,7 +19,7 @@ more agitation; bounces inside a fall are sharper than dips inside a rise; price
 earns 50 %. So the mirror says whether the **effect** exists (step 5); its step 6 is information only. Profit is
 measured afterwards on real prices by a real short strategy, for the effects that hold.
 
-## Method (`topics/b19_review/mirror.py`)
+## Method (`topics/57_review/b19/mirror.py`)
 - **The sample:** 12 of the 65 rising-market long strategies confirmed and profitable on the 25 coins, drawn once by a
   fixed seed (`sample.json`: 8 daily, 2 four-hour, 2 hourly).
 - **The copy:** the bot's code and the 25 portfolio coins' price files, turned, in a folder outside the repository
@@ -38,7 +38,7 @@ Also read: the calmer half against the wilder half (if the mirror holds only on 
 mirror are one and the same fact).
 
 ## Reading
-(2026-11-29, about 00:35 Paris; the 12 files of `topics/b19_review/turned/`; one session, about 4 h 30, no crash; the
+(2026-11-29, about 00:35 Paris; the 12 files of `topics/57_review/b19/turned/`; one session, about 4 h 30, no crash; the
 hourly strategies' early windows the engine stops on, as in their stored records on real prices)
 
 **Outcome: R3, the mirror does not hold.** On prices turned upside down, **1 of the 12 strategies is confirmed**, 2 are

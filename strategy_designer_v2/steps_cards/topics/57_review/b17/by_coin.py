@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STEPS = HERE.parents[1]
+STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
 import coins  # noqa: E402

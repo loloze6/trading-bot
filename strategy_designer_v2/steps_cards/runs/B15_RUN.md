@@ -12,7 +12,7 @@ old one, nights 7 to 9, 157 of 477. Either the old confirmations leaned on their
 to confirm what is real. Searching more before knowing which would spend budget on a test that may not be able to say
 yes.
 
-## Method (`topics/b15_review/b15.py`)
+## Method (`topics/57_review/b15/b15.py`)
 - **The sample:** 30 of the 108 strategies whose common record (25 coins) step 5 confirmed, drawn once by a fixed seed
   (`sample.json`: 22 daily, 3 four-hour, 5 hourly).
 - **For each:** step 4 rerun on the 25 portfolio coins (the common record's own code; the bars were not committed),
@@ -46,7 +46,7 @@ not of new ideas.
 - An hourly strategy runs on the coins that have an hourly file (19 of our coins): as in its stored record.
 
 ## Reading
-(2026-11-28, about 14:50 Paris; `topics/b15_review/read.py` on the 30 files of `draws/`, its table in `reading.csv`)
+(2026-11-28, about 14:50 Paris; `topics/57_review/b15/read.py` on the 30 files of `draws/`, its table in `reading.csv`)
 
 **Outcome: T1, with a part of T2.** A test on 8 drawn coins confirms a real effect on 3 draws of 4; it is not what
 explains "1 confirmed of 61".

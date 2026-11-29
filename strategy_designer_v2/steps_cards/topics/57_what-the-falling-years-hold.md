@@ -13,7 +13,7 @@ see real effects, because we look in the wrong place, or because a falling marke
 |---|---|
 | A real effect | a strategy step 5 confirms on its common record (the 25 portfolio coins) |
 | A draw of n coins | n coins drawn by the research draw's rule (`common/coins.md`), the seed a name |
-| A family | a strategy's main box read as trend and side: rising long; falling long; falling or choppy short (`b17_review/families.json`) |
+| A family | a strategy's main box read as trend and side: rising long; falling long; falling or choppy short (`57_review/b17/families.json`) |
 | A coin's swing | the standard deviation of its daily returns over the last 365 days, known at the day's close |
 | The calmer half, the wilder half | among the coins present, those under and over the median swing |
 | Turned prices (the mirror) | every price p replaced by K / p: a rise becomes a fall, a high a low, a long position a short; volumes kept |
@@ -48,6 +48,6 @@ Not separated by any record: whether the new way of producing ideas (the analyst
 9 coins) lowers the yield.
 
 ## Links
-`runs/B15_RUN.md` to `B19_RUN.md`, `runs/NIGHT10_RUN.md`, `runs/NIGHT11_RUN.md`; working files `b15_review/` to
-`b19_review/` (to move under `57_review/`: the clean-up list of 2026-11-29); `common/data_use.md` 1.2;
+`runs/B15_RUN.md` to `B19_RUN.md`, `runs/NIGHT10_RUN.md`, `runs/NIGHT11_RUN.md`; working files `57_review/b15/` to
+`57_review/b19/` (to move under `57_review/`: the clean-up list of 2026-11-29); `common/data_use.md` 1.2;
 `common/coins.md` (the universe's rule).

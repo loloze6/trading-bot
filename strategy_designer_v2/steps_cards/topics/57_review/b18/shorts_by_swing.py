@@ -1,4 +1,4 @@
-"""B18 (runs/B18_RUN.md): the 13 short candidates (topics/b17_review/families.json), unchanged, judged by the bot's
+"""B18 (runs/B18_RUN.md): the 13 short candidates (topics/57_review/b17/families.json), unchanged, judged by the bot's
 backtest on the calmer half of the coins against the wilder half. No model call.
 
 For each strategy: step 4 on the 25 portfolio coins (common_record's own `backtest`, unchanged; local, not committed);
@@ -18,7 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STEPS = HERE.parents[1]
+STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "orchestration" / "common_record" / "helper"))
 import coins  # noqa: E402
@@ -29,7 +29,7 @@ FAMILY = "falling or choppy markets, short"
 
 
 def strategies():
-    fam = json.loads((HERE.parent / "b17_review" / "families.json").read_text())
+    fam = json.loads((HERE.parent / "b17" / "families.json").read_text())
     return sorted(k for k, v in fam.items() if v == FAMILY)
 
 

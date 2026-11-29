@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = HERE.parents[1]
+STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "orchestration" / "common_record" / "helper"))
 import coins  # noqa: E402

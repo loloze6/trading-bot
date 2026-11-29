@@ -6,7 +6,7 @@ whose price files are turned (the bot reads its prices from its own folder, trad
   python3 mirror.py --sample                              the sample (sample.json), drawn once by a fixed seed
   python3 mirror.py --build DIR                           the copy: the bot's code, the 25 portfolio coins' turned
                                                           files, the steps' helpers, the sampled plans
-  python3 DIR/strategy_designer_v2/steps_cards/topics/b19_review/mirror.py --shard i/n --python VENV_PYTHON --out OUT
+  python3 DIR/strategy_designer_v2/steps_cards/topics/57_review/b19/mirror.py --shard i/n --python VENV_PYTHON --out OUT
                                                           (run from the copy; OUT: this folder's turned/ in the repository)
 
 WHY THIS CANNOT LEAK: a turned bar is made from that bar alone (open K/open, high K/low, low K/high, close K/close;
@@ -18,17 +18,17 @@ import argparse, json, random, shutil, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = HERE.parents[1]
+STEPS = HERE.parents[2]
 REPO = STEPS.parents[1]
 sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "orchestration" / "common_record" / "helper"))
-sys.path.insert(0, str(HERE.parent / "b18_review"))
+sys.path.insert(0, str(HERE.parent / "b18"))
 
 SEED, SIZE = "B19", 12
 SAMPLE = HERE / "sample.json"
 REL = "strategy_designer_v2/steps_cards"
 COPIED = ["common", "03_test_plan/helper", "04_backtest/helper", "04_backtest/windows", "05_verification/helper", "06_profitability/helper",
-          "orchestration/common_record/helper", "topics/b18_review", "topics/b19_review", "topics/b17_review"]
+          "orchestration/common_record/helper", "topics/57_review/b18", "topics/57_review/b19", "topics/57_review/b17"]
 
 
 def stored(key):
@@ -37,7 +37,7 @@ def stored(key):
 
 
 def make_sample():
-    fam = json.loads((HERE.parent / "b17_review" / "families.json").read_text())
+    fam = json.loads((HERE.parent / "b17" / "families.json").read_text())
     keys = sorted(k for k, v in fam.items() if v == "rising markets, long" and stored(k)["step6"]["status"] == "profitable enough"
                   and stored(k)["step5"]["status"] == "confirmed")
     picked = random.Random(SEED).sample(keys, SIZE)

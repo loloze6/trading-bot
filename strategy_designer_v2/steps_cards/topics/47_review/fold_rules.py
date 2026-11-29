@@ -9,7 +9,7 @@ folds_power.csv); outcome: whether they hold on both unseen periods (where teste
      it.
   T3: T1 and T2.
 Per rule: ideas kept and removed; of each, the share holding on both unseen periods and the share paying.
-  python3 topics/47_review/fold_rules_test.py"""
+  python3 topics/47_review/fold_rules.py (renamed 2026-11-29 from fold_rules_test.py: pytest collected it and rewrote its csv at every test run)"""
 import json, pathlib, re
 import numpy as np, pandas as pd
 from scipy.stats import norm

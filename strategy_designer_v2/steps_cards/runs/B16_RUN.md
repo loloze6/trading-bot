@@ -11,7 +11,7 @@ Why: about 250 single-coin ideas in falling and choppy markets gave nothing stro
 A book that holds the stronger coins against the weaker ones does not need the market to rise. Before anyone builds
 anything (the engine trades one coin at a time), measure whether the effect is there.
 
-## The measure, fixed before any number is read (`topics/b16_review/between_coins.py`)
+## The measure, fixed before any number is read (`topics/57_review/b16/between_coins.py`)
 - **Coins and dates:** the portfolio group's daily files, the days of the research windows (`research_2016.json`);
   a coin counts from its 91st day. No final coin is read.
 - **Each 7 days**, on the day's close: every usable coin's return over the last **28 days** (the main measure; also 7
@@ -38,7 +38,7 @@ anything (the engine trades one coin at a time), measure whether the effect is t
 Also read: whether the gain comes from the long leg or the short leg (the short leg needs perpetuals and funding).
 
 ## Reading
-(2026-11-28, about 15:30 Paris; `topics/b16_review/between_coins.csv`)
+(2026-11-28, about 15:30 Paris; `topics/57_review/b16/between_coins.csv`)
 
 **Outcome: M4, no effect.** Ranked on the last 28 days, the book of stronger against weaker coins earns nothing: over
 467 weeks its weekly mean after costs is -0.06 % (t -0.24); before costs it loses too. The two other lookbacks say the
