@@ -1,0 +1,1 @@
+058-01.g2.g1.g1.d1.d1_agitated-decline-rejected-rally-fade_1d: confirmed (fit: exact) [main: 0.00637063; t of the mean, cases of one day taken together 2.69708; case-days 1789, distinct days with cases 563]
