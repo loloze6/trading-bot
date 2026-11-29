@@ -1,0 +1,1 @@
+017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal.d3_settlement-reversal-in-raised-volatility_1h: not profitable enough [Sharpe 0.2839; Sharpe minus holding's Sharpe -0.7704; Calmar 0.07877]

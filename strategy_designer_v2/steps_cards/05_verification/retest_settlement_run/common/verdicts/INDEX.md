@@ -1,0 +1,1 @@
+017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal.d3_settlement-reversal-in-raised-volatility_1h: confirmed (fit: adapted) [main: 0.000233467; OLS slope t 8.45474; cases 33776, cases_with_ratio 24918, high_ratio_cases 12459, low_ratio_cases 12459]
