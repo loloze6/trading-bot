@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 7-bar excess return over holding on the forecast, grid cases with forecast < 0",
+    "value": 0.001684197324135355,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 2.1907098398223233
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (day-clustered); reject: slope < 0 with t <= -2, or mean excess > 0 with t >= 2"
+  },
+  "supporting_check": {
+    "name": "mean 7-bar excess return of the cases, t <= -2 (day-clustered)",
+    "value": -0.006349662350717734,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 2487,
+    "distinct days": 435
+  },
+  "decided_by": "Inconclusive: the slope is significant (t = 2.19) but the mean excess return is not a significant fall (t = -0.96).",
+  "reading": "Grid cells are the bars at positions 0, 7, 14, ... of each window with a full 7-bar forward return inside it; the holding mean is each coin's mean over all such cells in all windows; the slope's t uses a day-clustered sandwich error (CR1), the mean's t the deviations summed per day; the plan's minimum of 100 cases on 60 days gives 'not observable' when not reached, as the workflow requires.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.191 (not below 1), 2487 cases (30 needed)",
+    "t_in_idea_direction": 2.1907098398223233,
+    "cases": 2487
+  }
+}

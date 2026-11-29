@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of 5-bar excess return on forecast (day-clustered)",
+    "value": 1.5856028556714399,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.5856028556714399
+    },
+    "threshold": "t >= 2 confirms (with mean excess > 0), t <= -2 rejects, otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return over the cases above 0",
+    "value": -7.325295829855925e-05,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 1377,
+    "distinct days": 352
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule).",
+  "reading": "Situation computed per window as (close / min of last 30 closes incl. bar t - 1) x 100 <= 5 with long side forecast > 0, on bars with 30 in-window closes (earlier bars cannot be rebuilt from the record and are left out of the check); cases are grid bars 0,5,10,... of each window with regime mean_reversion, forecast > 0 and a 5-bar return inside the window; the coin's drift is the mean 5-bar return on that grid over all its windows; 'cases from the same day summed into one' is read as an OLS slope of excess return on forecast with its standard error clustered by UTC day (scores summed per day, G/(G-1) correction); minimum counts not reached give 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.586 (not below 1), 1377 cases (30 needed)",
+    "t_in_idea_direction": 1.5856028556714399,
+    "cases": 1377
+  }
+}

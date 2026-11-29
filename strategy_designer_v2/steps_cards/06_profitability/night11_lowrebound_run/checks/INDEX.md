@@ -1,0 +1,8 @@
+091-01_down-month-closing-low-rebound_1d: not profitable enough [Sharpe -0.1523; Sharpe minus holding's Sharpe -0.7597; Calmar -0.1399]
+091-02_monthly-loss-depth-low-rebound_1d: not profitable enough [Sharpe -0.04056; Sharpe minus holding's Sharpe -0.648; Calmar -0.06889]
+092-01_flat-month-low-breakdown-fall_1d: not profitable enough [Sharpe -0.08933; Sharpe minus holding's Sharpe -0.6968; Calmar -0.03582]
+092-02_choppy-range-low-breakdown-fall_1d: not profitable enough [Sharpe -0.3587; Sharpe minus holding's Sharpe -0.9661; Calmar -0.1115]
+092-03_light-volume-range-low-fall_1d: not profitable enough [Sharpe -0.1843; Sharpe minus holding's Sharpe -0.7917; Calmar -0.05485]
+093-01_choppy-near-high-continuation-rise_1d: not profitable enough [Sharpe 0.1157; Sharpe minus holding's Sharpe -0.4918; Calmar 0.04619]
+093-02_choppy-far-below-high-fall_1d: not profitable enough [Sharpe -0.3349; Sharpe minus holding's Sharpe -0.9423; Calmar -0.1108]
+094-01_light-volume-day-week-fall_1d: not profitable enough [Sharpe 0.03028; Sharpe minus holding's Sharpe -0.5771; Calmar -0.6588]

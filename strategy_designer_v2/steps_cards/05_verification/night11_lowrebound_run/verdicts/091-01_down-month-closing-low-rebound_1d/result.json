@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-day return on forecast, in-regime grid cases",
+    "value": 0.0005112875816678305,
+    "statistic": {
+      "name": "OLS slope t, cases of a day summed",
+      "value": 0.9717298627752635
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and new-low difference > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-day return, new-low minus other in-regime cases",
+    "value": 0.012545322881839037,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cases": 3009,
+    "new-low cases": 514,
+    "days": 529
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.972 (below 1), 514 cases (30 needed).",
+  "reading": "The 30-day return is recomputed from closes inside each window (recorded regime on a window's first 30 bars); the coin's mean 5-day return is taken over all its non-overlapping grid cases of all windows; the slope's t is a day-clustered (cases of a day summed) OLS t with a G/(G-1) correction; new-low cases are those whose raw low_prox equals 1 within 1e-9; the plan's 'fewer cases' rule is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.972 (below 1), 514 cases (30 needed)",
+    "t_in_idea_direction": 0.9717298627752635,
+    "cases": 514
+  }
+}

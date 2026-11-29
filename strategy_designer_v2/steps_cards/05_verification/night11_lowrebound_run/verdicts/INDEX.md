@@ -1,0 +1,8 @@
+091-01_down-month-closing-low-rebound_1d: no effect (fit: adapted) [main: 0.000511288; OLS slope t, cases of a day summed 0.97173; in-regime grid cases 3009, new-low cases 514, days 529]
+091-02_monthly-loss-depth-low-rebound_1d: inconclusive (fit: exact) [main: 1.5856; day-clustered OLS slope t 1.5856; independent cases 1377, distinct days 352]
+092-01_flat-month-low-breakdown-fall_1d: inconclusive (fit: adapted) [main: 0.00498983; t of the mean, cases clustered by day 1.03605; distinct days carrying cases 663, cases 1407]
+092-02_choppy-range-low-breakdown-fall_1d: no effect (fit: adapted) [main: 0.00310975; day-grouped t of the mean 0.526191; cases 1140, days 408]
+092-03_light-volume-range-low-fall_1d: inconclusive (fit: exact) [main: 0.00747416; t of the mean, cases of one day taken together 1.1763; cases 426, days of cases 300, supporting grid bars in situation 240]
+093-01_choppy-near-high-continuation-rise_1d: inconclusive (fit: exact) [main: 0.00323806; OLS slope t, clustered by day 1.51552; grid cases in the profile 1140, distinct days 408]
+093-02_choppy-far-below-high-fall_1d: inconclusive (fit: exact) [main: 0.00161903; slope t, day-clustered 1.51552; grid cases 1140, distinct days 408]
+094-01_light-volume-day-week-fall_1d: inconclusive (fit: exact) [main: 0.0016842; day-clustered OLS slope t 2.19071; grid cases 2487, distinct days 435]
