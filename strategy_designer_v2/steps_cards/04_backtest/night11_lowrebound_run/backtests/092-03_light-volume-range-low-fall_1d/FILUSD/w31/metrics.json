@@ -1,0 +1,132 @@
+{
+  "core": {
+    "net_return_pct": 3.59,
+    "sharpe": 13.747,
+    "max_drawdown_pct": -0.001,
+    "trade_count": 4,
+    "win_rate": 75.0,
+    "avg_trade_net_pnl": 8.912522,
+    "fees_paid": 0.356061,
+    "gross_pnl": 36.00615,
+    "net_pnl": 35.650089,
+    "cost_drag_pct": 0.9889,
+    "forecast_return_corr": null,
+    "forecast_return_corr_pvalue": null,
+    "forecast_return_corr_pvalue_block_adjusted": null,
+    "forecast_return_corr_n_eff": null,
+    "forecast_return_corr_all_bars": -0.030335,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.743878,
+    "forecast_return_corr_all_bars_n_eff": 119,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 4.0,
+    "sigma_bar_bps": 441.666,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": null,
+    "post_backtest_route": null,
+    "post_backtest_route_rationale": null,
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 706.9756,
+    "post_backtest_cost_check_real": null,
+    "post_backtest_route_real": null,
+    "post_backtest_route_real_rationale": null,
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 10,
+      "avg_forecast": -1.412602,
+      "trade_count": 4,
+      "total_net_pnl": 35.65009
+    },
+    "unknown": {
+      "bar_count": 110,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "minus_10_to_minus_5": {
+      "total_forecasts": 4,
+      "profitable_trades": 3,
+      "success_rate_pct": 75.0,
+      "total_net_pnl_usd": 35.6501,
+      "avg_pnl_per_trade_usd": 8.9125
+    }
+  },
+  "dynamic": {
+    "debug_info.components.light_vol.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.31897,
+        "std": 0.826512
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.light_vol.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": -1.412602,
+        "std": 2.816082
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.light_vol.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.light_vol.weighted_contribution": {
+      "mean_reversion": {
+        "mean": -1.412602,
+        "std": 2.816082
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": -0.00670778,
+      "forward_return_std": 0.03622516,
+      "n_bars": 10,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.00269761,
+      "forward_return_std": 0.04495096,
+      "n_bars": 109,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -0.7302,
+    "sharpe": 2.1228,
+    "sortino": 13.1388,
+    "exposure_pct": 5.0,
+    "turnover": 0.703708,
+    "n_bars_total": 120,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 4,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

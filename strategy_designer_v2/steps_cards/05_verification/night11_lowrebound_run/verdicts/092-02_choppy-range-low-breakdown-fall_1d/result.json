@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short gain (-forecast/10) x -(5-day return - coin mean 5-day return)",
+    "value": 0.003109752383144346,
+    "statistic": {
+      "name": "day-grouped t of the mean",
+      "value": 0.5261914633794219
+    },
+    "threshold": "confirm t >= 2 over >= 100 cases with supporting difference < 0; reject t <= -2 over >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-day return, largest third minus smallest third by forecast size",
+    "value": -0.0012329998813412593,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1140,
+    "days": 408
+  },
+  "decided_by": "The mean short gain's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.526 (below 1), 1140 cases (30 needed).",
+  "reading": "Choppy profile taken as a 60-bar close change within +/-10 % (recomputed from the window's prices, the recorded regime 'unknown' where 60 earlier bars are missing) and closeness as any recorded proximity above 0; the coin's mean 5-day return is the mean over the non-overlapping 5-bar grid of all its windows; the day-grouped t sums deviations per calendar day with a G/(G-1) correction; thirds are split by rank of |forecast| (stable sort) into three near-equal groups; the plan's 'fewer than 100 cases' is reported as not observable per the workflow.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.526 (below 1), 1140 cases (30 needed)",
+    "t_in_idea_direction": 0.5261914633794219,
+    "cases": 1140
+  }
+}

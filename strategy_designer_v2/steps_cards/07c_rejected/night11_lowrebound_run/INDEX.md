@@ -1,0 +1,8 @@
+091-01_down-month-closing-low-rebound_1d: 3 ideas (2 explorations)
+091-02_monthly-loss-depth-low-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+092-01_flat-month-low-breakdown-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+092-02_choppy-range-low-breakdown-fall_1d: 2 ideas (2 explorations)
+092-03_light-volume-range-low-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+093-01_choppy-near-high-continuation-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+093-02_choppy-far-below-high-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+094-01_light-volume-day-week-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

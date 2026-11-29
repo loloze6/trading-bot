@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar unusual move (return minus coin drift) in the short direction over short bets",
+    "value": 0.007474163610411516,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.1762985353139959
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 over >= 30 cases and Spearman > 0; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "Spearman of forecast vs 5-bar return minus drift on grid bars in the situation",
+    "value": 0.17674081358841942,
+    "passed": true
+  },
+  "counts": {
+    "cases": 426,
+    "days of cases": 300,
+    "supporting grid bars in situation": 240
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2 (or undefined) with at least 30 cases.",
+  "reading": "Situation recomputed from closes per window (close within 2 % of the 30-close low incl. bar t, 30-bar return in percent within +/-10 %), falling back on the recorded regime where a window lacks 30 bars of history; a case is the first bet (forecast fall of >= 2 points from its least-negative level since the last bet, reset at flat) in each 5-bar grid cell from each window's first row, with drift the coin's mean non-overlapping 5-bar return over all its windows, t clustered by signal day without small-sample correction, and the supporting check uses grid bars where that same situation holds.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.176 (not below 1), 300 cases (30 needed)",
+    "t_in_idea_direction": 1.1762985353139959,
+    "cases": 300
+  }
+}

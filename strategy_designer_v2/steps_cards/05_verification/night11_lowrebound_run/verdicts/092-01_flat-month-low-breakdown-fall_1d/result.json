@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move per short case vs holding the coin",
+    "value": 0.004989831448227362,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 1.0360522442976001
+    },
+    "threshold": "mean > 0 with day-clustered t >= 2 to confirm; mean < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, flatter half (|forecast| above median) minus other half",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "distinct days carrying cases": 663,
+    "cases": 1407
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "Donchian position recomputed as (close - mid)/(half range) over the window's last 30 closes including the current one, falling back to the recorded regime on the first 29 bars of a window; a case is the first short bet (rise of |forecast| on the short side by >= 2 from its trough since the last bet, reset at flat) in each 5-bar grid cell from the window's first row; drift is the coin's mean non-overlapping 5-bar return over all its windows; t is cluster-robust by UTC day with G/(G-1) correction; the flatter half is |forecast| above the median, the other half at or below; the plan's 30-distinct-day count is applied as the minimum count (not observable).",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.036 (not below 1), 663 cases (30 needed)",
+    "t_in_idea_direction": 1.0360522442976001,
+    "cases": 663
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9302864712700778,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-day excess return on forecast, pooled",
+    "value": 0.0032380608306287347,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.5155192715467964
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean position gain in profile minus position x coin mean daily return",
+    "value": 0.00011167419280955169,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the profile": 1140,
+    "distinct days": 408
+  },
+  "decided_by": "Inconclusive: the slope's t lies between -2 and 2.",
+  "reading": "The profile is taken as the bars where dist_high is recorded (the 'unknown' regime that carries the strategy), the expected side as the sign of the rebuilt (standardised distance + 10) / 2, the drift as the coin's mean 5-bar grid return over all its windows, and the slope's t as a day-clustered OLS t.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.516 (not below 1), 1140 cases (30 needed)",
+    "t_in_idea_direction": 1.5155192715467964,
+    "cases": 1140
+  }
+}

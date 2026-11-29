@@ -1,0 +1,7 @@
+091-02_monthly-loss-depth-low-rebound_1d: 1 ideas, 1 discoveries (2 explorations)
+092-01_flat-month-low-breakdown-fall_1d: 2 ideas (2 explorations)
+092-02_choppy-range-low-breakdown-fall_1d: 1 ideas, 1 discoveries (2 explorations)
+092-03_light-volume-range-low-fall_1d: 0 ideas, 2 discoveries (2 explorations)
+093-01_choppy-near-high-continuation-rise_1d: 1 ideas, 1 discoveries (2 explorations)
+093-02_choppy-far-below-high-fall_1d: 2 ideas (3 explorations)
+094-01_light-volume-day-week-fall_1d: 1 ideas (2 explorations)
