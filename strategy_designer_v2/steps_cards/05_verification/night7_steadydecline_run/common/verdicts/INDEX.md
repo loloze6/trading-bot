@@ -1,1 +1,2 @@
+035-01_wide-low-close-rebounds_1d: confirmed (fit: exact) [main: 0.00033248; OLS slope t, day-clustered SE 3.2344; distinct days with a recorded forecast 3896, cases 55178, days with cases 3864, top-fifth cases 11047]
 039-02_agitated-range-fall-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.00335371; t of weighted mean, same-day cases summed (day-clustered) 1.88293; distinct days with forecast > 0 2227, cases (coin-bars with forecast > 0) 10011]
