@@ -3,4 +3,8 @@
 091-01_up-run-length-reverses-falling_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 091-02.c1_up-run-gain-fades-in-a-day_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 091-02_up-run-gain-given-back_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+091-03_one-sided-rise-share-reverses_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+092-01.e1.e1_calm-run-pause-ten-days_4h: 2 ideas (2 explorations)
+092-01.e1.e2_shallow-pause-after-climb_4h: 1 ideas (2 explorations)
+092-01.e1_calm-uptrend-run-pause-continues_4h: 2 ideas (2 explorations)
 092-01_long-up-run-pause-continues_4h: 1 ideas (2 explorations)

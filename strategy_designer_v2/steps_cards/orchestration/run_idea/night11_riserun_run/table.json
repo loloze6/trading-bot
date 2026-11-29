@@ -118,20 +118,6 @@
     }
   },
   {
-    "idea": "091-03_one-sided-rise-share-reverses",
-    "backtest": "091-03_one-sided-rise-share-reverses_4h",
-    "parent": null,
-    "cost": 0.0698,
-    "step3": "missing-components",
-    "finished_at": "2026-11-29T00:18:00Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0698,
-        "seconds": 21.4
-      }
-    }
-  },
-  {
     "idea": "091-01.c1_long-up-runs-keep-rising",
     "backtest": "091-01.c1_long-up-runs-keep-rising_4h",
     "parent": "091-01_up-run-length-reverses-falling",
@@ -368,6 +354,247 @@
       "step7_7.g": {
         "usd": 0.4503,
         "seconds": 92.1
+      }
+    }
+  },
+  {
+    "idea": "092-01.e1_calm-uptrend-run-pause-continues",
+    "backtest": "092-01.e1_calm-uptrend-run-pause-continues_4h",
+    "parent": "092-01_long-up-run-pause-continues",
+    "cost": 1.5388,
+    "step3": "plan",
+    "step5": "no effect (+0.98)",
+    "step6": "profitable enough",
+    "step7": {
+      "7.c": "092-01.e1.c1_long-run-pause-continues",
+      "7.e": "092-01.e1.e1_calm-run-pause-ten-days, 092-01.e1.e2_shallow-pause-after-climb",
+      "7.g": "no ideas: The only long-run continuation (runs of 6-8 bars in rising calm, F1) rests on 2020 alone and on few cases split across coins with no common sign (F2). The run's gain does not grade the move (F3). The falling-market short-run fade (F4) changes sign between years and coins and is already held in the map's falling calm short cell. Hour, weekday, volatility level and the prior day's move show nothing beyond chance across the angles examined (F5)."
+    },
+    "finished_at": "2026-11-29T02:06:26Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0905,
+        "seconds": 30.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 1286.6
+      },
+      "step5_verdict": {
+        "usd": 0.1992,
+        "seconds": 49.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.c": {
+        "usd": 0.3504,
+        "seconds": 66.4
+      },
+      "step7_7.e": {
+        "usd": 0.439,
+        "seconds": 88.2
+      },
+      "step7_7.g": {
+        "usd": 0.4597,
+        "seconds": 89.5
+      }
+    }
+  },
+  {
+    "idea": "092-01.e1.e1_calm-run-pause-ten-days",
+    "backtest": "092-01.e1.e1_calm-run-pause-ten-days_4h",
+    "parent": "092-01.e1_calm-uptrend-run-pause-continues",
+    "cost": 1.2144,
+    "step3": "plan",
+    "step5": "no effect (+0.64)",
+    "step6": "profitable enough",
+    "step7": {
+      "7.c": "092-01.e1.e1.c1_calm-run-pause-five-days, 092-01.e1.e1.c2_calm-run-pause-three-days",
+      "7.e": "092-01.e1.e1.e1_long-run-pause-continues, 092-01.e1.e1.e2_calm-long-run-pause-continuation"
+    },
+    "finished_at": "2026-11-29T02:30:19Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1051,
+        "seconds": 39.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 1259.5
+      },
+      "step5_verdict": {
+        "usd": 0.1731,
+        "seconds": 37.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.c": {
+        "usd": 0.4755,
+        "seconds": 88.2
+      },
+      "step7_7.e": {
+        "usd": 0.4607,
+        "seconds": 90.6
+      }
+    }
+  },
+  {
+    "idea": "092-01.e1.e2_shallow-pause-after-climb",
+    "backtest": "092-01.e1.e2_shallow-pause-after-climb_4h",
+    "parent": "092-01.e1_calm-uptrend-run-pause-continues",
+    "cost": 1.2174,
+    "step3": "plan",
+    "step5": "inconclusive (+1.06)",
+    "step6": "profitable enough",
+    "step7": {
+      "7.b": "092-01.e1.e2.b1_long-climb-pause-continues, 092-01.e1.e2.b2_run-length-predicts-continuation",
+      "7.e": "092-01.e1.e2.e1_up-bar-count-continuation"
+    },
+    "finished_at": "2026-11-29T02:54:25Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1086,
+        "seconds": 39.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 1267.9
+      },
+      "step5_verdict": {
+        "usd": 0.1984,
+        "seconds": 47.9
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.b": {
+        "usd": 0.4535,
+        "seconds": 68.4
+      },
+      "step7_7.e": {
+        "usd": 0.4569,
+        "seconds": 84.6
+      }
+    }
+  },
+  {
+    "idea": "091-03_one-sided-rise-share-reverses",
+    "backtest": "091-03_one-sided-rise-share-reverses_4h",
+    "parent": null,
+    "cost": 2.1226,
+    "step3": "plan",
+    "step5": "no effect (+0.03)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "091-03.c1_up-run-fades-next-day, 091-03.c2_up-run-fades-over-week",
+      "7.g": "no ideas: Across about fifteen angles (the run and share of up bars, past 4h/1-day/3-day/60-day returns, range, close position, volatility ratio, trend, wide-bar direction, year, coin, half of the windows, and trade duration), no pattern stood out beyond the t of 2\u20133.5 expected by chance from so many cuts. The only candidates, the rising-market dip (F5) and the wide-bar rebound (F6), are ungraded or carried by one period, and they repeat long strategies the map already holds."
+    },
+    "finished_at": "2026-11-29T03:14:11Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.045,
+        "seconds": 49.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 823.7
+      },
+      "step5_verdict": {
+        "usd": 0.1688,
+        "seconds": 36.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 2.4
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.1
+      },
+      "step7_7.g": {
+        "usd": 0.4887,
+        "seconds": 72.2
+      },
+      "step7_7.c": {
+        "usd": 0.4201,
+        "seconds": 85.5
       }
     }
   }

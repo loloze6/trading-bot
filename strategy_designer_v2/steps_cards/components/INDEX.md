@@ -259,3 +259,4 @@ night10_fallcalmshort_run | 086-02_down-up-volume-ratio-drift_1d | DownUpVolumeS
 night10_fallagishort_run | 048-01_falling-agitated-wide-rise-giveback_1d | ScaledRiseRangeMultiple | built: ScaledFallRangeMultipleComponent {"lag": 0, "period": 1, "scale": "std", "side": "up", "window": 30}
 night10_fallagishort_run | 086-01_upper-shadow-further-fall_1d | UpperWickInMeanRangesComponent | built: UpperWickComponent {"base_period": 30, "exclude_current": 0, "relative_to": "mean_range"}
 night10_fallagishort_run | 086-02_rejected-rise-share-fall_1d | OpenRiseGivebackShare | built: OpenRiseGivebackShareComponent {}
+night11_riserun_run | 091-03_one-sided-rise-share-reverses_4h | UpBarShareOfRiseComponent | built: UpBarShareOfRiseComponent {"period": 6}
