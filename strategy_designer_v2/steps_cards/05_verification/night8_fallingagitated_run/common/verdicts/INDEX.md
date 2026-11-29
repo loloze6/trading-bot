@@ -1,0 +1,1 @@
+058-01.g2.g1.d1_bounce-in-decline-wick-fade_1d: inconclusive (fit: adapted) [main: 0.00432371; t of the mean, cases of one day taken together 1.53095; cases 1185, days with cases 421, cases in slope 1185]
