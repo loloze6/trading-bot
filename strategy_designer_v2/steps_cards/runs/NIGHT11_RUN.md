@@ -86,7 +86,7 @@ box, 12 coins. 30 USD. The operator asked what else could bring the night to 50 
   theme 4 above as written before the results, `--budget 20`. The night: 50 USD.
 
 ## Reading
-(2026-11-29, about 08:45 Paris; the three runs' `run_idea/<run>/table.json`, the common records, `combine/additions/night11.md`)
+(2026-11-29, about 07:15 Paris; the three runs' `run_idea/<run>/table.json`, the common records, `combine/additions/night11.md`)
 
 **Outcome: N3 on the night's question (nothing confirmed on a falling-market theme), and N2 on what it found beside
 it (two rising-market candidates that add nothing to the portfolio).**
