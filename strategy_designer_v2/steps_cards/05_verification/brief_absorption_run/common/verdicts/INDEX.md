@@ -1,0 +1,1 @@
+030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day_1d: confirmed (fit: exact) [main: 0.00267266; t of the weighted mean 5.39483; bars with forecast > 0 27715, upper half bars 13857, lower half bars 13858]

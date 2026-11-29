@@ -88,6 +88,7 @@ worth a chart), so the record is read on any machine (`orchestration/combine/hel
 ```
 python3 orchestration/common_record/helper/common_record.py PLAN --run NAME_run --python VENV_PYTHON
 python3 orchestration/common_record/helper/common_record.py --register --shard i/n --python VENV_PYTHON [--only KEYS]
+python3 orchestration/common_record/helper/common_record.py --register --keys-file FILE --shard i/n --python VENV_PYTHON
 ```
 - A step whose output exists is not called again (step 4's: `run.md` and one window run); a book whose result exists
   is not run again. So a stopped shard is resumed by calling it again.
@@ -137,7 +138,10 @@ same files as before on a fixed plan. Status: see `runs/BUILD_A4_COMMON.md`.
   those windows (`runs/BUILD_A12.md`, open).
 - **The count reads the daily file's dates**, for every bar size; an hourly plan on a coin whose hourly file
   starts later gets "the dates were not fetched" in the windows before it (recorded, not dropped).
-- **The candidate of A2** (confirmed, failing step 6 on Calmar alone) is not called: A2 is not agreed.
+- **The candidate of A2** (confirmed, failing step 6 on Calmar alone) is not called by `run_idea`: A2 is not agreed.
+  For A2's test (`runs/A2_TEST_RUN.md`, 2026-11-29) their records are made by hand with `--keys-file` (a list of
+  register keys of any kind); a record of a book that is not `paying` is in no portfolio version (`update.py` reads
+  the paying books only).
 
 ## What this function does not do
 It does not choose candidates, change a plan, build or judge a portfolio, or read the final coins.

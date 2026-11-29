@@ -300,13 +300,20 @@ def main():
     a.add_argument("--register", action="store_true", help="every paying book of the similarity register")
     a.add_argument("--shard", default="1/1", help="i/n: shard i of n of the register's paying books")
     a.add_argument("--only", help="with --register: these register keys only (comma-separated), within the shard")
+    a.add_argument("--keys-file", type=Path, help="with --register: a JSON list of register keys (books of any kind) "
+                   "run in place of the paying books (next steps A2: the confirmed books failing Calmar alone)")
     args = a.parse_args()
     if args.register:
         i, n = (int(x) for x in args.shard.split("/"))
-        books = shard(paying_books(), i, n)
+        if args.keys_file:
+            want = set(json.loads(args.keys_file.read_text(encoding="utf-8")))
+            books = shard(sorted((b for b in json.loads(REGISTER.read_text(encoding="utf-8")) if b["key"] in want),
+                                 key=lambda b: b["key"]), i, n)
+        else:
+            books = shard(paying_books(), i, n)
         if args.only:
             books = [b for b in books if b["key"] in set(args.only.split(","))]
-        print(f"shard {i}/{n}: {len(books)} paying books", flush=True)
+        print(f"shard {i}/{n}: {len(books)} {'listed' if args.keys_file else 'paying'} books", flush=True)
         for b in books:
             if (folders(b["run"])["result"] / f"{b['id']}.json").exists():
                 print(f"{b['key']}: record exists, not run again", flush=True)
