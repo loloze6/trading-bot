@@ -58,12 +58,23 @@ the portfolio's profitability.** Each part is an aspect that could be at fault. 
 | "research workflow": the search | budgets of 10 to 20 USD a run | depth against breadth: a run tests about 10 ideas of one theme; `select_next`'s ranking on falling themes |
 | "improves the portfolio": how it is built | A8's table each night | the weights (1 / the strategies in a box), the "unrelated" rule at 0.5, and what the portfolio would need to gain in a falling year: a number never written |
 
+**More aspects, noted 2026-11-29 (the operator's two, then the designer's):**
+| Aspect | What it asks | A first measure, without a model call |
+|---|---|---|
+| The idea's category (the operator) | Are the ideas mostly of one kind? A category needs a business definition, with the notions it rests on: **what an idea watches** (the close, the bar's shape, volume, the number of trades, the calendar, another coin, funding, the order book), **its mechanism** (a move continues, reverses, breaks out, runs out), **its complexity** (one measure; a measure under a condition; several combined; learned) | a census by code: which columns each of the bot's measures reads; then the tested ideas by what they watch, with their share confirmed |
+| The logical path of an idea (the operator) | Is an idea shot in the dark, or does it come down a line: a high-level thesis (who moves prices and why), a mid-level thesis (a mechanism in one kind of market), the idea (a tradable statement)? Today a brief holds a theory and what would show it wrong, and step 2 writes ideas from it; but a discovery's brief is a pattern first and a reason written afterwards, and no map of high-level theses exists | the briefs by source (the operator's theme, a box alone, a pattern found in a record) with the yield of each; the theses already covered and those never tried |
+| The time scale (the designer) | Does the idea's pace fit the thing it describes? Nearly every idea is on daily bars held for days; falls are fast | tested ideas by bar size and horizon, with the share confirmed |
+| One coin or the market (the designer) | An idea reads its own coin's bars only; in a falling market the coins move together and the cause is the market's | the weak years' diagnosis (`runs/WEAK_YEARS_RUN.md`): the market's state decides more than the coin's profile |
+| What success means in each market (the designer) | One set of bars for every strategy: a short in a falling market is asked the same Calmar and to beat holding over all its days | step 6's measures of the falling-market candidates, bar by bar |
+| The memory of the search (the designer) | Does a new brief know what was tried and why it failed? The index stops a repeat of the words, not of the reason | the ideas of nights 8 to 11 grouped by mechanism: how many are the same bet |
+
 ## Status and next
 Open, waiting for the operator. Night 11 (`runs/NIGHT11_RUN.md`, 2026-11-29): 38 ideas on the three behaviours the
 mirror pointed to, none confirmed on a falling-market theme; the low rebound leans the right way on 8 ideas of 8
 without reaching the bar. The point left open is answered: the new way of producing ideas does confirm effects where
 they exist (4 rising-market ideas confirmed beside the theme, 2 candidates). The designer's "stop the falling-market search" is withdrawn (the operator, 2026-11-29: a dead end means step
-back): the table above lists the aspects not yet investigated; the first proposed is the diagnosis of the weak years.
+back): the table above lists the aspects not yet investigated; the diagnosis of the weak years is made (`runs/WEAK_YEARS_RUN.md`): the
+coin's profile does not decide, the market's state does; next proposed: whether that state is known in advance.
 
 ## Links
 `runs/B15_RUN.md` to `B19_RUN.md`, `runs/NIGHT10_RUN.md`, `runs/NIGHT11_RUN.md`; working files `57_review/b15/` to

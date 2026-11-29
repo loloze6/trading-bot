@@ -30,4 +30,49 @@ markets" without this picture.
 More than one can hold; the table says which share of the gap each explains.
 
 ## Reading
-(after the measure)
+(2026-11-29, about 19:10 Paris; `topics/57_review/weak_years/diagnosis.csv`; version v6 on its common records, 55,782
+coin-days)
+
+**Outcome: D1 and D2 both hold, and behind them a fact none of the three named: in a weak year a coin falls whatever
+its profile says, and in a good year it rises whatever its profile says.**
+
+Holding's mean return a day (bps: hundredths of a percent), by the coin's profile at the previous close:
+| Profile | 2022 | 2025 | 2026 | The other years |
+|---|---|---|---|---|
+| rising calm | **-65.8** | -7.1 | +63.3 | +48.8 |
+| rising agitated | **-69.0** | +17.3 | **-72.7** | +42.7 |
+| choppy calm | -36.4 | -4.9 | -3.8 | +11.1 |
+| choppy agitated | -23.4 | -20.3 | -32.3 | +16.2 |
+| falling calm | -18.8 | -13.7 | -10.3 | **+15.5** |
+| falling agitated | -10.7 | -17.2 | +1.2 | **+23.0** |
+
+What each profile adds to the portfolio's year (percentage points; in brackets, what holding the coins adds there):
+| Profile | 2022 | 2025 | 2026 | The other years |
+|---|---|---|---|---|
+| rising (calm and agitated) | -0.5 (-34.8) | -1.2 (+3.7) | +0.2 (+2.0) | **+13.1** (+71.3) |
+| choppy (calm and agitated) | -1.1 (-25.3) | -0.4 (-7.0) | -0.7 (-5.2) | +3.0 (+9.8) |
+| falling calm | -0.1 (**-23.9**) | -0.1 (**-9.9**) | +0.3 (**-9.2**) | +1.8 (+4.3) |
+| falling agitated | **+8.1** (-9.4) | +0.1 (**-15.6**) | +1.0 (+0.5) | +3.7 (+9.1) |
+| The year | +6.9 (-107.2) | -1.4 (-29.4) | +0.7 (-11.8) | +25.1 (+135.3) |
+Share of coin-days named "falling": 57 % in 2022, 45 % in 2025, 55 % in 2026; 28 % in the other years.
+
+- **D2: the portfolio's engine stops.** In the other years the rising profiles give the portfolio 13 points a year. In
+  the weak years they give about zero, because the coins named "rising" fall (2022: -66 and -69 bps a day; 2026,
+  rising agitated: -73). The long strategies are not caught badly (they lose about a point): they simply stop earning.
+- **D1: the money missed is in the coin-days named "falling".** They are half of a weak year, the coins fall there by
+  10 to 19 bps a day, and holding loses 24 points in falling calm in 2022, 10 and 16 points in 2025. The portfolio is
+  short on 53 to 66 % of the falling-calm coin-days and earns nothing there (-0.1, -0.1, +0.3). Only 2022's falling
+  agitated days pay (+8.1 points: nearly all of that year).
+- **Not D3 as written: the name is not late, it is not what decides.** Coins named "falling" go on falling in the weak
+  years (-10 to -19 bps a day) and **rise in the other years (+15.5 and +23.0)**. Coins named "rising" rise in the
+  other years and fall in 2022. The coin's own 60-day profile says little about its next day; **the kind of year the
+  whole market is in says most of it.** A short in the "falling" profile earns in a weak year and loses in a good one,
+  which is what four nights of ideas judged over all years kept finding: nothing confirmed.
+
+**Step back: what does it show, and what one change would a practitioner make?** We searched for strategies inside a
+profile that does not carry the information. What separates the days is a state of the whole market, slower than a
+coin's 60 days, and no strategy of ours can read it: an idea reads its own coin's bars only (`common/
+idea_definition.md`). The next aspect to measure is therefore the regime: **is there a state of the market, known at
+the day's close (BTC's own long trend, or the share of coins falling), that tells the weak days from the good ones in
+advance?** If there is, the same strategies, long and short, can be told when to act; if there is not, the weak years
+are known only afterwards.
