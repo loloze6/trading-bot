@@ -39,4 +39,45 @@ strategies themselves do there.
 Also read for the long families: do they lose in the weak regime (a switch would protect them)?
 
 ## Reading
-(after the measure)
+(2026-11-29, about 21:00 Paris; `topics/57_review/weak_years/strategies_by_state.csv`, `gate_estimate.json`; the 131
+candidates of B17's list)
+
+**Outcome: the direction of H1 for the shorts, without the strength its rule asked; a strong difference for the long
+strategies of rising markets; and the two readings of the regime are not stable.**
+
+Mean return a day in a position (bps), by the market's regime at the close:
+| Family | BTC above its 200-day mean | BTC below | Under a third of the coins falling | Over two thirds falling |
+|---|---|---|---|---|
+| Falling or choppy, short (13) | +6.8 | **+25.5** (t +1.1) | -6.4 | **+25.3** (t +1.2) |
+| Rising, long (81) | **+29.1** (t +5.1) | +6.1 (t +1.2) | **+31.2** (t +4.8) | -3.4 (t +0.1) |
+| Falling, long (17) | +8.8 (t +2.4) | +18.8 (t +0.5) | +17.4 (t +2.6) | +11.8 (t -0.2) |
+(A t is on the day's mean over a family's strategy-coin pairs, summed by week; it can differ in sign from the pooled
+mean beside it when a few days hold many pairs.)
+
+- **The shorts earn four times more when the market is weak** (25 against 7 bps a day), 11 of the 13 by BTC's trend and
+  13 of 13 by the count of falling coins, and in the same direction inside the weak years (+21.6 against -16.6) and
+  inside the others (+32.0 against +18.1). But the t is 1.1 to 1.2, under the 2 the rule asked: 13 strategies, found
+  with another switch, on swinging days. H1's direction, not H1.
+- **The long strategies of rising markets earn almost only when the market is healthy** (29 against 6 bps a day; t 5.1
+  against 1.2; 73 of 81 earn less in the weak regime). This one is strong.
+- **Neither reading is a stable regime.** BTC crosses its 200-day mean 74 times in 10.9 years; a state lasts 4 days
+  (median; 53 on average: long stretches cut by days of crossing back and forth). The count of falling coins: 2 days.
+  They are closer to the operator's regime than the coin's 60-day state, and still not it.
+
+**An estimate of the switch on the portfolio (not a backtest; `gate_estimate.py`):** version v6 from its saved
+coin-day returns, each long strategy's return set to 0 when BTC is under its 200-day mean at the previous close, each
+short one's when above, the two-sided ones unchanged; the cost of leaving and re-entering at each crossing not counted.
+| | Sharpe | Yearly | Worst fall | At a 20 % fall | 2022 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|
+| As it is | 1.91 | +21.0 % | 9.7 % | +47.9 % | +6.7 % | -1.7 % | +0.8 % |
+| With the switch | 1.81 | +17.8 % | 9.5 % | +41.2 % | +8.2 % | -4.0 % | +3.3 % |
+The switch does not improve this portfolio: its long strategies are mostly rebound specialists that also earn in weak
+markets (it loses their gains of 2018 to 2021), and 4 of its 11 strategies trade both sides.
+
+**Step back: what does it show, and what one change would a practitioner make?** The operator's regime is a real
+thing in our records: strategies earn very differently in a healthy and in a weak market. But (1) the workflow has no
+notion of it: an idea's switch is its coin's 60-day state, and an idea is judged over all days together, so an idea
+that works only in a weak market is read "no effect"; (2) the two readings tried here flip too often to be a regime;
+(3) bolting a switch onto strategies chosen without one does not help. The change is upstream: **define the market's
+regime as a shared notion (what it is, how stable it must be), then let an idea be written for a regime and judged
+inside it.** The definition comes first, and it is the operator's notion to settle.

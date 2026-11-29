@@ -42,6 +42,9 @@ def t_of(x):
 def main():
     table = bc.coin_table()
     d, fam = bc.strategy_days(table)
+    import json
+    listed = json.loads((HERE.parent / "b17" / "families.json").read_text())      # the 131 candidates of B17, as written
+    d = d[d.strategy.isin(set(listed))].copy()
     a, br = regimes(table)
     d["btc"], d["breadth"] = d.day.map(a), d.day.map(br)
     for name, s in (("BTC's long trend", a[a.index >= "2016-01-01"]), ("how many coins are falling", br[br.index >= "2016-01-01"])):
