@@ -1,0 +1,1 @@
+017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal.g1_weekend-post-settlement-shock-reversal_1h: confirmed (fit: exact) [main: 0.000361524; OLS slope t 9.27089; weekend cases 9703, weekday cases 24130]

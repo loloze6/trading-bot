@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways.g1_sunday-reversal-in-turbulence_1d: confirmed (fit: exact) [main: 0.000616806; OLS slope t 6.66528; Sunday cases 7643]
