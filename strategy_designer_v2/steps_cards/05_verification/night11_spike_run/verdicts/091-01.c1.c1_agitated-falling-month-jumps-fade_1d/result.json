@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 3-day excess return (return minus normal 3-day drift, signed short)",
+    "value": 0.006078248921065373,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.4895014341483903
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short-direction excess return on abs forecast",
+    "value": 0.0012494035951290867,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 520,
+    "cases": 1210
+  },
+  "decided_by": "t between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation taken as regime == mean_reversion (the detector's 30-day fall plus agitated profile) on an up day (jump raw > 0) with a short forecast; a case is the first short bet (|forecast| rise >= 2 points from its low since the last bet) in each 3-bar grid cell of a window, its return taken over 3 bars inside the window, the drift the mean of the coin's non-overlapping 3-bar grid returns over all its windows, and the slope the OLS slope on abs forecast.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.490 (not below 1), 520 cases (30 needed)",
+    "t_in_idea_direction": 1.4895014341483903,
+    "cases": 520
+  }
+}

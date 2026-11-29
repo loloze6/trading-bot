@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess day-two return (next-bar return minus coin mean)",
+    "value": 0.004009878618619659,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 0.8389940570913486
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases and correlation > 0; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "correlation forecast vs excess next-bar return",
+    "value": 0.03895634843167741,
+    "passed": true
+  },
+  "counts": {
+    "cases": 261,
+    "days": 152,
+    "active bars": 261
+  },
+  "decided_by": "Inconclusive: t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.839 (below 1), 261 cases (30 needed).",
+  "reading": "The falling profile is the 60-bar close change in percent below -10 (the veto keeps >= -10 as chop), taken from the regime column only on a window's first 60 bars where it cannot be computed; the rise is the recorded big_rise raw value, recomputed from closes where missing; the coin's mean daily return pools all its windows' next-bar returns; the t clusters cases by UTC date with a D/(D-1) correction; the 30-case minimum is applied to the number of cases.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.839 (below 1), 261 cases (30 needed)",
+    "t_in_idea_direction": 0.8389940570913486,
+    "cases": 261
+  }
+}
