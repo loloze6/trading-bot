@@ -1,5 +1,7 @@
 # Step card 7.c: No effect (2026-11-12; "rejected" became "no effect" 2026-11-27, B11)
 
+(Line card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
+
 ## Business objective
 **Establish why the effect is not in the data, what the market did instead and where, and propose another idea on the theme that could be confirmed.**
 

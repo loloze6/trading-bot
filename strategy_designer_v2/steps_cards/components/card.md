@@ -8,6 +8,8 @@ on the working branch; merging into master stays the operator's go, with the bui
 Its card has sections a step card usually has not ("When it is called", "Unblocking"): like `loop`, it is called by
 another function and changes what that function does next.
 
+(Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "Done when", its content (the checks and the status) is under "Validation (once, while the card is designed)".)
+
 ## Business objective, one question
 Which components must the bot gain so that the ideas waiting for them can be tested?
 

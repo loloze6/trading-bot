@@ -1,5 +1,7 @@
 # Step card 7.d: Confirmed, not profitable (2026-11-12; entry and proposals changed 2026-11-22)
 
+(Line card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
+
 ## Business objective
 **Establish why the book of an idea confirmed real does not pay, starting from the measures that failed, and propose repairs: the same idea traded another way so that it pays (`../common/idea_created_from.md`, "A repair of a confirmed idea"), or, rarely, say that none would.**
 

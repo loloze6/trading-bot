@@ -1,5 +1,7 @@
 # Step card 4: Backtest (2026-11-10)
 
+(Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "The AI", because this step makes no model call; "The engine and the helper" stands in its place.)
+
 ## Business objective, one question
 What did the market data do when this idea's test ran?
 

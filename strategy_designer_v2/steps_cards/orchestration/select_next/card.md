@@ -2,6 +2,8 @@
 
 A function card (no model of its own): what it selects, its score, where its numbers come from, how to call it.
 
+(Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no model of its own, so no "The AI" and no "Variants compared".)
+
 ## Business objective, one question
 Which idea should the workflow test next?
 

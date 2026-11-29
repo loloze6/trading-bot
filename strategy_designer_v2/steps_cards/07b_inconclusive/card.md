@@ -1,5 +1,7 @@
 # Step card 7.b: Inconclusive (2026-11-12)
 
+(Line card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
+
 ## Business objective
 **Establish why an idea's result is unclear although its test had enough cases, and propose ideas that would give a clear answer.**
 

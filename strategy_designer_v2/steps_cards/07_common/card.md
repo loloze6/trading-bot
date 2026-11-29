@@ -11,6 +11,8 @@ Step 7 is a set of analysis lines, each with its own objective and its own card:
 | 7.e | `../07e_profitable_unproven/` | step 6: profitable enough, step 5: not confirmed | what the book really earns from |
 | 7.g | `../07g_patterns/` | none | what patterns the bars and the book show |
 
+(Shared card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "Business objective, one question", because a line's card holds its own objective.)
+
 ## Input (every line)
 One backtest record (its bars, its trades, its book day by day; its explorations see the exploration folds only, B
 and C: see "How it reads the data"), the idea it tested (the fields step 3 reads: brief, data lines, Idea, Consequence; found by the plan's idea id, or `--idea`; operator, 2026-11-15), the plan it ran and its brief, step 5's verdict on the idea and step 6's check of the book, **the idea's size and what one

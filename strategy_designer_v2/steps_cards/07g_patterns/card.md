@@ -1,5 +1,7 @@
 # Step card 7.g: Patterns (2026-11-12)
 
+(Line card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
+
 ## Business objective
 **Establish what patterns a backtest's bars and book show that the idea does not explain, and propose the ideas they suggest.**
 

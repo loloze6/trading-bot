@@ -9,7 +9,9 @@ topic 47.
 ## Question
 What separates a winning trade from a losing one, and can a book act on it (by number of trades, or by their size)?
 
-## What was done
+## Seen
+
+### What was done
 - The trade table: every trade of the 81 real books of night 5 (1.55 million: 204 thousand on daily bars, 1.35 million
   on hourly), from the engine's trade diagnostics (`trade_diagnostics.json.gz`, committed with every record), with what
   was known at its entry (the forecast, the coin's volatility, trend and distance from its high, the market's trend and
@@ -18,7 +20,7 @@ What separates a winning trade from a losing one, and can a book act on it (by n
 - Rules judged out of fold (chosen on three folds, judged on the fourth): `trade_rules.py`, `breakeven.py`,
   `deep_trades.py`, `event_study.py`; per book at its horizon: `edge_at_horizon.py`.
 
-## Observations
+### Observations
 1. **At entry, losers look like winners.** Win rates move 2 to 5 points across any feature; a filter chosen on three
    folds makes the fourth worse (daily mean trade 0.97 % to 0.76 %). Exception: the side; in 2018-2025 shorts lose
    (hourly books long only: win rate 46 % to 58 %, out of fold better on 67 % of book-folds).
@@ -45,7 +47,7 @@ What separates a winning trade from a losing one, and can a book act on it (by n
     over `bars[entry_idx : exit_idx + 1]`): the entry bar's high and low come before the entry at its close. Median
     daily MFE reported 6.2 %, after the entry 3.9 %.
 
-## Done since (2026-11-23)
+### Done since (2026-11-23)
 - **The engine's excursions without the entry bar** (topic 47 N4; `trading-bot/backtest/run_protocol.py`: MAE, MFE and
   the exit efficiency read on the bars after the entry bar, up to the exit bar). Tests:
   `trading-bot/tests/test_trade_excursions_after_entry.py` (a long, a short, a one-bar trade; failing before, passing
@@ -55,7 +57,9 @@ What separates a winning trade from a losing one, and can a book act on it (by n
   summaries only in run ids, paths and those two medians. Bot suite: 1,657 passed. Records made before keep the old
   values; `clean_excursions.py` recomputes them for an analysis.
 
-## To discuss when resumed (the operator, 2026-11-23)
+## Status and next
+
+### To discuss when resumed (the operator, 2026-11-23)
 1. **"Most ideas pay their cost, hourly included."** What was measured: the price move in the trade's direction from
    the entry close to the plan's horizon, less the coin's mean move over that span, per trade, before costs, at a fixed
    horizon whatever the book's real exit. 23 of 36 hourly books are above a 0.2 % round trip on that measure, yet
@@ -75,8 +79,6 @@ What separates a winning trade from a losing one, and can a book act on it (by n
      more turnover. If it does worse, the cause is turnover and noise, not the idea.
    - **The test:** two or three daily real books with close-based signals, their ×24 hourly versions, compared on the
      gain beyond the drift, trades a year, costs and Calmar.
-
-## Status and next
 Parked. To resume: rebuild the trade table (`trade_table.py`, then `clean_excursions.py`), start with the two points to
 discuss. Steps it gave to the next-steps list: the engine's diagnostics without the entry bar; step 5's measure of the
 gain beyond the drift at the idea's horizon; and, kept for later, the stop moved to the entry after +1 %, long only on
