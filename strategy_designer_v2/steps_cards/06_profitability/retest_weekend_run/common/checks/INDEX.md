@@ -1,2 +1,3 @@
+026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets_1h: not profitable enough [Sharpe 0.8285; Sharpe minus holding's Sharpe -0.0526; Calmar 0.5387]
 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d1_heavy-weekend-extends-week_1h: not profitable enough [Sharpe 0.9664; Sharpe minus holding's Sharpe -0.1332; Calmar 0.9637]
 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h: not profitable enough [Sharpe 0.4604; Sharpe minus holding's Sharpe -0.6392; Calmar 0.3978]
