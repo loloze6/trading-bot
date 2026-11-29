@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways_1d: confirmed (fit: exact) [main: 0.0556621; t of the mean 5.38258; cases 7821, smallest third cases 2607, largest third cases 2607]

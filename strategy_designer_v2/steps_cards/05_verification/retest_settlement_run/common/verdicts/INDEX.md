@@ -1,0 +1,1 @@
+017-05_settlement-move-reverses-after.d1_settlement-fall-recovers-over-day.d2_settlement-fall-recovers-after-runup.b1_settlement-fall-recovery-more-coins_1h: confirmed (fit: exact) [main: 0.00131788; t of the weighted mean 2.50752; cases 11351]

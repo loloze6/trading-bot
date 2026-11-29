@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways_1d: not profitable enough [Sharpe 0.151; Sharpe minus holding's Sharpe -0.8806; Calmar 0.02301]

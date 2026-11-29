@@ -1,0 +1,1 @@
+017-05_settlement-move-reverses-after.d1_settlement-fall-recovers-over-day.d2_settlement-fall-recovers-after-runup.b1_settlement-fall-recovery-more-coins_1h: not profitable enough [Sharpe 0.9623; Sharpe minus holding's Sharpe -0.0921; Calmar 0.53]
