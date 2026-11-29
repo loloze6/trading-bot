@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move of the bets",
+    "value": 0.00033902664035427197,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.06479213203512937
+    },
+    "threshold": "positive with t >= 2 (and check passing) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "correlation of forecast and unusual 5-day move over in-position grid cells",
+    "value": 0.09511210878925243,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1384,
+    "distinct days": 683,
+    "in-position cells": 1509
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.065 (below 1), 1384 cases (30 needed).",
+  "reading": "The situation is checked as recorded log volume ratio > 0 and 10-day return < 0 (recomputed from prices where not recorded), long side, with the falling profile left to the profile code as the Fidelity line states; a case is the first bet (forecast rise >= 2 points from its lowest level on its side since the last bet, from 0 after a flat or side change) in each 5-bar grid cell, its 5-bar return taken from that bet's close; the coin's mean 5-day return uses the 5-bar grid of all its windows; in-position cells are grid bars with a non-zero held allocation; the t is cluster-by-day; the plan's minimum counts (30 cases, 20 days) give 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.065 (below 1), 1384 cases (30 needed)",
+    "t_in_idea_direction": 0.06479213203512937,
+    "cases": 1384
+  }
+}
