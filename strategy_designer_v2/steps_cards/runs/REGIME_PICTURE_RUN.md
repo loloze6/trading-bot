@@ -159,3 +159,59 @@ has held 20 days in a row.**
 - Unknown also when the history is too short (220 days for the trend, 475 for the agitation; today's agitation needs
   395).
 Not tested here, and to be proven at the build: that the bot's config expresses both (see the note to the operator).
+
+---
+
+# Third round: the combined regime (2026-11-29, written before the measure)
+
+**The operator (2026-11-29):** "Go". A regime is a trend plus an agitation, and a box is a regime and a side: the two
+rounds measured each element alone.
+
+## Purpose
+**Under the proposed rule, does each of the six combined regimes (rising, falling or choppy; calm or agitated) last
+and occur often enough to be tested?** A combined period ends when either element changes, so it is shorter than both.
+And: **does the bot's own component give the trend rule's states?** (`MovingAverageAgeComponent`, period 200, on BTC,
+ETH and ADA daily bars, compared day by day with this script's states.) No return read.
+
+## Read (`topics/57_review/regime/round3.py`)
+For each combined regime, and for "unknown" (either element unknown): the share of days, how long a period lasts
+(median, mean), the share of periods under 10 days, and the periods of 10 days or more for a ten-year coin.
+
+## Expected outcomes
+| # | Outcome | Shown by |
+|---|---|---|
+| K1 | All six can be tested | each: half its periods last 20 days or more (twice the longest hold), and 10 periods or more for a ten-year coin |
+| K2 | Some are too rare or too short | named; an idea may still name one element alone (its trend or its agitation), which the first two rounds cover |
+| K3 | The combination breaks the regime | most combined periods last days: the two elements cannot be read together this way |
+| B1 / B2 | The bot's component gives the same trend states / it does not | days that differ: 0 / more |
+
+## Reading of the third round
+(2026-11-30, about 00:15 Paris; `topics/57_review/regime/round3.csv`; 25 coins, 2016 on; no return read)
+
+**Outcome: K2 (all six last; the three agitated ones and one more are short of ten periods on a single coin) and B1
+(the bot's component gives the trend rule's states exactly).**
+
+| Combined regime | Share of days | A period lasts, median (mean) | Periods under 10 days | Periods of 10 days or more: a ten-year coin (3 coins) | ... all 25 coins |
+|---|---|---|---|---|---|
+| rising calm | 10 % | 23 days (37) | 18 % | 11 | 129 |
+| rising agitated | 13 % | 36 (58) | 20 % | 8 | 102 |
+| falling calm | 22 % | 37 (62) | 16 % | 10 | 175 |
+| falling agitated | 10 % | 36 (39) | 21 % | 7 | 110 |
+| choppy calm | 11 % | 20 (25) | 13 % | 12 | 222 |
+| choppy agitated | 6 % | 19 (21) | 22 % | 8 | 131 |
+| unknown (either element) | 28 % | 19 (38) | 0 % | 28 | 422 |
+
+- **The combination holds:** a combined period lasts 19 to 37 days (median), 2 to 4 times the longest hold; under the
+  rule in force a trend state alone lasts 3 to 4 days. K3 did not happen.
+- **Each combined regime is rare on one coin** (7 to 12 periods in ten years; 6 to 13 % of days, falling calm 22 %),
+  **and frequent over the coins** (102 to 222 periods). An idea is tested on 12 coins at once, so the periods are
+  there; what one coin alone shows in one combined regime is thin.
+- **28 % of days are unknown** when both elements are asked (20 % from the agitation, the rest from history).
+- **The bot's `MovingAverageAgeComponent`** (period 200, capped at 20) gives rising at +20, falling at -20, choppy
+  between: 0 day differs from this script on BTC (4,568 days), ETH (3,905) and ADA (2,763).
+
+**Step back.** The combined regime can be tested as the workflow tests today: all drawn coins together. An idea that
+names one element alone keeps more days (the trend: no unknown beyond history). Nothing here says the rule should
+change. Two things the build must settle: the agitation's "held 20 days" has no component in the bot yet; and the
+bot's four regime slots stay as they are (see `common/regime.md`, how a config carries a regime, to be written with
+the build).
