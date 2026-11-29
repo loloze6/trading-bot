@@ -1,0 +1,37 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9878249071693802,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "timing gain before costs, per-day mean across coins",
+    "value": 0.0005654314920885351,
+    "statistic": {
+      "name": "t of the mean over days",
+      "value": 2.1466463719204936
+    },
+    "threshold": "confirm if t >= 2 and mean > 0 (with supporting check); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper minus lower half (median post_pipeline_value) mean next-day excess return, Welch t",
+    "value": 0.004354379141076662,
+    "passed": true,
+    "welch_t": 6.191228720469772
+  },
+  "counts": {
+    "bars with forecast > 0": 28008,
+    "distinct days": 3313,
+    "days in main measure": 3864
+  },
+  "decided_by": "Main measure t >= 2 with a positive mean, and the supporting check passes.",
+  "reading": "Days are UTC calendar days of the bar timestamp, the coin's mean is over all its within-window next-day returns, the median split puts values above the median in the upper half and the rest in the lower, and the plan's 'fewer is inconclusive' minimum is reported as not observable.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

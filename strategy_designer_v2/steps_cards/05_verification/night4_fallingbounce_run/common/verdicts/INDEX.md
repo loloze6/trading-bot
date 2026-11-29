@@ -1,0 +1,1 @@
+025-03_bounce-falling-versus-rising-regime.b1_falling-regime-bounce-all-coins_1d: confirmed (fit: adapted) [main: -0.0141333; Welch t -4.2978; mean_reversion cases 3591, trending cases 3417, mean_reversion cases above median rise 1682, trending cases above median rise 1822]

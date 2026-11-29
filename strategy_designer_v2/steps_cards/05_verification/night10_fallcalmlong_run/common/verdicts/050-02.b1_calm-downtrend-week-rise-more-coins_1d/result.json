@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-day move on forecast > 0 cases (non-overlapping grid)",
+    "value": 0.006529023829697248,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.5141065343550721
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-minus-lower half (by coin's median forecast) mean unusual 3-day move",
+    "value": 0.00770763519681081,
+    "passed": true,
+    "welch_t": 1.8633378794852287,
+    "n_upper": 578,
+    "n_lower": 591
+  },
+  "counts": {
+    "distinct case days": 344,
+    "cases": 1169
+  },
+  "decided_by": "main-measure result meets neither the confirm nor the reject rule (t between -2 and 2 or sign/threshold not met).",
+  "reading": "cases are grid bars (positions 0,3,6,... of each window) with forecast > 0 and a 3-bar return inside the window, the drift is the coin's mean grid 3-bar return over all its windows, the halves split each coin's case forecasts at their median with ties at the median put in the lower half, and the 30-day minimum is treated as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.514 (not below 1), 344 cases (30 needed)",
+    "t_in_idea_direction": 1.5141065343550721,
+    "cases": 344
+  }
+}

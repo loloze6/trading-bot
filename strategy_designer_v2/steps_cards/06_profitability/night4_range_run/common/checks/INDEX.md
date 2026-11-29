@@ -1,1 +1,4 @@
 023-01_flat-range-top-reverts-down.d2_30-day-trend-continues-five-days.b1_trend-continuation-more-coins.e2_clean-rises-extend-ten-days_1d: profitable enough [Sharpe 1.438; Sharpe minus holding's Sharpe 0.3633; Calmar 1.281]
+023-03_flatter-range-stronger-reversion.d1_flat-range-breakout-continuation.d1_flat-range-upside-breakout-continuation_1d: profitable enough [Sharpe 1.261; Sharpe minus holding's Sharpe 0.2299; Calmar 0.8439]
+023-03_flatter-range-stronger-reversion.d2_monthly-return-momentum-continuation.d1_momentum-near-the-60-day-high.b2_near-high-momentum-three-days_1d: profitable enough [Sharpe 1.192; Sharpe minus holding's Sharpe 0.2661; Calmar 0.9862]
+023-03_flatter-range-stronger-reversion.d2_monthly-return-momentum-continuation_1d: profitable enough [Sharpe 1.133; Sharpe minus holding's Sharpe 0.101; Calmar 1.161]

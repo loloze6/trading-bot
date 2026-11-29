@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-bar excess return on forecast (forecast > 0 bars)",
+    "value": 0.00029839397134203305,
+    "statistic": {
+      "name": "day-clustered t of slope",
+      "value": 2.1210516391069825
+    },
+    "threshold": "slope > 0 with day-clustered t >= 2 confirms (with check); slope < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-bar excess return, day-clustered t",
+    "value": 0.002112789009451761,
+    "passed": false,
+    "t": 1.5491897122725498
+  },
+  "counts": {
+    "bars with forecast > 0": 27715,
+    "distinct days": 3287
+  },
+  "decided_by": "Inconclusive: the slope meets the confirm rule but the supporting check fails.",
+  "reading": "Every bar with forecast > 0 and a next bar in the same window is used; the coin's mean is the mean next-bar return over all its windows; clustered standard errors use the CR1 sandwich with the G/(G-1)*(N-1)/(N-K) correction; the plan's 'fewer is inconclusive' minimum is reported as 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.121 (not below 1), 3287 cases (30 needed)",
+    "t_in_idea_direction": 2.1210516391069825,
+    "cases": 3287
+  }
+}

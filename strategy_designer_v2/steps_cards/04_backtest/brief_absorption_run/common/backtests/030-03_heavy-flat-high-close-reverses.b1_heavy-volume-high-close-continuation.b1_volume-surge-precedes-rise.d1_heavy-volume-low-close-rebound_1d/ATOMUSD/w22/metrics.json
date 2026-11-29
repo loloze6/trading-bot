@@ -1,0 +1,133 @@
+{
+  "core": {
+    "net_return_pct": 27.323,
+    "sharpe": 3.101,
+    "max_drawdown_pct": -0.868,
+    "trade_count": 18,
+    "win_rate": 66.67,
+    "avg_trade_net_pnl": 15.105813,
+    "fees_paid": 3.866113,
+    "gross_pnl": 275.770738,
+    "net_pnl": 271.904625,
+    "cost_drag_pct": 1.4019,
+    "forecast_return_corr": 0.144366,
+    "forecast_return_corr_pvalue": 0.117244,
+    "forecast_return_corr_pvalue_block_adjusted": 0.119976,
+    "forecast_return_corr_n_eff": 119,
+    "forecast_return_corr_all_bars": 0.144366,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.119976,
+    "forecast_return_corr_all_bars_n_eff": 119,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 37.33,
+    "sigma_bar_bps": 372.6225,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 328.6722,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 17.7661,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=0.1444, p=0.1200 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 743.8092,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 743.8092,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 74.3809,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.1444, p=0.1200 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 120,
+      "avg_forecast": 4.985109,
+      "trade_count": 18,
+      "total_net_pnl": 271.904626
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 2,
+      "profitable_trades": 2,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 12.2471,
+      "avg_pnl_per_trade_usd": 6.1236
+    },
+    "5_to_10": {
+      "total_forecasts": 2,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -3.1545,
+      "avg_pnl_per_trade_usd": -1.5772
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 14,
+      "profitable_trades": 10,
+      "success_rate_pct": 71.43,
+      "total_net_pnl_usd": 262.812,
+      "avg_pnl_per_trade_usd": 18.7723
+    }
+  },
+  "dynamic": {
+    "debug_info.components.absorb_low.last_history_value": {
+      "unknown": {
+        "mean": 0.473628,
+        "std": 0.489721
+      }
+    },
+    "debug_info.components.absorb_low.post_pipeline_value": {
+      "unknown": {
+        "mean": 4.985109,
+        "std": 7.382052
+      }
+    },
+    "debug_info.components.absorb_low.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.absorb_low.weighted_contribution": {
+      "unknown": {
+        "mean": 4.985109,
+        "std": 7.382052
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": 0.00234349,
+      "forward_return_std": 0.03726225,
+      "n_bars": 119,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -25.8195,
+    "sharpe": 1.333,
+    "sortino": 2.0554,
+    "exposure_pct": 98.3333,
+    "turnover": 6.216145,
+    "n_bars_total": 120,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 54,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

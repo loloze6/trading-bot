@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9993099879247886,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed next-day return minus coin mean daily return, over forecast<0 bars",
+    "value": 0.0023903424844754235,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": 1.6137732461387064
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (day-clustered) and check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half |forecast| mean short-signed unusual move",
+    "value": 0.0035537184017501067,
+    "passed": true
+  },
+  "counts": {
+    "cases across the coins": 5779,
+    "days with cases": 1262
+  },
+  "decided_by": "t between -2 and 2 (or sign/t not meeting either rule): inconclusive.",
+  "reading": "Situation from run_depth raw value > 0 (prices where unrecorded) and 60-bar in-window price return < -10 % (detector's regime where 60 bars are not available); cases with no next bar in the window are left out; top half = the n//2 cases with largest |forecast| (stable sort), bottom half = the rest; the 100-case minimum is applied as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.614 (not below 1), 1262 cases (30 needed)",
+    "t_in_idea_direction": 1.6137732461387064,
+    "cases": 1262
+  }
+}

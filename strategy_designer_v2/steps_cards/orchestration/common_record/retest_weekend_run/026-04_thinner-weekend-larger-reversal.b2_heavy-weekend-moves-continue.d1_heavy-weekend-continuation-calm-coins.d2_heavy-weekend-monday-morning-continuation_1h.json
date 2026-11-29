@@ -1,0 +1,139 @@
+{
+  "plan": "03_test_plan/retest_weekend_run/plans/026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation_1h.md",
+  "measure": "05_verification/retest_weekend_run/verdicts/026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation_1h/measure.py",
+  "run": "retest_weekend_run",
+  "id": "026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation_1h",
+  "record": "04_backtest/retest_weekend_run/common/backtests/026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation_1h",
+  "windows_file": "04_backtest/windows/research_2016.json",
+  "coins_asked": [
+    "BTCUSD",
+    "LTCUSD",
+    "XRPUSD",
+    "BCHUSD",
+    "ETHUSD",
+    "ADAUSD",
+    "ATOMUSD",
+    "ALGOUSD",
+    "TRXUSD",
+    "DOTUSD",
+    "AVAXUSD",
+    "NEARUSD",
+    "SUIUSD",
+    "ZECUSD",
+    "XMRUSD",
+    "CRVUSD",
+    "AAVEUSD",
+    "INJUSD",
+    "LDOUSD",
+    "ONDOUSD",
+    "FILUSD",
+    "GRTUSD",
+    "TAOUSD",
+    "DOGEUSD",
+    "PEPEUSD"
+  ],
+  "coins_run": [
+    "AAVEUSD",
+    "ADAUSD",
+    "AVAXUSD",
+    "BTCUSD",
+    "DOGEUSD",
+    "ETHUSD",
+    "INJUSD",
+    "LTCUSD",
+    "NEARUSD",
+    "ONDOUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "XMRUSD",
+    "XRPUSD",
+    "ZECUSD"
+  ],
+  "coin_windows": {
+    "AAVEUSD": 14,
+    "ADAUSD": 20,
+    "AVAXUSD": 11,
+    "BTCUSD": 32,
+    "DOGEUSD": 17,
+    "ETHUSD": 31,
+    "INJUSD": 12,
+    "LTCUSD": 29,
+    "NEARUSD": 9,
+    "ONDOUSD": 4,
+    "SUIUSD": 7,
+    "TAOUSD": 3,
+    "TRXUSD": 16,
+    "XMRUSD": 27,
+    "XRPUSD": 25,
+    "ZECUSD": 28
+  },
+  "windows_run": 285,
+  "step5": {
+    "status": "confirmed",
+    "main": 0.005641819532630838,
+    "statistic": 3.505231457072319
+  },
+  "step6": {
+    "status": "not profitable enough",
+    "measures": [
+      {
+        "measure": "sharpe_min",
+        "label": "Sharpe",
+        "value": 0.7027682033362576,
+        "threshold": 0.0,
+        "comparison": "above",
+        "passed": true
+      },
+      {
+        "measure": "sharpe_vs_hold_min",
+        "label": "Sharpe minus holding's Sharpe",
+        "value": -0.35158949894842195,
+        "threshold": 0.0,
+        "comparison": "above",
+        "passed": false
+      },
+      {
+        "measure": "avg_daily_return_min",
+        "label": "Mean daily return, on days in a position",
+        "value": 0.0022759696890509423,
+        "threshold": 0.0005,
+        "comparison": "at least",
+        "passed": true
+      },
+      {
+        "measure": "leave_one_window_out_sharpe_min",
+        "label": "Lowest Sharpe, one window left out",
+        "value": 0.5572474980761994,
+        "threshold": 0.0,
+        "comparison": "above",
+        "passed": true
+      },
+      {
+        "measure": "calmar_min",
+        "label": "Calmar",
+        "value": 0.6202195895444722,
+        "threshold": 0.75,
+        "comparison": "above",
+        "passed": false
+      },
+      {
+        "measure": "trade_frequency_min",
+        "label": "Trades per day",
+        "value": 0.04195844500158497,
+        "threshold": 0.01,
+        "comparison": "at least",
+        "passed": true
+      }
+    ],
+    "informative": {
+      "daily_standard_deviation": 0.002874245430821367,
+      "yearly_return": 0.03781893730840924,
+      "years": 10.59,
+      "share_of_days_in_a_position": 0.04645399268032622
+    }
+  },
+  "seconds": 2390.6,
+  "made_utc": "2026-11-29T13:45:57Z",
+  "commit": "e8656321989b4d67c36cace0a6a5a99924c2ad6d-dirty"
+}

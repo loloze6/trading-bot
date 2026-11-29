@@ -1,1 +1,5 @@
+033-01_scaled-daily-fall-next-day-rebound_1d: inconclusive (fit: exact) [main: 0.000298394; slope t, day-clustered 2.12109; distinct days with forecast > 0 3287, cases (coin-days with forecast > 0) 27715]
+040-01_agitated-daily-fall-next-day-rebound_1d: inconclusive (fit: adapted) [main: 0.000389533; OLS slope t, day-clustered standard errors 1.74236; bars with forecast > 0 across all coins and windows 8853, days 2086]
+042-01_falling-agitated-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.00760455; slope t (day-clustered) 1.44222; in-profile bars 6944, bottom-fifth bars 1439, days (in-profile) 1452, active bars 6932]
 043-01_falling-agitated-intraday-drop-rebound_1d: confirmed (fit: exact) [main: 0.000556034; day-clustered t of the slope 2.17236; cases 4192, distinct days 1011]
+049-01_wide-day-low-close-rebound_1d: confirmed (fit: exact) [main: 0.000353441; OLS slope t, clustered by day 3.49455; bars with a forecast 54567, distinct days of bars with a forecast 3863, bars in the top fifth 11036]

@@ -1,0 +1,1 @@
+002-03_price-cross-above-long-sma.d1_above-average-drift-near-highs.e1_near-high-drift-ten-days.g1_volatility-scaled-momentum-above-average_1d: profitable enough [Sharpe 1.31; Sharpe minus holding's Sharpe 0.3844; Calmar 1.34]

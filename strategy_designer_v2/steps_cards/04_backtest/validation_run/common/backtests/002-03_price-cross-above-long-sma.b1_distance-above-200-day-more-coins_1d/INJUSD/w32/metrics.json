@@ -1,0 +1,133 @@
+{
+  "core": {
+    "net_return_pct": -11.901,
+    "sharpe": -5.228,
+    "max_drawdown_pct": -12.455,
+    "trade_count": 23,
+    "win_rate": 4.35,
+    "avg_trade_net_pnl": -5.204014,
+    "fees_paid": 1.354097,
+    "gross_pnl": -118.338231,
+    "net_pnl": -119.692328,
+    "cost_drag_pct": 1.1443,
+    "forecast_return_corr": -0.244725,
+    "forecast_return_corr_pvalue": 0.010327,
+    "forecast_return_corr_pvalue_block_adjusted": 0.011749,
+    "forecast_return_corr_n_eff": 109,
+    "forecast_return_corr_all_bars": -0.285046,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.001874,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 22.61,
+    "sigma_bar_bps": 505.8145,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 588.5995,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 31.8162,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "refine_inverted_ic",
+    "post_backtest_route_rationale": "Active-bar IC=-0.2447 (negative, significant at p=0.0117). Signal direction is inverted -- flip polarity.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -1137.4778,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -1137.4778,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 113.7478,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "refine_inverted_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=-0.2447 (negative, significant at p=0.0117). Signal direction is inverted -- flip polarity.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 123,
+      "avg_forecast": 4.440472,
+      "trade_count": 23,
+      "total_net_pnl": -119.692328
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 9,
+      "profitable_trades": 1,
+      "success_rate_pct": 11.11,
+      "total_net_pnl_usd": -43.8838,
+      "avg_pnl_per_trade_usd": -4.876
+    },
+    "5_to_10": {
+      "total_forecasts": 10,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -39.8459,
+      "avg_pnl_per_trade_usd": -3.9846
+    },
+    "10_to_15": {
+      "total_forecasts": 4,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -35.9626,
+      "avg_pnl_per_trade_usd": -8.9907
+    }
+  },
+  "dynamic": {
+    "debug_info.components.dist200.last_history_value": {
+      "unknown": {
+        "mean": 17.357526,
+        "std": 15.132027
+      }
+    },
+    "debug_info.components.dist200.post_pipeline_value": {
+      "unknown": {
+        "mean": 4.440472,
+        "std": 2.947322
+      }
+    },
+    "debug_info.components.dist200.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.dist200.weighted_contribution": {
+      "unknown": {
+        "mean": 4.440472,
+        "std": 2.947322
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": 0.003742,
+      "forward_return_std": 0.05058145,
+      "n_bars": 122,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -19.1991,
+    "sharpe": -1.4602,
+    "sortino": -1.8794,
+    "exposure_pct": 86.9919,
+    "turnover": 2.870808,
+    "n_bars_total": 123,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 70,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

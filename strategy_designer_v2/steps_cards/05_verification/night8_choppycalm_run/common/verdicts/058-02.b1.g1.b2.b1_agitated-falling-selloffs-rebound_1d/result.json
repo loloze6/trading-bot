@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess next-day return",
+    "value": 0.004911888330536322,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": 1.5922830620641308
+    },
+    "threshold": "confirm: positive with t >= 2 (and top-minus-bottom third > 0); reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third mean excess next-day return",
+    "value": 0.006772853606292011,
+    "passed": true
+  },
+  "counts": {
+    "cases": 3784,
+    "distinct days": 973
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation bars are bars where the recorded scaled return (recomputed from prices if missing) is below 0, on the long side; the t is a day-clustered t of the weighted mean (per-day sums of w*(x-mean), with G/(G-1) correction); thirds are split by sorted forecast with np.array_split and compared on unweighted mean excess returns; the plan's minimum of 100 cases on 60 days is applied as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.592 (not below 1), 3784 cases (30 needed)",
+    "t_in_idea_direction": 1.5922830620641308,
+    "cases": 3784
+  }
+}

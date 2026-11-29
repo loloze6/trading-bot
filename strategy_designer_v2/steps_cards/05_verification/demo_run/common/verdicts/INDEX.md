@@ -1,0 +1,1 @@
+002-03_price-cross-above-long-sma.d1_above-average-drift-near-highs.e1_near-high-drift-ten-days.g1_volatility-scaled-momentum-above-average_1d: confirmed (fit: exact) [main: 0.00338493; OLS slope t 6.26861; trending grid cases 2039]

@@ -1,0 +1,1 @@
+013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.g1_deep-drawdown-rebound-in-downtrends.g1_two-week-momentum-continuation.g1_momentum-continuation-in-uptrends_1h: confirmed (fit: exact) [main: 3.78161; OLS slope t 3.78161; independent trending grid bars 2435, trending grid bars with forecast above 0 1532, coins with positive slope 13]

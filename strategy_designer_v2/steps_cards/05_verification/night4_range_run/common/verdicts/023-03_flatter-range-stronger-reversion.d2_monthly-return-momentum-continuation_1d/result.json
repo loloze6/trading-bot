@@ -1,0 +1,30 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar forward return on forecast, pooled",
+    "value": 0.0005489227482026927,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 4.912408135823734
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 200 non-overlapping grid cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "non-overlapping grid cases with a recorded forecast": 10848
+  },
+  "decided_by": "The slope is positive with t >= 2 over at least 200 grid cases (confirm rule).",
+  "reading": "Cases are grid bars 0,5,10,... of each window with t+5 in the window and a non-missing forecast (zero forecasts included); each coin's drift is the mean of its grid 5-bar returns over all its windows; the slope and its t come from a pooled OLS with an intercept.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar return on scaled_rise post_pipeline_value, in-profile grid bars",
+    "value": 0.0014963638792348769,
+    "statistic": {
+      "name": "slope t",
+      "value": 6.924176658754679
+    },
+    "threshold": "confirm if t >= 2 (with supporting mean > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on grid cases with forecast >= 10",
+    "value": 0.018870405199633546,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 4411,
+    "grid cases with forecast above 0": 2221,
+    "grid cases with forecast at or above 10": 1012
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return at forecast >= 10 is above 0.",
+  "reading": "In-profile bars are those with regime 'unknown' (calm, not vetoed to 'chop'), the coin's drift is its mean 5-bar return on the 0,5,10,... grid of all its windows, the plan's 'else inconclusive' minimum of 100 positive-forecast cases is applied as 'not observable' per the workflow, and a missing supporting mean counts as not above 0.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

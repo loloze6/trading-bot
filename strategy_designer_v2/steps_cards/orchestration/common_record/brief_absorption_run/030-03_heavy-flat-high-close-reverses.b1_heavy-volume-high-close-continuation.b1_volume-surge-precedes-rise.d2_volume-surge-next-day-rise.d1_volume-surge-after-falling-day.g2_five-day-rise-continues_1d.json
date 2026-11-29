@@ -1,0 +1,153 @@
+{
+  "plan": "03_test_plan/brief_absorption_run/plans/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day.g2_five-day-rise-continues_1d.md",
+  "measure": "05_verification/brief_absorption_run/verdicts/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day.g2_five-day-rise-continues_1d/measure.py",
+  "run": "brief_absorption_run",
+  "id": "030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day.g2_five-day-rise-continues_1d",
+  "record": "04_backtest/brief_absorption_run/common/backtests/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day.g2_five-day-rise-continues_1d",
+  "windows_file": "04_backtest/windows/research_2016.json",
+  "coins_asked": [
+    "BTCUSD",
+    "LTCUSD",
+    "XRPUSD",
+    "BCHUSD",
+    "ETHUSD",
+    "ADAUSD",
+    "ATOMUSD",
+    "ALGOUSD",
+    "TRXUSD",
+    "DOTUSD",
+    "AVAXUSD",
+    "NEARUSD",
+    "SUIUSD",
+    "ZECUSD",
+    "XMRUSD",
+    "CRVUSD",
+    "AAVEUSD",
+    "INJUSD",
+    "LDOUSD",
+    "ONDOUSD",
+    "FILUSD",
+    "GRTUSD",
+    "TAOUSD",
+    "DOGEUSD",
+    "PEPEUSD"
+  ],
+  "coins_run": [
+    "AAVEUSD",
+    "ADAUSD",
+    "ALGOUSD",
+    "ATOMUSD",
+    "AVAXUSD",
+    "BCHUSD",
+    "BTCUSD",
+    "CRVUSD",
+    "DOGEUSD",
+    "DOTUSD",
+    "ETHUSD",
+    "FILUSD",
+    "GRTUSD",
+    "INJUSD",
+    "LDOUSD",
+    "LTCUSD",
+    "NEARUSD",
+    "PEPEUSD",
+    "SUIUSD",
+    "TRXUSD",
+    "XMRUSD",
+    "XRPUSD",
+    "ZECUSD"
+  ],
+  "coin_windows": {
+    "AAVEUSD": 9,
+    "ADAUSD": 16,
+    "ALGOUSD": 12,
+    "ATOMUSD": 14,
+    "AVAXUSD": 6,
+    "BCHUSD": 19,
+    "BTCUSD": 31,
+    "CRVUSD": 10,
+    "DOGEUSD": 12,
+    "DOTUSD": 10,
+    "ETHUSD": 25,
+    "FILUSD": 10,
+    "GRTUSD": 9,
+    "INJUSD": 7,
+    "LDOUSD": 5,
+    "LTCUSD": 30,
+    "NEARUSD": 5,
+    "PEPEUSD": 2,
+    "SUIUSD": 2,
+    "TRXUSD": 11,
+    "XMRUSD": 21,
+    "XRPUSD": 19,
+    "ZECUSD": 21
+  },
+  "windows_run": 306,
+  "step5": {
+    "status": "confirmed",
+    "main": 0.0004951777391211152,
+    "statistic": 2.943450757706593
+  },
+  "step6": {
+    "status": "profitable enough",
+    "measures": [
+      {
+        "measure": "sharpe_min",
+        "label": "Sharpe",
+        "value": 1.0927975856682015,
+        "threshold": 0.0,
+        "comparison": "above",
+        "passed": true
+      },
+      {
+        "measure": "sharpe_vs_hold_min",
+        "label": "Sharpe minus holding's Sharpe",
+        "value": 0.23250650072499413,
+        "threshold": 0.0,
+        "comparison": "above",
+        "passed": true
+      },
+      {
+        "measure": "avg_daily_return_min",
+        "label": "Mean daily return, on days in a position",
+        "value": 0.0017169442715361187,
+        "threshold": 0.0005,
+        "comparison": "at least",
+        "passed": true
+      },
+      {
+        "measure": "leave_one_window_out_sharpe_min",
+        "label": "Lowest Sharpe, one window left out",
+        "value": 0.9755881747166117,
+        "threshold": 0.0,
+        "comparison": "above",
+        "passed": true
+      },
+      {
+        "measure": "calmar_min",
+        "label": "Calmar",
+        "value": 1.0972657946677127,
+        "threshold": 0.75,
+        "comparison": "above",
+        "passed": true
+      },
+      {
+        "measure": "trade_frequency_min",
+        "label": "Trades per day",
+        "value": 0.30592908715140776,
+        "threshold": 0.01,
+        "comparison": "at least",
+        "passed": true
+      }
+    ],
+    "informative": {
+      "daily_standard_deviation": 0.017880144975858103,
+      "yearly_return": 0.3749276543945983,
+      "years": 10.26,
+      "share_of_days_in_a_position": 0.595673296293314
+    }
+  },
+  "seconds": 505.8,
+  "made_utc": "2026-11-29T10:44:57Z",
+  "commit": "4fc14645474313f45d50656a7612f657cb086742"
+}

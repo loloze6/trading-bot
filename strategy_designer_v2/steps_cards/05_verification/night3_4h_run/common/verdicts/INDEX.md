@@ -1,0 +1,1 @@
+019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e1_weekly-momentum-three-day-continuation_4h: confirmed (fit: exact) [main: 0.00554733; ordinary t of the mean 4.68783; independent grid cases 10943]

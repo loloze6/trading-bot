@@ -1,1 +1,4 @@
 023-01_flat-range-top-reverts-down.d2_30-day-trend-continues-five-days.b1_trend-continuation-more-coins.e2_clean-rises-extend-ten-days_1d: confirmed (fit: adapted) [main: 0.0225831; t of the mean 3.45501; cases 1544]
+023-03_flatter-range-stronger-reversion.d1_flat-range-breakout-continuation.d1_flat-range-upside-breakout-continuation_1d: confirmed (fit: exact) [main: 0.00050544; OLS slope t 2.34266; grid cases with forecast > 0 4939, grid cases 10848]
+023-03_flatter-range-stronger-reversion.d2_monthly-return-momentum-continuation.d1_momentum-near-the-60-day-high.b2_near-high-momentum-three-days_1d: confirmed (fit: exact) [main: 0.000431591; OLS slope t 5.40232; grid cases with a nonzero forecast 17755, grid cases in regression 17763]
+023-03_flatter-range-stronger-reversion.d2_monthly-return-momentum-continuation_1d: confirmed (fit: exact) [main: 0.000548923; OLS slope t 4.91241; non-overlapping grid cases with a recorded forecast 10848]
