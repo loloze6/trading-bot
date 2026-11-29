@@ -15,7 +15,8 @@ HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "03_test_plan" / "helper"))
 sys.path.insert(0, str(STEPS / "common"))
-ORDER, AFTER = HERE / "order.json", HERE / "after"
+import os
+ORDER, AFTER = Path(os.environ.get("RETEST_ORDER", HERE / "order.json")), HERE / "after"
 CLASS = "strategies.strategy_components."
 MEAN_DAYS, HELD_DAYS, SWING_DAYS, YEAR_DAYS = 200, 20, 90, 365
 
