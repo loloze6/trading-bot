@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d1_weekend-fall-rebound-volatile.d1_weekend-fall-rebound-in-downtrend_1d: not profitable enough [Sharpe 0.7869; Sharpe minus holding's Sharpe -0.2446; Calmar 0.5314]

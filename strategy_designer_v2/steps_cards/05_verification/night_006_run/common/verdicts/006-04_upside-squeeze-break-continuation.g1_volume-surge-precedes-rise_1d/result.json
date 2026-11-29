@@ -1,0 +1,35 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of pooled coin-excess 3-bar return on forecast",
+    "value": 0.00044871137848671676,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.7287262923629862
+    },
+    "threshold": "confirm if t >= 2 with forecast-weighted mean excess > 0; reject if t <= -2; at least 300 grid cases with forecast > 0"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return > 0",
+    "value": 0.004363368266915225,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 7618,
+    "grid cases": 18160
+  },
+  "decided_by": "The slope's t is 2 or more, the forecast-weighted mean excess return is above 0, with at least 300 grid cases where forecast > 0.",
+  "reading": "The grid is positions 0, 3, 6, ... of each window, keeping only cases with a full 3-bar forward return inside the window. The coin's mean 3-bar return is taken over all its grid cases across windows. The slope's t is from ordinary least squares on all pooled grid cases, zero forecasts included. Fewer than 300 forecast > 0 cases is reported as 'not observable', following the workflow's rule for minimum counts rather than the plan's 'inconclusive'.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
