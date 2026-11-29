@@ -33,7 +33,7 @@ their risk than any one alone.
 | 8 | ~~night 11~~ **done 2026-11-29** (`runs/NIGHT11_RUN.md`): nothing on the falling market; the search and the test work (4 rising-market ideas confirmed beside the theme) | |
 | 9 | ~~A2~~ **closed 2026-11-29** (`runs/A2_TEST_RUN.md`): worse on the common records | |
 | 10 | ~~A17~~ **closed 2026-11-29** (`runs/A17_RUN.md`): today's rule stands | |
-| **now** | **the operator's choice of what comes next**: the forward record (A9, started), the final test on the 7 final coins (A1, the operator's act), or a new kind of data for the search | no rule tried in B15 to A17 improves the portfolio; what is unknown is whether it holds on data nobody used |
+| **now** | **step back on the falling years** (the operator, 2026-11-29: "dead end = step back"): the objective taken word by word in [topic 57](57_what-the-falling-years-hold.md); first proposed: the diagnosis of the weak years (where, inside 2022, 2025 and 2026, the portfolio earns nothing) and the regime's definition | aspects measured: the number of coins, the judges, the entry to the portfolio; not measured: the regime, the bot's form of a strategy, what the analysts see, the brief, the search's depth |
 | later | C3: choppy markets (topic 56), parked, to revisit | measured 2026-11-27: the exit is not the lever |
 | after | A2, B3, B2.2, E10 to E12, E2 to E4 | smaller gains, or need 2 first (A2) |
 

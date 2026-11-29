@@ -42,12 +42,28 @@ kind of idea is at fault.
 | 2026-11-28 | No rule "a short strategy trades the calmer coins" | the designer, on B18 | the judges see no difference; nothing pays there | |
 | 2026-11-29 | Night 11: three runs, 50 USD, on what the mirror test points to in a fall (a sharp rise is given back, twice; a new low rebounds) | the operator ("Go", "Go") | B19's table; cheap; each tests a behaviour a measure supports | a night of four mirror runs (the rule written before asked 3 confirmed of 12; 1 was) |
 
+## The objective taken word by word (2026-11-29; the operator: "dead end = step back")
+The objective: **a research workflow that finds a promising strategy, in falling markets, on drawn coins, that improves
+the portfolio's profitability.** Each part is an aspect that could be at fault. Measured so far, and not:
+| Aspect (the objective's words) | Measured | Not investigated |
+|---|---|---|
+| "drawn coins": how many | B15: 8 coins confirm 3 real effects of 4; now 12 | |
+| "drawn coins": which | B17, B18: calm against wild coins changes nothing for shorts | the draw leaves out the young coins; BTC and the old coins weigh most in the windows |
+| "promising": the judges and the entry to the portfolio | A2, A17: letting in near misses, or a stricter entry, lowers the portfolio | step 6's bars themselves (one bar for every market; a falling-market strategy is asked to beat holding and a Calmar set for rising markets) |
+| "falling markets": the definition of the regime | nothing | **the market profile is a coin's return over 60 days: a fall is named late, perhaps when it is over** (topic 54, open). Where exactly, inside 2022, 2025 and 2026, the portfolio earns nothing: in which profiles, long or short, on which coins |
+| "a strategy": what the bot can express | nothing | positions follow a forecast scaled by the coin's swing, held for the idea's horizon; almost every idea is on daily bars, and falls are fast; no stop, no exit of its own |
+| "research workflow": the brief | night 11: three themes from the mirror | how the brief frames a falling-market theme; briefs written from a box alone |
+| "research workflow": the idea generation | night 11: confirms rising-market ideas readily | **the analysts read only the years before 2022; the falling years to repair are 2022, 2025, 2026: they never see them.** Before 2022 only 9 coins of 3 categories exist |
+| "research workflow": the test plan | 2 "mismatch" in night 11 | whether step 3 writes short ideas as faithfully as long ones ("adapted" lines in the plans) |
+| "research workflow": the search | budgets of 10 to 20 USD a run | depth against breadth: a run tests about 10 ideas of one theme; `select_next`'s ranking on falling themes |
+| "improves the portfolio": how it is built | A8's table each night | the weights (1 / the strategies in a box), the "unrelated" rule at 0.5, and what the portfolio would need to gain in a falling year: a number never written |
+
 ## Status and next
 Open, waiting for the operator. Night 11 (`runs/NIGHT11_RUN.md`, 2026-11-29): 38 ideas on the three behaviours the
 mirror pointed to, none confirmed on a falling-market theme; the low rebound leans the right way on 8 ideas of 8
 without reaching the bar. The point left open is answered: the new way of producing ideas does confirm effects where
-they exist (4 rising-market ideas confirmed beside the theme, 2 candidates). The designer's recommendation: stop the
-falling-market search; decide A2 (a real effect failing Calmar alone in the portfolio).
+they exist (4 rising-market ideas confirmed beside the theme, 2 candidates). The designer's "stop the falling-market search" is withdrawn (the operator, 2026-11-29: a dead end means step
+back): the table above lists the aspects not yet investigated; the first proposed is the diagnosis of the weak years.
 
 ## Links
 `runs/B15_RUN.md` to `B19_RUN.md`, `runs/NIGHT10_RUN.md`, `runs/NIGHT11_RUN.md`; working files `57_review/b15/` to

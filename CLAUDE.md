@@ -87,6 +87,11 @@ cd trading-bot && VENV_PYTHON -m pytest -q                   # the bot's tests (
 - Every run has a purpose and the outcomes it expects, written before it starts; its reading says which happened.
 - After a run, step back before anything else: what does it show, and what one change would a practitioner make? Then
   decide. Do not keep going down a track because it is open.
+- **A dead end means step back, never a conclusion** (operator, 2026-11-29). When a line of work fails, go back to the
+  objective and take it word by word: each word names an aspect that could be at fault (the data drawn, the regime,
+  the brief, the idea generation, the test, the judge, the portfolio). List which aspects were measured and which
+  were not, and propose the next one to investigate. Never report "nothing more can be done" while an aspect is
+  untested, and never approve a dead end to close a subject.
 - Check the real state (files, running processes, the branch) before saying something is done or ready.
 - A change is proven by rerunning a fixed input and comparing outputs, not by reading the code.
 
