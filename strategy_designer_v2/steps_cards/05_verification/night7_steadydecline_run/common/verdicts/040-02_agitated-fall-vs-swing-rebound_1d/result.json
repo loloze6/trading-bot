@@ -1,0 +1,36 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, profile bars",
+    "value": 0.00038364395033702747,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.004376935613806
+    },
+    "threshold": "slope t >= 2 confirms (with supporting check), <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, forecast > 0",
+    "value": 0.0018677376095142285,
+    "passed": true
+  },
+  "counts": {
+    "profile bars with forecast above 0": 8853,
+    "distinct days": 2086,
+    "profile bars used": 17496
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess next-day return over forecast>0 bars is above 0.",
+  "reading": "Profile bars are those where the strategy's regime was active (component recorded, regime not 'chop'); the coin's mean is the mean 1-day return over all its windows; the slope t uses day-clustered standard errors (CR1 correction); minimum counts are taken over profile bars with forecast above 0 and a next-day return inside the window.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.994320514575065,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next 5-day return minus coin's mean 5-day return on the forecast",
+    "value": 0.0006232982107445921,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 1.7919906966799033
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 on >= 100 cases; reject: slope < 0 with t <= -2 on >= 100 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 2895,
+    "days": 427
+  },
+  "decided_by": "Inconclusive rule: the t lies between -2 and 2 on at least 100 cases.",
+  "reading": "The situation is the 10-day close-to-close return below 0 computed inside each window (the recorded regime 'mean_reversion' stands in on a window's first 10 bars) and the side is the sign of the raw log volume ratio; the regression has an intercept, its t uses standard errors clustered by calendar day (CR1), the coin's mean 5-day return is taken on the non-overlapping grid of all its windows, and the plan's 100 cases is treated as a minimum count (not observable below it).",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.792 (not below 1), 2895 cases (30 needed)",
+    "t_in_idea_direction": 1.7919906966799033,
+    "cases": 2895
+  }
+}

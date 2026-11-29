@@ -1,0 +1,1 @@
+025-01_downtrend-bounce-given-back.b2_uptrend-surges-keep-rising_1d: confirmed (fit: adapted) [main: 0.0031609; OLS slope t 7.27273; grid cells with forecast above 0 2566, grid cells with forecast 5 or more 883]

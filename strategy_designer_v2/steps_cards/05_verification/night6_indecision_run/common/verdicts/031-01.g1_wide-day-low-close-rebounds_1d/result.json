@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9957107843137255,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return on forecast > 0 bars",
+    "value": 0.012556605113954178,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 3.9549337154561504
+    },
+    "threshold": "mean > 0 with day-clustered t >= 2 confirms (with slope > 0); mean < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess next-day return on forecast",
+    "value": -0.003413994381992773,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1928,
+    "distinct case days": 658
+  },
+  "decided_by": "t >= 2 but the slope on the forecast is not positive, which the plan calls inconclusive.",
+  "reading": "The situation is recomputed from prices inside each window (20-bar mean range including the current bar); every bar with forecast > 0 is a case on the 1-bar grid; the coin's mean is over all its 1-day returns in all windows; the t clusters deviations per UTC day with a D/(D-1) correction; the plan's 'fewer than 30 distinct case days' is applied as the minimum count (not observable).",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.955 (not below 1), 658 cases (30 needed)",
+    "t_in_idea_direction": 3.9549337154561504,
+    "cases": 658
+  }
+}
