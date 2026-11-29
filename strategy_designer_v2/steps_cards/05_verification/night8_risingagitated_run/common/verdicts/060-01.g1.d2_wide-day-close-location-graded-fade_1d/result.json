@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9990029910269193,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess fall (short-signed return minus coin mean daily return) on case bars",
+    "value": 0.006556718164908793,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.6773070538026575
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess fall on abs(forecast)",
+    "value": 0.0012032781720973666,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 383,
+    "case bars": 996
+  },
+  "decided_by": "t between -2 and 2: the inconclusive rule.",
+  "reading": "Cases are every bar with forecast < 0 (1-bar horizon, so every bar is on the grid), the drift is the coin's mean 1-bar return over all its windows, the day-grouped t sums the deviations per UTC day, the slope is an ordinary least-squares slope required only to be > 0, and the 30-day minimum maps to 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.677 (not below 1), 383 cases (30 needed)",
+    "t_in_idea_direction": 1.6773070538026575,
+    "cases": 383
+  }
+}
