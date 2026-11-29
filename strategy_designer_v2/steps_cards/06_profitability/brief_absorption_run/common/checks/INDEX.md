@@ -1,1 +1,3 @@
 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day_1d: not profitable enough [Sharpe 0.4818; Sharpe minus holding's Sharpe -0.5498; Calmar 0.1916]
+030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d2_absorbed-selling-low-close_1d: not profitable enough [Sharpe 0.9059; Sharpe minus holding's Sharpe -0.1257; Calmar 0.5808]
+030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound_1d: not profitable enough [Sharpe 0.854; Sharpe minus holding's Sharpe -0.1775; Calmar 0.6691]
