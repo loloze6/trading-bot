@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9973763118440779,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 18-bar move per case (return from signal close minus coin's normal 18-bar drift)",
+    "value": 0.0029856243263321567,
+    "statistic": {
+      "name": "t of the mean, clustered by day",
+      "value": 1.0586152606537866
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and supporting difference > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, upper half minus lower half of entry forecast (split at median)",
+    "value": -0.0008653600417066415,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1228,
+    "distinct days": 701
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are long bets (forecast rise of >= 2 from its lowest level since the last bet, from 0 after a flat), the first bet of each 18-bar grid cell per coin and window; the situation is checked as a down close after >= 2 up closes (counted inside the window) with a positive forecast, the rising-calm profile being added by code; the upper half is entry forecast above the median and the lower half at or below it; 'fewer than 30 cases on fewer than 30 distinct days' is read as both minimums (30 cases and 30 days) being required; the clustered t uses per-day summed deviations with a G/(G-1) correction.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.059 (not below 1), 1228 cases (30 needed)",
+    "t_in_idea_direction": 1.0586152606537866,
+    "cases": 1228
+  }
+}

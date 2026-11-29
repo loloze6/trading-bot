@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next 6-bar return minus normal drift on forecast (grid bars with forecast > 0)",
+    "value": 0.0008790386187688608,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.860343071706189
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top fifth by forecast: mean 6-bar return minus normal drift > 0",
+    "value": 0.01022453487835599,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 9705,
+    "top fifth cases": 1941
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top fifth's mean excess return is above 0.",
+  "reading": "The rising profile is read from the recorded regime ('unknown', run when profile_trend > 10); the normal drift is each coin's mean 6-bar return over all grid bars of all its windows; the slope and its t are one pooled OLS over all coins' cases; the top fifth is the cases with a forecast at or above the cases' 80th percentile.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.000192 on the check half (2022 onward) against +0.000879 on every window",
+    "main": 0.00019202560495273926,
+    "statistic": 1.2417067839805238,
+    "counts": {
+      "grid cases": 4645,
+      "top fifth cases": 929
+    }
+  }
+}

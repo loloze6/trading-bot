@@ -1,0 +1,55 @@
+{
+  "line": "7.c",
+  "backtest": "092-01.e1.e1_calm-run-pause-ten-days_4h",
+  "step5": "no effect",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.47549489999999994,
+  "findings": {
+    "F1": "Over the plan's ten-day horizon (60 bars), inside rising calm, the coin rose more than usual by only +1.32 % per case (t 1.09, 197 cases on 133 days), and the move did not grow with the run's length: 1-bar runs gave +1.79 % (t 1.57) and 6+-bar runs +0.88 % (t 0.35), with a rank correlation of run length against the 60-bar unusual move of 0.012 (1,992 events). Ten days washes out the graded effect.",
+    "F2": "Over three to five days, inside rising calm, the rise grows with the run's length. At 18 bars (3 days) it goes from \u22120.24 % for 1\u20132-bar runs (t \u22120.52), to +0.33 % for 3-bar runs, +1.21 % for 4\u20135-bar runs (t 1.75) and +2.59 % for 6+-bar runs (t 2.25, 59 cases). At 30 bars (5 days) it is +0.92 % for 1\u20132-bar runs, +2.20 % for 4\u20135-bar runs (t 2.02, 136 cases) and +3.64 % for 6+-bar runs (t 2.16, 53 cases).",
+    "F3": "It is the run's persistence, not its gain, that carries the 3-day move inside rising calm. Regressing the 18-bar unusual move on log(run length) and on the run's gain in volatility units gives a slope on run length of +0.022 (t 2.03) and a slope on gain of \u22120.001 (t \u22120.49), over 497 cases. Among big-gain runs, those of 4+ bars gained +1.52 % (t 2.27) against +0.34 % (t 0.68) for runs under 4 bars.",
+    "F4": "Outside rising calm the gradient is weak. At 18 bars, 6+-bar runs gave +1.06 % (t 1.15) and 4\u20135-bar runs +0.22 % (t 0.48); at 30 bars, 1\u20133-bar runs gave \u22120.64 % and \u22120.85 % (t \u22121.26 and \u22121.40). The effect lives in the calm uptrend.",
+    "F5": "The 3-day rise after 4+-bar runs inside rising calm points up on most coins and years, though few cases stand alone:",
+    "F6": "The ten-day reading is driven by a few episodes. At 60 bars inside the profile, 2018 gave \u221216.5 % on 10 cases (t \u22125.04) and 2017 +19.2 % on 6 cases, so the long horizon mixes later trend changes into the pause's continuation.",
+    "F7": "The book was profitable mostly from the coins' drift. Per ten-day case the total move was +2.13 %, of which the normal drift was +1.63 % and the unusual move only +0.50 % (t 0.64). At five days, by contrast, the unusual move after 4+-bar runs (+2.2 % to +3.6 %) is 9 to 15 times the 0.24 % cost of a trade."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, when an unbroken run of rising 4-hour bars ends with its first down bar, the coin rises further over the next five days, and the more rising bars the run lasted, the larger that rise.",
+      "consequence": "A trader in a calm uptrend who buys the first down bar after a long climb should size by the climb's bar count and expect the continuation within about five days, not ten.",
+      "name": "calm run pause five days",
+      "from": "F1, F2, F3, F4, F5, F7",
+      "side": "long",
+      "profile": "rising calm",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F7"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, when an unbroken run of rising 4-hour bars ends with its first down bar, the coin rises further over the next three days, and the more rising bars the run lasted, the larger that rise, whatever the size of the run's gain.",
+      "consequence": "In a calm uptrend, a long climb's pause is a buy whose payoff shows within three days and grows with the climb's length; a short, sharp climb's pause is not.",
+      "name": "calm run pause three days",
+      "from": "F2, F3, F4, F5",
+      "side": "long",
+      "profile": "rising calm",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "092-01.e1.e1.c1_calm-run-pause-five-days",
+    "092-01.e1.e1.c2_calm-run-pause-three-days"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

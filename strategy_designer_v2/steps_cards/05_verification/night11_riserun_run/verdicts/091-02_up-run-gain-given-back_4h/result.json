@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9996120522436311,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 18-bar excess return on |forecast| (short cases)",
+    "value": -0.0002968323219925091,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": -0.693879793553048
+    },
+    "threshold": "confirm: slope t <= -2 with supporting check passing; reject: slope t >= +2 or mean short-direction unusual move t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move in the short direction (-excess) > 0",
+    "value": 0.0028049619151121344,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1273,
+    "distinct days": 484
+  },
+  "decided_by": "Inconclusive: the slope's |t| < 2 (or undefined) and no reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.694 (below 1), 1273 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 18, 36, ... of each window) with forecast < 0; the coin's drift is the mean of all its 18-bar grid returns over all windows; t's are day-clustered (cluster-robust OLS slope, clustered mean); the plan's 'fewer is inconclusive' minimum is reported as 'not observable' as the workflow requires; the falling profile is regime 'unknown'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.694 (below 1), 1273 cases (30 needed)",
+    "t_in_idea_direction": 0.693879793553048,
+    "cases": 1273
+  }
+}

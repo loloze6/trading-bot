@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9990362374710872,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 60-bar move per case, long side (return minus coin's normal 60-bar drift)",
+    "value": 0.004991260114727642,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": 0.6378236820491191
+    },
+    "threshold": "mean > 0 with day-grouped t >= 2 to confirm; mean < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of runs >= median run length minus that of shorter runs > 0",
+    "value": 0.017428638571338684,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with cases": 297,
+    "cases": 526
+  },
+  "decided_by": "t between -2 and 2: neither the confirm nor the reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.638 (below 1), 297 cases (30 needed).",
+  "reading": "Situation = down close after an up run of >=1 bars recomputed from prices on bars the detector labels 'trending' (its profile vetoes give 'chop'), side long; cases = forecast rises of >= 2 points from the lowest long level since the last bet (reset at flat), first case per 60-bar grid cell of each window, needing close 60 bars later in the same window; drift = mean of non-overlapping 60-bar grid returns over all the coin's windows; run length = last_history_value at the case bar (price recount if missing); 'runs at or above the median' uses the median over all cases.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.638 (below 1), 297 cases (30 needed)",
+    "t_in_idea_direction": 0.6378236820491191,
+    "cases": 297
+  }
+}

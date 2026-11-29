@@ -53,6 +53,10 @@ An idea's latest record counts once.
 | 017-05_settlement-move-reverses-after.g1_volatile-coin-short-horizon-dip-rebound_1h | confirmed | intraday_1h_run | 1h | 6 | 2faf50047 | 2026-11-19T12:17:57 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
 | 050-02.b1_calm-downtrend-week-rise-more-coins_1d | confirmed | night10_fallcalmlong_run | 1d | 8 | 2c79848c3 | 2026-11-28T01:46:12 |
+| 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
+| 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |
+| 093-01_rising-wide-bar-continuation_4h | confirmed | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T05:26:37 |
+| 094-01_rising-narrow-bar-fade_4h | confirmed | night11_riserun_run | 4h | 9 | a76acf131 | 2026-11-29T05:48:50 |
 | 018-06_hourly-plunge-multiday-continuation.b1_hourly-plunge-two-day-rebound.b1_hourly-plunge-rebound-19-coins_1h | confirmed | night3_1h_run | 1h | 19 | a0eaa494f | 2026-11-21T01:56:41 |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e1_weekly-momentum-three-day-continuation_4h | confirmed | night3_4h_run | 4h | 19 | 1172c9814 | 2026-11-21T01:06:54 |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e2_breakout-in-falling-week-fails_4h | confirmed | night3_4h_run | 4h | 19 | 6a34a7710 | 2026-11-21T01:15:49 |

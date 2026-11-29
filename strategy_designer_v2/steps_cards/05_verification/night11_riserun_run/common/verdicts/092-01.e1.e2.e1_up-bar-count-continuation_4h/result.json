@@ -1,0 +1,35 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 18-bar move of long cases",
+    "value": 0.005540044734745615,
+    "statistic": {
+      "name": "t with cases pooled by day",
+      "value": 2.620213062347898
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and correlation > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "correlation of up_run_len with unusual move",
+    "value": 0.031207847913808415,
+    "passed": true
+  },
+  "counts": {
+    "distinct case-days": 1927,
+    "cases": 4666
+  },
+  "decided_by": "Mean unusual move above 0 with t >= 2 and a positive run-length correlation: the confirm rule.",
+  "reading": "Cases are the first long bet (forecast rise >= 2 from its low since the last bet) in each 18-bar grid cell of a window, cases without 18 bars left in the window are dropped, the normal drift is the coin's mean non-overlapping 18-bar return over all its windows, and the day-pooled t uses summed daily deviations with a G/(G-1) correction.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

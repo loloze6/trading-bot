@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9996782496782497,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 18-bar return minus drift on ended run length",
+    "value": 0.0016358990582403098,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.2473435067326797
+    },
+    "threshold": "slope t <= -2 confirms (with supporting check), t >= +2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual move in short direction, day-clustered t >= 2",
+    "value": 1.2611341808876766,
+    "passed": false
+  },
+  "counts": {
+    "cases": 2956,
+    "distinct days": 1067
+  },
+  "decided_by": "The slope's |t| is below 2 (or not computable), meeting neither confirm nor reject (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -1.247 (below 1), 2956 cases (30 needed).",
+  "reading": "Falling profile taken as 360-bar close change below -10 % (detector's regime used where 360 bars are not in the window); a case is the first short bet (forecast magnitude rise >= 2 points) in each 18-bar grid cell with a full 18-bar return in its window; day-clustered t uses CR1 sandwich errors by UTC day of the signal bar; fewer than 100 cases or 60 days gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.247 (below 1), 2956 cases (30 needed)",
+    "t_in_idea_direction": -1.2473435067326797,
+    "cases": 2956
+  }
+}

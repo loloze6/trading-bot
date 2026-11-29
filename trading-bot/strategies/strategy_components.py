@@ -11131,3 +11131,54 @@ class OpenRiseGivebackShareComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return 1
+
+
+class UpBarShareOfRiseComponent(SubStrategyComponent):
+    """
+    The share of up closes in a rising window, on every bar:
+
+        U = number of bars i in t-period+1 .. t with close[i] > close[i-1]
+        raw_value = U / period   when close[t] > close[t-period]
+        raw_value = 0.0          otherwise (the window did not rise)
+
+    Range: 0, or 1/period to 1 (a net rise needs at least one up bar). Never negative, no direction.
+    It grows by 1/period with each further up bar of a rising window and is 1 when every bar closed up.
+    A flat bar (equal close) is not an up bar.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: a NaN close among the last period + 1 rows gives NaN.
+    Building the component raises for a period below 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows of data, bars
+    t-period .. t, where bar t is the last row; a bar's close is known at that bar's close.
+    """
+
+    def __init__(self, name="UpBarShareOfRise", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 6))
+        if self.period < 2:
+            raise ValueError(f"UpBarShareOfRiseComponent: period must be >= 2, got {self.period}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        c = data["close"].astype(float).iloc[-(self.period + 1):].to_numpy()
+        if np.isnan(c).any():
+            self._raw_value = float("nan")
+        else:
+            ups = int(np.sum(c[1:] > c[:-1]))
+            if c[-1] > c[0]:
+                self._raw_value = float(ups / self.period)
+            else:
+                self._raw_value = 0.0
+            self.debug_info = {"up_bars": ups, "net_rise": bool(c[-1] > c[0])}
+        self.confidence = 1.0
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
