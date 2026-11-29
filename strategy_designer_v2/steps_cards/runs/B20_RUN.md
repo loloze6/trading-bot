@@ -33,4 +33,36 @@ inside each state; and what the portfolio earns a day in each state.
 | G3 | No separation | no t beyond 2 | another kind of state, or none |
 
 ## Reading
-(after the measure)
+(2026-11-29, about 19:50 Paris; `topics/57_review/weak_years/market_state.csv`)
+
+**Outcome: G2. Neither state tells a weak day in advance.** Each state has a good side that is real; neither has a bad
+side where coins fall.
+
+Holding's mean return a day (bps), and its t:
+| State at the previous close | Coin-days | All years | Inside the weak years | Inside the other years |
+|---|---|---|---|---|
+| BTC above its 200-day mean | 57 % | **+19.9 (t +3.79)** | -9.7 (t -0.46) | +28.3 (t +4.10) |
+| BTC below its 200-day mean | 43 % | +6.1 (t +0.57) | -15.6 (t -1.28) | +41.0 (t +1.59) |
+| Under a third of the coins falling | 50 % | **+27.4 (t +4.09)** | -6.2 (t -0.53) | +39.4 (t +4.41) |
+| A third to two thirds falling | 18 % | +10.5 (t +0.51) | -42.9 (t -1.51) | +41.3 (t +1.88) |
+| Over two thirds falling | 32 % | -4.6 (t -0.03) | -8.9 (t -0.49) | +1.9 (t +0.28) |
+
+- **The good states are real** (coins rise 20 to 27 bps a day, t about 4): when the market is healthy, holding pays.
+  The portfolio already earns there (4.3 and 5.5 bps a day).
+- **The bad states are not falls: they are a coin toss with large swings** (+6.1 and -4.6 bps a day, t under 1). After
+  BTC is under its long trend, or most coins are falling, the next day is as often a sharp rebound as a further fall.
+  Selling there earns nothing on average: the same thing the mirror test showed (in a fall, lows rebound).
+- **Inside the weak years the coins fall in every state; inside the other years they rise in every state.** The state
+  does not carry what the year carries. 2025 is the clearest case: BTC was above its long trend on 73 % of its
+  coin-days, and the coins lost 29 points.
+- **One cell stands out, seen after the fact** (12 cells read; not a result): a coin whose own trend is falling
+  **while BTC is above its long trend** goes on falling (-13.2 bps a day on 6,411 coin-days), where a falling coin in a
+  weak market rebounds (+8.0). A coin weak in a healthy market, against a coin weak with everyone.
+
+**Step back: what does it show, and what one change would a practitioner make?** By these two standard states, a weak
+day is not known the day before: what the weak years have in common is not a state one can read at the close, it is
+that the healthy state does not come. So the question changes shape once more. Not "what earns when the market
+falls" (nothing we can name in advance does), but two narrower ones: (1) **the coin that is weak while the market is
+healthy**, which the last bullet points to and no idea of ours can express (an idea reads its own coin only); (2)
+**what our ideas are made of**: the operator's two aspects, the idea's category and its logical path, which no
+measure has looked at yet. Proposed next: the census of what the ideas watch and how they were reasoned.
