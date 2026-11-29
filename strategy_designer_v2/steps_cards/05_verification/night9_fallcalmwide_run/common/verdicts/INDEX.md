@@ -1,0 +1,1 @@
+077-03_choppy-agitated-close-position-reversal_1d: confirmed (fit: exact) [main: 0.000315842; slope t, clustered by day 2.50293; in-position bars 2575, distinct days 1278, bars with non-zero forecast (regression cases) 2691, top-third bars 858]
