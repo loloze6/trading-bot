@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9980475195248047,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 18-bar move per case (long, minus coin's mean 18-bar return)",
+    "value": -0.0008616711419445152,
+    "statistic": {
+      "name": "t of the mean, cases of one day grouped",
+      "value": -0.46883733069034444
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of runs >= 4 up bars minus runs of 1-2 up bars (Welch t) (Welch t = 3.558)",
+    "value": 0.008781504712415187,
+    "passed": true
+  },
+  "counts": {
+    "cases": 7503,
+    "distinct days": 1931,
+    "cases runs >= 4": 1641,
+    "cases runs 1-2": 4346
+  },
+  "decided_by": "The t of the mean unusual move is between -2 and 2: inconclusive rule. No effect (common/verdicts.md): t in the idea's direction -0.469 (below 1), 1641 cases (30 needed).",
+  "reading": "Situation = close below previous close after >= 1 consecutive rising closes (recomputed from closes in the window, the recorded raw count on a window's first bar), long side; cases = forecast bets (rise >= 2 points from its lowest level since the last bet, from 0 after flat), the first bet per 18-bar grid cell of each window, needing 18 bars ahead in the window; run length from the recorded raw count; day-clustered t with D/(D-1) correction; the plan's minimum counts lead to 'not observable' as instructed.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.469 (below 1), 1641 cases (30 needed)",
+    "t_in_idea_direction": -0.46883733069034444,
+    "cases": 1641
+  }
+}

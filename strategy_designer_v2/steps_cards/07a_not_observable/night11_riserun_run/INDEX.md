@@ -1,0 +1,6 @@
+091-01.c1.g1_brief-relief-run-fades_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+091-01.c1_long-up-runs-keep-rising_4h: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
+091-01_up-run-length-reverses-falling_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+091-02.c1_up-run-gain-fades-in-a-day_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+091-02_up-run-gain-given-back_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+092-01_long-up-run-pause-continues_4h: not run: entry condition not met (step 5: no effect; step 6: profitable enough)

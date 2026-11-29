@@ -1,0 +1,8 @@
+091-01.c1.g1_brief-relief-run-fades_4h: plan (fit: adapted) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+091-01.c1_long-up-runs-keep-rising_4h: plan (fit: exact) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+091-01_up-run-length-reverses-falling_4h: plan (fit: adapted) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+091-02.c1_up-run-gain-fades-in-a-day_4h: plan (fit: adapted) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+091-02_up-run-gain-given-back_4h: plan (fit: adapted) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+091-03_one-sided-rise-share-reverses_4h: missing-components: Every input is in the coin's closes: the falling profile, the past day's rise (a regime rule on `PriceEvolutionComponent` with [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+092-01.e1_calm-uptrend-run-pause-continues_4h: plan (fit: adapted) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+092-01_long-up-run-pause-continues_4h: plan (fit: adapted) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]

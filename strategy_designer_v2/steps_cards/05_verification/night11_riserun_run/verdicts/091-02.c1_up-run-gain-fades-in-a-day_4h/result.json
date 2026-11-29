@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9996120522436311,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 6-bar excess return on |forecast|",
+    "value": 5.476406965845286e-05,
+    "statistic": {
+      "name": "day-clustered slope t",
+      "value": 0.3643453115276559
+    },
+    "threshold": "confirm if slope t <= -2 with mean excess < 0; reject if slope t >= +2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 6-bar excess return over cases below zero",
+    "value": -0.0031397510619205656,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 3749,
+    "days": 1461,
+    "active bars": 23199
+  },
+  "decided_by": "Slope t lies between -2 and +2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.364 (below 1), 3749 cases (30 needed).",
+  "reading": "Cases are the grid bars (positions 0, 6, 12, ... of each window, with a full 6-bar return inside the window) with forecast < 0, the drift is the coin's mean grid 6-bar return over all its windows, the slope t is an OLS slope of excess return on |forecast| with an intercept and a day-clustered (UTC date, CR1) standard error, and the plan's 100-case minimum is applied as 'not observable'; the falling profile in the check is recomputed from 360-bar closes where possible, else from the regime.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.364 (below 1), 3749 cases (30 needed)",
+    "t_in_idea_direction": -0.3643453115276559,
+    "cases": 3749
+  }
+}

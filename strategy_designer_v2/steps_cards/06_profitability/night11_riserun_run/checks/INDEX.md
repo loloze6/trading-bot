@@ -1,0 +1,6 @@
+091-01.c1.g1_brief-relief-run-fades_4h: not profitable enough [Sharpe -0.2783; Sharpe minus holding's Sharpe -1.272; Calmar -0.08907]
+091-01.c1_long-up-runs-keep-rising_4h: not profitable enough [Sharpe 0; Sharpe minus holding's Sharpe -1.152; Calmar 0]
+091-01_up-run-length-reverses-falling_4h: not profitable enough [Sharpe -0.33; Sharpe minus holding's Sharpe -1.62; Calmar -0.1678]
+091-02.c1_up-run-gain-fades-in-a-day_4h: not profitable enough [Sharpe -0.5292; Sharpe minus holding's Sharpe -1.819; Calmar -0.188]
+091-02_up-run-gain-given-back_4h: not profitable enough [Sharpe -0.2506; Sharpe minus holding's Sharpe -1.541; Calmar -0.1636]
+092-01_long-up-run-pause-continues_4h: profitable enough [Sharpe 1.309; Sharpe minus holding's Sharpe 0.01924; Calmar 0.9068]
