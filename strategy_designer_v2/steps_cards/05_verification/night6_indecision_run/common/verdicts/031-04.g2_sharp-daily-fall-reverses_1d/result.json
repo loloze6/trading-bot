@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day return minus coin mean on forecast (forecast > 0)",
+    "value": 0.0002730289168087864,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 1.8688104028136412
+    },
+    "threshold": "confirm if slope t >= 2 and timing gain > 0; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "book timing gain before costs (mean daily)",
+    "value": 0.00037420354859358856,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0": 27715,
+    "distinct days among them": 3287
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The slope is an OLS with intercept and day-clustered (CR1) standard errors over bars with forecast > 0 that have a next bar in the same window, and the timing gain is the before-cost daily book (position after trade x next-bar return, averaged over coins per day) minus position x coin mean return.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.869 (not below 1), 3287 cases (30 needed)",
+    "t_in_idea_direction": 1.8688104028136412,
+    "cases": 3287
+  }
+}

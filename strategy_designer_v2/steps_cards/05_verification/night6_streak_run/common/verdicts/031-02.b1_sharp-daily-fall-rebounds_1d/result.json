@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 2-day return on forecast (forecast > 0, non-overlapping grid)",
+    "value": 0.0002446632530792507,
+    "statistic": {
+      "name": "OLS slope t, day-clustered (CR1)",
+      "value": 1.0169822495348493
+    },
+    "threshold": "slope t >= 2 confirms (with positive mean excess), t <= -2 rejects; day-clustered t"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-day return on grid bars with forecast > 0 is above 0",
+    "value": 0.0004625100219846128,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast above 0": 13382,
+    "distinct days": 1672
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Grid at positions 0,2,4,... of each window with a full 2-bar return inside it; normal drift = coin's mean 2-day return over all its grid bars in all windows; regression with intercept, slope t from day-clustered (UTC date of the bar) CR1 standard errors; the plan's 'fewer is inconclusive' minimum is reported as 'not observable' per the workflow rule.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.017 (not below 1), 1672 cases (30 needed)",
+    "t_in_idea_direction": 1.0169822495348493,
+    "cases": 1672
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day return minus drift against forecast, on forecast > 0",
+    "value": 0.0002983939713420331,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.121089906932648
+    },
+    "threshold": "slope t (by day) >= 2 confirms (with supporting check); <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return, t by day",
+    "value": 0.002112789009451761,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with forecast > 0": 3287,
+    "cases (coin-days with forecast > 0)": 27715
+  },
+  "decided_by": "Neither rule met: the slope's t and the weighted mean's t do not reach the confirm (both) or reject thresholds.",
+  "reading": "Every bar with forecast > 0 and a next close in its window is a case (1-bar horizon, so the grid is every bar), drift is the coin's mean next-day return over all its windows, both t's sum each day's contributions across coins into one cluster (with the G/(G-1) correction), and the plan's 'fewer than 300 days' is reported as not observable.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.121 (not below 1), 27715 cases (30 needed)",
+    "t_in_idea_direction": 2.121089906932648,
+    "cases": 27715
+  }
+}
