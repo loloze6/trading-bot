@@ -1,1 +1,2 @@
+038-02_rising-market-range-scaled-continuation_1d: confirmed (fit: exact) [main: 0.000928054; OLS t, standard errors clustered by day 2.38079; grid bars with forecast > 0 3683, in-profile grid bars 6475, days of grid bars with forecast > 0 841]
 045-01_rising-market-late-week-gain_1d: confirmed (fit: adapted) [main: 0.0264685; t of the mean (daily sums) 3.46703; distinct days with a position 894, bars with a position 5566]
