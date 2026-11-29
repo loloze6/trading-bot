@@ -1,0 +1,35 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the daily mean of forecast/10-weighted drift-adjusted next-day returns",
+    "value": 0.007068756639819018,
+    "statistic": {
+      "name": "t of the mean over days",
+      "value": 2.598103294541142
+    },
+    "threshold": "confirm if t >= 2 with supporting check passing; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third |forecast| mean drift-adjusted next-day return in forecast direction",
+    "value": 0.007724125073590336,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2691,
+    "distinct days": 1324
+  },
+  "decided_by": "The main t is 2 or more and the top-third minus bottom-third difference is above 0.",
+  "reading": "Profile bars are those whose recorded regime is the config's strategy regime 'unknown' (not 'chop'), the expected side is the opposite sign of the close's off-mid distance (raw value, prices where missing), cases are all active bars with a next bar in the window, days are UTC calendar days, and thirds are the lowest and highest n//3 cases ranked by |forecast| with unweighted means.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

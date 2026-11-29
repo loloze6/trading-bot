@@ -1,0 +1,2 @@
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways.d2_volatility-graded-weekend-reversal_1d: confirmed (fit: adapted) [main: 0.00482667; t of the mean 5.20279; Sunday cases 7643, cases in slope regression 3818]
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound_1d: confirmed (fit: exact) [main: 0.0120729; t of the mean 6.56782; cases 3426, larger-fall half 1713, smaller-fall half 1713]
