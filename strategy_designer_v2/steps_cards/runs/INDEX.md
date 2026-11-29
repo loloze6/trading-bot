@@ -8,6 +8,7 @@ question answered from records or by the backtest), **build record** (what a bui
 
 | Kind | File | Its title |
 |---|---|---|
+| measure | `A2_PICTURE_RUN.md` | A2's picture (2026-11-29): what the portfolio becomes when real effects that fail Calmar alone are admitted |
 | measure | `B15_RUN.md` | B15 (2026-11-28): can a run's test confirm an effect that is real? (written before the run) |
 | measure | `B16_RUN.md` | B16 (2026-11-28): does an effect between coins exist in the falling years? (written before the measurement) |
 | measure | `B17_RUN.md` | B17 (2026-11-28): on which coins does a strategy work, and could we have known? (written before the measurement) |
