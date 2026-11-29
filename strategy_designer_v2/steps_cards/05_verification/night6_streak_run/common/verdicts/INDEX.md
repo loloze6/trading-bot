@@ -1,0 +1,1 @@
+031-01.g1.b2_next-day-down-close-rebound_1d: inconclusive (fit: exact) [main: 0.00107339; t of the mean, cases summed per day 1.7882; distinct days with forecast > 0 3270, cases in main measure 53971, days in main measure 3864, bars with forecast > 0 and next-day return 27099]

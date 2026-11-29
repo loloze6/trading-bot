@@ -1,0 +1,1 @@
+020-01_resistance-retest-turns-down.d2_thirty-day-momentum-continues_1d: confirmed (fit: exact) [main: 0.000548923; OLS t of the slope 4.91241; non-overlapping grid cases with a recorded forecast 10848]
