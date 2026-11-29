@@ -1,0 +1,365 @@
+{
+  "core": {
+    "net_return_pct": -8.909,
+    "sharpe": -0.82,
+    "max_drawdown_pct": -18.39,
+    "trade_count": 158,
+    "win_rate": 53.8,
+    "avg_trade_net_pnl": -0.564437,
+    "fees_paid": 10.937783,
+    "gross_pnl": -78.243231,
+    "net_pnl": -89.181014,
+    "cost_drag_pct": 13.9792,
+    "forecast_return_corr": -0.027693,
+    "forecast_return_corr_pvalue": 0.621086,
+    "forecast_return_corr_pvalue_block_adjusted": 0.844754,
+    "forecast_return_corr_n_eff": 53,
+    "forecast_return_corr_all_bars": -0.074072,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.419073,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 15.32,
+    "sigma_bar_bps": 260.7914,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 28.2678,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 1.528,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=-0.0277, p=0.8448 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -27.5314,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -27.5314,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 2.7531,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=-0.0277, p=0.8448 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "chop": {
+      "bar_count": 417,
+      "avg_forecast": 0.0
+    },
+    "unknown": {
+      "bar_count": 321,
+      "avg_forecast": 9.590426,
+      "trade_count": 158,
+      "total_net_pnl": -89.181014
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 4,
+      "profitable_trades": 3,
+      "success_rate_pct": 75.0,
+      "total_net_pnl_usd": -15.4718,
+      "avg_pnl_per_trade_usd": -3.868
+    },
+    "5_to_10": {
+      "total_forecasts": 34,
+      "profitable_trades": 17,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": -49.9564,
+      "avg_pnl_per_trade_usd": -1.4693
+    },
+    "10_to_15": {
+      "total_forecasts": 42,
+      "profitable_trades": 23,
+      "success_rate_pct": 54.76,
+      "total_net_pnl_usd": -51.9064,
+      "avg_pnl_per_trade_usd": -1.2359
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 78,
+      "profitable_trades": 42,
+      "success_rate_pct": 53.85,
+      "total_net_pnl_usd": 28.1537,
+      "avg_pnl_per_trade_usd": 0.3609
+    }
+  },
+  "dynamic": {
+    "debug_info.components.bar_width.last_history_value": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "unknown": {
+        "mean": 1.154575,
+        "std": 1.089187
+      }
+    },
+    "debug_info.components.bar_width.post_pipeline_value": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "unknown": {
+        "mean": 9.590426,
+        "std": 6.190299
+      }
+    },
+    "debug_info.components.bar_width.weight_normalized": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.bar_width.weighted_contribution": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "unknown": {
+        "mean": 9.590426,
+        "std": 6.190299
+      }
+    }
+  },
+  "regime_validity": {
+    "chop": {
+      "forward_return_mean": 0.00253577,
+      "forward_return_std": 0.0218164,
+      "n_bars": 416,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.00162726,
+      "forward_return_std": 0.03061393,
+      "n_bars": 321,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -34.328,
+    "sharpe": -0.2807,
+    "sortino": -0.3428,
+    "exposure_pct": 49.729,
+    "turnover": 20.967069,
+    "n_bars_total": 738,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 37,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 22,
+    "events": [
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-02 08:00:00",
+        "previous_timestamp": "2016-01-02 00:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-02 16:00:00",
+        "previous_timestamp": "2016-01-02 08:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-03 08:00:00",
+        "previous_timestamp": "2016-01-02 16:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 57600.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-03 20:00:00",
+        "previous_timestamp": "2016-01-03 08:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 43200.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-04 08:00:00",
+        "previous_timestamp": "2016-01-03 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 43200.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-04 16:00:00",
+        "previous_timestamp": "2016-01-04 08:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-06 08:00:00",
+        "previous_timestamp": "2016-01-05 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 43200.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-07 16:00:00",
+        "previous_timestamp": "2016-01-07 08:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-08 04:00:00",
+        "previous_timestamp": "2016-01-07 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-08 12:00:00",
+        "previous_timestamp": "2016-01-08 04:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-10 16:00:00",
+        "previous_timestamp": "2016-01-09 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 72000.0,
+        "bars_missing": 4,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-14 16:00:00",
+        "previous_timestamp": "2016-01-14 04:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 43200.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-16 16:00:00",
+        "previous_timestamp": "2016-01-16 08:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-17 12:00:00",
+        "previous_timestamp": "2016-01-16 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 57600.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-19 12:00:00",
+        "previous_timestamp": "2016-01-19 04:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-20 08:00:00",
+        "previous_timestamp": "2016-01-20 00:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-21 04:00:00",
+        "previous_timestamp": "2016-01-20 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-22 04:00:00",
+        "previous_timestamp": "2016-01-21 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-23 04:00:00",
+        "previous_timestamp": "2016-01-22 16:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 43200.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-27 04:00:00",
+        "previous_timestamp": "2016-01-26 16:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 43200.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-01-28 08:00:00",
+        "previous_timestamp": "2016-01-28 00:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2016-02-03 12:00:00",
+        "previous_timestamp": "2016-02-03 04:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

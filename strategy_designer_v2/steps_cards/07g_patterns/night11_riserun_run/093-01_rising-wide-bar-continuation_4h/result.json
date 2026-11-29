@@ -1,0 +1,53 @@
+{
+  "line": "7.g",
+  "backtest": "093-01_rising-wide-bar-continuation_4h",
+  "step5": "confirmed",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.43549250000000006,
+  "findings": {
+    "F1": "In rising markets the tested effect sits mostly at the narrow end. The narrowest fifth of 4h bars by range against its 14-day mean range is followed by a next-day return of \u22120.77 % against the coin's normal drift (median \u22120.59 %, t \u22123.41 with each day's cases taken together, 948 cases on 573 days). The second-narrowest fifth gives \u22120.24 % (t \u22121.15). The widest fifth gives +1.77 %, but its median is \u22120.17 % and its t only 1.65 (534 days), so a few large outliers carry that mean.",
+    "F2": "The fall after narrow bars in rising markets has the same sign in every year from 2016 to 2021: \u22120.23 % to \u22121.36 %, with t \u22122.06 in 2020 and \u22122.26 in 2021. It also has the same sign on all 7 coins with enough cases: DOGE \u22122.86 % (t \u22124.64, 108 cases), ADA \u22121.61 % (t \u22122.49), ZEC \u22120.93 % (t \u22122.00), BTC \u22120.15 %, ETH \u22120.40 %, TRX \u22120.59 % and XMR \u22120.07 %.",
+    "F3": "In rising markets the next day's excess return grows with the logarithm of the width ratio (slope +0.0108, t 2.67 with days taken together, 4738 cases on 1484 days). It does not grow with the width signed by the close (slope \u22120.0003, t \u22120.06). Outside rising markets the width has no slope at all (+0.000125, t 0.13, 4559 cases). The lean is therefore graded in width and independent of the close, but its reliable part is the fall after narrow bars.",
+    "F4": "Among the two widest fifths in rising markets, the outcome depends on where the bar closed. Bars closing in the middle third of their range give +1.37 % (median +0.62 %, t 3.44, 373 days). Bars closing in the low third give +0.08 % (t 0.17) and bars closing in the high third give +1.49 % with a median of \u22120.02 % (t 1.13). Only the mid-close wide bars carry a steady lift. I tested three close groups, so this stands out only moderately.",
+    "F5": "Outside rising markets the 1-day return reverts. The slope of the next-day excess on the vol-scaled 1-day return is \u22120.0045 (t \u22122.23) in falling markets and \u22120.0004 (t \u22120.15) in choppy markets. The top fifth of 1-day returns there is followed by \u22120.62 % (t \u22122.65). This is the falling-market fade of bounces that the map already holds (11 falling short strategies, 16 falling agitated long), so it is not a discovery.",
+    "F6": "The book's size sits right at the cost of a trade. The unusual move per case is +0.23 % (t 1.66) against a 0.24 % trade cost, and the book's Sharpe of 1.269 falls 0.021 short of holding's. That is consistent with F1: being long on all bars of a rising market collects the drift, and the timing edge sits on the bars the book holds least, the narrow ones."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising market, the narrower a 4-hour bar's high-to-low range is against the coin's average 4-hour range over the past 14 days, the larger the coin's fall below its normal drift over the next day.",
+      "consequence": "In a coin that has risen for two months, an unusually quiet 4-hour bar is a reason to sell or stay out for the next day, and more so the quieter the bar.",
+      "name": "rising narrow bar fade",
+      "from": "F1, F2, F3, F6",
+      "side": "short",
+      "profile": "rising",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a rising market, the wider a 4-hour bar's high-to-low range is against the coin's average 4-hour range over the past 14 days, and the closer its close sits to the middle of that range, the larger the coin's rise over the next day.",
+      "consequence": "In a rising coin, a wide 4-hour bar that closes undecided mid-range is a reason to buy for the next day, more the wider it is, whereas a wide bar closing near its low gives no such lean.",
+      "name": "rising wide indecisive bar lift",
+      "from": "F3, F4",
+      "side": "long",
+      "profile": "rising",
+      "theme": "on",
+      "refs": [
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "093-01.g2_rising-wide-indecisive-bar-lift"
+  ],
+  "discovery_ids": [
+    "093-01.g1_rising-narrow-bar-fade"
+  ],
+  "no_ideas": null
+}

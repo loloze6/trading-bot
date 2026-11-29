@@ -14,20 +14,29 @@ One row per idea run; every status is read from the step's own result file. Each
 | 092-01.e1.e1_calm-run-pause-ten-days | 092-01.e1_calm-uptrend-run-pause-continues | plan | no effect (+0.64) | profitable enough | - | 7.c: 092-01.e1.e1.c1_calm-run-pause-five-days, 092-01.e1.e1.c2_calm-run-pause-three-days; 7.e: 092-01.e1.e1.e1_long-run-pause-continues, 092-01.e1.e1.e2_calm-long-run-pause-continuation | 1.21 | 25.3 |
 | 092-01.e1.e2_shallow-pause-after-climb | 092-01.e1_calm-uptrend-run-pause-continues | plan | inconclusive (+1.06) | profitable enough | - | 7.b: 092-01.e1.e2.b1_long-climb-pause-continues, 092-01.e1.e2.b2_run-length-predicts-continuation; 7.e: 092-01.e1.e2.e1_up-bar-count-continuation | 1.22 | 25.2 |
 | 091-03_one-sided-rise-share-reverses | - | plan | no effect (+0.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 091-03.c1_up-run-fades-next-day, 091-03.c2_up-run-fades-over-week; 7.g: no ideas: Across about fifteen angles (the run and share of up bars, past 4h/1-day/3-day/60-day returns, range, close position, volatility ratio, trend, wide-bar direction, year, coin, half of the windows, and trade duration), no pattern stood out beyond the t of 2–3.5 expected by chance from so many cuts. The only candidates, the rising-market dip (F5) and the wide-bar rebound (F6), are ungraded or carried by one period, and they repeat long strategies the map already holds. | 2.12 | 17.9 |
+| 092-01.e1.e1.e1_long-run-pause-continues | 092-01.e1.e1_calm-run-pause-ten-days | plan | confirmed (+3.04) | profitable enough | - | - | 0.30 | 37.9 |
+| 092-01.e1.e2.e1_up-bar-count-continuation | 092-01.e1.e2_shallow-pause-after-climb | plan | confirmed (+2.59) | profitable enough | - | - | 0.30 | 38.2 |
+| 092-01.e1.e1.e2_calm-long-run-pause-continuation | 092-01.e1.e1_calm-run-pause-ten-days | missing-components | - | - | - | - | 0.13 | 1.0 |
+| 091-03.c1_up-run-fades-next-day | 091-03_one-sided-rise-share-reverses | plan | inconclusive (+3.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 091-03.c1.b1_large-unbroken-rise-fades; 7.g: no ideas: The only graded pattern that stands out, a fade after a large one-day rise in a falling agitated market (F3), repeats the bounce-fade strategies the profile map already holds there (falling agitated short: 074-01.g1.d1, 060-01.g1.d2.d1 and the 074-01 family). The rising agitated reversal (F4) is the held rebound-after-falls family. The run-length effect itself is neither graded (F1) nor steady across years (F2). The empty choppy agitated short cell shows no signal on 114 cases (F6), and hour and weekday show nothing beyond chance (F7). So no new pattern here earns an idea. | 1.34 | 18.5 |
+| 091-03.c1.b1_large-unbroken-rise-fades | 091-03.c1_up-run-fades-next-day | plan | no effect (-0.84) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 091-03.c1.b1.c1_falling-market-one-day-bounce-fades, 091-03.c1.b1.c2_agitated-downtrend-bounce-fades, 091-03.c1.b1.c3_big-up-bar-fades; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.25 | 19.5 |
+| 093-01_rising-wide-bar-continuation | - | plan | confirmed (+3.86) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.d: 093-01.d1_rising-excess-width-bar-lift, 093-01.d2_rising-wide-bar-closing-high, 093-01.d3_rising-wide-bar-four-day-lift; 7.g: 093-01.g2_rising-wide-indecisive-bar-lift | 1.36 | 20.6 |
 
 ## Consumption
-10 ideas, 12.47 USD, 212.0 minutes in all.
+16 ideas, 17.14 USD, 347.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.19 | 8.2 |
-| step4_backtest | 0.00 | 169.5 |
-| step5_verdict | 1.87 | 7.3 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.4 |
-| step7_7.g | 2.89 | 8.8 |
+| step3_plan | 2.91 | 13.1 |
+| step4_backtest | 0.00 | 241.9 |
+| step5_verdict | 2.78 | 10.8 |
+| step6_check | 0.00 | 1.0 |
+| chart_files | 0.00 | 0.7 |
+| step7_7.g | 4.33 | 13.5 |
 | step7_7.a | 0.00 | 0.0 |
-| step7_7.d | 0.00 | 0.0 |
-| step7_7.b | 0.45 | 1.2 |
+| step7_7.d | 0.67 | 2.0 |
+| step7_7.b | 0.90 | 2.2 |
 | step7_7.e | 1.82 | 5.5 |
-| step7_7.c | 3.24 | 10.6 |
+| step7_7.c | 3.73 | 12.1 |
+| common_record | 0.00 | 42.4 |
+| similarity_check | 0.00 | 0.5 |
+| portfolio_update | 0.00 | 2.1 |
