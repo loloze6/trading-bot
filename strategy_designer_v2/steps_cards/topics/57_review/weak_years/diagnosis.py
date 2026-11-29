@@ -16,7 +16,9 @@ WEAK = (2022, 2025, 2026)
 ORDER = ["rising calm", "rising agitated", "choppy calm", "choppy agitated", "falling calm", "falling agitated", "not known yet"]
 
 
-def main():
+def frame():
+    """One row per coin-day of version v6: the portfolio's return, its net position, the coin's profile at the previous
+    close, holding's return, the day's number of coins."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
     port = json.loads((cb.FUNC / "portfolios" / "v6" / "portfolio.json").read_text())
@@ -37,6 +39,11 @@ def main():
     d = pd.concat(parts, ignore_index=True)
     d["n"] = d.groupby("day").coin.transform("count")
     d["contrib"] = d.port / d.n
+    return d
+
+
+def main():
+    d = frame()
     d["period"] = d.day.dt.year.map(lambda y: str(y) if y in WEAK else "the other years")
     out = []
     for period in [str(y) for y in WEAK] + ["the other years"]:
