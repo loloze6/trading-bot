@@ -1,0 +1,33 @@
+# The regime retest (night of 2026-11-29 to 30): the past ideas that named a regime, unchanged, under the new rule (written before the run)
+
+**The operator (2026-11-29):** "Go" for a mechanical night in place of a paid one; "delegate to various sessions to
+have results at 7am Paris, or the most progressed we could".
+
+## Purpose
+One question: **were real ideas hidden by the old rule?** 479 past ideas named a market profile, have a backtest and a
+stored criterion (485 named one; 6 lack a file). Under the old rule their regime lasted 3 to 4 days. Each is rerun with
+one change: the regime its config carries is the new rule's (`common/regime.md`, proposed). Same idea, same config
+otherwise, same coins and windows as its own run, same stored criterion (step 5's `--measure`: no model call), same
+step 6. No model call at all; engine time only.
+
+## How (`topics/57_review/regime_retest/retest.py`)
+- The config: the old profile's components and vetoes are taken out; the new ones put in by the same mechanism (a veto
+  of the regime detector sends the strategy to its flat slot outside the idea's regime). The trend: the bot's
+  `MovingAverageAgeComponent` (200 days, capped at 20 days; proven equal to the rule on 11,236 days). The agitation:
+  the component the B23 build adds; ideas that name an agitation wait for it.
+- Lengths in days, times the bars per day for 4h and 1h ideas (as the old profile did).
+- Order: night 11 first, then back in time, shared between sessions round-robin, so a night cut short still covers
+  every night evenly. Each idea writes one small file (`after/<run>__<idea>.json`): before and after, step 5 and 6.
+- WHY THIS CANNOT LEAK: the new components read closes up to the bar's own; steps 4, 5, 6 run unchanged, with the
+  holdout guard. Coins: each run's own research coins (no final coin).
+- Proof before launch: one idea rerun; in its record, no position on a day outside the new regime.
+
+## Expected outcomes
+| # | Outcome | Shown by |
+|---|---|---|
+| R1 | The old rule hid real ideas | clearly more ideas confirmed than before among the same ideas (and among the falling ones: some that pay) |
+| R2 | About the same | the counts barely move: the regime's rule was not the fault for these ideas; next aspect: B21 |
+| R3 | Too thin to read | most ideas turn "inconclusive" with far fewer trades: the new regime leaves too few days on these coins; the test's size is next |
+Known before the run: the new rule needs 220 days of history (the old trend 60), so some early coin-windows drop;
+counted in the reading. An idea's criterion was written by a model that had seen the old profile's wording, not its
+values (1 stored criterion in the nights 10-11 names a profile component: reported apart).
