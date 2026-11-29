@@ -1,1 +1,2 @@
 023-01_flat-range-top-reverts-down.d2_30-day-trend-continues-five-days.b1_trend-continuation-more-coins.e2_clean-rises-extend-ten-days_1d: confirmed (fit: adapted) [main: 0.0225831; t of the mean 3.45501; cases 1544]
+023-03_flatter-range-stronger-reversion.d1_flat-range-breakout-continuation.d1_flat-range-upside-breakout-continuation_1d: confirmed (fit: exact) [main: 0.00050544; OLS slope t 2.34266; grid cases with forecast > 0 4939, grid cases 10848]

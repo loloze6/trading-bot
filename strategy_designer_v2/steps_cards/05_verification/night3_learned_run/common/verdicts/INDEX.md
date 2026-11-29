@@ -1,0 +1,1 @@
+022-04_signal-weights-carry-forward.b2_volatility-power-turns-around.d3_four-week-momentum-continues_1d: confirmed (fit: exact) [main: 0.000524406; OLS t of slope 4.65488; non-overlapping cases 10848]

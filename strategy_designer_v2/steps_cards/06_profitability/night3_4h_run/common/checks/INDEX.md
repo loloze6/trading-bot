@@ -1,0 +1,1 @@
+019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e1_weekly-momentum-three-day-continuation_4h: not profitable enough [Sharpe 1.014; Sharpe minus holding's Sharpe -0.2256; Calmar 1.064]
