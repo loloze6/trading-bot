@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "next-day excess return, held_rise upper half minus lower half (regime bars)",
+    "value": 0.006358972445885814,
+    "statistic": {
+      "name": "Welch t",
+      "value": 0.8578877827865955
+    },
+    "threshold": "Welch t >= 2 confirms (with the supporting check), Welch t <= -2 rejects, otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return of regime bars with forecast > 0",
+    "value": 0.003922717977747113,
+    "passed": true
+  },
+  "counts": {
+    "regime cases": 261,
+    "upper half": 147,
+    "lower half": 114,
+    "forecast > 0 regime bars": 249
+  },
+  "decided_by": "Welch t between -2 and 2 decides nothing. No effect (common/verdicts.md): t in the idea's direction +0.858 (below 1), 261 cases (30 needed).",
+  "reading": "The situation is recomputed from prices as 60-bar price change below -10 % and yesterday's return at least 2 times the 20-day std of daily returns (window ending yesterday or the day before), falling back to regime 'trending' where a window lacks history; the median and halves are pooled over all coins and windows, upper half = held_rise post_pipeline_value at or above the median.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.858 (below 1), 261 cases (30 needed)",
+    "t_in_idea_direction": 0.8578877827865955,
+    "cases": 261
+  }
+}

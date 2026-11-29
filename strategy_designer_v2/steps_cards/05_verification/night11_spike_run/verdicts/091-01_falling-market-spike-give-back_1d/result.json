@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move of the short cases",
+    "value": 0.0014830216498268782,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.5495128187911404
+    },
+    "threshold": "t >= 2 with a positive mean confirms (with size check); t <= -2 with a negative mean rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger-rise half minus smaller-rise half",
+    "value": -0.0012524360195006281,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 1015,
+    "cases": 2936
+  },
+  "decided_by": "The t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.550 (below 1), 1015 cases (30 needed).",
+  "reading": "Falling profile read as the regime with a strategy ('unknown') and up day as a positive raw rise_usual; a case is the first short bet (forecast rise of >= 2 points) in each 3-bar grid cell from the window's first row, the larger-rise half is the cases with absolute forecast strictly above the median, and the plan's 'fewer than 30 distinct days' minimum is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.550 (below 1), 1015 cases (30 needed)",
+    "t_in_idea_direction": 0.5495128187911404,
+    "cases": 1015
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9998120300751879,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (-forecast/10) x excess 3-bar return over holding the coin",
+    "value": -0.003995858311279525,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -1.2078026946644735
+    },
+    "threshold": "confirm above 0 with t >= 2; reject below 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return, larger |forecast| half minus smaller half (below 0)",
+    "value": -5.699585595020894e-05,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 2435,
+    "distinct days": 631
+  },
+  "decided_by": "neither the confirm nor the reject rule is met (main t between -2 and 2, or the check fails without Welch t >= 2) No effect (common/verdicts.md): t in the idea's direction -1.208 (below 1), 2435 cases (30 needed).",
+  "reading": "the situation is rebuilt from closes inside each window (30-day return close[t]/close[t-30]-1 < 0 and one-day return > 0, short side), active bars without 30 prior bars in their window are left out; the coin's mean 3-bar return is taken on the same non-overlapping grid of all its windows, the day-clustered t uses deviations summed per UTC day with a G/(G-1) correction, and the median split puts |forecast| above the median in the larger half and the rest in the smaller half",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.208 (below 1), 2435 cases (30 needed)",
+    "t_in_idea_direction": -1.2078026946644735,
+    "cases": 2435
+  }
+}

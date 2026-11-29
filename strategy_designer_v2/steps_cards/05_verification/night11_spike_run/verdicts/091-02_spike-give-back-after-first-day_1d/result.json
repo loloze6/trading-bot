@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move per short case over 3 bars (fall positive), drift removed",
+    "value": 0.0018913721440568972,
+    "statistic": {
+      "name": "t (cases of one day pooled)",
+      "value": 0.6793349162004909
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-half minus smaller-half mean unusual move, by forecast size (Welch t 1.841)",
+    "value": 0.0056778232789587366,
+    "passed": true
+  },
+  "counts": {
+    "cases": 3016,
+    "distinct days": 1034
+  },
+  "decided_by": "Inconclusive rule: the results meet neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction +0.679 (below 1), 3016 cases (30 needed).",
+  "reading": "A case is the first short bet (forecast magnitude rising >= 2 from its lowest level on the short side since the last bet) in each 3-bar grid cell from each window's first row, its return taken from that bar's close; drift is per coin over all its windows; the main t sums deviations per day with a D/(D-1) factor; halves are by rank of |forecast| (middle case dropped if odd); the falling profile is the recorded regime not 'chop'; a minimum count not reached gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.679 (below 1), 3016 cases (30 needed)",
+    "t_in_idea_direction": 0.6793349162004909,
+    "cases": 3016
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-bar forward return on forecast (grid bars with forecast < 0, pooled)",
+    "value": -0.0001871386154153131,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.9917228616212603
+    },
+    "threshold": "slope t >= +2 confirms (with mean excess < 0); t <= -2 rejects; at least 300 grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return on the same grid bars below 0",
+    "value": -0.003410191162233073,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast < 0": 5109
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -0.992 (below 1), 5109 cases (30 needed).",
+  "reading": "The coin's mean 3-bar return is taken over the non-overlapping 3-bar grid of all its windows, the slope t is the ordinary OLS t with one pooled regression, and the plan's 'fewer than 300 cases' is reported as 'not observable' per the workflow's minimum-count rule.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.992 (below 1), 5109 cases (30 needed)",
+    "t_in_idea_direction": -0.9917228616212603,
+    "cases": 5109
+  }
+}
