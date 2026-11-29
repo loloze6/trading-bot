@@ -77,3 +77,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | run | `VALIDATION_RUN.md` | Run brief: validation_run (written after the run, 2026-11-16) |
 | run | `VOLUME_RUN.md` | Run brief: volume_run (2026-11-17, written before the run) |
 | measure | `WEAK_YEARS_RUN.md` | The weak years' diagnosis (2026-11-29): where, inside 2022, 2025 and 2026, does the portfolio earn nothing? (written before the measure) |
+| measure | `REGIME_PICTURE_RUN.md` | The regime's picture (2026-11-29): which rule gives a regime that lasts? (written before the measure) |
