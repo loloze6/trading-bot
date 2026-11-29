@@ -1,0 +1,36 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the daily-summed forecast/10 x excess next-bar return on Friday-close trending cases",
+    "value": 0.05944797375754895,
+    "statistic": {
+      "name": "t of the mean across days",
+      "value": 2.4429308665071137
+    },
+    "threshold": "t of 2 or more confirms (with top-minus-bottom above 0); t of -2 or less rejects; at least 200 distinct Friday days"
+  },
+  "supporting_check": {
+    "name": "Saturday excess return, top third minus bottom third of forecast (Welch t 5.490)",
+    "value": 0.007343668148050091,
+    "passed": true
+  },
+  "counts": {
+    "distinct Friday days with cases": 554,
+    "coin-cases": 7906,
+    "cases per third": 2635
+  },
+  "decided_by": "The main measure's t is 2 or more and the top-minus-bottom difference is above 0.",
+  "reading": "Cases are all Friday-start bars with regime 'trending' and a next bar in the same window (forecast 0 included), the coin's mean is its mean next-bar return over all windows, the thirds are the lowest and highest floor(n/3) cases pooled across coins by forecast (stable sort), and only the 200-day minimum is applied as a hard count since the 2,000 coin-cases is stated as 'about'.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -1,1 +1,2 @@
 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d: confirmed (fit: adapted) [main: 0.00111447; OLS slope t, residuals summed per day 2.59911; bars with forecast > 0 4265, days 1257, top third bars 1422]
+031-01.g1.g2_monthly-trend-carries-into-saturday_1d: confirmed (fit: exact) [main: 0.059448; t of the mean across days 2.44293; distinct Friday days with cases 554, coin-cases 7906, cases per third 2635]
