@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-day excess return (over coin drift) on forecast, pooled non-overlapping grid",
+    "value": 0.0004395064954690471,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.7153700204754674
+    },
+    "threshold": "confirm: slope t >= 2 with top-fifth difference > 0; reject: slope t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return of top fifth of positive-forecast cases minus rest of positive-forecast cases",
+    "value": 0.029370766628743286,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 3616,
+    "grid cases with forecast above 0": 1867,
+    "top fifth": 373
+  },
+  "decided_by": "Slope t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.715 (below 1), 1867 cases (30 needed).",
+  "reading": "Drift is each coin's mean 10-bar return over its grid cases in all windows, the slope comes from an OLS with intercept on all grid cases, and the top fifth is the round(n/5) highest-forecast positive cases (ties kept in time order).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.715 (below 1), 1867 cases (30 needed)",
+    "t_in_idea_direction": 0.7153700204754674,
+    "cases": 1867
+  }
+}

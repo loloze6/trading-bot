@@ -1,0 +1,1 @@
+020-01_resistance-retest-turns-down.b1_breakout-through-repeated-resistance.b1_breakout-through-resistance-more-coins.b2_thirty-day-return-continuation_1d: profitable enough [Sharpe 1.137; Sharpe minus holding's Sharpe 0.1059; Calmar 1.189]

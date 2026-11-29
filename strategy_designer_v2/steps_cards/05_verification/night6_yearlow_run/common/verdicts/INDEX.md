@@ -1,1 +1,2 @@
 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d: confirmed (fit: adapted) [main: 0.00111447; OLS slope t, residuals summed per day 2.59911; bars with forecast > 0 4265, days 1257, top third bars 1422]
+031-01.g1.g1.g2.g1_thursday-close-trend-into-weekend_1d: inconclusive (fit: exact) [main: 0.000453047; t of the OLS slope, clustered by Thursday date 1.97844; distinct Thursdays 548, cases (coin-Thursdays) 7834]

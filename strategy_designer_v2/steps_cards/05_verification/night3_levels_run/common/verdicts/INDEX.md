@@ -1,0 +1,1 @@
+020-01_resistance-retest-turns-down.b1_breakout-through-repeated-resistance.b1_breakout-through-resistance-more-coins.b2_thirty-day-return-continuation_1d: confirmed (fit: exact) [main: 0.00107029; OLS slope t 4.82818; grid cases with a recorded forecast 5364]
