@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of (next-day return minus coin mean daily return) on forecast, bars with forecast > 0",
+    "value": 0.00038953331626063727,
+    "statistic": {
+      "name": "OLS slope t, day-clustered standard errors",
+      "value": 1.7423638507986652
+    },
+    "threshold": "slope t >= 2 (with supporting mean > 0) confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean next-day return minus coin mean daily return on bars with forecast > 0",
+    "value": 0.0018677376095142285,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0 across all coins and windows": 8853,
+    "days": 2086
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule).",
+  "reading": "The regression has an intercept and its slope t uses cluster-robust (sandwich) standard errors with cases grouped by UTC day and the usual G/(G-1)*(N-1)/(N-K) correction; the coin's mean daily return is the mean of all its 1-bar returns over all its windows, and the 1-bar horizon makes every bar its own non-overlapping case.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.742 (not below 1), 2086 cases (30 needed)",
+    "t_in_idea_direction": 1.7423638507986652,
+    "cases": 2086
+  }
+}
