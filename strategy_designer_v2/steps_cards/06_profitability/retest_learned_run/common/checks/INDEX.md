@@ -1,1 +1,2 @@
+022-04_signal-weights-carry-forward.b1_nearness-power-turns-around.b1_nearness-power-reversal-more-coins.d2_strong-nearness-power-reversals.d1_nearness-power-reversal-long_1d: profitable enough [Sharpe 1.141; Sharpe minus holding's Sharpe 0.3176; Calmar 0.8267]
 022-04_signal-weights-carry-forward.b1_nearness-power-turns-around.g1_range-expansion-precedes-rises.d1_range-expansion-in-uptrends.b1_range-expansion-uptrend-more-coins_1d: profitable enough [Sharpe 1.454; Sharpe minus holding's Sharpe 0.3785; Calmar 1.327]
