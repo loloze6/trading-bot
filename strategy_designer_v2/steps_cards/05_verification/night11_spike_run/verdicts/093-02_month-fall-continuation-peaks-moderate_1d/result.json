@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean drift-adjusted 3-day return in the short direction",
+    "value": 0.003244322817228944,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day taken together",
+      "value": 1.1549451833784425
+    },
+    "threshold": "confirm: > 0 with t >= 2; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "Welch t, drift-adjusted 3-day fall, moderate minus extreme depth",
+    "value": -0.04325574761946923,
+    "passed": false
+  },
+  "counts": {
+    "days with short cases": 964,
+    "short cases": 4661,
+    "moderate cases": 2477,
+    "extreme cases": 1082
+  },
+  "decided_by": "Inconclusive: neither the confirm rule (both t >= 2 on the right side) nor a reject rule (a t <= -2) is met.",
+  "reading": "Weights are |forecast| on grid bars with forecast < 0; the day-clustered t sums the weighted deviations per UTC day; moderate is -15 < fall post_pipeline_value <= -5 and extreme <= -15 among grid bars in the 'trending' regime; the normal drift is each coin's mean 3-day grid return over all its windows; a reject rule is checked before the confirm rule.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.155 (not below 1), 964 cases (30 needed)",
+    "t_in_idea_direction": 1.1549451833784425,
+    "cases": 964
+  }
+}

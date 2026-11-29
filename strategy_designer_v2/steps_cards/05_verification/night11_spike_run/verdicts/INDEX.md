@@ -10,4 +10,5 @@
 092-01_falling-market-spike-day-two-rise_1d: no effect (fit: adapted) [main: 0.00400988; t of the mean, cases clustered by day 0.838994; cases 261, days 152, active bars 261]
 092-02_falling-market-spike-held-continues_1d: no effect (fit: exact) [main: 0.00635897; Welch t 0.857888; regime cases 261, upper half 147, lower half 114, forecast > 0 regime bars 249]
 093-01_month-fall-scaled-continuation_1d: no effect (fit: exact) [main: -0.000187139; OLS slope t -0.991723; grid cases with forecast < 0 5109]
+093-02_month-fall-continuation-peaks-moderate_1d: inconclusive (fit: adapted) [main: 0.00324432; t of the weighted mean, cases of one day taken together 1.15495; days with short cases 964, short cases 4661, moderate cases 2477, extreme cases 1082]
 094-01_falling-market-low-close-continuation_1d: no effect (fit: adapted) [main: 0.00124594; t of the mean, cases pooled by day 0.452962; independent case-days 1107, cases 3225, deep cases 1950, shallow cases 1275, active bars 5366]

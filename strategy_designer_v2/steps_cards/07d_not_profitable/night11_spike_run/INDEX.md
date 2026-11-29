@@ -10,4 +10,5 @@
 092-01_falling-market-spike-day-two-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 092-02_falling-market-spike-held-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 093-01_month-fall-scaled-continuation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+093-02_month-fall-continuation-peaks-moderate_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
 094-01_falling-market-low-close-continuation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)

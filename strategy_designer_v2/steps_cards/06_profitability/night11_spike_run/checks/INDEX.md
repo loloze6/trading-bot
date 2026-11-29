@@ -10,4 +10,5 @@
 092-01_falling-market-spike-day-two-rise_1d: not profitable enough [Sharpe 0.481; Sharpe minus holding's Sharpe -0.3269; Calmar 0.3056]
 092-02_falling-market-spike-held-continues_1d: not profitable enough [Sharpe 0.4153; Sharpe minus holding's Sharpe -0.3926; Calmar 0.2258]
 093-01_month-fall-scaled-continuation_1d: not profitable enough [Sharpe -0.4546; Sharpe minus holding's Sharpe -1.262; Calmar -0.1861]
+093-02_month-fall-continuation-peaks-moderate_1d: not profitable enough [Sharpe -0.4945; Sharpe minus holding's Sharpe -1.302; Calmar -0.1298]
 094-01_falling-market-low-close-continuation_1d: not profitable enough [Sharpe -0.3718; Sharpe minus holding's Sharpe -1.18; Calmar -0.1485]

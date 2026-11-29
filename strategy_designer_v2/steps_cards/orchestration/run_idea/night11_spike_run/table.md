@@ -17,20 +17,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 091-01.c1.c1_agitated-falling-month-jumps-fade | 091-01.c1_weak-rise-fades-falling-month | plan | inconclusive (+1.49) | not profitable enough (failed: Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Calmar) | - | 7.b: 091-01.c1.c1.b1_falling-month-jumps-fade-wider; 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.88 | 8.0 |
 | 093-01_month-fall-scaled-continuation | - | plan | no effect (-0.99) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 093-01.c1_monthly-slide-falling-week, 093-01.c2_deep-collapse-rebounds; 7.g: no ideas: Across depth, last-day, 5-day, range, body, close-location, profile, weekday and year angles (about 40 cells), the patterns that reach t 2 to 3 are not graded (F5, F6), do not hold across windows (F2), or do not stand out once the number of angles is counted (F3, F4). None is a finding strong enough to carry a new idea. | 1.00 | 8.3 |
 | 094-01_falling-market-low-close-continuation | - | plan | no effect (+0.45) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 094-01.c1_falling-market-low-close-rebound, 094-01.c2_deep-fall-low-close-rebound; 7.g: no ideas: About 60 groupings were examined: close location by day direction, past 1-, 3-, 5-, 10- and 20-day moves, volatility level, weekday, year, coin, window and forecast strength. Two cells (t −2.44 and t 2.48) are expected by chance at that count, and neither is graded or stable across windows (F2, F5). The one with a direction, falling calm continuation, sits in the falling calm short cell, which the map already holds with 11 strategies, so nothing here stands out enough to propose. | 1.15 | 8.8 |
+| 093-02_month-fall-continuation-peaks-moderate | - | plan | inconclusive (+1.15) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 093-02.b1_moderate-month-fall-ten-day-continuation, 093-02.b2_month-fall-hump-more-coins; 7.g: no ideas: Over the depth, the last-day and 5-day moves, volatility, range, close position, weekday, year, trend and agitation profile, coin and window half, no pattern beyond the tested idea rises above |t| ≈ 2.1. With about 80 groupings examined, that is what chance alone gives. The two readings near that level are a choppy-trend continuation after negative depth (t -2.06, 35 days) and a rising-trend continuation (t 2.06), and the rising one is already held in the profile map, so neither supports a new idea. | 1.02 | 9.0 |
 
 ## Consumption
-13 ideas, 12.73 USD, 122.3 minutes in all.
+14 ideas, 13.75 USD, 131.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.30 | 7.8 |
-| step4_backtest | 0.00 | 62.0 |
-| step5_verdict | 2.74 | 10.0 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 1.42 | 8.5 |
+| step4_backtest | 0.00 | 67.1 |
+| step5_verdict | 2.82 | 10.5 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 4.87 | 14.4 |
+| step7_7.g | 5.30 | 15.6 |
 | step7_7.d | 0.00 | 0.0 |
 | step7_7.e | 0.00 | 0.0 |
-| step7_7.b | 0.63 | 17.1 |
+| step7_7.b | 1.01 | 18.4 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.c | 3.19 | 10.1 |
