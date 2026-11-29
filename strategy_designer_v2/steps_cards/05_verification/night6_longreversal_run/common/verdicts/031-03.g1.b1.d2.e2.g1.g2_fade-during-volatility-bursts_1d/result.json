@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of demeaned next-bar return on forecast",
+    "value": 7.562400594379631e-05,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.287069689583946
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and timing gain > 0; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "book timing gain (mean daily return minus position x coin mean daily return)",
+    "value": -0.0006762259942897037,
+    "passed": false
+  },
+  "counts": {
+    "bars with a non-zero forecast": 55085,
+    "bars in regression": 55178
+  },
+  "decided_by": "The slope is positive with t >= 2 but the timing gain is not positive.",
+  "reading": "The 1000-bar minimum is counted on the regression bars (those with a next-bar return in the same window) with a non-zero forecast, and the coin's mean daily return is the mean of all close-to-close daily returns pooled over windows.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.287 (not below 1), 55085 cases (30 needed)",
+    "t_in_idea_direction": 3.287069689583946,
+    "cases": 55085
+  }
+}

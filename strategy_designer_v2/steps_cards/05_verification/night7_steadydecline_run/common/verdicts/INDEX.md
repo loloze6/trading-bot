@@ -1,1 +1,2 @@
+035-02_swing-wide-low-close-rebounds_1d: confirmed (fit: exact) [main: 0.000318219; OLS t, day-clustered 3.00582; independent days 3864, bars with forecast >= 2 48154, bars 55178]
 039-02_agitated-range-fall-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.00335371; t of weighted mean, same-day cases summed (day-clustered) 1.88293; distinct days with forecast > 0 2227, cases (coin-bars with forecast > 0) 10011]
