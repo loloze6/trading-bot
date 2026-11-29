@@ -1,0 +1,126 @@
+{
+  "core": {
+    "net_return_pct": -44.334,
+    "sharpe": -2.92,
+    "max_drawdown_pct": -43.595,
+    "trade_count": 18,
+    "win_rate": 33.33,
+    "avg_trade_net_pnl": -24.641132,
+    "fees_paid": 2.978668,
+    "gross_pnl": -440.561701,
+    "net_pnl": -443.540369,
+    "cost_drag_pct": 0.6761,
+    "forecast_return_corr": 0.225798,
+    "forecast_return_corr_pvalue": 0.013544,
+    "forecast_return_corr_pvalue_block_adjusted": 0.015019,
+    "forecast_return_corr_n_eff": 119,
+    "forecast_return_corr_all_bars": 0.221713,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.016022,
+    "forecast_return_corr_all_bars_n_eff": 121,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 31.94,
+    "sigma_bar_bps": 347.3391,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 443.2423,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 23.959,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "proceed_to_interpretation",
+    "post_backtest_route_rationale": "Active-bar IC=0.2258 (p=0.0150, significant). Edge-to-cost ratio=23.9590 >= 2.0. Signal passes both IC and cost gates.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -1012.5646,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -1012.5646,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 101.2565,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "proceed_to_interpretation",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.2258 (p=0.0150, significant). Edge-to-cost ratio=101.2565 >= 2.0. Signal passes both IC and cost gates.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 122,
+      "avg_forecast": 5.881817,
+      "trade_count": 18,
+      "total_net_pnl": -443.540368
+    }
+  },
+  "forecast_bins": {
+    "10_to_15": {
+      "total_forecasts": 4,
+      "profitable_trades": 1,
+      "success_rate_pct": 25.0,
+      "total_net_pnl_usd": -99.5085,
+      "avg_pnl_per_trade_usd": -24.8771
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 14,
+      "profitable_trades": 5,
+      "success_rate_pct": 35.71,
+      "total_net_pnl_usd": -344.0318,
+      "avg_pnl_per_trade_usd": -24.5737
+    }
+  },
+  "dynamic": {
+    "debug_info.components.absorb_low.last_history_value": {
+      "unknown": {
+        "mean": 0.569927,
+        "std": 0.493628
+      }
+    },
+    "debug_info.components.absorb_low.post_pipeline_value": {
+      "unknown": {
+        "mean": 5.881817,
+        "std": 7.717108
+      }
+    },
+    "debug_info.components.absorb_low.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.absorb_low.weighted_contribution": {
+      "unknown": {
+        "mean": 5.881817,
+        "std": 7.717108
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": -0.00268432,
+      "forward_return_std": 0.03473391,
+      "n_bars": 121,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -63.9268,
+    "sharpe": -1.3637,
+    "sortino": -2.0373,
+    "exposure_pct": 99.1803,
+    "turnover": 7.345899,
+    "n_bars_total": 122,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 67,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
