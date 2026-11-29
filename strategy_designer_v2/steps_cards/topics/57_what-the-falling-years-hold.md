@@ -43,9 +43,11 @@ kind of idea is at fault.
 | 2026-11-29 | Night 11: three runs, 50 USD, on what the mirror test points to in a fall (a sharp rise is given back, twice; a new low rebounds) | the operator ("Go", "Go") | B19's table; cheap; each tests a behaviour a measure supports | a night of four mirror runs (the rule written before asked 3 confirmed of 12; 1 was) |
 
 ## Status and next
-Open. Night 11's reading (`runs/NIGHT11_RUN.md`) answers whether the two behaviours give strategies on real prices.
-Not separated by any record: whether the new way of producing ideas (the analysts read only the years before 2022, on
-9 coins) lowers the yield.
+Open, waiting for the operator. Night 11 (`runs/NIGHT11_RUN.md`, 2026-11-29): 38 ideas on the three behaviours the
+mirror pointed to, none confirmed on a falling-market theme; the low rebound leans the right way on 8 ideas of 8
+without reaching the bar. The point left open is answered: the new way of producing ideas does confirm effects where
+they exist (4 rising-market ideas confirmed beside the theme, 2 candidates). The designer's recommendation: stop the
+falling-market search; decide A2 (a real effect failing Calmar alone in the portfolio).
 
 ## Links
 `runs/B15_RUN.md` to `B19_RUN.md`, `runs/NIGHT10_RUN.md`, `runs/NIGHT11_RUN.md`; working files `57_review/b15/` to

@@ -84,3 +84,50 @@ box, 12 coins. 30 USD. The operator asked what else could bring the night to 50 
 (theme 4 above, the second strong mirror, t 3.20, on 4-hour bars, 20 USD); it starts only on their word.
 - **Third run launched (about 00:45 Paris; the operator: "Go"):** `night11_riserun_run` (branch `night11-riserun`),
   theme 4 above as written before the results, `--budget 20`. The night: 50 USD.
+
+## Reading
+(2026-11-29, about 08:45 Paris; the three runs' `run_idea/<run>/table.json`, the common records, `combine/additions/night11.md`)
+
+**Outcome: N3 on the night's question (nothing confirmed on a falling-market theme), and N2 on what it found beside
+it (two rising-market candidates that add nothing to the portfolio).**
+
+| Run | Theme | Spent (the loop's count, USD) | Tested | Confirmed | Confirmed and profitable | "No effect" | Unclear | Mismatch |
+|---|---|---|---|---|---|---|---|---|
+| `night11_lowrebound_run` | a new low in a fall rebounds (long) | 15.99 of 15 | 8 | 0 | 0 | 2 | 6 | 0 |
+| `night11_spike_run` | a sharp rise in a fall is given back (short) | 15.38 of 15 | 14 | 0 | 0 | 8 | 5 | 1 |
+| `night11_riserun_run` | a run of rising 4h bars in a fall is given back (short) | 20.54 of 20 | 16 (1 more stopped at step 3) | 4, none on the theme | 2, none on the theme | 9 | 2 | 1 |
+| All | | **51.91 of 50** | 38 | 4 | 2 | 19 | 13 | 2 |
+
+- **The low rebound (long):** every one of its 8 ideas leans the idea's way (t +0.5 to +2.19), none reaches the bar
+  on the direction check and its own criterion; none pays. Weaker than the mirror's 4.89, as expected of the most
+  extreme of 12.
+- **The spike given back (short):** not there on real prices: 8 of 14 "no effect" (t -1.21 to +0.86), the best
+  unclear ones at about +1.4. The mirror's one confirmed effect (4.97 on turned prices) does not show as a short.
+- **The run of rising bars (short, 4h):** its theme gave nothing; the run's discoveries left the theme for rising
+  markets and found 4 confirmed ideas there (t +2.59 to +3.86), 2 of them profitable: "after a long run up, a pause,
+  the rise continues" (092-01.e1.e1.e1 and 092-01.e1.e2.e1). Their common records (16 of the 25 coins have 4-hour
+  files): confirmed (t 3.02 and 2.62) and profitable (Sharpe 1.45 and 1.58).
+- **What the night adds to the portfolio (`addition.py`): nothing.** 133 candidates with the night, 131 without; the
+  same 11 strategies, the same numbers every year (2022 +6.7 %, 2025 -1.7 %, 2026 +0.8 %). The run built versions v5
+  and v6 as each candidate arrived (same strategies as v4).
+- **Machinery:** no failed step in any run; 1 measure built (`UpBarShareOfRiseComponent`, 0.81 USD), no existing
+  class changed; 2 step 5 "mismatch" (the backtest did not match its plan: one in each short run). The night ran 1.91
+  USD over its 50 (an idea started is finished). Sessions' own token cost: not readable by them.
+- **The morning merge:** `night_merge`, the three branches by rule (0, 1 and 1 conflicts, the brief index); the
+  register's rebuild failed again (E13: the books' returns are not on this machine), so the two new candidates' pages
+  are those their session wrote; `update.py`: "the list of candidates (133) is that of v6: no new version"; cards 260
+  tests passed, bot 1701 passed.
+
+**Step back: what does it show, and what one change would a practitioner make?**
+- The night answers one open point of topic 57: **the new way of producing ideas does find and confirm effects where
+  they exist.** Run C, left to itself, confirmed 4 rising-market ideas of about 8 on 12 drawn coins. So the search and
+  the test both work; what does not appear is an effect in falling markets.
+- On falling markets the count is now: about 290 ideas from the box alone or from themes (nights 8 to 11, the pilot),
+  the mirror of 12 working strategies, the 13 best short finds on calm and wild coins. The strongest result anywhere
+  is a t of about 2: real for some, never paying.
+- The only sign left is the low rebound's: 8 of 8 leaning the right way, none confirmed. That is what a weak real
+  effect looks like on 12 coins, and a weak effect is what the "falling markets, long" family already holds (16
+  candidates, median t 2.4 on 25 coins, 1 paying).
+- **The one change:** stop buying search in the falling years, this time on the bot's own evidence, and decide A2:
+  whether a real effect that does not pay alone (failing Calmar only) may enter the portfolio for what it adds there.
+  The falling-market effects we have are of that kind; the portfolio's rule is what keeps them out, not the search.
