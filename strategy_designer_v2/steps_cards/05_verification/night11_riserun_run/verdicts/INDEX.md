@@ -13,3 +13,4 @@
 092-01.e1_calm-uptrend-run-pause-continues_4h: no effect (fit: adapted) [main: 0.00283575; t of the mean, cases of one day pooled 0.98338; cases 1324, distinct days 665]
 092-01_long-up-run-pause-continues_4h: no effect (fit: adapted) [main: -0.000861671; t of the mean, cases of one day grouped -0.468837; cases 7503, distinct days 1931, cases runs >= 4 1641, cases runs 1-2 4346]
 093-01_rising-wide-bar-continuation_4h: confirmed (fit: exact) [main: 0.000879039; OLS slope t 3.86034; grid cases 9705, top fifth cases 1941]
+094-01_rising-narrow-bar-fade_4h: confirmed (fit: adapted) [main: 0.000704468; day-clustered t 3.10181; grid bars with forecast < 0 5637, coins with grid bars with forecast < 0 9, in-profile grid bars 9718, days clustered 2722]

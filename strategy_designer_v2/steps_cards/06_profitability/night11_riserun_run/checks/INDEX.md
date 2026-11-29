@@ -13,3 +13,4 @@
 092-01.e1_calm-uptrend-run-pause-continues_4h: profitable enough [Sharpe 1.332; Sharpe minus holding's Sharpe 0.3383; Calmar 1.168]
 092-01_long-up-run-pause-continues_4h: profitable enough [Sharpe 1.309; Sharpe minus holding's Sharpe 0.01924; Calmar 0.9068]
 093-01_rising-wide-bar-continuation_4h: not profitable enough [Sharpe 1.269; Sharpe minus holding's Sharpe -0.02089; Calmar 1.144]
+094-01_rising-narrow-bar-fade_4h: not profitable enough [Sharpe -1.25; Sharpe minus holding's Sharpe -2.54; Calmar -0.2256]

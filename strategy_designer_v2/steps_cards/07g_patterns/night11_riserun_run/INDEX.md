@@ -7,3 +7,4 @@
 092-01.e1_calm-uptrend-run-pause-continues_4h: no ideas: The only long-run continuation (runs of 6-8 bars in rising calm, F1) rests on 2020 alone and on few cases split across coins with no common sign (F2). The run's gain does not grade the move (F3). The falling-market short-run fade (F4) changes sign between years and coins and is already held in the map's falling calm short cell. Hour, weekday, volatility level and the prior day's move show nothing beyond chance across the angles examined (F5).
 092-01_long-up-run-pause-continues_4h: 1 ideas (2 explorations)
 093-01_rising-wide-bar-continuation_4h: 1 ideas, 1 discoveries (2 explorations)
+094-01_rising-narrow-bar-fade_4h: 1 ideas (3 explorations)

@@ -1,15 +1,15 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 19.64 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 20.54 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 094-01_rising-narrow-bar-fade | 7.g discovery | 1 | 0.2135 | 0.1067 | candidate |
-| 2 | 094-02_rising-narrow-down-bar-fade | 7.g discovery | 1 | 0.2135 | 0.1067 | candidate |
-| 3 | 094-03_rising-narrow-up-bar-fade | 7.g discovery | 1 | 0.2135 | 0.1067 | candidate |
-| 4 | 092-02_slow-climb-run-continues-further | 7.g discovery | 3 | 0.2135 | 0.0534 | candidate |
-| 5 | 093-02_rising-wide-down-bar-bought | 7.g discovery | 3 | 0.2135 | 0.0534 | candidate |
-| 6 | 093-03_rising-wide-up-bar-joined | 7.g discovery | 3 | 0.2135 | 0.0534 | candidate |
+| 1 | 094-01.g1_rising-agitated-quiet-bar-fade | 7.g | 2 | 0.121 | 0.0403 | candidate |
+| 2 | 094-02_rising-narrow-down-bar-fade | 7.g discovery | 1 | 0.2111 | 0.1056 | candidate |
+| 3 | 094-03_rising-narrow-up-bar-fade | 7.g discovery | 1 | 0.2111 | 0.1056 | candidate |
+| 4 | 092-02_slow-climb-run-continues-further | 7.g discovery | 3 | 0.2111 | 0.0528 | candidate |
+| 5 | 093-02_rising-wide-down-bar-bought | 7.g discovery | 3 | 0.2111 | 0.0528 | candidate |
+| 6 | 093-03_rising-wide-up-bar-joined | 7.g discovery | 3 | 0.2111 | 0.0528 | candidate |
 | 7 | 091-03.c2_up-run-fades-over-week | 7.c | 1 | 0.1053 | 0.0526 | candidate |
 | 8 | 093-01.d1_rising-excess-width-bar-lift | 7.d | 4 | 0.2511 | 0.0502 | candidate |
 | 9 | 093-01.d2_rising-wide-bar-closing-high | 7.d | 4 | 0.2511 | 0.0502 | candidate |
@@ -32,8 +32,9 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 091-01_up-run-length-reverses-falling | step 2 | 0 | 0.08 | 0.08 | tested: step 5 no effect (+1.25); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) |
 | - | 091-02_up-run-gain-given-back | step 2 | 0 | 0.08 | 0.08 | tested: step 5 no effect (-0.69); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) |
 | - | 091-03_one-sided-rise-share-reverses | step 2 | 0 | 0.08 | 0.08 | tested: step 5 no effect (+0.03); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) |
-| - | 092-01_long-up-run-pause-continues | 7.g discovery | 3 | 0.2135 | 0.0534 | tested: step 5 no effect (-0.47); step 6 profitable enough |
-| - | 093-01_rising-wide-bar-continuation | 7.g discovery | 3 | 0.2135 | 0.0534 | tested: step 5 confirmed (+3.86); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
+| - | 092-01_long-up-run-pause-continues | 7.g discovery | 3 | 0.2111 | 0.0528 | tested: step 5 no effect (-0.47); step 6 profitable enough |
+| - | 093-01_rising-wide-bar-continuation | 7.g discovery | 3 | 0.2111 | 0.0528 | tested: step 5 confirmed (+3.86); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
+| - | 094-01_rising-narrow-bar-fade | 7.g discovery | 1 | 0.2111 | 0.1056 | tested: step 5 confirmed (+3.10); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) |
 | - | 091-01.c1_long-up-runs-keep-rising | 7.c | 1 | 0.1053 | 0.0526 | tested: step 5 mismatch; step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar, Trades per day) |
 | - | 091-02.c1_up-run-gain-fades-in-a-day | 7.c | 1 | 0.1053 | 0.0526 | tested: step 5 no effect (+0.36); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) |
 | - | 091-03.c1_up-run-fades-next-day | 7.c | 1 | 0.1053 | 0.0526 | tested: step 5 inconclusive (+3.03); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) |

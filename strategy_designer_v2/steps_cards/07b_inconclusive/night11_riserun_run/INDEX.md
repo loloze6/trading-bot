@@ -13,3 +13,4 @@
 092-01.e1_calm-uptrend-run-pause-continues_4h: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 092-01_long-up-run-pause-continues_4h: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 093-01_rising-wide-bar-continuation_4h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+094-01_rising-narrow-bar-fade_4h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)

@@ -20,23 +20,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 091-03.c1_up-run-fades-next-day | 091-03_one-sided-rise-share-reverses | plan | inconclusive (+3.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 091-03.c1.b1_large-unbroken-rise-fades; 7.g: no ideas: The only graded pattern that stands out, a fade after a large one-day rise in a falling agitated market (F3), repeats the bounce-fade strategies the profile map already holds there (falling agitated short: 074-01.g1.d1, 060-01.g1.d2.d1 and the 074-01 family). The rising agitated reversal (F4) is the held rebound-after-falls family. The run-length effect itself is neither graded (F1) nor steady across years (F2). The empty choppy agitated short cell shows no signal on 114 cases (F6), and hour and weekday show nothing beyond chance (F7). So no new pattern here earns an idea. | 1.34 | 18.5 |
 | 091-03.c1.b1_large-unbroken-rise-fades | 091-03.c1_up-run-fades-next-day | plan | no effect (-0.84) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 091-03.c1.b1.c1_falling-market-one-day-bounce-fades, 091-03.c1.b1.c2_agitated-downtrend-bounce-fades, 091-03.c1.b1.c3_big-up-bar-fades; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.25 | 19.5 |
 | 093-01_rising-wide-bar-continuation | - | plan | confirmed (+3.86) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.d: 093-01.d1_rising-excess-width-bar-lift, 093-01.d2_rising-wide-bar-closing-high, 093-01.d3_rising-wide-bar-four-day-lift; 7.g: 093-01.g2_rising-wide-indecisive-bar-lift | 1.36 | 20.6 |
+| 094-01_rising-narrow-bar-fade | - | plan | confirmed (+3.10) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Mean daily return, on days in a position, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 094-01.g1_rising-agitated-quiet-bar-fade | 0.91 | 18.8 |
 
 ## Consumption
-16 ideas, 17.14 USD, 347.7 minutes in all.
+17 ideas, 18.05 USD, 366.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.91 | 13.1 |
-| step4_backtest | 0.00 | 241.9 |
-| step5_verdict | 2.78 | 10.8 |
-| step6_check | 0.00 | 1.0 |
+| step3_plan | 3.02 | 13.7 |
+| step4_backtest | 0.00 | 257.2 |
+| step5_verdict | 2.96 | 11.5 |
+| step6_check | 0.00 | 1.1 |
 | chart_files | 0.00 | 0.7 |
-| step7_7.g | 4.33 | 13.5 |
+| step7_7.g | 4.96 | 15.3 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.d | 0.67 | 2.0 |
 | step7_7.b | 0.90 | 2.2 |
 | step7_7.e | 1.82 | 5.5 |
 | step7_7.c | 3.73 | 12.1 |
 | common_record | 0.00 | 42.4 |
-| similarity_check | 0.00 | 0.5 |
+| similarity_check | 0.00 | 0.7 |
 | portfolio_update | 0.00 | 2.1 |
