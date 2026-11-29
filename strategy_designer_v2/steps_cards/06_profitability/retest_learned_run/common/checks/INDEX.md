@@ -1,1 +1,2 @@
 022-04_signal-weights-carry-forward.b1_nearness-power-turns-around.g1_range-expansion-precedes-rises.d1_range-expansion-in-uptrends.b1_range-expansion-uptrend-more-coins_1d: profitable enough [Sharpe 1.454; Sharpe minus holding's Sharpe 0.3785; Calmar 1.327]
+022-04_signal-weights-carry-forward.b1_nearness-power-turns-around.g1_range-expansion-precedes-rises.d2_wide-range-days-lead-rises.b1_range-versus-norm-both-sides.g1_wide-falling-days-rebound.d1_wide-falling-days-long-only_1d: not profitable enough [Sharpe 0.9193; Sharpe minus holding's Sharpe -0.1122; Calmar 0.6569]
