@@ -1,6 +1,6 @@
 ---
 instruments: XRP, DOT, XMR, INJ, FIL, DOGE, BTC, TRX
-profile: falling calm
+regime: falling calm
 side: short only
 ---
 In a falling, calm market, the more a coin's recent trading volume sits on its down days rather than its up days, the further it keeps falling over the following days. The decline is driven by sellers who have reasons to leave but are not forced. These are underwater holders, funds trimming a losing position and early buyers taking what is left. Because nothing forces them, they spread their selling over many sessions. They sell harder when price slips, which lets them place size into trailing stops and into weak bids, and they hold back on up days.

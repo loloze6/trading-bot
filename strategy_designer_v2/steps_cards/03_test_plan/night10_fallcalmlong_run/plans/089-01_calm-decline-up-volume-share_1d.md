@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, the share of the last 20 daily bars' volume traded on up-close days minus 0.5 (`UpDayVolumeShareComponent`, period 20, form "centred"). It is standardised against its own past 60 values and then clipped at 0, so the brief's long-only rule holds. The forecast is positive and grows linearly as more than half the recent volume falls on up days. It is zero when half or less does. Code keeps it flat outside the falling calm profile.
 Config: 089-01_calm-decline-up-volume-share_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The slope of the 5-bar forward return on the forecast. The return is close[t+5]/close[t]-1 minus the coin's mean 5-bar return over all its windows. The sample is the bars of a non-overlapping 5-bar grid in each window, taken only where the bar is inside the profile, with the forecast at 0 included. The measure is the OLS t of that slope.

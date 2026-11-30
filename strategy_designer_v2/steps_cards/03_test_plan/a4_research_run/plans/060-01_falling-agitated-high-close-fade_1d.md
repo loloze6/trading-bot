@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast uses the day's signed close location, (2 x (close − low) / (high − low) − 1), from DonchianBreakoutComponent with period 1, source high_low and exclude_current 0. This value is 0 at mid-range and +20 at the high. The regime detector selects a regime only when this location is 0 or above, so the close is in the upper half of the range. Inside that regime the location is standardised over 60 bars, clipped at 0 and negated. The forecast is therefore 0 at mid-range and becomes a larger short as the close nears the day's high, capped at -20. It is never positive. It is 0 on lower-half closes and outside the falling-agitated profile, which code adds.
 Config: 060-01_falling-agitated-high-close-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: A case is a bar with a forecast below 0. For each case, take the coin's next-day return minus its mean daily return over all windows, with the sign flipped for the short. Report the mean of this excess and its t, with cases on the same day summed into one piece of evidence.

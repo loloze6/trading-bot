@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast ranks and sizes bars by the idea's own ratio, inside the idea's own profile, over the idea's horizon.
 Forecast: One component, MeanBarRangeRatioComponent with long_period 104 and short_period 14. It is the mean daily high-low range over the last 104 days divided by the same mean over the last 14 days, so it rises as the last 14 days quiet against the 90 before them. It is standardised over its past 104 values (min_periods 26), which gives about +10 at its usual level. The value is higher, up to 20, when the recent ranges are narrower than usual, and lower, toward 0, when they are wider. The forecast is always positive (long only) and grows smoothly with calmness. The profile code keeps the book flat outside rising markets.
 Config: 035-02_rising-market-narrowing-ranges-rise_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the in-profile bars with forecast > 0, on each window's non-overlapping 3-bar grid. Each case is the coin's 3-day return minus that coin's mean 3-day return over all windows. Compare the cases in the top third of forecast (calmest) with those in the bottom third (widest), using Welch's t of top minus bottom.

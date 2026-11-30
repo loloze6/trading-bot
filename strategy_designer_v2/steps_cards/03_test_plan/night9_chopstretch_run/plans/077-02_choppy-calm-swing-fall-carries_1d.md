@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book shorts only after large swing-scaled 14-day falls in choppy calm markets, sized by the fall, and is judged on the next 7 days.
 Forecast: The forecast uses `VolatilityScaledReturnComponent` (`period` 14, `vol_period` 30). This is the 14-day return divided by the 30-day daily-return standard deviation times sqrt(14). The regime detector reads the same measure and sends a bar to `mean_reversion` only when it is -2 or lower; every other bar is flat. The choppy calm profile is added by code. Inside the regime the forecast is the measure standardised over its last 60 values (`min_periods` 20), clipped at 0. It is negative (short) and grows in size with the swing-scaled fall, up to the -20 cap. It is zero outside the situation and never long.
 Config: 077-02_choppy-calm-swing-fall-carries_1d_config.json
-Profile: choppy calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: The cases are short signals: a fall of the forecast of at least 2 points, read once per 7-bar grid cell of each window. For each case, take the coin's 7-day return from the signal bar's close minus the coin's normal 7-day drift (all windows), signed for a short. The measure is the mean of these unusual moves and its t, with cases on the same day taken together.

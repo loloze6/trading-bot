@@ -1,8 +1,8 @@
 ---
 brief: 089_falling-calm-up-volume-lean
 instruments: BCH, ETH, ZEC, AAVE, FIL, DOGE, ALGO, XMR
-profile: falling calm
-profile: falling calm
+regime: falling calm
+regime: falling calm
 side: long
 ---
 Idea: In a falling, calm market, the higher a coin's average up-day volume over the last 20 days compared with its average down-day volume over the same days, the more the coin rises over the next 5 days.

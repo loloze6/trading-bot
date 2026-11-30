@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own product with the idea's sign, inside the idea's profile, held for its one-day horizon.
 Forecast: One component, CloseOffMidRangeInUsualMovesComponent with vol_period 30. It computes 2 x (close − mid-range) / close / s, where s is the 30-day standard deviation of daily returns. This is the close's distance from the day's middle times the day's range in usual daily moves. The value is standardised over its past 60 values (min_periods 20), then negated. The forecast is long after a day closing below its middle and short after one closing above it. It is 0 at mid-range, and its size grows with both the distance from the middle and the day's width. No regime of its own: step 3's code adds the choppy agitated profile and keeps the book flat outside it.
 Config: 077-03_choppy-agitated-close-position-reversal_1d_config.json
-Profile: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The least-squares slope of the next-day excess return on the forecast, over bars with a non-zero forecast. The excess return is close[t+1]/close[t] − 1 minus the coin's mean daily return over all windows. The slope's t is computed with the cases of one day taken together.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures whether 3-day returns in falling markets grow as the range-to-swing ratio shrinks, which is the idea's claim.
 Forecast: Inside the falling profile, which code adds, the forecast reads the day's high-low range divided by the close and by the std of the last 30 daily returns (RangeInReturnStdComponent, vol_period 30). That ratio is standardised against its past 60 values (about +10 at its usual size) and negated. A constant of +10 is added at equal weight, so the forecast is (10 − x)/2. It is positive when the day is narrower than usual and grows to about +5 for a day with almost no range. It is 0 at the usual width and negative, down to −5, on unusually wide days. The size changes smoothly with the ratio and has no threshold.
 Config: 043-01_falling-market-narrow-day-rise_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the non-overlapping 3-bar grid in each window, on bars with a nonzero forecast (inside the falling profile). Regress the coin's 3-day forward return, minus its normal 3-day drift over all windows, on the forecast; report the slope's t.

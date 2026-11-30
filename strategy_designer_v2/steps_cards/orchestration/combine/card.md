@@ -2,7 +2,7 @@
 
 (Function card, `../../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt or model sections. It replaces the draft
 `../../topics/44_review/COMBINATION_STEP_DRAFT.md`, whose evidence E1 to E10 it keeps. Designed with the operator on
-2026-11-25 (next steps P6b): "a logical reading mechanism of profile, to allow the best combination without
+2026-11-25 (next steps P6b): "a logical reading mechanism of regime, to allow the best combination without
 overfitting"; then "regimes do not overlap, so why split the money?"; "one side does not mean we should exclude it:
 deciding so would be overfitting"; "go, let's try and iterate if necessary".)
 
@@ -10,14 +10,14 @@ deciding so would be overfitting"; "go, let's try and iterate if necessary".)
 **From every strategy the research has proven, which portfolio uses, in each kind of market, the strategies that
 trade there, without any choice tuned on results, and does it hold on data nobody used to build it?**
 Why: P4's 20 strategies, combined at equal capital without regard to where they trade, held on 2016-17 and lost on
-2026 (`runs/PORTFOLIO_UNSEEN_RUN.md`); night 7 made strategies that trade in one market profile (topic 49), and P10b's
+2026 (`runs/PORTFOLIO_UNSEEN_RUN.md`); night 7 made strategies that trade in one regime (topic 49), and P10b's
 map portfolio earned on 2026 (Sharpe 0.29 against -0.73), but its choice saw 2026.
 
-## The words (`../../common/market_profile.md`)
-- **A box:** a market profile (six) and a side (long or short): twelve boxes.
+## The words (`../../common/regime.md`)
+- **A box:** a regime (six) and a side (long or short): twelve boxes.
 - **A strategy's presence in a box:** the share of its coin-days in a position that fall in that box (the coin's own
-  profile that day; the position's sign).
-- **Its times the market:** that presence divided by the market's own share of the profile (all coin-days of the same
+  regime that day; the position's sign).
+- **Its times the market:** that presence divided by the market's own share of the regime (all coin-days of the same
   coins and dates). About 1: the strategy trades there as often as the market is there (it does not choose); 5: it
   chooses that market (night 7's 038-01: 81 % of its days in "falling agitated", against 16 % for the market).
 
@@ -28,7 +28,7 @@ map portfolio earned on 2026 (Sharpe 0.29 against -0.73), but its choice saw 202
 | 2 | **Admit:** step 5 confirmed, step 6 profitable enough, and its mean daily return on its days in a position inside its boxes above 0 | it must earn where it is placed | 0 |
 | 3 | **One per family** (strategies descending from the same first idea of a brief): the fewest generations, then the earliest made | variants of one idea are one bet (E4: 5 of one family combined, Calmar 0.70; 5 families, 0.80); the choice uses no result | none |
 | 4 | **Unrelated:** strategies taken in brief order; one enters if its daily returns correlate under 0.5 with every strategy already in that shares a box with it | two related strategies are one bet twice (E5: at 0.64 to 0.71, no gain from combining); the order uses no result | **0.5**: one explains less than a quarter of the other's moves |
-| 5 | **Weights:** each strategy runs at 1 ÷ the number of strategies in its most crowded box, of its own size; fixed once | on a day a coin is in one profile only, so strategies of different profiles never hold the same coin at once: their money is not split; strategies sharing a box are, so that a box never holds more than one full strategy | 1 ÷ n |
+| 5 | **Weights:** each strategy runs at 1 ÷ the number of strategies in its most crowded box, of its own size; fixed once | on a day a coin is in one regime only, so strategies of different regimes never hold the same coin at once: their money is not split; strategies sharing a box are, so that a box never holds more than one full strategy | 1 ÷ n |
 | 6 | **Judge:** the portfolio's daily return is, coin by coin, the weighted sum of its strategies' returns, then the mean over coins; step 6's measures on the folds; then the unseen coins (next steps 1u), compared once with two portfolios fixed now: (a) every strategy admitted by rules 2 to 4 at equal weight, (b) P10b's map (P10a's rule, without sides); then the sealed holdout, once, for the chosen version; every version tried stays listed | a choice judged on the data it was chosen on proves nothing; the list of versions shows any search | holds: Sharpe after costs above 0 |
 
 **What keeps it from overfitting:** no number is chosen from results (10 %, 0.5 and 1 ÷ n are fixed on this card
@@ -36,7 +36,7 @@ before any portfolio is built); no strategy is weighted or dropped by its result
 comparison with (a) and (b) is made once and recorded whatever it shows; the holdout is opened once.
 
 **Shown, not ruled** (visibility): how often, coin-day by coin-day, the strategies' positions add up to more than one
-full position (strategies in a wider profile, such as "agitated", overlap with a narrower one, such as "falling
+full position (strategies in a wider regime, such as "agitated", overlap with a narrower one, such as "falling
 agitated").
 
 **Parked** (topic 53, option D): moving the money each day to the strategies that hold a position that day (more
@@ -129,10 +129,10 @@ python3 orchestration/combine/helper/update.py --measure-again VERSION [VERSION 
 python3 orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]    # A8: what a run or batch adds
 python3 orchestration/combine/helper/final_test.py VERSION --python VENV_PYTHON   # step 12, once per final group
 ```
-Why this cannot leak: it reads finished records after the fact; each day's profile uses closes up to that day.
+Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day.
 
 ## Done when
-The box reader's tests pass (hand-made records whose boxes are known); on night 7's specialists it gives the profile
+The box reader's tests pass (hand-made records whose boxes are known); on night 7's specialists it gives the regime
 their idea names; a first version is built and judged on the unseen coins against (a) and (b).
 
 Steps 10 to 12: their tests pass on hand-made records (`helper/test_update.py`: a changed list builds a version, an

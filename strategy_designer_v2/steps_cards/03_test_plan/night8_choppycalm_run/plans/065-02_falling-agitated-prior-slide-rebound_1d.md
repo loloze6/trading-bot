@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's slide depth and nothing else, held for one day inside the profile, so a confirm or a reject is about the idea.
 Forecast: The forecast uses one indicator, VolatilityScaledReturnComponent with period 4, lag 1, vol_period 20 and vol_lookback 365. Its value is the return from close[t-5] to close[t-1], the four days before the latest day. It is divided by the coin's past-year average 20-day swing, which changes slowly, so the reading stays close to a percent depth. The value is standardised against its own past 386 values, then negated and clipped at 0. The forecast is therefore zero when those four days did not fall. It is positive after a fall, and it grows in proportion to the depth of the fall, up to the cap of 20. The latest day's own move does not enter the forecast. The forecast is long only. Code keeps the book flat outside the falling agitated profile.
 Config: 065-02_falling-agitated-prior-slide-rebound_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The slope of the next-day excess return on the forecast, pooled over all coins and over bars with forecast > 0. The excess return is close[t+1]/close[t]-1 minus the coin's mean daily return over all windows. The t uses standard errors clustered by day.

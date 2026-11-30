@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's swing-scaled rise, and it is held for the idea's 14 days inside the profile the idea names.
 Forecast: The forecast uses VolatilityScaledReturnComponent with period 20 and vol_period 20. It is the 20-day return divided by (the 20-day standard deviation of daily returns × √20), which is the rise counted in the coin's own daily swings. The value is standardised over its past 60 values (min_periods 20), then clipped at 0. The forecast is positive and grows linearly with the swing-scaled rise. It is 0 when the 20-day return is zero or negative. It never goes short. The code adds the rising profile, so the book is flat outside rising markets.
 Config: 040-01_rising-swing-scaled-weeks-rise-continues_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 14 bars
 - Main measure: On each window's non-overlapping 14-bar grid, take every bar in the profile with forecast > 0. Measure the coin's 14-bar forward return minus the coin's mean 14-bar return over all its windows. Find the slope of this excess return on the forecast (least squares), with its t. Group cases by day: a day's deviations are summed.

@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast uses one indicator, DistanceFromHighComponent with period 30, source close, bar t included, extreme "low" and form "proximity" (power 1). It reads 1 / (1 + D), where D is the close's distance in percent above the lowest close of the past 30 days. The reading is 1 at the low and falls quickly toward 0 as the close rises away from it. It is standardised against its own past 60 values, then negated. The forecast is therefore always zero or below, and it is short only. It is near zero for closes far above the low and grows smoothly in size as the close nears the low, up to the -20 cap. It is never positive. The book is flat outside the choppy profile, which code adds.
 Config: 092-02_choppy-range-low-breakdown-fall_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is the non-overlapping 5-bar grid of each window, taking bars with forecast below 0. For each case, the short gain is (-forecast / 10) x -(5-day return minus the coin's mean 5-day return over all windows). The measure is the mean of this gain over the cases, with its t (day-grouped) and the count of cases.

@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast uses PriorDownRunOnUpCloseComponent (max_bars 30). It reads n, the number of down closes that today's up close breaks, and is 0 on every other bar. The regime detector selects mean_reversion only when n is 2 or more. On every other bar the regime is unknown, which is set to null, so the book is flat. Inside the regime the forecast is -n standardised against the mean absolute value of the last 60 stored values. Those stored values are mostly zeros, and run-ending days are about 1 bar in 4. The target is therefore 2, which puts a typical event on the forecast scale. A run of 2 gives about -8, 3 about -12, 4 about -16, and 5 or more reaches the -20 cap. The forecast is never positive (short only), and it is 0 outside the event and outside the falling profile.
 Config: 074-01_falling-market-run-break-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On bars where the forecast is below 0, take minus the next-day return (close[t+1]/close[t]-1) minus the coin's mean daily return over all windows, so the mean is the short-side unusual move. Its t clusters same-day cases across coins.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's scaled rise, inside its profile, betting on the next-day fall in proportion.
 Forecast: The component is VolatilityScaledReturnComponent with period 1 and vol_period 30. It gives the day's return divided by the std of the last 30 daily returns. It is standardised over its past 60 values (min 20), then negated, then clipped at a maximum of 0. The forecast is 0 on down and flat days. On up days it is negative (short), and its size grows linearly with the rise in usual daily moves. It stays inside the falling agitated profile, which code adds, and is flat elsewhere.
 Config: 047-03_falling-agitated-scaled-rise-giveback_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Use the bars with forecast below 0. Regress the coin's next-day return, minus its mean daily return over all windows, on abs(forecast). Read the t of the slope, with the cases of one day grouped together.

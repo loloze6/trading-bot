@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, `DownStreakLossInUsualMovesComponent` with `side` "up", `base` "start", `window` 180 and `max_bars` 180. Its value is the gain of the current run of higher closes, from the close before the run to now, divided by the mean absolute 4h move of the last 180 bars (30 days). It is 0 on any bar that did not close up. It is standardised against its own past 181 values (min_periods 45) and negated. The forecast is therefore 0 off a run and negative during one, and the short grows with the run's total gain, up to the cap of -20. It is never positive (short only). There is no regime condition of its own: code adds the falling profile.
 Config: 091-02_up-run-gain-given-back_4h_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 18 bars
 - Main measure: The cases are bars with a negative forecast, on the 18-bar grid of each window. For each case, take the coin's 18-bar forward return minus the coin's mean 18-bar return over all windows. The measure is the slope of that excess return on the forecast's size (|forecast|), with its t (cases of one day taken together).

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the 7-day fall itself and the book holds 7 days, so a forward rise that grows with it confirms the idea, and a forward fall that grows with it rejects it.
 Forecast: The forecast is the coin's 7-bar return in percent (PriceEvolutionComponent, period 7). It is standardised against its own last 60 values, so a usual-sized move reads about 10. It is negated so that a fall reads positive, then clipped at 0 so it is long only. On a bar where the coin fell over the past 7 days the forecast is positive and grows smoothly with the size of the fall. On a bar where the coin rose or was flat over 7 days it is zero. The code adds the choppy agitated profile, so the book is flat outside that profile.
 Config: 032-02_choppy-agitated-weekly-fall-reverts_1d_config.json
-Profile: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: Use grid cells every 7 bars within each window, keeping only cells with forecast > 0. For each cell, take the coin's 7-bar forward return minus its normal 7-bar drift (the mean over all its windows). Regress that excess return on the forecast and read the slope's t. Cases on the same day are summed into one piece of evidence.

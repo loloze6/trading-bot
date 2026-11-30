@@ -16,7 +16,7 @@ written. Prints one line: what it did.
 writes `measured_again.json` beside its untouched `measures.json` and its INDEX line.
 Holding (step 11's bar) is read from the coins' daily data files on the portfolio's coin-days (the card, "Holding is
 one number"). Why this cannot leak: the closes are read after the fact, for a comparison; no decision uses them.
-Why this cannot leak: it reads finished records after the fact; each day's profile uses closes up to that day; no
+Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day; no
 rule reads a result beyond step 6's answer (the book's kind) and the sign of a book's return in its boxes.
 """
 import argparse, json, re, subprocess, sys
@@ -82,7 +82,7 @@ def cells(rows, keys, data=bx.DATA):
         if res is None:
             out.append({"key": k, "status": "no record on this machine"}); continue
         for (p, s), v in res["cells"].items():
-            out.append({"key": k, "run": r["run"], "id": r["id"], "side": r.get("side"), "profile": p, "box_side": s,
+            out.append({"key": k, "run": r["run"], "id": r["id"], "side": r.get("side"), "regime": p, "box_side": s,
                         **{n: (round(x, 5) if isinstance(x, float) else x) for n, x in v.items()},
                         "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"],
                         "days_held": res["days_held"]})
@@ -214,7 +214,7 @@ def select(keys, rows, data=bx.DATA, c=None):
     """Rules 1 to 5 on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
     boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
-    known = c[c.profile.notna()] if "profile" in c.columns else c.iloc[0:0]
+    known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
         return c, {}, {}, {}, [f"not admitted (no record on this machine): {k}" for k in keys]
     return (c, *cb.choose([rows[k] for k in keys], known, related=related_on(rows)))

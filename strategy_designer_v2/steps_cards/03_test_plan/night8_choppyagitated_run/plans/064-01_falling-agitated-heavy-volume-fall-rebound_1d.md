@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is long only on heavy-volume down days in the profile, sized by relative volume, so the record can confirm or reject the next-day rise and its growth with volume.
 Forecast: The forecast is active only on a down day (1-day return below 0) whose volume is above the mean of the prior 20 days' volumes. The profile vetoes keep it inside falling agitated. On those bars the forecast is the volume ratio minus 1, standardised (window 60, min_periods 20) and clipped at 0. It is long only. It starts at 0 when volume just equals its average and grows with how much heavier the day's volume is. On every other bar it is 0 (flat).
 Config: 064-01_falling-agitated-heavy-volume-fall-rebound_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Over the case bars (forecast > 0, the regime `mean_reversion`), take each case's excess next-day return: close[t+1]/close[t] − 1 minus the coin's mean daily return over all its windows. Regress it on the forecast, within windows. Compute the slope's t with cases grouped by day: cases on several coins the same day count as one.

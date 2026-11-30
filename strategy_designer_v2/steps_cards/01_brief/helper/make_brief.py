@@ -19,7 +19,7 @@ import target_box  # noqa: E402  (a run's target box, part of the brief's theme:
 import coins  # noqa: E402  (a run's data use and the coin groups: common/data_use.md, common/coins.md)
 
 HERE = Path(__file__).resolve().parent
-KEYS = {"venue", "instruments", "bar", "period", "side", "source", "profile"}   # profile: a boxed run's brief (B2.1)
+KEYS = {"venue", "instruments", "bar", "period", "side", "source", "regime"}   # regime: a boxed run's brief (B2.1)
 MAX_THEORY_WORDS, MAX_INDEX_WORDS, ATTEMPTS = 900, 100, 3   # guards against a runaway answer, not length rules
 INSTRUMENTS_KEY = "- instruments: the coins or pairs\n"      # the header key step 1 is not asked for in the new data use
 

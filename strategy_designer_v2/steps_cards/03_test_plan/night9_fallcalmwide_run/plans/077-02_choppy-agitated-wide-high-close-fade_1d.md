@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is short only on wide high-closing days, sized by width and nearness to the high, so its next-day result answers the idea either way.
 Forecast: The forecast is zero unless the day is wide and closes near its high. A wide day has a range at or above the mean daily range of the last 30 days. Near its high means the close sits in the top quarter of the day's range. Only bars inside the choppy agitated profile count; code adds the profile vetoes. On such days the forecast is short. It is the equal-weight mean of two standardised readings, each negated. The first is the day's range in units of the 30-day standard deviation of daily returns. The second is the close location in the range, where 1 means the close is at the high. Each is standardised over 60 bars with min_periods 20. The forecast is never positive. It grows in size as the day gets wider against its swing and as the close nears the high, and it is capped at -20.
 Config: 077-02_choppy-agitated-wide-high-close-fade_1d_config.json
-Profile: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Each case is a short bet (a fall of the forecast of at least 2 points). For each case, take the coin's next-bar return minus its normal daily drift over all windows, signed for the short. Average these unusual moves and compute their t, with cases on the same day counted as one.

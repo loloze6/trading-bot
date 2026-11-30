@@ -34,14 +34,14 @@ def test_an_idea_rests_on_existing_findings():
     assert ideas == [] and none == "the effect is not there"
 
 
-def test_an_idea_may_name_one_market_profile():
-    # topic 49: one of the six profiles, or none; any other text is refused
-    ideas, _ = a.parse_ideas("idea: X rebounds.\nconsequence: buy.\nname: x\nfrom: F1\nside: long\nprofile: falling, agitated\n", F)
-    assert a.profile_name(ideas[0]["profile"]) == "falling agitated"
-    ideas, _ = a.parse_ideas("idea: X rebounds.\nconsequence: buy.\nname: x\nfrom: F1\nside: long\nprofile: none\n", F)
-    assert a.profile_name(ideas[0]["profile"]) is None
-    with pytest.raises(ValueError, match="a market profile"):
-        a.parse_ideas("idea: X rebounds.\nconsequence: buy.\nname: x\nfrom: F1\nside: long\nprofile: a bear market\n", F)
+def test_an_idea_may_name_one_market_regime():
+    # topic 49: one of the six regimes, or none; any other text is refused
+    ideas, _ = a.parse_ideas("idea: X rebounds.\nconsequence: buy.\nname: x\nfrom: F1\nside: long\nregime: falling, agitated\n", F)
+    assert a.regime_name(ideas[0]["regime"]) == "falling agitated"
+    ideas, _ = a.parse_ideas("idea: X rebounds.\nconsequence: buy.\nname: x\nfrom: F1\nside: long\nregime: none\n", F)
+    assert a.regime_name(ideas[0]["regime"]) is None
+    with pytest.raises(ValueError, match="a regime"):
+        a.parse_ideas("idea: X rebounds.\nconsequence: buy.\nname: x\nfrom: F1\nside: long\nregime: a bear market\n", F)
 
 
 def test_an_idea_off_the_theme_is_a_discovery_written_for_step_1():
@@ -70,7 +70,7 @@ def test_shared_files_are_pasted_where_a_prompt_names_them():
     out = a.with_common("before\n{{DATA_AVAILABLE}}\nafter")
     assert "{{" not in out and "BTC, ETH, LTC" in out
     for line in sorted(Path(a.STEPS).glob("07?_*/helper/line_prompt.md")):
-        assert "{{" not in a.with_common(line.read_text().replace("{{PROFILE_MAP}}", a.profile_map())), line
+        assert "{{" not in a.with_common(line.read_text().replace("{{REGIME_MAP}}", a.regime_map())), line
 
 
 def test_line_7d_runs_only_on_a_confirmed_idea_whose_book_does_not_pay():
@@ -140,12 +140,12 @@ def test_explorations_see_the_exploration_folds_only(tmp_path):
     assert "w7" in summary and "w18" in summary and "w19" not in summary and "(w1," not in summary
 
 
-def test_lines_e_and_g_read_the_profile_map():
-    """Next steps 1q (2026-11-25): the two lines that write discoveries are given the profile map."""
+def test_lines_e_and_g_read_the_regime_map():
+    """Next steps 1q (2026-11-25): the two lines that write discoveries are given the regime map."""
     for line in ("07e_profitable_unproven", "07g_patterns"):
         t = (Path(a.STEPS) / line / "helper" / "line_prompt.md").read_text()
-        assert "{{PROFILE_MAP}}" in t and "[THE PROFILE MAP]" in t
-    assert "{{PROFILE_MAP}}" not in a.with_common((Path(a.STEPS) / "07g_patterns" / "helper" / "line_prompt.md").read_text().replace("{{PROFILE_MAP}}", a.profile_map()))
+        assert "{{REGIME_MAP}}" in t and "[THE REGIME MAP]" in t
+    assert "{{REGIME_MAP}}" not in a.with_common((Path(a.STEPS) / "07g_patterns" / "helper" / "line_prompt.md").read_text().replace("{{REGIME_MAP}}", a.regime_map()))
 
 
 def test_every_idea_states_its_side():

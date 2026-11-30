@@ -40,7 +40,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(cb, "STEPS", tmp_path); monkeypatch.setattr(cb, "FUNC", func); monkeypatch.setattr(cb, "REG", reg)
     monkeypatch.setattr(up, "PORTFOLIOS", func / "portfolios"); monkeypatch.setattr(ft, "MARKS", func / "final_tests")
     monkeypatch.setattr(up.bx, "DATA", data)
-    bx.profiles.cache_clear()
+    bx.regimes.cache_clear()
     return {"root": tmp_path, "days": days, "data": data, "close": close, "reg": reg, "func": func}
 
 

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is exactly the depth below the average in usual moves, inside the agitated profile, held for the idea's 10 days.
 Forecast: The forecast is the distance of the close from its 20-day simple average, divided by the standard deviation of the last 20 daily returns. It is standardised over its past 60 values (min 20), then negated and clipped at 0. So it is 0 when the close is at or above the average. It is positive and grows linearly as the close sits more usual moves below the average, capped at 20. It is never negative (long only). Outside the agitated profile, code keeps the book flat.
 Config: 074-01_agitated-stretch-below-rebounds_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 10 bars
 - Main measure: The slope of the coin's 10-bar forward return, minus its normal drift (its mean 10-bar return over all windows), on the bar's forecast. It is measured over the non-overlapping 10-bar grid bars where the forecast is above 0. The t is computed with cases on the same day pooled.

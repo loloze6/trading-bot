@@ -11,13 +11,13 @@ can confirm or reject. Every idea:
 - is graded: the stronger its situation, the larger the move that follows. A market condition (a regime) may limit
   where it holds, but inside it the effect is still graded; never a fixed threshold, or a condition alone, that turns
   a position on or off;
-- names at most one market profile, when its theory says the effect lives in one kind of market: which way the coin
-  has been going and how much it has been swinging. It names, from the market-profile definition, only what its
+- names at most one regime, when its theory says the effect lives in one kind of market: which way the coin
+  has been going and how much it has been swinging. It names, from the regime definition, only what its
   theory implies: its trend and its agitation ("in a falling, agitated market"), its trend only ("in a choppy
-  market") or its agitation only ("in an agitated market"), in the idea and on its own `profile:` line.
+  market") or its agitation only ("in an agitated market"), in the idea and on its own `regime:` line.
   A condition on the coin's general state over the past weeks (which way it has been going, how much it has been
-  swinging) is written as one of these profiles; what happened in the last days stays the idea's situation. An idea
-  that names none acts in every profile;
+  swinging) is written as one of these regimes; what happened in the last days stays the idea's situation. An idea
+  that names none acts in every regime;
 - states its side: what it bets when its situation occurs. `long`: the price rises after it, so a trader would buy;
   `short`: the price falls after it, so a trader would sell; `both`: its situation goes either way and the move
   follows it (a rise after one, a fall after the other). On its own `side:` line;

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is short only on up days, sized by the scaled rise, and held 3 days, so its gains measure exactly the claimed fall.
 Forecast: The indicator is `VolatilityScaledReturnComponent` with period 1 and vol_period 30: the day's return divided by the standard deviation of the last 30 daily returns. It is standardised over its past 60 values, negated, and clipped at a maximum of 0. On a down or flat day the forecast is 0. On an up day it is negative (short), and its size grows linearly with the rise in usual daily moves. A rise of the usual absolute size gives about -10, and the forecast is capped at -20. Step 3's code keeps the book flat outside the falling agitated profile.
 Config: 047-02_falling-agitated-scaled-rise-fade_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move per case. A case is a short bet (a fall of the forecast of at least 2 points), read once per cell of a 3-bar grid in each window. The unusual move is the coin's 3-bar return from the signal's close minus the coin's mean 3-bar return over all windows, signed short. Its t clusters the cases of one day together.

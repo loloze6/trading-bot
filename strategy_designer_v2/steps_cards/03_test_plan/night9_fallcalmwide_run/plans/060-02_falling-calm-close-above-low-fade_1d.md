@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: a graded short on this distance that earns the next-day fall confirms the idea, and one that loses it rejects the idea.
 Forecast: Two components on daily bars, both using a 30-day return swing. The first is RangeInReturnStd (vol_period 30), the day's range (high − low)/close in usual moves. The second is VolatilityScaledDistanceFromHigh (period 1, source high, exclude_current 0, base close, vol_period 30), which is −(high − close)/close in usual moves. Each component is standardised over 60 bars (min_periods 20), then negated, with equal weights. The forecast is −(range term − high-to-close term)/2. It grows more negative (a larger short) the further the close sits above the day's low against the usual swing. It is most negative when a wide day closes at its high. It is near zero, or slightly positive, when the close sits at the low. The book holds nothing outside the falling calm profile, which code adds.
 Config: 060-02_falling-calm-close-above-low-fade_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The per-bar position gain before costs, net of the market's drift. This is the position held × (next-day return − the coin's mean daily return over all its windows), on bars in a position. Its t is computed with the cases of one day summed together.

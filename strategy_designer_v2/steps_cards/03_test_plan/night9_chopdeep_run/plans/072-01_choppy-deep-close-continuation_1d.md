@@ -16,7 +16,7 @@ Fidelity:
 Forecast: `VolatilityScaledDistanceFromHighComponent` with `period` 20, `vol_period` 20, `source` "high", `exclude_current` 0 and `base` "level". It computes (close − 20-day highest high, bar t included) / that high / std of the last 20 daily returns. This is never positive. It is 0 with the close at the 20-day high and more negative the deeper the close sits below it, counted in usual daily moves. `standardise` (60/20) puts it on the forecast scale, about −10 at an average depth and down to −20 at twice that. The forecast is short only and graded by depth, and it is never long. Step 3's code adds the choppy profile, so the book is flat outside it.
 Config: 072-01_choppy-deep-close-continuation_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The slope of the next-day return, minus the coin's mean daily return over all windows, on the depth (abs of `depth` post_pipeline_value). It is measured on bars with a non-zero forecast, with standard errors clustered by day.

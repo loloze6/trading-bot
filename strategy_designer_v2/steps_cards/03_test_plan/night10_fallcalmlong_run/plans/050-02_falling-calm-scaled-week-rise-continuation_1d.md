@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is exactly the idea's scaled 7-day rise inside its profile, held for its 3-day horizon.
 Forecast: One component, VolatilityScaledReturnComponent with period 7 and vol_period 30. It is the 7-day return divided by (the std of the last 30 daily returns x sqrt 7). It is standardised over its past 60 values (min 20), so a usual-sized reading gives about 10, capped at 20. It is then clipped at 0. The forecast is positive and grows with the 7-day rise in usual moves. It is exactly 0 when the coin did not rise over the last 7 days. It is never short. The code keeps the book flat outside the falling calm profile.
 Config: 050-02_falling-calm-scaled-week-rise-continuation_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move of the cases over 3 bars. A case is a forecast rise of at least 2 points, read once per non-overlapping 3-bar grid cell. The unusual move is the 3-bar return from the signal bar's close minus the coin's normal 3-bar drift over all its windows, taken long. Its t is computed with the cases of one day taken together.

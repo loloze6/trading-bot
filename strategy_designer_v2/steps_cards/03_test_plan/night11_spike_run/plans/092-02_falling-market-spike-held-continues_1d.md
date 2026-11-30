@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book holds only on post-spike days in a falling market, sized by the rise kept through day one, and is judged on the day-two return.
 Forecast: The forecast exists only when two conditions hold. The coin is in the falling profile, and yesterday's one-day return, in units of its 20-day standard deviation of daily returns, is at least 2. On those bars the forecast is the return of the last two days (close[t]/close[t-2]-1) in usual moves (VolatilityScaledReturnComponent, period 2, vol_period 20), standardised (window 60, min 20) and clipped at 0. It grows with the size of the rise and with how much of it today kept. It is near 0 when today gave the gain back entirely, and capped at 20. It is zero on every other bar, and it is long only.
 Config: 092-02_falling-market-spike-held-continues_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On the regime bars (regime "trending" inside the profile), take the next-day return close[t+1]/close[t]-1 minus the coin's mean daily return over all windows. Compare the cases whose held_rise post_pipeline_value is at or above the median of those cases with the ones below it, using Welch's t (upper minus lower).

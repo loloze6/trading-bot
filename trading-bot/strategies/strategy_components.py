@@ -11182,3 +11182,61 @@ class UpBarShareOfRiseComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period + 1
+
+
+class VolatilityMedianAgeComponent(SubStrategyComponent):
+    """
+    How long the swing has been above or under its past year's median, signed, on every bar (B23, the regime's
+    agitation; the twin of MovingAverageAgeComponent):
+
+        r[i]  = (close[i] - close[i-1]) / close[i]                 one-bar returns, as VolatilityPercentileRegime reads them
+        s[i]  = std (ddof 1) of r over the vol_period bars ending at i                     the swing at bar i
+        up[i] = share of s[i-lookback_period .. i] at or under s[i] > 0.5                 above the window's median
+        raw_value = +n while up has held for the last n bars, -n while not up, bar t included, n capped at max_bars.
+
+    Defaults: vol_period 90, lookback_period 365, max_bars 20 (daily bars: the regime's agitation, common/regime.md).
+    Warm-up: vol_period + lookback_period + max_bars rows. A regime measure, not a forecast source: it jumps when the
+    side changes (from +max_bars to -1). A NaN close in the rows read gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last vol_period + lookback_period + max_bars rows,
+    bar t being the last row; each swing and each window ends at a bar at or before t.
+    """
+
+    def __init__(self, name="VolatilityMedianAge", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.vol_period = int(self.parameters.get("vol_period", 90))
+        self.lookback_period = int(self.parameters.get("lookback_period", 365))
+        self.max_bars = int(self.parameters.get("max_bars", 20))
+        if self.vol_period < 2 or self.lookback_period < 1 or self.max_bars < 1:
+            raise ValueError("VolatilityMedianAgeComponent: vol_period >= 2, lookback_period >= 1, max_bars >= 1")
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        close = data['close'].iloc[-self.get_required_periods():].astype(float).reset_index(drop=True)
+        if close.isna().any():
+            self._raw_value = float('nan')
+            return
+        swing = (close.diff() / close).rolling(self.vol_period).std().to_numpy()
+        w = self.lookback_period + 1
+        up = np.array([np.mean(swing[i - w + 1:i + 1] <= swing[i]) > 0.5
+                       for i in range(len(swing) - self.max_bars, len(swing))])
+        side = up[-1]
+        n = 0
+        for v in up[::-1]:
+            if v != side:
+                break
+            n += 1
+        self._raw_value = float(n if side else -n)
+        self.confidence = 1.0
+        self.debug_info = {'bars_on_side': n, 'above_median': bool(side)}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.vol_period + self.lookback_period + self.max_bars

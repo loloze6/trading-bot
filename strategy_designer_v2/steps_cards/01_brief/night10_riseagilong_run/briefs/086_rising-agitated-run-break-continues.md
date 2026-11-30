@@ -1,6 +1,6 @@
 ---
 instruments: LTC, ETH, XMR, INJ, GRT, DOGE, XRP, TRX
-profile: rising agitated
+regime: rising agitated
 side: long only
 ---
 In a rising, agitated market, the first up day after a run of down days is followed by further rise over the next days. The longer or deeper the down run was, measured against the coin's usual swing, the larger that rise.

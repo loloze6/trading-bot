@@ -2,7 +2,7 @@
 instruments: BCH, AVAX, XMR, INJ, GRT, DOGE, FIL, LTC
 bar: 1d
 side: short only
-profile: falling agitated
+regime: falling agitated
 source: line 7.g patterns, backtest 047-03.c1_rally-near-30-day-high-fades_1d (idea 047-03.c1_rally-near-30-day-high-fades, brief 047_falling-agitated-two-way-daily-fade)
 discovery: 047-03.c1.g1_near-thirty-day-high-fades
 ---

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is short only after a 7-day fall in the named profile and grows with the vol-scaled fall, so its gains test both the continuation and the grading.
 Forecast: The forecast is the coin's 7-day return divided by its usual move. The usual move is the standard deviation of its last 30 daily returns times sqrt(7), from `VolatilityScaledReturnComponent` with period 7 and vol_period 30. This value is standardised against its own past 60 values (target 10, cap 20), then clipped at a maximum of 0. It is negative (short) only when the past 7 days fell, and zero after a flat or rising week. Its size grows linearly with the depth of the fall in usual moves, up to -20. Code adds the choppy-agitated profile, so the book is flat outside it.
 Config: 058-02_choppy-agitated-weekly-fall-continues_1d_config.json
-Profile: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: The unusual move per case, in the short direction. A case is a short bet (the forecast falls by at least 2 points), read once per 7-bar grid cell. The unusual move is the coin's return over the next 7 bars minus its normal 7-bar drift (from holding the coin), with the sign flipped for a short. Its t takes the cases of one day together.

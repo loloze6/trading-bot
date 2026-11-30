@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test bets long only on rising-market down days, sized by range per usual swing, for 3 days, which is exactly the idea's claim.
 Forecast: The regime detector reads the day's 1-bar return (PriceEvolutionComponent, period 1, scaling_factor 1). When it is below 0 (a down close), the bar is `mean_reversion`; otherwise the bar is `unknown`, which is flat. On down-close bars the forecast is long. It equals the day's high-low range as a fraction of the close, divided by the 30-day standard deviation of daily returns (RangeInReturnStdComponent, vol_period 30). That value is standardised against its own last 60 values, so a typical day is about +10, a wide day is up to +20 and a narrow one is near 0. The range is never negative, so the forecast is never below zero. It is zero on up and flat days. The rising profile is added by code, which keeps the book flat outside rising markets.
 Config: 044-01_rising-market-wide-down-day-rebound_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The cases are bets (forecast rises of at least 2 points), one per 3-bar grid cell. For each case, the measure is the coin's 3-day return from the signal bar's close minus the coin's mean 3-day return over all windows. The measure is the mean of these excess returns, with its t computed with cases clustered by day.

@@ -51,9 +51,9 @@ and step 9 then measures every candidate on all the portfolio coins.
 **1.3 A drawable coin (next steps A12; the operator, 2026-11-27):** a portfolio coin is drawable for research when it
 **can be tested on at least half of the check half's windows** (section 2: the windows from 2022 on in
 `04_backtest/windows/research_2016.json`; today 7 of 14). "Can be tested" is section 3's one count, made with the
-warm-up of the market-profile detector alone (`market_profile.md`: the agitation reads a year of 30-day swings, 395
-daily bars; the wrapper loads twice the bars a strategy needs before each window, so 790 days): the least any plan that
-names a full profile asks. Code: `common/coins.py` (`detector_warmup`, asked from the bot's own classes, never written
+warm-up of the regime detector alone (`regime.md`: the agitation reads a year of 90-day swings held 20 days, 475
+daily bars; the wrapper loads twice the bars a strategy needs before each window, so 950 days; 790 before B23): the least any plan that
+names a full regime asks. Code: `common/coins.py` (`detector_warmup`, asked from the bot's own classes, never written
 as a number; `testable_counts`, `drawable`, `research_draw`).
 - **Why:** a run is given data that exists. Pilot A4 (`runs/PILOT_A4_RUN.md`) drew TAO (3 windows run of 32), INJ and
   DOT (11): under half of its 256 coin-windows ran.

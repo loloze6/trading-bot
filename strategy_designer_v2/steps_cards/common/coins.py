@@ -168,12 +168,12 @@ def plan_warmup(python, config_path, bar):
 
 
 def detector_warmup(python, bar="1d"):
-    """The seconds the wrapper loads for the market-profile detector alone (common/market_profile.md: the trend over
-    60 days, the agitation over 30 days against a year), built by step 3's own code and asked from the bot's regime
-    engine: the least any plan naming a full profile asks."""
+    """The seconds the wrapper loads for the regime detector alone (common/regime.md: the trend on
+    its 200-day mean held 20 days, the agitation on the 90-day swing against a year held 20 days), built by step 3's own code and asked from the bot's regime
+    engine: the least any plan naming a full regime asks."""
     sys.path.insert(0, str(STEPS / "03_test_plan" / "helper"))
     import make_test_plan
-    config = make_test_plan.add_profile({"strategies": {"regimes": {}}}, "falling calm", bar)
+    config = make_test_plan.add_regime({"strategies": {"regimes": {}}}, "falling calm", bar)
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / "detector.json"
         f.write_text(json.dumps(config))
@@ -186,7 +186,7 @@ def warmup_days(warmup_seconds):
 
 
 # The draw's rule (data_use.md, 1.3): a portfolio coin is drawable when it can be tested on at least half of the check
-# half's windows, counted with the market-profile detector's warm-up.
+# half's windows, counted with the regime detector's warm-up.
 def check_half(windows):
     """The check half's windows (data_use.md, section 2): those starting on or after CHECK_FROM."""
     return [w for w in windows if w["test"]["start"] >= CHECK_FROM]

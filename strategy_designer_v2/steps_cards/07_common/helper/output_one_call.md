@@ -1,9 +1,9 @@
 Ideas. From your findings, write the ideas your line asks for. {{IDEA_DEFINITION}}
-[MARKET PROFILES]
-{{MARKET_PROFILE}}
+[MARKET REGIMES]
+{{REGIME}}
 
-When your findings show the tested idea's effect lives in one market profile, the same idea in that profile is an idea
-of its own: its text with the profile named, and its profile line.
+When your findings show the tested idea's effect lives in one regime, the same idea in that regime is an idea
+of its own: its text with the regime named, and its regime line.
 Every idea rests on findings and names them. Write no idea that no finding supports. If your findings support none,
 say so.
 
@@ -19,7 +19,7 @@ consequence: <what it means for a trader, in one sentence>
 name: <three to five words>
 from: <the findings it rests on, for example F1, F3>
 side: <what the idea bets: long, short or both>
-profile: <only when the idea names a market profile: its trend, its agitation or both, such as falling agitated, or
+regime: <only when the idea names a regime: its trend, its agitation or both, such as falling agitated, or
          choppy. Name one only when your findings show the effect lives there>
 data: <only if your idea is about other data than the backtest's: instruments: ...; bar: ...; period: ...>
 

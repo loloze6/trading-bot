@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast is UpDownMeanVolumeRatioComponent(period 20, form "log"), the natural log of the mean volume of the last 20 days' up days over that of their down days. It is standardised over its past 60 values (min_periods 20), so a lean of usual size reads about 10. It is then clipped at 0 because the brief is long only. The forecast is positive and grows with the ratio when up days trade heavier per day than down days. It is 0 when they trade the same or lighter. Code adds the falling calm profile, so the forecast is 0 on every bar outside it.
 Config: 089-02_calm-decline-up-down-volume-ratio_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The forecast-weighted mean 5-bar excess return. It is taken on the non-overlapping 5-bar grid of each window, over the bars with forecast > 0. The excess return is the coin's return over the 5 bars minus the coin's mean 5-bar return over all its windows. Its t clusters the cases of the same day.

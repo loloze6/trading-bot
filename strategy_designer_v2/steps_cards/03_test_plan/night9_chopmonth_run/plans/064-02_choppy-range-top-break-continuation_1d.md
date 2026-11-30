@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the same breakout, scaled the same way, in the same market and over the same horizon as the idea.
 Forecast: The forecast uses `VolatilityScaledDistanceFromHighComponent` with period 30, vol_period 30, source "close", exclude_current 1 and base "level". It computes (close − highest of the prior 30 closes) / that high / std of the last 30 daily returns. The regime detector reads the same quantity. Above 0 (a close over the old 30-day closing high), the bar is "trending". Every other bar is "unknown", and that regime is flat. Inside the regime the forecast is the standardised distance (60/20), clipped at 0. It is long only, and it grows continuously from 0 at the old high, larger the more usual daily moves the close clears it by. Outside a breakout it is exactly 0. Code adds the choppy profile on top.
 Config: 064-02_choppy-range-top-break-continuation_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The unusual move per case. A case is a bet, a rise of the forecast of at least the band, read once per 5-bar grid cell. The unusual move is the coin's return from the signal bar's close over 5 bars, minus the coin's normal 5-bar drift over all windows. Its mean and t are taken with cases of the same day pooled.

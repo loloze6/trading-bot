@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the idea's own situation, grading and 7-day fall, so a confirm or a reject carries over to the idea.
 Forecast: The regime detector reads `CloseLocationInRangeComponent` (`reference` "high"). This is (high − close)/(high − low): 0 when the close is at the day's high and 1 when it is at the day's low. A bar is `mean_reversion` when this value is 0.75 or more. Every other bar is `unknown`, which is flat. The code's agitated veto also keeps the book flat outside the agitated profile. Inside the regime, the same component is standardised over the 60 bars before it. Its average there is about 0.5, so regime bars read about 15 to 20. It is then negated and passed through `signed_power` (exponent 3, pivot 20). This gives a short of about −8 at the 0.75 edge, growing smoothly to −20 with the close at the low. The forecast is never positive and is zero outside the situation.
 Config: 077-02_agitated-low-close-week-fall_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: The unusual move of the cases. A case is a short bet (a fall of the forecast of at least 2 points), read once per cell of the non-overlapping 7-bar grid in each window. For each case, take the coin's 7-bar return minus its normal 7-bar drift (holding the coin, all windows together), in the short direction. Report the mean and its t, with cases on the same day summed into one piece of evidence.

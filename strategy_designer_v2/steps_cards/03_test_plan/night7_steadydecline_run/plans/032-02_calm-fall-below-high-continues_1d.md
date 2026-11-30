@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's depth below the high, shorted in proportion, inside the idea's own profile and over its own horizon.
 Forecast: The forecast uses one indicator, DistanceFromHighComponent with period 30, source close and form percent. It measures the close's percent distance below the highest close of the last 30 days, including the current bar. This value is 0 at a new high and negative below it. It is standardised against its own past 60 values (min_periods 20), which keeps its sign. The forecast is therefore 0 at the 30-day high and short otherwise. The short grows linearly as the close sits deeper below the high, at about -10 for the usual depth and capped at -20. It is never positive. Outside the falling calm profile the code's vetoes keep the forecast at 0.
 Config: 032-02_calm-fall-below-high-continues_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the non-overlapping 3-bar grid of each window, on bars with a non-zero forecast. Regress the coin's 3-bar forward return, minus its mean 3-bar return over all windows, on the forecast (post_pipeline_value of depth). The measure is the slope and its t, with cases of the same day pooled.

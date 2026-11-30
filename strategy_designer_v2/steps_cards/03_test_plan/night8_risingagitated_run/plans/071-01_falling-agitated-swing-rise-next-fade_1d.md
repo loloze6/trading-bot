@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, VolatilityScaledReturnComponent (period 1, vol_period 20). It gives the day's return divided by the standard deviation of the last 20 daily returns. It is standardised over its past 60 values (min_periods 20) and clipped at 0, so only up days count. It is then negated, so the forecast is never positive. The forecast is 0 on down and flat days. On up days it is negative, and its size grows in proportion to the rise in usual moves, up to a cap of -20. Code adds the falling-agitated profile, and the book is flat outside it.
 Config: 071-01_falling-agitated-swing-rise-next-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The cases are the bars with forecast below 0, pooled over all coins and windows. On those bars, fit the slope of the next-day excess return on the forecast's size (abs(forecast)). The next-day excess return is close[t+1]/close[t] - 1, minus the coin's mean daily return over all windows. Report the slope's t, with the cases of one day taken together.

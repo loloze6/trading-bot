@@ -16,7 +16,7 @@ Fidelity:
 Forecast: A detector component, `PriorDownRunOnUpCloseComponent` (side "down", form "count", max_bars 30), reads n. On the first up close after n consecutive down closes, n is that count; on every other bar it is 0. When n is 2 or more, the bar goes to regime `mean_reversion`. Every other bar is `unknown`, which is flat. Inside the regime the forecast is the same count, put through `standardise` (window 60, min_periods 20, target 2.5). The count is 0 on about three bars in four, so its past mean absolute value is about 0.5 (the random-walk expectation: a quarter of bars are events, with a mean run of 2). Target 10 would therefore pin every event at the cap of 20. Target 2.5 grades it instead: about 10 at n = 2, about 15 at n = 3, and 20 (the cap) at 4 or more. The forecast is never negative (long only) and is zero outside the event. The 5-bar holding period, set by code, keeps each bet through the idea's horizon.
 Config: 086-01_first-up-after-long-down-run_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: rising agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The mean unusual 5-bar move over the cases. A case is a forecast rise of at least 2, read once per 5-bar grid cell. Its unusual move is the coin's return from the case's close over 5 bars minus the coin's normal 5-bar drift (holding the coin over all windows). Its t is computed with cases on the same day taken together.

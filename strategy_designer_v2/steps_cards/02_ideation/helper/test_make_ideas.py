@@ -35,18 +35,18 @@ def test_an_idea_may_state_bar_1h_only():
     assert already == "none"
 
 
-def test_an_idea_may_name_one_market_profile():
-    # topic 49: one of the six profiles, written in any order or case; "none" or no line: none; anything else refused
-    answer = ("idea: a sharp fall rebounds\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nprofile: Falling, agitated\n---\n"
-              "idea: a weekend move reverses\nconsequence: c\nshort-name: d e f\nindex-line: y\nside: long\nprofile: none\n---\n"
-              "idea: a third\nconsequence: c\nshort-name: g h i\nindex-line: z\nside: short\nprofile: choppy\nalready-indexed: none\n")
+def test_an_idea_may_name_one_market_regime():
+    # topic 49: one of the six regimes, written in any order or case; "none" or no line: none; anything else refused
+    answer = ("idea: a sharp fall rebounds\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nregime: Falling, agitated\n---\n"
+              "idea: a weekend move reverses\nconsequence: c\nshort-name: d e f\nindex-line: y\nside: long\nregime: none\n---\n"
+              "idea: a third\nconsequence: c\nshort-name: g h i\nindex-line: z\nside: short\nregime: choppy\nalready-indexed: none\n")
     ideas, _ = M.parse(answer)
     assert [i[5] for i in ideas] == ["falling agitated", None, "choppy"]
     import pytest
     with pytest.raises(ValueError):
-        M.parse("idea: a\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nprofile: bull market\nalready-indexed: none\n")
+        M.parse("idea: a\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nregime: bull market\nalready-indexed: none\n")
     with pytest.raises(ValueError):
-        M.parse("idea: a\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nprofile: rising or falling\nalready-indexed: none\n")
+        M.parse("idea: a\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nregime: rising or falling\nalready-indexed: none\n")
 
 
 def test_every_idea_states_its_side():
@@ -65,10 +65,10 @@ def test_an_idea_file_has_its_own_side_line_not_its_brief_s(tmp_path, monkeypatc
     brief = tmp_path / "007_some-theory.md"
     brief.write_text("---\nbar: 1d\nside: long only\n---\nA theory.\n")
     monkeypatch.setattr(M, "call", lambda model, system, request: (
-        "idea: a\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nprofile: calm\nalready-indexed: none\n", 0.0))
+        "idea: a\nconsequence: c\nshort-name: a b c\nindex-line: x\nside: long\nregime: calm\nalready-indexed: none\n", 0.0))
     monkeypatch.setattr(sys, "argv", ["make_ideas.py", str(brief), "--ideas-dir", str(tmp_path / "ideas")])
     M.main()
     text = (tmp_path / "ideas" / "007-01_a-b-c.md").read_text()
-    assert text == "---\nbrief: 007_some-theory\nbar: 1d\nprofile: calm\nside: long\n---\nIdea: a\nConsequence: c\n"
-    assert (tmp_path / "ideas" / "INDEX.md").read_text() == "007-01_a-b-c: x [bar: 1d, profile: calm, side: long]\n"
+    assert text == "---\nbrief: 007_some-theory\nbar: 1d\nregime: calm\nside: long\n---\nIdea: a\nConsequence: c\n"
+    assert (tmp_path / "ideas" / "INDEX.md").read_text() == "007-01_a-b-c: x [bar: 1d, regime: calm, side: long]\n"
 

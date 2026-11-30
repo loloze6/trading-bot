@@ -82,7 +82,7 @@ XMR, CRV, AAVE, INJ, LDO, ONDO, FIL, GRT, TAO, DOGE, PEPE.
 
 ## The research draw, at each run
 12 coins (8 until 2026-11-28: `runs/B15_RUN.md`) among the **drawable** coins of the portfolio group (`data_use.md`, 1.3: a coin that can be tested on at least
-half of the check half's windows, counted with the market-profile detector's warm-up): first one per category that has
+half of the check half's windows, counted with the regime detector's warm-up): first one per category that has
 a drawable coin, drawn at random within it (the categories in the table's order, coins sorted by name), then the rest
 drawn among all the remaining drawable coins; `random.Random(<the run's name>)`; the coins and the count they were
 drawn from are written in the run's `data_use.json`. A run already started (its `data_use.json` exists) keeps its coins.

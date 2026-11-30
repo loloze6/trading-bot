@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the idea's own ratio inside its own profile against the next-day return, so a confirm or a reject carries over to the idea.
 Forecast: One component, `RangeCompressionRatioComponent` with `short_period` 1, `long_period` 84, `exclude_current` 0, `base` "mean_bar_range" and `form` "width". It equals bar t's high minus low divided by the mean high-minus-low of the last 84 bars (14 days of 4h bars), bar t included. It is always positive and about 1 on an average bar. It is standardised over its past 84 values (window 84, min_periods 21), so an average-width bar gives about +10 and a bar twice its usual width gives about +20, the cap. The forecast is therefore long only and grows linearly with the bar's width against its usual range. It does not use the close direction. It is never negative. The profile code holds the book flat outside rising markets.
 Config: 093-01_rising-wide-bar-continuation_4h_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 6 bars
 - Main measure: On each window's non-overlapping 6-bar grid, take every bar with a forecast above 0. Measure the slope, by least squares, of the coin's next 6-bar return minus its normal drift (the coin's mean 6-bar return over all windows) against the forecast, with its t.

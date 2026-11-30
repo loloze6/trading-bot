@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The regime detector selects `mean_reversion` on days when both conditions hold: the day's range is at least its 20-day mean bar range, and the close sits in the upper half of the day's range. All other days are flat, and code adds the agitated-profile vetoes. Inside the regime, the forecast comes from BreakoutInMeanRangesComponent (period 1, base_period 20, extreme low, source high, high_current 1). Its value is (close − low) / 20-day mean range, which equals close location x range multiple. It is standardised over 60 past values and negated. The forecast is therefore always short or zero, and its size grows with the product: about −9 at the regime's edge, reaching the −20 cap for the widest, highest-closing days.
 Config: 076-01_agitated-wide-high-close-fades_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On bars where the forecast is below 0, the next-day return minus the coin's mean daily return over all windows, in the short direction; its mean and its t, with deviations summed per day.

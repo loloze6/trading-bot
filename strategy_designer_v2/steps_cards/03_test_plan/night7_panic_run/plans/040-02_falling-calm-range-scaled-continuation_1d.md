@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast measures the scaled 3-day fall exactly and shorts only it, inside the named profile, over the named horizon.
 Forecast: The component is MeanAbsScaledReturnComponent with period 3, window 30 and base "mean_relative_range". It gives the 3-day return in multiples of the 30-day mean daily range. It is standardised against its own past 60 values (min_periods 20) and then clipped at max 0. So the forecast is 0 whenever the coin did not fall over 3 days. After a fall it is negative (short), and it grows in size linearly with the scaled fall, up to −20. It is never positive. The code keeps the book flat outside the falling calm profile.
 Config: 040-02_falling-calm-range-scaled-continuation_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The cases are short signals: a rise in the forecast's size of at least 2 points, read once per non-overlapping 3-bar grid cell. For each case, the unusual move is the coin's 3-bar return from the signal bar's close minus the coin's normal 3-bar drift over all windows, taken in the short direction. The measure is its mean and its t, with cases on the same day summed into one.

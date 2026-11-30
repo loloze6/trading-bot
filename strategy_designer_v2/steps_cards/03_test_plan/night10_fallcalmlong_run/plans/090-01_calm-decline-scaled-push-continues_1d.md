@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast is the coin's 5-day return over its 30-day daily-return standard deviation, from `VolatilityScaledReturnComponent` with period 5 and vol_period 30. It is standardised against its last 60 values (min_periods 20), so a typical push gives about 10, capped at 20. It is then clipped at 0, because the brief is long only. The forecast is positive and grows with the size of an upward push. It is 0 when the 5-day return is zero or negative. Outside the falling calm profile it is 0 (added by code).
 Config: 090-01_calm-decline-scaled-push-continues_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The slope of the coin's 5-day forward return, minus its mean 5-day return over all windows, on the recorded raw push `push.last_history_value`. - Samples: in-profile bars on the non-overlapping 5-bar grid of each window. - Pooling: over all coins, with cases on the same day taken together. - Statistic: the t of the slope.

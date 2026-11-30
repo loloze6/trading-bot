@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test holds a long position only on closes below the prior 20-day low in choppy markets, and sizes it by the depth of the break, which is exactly what the idea claims.
 Forecast: The forecast uses `DistanceFromHighComponent` with `period` 20, `source` "high", `exclude_current` 1, `extreme` "low" and `form` "percent". It gives the close's percent distance from the lowest low of the prior 20 days, which is negative below that low. A regime rule selects `mean_reversion` only when this distance is below 0, so the close has broken the prior 20-day low. Every other bar is flat. Inside the regime, the value is standardised (window 60, min_periods 20), negated, and clipped at 0. The forecast is therefore 0 at the edge of the low and grows continuously with the depth of the break. It is long only and never negative. The code adds the choppy profile on top, so the book is flat outside choppy markets.
 Config: 032-02_choppy-downside-break-rebounds_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The mean unusual move over the cases. A case is a bet, read once per 5-bar grid cell. The unusual move is the coin's 5-bar return from the signal bar's close, minus the coin's normal 5-bar drift over all windows. Its t has the cases of one day taken together.

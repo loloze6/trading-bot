@@ -33,7 +33,8 @@ What it does, in order:
      --windows), or in the window's folder when its windows ran once per window. It drops tradesxl.xlsx and
      portfolio_states.csv, which repeat what bars.csv and trades.json hold.
      Windows are named w1..wN in the folds' order.
-  5. Writes run.md for the plan and its line in the backtests folder's INDEX.md.
+  5. Writes run.md for the plan and its line in the backtests folder's INDEX.md; run.md ends with the regime's
+     measures (common/regime.md, A regime's measures), also kept as regime_measures.json beside it.
 
 This script does not open the price data itself: only the engine reads bars.
 """
@@ -43,6 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from lib import write_atomic  # noqa: E402  (shared helpers, common/lib.py)
 import coins as coin_rules  # noqa: E402  (the coin groups and data rules, common/coins.py)
+import regime  # noqa: E402  (the regime's measures, common/regime.py)
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
@@ -238,6 +240,15 @@ def run_part(python, config_path, proto, numbers, cdir, pdir):
     return rows, failed
 
 
+def regime_section(dest):
+    """The regime's measures of the record (common/regime.py), written as regime_measures.json; run.md's section."""
+    m = regime.record_measures(dest, coin_rules.DATA)
+    if m is None:
+        return ""
+    write_atomic(dest / "regime_measures.json", json.dumps(m, indent=1) + "\n")
+    return "\n" + regime.measures_md(m)
+
+
 def index_line(index_path, plan_id, line):
     lines = [l for l in (index_path.read_text().splitlines() if index_path.exists() else []) if not l.startswith(plan_id + ":")]
     write_atomic(index_path, "".join(l + "\n" for l in sorted(lines + [line])))
@@ -370,7 +381,7 @@ def main():
                  f"- Plan: `{os.path.relpath(plan_path, dest)}`\n- Config: `config.json` (a copy of the plan's config)\n"
                  f"- Data: {instruments} as {', '.join(f'{b}USD' for b in coins(instruments))}; {bar} bars; {period}\n"
                  f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, unchanged; warm-up loaded before each window\n\n"
-                 + "\n".join(report) + "\n")
+                 + "\n".join(report) + "\n" + regime_section(dest))
     # "ran" when a coin ran at least one window (a coin with a window not run, a "(1 not run: ...)" in its summary, still ran)
     ran = any(rows for _, rows, _ in results)
     index_line(index_path, plan_id, f"{plan_id}: {'ran' if ran else 'not run'}: {'; '.join(summary)} [{bar}, {period}]")

@@ -7,6 +7,8 @@ Is this backtest's book profitable enough?
 
 ## Input
 One backtest record.
+It may read the record's regime measures (`run.md`'s last section, `regime_measures.json`; `../common/regime.md`): they
+add no gate and no verdict.
 
 ## Output
 One profitability check per backtest: **profitable enough** or **not profitable enough**, with the evidence.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the 3-day move that follows wide days, sized by width, in falling markets only.
 Forecast: One indicator: the day's high-low range as a fraction of the close, divided by the standard deviation of the last 30 daily returns (RangeInReturnStdComponent, vol_period 30). The book holds a position only on days when this ratio is 2.0 or more; that is the regime, and code adds the falling-profile vetoes. Inside the regime, the ratio is standardised against its own past 60 values (target 10, cap 20) and negated. The forecast is therefore short, about -12 at the threshold, growing towards -20 as the day gets wider. On all other days it is 0. It is never positive.
 Config: 037-01_falling-market-wide-day-decline_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move per case, in the short direction. A case is a short bet (a forecast rise of at least 2 points on the short side), read on the 3-bar grid. Its unusual move is minus the coin's 3-bar return from the signal's close, plus the coin's normal 3-bar drift over all windows. The measure is the mean of these unusual moves and its t, with same-day cases taken together.

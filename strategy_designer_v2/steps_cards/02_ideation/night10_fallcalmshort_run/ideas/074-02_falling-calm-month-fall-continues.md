@@ -4,7 +4,7 @@ instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX
 bar: 1d
 source: line 7.g patterns, backtest 067-01.b1.g1.b1.d2_choppy-month-fall-twenty-days_1d (idea 067-01.b1.g1.b1.d2_choppy-month-fall-twenty-days, brief 067_choppy-market-monthly-move-continues)
 discovery: 067-01.b1.g1.b1.d2.g3_falling-calm-month-continuation
-profile: falling calm
+regime: falling calm
 taken-from: night9_chopmonth_run
 ---
 Idea: In a falling, calm market, a coin whose 30-day return is negative keeps falling over the next 10 days, and the larger that 30-day fall is against the standard deviation of its daily returns over the same 30 days, the larger the fall that follows.

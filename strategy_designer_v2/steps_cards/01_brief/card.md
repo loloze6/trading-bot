@@ -81,13 +81,13 @@ smaller and less traded coins take on part of that move only later... (prose, at
 **What it does.** It writes one brief from its own knowledge, from a theme, or from a source. It knows trading and nothing of the pipeline. One request, one call. Running it is the operator's act.
 
 **A theory may live in one kind of market** (operator, 2026-11-24; topic 49): the brief may say the behaviour holds in
-one market profile only, named by its trend, its agitation or both ("in a falling, agitated market"; the definition,
-`../common/market_profile.md`, is pasted into the call); a request that names a profile gets a theory for it.
+one regime only, named by its trend, its agitation or both ("in a falling, agitated market"; the definition,
+`../common/regime.md`, is pasted into the call); a request that names a regime gets a theory for it.
 
 **In a run with a target box** (`../common/target_box.md`; next steps B2.1, the operator 2026-11-27): the box is part
 of the brief's theme. `run_brief` calls this step with `--run` (only for a boxed run, the run's starting brief and its
 discoveries' briefs alike), and code pastes one note after the request (`target_box.py`, `theme_note`): the theory is
-written inside the box, its header says so (`profile: <the box's profile>`, `side: <its side> only`; `profile` is
+written inside the box, its header says so (`regime: <the box's regime>`, `side: <its side> only`; `regime` is
 among the header keys). So a brief launched with no box information is written inside the run's box. Without a box the
 request is byte for byte as before.
 

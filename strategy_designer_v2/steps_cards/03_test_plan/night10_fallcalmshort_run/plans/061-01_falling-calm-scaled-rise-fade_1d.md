@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the next-day move after large scaled rises in falling calm markets, and its size against the rise, as the idea states.
 Forecast: The forecast is the one-day return divided by the standard deviation (ddof 1) of the last 30 daily returns, using `VolatilityScaledReturnComponent` (period 1, vol_period 30). The book holds a position only on days when that scaled return is at least +2; on every other day the forecast is 0. On those days the scaled return is standardised against its own past 60 values with target 4, so the typical absolute scaled move maps to 4. A 2-sigma rise then gives about 10, a 3-sigma rise about 15, and 4 sigma or more the cap of 20. The value is then negated, so the position is a short that grows with the size of the rise. The forecast is never positive. Code adds the falling calm profile on top, so the book is also flat outside it.
 Config: 061-01_falling-calm-scaled-rise-fade_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: For each case (a short bet on a bar), the coin's return from that close to the next close, minus the coin's normal daily drift over all windows, taken in the short direction. Cases on the same day are summed into one. The measure is the mean of this unusual move and its t.

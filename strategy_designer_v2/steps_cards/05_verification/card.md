@@ -7,6 +7,8 @@ Is this idea real?
 
 ## Input
 One test plan whose outcome is `plan`, and its backtest record. One idea has one plan, so this is one input per idea.
+It may read the record's regime measures (`run.md`'s last section, `regime_measures.json`; `../common/regime.md`): they
+add no gate and no verdict.
 
 ## Output
 One verdict per plan: **confirmed**, **inconclusive** (unclear: a sign of the effect, not enough proof; or confirmed on

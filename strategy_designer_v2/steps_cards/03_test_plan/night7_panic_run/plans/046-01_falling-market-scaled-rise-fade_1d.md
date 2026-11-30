@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is short only after up days in falling markets, sized by the scaled rise, so its next-day gains test the claim directly.
 Forecast: The indicator is VolatilityScaledReturnComponent with period 1 and vol_period 30. It gives the day's return divided by the standard deviation of the last 30 daily returns. It is standardised over its 60 past values, clipped at 0 so that only up days count, then negated. The forecast is exactly 0 after a down or flat day. After an up day it is negative (short), and it grows in size continuously with the rise in usual moves, capped at -20. It is never positive. Outside the falling profile the code keeps the book flat.
 Config: 046-01_falling-market-scaled-rise-fade_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The cases are the bars with forecast below 0, using every bar as the 1-bar grid. For each case, take the next-day return minus the coin's mean daily return over all windows, in the short direction. Average it with weights of |forecast|. Its t is computed with the cases of one day summed together, as the workflow defines it.

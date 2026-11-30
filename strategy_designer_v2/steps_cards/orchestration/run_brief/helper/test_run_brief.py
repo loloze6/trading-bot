@@ -74,11 +74,11 @@ def test_a_target_box_not_one_of_twelve_is_refused_before_any_call(tmp_path):
 
 
 def test_a_boxed_run_refuses_a_brief_that_does_not_name_its_box(tmp_path):
-    """The operator, 2026-11-27 (common/target_box.md): a boxed run's brief names a profile and a side holding the box;
+    """The operator, 2026-11-27 (common/target_box.md): a boxed run's brief names a regime and a side holding the box;
     otherwise refused, with the reason, before step 2."""
     import shutil
     brief = tmp_path / "012_x.md"
-    brief.write_text("---\nprofile: rising\nside: short only\n---\nA theory.\n")
+    brief.write_text("---\nregime: rising\nside: short only\n---\nA theory.\n")
     run_name = "boxcheck_test_run"
     try:
         out = run(str(brief), "--run", run_name, "--python", "p", "--target-box", "falling calm, long")
@@ -102,7 +102,7 @@ def test_step_1_is_told_the_run_only_in_a_boxed_run_or_in_the_new_data_use(monke
             seen.append([str(c) for c in cmd])
             return "not researchable: x\n", None
     monkeypatch.setattr(rb, "Journal", J)
-    monkeypatch.setattr(rb.target_box, "run_box", lambda run: {"profile": "falling calm", "side": "long"} if run == "box_run" else None)
+    monkeypatch.setattr(rb.target_box, "run_box", lambda run: {"regime": "falling calm", "side": "long"} if run == "box_run" else None)
     monkeypatch.setattr(rb.coins, "data_use", lambda run: {"version": 2, "research_coins": ["BTC"]} if run == "du_run" else None)
     rb.write_brief("plain_run", theme="t")
     rb.write_brief("box_run", theme="t")

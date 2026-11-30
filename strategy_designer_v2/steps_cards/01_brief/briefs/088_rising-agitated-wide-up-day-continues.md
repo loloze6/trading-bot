@@ -2,7 +2,7 @@
 instruments: LTC, ETH, XMR, INJ, GRT, DOGE, XRP, TRX
 bar: 1d
 side: long only
-profile: rising agitated
+regime: rising agitated
 source: line 7.g patterns, backtest 086-01.c1_forceful-turn-day-continues_1d (idea 086-01.c1_forceful-turn-day-continues, brief 086_rising-agitated-run-break-continues)
 discovery: 086-01.c1.g1_wide-up-day-continues
 ---

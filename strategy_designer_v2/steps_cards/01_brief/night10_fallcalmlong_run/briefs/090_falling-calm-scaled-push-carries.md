@@ -2,7 +2,7 @@
 instruments: BCH, ETH, ZEC, AAVE, FIL, DOGE, ALGO, XMR
 bar: 1d
 side: long only
-profile: falling calm
+regime: falling calm
 source: line 7.g patterns, backtest 089-02_calm-decline-up-down-volume-ratio_1d (idea 089-02_calm-decline-up-down-volume-ratio, brief 089_falling-calm-up-volume-lean)
 discovery: 089-02.g2_calm-decline-short-push-continues
 ---

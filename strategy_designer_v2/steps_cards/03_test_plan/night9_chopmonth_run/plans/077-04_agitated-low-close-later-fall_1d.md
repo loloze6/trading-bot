@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test shorts exactly these closes over exactly that stretch, so a confirm or a reject of the test is one of the idea.
 Forecast: The forecast uses the close location of the previous day: (high − close) / (high − low), read at lag 1. That value is 0 at the day's high and 1 at its low. A position exists only while that previous-day location is 0.75 or more, meaning the close sat in the bottom quarter of the range, and only inside the agitated profile. On those bars the location is standardised against its own past 60 values, with 20 at minimum, and negated. The forecast is therefore short, about −15 at the 0.75 edge and growing to about −20 at a close on the low. On every other bar the forecast is 0. It is never positive. Each short opens at the next day's close and is held for the 6 bars to the seventh day's close.
 Config: 077-04_agitated-low-close-later-fall_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 6 bars
 - Main measure: The unusual move of each case. A case is a short bet, meaning a fall of the forecast below 0 by at least 2 points, read once per cell of the 6-bar grid. Its move is the 6-bar return from that bar's close, minus the coin's mean 6-bar return over all windows, taken in the short direction. Its t takes the cases of one day together.

@@ -1,7 +1,7 @@
 ---
 instruments: BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ
 bar: 4h
-profile: rising
+regime: rising
 source: line 7.g patterns, backtest 091-03.c1.b1_large-unbroken-rise-fades_4h (idea 091-03.c1.b1_large-unbroken-rise-fades, brief 091_downtrend-up-bar-run-fades)
 discovery: 091-03.c1.b1.g1_rising-wide-bar-continuation
 ---

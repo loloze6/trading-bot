@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, `VolatilityScaledReturnComponent` with `period` 1, `vol_period` 30 and `lag` 1. On each day it reads yesterday's return divided by the standard deviation of the 30 daily returns ending yesterday. That value is standardised over its past 60 values (minimum 20). It is clipped at 0 so only rises count, then negated. The forecast is short only. It is zero after a down day or a flat day. It is more negative the larger yesterday's rise was in usual moves, up to -20. The position is opened at the close of the day after the rise. The header's profile ("falling") is added by code, so the book is flat outside a falling market.
 Config: 091-02_spike-give-back-after-first-day_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move per case. A case is a short bet: the forecast falls by at least 2 points on the short side, read once per 3-bar grid cell. The unusual move is the coin's 3-bar return from the case bar's close, minus the coin's normal 3-bar drift over all windows, with its sign flipped so that a fall is positive. Its mean is tested with a t, with cases on the same day pooled into one.
