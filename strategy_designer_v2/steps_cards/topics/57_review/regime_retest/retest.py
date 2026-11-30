@@ -30,15 +30,19 @@ def old_profile(config):
     return trend, swing
 
 
-def new_config(config, bar, swing_class):
+def new_config(config, bar, swing_class, only=None):
+    """only: 'trend' or 'swing' puts that element alone on the new rule; the other keeps the old profile's."""
     from make_test_plan import bars_per_day
     trend, swing = old_profile(config)
+    old_profile_names = (trend, swing)
     n = bars_per_day(bar)
     held = HELD_DAYS * n
     rd = config["regime_detector"]
     flat = next(x["result"] for x in rd["vetoes"] if str(x["id"]).startswith("profile_"))
-    rd["components"] = [c for c in rd.get("components", []) if not str(c.get("id", "")).startswith("profile_")]
-    keep = [x for x in rd["vetoes"] if not str(x["id"]).startswith("profile_")]
+    gone = {"trend": ("profile_trend",), "swing": ("profile_swing",), None: ("profile_trend", "profile_swing")}[only]
+    rd["components"] = [c for c in rd.get("components", []) if c.get("id") not in gone]
+    keep = [x for x in rd["vetoes"] if x["id"] not in gone]
+    trend, swing = (trend if only != "swing" else None), (swing if only != "trend" else None)
     new = []
 
     def veto(cid, op, value):
@@ -55,7 +59,7 @@ def new_config(config, bar, swing_class):
                                  "params": {"vol_period": SWING_DAYS * n, "lookback_period": YEAR_DAYS * n, "max_bars": held}})
         veto("regime_agitation", "lt", held) if swing == "agitated" else veto("regime_agitation", "gt", -held)
     rd["vetoes"] = new + keep
-    return config, trend, swing
+    return config, *old_profile_names
 
 
 def night(run):
@@ -98,16 +102,17 @@ def summary(v, c, record):
             "run_md_head": run_md[:300]}
 
 
-def one(row, python, work, swing_class):
+def one(row, python, work, swing_class, only=None):
     run, rid = row["key"].split("/", 1)
-    out = AFTER / f"{run}__{rid}.json"
+    after = AFTER if only is None else HERE / f"after_{only}_only"
+    out = after / f"{run}__{rid}.json"
     if out.exists():
         return
     plan0 = STEPS / "03_test_plan" / run / "plans" / f"{rid}.md"
     text = plan0.read_text()
     bar = next(l.split(":", 1)[1].strip() for l in text.splitlines() if l.startswith("data-bar:"))
-    config, trend, swing = new_config(json.loads(plan0.with_name(rid + "_config.json").read_text()), bar, swing_class)
-    base = work / run
+    config, trend, swing = new_config(json.loads(plan0.with_name(rid + "_config.json").read_text()), bar, swing_class, only)
+    base = work / (only or "both") / run
     plan = base / "plans" / f"{rid}.md"
     plan.parent.mkdir(parents=True, exist_ok=True)
     plan.write_text(text)
@@ -134,7 +139,7 @@ def one(row, python, work, swing_class):
                              load(STEPS / "06_profitability" / run / "checks" / rid / "result.json"), old),
            "after": summary(load(base / "verdicts" / rid / "result.json"), load(base / "checks" / rid / "result.json"), record),
            "seconds": round(time.time() - t0, 1), "logs": logs if not load(base / "verdicts" / rid / "result.json") else []}
-    AFTER.mkdir(exist_ok=True)
+    after.mkdir(exist_ok=True)
     out.write_text(json.dumps(res, indent=1) + "\n")
     b, a = res["before"], res["after"]
     print(f"{row['key']} [{trend} {swing}]: before {b['step5']} t {b['t']}, {b['step6']} | after {a['step5']} t {a['t']}, {a['step6']} | {res['seconds']:.0f} s", flush=True)
@@ -148,6 +153,7 @@ def main():
     a.add_argument("--work", type=Path, default=Path.home() / "regime_retest_work")
     a.add_argument("--kind", choices=["trend", "swing", "all"], default="all", help="trend: the ideas that name a trend alone; swing: those that name an agitation")
     a.add_argument("--swing-class", default="VolatilityMedianAgeComponent", help="the agitation component of the B23 build (it must be in the bot)")
+    a.add_argument("--only", choices=["trend", "swing"], help="the element check: this element alone on the new rule, the other on the old profile's; results in after_<element>_only/")
     a.add_argument("--reverse", action="store_true", help="the shard from its end (a second container helping a late shard)")
     a.add_argument("--bar", default="1d", help="the ideas on this bar size only (the other sizes need their data fetched)")
     args = a.parse_args()
@@ -158,7 +164,7 @@ def main():
     mine = rows[i - 1::n]
     for row in (mine[::-1] if args.reverse else mine):
         try:
-            one(row, args.python, args.work, args.swing_class)
+            one(row, args.python, args.work, args.swing_class, args.only)
         except Exception as e:                      # one idea's failure is printed, the shard goes on
             print(f"{row['key']}: FAILED: {type(e).__name__}: {e}", flush=True)
 

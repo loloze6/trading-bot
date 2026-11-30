@@ -131,3 +131,28 @@ Then the test this night could not make: new ideas written for a regime (a brief
 **Untested / left out:** the 13 four-hour ideas (prices not in the containers); step 5 under the new rule; the
 portfolio (the build's own comparison: the same 11 strategies kept, Sharpe 1.91 → 1.90, +21.0 % → +15.5 % a year,
 worst fall 9.7 % → 7.5 %, weights adding to 1.33 instead of 1.87, cause not found: to check before any merge).
+
+---
+
+# The element check (2026-11-30, written before the run)
+
+**The operator (2026-11-30):** "do the check you proposed instead of guess".
+
+## Purpose
+15 "falling agitated" ideas paid under the old rule and no longer do under the new one. **Which element causes it: the
+trend's new rule, the agitation's, or only the two together?** The designer's guess to test: the agitation (its 90-day
+swing held 20 days comes late and stays long).
+
+## How
+The 15 ideas (`topics/57_review/regime_retest/element_check.json`), each rerun twice by the same tool (`--only`), no
+model call: (a) the trend on the new rule, the agitation on the old profile's; (b) the agitation on the new rule, the
+trend on the old profile's. Step 6 is read (does the book pay; its Sharpe), with the two results already held: both
+old (15 pay), both new (0 pay). Results in `after_trend_only/` and `after_swing_only/`.
+
+## Expected outcomes
+| # | Outcome | Shown by |
+|---|---|---|
+| E1 | The agitation's rule is the cause | (a) most of the 15 still pay; (b) most do not |
+| E2 | The trend's rule is the cause | (a) most do not; (b) most still pay |
+| E3 | Each alone costs a part | both between: fewer pay in (a) and in (b), neither near 0 nor near 15 |
+| E4 | Only the two together | (a) and (b) both mostly still pay |
