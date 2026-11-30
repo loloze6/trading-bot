@@ -13,12 +13,36 @@ beyond step 6's answer and the sign of a book's return in its boxes.
 """
 import argparse, fnmatch, json, sys
 from pathlib import Path
+import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import combine as cb  # noqa: E402
 import update as up  # noqa: E402
+
+
+WINDOWS = HERE.parents[2] / "04_backtest" / "windows" / "research_2016.json"
+
+
+def windows():
+    """The research windows (common/period.md): [(number, first day, last day, year)], w1 first."""
+    ws = json.loads(WINDOWS.read_text())
+    return [(i, pd.Timestamp(w["test"]["start"]), pd.Timestamp(w["test"]["end"]), pd.Timestamp(w["test"]["start"]).year)
+            for i, w in enumerate(ws, 1)]
+
+
+def window_of(days):
+    """Each day's window number (common/period.md), NaN outside every window."""
+    out = pd.Series(np.nan, index=days)
+    for i, a, b, _ in windows():
+        out[(days >= a) & (days <= b)] = i
+    return out
+
+
+def window_label(w):
+    """A window by its number, its year as a name for a reader (common/period.md): 'w19 (2022)'."""
+    return f"w{w} ({dict((i, y) for i, _, _, y in windows())[w]})"
 
 
 def measures(day, scale=None):
@@ -54,9 +78,10 @@ def addition(runs, data=None):
     out["coin_days"] = None if same is None else len(same)
     day = {s: None if c is None or same is None else c.loc[same].groupby(level="day").mean().dropna() for s, c in coin_day.items()}
     whole = {s: measures(d) for s, d in day.items()}
-    years = sorted({y for d in day.values() if d is not None for y in d.index.year})
+    win = {s: None if d is None else window_of(d.index) for s, d in day.items()}
+    ws = sorted({w for x in win.values() if x is not None for w in x.dropna().astype(int)})
     out["periods"] = [("all years", whole)] + [
-        (str(y), {s: measures(d[d.index.year == y], whole[s]["scale"]) for s, d in day.items()}) for y in years]
+        (window_label(w), {s: measures(d[(win[s] == w).to_numpy()], whole[s]["scale"]) for s, d in day.items()}) for w in ws]
     out["strategies"] = {s: sorted(w) for s, w in weights.items()}
     out["entered"] = sorted(set(weights["with"]) - set(weights["without"]))
     out["left"] = sorted(set(weights["without"]) - set(weights["with"]))

@@ -39,9 +39,11 @@ def test_with_and_without_a_runs_candidates_on_the_same_coin_days(world):
     rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
     alone = cb.per_coin(out["weights"]["without"], rows, up.COMMON)[0].groupby(level="day").mean()
     assert whole["without"]["sharpe"] == cb.stats(alone)["sharpe"]
-    assert [p for p, _ in out["periods"]][1:] == ["2019", "2020", "2021", "2022", "2023"]
+    labels = [p for p, _ in out["periods"]][1:]                               # windows, named with their year
+    assert labels[0] == "w10 (2019)" and labels[-1] == "w22 (2023)" and len(labels) == 13
     y = out["periods"][1][1]["with"]
-    assert y["scale"] == whole["with"]["scale"] and y["days"] == 364          # a year at the whole period's scale
+    assert y["scale"] == whole["with"]["scale"] and y["days"] == 119          # a window at the whole period's scale
+    assert sum(m["with"]["days"] for _, m in out["periods"][1:]) == whole["with"]["days"]
     assert sorted(p for p in (world["func"] / "portfolios").rglob("*")) == before     # nothing written there
 
 

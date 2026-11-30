@@ -1,7 +1,7 @@
 # Topic 59: the portfolio's analysis by period, box and category, and the next run's direction
 
-Status: designing (`../orchestration/portfolio_analysis/card.md` and four definitions in `../common/`, all proposed
-2026-11-30, for the operator's review; not in force)  
+Status: built 2026-11-30 (option A and the eight decisions below; `../orchestration/portfolio_analysis/card.md`, four
+definitions in `../common/` in force; `../runs/B24_BUILD_RUN.md`); awaiting the designer's proof  
 Where: the portfolio (`orchestration/combine`), the search's target (`common/target_box.md`), the category
 (`common/idea_category.md`)  
 Opened: 2026-11-30, by the operator, after B21 ("go for the card")
@@ -50,7 +50,7 @@ three (box / category / period) we could cross check and give a direction for fu
 Recommended: **A**: it is the operator's request, and it changes one input of a rule already in force rather than
 adding one.
 
-## Open points (one recommendation each)
+## Open points (one recommendation each; decided 2026-11-30, see Decisions)
 | # | Point | Recommendation | Why |
 |---|---|---|---|
 | 1 | A weak window: return at or under 0; or under holding; or a fall deeper than a bar | **at or under 0**; holding and the fall shown | the question is where it "does not earn"; against holding nearly every rising window would be weak (holding +70 % a year against +21 %); a fall bar would be a number to choose |
@@ -65,10 +65,25 @@ adding one.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-11-30 | Option A: one analysis per portfolio version; the direction is the target box's rule with its need on the weak windows; build it | the operator (through the designer) | the request itself; one rule from the portfolio's result to the next run | B (two ways to point a run), C (a fixed set of years) |
+| 2026-11-30 | 1. A weak window is one where the portfolio does not pay by step 6's logic applied to the window: Sharpe above its bar and Calmar above its bar, the bars read from step 6's rule (0 and 0.75 today); Sharpe minus holding's, the return and the fall shown, not ruled; the checks needing several windows or the trades do not apply | the operator: "same logic than at run but applied for each window? If so, ok" | one logic for "pays" at every level | "return at or under 0" (at 0, return, Sharpe and Calmar share a sign: it added nothing) |
+| 2026-11-30 | 2. No weak window: the need on every window (today's rule); always, the windows ranked from the weakest | the operator | the weakest in front of the reader every time, with no rule about how many | |
+| 2026-11-30 | 3. Every new component gets its classing row in the components step's standard checks | the operator: "yes" | the category does not decay | |
+| 2026-11-30 | 4. The writer is told the direction, through the one theme note and flag; each part optional (box and kinds, box only, kinds only, neither); the category words explained from `idea_category.md`; no idea refused; the reading counts the ideas in the direction | the operator: "Writer can be told and would know what it means. But we keep the way that it also can be told one of them only or none" | the designer's "not yet" changed | recording only |
+| 2026-11-30 | 5. Supply counted by the regime the idea names, as today; presence shown | the operator | the in-force rule | |
+| 2026-11-30 | 6. Compounding: the simple sum, the gap shown | the operator | simplest | linking (Carino) |
+| 2026-11-30 | 7. Years as names only | the operator | | |
+| 2026-11-30 | 8. The period is one standard: `addition.py` reads windows too (its year table becomes windows under their year); anything else reading a fixed set of years for a rule is listed, changed if a rule, left if a label | the operator: "The 'period' notion should be standardized" | one unit of time | |
 
 ## Status and next
-Proposed; the operator decides the options and the open points, then the build (plan rows 2 to 4, each with its proof:
-`../orchestration/portfolio_analysis/card.md`, "Done when"). Next steps B24.
+Built 2026-11-30 (`../runs/B24_BUILD_RUN.md`, with the proofs and the first analysis, of v6). Two findings of that
+first analysis ask the operator, each a step back, not a conclusion:
+1. **No window of 2022 is weak** by the rule (w19, w20, w21 pass Sharpe and Calmar; 2022's sum is +6.9 points). The
+   rule finds w18 (2021), w28 and w30 (2025), w32 (2026). The rule was not moved.
+2. **The kinds of idea tie on every value** in the recommended box (falling calm, long: no paying strategy names it,
+   so every source and horizon scores the same): told to the writer as is, `auto kinds` names everything. The rule was
+   not moved; what would make it discriminate is the operator's choice (`../runs/B24_BUILD_RUN.md`, step back).
+Next steps B24.
 
 ## Links
 `../common/period.md`, `../common/contribution.md`, `../common/idea_category_record.md`, `../common/direction.md`;

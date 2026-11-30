@@ -47,6 +47,8 @@ own `measure.py`, no model call: information) and step 6's check.**
 4. **step6:** step 6's status, its measures (Sharpe, minus holding, mean daily return, one window left out, Calmar,
    trades per day) and its informative measures.
    - For: steps 10 and 11 (the portfolio). Without it: each builder recomputes the book.
+4b. **category** (2026-11-30, topic 59): the idea's category, from its plan (`../../common/idea_category_record.md`).
+   - For: the portfolio's analysis by kind of idea. Without it: each reader classes the idea again.
 5. **seconds, made_utc, commit:** the engine time, when the record was made, and the code that made it.
    - For: the time estimates and the audit. Without it: no way to say which code made a record.
 

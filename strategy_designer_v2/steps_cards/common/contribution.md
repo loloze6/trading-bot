@@ -1,6 +1,7 @@
 # Contribution: what each strategy brings to the portfolio's result
 
-(Shared definition. **Status: proposed 2026-11-30, for the operator's review; not in force.** Topic 59. It makes
+(Shared definition. **Status: in force since 2026-11-30 (topic 59, B24; built, `runs/B24_BUILD_RUN.md`; awaiting the
+designer's proof).** The calculation: `orchestration/portfolio_analysis/helper/analyse_portfolio.py`, `contributions`. It makes
 standard the calculation `runs/WEAK_YEARS_RUN.md` made once by hand (a profile's contribution to the year: "the
 contributions add up to the year"). Read by the portfolio's analysis (`orchestration/portfolio_analysis/card.md`,
 proposed).)
@@ -31,7 +32,7 @@ portfolio return that day (a **coin-day of the portfolio**: at least one strateg
   entered during the day; a side changed during the day is counted under the side held at the previous close: a
   stated limit).
 - **Its category:** the strategy's idea's category (`idea_category.md`; recorded as `idea_category_record.md`
-  proposes). For questions 1 and 2 the value is the idea's **exclusive combination** ("trend + seasonality" is one
+  holds it). For questions 1 and 2 the value is the idea's **exclusive combination** ("trend + seasonality" is one
   value), so every coin-day is in one group and the sum is exact. Questions 3 to 5 have one value per idea.
 - **Its period:** the window the day is in (`period.md`).
 - **Summed** over any grouping (period, box, category, a strategy, or their crossings): the sum of the coin-day
@@ -49,9 +50,12 @@ portfolio return that day (a **coin-day of the portfolio**: at least one strateg
   reading shows the gap matters.
 
 ## Its measures beside it, for every group (information)
-The contribution (sum, in percentage points); the number of strategies with a contribution in it; its coin-days and
-their share of the portfolio's coin-days; holding's sum of daily returns on the same coin-days (was there money to
-take there?).
+The contribution (sum, in percentage points); the number of strategies with a contribution in it; the share of the
+portfolio's coin-days on which one of them held a position at the previous close in the group (a coin-day can be in
+several groups, one per strategy; 0 for "no position at the close"). Beside the boxes: **holding's mean daily return
+by the coin's regime at the previous close** on the portfolio's coin-days (was there money to take there?), in the
+weak windows and in the others.
+**The compounding gap is not linked** (the operator, 2026-11-30: the simple sum; the gap shown).
 
 **Why this cannot leak:** it reads finished records after the fact; a coin-day's box uses the regime known at the
 previous close. No strategy's decision reads it.

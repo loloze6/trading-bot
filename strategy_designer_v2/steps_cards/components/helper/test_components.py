@@ -83,6 +83,7 @@ settings: {"short_period": 5, "period": 30}
 reason: no class averages several bars of volume.
 table: Directional components
 row: | `VolumeMeanRatioComponent` | `period` (30), `short_period` (1) | o | r | graded | ratio | 30 | volume | n |
+classing: {"information": "volume", "reading": "volume", "source_of_return": "none (no direction)", "direction": 0, "signal_form": "", "method": "one rule", "why": "short volume mean over long"}
 
 ```python class
 class VolumeMeanRatioComponent(SubStrategyComponent):
@@ -107,7 +108,10 @@ def test_parse_a_built_answer_and_refusals():
                      ("answer: maybe\nreason: r", "answer line"),
                      (BUILT.replace("settings: {", "settings: ["), "JSON"),
                      (BUILT.replace("table: Directional components", "table: Other"), "table line"),
-                     (BUILT.replace("    pass", "    import os"), "import")):
+                     (BUILT.replace("    pass", "    import os"), "import"),
+                     (BUILT.replace('"method": "one rule"', '"method": "a guess"'), "classing: method"),
+                     (BUILT.replace('"information": "volume"', '"information": "volume + rumours"'), "classing: information"),
+                     ("\n".join(l for l in BUILT.splitlines() if not l.startswith("classing:")), "classing line")):
         with pytest.raises(ValueError, match=why):
             B.parse(bad, CAT)
 
@@ -149,6 +153,9 @@ def fake_files(tmp_path, monkeypatch):
     specs.mkdir(parents=True)
     comp.write_text("x = 1\n\n\nclass AComponent(Base):\n    a = 1\n")
     cat.write_text(CAT)
+    classing = repo / "classing.csv"
+    classing.write_text("component,information,method,why\nAComponent,price,one rule,a\n")
+    monkeypatch.setattr(B.IC, "CLASSING", classing)
     for k, v in {"REPO": repo, "COMPONENTS_FILE": comp, "CATALOGUE": cat, "SPECS": specs,
                  "ROOT": tmp_path / "components", "PENDING": tmp_path / "components" / "build_in_progress.json"}.items():
         monkeypatch.setattr(B, k, v)
@@ -227,3 +234,24 @@ def test_a_spec_s_settings_are_read_with_its_comments():
     spec = 'CLASS = "X"\nSETTINGS = [{"period": 30}, {"period": 10}]   # the first is the defaults\n'
     assert B.spec_settings(spec) == [{"period": 30}, {"period": 10}]
     assert B.spec_settings('CLASS = "X"\nSETTINGS = [{}, {"n": 2}]  # a comment\n') == [{}, {"n": 2}]
+
+
+def test_a_built_class_gets_its_classing_row(tmp_path, monkeypatch):
+    """The operator, 2026-11-30 (topic 59): every new component gets its row in the components' classing
+    (common/idea_category.md) as part of the build; undone with the build."""
+    a = B.parse(BUILT, CAT)
+    assert a["classing"]["component"] == "VolumeMeanRatioComponent" and a["classing"]["direction"] == "0"
+    assert a["classing"]["information"] == "volume" and a["classing"]["source_of_return"] == "none (no direction)"
+    text = "component,information,method,why\nAComponent,price,one rule,a\n"
+    out = B.with_classing(text, {**a["classing"], "component": "AComponent", "information": "volume"})
+    assert out.count("AComponent") == 1 and "AComponent,volume" in out
+    assert B.with_classing(text, a["classing"]).splitlines()[-1].startswith("VolumeMeanRatioComponent,volume,one rule")
+    comp, cat, specs = fake_files(tmp_path, monkeypatch)
+    before = B.IC.CLASSING.read_text()
+    monkeypatch.setattr(B, "run", lambda cmd, cwd=None, timeout=0: (1, "FAIL"))     # the checks fail: all undone
+    ok, _ = B.build({**ANSWER, "classing": {**a["classing"], "component": "CComponent"}}, "python", WISH)
+    assert not ok and B.IC.CLASSING.read_text() == before
+    monkeypatch.setattr(B, "run", lambda cmd, cwd=None, timeout=0: (0, "ok"))
+    monkeypatch.setattr(B, "suite", lambda python: (True, "suite ok"))
+    ok, _ = B.build({**ANSWER, "classing": {**a["classing"], "component": "CComponent"}}, "python", WISH)
+    assert ok and "CComponent,volume,one rule" in B.IC.CLASSING.read_text()

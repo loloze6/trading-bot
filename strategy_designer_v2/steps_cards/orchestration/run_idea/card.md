@@ -93,6 +93,13 @@ In `<name>_run/table.md` (and `table.json`, for code), one row per idea:
    - Without it: an idea turned again after a row (a refusal the components step unblocked) and cut before its end
      reads as finished, and is never backtested (017-02, intraday_1h_run, 2026-11-19).
 
+5c. **category, in_kinds** (`table.json` only, 2026-11-30, topic 59): the idea's category as step 3 recorded it
+   (`../../common/idea_category_record.md`); in a run given kinds of idea, whether the idea is of them
+   (`../../common/direction.md`).
+   - For: a result read by its kind of idea, as by its box.
+   - Used by: the run's reading; the portfolio's analysis.
+   - Without it: a census by hand each time.
+
 **Next to the table:**
 
 6. **The journal** (`journal.jsonl`): one line per step call: the time, the backtest, the step, called or skipped (its

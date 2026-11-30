@@ -1,10 +1,10 @@
 # Idea category: five standard questions about an idea
 
-(Shared definition. **Status: accepted by the operator 2026-11-30 ("Ok for definition"): the standard for classing an idea.** No
+(Shared definition. **Status: accepted by the operator 2026-11-30 ("Ok for definition"): the standard for classing an idea; recorded for every idea since 2026-11-30 (`idea_category_record.md`, topic 59).** No
 step reads it yet: what it is used for is the operator's next decision. Asked by the operator in topic 57 (2026-11-29), then, on the first version: "challenge your own
 categorization to avoid a tendency to patch what you observed; think standard category, reusable, even if none was
 already tested" ("Go for proposal", 2026-11-30). First used by the census B21 (`runs/B21_RUN.md`; the classing of
-every component: `topics/57_review/b21/components.csv`).)
+every component: `common/idea_category_components.csv`, moved there from `topics/57_review/b21/` on 2026-11-30, unchanged; the calculation: `common/idea_category.py`).)
 
 ## Business objective, one question
 **What kind of idea is this, so that we can see whether the search covers the standard kinds of trading idea, or
@@ -87,7 +87,7 @@ held the idea's situation (a weekday, an hour, a recent move): it is part of the
 offset) reads nothing and answers no question.
 
 **A component** is classed once, from what its calculation does (its docstring and its catalogue row,
-`03_test_plan/helper/reference/component_catalogue.md`), never from its name (`components.csv`):
+`03_test_plan/helper/reference/component_catalogue.md`), never from its name (`idea_category_components.csv`):
 - **Information:** from the columns it reads, with its settings: open, high, low, close → price; volume → volume;
   timestamp → calendar; funding → derivatives; Fear and Greed → sentiment and news; a trades feed → trades and the
   order book.
@@ -121,4 +121,5 @@ offset) reads nothing and answers no question.
 
 ## What this definition does not do
 It does not judge an idea's quality, it does not say how an idea was reasoned from its brief (topic 57's second
-aspect), and no step uses it yet.
+aspect). Since 2026-11-30 (topic 59, B24) step 3's code records every new idea's category beside its plan
+(`idea_category_record.md`) and the portfolio's analysis crosses it with the box and the window.

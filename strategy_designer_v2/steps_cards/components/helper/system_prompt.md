@@ -42,6 +42,14 @@ table: Regime measures | Directional components | Hedges and filters
 row: | `<ClassName>` | <params (defaults)> | <exact output> | <range & sign> | <kind> | <units> | <warmup> | <data & NaN> | <notes> |
 ```
 then the class in a block fenced with ```python class, and the hand computation in a block fenced with ```python hand.
+And, for **built**, the class's category (the five standard questions about what a component computes, defined in
+[IDEA CATEGORY] below), on one line:
+```
+classing: {"information": "<values of question 1 joined by ' + '>", "reading": "<move | level | break | failed_break | divergence | agitation | trend_strength | volume | flow | time | carry | sentiment | level_nodir | learned>", "source_of_return": "<by sign | none (no direction) | a value of question 2>", "direction": <+1 | -1 | 0>, "signal_form": "<'' | a signal's form>", "method": "<a value of question 5>", "why": "<one line: what it computes>"}
+```
+`by sign` is for a reading with a direction (a move, a level, a break): `direction` is +1 when its value grows with a
+rise, -1 when it grows with a fall; the config's sign then says trend or reversal. A reading without a direction names
+no source (`none (no direction)`, direction 0).
 
 ## The class
 - `class <ClassName>(SubStrategyComponent):` with a docstring: the exact output on bar t as a formula, its range and

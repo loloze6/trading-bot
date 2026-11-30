@@ -123,3 +123,51 @@ def test_the_run_s_box_is_written_once_and_kept(tmp_path, monkeypatch):
                                                      "shares_from": "v3", "candidates_read": 3})
     b = tb.start("c_run", "auto", tmp_path)
     assert (b["regime"], b["side"]) == ("falling calm", "long") and b["chosen_by"].startswith("the rule")
+
+
+# --- the run's direction (common/direction.md; topic 59, the operator 2026-11-30) ---------------------------------
+
+def test_a_direction_has_each_part_optional():
+    p = tb.parse_direction
+    assert p("auto") == {"box": "auto", "kinds": "auto"}
+    assert p("auto box") == {"box": "auto", "kinds": None} and p("auto kinds") == {"box": None, "kinds": "auto"}
+    assert p("falling calm, long") == {"box": ("falling calm", "long"), "kinds": None}
+    assert p("falling calm, long; source: trend, carry; horizon: weeks") == {
+        "box": ("falling calm", "long"), "kinds": {"source_of_return": ["trend", "carry"], "horizon": ["weeks"]}}
+    assert p("horizon: weeks") == {"box": None, "kinds": {"horizon": ["weeks"]}}
+    assert p("source: rumours") is None and p("falling, long") is None and p("horizon: years") is None
+
+
+def fake_analysis(tmp_path, monkeypatch, d):
+    f = tmp_path / "orchestration" / "portfolio_analysis" / "v9" / "direction.json"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(tb, "direction_file", lambda steps=None: (d, "v9"))
+
+
+DIRECTION = {"regime": "falling calm", "side": "long", "need_from": {"version": "v9", "weak_windows": [3]}, "table": [],
+             "kinds": {"source_of_return": {"values": ["carry", "value"]}, "horizon": {"values": ["weeks"]}}}
+
+
+def test_auto_fills_what_the_analysis_recommends_and_each_part_can_be_left_out(tmp_path, monkeypatch):
+    fake_analysis(tmp_path, monkeypatch, DIRECTION)
+    b = tb.start("a_run", "auto", tmp_path)
+    d = tb.run_direction("a_run", tmp_path)
+    assert (b["regime"], b["side"]) == ("falling calm", "long") and d["kinds"] == {"source_of_return": ["carry", "value"], "horizon": ["weeks"]}
+    assert tb.start("k_run", "auto kinds", tmp_path) is None                       # kinds only: no box
+    assert tb.run_direction("k_run", tmp_path)["kinds"]["horizon"] == ["weeks"] and tb.run_box("k_run", tmp_path) is None
+    tb.start("b_run", "auto box", tmp_path)
+    assert "kinds" not in tb.run_direction("b_run", tmp_path)
+    n = tb.theme_note("k_run", tmp_path)                                            # the writer is told the kinds
+    assert "[THE KINDS OF IDEA" in n and "carry (a position is paid to be held" in n and "weeks (held 7 to 29 days)" in n
+    assert "[THE MARKET AND SIDE" not in n
+    both = tb.theme_note("a_run", tmp_path)
+    assert both.index("[THE MARKET AND SIDE") < both.index("[THE KINDS OF IDEA")
+    assert tb.theme_note("b_run", tmp_path) == tb.box_note(tb.run_box("b_run", tmp_path))
+
+
+def test_an_idea_of_the_kinds_is_recorded_not_enforced():
+    kinds = {"source_of_return": ["trend"], "horizon": ["weeks"]}
+    assert tb.in_kinds({"source_of_return": "trend + seasonality", "horizon": "weeks"}, kinds) is True
+    assert tb.in_kinds({"source_of_return": "reversal", "horizon": "weeks"}, kinds) is False
+    assert tb.in_kinds(None, kinds) is None

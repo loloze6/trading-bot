@@ -1,6 +1,7 @@
 # portfolio_analysis: what the portfolio's result is made of, and where the next run should search
 
-**Status: proposed 2026-11-30, for the operator's review; not in force; not built.** Function card
+**Status: built 2026-11-30 (topic 59, B24; the operator's decisions of 2026-11-30; `../../runs/B24_BUILD_RUN.md`);
+awaiting the designer's proof.** Function card
 (`../../HOW_WE_DESIGN_A_CARD.md`; no model call, so the AI section says why it has none). Topic 59. The operator,
 2026-11-30: "a profitability check (normally done), but also a detailed analysis step of portfolio results including
 time period analysis ... With these three (box / category / period) we could cross check and give a direction".
@@ -25,24 +26,27 @@ target_box.md`); the category is in a census, not in any result. Three readings 
   windows of `04_backtest/windows/research_2016.json`.
 - **The regime per coin-day:** `../../common/regime.py` (`coin_regime`) on each coin's daily file, as the box reader.
 - **Each idea's category:** its `<id>_category.json`, or the same function on its stored config
-  (`../../common/idea_category_record.md`, proposed).
-- **The supply:** every tested idea's verdicts (step 5, step 6; `run_idea/*/table.json`), the register
+  (`../../common/idea_category_record.md`); for a book rerun in another run, the plan its common record names.
+- **Step 6's rule:** `06_profitability/helper/rule.yaml` (its Sharpe and Calmar bars).
+- **The supply:** every tested idea (a backtest record, a step 5 verdict, a config: as the census B21 reads them), the register
   (`../ideas_similarities_check/register/books.json`), the regime map's placement rule (`../../common/regime.md`).
 
 ## Output
 One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with six parts:
-1. **By period:** each window's return, sum of daily returns, compounding gap, holding's return, active return,
-   deepest fall, coin-days; the weak windows and weak stretches by the rule (`../../common/period.md`).
+1. **By period:** each window's Sharpe and Calmar against step 6's bars (read from its rule), return, sum of daily
+   returns, compounding gap, holding's return, Sharpe minus holding's, deepest fall, days; the weak windows and weak
+   stretches by the rule (`../../common/period.md`); every window ranked from the weakest; the years as names.
 2. **By box:** the contribution (`../../common/contribution.md`) of each of the 12 boxes, plus "no box" and "no
-   position at the close", over all windows and over the weak windows.
+   position at the close", over all windows and over the weak windows; holding's mean daily return by regime beside.
 3. **By category:** the contribution by source of return and by horizon (the two questions that went with results in
    B21, `../../runs/B21_RUN.md`), first; information, compared with, method, and the signal's form shown after.
 4. **The crossings:** period x box, period x category, box x category. Each cell: the contribution, the number of
    strategies with a contribution, the share of the portfolio's coin-days.
 5. **The supply beside the need:** for the same box and box x category cells, the ideas tried, confirmed, paying (the
    candidates) and in the portfolio, so that an empty cell is told apart from a cell tried and failed.
-6. **The direction** (`../../common/direction.md`, proposed): one recommended target (a box, and the kinds of idea tied
-   at the top inside it), its counts and its reason in one line, and the ranked list behind it.
+6. **The direction** (`../../common/direction.md`): one recommended target (a box, and for each of questions 2 and 4
+   the values tied at the top inside it), its counts and its reason, the ranked list behind it, and the box with every
+   window counted beside.
 
 ## What an analysis is
 **An analysis is the portfolio version's result taken apart, by rules fixed before it is read, into parts that add
@@ -55,23 +59,23 @@ recommended target for the next run.** Standard practice: **performance attribut
   portfolio's sum of daily returns.
 
 ## The fields (each part's file; three lines each)
-1. **`periods.csv`**: one row per window (w1 to w32): return, sum, gap, holding, active, deepest fall, coin-days, weak,
-   stretch.
+1. **`periods.csv`**: one row per window (w1 to w32): days, return, sum, gap, Sharpe, Calmar, yearly, deepest fall,
+   holding's return and Sharpe, Sharpe minus holding's, each check passed or not, weak, stretch.
    - For: where in time the portfolio does not earn.
    - Used by: the direction (the need's days), the operator.
    - Without it: weak years named by hand, as before.
-2. **`contributions.csv`**: one row per window x strategy x box (its source of return and horizon as columns): the
+2. **`contributions.csv.gz`**: one row per window x strategy x box (its source of return and horizon as columns): the
    contribution and coin-days. Every other table is a sum of it.
    - For: one source for every crossing, so that they cannot disagree.
    - Used by: the analysis's tables, any later reading.
    - Without it: each crossing recomputed apart, and their totals drift.
-3. **`supply.csv`**: one row per box x source of return x horizon: tried, confirmed, paying, in the portfolio (named
-   exactly; those of a wider regime and those of no regime counted apart, as the regime map counts them).
+3. **`supply.csv`**: one row per box x question (source of return, horizon) x value: tried, confirmed, paying, in the
+   portfolio (named exactly; the tried ideas naming no regime or of unknown side counted apart in `analysis.md`).
    - For: an empty cell told apart from a cell tried and failed.
    - Used by: the direction, the operator.
    - Without it: "nobody earns here" cannot say whether anybody tried.
-4. **`direction.json`**: the recommended box, the kinds of idea tied inside it, the twelve boxes' table (need, supply,
-   score), the weak windows the need was read on.
+4. **`direction.json`**: the recommended box, the kinds of idea tied inside it with each cell's counts, the twelve
+   boxes' table (need, supply, score), the weak windows the need was read on, the box with every window counted.
    - For: the next run's target, by rule.
    - Used by: `run_brief --target-box auto` (`target_box.py`).
    - Without it: the target ignores where the portfolio does not earn.
@@ -85,10 +89,10 @@ recommended target for the next run.** Standard practice: **performance attribut
 orchestration/portfolio_analysis/
   card.md
   helper/analyse_portfolio.py        (when built) the analysis of one version; test_analyse_portfolio.py
-  <v>/analysis.md, periods.csv, contributions.csv, supply.csv, direction.json
+  <v>/analysis.md, periods.csv, contributions.csv.gz, supply.csv, direction.json
   INDEX.md                           one line per version: weak windows (by number), the direction, the gap
 ```
-Small enough to commit (`contributions.csv`: 32 windows x 11 strategies x 14 box groups at most, about 5,000 rows).
+Small enough to commit (`contributions.csv.gz`: one row per window x strategy x box group, 2,490 rows on v6).
 The file holds no date and no commit: the same version and records give the same files. Called by
 `../combine/helper/update.py` right after a new version, and by hand: `analyse_portfolio.py VERSION`.
 
@@ -113,33 +117,32 @@ strategy says one strategy.
 - No number chosen after reading a result: 0 for a weak window, the score's form, the reading order are fixed here.
 
 ## Fixed inputs for the iterations
-Version v6 on its common records (11 strategies, 133 candidates, 55,782 coin-days); the census's 1,474 ideas
-(`../../topics/57_review/b21/ideas.csv`).
+Version v6 on its common records (11 strategies, 133 candidates, 55,782 coin-days; its weights as built); the
+census's 1,474 ideas (`../../topics/57_review/b21/ideas.csv`); night 11's addition (`../combine/additions/night11.md`).
 
 ## Variants compared
-None proposed: the period's rule and the need's days have options, listed in topic 59 for the operator.
+None: the operator decided the options of topic 59 on 2026-11-30.
 
 ## Who judges the output
 The operator; the proof below, by code.
 
-## Done when (the proof it will need when built; written now, not run)
-1. **Weak windows found by the rule:** on v6, the rule finds the weak windows by itself, and they must include
-   windows of 2022 (w19 to w21), 2025 (w28 to w30) and 2026 (w31, w32), the years topic 57 named by hand. What is
-   known now: 2025's year is -1.7 %, 2026's +0.8 %, 2022's +6.7 % (`../combine/additions/night11.md`), so a weak 2022
-   window is not certain. **If a year has no weak window, the rule is not moved to find one** (that would be a bar
-   chosen from results): the reading reports it, with the year's windows and their falls, and says what it means
-   (2022 earned, carried by falling agitated, +8.1 points, `../../runs/WEAK_YEARS_RUN.md`).
-2. **Contributions add up:** on v6, the sum over every grouping equals the sum of the version's daily returns to
-   1e-12; chained, the daily returns give `measures.json`'s yearly return (0.2096) and Sharpe (1.914) to their
-   rounding; the gap (chained minus sum) is printed per window and for the whole period.
-3. **The recorded category equals the census:** for the 1,474 ideas of `ideas.csv`, `idea_category.py` on their
-   stored configs gives the same value for every question and the signal's form, 0 differences; and a plan written by
-   step 3 after the change carries a category file equal to it.
-4. **The direction keeps today's rule where nothing changed:** with every window counted as the need's days,
-   `direction.json`'s box equals `target_box.py auto`'s today, on the same files.
-5. Tests on hand-made records (two strategies, two coins, known boxes and categories): every part's numbers by hand.
+## Done when (the proofs; `../../runs/B24_BUILD_RUN.md` gives each with its counts)
+1. **Weak windows found by the rule** on v6, listed by number and year; said plainly whether they include windows of
+   2022, 2025, 2026 (the years topic 57 named by hand); **the rule is not moved if they do not**. Result: w18 (2021),
+   w28 and w30 (2025), w32 (2026); **no window of 2022 is weak** (its three windows pass Sharpe and Calmar).
+2. **Contributions add up:** on v6 their sum equals the sum of the version's daily returns (difference 0.0 on 3,864
+   days); chained, the daily returns give `measures.json`'s Sharpe 1.914 and yearly +21.0 %; the gap (chained minus
+   sum: +442.8 points over the ten years) is printed.
+3. **The recorded category equals the census:** 1,474 of 1,474 ideas, 7 fields each, 0 differences
+   (`../../runs/b24_build/proof_category.py`).
+4. **The direction keeps today's rule:** with every window counted, falling calm, long, as `target_box.py auto` today
+   (`../../runs/b24_build/proof_direction.py`).
+5. Tests on hand-made records (`helper/test_analyse_portfolio.py`): contributions add up and fall in the box of the
+   previous close; a weak window by either check; stretches; the ranking; the supply and the direction.
 
-## Open (for the operator): topic 59, "Open points".
+## Open (for the operator)
+Topic 59, "Status and next": the kinds of idea tie on every value when the box has no paying strategy (v6: all of
+them), and 73 of the portfolio's 207 points are earned on coin-days whose regime is unknown ("no box").
 
 ## What this function does not do
 It does not build, judge or change a portfolio version; admit or drop a strategy; write a brief or an idea; read the

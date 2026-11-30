@@ -27,7 +27,8 @@ REPO = STEPS.parents[1]
 TBOT = REPO / "trading-bot"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
-from lib import call, write_atomic, CATALOGUE, utc_now  # noqa: E402  (shared helpers, common/lib.py)
+from lib import call, write_atomic, CATALOGUE, utc_now, common_text  # noqa: E402  (shared helpers, common/lib.py)
+import idea_category as IC  # noqa: E402  (the components' classing, common/idea_category.md)
 import wishes as W  # noqa: E402
 
 COMPONENTS_FILE = TBOT / "strategies" / "strategy_components.py"
@@ -124,7 +125,8 @@ def system_prompt():
             + f"\n\n[COMPONENT CATALOGUE]\n{CATALOGUE.read_text(encoding="utf-8")}"
             + f"\n[THE BASE CLASS]\n{base}"
             + f"\n[A WORKED EXAMPLE: A CLASS]\n{example}"
-            + f"\n[A WORKED EXAMPLE: ITS SETTINGS AND HAND COMPUTATION]\n{spec}")
+            + f"\n[A WORKED EXAMPLE: ITS SETTINGS AND HAND COMPUTATION]\n{spec}"
+            + f"\n[IDEA CATEGORY]\n{common_text('idea_category')}")
 
 
 def field(text, key):
@@ -181,8 +183,53 @@ def parse(text, catalogue_text):
         raise ValueError("the hand block must define hand(df, params)")
     if re.search(r"^\s*(import|from)\s", src, re.M):
         raise ValueError("the class must not import anything")
-    out.update(table=table, row=row, source=src, hand=hand)
+    out.update(table=table, row=row, source=src, hand=hand, classing=classing_of(field(text, "classing"), name))
     return out
+
+
+CLASSING_COLUMNS = ["information", "reading", "source_of_return", "direction", "signal_form", "method", "why"]
+
+
+def classing_of(line, name):
+    """The class's row in the components' classing (common/idea_category.md; common/idea_category_record.md): one JSON
+    object with the classing's columns, each value from its fixed list. Refused when it cannot be used (the operator,
+    2026-11-30: every new component gets its classing row as part of the standard checks)."""
+    try:
+        c = json.loads(line or "")
+    except json.JSONDecodeError:
+        raise ValueError("the classing line must be a JSON object")
+    if not isinstance(c, dict) or set(CLASSING_COLUMNS) - set(c):
+        raise ValueError(f"the classing line must give {', '.join(CLASSING_COLUMNS)}")
+    info = [v for v in str(c["information"]).split(" + ") if v]
+    if not info or set(info) - set(IC.INFORMATION):
+        raise ValueError(f"classing: information must be values of question 1: {', '.join(IC.INFORMATION)}")
+    if c["source_of_return"] not in {"by sign", "none (no direction)", *IC.SOURCES}:
+        raise ValueError("classing: source_of_return must be by sign, none (no direction), or a value of question 2")
+    if str(c["direction"]).lstrip("+") not in ("1", "-1", "0"):
+        raise ValueError("classing: direction must be +1, -1 or 0")
+    if c["signal_form"] not in ("", *IC.FORMS):
+        raise ValueError(f"classing: signal_form must be empty or one of {', '.join(IC.FORMS)}")
+    if c["method"] not in IC.METHODS:
+        raise ValueError(f"classing: method must be one of {', '.join(IC.METHODS)}")
+    d = int(str(c["direction"]).lstrip("+"))
+    return {"component": name, "in_strategy_configs": 0, "in_regime_detector_configs": 0,
+            "information": " + ".join(v for v in IC.INFORMATION if v in info), "information_by_setting": "",
+            "reading": str(c["reading"]), "source_of_return": c["source_of_return"], "direction": f"{d:+d}" if d else "0",
+            "direction_by_setting": "", "source_by_setting": "", "signal_form": c["signal_form"], "method": c["method"],
+            "why": " ".join(str(c["why"]).split())}
+
+
+def with_classing(text, row):
+    """The classing file's text with the class's row replaced, or added at the end (its columns, in order)."""
+    import csv, io
+    rows = list(csv.DictReader(io.StringIO(text)))
+    cols = list(rows[0]) if rows else list(row)
+    rows = [r for r in rows if r["component"] != row["component"]] + [{k: row.get(k, "") for k in cols}]
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=cols, lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    return out.getvalue()
 
 
 # ---- the checks -------------------------------------------------------------------------------------------------
@@ -259,7 +306,7 @@ def build(a, python, wish):
     """Write the class, its row and its spec; run the checks and the bot's suite; undo every file on a failure. While it
     runs, the files as they were are in PENDING, so a build cut short is undone at the next start (undo_cut_build)."""
     name = a["name"]
-    saved = {p: (p.read_text(encoding="utf-8") if p.exists() else None) for p in (COMPONENTS_FILE, CATALOGUE, SPECS / f"{name}.py")}
+    saved = {p: (p.read_text(encoding="utf-8") if p.exists() else None) for p in (COMPONENTS_FILE, CATALOGUE, SPECS / f"{name}.py", IC.CLASSING)}
     replaced = class_source(saved[COMPONENTS_FILE], name) is not None
     write_atomic(PENDING, json.dumps({**wish, "class": name, "started": utc_now(),
                                       "files": {p.relative_to(REPO).as_posix(): v for p, v in saved.items()}}))
@@ -267,6 +314,8 @@ def build(a, python, wish):
         module = with_class(saved[COMPONENTS_FILE], name, a["source"])
         write_atomic(COMPONENTS_FILE, module)
         write_atomic(CATALOGUE, with_count(with_row(saved[CATALOGUE], name, a["table"], a["row"]), len(classes_in(module))))
+        if a.get("classing"):                    # its row in the components' classing (common/idea_category.md)
+            write_atomic(IC.CLASSING, with_classing(saved[IC.CLASSING] or "", a["classing"]))
         SPECS.mkdir(parents=True, exist_ok=True)
         before = spec_settings(saved[SPECS / f"{name}.py"]) if saved[SPECS / f"{name}.py"] else []
         write_atomic(SPECS / f"{name}.py", spec_text(name, a["settings"], a["hand"], before))

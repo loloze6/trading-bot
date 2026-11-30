@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from lib import call, write_atomic, header, idea_fields, common_text, catalogue_version  # noqa: E402  (shared helpers, common/lib.py)
 import regime as R  # noqa: E402  (the regime's rule, common/regime.py)
+import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 
 import yaml
 
@@ -289,6 +290,7 @@ def main():
         side, regime = brief_side(brief_text), R.regime_name(fields.get("regime"))
         config = add_regime(add_side(add_holding(add_sizing(result["config"], data["bar"]), result["horizon"]), side), regime, data["bar"])
         write_atomic(stale, json.dumps(config, indent=2) + "\n")
+        IC.write_category(stale)                     # the idea's category beside its config (idea_category_record.md)
         body += (f"Forecast: {result['forecast']}\nConfig: {plan_id}_config.json\n"
                  + (f"Side: {side} (the brief): each component's forecast capped at 0 by step 3's code\n" if side in SIDE_CLIP else "")
                  + (f"Regime: {regime} (the idea): no position outside it, by step 3's code (common/regime.md)\n" if regime else "")
@@ -299,6 +301,8 @@ def main():
     else:
         if stale.exists():
             stale.unlink()   # a rerun that refuses leaves no config behind
+        if IC.category_file(stale).exists():
+            IC.category_file(stale).unlink()          # nor its category record
         body += f"Reason: {result['reason']}\n"
         line = f"{plan_id}: {out}: {' '.join(result['reason'].split()[:20])} {bracket}"
         print(f"{out}: {result['reason']}")

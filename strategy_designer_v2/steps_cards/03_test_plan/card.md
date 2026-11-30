@@ -130,6 +130,8 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
     run_log*.txt               the logs of real runs
     NNN-KK_short-name_<bar>.md one test plan per idea and bar size
     NNN-KK_short-name_<bar>_config.json   its config (plans only)
+    NNN-KK_short-name_<bar>_category.json the idea's category, written by code from the config (plans only; since
+                                          2026-11-30, `common/idea_category_record.md`)
   validation/reading.md        the reading of the exercise that validated this card
   full_data_run/, hourly_run/, validation_run/   the plans of named runs
 ```

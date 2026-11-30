@@ -122,6 +122,10 @@ The same for every component, by a standard harness the model does not write (`t
 - on every cached coin's real data, a value on every bar once warm;
 - the engine runs it in a config, and the config validator accepts it, as a forecast source and in a regime rule;
 - every class in the file has one catalogue row, and the catalogue's class count is the file's;
+- **a built class has its row in the components' classing** (`common/idea_category_components.csv`; the operator,
+  2026-11-30, topic 59): the model's `classing:` line, each value from `common/idea_category.md`'s fixed lists, checked
+  by code (`classing_of`), written with the class and undone with it (`with_classing`); so every new idea's category
+  (`common/idea_category_record.md`) can be read;
 - a class given a new setting: its output at the old defaults is unchanged on real data, and its output at the wish's
   settings differs, on real data, from the output without the new setting (rule 2);
 - **the bot's suite passes** (every existing component's and the engine's tests).
