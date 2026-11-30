@@ -51,9 +51,9 @@ def new_config(config, bar, swing_class):
     if swing:
         if not swing_class:
             raise ValueError("the idea names an agitation: --swing-class is needed")
-        rd["components"].append({"id": "regime_swing", "class": CLASS + swing_class,
-                                 "params": {"swing_period": SWING_DAYS * n, "lookback_period": YEAR_DAYS * n, "max_bars": held}})
-        veto("regime_swing", "lt", held) if swing == "agitated" else veto("regime_swing", "gt", -held)
+        rd["components"].append({"id": "regime_agitation", "class": CLASS + swing_class,
+                                 "params": {"vol_period": SWING_DAYS * n, "lookback_period": YEAR_DAYS * n, "max_bars": held}})
+        veto("regime_agitation", "lt", held) if swing == "agitated" else veto("regime_agitation", "gt", -held)
     rd["vetoes"] = new + keep
     return config, trend, swing
 
@@ -147,14 +147,16 @@ def main():
     a.add_argument("--python")
     a.add_argument("--work", type=Path, default=Path.home() / "regime_retest_work")
     a.add_argument("--kind", choices=["trend", "swing", "all"], default="all", help="trend: the ideas that name a trend alone; swing: those that name an agitation")
-    a.add_argument("--swing-class")
+    a.add_argument("--swing-class", default="VolatilityMedianAgeComponent", help="the agitation component of the B23 build (it must be in the bot)")
+    a.add_argument("--reverse", action="store_true", help="the shard from its end (a second container helping a late shard)")
     a.add_argument("--bar", default="1d", help="the ideas on this bar size only (the other sizes need their data fetched)")
     args = a.parse_args()
     if args.list:
         return make_list()
     rows = [r for r in json.loads(ORDER.read_text()) if (args.kind == "all" or (args.kind == "trend") == (not r["swing"])) and r["key"].endswith("_" + args.bar)]
     i, n = (int(x) for x in args.shard.split("/"))
-    for row in rows[i - 1::n]:
+    mine = rows[i - 1::n]
+    for row in (mine[::-1] if args.reverse else mine):
         try:
             one(row, args.python, args.work, args.swing_class)
         except Exception as e:                      # one idea's failure is printed, the shard goes on
