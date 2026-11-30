@@ -131,7 +131,7 @@ Caution written first: the ideas are not independent (children resemble their pa
 are small: a rate on fewer than 30 ideas is shown and not concluded from.
 
 ## Reading
-(2026-11-30, about 15:40 Paris; `topics/57_review/b21/results_by_category.md`; 1,474 ideas, 214 starting ideas (an
+(2026-11-30, about 14:40 Paris; `topics/57_review/b21/results_by_category.md`; 1,474 ideas, 214 starting ideas (an
 idea and all its refinements share one), 74 books paying on the common record)
 
 **Outcomes: U1 for the source of return and the horizon, U2 for the information and the method; D1, with a caution;
