@@ -73,13 +73,13 @@ session's work folder)
 | 060-01.g1.d2.d1 | -0.15 / 0.38 | -0.05 / 0.30 | 0.014 / 0.146 | 9.7 % | 55 | no / no |
 | 074-01.g1.d1 | -0.14 / 0.50 | -0.06 / 0.36 | 0.011 / 0.116 | 9.7 % | 55 | no / no |
 **Pay: 0 of 15 on calendar days, 8 of 15 on the days of the regime.** The 8 failed Calmar alone on the calendar; they
-pass every check on the regime's days. Of the 7 that still fail: 4 fail Sharpe minus holding's (with Calmar for 3 of
-them), 1 fails four checks (the book loses), 2 fail Sharpe minus holding's and Calmar.
+pass every check on the regime's days. Of the 7 that still fail: 1 fails Sharpe minus holding's alone, 5 fail Sharpe
+minus holding's and Calmar, 1 fails four checks (the book loses).
 
 **Seen, not asked:**
 - "Sharpe minus holding's" is not easy to pass in falling agitated (topic 58 expected it would be): it is lower on the
-  regime's days than on the calendar for 12 of the 15 (holding's Sharpe on the days after a falling agitated close is
-  less negative than over the calendar). 5 books fail it only on the regime's days.
+  regime's days than on the calendar for 13 of the 15 (holding's Sharpe on the days after a falling agitated close is
+  less negative than over the calendar). 3 books fail it only on the regime's days (064-01, 058-02.b1.g1.b1.b2.b2, 066-01).
 - Five books give the same numbers in pairs or triples (035-01 = 051-01 = 038-02; 047-01 = 038-01) with different
   configs: their trades are the same on these coins. Not investigated.
 - Trades per day are about 10 times higher on the regime's days (the regime holds 10 % of the coin-days): the 0.01 bar
