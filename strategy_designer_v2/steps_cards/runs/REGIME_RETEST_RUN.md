@@ -156,3 +156,44 @@ old (15 pay), both new (0 pay). Results in `after_trend_only/` and `after_swing_
 | E2 | The trend's rule is the cause | (a) most do not; (b) most still pay |
 | E3 | Each alone costs a part | both between: fewer pay in (a) and in (b), neither near 0 nor near 15 |
 | E4 | Only the two together | (a) and (b) both mostly still pay |
+
+## Reading of the element check
+(2026-11-30, about 10:55 Paris; `topics/57_review/regime_retest/after_trend_only/`, `after_swing_only/`,
+`element_read.py`; 30 reruns of 30, 0 failed, no model call in the measure)
+
+**Outcome: E3, leaning to E2. Each element alone costs; the trend's new rule costs the most. The designer's guess
+(E1, the agitation) was wrong.**
+
+The 15 books (medians; a book pays when it passes step 6's six checks):
+| "Falling" by | "Agitated" by | Books that pay | Sharpe | Calmar | Trades per day | Mean daily return in a position |
+|---|---|---|---|---|---|---|
+| the old rule | the old rule | 15 | 1.05 | 0.80 | 0.069 | 25 bps |
+| **the new rule** | the old rule | **1** | 0.79 | 0.47 | 0.049 | 17 bps |
+| the old rule | **the new rule** | **6** | 0.77 | 0.72 | 0.051 | 16 bps |
+| the new rule | the new rule | 0 | 0.76 | 0.47 | 0.036 | 12 bps |
+
+- **The trend's new rule alone loses 14 of the 15**, and brings Calmar to the value it has with both new (0.47).
+- **The agitation's new rule alone loses 9 of the 15**; Calmar stays close to its bar (0.72 against 0.75): several fail
+  by little (0.72, 0.72).
+- **Each element alone removes about a quarter of the trades** (0.069 → 0.049 and 0.051), **and lowers what a trade
+  day earns by about a third** (25 → 17 and 16 bps). The two together: half the trades, half the return a day.
+- **The Sharpe is the same in the three changed versions** (0.76 to 0.79): the books stay positive; Calmar is what
+  fails, as in the whole retest.
+- Caution: the 15 are not 15 independent books. Several are the same book under different names (three show the
+  same numbers to the third decimal, two others too): about 12 distinct. Rebound-after-a-fall ideas only.
+
+## Step back
+**What does it show?** For these rebound ideas, the days that pay are the days the OLD "falling" names (a coin down
+more than 10 % over 60 days) more than the days the new "falling" names (under its 200-day mean for 20 days). A sharp
+fall inside a market that is not yet "falling" by the new rule is traded by the old rule and not by the new one; those
+days carried a good part of the return. The same holds, less strongly, for the agitation. So it is not one element's
+rule that is too slow: **the recent move, for both elements, is what these ideas feed on.** That is the "idea's
+situation" of the first step back, now measured on 15 books instead of guessed.
+
+**What one change would a practitioner make?** Not to tune the regime's rule on these results (a number chosen from a
+strategy's results is what `common/regime.md` forbids, and the rule was chosen for stability). Keep the regime as it
+is, and let an idea state its own situation (the recent fall, the recent agitation) as part of the idea: both exist
+as components. Whether a rebound idea then also needs a regime is for its author to say and for a run to test.
+
+**Not measured:** which days exactly carry the return (the old-falling days outside the new falling regime): the
+records were not kept; a rerun of 2 or 3 of these books on the build, which writes each day's regime, would show it.
