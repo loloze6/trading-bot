@@ -51,9 +51,9 @@ def new_config(config, bar, swing_class):
     if swing:
         if not swing_class:
             raise ValueError("the idea names an agitation: --swing-class is needed")
-        rd["components"].append({"id": "regime_swing", "class": CLASS + swing_class,
-                                 "params": {"swing_period": SWING_DAYS * n, "lookback_period": YEAR_DAYS * n, "max_bars": held}})
-        veto("regime_swing", "lt", held) if swing == "agitated" else veto("regime_swing", "gt", -held)
+        rd["components"].append({"id": "regime_agitation", "class": CLASS + swing_class,
+                                 "params": {"vol_period": SWING_DAYS * n, "lookback_period": YEAR_DAYS * n, "max_bars": held}})
+        veto("regime_agitation", "lt", held) if swing == "agitated" else veto("regime_agitation", "gt", -held)
     rd["vetoes"] = new + keep
     return config, trend, swing
 
@@ -147,7 +147,7 @@ def main():
     a.add_argument("--python")
     a.add_argument("--work", type=Path, default=Path.home() / "regime_retest_work")
     a.add_argument("--kind", choices=["trend", "swing", "all"], default="all", help="trend: the ideas that name a trend alone; swing: those that name an agitation")
-    a.add_argument("--swing-class")
+    a.add_argument("--swing-class", default="VolatilityMedianAgeComponent", help="the agitation component of the B23 build (it must be in the bot)")
     a.add_argument("--bar", default="1d", help="the ideas on this bar size only (the other sizes need their data fetched)")
     args = a.parse_args()
     if args.list:

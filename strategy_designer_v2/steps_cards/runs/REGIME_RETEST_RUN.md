@@ -44,3 +44,11 @@ The gate holds on 58,379 bars. Coin-windows run: 287 against 306 before for two 
 against 144 for the third. A first try on a 4-hour idea proved nothing (it never trades, and this container lacks
 4-hour prices for some coins): **the night runs the 466 daily ideas; the 13 four-hour ideas are left out** (their
 prices are to fetch first).
+
+## The agitation (2026-11-30, about 01:55 Paris)
+The B23 build delivered `VolatilityMedianAgeComponent` (additive: 58 lines added to the bot's components file, none
+changed; its proofs in `runs/B23_BUILD_RUN.md` on branch `b23-regime-build`: 0 bar differs from the rule on the real
+engine for agitated, calm and falling calm). The retest's configs were compared with the build's own (`add_regime`) for
+the 11 regimes on daily and 4-hour bars: same components, same parameters, same vetoes (22 of 22). The ideas that
+name an agitation run from branch `regime-retest-base` (the working branch plus that one component file; the build
+itself is not merged tonight).
