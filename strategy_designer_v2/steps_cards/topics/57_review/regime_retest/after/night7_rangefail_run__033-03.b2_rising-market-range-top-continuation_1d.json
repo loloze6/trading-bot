@@ -1,0 +1,124 @@
+{
+ "key": "night7_rangefail_run/033-03.b2_rising-market-range-top-continuation_1d",
+ "trend": "rising",
+ "swing": null,
+ "bar": "1d",
+ "before": {
+  "step5": "confirmed",
+  "t": 3.084804922706922,
+  "direction_agrees": true,
+  "step6": "profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.9189782553232215,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.36481305994971047,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "avg_daily_return_min",
+    "label": "Mean daily return, on days in a position",
+    "value": 0.0010981773549743456,
+    "threshold": 0.0005,
+    "comparison": "at least",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.7969508866306266,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.8710311814169667,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.19207943391919652,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 144,
+  "run_md_head": "# Backtest of 033-03.b2_rising-market-range-top-continuation_1d\n\n- Plan: `../../../../03_test_plan/night7_rangefail_run/plans/033-03.b2_rising-market-range-top-continuation_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XM"
+ },
+ "after": {
+  "step5": "inconclusive",
+  "t": 3.236314543637194,
+  "direction_agrees": false,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.509268893374448,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": -0.044896301999063026,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "avg_daily_return_min",
+    "label": "Mean daily return, on days in a position",
+    "value": 0.0006700383054451248,
+    "threshold": 0.0005,
+    "comparison": "at least",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.37294093178239573,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.3283320535632297,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.17764209084683863,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 144,
+  "run_md_head": "# Backtest of 033-03.b2_rising-market-range-top-continuation_1d\n\n- Plan: `../../plans/033-03.b2_rising-market-range-top-continuation_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD, XRPUSD, ZECUSD; 1d bars; folds A, "
+ },
+ "seconds": 242.7,
+ "logs": []
+}
