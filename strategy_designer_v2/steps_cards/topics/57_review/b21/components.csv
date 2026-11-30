@@ -1,0 +1,147 @@
+component,in_strategy_configs,in_regime_detector_configs,watched_notions,notions_by_setting,reading,direction,direction_by_setting,complexity,why
+VolatilityScaledReturnComponent,349,88,close,,move,+1,,1,a past return in the coin's usual moves
+PriceEvolutionComponent,299,715,close,,move,+1,,1,percent change of the close over a window
+VolumeRatioComponent,79,62,volume,,volume,0,,1,recent volume against its own longer average
+DistanceFromHighComponent,76,55,close,source=high:+shape,level,+1,extreme=low&form=proximity:-1,1,percent distance of the close from its recent high (or low)
+MeanAbsScaledReturnComponent,73,18,close,base=mean_relative_range:+shape,move,+1,,1,a return in the coin's usual moves
+BuyAndHoldStrategy,60,0,,,constant,0,,0,"+10 on every bar: a holding offset, reads nothing"
+VolatilityScaledDistanceFromHighComponent,54,5,close,source=high:+shape,level,+1,,1,"distance of the close from its recent high (or low), in usual moves"
+RangeCompressionRatioComponent,53,47,shape,,agitation,0,,1,width of a short stretch of bars against a longer base: narrow or wide
+DonchianBreakoutComponent,47,5,close,source=high_low:+shape,level,+1,,1,where the close sits in its recent channel (not a breakout event)
+CloseLocationInRangeComponent,45,69,close + shape,,level,+1,reference=high:-1,1,where the close sits in the bar's range (1 at the high)
+MovingAverageDistanceComponent,38,24,close,,move,+1,,1,distance of the close from its moving average
+PriceEvolutionOnPeriodComponent,32,97,close,,move,+1,,1,percent change of the close over a window
+BreakoutInMeanRangesComponent,27,3,close + shape,,break,+1,side=down|below:-1; side=up|above:+1,1,"how far the close went beyond a recent high (or low), in average bar ranges"
+VolumeWeightedScaledReturnComponent,22,0,close + volume,,move,+1,,2,the bar's return in usual moves times its volume against average
+DownStreakLossInUsualMovesComponent,19,0,close,,move,-1,side=down|below:-1; side=up|above:+1,1,"the loss of the current down streak, in usual moves"
+PriorDownRunOnUpCloseComponent,18,31,close,,move,-1,side=down|below:-1; side=up|above:+1,1,the length of the down run an up close ends
+PastPredictivePowerWeightedCompositeComponent,18,0,close,,learned,0,,3,four signals weighted by how well each predicted lately (correlation)
+RangeInReturnStdComponent,17,12,close + shape,,agitation,0,,1,today's range in usual moves
+ResistanceBreakTouchCountComponent,16,11,close,,break,+1,,2,a close above a resistance times how many times it held
+PriorDownRunLossOnUpCloseComponent,16,5,close,,move,-1,side=down|below:-1; side=up|above:+1,1,the loss of the down run an up close ends
+VolumeWeightedCloseLocationComponent,16,0,close + shape + volume,,level,+1,reference=high:-1,2,where the close sits in the bar times the bar's volume
+ExcessPredictivePowerZComponent,14,0,close,,learned,0,,3,a signal times its recent predictive power above its average
+RSIPullbackComponent,14,0,close,,move,-1,,1,50 minus the RSI: grows after falls
+UpCloseStreakLengthComponent,13,4,close,,move,+1,side=down|below:-1; side=up|above:+1,1,the length of the current up (or down) streak
+SwingHighClusterCountComponent,12,3,close + shape,,level_nodir,0,,1,how many swing points cluster near the price
+RecentToPriorVolatilityWeightedReturnComponent,12,0,close,,move,+1,,2,a return times the recent swing against the earlier one
+ThinVolumeScaledReturnComponent,12,0,close + volume,,move,+1,,2,a return in usual moves times how thin the recent volume is
+VolatilityFromStdDevComponent,12,0,close,,agitation,0,,1,standard deviation of returns: the swing
+RecentToPriorVolumeScaledReturnComponent,11,0,close + volume,,move,+1,,2,a return times recent volume against earlier volume
+EMASpreadComponent,10,3,close,,move,+1,,1,"fast average minus slow average, in percent"
+MeanAbsScaledFallTimesRiseComponent,10,0,close,,move,-1,,2,a recent fall times the rise before it
+TopGainsShareOfRiseComponent,10,0,close,,move,+1,,1,how much of a rise came from its few largest gains
+HighProximityMomentumComponent,9,0,close,,move,+1,,2,a return weighted by how near the close is to its high
+RsiAboveMidlineShareComponent,8,0,close,,move,+1,side=down|below:-1; side=up|above:+1,1,share of bars with the RSI above (or below) 50
+IchimokuCloudSlopeComponent,7,10,shape,,move,+1,,1,how the Ichimoku cloud has moved
+RsiMidlineAgeComponent,7,0,close,,move,+1,,1,"how long the RSI has stayed on its side of 50, signed"
+FailedBreakoutDepthComponent,6,1,close,source=high:+shape,failed_break,0,,1,how far the close fell back after breaking a recent high
+CloseOffMidRangeInUsualMovesComponent,6,0,close + shape,,level,+1,,1,"the close against the bar's middle, in usual moves"
+FallCloseLocationComponent,6,0,close + shape,,move,-1,,2,today's fall times how low the close sits in the bar
+IchimokuCloudWidthComponent,6,0,close + shape,,agitation,0,,1,the thickness of the Ichimoku cloud
+RiseTimesRangeMultipleComponent,6,0,close + shape,,move,+1,side=down|below:-1; side=up|above:+1,2,a rise times today's range against its average
+VolatilityRatioToAverageComponent,5,21,close,,agitation,0,,1,the swing now against its recent average
+ScaledFallRangeMultipleComponent,5,1,close + shape,,move,-1,side=down|below:-1; side=up|above:+1,2,a fall in usual moves times the range against its average
+ScaledMoveSmallnessComponent,5,1,close,,agitation,0,,1,how small today's move is in usual moves
+FlatnessWeightedRangePositionComponent,5,0,close,source=high_low:+shape,level,+1,,2,position in the range times how flat the stretch is
+EfficiencyRatioRegimeComponent,4,26,close,,trend_strength,0,,1,"Kaufman's efficiency ratio: net move over the sum of moves, 0 choppy to 1 straight, no direction"
+BarBodySizeComponent,4,17,close + shape,,agitation,0,,1,the size of the bar's body
+MeanBarRangeRatioComponent,4,12,shape,,agitation,0,,1,average bar range long against short
+DownStreakVolumeFadeComponent,4,7,close + volume,,move,-1,side=down|below:-1; side=up|above:+1,2,a down streak's length times how its volume fades
+ReclaimedPriorLowPierceDepthComponent,4,7,close + shape,,failed_break,0,,1,how far the low pierced a prior low before the close came back above it
+VolatilityWeightedFallComponent,4,0,close,,move,-1,,2,today's fall times the swing
+IchimokuCloudPositionComponent,3,15,close + shape,,level,+1,,1,where the close stands against the Ichimoku cloud
+MovingAverageAgeComponent,3,8,close,,move,+1,,1,how many bars the close has stayed above (+) or below (-) its average
+RecentToPriorVolatilityRatioComponent,3,6,close,,agitation,0,,1,the recent swing against the earlier one
+LowerWickComponent,3,4,close + shape,,move,-1,,1,the bar's lower wick: an intrabar fall that was bought back
+PriorLowReclaimInRangeComponent,3,2,close + shape,,failed_break,0,,1,"how far the close came back above a pierced prior low, in the bar's range"
+ClosingRangeInUsualMovesComponent,3,0,close,,agitation,0,,1,"width of the recent closes, in usual moves"
+FailedBreakoutVolumeRatioComponent,3,0,close + volume,source=high:+shape,failed_break,0,,2,the volume of a breakout that failed
+FallVolumeVolatilityWeightedComponent,3,0,close + volume,,move,-1,,2,today's fall times its volume times the swing ratio
+HighProximityScaledReturnComponent,3,0,close,,move,+1,,2,a return in usual moves weighted by nearness to the high
+MeanAbsScaledReturnTimesVolatilityComponent,3,0,close,,move,+1,,2,a return in usual moves times the swing
+NarrowRangeBreakoutComponent,3,0,close + shape,,break,+1,side=down|below:-1; side=up|above:+1,2,"a close beyond the high of a narrow stretch, times how narrow it was"
+RankWeightedScaledMoveComponent,3,0,close,,move,+1,,2,today's move in usual moves times how low today's swing ranks
+VolumeWeightedCloseLocationVolatilityRatioComponent,3,0,close + shape + volume,,level,-1,,2,close near the low times volume times swing ratio
+FallGatedRangeMultipleComponent,2,4,close + shape,,agitation,0,,2,"range against its average, on falling bars only"
+RsiChangeFromPriorLowComponent,2,2,close,,divergence,+1,,2,the RSI now minus the RSI at the earlier low: a low not confirmed by the RSI
+MovingAverageSlopeComponent,2,1,close,,move,+1,,1,percent change of a moving average
+SwingLowTouchNearnessComponent,2,1,close + shape,,level_nodir,0,,1,how near the close is to earlier swing lows
+FailedBreakoutDepthInUsualMovesComponent,2,0,close,,failed_break,0,,1,"fall back after a breakout, in usual moves"
+FallTimesFallComponent,2,0,close,,move,-1,,2,a short fall times a long fall
+LossShareBeyondLargestComponent,2,0,close,,move,+1,,1,signed share of losses beyond the largest ones
+LowProximityScaledRiseComponent,2,0,close,,move,+1,,2,today's rise weighted by nearness to the low
+NarrowRangeBreakoutRangeRatioComponent,2,0,close + shape,,break,+1,,2,a narrow-range breakout times how wide the breaking bars are
+OpenToLowDropComponent,2,0,shape,,move,-1,,1,depth of the intrabar fall below the open
+ScaledFallTimesBrokenDownRunComponent,2,0,close,,move,-1,,2,a fall times the down run broken by an up close
+TopVolumesShareComponent,2,0,volume,,volume,0,,1,share of the volume made by the few largest bars
+TouchWeightedSupportBreakDepthComponent,2,0,close + shape,,break,-1,,2,a close under a support times how many times it held
+UpDayVolumeShareComponent,2,0,close + volume,,volume,0,,1,the share of volume traded on up days
+VolScaledBreakAboveHighComponent,2,0,close + shape,,break,+1,,1,"how far the close broke above the prior high, in usual moves"
+VolumeDryUpTimesFallModerationComponent,2,0,close + volume,,volume,0,,2,volume drying up times how mild the fall is
+NetMoveToRangeRatioComponent,1,11,close + shape,source=close:-shape,trend_strength,0,,1,net move over the range covered: straight or choppy
+MomentumDivergenceComponent,1,2,close,,trend_strength,0,,2,"short-horizon change times long-horizon change: whether two horizons agree, no direction"
+BreakoutLowDepthPerRunUpComponent,1,0,close + shape,,failed_break,0,,2,"close under a breakout bar's low, per the run-up before it"
+BreakoutMarginProximityComponent,1,0,close,,break,+1,,1,a close just above the prior high (nearer is larger)
+BreakoutRunUpDiscountComponent,1,0,close,,break,+1,,2,"a close above the prior high, discounted by the run-up before"
+CappedScaledRiseTimesDepthBelowHighComponent,1,0,close,,move,+1,,2,today's rise times the depth under the high
+ChoppinessWeightedScaledReversalComponent,1,0,close,,move,-1,,2,"minus a return in usual moves, times how choppy the path is"
+CloseFromMidRangeInMeanRangesComponent,1,0,close + shape,,level,+1,,1,"the close against the bar's middle, in average ranges"
+CloseLocationTimesVolatilityComponent,1,0,close + shape,,level,-1,,2,close near the low times the swing
+DownDayVolumeShareComponent,1,0,close + volume,,volume,0,,1,the share of volume traded on down days
+FailedBreakoutExcursionComponent,1,0,close + shape,,failed_break,0,,1,how far a failed breakout had gone
+FallGatedRangeMultipleVolatilityRatioComponent,1,0,close + shape,,agitation,0,,2,range multiple on falls times the swing ratio
+FallTimesRangeExcessComponent,1,0,close + shape,,move,-1,,2,today's fall times the range beyond it
+FallVolumeTimesPriorDeclineComponent,1,0,close + volume,,move,-1,,2,today's fall times its volume times the decline before
+HighProximityVolatilityRatioComponent,1,0,close,,level,+1,,2,nearness to the high times how calm the swing is against its past
+PriorBreakoutCloseCountComponent,1,0,close,,break,+1,,1,how many recent closes broke above their prior high
+PriorFallTimesScaledFallRangeMultipleComponent,1,0,close + shape,,move,-1,,2,an earlier fall times a fall times the range multiple
+RangeShareHumpWeightedReturnComponent,1,0,close + shape,,move,+1,,2,a return weighted by its share of the range
+RiseTimesVolatilityCalmnessComponent,1,0,close,,move,+1,,2,a rise times how calm the swing is
+StallUnderHighCountComponent,1,0,close,,level,+1,,1,how many recent bars closed just under their prior high
+TopLossesShareOfFallComponent,1,0,close,,move,-1,,1,how much of a fall came from its few largest losses
+UpBarShareOfRiseComponent,1,0,close,,move,+1,,1,share of up bars in a rise
+UpDownMeanVolumeRatioComponent,1,0,close + volume,,volume,0,,1,mean volume on up days against down days
+UpStreakGainTimesDepthBelowAverageComponent,1,0,close,,move,+1,,2,an up streak's gain times the depth under the average
+VolatilityRatioWeightedScaledFallComponent,1,0,close,,move,-1,,2,today's fall times the swing ratio
+VolumeChangeTimesFallDepthComponent,1,0,close + volume,,move,-1,,2,the change of volume times the depth of the fall
+VolatilityPercentileRegimeComponent,0,362,close,,agitation,0,,1,rank of today's swing among its past year: how agitated the coin is
+WeekdayComponent,0,93,calendar,,time,0,,1,the coming bar's weekday
+HourOfDayComponent,0,91,calendar,,time,0,,1,the coming bar's hour (UTC)
+HoursToSettlementComponent,0,15,calendar,,time,0,,1,hours to the next funding settlement
+IchimokuCloudCrossAgeComponent,0,7,close + shape,,move,+1,,1,"how long since the cloud lines crossed, signed"
+BarsSinceHighComponent,0,4,close,,level,+1,,1,how recent the last new closing high is
+MeanAbsoluteMoveRankComponent,0,1,close,,agitation,0,,1,rank of the usual move among its past
+VolatilityMedianAgeComponent,0,1,close,,agitation,0,,1,how long the swing has stayed on its side of its median
+ADXDirectionalComponent,0,0,close + shape,,move,+1,,1,+DI against -DI: which side has moved more lately
+DownBarVolumeFadeComponent,0,0,close + volume,,volume,0,,1,how volume on down bars has faded
+DownUpVolumeSkewComponent,0,0,close + volume,,volume,0,,1,mean volume on down days against up days
+EMADiff,0,0,close,,move,+1,,1,"the MACD line, fast minus slow average"
+ExcessPowerReversalTimesMaDistanceComponent,0,0,close,,learned,0,,3,fitted predictive power of a reversal times the distance from the average
+FailedBreakoutDepthRunUpDiscountComponent,0,0,close,,failed_break,0,,2,"fall back after a breakout, discounted by the run-up"
+FailedBreakoutDepthVolatilityRatioComponent,0,0,close,,failed_break,0,,2,fall back after a breakout times a swing ratio
+FearGreedComponent,0,0,outside,,positioning,0,,1,50 minus the Fear and Greed index: against the crowd
+FearGreedContrarianComponent,0,0,outside + calendar,,positioning,0,,2,"on/off: long in fear, short in greed (Fear and Greed index)"
+FundingRateComponent,0,0,funding,,positioning,0,,1,"the latest funding rate, sign flipped: against the side that pays"
+FundingRateMeanReversionComponent,0,0,funding + calendar,,positioning,0,,2,on/off at funding settlements: against the side that pays
+GatedSmaTrendLongOnlyComponent,0,0,close,,move,+1,,2,"on/off: long above the average, entered only when the efficiency ratio is high"
+IchimokuBelowCloudDistancePerWidthComponent,0,0,close + shape,,level,-1,,1,how far the close sits under the cloud
+KeltnerBreakoutComponent,0,0,close + shape,,move,+1,,1,distance of the close from its average in true-range units
+MacdHistogramComponent,0,0,close,,move,+1,,1,the MACD histogram as a percent of the close
+MacdHistogramCrossoverComponent,0,0,close,,move,+1,,1,on/off: the MACD histogram crosses zero
+MacroTrendFilterComponent,0,0,close,,move,+1,,1,percent distance of the close from a long average
+MeanAbsReturnComponent,0,0,close,,agitation,0,,1,mean absolute return: the usual move
+NetMoveRangeAgeComponent,0,0,close + shape,,move,+1,,1,"how long the path has been straight, signed"
+OpenRiseGivebackShareComponent,0,0,close + shape,,move,-1,,1,how much of the intrabar rise was given back
+PriceOverextensionHedgeComponent,0,0,close,,move,-1,,1,minus the z-score of the close against its average: grows after falls
+PriorSlideDiscountedScaledFallRangeMultipleComponent,0,0,close + shape,,move,-1,,2,"a fall times the range multiple, discounted by an earlier slide"
+RSquaredRegimeComponent,0,0,close,,trend_strength,0,,1,"R-squared of a straight line through the closes: how straight the path is, no direction"
+RiseBeyondLargestMovesComponent,0,0,close,,move,+1,,1,the rise left once its largest one-bar gains are taken out
+SignalPredictivePowerComponent,0,0,close,,learned,0,,3,how well a signal predicted lately (correlation)
+SmaTrendLongOnlyComponent,0,0,close,,move,+1,,1,on/off: long while the close is above its average
+SwingHighProximityComponent,0,0,close + shape,,level,+1,,1,nearness to the next swing high above
+UpperWickComponent,0,0,close + shape,,move,+1,,1,the bar's upper wick: an intrabar rise that was sold
+VarianceRatioComponent,0,0,close,,trend_strength,0,,1,"variance ratio: do moves persist (above 1) or come back (below 1), no direction"
+VolatilityRankedFallComponent,0,0,close,,move,-1,,2,today's fall in usual moves times the rank of today's swing
+VolumeExpansionHedgeComponent,0,0,close + volume,,volume,0,,2,on/off: up bars on below-average volume
+WhaleLargeTradeImbalanceComponent,0,0,trades,,positioning,0,,1,signed share of large trades' notional held for several bars (a trades feed)

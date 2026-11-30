@@ -11,6 +11,7 @@ question answered from records or by the backtest), **build record** (what a bui
 | measure | `A17_RUN.md` | A17 (2026-11-29): is a strategy a candidate by what it does on the common data? (written before the measure) |
 | measure | `A2_PICTURE_RUN.md` | A2's picture (2026-11-29): what the portfolio becomes when real effects that fail Calmar alone are admitted |
 | measure | `A2_TEST_RUN.md` | A2's test (2026-11-29): the portfolio with the real effects that fail Calmar alone, on the common records (written before the run) |
+| measure | `B21_RUN.md` | B21 (2026-11-30): what do our tested ideas watch? (written before the census) |
 | measure | `B20_RUN.md` | B20 (2026-11-29): is the market's state known in advance? (written before the measure) |
 | measure | `B22_RUN.md` | B22 (2026-11-29): do our strategies earn in one state of the market and lose in the other? (written before the measure) |
 | measure | `B15_RUN.md` | B15 (2026-11-28): can a run's test confirm an effect that is real? (written before the run) |
