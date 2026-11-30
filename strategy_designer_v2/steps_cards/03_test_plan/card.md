@@ -65,6 +65,14 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
    - For: telling a refusal written before a component was added from one written with it.
    - Used by: the components step's unblocking rule (`../components/card.md`).
    - Without it: an idea refused for a component that exists would be unblocked and refused again without end.
+6. **regime-method:** the regime's method, declared once for the strategy (`../common/regime.md`, the regime's contract,
+   rule 1; 2026-11-30): its name and its settings, `standard {"trend": {"mean": 200, "hold": 20}, "agitation": {"swing":
+   90, "year": 365, "hold": 20}}` today (`common/regime.py`, `method_text`), on every plan, whether its idea names a
+   regime or not. The regime's components in the config are built from these settings.
+   - For: the one place that says how this strategy's bars are put in regimes.
+   - Used by: step 4 (it computes each bar's regime by this method and writes it in the record).
+   - Without it: each later step would have to decide the regime's rule for itself (before 2026-11-30, step 5's
+     programs did, 424 of 466 with the old rule).
 
 **Body, from the model:**
 
@@ -92,7 +100,8 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
      (`VolatilityMedianAgeComponent`, `vol_period` 90 days, `lookback_period` 365 days, `max_bars` 20 days; B23,
      2026-11-29, `common/regime.py`), and one veto for each condition the
      bar does not meet, sending it to a regime with no position. The model writes the forecast as if the regime were
-     not there. The plan says so in a `Regime:` line. Why: a regime is part of the idea, fixed before its test, built
+     not there. The plan says so in a `Regime:` line. The components' settings are the declared method's (header
+     field 6, `regime-method`). Why: a regime is part of the idea, fixed before its test, built
      the same way for every idea (topic 44, P10 pilot: a regime chosen after the results repeats in 50 % of cells).
    - **The brief's side, enforced by code** (operator, 2026-11-22; topic 45, `../runs/SHORT_1D_RUN.md`): for a brief
      whose `side` is "short only", every strategy component's transforms end with `clip` `max` 0; for "long only", `clip`

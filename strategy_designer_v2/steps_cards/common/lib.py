@@ -132,6 +132,13 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
+def write_atomic_bytes(path, data):
+    """Write a binary file whole or not at all."""
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
 def header(text):
     """The --- header lines of a Markdown file, word for word, and the body."""
     m = re.match(r"\s*---\n(.*?)---\n(.*)", text, re.S)
@@ -283,16 +290,19 @@ def exploration_windows(plan_text, record):
 
 def coin_days(record):
     import pandas as pd
-    """One row per coin, window and day: the position at the day's close and the coin's value then (the chart file,
-    else the bars kept on this machine)."""
+    """One row per coin, window and day: the position at the day's close and the coin's value then, and the record's
+    regime columns at that bar when it holds them (the chart file, else the bars kept on this machine)."""
+    from regime import COLUMNS
+    regime_columns = tuple(COLUMNS.values())
     record = Path(record)
     chart = record / "chart_bars.csv.gz"
     if chart.exists():
-        b = pd.read_csv(chart, usecols=["coin", "window", "timestamp", "position", "value"])
+        b = pd.read_csv(chart, usecols=lambda c: c in ("coin", "window", "timestamp", "position", "value") + regime_columns)
     else:
         parts = []
         for f in sorted(record.glob("*/w*/bars.csv.gz")):
-            x = pd.read_csv(f, usecols=["timestamp", "postRebalance_current_allocation", "postRebalance_total_value"])
+            x = pd.read_csv(f, usecols=lambda c: c in ("timestamp", "postRebalance_current_allocation",
+                                                       "postRebalance_total_value") + regime_columns)
             parts.append(x.rename(columns={"postRebalance_current_allocation": "position", "postRebalance_total_value": "value"})
                          .assign(coin=f.parent.parent.name, window=f.parent.name))
         if not parts:

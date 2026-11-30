@@ -9,8 +9,10 @@ Is this backtest's book profitable enough?
 One backtest record.
 It may read the record's regime measures (`run.md`'s last section, `regime_measures.json`; `../common/regime.md`): they
 add no gate and no verdict. It reads the regime the idea names from the plan the record links (its `Regime:` line),
-and each coin's regime day by day from the coin's own daily price file (`../common/regime.py`), since the record does
-not hold it day by day.
+and each coin's regime from the record's columns (`regime_trend`, `regime_agitation`, written by step 4;
+`../common/regime.md`, the regime's contract): a day's regime is the columns at the day's last bar; it never computes
+a regime (until 2026-11-30 it computed it from the coin's daily price file). A record made before then gets the columns
+in memory by step 4's own calculation (`common/regime.py`, `with_columns`).
 
 ## Output
 One profitability check per backtest: **profitable enough** or **not profitable enough**, with the evidence.
@@ -79,7 +81,7 @@ Of the 1,501 stored step 6 results, 12 failed that bar alone: they would pass un
 
 **Definitions, the same for every backtest** (the same as the workflow's shared definitions, `../common/measures.md`):
 - **The days of the regime:** for each coin, the days of the record the coin is in the idea's regime (none named: every
-  day). A day of the regime carries the return from its close to the next close. Every measure below is read on them.
+  day), by the record's columns at the day's last bar. A day of the regime carries the return from its close to the next close. Every measure below is read on them.
 - **The book of one coin in one window:** the backtest's value after each rebalance and its fees, at the last bar of each day. Daily returns stay inside a window.
 - **The backtest's book:** all its coins together, equal weight: each day, the mean of the daily returns of the coins in
   the regime that day; a day with none is not a day of the book. **Holding:** the same, from the coins' closing prices.

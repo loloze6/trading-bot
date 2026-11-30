@@ -8,7 +8,9 @@ Is this idea real?
 ## Input
 One test plan whose outcome is `plan`, and its backtest record. One idea has one plan, so this is one input per idea.
 It may read the record's regime measures (`run.md`'s last section, `regime_measures.json`; `../common/regime.md`): they
-add no gate and no verdict.
+add no gate and no verdict. Each bar's regime is in the record's bars (`regime_trend`, `regime_agitation`, written by
+step 4); a record made before 2026-11-30 gets them in memory by step 4's own calculation (`common/regime.py`,
+`with_columns`).
 
 ## Output
 One verdict per plan: **confirmed**, **inconclusive** (unclear: a sign of the effect, not enough proof; or confirmed on
@@ -18,7 +20,7 @@ pointing the other way: the data shows it absent; B11, operator 2026-11-27) or *
 ## What a verdict is
 **A verdict is the plan's own criterion, applied unchanged to the backtest record: the numbers measured, and which of the plan's rules (confirm, reject, inconclusive) they meet.**
 
-- **First, the test must match its plan.** From the plan's Fidelity lines (the situation, and the side the outcome expects) and the record's raw indicator values, the function checks that the config's forecast is active on the bars of that situation, on that side. Below 90 % agreement, the status is "mismatch" and the criterion is not applied. The check reads the Fidelity, not the plan's Forecast line or its config, because those two are what may be wrong. Found by exercise 6's review: the down-cross plan (002-02) went short in up-trends, and nothing in steps 3 to 5 saw it.
+- **First, the test must match its plan.** From the plan's Fidelity lines (the situation, and the side the outcome expects) and the record's raw indicator values, the function checks that the config's forecast is active on the bars of that situation, on that side. Below 90 % agreement, the status is "mismatch" and the criterion is not applied. **The regime's part is code** (2026-11-30; `../common/regime.md`, the regime's contract, rule 3): when the plan names a regime (its `Regime:` line), the helper's code, not the model's program, counts the share of active bars (forecast not 0) whose regime, read from the record's columns `regime_trend` and `regime_agitation`, is the plan's; below 90 %, the status is "mismatch" (`regime_check`, in `result.json` and on the verdict's "Regime check" line). The model's program checks the rest of the situation, and never computes a regime: when it needs a bar's regime, it reads those columns (the prompt and the record's description say so). Why: the verdict must not depend on how a regime is defined (before, 424 of 466 stored programs recomputed the old 60-day rule). The check reads the Fidelity, not the plan's Forecast line or its config, because those two are what may be wrong. Found by exercise 6's review: the down-cross plan (002-02) went short in up-trends, and nothing in steps 3 to 5 saw it.
 - **The criterion was fixed before the data.** The verdict applies it and never adjusts it: no new measure, no other threshold, no other horizon.
 - **No effect, one rule for every plan** (B11, operator 2026-11-27; `../common/verdicts.md`). The plan's criterion has
   three rules (confirm, reject, inconclusive). Its reject rule met ("rejected", t at most -2) is **no effect**; and an

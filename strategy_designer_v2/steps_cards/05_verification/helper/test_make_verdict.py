@@ -117,3 +117,18 @@ def test_no_effect_rule():
     assert m.effect_check(u(0.10, 500), PLAN_DOWN)["no_effect"]
     assert not m.effect_check(dict(u(0.1, 500), main_measure={"value": 0.1, "statistic": None}), PLAN_UP)["no_effect"]
     assert m.effect_check(BASE, PLAN_UP) is None                          # a confirm: the rule does not apply
+
+
+def test_the_regime_part_of_the_situation_check_is_code_on_the_record_s_columns(tmp_path):
+    """common/regime.md, the regime's contract, rule 3: the share of active bars (forecast not 0) in the plan's regime,
+    from the record's columns; None when the plan names none."""
+    import pandas as pd
+    d = tmp_path / "AUSD" / "w1"; d.mkdir(parents=True)
+    pd.DataFrame({"timestamp": ["2020-01-0%d" % i for i in range(1, 6)], "forecast": [0, 5, 5, -3, 0],
+                  "regime_trend": ["falling", "falling", "falling", "rising", "rising"],
+                  "regime_agitation": ["agitated"] * 5}).to_csv(d / "bars.csv.gz", index=False, compression="gzip")
+    plan = "Regime: falling agitated (the idea): no position outside it\n"
+    rc = m.regime_check(tmp_path, plan)
+    assert (rc["regime"], rc["active_bars"], rc["in_regime"], rc["passed"]) == ("falling agitated", 3, 2, False)
+    assert m.regime_check(tmp_path, "Criterion:\n") is None
+    assert m.regime_check(tmp_path, "Regime: agitated (the idea)\n")["passed"] is True

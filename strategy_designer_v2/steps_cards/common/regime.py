@@ -1,5 +1,6 @@
-"""The regime of a coin at each bar (common/regime.md): one shared calculation, read by step 3 (the vetoes it builds),
-the regime map, the boxes, and step 4's regime measures.
+"""The regime of a coin at each bar (common/regime.md): one shared calculation. Step 3 builds the vetoes and declares
+the method with it; step 4 computes each bar's states with it and writes them in the record (`write_columns`); every
+later reader reads the record's columns (`with_columns`), never its own calculation (the regime's contract).
 
 The rule (daily bars): a state counts once it has held 20 days in a row.
 - The trend: the close above its 200-day mean for the last 20 days in a row = rising; below = falling; else choppy.
@@ -12,7 +13,8 @@ market profile; the operator decides other bar sizes later).
 Why this cannot leak: a bar's states use closes up to that bar's close only (rolling windows ending at the bar; the
 past year's median is that of the year ending at the bar).
 """
-import re
+import json, re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -23,6 +25,45 @@ TRENDS = ("rising", "choppy", "falling")
 AGITATIONS = ("calm", "agitated")
 REGIMES = tuple(f"{t} {a}" for t in TRENDS for a in AGITATIONS)   # the six combined regimes
 UNKNOWN = "unknown"
+
+# How a regime travels through the steps (common/regime.md, "The regime's contract"): declared once (step 3 writes the
+# method in the plan's header), computed once (step 4 writes each bar's states in the record: two columns of every
+# bars.csv.gz, and the method in run.md), read everywhere (steps 5, 6, 7, the regime's measures read the columns).
+STANDARD = "standard"                                     # the one method today: the rule above
+METHODS = (STANDARD,)
+COLUMNS = {"trend": "regime_trend", "agitation": "regime_agitation"}   # the record's two columns, by element
+METHOD_FIELD = "regime-method"                            # the plan's header field
+METHOD_LINE = "- Regime method: "                         # run.md's header line
+
+
+def standard_method():
+    """The standard method's declaration: its name and its settings (the rule's numbers, in days)."""
+    return {"name": STANDARD, "settings": {"trend": dict(TREND_DAYS), "agitation": dict(AGITATION_DAYS)}}
+
+
+def method_text(method=None):
+    """A declaration on one line, as the plan's header and run.md write it: `standard {"trend": {...}, ...}`."""
+    m = method or standard_method()
+    return f"{m['name']} {json.dumps(m['settings'], separators=(', ', ': '))}"
+
+
+def declared_method(text):
+    """The declaration a line holds (`method_text`'s form). A plan or a record that declares none (made before the
+    contract, 2026-11-30) is read as declaring the standard method: the only one there has been since B23."""
+    text = (text or "").strip()
+    if not text:
+        return standard_method()
+    name, _, rest = text.partition(" ")
+    return {"name": name, "settings": json.loads(rest) if rest.strip() else standard_method()["settings"]}
+
+
+def settings(method=None):
+    """The settings of a declared method (none: the standard one). Only the standard method is built: any other name
+    is refused (a method cannot be computed before it is built)."""
+    m = method or standard_method()
+    if m["name"] not in METHODS:
+        raise ValueError(f"unknown regime method {m['name']!r}: built: {', '.join(METHODS)}")
+    return m["settings"]
 
 
 def regime_name(text):
@@ -46,29 +87,29 @@ def side_age(side, known, hold):
     return pd.Series(age, index=side.index, dtype=float).where(known & (known_run >= hold))
 
 
-def trend_age(close, per_day=1):
+def trend_age(close, per_day=1, days=TREND_DAYS):
     """The close's age above (+) or under (-) its 200-day mean, capped at 20 days (in bars): the twin of the bot's
-    MovingAverageAgeComponent (period 200 days, max_bars 20 days)."""
-    n, hold = TREND_DAYS["mean"] * per_day, TREND_DAYS["hold"] * per_day
+    MovingAverageAgeComponent (period 200 days, max_bars 20 days). `days`: the method's trend settings."""
+    n, hold = days["mean"] * per_day, days["hold"] * per_day
     mean = close.rolling(n).mean()
     age = side_age(close > mean, mean.notna(), hold)
     return age.where(np.arange(len(close)) >= n + hold - 1)    # known from bar 220, as the bot's component
 
 
-def swing_rank(close, per_day=1):
+def swing_rank(close, per_day=1, days=AGITATION_DAYS):
     """The share of the past year's swings (the 90-day swing at the bar and the 365 days before it) at or under the
     swing at the bar; above 0.5 = above the past year's median. One-day returns as the bot reads them: the close's
     change divided by the current close."""
     ret = close.diff() / close
-    swing = ret.rolling(AGITATION_DAYS["swing"] * per_day).std()
-    return swing.rolling(AGITATION_DAYS["year"] * per_day + 1).apply(lambda w: (w <= w[-1]).mean(), raw=True)
+    swing = ret.rolling(days["swing"] * per_day).std()
+    return swing.rolling(days["year"] * per_day + 1).apply(lambda w: (w <= w[-1]).mean(), raw=True)
 
 
-def agitation_age(close, per_day=1):
+def agitation_age(close, per_day=1, days=AGITATION_DAYS):
     """The swing's age above (+) or at-or-under (-) its past year's median, capped at 20 days (in bars): the twin of
     the bot's VolatilityMedianAgeComponent (vol_period 90 days, lookback_period 365 days, max_bars 20 days)."""
-    rank = swing_rank(close, per_day)
-    return side_age(rank > 0.5, rank.notna(), AGITATION_DAYS["hold"] * per_day)
+    rank = swing_rank(close, per_day, days)
+    return side_age(rank > 0.5, rank.notna(), days["hold"] * per_day)
 
 
 def state(age, hold, up, down, between):
@@ -79,13 +120,14 @@ def state(age, hold, up, down, between):
     return s.where(age.notna(), UNKNOWN)
 
 
-def coin_regime(close, per_day=1):
+def coin_regime(close, per_day=1, method=None):
     """Each bar's regime of one coin from its closes: a DataFrame of `trend` (rising, falling, choppy, unknown),
     `agitation` (agitated, calm, unknown) and `regime` (one of the six combined regimes, or unknown when either
-    element is unknown)."""
+    element is unknown). `method`: a declared method (`declared_method`); none: the standard one."""
+    s = settings(method)
     close = close.astype(float)
-    trend = state(trend_age(close, per_day), TREND_DAYS["hold"] * per_day, "rising", "falling", "choppy")
-    agit = state(agitation_age(close, per_day), AGITATION_DAYS["hold"] * per_day, "agitated", "calm", UNKNOWN)
+    trend = state(trend_age(close, per_day, s["trend"]), s["trend"]["hold"] * per_day, "rising", "falling", "choppy")
+    agit = state(agitation_age(close, per_day, s["agitation"]), s["agitation"]["hold"] * per_day, "agitated", "calm", UNKNOWN)
     both = (trend + " " + agit).where((trend != UNKNOWN) & (agit != UNKNOWN), UNKNOWN)
     return pd.DataFrame({"trend": trend, "agitation": agit, "regime": both})
 
@@ -98,15 +140,17 @@ def in_regime(states, name):
         return pd.Series(True, index=states.index)
     ok = pd.Series(True, index=states.index)
     for w in name.split():
-        ok &= states["trend" if w in TRENDS else "agitation"] == w
+        el = "trend" if w in TRENDS else "agitation"
+        ok &= states[el if el in states else COLUMNS[el]] == w      # coin_regime's frame, or a record's columns
     return ok
 
 
-def vetoes(name, per_day=1):
+def vetoes(name, per_day=1, method=None):
     """The conditions a bar must meet to be in an idea's regime, on the two ages (in bars), as step 3 writes them:
     [(component id, [(op, value), ...])]. The trend on `regime_trend` (MovingAverageAgeComponent), the agitation on
     `regime_agitation` (VolatilityMedianAgeComponent)."""
-    th, ah = TREND_DAYS["hold"] * per_day, AGITATION_DAYS["hold"] * per_day
+    s = settings(method)
+    th, ah = s["trend"]["hold"] * per_day, s["agitation"]["hold"] * per_day
     trend = {"rising": [("gte", th)], "falling": [("lte", -th)], "choppy": [("gt", -th), ("lt", th)]}
     agit = {"agitated": [("gte", ah)], "calm": [("lte", -ah)]}
     name = regime_name(name) or ""
@@ -114,58 +158,149 @@ def vetoes(name, per_day=1):
         + [("regime_agitation", agit[w]) for w in name.split() if w in agit]
 
 
-def components(per_day=1):
+def components(per_day=1, method=None):
     """The regime detector's two components (bot classes and settings in bars), by id."""
-    pre = "strategies.strategy_components."
+    pre, s = "strategies.strategy_components.", settings(method)
+    t, a = s["trend"], s["agitation"]
     return {"regime_trend": {"id": "regime_trend", "class": pre + "MovingAverageAgeComponent",
-                             "params": {"period": TREND_DAYS["mean"] * per_day, "max_bars": TREND_DAYS["hold"] * per_day}},
+                             "params": {"period": t["mean"] * per_day, "max_bars": t["hold"] * per_day}},
             "regime_agitation": {"id": "regime_agitation", "class": pre + "VolatilityMedianAgeComponent",
-                                 "params": {"vol_period": AGITATION_DAYS["swing"] * per_day,
-                                            "lookback_period": AGITATION_DAYS["year"] * per_day,
-                                            "max_bars": AGITATION_DAYS["hold"] * per_day}}}
+                                 "params": {"vol_period": a["swing"] * per_day, "lookback_period": a["year"] * per_day,
+                                            "max_bars": a["hold"] * per_day}}}
 
 
-def history_bars(name, per_day=1):
+def history_bars(name, per_day=1, method=None):
     """The bars of history the regime an idea names needs before it is known (0 for none)."""
-    name = regime_name(name) or ""
+    name, s = regime_name(name) or "", settings(method)
+    t, a = s["trend"], s["agitation"]
     need = [0]
     if any(w in TRENDS for w in name.split()):
-        need.append((TREND_DAYS["mean"] + TREND_DAYS["hold"]) * per_day)
+        need.append((t["mean"] + t["hold"]) * per_day)
     if any(w in AGITATIONS for w in name.split()):
-        need.append((AGITATION_DAYS["swing"] + 1 + AGITATION_DAYS["year"] + AGITATION_DAYS["hold"] - 1) * per_day)
+        need.append((a["swing"] + 1 + a["year"] + a["hold"] - 1) * per_day)
     return max(need)
+
+
+# The record's columns (common/regime.md, "The regime's contract", rule 2): step 4 computes each bar's states once, by
+# the declared method, from the coin's price file with the history before the window, and writes them in the record.
+# Why this cannot leak: a bar's states use closes up to that bar's close (rolling windows ending at the bar); the price
+# file's later bars are never read into an earlier bar's state.
+def per_day(bar):
+    """Bars in a day for a bar size ('1d' 1, '4h' 6, '1h' 24)."""
+    return int(pd.Timedelta(days=1) // pd.Timedelta(bar))
+
+
+def default_data():
+    from coins import DATA        # the price files (common/coins.py)
+    return DATA
+
+
+def bar_closes(coin, bar, data=None):
+    """A coin's closes at a bar size, by bar start (UTC, no zone), from its price file with all its history: the bar's
+    own file (kraken_<coin>_<bar>.csv), else the hourly file's last close in each bar. A repeated bar keeps its first
+    row. `coin` as a record names it (e.g. ETHUSD)."""
+    data = Path(data or default_data())
+    own = data / f"kraken_{coin}_{bar}.csv"
+    src = own if own.exists() else data / f"kraken_{coin}_1h.csv"
+    d = pd.read_csv(src, usecols=["timestamp", "close"])
+    t = pd.to_datetime(d.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.floor(pd.Timedelta(bar if own.exists() else "1h"))
+    c = pd.Series(d.close.to_numpy(float), index=t.to_numpy())
+    c = c[~c.index.duplicated()].sort_index()
+    return c if own.exists() else c.resample(pd.Timedelta(bar)).last().dropna()
+
+
+_STATES = {}
+
+
+def bar_states(coin, bar, method=None, data=None):
+    """Each bar's states of one coin by a declared method (none: the standard one), from its price file: a DataFrame
+    by bar start with the record's two columns. Kept in memory for the process (one coin is read once)."""
+    key = (coin, bar, method_text(method), str(data))
+    if key not in _STATES:
+        st = coin_regime(bar_closes(coin, bar, data), per_day(bar), method)
+        _STATES[key] = st[["trend", "agitation"]].rename(columns=COLUMNS)
+    return _STATES[key]
+
+
+def states_at(states, timestamps):
+    """The states at these bar timestamps (the record's `timestamp`); unknown where the price file has no such bar."""
+    t = pd.to_datetime(pd.Series(timestamps), format="ISO8601", utc=True).dt.tz_localize(None)
+    return states.reindex(t.to_numpy()).fillna(UNKNOWN).reset_index(drop=True)
+
+
+def write_columns(record, bar, method=None, data=None):
+    """Step 4: each bar's states by the declared method, written in the record: the two columns appended to every
+    window's bars.csv.gz, after the engine's own columns, which stay as the engine wrote them. Returns (bars written,
+    bars the price file has no row for: unknown)."""
+    import gzip
+    from lib import write_atomic_bytes
+    n = lacking = 0
+    for coin in sorted(p for p in Path(record).iterdir() if p.is_dir()):
+        for f in sorted(coin.glob("w*/bars.csv.gz")):
+            text = gzip.decompress(f.read_bytes()).decode()
+            lines = text.splitlines()
+            if set(COLUMNS.values()) <= set(lines[0].split(",")):
+                continue                                          # already written
+            ts = pd.read_csv(f, usecols=["timestamp"]).timestamp
+            if len(ts) != len(lines) - 1:
+                raise ValueError(f"{f}: {len(lines) - 1} lines for {len(ts)} bars: the columns cannot be appended")
+            st = bar_states(coin.name, bar, method, data)
+            v = states_at(st, ts)
+            lacking += int((~ts.reset_index(drop=True).pipe(pd.to_datetime, format="ISO8601", utc=True)
+                            .dt.tz_localize(None).isin(st.index)).sum())
+            out = [lines[0] + "," + ",".join(COLUMNS.values())]
+            out += [f"{l},{t},{a}" for l, t, a in zip(lines[1:], v[COLUMNS["trend"]], v[COLUMNS["agitation"]])]
+            write_atomic_bytes(f, gzip.compress(("\n".join(out) + "\n").encode(), mtime=0))
+            n += len(ts)
+    return n, lacking
+
+
+def record_bar(record):
+    """A record's bar size, from its run.md's data line (`; 1d bars;`); 1d when it says none."""
+    run = Path(record) / "run.md"
+    m = re.search(r"; (\w+) bars;", run.read_text()) if run.exists() else None
+    return m.group(1) if m else "1d"
+
+
+def record_method(record):
+    """The method a record declares (its run.md's `- Regime method:` line); None for a record made before the
+    contract."""
+    run = Path(record) / "run.md"
+    line = next((l for l in run.read_text().splitlines() if l.startswith(METHOD_LINE)), None) if run.exists() else None
+    return declared_method(line[len(METHOD_LINE):]) if line else None
+
+
+def with_columns(bars, coin, record, data=None):
+    """One window's bars (with their `timestamp`) with the record's two columns. A record made before the contract has
+    none: a reader then gets them from step 4's own calculation (`bar_states`: the standard method, the record's bar
+    size), in memory, never written back (common/regime.md, "A record made before the contract")."""
+    if all(c in bars for c in COLUMNS.values()):
+        return bars
+    v = states_at(bar_states(coin, record_bar(record), None, data), bars["timestamp"])
+    return bars.assign(**{c: v[c].to_numpy() for c in COLUMNS.values()})
 
 
 # A regime's measures after a backtest (common/regime.md, "A regime's measures"): one shared calculation, written by
 # step 4 into each backtest's summary (run.md, and regime_measures.json beside it). Read on the record's coin-days (the
-# position at each day's close, as the boxes read them) and each coin's daily regime that day; no gate, no verdict.
-# Why this cannot leak: it reads a finished record after the fact; each day's regime uses closes up to that day.
+# position at each day's close, as the boxes read them) and the record's regime columns at that bar; no gate, no
+# verdict. Why this cannot leak: it reads a finished record after the fact; each bar's regime uses closes up to it.
 ELEMENTS = {"trend": TRENDS + (UNKNOWN,), "agitation": AGITATIONS + (UNKNOWN,), "regime": REGIMES + (UNKNOWN,)}
 
 
-def daily_regime(coin, data):
-    """A coin's daily regime (coin_regime on its daily closes), by day; `coin` as a record names it (e.g. ETHUSD)."""
-    from pathlib import Path
-    d = pd.read_csv(Path(data) / f"kraken_{coin}_1d.csv", usecols=["timestamp", "close"])
-    d["day"] = pd.to_datetime(d.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
-    return coin_regime(d.drop_duplicates("day").set_index("day").close)
-
-
-def record_measures(record, data):
+def record_measures(record, data=None):
     """The regime's measures of one backtest record, or None when it holds no bars: per element (the trend, the
     agitation, the combined regime) and state, the share of coin-days, the periods (number, median and mean length in
     days, cut at the windows' edges), and the strategy's days in a position and mean return a day there; per element,
-    the false changes (a change followed by a change back within the rule's 20 days)."""
+    the false changes (a change followed by a change back within the rule's 20 days). A coin-day's states are the
+    record's columns at the day's last bar (`with_columns`: a record made before the contract gets them in memory)."""
     from lib import coin_days
     b = coin_days(record)
     if b is None or b.empty:
         return None
-    for el in ELEMENTS:
-        b[el] = UNKNOWN
-    for coin, g in b.groupby("coin"):
-        st = daily_regime(coin, data).reindex(g.day.values)
-        for el in ELEMENTS:
-            b.loc[g.index, el] = st[el].fillna(UNKNOWN).values
+    b = pd.concat([with_columns(g.reset_index(drop=True), coin, record, data) for coin, g in b.groupby("coin")],
+                  ignore_index=True)
+    b["trend"], b["agitation"] = b[COLUMNS["trend"]], b[COLUMNS["agitation"]]
+    b["regime"] = (b.trend + " " + b.agitation).where((b.trend != UNKNOWN) & (b.agitation != UNKNOWN), UNKNOWN)
     b = b.sort_values(["coin", "window", "day"]).reset_index(drop=True)
     b["next_return"] = b.groupby(["coin", "window"]).value.shift(-1) / b.value - 1
     held = b.position.abs() > 1e-9

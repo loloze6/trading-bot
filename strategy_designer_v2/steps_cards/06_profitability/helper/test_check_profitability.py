@@ -145,17 +145,18 @@ def test_the_mean_daily_return_counts_only_the_days_in_a_position(tmp_path):
 
 
 # A18 (2026-11-30): the days of the strategy's regime (common/regime.md, common/measures.md).
-def fake_regime(monkeypatch, days_in):
-    """Every coin's daily regime: 'falling agitated' on the days in days_in[coin] (dates), 'rising calm' otherwise."""
-    def daily_regime(coin, data):
-        idx = pd.date_range("2000-12-01", "2001-12-31", freq="D")
-        s = pd.Series("rising calm", index=idx, dtype=object)
-        s[s.index.isin(pd.to_datetime(days_in[coin]))] = "falling agitated"
-        return pd.DataFrame({"trend": s.str.split().str[0], "agitation": s.str.split().str[1], "regime": s})
-    monkeypatch.setattr(m.R, "daily_regime", daily_regime)
+def fake_regime(root, days_in):
+    """The record's regime columns (step 4 writes them; common/regime.md, the regime's contract): 'falling agitated'
+    on the days in days_in[coin] (dates), 'rising calm' otherwise."""
+    for f in Path(root).glob("*/w*/bars.csv.gz"):
+        d = pd.read_csv(f)
+        inside = pd.to_datetime(d.timestamp).dt.normalize().isin(pd.to_datetime(days_in[f.parent.parent.name]))
+        d["regime_trend"] = np.where(inside, "falling", "rising")
+        d["regime_agitation"] = np.where(inside, "agitated", "calm")
+        d.to_csv(f, index=False, compression="gzip")
 
 
-def test_a_named_regime_reads_only_its_days(tmp_path, monkeypatch):
+def test_a_named_regime_reads_only_its_days(tmp_path):
     """One coin, two windows of 60 days (write_record's windows overlap in dates: the regime is by date); in the regime
     from 2001-01-11 to 2001-02-09 and from 2001-03-11 to 2001-03-25. A day of the regime carries the return from its
     close to the next close. Every measure is read on those days; the trades per day of the regime."""
@@ -164,7 +165,7 @@ def test_a_named_regime_reads_only_its_days(tmp_path, monkeypatch):
     closes = {"AAA": [100 * np.cumprod(1 + rng.normal(0, 0.03, 60)) for _ in range(2)]}
     write_record(tmp_path, books, closes)
     days = set(pd.date_range("2001-01-11", "2001-02-09")) | set(pd.date_range("2001-03-11", "2001-03-25"))
-    fake_regime(monkeypatch, {"AAA": sorted(days)})
+    fake_regime(tmp_path, {"AAA": sorted(days)})
     rows, facts = m.check(tmp_path, RULE, "falling agitated")
     v = {x["measure"]: x["value"] for x in rows}
     rr, hh, n_days, periods = [], [], 0, 0
@@ -191,7 +192,7 @@ def test_a_named_regime_reads_only_its_days(tmp_path, monkeypatch):
     assert facts["regime_periods"] == periods == 3                 # w1: one; w2: Feb 1 to 9, then March 11 to 25
 
 
-def test_a_day_of_the_book_is_the_mean_of_the_coins_in_the_regime(tmp_path, monkeypatch):
+def test_a_day_of_the_book_is_the_mean_of_the_coins_in_the_regime(tmp_path):
     """Two coins, window 1 read: AAA in the regime on days 0..29, BBB on days 20..49 (window 2, from February, has
     AAA's days 0..8 in it). A day with one coin in it is that coin's return;
     a day with none is not a day of the book."""
@@ -200,7 +201,7 @@ def test_a_day_of_the_book_is_the_mean_of_the_coins_in_the_regime(tmp_path, monk
     closes = {c: [100 * np.cumprod(1 + rng.normal(0, 0.03, 60)) for _ in range(2)] for c in ("AAA", "BBB")}
     write_record(tmp_path, books, closes)
     ts = pd.date_range("2001-01-01", periods=60, freq="D")
-    fake_regime(monkeypatch, {"AAA": list(ts[0:30]), "BBB": list(ts[20:50])})
+    fake_regime(tmp_path, {"AAA": list(ts[0:30]), "BBB": list(ts[20:50])})
     _, facts = m.check(tmp_path, RULE, "falling agitated")
     book, _ = m.load(tmp_path, "falling agitated")[:2]
     ra = books["AAA"][0][1:] / books["AAA"][0][:-1] - 1               # ra[i]: from day i's close to day i+1's
@@ -216,7 +217,7 @@ def test_no_regime_named_reads_every_day(tmp_path, monkeypatch):
     books = {c: [1000 * np.cumprod(1 + 0.001 + rng.normal(0, 0.01, 60)) for _ in range(2)] for c in ("AAA", "BBB")}
     closes = {c: [100 * np.cumprod(1 + rng.normal(0, 0.03, 60)) for _ in range(2)] for c in ("AAA", "BBB")}
     write_record(tmp_path, books, closes)
-    monkeypatch.setattr(m.R, "daily_regime", lambda *a: pytest.fail("no regime is read when the idea names none"))
+    monkeypatch.setattr(m.R, "with_columns", lambda *a: pytest.fail("no regime is read when the idea names none"))
     rows, facts = m.check(tmp_path, RULE)
     r, h, s = independent(books, closes)
     assert {x["measure"]: x["value"] for x in rows}["sharpe_min"] == pytest.approx(s(r))
