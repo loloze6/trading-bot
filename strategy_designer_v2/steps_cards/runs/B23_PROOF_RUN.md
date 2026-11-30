@@ -28,4 +28,16 @@ Why: the build's proofs (`B23_BUILD_RUN.md`) test each piece; this tests the cha
 Whatever the verdict on the idea, it is not a finding of this run (one idea, a proof of the chain).
 
 ## Reading
-(filled after the run)
+(2026-11-30, about 01:45 Paris; `orchestration/run_idea/b23_proof_run/table.md`, the plan, the record's `run.md`)
+
+**Outcome: R1 (the chain ran; the regime held).** 1.47 USD, 11.1 minutes.
+- Step 3: a plan; its `Regime: falling agitated` line; the config's detector holds `MovingAverageAgeComponent` and
+  `VolatilityMedianAgeComponent` with two vetoes to the flat slot (trend above -20, agitation under +20).
+- Data use: 12 research coins drawn with the new detector's warm-up (950 days; 790 before B23).
+- Step 4: 21,552 coin-days, 390 in a position: 379 in falling agitated; the 11 others (choppy agitated 10, unknown 1)
+  are all within the idea's 3-day hold after the regime ended (`min_holding_bars` 3). The regime section and
+  `regime_measures.json` were written.
+- Steps 5 to 7: no effect (-0.77); not profitable enough; lines 7.c (2 ideas) and 7.g (none; it read the regime map).
+Not a finding on the idea (one idea).
+
+**Step back.** Nothing to change: the chain carries the regime from the idea's line to the record.

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move in the short direction per case",
+    "value": -0.006802004104604687,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": -0.7743720883162615
+    },
+    "threshold": "confirm: mean > 0 with t >= 2.0 and check > 0; reject: mean < 0 with t <= -2.0; at least 30 distinct case days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of larger |forecast| half minus smaller half",
+    "value": -0.034924700411450384,
+    "passed": false
+  },
+  "counts": {
+    "cases": 129,
+    "distinct case days": 78
+  },
+  "decided_by": "The clustered t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.774 (below 1), 78 cases (30 needed).",
+  "reading": "Falling agitated is read from the recorded regime (mean_reversion passes both vetoes); a case is the first short bet (forecast rise of >= 2 points on the short side) in each 3-bar grid cell, its move taken from that bar's close; the check splits cases with |forecast| >= median as the larger half and < median as the smaller; the 30-day minimum maps to 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.774 (below 1), 78 cases (30 needed)",
+    "t_in_idea_direction": -0.7743720883162615,
+    "cases": 78
+  }
+}

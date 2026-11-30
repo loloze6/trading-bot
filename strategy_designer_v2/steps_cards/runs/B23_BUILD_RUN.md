@@ -40,7 +40,45 @@ closes up to its own bar's close).
 | F | Any of these fails | the count of differences | stop, fix the general rule, rerun |
 
 ## During the run
-(filled with the reading)
+- The cards' tests first failed on 9: the step 4 runner's tests use made-up bars without the engine's columns (the
+  regime measures were left out of them by one fixture, and a test of the section added), and one step 1 test whose
+  "unknown key" had become a real key by the rename (it now uses another word).
+- The rule's agitation and trend order was set to the legacy order (calm before agitated; rising, choppy, falling), so
+  that the regime map's rows keep their order.
 
 ## Reading
-(filled after the proofs)
+(2026-11-30, about 01:45 Paris; the scripts' outputs in this file; the files compared are in the session's scratch
+folder, not committed)
+
+**Outcome: P1 to P5 all held.**
+
+| Proof | Counts |
+|---|---|
+| P1 the rule | trend 4,568 / 3,905 / 2,763 days (BTC / ETH / ADA), regime 4,313 / 3,650 / 2,508 days: 0 differ. The reference labels 20 trend days (and 19 regime days on ETH and ADA) before the rule's history: it counts the days before the 200-day mean exists as "under"; the rule says unknown there |
+| P2 the component | agitation 4,313 / 3,650 / 2,508 bars, trend 4,568 / 3,905 / 2,763 bars: 0 differ. Standard checks: every check passed (146 classes). Bot's suite: 1,694 passed, 16 skipped (1,692 before) |
+| P3 the engine | rising 8,156 bars compared (3,576 in the regime), falling 8,156 (3,028), choppy 8,156 (1,552), agitated 7,913 (2,854), calm 7,913 (3,621), falling calm 7,913 (1,442): 0 differ; 0 bar in a position outside the regime (horizon 1 bar). BTC, ETH, ADA on folds A to D (ADA 19 of 24 windows: no data on the venue for 5) |
+| P4 no regime | step 3 (idea 039-01, fixed answer captured once, 0.99 USD): 4 files, identical but the plan's `catalogue:` version line (the catalogue has the new row). Step 4 on its plan, 6 coins x 24 windows: 795 files compared, 602 identical; the 193 others differ only by run ids, creation times, temporary paths and the git "dirty" flag in manifest.json (the old code ran while the tree was clean), and run.md by the regime section; one file new: regime_measures.json |
+| P5 the records | 2,425 files rewritten by `rename_records.py` (1,930 header lines `profile:`, 485 plan lines `Profile:`, 5 json keys, 5 csv columns); 0 file in `backtests/`. Readers before and after: the target box rule's table, the earlier ideas of the 12 boxes, the side pass's ideas, the idea fields step 3 reads (6,864 idea files): identical. The regime map: identical but 2 header lines (the definitions' file, the column's name) |
+| Cards' tests | 266 passed (260 before; 6 new) |
+| b23_proof_run | R1, 1.47 USD (`B23_PROOF_RUN.md`) |
+
+**The portfolio with the new boxes** (`b23_build/portfolio_new_boxes.py`, v6's 133 candidates through the same rules
+and measures, nothing published; `portfolio_new_boxes.json`):
+| | v6 as stored | the new boxes |
+|---|---|---|
+| Strategies kept | 11 | the same 11 (weights 0.11 to 0.17, against 0.14 to 0.25) |
+| Sharpe | 1.914 | 1.898 |
+| Yearly return | +21.0 % | +15.5 % |
+| Worst fall | 9.7 % | 7.5 % |
+| Falling years | 2025 (-1.7 %) | 2025 (-1.1 %) |
+The boxes move (9 of 11 books change boxes; e.g. 005-02.g1 from rising/falling agitated to choppy/falling calm): the
+new rule places days differently. The weights are lower (they sum to 1.33, against 1.87), which lowers the return
+and the worst fall alike; why the weights fall was not measured.
+
+**Untested:** other bar sizes (the lengths multiplied by the bars per day; the agitation component's speed on hourly
+bars, a year of hourly swings ranked at every bar, not measured); the stored records of step 7's model answers
+(`result.json`, `analysis.md`) and the briefs' bodies keep the word "profile" (no reader reads a field there).
+
+**Step back.** The build does what the definition says, and nothing else changes for an idea without a regime. What
+it changes elsewhere: the detector's warm-up is 950 days (790 before), so a new draw has fewer drawable coins (AVAX
+6 of 14 check windows, needs 7) and a plan naming a regime leaves more windows out on young coins.
