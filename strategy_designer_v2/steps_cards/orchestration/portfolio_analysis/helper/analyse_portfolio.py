@@ -93,10 +93,17 @@ def book_coin_days(r, steps=STEPS):
     return b[~b.set_index(["day", "coin"]).index.duplicated()]
 
 
+def coin_regime(coin):
+    """THE ONE PLACE this analysis reads a coin-day's regime: the coin's regime at each day's close (None when
+    unknown), as the box reader computes it today (`boxes.regimes`, `common/regime.py`). When the regime is read from
+    the record's columns (the regime's contract, branch `regime-contract`), only this function changes."""
+    return bx.regimes(coin, bx.DATA).copy()
+
+
 @functools.lru_cache(None)
 def prev_regime(coin):
     """The coin's regime at the previous day's close, by day (None when unknown)."""
-    r = bx.regimes(coin, bx.DATA).copy()
+    r = coin_regime(coin)
     r.index = pd.DatetimeIndex(r.index) + pd.Timedelta(days=1)
     return r
 
@@ -237,7 +244,7 @@ def market_shares(candidates, rows, windows=None, steps=STEPS):
             continue
         if windows is not None:
             b = b[b.window.str[1:].astype(int).isin(windows)]
-        reg = pd.concat([bx.regimes(c, bx.DATA).reindex(g.day).set_axis(g.index) for c, g in b.groupby("coin")]) if len(b) else pd.Series(dtype=object)
+        reg = pd.concat([coin_regime(c).reindex(g.day).set_axis(g.index) for c, g in b.groupby("coin")]) if len(b) else pd.Series(dtype=object)
         known = reg.dropna()
         if len(known):
             per.append({p: float((known == p).mean()) for p in REGIMES})
