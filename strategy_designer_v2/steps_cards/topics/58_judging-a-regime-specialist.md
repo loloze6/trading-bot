@@ -1,6 +1,6 @@
 # Topic 58: judging a regime specialist on the days of its regime
 
-Status: open (a proposal for the operator; nothing is changed)  
+Status: open (option A approved by the operator, 2026-11-30; to build after the B23 build is merged; nothing is changed yet)  
 Where: step 6 (`../06_profitability/`), the shared measures (`../common/measures.md`), the regime (`../common/regime.md`)  
 Opened: 2026-11-30, by the operator, from the regime retest's reading ("mean daily return on active days is not so
 trustful: we could use leverage if the standard deviation and drawdown are lowered as well. This was not raised
@@ -76,7 +76,7 @@ The bars themselves (0, 0.75, 0.01) are not changed by this card.
 | A book mixes coins that are in different regimes on the same day. Which coins make the day's return? | the coins in the regime that day (their mean); a day with none is not a day of the book | the book then answers the question asked, coin by coin |
 | Calmar's fall is read on days that are not next to each other (regime periods chained end to end) | accept it, say it in `measures.md` | a specialist's money is elsewhere between its periods; the portfolio's fall stays on calendar days |
 | "Sharpe minus holding's" in a falling regime: holding loses there, so the bar is easy to pass | keep the check as it is, and read it by regime in the first run | not to change two things at once; the first run shows whether it still separates anything |
-| A regime seen in very few periods | no new bar; show the number of periods | visibility, not control |
+| How many separate periods a regime was seen in | **no special case** (the operator, 2026-11-30: "very few" is not a definition; standardization without edge-case deviation). One rule for every result: step 6 always shows the number of separate periods of the regime in the record (a period: consecutive days of one coin in the regime) and the share of the coins' days they make. No bar, no wording such as "few". | seen on the 25 coins since 2016: each of the six combined regimes has 102 to 222 periods of 10 days or more (`../runs/REGIME_PICTURE_RUN.md`, third round), so no rare case exists to define today |
 | The 5 bps bar | information only | the operator's point: it can be raised by leverage alone |
 
 ## Options
@@ -101,9 +101,16 @@ applied to step 6.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
-| | | | | |
+| 2026-11-30 | Option A: step 6 judges a strategy on the days of its regime, the portfolio stays on calendar days; the 5 bps mean daily return becomes information; the four other open points as recommended | the operator ("Rest is ok") | a regime specialist is idle outside its regime by design | B (a lower Calmar bar for specialists: a special case); C (let the portfolio take books that fail step 6: A17 measured it worse) |
+| 2026-11-30 | The number of a regime's periods: always shown, for every result; no "few" case, no bar | the operator ("should be concretely defined on what means very few. Otherwise I would favor standardization without edge case deviation") | one rule for every case | a threshold (none is needed: no regime is rare on the data) |
 
 ## Status and next
-Waiting for the operator: go or not on option A, and the five open points. It follows the merge of the B23 build
-(next steps B23). First check to make with it: whether the portfolio's weights (1.33 with the new boxes against 1.87)
-come from the strategies sharing the same periods more.
+Approved; to build after the merge of the B23 build
+(next steps B23).
+
+**The portfolio's weights, explained (2026-11-30, from the build's `runs/b23_build/portfolio_new_boxes.json`):** a book's
+weight is 1 over the number of books in its most crowded box (`orchestration/combine`, rule 5). With the old boxes the
+most crowded box held 7 of the 11 books (rising agitated, long): weights 0.14 to 0.25, adding to 1.87. With the new
+boxes 9 of the 11 are present in one box (falling calm, long; falling calm is the largest regime, 22 % of days): 9
+weights of 0.11 and 2 of 0.17, adding to 1.33. Less money at work: the yearly return and the worst fall both fall by
+about a quarter, the Sharpe stays (1.91, 1.90). The rule did what it says; nothing is broken.
