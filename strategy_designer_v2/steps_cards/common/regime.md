@@ -103,6 +103,12 @@ gate, no verdict. On bars other than daily, the measures still read the daily re
   sharp one-day fall rebounds over the next two days"). At most one. It names only what the idea's theory implies: its
   trend and its agitation (one of the six regimes), or its trend only ("in a choppy market": calm or agitated), or its
   agitation only ("in an agitated market": any trend). An idea that names none acts in every regime.
+- **The days of a strategy's regime** (operator, 2026-11-30; topic 58, A18): for each coin, the days the coin is in
+  the regime the idea names (its trend, its agitation, or both, by `regime.py`), whether the strategy holds a position
+  that day or not. An idea that names no regime: every day. A **period** of the regime: consecutive days of one coin in
+  it (in a backtest record, cut at the windows' edges, as the regime's measures cut them). Step 6 judges a strategy on
+  these days (`measures.md`); the portfolio stays on calendar days. Why: a regime specialist is idle outside its regime
+  by design; judged on the whole calendar it is marked down for doing what its idea says.
 - **A regime specialist:** a strategy whose positions are all in one regime: the book of an idea that names its
   regime, built with that regime as its regime detector's vetoes (`forecast.md`: a regime limits where a position
   exists; inside it the forecast is graded).

@@ -8,7 +8,9 @@ Is this backtest's book profitable enough?
 ## Input
 One backtest record.
 It may read the record's regime measures (`run.md`'s last section, `regime_measures.json`; `../common/regime.md`): they
-add no gate and no verdict.
+add no gate and no verdict. It reads the regime the idea names from the plan the record links (its `Regime:` line),
+and each coin's regime day by day from the coin's own daily price file (`../common/regime.py`), since the record does
+not hold it day by day.
 
 ## Output
 One profitability check per backtest: **profitable enough** or **not profitable enough**, with the evidence.
@@ -16,6 +18,9 @@ One profitability check per backtest: **profitable enough** or **not profitable 
 ## What a profitability check is
 **A profitability check is the answer, by one rule fixed before any backtest is checked and the same for every backtest, to whether the book the backtest traded pays after the backtest's own costs, against its risk, and steadily over time.**
 
+- **On the days of its regime** (A18, operator 2026-11-30; topic 58): a strategy is judged where its idea says it acts,
+  the days its coins are in the regime the idea names (`../common/regime.md`); an idea that names none, every day. Whether
+  the whole earns all year is the portfolio's question, on calendar days.
 - **The book is what the backtest traded:** its value after each rebalance and its fees, on every coin and window it ran. Nothing is added to it, such as sizing or risk control.
 - **It calculates; it rebuilds nothing.** The book's value, the trades and the prices are read from the record. No trade is rebuilt and no cost is computed: the costs are the backtest's own.
 - **One rule for every backtest,** in one file, written before any check and never moved after seeing one.
@@ -30,14 +35,13 @@ One profitability check per backtest: **profitable enough** or **not profitable 
    - For: what was checked.
    - Used by: the operator.
    - Without it: a check cannot be traced to its backtest.
-3. **The six measures:** for each, its value, the rule, and passed or not.
+3. **The five measures of the rule:** for each, its value, the rule, and passed or not; read on the days of the regime.
    - **Sharpe:** the book's gain against its ups and downs.
    - **Sharpe minus holding's Sharpe:** better than simply holding the same coins.
-   - **Mean daily return, on days in a position** (operator, 2026-11-22): large enough to matter when the book trades; a day
-     it is out of the market is not counted (a selective book is judged on what it does when it is on).
    - **Lowest Sharpe with one window left out:** not carried by one period.
-   - **Calmar:** the yearly return against the deepest fall.
-   - **Trades per day:** the book trades often enough to be judged (per day, not per bar, since 2026-11-18: the same
+   - **Calmar:** the yearly return against the deepest fall; per year spent in the regime, the fall on the same days
+     chained (`../common/measures.md`).
+   - **Trades per day:** per day of the regime; the book trades often enough to be judged (per day, not per bar, since 2026-11-18: the same
      on daily bars, and the same meaning on any bar size). Proof: step 6 rerun on all 174 records: 173 identical; the one hourly
      record's trades per day changed, its status not.
    - For: the evidence, measure by measure.
@@ -45,7 +49,9 @@ One profitability check per backtest: **profitable enough** or **not profitable 
    - Without it: a bare word nobody can check.
 4. **Informative measures** (operator, 2026-11-22; `common/measures.md`): the **daily standard deviation** (how much the book's value
    typically moves in a day; the one inside the Sharpe) and the **yearly return** (how much it makes a year, compounded;
-   Calmar's numerator), with the number of years it covers.
+   Calmar's numerator), with the number of years it covers; the **mean daily return on days in a position** (no longer a
+   bar since A18: it scales with the size of the position); the **days of the regime**, as a share of the coins' days,
+   and the **number of separate periods** of the regime (no bar, no wording: shown for every result).
    - For: two books with the same Sharpe can differ in size; the yearly return is what an investor reads first, and per
      year it compares books tested over different lengths (a total over the period would not).
    - Used by: the operator, and the combining of books (topic 44).
@@ -55,26 +61,32 @@ One profitability check per backtest: **profitable enough** or **not profitable 
    - Used by: the operator.
    - Without it: no way to see what failed.
 
-**Next to it:** `result.json` (the status, the six measures, "decided by" and the informative measures, for code), and the **index line** (`INDEX.md`): `<backtest>: profitable enough | not profitable enough [Sharpe; Sharpe minus holding's; Calmar]`, or `<backtest>: not checked: the record holds no window that ran`.
+**Next to it:** `result.json` (the status, the five measures, "decided by" and the informative measures, for code), and the **index line** (`INDEX.md`): `<backtest>: profitable enough | not profitable enough [Sharpe; Sharpe minus holding's; Calmar]`, or `<backtest>: not checked: the record holds no window that ran`.
 
 ## The rule (`helper/rule.yaml`)
-**Profitable enough** when all six measures pass; otherwise **not profitable enough**. The values are those of the old pipeline's profit bars, without its deflated Sharpe and its drawdown ceiling.
+**Profitable enough** when all five measures pass; otherwise **not profitable enough**. The values are those of the old pipeline's profit bars, without its deflated Sharpe and its drawdown ceiling.
 
 | Measure | Value | Passes |
 |---|---|---|
 | Sharpe | 0 | strictly above |
 | Sharpe minus holding's Sharpe | 0 | strictly above |
-| Mean daily return, on days in a position | 0.05 % a day (about 20 % a year) | at least |
 | Lowest Sharpe, one window left out | 0 | strictly above |
 | Calmar | 0.75 | strictly above |
 | Trades per day | 1 % (one trade per 100 days) | at least |
 
+The mean daily return on days in a position had a bar of 0.05 % a day until A18 (2026-11-30); it is now information.
+Of the 1,501 stored step 6 results, 12 failed that bar alone: they would pass under the rule of five.
+
 **Definitions, the same for every backtest** (the same as the workflow's shared definitions, `../common/measures.md`):
+- **The days of the regime:** for each coin, the days of the record the coin is in the idea's regime (none named: every
+  day). A day of the regime carries the return from its close to the next close. Every measure below is read on them.
 - **The book of one coin in one window:** the backtest's value after each rebalance and its fees, at the last bar of each day. Daily returns stay inside a window.
-- **The backtest's book:** all its coins together, equal weight: each day, the mean of the coins' daily returns. **Holding:** the same, from the coins' closing prices.
+- **The backtest's book:** all its coins together, equal weight: each day, the mean of the daily returns of the coins in
+  the regime that day; a day with none is not a day of the book. **Holding:** the same, from the coins' closing prices.
 - **Sharpe:** the mean of all daily returns over their standard deviation, times √365.
-- **Calmar:** the yearly return of the daily returns chained in window order, over the deepest fall of that chain.
-- **Mean daily return, on days in a position:** the mean of all the daily returns divided by the share of (coin, day) pairs in which the coin held a position (held into one of the day's bars, or traded on it): a day out of the market earns 0, so it is the mean over the days in a position (operator, 2026-11-22; Calmar stays on calendar days: on days in a position it is about Calmar divided by that share, rewarding time out of the market; topic 45).
+- **Calmar:** the yearly return of the daily returns chained in window order (365 days of the book = one year), over
+  the deepest fall of that chain. On the days of a regime the chain joins days that are not next to each other.
+- **Mean daily return, on days in a position** (information): the mean of all the daily returns divided by the share of (coin, day) pairs in which the coin held a position (held into one of the day's bars, or traded on it): a day out of the market earns 0, so it is the mean over the days in a position (operator, 2026-11-22; Calmar stays on calendar days: on days in a position it is about Calmar divided by that share, rewarding time out of the market; topic 45).
 - **Daily standard deviation**, **yearly return** and **days in a position** (informative measures): the standard deviation (ddof 1) of the daily returns; the
   same chain as Calmar, compounded to one year.
 - **Trades:** the backtest's trades, minus those closed on a window's last bar (forced closes), per bar of the record.
@@ -84,7 +96,7 @@ One profitability check per backtest: **profitable enough** or **not profitable 
 06_profitability/
   card.md                        this card
   helper/
-    rule.yaml                    the six measures' values
+    rule.yaml                    the five measures' values
     check_profitability.py       one backtest record -> its check; adds the index line
     test_check_profitability.py  tests on hand-made records: numbers recomputed independently, both answers reached
   checks/                        created by the helper when it runs (default):
@@ -122,6 +134,9 @@ The tests pass, and on the real records every check's numbers are consistent wit
 ## To observe
 - **No real book has passed yet.** "Profitable enough" is reached only by the hand-made records.
 - **Calmar fails most books.** A trend book fell 83 % at its worst over 8 years. Whether 0.75 is right for crypto is to be seen on more books.
+
+- **"Sharpe minus holding's" in a falling regime** (topic 58): holding loses there, so the check is easy to pass; kept as
+  it is, to be read by regime in the first run.
 
 ## What this step does not do
 It does not rerun a backtest, rebuild trades or costs, change how the book trades, or judge the idea behind the book.
