@@ -69,3 +69,65 @@ idea on a blend of both rules. A crude count: about 9 in 10 of the stored criter
 The runs go on unchanged (the backtest is the long part; the tool records both steps). The reading will count step 6
 before and after, and step 5 only for the criteria that do not carry the old rule. A fresh step 5 (one model call per
 idea) is the operator's decision in the morning, for the ideas whose book pays under the new rule.
+
+## Reading
+(2026-11-30, about 06:25 Paris; `topics/57_review/regime_retest/after/` (one file per idea), `read.py`; 24 sessions,
+no model call in the measure; 0 idea failed)
+
+**466 of the 466 daily ideas were reread** (the 13 four-hour ideas left out). Coin-windows run: 97 % of before (the
+new rule's longer history). Step 6's checks and thresholds are the same before and after for all 466.
+
+**Outcome: none of R1, R2, R3 as written. Not R1 (the old rule did not hide paying books among these ideas); not R3
+(the days are there). Closest to R2, and stronger: under the new rule these ideas, unchanged, pay less often.**
+
+Step 6, does the book pay (valid under both rules):
+| Ideas naming | Ideas | Pay before | Pay after | Kept | Lost | New | Median Sharpe before → after |
+|---|---|---|---|---|---|---|---|
+| **all** | 466 | **45** | **25** | 17 | 28 | 8 | 0.31 → 0.12 |
+| falling (alone or with an agitation) | 221 | 25 | 10 | 7 | 18 | 3 | 0.32 → 0.05 |
+| ... falling agitated | 100 | 15 | 1 | 0 | 15 | 1 | 0.41 → -0.35 |
+| ... falling alone | 57 | 9 | 9 | 7 | 2 | 2 | 0.37 → 0.17 |
+| ... falling calm | 64 | 1 | 0 | 0 | 1 | 0 | 0.22 → 0.18 |
+| choppy (alone or with an agitation) | 146 | 0 | 5 | 0 | 0 | 5 | 0.16 → 0.04 |
+| rising (alone or with an agitation) | 43 | 11 | 6 | 6 | 5 | 0 | 0.80 → 0.42 |
+| an agitation alone | 56 | 9 | 4 | 4 | 5 | 0 | 0.52 → 0.36 |
+| a trend alone | 133 | 16 | 14 | 11 | 5 | 3 | 0.16 → 0.07 |
+| an agitation (alone or with a trend) | 333 | 29 | 11 | 6 | 23 | 5 | 0.35 → 0.13 |
+The Sharpe is higher after for 129 ideas of 466.
+
+- **The loss is in the agitation, and above all in "falling agitated":** 15 books paid, 1 does. They are mostly
+  "rebound after a sharp fall" ideas. The ideas that name a trend alone barely move (16 → 14).
+- **The choppy ideas gain:** none paid before, 5 do (3 of them "choppy agitated" rebounds, Sharpe 0.4-0.65 → 1.05-1.16).
+- **8 books pay that did not** (listed by `read.py`); their "is it real" answer is not valid yet (below).
+
+Step 5, is the idea real: **not readable tonight.** 424 of the 466 stored criteria carry the old rule (they recompute
+the 60-day reading or the 30-day swing rank); under the new rule 62 answer "mismatch" (6 before). On the 42 criteria
+that do not carry it: confirmed 6 → 1, no effect 21 → 31: too few to conclude. The "before" was read with today's
+"no effect" rule (in code since 2026-11-27, after nights 7 and 8), so that change of step 5 is not counted.
+
+## Step back
+**What does it show?**
+1. **The two rules do not name the same days.** On the 25 coins since 2016 (closes only): of the days the old rule
+   called falling, 71 % are falling under the new one; rising 63 %; **choppy 28 %** (45 % of the old choppy days are
+   in a new falling regime). The old rule read a recent move (60 days, a state lasting 3 to 4 days); the new one a
+   lasting state.
+2. **These ideas were written for the recent move.** "A coin that fell hard in an agitated market rebounds" needs the
+   fall and the agitation now (the 30-day swing), not a market that has been below its long mean for 20 days with a
+   90-day swing above its median. The idea's situation and the market's regime are two notions; the old profile
+   served as both, and the ideas used it as the first.
+3. **The "before" is a selected best:** these ideas are chains of refinements tuned run after run under the old rule
+   (thresholds, graded forms). A swap of the gate cannot keep what the tuning found. So "pays less often" is expected
+   in part, and does not say the new regime is the wrong notion.
+4. **What the night does not say:** whether ideas WRITTEN for the new regime pay (none exists yet); whether these
+   ideas are real under the new rule (step 5 needs a new criterion: one model call per idea).
+
+**What one change would a practitioner make?** Keep both notions, each where it belongs:
+- **the regime** (`common/regime.md`, the new rule): the lasting state, given by the workflow, the same for every idea;
+- **the idea's situation** (the recent move: "fell 10 % in 60 days", "its swing is high this month"): part of the
+  idea itself, built from components by step 3 like any other condition. The bot already has them
+  (`PriceEvolutionComponent`, `VolatilityPercentileRegimeComponent`).
+Then the test this night could not make: new ideas written for a regime (a brief per regime), judged inside it.
+
+**Untested / left out:** the 13 four-hour ideas (prices not in the containers); step 5 under the new rule; the
+portfolio (the build's own comparison: the same 11 strategies kept, Sharpe 1.91 → 1.90, +21.0 % → +15.5 % a year,
+worst fall 9.7 % → 7.5 %, weights adding to 1.33 instead of 1.87, cause not found: to check before any merge).
