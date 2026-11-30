@@ -55,6 +55,8 @@ finished bars by them.
 | F | Any of these fails | the count of differences, the marker found | stop, fix the general rule, rerun |
 
 ## During the run
+- The first two step 4 reruns (013-05 after, 035-01) stopped at their end: `regime.py` lost its `ELEMENTS` line in the
+  build (the regime's measures); fixed in the build's commit, both rerun from the start on the fixed tree.
 
 ## Reading
 
