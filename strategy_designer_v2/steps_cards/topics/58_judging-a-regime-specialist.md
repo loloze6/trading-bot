@@ -1,6 +1,6 @@
 # Topic 58: judging a regime specialist on the days of its regime
 
-Status: open (option A approved by the operator, 2026-11-30; to build after the B23 build is merged; nothing is changed yet)  
+Status: built (option A approved by the operator, 2026-11-30; built on branch `a18-step6-regime-days`, `../runs/A18_BUILD_RUN.md`; awaiting the designer's proof)  
 Where: step 6 (`../06_profitability/`), the shared measures (`../common/measures.md`), the regime (`../common/regime.md`)  
 Opened: 2026-11-30, by the operator, from the regime retest's reading ("mean daily return on active days is not so
 trustful: we could use leverage if the standard deviation and drawdown are lowered as well. This was not raised

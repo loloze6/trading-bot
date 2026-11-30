@@ -17,9 +17,22 @@ the book the same way). A plan's own words come first; these apply wherever it s
   averaged like the book; the rest of the book's mean gain is timing (being in when the coin rises more than usual).
 - Sharpe: the mean of the daily returns over their standard deviation, times the square root of 365. Calmar: the yearly
   return of the daily returns chained in window order, over the deepest fall of that chain.
+- **The book on the days of its regime** (operator, 2026-11-30; topic 58, A18; step 6). The days of a strategy's regime
+  are defined in `regime.md` (every day when its idea names none). A day of the regime carries the coin's return from
+  that day's close to the next close (the position that close decided; the same pairing as the regime's measures).
+  The book's daily return on a day: the mean over the coins in the regime that day; a day with no such coin is not a
+  day of the book. Holding: the same coins on the same coin-days. Sharpe, Sharpe minus holding's, the lowest Sharpe with
+  one window left out, and the trades per day (per coin-day of the regime) are read on those days. **Calmar**: the
+  yearly return counted per year spent in the regime (the days of the book chained in window order; 365 of them = one
+  year), over the deepest fall of the same chain. The chain joins days that are not next to each other (the end of one
+  period to the start of the next): accepted, because a specialist's money is elsewhere between its periods; the
+  portfolio's fall stays on calendar days (`orchestration/combine/card.md`). With no regime named, every measure is
+  exactly the calendar one.
 - A book's **mean daily return on days in a position** (operator, 2026-11-22; step 6): the mean of its daily returns divided by
-  the share of (coin, day) pairs in which the coin held a position (held into one of the day's bars, or traded on it).
-  A day out of the market earns 0, so this is the mean over the days in a position. Calmar stays on calendar days.
+  the share of (coin, day) pairs in which the coin held a position (held into one of the day's bars, or traded on it),
+  both on the days of its regime. A day out of the market earns 0, so this is the mean over the days in a position.
+  Information only since A18 (operator, 2026-11-30): it scales with the size of the position, so a bar on it could be
+  passed by leverage alone.
 - **An informative measure** (operator, 2026-11-22): a measure a step computes and shows, that enters no rule and decides
   nothing; it is there to be read. A step's card lists its informative measures apart from the measures its rule uses.
 - The book's daily standard deviation: the standard deviation (ddof 1) of its daily returns, the one inside the
