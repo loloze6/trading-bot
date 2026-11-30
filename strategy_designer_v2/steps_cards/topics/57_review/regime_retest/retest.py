@@ -148,10 +148,11 @@ def main():
     a.add_argument("--work", type=Path, default=Path.home() / "regime_retest_work")
     a.add_argument("--kind", choices=["trend", "swing", "all"], default="all", help="trend: the ideas that name a trend alone; swing: those that name an agitation")
     a.add_argument("--swing-class")
+    a.add_argument("--bar", default="1d", help="the ideas on this bar size only (the other sizes need their data fetched)")
     args = a.parse_args()
     if args.list:
         return make_list()
-    rows = [r for r in json.loads(ORDER.read_text()) if args.kind == "all" or (args.kind == "trend") == (not r["swing"])]
+    rows = [r for r in json.loads(ORDER.read_text()) if (args.kind == "all" or (args.kind == "trend") == (not r["swing"])) and r["key"].endswith("_" + args.bar)]
     i, n = (int(x) for x in args.shard.split("/"))
     for row in rows[i - 1::n]:
         try:

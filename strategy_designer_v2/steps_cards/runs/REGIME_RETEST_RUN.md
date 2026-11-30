@@ -31,3 +31,16 @@ step 6. No model call at all; engine time only.
 Known before the run: the new rule needs 220 days of history (the old trend 60), so some early coin-windows drop;
 counted in the reading. An idea's criterion was written by a model that had seen the old profile's wording, not its
 values (1 stored criterion in the nights 10-11 names a profile component: reported apart).
+
+## Proof before launch (2026-11-30, about 01:25 Paris)
+Three daily ideas that trade, one per trend state, rerun by the tool; `check_gate.py` recomputes the rule from each
+coin's closes and reads the record's bars:
+| Idea's regime | Bars outside it | ... with a target position | Bars inside it | ... with a target position |
+|---|---|---|---|---|
+| falling | 21,373 | **0** | 13,570 | 2,745 |
+| choppy | 25,790 | **0** | 9,153 | 3,491 |
+| rising | 11,216 | **0** | 6,308 | 3,266 |
+The gate holds on 58,379 bars. Coin-windows run: 287 against 306 before for two of them (the 220 days of history), 144
+against 144 for the third. A first try on a 4-hour idea proved nothing (it never trades, and this container lacks
+4-hour prices for some coins): **the night runs the 466 daily ideas; the 13 four-hour ideas are left out** (their
+prices are to fetch first).
