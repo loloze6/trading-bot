@@ -100,3 +100,103 @@ review): it was built from what the bot has (the notions were the bar's columns)
 reversal); whole standard families had no place (comparing coins with each other, carry, value, event), so their
 absence was invisible; and its rule left out every detector component, which hid 158 calendar ideas. Its figures on
 price and the move-only bets hold in the second version.
+
+---
+
+# What the categories say about results (2026-11-30, written before the numbers are read)
+
+**The operator (2026-11-30):** "Ok for definition. Before jumping to gap filling and extension of capabilities, we need
+to go slow. What can this categorization serve? Is it useful to enforce variation of category? Is it useful to enforce
+diving into the winning category? From previous runs, see interesting facts on category and related results."
+
+## Purpose
+From the 1,474 tested ideas as classed (`topics/57_review/b21/ideas.csv`), no new run, no model call:
+1. **Does an idea's category go with its result?** For each value of each question: the share confirmed, paying on
+   its own record, paying on the common record (25 coins).
+2. **Diving in:** when the search stayed on an idea and refined it (a child, a grandchild...), did the children do
+   better than first ideas? And how many distinct starting ideas stand behind the paying ones?
+3. **Varying:** among FIRST ideas only (no parent: not helped by refinement), do the rarely tried values do as well
+   as the common ones?
+Tool: `topics/57_review/b21/results_by_category.py`.
+
+## Expected outcomes
+| # | Outcome | Shown by |
+|---|---|---|
+| U1 | The category goes with the result | large, steady differences between values (several times), on first ideas too |
+| U2 | It does not | rates alike across values: the category is a map of where we looked, not a guide |
+| D1 | Diving in pays | children pay clearly more often than first ideas, and on the common record too |
+| D2 | Diving in fits the run's coins | children pay more on their own record, not more on the common record |
+| V1 | Varying costs nothing or helps | first ideas in rarely tried values pay as often as in the common ones |
+Caution written first: the ideas are not independent (children resemble their parent), and the counts in rare values
+are small: a rate on fewer than 30 ideas is shown and not concluded from.
+
+## Reading
+(2026-11-30, about 15:40 Paris; `topics/57_review/b21/results_by_category.md`; 1,474 ideas, 214 starting ideas (an
+idea and all its refinements share one), 74 books paying on the common record)
+
+**Outcomes: U1 for the source of return and the horizon, U2 for the information and the method; D1, with a caution;
+V1 cannot be judged (too few first ideas in the rare values).**
+
+**1. Does the category go with the result?** Counted by starting idea (less dependent than by idea):
+| Question | Value | Starting ideas | ... with a book paying on the 25 coins | Share |
+|---|---|---|---|---|
+| Source of return | trend | 146 | 29 | 20 % |
+| | reversal | 126 | 4 | 3 % |
+| | none named by the config | 60 | 5 | 8 % |
+| Horizon | weeks | 65 | 14 | 22 % |
+| | days | 198 | 27 | 14 % |
+| | within a day | 34 | 1 | 3 % |
+| Information | price only | 187 | 30 | 16 % |
+| | price and volume | 52 | 4 | 8 % |
+| | price and calendar | 17 | 3 | 18 % |
+| Method | one rule | 141 | 18 | 13 % |
+| | several rules combined | 159 | 22 | 14 % |
+- **Reversal ideas are found real as often as trend ideas (39 % against 32 % confirmed) and almost never hold on the
+  25 coins: 5 of 461 ideas (1.1 %) against 53 of 635 (8.3 %).** Among first ideas: 0 of 152 against 6 of 140.
+- **Calendar ideas are the most often real (68 to 76 % confirmed) and seldom pay** (4 of 158 on the 25 coins): real,
+  small effects.
+- **Within a day: often real (61 %), almost never pays** (1 of 123).
+- **The method changes nothing** (13 % against 14 %); adding volume to price has not helped so far (8 % against 16 %).
+
+**2. Diving in** (refinements between an idea and its starting idea):
+| Refinements | Ideas | Confirmed | Paying on the 25 coins |
+|---|---|---|---|
+| 0 (first ideas) | 362 | 19 % | 1.9 % (7) |
+| 1 | 394 | 39 % | 4.6 % (18) |
+| 2 | 298 | 46 % | 4.4 % (13) |
+| 3 | 177 | 49 % | 8.5 % (15) |
+| 4 and more | 243 | 53 % | 8.6 % (21) |
+- Refined ideas pay on the 25 coins 2 to 4 times more often than first ideas: 67 of the 74 paying books are
+  refinements. Caution: only promising ideas are refined, so part of this is the choice of the parent, not the
+  refinement.
+- **The 74 paying books come from 32 starting ideas of 214; 5 starting ideas hold 32 of them.** And the portfolio
+  keeps one book per family: v6 holds 11 strategies of 133 candidates; night 11's new books changed nothing in it.
+- Weeks: no first idea on a weeks horizon was confirmed (0 of 40); the 20 weeks books that pay are all refinements
+  (the horizon is something a refinement changes).
+
+**3. Varying:** the rare values hold too few first ideas to compare (volume alone 7, seasonality alone 0, flow 4).
+Inside what was tried, changing the information or the method made no difference. The values never tried (carry,
+value, volatility, relative value, event) cannot be judged from the past: no data.
+
+## Step back
+**What is the categorization for?** Three uses, by what the numbers support:
+1. **A map of where we looked** (visibility): supported; it showed 3 sources of return of 9, one comparison of 2.
+2. **A guide for where an idea's money goes:** supported for two questions only (the source of return, the horizon).
+3. **A memory for the search:** the same starting idea is refined many times; the category and the starting idea say
+   what was already covered.
+
+**Enforce diving into the winning category?** Diving is what finds paying books, but it is already what the loop
+does (step 7 refines what looks promising), and it yields relatives: 74 books, 32 starting ideas, 11 strategies in
+the portfolio. More trend books on a days horizon would add books and, on night 11's evidence, nothing to the
+portfolio. Not as a rule.
+
+**Enforce variation?** Not as a rule either: inside the tried values, variation of information or method changed
+nothing. What the past cannot tell is whether an untried source of return pays; that is a bet, to size as a share of
+a run, not a rule to enforce.
+
+**What one change would a practitioner make?** Steer by what the PORTFOLIO lacks, not by what wins most often, and
+record each idea's category so that the question can be asked: which categories do the portfolio's 11 strategies
+belong to, and which categories hold the years it does not earn (2022, 2025, 2026)? That is one more reading of
+files we have (no run), and it is the fact that would say where variation is worth its cost.
+Cautions: one person's classing; ideas are not independent; the common record exists only for books that paid on
+their own record or were rerun (A2), so "paying on the 25 coins" under-counts first ideas that were never rerun.
