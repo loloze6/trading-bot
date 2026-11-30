@@ -5,6 +5,7 @@ One definition, one file: a step that needs it reads it here, so the steps canno
 | File | What | Read by |
 |---|---|---|
 | `idea_definition.md` | what an idea is (its regime included) | step 2, step 7 |
+| `idea_category.md` | **accepted 2026-11-30 (no step reads it yet):** an idea's category as five standard questions (the information used, the source of return, compared with what, the horizon, the method) and the signal's form apart, each with a fixed list and the rule that classes a component and an idea | the census B21 (`runs/B21_RUN.md`); no step yet |
 | `data_available.md` | the coins and folds the workflow has data for | step 7.b (an idea on more data) |
 | `backtest_record.md` | what a backtest records: its columns, their meaning, their limits | steps 3, 5, 7 |
 | `lib.py` | the code shared by the helpers: the closed-book model call, atomic writes, a file's header, the idea fields step 3 reads, reading a shared definition and pasting it where a prompt names it (`{{NAME}}`); the regimes' names and conditions; a helper started by another helper ends when that one ends (no orphan writing after a stop); the exploration and check folds and their windows in a record (`explore_and_check.md`) | every step's helper |
