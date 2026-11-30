@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own scaled 3-day rise, inside its own profile, held short for its own 5-day horizon.
 Forecast: The forecast uses one indicator, the 3-day return divided by the 30-day standard deviation of daily returns (times sqrt(3), a constant). It is standardised over its past 60 values. It is then clipped at 0, so only rises count, and negated. The forecast is therefore zero when the coin has not risen over 3 days. It is negative after a rise, and its size grows linearly with the rise in usual moves, capped at -20. It is never positive. Code adds the falling-agitated profile, so the book is flat outside that profile.
 Config: 058-01_agitated-decline-rally-giveback_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The unusual move per case, in the short direction. A case is a short bet (the forecast falls by at least 2 points), read once per 5-bar grid cell. The move is the coin's 5-day return from that bar minus the coin's normal 5-day drift. Report its mean and t, with the cases of one day pooled.

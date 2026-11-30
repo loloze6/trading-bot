@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the scaled rise itself inside the calm profile, so the gains growing with its size confirm the idea, and the gains falling with its size reject it.
 Forecast: The forecast is the day's return divided by the standard deviation of the last 30 daily returns (VolatilityScaledReturnComponent, period 1, vol_period 30). This is standardised against its own past 60 values (min_periods 20) and clipped at 0. It is 0 on down and flat days, positive on up days, and grows linearly with the size of the rise in usual daily moves, up to +20. It is never negative. Outside the calm profile, code keeps it at 0.
 Config: 063-01_calm-big-up-day-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: On in-profile bars of a non-overlapping 5-bar grid per window, take each coin's 5-bar forward return minus that coin's mean 5-bar return over all windows (the drift of holding it). Regress this excess return on the forecast (post_pipeline_value of scaled_rise). Report the slope's t and the number of grid cases.

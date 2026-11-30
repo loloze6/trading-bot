@@ -25,7 +25,8 @@ HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[1]
 sys.path.insert(0, str(STEPS / "common"))
 import target_box  # noqa: E402  (a run's target box, part of the brief's theme: common/target_box.md)
-from lib import step5_answer, call, child_id, first_child_number, write_atomic, header_fields as header, idea_fields, with_common, profile_name, side_name, CHECK_FOLDS, record_data_use, exploration_windows as explore_view  # noqa: E402  (shared helpers, common/lib.py)
+from lib import step5_answer, call, child_id, first_child_number, write_atomic, header_fields as header, idea_fields, with_common, side_name, CHECK_FOLDS, record_data_use, exploration_windows as explore_view  # noqa: E402  (shared helpers, common/lib.py)
+from regime import regime_name  # noqa: E402  (common/regime.py)
 
 ATTEMPTS, MAX_WORDS, ROW_CAP, CHAR_CAP = 3, 300, 40, 15000
 DATE = re.compile(r"\b(19|20)\d\d-\d\d(-\d\d)?([ T]\d\d:\d\d(:\d\d)?(\.\d+)?([+-]\d\d:\d\d|Z)?)?\b")
@@ -225,7 +226,7 @@ def parse_ideas(text, findings):
     blocks = re.split(r"(?m)^(?=idea:|same-idea-on:)", text[start.start():]) if start else []
     ideas = []
     for b in blocks:
-        g = {k: v.strip() for k, v in re.findall(r"^(idea|same-idea-on|consequence|name|from|data|profile|side|theme):\s*(.+)$", b, re.M)}
+        g = {k: v.strip() for k, v in re.findall(r"^(idea|same-idea-on|consequence|name|from|data|regime|side|theme):\s*(.+)$", b, re.M)}
         if not g:
             continue
         if "same-idea-on" in g:   # the tested idea unchanged, on other data: code copies its text
@@ -240,8 +241,8 @@ def parse_ideas(text, findings):
                 raise ValueError("a same-idea-on block rests on findings that exist, in 'from: F1, F3'")
             ideas.append(g)
             continue
-        if g.get("profile") and g["profile"].lower() != "none" and not profile_name(g["profile"]):
-            raise ValueError(f"the profile line names a market profile (its trend, its agitation, or both), or is left out: {g['profile']!r}")
+        if g.get("regime") and g["regime"].lower() != "none" and not regime_name(g["regime"]):
+            raise ValueError(f"the regime line names a regime (its trend, its agitation, or both), or is left out: {g['regime']!r}")
         if not side_name(g.get("side")):      # what the idea bets (common/idea_definition.md): refused when missing or unknown
             raise ValueError(f"every idea has a side line saying what it bets: long, short or both: {g.get('side', '(no side line)')!r}")
         for k in ("idea", "consequence", "from"):
@@ -270,7 +271,7 @@ def is_discovery(g):
 def discovery_source(g, mk, line, rid, h, why):
     """A discovery written as a source for step 1 (topic 50): the pattern, where it was seen, what it rests on. Step 1
     writes the brief (its theory, in its own words, without the numbers); step 2 its first ideas."""
-    seen = f"{mk.get('bar', '1d')} bars of {mk.get('instruments', 'the core coins')}" + (f", in a {mk['profile']} market" if mk.get("profile") else "")
+    seen = f"{mk.get('bar', '1d')} bars of {mk.get('instruments', 'the core coins')}" + (f", in a {mk['regime']} market" if mk.get("regime") else "")
     return ("A pattern found in a backtest, off the theme of the brief that backtest tested: a theory of its own, to be "
             "researched from its first ideas.\n\n"
             f"The pattern: {g['idea']}\nWhat it would mean for a trader: {g['consequence']}\nSeen on: {seen}.\n"
@@ -278,11 +279,11 @@ def discovery_source(g, mk, line, rid, h, why):
             f"What it rests on:{why}\n")
 
 
-def profile_map():
-    """The profile map as the research keeps it (common/market_profile.md; written with the similarity register), for a
-    line prompt's {{PROFILE_MAP}} (lines 7.e and 7.g: next steps 1q, the operator 2026-11-25)."""
-    f = HERE.parents[1] / "orchestration" / "ideas_similarities_check" / "register" / "PROFILE_MAP.md"
-    return f.read_text() if f.exists() else "(no profile map yet: no proven and profitable strategy is in the register)"
+def regime_map():
+    """The regime map as the research keeps it (common/regime.md; written with the similarity register), for a
+    line prompt's {{REGIME_MAP}} (lines 7.e and 7.g: next steps 1q, the operator 2026-11-25)."""
+    f = HERE.parents[1] / "orchestration" / "ideas_similarities_check" / "register" / "REGIME_MAP.md"
+    return f.read_text() if f.exists() else "(no regime map yet: no proven and profitable strategy is in the register)"
 
 
 def slug(s, n=8):
@@ -352,7 +353,7 @@ def main():
                f"[THE CHECK OF THE BOOK (step 6)]\n{no_paths(check) if check.exists() else s6}\n"
                f"[THE SIZE OF THE IDEA AND THE COST OF A TRADE]\n{size_and_cost(args.verdicts_dir / rid / 'size.json', record)}\n"
                f"[THE DATA]\n{(HERE / 'data_description.md').read_text()}\n{explore_note}\n[WHAT A BACKTEST RECORDS]\n{(COMMON / 'backtest_record.md').read_text()}\nThis backtest holds:\n{data_summary(record, only)}\n")
-    line_prompt = with_common((line_dir / "helper" / "line_prompt.md").read_text().replace("{{PROFILE_MAP}}", profile_map()))
+    line_prompt = with_common((line_dir / "helper" / "line_prompt.md").read_text().replace("{{REGIME_MAP}}", regime_map()))
     system = ((HERE / "common_rules.md").read_text() + "\n[HOW THE WORKFLOW MEASURES]\n" + MEASURES + "\n" + line_prompt + "\n"
               + (HERE / "output_one_call.md").read_text()
               ).replace("{{IDEA_DEFINITION}}", IDEA_DEFINITION)
@@ -392,7 +393,7 @@ def main():
     (d / "ideas").mkdir(exist_ok=True)
     names, found = [], []
     tested = {f: (re.search(rf"^{f}:\s*(.+)$", idea_text, re.M) or [None, ""])[1].strip() for f in ("Idea", "Consequence")}
-    tested_profile = profile_name(header(idea_text).get("profile"))
+    tested_regime = regime_name(header(idea_text).get("regime"))
     # the tested idea's own side, for the same idea on other data (None for an idea written before the side line)
     tested_side = side_name(header(idea_file.read_text()).get("side")) if idea_file and idea_file.exists() else None
     du = record_data_use(record)
@@ -406,13 +407,13 @@ def main():
         if "same-idea-on" in g:
             g["idea"], g["consequence"], g["data"] = tested["Idea"], tested["Consequence"], g["same-idea-on"]
             g.setdefault("name", "same idea on other data")
-            g["profile"] = tested_profile             # the tested idea's profile, unchanged
+            g["regime"] = tested_regime             # the tested idea's regime, unchanged
             g["side"] = tested_side                   # and its side
         mk = dict(market)
         for k, v in re.findall(r"(instruments|bar|period)\s*:\s*([^;]+)", g.get("data", "")):
             mk[k] = v.strip()
-        if profile_name(g.get("profile")):
-            mk["profile"] = profile_name(g["profile"])
+        if regime_name(g.get("regime")):
+            mk["regime"] = regime_name(g["regime"])
         if side_name(g.get("side")):
             mk["side"] = side_name(g["side"])
         iid = child_id(h.get('idea', rid), letter, i, slug(g.get('name') or g['idea']))   # topic 46

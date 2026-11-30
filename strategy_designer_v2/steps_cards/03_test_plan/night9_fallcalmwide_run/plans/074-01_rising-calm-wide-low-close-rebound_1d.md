@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the stated situation, comparison and next-day rise, and grades the position by the idea's own strength.
 Forecast: The forecast is zero on every bar unless two conditions hold. First, the day's range as a share of the close, divided by the 30-day standard deviation of daily returns, is at least 2. Second, the close sits in the lower third of the day's range, measured from the high. On those days the forecast is long and graded. It uses VolatilityScaledDistanceFromHigh (period 1, source high, base close, vol_period 30), negated. That value is (high − close)/close/s, which equals the range in swings times the nearness to the low. It is standardised against its past 60 values. The standardise target is 5 instead of 10, so qualifying days are not pinned at the +20 cap. The forecast grows as the day gets wider and closes closer to its low, and it is never short. Code adds the rising-calm profile, so the book is flat outside it.
 Config: 074-01_rising-calm-wide-low-close-rebound_1d_config.json
-Profile: rising calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The case is a bar with a forecast above 0, and the result is its next-day return minus the coin's mean daily return over all windows. The cases of one day are pooled into one piece of evidence, and the measure is the t of the mean, before costs.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's scaled fall inside its profile, held for its horizon, so a confirm or a reject carries over to the idea.
 Forecast: The forecast uses VolatilityScaledReturnComponent with period 7 and vol_period 30. Its raw value is the 7-day return divided by (the 30-day standard deviation of daily returns x sqrt 7), so it is negative after a fall. The value is standardised (window 60, min_periods 20), which gives about -10 for a typical fall, capped at -20. It is then clipped at a maximum of 0. The forecast is therefore 0 after a 7-day rise, negative after a 7-day fall, and its size grows linearly with the fall in usual moves. It is never positive. The code's calm profile keeps the book flat outside calm markets.
 Config: 038-02_calm-scaled-weekly-fall-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The unusual move over 5 bars, before costs, in the short direction. Per case (a short bet of at least the band, one per 5-bar grid cell), it is minus (the 5-bar return minus the coin's normal 5-bar drift over all windows). Its t takes the cases of one day together.

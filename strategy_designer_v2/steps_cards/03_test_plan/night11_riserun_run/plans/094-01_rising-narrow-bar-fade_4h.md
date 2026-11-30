@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's narrowness measure inside the rising profile, and the criterion tests whether the next-day return falls further below drift as the forecast deepens.
 Forecast: Inside the rising profile, the forecast is short only and graded by how narrow the bar is. - The indicator is RangeCompressionRatioComponent with `short_period` 1, `long_period` 84, `base` "mean_bar_range" and `form` "compression". Its value is 1 minus bar t's range divided by the mean bar range of the last 84 bars (14 days). It is positive when the bar is narrower than usual and nears 1 for a bar with almost no range. - The value is standardised over its 84 past values, then negated, then clipped at 0. - The forecast is 0 on bars as wide as usual or wider. It is negative on narrower bars and grows more negative the narrower the bar, up to -20. - Outside the rising profile the code keeps the book flat.
 Config: 094-01_rising-narrow-bar-fade_4h_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 6 bars
 - Main measure: The slope of the coin's 6-bar forward return minus its normal 6-bar drift on the forecast. - The drift is the coin's mean over all its windows. - The bars used are in-profile bars (where `narrow` is recorded) on a non-overlapping 6-bar grid in each window. - The fit is pooled least squares, with the t clustered by day.

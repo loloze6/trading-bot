@@ -1,11 +1,11 @@
 """The earlier ideas' sides (common/target_box.md, "The earlier ideas' sides"; next steps B13 and A12).
 
-One pass gives a side to each earlier untested idea that names a market profile exactly, so that a boxed run can take it.
+One pass gives a side to each earlier untested idea that names a regime exactly, so that a boxed run can take it.
 One closed-book model call per idea (`lib.call`), the idea's own text only (its Idea and Consequence lines: never its
 "Why", which carries measured numbers). The sides go in one file, `common/earlier_idea_sides.json`; the earlier runs'
 idea files are not rewritten.
 
-  python3 common/earlier_idea_sides.py count                       the ideas concerned, by profile
+  python3 common/earlier_idea_sides.py count                       the ideas concerned, by regime
   python3 common/earlier_idea_sides.py sample --n 30 --seed 1      the sample: ids and texts (to read by hand)
   python3 common/earlier_idea_sides.py ask --model haiku --file F [--ids a,b | --sample N SEED] [--max-usd 8]
                                                                     ask the model, resumable (an id in F is not asked again)
@@ -20,7 +20,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parent
 sys.path.insert(0, str(HERE))
-from lib import call, header, header_fields, profile_name, utc_now, write_atomic, IDEA_SIDES  # noqa: E402
+from lib import call, header, header_fields, utc_now, write_atomic, IDEA_SIDES  # noqa: E402
+from regime import regime_name  # noqa: E402
 import target_box  # noqa: E402
 
 FILE_NAME = "earlier_idea_sides.json"
@@ -71,18 +72,18 @@ def earlier_ideas(steps=STEPS):
 
 
 def concerned(steps=STEPS):
-    """The ideas the pass is for: untested (no step 5 answer in any run), their `profile:` line names a profile exactly
+    """The ideas the pass is for: untested (no step 5 answer in any run), their `regime:` line names a regime exactly
     (two words), and nothing else gives their side (no `side:` line, no "long only" or "short only" brief).
-    Returns ({id: (run, file, profile)}, counts) where counts says how many were left out and why."""
+    Returns ({id: (run, file, regime)}, counts) where counts says how many were left out and why."""
     done = target_box.answered(steps)
     out, why = {}, collections.Counter()
     for i, (r, f) in earlier_ideas(steps).items():
         text = f.read_text()
-        prof = profile_name(header_fields(text).get("profile"))
+        prof = regime_name(header_fields(text).get("regime"))
         if i in done:
             why["tested"] += 1
         elif not prof or len(prof.split()) != 2:
-            why["profile not exact"] += 1
+            why["regime not exact"] += 1
         elif target_box.idea_side(text, r, steps, idea_id=None, use_file=False):
             why["side already known"] += 1
         else:
@@ -108,7 +109,7 @@ def ask_one(i, run, f, prof, model):
     text = idea_text(f.read_text())
     answer, cost = call(model, SYSTEM, text)
     side, sentence, found, refused = parse_answer(answer, text)
-    rec = {"run": run, "id": i, "profile": prof, "side": side, "sentence": sentence, "model": model, "date": utc_now(),
+    rec = {"run": run, "id": i, "regime": prof, "side": side, "sentence": sentence, "model": model, "date": utc_now(),
            "cost_usd": round(cost, 5)}
     if side != "unknown" and not found:
         rec["sentence_found_in_idea"] = False

@@ -44,6 +44,13 @@ One backtest record per plan, or "not run", with the reason.
    - For: the list of records and their completeness.
    - Used by: the operator, and step 5 to pick the records to read.
    - Without it: no view of which plans ran.
+5. **The regime's measures** (B23, 2026-11-29; `../common/regime.md`, "A regime's measures"): at the end of `run.md`,
+   and in `regime_measures.json` beside it, for every backtest: time in each regime, how long a regime lasts, false
+   changes, the strategy's days in a position and mean return a day in each regime (`common/regime.py`,
+   `record_measures`, called by `helper/run_backtest.py`).
+   - For: seeing whether the strategy acts where its idea says, and earns there.
+   - Used by: steps 5, 6 and 7 may read it, and the portfolio; no gate, no verdict.
+   - Without it: where a strategy trades, by regime, is not visible from its record.
 
 ## Storage and naming
 Modelled on the engine's own run folders, one folder per plan, named after the plan.

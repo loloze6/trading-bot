@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast uses `VolatilityScaledReturnComponent` (`period` 1, `vol_period` 30). Its raw value is the day's return divided by the standard deviation of the last 30 daily returns. It is standardised against its own past 60 values (`min_periods` 20), then negated, then clipped at 0. The forecast is therefore positive only on down days, and its size grows linearly with the fall measured in usual daily moves. It is 0 on up days and flat days, and never negative (long only). The code adds the agitated profile, so the book is flat outside it.
 Config: 040-02_agitated-fall-vs-swing-rebound_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Use every bar inside the agitated profile, within windows (1-bar returns do not overlap). Regress the coin's next-day return, minus its mean daily return over all windows, on the bar's forecast. Read the slope's t, with cases of the same day taken together.

@@ -21,6 +21,9 @@ the cost of a trade the backtest applied, read from its record (`../common/measu
 of 103 confirmed ideas that did not pay, 53 had a move per case smaller than the cost of a trade, and none of those
 paid (`../runs/RETRO_DIAGNOSIS_RUN.md`); a line that does not see it proposes more ideas of the same small kind.
 
+The record's regime measures (`run.md`'s last section, `regime_measures.json`; `../common/regime.md`) may be read: they
+add no gate and no verdict.
+
 ## Output (every line)
 One analysis per backtest: findings, then ideas, each idea in step 2's format, or "no ideas" with the reason. Lines 7.e
 and 7.g may also write discoveries: findings off the brief's theme, each written as a source for a new brief.
@@ -42,9 +45,9 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
   on` or `theme: discovery`: a discovery is a pattern off the theme, not a follow-up of this brief; the loop turns it
   into a brief of its own. Why: on night 6 the four themes were never answered, and the follow-ups that left them
   re-found the portfolio's effects (topic 47, 1d-13).
-- **An idea may name its market profile** (operator, 2026-11-24; topic 49; `../common/market_profile.md`): only when the
-  findings show the effect lives there; the same idea in one profile is a narrower case, written in full with its
-  `profile:` line. A same-idea-on block keeps the tested idea's profile.
+- **An idea may name its regime** (operator, 2026-11-24; topic 49; `../common/regime.md`): only when the
+  findings show the effect lives there; the same idea in one regime is a narrower case, written in full with its
+  `regime:` line. A same-idea-on block keeps the tested idea's regime.
 - **It proposes; it changes nothing.** What is done with its ideas is decided outside the step.
 
 ## The fields of an analysis
@@ -69,7 +72,7 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
    - Used by: step 3.
    - Without it: an idea cannot be tested.
    - **Id:** `<tested idea id>.<line letter><n>_<short name>`, for example `002-03_price-cross-above-long-sma.d1_above-average-with-rising-month`.
-   - **Its profile** (header `profile:`, topic 49): when the idea names one; a same-idea-on block copies the tested idea's.
+   - **Its regime** (header `regime:`, topic 49): when the idea names one; a same-idea-on block copies the tested idea's.
    - **Its side** (header `side:`, next steps A12, 2026-11-27): `long`, `short` or `both`, what the idea bets
      (`../common/idea_definition.md`); mandatory in every idea block; a same-idea-on block copies the tested idea's (none
      when that idea was written before the line).
@@ -77,7 +80,7 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
      backtest ran on them. A discovery's "Seen on" line says the same (pilot A4: it named the plan's coins, three of them
      final-group coins, and step 1 copied them into brief 087).
 4b. **One file per discovery** (`discoveries/<id>.md`, lines 7.e and 7.g; topic 50): a source for step 1 in plain text:
-   the pattern, what it would mean for a trader, where it was seen (bar size, coins, profile), the line and backtest
+   the pattern, what it would mean for a trader, where it was seen (bar size, coins, regime), the line and backtest
    that found it, and the findings it rests on. Ids are numbered with the line's ideas.
    - For: a pattern off the theme becomes a brief of its own and is tested from its first ideas.
    - Used by: `orchestration/loop` (step 1 with the file as its source, then step 2).
@@ -121,16 +124,16 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
 
 **One call:** the same model explores, writes its findings, then its ideas (chosen over an analyst-then-deducer split, see "Variants compared").
 
-**Checks in code.** They refuse only an answer they cannot read, and send it back (three attempts): no findings; an idea without its sentence, consequence or findings; an idea resting on a finding that does not exist; a field over 300 words; neither ideas nor "no-ideas"; a `same-idea-on:` block (the tested idea unchanged, on other data) whose data is not in `../common/data_available.md`; a `profile:` line that names no market profile (`../common/market_profile.md`); an idea without a `side:` line saying long, short or both. For that block, code copies the tested idea's Idea and Consequence into the idea file. A function that fails returns its error as the round's result, without any file path. Code also refuses a period named by its months and year (a month name next to a year, a quarter with its year, a year and month written as numbers): periods are named by window or by year. The verdict and check text given to the model carry no path lines.
+**Checks in code.** They refuse only an answer they cannot read, and send it back (three attempts): no findings; an idea without its sentence, consequence or findings; an idea resting on a finding that does not exist; a field over 300 words; neither ideas nor "no-ideas"; a `same-idea-on:` block (the tested idea unchanged, on other data) whose data is not in `../common/data_available.md`; a `regime:` line that names no regime (`../common/regime.md`); an idea without a `side:` line saying long, short or both. For that block, code copies the tested idea's Idea and Consequence into the idea file. A function that fails returns its error as the round's result, without any file path. Code also refuses a period named by its months and year (a month name next to a year, a quarter with its year, a year and month written as numbers): periods are named by window or by year. The verdict and check text given to the model carry no path lines.
 
 **Model.** Opus. **Cost.** About 0.3 USD and 1 to 2 minutes per analysis.
 
-**Prompts.** `helper/common_rules.md` + the workflow's measuring definitions (`../common/measures.md`) + the line's `line_prompt.md` + `helper/output_one_call.md`, with the definition of an idea (`../common/idea_definition.md`) and of the market profiles (`../common/market_profile.md`); lines 7.b, 7.c, 7.e and 7.g also get the definition of a theme (`../common/theme.md`); shared files are pasted where a prompt names them (`{{NAME}}`).
+**Prompts.** `helper/common_rules.md` + the workflow's measuring definitions (`../common/measures.md`) + the line's `line_prompt.md` + `helper/output_one_call.md`, with the definition of an idea (`../common/idea_definition.md`) and of the regimes (`../common/regime.md`); lines 7.b, 7.c, 7.e and 7.g also get the definition of a theme (`../common/theme.md`); shared files are pasted where a prompt names them (`{{NAME}}`).
 
 **In a run with a target box** (`../common/target_box.md`; next steps B2.1, the operator 2026-11-27), every line (7.a to
 7.g) gets the box as part of the brief's theme: one note pasted after the brief in the request (`helper/analyse.py`,
-from `target_box.py`'s `theme_note`; the run read from the plan's folder): every idea keeps to the box's profile (named
-in a `profile:` line) and side, and a discovery (lines 7.e and 7.g) is looked for inside the box only. Written once for
+from `target_box.py`'s `theme_note`; the run read from the plan's folder): every idea keeps to the box's regime (named
+in a `regime:` line) and side, and a discovery (lines 7.e and 7.g) is looked for inside the box only. Written once for
 all lines, not line by line. Without a box the request is byte for byte as before.
 
 ## Quality criteria (every line)

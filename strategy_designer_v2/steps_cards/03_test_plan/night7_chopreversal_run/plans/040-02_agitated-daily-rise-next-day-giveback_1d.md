@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is exactly the size of the day's rise, short, inside the agitated profile, for one day.
 Forecast: The day's percent change from the previous close (`PriceEvolutionComponent`, period 1). It is standardised against the mean absolute size of its last 60 daily changes, so a usual-sized move gives about 10, capped at 20. It is then negated and clipped at a maximum of 0. The forecast is a short whose size grows linearly with the day's rise. It is zero on down days and flat days, and the code adds the profile so the book is also flat outside the agitated profile. It is never long.
 Config: 040-02_agitated-daily-rise-next-day-giveback_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The sample is every bar with forecast below 0. On each bar the measure is the position held after the trade times the coin's excess return: close[t+1]/close[t] - 1, minus the coin's mean daily return over all windows. Its mean is tested with a t. Cases on the same day are summed into one, so the t counts days.

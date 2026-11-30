@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own graded reading inside its own profile, held for its own one-day horizon.
 Forecast: The config uses one component, the close's location in the day's range, (close − low) / (high − low). It reads 0 at the day's low and 1 at the day's high. It is standardised against its own past 60 values (mean absolute value 10), then negated. The forecast is therefore short, or zero when the close is at the low. Its size grows linearly as the close nears the day's high, to about −20 for a close at the high. It is never positive. Market-profile code adds the agitated profile, so the book is flat outside agitated bars.
 Config: 034-02_agitated-high-close-gives-back_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On every bar with a nonzero forecast, take the position before costs (`postRebalance_current_allocation`) times the coin's next-day return minus its mean daily return over all windows. Test whether the mean of that product is above 0, using the t of the mean with the cases of one day taken together.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own scaled rise inside its calm profile, and the position earns exactly the next two days' move.
 Forecast: The forecast is the day's return divided by the standard deviation of the last 30 daily returns (`VolatilityScaledReturnComponent`, period 1, vol_period 30). It is standardised against its own past 60 values and clipped at 0. It is 0 on down or flat days. On up days it is positive and grows linearly with the rise in usual daily moves. It is never negative. The code keeps the book flat outside calm bars.
 Config: 046-02_calm-scaled-rise-two-day-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 2 bars
 - Main measure: On each window's non-overlapping 2-bar grid, take the bars with forecast > 0. Regress the coin's 2-bar forward return close[t+2]/close[t]-1, minus that coin's mean 2-bar return over all its windows, on the forecast. The result is the slope and its t.

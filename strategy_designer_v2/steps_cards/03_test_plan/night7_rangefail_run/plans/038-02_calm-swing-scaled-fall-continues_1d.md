@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the scaled 5-day fall and grows with it, so a falling coin after large scaled falls confirms the idea, and a rise after them rejects it.
 Forecast: The forecast is the 5-day return divided by the 20-day standard deviation of daily returns. It comes from VolatilityScaledReturnComponent with period 5 and vol_period 20. It is standardised against its own last 60 values, then clipped at a maximum of 0. It is negative (short) after a 5-day fall, and larger in size the more daily swings the fall spans, up to a cap of -20. It is zero after a 5-day rise or a flat stretch. It is never positive. The book is flat outside the calm profile (added by code).
 Config: 038-02_calm-swing-scaled-fall-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Sample bars on a non-overlapping 5-bar grid per window, keeping bars with forecast < 0. Regress the coin's 5-bar forward return, minus its mean 5-bar return over all its windows, on the forecast. Report the slope's t, with same-day cases summed.

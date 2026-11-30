@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The regime is active only on bars whose one-day return (PriceEvolutionComponent, period 1) is above 0, inside the code-added falling-agitated profile; every other bar is flat. Inside the regime, the forecast has two parts: - u is the number of up closes among the five days before bar t (PriorBreakoutCloseCountComponent, window 5, period 1, bar t excluded). Since flat closes are rare, the number of falls is 5 - u. - u is standardised (60/20, about 4u at a typical past mean of 2.5) with weight 1. It is mixed with the constant standardised and negated (-10) at weight 2. The forecast is (S(u) - 20) / 3. Because standardise caps S(u) at 20, the forecast is never above 0, so the book is short only. It is about 0 after five prior rises and grows short, linearly, with each further prior fall, to about -6.7 after five falls.
 Config: 068-01_falling-agitated-lone-rise-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The unusual move per case, taken in the short direction. A case is a short bet: the forecast falling by at least 2 points. Its value is minus (next-day return minus the coin's mean daily return over all windows). Its t is computed with the cases of one day taken together.

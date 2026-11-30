@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own scaled 7-day rise, the outcome is its 3-day rise, and the profile is added by code.
 Forecast: The forecast uses MeanAbsScaledReturnComponent with period 7, window 30, base "mean_relative_range" and form "ratio". Its raw value is the 7-day return divided by the 30-day mean of (high − low) / close. It is standardised against its last 60 values (min_periods 20), then clipped at 0. The forecast is positive and grows linearly with the scaled rise when the coin is up over 7 days. It is 0 when the coin is flat or down over 7 days. It is never negative. Outside the falling calm profile, step 3's code keeps it at 0.
 Config: 050-04_falling-calm-range-scaled-week-rise_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move of the cases. A case is a rise of the forecast of at least the band, read on the non-overlapping 3-bar grid of each window. For each case, take the coin's 3-bar return from the signal's close minus the coin's mean 3-bar return over all windows. Report its mean and its t, with the cases of the same day pooled.

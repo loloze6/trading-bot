@@ -16,7 +16,7 @@ Fidelity:
 Forecast: On daily bars the detector needs two things on a bar. The first is a down day: the 1-day return from `PriceEvolutionComponent` (period 1, scaling factor 1) is below 0. The second is a close in the lower half of the day's range: `CloseLocationInRangeComponent` with reference "high" is at least 0.5. When both hold, the bar is in the mean_reversion regime; every other bar is flat. Code adds the falling profile on top, so outside a falling market the book is also flat. Inside the regime, the forecast is the close's nearness to the day's low, (high − close)/(high − low), standardised over its own past 60 values and then negated. The forecast is therefore always short, never positive. It is about −10 when the close sits at mid-range and grows toward the −20 cap as the close reaches the low.
 Config: 094-01_falling-market-low-close-continuation_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The coin's return over the 3 bars after each case, minus the coin's normal 3-day drift (its mean over all windows), taken in the short direction. A case is a short bet on a non-overlapping 3-bar grid. Cases on the same day are pooled into one, and the t of the mean is reported.

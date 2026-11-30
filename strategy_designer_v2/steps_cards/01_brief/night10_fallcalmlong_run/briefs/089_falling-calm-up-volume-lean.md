@@ -1,7 +1,7 @@
 ---
 instruments: BCH, ETH, ZEC, AAVE, FIL, DOGE, ALGO, XMR
 side: long only
-profile: falling calm
+regime: falling calm
 ---
 In a falling, calm market, a coin rises more over the following days when its trading volume over recent weeks has leaned toward its up days and away from its down days. The lean shows a buyer absorbing supply before the price shows it.
 

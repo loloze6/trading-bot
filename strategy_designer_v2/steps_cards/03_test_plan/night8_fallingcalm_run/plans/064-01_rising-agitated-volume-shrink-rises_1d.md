@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: a forecast graded by the shrinkage, inside the rising agitated profile and held 5 days, tests exactly whether a larger shrinkage brings a larger 5-day rise.
 Forecast: The forecast uses one indicator, VolumeRatioComponent with period 30, exclude_current 30, short_period 30, statistic mean and form "log". It gives ln(mean volume of the last 30 days / mean volume of the 30 days before them). With equal window lengths, this is the ratio of the two 30-day totals. The value is standardised over its last 60 values, then negated, so shrinking volume reads positive. It is then clipped at 0, which keeps the book long only. The forecast is positive and grows with the shrinkage. It is 0 when volume grew or held. Code adds the rising agitated profile, so the book is flat outside it.
 Config: 064-01_rising-agitated-volume-shrink-rises_1d_config.json
-Profile: rising agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is the bars inside the profile, on a grid of non-overlapping 5-bar steps in each window. On these bars, regress the coin's 5-day forward return, minus the coin's mean 5-day return over all windows, on the forecast. The measure is the t of the slope.

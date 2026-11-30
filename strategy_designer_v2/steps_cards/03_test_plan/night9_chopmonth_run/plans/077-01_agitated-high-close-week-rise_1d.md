@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is long exactly on upper-range closes, sized by nearness to the high, and held for the idea's 7 days.
 Forecast: The forecast is the close's place in that day's range. It uses a 1-bar Donchian position on high/low: -20 at the day's low, 0 at mid-range, +20 at the day's high. This is standardised over its past 60 values and clipped at 0. The forecast is therefore 0 on any day closing in the lower half of its range. Above mid-range it is positive and grows linearly as the close nears the day's high, typically reaching about +10 to +20 at the very top. It is never negative, and code keeps it at 0 outside the agitated profile.
 Config: 077-01_agitated-high-close-week-rise_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: Take the bars with forecast > 0, on the non-overlapping 7-bar grid of each window. For each, the coin's 7-bar forward return minus the coin's mean 7-bar return over all its windows, averaged weighted by the forecast. Its t is computed with cases of the same day taken together.

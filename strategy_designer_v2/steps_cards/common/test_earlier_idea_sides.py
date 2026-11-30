@@ -25,21 +25,21 @@ def test_a_sentence_not_found_in_the_idea_is_flagged_not_dropped():
 
 
 def test_the_model_is_given_the_idea_and_consequence_lines_only():
-    text = "---\nbrief: b\nprofile: rising calm\n---\nIdea: i.\nConsequence: c.\nWhy:\n- F3: next return +0.5 % (t 3.1).\n"
+    text = "---\nbrief: b\nregime: rising calm\n---\nIdea: i.\nConsequence: c.\nWhy:\n- F3: next return +0.5 % (t 3.1).\n"
     assert eis.idea_text(text) == "Idea: i.\nConsequence: c."
 
 
-def test_the_pass_is_for_untested_exact_profile_ideas_with_no_known_side(tmp_path, monkeypatch):
+def test_the_pass_is_for_untested_exact_regime_ideas_with_no_known_side(tmp_path, monkeypatch):
     files = {}
-    for n, h in (("a", "profile: rising calm\n"), ("b", "profile: rising\n"), ("c", "brief: z\n"),
-                 ("d", "profile: falling agitated\n"), ("e", "profile: falling calm\nside: long\n")):
+    for n, h in (("a", "regime: rising calm\n"), ("b", "regime: rising\n"), ("c", "brief: z\n"),
+                 ("d", "regime: falling agitated\n"), ("e", "regime: falling calm\nside: long\n")):
         files[n] = ("r1_run", tmp_path / f"{n}.md")
         files[n][1].write_text(f"---\n{h}---\nIdea: x.\nConsequence: y.\n")
     monkeypatch.setattr(eis, "earlier_ideas", lambda steps: files)
     monkeypatch.setattr(eis.target_box, "answered", lambda steps: {"d"})              # d has a step 5 answer
     todo, why = eis.concerned(tmp_path)
     assert {i: (r, p) for i, (r, _, p) in todo.items()} == {"a": ("r1_run", "rising calm")}
-    assert dict(why) == {"profile not exact": 2, "tested": 1, "side already known": 1}
+    assert dict(why) == {"regime not exact": 2, "tested": 1, "side already known": 1}
 
 
 def test_the_pass_is_resumable_an_idea_already_in_the_file_is_not_asked_again(tmp_path, monkeypatch):

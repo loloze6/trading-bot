@@ -177,15 +177,15 @@ def test_each_discovery_becomes_a_brief_once(tmp_path, monkeypatch):
 def test_a_boxed_run_s_turns_say_whether_the_idea_acts_in_the_box(tmp_path):
     """The operator, 2026-11-27 (common/target_box.md): visibility, not control. Nothing in a run without a box."""
     f = tmp_path / "003-01_a.md"
-    f.write_text("---\nbrief: 003_b\nprofile: falling\nside: long\n---\nIdea: a.\n")
+    f.write_text("---\nbrief: 003_b\nregime: falling\nside: long\n---\nIdea: a.\n")
     assert loop.box_field("a_run", f, tmp_path) == {}
     box = tmp_path / "orchestration" / "loop" / "a_run" / "target_box.json"
     box.parent.mkdir(parents=True)
-    box.write_text(json.dumps({"profile": "falling calm", "side": "long"}))
+    box.write_text(json.dumps({"regime": "falling calm", "side": "long"}))
     assert loop.box_field("a_run", f, tmp_path) == {"in_box": True}
-    box.write_text(json.dumps({"profile": "rising calm", "side": "long"}))
+    box.write_text(json.dumps({"regime": "rising calm", "side": "long"}))
     assert loop.box_field("a_run", f, tmp_path) == {"in_box": False}
-    box.write_text(json.dumps({"profile": "falling calm", "side": "short"}))       # the idea bets long: outside
+    box.write_text(json.dumps({"regime": "falling calm", "side": "short"}))       # the idea bets long: outside
     assert loop.box_field("a_run", f, tmp_path) == {"in_box": False}
 
 
@@ -196,7 +196,7 @@ def test_a_boxed_run_takes_the_untested_ideas_that_name_its_box_exactly(tmp_path
     def idea(run, iid, prof, brief="010_b", side=None):
         d = tmp_path / "02_ideation" / run / "ideas"
         d.mkdir(parents=True, exist_ok=True)
-        (d / f"{iid}.md").write_text(f"---\nbrief: {brief}\n" + (f"profile: {prof}\n" if prof else "")
+        (d / f"{iid}.md").write_text(f"---\nbrief: {brief}\n" + (f"regime: {prof}\n" if prof else "")
                                      + (f"side: {side}\n" if side else "") + f"---\nIdea: {iid}.\n")
     def brief(run, bid, side=None):
         d = tmp_path / "01_brief" / run / "briefs"
@@ -206,7 +206,7 @@ def test_a_boxed_run_takes_the_untested_ideas_that_name_its_box_exactly(tmp_path
     idea("a_run", "010-01_exact", "falling calm", side="long"); idea("a_run", "010-02_wider", "falling", side="long")
     idea("a_run", "010-03_none", None, side="long"); idea("a_run", "010-04_tested", "falling calm", side="long")
     idea("a_run", "010-05_unknown-side", "falling calm")            # no side line, a brief with none: unknown, not taken
-    idea("a_run", "010-06_bets-short", "falling calm", side="short")  # in the box's profile, on the other side
+    idea("a_run", "010-06_bets-short", "falling calm", side="short")  # in the box's regime, on the other side
     idea("a_run", "011-01_short", "calm falling", brief="011_s")    # written before the side line: its brief's "short only"
     idea("b_run", "010-01_exact", "falling calm", side="long")                      # the same id again: once, from a_run
     t = tmp_path / "orchestration" / "run_idea" / "a_run" / "table.json"
@@ -215,7 +215,7 @@ def test_a_boxed_run_takes_the_untested_ideas_that_name_its_box_exactly(tmp_path
     assert loop.take_box_ideas("new_run", tmp_path, tmp_path / "orchestration") == 0          # no box: nothing
     box = tmp_path / "orchestration" / "loop" / "new_run" / "target_box.json"
     box.parent.mkdir(parents=True)
-    box.write_text(json.dumps({"profile": "falling calm", "side": "long"}))
+    box.write_text(json.dumps({"regime": "falling calm", "side": "long"}))
     assert loop.take_box_ideas("new_run", tmp_path, tmp_path / "orchestration") == 1
     f = tmp_path / "02_ideation" / "new_run" / "ideas" / "010-01_exact.md"
     assert "taken-from: a_run" in f.read_text() and (tmp_path / "01_brief" / "new_run" / "briefs" / "010_b.md").exists()
@@ -223,7 +223,7 @@ def test_a_boxed_run_takes_the_untested_ideas_that_name_its_box_exactly(tmp_path
     assert loop.take_box_ideas("new_run", tmp_path, tmp_path / "orchestration") == 0          # resumed: not again
     lines = [json.loads(l) for l in box.with_name("loop.jsonl").read_text().splitlines()]
     assert [(l["taken"], l["from"]) for l in lines] == [("010-01_exact", "a_run")]
-    box.write_text(json.dumps({"profile": "falling calm", "side": "short"}))
+    box.write_text(json.dumps({"regime": "falling calm", "side": "short"}))
     assert loop.take_box_ideas("new_run", tmp_path, tmp_path / "orchestration") == 2          # 010-06 and 011-01: short
 
 
@@ -232,10 +232,10 @@ def test_a_run_without_a_box_ignores_the_earlier_ideas_sides_file(tmp_path):
     (tmp_path / "common").mkdir()
     (tmp_path / "common" / "earlier_idea_sides.json").write_text(json.dumps({"ideas": {"003-01_a": {"side": "long"}}}))
     f = tmp_path / "003-01_a.md"
-    f.write_text("---\nbrief: 003_b\nprofile: falling calm\n---\nIdea: a.\n")
+    f.write_text("---\nbrief: 003_b\nregime: falling calm\n---\nIdea: a.\n")
     assert loop.box_field("a_run", f, tmp_path) == {}
     assert loop.take_box_ideas("a_run", tmp_path, tmp_path) == 0
     box = tmp_path / "orchestration" / "loop" / "a_run" / "target_box.json"          # the same idea in a boxed run
     box.parent.mkdir(parents=True)
-    box.write_text(json.dumps({"profile": "falling calm", "side": "long"}))
+    box.write_text(json.dumps({"regime": "falling calm", "side": "long"}))
     assert loop.box_field("a_run", f, tmp_path) == {"in_box": True}

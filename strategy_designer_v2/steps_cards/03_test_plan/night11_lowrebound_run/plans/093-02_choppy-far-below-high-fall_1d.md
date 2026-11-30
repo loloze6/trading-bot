@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: a short scaled by the distance below the 30-day high earns the idea's graded fall, and fails if larger distances are not followed by larger falls.
 Forecast: The forecast is the percent distance of today's close below the highest close of the last 30 daily bars, today included (DistanceFromHighComponent, period 30, source close). It is standardised against its own last 60 values, so a usual distance gives about -10. The distance is never positive, so the forecast is never positive. It is 0 at a new 30-day closing high and grows more negative, as a larger short, the further the close sits below that high, capped at -20. Each change is a bet held 5 bars. The choppy profile is added by code, so the book is flat outside choppy markets.
 Config: 093-02_choppy-far-below-high-fall_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: On the non-overlapping 5-bar grid of each window, using bars with a recorded forecast, regress the coin's 5-day forward return minus that coin's mean 5-day return over all windows on the forecast (`post_pipeline_value` of dist_high). Measure the slope's t, with the cases of one day taken together.

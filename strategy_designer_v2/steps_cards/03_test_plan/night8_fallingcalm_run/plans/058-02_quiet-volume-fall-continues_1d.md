@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast shorts only as deep, light-volume falls appear, so the 5-day returns that follow decide the idea itself.
 Forecast: One component, `ThinVolumeScaledReturnComponent`, with these settings: `period` 30, `window` 365, `volume_period` 30, `base_near` 31, `base_far` 365. Its raw value is the 30-day return, divided by the coin's usual 30-day move over the past year. That is multiplied by the past year's mean volume (bars t-365 to t-31) over the last 30 days' mean volume. It is negative after a fall. Its size grows with the depth of the fall and with how light the recent volume is against the year: heavy volume shrinks it. `standardise` uses window 395 and min_periods 99. A `clip` with max 0 then keeps only the short side. The forecast is 0 when the 30-day return is not negative. It grows more negative as the fall deepens and the volume thins. It is never positive. The falling-calm profile, added by code, keeps the book flat outside that market.
 Config: 058-02_quiet-volume-fall-continues_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Use the non-overlapping 5-bar grid of each window and keep the bars with forecast < 0. On each, take the coin's 5-bar return minus its mean 5-bar return over all windows (holding the coin), times -forecast/10. Report its mean and its t, with the cases of one day summed together.

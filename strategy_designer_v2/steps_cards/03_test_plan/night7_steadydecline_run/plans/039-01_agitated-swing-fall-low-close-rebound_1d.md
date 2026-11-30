@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast uses one indicator, FallCloseLocation with a 30-bar volatility window. On each bar it computes the day's fall in units of the 30-day standard deviation of daily returns. It multiplies that by (high − close) / (high − low), which is 1 when the close is at the low and 0 when it is at the high. The value is standardised against its own past 60 values, with a target of 10 and a cap of 20, then clipped at 0 so the book is long only. The forecast is 0 on up days and flat days. It is positive on down days and grows with the fall's size and the closeness of the close to the low together. Outside the agitated profile the code holds the book flat.
 Config: 039-01_agitated-swing-fall-low-close-rebound_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The slope of the next-day return, minus the coin's mean daily return over all windows, regressed on the forecast. It is measured on bars with a forecast above 0. Cases on the same day across coins are summed into one case, and the measure is reported with its t and the number of days.

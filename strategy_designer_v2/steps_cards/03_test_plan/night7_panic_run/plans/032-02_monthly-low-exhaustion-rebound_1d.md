@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the 3-day move after graded breaks of the prior 30-day low inside the profile, which is exactly the idea's claim.
 Forecast: The forecast uses `DistanceFromHighComponent` with `period` 30, `source` "close", `exclude_current` 1, `extreme` "low" and `form` "percent". It gives the close's percent distance from the lowest close of the prior 30 days. The detector sends a bar to `mean_reversion` only when that distance is below 0, a fresh 30-day closing low. Every other bar goes to `unknown`, which is flat. Inside the regime the distance is standardised against its past 60 values, clipped at a maximum of 0 and negated. The forecast is therefore long only. It is zero at the prior low and grows linearly with the close's depth below it, capped at 20. Outside the regime, and outside the falling agitated profile (added by code), it is 0.
 Config: 032-02_monthly-low-exhaustion-rebound_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move of the cases: each case is a forecast rise of at least 2 points, read once per 3-bar grid cell. For each case, take the coin's 3-day return from the signal bar's close, minus its normal 3-day drift (holding the coin, mean over all windows). Report its t, with the cases of one day pooled, before costs.

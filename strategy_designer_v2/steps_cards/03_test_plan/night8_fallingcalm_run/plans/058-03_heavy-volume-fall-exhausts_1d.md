@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures whether, inside the situation, heavier relative volume is followed by a higher 5-day return than quieter volume, and the reverse.
 Forecast: The forecast is active only on bars where the coin's 30-day return is below 0 (regime `mean_reversion`). Every other bar is flat. The idea's profile (falling calm) is added by code. Inside the regime, the forecast is ln(mean volume of the last 30 bars / mean volume of the last 365 bars), standardised over its last 365 values (min 91). The forecast is positive and grows when recent volume is heavier than the year's average (less fall ahead, so relatively long). It is negative and grows in size when volume is thinner (the fall carries on, so short). It is 0 when recent volume equals the average.
 Config: 058-03_heavy-volume-fall-exhausts_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The measure uses non-overlapping 5-bar grid cells of each window, on bars in regime `mean_reversion` with a forecast not 0. It is the mean 5-bar forward return of the heavy-volume cases (forecast > 0) minus that of the quiet-volume cases (forecast < 0), with Welch's t. The difference cancels the coin's own drift.

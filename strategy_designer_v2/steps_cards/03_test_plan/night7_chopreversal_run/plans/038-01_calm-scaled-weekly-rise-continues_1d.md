@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is exactly the scaled 7-day rise inside calm bars, so its 5-day gains confirm or reject the idea directly.
 Forecast: The forecast uses one component, VolatilityScaledReturnComponent with period 7, vol_period 30, lag 0 and vol_lookback 1. It is the 7-day return divided by (the 30-day daily return standard deviation x sqrt 7). The constant sqrt 7 cancels under standardisation. The value is standardised against its own 60 past values (min_periods 20), which gives an average size of about 10, capped at 20. It is then clipped at 0, so it is long only. The forecast is 0 when the coin did not rise over the 7 days. It grows linearly with the size of the rise in usual swings. Code adds the calm profile, so the book is flat on agitated bars.
 Config: 038-01_calm-scaled-weekly-rise-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is the non-overlapping 5-bar grid of each window, using bars with forecast > 0. On it, regress the coin's 5-day forward return minus its normal 5-day drift (the mean over all windows) on the forecast. The measure is the slope's t, with the number of cases reported.

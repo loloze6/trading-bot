@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's short, sized by the rise, held one day, and only inside the profile.
 Forecast: One component, the 1-bar percent return (`PriceEvolutionComponent`, `period` 1). It is standardised against the mean absolute size of its past 60 daily returns. A `clip` with `min` 0 keeps only up days, and `negate` turns the rise into a short. On a down or flat day the forecast is exactly 0. On an up day it is negative, and its size grows linearly with the rise, about -10 for a rise of usual size, down to the cap of -20. It is never positive.
 Config: 047-02_falling-agitated-daily-rise-giveback_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Over bars with forecast < 0 (up days inside the profile), regress the coin's next-day excess return on the forecast (`post_pipeline_value`) by least squares. The excess return is close[t+1]/close[t]-1 minus the coin's mean daily return over all windows. Standard errors are clustered by day, and returns stay within each window. A positive slope means larger rises are followed by larger falls.

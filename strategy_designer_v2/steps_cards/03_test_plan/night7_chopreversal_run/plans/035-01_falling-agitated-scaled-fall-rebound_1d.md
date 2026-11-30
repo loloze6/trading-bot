@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's scaled fall inside its profile, judged on the next-day return.
 Forecast: The forecast uses VolatilityScaledReturnComponent with period 1 and vol_period 30, which gives the day's return in units of the 30-day daily standard deviation. It is standardised over its past 60 values, then negated, then clipped at 0. On a down day it is positive and grows linearly with the size of the fall in usual moves, up to the cap of 20. It is 0 on up days and flat days, and it is never negative. Code keeps the book flat outside the falling, agitated profile.
 Config: 035-01_falling-agitated-scaled-fall-rebound_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The slope of the next-day return on the forecast, over bars with forecast > 0. The next-day return is close[t+1]/close[t]-1 minus the coin's mean daily return over all windows, so the market's own drift is not credited. The t of the slope is computed with cases on the same day taken together.

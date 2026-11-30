@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: a long book sized by the scaled 5-day rise, held 3 days inside the choppy profile, measures exactly this claim.
 Forecast: Uses `VolatilityScaledReturnComponent` with `period` 5 and `vol_period` 30. This is the 5-day return divided by the 30-day standard deviation of daily returns. The component also divides by sqrt(5), a constant factor that `standardise` removes. The value is standardised over its past 60 values (`min_periods` 20), then clipped at 0, so the forecast is long-only. It is zero when the coin did not rise over the last 5 days. It is positive after a rise and grows in proportion to the rise measured in the coin's own daily swing, capped at 20. Step 3's code keeps the book flat outside the choppy profile.
 Config: 049-01_choppy-scaled-five-day-rise-continuation_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The excess 3-bar return on cases. A case is a bar with forecast > 0, taken on the non-overlapping 3-bar grid of each window. The excess return is the coin's 3-bar forward return minus the coin's mean 3-bar return over all its windows. The t is computed with cases on the same day pooled into one.

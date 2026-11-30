@@ -14,6 +14,24 @@ import run_backtest as rb  # noqa: E402
 WINDOWS = [{"label": f"W{i}", "test": {"start": "s", "end": "e"}} for i in (1, 2, 3)]
 
 
+@pytest.fixture(autouse=True)
+def no_regime_measures(monkeypatch):
+    """The runner's tests use made-up bars without the engine's columns: the regime's measures (common/regime.py,
+    proven on real records) are left out of them, except in the test that asks for them."""
+    monkeypatch.setattr(rb.regime, "record_measures", lambda record, data: None)
+
+
+def test_the_regime_measures_end_run_md_and_are_kept_beside_it(tmp_path, monkeypatch):
+    """B23 (common/regime.md, A regime's measures): run.md's last section, and regime_measures.json."""
+    m = {"coin_days": 2, "days_in_position": 1, "elements": {"trend": {"states": {"rising": {"share": 1.0, "periods": 1,
+         "median_days": 2.0, "mean_days": 2.0, "days_in_position": 1, "mean_return_a_day": 0.01}}, "changes": 0,
+         "false_changes": 0, "false_change_share": None}}}
+    monkeypatch.setattr(rb.regime, "record_measures", lambda record, data: m)
+    text = rb.regime_section(tmp_path)
+    assert json.loads((tmp_path / "regime_measures.json").read_text()) == m
+    assert "## The regime" in text and "| rising | 100.0 % | 1 | 2.0 | 2.0 | 1 | 1.000 % |" in text
+
+
 def fake_call(out, windows, run_ids=None, rc=0, summary=True, log="log"):
     """What one wrapper call leaves in its output folder: one run folder per run id, and the summary."""
     run_ids = run_ids or [f"run_{w['label']}" for w in windows]

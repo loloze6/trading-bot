@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's scaled rise held for its 5-day horizon inside the calm profile, so a graded continuation confirms it and a graded give-back rejects it.
 Forecast: One component, VolatilityScaledReturnComponent (period 5, vol_period 20). It is the 5-day return divided by the 20-day standard deviation of daily returns times √5, which is the 5-day move counted in the coin's own daily swings. The component is standardised against its own past 60 values and then clipped at 0, so the forecast is long only. It is 0 when the last 5 days did not rise. It is positive after a rise and grows in proportion to how many daily swings the rise spans, capped at 20. The calm profile, added by code, keeps the book flat outside calm markets.
 Config: 038-01_calm-swing-scaled-rise-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is the non-overlapping 5-bar grid of each window, using bars with forecast > 0. On it, regress the coin's 5-bar forward return minus its mean 5-bar return over all windows (the excess return) on the forecast. Report the slope's t, with cases on the same date pooled.

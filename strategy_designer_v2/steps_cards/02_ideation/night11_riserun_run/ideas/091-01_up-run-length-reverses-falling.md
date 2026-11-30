@@ -2,7 +2,7 @@
 brief: 091_downtrend-up-bar-run-fades
 instruments: BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ
 bar: 4h
-profile: falling
+regime: falling
 side: short
 ---
 Idea: In a falling market, the longer the unbroken run of consecutive rising 4-hour bars that has just ended, measured in hours, the larger the coin's fall over the next three days.

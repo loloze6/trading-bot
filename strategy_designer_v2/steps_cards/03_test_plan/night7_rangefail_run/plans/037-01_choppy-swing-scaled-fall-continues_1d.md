@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own measure, sized by it and held for its horizon, so a confirm or reject applies to the idea.
 Forecast: One component, `VolatilityScaledReturnComponent` (period 5, vol_period 20): the 5-day return in usual daily moves of the last 20 days. It is standardised over 60 bars and clipped at a maximum of 0, so the forecast is negative (short) only after a 5-day fall, and 0 after a 5-day rise. The short grows linearly with the size of the fall in swing units. The choppy profile, added by code, keeps the book flat outside choppy markets.
 Config: 037-01_choppy-swing-scaled-fall-continues_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Cases are the non-overlapping 5-bar grid bars of each window where the forecast is below 0. For each case, take the coin's 5-bar forward return minus its normal 5-bar drift (all windows), in the short direction. The measure is the mean of these unusual moves, with t computed from cases clustered by day.

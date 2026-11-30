@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is short in proportion to the scaled rise, held 3 days, only inside falling calm, so its result is the idea's.
 Forecast: One component, `VolatilityScaledReturnComponent` (period 1, vol_period 30): the day's return divided by the standard deviation of the last 30 daily returns. It is standardised over 60 past values (min 20) and clipped at 0, so only up days count. It is then negated. The forecast is 0 on down and flat days. On up days it is negative, and its size grows linearly with the rise in swing units, capped at 20. It is never positive. Code keeps the book flat outside falling calm.
 Config: 064-01_falling-calm-up-day-fades_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The unusual move of the cases (short bets on the 3-bar grid): the 3-bar return after the signal minus the coin's normal 3-bar drift, in the short direction. Its t is computed with the cases of one day taken together. This is measured before costs, against holding the coin.

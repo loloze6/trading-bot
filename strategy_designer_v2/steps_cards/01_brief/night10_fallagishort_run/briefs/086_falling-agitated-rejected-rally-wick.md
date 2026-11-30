@@ -1,7 +1,7 @@
 ---
 instruments: BCH, AVAX, XMR, INJ, GRT, DOGE, FIL, LTC
 side: short only
-profile: falling agitated
+regime: falling agitated
 ---
 In a falling, agitated market, a day that trades well above its open and then gives that rise back, leaving a long upper shadow against the coin's usual swing, is followed by further falls over the next few days. The longer the shadow, the larger the fall.
 

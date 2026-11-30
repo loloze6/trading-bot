@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast is computed only on bars whose daily return is below 0 (regime `trending`). All other bars are flat; code also keeps the book flat outside the choppy profile. Inside the regime the forecast is the close's distance below the highest of the last 20 closes, divided by that high and by the standard deviation of the last 20 daily returns. This distance is standardised over its past 60 values (min 20). It is never positive. It is near 0 when the close sits at the high, and it grows more negative (more short, capped at -20) the deeper the close sits below the high in usual moves. It is about -10 at a typical depth. The book is short only.
 Config: 072-03_choppy-deep-down-day-continuation_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bars
 - Main measure: The timing gain per case. A case is a bar with a nonzero position after its trade. Its gain is the position held x (the next bar's return minus the coin's mean daily return over all its windows), so the market's own drift is not credited to the idea. The measure is the mean of this gain over all cases, with its t. The cases of one day are summed into one piece of evidence across coins.

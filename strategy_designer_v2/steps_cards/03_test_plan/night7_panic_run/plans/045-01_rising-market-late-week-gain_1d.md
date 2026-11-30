@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test bets only on Friday and Saturday bars in rising markets, sized by the 60-day rise, and judges the next day against the coin's usual day.
 Forecast: The regime detector reads `WeekdayComponent`, the weekday of the coming bar. When it is Friday (4) or Saturday (5), the bar goes to `trending`. Every other bar goes to `unknown`, which is flat. Code adds the rising profile on top of this. In `trending`, the forecast is the coin's 60-bar return (`PriceEvolutionComponent`, period 60). That return is standardised against its own last 60 values (window 60, min_periods 20) and clipped at 0. So on Thursday and Friday closes in a rising market the forecast is positive. It sits near 10 when the 60-day rise is at its recent average size and goes up to 20 for a steeper rise. On every other bar it is zero, and it is never negative.
 Config: 045-01_rising-market-late-week-gain_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On bars with a position, the position held x (next-day return − the coin's mean daily return over all windows). Its mean and t are taken with the cases of one day summed across coins.

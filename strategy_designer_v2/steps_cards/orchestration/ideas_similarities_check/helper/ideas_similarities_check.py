@@ -19,7 +19,8 @@ STEPS = FUNC.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
 from book_returns import bar_of, book_returns, timeframes_from, HOURS  # noqa: E402
-from lib import idea_code, write_atomic, utc_now, profile_name, PROFILE_TREND, PROFILE_AGITATION  # noqa: E402
+from lib import idea_code, write_atomic, utc_now  # noqa: E402
+from regime import regime_name, REGIMES  # noqa: E402
 
 REGISTER = FUNC / "register"
 BAR_RE = re.compile(r"_(1d|1h|4h)$")                 # a record's bar suffix
@@ -178,11 +179,11 @@ def write_books(rows, root=REGISTER):
     write_atomic(root / "INDEX.md", "\n".join(lines) + "\n")
 
 
-SIDE_SHARE = 0.9                   # common/market_profile.md, a strategy's side
+SIDE_SHARE = 0.9                   # common/regime.md, a strategy's side
 
 
 def book_side(record):
-    """A strategy's side (common/market_profile.md): "long" when at least 90 % of its coin-days in a position are long,
+    """A strategy's side (common/regime.md): "long" when at least 90 % of its coin-days in a position are long,
     "short" when at least 90 % are short, else "both"; None when the record has no positions on this machine. Read from
     the committed chart file, else the bars."""
     record = Path(record)
@@ -320,47 +321,46 @@ def write_summary(root=REGISTER):
               "(real ideas that are not yet a profit; the least explained are the variations the research has found)", ""] + head + [l for _, l in con]
     write_atomic(root / "COMPARISONS.md", "\n".join(lines) + "\n")
     write_matrix(root)
-    write_profile_map(root)
+    write_regime_map(root)
 
 
-PROFILES = [f"{t} {a}" for t in PROFILE_TREND for a in PROFILE_AGITATION]
 
 
-def book_profile(r, steps=STEPS):
-    """The market profile a book's idea names (its plan's `Profile:` line, written by step 3's code), or None."""
+def book_regime(r, steps=STEPS):
+    """The regime a book's idea names (its plan's `Regime:` line, written by step 3's code), or None."""
     plan = steps / "03_test_plan" / r["run"] / "plans" / f"{r['id']}.md"
-    m = re.search(r"^Profile:\s*([a-z ]+?)\s*\(", plan.read_text(), re.M) if plan.exists() else None
-    return profile_name(m.group(1)) if m else None
+    m = re.search(r"^Regime:\s*([a-z ]+?)\s*\(", plan.read_text(), re.M) if plan.exists() else None
+    return regime_name(m.group(1)) if m else None
 
 
-def write_profile_map(root=REGISTER, steps=STEPS):
-    """`PROFILE_MAP.md` (common/market_profile.md, "The profile map", as the research keeps it): per market profile and
-    side, the paying books specialised in it, each with its idea; and the paying books acting in every profile, by side.
+def write_regime_map(root=REGISTER, steps=STEPS):
+    """`REGIME_MAP.md` (common/regime.md, "The regime map", as the research keeps it): per regime and
+    side, the paying books specialised in it, each with its idea; and the paying books acting in every regime, by side.
     Read by lines 7.e and 7.g (next steps 1q and 1t, the operator 2026-11-25)."""
     sides = ("long", "short")
-    cells = {(p, s): [] for p in PROFILES for s in sides}
+    cells = {(p, s): [] for p in REGIMES for s in sides}
     every = {"long": 0, "short": 0, "both": 0, "unknown": 0}
     for r in sorted((r for r in books(root) if r["kind"] == "paying"), key=lambda r: r["key"]):
-        named, side = book_profile(r, steps), r.get("side")
+        named, side = book_regime(r, steps), r.get("side")
         on = [side] if side in sides else list(sides) if side == "both" else []
         if not named:
             every[side if side in every else "unknown"] += 1
             continue
         what = f"{idea_code(BAR_RE.sub('', r['id']))} ({named}, {side or 'side unknown'}): {BAR_RE.sub('', r['id']).split('_', 1)[-1].replace('-', ' ')}"
-        for p in PROFILES:
+        for p in REGIMES:
             if all(w in p.split() for w in named.split()):
                 for s_ in on:
                     cells[(p, s_)].append(what)
-    lines = ["# The profile map: the proven and profitable strategies, by market profile and side",
-             "(written by code with the similarity register; definitions: common/market_profile.md. A strategy counts in",
-             "a profile when step 5 confirmed its idea, step 6 found its book profitable enough, and its idea names a",
-             "profile holding that one; on a side when it holds that side: long, short, or both.)", "",
-             "| Market profile | Side | Strategies specialised in it | Their ideas |", "|---|---|---|---|"]
+    lines = ["# The regime map: the proven and profitable strategies, by regime and side",
+             "(written by code with the similarity register; definitions: common/regime.md. A strategy counts in",
+             "a regime when step 5 confirmed its idea, step 6 found its book profitable enough, and its idea names a",
+             "regime holding that one; on a side when it holds that side: long, short, or both.)", "",
+             "| Regime | Side | Strategies specialised in it | Their ideas |", "|---|---|---|---|"]
     lines += [f"| {p} | {s_} | {len(v)} | {'; '.join(v) if v else '-'} |" for (p, s_), v in cells.items()]
-    lines += ["", "Proven and profitable strategies acting in every profile (their idea names none): "
+    lines += ["", "Proven and profitable strategies acting in every regime (their idea names none): "
               f"{every['long']} long, {every['short']} short, {every['both']} on both sides"
               + (f", {every['unknown']} of unknown side" if every["unknown"] else "") + "."]
-    write_atomic(root / "PROFILE_MAP.md", "\n".join(lines) + "\n")
+    write_atomic(root / "REGIME_MAP.md", "\n".join(lines) + "\n")
 
 
 def matrix(root=REGISTER):

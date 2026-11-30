@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test bets short on exactly these days, sized by width and close location, so its next-day result is the idea's.
 Forecast: The forecast is zero except on days the detector marks as the situation. Those are days where the day's range, measured in units of the 30-day daily-return standard deviation (`RangeInReturnStdComponent`, 30), is at least 2.0, and the close sits in the top quarter of the day's range (`CloseLocationInRangeComponent`, reference "low", at least 0.75). The code adds the falling calm profile on top of this. On such days the forecast is the equal-weight mean of the two measures, each standardised against its own past 60 values and then negated. The forecast is therefore short, about -12 to -20. It grows more negative the wider the day is against its usual swing and the nearer the close sits to the high. It is never positive.
 Config: 060-01_falling-calm-wide-high-close-fade_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The unusual move per case, in the signal's direction (short). A case is a bar with forecast below 0. The unusual move is the next-day return close[t+1]/close[t]-1 minus the coin's mean daily return over all its windows, then negated. It is averaged over cases, with a t computed with cases of the same day summed together.

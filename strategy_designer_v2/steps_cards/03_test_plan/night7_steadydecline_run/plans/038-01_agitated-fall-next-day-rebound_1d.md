@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast is the one-day close-to-close return in percent (`PriceEvolutionOnPeriodComponent`, `comparison_period` 1). It is standardised against its own last 60 values (`min_periods` 20), then negated and clipped at 0. It is positive only on down days, and it grows linearly with the day's fall measured against the coin's usual daily move size, up to the cap of 20. It is 0 on up days and flat days, and never short (the brief is long only). The code keeps the book flat outside the falling agitated profile.
 Config: 038-01_agitated-fall-next-day-rebound_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The cases are the bars with forecast > 0 (down days in the profile). On those cases, take the slope of the next-day return minus the coin's mean daily return over all windows, regressed on the forecast. Its t uses standard errors clustered by day, before costs.

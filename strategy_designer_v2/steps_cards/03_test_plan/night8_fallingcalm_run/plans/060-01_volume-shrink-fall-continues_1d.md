@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures this shrinkage against this base, in this profile, over this horizon and on this side.
 Forecast: One component, `VolumeRatioComponent`, with `period` 30, `short_period` 30, `exclude_current` 30 and `form` "log". Its raw value is ln(mean volume of the last 30 days / mean volume of the 30 days before them). It is negative when volume has shrunk and more negative the more it has shrunk. It is standardised over its own past 60 values, which keeps the sign and puts it on the forecast scale. It is then clipped at a maximum of 0. The forecast is therefore negative (short) and grows in size with the shrinkage, reaching -20 at the cap. It is 0 whenever volume has not shrunk, and it is never long. The code's falling profile keeps the book flat outside a falling market.
 Config: 060-01_volume-shrink-fall-continues_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is every in-profile bar on the non-overlapping 5-bar grid of each window, including the bars where the forecast is 0. On it, take the slope of the coin's excess 5-bar forward return on the forecast. The excess return is close[t+5]/close[t] - 1 minus that coin's mean 5-bar return over all its windows. The slope's t is computed with the cases of one day taken together.

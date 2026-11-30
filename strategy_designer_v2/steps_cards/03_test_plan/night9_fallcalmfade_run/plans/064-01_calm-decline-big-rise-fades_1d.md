@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test bets short only on large scaled rise days in falling calm markets, sized by the rise, held 3 days, and is judged on the fall that follows and on how it grows with size.
 Forecast: The forecast uses one quantity: today's one-day return divided by the standard deviation of the last 20 daily returns, which is the rise in swings. A bar enters the regime only when that rise is 2 swings or more, inside the falling calm profile. On every other bar the forecast is 0. Inside the regime the rise is standardised against its own past 60 values and negated, so the forecast is always short. The standardise target is 4, so with an average absolute value of about 0.8 swings a 2-swing rise gives about -10 and a rise of 4 swings or more reaches the -20 cap. The short grows continuously with the size of the rise.
 Config: 064-01_calm-decline-big-rise-fades_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: On case bars (regime mean_reversion, forecast below 0, read once per 3-bar grid cell), the coin's 3-bar return close[t+3]/close[t]-1 minus its normal 3-bar drift over all windows, taken in the short direction. The measure is its mean and its t, with the cases of one day pooled.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book holds long only after an agitated high close, from day 1's close to day 7's close, sized by the close's nearness to the high.
 Forecast: Every bar is read through the close location of the previous day: (close − low) / (high − low) of bar t−1, from `CloseLocationInRangeComponent` with `reference` "low" and `lag` 1. When that value is below 0.8, the detector sends the bar to a flat regime and the forecast is 0. When it is 0.8 or more, the forecast is the same lagged close location, standardised against its own last 60 daily values (window 60, min_periods 20). This gives about 16 at 0.8 and 20 at a close on the high. It then passes through `signed_power` with exponent 2 and pivot 20, which spreads that band to about 13 to 20, so the long grows as the close nears the high. The forecast is never negative. Code adds the agitated profile, so the book is flat in calm markets. Each bet is held 6 bars, from the end of the next day to the end of the seventh day.
 Config: 077-03_agitated-high-close-later-rise_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 6 bars
 - Main measure: The mean unusual move over 6 bars per case, measured from the close of the signal's bar (the end of the day after the high close). The unusual move is the coin's 6-bar return minus its normal 6-bar drift (holding the coin), in the long direction. Its t is computed with the cases of each day taken together.

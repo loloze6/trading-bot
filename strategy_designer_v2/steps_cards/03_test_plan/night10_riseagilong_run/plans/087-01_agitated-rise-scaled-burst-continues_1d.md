@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The indicator is VolatilityScaledReturnComponent with period 3 and vol_period 30. It gives the 3-day return divided by (the 30-day std of daily returns x sqrt 3). The regime detector selects "trending" only when this value is at least 1.1547, which is a 3-day rise of 2 daily swings or more. In "trending", the forecast is the same value standardised over its past 60 values and clipped at 0. It is positive and grows with the swing-scaled rise, from about 14 at the threshold to the cap of 20. On every other bar the forecast is zero, and it is never short. The profile's vetoes, added by code, also keep the forecast at zero outside rising agitated bars.
 Config: 087-01_agitated-rise-scaled-burst-continues_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: rising agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The cases are the bars with forecast > 0 on each window's non-overlapping 3-bar grid. For each case, take the coin's 3-bar forward return minus the coin's mean 3-bar return over all windows (holding the coin). Measure the mean of this excess, with a t that pools the cases of one day.

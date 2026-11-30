@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book holds exactly the day-two return after large rises in a falling market, sized by the rise.
 Forecast: The indicator is the one-day return of the previous bar divided by the standard deviation of the 20 daily returns ending on that bar (VolatilityScaledReturnComponent, period 1, vol_period 20, lag 1). The regime is active only when that lagged rise is 2 usual moves or more, so the book is flat on every other bar. Inside the regime the forecast is the same value standardised over its past 60 values with target 4, because the mean absolute daily move is about 0.8 usual moves. A 2-move rise then gives about 10, 3 moves about 15, and 4 moves or more the cap of 20. The forecast is always positive (long) and grows linearly with the rise. It is zero outside the regime, and the code keeps it zero outside the falling profile.
 Config: 092-01_falling-market-spike-day-two-rise_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bars
 - Main measure: The cases are the bars with forecast > 0 (the day after a large rise in a falling market). For each case, take the next-bar return minus the coin's mean daily return over all windows. Report the mean of this excess and its t, with the cases of one day taken together.

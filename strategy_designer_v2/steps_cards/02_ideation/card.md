@@ -22,11 +22,11 @@ The ideas the theory gives. Their number follows from the theory, not from a quo
 - A theory gives several ideas because it has several consequences, and a consequence can be seen in more than one way.
 - A question brief gives one idea per answer it gives a reason for. Brief 001 gives "reversal" ideas and "continuation" ideas. Its third answer, "nothing", needs no idea: it is what we learn when the others are rejected. The brief stays a question.
 - Two different situations are two ideas (brief 003: thin-volume moves, heavy-volume moves). Mirror situations are two situations (a high and a low RSI extreme; an upward and a downward cross).
-- An idea may name the market profile its effect lives in (`../common/market_profile.md`, topic 49): only when the
+- An idea may name the regime its effect lives in (`../common/regime.md`, topic 49): only when the
   brief says the behaviour lives in one kind of market, or its reasons depend on which way the coin has been going or
   how much it has been swinging; and only what the brief implies: its trend ("in a choppy market"), its agitation, or
   both. Brief 023 ("a coin that has gone nowhere for weeks") gives "choppy"; brief 025 ("a coin falling for months")
-  gives "falling"; brief 031 (a wide flat day after a run) gives none (proof, 2026-11-24: `../topics/49_ideas-name-their-market-profile.md`).
+  gives "falling"; brief 031 (a wide flat day after a run) gives none (proof, 2026-11-24: `../topics/49_ideas-name-their-regime.md`).
 - Not a new idea:
   - the same idea with another setting, such as a 21-bar RSI instead of a 14-bar one;
   - the same idea for another reason: that is another theory, so a new brief.
@@ -46,13 +46,13 @@ The ideas the theory gives. Their number follows from the theory, not from a quo
    - For: a theory whose mechanism lives within the day is tested on bars that can see it.
    - Used by: step 3, which plans on the idea's bar size (the default is daily).
    - Without it: an hourly theory is planned on daily bars and refused as untestable (second night: brief 014, 5 of 5).
-2c. **profile** (header, the idea's own, 2026-11-24; topic 49): `profile: choppy`, `profile: falling agitated`: the
-   market profile the idea names (its trend, its agitation or both); no line when it names none. Any other text is
+2c. **regime** (header, the idea's own, 2026-11-24; topic 49): `regime: choppy`, `regime: falling agitated`: the
+   regime the idea names (its trend, its agitation or both); no line when it names none. Any other text is
    refused (a minor deviation is corrected: case, comma, the word "market").
-   - For: the profile is part of the idea before its test.
+   - For: the regime is part of the idea before its test.
    - Used by: step 3's code, which builds it (the book holds nothing outside it); step 7, which keeps it on the same
      idea on other data.
-   - Without it: the profile is only words in the idea, and the model planning it may build it, or not, its own way.
+   - Without it: the regime is only words in the idea, and the model planning it may build it, or not, its own way.
 2d. **side** (header, the idea's own, 2026-11-27; next steps A12): `side: long`, `side: short` or `side: both`: what
    the idea bets when its situation occurs (`../common/idea_definition.md`). Mandatory: a missing or unknown value is
    refused and asked again.
@@ -69,7 +69,7 @@ The ideas the theory gives. Their number follows from the theory, not from a quo
    - For: shows the idea follows from the theory, and whether the ideas together cover it.
    - Used by: the operator.
    - Without it: ideas drift from the brief and nobody sees it.
-5. **Index line** (in `INDEX.md`): the idea in one short sentence, with the brief's market lines in brackets (venue, instruments, bar, period), then the idea's profile and side, added by the script.
+5. **Index line** (in `INDEX.md`): the idea in one short sentence, with the brief's market lines in brackets (venue, instruments, bar, period), then the idea's regime and side, added by the script.
    - For: the list of ideas already written, read before each new call.
    - Used by: the helper.
    - Without it: close briefs give the same idea twice (005 and 001 both ask about RSI), and it is checked twice.
@@ -119,7 +119,7 @@ Index line: `001-01_rsi-high-extreme-gives-back: after an extreme high RSI, pric
 
 **In a run with a target box** (`../common/target_box.md`; next steps B2.1, the operator 2026-11-27): the box is part
 of the brief's theme; code pastes one note after the brief (`target_box.py`, `theme_note`, from the run's
-`target_box.json`, the run read from the ideas folder): every idea keeps to the box's profile (named in a `profile:`
+`target_box.json`, the run read from the ideas folder): every idea keeps to the box's regime (named in a `regime:`
 line) and side. Without a box the request is byte for byte as before.
 
 **Prompt**: `helper/system_prompt.md`, with the definition of an idea from `../common/idea_definition.md` (shared with step 7; operator, 2026-11-14).

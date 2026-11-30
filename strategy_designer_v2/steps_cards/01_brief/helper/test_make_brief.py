@@ -55,11 +55,11 @@ def test_without_a_data_use_step_1_is_as_before(monkeypatch, tmp_path):
     assert files["001_calm-decline-rebound.md"].startswith("---\ninstruments: LINK, UNI, SOL\nbar: 1d\n---\n")
 
 
-def test_a_boxed_run_s_brief_may_carry_its_profile_line():
-    """B2.1 (common/target_box.md): in a boxed run the brief's header names the box's profile and side."""
-    text = "---\nbar: 1d\nprofile: falling calm\nside: long only\n---\nIn a falling, calm market, a theory.\nshort-name: calm fall rebound\n"
+def test_a_boxed_run_s_brief_may_carry_its_regime_line():
+    """B2.1 (common/target_box.md): in a boxed run the brief's header names the box's regime and side."""
+    text = "---\nbar: 1d\nregime: falling calm\nside: long only\n---\nIn a falling, calm market, a theory.\nshort-name: calm fall rebound\n"
     header, body, short, *_ = M.parse(text, False)
-    assert header == ["bar: 1d", "profile: falling calm", "side: long only"] and short == "calm-fall-rebound"
+    assert header == ["bar: 1d", "regime: falling calm", "side: long only"] and short == "calm-fall-rebound"
     with pytest.raises(ValueError, match="outside the list"):
-        M.parse("---\nregime: calm\n---\nA theory.\n", False)
+        M.parse("---\nmarket: calm\n---\nA theory.\n", False)
 

@@ -16,7 +16,7 @@ Fidelity:
 Forecast: A regime rule uses the day's 1-bar return, in percent (`PriceEvolutionComponent`, period 1). When it is above 0, the bar is in `mean_reversion`. Every other bar is in `unknown`, which is flat. Step 3's code adds the choppy profile. In `mean_reversion`, the forecast is `VolatilityScaledDistanceFromHighComponent` with period 20, vol_period 20, source close, the current bar included and base level. That component gives (close − highest of the last 20 closes) / that high / std of the last 20 daily returns, which is never positive. It is standardised over 60 bars (min 20) and then clipped at max 0. The forecast is 0 when an up day closes at its 20-day high. It grows more negative, so the short grows, as the close sits more usual daily moves below the high. It is never positive, which keeps the book short only.
 Config: 072-02_choppy-deep-up-day-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Take each bar with a forecast below 0. Compute (|forecast| / 10) x −(next-day return − the coin's mean daily return over all its windows). Report the mean of these values and its t, with cases on the same day summed into one. This is the depth-weighted short gain before costs, measured against holding the coin.

@@ -52,7 +52,7 @@ def choose(books, cells, related=related):
     """Rules 2 to 5: admitted, one per family, unrelated where they share a box, weights 1 / n. `related` tells whether
     two books are the same bet (default: their research daily returns; update.py passes their common records')."""
     rows = {r["key"]: r for r in books}
-    boxes = cells[cells.in_boxes].groupby("key").apply(lambda g: list(zip(g.profile, g.box_side)), include_groups=False).to_dict()
+    boxes = cells[cells.in_boxes].groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
     ret = cells.groupby("key").return_in_boxes.first().to_dict()
     log = []
     adm = [k for k in rows if rows[k]["kind"] == "paying" and k in boxes and (ret.get(k) or 0) > 0]
@@ -120,7 +120,7 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("--version", required=True); args = a.parse_args()
     books = json.loads((REG / "books.json").read_text()); rows = {r["key"]: r for r in books}
     cells = pd.read_csv(FUNC / "boxes.csv")
-    cells = cells[cells.profile.notna()]
+    cells = cells[cells.regime.notna()]
     weights, boxes, crowd, log = choose(books, cells)
     port, over = portfolio(weights, rows)
     alt_a, over_a = portfolio({k: 1 / len(weights) for k in weights}, rows)

@@ -122,8 +122,8 @@ def main():
     a.add_argument("--model")
     a.add_argument("--data-use", type=int, choices=[coins.DATA_USE_VERSION], help="2: the run in the new data use "
                    "(common/data_use.md): every plan backtested on the run's 8 research coins and the research windows")
-    a.add_argument("--target-box", help="the run's target box (common/target_box.md): 'auto' (the rule on the profile "
-                   "map) or a profile and a side ('rising agitated, long'); written once, kept when resumed")
+    a.add_argument("--target-box", help="the run's target box (common/target_box.md): 'auto' (the rule on the regime "
+                   "map) or a regime and a side ('rising agitated, long'); written once, kept when resumed")
     args = a.parse_args()
     if not args.run.endswith("_run"):
         sys.exit("a run name ends in _run")
@@ -149,7 +149,7 @@ def main():
             print(f"{args.run}: {why}")
             return
     why = target_box.brief_refusal(brief.read_text(), box) if box else None
-    if why:                                             # a boxed run's brief names a profile and a side holding the box
+    if why:                                             # a boxed run's brief names a regime and a side holding the box
         sys.exit(f"{args.run}: {brief.stem}: not a brief for the run's box ({target_box.box_name(box)}): {why}")
     ideas, why = write_ideas(args.run, brief, args.model)
     if not ideas:

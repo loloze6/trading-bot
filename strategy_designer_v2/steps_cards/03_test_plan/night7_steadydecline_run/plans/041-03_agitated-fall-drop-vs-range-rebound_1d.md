@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is exactly the scaled one-day fall inside the profile, so its next-day result decides the idea.
 Forecast: One component, BreakoutInMeanRangesComponent (period 1, base_period 30, side "below", high_current 0, base_exclude_current 1, source "close"). It computes max(0, close[t-1] − close[t]) / the mean daily range of the prior 30 days, which is the day's fall in average daily ranges. It is standardised over its past 60 values (min_periods 20). The forecast is 0 on up days and flat days. It is positive on down days and grows linearly with the scaled fall, up to the cap of 20. It is never negative (long only). The book holds nothing outside the falling-agitated profile, which code adds.
 Config: 041-03_agitated-fall-drop-vs-range-rebound_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Use the bars with forecast > 0 inside the profile; with a 1-bar horizon every bar is its own non-overlapping case. On those bars, take the forecast-weighted mean of the next-day return minus the coin's mean daily return over all windows. Its t has cases of the same day summed together.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's product, active only on falling days in the agitated profile and held over the next day, so its next-day gains test the claim directly.
 Forecast: The forecast uses one component, `ScaledFallRangeMultipleComponent` with period 1, lag 0, window 30 and scale "std". On each day it is the day's fall divided by the 30-day standard deviation of daily returns, times the day's high-low range divided by its 30-day mean range. It is standardised against its own 60 past values, so a typical reading is +10, capped at 20. It is exactly 0 on up and flat days. It is positive on down days and grows continuously with the depth of the fall and the width of the day. It is never negative, so the book is long only. The code keeps it flat outside the agitated profile. It is held for 1 day.
 Config: 044-01_agitated-wide-range-fall-rebound_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Use the bars with forecast > 0, in every coin and window, one case per bar. The dependent value is the next-day return close[t+1]/close[t] - 1 minus the coin's mean daily return over all its windows. Regress it on the forecast and read the slope, with its t clustered by day (cases on the same day count as one).

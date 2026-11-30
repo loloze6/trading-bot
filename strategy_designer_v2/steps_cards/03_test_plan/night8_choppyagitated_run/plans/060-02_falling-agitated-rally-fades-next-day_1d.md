@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures whether larger scaled up days are followed by larger next-day falls inside the profile, which is the idea as stated.
 Forecast: The indicator is the day's return divided by the standard deviation of the last 30 daily returns (VolatilityScaledReturnComponent, period 1, vol_period 30). It is standardised over its past 60 values, so a typical move reads about 10 and the value is capped at 20. It is then clipped at 0, so down days and flat days give 0, and negated. The forecast is therefore 0 after a down or flat day and negative after an up day, growing in size with the rise measured in 30-day swings. It is never positive. Outside the falling agitated profile, code keeps the book flat.
 Config: 060-02_falling-agitated-rally-fades-next-day_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bars
 - Main measure: Use the bars with a negative forecast (the cases). For each case, take the coin's next-day return minus its mean daily return over all windows, and flip its sign so that a fall counts as a gain for the short. Regress this signal-direction excess return on |forecast|. Report the slope's t, clustering the cases of the same day together.

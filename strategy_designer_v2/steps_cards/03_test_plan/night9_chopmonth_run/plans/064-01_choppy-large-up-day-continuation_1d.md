@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test bets long only on large scaled up days, sizes by their scale and holds for the 5 days the idea names.
 Forecast: The detector computes the day's return divided by the standard deviation of the last 30 daily returns (`VolatilityScaledReturnComponent`, `period` 1, `vol_period` 30). On bars where this is 2 or more, the regime is `trending`; every other bar is `unknown`, which is flat. Inside the regime, the forecast is that same scaled return. It is standardised over its past 60 values with target 3, so the forecast grows with the jump rather than sitting at the cap. A 2-swing day gives about 8, and a 5-swing day reaches the cap of 20. It is clipped at 0, so it is long only. The forecast is zero outside large up days and outside the choppy profile.
 Config: 064-01_choppy-large-up-day-continuation_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: For each case (a long bet, read once per 5-bar grid cell), the coin's 5-bar return from the signal bar's close minus the coin's normal 5-bar drift, divided by its usual 5-bar move. This is averaged over cases, with the t computed on cases grouped by day.

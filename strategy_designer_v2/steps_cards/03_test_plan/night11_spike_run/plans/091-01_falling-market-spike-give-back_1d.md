@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, VolatilityScaledReturnComponent (period 1, vol_period 30), gives the day's return divided by the standard deviation of the last 30 daily returns. It is standardised over its past 60 values (min 20), clipped at 0 so that down days give 0, then negated. The forecast is therefore 0 on down or flat days and negative on up days. Its size grows linearly with the rise in usual moves, reaching -20 at the cap. It is never positive (short only). Code keeps the book flat outside the falling profile.
 Config: 091-01_falling-market-spike-give-back_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Per case (a short bet, one per 3-bar grid cell), the coin's 3-bar return from the signal bar's close minus the coin's normal 3-bar drift over all windows, in the short direction (the unusual move). Its mean and its t, with cases on the same day summed into one.

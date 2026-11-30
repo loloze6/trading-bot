@@ -43,7 +43,7 @@ def test_the_real_files_holes_in_the_research_windows():
     assert out == ["2016-01", "2016-05", "2016-09", "2017-01", "2017-05", "2022-05"]   # its first 90 days, the hole
 
 
-YEAR2 = 790 * 86400          # a test's warm-up: the size the market-profile detector asks on daily bars
+YEAR2 = 790 * 86400          # a test's warm-up: the size the regime detector asks on daily bars
 
 
 def test_a_history_shorter_than_the_warm_up_leaves_the_window_out():

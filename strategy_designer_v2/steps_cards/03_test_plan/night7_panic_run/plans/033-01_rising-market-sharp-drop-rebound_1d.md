@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's fall-in-usual-swings, held for 3 days, inside rising markets only.
 Forecast: The forecast starts from the day's return divided by the standard deviation of the last 30 daily returns. It uses VolatilityScaledReturnComponent with period 1 and vol_period 30. That value is standardised against its own past 60 values, then negated and clipped at 0. So the forecast is 0 on up days and positive on down days, and it grows linearly with how many usual swings the day fell. It is long only. The code adds the rising profile, so the book is flat outside rising markets.
 Config: 033-01_rising-market-sharp-drop-rebound_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the in-profile bars, those with regime "unknown", on each window's non-overlapping 3-bar grid. Regress the coin's 3-day forward return, minus the coin's normal 3-day drift, on the forecast. Report the slope and its t.

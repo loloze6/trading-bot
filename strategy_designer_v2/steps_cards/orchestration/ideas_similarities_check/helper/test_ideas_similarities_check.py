@@ -189,9 +189,9 @@ def test_the_held_books_are_the_paying_books_and_the_portfolios(tmp_path):
     assert ISC.held_keys(tmp_path / "none") == set()
 
 
-def test_the_profile_map_places_each_paying_specialist_by_profile_and_side(tmp_path):
-    """Next steps 1q and 1t (2026-11-25): per market profile and side, the paying books whose idea names a profile
-    holding it; a "both" book on each side; the others counted by side as acting in every profile; confirmed books that
+def test_the_regime_map_places_each_paying_specialist_by_regime_and_side(tmp_path):
+    """Next steps 1q and 1t (2026-11-25): per regime and side, the paying books whose idea names a regime
+    holding it; a "both" book on each side; the others counted by side as acting in every regime; confirmed books that
     do not pay are left out."""
     reg = tmp_path / "register"; reg.mkdir()
     rows = [("r_run", "001-01_fall-rebounds_1d", "paying", "falling agitated", "long"), ("r_run", "002-01_breaks-continue_1d", "paying", "rising", "both"),
@@ -199,14 +199,14 @@ def test_the_profile_map_places_each_paying_specialist_by_profile_and_side(tmp_p
     (reg / "books.json").write_text(json.dumps([{"key": f"{r}__{i}", "run": r, "id": i, "kind": k, "side": sd} for r, i, k, _, sd in rows]))
     for r, i, k, p, _ in rows:
         plans = tmp_path / "03_test_plan" / r / "plans"; plans.mkdir(parents=True, exist_ok=True)
-        (plans / f"{i}.md").write_text("---\nidea: x\n---\n" + (f"Profile: {p} (the idea): no position outside it, by step 3's code\n" if p else ""))
-    pb.write_profile_map(reg, steps=tmp_path)
-    t = (reg / "PROFILE_MAP.md").read_text()
-    cell = {(l.split("|")[1].strip(), l.split("|")[2].strip()): l.split("|")[3].strip() for l in t.splitlines() if l.startswith("| ") and "Market profile" not in l}
+        (plans / f"{i}.md").write_text("---\nidea: x\n---\n" + (f"Regime: {p} (the idea): no position outside it, by step 3's code\n" if p else ""))
+    pb.write_regime_map(reg, steps=tmp_path)
+    t = (reg / "REGIME_MAP.md").read_text()
+    cell = {(l.split("|")[1].strip(), l.split("|")[2].strip()): l.split("|")[3].strip() for l in t.splitlines() if l.startswith("| ") and "Regime" not in l}
     assert cell[("falling agitated", "long")] == "1" and cell[("falling agitated", "short")] == "0"
     assert cell[("rising calm", "long")] == cell[("rising calm", "short")] == cell[("rising agitated", "short")] == "1"
     assert sum(int(v) for v in cell.values()) == 5 and "real not paying" not in t
-    assert "acting in every profile (their idea names none): 0 long, 1 short, 0 on both sides." in t
+    assert "acting in every regime (their idea names none): 0 long, 1 short, 0 on both sides." in t
 
 
 def test_a_book_s_side_from_its_positions(tmp_path):

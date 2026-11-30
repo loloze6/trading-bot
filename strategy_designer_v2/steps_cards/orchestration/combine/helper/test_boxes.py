@@ -23,7 +23,7 @@ def test_a_book_long_only_in_the_falling_years_has_its_box_there(tmp_path):
     pos = np.where(np.arange(len(days)) >= 1160, 0.5, 0.0)          # long only once the coin is falling
     pd.DataFrame({"coin": "XUSD", "window": "w1", "timestamp": days.strftime("%Y-%m-%d"), "position": pos,
                   "value": 1000 + np.arange(len(days))}).to_csv(rec / "chart_bars.csv.gz", index=False)
-    bx.profiles.cache_clear()
+    bx.regimes.cache_clear()
     res = bx.read_book(rec, data=tmp_path)
     falling_long = [k for k in res["boxes"] if k[1] == "long"]
     assert falling_long and all(k[0].startswith("falling") for k in falling_long)
@@ -38,7 +38,7 @@ def test_a_book_always_in_has_its_boxes_wherever_the_market_is(tmp_path):
     rec = tmp_path / "a_1d"; rec.mkdir()
     pd.DataFrame({"coin": "XUSD", "window": "w1", "timestamp": days.strftime("%Y-%m-%d"), "position": 0.3,
                   "value": 1000.0}).to_csv(rec / "chart_bars.csv.gz", index=False)
-    bx.profiles.cache_clear()
+    bx.regimes.cache_clear()
     res = bx.read_book(rec, data=tmp_path)
     for (p, s), v in res["cells"].items():
         if s == "long" and v["market"] > 0:

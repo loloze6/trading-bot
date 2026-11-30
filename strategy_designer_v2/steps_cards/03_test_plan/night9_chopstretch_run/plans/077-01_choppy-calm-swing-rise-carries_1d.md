@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the idea's own rise, swing scale, profile, side and horizon.
 Forecast: The forecast is the 14-day return divided by (the std of the last 30 daily returns × √14), from VolatilityScaledReturnComponent with period 14 and vol_period 30. It is standardised against its own last 60 values (min_periods 20) and clipped at 0. It is non-zero only in the regime where that same reading is at least 1.0, one usual 14-day move, and only inside the choppy calm profile. There it is long, about +10 to +12 at the threshold, and it grows with the swing-scaled rise up to the cap of 20. Everywhere else it is 0 (flat). It is never short.
 Config: 077-01_choppy-calm-swing-rise-carries_1d_config.json
-Profile: choppy calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: the mean unusual move over the cases (forecast rises of at least 2 points, one per 7-bar grid cell). It is the coin's 7-bar return after the signal bar minus its mean 7-bar return over all windows, with its t computed on cases grouped by day.

@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own rise, sized by its size, held for its 7 days inside the profile it names.
 Forecast: The forecast is the coin's 7-day percent return, from PriceEvolutionComponent with period 7. It is standardised over its past 60 values (min_periods 20) and negated. It is then clipped at 0 from above. A 7-day rise therefore gives a short whose size grows with the rise, around -10 for a usual-sized rise and capped at -20. A 7-day fall or a flat week gives 0. The config uses no other condition; the code adds the choppy agitated profile around it.
 Config: 032-01_choppy-agitated-weekly-rise-reverts_1d_config.json
-Profile: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 7 bars
 - Main measure: Use the non-overlapping 7-bar grid of each window, on bars with a forecast below 0. Measure the Pearson correlation of the forecast with the coin's next 7-bar return minus its normal 7-bar drift (the mean over all windows). Report its t.

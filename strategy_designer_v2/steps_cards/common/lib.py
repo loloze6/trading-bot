@@ -175,36 +175,7 @@ def step5_answer(status):
     return STEP5_OLD_WORDS.get(status, status)
 
 
-# The market profiles (common/market_profile.md; topic 49): the six names, and when a bar is in each. The trend is the
-# coin's 60-day return in percent, the agitation the rank of its 30-day swing over the past 365 days (0 to 1).
-PROFILE_TREND = {"rising": [("gt", 10)], "choppy": [("gte", -10), ("lte", 10)], "falling": [("lt", -10)]}
-PROFILE_AGITATION = {"calm": [("lte", 0.5)], "agitated": [("gt", 0.5)]}
-PROFILES = tuple(f"{t} {a}" for t in PROFILE_TREND for a in PROFILE_AGITATION)
-
-
-def coin_profile(close):
-    """Each day's market profile of one coin from its daily closes (common/market_profile.md), as step 3's components
-    compute it (topic 49's proof: 0 differences with the engine on 17,524 bars): a DataFrame of `trend` (rising,
-    choppy, falling) and `agitation` (calm, agitated), each None until its own history exists (60 days; a year).
-    Why this cannot leak: a day's labels use closes up to that day only."""
-    import pandas as pd
-    tr = (close / close.shift(60) - 1) * 100
-    ret = close.diff() / close                       # one-day returns as the component reads them
-    rank = ret.rolling(30).std().rolling(365 + 1).apply(lambda w: (w <= w[-1]).mean(), raw=True)
-    trend = pd.Series([None if pd.isna(x) else "rising" if x > 10 else "falling" if x < -10 else "choppy" for x in tr], index=close.index)
-    agit = pd.Series([None if pd.isna(x) else "agitated" if x > 0.5 else "calm" for x in rank], index=close.index)
-    return pd.DataFrame({"trend": trend, "agitation": agit})
-
-
-def profile_name(text):
-    """An idea's profile from a line such as "falling, agitated", "Choppy market" or "calm": its trend, its agitation, or
-    both (trend first); None when the line names none ("none", empty) or names two trends or two agitations."""
-    words = re.findall(r"[a-z]+", (text or "").lower())
-    t = [w for w in words if w in PROFILE_TREND]
-    a = [w for w in words if w in PROFILE_AGITATION]
-    if len(t) > 1 or len(a) > 1 or not (t or a):
-        return None
-    return " ".join(t + a)
+# The regime (common/regime.md): its names, its rule and its calculation are in common/regime.py.
 
 
 IDEA_SIDES = ("long", "short", "both")      # what an idea bets (common/idea_definition.md), on its `side:` line
@@ -220,7 +191,7 @@ def side_name(text):
 # What step 3 reads of an idea file (operator, 2026-11-14): the same subset whatever step wrote it (step 2 or step 7).
 # Anything else (a step 7 idea's "Why", with numbers measured on the data; a source line) never reaches a model that
 # plans or analyses the idea's test.
-IDEA_HEADER_FIELDS = ("brief", "instruments", "bar", "period", "profile")
+IDEA_HEADER_FIELDS = ("brief", "instruments", "bar", "period", "regime")
 IDEA_BODY_FIELDS = ("Idea", "Consequence")
 
 
@@ -308,3 +279,26 @@ def exploration_windows(plan_text, record):
     if du:
         return "the explore half", halves(du)[0]
     return "folds " + ", ".join(EXPLORATION_FOLDS), windows_of(plan_text, EXPLORATION_FOLDS, record)
+
+
+def coin_days(record):
+    import pandas as pd
+    """One row per coin, window and day: the position at the day's close and the coin's value then (the chart file,
+    else the bars kept on this machine)."""
+    record = Path(record)
+    chart = record / "chart_bars.csv.gz"
+    if chart.exists():
+        b = pd.read_csv(chart, usecols=["coin", "window", "timestamp", "position", "value"])
+    else:
+        parts = []
+        for f in sorted(record.glob("*/w*/bars.csv.gz")):
+            x = pd.read_csv(f, usecols=["timestamp", "postRebalance_current_allocation", "postRebalance_total_value"])
+            parts.append(x.rename(columns={"postRebalance_current_allocation": "position", "postRebalance_total_value": "value"})
+                         .assign(coin=f.parent.parent.name, window=f.parent.name))
+        if not parts:
+            return None
+        b = pd.concat(parts, ignore_index=True)
+    b["day"] = pd.to_datetime(b.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
+    b = b.sort_values(["coin", "window", "timestamp"]).groupby(["coin", "window", "day"], as_index=False).last()
+    b["position"] = b.position.fillna(0.0)
+    return b

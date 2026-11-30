@@ -93,13 +93,13 @@ plan of the run on those coins and windows; step 7 explores the explore half, st
 `table.json` exists), or whose file names another version. Without the flag, nothing changes.
 
 **`--target-box auto` or `--target-box "falling calm, long"`** (2026-11-27, next steps B2.1;
-`../../common/target_box.md`; `../../runs/BUILD_B2_1.md`): the run's target box, the box (a market profile and a side)
+`../../common/target_box.md`; `../../runs/BUILD_B2_1.md`): the run's target box, the box (a regime and a side)
 where it searches. `auto` applies the rule (share of market days on the 25 portfolio coins / (1 + strategies whose idea
-names the box exactly); a tie of a profile's two sides to the side with fewer strategies acting there in the profile
+names the box exactly); a tie of a regime's two sides to the side with fewer strategies acting there in the regime
 map); a box in words is the operator's choice. Before step 1 (after the data use), it writes
-`orchestration/loop/<run>/target_box.json` once: the profile, the side, who chose it, and for the rule its table of the
+`orchestration/loop/<run>/target_box.json` once: the regime, the side, who chose it, and for the rule its table of the
 twelve boxes. Resumed, the file is kept (with or without the option); a call naming another box is refused.
-**The brief must name the box:** its header's `profile:` line holds the box's profile and its `side:` line includes
+**The brief must name the box:** its header's `regime:` line holds the box's regime and its `side:` line includes
 the box's side; otherwise the call ends, with the reason, before step 2. For a theme or a source, step 1 is called
 with `--run` and writes the brief inside the box, header lines included (the same for a discovery's brief in the loop).
 Then the box is part of the brief's theme: steps 1 and 2 and every step 7 line get it in their prompt
@@ -108,7 +108,7 @@ nothing changes.
 
 ## Checks in code
 Refused before any call: a run name not ending in `_run`; none or more than one of brief, theme, source; a brief file
-that does not exist; a budget that is not a positive number; a target box that is not `auto` or one of the twelve boxes. In a boxed run, a brief whose header does not name a profile and a side holding the box (before step 2).
+that does not exist; a budget that is not a positive number; a target box that is not `auto` or one of the twelve boxes. In a boxed run, a brief whose header does not name a regime and a side holding the box (before step 2).
 
 ## Done when
 On one brief from step 1's list, with a small budget: step 2 writes the brief's ideas in the run, the loop's first

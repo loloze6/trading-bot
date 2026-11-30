@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, `DownDayVolumeShareComponent` with `period` 10 and `form` "centred". It gives the share of the last 10 days' volume traded on down closes, minus 0.5. It is standardised over its past 60 values, then negated, then clipped at a maximum of 0. The forecast is negative (short) when down-close volume carries more than half of the 10-day volume, and the short grows with that excess. It is 0 when volume is balanced or up-heavy, so it is never long. The code adds the falling calm profile, so the book is flat outside that profile.
 Config: 086-01_down-day-volume-share-drift_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The slope of the coin's 5-bar forward return, minus the coin's mean 5-bar return over all windows, on the raw centred share (`last_history_value`). It is taken on the non-overlapping 5-bar grid of each window, using only cells on in-profile bars. Its t is computed with cells of the same day taken together.

@@ -16,7 +16,7 @@ Fidelity:
 Forecast: One component, the share of the last 20 daily bars' volume traded on up-close days, minus 0.5 (`UpDayVolumeShareComponent`, period 20, form "centred"). It is standardised against its own past 60 values, so a typical lean reads about 10. It is then clipped at 0, so the book stays long only. The forecast is 0 when volume is split evenly or leans to down days. It is positive and grows in proportion as more of the volume falls on up days, capped at 20. The code holds it only on bars in the falling calm profile and keeps it flat elsewhere.
 Config: 089-04_calm-decline-up-volume-lasting_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 10 bars
 - Main measure: On the non-overlapping 10-bar grid of each window, take the cases with forecast > 0. For each case, take the coin's 10-bar return from that close minus the coin's mean 10-bar return over all windows. Measure the slope of that excess return on the forecast, with cases of the same day taken together.

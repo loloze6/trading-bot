@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The forecast uses one component, `UpBarShareOfRiseComponent` with period 6 (one day of 4h bars). It reads the number of up-closing bars among the last 6, divided by 6, when the close is above its level 6 bars ago, and 0 otherwise. It is standardised against its own past 60 values (min_periods 20), then negated. It is therefore never positive. It is 0 when the past day did not rise. It is negative inside a rising day, and larger in size the more of that day's bars closed up, up to the -20 cap. The profile code adds the `falling` profile and keeps the book flat outside it. This makes the book short-only, as the brief asks.
 Config: 091-03_one-sided-rise-share-reverses_4h_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 18 bars
 - Main measure: A case is a bar of the non-overlapping 18-bar grid of each window with forecast < 0. For each case, take the coin's 18-bar forward return minus the coin's mean 18-bar return over all windows, with its sign flipped to the short direction. The measure is the mean of these values, with a t that sums the cases of one day together.

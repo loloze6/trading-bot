@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book shorts exactly the profile's up days, sized by the idea's own scaled rise, over the idea's 3-day horizon.
 Forecast: A single component measures the day's close-to-close rise divided by the mean daily range (high minus low) of the last 30 bars, with bar t included. Its settings are BreakoutInMeanRangesComponent with period 1, side "above", source "close", high_current 0, base_period 30 and base_exclude_current 0. It reads 0 on down and flat days and grows linearly with the rise. It is standardised against its own last 60 values and then negated. The forecast is therefore 0 on every non-up day and negative (short) on up days, and the short grows with the scaled rise up to the cap of -20. It is never positive. The profile code keeps the forecast at 0 outside falling agitated bars.
 Config: 047-04_falling-agitated-range-scaled-fade_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The cases are the bars where the forecast falls by at least 2 points on the short side (a new bet), read once per non-overlapping 3-bar grid cell of each window. For each case, take the coin's 3-day return from the case's close, minus that coin's mean 3-day return over all its falling-agitated grid bars (the bars in the recorded profile regime), with the sign set so that a fall counts as positive. The measure is the mean of these values. Its t is computed with the cases of one day pooled, and it is judged before costs.

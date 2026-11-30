@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is long only after down days in the profile, sized by the fall, so a next-day rise that grows with the fall confirms the idea and its absence rejects it.
 Forecast: The forecast is the coin's one-day percent return (`PriceEvolutionComponent`, `period` 1). It is standardised against the mean absolute size of its last 60 daily returns, then negated and clipped at 0. It is 0 on up days and flat days. On down days it is positive and grows in proportion to the day's fall: a usual-sized fall gives about +10, and a fall twice the usual size or more gives the cap of +20. It is never negative. The code keeps the book flat outside the falling, agitated profile.
 Config: 047-01_falling-agitated-daily-fall-rebound_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On recorded bars with forecast > 0, regress the coin's next-day excess return on the forecast and read the slope. The excess return is close[t+1]/close[t] - 1 minus the coin's mean daily return over all windows. The slope's t uses standard errors clustered by day.

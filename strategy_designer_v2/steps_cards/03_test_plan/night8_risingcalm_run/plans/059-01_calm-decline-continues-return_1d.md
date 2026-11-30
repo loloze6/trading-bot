@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's swing-scaled decline, graded and short only, inside the calm profile, judged on the following 5-day returns.
 Forecast: The config uses VolatilityScaledReturnComponent with period 14 and vol_period 30. Its raw value is the 14-day return divided by (the 30-day standard deviation of daily returns x sqrt(14)). The sqrt(14) is a constant, and standardise removes it. Standardise (window 60, min_periods 20) puts this value on the forecast scale and keeps its sign. A clip with max 0 then keeps only the falling side. The forecast is 0 when the 14-day return is zero or positive. It is negative (short) when the coin has fallen, and grows in size the deeper the fall is in units of the coin's usual swing, up to -20. It is never positive. The calm profile is added by code, so the book is flat outside calm markets.
 Config: 059-01_calm-decline-continues-return_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Use the non-overlapping 5-bar grid of each window, on bars with forecast < 0. On those bars, take the coin's 5-bar forward return minus its mean 5-bar return over all windows. Measure the slope of that excess return on the forecast (Welch-free OLS t). The expected slope is positive: a more negative forecast should come with a more negative excess return.

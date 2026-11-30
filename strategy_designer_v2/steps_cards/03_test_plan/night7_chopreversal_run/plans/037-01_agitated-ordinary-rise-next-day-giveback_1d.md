@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the test measures the idea's own rise, swing and next-day move on the bars the idea names.
 Forecast: Take the day's return divided by the standard deviation of the last 30 daily returns (`VolatilityScaledReturnComponent`, period 1, vol_period 30). The regime detector computes the same quantity and selects `mean_reversion` only when it is between 0 and 1, that is, a rise within the usual swing. On every other bar the forecast is 0 (flat). The code-added agitated profile also keeps the book flat outside agitated markets. Inside the regime, the forecast is that scaled rise, standardised against its own past 60 values and negated. It is a short that grows from 0 at a flat day to its largest size at a rise of one usual swing. It is never positive.
 Config: 037-01_agitated-ordinary-rise-next-day-giveback_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: For each case, take the coin's next-day return from the signal bar's close and subtract the coin's mean daily return over all windows. Read it in the short direction (sign flipped). The measure is its mean, with its t computed with cases of the same day taken together.

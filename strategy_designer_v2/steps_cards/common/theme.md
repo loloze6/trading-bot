@@ -13,7 +13,7 @@ open"; effect "the coin moves back over the next days".
 
 **An idea on the theme** has the theme's situation, or a narrower case of it:
 - a stronger case of the same situation ("a wider day", "a longer run");
-- the same situation in one market profile (`market_profile.md`), or, when the brief names a profile, in a narrower
+- the same situation in one regime (`regime.md`), or, when the brief names a regime, in a narrower
   one (a brief in a "rising" market may be followed in "rising calm");
 - its mirror, when the brief names both directions (a run up and a run down);
 - the same situation on other coins, another bar size or another horizon.
@@ -21,13 +21,13 @@ open"; effect "the coin moves back over the next days".
 It may change the effect: its side (what the market does instead in the theme's situation), its measure, its horizon;
 and the coins and the bar size. A changed effect still answers the brief's question.
 
-**The brief's market profile is part of its situation** (the operator, 2026-11-26, night 8: follow-ups had moved from
-"choppy calm" to "choppy" to "calm", out of the market the brief was about). When the brief names a profile, an idea
-on the theme keeps it, or narrows it; the same situation in another or a wider profile is off the theme: a discovery.
-A brief that names no profile may be followed in any one.
+**The brief's regime is part of its situation** (the operator, 2026-11-26, night 8: follow-ups had moved from
+"choppy calm" to "choppy" to "calm", out of the market the brief was about). When the brief names a regime, an idea
+on the theme keeps it, or narrows it; the same situation in another or a wider regime is off the theme: a discovery.
+A brief that names no regime may be followed in any one.
 
 **A run's target box is part of the theme** (`target_box.md`; the operator, 2026-11-27). In a run with a box, the
-theme's situation includes the box's profile and side: an idea on the theme is in the box's profile (or names it), on
+theme's situation includes the box's regime and side: an idea on the theme is in the box's regime (or names it), on
 its side; a discovery is a pattern off the theme inside the box. Every step that writes a brief or ideas is told so (one note:
 step 1, step 2 and every step 7 line). An idea written outside the box anyway is not refused: the loop records it.
 

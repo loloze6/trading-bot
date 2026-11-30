@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: inside rising markets, the test checks whether the next 3-day move above the coin's normal drift grows with the scaled 3-day rise, exactly as the idea claims.
 Forecast: The forecast uses one component, the 3-day return divided by the coin's 30-day daily-return std (times sqrt(3)). Standardise sets its scale against its own last 60 values (min 20), and a clip at 0 keeps only rises. The forecast is 0 when the last 3 days were flat or down. It is positive after a 3-day rise and grows linearly with the scaled rise, about +10 for a usual-sized rise, capped at +20. It is never short. The profile code keeps it flat outside rising markets.
 Config: 038-01_rising-market-scaled-rally-continuation_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The slope, and its t, of a least-squares fit of each bar's excess 3-bar forward return on its forecast. The excess return is close[t+3] / close[t] - 1 minus the coin's mean 3-bar return over all windows. The bars are those of the non-overlapping 3-bar grid of each window that lie inside the rising profile (regime not flat), forecast-0 bars included.

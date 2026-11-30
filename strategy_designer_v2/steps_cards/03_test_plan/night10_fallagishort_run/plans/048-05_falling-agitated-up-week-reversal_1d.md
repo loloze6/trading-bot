@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is short only inside the profile after up weeks, sized by the scaled week, so its 3-day results answer the idea both ways.
 Forecast: The regime detector selects `mean_reversion` only on bars whose 7-day return is above 0; every other bar is flat. Code adds the falling-agitated profile vetoes on top. Inside the regime, the forecast is built from `VolatilityScaledReturnComponent` (period 7, vol_period 30), which is the 7-day return divided by the 30-day std of daily returns times sqrt(7). It is standardised (window 60, min_periods 20), negated, and clipped at a maximum of 0. The forecast is therefore always short or zero. It is near 0 after a barely-up week and grows more negative as the up week gets larger in swing units, capped at -20. It is never positive.
 Config: 048-05_falling-agitated-up-week-reversal_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the non-overlapping 3-bar grid of each window, keeping grid bars with forecast < 0. Regress y on x, where y is the coin's 3-day return from that close minus the coin's mean 3-day return over all windows, and x is the size of the forecast (|forecast|). The measure is the t of the slope.

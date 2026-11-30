@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own depth measure inside its own profile, and the test checks whether deeper readings precede larger 3-day falls.
 Forecast: The forecast is the close's distance below the highest high of the last 20 days, bar t included. It is computed as (close − H) / H, divided by the standard deviation of the last 20 daily returns. That value is never positive. It is standardised against its own last 60 values, so a usual depth reads about −10, a capped one −20, and a close at the 20-day high reads 0. The forecast is therefore zero at the high and short otherwise. The short grows linearly with the depth in usual daily moves. It is never long. Step 3's code keeps the book flat outside the falling calm profile.
 Config: 077-01_falling-calm-deep-close-drift_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The cases are bars with a nonzero forecast, taken on the non-overlapping 3-bar grid of each window. For each case, take the coin's 3-day return minus the coin's mean 3-day return over all its windows (holding the coin). Regress that on the case's forecast (`post_pipeline_value`). The measure is the slope's t, with the cases of one day pooled.

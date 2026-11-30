@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The regime is active only on a bar that closes below the prior close right after one or more rising bars. `PriorDownRunOnUpCloseComponent` (side "up", count) gives the length in bars of the up run that bar ends. On every other bar the regime is null and the forecast is 0. Inside the regime the forecast is minus the run length, standardised against its own past values. Those past values are mostly zeros, because about a quarter of bars end a run. The target is therefore 2.5, so that a 1-bar run gives about -5, a 2-bar run about -10, and a 4-bar run or longer the cap of -20. The forecast is never positive (short only), and its size grows with the run's length. Each bet is held for the 18-bar horizon. The falling profile is added by code.
 Config: 091-01_up-run-length-reverses-falling_4h_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 18 bars
 - Main measure: Use the cases: bets of the forecast, on the non-overlapping 18-bar grid of each window. Regress each case's 18-bar return, minus the coin's normal drift, on the ended run's length (`last_history_value` of run_len). The slope's t clusters cases by day.

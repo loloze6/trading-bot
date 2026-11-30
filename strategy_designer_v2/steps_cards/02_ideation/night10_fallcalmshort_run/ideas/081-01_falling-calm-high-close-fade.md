@@ -5,7 +5,7 @@ bar: 1d
 side: short only
 source: line 7.g patterns, backtest 077-03.d2_low-close-rebound-three-days_1d (idea 077-03.d2_low-close-rebound-three-days, brief 077_choppy-agitated-wide-close-fade)
 discovery: 077-03.d2.g2_calm-downtrend-high-close-fade
-profile: falling calm
+regime: falling calm
 taken-from: night9_fallcalmwide_run
 ---
 Idea: In a falling, calm market, a day that closes in the upper half of its own range is followed by a fall over the next day, and the fall is larger the nearer the close sits to the day's high.

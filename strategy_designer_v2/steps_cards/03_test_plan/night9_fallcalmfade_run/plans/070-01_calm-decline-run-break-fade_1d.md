@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The regime detector reads PriorDownRunOnUpCloseComponent (max_bars 30). It is the length of the down run that the current up close breaks, and 0 on every other bar. Bars where it is 1 or more go to `mean_reversion`; every other bar is flat. Inside that regime the forecast is the same run length, standardised and then negated. It is negative (short) only on run-break days, and its size grows with the number of down days in the run. It is 0 on every other bar, and never positive. The history holds mostly zeros, so its past mean absolute value is small, about 0.4 to 0.5. The `standardise` target is therefore set to 2 so the forecast stays graded rather than stuck at the cap. With that target, a 1-day run gives about -4 to -5, a 3-day run about -13, and runs of 5 days or more reach the -20 cap.
 Config: 070-01_calm-decline-run-break-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On each case bar (forecast below 0), the coin's next-day return minus its mean daily return over all windows, taken in the short direction. Its mean over cases, with a t-statistic from cases summed per day.

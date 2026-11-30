@@ -1,6 +1,6 @@
 ---
 instruments: BCH, ETH, ZEC, AAVE, FIL, DOGE, ALGO, XMR
-profile: falling calm
+regime: falling calm
 side: long only
 ---
 In a falling, calm market, an up day made on volume heavy against the coin's recent average leads to further rise over the following days. The heavier that day's volume, the larger the later rise. An up day on ordinary or light volume carries no such follow-through and tends to be sold into.

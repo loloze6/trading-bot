@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is short only after a 7-day fall, sized by that fall in mean daily ranges, and held over the idea's 3 days.
 Forecast: The forecast uses one component, `MeanAbsScaledReturnComponent` with `period` 7, `window` 30, `base` "mean_relative_range" and `form` "ratio". It is the 7-day return divided by the 30-day mean of the daily (high − low) / close. It is standardised over its past 60 values (target 10, cap 20) and then clipped at a maximum of 0. When the coin has fallen over 7 days, the forecast is negative (short). Its size grows linearly with the fall in mean daily ranges. When the 7-day return is zero or positive, the forecast is exactly 0, and it is continuous at that edge. The code limits it to the falling calm profile.
 Config: 050-03_falling-calm-range-scaled-week-fall_1d_config.json
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the bars where the forecast is below 0, on the non-overlapping 3-bar grid of each window. For each case, take the coin's 3-bar forward return minus its normal 3-bar drift (its mean over all windows), signed in the short direction. Measure the mean of this unusual move and its t, with cases of one day taken together.

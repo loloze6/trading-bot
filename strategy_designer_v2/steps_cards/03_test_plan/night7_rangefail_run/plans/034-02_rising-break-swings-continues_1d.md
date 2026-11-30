@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the book is long only on breakout bars, sized by the distance in swings, so its 5-day gains test the idea directly.
 Forecast: One indicator, `VolatilityScaledDistanceFromHighComponent` (period 20, vol_period 20). It is (close − highest close of the prior 20 bars) / that high / the 20-day standard deviation of daily returns, so it counts the distance in usual daily moves. The regime detector selects `trending` only while this value is above 0, which is a close above the prior 20-day high. On every other bar the regime is `unknown` and the book is flat. Inside the regime the forecast is the same value standardised against its own last 60 values (window 60, min_periods 20). It is positive and starts from 0 at the high. It grows steadily the more swings the close stands above the high, capped at 20. It is never negative. The code adds the rising-profile vetoes.
 Config: 034-02_rising-break-swings-continues_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Take each case, a bet of the forecast on the non-overlapping 5-bar grid of each window. Measure the coin's 5-bar return from the case's close minus the coin's mean 5-bar return over all windows. Average these excess returns weighted by the forecast, and compute its t with the cases of one day taken together.

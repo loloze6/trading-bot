@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own volatility-scaled pullback, long only and only inside the profile, so a confirm or a reject transfers.
 Forecast: The forecast uses VolatilityScaledReturnComponent with period 3 and vol_period 30. This is the 3-day return divided by the 30-day standard deviation of daily returns. Its constant factor sqrt(3) cancels under standardise. The value is standardised over its past 60 values (min_periods 20), then negated, then clipped at 0. The forecast is therefore 0 whenever the 3-day return is at or above zero. When the return is negative, the forecast is positive and grows linearly with the depth of the fall in usual daily swings, up to the cap of 20. It is never negative. Code applies the rising calm profile, so the book is flat outside it.
 Config: 058-01_rising-calm-dip-rebound_1d_config.json
-Profile: rising calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is the non-overlapping 5-bar grid of each window, using the cells with forecast > 0. Take each cell's 5-bar forward return minus the coin's mean 5-bar return over all windows. Regress it on the forecast and measure the slope's t, with cells on the same day pooled.

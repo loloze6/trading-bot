@@ -16,7 +16,7 @@ Fidelity:
 Forecast: The regime is active only on a bar whose close is above the prior close and whose volume is at least 1.5 times its mean over the prior 20 days. The profile code also keeps the book flat outside falling calm markets. Inside the regime the forecast is the day's volume ratio minus 1, standardised over its past 60 values and clipped at 0, so it is long only. A ratio of 1.5 gives about +10 and a ratio of 2 or more reaches the cap near +20. The forecast is 0 on every other bar, and each bet is held 5 bars.
 Config: 086-01_heavy-volume-up-day-continuation_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The unusual move per case: the coin's 5-bar return from the signal bar's close, minus the coin's normal 5-bar drift over all windows. A case is a forecast rise of at least 2 points, read once per 5-bar grid cell. The measure is the mean of these unusual moves, with its t, taking the cases of one day together.
