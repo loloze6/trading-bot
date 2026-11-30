@@ -37,6 +37,10 @@ results compared stay outside git, in the session's work folder.
    365, 475), a rolling or moving mean over a long window, the words "profile", "200-day", "moving average"; and for
    reading the columns. The same check run on the 466 stored programs of the retest gives its baseline (it should find
    the old rule in about 424). The situation check's regime part read from `result.json` (`regime_check`).
+5. **An existing record** (the designer, 2026-11-30, 23:17 UTC: the 466 replayed records are kept without columns):
+   a copy of the 035-01 record with the two columns and the method line removed, given them by
+   `04_backtest/helper/write_regime.py` (the writer step 4 calls); its bars against step 4's own (count compared,
+   differences), and its `run.md` against step 4's.
 Why this cannot leak: step 4 writes each bar's states from closes up to that bar's close; the readers only select
 finished bars by them.
 
@@ -47,6 +51,7 @@ finished bars by them.
 | C | The columns are the rule's | 0 bar differing between the columns and `coin_regime`; 100 % of the bars in a position inside falling agitated | step 4 writes the rule's regime, and the strategy acts only there |
 | S6 | Step 6 unchanged in value | its five measures and informative ones identical before and after on the 035-01 record | A18's recomputation and the columns agree to the day |
 | S5 | Step 5 reads, does not compute | the program holds none of the regime's markers; the regime check from the columns; a verdict produced | the verdict no longer depends on how a regime is defined |
+| W | The command writes what step 4 writes | 0 bar differing; `run.md` identical | a kept record is made readable without the engine |
 | F | Any of these fails | the count of differences, the marker found | stop, fix the general rule, rerun |
 
 ## During the run

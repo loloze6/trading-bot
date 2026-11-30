@@ -50,7 +50,8 @@ One backtest record per plan, or "not run", with the reason.
    the method the plan declares (its `regime-method:` header line; a plan without one: the standard method), computed
    by `common/regime.py` (`write_columns`) from the coin's price file with the history before the window. `run.md`'s
    header names the method (`- Regime method: standard {...}`). Written for every record, whether the idea names a
-   regime or not. Why in the bars: they are the one table every later step reads, one row per bar; a state beside its
+   regime or not. A record made before the contract gets the same by `helper/write_regime.py RECORD` (the same
+   writer, `regime.write_record`; the method its plan declares, else the standard one), without rerunning the engine. Why in the bars: they are the one table every later step reads, one row per bar; a state beside its
    bar needs no join and cannot fall out of step with it.
    - For: the regime of every bar, said once.
    - Used by: step 5 (the model's program reads them; its code checks the strategy acts in its regime), step 6 (the
@@ -74,6 +75,7 @@ Modelled on the engine's own run folders, one folder per plan, named after the p
   helper/
     run_backtest.py            one plan -> the engine, once per coin and fold (once per window as fallback), the calls at the same time; stores the record; adds the index line
     chart_files.py             the chart files of a record (called by run_idea; --backfill for the records already made)
+    write_regime.py            each bar's regime written in a record already on disk (the same writer step 4 calls; field 5)
   windows/                     windows files for --windows (other dates than the folds: unseen_2026, unseen_2016_2017)
   backtests/                   created by the helper when it runs (default):
     INDEX.md                   one line per plan

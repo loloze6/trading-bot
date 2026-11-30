@@ -255,6 +255,41 @@ def write_columns(record, bar, method=None, data=None):
     return n, lacking
 
 
+def method_line(method=None):
+    """run.md's header line that names the record's method."""
+    return METHOD_LINE + method_text(method) + "\n"
+
+
+def plan_method(record):
+    """The method the record's plan declares (its `regime-method:` header line; run.md links the plan); the standard
+    one when the plan declares none or is not on disk."""
+    run = Path(record) / "run.md"
+    rel = next((l.split("`")[1] for l in run.read_text().splitlines() if l.startswith("- Plan: `")), None) \
+        if run.exists() else None
+    plan = Path(record) / rel if rel else None
+    field = None
+    if plan and plan.exists():
+        m = re.search(rf"^{METHOD_FIELD}:\s*(.+)$", plan.read_text().split("---", 2)[1] if plan.read_text().startswith("---") else "", re.M)
+        field = m.group(1) if m else None
+    return declared_method(field)
+
+
+def write_record(record, bar=None, method=None, data=None):
+    """Rule 2 of the contract, the one writer (step 4 calls it for a new record; `04_backtest/helper/write_regime.py`
+    for a record already on disk): each bar's states by the method (none: the plan's), written as the two columns of
+    every bars.csv.gz (`write_columns`), and, when run.md exists and does not yet name it, the method line put after
+    its data line. `bar`: none: the record's own (run.md). Returns (bars written, bars the price file lacks)."""
+    record = Path(record)
+    method = method or plan_method(record)
+    out = write_columns(record, bar or record_bar(record), method, data)
+    run = record / "run.md"
+    if run.exists() and METHOD_LINE not in run.read_text():
+        lines = run.read_text().splitlines(keepends=True)
+        k = next((i + 1 for i, l in enumerate(lines) if l.startswith("- Data: ")), len(lines))
+        run.write_text("".join(lines[:k]) + method_line(method) + "".join(lines[k:]))
+    return out
+
+
 def record_bar(record):
     """A record's bar size, from its run.md's data line (`; 1d bars;`); 1d when it says none."""
     run = Path(record) / "run.md"

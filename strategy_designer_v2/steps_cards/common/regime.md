@@ -108,7 +108,7 @@ Three rules:
    (converted to bars by the bar size). The config's regime components are built from it. The declaration is what
    would change tomorrow (another method, or other settings chosen by a strategy), nothing else.
 2. **Computed once, written in the record.** Step 4 computes, after the engine, for every bar of every coin of the
-   record, the coin's trend and agitation states by the declared method (`regime.py`, `write_columns`), from the
+   record, the coin's trend and agitation states by the declared method (`regime.py`, `write_record`), from the
    coin's price file with the history before the window, and writes them in the record: **two columns,
    `regime_trend` and `regime_agitation`, appended to every window's `bars.csv.gz`**, after the engine's own columns,
    which stay as the engine wrote them; `run.md`'s header names the method (`- Regime method: standard {...}`). Why in
@@ -128,7 +128,9 @@ the columns from step 4's own calculation (`with_columns`: `bar_states`, the sta
 in memory, never written back. Why: such a record declares nothing, and the standard method is the only one there has
 been since B23, the one step 4 would have written; nothing stored is rewritten; refusing would leave every earlier
 record unreadable. A record built before B23 (the market profile's rule) is then read with today's rule, as A18
-already read it. Step 4 itself reruns a record that lacks its plan's method line (its keep check compares it).
+already read it. Step 4 itself reruns a record that lacks its plan's method line (its keep check compares it). To make such a record hold its columns for good, without rerunning the engine:
+`04_backtest/helper/write_regime.py RECORD`, the same writer step 4 calls (`write_record`: the columns, and `run.md`'s
+method line after its data line; the designer, 2026-11-30, for the 466 replayed records kept on data branches).
 
 **What the contract does not do:** it does not choose a method (the research may, later, per strategy), nor change the
 engine: the columns are written by the workflow's step 4, not by the bot.

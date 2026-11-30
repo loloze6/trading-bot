@@ -122,3 +122,20 @@ def test_a_reader_reads_the_columns_and_an_older_record_gets_them_from_step_4_s_
     assert R.in_regime(got, "rising").tolist() == (want.trend == "rising").tolist()
     (tmp_path / "run.md").write_text("- Data: A as AUSD; 1d bars; fold A\n" + R.METHOD_LINE + R.method_text() + "\n")
     assert R.record_bar(tmp_path) == "1d" and R.record_method(tmp_path) == R.standard_method()
+
+
+def test_an_existing_record_gets_the_same_columns_and_its_method_line(tmp_path):
+    """The one writer (write_record) on a record already on disk: the columns, and run.md's method line after its data
+    line; run twice, nothing more."""
+    data = tmp_path / "data"; data.mkdir()
+    close = price_file(data, "AUSD")
+    rec = tmp_path / "rec"; d = rec / "AUSD" / "w1"; d.mkdir(parents=True)
+    (d / "bars.csv.gz").write_bytes(gzip.compress("".join(["timestamp,close\n"] + [f"{close.index[i]:%Y-%m-%d},1\n" for i in range(480, 500)]).encode()))
+    (rec / "run.md").write_text("# Backtest of x\n\n- Plan: `nowhere.md`\n- Data: A as AUSD; 1d bars; fold A\n- Venue: v\n")
+    assert R.write_record(rec, data=data) == (20, 0)
+    assert R.write_record(rec, data=data) == (0, 0)
+    lines = (rec / "run.md").read_text().splitlines()
+    assert lines[4] == R.METHOD_LINE.strip() + " " + R.method_text() and lines.count(lines[4]) == 1
+    assert R.record_method(rec) == R.standard_method()
+    got = pd.read_csv(d / "bars.csv.gz")
+    assert got.regime_trend.tolist() == R.coin_regime(close).trend.iloc[480:500].tolist()

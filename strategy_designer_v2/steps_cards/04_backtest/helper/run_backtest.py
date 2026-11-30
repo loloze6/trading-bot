@@ -310,7 +310,7 @@ def main():
     config_path = plan_path.with_name(plan_id + "_config.json")
     # The regime's method, declared once by step 3 in the plan's header (common/regime.md, the regime's contract).
     method = regime.declared_method(h.get(regime.METHOD_FIELD))
-    method_line = regime.METHOD_LINE + regime.method_text(method) + "\n"
+    method_line = regime.method_line(method)
     # Rerun only when what the engine reads has changed: the config (labels and default-valued params aside) and the
     # data (coins, bar size, fold).
     # The plan's other fields (fidelity, forecast in words, criterion) do not change the backtest.
@@ -388,7 +388,7 @@ def main():
         else:
             summary.append(f"{symbol} not run ({failed[0][1] if failed else 'no window'})" + lo)
     venue = proto["venue"]["label"] if proto else ""
-    regime.write_columns(dest, bar, method, coin_rules.DATA)   # computed once, written in the record (the contract, rule 2)
+    regime.write_record(dest, bar, method, coin_rules.DATA)   # computed once, written in the record (the contract, rule 2)
     write_atomic(dest / "run.md", f"# Backtest of {plan_id}\n\n"
                  f"- Plan: `{os.path.relpath(plan_path, dest)}`\n- Config: `config.json` (a copy of the plan's config)\n"
                  f"- Data: {instruments} as {', '.join(f'{b}USD' for b in coins(instruments))}; {bar} bars; {period}\n"
