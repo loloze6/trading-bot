@@ -52,3 +52,20 @@ engine for agitated, calm and falling calm). The retest's configs were compared 
 the 11 regimes on daily and 4-hour bars: same components, same parameters, same vetoes (22 of 22). The ideas that
 name an agitation run from branch `regime-retest-base` (the working branch plus that one component file; the build
 itself is not merged tonight).
+
+## Found during the run (2026-11-30, about 02:10 Paris): step 5's stored criterion carries the old rule
+The first results showed "mismatch" (2 of 4). Cause, read in the verdict: an idea's stored criterion (`measure.py`,
+written by step 5's model for that idea) recomputes the OLD profile from prices ("choppy = 60-bar change within 10 %")
+to check that the strategy acts in the idea's situation, and often to measure the effect. Under the new rule the
+strategy acts on other days (64 % agreement in that case), so the stored criterion says "mismatch", or measures the
+idea on a blend of both rules. A crude count: about 9 in 10 of the stored criteria of ideas naming a trend mention the
+60-day reading.
+**What stays valid tonight, and what does not:**
+| Step | Under the new rule, with no model call |
+|---|---|
+| 4, the backtest | valid (the gate is proven) |
+| 6, does the book pay (computed from the record alone) | valid |
+| 5, is the idea real (the stored criterion) | **not valid** where the criterion recomputes the old profile: recorded, read apart, not counted |
+The runs go on unchanged (the backtest is the long part; the tool records both steps). The reading will count step 6
+before and after, and step 5 only for the criteria that do not carry the old rule. A fresh step 5 (one model call per
+idea) is the operator's decision in the morning, for the ideas whose book pays under the new rule.
