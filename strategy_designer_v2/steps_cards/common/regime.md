@@ -171,6 +171,14 @@ gate, no verdict. On bars other than daily, the measures read the record's colum
   whose regime is unknown is in no box). **Its times the market:** that presence divided by the market's own share of
   the regime over the same coins and dates (about 1: it does not choose that market; well above 1: it does). Used by
   the combination step (`orchestration/combine/card.md`).
+- **The days of a shared box** (operator, 2026-12-01; the combination's rule 4): two strategies placed in the same box
+  (or boxes) are compared only where they both can trade. Those days are, for each strategy, its coin-days whose regime
+  (the coin's regime at the day's close, read from the record's columns: `boxes.day_regimes`, the one reader) is the
+  regime of a box both strategies are placed in. Each strategy's **daily return on them** is the mean, over its coins
+  kept that day, of each coin's return from the previous close to the day's close; the days compared are those on
+  which both strategies have such a return. Why: with a stable regime, two strategies of different boxes never trade
+  the same coin-day, and two strategies sharing a box compete only on that box's days; on every other day their
+  returns say nothing about whether they are one bet. Why this cannot leak: finished records read after the fact.
 - **The regime map:** the proven and profitable strategies (step 5 confirmed, step 6 profitable enough), by regime
   and side: twelve cells (six regimes, long or short), and the strategies acting in every regime.
   - **A cell holds** the specialists whose idea names a regime that holds that cell ("rising" holds rising calm and

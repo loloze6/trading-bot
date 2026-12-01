@@ -20,51 +20,73 @@ STEPS = FUNC.parents[1]
 REG = STEPS / "orchestration" / "ideas_similarities_check" / "register"
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(STEPS / "common"))
 import boxes as bx  # noqa: E402
-from lib import idea_code, write_atomic, utc_now  # noqa: E402
+from lib import write_atomic, utc_now  # noqa: E402
 
-RELATED = 0.5                  # rule 4: correlation in size at or above it: the same bet
-MIN_DAYS = 365                 # under a year of days in common: not comparable (common/measures.md)
-
-
-def family(r):
-    """The brief idea a book descends from, in its run (brief numbers are per run: next steps 3e)."""
-    return r["run"], idea_code(r["id"].rsplit("_", 1)[0]).split(".")[0]
+RELATED = 0.6                  # rule 4: correlation in size at or above it, on the days of the shared boxes: the same
+                               # bet. PROVISIONAL (operator, 2026-12-01): to be confirmed on the unseen coins before it is
+                               # fixed; if it does not hold there, 0.5 stays (the card, rule 4)
+MIN_DAYS = 365                 # under a year of days of the shared boxes in common: not comparable (common/measures.md)
 
 
-def generations(r):
-    return idea_code(r["id"].rsplit("_", 1)[0]).count(".")
+def coin_day_regimes(r, records="", data=None):
+    """A book's return and regime on each of its coin-days, on a record (its research record, or with records="common"
+    its common record): the return from the previous close to the day's close, the regime at the day's close (read
+    from the record's columns, boxes.day_regimes: the one reader); None when it has no record."""
+    rec = STEPS / "04_backtest" / r["run"] / records / "backtests" / r["id"]
+    b = bx.coin_days(rec)
+    if b is None:
+        return None
+    b["regime"] = bx.day_regimes(b, rec, bx.DATA if data is None else data)
+    b["ret"] = b.groupby(["coin", "window"]).value.pct_change()
+    b = b.dropna(subset=["ret"])
+    b = b[~b.set_index(["day", "coin"]).index.duplicated()]
+    return b.set_index(["day", "coin"])[["ret", "regime"]]
 
 
-def daily(key):
-    """A book's daily returns (the register's returns file, its 1d rows), one per day."""
-    f = REG / "returns" / f"{key}.csv.gz"
-    d = pd.read_csv(f)
-    d = d[d.timeframe == "1d"]
-    return d.groupby("period").book.mean()
+def shared_days_correlation(a, b, regimes):
+    """Rule 4's measure (common/regime.md, "the days of a shared box"): two books' coin-days (coin_day_regimes) kept
+    where the coin's regime is one of `regimes` (the regimes of the boxes both are placed in); each book's daily return
+    is the mean over its coins kept that day; (the days both have, the correlation in size of the two series on them)."""
+    d = [f[f.regime.isin(set(regimes))].ret.groupby(level="day").mean() for f in (a, b)]
+    j = pd.concat(d, axis=1, join="inner").dropna()
+    return len(j), (abs(j.corr().iloc[0, 1]) if len(j) > 2 else np.nan)
 
 
-def related(a, b):
-    j = pd.concat([daily(a), daily(b)], axis=1, join="inner").dropna()
-    return len(j) >= MIN_DAYS and abs(j.corr().iloc[0, 1]) >= RELATED
+def related_on(rows, records="", data=None):
+    """Rule 4: whether two books are the same bet, on the days of the boxes they share, on a record (each book read
+    once): at least MIN_DAYS such days in common and a correlation in size at or above RELATED."""
+    seen = {}
+
+    def of(k):
+        if k not in seen:
+            seen[k] = coin_day_regimes(rows[k], records, data)
+        return seen[k]
+
+    def related(a, b, regimes):
+        fa, fb = of(a), of(b)
+        if fa is None or fb is None:
+            return False
+        n, c = shared_days_correlation(fa, fb, regimes)
+        return n >= MIN_DAYS and c >= RELATED
+    return related
 
 
-def choose(books, cells, related=related):
-    """Rules 2 to 5: admitted, one per family, unrelated where they share a box, weights 1 / n. `related` tells whether
-    two books are the same bet (default: their research daily returns; update.py passes their common records')."""
+def choose(books, cells, related=None):
+    """Rules 2, 4 and 5: admitted, unrelated where they share a box (on the days of the boxes they share), weights
+    1 / n. `related(a, b, regimes)` tells whether two books are the same bet on the days of `regimes` (default: on their
+    research records; update.py passes their common records'). Rule 3 (one per family) was dropped (the operator,
+    2026-12-01; the card's decisions)."""
     rows = {r["key"]: r for r in books}
+    related = related_on(rows) if related is None else related
     boxes = cells[cells.in_boxes].groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
     ret = cells.groupby("key").return_in_boxes.first().to_dict()
     log = []
     adm = [k for k in rows if rows[k]["kind"] == "paying" and k in boxes and (ret.get(k) or 0) > 0]
     log += [f"not admitted (return in its boxes {ret.get(k)}): {k}" for k in rows if rows[k]["kind"] == "paying" and k not in adm]
-    fam = {}
-    for k in sorted(adm, key=lambda k: (generations(rows[k]), rows[k].get("made_utc", ""))):
-        fam.setdefault(family(rows[k]), k)
-    kept = set(fam.values())
-    log += [f"same family as {fam[family(rows[k])]}: {k}" for k in adm if k not in kept]
     chosen = []
-    for k in sorted(kept, key=lambda k: rows[k].get("made_utc", "")):
-        clash = next((o for o in chosen if set(boxes[o]) & set(boxes[k]) and related(o, k)), None)
+    for k in sorted(adm, key=lambda k: (rows[k].get("made_utc", ""), k)):      # brief order; a tie by key
+        clash = next((o for o in chosen if (shared := set(boxes[o]) & set(boxes[k]))
+                      and related(o, k, {p for p, _ in shared})), None)
         if clash:
             log.append(f"related to {clash} in a shared box: {k}")
         else:

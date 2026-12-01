@@ -1,5 +1,5 @@
 """combine, what a run adds to the portfolio (card: ../card.md, "What a run adds to the portfolio"; next steps A8):
-the portfolio built by the card's rules 1 to 5 on the common records twice, with every candidate and without the
+the portfolio built by the card's rules 1 to 5 (rule 3 dropped) on the common records twice, with every candidate and without the
 candidates of a run or of a batch (a list of runs), both measured on the same coin-days.
 
   python3 orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]
