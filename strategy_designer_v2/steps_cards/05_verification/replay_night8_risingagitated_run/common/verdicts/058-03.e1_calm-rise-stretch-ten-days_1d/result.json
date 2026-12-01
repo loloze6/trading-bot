@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar forward excess return on raw dist20, in-profile grid bars, pooled",
+    "value": 0.0026132039658363663,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.4900933306835835
+    },
+    "threshold": "slope t >= 2 (with supporting mean excess > 0) confirms; t <= -2 rejects; fewer than 30 in-profile grid cases"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return on grid bars with forecast > 0",
+    "value": 0.0015614213194553438,
+    "passed": true
+  },
+  "counts": {
+    "in-profile grid cases": 375,
+    "supporting grid cases (forecast > 0)": 210
+  },
+  "decided_by": "The slope's t is 2 or more and the supporting check's mean excess return is above 0.",
+  "reading": "Situation = close above its 20-day SMA (raw dist20 > 0) with forecast > 0 (long); dist20 read from last_history_value, recomputed from the window's closes (same units) where not recorded; in-profile = regime_trend 'rising' and regime_agitation 'calm'; coin mean 10-bar return from the non-overlapping grid of all its windows; the supporting check uses all grid bars with forecast > 0; the plan's 'fewer than 30 in-profile grid cases' is treated as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2201,
+    "in_regime": 2201,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
