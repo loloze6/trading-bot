@@ -1,0 +1,1 @@
+070-01.g1_calm-decline-long-run-break_1d: inconclusive (fit: exact) [main: 0.00215916; t of the weighted mean, cases of one day summed 1.1279; case-days 475, cases 1230, breaks of 2+ down days 1158, breaks of a single down day 1056]
