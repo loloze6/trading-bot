@@ -169,6 +169,27 @@ def components(per_day=1, method=None):
                                             "max_bars": a["hold"] * per_day}}}
 
 
+VETO_OP = {"gt": "lte", "gte": "lt", "lt": "gte", "lte": "gt"}   # a condition's veto: the bar fails the condition
+
+
+def veto_rules(name, per_day=1, method=None):
+    """The regime detector's vetoes step 3 writes for an idea's regime, without their flat slot: [(component id, op,
+    value)], one per condition, each the opposite of the condition (a bar that fails it is sent out of the regime)."""
+    return [(cid, VETO_OP[op], v) for cid, conds in vetoes(name, per_day, method) for op, v in conds]
+
+
+def built_for(config, name, per_day=1, method=None):
+    """Whether a backtest's config acts in the regime `name` as `method` builds it (none: the method in force): its
+    regime detector holds each component and each veto step 3 adds for that regime (common/regime.md, "A result of the
+    regime in force"). A config confined by another rule (the market profile's `profile_*` components, or another
+    method's settings) does not."""
+    rd = (config or {}).get("regime_detector") or {}
+    comps, built = rd.get("components") or [], components(per_day, method)
+    held = [(v.get("id"), v.get("rules")) for v in rd.get("vetoes") or []]
+    return all(built[cid] in comps for cid, _ in vetoes(name, per_day, method)) \
+        and all((cid, [{"op": op, "value": v}]) in held for cid, op, v in veto_rules(name, per_day, method))
+
+
 def history_bars(name, per_day=1, method=None):
     """The bars of history the regime an idea names needs before it is known (0 for none)."""
     name, s = regime_name(name) or "", settings(method)
@@ -260,13 +281,19 @@ def method_line(method=None):
     return METHOD_LINE + method_text(method) + "\n"
 
 
-def plan_method(record):
-    """The method the record's plan declares (its `regime-method:` header line; run.md links the plan); the standard
-    one when the plan declares none or is not on disk."""
+def record_plan(record):
+    """The plan a backtest record was made from (run.md's `- Plan:` link, relative to the record), or None when run.md
+    names none. A record rerun in another run (paying_rerun_run) links the plan of the run that wrote it."""
     run = Path(record) / "run.md"
     rel = next((l.split("`")[1] for l in run.read_text().splitlines() if l.startswith("- Plan: `")), None) \
         if run.exists() else None
-    plan = Path(record) / rel if rel else None
+    return Path(record) / rel if rel else None
+
+
+def plan_method(record):
+    """The method the record's plan declares (its `regime-method:` header line; run.md links the plan); the standard
+    one when the plan declares none or is not on disk."""
+    plan = record_plan(record)
     field = None
     if plan and plan.exists():
         m = re.search(rf"^{METHOD_FIELD}:\s*(.+)$", plan.read_text().split("---", 2)[1] if plan.read_text().startswith("---") else "", re.M)

@@ -137,6 +137,53 @@ def test_confirmed_books_are_compared_with_the_paying_books_and_a_repair_with_it
     assert r["parent"]["other"]["id"] == "c-01_real_1d" and r["parent"]["share_explained"] > 0.9   # it kept its parent's idea
 
 
+def write_plan(steps, run, rid, regime, config):
+    """A plan (with or without its `Regime:` line) and the config the record ran on."""
+    plans = steps / "03_test_plan" / run / "plans"; plans.mkdir(parents=True, exist_ok=True)
+    (plans / f"{rid}.md").write_text("---\nidea: x\n---\n" + (f"Regime: {regime} (the idea): no position outside it\n" if regime else ""))
+    rec = steps / "04_backtest" / run / "backtests" / rid
+    (rec / "config.json").write_text(json.dumps(config))
+    (rec / "run.md").write_text(f"# Backtest of {rid}\n\n- Plan: `../../../../03_test_plan/{run}/plans/{rid}.md`\n")
+
+
+def test_a_result_of_another_regime_is_not_a_book_and_leaves_the_register_by_rule(tmp_path):
+    """Operator, 2026-12-01 (common/regime.md, "A result of the regime in force"): the register reads one generation. A
+    book whose idea names a regime and whose config was built by another rule (the market profile) is not added, and
+    one already in the register leaves it at `--all` with its comparison and returns; a book naming no regime, or built
+    by the method in force, stays as it was."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mtp", pb.STEPS / "03_test_plan/helper/make_test_plan.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    steps, reg = tmp_path / "steps", tmp_path / "register"
+    curve = lambda: 1000 * np.cumprod(1 + rng.normal(0, 0.01, 500))
+    old_cfg = {"regime_detector": {"components": [{"id": "profile_trend", "class": "strategies.strategy_components.PriceEvolutionComponent",
+                                                   "params": {"period": 60, "scaling_factor": 1.0}}],
+                                   "vetoes": [{"id": "profile_trend", "transforms": [{"op": "identity"}], "rules": [{"op": "lte", "value": 10}], "result": "chop"}]}}
+    new_cfg = m.add_regime({"strategies": {"regimes": {"trending": {}}}}, "rising", "1d")
+    run = "t_run"
+    for rid, regime, cfg in (("a-01_every_1d", None, {}), ("b-01_new_1d", "rising", new_cfg), ("c-01_old_1d", "rising", old_cfg)):
+        make_book(steps, run, rid, "confirmed", "profitable enough", curve())
+        write_plan(steps, run, rid, regime, cfg)
+    assert [pb.of_regime_in_force(run, r, steps) for r in ("a-01_every_1d", "b-01_new_1d", "c-01_old_1d")] == [True, True, False]
+    for rid in ("a-01_every_1d", "b-01_new_1d"):
+        pb.add(steps / "04_backtest" / run / "backtests" / rid, run, root=reg, steps=steps)
+    with pytest.raises(SystemExit):                                       # not added: another regime's result
+        pb.add(steps / "04_backtest" / run / "backtests" / "c-01_old_1d", run, root=reg, steps=steps)
+    # a register filled before the rule: the old book is there; --all's rule makes it leave, and only it
+    rows = pb.books(reg); old = {**rows[0], "key": f"{run}__c-01_old_1d", "id": "c-01_old_1d"}
+    pb.write_books(rows + [old], reg)
+    pb.write_returns(steps / "04_backtest" / run / "backtests" / "c-01_old_1d", "1d", reg / "returns" / f"{old['key']}.csv.gz")
+    for r in pb.books(reg):
+        pb.write_comparison(r["key"], reg)
+    before = {f.name: f.read_bytes() for f in (reg / "returns").glob("*.gz")}
+    assert pb.leave_by_rule(reg, steps) == [old["key"]]
+    assert [r["id"] for r in pb.books(reg)] == ["a-01_every_1d", "b-01_new_1d"]
+    assert not (reg / "comparisons" / f"{old['key']}.json").exists() and not (reg / "returns" / f"{old['key']}.csv.gz").exists()
+    assert {f.name: f.read_bytes() for f in (reg / "returns").glob("*.gz")} == {k: v for k, v in before.items() if not k.startswith(old["key"])}
+    assert (steps / "04_backtest" / run / "backtests" / "c-01_old_1d" / "config.json").exists()   # the run's files stay
+    assert pb.leave_by_rule(reg, steps) == []                             # the rule applied twice changes nothing
+
+
 def test_the_matrix_holds_every_pair_of_paying_books_with_similar_books_together(tmp_path):
     """Operator, 2026-11-22 (topic 44): every paying book and its similarity to every other; a family shows as a block."""
     steps, reg = tmp_path / "steps", tmp_path / "register"

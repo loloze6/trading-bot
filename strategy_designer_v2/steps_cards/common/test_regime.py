@@ -139,3 +139,25 @@ def test_an_existing_record_gets_the_same_columns_and_its_method_line(tmp_path):
     assert R.record_method(rec) == R.standard_method()
     got = pd.read_csv(d / "bars.csv.gz")
     assert got.regime_trend.tolist() == R.coin_regime(close).trend.iloc[480:500].tolist()
+
+
+def test_a_config_is_of_the_regime_in_force_only_when_it_holds_what_the_method_builds():
+    """common/regime.md, "A result of the regime in force": step 3's own build passes; the market profile's config (the
+    old rule: profile_* components, 60-day return) and another method's settings do not; a config with no regime
+    detector does not act in a regime."""
+    import copy, importlib.util
+    spec = importlib.util.spec_from_file_location("mtp", Path(__file__).resolve().parents[1] / "03_test_plan/helper/make_test_plan.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    cfg = {"strategies": {"regimes": {"trending": {"components": []}}}}
+    for name, bar in (("rising calm", "1d"), ("choppy", "1d"), ("agitated", "1h"), ("falling agitated", "4h")):
+        built = m.add_regime(copy.deepcopy(cfg), name, bar)
+        assert R.built_for(built, name, R.per_day(bar))
+        assert not R.built_for(cfg, name, R.per_day(bar))                     # no regime detector
+    old = {"regime_detector": {"components": [
+        {"id": "profile_trend", "class": "strategies.strategy_components.PriceEvolutionComponent", "params": {"period": 60, "scaling_factor": 1.0}}],
+        "vetoes": [{"id": "profile_trend", "transforms": [{"op": "identity"}], "rules": [{"op": "lte", "value": 10}], "result": "chop"}]}}
+    assert not R.built_for(old, "rising", 1)                                  # the market profile's rule
+    other = {"name": "standard", "settings": {"trend": {"mean": 100, "hold": 20}, "agitation": {"swing": 90, "year": 365, "hold": 20}}}
+    built = m.add_regime(copy.deepcopy(cfg), "rising calm", "1d", other)
+    assert R.built_for(built, "rising calm", 1, other) and not R.built_for(built, "rising calm", 1)   # another method's settings
+    assert R.veto_rules("rising calm", 1) == [("regime_trend", "lt", 20), ("regime_agitation", "gt", -20)]

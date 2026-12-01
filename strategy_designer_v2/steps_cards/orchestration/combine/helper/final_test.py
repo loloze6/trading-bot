@@ -53,6 +53,11 @@ def refusal(version):
         return f"{version} is not ready for the final test (step 11)"
     if mark().exists():
         return f"a final test was already made for the final group {group()} ({mark().name}): one test per group"
+    keys = {r["key"] for r in json.loads((cb.REG / "books.json").read_text())}
+    out = [b["key"] for b in json.loads((m.parent / "portfolio.json").read_text())["books"] if b["key"] not in keys]
+    if out:     # before the mark: a strategy the run cannot read would use the group and stop half-way
+        return (f"{version} holds {len(out)} strategies no longer in the register (a result of another regime than the "
+                f"one in force, common/regime.md): {', '.join(out)}")
     return None
 
 

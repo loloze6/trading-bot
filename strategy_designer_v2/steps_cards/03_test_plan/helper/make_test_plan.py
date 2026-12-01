@@ -202,7 +202,6 @@ def add_side(config, side):
 # The regime's method is declared once, here, for every plan (common/regime.md, the regime's contract, rule 1): the
 # plan's `regime-method:` header line; its settings build the components, and step 4 computes the record's columns by it.
 METHOD = R.standard_method()
-OPPOSITE = {"gt": "lte", "gte": "lt", "lt": "gte", "lte": "gt"}
 
 
 def add_regime(config, regime, bar, method=None):
@@ -218,8 +217,8 @@ def add_regime(config, regime, bar, method=None):
     parts = R.vetoes(name, n, method)
     built = R.components(n, method)
     rd.setdefault("components", []).extend(built[cid] for cid, _ in parts)
-    vetoes = [{"id": cid, "transforms": [{"op": "identity"}], "rules": [{"op": OPPOSITE[op], "value": v}], "result": flat}
-              for cid, conds in parts for op, v in conds]
+    vetoes = [{"id": cid, "transforms": [{"op": "identity"}], "rules": [{"op": op, "value": v}], "result": flat}
+              for cid, op, v in R.veto_rules(name, n, method)]
     rd["vetoes"] = vetoes + rd.get("vetoes", [])
     return config
 

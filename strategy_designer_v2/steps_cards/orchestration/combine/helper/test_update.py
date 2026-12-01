@@ -246,6 +246,18 @@ def test_a_final_test_that_fails_still_uses_the_group(world):
         ft.final_test("v3", "python3", run_book=broken)
 
 
+def test_the_final_test_refuses_a_version_whose_strategies_left_the_register(world):
+    """Operator, 2026-12-01: the register reads one generation; a version built before holds strategies that left it.
+    Refused before the mark, so the final group stays unused."""
+    add_book(world, 1); add_book(world, 2)
+    up.update(world["data"])
+    books = json.loads((world["reg"] / "books.json").read_text())
+    (world["reg"] / "books.json").write_text(json.dumps(books[1:]))
+    with pytest.raises(SystemExit, match="no longer in the register"):
+        ft.final_test("v3", "python3", run_book=fake_run_book(world, []))
+    assert not ft.mark().exists()
+
+
 def test_the_final_windows_are_step_9s_past_each_coins_first_90_days(tmp_path):
     wins = [{"label": l, "test": {"start": a, "end": b}} for l, a, b in
             (("2016-01", "2016-01-01", "2016-04-30"), ("2020-05", "2020-05-01", "2020-08-31"), ("2020-09", "2020-09-01", "2020-12-31"))]
