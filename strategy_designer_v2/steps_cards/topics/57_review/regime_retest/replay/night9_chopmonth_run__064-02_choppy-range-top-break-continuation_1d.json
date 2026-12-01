@@ -1,0 +1,315 @@
+{
+ "key": "night9_chopmonth_run/064-02_choppy-range-top-break-continuation_1d",
+ "trend": "choppy",
+ "swing": null,
+ "bar": "1d",
+ "before": {
+  "step5": "inconclusive",
+  "t": 1.2682344603614568,
+  "direction_agrees": null,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.675326808561444,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.06787105306782837,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "avg_daily_return_min",
+    "label": "Mean daily return, on days in a position",
+    "value": 0.0013827209954297766,
+    "threshold": 0.0005,
+    "comparison": "at least",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.36067981257491166,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.44828138391598665,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.010844473076716593,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 306,
+  "run_md_head": "# Backtest of 064-02_choppy-range-top-break-continuation_1d\n\n- Plan: `../../../../03_test_plan/night9_chopmonth_run/plans/064-02_choppy-range-top-break-continuation_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVA"
+ },
+ "after": {
+  "step5": null,
+  "t": null,
+  "direction_agrees": null,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.4795248797636245,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.15694530124044076,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.3155768443587486,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.4183834867738211,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.06424123238282531,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 287,
+  "run_md_head": "# Backtest of 064-02_choppy-range-top-break-continuation_1d\n\n- Plan: `../../plans/064-02_choppy-range-top-break-continuation_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO as BTC"
+ },
+ "seconds": 620.4,
+ "logs": [
+  "ngine stopped); INJUSD 11/24 (13 not run: the engine stopped); NEARUSD 8/24 (16 not run: no historical data on the venue); SUIUSD 6/24 (18 not run: no historical data on the venue); TAOUSD 2/24 (22 not run: no historical data on the venue); ONDOUSD 3/24 (21 not run: no historical data on the venue)\n",
+  "064-02_choppy-range-top-break-continuation_1d: not profitable enough (failed: Calmar)\n"
+ ],
+ "step6_result": {
+  "status": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.4795248797636245,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.15694530124044076,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.3155768443587486,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.4183834867738211,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.06424123238282531,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "decided_by": "failed: Calmar",
+  "informative": {
+   "daily_standard_deviation": 0.007017166603497995,
+   "yearly_return": 0.0568593916355864,
+   "years": 6.26,
+   "share_of_days_in_a_position": 0.204413853381405,
+   "mean_daily_return_on_days_in_a_position": 0.00086162080200745,
+   "regime": "choppy",
+   "share_of_days_of_the_regime": 0.2619408751395129,
+   "regime_periods": 367
+  }
+ },
+ "regime_measures": {
+  "coin_days": 34943,
+  "days_in_position": 1772,
+  "elements": {
+   "trend": {
+    "states": {
+     "rising": {
+      "share": 0.3497,
+      "periods": 262,
+      "median_days": 35.0,
+      "mean_days": 46.6,
+      "days_in_position": 106,
+      "mean_return_a_day": -0.002477
+     },
+     "choppy": {
+      "share": 0.2619,
+      "periods": 367,
+      "median_days": 22.0,
+      "mean_days": 24.9,
+      "days_in_position": 1666,
+      "mean_return_a_day": 0.001139
+     },
+     "falling": {
+      "share": 0.3883,
+      "periods": 265,
+      "median_days": 40.0,
+      "mean_days": 51.2,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "unknown": {
+      "share": 0.0,
+      "periods": 0,
+      "median_days": null,
+      "mean_days": null,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     }
+    },
+    "changes": 607,
+    "false_changes": 101,
+    "false_change_share": 0.1664
+   },
+   "agitation": {
+    "states": {
+     "calm": {
+      "share": 0.4277,
+      "periods": 249,
+      "median_days": 63.0,
+      "mean_days": 60.0,
+      "days_in_position": 1004,
+      "mean_return_a_day": 0.000824
+     },
+     "agitated": {
+      "share": 0.3162,
+      "periods": 221,
+      "median_days": 40.0,
+      "mean_days": 50.0,
+      "days_in_position": 389,
+      "mean_return_a_day": 0.0001
+     },
+     "unknown": {
+      "share": 0.2561,
+      "periods": 324,
+      "median_days": 19.0,
+      "mean_days": 27.6,
+      "days_in_position": 379,
+      "mean_return_a_day": 0.002029
+     }
+    },
+    "changes": 507,
+    "false_changes": 50,
+    "false_change_share": 0.0986
+   },
+   "regime": {
+    "states": {
+     "rising calm": {
+      "share": 0.1178,
+      "periods": 151,
+      "median_days": 19.0,
+      "mean_days": 27.3,
+      "days_in_position": 61,
+      "mean_return_a_day": -0.003646
+     },
+     "rising agitated": {
+      "share": 0.1466,
+      "periods": 133,
+      "median_days": 28.0,
+      "mean_days": 38.5,
+      "days_in_position": 27,
+      "mean_return_a_day": -5.8e-05
+     },
+     "choppy calm": {
+      "share": 0.123,
+      "periods": 195,
+      "median_days": 19.0,
+      "mean_days": 22.0,
+      "days_in_position": 943,
+      "mean_return_a_day": 0.001113
+     },
+     "choppy agitated": {
+      "share": 0.074,
+      "periods": 142,
+      "median_days": 19.0,
+      "mean_days": 18.2,
+      "days_in_position": 362,
+      "mean_return_a_day": 0.000112
+     },
+     "falling calm": {
+      "share": 0.1869,
+      "periods": 172,
+      "median_days": 26.5,
+      "mean_days": 38.0,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "falling agitated": {
+      "share": 0.0956,
+      "periods": 121,
+      "median_days": 25.0,
+      "mean_days": 27.6,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "unknown": {
+      "share": 0.2561,
+      "periods": 324,
+      "median_days": 19.0,
+      "mean_days": 27.6,
+      "days_in_position": 379,
+      "mean_return_a_day": 0.002029
+     }
+    },
+    "changes": 951,
+    "false_changes": 107,
+    "false_change_share": 0.1125
+   }
+  }
+ },
+ "record": "replay_records/night9_chopmonth_run__064-02_choppy-range-top-break-continuation_1d.tar.gz"
+}
