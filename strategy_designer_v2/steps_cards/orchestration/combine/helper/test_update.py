@@ -50,9 +50,9 @@ def chart(w, records, run, rid, value, coins=COINS):
                              "forecast": 0.0, "position": 0.5, "value": value(c)}) for c in coins]).to_csv(d / "chart_bars.csv.gz", index=False)
 
 
-def add_book(w, n, kind="paying", common=True, value=None):
-    """Register book n (its own family), with its common record unless common=False."""
-    run, rid = "x_run", f"{n:03d}-01_book-{n}_1d"
+def add_book(w, n, kind="paying", common=True, value=None, rid=None):
+    """Register book n, with its common record unless common=False (`rid`: its plan id, by default its own idea)."""
+    run, rid = "x_run", rid or f"{n:03d}-01_book-{n}_1d"
     rng = np.random.default_rng(100 + n)
     value = value or (lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * rng.standard_normal(N)))
     if common:
@@ -82,7 +82,7 @@ def test_a_changed_list_builds_the_next_version_and_an_unchanged_one_does_not(wo
     assert name == "v3"                                     # after v2b
     p = json.loads((world["func"] / "portfolios" / "v3" / "portfolio.json").read_text())
     assert p["candidates"] == sorted([a, b]) and p["records"] == "common"
-    assert {x["key"] for x in p["books"]} == {a, b}         # two families, unrelated: both kept
+    assert {x["key"] for x in p["books"]} == {a, b}         # unrelated: both kept
     assert (world["func"] / "portfolios" / "v3" / "boxes.csv").exists()
     idx = (world["func"] / "portfolios" / "INDEX.md").read_text()
     assert idx.startswith(OLD_INDEX) and up.SECTION in idx and "| v3 |" in idx
@@ -261,3 +261,39 @@ def test_the_final_windows_are_step_9s_past_each_coins_first_90_days(tmp_path):
     per = ft.cr.coin_windows(wins, ["OLD", "NEW"], usable, year, tmp_path)
     assert per["OLD"][0] == [1, 2, 3] and per["NEW"][0] == []
     assert per["NEW"][1]["the coin's history is shorter than the plan's warm-up: 365 days asked"] == [3]
+
+
+def test_two_variants_of_one_idea_both_enter_when_unrelated(world):
+    """Rule 3 (one per family) dropped (the operator, 2026-12-01): a follow-up of the same brief idea is not left out
+    for its family; only rule 4 can leave it out."""
+    a = add_book(world, 1)
+    b = add_book(world, 2, rid="001-01.b1_book-1-variant_1d")
+    name, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / name / "portfolio.json").read_text())
+    assert {x["key"] for x in p["books"]} == {a, b} and p["left_out"] == []
+
+
+def test_the_same_bet_twice_is_left_out_on_the_days_of_the_shared_boxes(world):
+    """Rule 4: the same returns in the same boxes: the later one is left out, related to the first."""
+    v = lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * np.random.default_rng(7 + COINS.index(c)).standard_normal(N))
+    a, b = add_book(world, 1, value=v), add_book(world, 2, value=v)
+    name, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / name / "portfolio.json").read_text())
+    assert [x["key"] for x in p["books"]] == [a] and p["left_out"] == [f"related to {a} in a shared box: {b}"]
+
+
+def test_the_correlation_is_read_on_the_days_of_the_shared_boxes_only():
+    """common/regime.md, "the days of a shared box": two books equal on the days of regime A, opposite on the days of
+    B; on A's days they are one bet (1), on every day they are not; each day's return is the mean over its coins."""
+    days = pd.date_range("2020-01-01", periods=800, freq="D")
+    rng = np.random.default_rng(1)
+    x = 0.01 * rng.standard_normal(len(days))
+    reg = np.where(np.arange(len(days)) % 2 == 0, "rising calm", "choppy calm")
+    idx = pd.MultiIndex.from_product([days, ["AUSD", "BUSD"]], names=["day", "coin"])
+    fa = pd.DataFrame({"ret": np.repeat(x, 2), "regime": np.repeat(reg, 2)}, index=idx)
+    fb = pd.DataFrame({"ret": np.repeat(np.where(reg == "rising calm", x, -x), 2), "regime": np.repeat(reg, 2)}, index=idx)
+    n, c = cb.shared_days_correlation(fa, fb, {"rising calm"})
+    assert n == 400 and abs(c - 1) < 1e-12
+    n, c = cb.shared_days_correlation(fa, fb, {"rising calm", "choppy calm"})
+    assert n == 800 and c < 0.2
+    assert cb.RELATED == 0.6 and cb.MIN_DAYS == 365          # the provisional bar (the card, rule 4)

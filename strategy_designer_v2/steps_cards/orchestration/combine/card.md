@@ -26,13 +26,14 @@ map portfolio earned on 2026 (Sharpe 0.29 against -0.73), but its choice saw 202
 |---|---|---|---|
 | 1 | **Place:** a strategy goes in every box holding at least 10 % of its days in a position; its times the market is shown for each | a strategy is used where it really trades, specialist or not (no strategy is put aside for trading in every market or on one side: that would be a choice made from results) | **10 %**: a box where it trades on fewer days is not where it trades |
 | 2 | **Admit:** step 5 confirmed, step 6 profitable enough, and its mean daily return on its days in a position inside its boxes above 0 | it must earn where it is placed | 0 |
-| 3 | **One per family** (strategies descending from the same first idea of a brief): the fewest generations, then the earliest made | variants of one idea are one bet (E4: 5 of one family combined, Calmar 0.70; 5 families, 0.80); the choice uses no result | none |
-| 4 | **Unrelated:** strategies taken in brief order; one enters if its daily returns correlate under 0.5 with every strategy already in that shares a box with it | two related strategies are one bet twice (E5: at 0.64 to 0.71, no gain from combining); the order uses no result | **0.5**: one explains less than a quarter of the other's moves |
+| 3 | ~~One per family~~ **dropped** (the operator, 2026-12-01; decisions below) | with a stable regime, variants of one idea can sit in different boxes and do not compete there; when they share a box, rule 4 says whether they are one bet | none |
+| 4 | **Unrelated:** strategies taken in brief order (the time each was made; a tie by key); one enters if, with every strategy already in that shares a box with it, the correlation of their daily returns **on the days of the boxes they share** (`../../common/regime.md`, "the days of a shared box") is under **0.6**, or they have fewer than 365 such days in common | two related strategies are one bet twice (E5: at 0.64 to 0.71, no gain from combining); they compete only on the days of the box they share, so they are compared on those days; the order uses no result | **0.6, provisional** (the operator, 2026-12-01): one explains less than 36 % of the other's moves on their shared days; it is to be confirmed on the unseen coins before it is fixed; if it does not hold there, **0.5** stays. **365**: the days of the shared boxes both strategies have, under a year: not comparable (they are then not called related) |
 | 5 | **Weights:** each strategy runs at 1 ÷ the number of strategies in its most crowded box, of its own size; fixed once | on a day a coin is in one regime only, so strategies of different regimes never hold the same coin at once: their money is not split; strategies sharing a box are, so that a box never holds more than one full strategy | 1 ÷ n |
-| 6 | **Judge:** the portfolio's daily return is, coin by coin, the weighted sum of its strategies' returns, then the mean over coins; step 6's measures on the folds; then the unseen coins (next steps 1u), compared once with two portfolios fixed now: (a) every strategy admitted by rules 2 to 4 at equal weight, (b) P10b's map (P10a's rule, without sides); then the sealed holdout, once, for the chosen version; every version tried stays listed | a choice judged on the data it was chosen on proves nothing; the list of versions shows any search | holds: Sharpe after costs above 0 |
+| 6 | **Judge:** the portfolio's daily return is, coin by coin, the weighted sum of its strategies' returns, then the mean over coins; step 6's measures on the folds; then the unseen coins (next steps 1u), compared once with two portfolios fixed now: (a) every strategy admitted by rules 2 and 4 at equal weight, (b) P10b's map (P10a's rule, without sides); then the sealed holdout, once, for the chosen version; every version tried stays listed | a choice judged on the data it was chosen on proves nothing; the list of versions shows any search | holds: Sharpe after costs above 0 |
 
-**What keeps it from overfitting:** no number is chosen from results (10 %, 0.5 and 1 ÷ n are fixed on this card
-before any portfolio is built); no strategy is weighted or dropped by its result beyond step 6's own answer; the
+**What keeps it from overfitting:** no number is chosen from results (10 % and 1 ÷ n are fixed on this card
+before any portfolio is built; rule 4's 0.5 was too, and its 0.6 was read on results, which is why it stays provisional
+until the unseen coins confirm it); no strategy is weighted or dropped by its result beyond step 6's own answer; the
 comparison with (a) and (b) is made once and recorded whatever it shows; the holdout is opened once.
 
 **Shown, not ruled** (visibility): how often, coin-day by coin-day, the strategies' positions add up to more than one
@@ -48,7 +49,7 @@ or judges a version: three rules do.
 
 | Step | Rule | Where | Output |
 |---|---|---|---|
-| **10, a new version** | **when the list of candidates changes**, the next version (`v<n+1>`) is built by rules 1 to 5 above, each candidate read on its **common record** (all portfolio coins, the windows of `research_2016.json`; step 9) in place of its research record; rule 4's correlation on the common records' daily returns | `helper/update.py`, called by `run_idea` right after a candidate's common record (version 2 runs only) and by `night_merge` at the end, after the register's rebuild | the version's folder and its INDEX line |
+| **10, a new version** | **when the list of candidates changes**, the next version (`v<n+1>`) is built by rules 1 to 5 above (rule 3 dropped), each candidate read on its **common record** (all portfolio coins, the windows of `research_2016.json`; step 9) in place of its research record; rule 4's correlation on the common records' daily returns, on the days of the shared boxes | `helper/update.py`, called by `run_idea` right after a candidate's common record (version 2 runs only) and by `night_merge` at the end, after the register's rebuild | the version's folder and its INDEX line |
 | **11, ready for the final test** | the version's daily Sharpe after costs on the portfolio coins **above** holding the same coins (equal weight, the coin-days it trades, the same days) | `update.py`, on every new version | `measures.json` (`portfolio_coins`, `ready`; the scale and the yearly return at a worst fall of 20 %, informative), the INDEX line |
 | **12, the final test, once** | a ready version's strategies, unchanged, at its weights, on the **final coins** (`common/coins.py`, `FINAL`), over the windows of `research_2016.json` past each coin's first 90 days (the same windows and rule as step 9's common record: one kind of record for steps 11 and 12; the designer, 2026-11-26); **go** when its Sharpe after costs is above 0 and above holding the same coins; **once per final group** | `helper/final_test.py VERSION`, by hand (the operator's act) | `final_tests/<group>.json`, `measures.json` (`final_test`), the INDEX line |
 
@@ -87,7 +88,7 @@ or judges a version: three rules do.
 **The question:** did this run, or this batch (a list of runs), make the portfolio better? A run is judged by the
 final product, not by its count of confirmed and profitable strategies (night 9: 11 candidates, almost nothing added).
 
-**The rule:** the portfolio is built twice by rules 1 to 5 on the common records, as step 10 builds it: **with** every
+**The rule:** the portfolio is built twice by rules 1 to 5 (rule 3 dropped) on the common records, as step 10 builds it: **with** every
 candidate, and **without** the candidates of the run or batch. Both are then measured on the **same coin-days** (the
 coin-days on which both have a return), and the reading reports for both:
 - Sharpe, yearly return, worst fall, and the yearly return at a worst fall of 20 % with its scale (A11);
@@ -101,6 +102,16 @@ file, `additions/<name>.md` (the run's name, or the batch's given with `--name`)
 (`../../runs/NIGHT_RULES.md`). The file holds no date and no commit: the same candidates give the same file.
 Why this cannot leak: it reads finished records after the fact; the two portfolios are built by rules that read no
 result beyond step 6's answer.
+
+## Decisions
+| Date | Decision | By | Why | Rejected, and why |
+|---|---|---|---|---|
+| 2026-12-01 | **Rule 3 (one per family) dropped** | the operator (next steps A19) | with a stable regime, variants of one idea can sit in different boxes and do not compete; similarity is rule 4's job. Example: night 8's family choppycalm 058-02, whose register variants include a calm range-edge continuation and a falling agitated reversal: rule 3 kept one of them | keeping it: it left out variants that trade elsewhere, a choice that is not about being one bet |
+| 2026-12-01 | **Rule 4 on the days of the shared boxes**, not on every day (`../../common/regime.md`) | the operator (A19) | two strategies sharing a box compete only on that box's days; on the others, their returns say nothing about being one bet. The quick calculation: 3,313 pairs at or above 0.5 on shared days, 2,804 on all days | every day (today's rule until then): it mixes days where only one of the two can trade |
+| 2026-12-01 | **Rule 4's bar 0.6, provisional**: confirmed on the unseen coins before it is fixed; if it does not hold there, 0.5 stays | the operator | on the one-generation candidates (97 + the replay's 25), 0.6 gives the best return at equal risk (+59.8 % a year at a 20 % fall, against +45.8 % at 0.5); 0.5 the fewest weak windows (3 against 7) | 0.7, 0.8: many more books (32, 44) and more weak windows (10, 11); fixing 0.6 now: a bar read on the results it is judged by would be a choice tuned on results |
+
+Built 2026-12-01 (`../../runs/COMBINE_RULES_BUILD_RUN.md`); versions v1 to v6 were built by the earlier rules and are
+not rebuilt.
 
 ## Input
 The register (`../ideas_similarities_check/register/books.json`, each book's `side`), each book's records (steps 5
@@ -133,7 +144,8 @@ python3 orchestration/combine/helper/final_test.py VERSION --python VENV_PYTHON 
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day.
 
 ## Done when
-The box reader's tests pass (hand-made records whose boxes are known); on night 7's specialists it gives the regime
+The box reader's tests pass (hand-made records whose boxes are known); rule 4 on the days of the shared boxes and
+the two variants of one idea both entering: their tests pass (`helper/test_update.py`, 2026-12-01); on night 7's specialists it gives the regime
 their idea names; a first version is built and judged on the unseen coins against (a) and (b).
 
 Steps 10 to 12: their tests pass on hand-made records (`helper/test_update.py`: a changed list builds a version, an

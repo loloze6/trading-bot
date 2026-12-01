@@ -1,5 +1,5 @@
 """combine, steps 10 and 11 of common/data_use.md (card: ../card.md, "Versions by rule"): a new portfolio version when
-the list of candidates changes, built by the card's rules 1 to 5 on each candidate's common record, then measured on
+the list of candidates changes, built by the card's rules 1 to 5 (rule 3 dropped, 2026-12-01) on each candidate's common record, then measured on
 the portfolio coins against holding the same coins (equal weight, the same days); ready for the final test when its
 Sharpe is above holding's.
 
@@ -87,25 +87,6 @@ def cells(rows, keys, data=bx.DATA):
                         "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"],
                         "days_held": res["days_held"]})
     return pd.DataFrame(out)
-
-
-def daily(r, records=COMMON):
-    """A book's daily return on a record: the mean over its coins of each coin's return that day."""
-    cr = cb.coin_returns(r, records)
-    return cr.ret.groupby(level="day").mean().dropna()
-
-
-def related_on(rows, records=COMMON):
-    """Rule 4 on the records' daily returns in place of the register's research returns (each read once)."""
-    seen = {}
-    def of(k):
-        if k not in seen:
-            seen[k] = daily(rows[k], records)
-        return seen[k]
-    def related(a, b):
-        j = pd.concat([of(a), of(b)], axis=1, join="inner").dropna()
-        return len(j) >= cb.MIN_DAYS and abs(j.corr().iloc[0, 1]) >= cb.RELATED
-    return related
 
 
 def coin_days(weights, rows, records=COMMON):
@@ -211,13 +192,13 @@ def write_index_line(name, line):
 
 
 def select(keys, rows, data=bx.DATA, c=None):
-    """Rules 1 to 5 on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
+    """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
     boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
         return c, {}, {}, {}, [f"not admitted (no record on this machine): {k}" for k in keys]
-    return (c, *cb.choose([rows[k] for k in keys], known, related=related_on(rows)))
+    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data)))
 
 
 def build(name, keys, rows, data=bx.DATA):
