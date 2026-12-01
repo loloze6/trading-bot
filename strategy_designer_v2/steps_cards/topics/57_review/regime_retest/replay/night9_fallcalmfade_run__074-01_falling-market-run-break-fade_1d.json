@@ -1,0 +1,315 @@
+{
+ "key": "night9_fallcalmfade_run/074-01_falling-market-run-break-fade_1d",
+ "trend": "falling",
+ "swing": null,
+ "bar": "1d",
+ "before": {
+  "step5": "inconclusive",
+  "t": 3.5355078202738857,
+  "direction_agrees": null,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.6855051430560953,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.13133994768258428,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "avg_daily_return_min",
+    "label": "Mean daily return, on days in a position",
+    "value": 0.0013697736693529777,
+    "threshold": 0.0005,
+    "comparison": "at least",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.5110549103050414,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.36914275449124406,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.046850034238758276,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 144,
+  "run_md_head": "# Backtest of 074-01_falling-market-run-break-fade_1d\n\n- Plan: `../../../../03_test_plan/night9_fallcalmfade_run/plans/074-01_falling-market-run-break-fade_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD, XRPUSD, ZEC"
+ },
+ "after": {
+  "step5": null,
+  "t": null,
+  "direction_agrees": null,
+  "step6": "profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.911466998018398,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.561805134904249,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.763872076096117,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.833668565285292,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.12236921226698737,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 144,
+  "run_md_head": "# Backtest of 074-01_falling-market-run-break-fade_1d\n\n- Plan: `../../plans/074-01_falling-market-run-break-fade_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD, XRPUSD, ZECUSD; 1d bars; folds A, B, C, D\n- Venue: Kra"
+ },
+ "seconds": 231.7,
+ "logs": [
+  "074-01_falling-market-run-break-fade_1d: BTCUSD 24/24; ETHUSD 24/24; LTCUSD 24/24; XMRUSD 24/24; XRPUSD 24/24; ZECUSD 24/24\n",
+  "074-01_falling-market-run-break-fade_1d: profitable enough (every measure passed)\n"
+ ],
+ "step6_result": {
+  "status": "profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.911466998018398,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.561805134904249,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.763872076096117,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.833668565285292,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.12236921226698737,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "decided_by": "every measure passed",
+  "informative": {
+   "daily_standard_deviation": 0.00786534124638135,
+   "yearly_return": 0.1340587158848916,
+   "years": 5.57,
+   "share_of_days_in_a_position": 0.2451894167167769,
+   "mean_daily_return_on_days_in_a_position": 0.0015304190590211815,
+   "regime": "falling",
+   "share_of_days_of_the_regime": 0.37959370006847754,
+   "regime_periods": 126
+  }
+ },
+ "regime_measures": {
+  "coin_days": 17524,
+  "days_in_position": 817,
+  "elements": {
+   "trend": {
+    "states": {
+     "rising": {
+      "share": 0.36,
+      "periods": 136,
+      "median_days": 35.0,
+      "mean_days": 46.4,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy": {
+      "share": 0.2604,
+      "periods": 186,
+      "median_days": 21.0,
+      "mean_days": 24.5,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "falling": {
+      "share": 0.3796,
+      "periods": 126,
+      "median_days": 35.0,
+      "mean_days": 52.8,
+      "days_in_position": 817,
+      "mean_return_a_day": 0.003615
+     },
+     "unknown": {
+      "share": 0.0,
+      "periods": 0,
+      "median_days": null,
+      "mean_days": null,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     }
+    },
+    "changes": 304,
+    "false_changes": 56,
+    "false_change_share": 0.1842
+   },
+   "agitation": {
+    "states": {
+     "calm": {
+      "share": 0.4574,
+      "periods": 134,
+      "median_days": 63.0,
+      "mean_days": 59.8,
+      "days_in_position": 475,
+      "mean_return_a_day": 0.004618
+     },
+     "agitated": {
+      "share": 0.3393,
+      "periods": 112,
+      "median_days": 44.0,
+      "mean_days": 53.1,
+      "days_in_position": 188,
+      "mean_return_a_day": -0.000151
+     },
+     "unknown": {
+      "share": 0.2033,
+      "periods": 157,
+      "median_days": 19.0,
+      "mean_days": 22.7,
+      "days_in_position": 154,
+      "mean_return_a_day": 0.005117
+     }
+    },
+    "changes": 259,
+    "false_changes": 22,
+    "false_change_share": 0.0849
+   },
+   "regime": {
+    "states": {
+     "rising calm": {
+      "share": 0.1338,
+      "periods": 78,
+      "median_days": 19.0,
+      "mean_days": 30.1,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "rising agitated": {
+      "share": 0.154,
+      "periods": 73,
+      "median_days": 27.0,
+      "mean_days": 37.0,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy calm": {
+      "share": 0.1132,
+      "periods": 95,
+      "median_days": 19.0,
+      "mean_days": 20.9,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy agitated": {
+      "share": 0.0896,
+      "periods": 80,
+      "median_days": 19.5,
+      "mean_days": 19.6,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "falling calm": {
+      "share": 0.2105,
+      "periods": 87,
+      "median_days": 27.0,
+      "mean_days": 42.4,
+      "days_in_position": 475,
+      "mean_return_a_day": 0.004618
+     },
+     "falling agitated": {
+      "share": 0.0957,
+      "periods": 57,
+      "median_days": 29.0,
+      "mean_days": 29.4,
+      "days_in_position": 188,
+      "mean_return_a_day": -0.000151
+     },
+     "unknown": {
+      "share": 0.2033,
+      "periods": 157,
+      "median_days": 19.0,
+      "mean_days": 22.7,
+      "days_in_position": 154,
+      "mean_return_a_day": 0.005117
+     }
+    },
+    "changes": 483,
+    "false_changes": 57,
+    "false_change_share": 0.118
+   }
+  }
+ },
+ "record": "replay_records/night9_fallcalmfade_run__074-01_falling-market-run-break-fade_1d.tar.gz"
+}
