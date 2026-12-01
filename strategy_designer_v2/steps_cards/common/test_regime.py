@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import regime as R  # noqa: E402
@@ -62,3 +63,79 @@ def test_the_measures_of_a_record(tmp_path):
         assert sum(r["days_in_position"] for r in e["states"].values()) == 200
     assert m["elements"]["trend"]["states"]["unknown"]["share"] == round(219 / 600, 4)
     assert "## The regime" in R.measures_md(m)
+
+
+# The regime's contract (common/regime.md): declared once, computed once in the record, read everywhere.
+def test_the_method_is_declared_on_one_line_and_read_back():
+    m = R.standard_method()
+    line = R.method_text(m)
+    assert line.startswith("standard {") and R.declared_method(line) == m
+    assert R.declared_method(None) == m and R.declared_method("") == m          # a plan made before: the standard
+    with pytest.raises(ValueError):
+        R.settings({"name": "other", "settings": {}})                           # a method not built is refused
+    wider = {"name": "standard", "settings": {"trend": {"mean": 100, "hold": 10}, "agitation": dict(R.AGITATION_DAYS)}}
+    assert R.components(1, wider)["regime_trend"]["params"] == {"period": 100, "max_bars": 10}
+    assert R.vetoes("rising", 1, wider) == [("regime_trend", [("gte", 10)])] and R.history_bars("rising", 1, wider) == 110
+
+
+def price_file(data, coin, n=700, seed=5):
+    days = pd.date_range("2018-01-01", periods=n, freq="D")
+    close = pd.Series(100 * np.cumprod(1 + np.random.default_rng(seed).normal(0.001, 0.03, n)), index=days)
+    pd.DataFrame({"timestamp": days.strftime("%Y-%m-%d"), "close": close.values}).to_csv(data / f"kraken_{coin}_1d.csv", index=False)
+    return close
+
+
+def test_step_4_appends_the_two_columns_and_the_engine_s_stay_as_they_were(tmp_path):
+    data = tmp_path / "data"; data.mkdir()
+    close = price_file(data, "AUSD")
+    rec = tmp_path / "rec"
+    rows = {"w1": range(300, 400), "w2": range(500, 600)}
+    raw = {}
+    for w, idx in rows.items():
+        d = rec / "AUSD" / w; d.mkdir(parents=True)
+        text = "timestamp,close,debug\n" + "".join(f"{close.index[i]:%Y-%m-%d},{close.iloc[i]},\"{{'a': 1, 'b': 2}}\"\n" for i in idx)
+        (d / "bars.csv.gz").write_bytes(gzip.compress(text.encode()))
+        raw[w] = text
+    assert R.write_columns(rec, "1d", None, data) == (200, 0)
+    want = R.coin_regime(close)
+    for w, idx in rows.items():
+        lines = gzip.decompress((rec / "AUSD" / w / "bars.csv.gz").read_bytes()).decode().splitlines()
+        assert lines[0] == "timestamp,close,debug,regime_trend,regime_agitation"
+        old = raw[w].splitlines()
+        assert all(l.startswith(o + ",") for l, o in zip(lines[1:], old[1:]))          # the engine's text unchanged
+        got = pd.read_csv(rec / "AUSD" / w / "bars.csv.gz")
+        assert got.regime_trend.tolist() == want.trend.iloc[list(idx)].tolist()
+        assert got.regime_agitation.tolist() == want.agitation.iloc[list(idx)].tolist()
+    assert R.write_columns(rec, "1d", None, data) == (0, 0)                             # written once
+
+
+def test_a_reader_reads_the_columns_and_an_older_record_gets_them_from_step_4_s_calculation(tmp_path):
+    data = tmp_path / "data"; data.mkdir()
+    close = price_file(data, "AUSD")
+    bars = pd.DataFrame({"timestamp": close.index[500:510].strftime("%Y-%m-%d"), "regime_trend": "rising",
+                         "regime_agitation": "calm"})
+    assert R.with_columns(bars, "AUSD", tmp_path, data) is bars                         # the record's own: read as is
+    old = bars.drop(columns=["regime_trend", "regime_agitation"])
+    got = R.with_columns(old, "AUSD", tmp_path, data)                                   # made before the contract
+    want = R.coin_regime(close).iloc[500:510]
+    assert got.regime_trend.tolist() == want.trend.tolist() and got.regime_agitation.tolist() == want.agitation.tolist()
+    assert R.in_regime(got, "rising").tolist() == (want.trend == "rising").tolist()
+    (tmp_path / "run.md").write_text("- Data: A as AUSD; 1d bars; fold A\n" + R.METHOD_LINE + R.method_text() + "\n")
+    assert R.record_bar(tmp_path) == "1d" and R.record_method(tmp_path) == R.standard_method()
+
+
+def test_an_existing_record_gets_the_same_columns_and_its_method_line(tmp_path):
+    """The one writer (write_record) on a record already on disk: the columns, and run.md's method line after its data
+    line; run twice, nothing more."""
+    data = tmp_path / "data"; data.mkdir()
+    close = price_file(data, "AUSD")
+    rec = tmp_path / "rec"; d = rec / "AUSD" / "w1"; d.mkdir(parents=True)
+    (d / "bars.csv.gz").write_bytes(gzip.compress("".join(["timestamp,close\n"] + [f"{close.index[i]:%Y-%m-%d},1\n" for i in range(480, 500)]).encode()))
+    (rec / "run.md").write_text("# Backtest of x\n\n- Plan: `nowhere.md`\n- Data: A as AUSD; 1d bars; fold A\n- Venue: v\n")
+    assert R.write_record(rec, data=data) == (20, 0)
+    assert R.write_record(rec, data=data) == (0, 0)
+    lines = (rec / "run.md").read_text().splitlines()
+    assert lines[4] == R.METHOD_LINE.strip() + " " + R.method_text() and lines.count(lines[4]) == 1
+    assert R.record_method(rec) == R.standard_method()
+    got = pd.read_csv(d / "bars.csv.gz")
+    assert got.regime_trend.tolist() == R.coin_regime(close).trend.iloc[480:500].tolist()

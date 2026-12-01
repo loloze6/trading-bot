@@ -42,7 +42,7 @@ for coin in sorted(d for d in os.listdir(record) if os.path.isdir(os.path.join(r
         if only is not None and f.split(os.sep)[-2] not in only:
             continue
         w = f.split(os.sep)[-2]
-        b = pd.read_csv(f, low_memory=False)
+        b = regime.with_columns(pd.read_csv(f, low_memory=False), coin, record)   # an older record: its columns in memory
         b["timestamp"] = pd.to_datetime(b["timestamp"], utc=True)
         data["bars"].setdefault(coin, {})[w] = b
         tf = os.path.join(os.path.dirname(f), "trades.json.gz")
@@ -125,7 +125,7 @@ def run_explore(python, record, code, only=None):
     with tempfile.TemporaryDirectory() as tmp:
         script, runner = Path(tmp) / "explore.py", Path(tmp) / "runner.py"
         script.write_text(code)
-        runner.write_text(RUNNER)
+        runner.write_text(f"import sys; sys.path.insert(0, {str(STEPS / 'common')!r}); import regime\n" + RUNNER)   # the record's regime columns
         r = subprocess.run([python, "-I", str(runner), str(record), str(script), str(ROW_CAP), str(CHAR_CAP)]
                            + ([",".join(only)] if only else []), cwd=tmp,
                            capture_output=True, text=True, timeout=1200)

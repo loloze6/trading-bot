@@ -97,3 +97,17 @@ def test_the_idea_s_regime_is_built_by_code_and_holds_nothing_outside_it():
     full = {"strategies": {"regimes": {r: {"components": []} for r in ("unknown", "trending", "mean_reversion", "chop")}}}
     with pytest.raises(ValueError):
         m.add_regime(full, "rising calm", "1d")
+
+
+def test_the_plan_declares_the_regime_method_once():
+    """common/regime.md, the regime's contract, rule 1: every plan's header names the method; its settings build the
+    regime's components."""
+    import copy
+    assert "f\"{R.METHOD_FIELD}: {R.method_text(METHOD)}\\n\"" in Path(m.__file__).read_text()
+    assert m.METHOD == m.R.standard_method()
+    cfg = {"regime_detector": {"mode": "threshold_rules", "components": [], "rules": [], "default_regime": "unknown"},
+           "strategies": {"regimes": {"unknown": {"components": [{"id": "a", "class": "X"}]},
+                                      "trending": None, "mean_reversion": None, "chop": None}}}
+    other = {"name": "standard", "settings": {"trend": {"mean": 100, "hold": 10}, "agitation": dict(m.R.AGITATION_DAYS)}}
+    c = m.add_regime(copy.deepcopy(cfg), "rising", "1d", other)["regime_detector"]
+    assert c["components"][0]["params"] == {"period": 100, "max_bars": 10} and c["vetoes"][0]["rules"] == [{"op": "lt", "value": 10}]

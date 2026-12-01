@@ -12,7 +12,8 @@ First, it checks that the test matches its plan. From the plan's Fidelity lines,
 and the side the idea expects (from the outcome: a rise means long, a fall means short). Using the raw values of the
 config's components (the record's `last_history_value` columns) and the prices, compute on which bars that situation
 holds. Compare with the bars where `forecast` is not zero, and with its sign. Do not take the side from the plan's
-Forecast line or from the config: the check is whether they do what the Fidelity says. If fewer than 90 % of the active
+Forecast line or from the config: the check is whether they do what the Fidelity says. The regime the plan names (its `Regime:`
+line), if any, is not part of this check: code checks it from the record's regime columns. If fewer than 90 % of the active
 bars are bars of the situation, on the expected side, the test does not match its plan: return status "mismatch", with
 the agreement share, and do not apply the criterion.
 
@@ -44,6 +45,9 @@ The function returns a dict, and only plain numbers, strings, lists and dicts:
   "decided_by": <the plan's confirm, reject or inconclusive rule the numbers meet, or the minimum count not reached, in one sentence>,
   "reading": <the literal choices you made, in one sentence, or "none">
 }
+
+Never compute a regime (a trend or an agitation) from prices: each bar's regime is in the record, in the columns
+`regime_trend` and `regime_agitation`. When the plan needs a bar's regime, read those columns.
 
 Use only pandas, numpy and scipy. The function must be deterministic: no randomness without a fixed seed. It reads
 nothing but `bars`: no files, no network.

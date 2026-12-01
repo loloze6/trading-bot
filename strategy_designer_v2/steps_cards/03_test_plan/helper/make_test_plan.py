@@ -198,10 +198,13 @@ def add_side(config, side):
 # the bar to a flat regime slot (the guide's vetoes, evaluated before the model's own rules); inside the regime the
 # model's regimes and forecast are unchanged. The two components and their settings are common/regime.py's, in days
 # converted to bars. Why this cannot leak: both components read closes up to the bar being decided.
+# The regime's method is declared once, here, for every plan (common/regime.md, the regime's contract, rule 1): the
+# plan's `regime-method:` header line; its settings build the components, and step 4 computes the record's columns by it.
+METHOD = R.standard_method()
 OPPOSITE = {"gt": "lte", "gte": "lt", "lt": "gte", "lte": "gt"}
 
 
-def add_regime(config, regime, bar):
+def add_regime(config, regime, bar, method=None):
     name = R.regime_name(regime)
     if not name:
         return config
@@ -211,8 +214,8 @@ def add_regime(config, regime, bar):
     if flat is None:
         raise ValueError("the config uses all four regimes: none is left flat for the bars outside the idea's regime")
     n = bars_per_day(bar)
-    parts = R.vetoes(name, n)
-    built = R.components(n)
+    parts = R.vetoes(name, n, method)
+    built = R.components(n, method)
     rd.setdefault("components", []).extend(built[cid] for cid, _ in parts)
     vetoes = [{"id": cid, "transforms": [{"op": "identity"}], "rules": [{"op": OPPOSITE[op], "value": v}], "result": flat}
               for cid, conds in parts for op, v in conds]
@@ -279,7 +282,8 @@ def main():
     fit = ("exact" if all(v == "kept" for v in result["status"].values()) else "adapted") if out == "plan" else None
     head = ("---\n" + f"idea: {idea_id}\n" + f"brief: {fields['brief']}\n"
             + "".join(f"data-{k}: {v}\n" for k, v in data.items()) + f"outcome: {out}\n"
-            + (f"fit: {fit}\n" if fit else "") + f"catalogue: {catalogue_version(REF / 'component_catalogue.md')}\n" + "---\n")
+            + (f"fit: {fit}\n" if fit else "") + f"catalogue: {catalogue_version(REF / 'component_catalogue.md')}\n"
+            + f"{R.METHOD_FIELD}: {R.method_text(METHOD)}\n" + "---\n")
     fid = result["fidelity"]
     body = ("Fidelity:\n" + "".join(f"- {p.capitalize()}: {fid[p]}\n" for p in PARTS)
             + f"- Verdict transfer: {fid['verdict-transfer']}\n")
@@ -287,7 +291,8 @@ def main():
     stale = args.plans_dir / f"{plan_id}_config.json"
     if out == "plan":
         side, regime = brief_side(brief_text), R.regime_name(fields.get("regime"))
-        config = add_regime(add_side(add_holding(add_sizing(result["config"], data["bar"]), result["horizon"]), side), regime, data["bar"])
+        config = add_regime(add_side(add_holding(add_sizing(result["config"], data["bar"]), result["horizon"]), side), regime,
+                            data["bar"], METHOD)
         write_atomic(stale, json.dumps(config, indent=2) + "\n")
         body += (f"Forecast: {result['forecast']}\nConfig: {plan_id}_config.json\n"
                  + (f"Side: {side} (the brief): each component's forecast capped at 0 by step 3's code\n" if side in SIDE_CLIP else "")

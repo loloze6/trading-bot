@@ -33,10 +33,16 @@ What it does, in order:
      --windows), or in the window's folder when its windows ran once per window. It drops tradesxl.xlsx and
      portfolio_states.csv, which repeat what bars.csv and trades.json hold.
      Windows are named w1..wN in the folds' order.
-  5. Writes run.md for the plan and its line in the backtests folder's INDEX.md; run.md ends with the regime's
-     measures (common/regime.md, A regime's measures), also kept as regime_measures.json beside it.
+  5. Writes each bar's regime in the record (common/regime.md, the regime's contract): the coin's trend and agitation
+     states by the method the plan declares (its `regime-method:` header line; a plan without one declares the
+     standard method), two columns appended to every window's bars.csv.gz (regime_trend, regime_agitation), computed
+     by common/regime.py from the coin's price file with the history before the window; run.md's header names the
+     method.
+  6. Writes run.md for the plan and its line in the backtests folder's INDEX.md; run.md ends with the regime's
+     measures (common/regime.md, A regime's measures), read from those columns, also kept as regime_measures.json.
 
-This script does not open the price data itself: only the engine reads bars.
+This script does not open the price data itself except for the regime's columns (step 5): only the engine reads bars
+to trade. Why the columns cannot leak: a bar's states use closes up to that bar's close (common/regime.py).
 """
 import argparse, gzip, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -241,7 +247,8 @@ def run_part(python, config_path, proto, numbers, cdir, pdir):
 
 
 def regime_section(dest):
-    """The regime's measures of the record (common/regime.py), written as regime_measures.json; run.md's section."""
+    """The regime's measures of the record (common/regime.py, read from its columns), written as regime_measures.json;
+    run.md's section."""
     m = regime.record_measures(dest, coin_rules.DATA)
     if m is None:
         return ""
@@ -301,6 +308,9 @@ def main():
         print(f"not run ({outcome}): {plan_id}")
         return
     config_path = plan_path.with_name(plan_id + "_config.json")
+    # The regime's method, declared once by step 3 in the plan's header (common/regime.md, the regime's contract).
+    method = regime.declared_method(h.get(regime.METHOD_FIELD))
+    method_line = regime.method_line(method)
     # Rerun only when what the engine reads has changed: the config (labels and default-valued params aside) and the
     # data (coins, bar size, fold).
     # The plan's other fields (fidelity, forecast in words, criterion) do not change the backtest.
@@ -308,6 +318,7 @@ def main():
     if (not args.force and (dest / "config.json").exists() and (dest / "run.md").exists()
             and canonical(json.loads((dest / "config.json").read_text())) == canonical(json.loads(config_path.read_text()))
             and data_line in (dest / "run.md").read_text() and f"; {bar} bars; {period}\n" in (dest / "run.md").read_text()
+            and method_line in (dest / "run.md").read_text()
             and index_path.exists() and any(l.startswith(plan_id + ": ran") for l in index_path.read_text().splitlines())):
         print(f"unchanged, record kept: {plan_id}")
         return
@@ -377,10 +388,11 @@ def main():
         else:
             summary.append(f"{symbol} not run ({failed[0][1] if failed else 'no window'})" + lo)
     venue = proto["venue"]["label"] if proto else ""
+    regime.write_record(dest, bar, method, coin_rules.DATA)   # computed once, written in the record (the contract, rule 2)
     write_atomic(dest / "run.md", f"# Backtest of {plan_id}\n\n"
                  f"- Plan: `{os.path.relpath(plan_path, dest)}`\n- Config: `config.json` (a copy of the plan's config)\n"
                  f"- Data: {instruments} as {', '.join(f'{b}USD' for b in coins(instruments))}; {bar} bars; {period}\n"
-                 f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, unchanged; warm-up loaded before each window\n\n"
+                 + method_line + f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, unchanged; warm-up loaded before each window\n\n"
                  + "\n".join(report) + "\n" + regime_section(dest))
     # "ran" when a coin ran at least one window (a coin with a window not run, a "(1 not run: ...)" in its summary, still ran)
     ran = any(rows for _, rows, _ in results)

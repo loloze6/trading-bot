@@ -7,8 +7,9 @@ Option: --checks-dir (default: ../checks next to this folder).
 
 Definitions (the same for every backtest):
 - The days of the strategy's regime (common/regime.md, common/measures.md; A18, operator 2026-11-30): for each coin,
-  the days of the record the coin is in the regime the idea names (its plan's `Regime:` line; regime.py), whether the
-  book holds a position or not. An idea that names no regime: every day. A day of the regime carries the return from
+  the days of the record the coin is in the regime the idea names (its plan's `Regime:` line), whether the book holds
+  a position or not. A day's regime is the record's columns (regime_trend, regime_agitation, written by step 4) at the
+  day's last bar: read, never computed here (common/regime.md, the regime's contract). An idea that names no regime: every day. A day of the regime carries the return from
   its close to the next close (the position its close decided). Every measure below is read on those days only; with
   no regime named, every day, exactly as before.
 - The book of one coin in one window: the backtest's value after each rebalance and its fees
@@ -32,16 +33,14 @@ Definitions (the same for every backtest):
   window together.
   Per day, not per bar (2026-11-18): the same value on daily bars, and a rule that means the same on any bar size.
 
-Why this cannot leak: a day's regime uses closes up to that day's close (regime.py), read from the coin's own daily
-price file with the history before the window; it only selects which of the record's finished daily returns are
-read, the return that follows the day's close.
+Why this cannot leak: a day's regime is the record's, computed by step 4 from closes up to that bar's close; it only
+selects which of the record's finished daily returns are read, the return that follows the day's close.
 """
 import argparse, gzip, json, math, os, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from lib import write_atomic  # noqa: E402  (shared helpers, common/lib.py)
-import regime as R  # noqa: E402  (the regime's rule, common/regime.py)
-from coins import DATA  # noqa: E402  (the price files)
+import regime as R  # noqa: E402  (the regime's names and the record's columns, common/regime.py)
 
 import numpy as np
 import pandas as pd
@@ -99,10 +98,15 @@ def load(record, regime=None):
         if not wins:
             continue
         coins.append(coin.name)
-        inside = R.in_regime(R.daily_regime(coin.name, DATA), regime) if regime else None
         for f in wins:
             w = int(f.parent.name[1:])
-            d = pd.read_csv(f, usecols=["timestamp", "close", "postRebalance_total_value", "postRebalance_current_allocation"])
+            d = pd.read_csv(f, usecols=lambda c: c in ("timestamp", "close", "postRebalance_total_value",
+                                                       "postRebalance_current_allocation") + tuple(R.COLUMNS.values()))
+            inside = None
+            if regime:   # the day's regime: the record's columns at the day's last bar
+                d = R.with_columns(d, coin.name, record)
+                t = pd.to_datetime(d["timestamp"], utc=True).dt.tz_localize(None).dt.normalize()
+                inside = pd.Series(R.in_regime(d, regime).to_numpy(), index=t.to_numpy()).groupby(level=0).last()
             book.setdefault(w, []).append(daily(d["postRebalance_total_value"], d["timestamp"], inside).rename(coin.name))
             hold.setdefault(w, []).append(daily(d["close"], d["timestamp"], inside).rename(coin.name))
             bars += len(d)

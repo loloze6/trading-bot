@@ -3,8 +3,10 @@
 (Shared definition. **Status: in force since 2026-11-29 (B23, built; awaiting the designer's proof).** It replaces
 `market_profile.md` (the 60-day return and the 30-day swing; removed, git keeps it). Asked by the operator on
 2026-11-29: "a regime is reassessed at every bar and stable over the mid term"; "think business definition, standard".
-Read by steps 1, 2, 3 and 7 (their prompts), step 3's code (it builds it), step 4's code (its measures), the regime
-map, the target box and the combination's boxes. **The one calculation is `regime.py`.**)
+Read by steps 1, 2, 3 and 7 (their prompts), step 3's code (it builds it and declares its method), step 4's code (it
+writes each bar's regime in the record, and its measures), steps 5 and 6 (they read the record's columns), the regime
+map, the target box and the combination's boxes. **The one calculation is `regime.py`; how it travels through the
+steps: "The regime's contract" below.**)
 
 ## Business objective, one question
 **What kind of period is this coin in, so that a strategy acts only in the kind of period its idea was written for?**
@@ -84,8 +86,57 @@ that sends the bar to a regime slot with no position (the bot's four regime slot
 the config's own slots and forecast apply unchanged. Before the detector has its history (220 days for the trend, 475
 for the agitation) it is not ready and no position is held: the unknown regime.
 
+## The regime's contract: how a regime travels through the steps
+(Asked by the operator on 2026-11-30, from `runs/REGIME_RETEST_RUN.md`, "Found during the run": step 5's programs each
+recomputed the regime from prices, 424 of 466 with the old 60-day rule; step 6 recomputed it from the price file.
+"Step 5 is mechanical"; "the verdict's calculation must not depend on how a regime is defined"; "standard, not complex,
+structured, clean". Built by `runs/REGIME_CONTRACT_RUN.md`.)
+
+**Business objective, one question: which bars of a strategy are in which regime, said once, and read the same way by
+every step?**
+
+**What it is: the regime of a strategy's bars is a fact of its backtest record, like its prices: decided by one method
+named once, computed once, and read by every later step, never computed again.** Why: a verdict, a profitability check
+or a measure that computes its own regime measures the idea against its own definition, not the strategy's; when the
+rule changes, every such copy is silently wrong (the 424 programs above).
+
+Three rules:
+1. **Declared once.** The regime's method is declared in one place per strategy, its plan: the plan's header line
+   `regime-method: <name> <settings>` (for example `regime-method: standard {"trend": {"mean": 200, "hold": 20},
+   "agitation": {"swing": 90, "year": 365, "hold": 20}}`), written by step 3's code with the plan and the config, for
+   every plan. Today there is one method, `standard`, the rule above; its settings are the rule's numbers, in days
+   (converted to bars by the bar size). The config's regime components are built from it. The declaration is what
+   would change tomorrow (another method, or other settings chosen by a strategy), nothing else.
+2. **Computed once, written in the record.** Step 4 computes, after the engine, for every bar of every coin of the
+   record, the coin's trend and agitation states by the declared method (`regime.py`, `write_record`), from the
+   coin's price file with the history before the window, and writes them in the record: **two columns,
+   `regime_trend` and `regime_agitation`, appended to every window's `bars.csv.gz`**, after the engine's own columns,
+   which stay as the engine wrote them; `run.md`'s header names the method (`- Regime method: standard {...}`). Why in
+   the bars: the bars are the one table every reader already reads, one row per bar, window by window; a state beside
+   its bar needs no join and cannot fall out of step with it; and the bars are rebuilt from the plan with the record,
+   so the columns travel with them. Every record holds them, whether its idea names a regime or not (a record always
+   says its bars' regimes: one rule). **Why this cannot leak:** a bar's states use closes up to that bar's close.
+3. **Read everywhere, recomputed nowhere.** Every later step reads the regime from the columns, through `regime.py`
+   (`with_columns`, `in_regime`): step 5 (the model's program reads the columns and never computes a regime; the part
+   "the strategy acts in its regime" of the situation check is done by step 5's code from the columns), step 6 (the
+   days of the regime: the columns at each day's last bar), step 4's regime measures, step 7's explorations (they see
+   the columns in the bars), the chart file (it carries them). A regime is computed only by step 4 and step 3's
+   config (the engine's own detector, which acts on it).
+
+**A record made before the contract** (no columns, no method line; 2026-11-30): one rule for every reader: it gets
+the columns from step 4's own calculation (`with_columns`: `bar_states`, the standard method, the record's bar size),
+in memory, never written back. Why: such a record declares nothing, and the standard method is the only one there has
+been since B23, the one step 4 would have written; nothing stored is rewritten; refusing would leave every earlier
+record unreadable. A record built before B23 (the market profile's rule) is then read with today's rule, as A18
+already read it. Step 4 itself reruns a record that lacks its plan's method line (its keep check compares it). To make such a record hold its columns for good, without rerunning the engine:
+`04_backtest/helper/write_regime.py RECORD`, the same writer step 4 calls (`write_record`: the columns, and `run.md`'s
+method line after its data line; the designer, 2026-11-30, for the 466 replayed records kept on data branches).
+
+**What the contract does not do:** it does not choose a method (the research may, later, per strategy), nor change the
+engine: the columns are written by the workflow's step 4, not by the bot.
+
 ## A regime's measures, after a backtest
-Computed from a backtest's record, for every backtest, by one shared calculation (`regime.py`, `record_measures`),
+Computed from a backtest's record (its regime columns, the contract above), for every backtest, by one shared calculation (`regime.py`, `record_measures`),
 written by step 4 at the end of the backtest's `run.md` and in `regime_measures.json` beside it (it also answers topic
 4, "record the regime detector's values"). Read on the record's coin-days (the position at each day's close, as the
 boxes read them) and each coin's daily regime that day; per element (the trend, the agitation, the combined regime):
@@ -96,7 +147,7 @@ boxes read them) and each coin's daily regime that day; per element (the trend, 
 | False changes | the share of changes followed by a change back within the rule's holding length (20 days) |
 | The strategy in each regime | its days in a position and its mean return a day there (the next day's return of the position held at the close) |
 Readable by steps 5, 6 and 7 (is the strategy acting where its idea says, and earning there?) and by the portfolio. No
-gate, no verdict. On bars other than daily, the measures still read the daily regime (the day's close).
+gate, no verdict. On bars other than daily, the measures read the record's columns at each day's last bar.
 
 ## Terms built on it (carried over from `market_profile.md`, the word "profile" becoming "regime")
 - **An idea's regime:** the regime an idea names as the place its effect lives ("in a falling, agitated market, a
@@ -104,7 +155,7 @@ gate, no verdict. On bars other than daily, the measures still read the daily re
   trend and its agitation (one of the six regimes), or its trend only ("in a choppy market": calm or agitated), or its
   agitation only ("in an agitated market": any trend). An idea that names none acts in every regime.
 - **The days of a strategy's regime** (operator, 2026-11-30; topic 58, A18): for each coin, the days the coin is in
-  the regime the idea names (its trend, its agitation, or both, by `regime.py`), whether the strategy holds a position
+  the regime the idea names (its trend, its agitation, or both: the record's columns at the day's last bar), whether the strategy holds a position
   that day or not. An idea that names no regime: every day. A **period** of the regime: consecutive days of one coin in
   it (in a backtest record, cut at the windows' edges, as the regime's measures cut them). Step 6 judges a strategy on
   these days (`measures.md`); the portfolio stays on calendar days. Why: a regime specialist is idle outside its regime

@@ -19,6 +19,7 @@ def no_regime_measures(monkeypatch):
     """The runner's tests use made-up bars without the engine's columns: the regime's measures (common/regime.py,
     proven on real records) are left out of them, except in the test that asks for them."""
     monkeypatch.setattr(rb.regime, "record_measures", lambda record, data: None)
+    monkeypatch.setattr(rb.regime, "write_record", lambda record, bar, method, data: (0, 0))   # proven in test_regime.py
 
 
 def test_the_regime_measures_end_run_md_and_are_kept_beside_it(tmp_path, monkeypatch):
