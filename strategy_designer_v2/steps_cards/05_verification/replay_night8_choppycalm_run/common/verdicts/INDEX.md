@@ -1,0 +1,1 @@
+058-02.b1.b2.b1.b2.b1.b1_convex-range-edge-continuation_1d: inconclusive (fit: exact) [main: 0.00104536; t of OLS slope, clustered by day 1.17745; non-overlapping grid cases with a non-zero forecast 375, days 136, top third cases 125, bottom third cases 125]
