@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess position gain per day (position x (next-day return - coin mean), summed across coins per day)",
+    "value": 0.01190327525542262,
+    "statistic": {
+      "name": "t of the mean (day sums)",
+      "value": 2.4457641942512134
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 100 distinct days with a position"
+  },
+  "supporting_check": {
+    "name": "slope of excess next-day return on forecast",
+    "value": 0.0006442684089824651,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with a position": 763,
+    "position bars (coin-days)": 3291
+  },
+  "decided_by": "The mean excess position gain is above 0 with t >= 2 and the slope on the forecast is above 0.",
+  "reading": "The situation is read as 'the coming bar (this bar's start + 1 day, UTC) is a Friday or Saturday', i.e. a Thursday or Friday close, with a long (positive) forecast. The rising regime is left to code, as the task says. Bars with a position are rows with a non-zero, non-missing postRebalance_current_allocation. The coin's mean daily return is the mean of all in-window close-to-close returns over all its windows. The main value and its t are the mean and ordinary t of the per-day sums of excess position gains across coins. The slope is an OLS fit of the per-case excess next-day return (unweighted) on the forecast.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 3573,
+    "in_regime": 3573,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
