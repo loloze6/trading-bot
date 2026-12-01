@@ -1,0 +1,7 @@
+067-01.b1.b1.b2.b1_calm-choppy-stretch-carry_1d: profitable enough [Sharpe 1.228; Sharpe minus holding's Sharpe 0.8317; Calmar 2.217]
+077-01.b1.b1.b1_extreme-swing-scaled-moves-carry_1d: profitable enough [Sharpe 1.048; Sharpe minus holding's Sharpe 0.6519; Calmar 1.266]
+077-01.b1.b1_graded-swing-rise-carries-on_1d: profitable enough [Sharpe 1.148; Sharpe minus holding's Sharpe 0.7516; Calmar 1.334]
+077-01.b1.b2.b1_choppy-calm-large-rises-carry_1d: profitable enough [Sharpe 0.7986; Sharpe minus holding's Sharpe 0.4026; Calmar 0.9017]
+077-01.b1.b2_choppy-calm-swing-momentum_1d: profitable enough [Sharpe 0.9445; Sharpe minus holding's Sharpe 0.5485; Calmar 0.8918]
+077-01.b1_swing-rise-carry-more-coins_1d: profitable enough [Sharpe 0.7986; Sharpe minus holding's Sharpe 0.4026; Calmar 0.9017]
+077-01_choppy-calm-swing-rise-carries_1d: profitable enough [Sharpe 1.312; Sharpe minus holding's Sharpe 0.8669; Calmar 1.863]
