@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 5-bar forward return minus drift on the forecast",
+    "value": 0.00044139883998213286,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.2849703754672028
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases": 1556,
+    "distinct days": 438
+  },
+  "decided_by": "Inconclusive rule met: t 1.28 is between -2 and 2.",
+  "reading": "The situation is a non-zero raw scaled move with the forecast on its sign; calm is not checked (the code's regime); the drift is the mean 5-bar return on all grid bars of all windows of the coin; the regression has an intercept and its t uses standard errors clustered by UTC day (CR1 correction).",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 7984,
+    "in_regime": 7984,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.285 (not below 1), 1556 cases (30 needed)",
+    "t_in_idea_direction": 1.2849703754672028,
+    "cases": 1556
+  }
+}

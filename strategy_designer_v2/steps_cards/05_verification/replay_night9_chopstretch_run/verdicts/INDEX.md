@@ -1,0 +1,7 @@
+067-01.b1.b1.b2.b1_calm-choppy-stretch-carry_1d: inconclusive (fit: exact) [main: 0.000814221; OLS slope t, clustered by day 1.11582; grid cases with a nonzero forecast 412, long cases 217, short cases 195, days 132]
+077-01.b1.b1.b1_extreme-swing-scaled-moves-carry_1d: no effect (fit: adapted) [main: 0.00749632; t of weighted mean, cases of one day together 0.726948; grid cases 584, distinct days 191]
+077-01.b1.b1_graded-swing-rise-carries-on_1d: inconclusive (fit: exact) [main: 0.00106129; t with deviations summed per day 1.13898; grid cases with forecast > 0 301, distinct days of grid cases with forecast > 0 122, in-profile grid cases 587]
+077-01.b1.b2.b1_choppy-calm-large-rises-carry_1d: inconclusive (fit: adapted) [main: 0.0286116; t of the mean, cases of one day taken together 1.89104; cases 94, distinct days 77]
+077-01.b1.b2_choppy-calm-swing-momentum_1d: no effect (fit: exact) [main: 0.000398649; slope t (day-clustered) 0.817849; grid cases with nonzero forecast 587, long cases 301, short cases 286, days with cases 191]
+077-01.b1_swing-rise-carry-more-coins_1d: inconclusive (fit: adapted) [main: 0.0286116; t of the mean, cases of one day taken together 1.89104; days with cases 77, cases 94]
+077-01_choppy-calm-swing-rise-carries_1d: no effect (fit: exact) [main: 0.0034905; t of the mean, cases grouped by day 0.237006; case-days 82, cases 96]

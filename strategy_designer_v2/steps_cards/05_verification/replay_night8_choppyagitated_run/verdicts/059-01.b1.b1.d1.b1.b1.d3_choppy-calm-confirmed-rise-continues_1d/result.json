@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 7-bar forward return on forecast (pooled, grid cases with forecast > 0)",
+    "value": 0.0013977974178778685,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.0689241001908403
+    },
+    "threshold": "confirm if t >= 2 with mean excess return > 0; reject if t <= -2; at least 100 independent grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 7-bar forward return over the same cases > 0",
+    "value": 0.002651077430953403,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases": 292
+  },
+  "decided_by": "Slope t is between -2 and 2 (the plan's inconclusive rule).",
+  "reading": "Situation = recorded signal_rise raw value > 0 (recomputed from closes inside the window when not recorded; active bars where it cannot be known are left out) with a long forecast; the coin's mean 7-bar return is the mean of its non-overlapping grid returns over all its windows; cases are grid bars (positions 0,7,14,... of each window) with forecast > 0 and a 7-bar forward return inside the window; the slope t is the OLS t of excess return on forecast, pooled across coins; fewer than 100 cases gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2228,
+    "in_regime": 2228,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.069 (not below 1), 292 cases (30 needed)",
+    "t_in_idea_direction": 1.0689241001908403,
+    "cases": 292
+  }
+}

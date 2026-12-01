@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-day return of long cases over the coin's mean 5-day return",
+    "value": 0.005246636398391257,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 0.7623219205390868
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases (and slope > 0); reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of excess 5-day return on forecast > 0",
+    "value": 0.0009395526060524422,
+    "passed": true
+  },
+  "counts": {
+    "cases": 211,
+    "days": 173
+  },
+  "decided_by": "The t lies between -2 and 2 (or is not computable): inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.762 (below 1), 211 cases (30 needed).",
+  "reading": "A case is a long bet (forecast rising at least 2 points from its lowest level since its last bet, from 0 after flat), taken once per 5-bar grid cell of its window at the cell's first bet bar, its forecast being that bar's forecast, and cases whose 5-bar return leaves the window are dropped; the coin's mean 5-day return is over the grid returns of all its windows, and the clustered t uses per-UTC-day summed deviations with a G/(G-1) correction.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 313,
+    "in_regime": 313,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.762 (below 1), 211 cases (30 needed)",
+    "t_in_idea_direction": 0.7623219205390868,
+    "cases": 211
+  }
+}

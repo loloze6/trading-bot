@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar forward return minus coin's mean 5-bar return on forecast (non-overlapping grid, active bars)",
+    "value": 8.017276428221705e-05,
+    "statistic": {
+      "name": "t of the OLS slope, standard errors clustered by day",
+      "value": 0.20408107742762846
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 on >= 100 cases and timing gain > 0; reject: slope < 0 with t <= -2 on >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "book's timing gain (mean daily gross return minus gain from the market's own rise, choppy-calm days)",
+    "value": 0.0015659409283417622,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 825,
+    "days of the cases": 267,
+    "active bars": 4207
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.204 (below 1), 267 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with a non-zero forecast and a 5-bar return inside the window, the coin's mean 5-day return is the mean over all its windows' grid returns, the slope comes from OLS with an intercept and day-clustered (CR1) standard errors, the timing gain is read on the coin-days of the choppy calm regime from the regime columns using the position after each bar's trade times the next close-to-close return (before costs), and the plan's 'fewer than 100 grid cases' minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 4207,
+    "in_regime": 4207,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.204 (below 1), 267 cases (30 needed)",
+    "t_in_idea_direction": 0.20408107742762846,
+    "cases": 267
+  }
+}

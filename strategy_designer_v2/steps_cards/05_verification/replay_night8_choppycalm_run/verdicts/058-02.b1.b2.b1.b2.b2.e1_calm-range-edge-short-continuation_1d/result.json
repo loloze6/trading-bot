@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 2-bar drift-adjusted forward return on range_pos post_pipeline_value",
+    "value": 1.8827758330571216,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.8827758330571216
+    },
+    "threshold": "t >= 2 (with timing gain > 0) confirms; t <= -2 rejects; between is inconclusive"
+  },
+  "supporting_check": {
+    "name": "book mean daily return minus market-rise gain (timing gain), before costs",
+    "value": 0.001563787453425915,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 7211,
+    "distinct days": 1159
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Regression with an intercept, day-clustered sandwich errors with the G/(G-1)(N-1)/(N-K) correction, the normal drift being the coin's mean 2-bar return on all grid bars of all its windows; the timing gain uses position x next close-to-close return (before costs) on calm coin-days (the book on the days of its regime), averaged over coins per day then over days, minus position x the coin's all-window mean daily return averaged the same way; the situation side is the sign of the close's 20-bar high-low range position minus one half, from prices, or from last_history_value against its mid-range level where 20 bars are not in the window.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 14604,
+    "in_regime": 14604,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.883 (not below 1), 7211 cases (30 needed)",
+    "t_in_idea_direction": 1.8827758330571216,
+    "cases": 7211
+  }
+}

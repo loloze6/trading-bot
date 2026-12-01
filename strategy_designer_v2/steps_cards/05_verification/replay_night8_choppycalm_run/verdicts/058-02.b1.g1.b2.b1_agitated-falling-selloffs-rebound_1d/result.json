@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess next-day return of bars with forecast > 0",
+    "value": 0.006099432984024702,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day pooled",
+      "value": 2.2651768842504616
+    },
+    "threshold": "confirm: positive with t >= 2 and top-minus-bottom third > 0; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third by forecast, mean excess next-day return",
+    "value": 0.0033400234666218368,
+    "passed": true
+  },
+  "counts": {
+    "cases": 778,
+    "distinct days": 471
+  },
+  "decided_by": "The weighted mean excess return is positive with t >= 2 and the top third beats the bottom third (confirm rule).",
+  "reading": "The plan's situation is read as a down day (raw scaled return < 0) taken long; the t is the weighted mean over a day-clustered standard error (forecast-weighted deviations summed per day, with a G/(G-1) correction); thirds are by sorted forecast, split as evenly as possible, compared on unweighted mean excess return; the coin's mean daily return is over all its in-window daily returns; the plan's minimum of 100 cases on 60 days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 788,
+    "in_regime": 788,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.003259 on the check folds against +0.006099 on every fold",
+    "main": 0.0032589296095457752,
+    "statistic": 1.0515600137393786,
+    "counts": {
+      "cases": 467,
+      "distinct days": 315
+    }
+  }
+}

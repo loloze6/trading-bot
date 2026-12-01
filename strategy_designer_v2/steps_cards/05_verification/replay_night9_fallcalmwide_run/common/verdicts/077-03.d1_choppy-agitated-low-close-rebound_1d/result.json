@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return over cases (forecast rise >= 2 on long side)",
+    "value": 0.0059570146096547425,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 1.6775359495203999
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2; min 200 cases on 100 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast, forecast > 0",
+    "value": 0.0007598841908637731,
+    "passed": true
+  },
+  "counts": {
+    "cases": 853,
+    "distinct days": 524
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean): inconclusive.",
+  "reading": "Cases are forecast rises of >= 2 points from the lowest positive forecast since the last bet (reset to 0 when flat), every bar being a 1-bar grid cell; the coin mean is the mean of all its 1-bar returns across windows; the weighted mean's t uses weighted deviations summed per UTC day (cluster SE with D/(D-1)); the slope uses all bars with forecast > 0 and a next-day return.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1312,
+    "in_regime": 1312,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.678 (not below 1), 853 cases (30 needed)",
+    "t_in_idea_direction": 1.6775359495203999,
+    "cases": 853
+  }
+}

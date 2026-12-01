@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, bars with forecast > 0",
+    "value": 0.0003278492985518315,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3354026543475261
+    },
+    "threshold": "slope t >= 2 (with mean excess > 0 and >= 100 cases) confirms; slope t <= -2 or mean excess t <= -2 (>= 100 cases) rejects"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return above 0 (t 3.370)",
+    "value": 0.004948782413830745,
+    "passed": true
+  },
+  "counts": {
+    "cases with forecast > 0": 778
+  },
+  "decided_by": "A slope t between -2 and 2 (or not computable) with at least 100 cases.",
+  "reading": "Situation bars are those whose raw scaled_fall value is below 0 (a fall), expected side long; cases are all bars of all coins pooled with forecast > 0 and a next bar in the same window, regressed by OLS with intercept, and the coin's mean daily return is the mean of all its 1-bar returns over all windows.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 788,
+    "in_regime": 788,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.335 (not below 1), 778 cases (30 needed)",
+    "t_in_idea_direction": 1.3354026543475261,
+    "cases": 778
+  }
+}

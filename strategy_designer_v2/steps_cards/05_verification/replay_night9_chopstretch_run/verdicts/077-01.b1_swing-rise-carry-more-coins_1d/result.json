@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 7-day move per case (return minus coin's normal 7-day drift)",
+    "value": 0.028611588101238147,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.8910435655224935
+    },
+    "threshold": "mean > 0 with day-clustered t >= 2 to confirm; mean < 0 with t <= -2 to reject; at least 30 days with cases"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of cases at/above median forecast minus below median",
+    "value": -0.02249833959172618,
+    "passed": false
+  },
+  "counts": {
+    "days with cases": 77,
+    "cases": 94
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2.",
+  "reading": "A case is the first long bet (forecast rise >= 2 from its lowest level since the last bet, reset at flat) in each 7-bar grid cell of its window, kept only on choppy-calm bars per the record's regime columns and only when 7 bars follow in the window, with the drift the mean of the coin's non-overlapping 7-bar returns over all its windows and the day-clustered t using a D/(D-1) correction.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 338,
+    "in_regime": 338,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.891 (not below 1), 77 cases (30 needed)",
+    "t_in_idea_direction": 1.8910435655224935,
+    "cases": 77
+  }
+}

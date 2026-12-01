@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess next-day return of bars with forecast > 0",
+    "value": 0.0026114905382268513,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day pooled",
+      "value": 0.9945004757656798
+    },
+    "threshold": "confirm: positive with t >= 2 and top-minus-bottom third > 0; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third by forecast, mean excess next-day return",
+    "value": 0.0010774002047538294,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2080,
+    "distinct days": 727
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.995 (below 1), 2080 cases (30 needed).",
+  "reading": "The plan's situation is read as a down day (raw scaled return < 0) taken long; the t is the weighted mean over a day-clustered standard error (forecast-weighted deviations summed per day, with a G/(G-1) correction); thirds are by sorted forecast, split as evenly as possible, compared on unweighted mean excess return; the coin's mean daily return is over all its in-window daily returns; the plan's minimum of 100 cases on 60 days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2109,
+    "in_regime": 2109,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.995 (below 1), 2080 cases (30 needed)",
+    "t_in_idea_direction": 0.9945004757656798,
+    "cases": 2080
+  }
+}

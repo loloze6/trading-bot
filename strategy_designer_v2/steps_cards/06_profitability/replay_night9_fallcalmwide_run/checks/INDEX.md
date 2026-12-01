@@ -1,0 +1,5 @@
+077-01.b1.b1_choppy-agitated-low-close-rebound_1d: profitable enough [Sharpe 0.9602; Sharpe minus holding's Sharpe 0.4607; Calmar 1.02]
+077-01.b1_choppy-agitated-width-graded-rebound_1d: profitable enough [Sharpe 1.281; Sharpe minus holding's Sharpe 0.7812; Calmar 1.814]
+077-01_choppy-agitated-wide-low-close-rebound_1d: profitable enough [Sharpe 0.8362; Sharpe minus holding's Sharpe 0.3367; Calmar 0.7984]
+077-03.d1.b1_widest-low-close-next-day-rebound_1d: profitable enough [Sharpe 0.9097; Sharpe minus holding's Sharpe 0.4102; Calmar 1.024]
+077-03.d1_choppy-agitated-low-close-rebound_1d: profitable enough [Sharpe 1.095; Sharpe minus holding's Sharpe 0.595; Calmar 1.099]

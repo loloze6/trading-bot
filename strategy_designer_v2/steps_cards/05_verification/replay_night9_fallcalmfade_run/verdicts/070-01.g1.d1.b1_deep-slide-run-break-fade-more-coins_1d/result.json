@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 1-day move",
+    "value": 0.012856004874151679,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 2.292582834925962
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases on >= 30 distinct days and slope > 0; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on abs(forecast)",
+    "value": 0.03253446556280026,
+    "passed": true
+  },
+  "counts": {
+    "cases": 297,
+    "distinct days": 164
+  },
+  "decided_by": "Confirm rule: mean short-direction unusual move above 0 with t >= 2 over at least 30 cases on 30 days, and positive slope.",
+  "reading": "Every bar with forecast below 0 is a case (the plan calls each a new short bet; horizon 1 bar so all are on the grid); the coin's drift is its mean close-to-close daily return over all its windows; the t is the day-clustered t (deviations summed per day, SE = sqrt(G/(G-1) * sum of squared day sums) / n); the slope is OLS of the unusual move on abs(forecast); the situation is an up close after two or more down closes in the same window, read from the raw component where fewer than 3 prior bars exist.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 300,
+    "in_regime": 300,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.004566 on the check folds against +0.01286 on every fold",
+    "main": 0.004565696428686358,
+    "statistic": 0.5698995455039989,
+    "counts": {
+      "cases": 175,
+      "distinct days": 99
+    }
+  }
+}

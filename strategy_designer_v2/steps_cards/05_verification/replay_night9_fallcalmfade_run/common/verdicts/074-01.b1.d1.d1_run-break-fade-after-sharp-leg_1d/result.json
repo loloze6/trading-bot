@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9781947261663286,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual next-day move on bars with forecast below -2",
+    "value": 0.0028417460601594066,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.1486448648142813
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: t <= -2; at least 50 cases on at least 50 distinct days"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half mean unusual move by |forecast|",
+    "value": 0.008122650359916819,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1812,
+    "distinct days": 544
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The run is read from closes inside the window (strict down/up closes), active bars without 3 prior closes are left out of the agreement share; the coin's mean daily return is over all its windows' 1-bar returns, every bar is a case on the 1-bar grid, the t pools cases of the same UTC day (summed deviations, G/(G-1) correction), the median split puts |forecast| above the median in the top half and the rest in the bottom half (an empty half fails the check), and the plan's 'fewer is inconclusive' minimum is reported as not observable per the workflow.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 2046,
+    "in_regime": 2046,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.149 (not below 1), 1812 cases (30 needed)",
+    "t_in_idea_direction": 1.1486448648142813,
+    "cases": 1812
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 3-bar forward return on forecast (in-profile grid bars)",
+    "value": 0.0013760248469942115,
+    "statistic": {
+      "name": "t, day-clustered SE",
+      "value": 2.8743641358450107
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2; min 100 grid bars with forecast > 0"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return on grid bars with forecast > 0 above 0",
+    "value": 0.004908546606427059,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast > 0": 1057,
+    "in-profile grid bars": 2059,
+    "days (clusters)": 653
+  },
+  "decided_by": "Positive slope with t >= 2, supporting check passed, with at least 100 grid bars with forecast > 0.",
+  "reading": "Situation = recorded raw scaled_rise > 0 (recomputed from prices where unrecorded) with forecast > 0; holding mean = mean of each coin's non-overlapping 3-bar grid returns over all its windows; slope from OLS with intercept, t with day-clustered CR1 standard errors; grid bars with forecast > 0 counted among in-profile grid bars with a full 3-bar forward return.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 3266,
+    "in_regime": 3266,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.0006218 on the check folds against +0.001376 on every fold",
+    "main": 0.0006217878706325221,
+    "statistic": 1.035284638634781,
+    "counts": {
+      "grid bars with forecast > 0": 505,
+      "in-profile grid bars": 990,
+      "days (clusters)": 357
+    }
+  }
+}

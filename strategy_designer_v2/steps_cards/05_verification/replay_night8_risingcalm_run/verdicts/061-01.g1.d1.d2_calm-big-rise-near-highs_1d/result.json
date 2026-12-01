@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "date-clustered slope of 5-bar excess forward return on forecast (forecast > 0 grid bars, pooled)",
+    "value": 0.0014569148695037244,
+    "statistic": {
+      "name": "slope t, errors clustered by date",
+      "value": 1.3654833699155344
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and mean excess > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 5-bar excess return on those grid bars",
+    "value": -0.0052015699035928165,
+    "passed": false
+  },
+  "counts": {
+    "grid bars with forecast > 0": 190,
+    "distinct dates": 128
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation = bars with a positive 1-day return (raw rise_vol_units > 0, price return where not recorded) with a positive forecast; grid = positions 0,5,10,... of each window with a full 5-bar forward return; the coin's mean 5-bar return = mean over all its grid bars in all windows; OLS with intercept and date-clustered errors (CR1 small-sample factor); the plan's 'fewer is inconclusive' minimum is reported as 'not observable' per the workflow rule.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1034,
+    "in_regime": 1034,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.365 (not below 1), 128 cases (30 needed)",
+    "t_in_idea_direction": 1.3654833699155344,
+    "cases": 128
+  }
+}

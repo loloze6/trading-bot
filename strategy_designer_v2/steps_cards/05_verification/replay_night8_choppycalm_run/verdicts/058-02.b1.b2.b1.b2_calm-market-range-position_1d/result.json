@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day t of the slope of 5-bar excess return on the recorded forecast",
+    "value": 0.0004206639605227044,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 1.3276076219160038
+    },
+    "threshold": "slope t >= +2 (with timing part > 0) confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "book's mean daily return before costs minus its gain from the market's rise (timing part)",
+    "value": 0.0015926152819571065,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-profile cases": 2853,
+    "distinct days": 465
+  },
+  "decided_by": "The slope's t lies between -2 and +2 (inconclusive rule).",
+  "reading": "Expected side taken as the sign of the close's range position (long above the 20-day midpoint, short below), from last_history_value or recomputed from prices; in-profile means regime_agitation == 'calm'; all in-profile grid bars enter the regression, forecast 0 included; the coin's mean 5-bar return is over the non-overlapping grid of all its windows; the slope's t uses day-clustered standard errors; the timing part uses calm coin-days only; the plan's minimum counts not reached gives 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 14604,
+    "in_regime": 14604,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.328 (not below 1), 2853 cases (30 needed)",
+    "t_in_idea_direction": 1.3276076219160038,
+    "cases": 2853
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered OLS slope of drift-removed 5-day return on forecast",
+    "value": 0.0024324456084875833,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 2.5743817097546438
+    },
+    "threshold": "slope t >= 2 (with positive supporting difference) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 5-day return, forecast > 0 minus forecast < 0",
+    "value": 0.015235464142972683,
+    "passed": true
+  },
+  "counts": {
+    "independent in-profile grid cases": 2968,
+    "distinct days": 597
+  },
+  "decided_by": "The slope's t is 2 or more and the supporting difference is positive.",
+  "reading": "Situation side: long when the close is nearer its 20-day high than usual ((standardised distance + 10)/2 > 0), short when further, read from post_pipeline_value or rebuilt from last_history_value; in-profile grid cases are grid bars with regime_trend == 'rising' and a non-missing forecast (zeros included); drift is the mean 5-day return over all grid bars of all the coin's windows; t uses day-clustered standard errors; the plan's minimum counts are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 15222,
+    "in_regime": 15222,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

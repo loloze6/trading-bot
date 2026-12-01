@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 7-bar excess return on forecast (non-overlapping grid, choppy calm)",
+    "value": 0.0011480359537400738,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 2.477176136078582
+    },
+    "threshold": "slope t >= 2 confirms (with both sides passing), t <= -2 rejects; at least 100 cases on 60 days, 30 per side"
+  },
+  "supporting_check": {
+    "name": "mean excess 7-bar return on long cases (value; short mean = -0.018108) must be >0 / <0",
+    "value": 0.008231510267149177,
+    "passed": true
+  },
+  "counts": {
+    "cases": 586,
+    "days": 190,
+    "long cases": 323,
+    "short cases": 263
+  },
+  "decided_by": "The slope's t is 2 or more with enough cases and days, and both sides pass the check.",
+  "reading": "Criterion cases are grid bars with non-zero forecast that the record's regime columns mark choppy and calm (the plan's profile added by code), the coin's mean 7-bar return is over all its grid bars in all windows, the slope's t uses day-clustered standard errors, and the plan's fewer-than-100/30-per-side/60-day minimums are treated as 'not observable'; the situation check uses the recorded raw 30-bar return (recomputed from closes where missing) and leaves out active bars where neither is available.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 4207,
+    "in_regime": 4207,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.001101 on the check folds against +0.001148 on every fold",
+    "main": 0.0011006542458870058,
+    "statistic": 2.173873538951226,
+    "counts": {
+      "cases": 445,
+      "days": 130,
+      "long cases": 244,
+      "short cases": 201
+    }
+  }
+}

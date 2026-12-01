@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 10-bar forward return minus coin's mean 10-bar return on the forecast",
+    "value": 0.0010453637532097351,
+    "statistic": {
+      "name": "t of OLS slope, clustered by day",
+      "value": 1.177448170924582
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and top third of |forecast| beats bottom third); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third |forecast| mean excess return in forecast's direction",
+    "value": 0.011629338370480812,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping grid cases with a non-zero forecast": 375,
+    "days": 136,
+    "top third cases": 125,
+    "bottom third cases": 125
+  },
+  "decided_by": "A slope with |t| < 2.",
+  "reading": "Grid at positions 0,10,20,... of each window; coin's mean = mean of all its non-overlapping 10-bar grid returns over all windows; t = OLS slope with standard error clustered by UTC day (G/(G-1) correction); thirds = cases sorted by |forecast|, bottom and top n//3; the plan's 'else inconclusive' for too few cases is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3953,
+    "in_regime": 3953,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.177 (not below 1), 125 cases (30 needed)",
+    "t_in_idea_direction": 1.177448170924582,
+    "cases": 125
+  }
+}

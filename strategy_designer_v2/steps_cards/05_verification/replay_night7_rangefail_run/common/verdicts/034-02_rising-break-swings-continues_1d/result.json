@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 5-bar return of the cases",
+    "value": 0.043834952756437014,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day taken together",
+      "value": 4.502097339026542
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman correlation forecast vs excess 5-bar return",
+    "value": 0.07459473746712245,
+    "passed": true
+  },
+  "counts": {
+    "cases": 753,
+    "distinct days": 485
+  },
+  "decided_by": "the forecast-weighted mean excess 5-bar return is above 0 with t >= 2 and the Spearman correlation is above 0",
+  "reading": "cases are the forecast's bets (rise of at least 2 points on its side from its lowest level since the last bet), the first bet in each non-overlapping 5-bar cell of each window, with no extra regime filter; weights are the forecast at the bet bar and the day-clustered t sums the weighted deviations per day.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 2080,
+    "in_regime": 2080,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -4,7 +4,7 @@ category, the supply beside it, and the next run's direction.
   python3 orchestration/portfolio_analysis/helper/analyse_portfolio.py VERSION     writes portfolio_analysis/<VERSION>/
 
 Reads, under steps_cards/: the version (`orchestration/combine/portfolios/<v>/portfolio.json`), its books' common
-records (chart files), the coins' daily files (the regime, holding), step 6's rule (`06_profitability/helper/rule.yaml`),
+records (chart files: the regime from their columns, common/regime.md's contract), the coins' daily files (holding), step 6's rule (`06_profitability/helper/rule.yaml`),
 every tested idea's plan, config and verdicts (the supply), the register (the regime map). Writes periods.csv,
 contributions.csv.gz, supply.csv, direction.json, analysis.md, and the version's line in INDEX.md.
 
@@ -15,7 +15,7 @@ common/direction.md (need / (1 + supply)).
 Why this cannot leak: it reads finished records after the fact; a coin-day's box uses the regime known at the previous
 close; no strategy's decision reads it.
 """
-import argparse, csv, functools, json, math, sys
+import argparse, csv, json, math, sys
 from pathlib import Path
 
 import numpy as np
@@ -79,12 +79,19 @@ def category_of(r, steps=STEPS):
 
 # --- contributions (common/contribution.md) -----------------------------------------------------------------------
 
+def record_of(r, steps=STEPS):
+    """A book's common record."""
+    return steps / "04_backtest" / r["run"] / up.COMMON / "backtests" / r["id"]
+
+
 def book_coin_days(r, steps=STEPS):
     """A book's common record per coin and day: its return (inside a window), the position held at the previous close,
     the window's number; deduplicated as combine reads it."""
-    b = coin_days(steps / "04_backtest" / r["run"] / up.COMMON / "backtests" / r["id"])
+    rec = record_of(r, steps)
+    b = coin_days(rec)
     if b is None:
         return None
+    b["regime"] = prev_regime(b, rec)
     g = b.groupby(["coin", "window"])
     b["ret"] = g.value.pct_change()
     b["prev_position"] = g.position.shift(1)
@@ -93,19 +100,14 @@ def book_coin_days(r, steps=STEPS):
     return b[~b.set_index(["day", "coin"]).index.duplicated()]
 
 
-def coin_regime(coin):
-    """THE ONE PLACE this analysis reads a coin-day's regime: the coin's regime at each day's close (None when
-    unknown), as the box reader computes it today (`boxes.regimes`, `common/regime.py`). When the regime is read from
-    the record's columns (the regime's contract, branch `regime-contract`), only this function changes."""
-    return bx.regimes(coin, bx.DATA).copy()
-
-
-@functools.lru_cache(None)
-def prev_regime(coin):
-    """The coin's regime at the previous day's close, by day (None when unknown)."""
-    r = coin_regime(coin)
-    r.index = pd.DatetimeIndex(r.index) + pd.Timedelta(days=1)
-    return r
+def prev_regime(b, record):
+    """A book's coin-days (`b`, lib.coin_days of its record) with the coin's regime at the previous day's close (None
+    when unknown or when the record holds no previous day): THE ONE PLACE this analysis reads a coin-day's regime, from
+    the record's columns (`boxes.day_regimes`; common/regime.md, the regime's contract, rule 3)."""
+    at_close = pd.Series(bx.day_regimes(b, record, bx.DATA).to_numpy(), index=pd.MultiIndex.from_arrays([b.coin, b.day]))
+    at_close = at_close[~at_close.index.duplicated()]
+    prev = pd.MultiIndex.from_arrays([b.coin, b.day - pd.Timedelta(days=1)])
+    return pd.Series(at_close.reindex(prev).to_numpy(), index=b.index)
 
 
 def contributions(weights, rows, steps=STEPS):
@@ -117,12 +119,10 @@ def contributions(weights, rows, steps=STEPS):
         if b is None:
             continue
         b = b.assign(key=k, weight=w)
-        reg = pd.concat([prev_regime(c).reindex(g.day).set_axis(g.index) for c, g in b.groupby("coin")])
-        b["regime"] = reg.reindex(b.index)
         side = np.where(b.prev_position > 1e-9, "long", np.where(b.prev_position < -1e-9, "short", ""))
         b["group"] = np.where(b.regime.isna(), NO_BOX, np.where(side == "", NO_POSITION, b.regime.astype(str) + " " + side))
         b["wr"] = w * b.ret
-        parts.append(b[["key", "coin", "day", "w", "group", "wr"]])
+        parts.append(b[["key", "coin", "day", "w", "group", "wr", "regime"]])
     c = pd.concat(parts, ignore_index=True)
     n = c.groupby("day").coin.nunique()
     c["contribution"] = c.wr / c.day.map(n)
@@ -239,12 +239,13 @@ def market_shares(candidates, rows, windows=None, steps=STEPS):
     only (None: every window)."""
     per = []
     for k in candidates:
-        b = coin_days(steps / "04_backtest" / rows[k]["run"] / up.COMMON / "backtests" / rows[k]["id"])
+        rec = record_of(rows[k], steps)
+        b = coin_days(rec)
         if b is None or b.empty:
             continue
         if windows is not None:
             b = b[b.window.str[1:].astype(int).isin(windows)]
-        reg = pd.concat([coin_regime(c).reindex(g.day).set_axis(g.index) for c, g in b.groupby("coin")]) if len(b) else pd.Series(dtype=object)
+        reg = bx.day_regimes(b, rec, bx.DATA) if len(b) else pd.Series(dtype=object)
         known = reg.dropna()
         if len(known):
             per.append({p: float((known == p).mean()) for p in REGIMES})
@@ -312,7 +313,8 @@ def analyse(v, steps=STEPS, out_dir=None):
         every = direction(shares_all, strategies, {"version": v, "read_on": "every window"}, sup)
 
     hcd = up.holding_coin_days(weights, rows).rename("hold").reset_index()       # holding, coin-day by coin-day
-    hcd["regime"] = [prev_regime(c).get(d) for c, d in zip(hcd.coin, hcd.day)]
+    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
+    hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
     hcd["weak"] = hcd.day.map(wday).isin(weak)
     res = {"version": v, "periods": per, "holding_coin_days": hcd, "check": check, "contributions": contrib, "c": c, "supply": sup, "direction": d,
            "every_window": every, "categories": cat, "weights": weights, "bars": bars, "tried": len(tried),

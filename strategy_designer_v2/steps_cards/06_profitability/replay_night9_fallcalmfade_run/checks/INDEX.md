@@ -1,0 +1,8 @@
+070-01.b1.b1.b1_deep-calm-decline-relief-fade_1d: profitable enough [Sharpe 1.141; Sharpe minus holding's Sharpe 0.7822; Calmar 0.9618]
+070-01.b1.b1_calm-decline-depth-fade_1d: profitable enough [Sharpe 1.129; Sharpe minus holding's Sharpe 0.7711; Calmar 1.151]
+070-01.g1.d1.b1_deep-slide-run-break-fade-more-coins_1d: profitable enough [Sharpe 1.124; Sharpe minus holding's Sharpe 0.7301; Calmar 1.688]
+070-01.g1.d1_deep-slide-calm-run-break-fade_1d: profitable enough [Sharpe 1.26; Sharpe minus holding's Sharpe 1.252; Calmar 2.075]
+070-01.g1_calm-decline-long-run-break_1d: profitable enough [Sharpe 1.149; Sharpe minus holding's Sharpe 1.141; Calmar 1.273]
+074-01.b1.d1.d1_run-break-fade-after-sharp-leg_1d: profitable enough [Sharpe 0.993; Sharpe minus holding's Sharpe 0.6151; Calmar 1.255]
+074-01.b1.d1.d2_depth-graded-run-break-fade_1d: profitable enough [Sharpe 0.8468; Sharpe minus holding's Sharpe 0.4689; Calmar 0.8627]
+074-01.b1.g2_calm-downtrend-relief-fade_1d: profitable enough [Sharpe 1.119; Sharpe minus holding's Sharpe 1.111; Calmar 1.215]

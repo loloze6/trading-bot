@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return over cases (forecast rise >= 2 on long side)",
+    "value": 0.007997569928031833,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 2.61527724925731
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2; min 200 cases on 100 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast, forecast > 0",
+    "value": 0.0009702166933489343,
+    "passed": true
+  },
+  "counts": {
+    "cases": 785,
+    "distinct days": 491
+  },
+  "decided_by": "The main mean is above 0 with t >= 2 and the supporting slope is positive.",
+  "reading": "Cases are forecast rises of >= 2 points from the lowest positive forecast since the last bet (reset to 0 when flat), every bar being a 1-bar grid cell; the coin mean is the mean of all its 1-bar returns across windows; the weighted mean's t uses weighted deviations summed per UTC day (cluster SE with D/(D-1)); the slope uses all bars with forecast > 0 and a next-day return.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1191,
+    "in_regime": 1191,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.003734 on the check folds against +0.007998 on every fold",
+    "main": 0.003734093656735664,
+    "statistic": 1.1361885235857219,
+    "counts": {
+      "cases": 546,
+      "distinct days": 333
+    }
+  }
+}
