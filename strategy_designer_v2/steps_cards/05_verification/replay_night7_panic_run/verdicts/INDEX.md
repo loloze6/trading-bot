@@ -1,0 +1,5 @@
+038-01_rising-market-scaled-rally-continuation_1d: inconclusive (fit: exact) [main: 0.00128245; OLS slope t 4.17542; grid cases with forecast > 0 (pooled) 1057, grid cases in rising regime (all, incl. forecast 0) 2059, supporting cases (bets) 1142]
+038-02_rising-market-range-scaled-continuation_1d: confirmed (fit: exact) [main: 0.00137602; t, day-clustered SE 2.87436; grid bars with forecast > 0 1057, in-profile grid bars 2059, days (clusters) 653]
+045-01_rising-market-late-week-gain_1d: confirmed (fit: adapted) [main: 0.00982846; t of the mean (day sums) 2.6099; distinct days with a position 484, position bars (coin-days) 1374]
+047-01_falling-agitated-scaled-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00978213; t of the mean, same-day cases summed 1.48478; case-days 152, cases 241]
+051-01_falling-agitated-scaled-fall-next-day-rebound_1d: inconclusive (fit: exact) [main: 0.00494878; t of the mean, cases of one day pooled 2.26231; cases 778, distinct case days 471]

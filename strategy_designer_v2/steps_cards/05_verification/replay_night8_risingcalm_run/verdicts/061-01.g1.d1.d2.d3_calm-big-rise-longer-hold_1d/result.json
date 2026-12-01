@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar unusual move (return minus coin's normal 10-bar drift) after long bets",
+    "value": -0.008838514464468936,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -0.8556778938358504
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and supporting check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above median forecast minus below median",
+    "value": 0.01690239722012498,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 189,
+    "cases": 241
+  },
+  "decided_by": "The t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.856 (below 1), 189 cases (30 needed).",
+  "reading": "A case is the first long bet (forecast rise of >= 2 points from its lowest level since the last bet, from 0 after a flat) in each 10-bar grid cell from each window's first row, cases without 10 bars left in the window are dropped, the normal drift is the mean of each coin's non-overlapping 10-bar returns over all its windows, the day-clustered t uses a G/(G-1) correction, and cases exactly at the median forecast are in neither half of the supporting check.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1034,
+    "in_regime": 1034,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.856 (below 1), 189 cases (30 needed)",
+    "t_in_idea_direction": -0.8556778938358504,
+    "cases": 189
+  }
+}

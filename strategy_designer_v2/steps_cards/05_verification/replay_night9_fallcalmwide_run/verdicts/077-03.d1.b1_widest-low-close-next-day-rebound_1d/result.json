@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return (vs coin's all-window mean), on long bars",
+    "value": 0.018116226713338398,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 2.366935017499998
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and upper-minus-lower > 0; reject: mean < 0 with t <= -2; fewer than 30 days: inconclusive"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half (median forecast) mean excess return, Welch",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 124,
+    "independent days": 87
+  },
+  "decided_by": "t >= 2 but the upper-minus-lower difference is not above 0, which the plan calls inconclusive.",
+  "reading": "Situation checked with the Fidelity's lower-quarter close (CloseLocationInRange 'high' = (high-close)/(high-low) >= 0.75) and range/close over the std (ddof 1, at least 20 of the last 30 in-window returns) >= 2 with a 5% tolerance, on active bars where it can be recomputed; 'position above 0' read as postRebalance_current_allocation > 0; the t clusters cases by UTC day (deviations summed per day); the median split puts forecasts above the median in the upper half, the rest in the lower.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 127,
+    "in_regime": 127,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.367 (not below 1), 124 cases (30 needed)",
+    "t_in_idea_direction": 2.366935017499998,
+    "cases": 124
+  }
+}

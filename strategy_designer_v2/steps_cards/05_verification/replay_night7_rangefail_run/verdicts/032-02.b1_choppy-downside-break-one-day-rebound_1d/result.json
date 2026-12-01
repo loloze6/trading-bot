@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day unusual move (return minus coin mean daily return) over cases with forecast > 0",
+    "value": 0.010348120748863229,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 1.3899531346033618
+    },
+    "threshold": "confirm: mean > 0 with t >= 2.0 and slope > 0; reject: mean < 0 with t <= -2.0; at least 30 distinct case days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of the next-day unusual move on the forecast",
+    "value": 0.010090534508455984,
+    "passed": true
+  },
+  "counts": {
+    "cases (distinct days)": 142,
+    "cases (coin-bars)": 218
+  },
+  "decided_by": "The t lies between -2.0 and 2.0, which the plan rules inconclusive.",
+  "reading": "The situation is read from the raw depth value (< 0), or from prices when it is not recorded; the cases are the bars with forecast > 0 and regime_trend == 'choppy', as the plan's Regime line holds no position outside choppy; the window's last bar is left out, having no next close; the t is day-clustered: the deviations are summed per UTC day, SE = sqrt(G/(G-1) * sum of squared day sums) / n.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 220,
+    "in_regime": 220,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.390 (not below 1), 142 cases (30 needed)",
+    "t_in_idea_direction": 1.3899531346033618,
+    "cases": 142
+  }
+}

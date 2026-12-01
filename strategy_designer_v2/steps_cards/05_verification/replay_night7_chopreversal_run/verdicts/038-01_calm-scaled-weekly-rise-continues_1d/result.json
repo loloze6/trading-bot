@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of the 5-day unusual return on the forecast",
+    "value": 2.4809673934021474,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.4809673934021474
+    },
+    "threshold": "confirm if t >= 2 (with mean unusual move > 0); reject if t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean unusual 5-day move over the cases > 0",
+    "value": -0.0005559854021607664,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with forecast > 0": 786
+  },
+  "decided_by": "The slope's t is >= 2 but the mean unusual 5-day move is <= 0, which the plan calls inconclusive.",
+  "reading": "The sample is every bar at positions 0, 5, 10, ... of each window with forecast > 0 and a 5-bar forward close inside the window (no extra filter on the regime columns, as the plan writes it); the drift is the coin's mean 5-day return on the same grid over all its windows; the regression is one pooled OLS across all coins, and the slope's t is slope / its standard error.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 4057,
+    "in_regime": 4057,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.481 (not below 1), 786 cases (30 needed)",
+    "t_in_idea_direction": 2.4809673934021474,
+    "cases": 786
+  }
+}

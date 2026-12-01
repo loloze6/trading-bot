@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess next-day return on forecast (forecast > 0)",
+    "value": 0.00032784929855183306,
+    "statistic": {
+      "name": "t of slope, day-clustered",
+      "value": 1.0148985865351599
+    },
+    "threshold": "slope t >= 2 confirms (with top-third check); t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, top third of positive forecasts",
+    "value": 0.008234189068622685,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0": 778,
+    "distinct days": 471,
+    "top-third bars": 260
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation bars are those whose raw scaled_fall value is below 0 (the bar's close-to-close return below 0 when the raw value is not recorded), expected side long; next-day return pairs only within a window and drift is each coin's mean daily return over all its windows; the slope is OLS with intercept and its t uses day-clustered (CR1) standard errors; 'top third' is the positive-forecast bars at or above the 2/3 quantile of the forecast; minimum counts are on bars with forecast > 0 and a valid next-day return, and missing them gives 'not observable' as the workflow states.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 788,
+    "in_regime": 788,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.015 (not below 1), 260 cases (30 needed)",
+    "t_in_idea_direction": 1.0148985865351599,
+    "cases": 260
+  }
+}

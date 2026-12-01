@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return (coin's next-day return minus its mean daily return) on bars with forecast > 0",
+    "value": 0.010855940775985796,
+    "statistic": {
+      "name": "t of the mean, cases of one day combined",
+      "value": 3.1079050455217225
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting difference > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Welch difference of excess return, forecast above median minus below median (Welch t -0.195)",
+    "value": -0.0011714446414765618,
+    "passed": false
+  },
+  "counts": {
+    "cases": 448,
+    "distinct days": 291,
+    "cases above median": 224,
+    "cases below median": 224
+  },
+  "decided_by": "t >= 2 but the supporting difference is at or below 0 (or not computable): inconclusive rule.",
+  "reading": "Situation recomputed from prices with range = high - low, the 20-day mean range including the current bar, close location = (high - close)/(high - low), active bars whose 20-bar mean cannot be computed inside the window left out of the agreement; cases are all bars with forecast > 0 and a next close in the same window (no extra regime filter), the coin's mean is over all its windows' 1-bar returns, the t sums deviations per UTC day (cluster standard error with G/(G-1)), and the median split drops cases equal to the median.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 455,
+    "in_regime": 455,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.108 (not below 1), 224 cases (30 needed)",
+    "t_in_idea_direction": 3.1079050455217225,
+    "cases": 224
+  }
+}

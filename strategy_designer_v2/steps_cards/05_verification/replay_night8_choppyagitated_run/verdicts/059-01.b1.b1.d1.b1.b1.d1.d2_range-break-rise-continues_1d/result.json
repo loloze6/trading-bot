@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 14-bar return on grid bars with forecast > 0",
+    "value": 0.03256140738505489,
+    "statistic": {
+      "name": "t of the weighted mean, cases pooled by day",
+      "value": 0.9641719155391422
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 14-bar return on forecast > 0",
+    "value": 0.0035736271563070227,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast > 0": 147,
+    "distinct days": 60
+  },
+  "decided_by": "Inconclusive rule: the t of the forecast-weighted mean excess return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.964 (below 1), 60 cases (30 needed).",
+  "reading": "The situation is a bar whose raw component value (7-day return over the 30-day mean absolute 7-day return, times the always-positive proximity weight 1/(1+D)) is above 0, so 'near the high' is the continuous weight rather than a cut-off, falling back to a positive 7-day return from closes when the raw value is not recorded, and the side is long; the criterion sample is the grid bars with forecast > 0 and a 14-bar return inside the window (no extra regime filter, as the plan states none), the drift is the coin's mean non-overlapping 14-bar grid return over all its windows, and the t pools cases by UTC day (per-day sums of weighted deviations, with a G/(G-1) correction).",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2183,
+    "in_regime": 2183,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.964 (below 1), 60 cases (30 needed)",
+    "t_in_idea_direction": 0.9641719155391422,
+    "cases": 60
+  }
+}

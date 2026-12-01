@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast (day-clustered t)",
+    "value": 0.0004498486763393639,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 1.6623715840026285
+    },
+    "threshold": "confirm: t >= 2 with forecast-weighted mean excess > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess return > 0",
+    "value": 0.006830253519554027,
+    "passed": true
+  },
+  "counts": {
+    "cases": 775,
+    "distinct days": 467
+  },
+  "decided_by": "Inconclusive rule: the slope t is between -2 and 2.",
+  "reading": "Situation check: active bars (forecast != 0) must have a positive raw oc_drop (recomputed from open/close where not recorded) and a positive forecast; cases need close[t+1] in the same window, the coin's mean daily return is pooled over all its windows' bar-to-bar returns, the slope comes from OLS with an intercept, its clustered SE uses UTC calendar days with the G/(G-1)*(N-1)/(N-K) correction, and the plan's 'fewer than 100 cases or 50 days' rule is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 785,
+    "in_regime": 785,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.662 (not below 1), 775 cases (30 needed)",
+    "t_in_idea_direction": 1.6623715840026285,
+    "cases": 775
+  }
+}

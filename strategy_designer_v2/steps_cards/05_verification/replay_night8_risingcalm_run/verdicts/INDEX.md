@@ -1,0 +1,6 @@
+061-01.d2_rising-calm-up-day-continuation_1d: inconclusive (fit: exact) [main: 0.00264409; OLS slope t, clustered by day 1.737; grid cases with a positive forecast 226, days of the cases 122, active bars 1214]
+061-01.g1.d1.d1_calm-big-rise-convex-follow-through_1d: no effect (fit: adapted) [main: 0.00524664; t of the mean, cases of one day together 0.762322; cases 211, days 173]
+061-01.g1.d1.d2.d2_calm-large-breakout-continues_1d: no effect (fit: exact) [main: -0.000832669; day-clustered t of the slope -0.634667; cases 133, distinct days 114, far-below rises 138]
+061-01.g1.d1.d2.d3_calm-big-rise-longer-hold_1d: no effect (fit: exact) [main: -0.00883851; t of the mean, cases of one day taken together -0.855678; distinct case days 189, cases 241]
+061-01.g1.d1.d2_calm-big-rise-near-highs_1d: inconclusive (fit: exact) [main: 0.00145691; slope t, errors clustered by date 1.36548; grid bars with forecast > 0 190, distinct dates 128]
+061-01.g1_choppy-calm-day-follow-through_1d: no effect (fit: exact) [main: 0.000135709; OLS slope t 0.345195; grid cases with a non-zero forecast 386, grid cases with |forecast| >= 10 172]

@@ -1,0 +1,8 @@
+070-01.b1.b1.b1_deep-calm-decline-relief-fade_1d: confirmed (fit: exact) [main: 0.0140974; t of the mean, cases of one day pooled 2.54571; cases 302, days 157, cases with depth (slope) 302]
+070-01.b1.b1_calm-decline-depth-fade_1d: confirmed (fit: adapted) [main: 0.00747243; t with same-day cases as one 2.65385; distinct case days 367, cases 805]
+070-01.g1.d1.b1_deep-slide-run-break-fade-more-coins_1d: confirmed (fit: exact) [main: 0.012856; day-clustered t of the mean 2.29258; cases 297, distinct days 164]
+070-01.g1.d1_deep-slide-calm-run-break-fade_1d: inconclusive (fit: adapted) [main: 0.0251773; t of the mean, cases on the same day summed 3.01008; case-days 59, cases 86]
+070-01.g1_calm-decline-long-run-break_1d: confirmed (fit: exact) [main: 0.0101081; t of the weighted mean, cases of one day summed 3.42929; case-days 276, cases 479, breaks of 2+ down days 458, breaks of a single down day 489]
+074-01.b1.d1.d1_run-break-fade-after-sharp-leg_1d: confirmed (fit: exact) [main: 0.010742; t of the mean, cases of one day pooled 3.18114; cases 497, distinct days 277]
+074-01.b1.d1.d2_depth-graded-run-break-fade_1d: confirmed (fit: adapted) [main: 0.00841769; t of the mean, cases of one day summed 3.50568; independent case-days 426, cases 827]
+074-01.b1.g2_calm-downtrend-relief-fade_1d: confirmed (fit: exact) [main: 0.0101081; t of the mean, cases of one day pooled 3.42929; case-days 276, cases 479]

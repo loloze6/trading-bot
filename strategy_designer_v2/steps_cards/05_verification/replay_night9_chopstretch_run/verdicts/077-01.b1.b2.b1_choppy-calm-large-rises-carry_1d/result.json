@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 7-bar move of long cases (return minus coin's normal 7-bar drift)",
+    "value": 0.028611588101238147,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.8910435655224935
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and correlation > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "correlation of entry swing_rise post_pipeline_value with unusual move",
+    "value": -0.05837152576278044,
+    "passed": false
+  },
+  "counts": {
+    "cases": 94,
+    "distinct days": 77
+  },
+  "decided_by": "t lies between -2 and 2: inconclusive by the plan.",
+  "reading": "Situation checked as the raw 14-day swing-scaled return (swing_rise last_history_value, recomputed from closes only where unrecorded) >= 2.0 with a positive forecast, the choppy-calm profile left to code; cases are long bets (forecast rise >= 2 points from its low since the last bet, from 0 after flat) kept once per 7-bar grid cell from each window's first row with the 7-bar return inside the window; drift is the coin's mean non-overlapping 7-bar return over all its windows; the day-clustered t sums deviations per UTC day with a G/(G-1) correction; the minimum counts (30 cases, 20 days) are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 338,
+    "in_regime": 338,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.891 (not below 1), 94 cases (30 needed)",
+    "t_in_idea_direction": 1.8910435655224935,
+    "cases": 94
+  }
+}

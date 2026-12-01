@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (next 5-bar return minus the coin's mean 5-bar return), on the non-overlapping 5-bar grid",
+    "value": 0.007502886357772281,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.169452507723086
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 50 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "distinct days": 287,
+    "cases": 717
+  },
+  "decided_by": "The t is between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are the grid bars (positions 0, 5, 10, ... of each window) with a non-zero forecast and a next 5-bar close inside the window. The drift is the coin's mean 5-bar return on those same grids over all its windows. The t uses a day-clustered standard error (deviations summed per UTC day, with a G/(G-1) correction). Fewer than 50 distinct days is read as the plan's minimum count, so the status is 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3657,
+    "in_regime": 3657,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.169 (not below 1), 717 cases (30 needed)",
+    "t_in_idea_direction": 1.169452507723086,
+    "cases": 717
+  }
+}

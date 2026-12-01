@@ -1,0 +1,5 @@
+077-01.b1.b1_choppy-agitated-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.0108559; t of the mean, cases of one day combined 3.10791; cases 448, distinct days 291, cases above median 224, cases below median 224]
+077-01.b1_choppy-agitated-width-graded-rebound_1d: confirmed (fit: exact) [main: 0.0110222; t with same-day cases summed 3.02924; cases 430, distinct days 278]
+077-01_choppy-agitated-wide-low-close-rebound_1d: confirmed (fit: adapted) [main: 0.0113701; t of the mean, clustered by day 2.15938; distinct case days 146, cases 211]
+077-03.d1.b1_widest-low-close-next-day-rebound_1d: inconclusive (fit: adapted) [main: 0.0181162; t of the mean, cases of one day summed 2.36694; cases 124, independent days 87]
+077-03.d1_choppy-agitated-low-close-rebound_1d: confirmed (fit: exact) [main: 0.00799757; t of weighted mean, cases summed per day 2.61528; cases 785, distinct days 491]

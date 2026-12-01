@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-side unusual move on case bars (return minus coin drift, sign flipped)",
+    "value": 0.007472425100074495,
+    "statistic": {
+      "name": "t with same-day cases as one",
+      "value": 2.6538482467728213
+    },
+    "threshold": "confirm: positive with day-clustered t >= 2; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper-minus-shallower mean unusual move (split at median |forecast|)",
+    "value": 0.007615484689237088,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 367,
+    "cases": 805
+  },
+  "decided_by": "Confirm: the main measure is positive with t >= 2 and the deeper-minus-shallower difference is above 0.",
+  "reading": "Situation computed from closes inside each window (recorded run_loss raw value used on the first three bars, whose prior closes are not recorded); cases are all forecast bets of >= 2 points on the short side with no further regime filter; the |forecast| split puts cases above the median in the deeper half and at or below it in the shallower half; the plan's 'fewer than 30 case days' rule is applied as not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 839,
+    "in_regime": 839,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.003816 on the check folds against +0.007472 on every fold",
+    "main": 0.0038155142162834524,
+    "statistic": 1.021925698500736,
+    "counts": {
+      "distinct case days": 224,
+      "cases": 524
+    }
+  }
+}
