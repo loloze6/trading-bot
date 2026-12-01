@@ -67,6 +67,59 @@ status; see "During the run"):
 | P2 | They enter and it does not improve | new books kept; Sharpe and weak windows not better | the scoring is generous: books pass step 6 that add nothing on calendar days |
 | P3 | They do not enter | none kept; the rule that leaves each out named | the portfolio's rules already see them as duplicates or losers in their boxes |
 
+## Found during the run
+**Step 6 gave different numbers under two pandas versions, and the replay's reading of 2026-12-01 morning used the
+wrong one.** Step 6 makes a book's day by joining its coins' daily returns side by side. Under pandas 3.0.5 (the
+containers' system Python) that join loses days when each coin's series holds only some days (the days of a regime):
+on 035-01, window 21, BTC's 10 days and ETH's 63 days joined into 23 days, not 63. The project pins pandas 2.3.3
+(`trading-bot/requirements.txt`), where the join is right. The replay's helper (`retest.py`) started each step with
+the Python that ran it, the system's, so its stored step 6 is the pandas 3.0.5 one.
+- **Fixed** (its own commit): step 6 now stacks the coins' returns and takes each day's mean (no side-by-side join).
+  Proof: 6 records (035-01 among them), `result.json` identical in every value before and after the fix under the
+  pinned venv, and after the fix under pandas 3.0.5 (`replay_followup/proof_step6_pandas.txt`); step 6's tests: 11
+  passed under each.
+- **Only results read on the days of a regime can be wrong.** Without the regime's days (every day of each window), the
+  old join lost 0 days on the same 6 records under pandas 3.0.5. Every step 6 result stored in git outside this run
+  reads every day: 0 of 2,120 step 6 results and 0 of 276 common records name a regime (the days-of-the-regime
+  scoring dates from 2026-11-30). So the stored results of the candidates and of v6 are not touched by this fault;
+  their step 6 cannot be recomputed here anyway (their windows' bars are not in git), and the replay's 466 original
+  results neither (their records were not kept). Exposed: the replay (2026-12-01) and the contract run's step 6 proof (its 1.354 / 1.639 on 035-01 are pandas
+  3.0.5's; A18's 1.29 / 1.47 are the pinned ones: the contract run's "seen, not asked" is this fault).
+- **The same kind of join elsewhere**, run on fixed inputs under both versions (`replay_followup/exposure.py`,
+  `exposure/`): combine's rules 1 to 5 on v6's 133 candidates (11 weights, the left-out list), `update.measure` on v6,
+  the register's book returns on 12 candidates' common records (`book_returns`, the same join as step 6, every day),
+  `ideas_similarities_check.compare` on 10 pairs, v6's whole analysis (5 files): **identical under both, every value,
+  every file.** Not measured: `forward_record` (no forward record on this machine), step 5's programs (each written by
+  the model; the runner itself joins nothing).
+- **Which interpreter runs what, in the standard path:**
+
+| Called by | The engine (step 4), step 5's program | The steps' own code (steps 3, 5, 6, chart files, 7, unseen test) |
+|---|---|---|
+| `run_idea` (and `loop`, `run_brief`, which start it with their own interpreter) | `--python` (the venv) | **the interpreter that started `run_idea`** (`sys.executable`: the system Python when started as CLAUDE.md writes it, `python3 ...`) |
+| `common_record` | `--python` | the interpreter that started it |
+| `update.py` (its analysis) | (no engine) | the interpreter that started it; `night_merge` starts it with `--python` |
+Nothing forces the pinned versions on the steps' own code. Not changed (a rule for the operator: start the helpers
+with the venv, or have them start their steps with `--python`): noted in `topics/NEXT_STEPS.md`.
+
+**The table of the replay's reading, corrected** (`replay_followup/read_pinned.md`; "before" and "11-29" read every
+calendar day, so the fault does not touch them):
+| Ideas naming | Ideas | Paid before (old rule, calendar) | New regime, calendar (11-29) | Replay as read on 12-01 (pandas 3.0.5) | **Now, corrected (pinned venv)** |
+|---|---|---|---|---|---|
+| **all** | 466 | 45 | 25 | 78 | **74** |
+| agitated | 32 | 5 | 1 | 0 | 0 |
+| calm | 24 | 4 | 3 | 7 | 7 |
+| choppy | 58 | 0 | 1 | 2 | 2 |
+| choppy agitated | 49 | 0 | 3 | 5 | 5 |
+| choppy calm | 39 | 0 | 1 | 21 | **23** |
+| falling | 57 | 9 | 9 | 9 | **4** |
+| falling agitated | 100 | 15 | 1 | 10 | 10 |
+| falling calm | 64 | 1 | 0 | 8 | **7** |
+| rising | 18 | 7 | 4 | 9 | 9 |
+| rising agitated | 9 | 0 | 0 | 1 | 1 |
+| rising calm | 16 | 4 | 2 | 6 | 6 |
+The replay's conclusion stands in kind (scoring on the regime's days brings back more than the old rule's 45) with 74
+in place of 78; 69 distinct books, not 73.
+
 ## During the run
 - **The replay's step 6 ran under pandas 3.0.5, not the pinned 2.3.3.** `retest.py` calls each step with
   `sys.executable`: the replay's sessions ran it with the container's system Python (pandas 3.0.5), not the venv of
