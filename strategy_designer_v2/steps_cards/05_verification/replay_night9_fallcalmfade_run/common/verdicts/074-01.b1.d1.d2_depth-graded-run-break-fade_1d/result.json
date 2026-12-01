@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9783939503060857,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-bar return minus coin mean daily return, short direction, on forecast < 0 bars",
+    "value": 0.0033461165018964217,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.7659179679851935
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "excess short return, top half minus bottom half of |forecast|",
+    "value": 0.0008026670072800004,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 784,
+    "cases": 2865
+  },
+  "decided_by": "The t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Situation taken from closes inside each window (up close after >= 2 strictly lower closes in a row), active bars in a window's first 3 bars are left out of the agreement as undeterminable; t is the ordinary t of the per-day sums of the short-direction excess returns over case-days; top half of |forecast| is |forecast| above the pooled median, bottom half at or below it; the plan's fewer-than-30 case-days rule is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 2883,
+    "in_regime": 2883,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.766 (not below 1), 784 cases (30 needed)",
+    "t_in_idea_direction": 1.7659179679851935,
+    "cases": 784
+  }
+}
