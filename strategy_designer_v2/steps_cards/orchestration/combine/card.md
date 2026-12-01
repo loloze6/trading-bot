@@ -75,6 +75,8 @@ or judges a version: three rules do.
   found by halving an interval (from 0, doubling an upper bound until its fall reaches 20 %, then 60 halvings); the
   yearly return is step 6's formula on the scaled returns. A version that never falls has no k. It is before any cost
   of leverage (k above 1 means borrowed money) and **in no rule**: `ready` does not read it.
+- **A version whose strategies left the register is refused** (2026-12-01; next steps A19): before the record is
+  written, so the final group stays unused (v3 to v6 hold old-state strategies, `portfolios/INDEX.md`).
 - **The final test's record is written before the run** (the group, the version and its commit, this commit, the
   measures expected and the go bar); its existence marks the final group used, so a second test on the same group is
   refused, even when the first stopped half-way (a test that could be rerun until it says go would be a search).

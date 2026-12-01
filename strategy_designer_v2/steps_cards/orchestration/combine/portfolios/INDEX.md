@@ -1,5 +1,7 @@
 # Portfolio versions (every version tried stays listed)
 
+**History, of another generation (2026-12-01; next steps A19):** v1 to v6 hold strategies made under the old market state (`common/market_profile.md`, before the regime in force): v1 one, v2 and v2b two, v3 to v6 three of their books. Those strategies left the similarity register (`common/regime.md`, "A result of the regime in force"), so these versions are kept as history only: the final test refuses them, and their analysis or a measure again cannot read the books that left. The next version is built on one generation.
+
 | Version | Commit | Books | In-sample | Unseen coins |
 |---|---|---|---|---|
 | v1 | 438b097e9d | 9 books | in-sample Sharpe 1.973 | unseen coins Sharpe 0.989 ((a) 0.986, P4 0.134); 7 of 8 books hold alone |
