@@ -138,7 +138,9 @@ def load(record, regime=None):
             with gzip.open(f.parent / "trades.json.gz", "rt") as g:
                 t = json.load(g)
             trades += sum(1 for x in t if pd.to_datetime(x["exit_time"]) != last)   # a close on the last bar is forced
-    eq = lambda parts: {w: x for w, v in parts.items() if len(x := pd.concat(v, axis=1, sort=True).mean(axis=1).dropna())}
+    # each day's mean over the coins that have a return that day: the coins' returns stacked, then grouped by day (not
+    # joined side by side: pandas 3.0.5 loses days when it joins indexes carrying a daily frequency; REPLAY_FOLLOWUP)
+    eq = lambda parts: {w: x for w, v in parts.items() if len(x := pd.concat(v).groupby(level=0).mean().dropna())}
     return eq(book), eq(hold), trades, bars, days, coins, on_days, all_days, periods
 
 
