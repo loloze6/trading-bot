@@ -66,3 +66,25 @@ Pairs sharing a box: 86; median correlation on shared days 0.76.
   the portfolio keeps many more books and has more weak windows. A bar picked from this table is picked from results.
 - Untested: the same on the unseen coins; the admission by the 25-coin answers (parked); a weak window is flagged by
   small margins (several at 0 to +1 %).
+
+## Deeper reading (operator's question, 2026-12-01: what does the rise in weak windows show?)
+Read from each variant's `periods.csv` and `contributions.csv.gz` (the analysis's files, not committed).
+- **The weak windows are the windows where the market falls.** Of the 32 windows, holding the coins loses more than
+  10 % in 14 (mean -30 %) and gains more than 10 % in 15 (mean +145 %). Clean set at 0.6: mean window return +10.3 %
+  when the market rises (0 weak), +1.3 % when it falls (6 of the 7 weak). The 25 alone at 0.7: +20.1 % and +3.4 %.
+- **Three windows are weak in every variant** (w18 2021, w28 and w30 2025; holding -11 %, -31 %, -31 %): not a
+  matter of rules.
+- **The count of weak windows is a noisy measure:** 2 to 3 of the flagged windows have a positive return (Calmar
+  under 0.75 on 120 days). Windows with a negative return: 3 (bar 0.5), 4 (0.6), 7 (0.7), 9 (0.8); their sum -5.6,
+  -7.6, -7.6, -16.1 points.
+- **Why a higher bar adds weak windows:** it lets in more strategies that resemble those already in, mostly longs;
+  in falling windows they lose and they dilute the few that earn (w9, 2018: +5.0 % at today's rules, -0.3 % at 0.8).
+- **Who earns and who loses when the market falls** (clean set, 0.6, points over the 14 falling windows): falling
+  calm short +12.5 (the one large earner); longs lose in rising calm (-2.0), choppy calm (-2.4), falling calm
+  (-1.8), rising agitated (-1.3); "no position at the close" -5.9. The 25 alone: falling calm short +37.1, choppy
+  calm short +9.7; longs in rising and choppy boxes -12.2.
+- **The gain of the rule change comes from the old strategies naming no market, not from the regime strategies:**
+  clean set at 0.6, the 16 old books bring 172.7 points, the 3 new 9.9.
+- **A third of the result is on coin-days of unknown regime** ("no box": +62.7 of about 190 points, 52.6 of them in
+  rising windows).
+- Not explained: "no position at the close" is negative in every variant (-6 to -19 points).
