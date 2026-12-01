@@ -18,7 +18,6 @@ def test_contributions_add_up_to_the_portfolio_and_fall_in_a_box(world, monkeypa
     a, b = add_book(world, 1), add_book(world, 2)
     rows = {r["key"]: r for r in A.json.loads((world["reg"] / "books.json").read_text())}
     monkeypatch.setattr(A.bx, "DATA", world["data"])
-    A.prev_regime.cache_clear()
     weights = {a: 0.5, b: 0.25}
     c = A.contributions(weights, rows, world["root"])
     port = A.cb.per_coin(weights, rows, A.up.COMMON)[0].groupby(level="day").mean().dropna()
@@ -27,7 +26,8 @@ def test_contributions_add_up_to_the_portfolio_and_fall_in_a_box(world, monkeypa
     assert np.allclose(by_day.reindex(port.index).to_numpy(), port.to_numpy())
     assert set(c.group) <= set(A.GROUPS) and A.NO_BOX in set(c.group)              # the first 475 days: no regime
     assert all(g.endswith(" long") for g in set(c.group) - {A.NO_BOX})              # every position is long
-    reg = A.bx.regimes("AUSD", world["data"])
+    d = pd.read_csv(world["data"] / "kraken_AUSD_1d.csv")                          # the rule, on the coin's own file
+    reg = A.bx.R.coin_regime(pd.Series(d.close.to_numpy(), index=pd.to_datetime(d.timestamp))).regime
     row = c[(c.coin == "AUSD") & (c.group != A.NO_BOX)].iloc[0]
     assert row.group == f"{reg[row.day - pd.Timedelta(days=1)]} long"              # the regime at the previous close
 

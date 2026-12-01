@@ -24,7 +24,9 @@ target_box.md`); the category is in a census, not in any result. Three readings 
 - **The candidates' common records:** each strategy's chart file `04_backtest/<run>/common/backtests/<id>/chart_bars.csv.gz`
   (position and value per coin and day) and result `../common_record/<run>/<id>.json`; the 25 portfolio coins, the 32
   windows of `04_backtest/windows/research_2016.json`.
-- **The regime per coin-day:** `../../common/regime.py` (`coin_regime`) on each coin's daily file, as the box reader.
+- **The regime per coin-day:** the record's columns `regime_trend` and `regime_agitation` at the day's last bar
+  (`../../common/regime.md`, the regime's contract, rule 3; a record made before the contract: step 4's own calculation,
+  in memory), read through the box reader (`boxes.day_regimes`); it computes none (2026-12-01, `../../runs/REPLAY_FOLLOWUP_RUN.md`).
 - **Each idea's category:** its `<id>_category.json`, or the same function on its stored config
   (`../../common/idea_category_record.md`); for a book rerun in another run, the plan its common record names.
 - **Step 6's rule:** `06_profitability/helper/rule.yaml` (its Sharpe and Calmar bars).

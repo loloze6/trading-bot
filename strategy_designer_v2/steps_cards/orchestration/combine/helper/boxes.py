@@ -7,11 +7,12 @@ position inside its boxes.
 
 A coin-day is one coin on one day, read at the day's last bar (hourly books too). The position held at a day's close
 earns the next day's return; that day is read in the box of the position's side and the coin's regime at the close
-it was decided on. A coin-day whose regime is unknown (a history too short, or an element not held 20 days) is left out
-of the shares.
+it was decided on, read from the record's columns (common/regime.md, the regime's contract, rule 3; a record made before
+the contract gets them by step 4's own calculation, in memory). A coin-day whose regime is unknown (a history too short,
+or an element not held 20 days) is left out of the shares.
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day.
 """
-import argparse, functools, json, sys
+import argparse, json, sys
 from pathlib import Path
 import pandas as pd
 
@@ -20,20 +21,26 @@ STEPS = HERE.parents[2]
 DATA = STEPS.parents[1] / "trading-bot" / "local_data"
 REGISTER = STEPS / "orchestration" / "ideas_similarities_check" / "register"
 sys.path.insert(0, str(STEPS / "common"))
-from regime import coin_regime, REGIMES  # noqa: E402
+import regime as R  # noqa: E402
+from regime import REGIMES  # noqa: E402
 from lib import coin_days  # noqa: E402
 
 PLACE = 0.10                           # the card's rule 1: a box holding at least 10 % of its days in a position
 BOXES = [(p, s) for p in REGIMES for s in ("long", "short")]
 
 
-@functools.lru_cache(None)
-def regimes(coin, data=DATA):
-    d = pd.read_csv(Path(data) / f"kraken_{coin}_1d.csv", usecols=["timestamp", "close"])
-    d["day"] = pd.to_datetime(d.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
-    c = d.drop_duplicates("day").set_index("day").close
-    r = coin_regime(c).regime
-    return r.where(r != "unknown")                   # a coin-day whose regime is unknown is in no box
+def day_regimes(b, record, data=DATA):
+    """Each coin-day's regime at the day's close (the combined regime, None when unknown), read from the record's
+    columns at the day's last bar (`b`: lib.coin_days of the record, its `timestamp` and the columns when it holds
+    them); a record made before the contract (2026-11-30) gets them from step 4's own calculation (regime.with_columns).
+    THE ONE PLACE the box reader and the portfolio's analysis read a regime: they compute none."""
+    out = pd.Series(None, index=b.index, dtype=object)
+    for coin, g in b.groupby("coin"):
+        s = R.with_columns(g, coin, record, data)
+        t, a = s[R.COLUMNS["trend"]].to_numpy(), s[R.COLUMNS["agitation"]].to_numpy()
+        known = (t != R.UNKNOWN) & (a != R.UNKNOWN)
+        out.loc[g.index] = [f"{x} {y}" if k else None for x, y, k in zip(t, a, known)]
+    return out
 
 
 def read_book(record, data=DATA):
@@ -41,9 +48,7 @@ def read_book(record, data=DATA):
     b = coin_days(record)
     if b is None or b.empty:
         return None
-    b["regime"] = None
-    for coin, g in b.groupby("coin"):
-        b.loc[g.index, "regime"] = g.day.map(regimes(coin, data)).values
+    b["regime"] = day_regimes(b, record, data)
     g = b.groupby(["coin", "window"])
     b["next_return"] = g.value.shift(-1) / b.value - 1            # what the position held at this close earned
     known = b[b.regime.notna()]
