@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (return minus coin's all-window mean daily return)",
+    "value": 0.002492226451781584,
+    "statistic": {
+      "name": "t of the weighted mean, cases of a day summed",
+      "value": 1.0495811336192384
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast",
+    "value": 0.0001010803208145925,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2080,
+    "distinct days": 727
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are bars with forecast > 0 whose regime_trend is 'falling' and regime_agitation is 'agitated', the next-day return stays inside the window (a window's last bar has none), the t clusters cases by UTC day (weighted deviations summed per day, with a G/(G-1) correction), the slope is an OLS of excess return on forecast, and the plan's minimum of 100 cases on 60 distinct days, when not reached, gives 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2109,
+    "in_regime": 2109,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.050 (not below 1), 2080 cases (30 needed)",
+    "t_in_idea_direction": 1.0495811336192384,
+    "cases": 2080
+  }
+}
