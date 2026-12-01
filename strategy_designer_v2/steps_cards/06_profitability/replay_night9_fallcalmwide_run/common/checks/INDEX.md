@@ -1,0 +1,1 @@
+077-03.d1_choppy-agitated-low-close-rebound_1d: profitable enough [Sharpe 1.262; Sharpe minus holding's Sharpe 0.1998; Calmar 1.035]
