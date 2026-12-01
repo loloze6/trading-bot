@@ -1,0 +1,315 @@
+{
+ "key": "night8_risingagitated_run/060-01_falling-agitated-high-close-fade_1d",
+ "trend": "falling",
+ "swing": "agitated",
+ "bar": "1d",
+ "before": {
+  "step5": "confirmed",
+  "t": -2.4641572960800424,
+  "direction_agrees": true,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.006540734197370522,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": -0.5630678688287063,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "avg_daily_return_min",
+    "label": "Mean daily return, on days in a position",
+    "value": 1.158407258916965e-05,
+    "threshold": 0.0005,
+    "comparison": "at least",
+    "passed": false
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": -0.1481148027054188,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": -0.023116973851971666,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.12952281069743052,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 141,
+  "run_md_head": "# Backtest of 060-01_falling-agitated-high-close-fade_1d\n\n- Plan: `../../../../03_test_plan/night8_risingagitated_run/plans/060-01_falling-agitated-high-close-fade_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD, XRP"
+ },
+ "after": {
+  "step5": null,
+  "t": null,
+  "direction_agrees": null,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": -0.7297473716511644,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": -1.7902630099723966,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": -0.992845058745652,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": -0.42937809074094124,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.7762280169799879,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 139,
+  "run_md_head": "# Backtest of 060-01_falling-agitated-high-close-fade_1d\n\n- Plan: `../../plans/060-01_falling-agitated-high-close-fade_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD, XRPUSD, ZECUSD; 1d bars; folds A, B, C, D\n- Venu"
+ },
+ "seconds": 255.6,
+ "logs": [
+  "060-01_falling-agitated-high-close-fade_1d: BTCUSD 24/24; ETHUSD 24/24; LTCUSD 24/24; XMRUSD 23/24 (1 not run: the engine stopped); XRPUSD 21/24 (3 not run: the engine stopped); ZECUSD 23/24 (1 not run: the engine stopped)\n",
+  "060-01_falling-agitated-high-close-fade_1d: not profitable enough (failed: Sharpe; Sharpe minus holding's Sharpe; Lowest Sharpe, one window left out; Calmar)\n"
+ ],
+ "step6_result": {
+  "status": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": -0.7297473716511644,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": -1.7902630099723966,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": -0.992845058745652,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": -0.42937809074094124,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.7762280169799879,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "decided_by": "failed: Sharpe; Sharpe minus holding's Sharpe; Lowest Sharpe, one window left out; Calmar",
+  "informative": {
+   "daily_standard_deviation": 0.01738713474743584,
+   "yearly_return": -0.25739810786475925,
+   "years": 2.19,
+   "share_of_days_in_a_position": 0.9969678593086719,
+   "mean_daily_return_on_days_in_a_position": -0.0006661514376689668,
+   "regime": "falling agitated",
+   "share_of_days_of_the_regime": 0.09744711027065359,
+   "regime_periods": 55
+  }
+ },
+ "regime_measures": {
+  "coin_days": 16922,
+  "days_in_position": 1620,
+  "elements": {
+   "trend": {
+    "states": {
+     "rising": {
+      "share": 0.3615,
+      "periods": 131,
+      "median_days": 35.0,
+      "mean_days": 46.7,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy": {
+      "share": 0.2578,
+      "periods": 176,
+      "median_days": 21.0,
+      "mean_days": 24.8,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "falling": {
+      "share": 0.3807,
+      "periods": 119,
+      "median_days": 39.0,
+      "mean_days": 54.1,
+      "days_in_position": 1620,
+      "mean_return_a_day": -0.001397
+     },
+     "unknown": {
+      "share": 0.0,
+      "periods": 0,
+      "median_days": null,
+      "mean_days": null,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     }
+    },
+    "changes": 287,
+    "false_changes": 50,
+    "false_change_share": 0.1742
+   },
+   "agitation": {
+    "states": {
+     "calm": {
+      "share": 0.4719,
+      "periods": 131,
+      "median_days": 64.0,
+      "mean_days": 61.0,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "agitated": {
+      "share": 0.3458,
+      "periods": 109,
+      "median_days": 44.0,
+      "mean_days": 53.7,
+      "days_in_position": 1620,
+      "mean_return_a_day": -0.001397
+     },
+     "unknown": {
+      "share": 0.1823,
+      "periods": 149,
+      "median_days": 19.0,
+      "mean_days": 20.7,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     }
+    },
+    "changes": 250,
+    "false_changes": 21,
+    "false_change_share": 0.084
+   },
+   "regime": {
+    "states": {
+     "rising calm": {
+      "share": 0.1385,
+      "periods": 78,
+      "median_days": 19.0,
+      "mean_days": 30.1,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "rising agitated": {
+      "share": 0.1588,
+      "periods": 72,
+      "median_days": 27.0,
+      "mean_days": 37.3,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy calm": {
+      "share": 0.1172,
+      "periods": 95,
+      "median_days": 19.0,
+      "mean_days": 20.9,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy agitated": {
+      "share": 0.0895,
+      "periods": 75,
+      "median_days": 20.0,
+      "mean_days": 20.2,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "falling calm": {
+      "share": 0.2162,
+      "periods": 84,
+      "median_days": 27.0,
+      "mean_days": 43.6,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "falling agitated": {
+      "share": 0.0974,
+      "periods": 55,
+      "median_days": 29.0,
+      "mean_days": 30.0,
+      "days_in_position": 1620,
+      "mean_return_a_day": -0.001397
+     },
+     "unknown": {
+      "share": 0.1823,
+      "periods": 149,
+      "median_days": 19.0,
+      "mean_days": 20.7,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     }
+    },
+    "changes": 469,
+    "false_changes": 54,
+    "false_change_share": 0.1151
+   }
+  }
+ },
+ "record": "replay_records/night8_risingagitated_run__060-01_falling-agitated-high-close-fade_1d.tar.gz"
+}

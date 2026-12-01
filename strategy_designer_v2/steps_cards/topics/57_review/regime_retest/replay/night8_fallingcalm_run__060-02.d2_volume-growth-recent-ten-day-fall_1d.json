@@ -1,0 +1,315 @@
+{
+ "key": "night8_fallingcalm_run/060-02.d2_volume-growth-recent-ten-day-fall_1d",
+ "trend": "falling",
+ "swing": null,
+ "bar": "1d",
+ "before": {
+  "step5": "confirmed",
+  "t": 2.2425524714849954,
+  "direction_agrees": true,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.7627093306861705,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.20854413531265947,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "avg_daily_return_min",
+    "label": "Mean daily return, on days in a position",
+    "value": 0.0009768143371193178,
+    "threshold": 0.0005,
+    "comparison": "at least",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.5631077019731129,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.4748291442374794,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.09678155672220955,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 144,
+  "run_md_head": "# Backtest of 060-02.d2_volume-growth-recent-ten-day-fall_1d\n\n- Plan: `../../../../03_test_plan/night8_fallingcalm_run/plans/060-02.d2_volume-growth-recent-ten-day-fall_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD"
+ },
+ "after": {
+  "step5": null,
+  "t": null,
+  "direction_agrees": null,
+  "step6": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.6298278431308596,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.2801659800167105,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.46892410408332014,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.575431442607747,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.20550210463018642,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "coin_windows": 144,
+  "run_md_head": "# Backtest of 060-02.d2_volume-growth-recent-ten-day-fall_1d\n\n- Plan: `../../plans/060-02.d2_volume-growth-recent-ten-day-fall_1d.md`\n- Config: `config.json` (a copy of the plan's config)\n- Data: BTC, ETH, LTC, XMR, XRP, ZEC as BTCUSD, ETHUSD, LTCUSD, XMRUSD, XRPUSD, ZECUSD; 1d bars; folds A, B, C, "
+ },
+ "seconds": 220.2,
+ "logs": [
+  "060-02.d2_volume-growth-recent-ten-day-fall_1d: BTCUSD 24/24; ETHUSD 24/24; LTCUSD 24/24; XMRUSD 24/24; XRPUSD 24/24; ZECUSD 24/24\n",
+  "060-02.d2_volume-growth-recent-ten-day-fall_1d: not profitable enough (failed: Calmar)\n"
+ ],
+ "step6_result": {
+  "status": "not profitable enough",
+  "measures": [
+   {
+    "measure": "sharpe_min",
+    "label": "Sharpe",
+    "value": 0.6298278431308596,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "sharpe_vs_hold_min",
+    "label": "Sharpe minus holding's Sharpe",
+    "value": 0.2801659800167105,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "leave_one_window_out_sharpe_min",
+    "label": "Lowest Sharpe, one window left out",
+    "value": 0.46892410408332014,
+    "threshold": 0.0,
+    "comparison": "above",
+    "passed": true
+   },
+   {
+    "measure": "calmar_min",
+    "label": "Calmar",
+    "value": 0.575431442607747,
+    "threshold": 0.75,
+    "comparison": "above",
+    "passed": false
+   },
+   {
+    "measure": "trade_frequency_min",
+    "label": "Trades per day",
+    "value": 0.20550210463018642,
+    "threshold": 0.01,
+    "comparison": "at least",
+    "passed": true
+   }
+  ],
+  "decided_by": "failed: Calmar",
+  "informative": {
+   "daily_standard_deviation": 0.014715524949267766,
+   "yearly_return": 0.14764396665961832,
+   "years": 5.57,
+   "share_of_days_in_a_position": 0.6650631389055923,
+   "mean_daily_return_on_days_in_a_position": 0.0007294378674894555,
+   "regime": "falling",
+   "share_of_days_of_the_regime": 0.37959370006847754,
+   "regime_periods": 126
+  }
+ },
+ "regime_measures": {
+  "coin_days": 17524,
+  "days_in_position": 4112,
+  "elements": {
+   "trend": {
+    "states": {
+     "rising": {
+      "share": 0.36,
+      "periods": 136,
+      "median_days": 35.0,
+      "mean_days": 46.4,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy": {
+      "share": 0.2604,
+      "periods": 186,
+      "median_days": 21.0,
+      "mean_days": 24.5,
+      "days_in_position": 27,
+      "mean_return_a_day": 0.004038
+     },
+     "falling": {
+      "share": 0.3796,
+      "periods": 126,
+      "median_days": 35.0,
+      "mean_days": 52.8,
+      "days_in_position": 4085,
+      "mean_return_a_day": 0.000722
+     },
+     "unknown": {
+      "share": 0.0,
+      "periods": 0,
+      "median_days": null,
+      "mean_days": null,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     }
+    },
+    "changes": 304,
+    "false_changes": 56,
+    "false_change_share": 0.1842
+   },
+   "agitation": {
+    "states": {
+     "calm": {
+      "share": 0.4574,
+      "periods": 134,
+      "median_days": 63.0,
+      "mean_days": 59.8,
+      "days_in_position": 2307,
+      "mean_return_a_day": 0.001036
+     },
+     "agitated": {
+      "share": 0.3393,
+      "periods": 112,
+      "median_days": 44.0,
+      "mean_days": 53.1,
+      "days_in_position": 958,
+      "mean_return_a_day": 4.9e-05
+     },
+     "unknown": {
+      "share": 0.2033,
+      "periods": 157,
+      "median_days": 19.0,
+      "mean_days": 22.7,
+      "days_in_position": 847,
+      "mean_return_a_day": 0.000735
+     }
+    },
+    "changes": 259,
+    "false_changes": 22,
+    "false_change_share": 0.0849
+   },
+   "regime": {
+    "states": {
+     "rising calm": {
+      "share": 0.1338,
+      "periods": 78,
+      "median_days": 19.0,
+      "mean_days": 30.1,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "rising agitated": {
+      "share": 0.154,
+      "periods": 73,
+      "median_days": 27.0,
+      "mean_days": 37.0,
+      "days_in_position": 0,
+      "mean_return_a_day": null
+     },
+     "choppy calm": {
+      "share": 0.1132,
+      "periods": 95,
+      "median_days": 19.0,
+      "mean_days": 20.9,
+      "days_in_position": 18,
+      "mean_return_a_day": -0.000887
+     },
+     "choppy agitated": {
+      "share": 0.0896,
+      "periods": 80,
+      "median_days": 19.5,
+      "mean_days": 19.6,
+      "days_in_position": 6,
+      "mean_return_a_day": 0.019925
+     },
+     "falling calm": {
+      "share": 0.2105,
+      "periods": 87,
+      "median_days": 27.0,
+      "mean_days": 42.4,
+      "days_in_position": 2289,
+      "mean_return_a_day": 0.001051
+     },
+     "falling agitated": {
+      "share": 0.0957,
+      "periods": 57,
+      "median_days": 29.0,
+      "mean_days": 29.4,
+      "days_in_position": 952,
+      "mean_return_a_day": -7.6e-05
+     },
+     "unknown": {
+      "share": 0.2033,
+      "periods": 157,
+      "median_days": 19.0,
+      "mean_days": 22.7,
+      "days_in_position": 847,
+      "mean_return_a_day": 0.000735
+     }
+    },
+    "changes": 483,
+    "false_changes": 57,
+    "false_change_share": 0.118
+   }
+  }
+ },
+ "record": "replay_records/night8_fallingcalm_run__060-02.d2_volume-growth-recent-ten-day-fall_1d.tar.gz"
+}
