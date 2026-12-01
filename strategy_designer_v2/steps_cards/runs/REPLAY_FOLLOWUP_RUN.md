@@ -79,5 +79,66 @@ status; see "During the run"):
   call: the columns written and step 6 rerun under the pinned venv on all 466 kept records (`step6_all.py`, results in
   `replay_followup/step6_pinned/`), and the paying set read again from them.
 
+- **The store holds the 74 ideas that pay under the pinned venv** (the 78 less 6, plus 2), not the 78.
+- **Part 4 (a) was built before part 3** (it needs no part 3 result): the readers' change and its proof, while the
+  engine ran.
+
 ## Reading
+(parts 1 and 2: 2026-12-01, about 09:10 Paris; `replay_followup/read_pinned.md`, `read_step5.md`,
+`proof_boxes.txt`, `proof_analysis_v6_after/`)
+
+### Part 1: the contract on the kept records. Outcome: C2.
+| | Count |
+|---|---|
+| Records given their columns by `write_regime.py` (the 466, the 78 among them) | 466 of 466, 0 failed; 0 bar without a price row |
+| Step 6 from the columns (pinned venv) identical in every value to the replay's stored step 6 | **223 of 466** (42 of the 78) |
+| Differing | 243; **8 change status**: 6 pay no more (all on Calmar), 2 pay now |
+| One cause | the same record under the system Python (pandas 3.0.5) gives the stored values; under the pinned venv, the in-memory path (no columns) and the columns give the same values: the difference is pandas, not the contract (035-01, `During the run`) |
+| **Paying, pinned venv** | **74** (69 distinct books by their five measures; 5 duplicates in 4 groups) |
+
+| Ideas naming | Ideas | Pay, stored (pandas 3.0.5) | Pay, pinned venv |
+|---|---|---|---|
+| all | 466 | 78 | **74** |
+| falling | 57 | 9 | 4 |
+| falling calm | 64 | 8 | 7 |
+| choppy calm | 39 | 21 | 23 |
+| every other regime | 306 | 40 | 40 |
+
+### Part 2: are they real (fresh step 5 under the contract). Outcome: between R1 and R2 (a third confirmed); not R3.
+74 calls, 1 attempt each, **14.51 USD** (and 0.0006 USD for one call checking that the model's command worked).
+| Ideas naming | Paying | Confirmed | Inconclusive | No effect |
+|---|---|---|---|---|
+| **all** | 74 | **25** | 35 | 14 |
+| choppy calm | 23 | **1** | 10 | 12 |
+| falling agitated | 10 | 2 | 8 | 0 |
+| rising | 9 | 6 | 2 | 1 |
+| calm | 7 | 1 | 6 | 0 |
+| falling calm | 7 | 5 | 2 | 0 |
+| rising calm | 6 | 5 | 1 | 0 |
+| choppy agitated | 5 | 3 | 2 | 0 |
+| falling | 4 | 2 | 1 | 1 |
+| choppy | 2 | 0 | 2 | 0 |
+| rising agitated | 1 | 0 | 1 | 0 |
+- No mismatch, no "not observable". The regime part of the situation check, by code from the columns: 74 of 74
+  passed, 100 % of the active bars in the plan's regime in every one.
+- `check_program.py`: 17 of 74 flagged; **none computes a regime**: 16 for the word "profile" only (names such as
+  `in_profile`, strings; the plans still say "profile"), 1 for a `rolling(60)` that rebuilds the forecast's own
+  standardisation (035-01.b1, rangefail). 16 read the columns.
+- Against the stored step 5 (the old rule, each night's own run): 16 confirmed both times, 9 newly confirmed, 12
+  confirmed before and inconclusive now, 1 confirmed before and no effect now.
+- The duplicates (4 groups) got the same status inside each group.
+- **The largest group of the replay is mostly not real:** choppy calm, 0 → 23 paying, 1 confirmed and 12 "no effect".
+
+### Part 3: the common data
 (to be written)
+
+### Part 4: the portfolio compared
+**(a) The readers on the record's columns** (`boxes.day_regimes`, the one place; `analyse_portfolio.prev_regime`):
+cards' tests of `combine`, `portfolio_analysis` and `common`: 72 passed. Proof on a fixed input (v6's 133 candidates
+and v6's analysis):
+| Output | Same | Different, and why |
+|---|---|---|
+| The box reader on the 133 candidates (every cell: presence, market share, times the market, return, days; boxes; days held) | 108 | **25, exactly the 25 hourly and four-hour books**: their regime is now read at their own bar size at each day's last bar (the contract's rule for other bar sizes), not from the daily price file |
+| v6's analysis: `periods.csv`, `supply.csv` | 2 of 2 files byte for byte | |
+| v6's analysis: `contributions.csv.gz` (2,490 rows before, 2,489 after) | every row of the 10 daily books | 212 rows differ (before and after joined), all of the one hourly book in v6 (retest_weekend 026-03, 1h); "no box" 30 % → 33 % of the coin-days, +73.2 → +73.6 points; weak windows (w18, w28, w30, w32) and direction (falling calm, long) unchanged |
+v6's committed analysis is left as it was; the files made after the change are in `proof_analysis_v6_after/`.
