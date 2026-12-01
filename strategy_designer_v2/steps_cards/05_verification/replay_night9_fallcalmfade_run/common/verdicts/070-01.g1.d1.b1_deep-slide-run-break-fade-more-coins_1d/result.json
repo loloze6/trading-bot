@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9825708061002179,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 1-day move",
+    "value": 0.0024281021998700464,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 0.6863555169166989
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases on >= 30 distinct days and slope > 0; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on abs(forecast)",
+    "value": 0.005545260223014876,
+    "passed": true
+  },
+  "counts": {
+    "cases": 459,
+    "distinct days": 222
+  },
+  "decided_by": "Inconclusive rule: the t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.686 (below 1), 459 cases (30 needed).",
+  "reading": "Every bar with forecast below 0 is a case (the plan calls each a new short bet; horizon 1 bar so all are on the grid); the coin's drift is its mean close-to-close daily return over all its windows; the t is the day-clustered t (deviations summed per day, SE = sqrt(G/(G-1) * sum of squared day sums) / n); the slope is OLS of the unusual move on abs(forecast); the situation is an up close after two or more down closes in the same window, read from the raw component where fewer than 3 prior bars exist.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 459,
+    "in_regime": 459,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.686 (below 1), 459 cases (30 needed)",
+    "t_in_idea_direction": 0.6863555169166989,
+    "cases": 459
+  }
+}
