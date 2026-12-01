@@ -6,7 +6,7 @@ run.md, config.json, chart files and per-window summaries, 05_verification/repla
 06_profitability/replay_<run>/common/checks/<id>/), and the whole common record packed in
 runs/replay_followup/common_records/<run>__<id>.tar.gz. Every step runs under VENV_PYTHON (the pinned venv): the helper
 is started with it and passes it on.
-  python3 runs/replay_followup/common_shard.py --shard i/n --python VENV_PYTHON
+  python3 runs/replay_followup/common_shard.py --shard i/n --python VENV_PYTHON [--keys FILE]
 Why this cannot leak: step 4 unchanged (warm-up, holdout guard), the final coins never read (common_record)."""
 import argparse, json, subprocess, tarfile, time
 from pathlib import Path
@@ -19,9 +19,10 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--shard", required=True)
     a.add_argument("--python", required=True)
+    a.add_argument("--keys", default="common_keys.json", help="the list of keys, a file beside this script")
     args = a.parse_args()
     i, n = (int(x) for x in args.shard.split("/"))
-    keys = json.loads((HERE / "common_keys.json").read_text())
+    keys = json.loads((HERE / args.keys).read_text())
     PACKS.mkdir(exist_ok=True)
     for p, key in enumerate(keys):
         if p % n != i - 1:
