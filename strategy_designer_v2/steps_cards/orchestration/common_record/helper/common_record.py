@@ -36,6 +36,7 @@ sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "04_backtest" / "helper"))
 from lib import write_atomic, utc_now, header_fields  # noqa: E402
 import coins  # noqa: E402  (the coin groups and the 90-day rule)
+import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 import run_backtest as rb  # noqa: E402  (step 4's own calls of the engine, used unchanged)
 
 WINDOWS = STEPS / "04_backtest" / "windows" / "research_2016.json"
@@ -265,6 +266,7 @@ def record_one(plan, run, python, steps=None, coin_list=None, usable=coins.usabl
            "record": os.path.relpath(record, steps), "windows_file": os.path.relpath(WINDOWS, steps),
            "coins_asked": [f"{x}USD" for x in coin_list], "coins_run": sorted(cov), "coin_windows": cov,
            "windows_run": sum(cov.values()),
+           **({"category": cat} if (cat := IC.read_category(plan.with_name(plan.stem + "_config.json"))) else {}),
            "step5": {"status": (v or {}).get("status", "no verdict"), "main": mm.get("value"),
                      "statistic": st.get("value") if isinstance(st, dict) else None},
            "step6": {"status": (c or {}).get("status", "not checked"), "measures": (c or {}).get("measures", []),

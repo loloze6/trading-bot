@@ -17,6 +17,12 @@ there, not wherever its ideas drift.
 - **`--target-box auto`:** the rule below picks the box.
 - **`--target-box "falling calm, long"`:** the operator's choice, any of the twelve boxes (its regime, then its side).
 
+**Since 2026-11-30 (topic 59, B24): the box is the first part of a run's direction (`direction.md`).** The same flag
+also takes kinds of idea (`source: ...`, `horizon: ...`), `auto box` and `auto kinds`, each part optional; `auto`
+reads the box and the kinds from the last portfolio version's analysis, whose need is the share below **on the
+portfolio's weak windows** (`period.md`; every window when none is weak, which is the rule below). With no analysis of
+the last version, `auto` is the rule below, unchanged.
+
 ## The rule that chooses it (`auto`)
 **The box with the most market days per strategy already named for it.**
 - **Its strategies named exactly:** the proven and profitable strategies of the regime map (`regime.md`, "The

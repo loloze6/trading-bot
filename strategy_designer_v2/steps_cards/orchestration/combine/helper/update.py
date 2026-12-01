@@ -291,6 +291,11 @@ def main():
         v = m["portfolio_coins"]["this version"]
         print(f"update: {name} built; {'ready' if m['ready'] else 'not ready'} for the final test"
               + (f" (Sharpe {v['sharpe']}, holding {m['portfolio_coins'][HOLDING]['sharpe']})" if v else ""))
+        # the version's analysis (orchestration/portfolio_analysis/card.md): by period, box and category, and the
+        # next run's direction; it decides nothing for step 11
+        r = subprocess.run([sys.executable, str(cb.STEPS / "orchestration" / "portfolio_analysis" / "helper" / "analyse_portfolio.py"),
+                            name], capture_output=True, text=True)
+        print(f"update: analysis of {name}: exit {r.returncode}; {((r.stdout + r.stderr).strip().splitlines() or [''])[-1][:200]}")
 
 
 if __name__ == "__main__":

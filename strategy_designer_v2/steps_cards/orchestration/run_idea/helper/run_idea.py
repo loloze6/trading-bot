@@ -16,6 +16,8 @@ HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "common"))
 from lib import step5_answer, header_fields, write_atomic, utc_now, SERVICE_REFUSED  # noqa: E402  (shared helpers, common/lib.py)
+import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
+import target_box  # noqa: E402  (the run's direction, common/direction.md)
 sys.path.insert(0, str(STEPS / "components" / "helper"))
 import wishes  # noqa: E402  (the components step: which refusals are unblocked)
 sys.path.insert(0, str(STEPS / "04_backtest" / "helper"))
@@ -267,6 +269,12 @@ def main():
         sys.exit(f"step 3 wrote no plan for {rid}:\n{out[-800:]}")
     outcome = header_fields(plan.read_text()).get("outcome", "?")
     row["step3"] = outcome
+    cat = IC.read_category(plan.with_name(plan.stem + "_config.json"))
+    if cat:
+        row["category"] = cat          # the idea's category (common/idea_category_record.md), in table.json only
+    kinds = (target_box.run_direction(args.run) or {}).get("kinds")
+    if kinds:                          # a run given kinds of idea: whether this one is of them (visibility, not control)
+        row["in_kinds"] = target_box.in_kinds(cat, kinds)
     if outcome != "plan":
         write_row(f["table"], row)
         print(f"{rid}: step 3: {outcome}; the run of this idea stops here")

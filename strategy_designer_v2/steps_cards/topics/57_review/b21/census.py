@@ -1,7 +1,7 @@
 """B21: the census of the tested ideas on the five standard questions (runs/B21_RUN.md; common/idea_category.md).
 
 No model call, no backtest, no price file. Reads, under steps_cards/:
-  topics/57_review/b21/components.csv            the classing of every component (by hand)
+  common/idea_category_components.csv           the classing of every component (by hand; common/idea_category.py)
   03_test_plan/<run>/plans/<id>_config.json        an idea's components, its holding period (min_holding_bars)
   04_backtest/<run>/backtests/<id>/                its backtest record (exists); the id ends with its bar (_1d, _4h, _1h)
   05_verification/<run>/verdicts/<id>/result.json  its step 5 verdict
@@ -21,19 +21,10 @@ HERE = Path(__file__).resolve().parent
 CARDS = HERE.parents[2]
 ABSENT_SHARE = 0.02  # fixed before the census: under 2 % of ideas is "almost absent"
 # the detector components that compute the regime itself (written by step 3's code: `profile_*` before B23, `regime_*` since)
-REGIME_IDS = {"profile_trend", "profile_swing", "regime_trend", "regime_agitation"}
-
-INFORMATION = ["price", "volume", "trades and the order book", "derivatives", "on-chain", "sentiment and news",
-               "macro and other markets", "calendar"]
-SOURCES = ["trend", "reversal", "carry", "value", "volatility", "seasonality", "flow and liquidity",
-           "relative value between assets", "event"]
-NO_SOURCE = "none named by the config"
-COMPARED = ["the asset's own past", "other assets at the same time"]
-HORIZONS = ["within a day", "days", "weeks", "months"]
-METHODS = ["one rule", "several rules combined", "a statistical model", "a learned model"]
-FORMS = ["breakout", "failed breakout", "support and resistance", "divergence"]
-METHOD_RANK = {"none": 0, "one rule": 1, "several rules combined": 2, "a statistical model": 3}
-BAR_HOURS = {"1d": 24, "4h": 4, "1h": 1}
+import sys
+sys.path.insert(0, str(CARDS / "common"))
+from idea_category import (REGIME_IDS, INFORMATION, SOURCES, NO_SOURCE, COMPARED, HORIZONS, METHODS, FORMS,  # noqa: E402
+                           BAR_HOURS, load_classing, class_idea, ordered)  # the one calculation (common/idea_category.py)
 
 # Whether the bot could express an absent value today: read from the repository (components.csv, the fetchers,
 # trading-bot/config/venue_data_capability.yaml, common/idea_definition.md); "I do not know" where it cannot tell.
@@ -58,90 +49,6 @@ EXPRESSIBLE = {
 }
 
 
-def load_classing():
-    with open(HERE / "components.csv") as f:
-        return {r["component"]: r for r in csv.DictReader(f)}
-
-
-def setting_matches(cond, params):
-    """'side=down|below' or 'extreme=low&form=proximity' against a component's params."""
-    for part in cond.split("&"):
-        key, values = part.split("=")
-        if str(params.get(key)) not in values.split("|"):
-            return False
-    return True
-
-
-def rules(text):
-    for rule in filter(None, (s.strip() for s in text.split(";"))):
-        cond, value = rule.rsplit(":", 1)
-        yield cond, value
-
-
-def information_of(row, params):
-    info = set(row["information"].split(" + ")) - {""}
-    for cond, change in rules(row["information_by_setting"]):
-        if setting_matches(cond, params):
-            info.add(change.lstrip("+"))
-    return info
-
-
-def sources_of(row, use, in_strategy):
-    """The source(s) of return of one component use (common/idea_category.md, question 2)."""
-    params = use.get("params", {})
-    source = row["source_of_return"]
-    if source == "by setting":
-        source = "trend"  # the default signal ("momentum")
-        for cond, value in rules(row["source_by_setting"]):
-            if setting_matches(cond, params):
-                source = value
-    if source in ("", "none", "none (no direction)"):
-        return set()
-    if source == "by sign":
-        if not in_strategy:
-            return set()  # in a detector its direction is a condition on where to act, not a bet
-        d = int(row["direction"])
-        for cond, value in rules(row["direction_by_setting"]):
-            if setting_matches(cond, params):
-                d = int(value)
-        sign = 1 if use.get("weight", 1.0) >= 0 else -1
-        sign *= (-1) ** sum(1 for t in use.get("transforms", []) if t.get("op") == "negate")
-        return {"trend" if d * sign > 0 else "reversal"}
-    if not in_strategy and source != "seasonality":
-        return set()
-    return set(source.split(" + "))
-
-
-def horizon_of(hours):
-    return "within a day" if hours < 24 else "days" if hours < 24 * 7 else "weeks" if hours < 24 * 30 else "months"
-
-
-def class_idea(config, bar_hours, classing, with_detector=True):
-    parts = [(u, True) for v in (config.get("strategies", {}).get("regimes") or {}).values() if v
-             for u in v.get("components", [])]
-    if with_detector:
-        parts += [(u, False) for u in (config.get("regime_detector") or {}).get("components", [])
-                  if u.get("id") not in REGIME_IDS]
-    info, sources, forms, ranks, reading = set(), set(), set(), [], 0
-    for u, in_strategy in parts:
-        row = classing[u["class"].split(".")[-1]]
-        if row["reading"] == "constant":
-            continue
-        reading += 1
-        info |= information_of(row, u.get("params", {}))
-        sources |= sources_of(row, u, in_strategy)
-        if row["signal_form"]:
-            forms.add(row["signal_form"])
-        ranks.append(METHOD_RANK[row["method"]])
-    rank = max(ranks) if ranks else 0
-    if reading >= 2:
-        rank = max(rank, 2)
-    hold = (config.get("strategies", {}).get("min_holding_bars") or 1) * bar_hours
-    return dict(information=info, sources=sources or {NO_SOURCE}, forms=forms,
-                method={0: "none", 1: "one rule", 2: "several rules combined", 3: "a statistical model"}[rank],
-                compared="the asset's own past", horizon=horizon_of(hold), hold_hours=hold)
-
-
 def status(path):
     try:
         return json.loads(path.read_text()).get("status")
@@ -152,10 +59,6 @@ def status(path):
 def night_of(run):
     m = re.match(r"night(\d+)c?_", run)
     return f"night {int(m.group(1))}" if m else "other runs"
-
-
-def ordered(values, order):
-    return " + ".join(v for v in order if v in values) or "none"
 
 
 def main():

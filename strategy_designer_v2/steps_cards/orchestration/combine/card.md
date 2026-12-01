@@ -91,7 +91,8 @@ final product, not by its count of confirmed and profitable strategies (night 9:
 candidate, and **without** the candidates of the run or batch. Both are then measured on the **same coin-days** (the
 coin-days on which both have a return), and the reading reports for both:
 - Sharpe, yearly return, worst fall, and the yearly return at a worst fall of 20 % with its scale (A11);
-- the same on each calendar year (the year's return at a 20 % fall uses the whole period's scale: one scale per
+- the same on each window (`../../common/period.md`, since 2026-11-30: windows named with their year, in place of the
+  calendar years; the window's return at a 20 % fall uses the whole period's scale: one scale per
   portfolio, not one per year);
 - which strategies entered the portfolio with the run, and which left it.
 
@@ -124,7 +125,7 @@ file over the final coins.
 ```
 python3 orchestration/combine/helper/boxes.py                    # each register book's presence by box
 python3 orchestration/combine/helper/combine.py --version NAME    # a version, by the rules above
-python3 orchestration/combine/helper/update.py                    # steps 10 and 11: a version if the list changed
+python3 orchestration/combine/helper/update.py                    # steps 10 and 11: a version if the list changed, then its analysis (../portfolio_analysis/)
 python3 orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]   # a built version, by today's measures
 python3 orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]    # A8: what a run or batch adds
 python3 orchestration/combine/helper/final_test.py VERSION --python VENV_PYTHON   # step 12, once per final group

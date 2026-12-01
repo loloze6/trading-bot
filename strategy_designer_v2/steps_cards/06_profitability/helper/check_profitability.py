@@ -64,6 +64,19 @@ def sharpe(r):
     return float(r.mean() / r.std(ddof=1) * math.sqrt(365))
 
 
+def calmar_parts(r):
+    """The yearly return of daily returns chained in order, their deepest fall, and Calmar (the one over the other):
+    (yearly, fall, calmar). Read by step 6's rule and, window by window, by the portfolio's analysis
+    (common/period.md)."""
+    r = np.asarray(r, float)
+    curve = np.cumprod(1 + r)
+    years = len(r) / 365
+    ann = curve[-1] ** (1 / years) - 1 if years > 0 and curve[-1] > 0 else -1.0
+    fall = float(np.max(1 - curve / np.maximum.accumulate(np.concatenate([[1.0], curve]))[1:]))
+    calmar = math.inf if fall == 0 and ann > 0 else (ann / fall if fall > 0 else 0.0)
+    return float(ann), fall, calmar
+
+
 def daily(series, ts, keep=None):
     """Daily returns from a per-bar series: its value at the last bar of each UTC day, returns between days. `keep`
     (by day, tz-naive): the days of the regime; a return is kept when the day before it (its start) is one."""
@@ -135,11 +148,8 @@ def check(record, rule, regime=None):
     windows = sorted(book)
     r = np.concatenate([book[w].to_numpy() for w in windows])
     h = np.concatenate([hold[w].to_numpy() for w in windows])
-    curve = np.cumprod(1 + r)
     years = len(r) / 365
-    ann = curve[-1] ** (1 / years) - 1 if years > 0 and curve[-1] > 0 else -1.0
-    fall = float(np.max(1 - curve / np.maximum.accumulate(np.concatenate([[1.0], curve]))[1:]))
-    calmar = math.inf if fall == 0 and ann > 0 else (ann / fall if fall > 0 else 0.0)
+    ann, fall, calmar = calmar_parts(r)
     loo = {w: sharpe(np.concatenate([book[x].to_numpy() for x in windows if x != w] or [np.empty(0)])) for w in windows}
     v = {
         "sharpe_min": sharpe(r),

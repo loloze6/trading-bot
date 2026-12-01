@@ -128,6 +128,7 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
 | 8 | Analysts | the run's 12 coins, **explore half only** | new ideas, back to 2 | step 6 |
 | 9 | The candidate's common record | **all portfolio coins**, the 32 windows | — | the strategy becomes a candidate |
 | 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates changed** |
+| 10b | The portfolio's analysis (topic 59, 2026-11-30; `orchestration/portfolio_analysis/`) | the version on its common records | nothing: the weak windows, the contributions by window, box and kind of idea, and the next run's direction (read by `run_brief --target-box auto`) | each new version |
 | 11 | Ready for the final test? | the version on the portfolio coins | it earns more than holding those coins (equal weight, the same days) | each new version |
 | 12 | Final test, once | **the final coins**, the 32 windows | **go or no-go for live** | step 11 says ready |
 | 13 | After the final test | go: live or paper trading; no-go: back to research | a new final draw | step 12 |

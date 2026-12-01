@@ -276,9 +276,9 @@ def main():
     # changed (orchestration/combine/card.md); with no new common record it writes nothing.
     r = subprocess.run([args.python, f"{SC}/orchestration/combine/helper/update.py"], capture_output=True, text=True, cwd=root)
     print(f"portfolio update: exit {r.returncode}; {((r.stdout + r.stderr).strip().splitlines() or [''])[-1][:200]}")
-    git("add", "-A", f"{SC}/orchestration/combine/portfolios", root=root)
+    git("add", "-A", f"{SC}/orchestration/combine/portfolios", f"{SC}/orchestration/portfolio_analysis", root=root)
     if git("diff", "--cached", "--name-only", root=root).strip():
-        git("commit", "-q", "-m", "Portfolio version built after the night merges (combine/update.py)", root=root)
+        git("commit", "-q", "-m", "Portfolio version built after the night merges (combine/update.py), and its analysis", root=root)
     for n, v in brief_number_clashes(root).items():
         print(f"brief number {n} used by {len(v)} briefs: {', '.join(v)}")
     if not args.no_tests:

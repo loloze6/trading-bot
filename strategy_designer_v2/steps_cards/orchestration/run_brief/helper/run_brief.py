@@ -57,8 +57,8 @@ def write_brief(run, theme=None, source=None, model=None):
     j = Journal(ORCH / "run_brief" / run, run, "step1_" + re.sub(r"\W+", "-", (theme or Path(source).stem))[:40].strip("-"))
     out, _ = j.step("step1_brief", [STEPS / "01_brief/helper/make_brief.py", *what, "--briefs-dir", BRIEFS]
                     + (["--model", model] if model else [])
-                    # a boxed run: the box in its theme; a run in the new data use: its coins as the brief's instruments
-                    + (["--run", run] if target_box.run_box(run) or coins.data_use(run) else []),
+                    # a run given a direction: it in its theme; a run in the new data use: its coins as the brief's instruments
+                    + (["--run", run] if target_box.run_direction(run) or coins.data_use(run) else []),
                     [BRIEFS / "INDEX.md"])
     nr, ai, b = NOT_RESEARCHABLE.search(out), ALREADY_INDEXED.search(out), BRIEF_LINE.search(out)
     if nr:
@@ -122,8 +122,10 @@ def main():
     a.add_argument("--model")
     a.add_argument("--data-use", type=int, choices=[coins.DATA_USE_VERSION], help="2: the run in the new data use "
                    "(common/data_use.md): every plan backtested on the run's 8 research coins and the research windows")
-    a.add_argument("--target-box", help="the run's target box (common/target_box.md): 'auto' (the rule on the regime "
-                   "map) or a regime and a side ('rising agitated, long'); written once, kept when resumed")
+    a.add_argument("--target-box", help="the run's direction (common/target_box.md, common/direction.md), parts "
+                   "separated by ';', each optional: 'auto' (the box and the kinds of idea the last portfolio analysis "
+                   "recommends), 'auto box', 'auto kinds', a regime and a side ('rising agitated, long'), "
+                   "'source: trend, carry', 'horizon: weeks'; written once, kept when resumed")
     args = a.parse_args()
     if not args.run.endswith("_run"):
         sys.exit("a run name ends in _run")
@@ -142,6 +144,9 @@ def main():
     box = target_box.start(args.run, args.target_box)
     if box:
         print(f"{args.run}: target box {target_box.box_name(box)} ({box['chosen_by']})")
+    kinds = (target_box.run_direction(args.run) or {}).get("kinds")
+    if kinds:
+        print(f"{args.run}: kinds of idea {kinds}")
     brief = args.brief
     if brief is None:                                   # step 1: a theme or a source becomes a brief
         brief, why = write_brief(args.run, args.theme, args.source, args.model)
