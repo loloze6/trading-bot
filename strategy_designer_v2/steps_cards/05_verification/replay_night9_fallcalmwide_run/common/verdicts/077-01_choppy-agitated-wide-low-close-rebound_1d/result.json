@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return on case bars (forecast > 0)",
+    "value": 0.00963187005231131,
+    "statistic": {
+      "name": "t of the mean, clustered by day",
+      "value": 1.4934213889916292
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of next-day excess on forecast size",
+    "value": 0.002404186759145893,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 157,
+    "cases": 227
+  },
+  "decided_by": "The day-clustered t lies between -2 and 2.",
+  "reading": "Wide is recomputed as (high-low) over the mean (high-low) of the last 30 bars including the current one and close location as (close-low)/(high-low), and active bars of a window's first 29 bars (where the 30-bar mean cannot be formed inside the window) are left out of the agreement; cases are all bars with forecast > 0 (horizon 1 bar, so every bar is on the grid), the coin's mean is over all its 1-bar returns in all windows, the day-clustered t sums deviations per UTC day with a G/(G-1) correction, the slope is OLS of excess on the forecast value, and the plan's 'fewer than 30 distinct case days' minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 231,
+    "in_regime": 231,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.493 (not below 1), 157 cases (30 needed)",
+    "t_in_idea_direction": 1.4934213889916292,
+    "cases": 157
+  }
+}

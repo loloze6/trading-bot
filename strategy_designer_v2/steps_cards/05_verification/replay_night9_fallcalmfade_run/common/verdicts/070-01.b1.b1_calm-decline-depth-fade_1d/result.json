@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9854721549636803,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-side unusual move on case bars (return minus coin drift, sign flipped)",
+    "value": 0.0023064100215385522,
+    "statistic": {
+      "name": "t with same-day cases as one",
+      "value": 1.183602978043039
+    },
+    "threshold": "confirm: positive with day-clustered t >= 2; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper-minus-shallower mean unusual move (split at median |forecast|)",
+    "value": 0.005852469736615696,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 460,
+    "cases": 1196
+  },
+  "decided_by": "Inconclusive: the main measure's t lies between -2 and 2 and no reject rule is met.",
+  "reading": "Situation computed from closes inside each window (recorded run_loss raw value used on the first three bars, whose prior closes are not recorded); cases are all forecast bets of >= 2 points on the short side with no further regime filter; the |forecast| split puts cases above the median in the deeper half and at or below it in the shallower half; the plan's 'fewer than 30 case days' rule is applied as not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 1239,
+    "in_regime": 1239,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.184 (not below 1), 460 cases (30 needed)",
+    "t_in_idea_direction": 1.183602978043039,
+    "cases": 460
+  }
+}
