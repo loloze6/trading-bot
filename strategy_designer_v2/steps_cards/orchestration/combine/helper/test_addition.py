@@ -19,7 +19,7 @@ def book(w, run, n, coins=("AUSD", "BUSD")):
     rng = np.random.default_rng(100 + n)
     chart(w, "common", run, rid, lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * rng.standard_normal(N)), coins=list(coins))
     j = w["root"] / "orchestration" / "common_record" / run; j.mkdir(parents=True, exist_ok=True)
-    (j / f"{rid}.json").write_text("{}")
+    (j / f"{rid}.json").write_text(json.dumps({"step5": {"status": "confirmed"}}))
     books = json.loads((w["reg"] / "books.json").read_text())
     books.append({"key": f"{run}__{rid}", "run": run, "id": rid, "kind": "paying", "side": "long", "made_utc": f"2026-11-0{n}T00:00:00"})
     (w["reg"] / "books.json").write_text(json.dumps(books))

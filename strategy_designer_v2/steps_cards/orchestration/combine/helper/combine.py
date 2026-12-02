@@ -6,8 +6,8 @@ Reads `../boxes.csv` (boxes.py), the register (books.json, the books' daily retu
 `../portfolios/<version>/`: portfolio.json (the books, their boxes and weights), measures.json (in-sample, against
 alternative (a) and P4's 20 strategies), and a line in `../portfolios/INDEX.md`. The unseen coins are judged later
 (next steps 1u), on the same version.
-Why this cannot leak: it reads finished records after the fact; no rule reads a result beyond step 6's answer and the
-sign of a book's return in its boxes.
+Why this cannot leak: it reads finished records after the fact; no rule reads a result beyond step 6's answer, step
+5's answer on the common record and the sign of a book's return in each of its boxes.
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
@@ -71,18 +71,37 @@ def related_on(rows, records="", data=None):
     return related
 
 
-def choose(books, cells, related=None):
-    """Rules 2, 4 and 5: admitted, unrelated where they share a box (on the days of the boxes they share), weights
-    1 / n. `related(a, b, regimes)` tells whether two books are the same bet on the days of `regimes` (default: on their
-    research records; update.py passes their common records'). Rule 3 (one per family) was dropped (the operator,
-    2026-12-01; the card's decisions)."""
+def common_step5(r):
+    """Step 5's answer on the book's common record (`orchestration/common_record/<run>/<id>.json`), None without one."""
+    f = STEPS / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json"
+    return (json.loads(f.read_text()).get("step5") or {}).get("status") if f.exists() else None
+
+
+def choose(books, cells, related=None, step5=None):
+    """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, earning in every box it is placed
+    in), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
+    tells whether two books are the same bet on the days of `regimes` (default: on their research records; update.py
+    passes their common records'). `step5(row)`: step 5's answer on the common record (default: common_step5). Rule 3
+    (one per family) was dropped (the operator, 2026-12-01; the card's decisions)."""
     rows = {r["key"]: r for r in books}
     related = related_on(rows) if related is None else related
-    boxes = cells[cells.in_boxes].groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
-    ret = cells.groupby("key").return_in_boxes.first().to_dict()
-    log = []
-    adm = [k for k in rows if rows[k]["kind"] == "paying" and k in boxes and (ret.get(k) or 0) > 0]
-    log += [f"not admitted (return in its boxes {ret.get(k)}): {k}" for k in rows if rows[k]["kind"] == "paying" and k not in adm]
+    step5 = common_step5 if step5 is None else step5
+    inbox = cells[cells.in_boxes]
+    boxes = inbox.groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
+    losing = inbox[~(inbox["return"] > 0)].groupby("key").apply(
+        lambda g: [f"{p} {s} {x}" for p, s, x in zip(g.regime, g.box_side, g["return"])], include_groups=False).to_dict()
+    log, adm = [], []
+    for k in rows:
+        if rows[k]["kind"] != "paying":
+            continue
+        if k not in boxes:
+            log.append(f"not admitted (no box): {k}")
+        elif (a := step5(rows[k])) != "confirmed":
+            log.append(f"not admitted (step 5 on its common record: {a}): {k}")
+        elif k in losing:
+            log.append(f"not admitted (does not earn in its box {'; '.join(losing[k])}): {k}")
+        else:
+            adm.append(k)
     chosen = []
     for k in sorted(adm, key=lambda k: (rows[k].get("made_utc", ""), k)):      # brief order; a tie by key
         clash = next((o for o in chosen if (shared := set(boxes[o]) & set(boxes[k]))

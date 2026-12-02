@@ -1,5 +1,6 @@
 """combine, steps 10 and 11 of common/data_use.md (card: ../card.md, "Versions by rule"): a new portfolio version when
-the list of candidates changes, built by the card's rules 1 to 5 (rule 3 dropped, 2026-12-01) on each candidate's common record, then measured on
+the list of candidates or the rules in force change (RULES), built by the card's rules 1 to 5 (rule 3 dropped,
+2026-12-01; rule 2 on the common record's step 5 and per box, 2026-12-02) on each candidate's common record, then measured on
 the portfolio coins against holding the same coins (equal weight, the same days); ready for the final test when its
 Sharpe is above holding's.
 
@@ -8,16 +9,18 @@ Sharpe is above holding's.
 
 A candidate: a register book of kind `paying` (books.json) with a common record (data_use.md, step 9): its chart file
 `04_backtest/<run>/common/backtests/<plan id>/chart_bars.csv.gz` and its result
-`orchestration/common_record/<run>/<plan id>.json`. The list is compared with the last version built by this helper
-(`../portfolios/INDEX.md`, each version's `portfolio.json`, its `candidates`); when it differs (and is not empty), the
-next version `v<n+1>` is written: `boxes.csv`, `portfolio.json`, `measures.json`, its INDEX line. Otherwise nothing is
+`orchestration/common_record/<run>/<plan id>.json`. The list and the rules in force (RULES) are compared with the last
+version built by this helper (`../portfolios/INDEX.md`, each version's `portfolio.json`, its `candidates` and `rules`;
+a version without `rules` was built by RULES_BEFORE); when either differs (and the list is not empty), the next
+version `v<n+1>` is written: `boxes.csv`, `portfolio.json`, `measures.json`, its INDEX line. Otherwise nothing is
 written. Prints one line: what it did.
 `--measure-again`: a version already built, its strategies and weights as stored, measured by the current measures;
 writes `measured_again.json` beside its untouched `measures.json` and its INDEX line.
 Holding (step 11's bar) is read from the coins' daily data files on the portfolio's coin-days (the card, "Holding is
 one number"). Why this cannot leak: the closes are read after the fact, for a comparison; no decision uses them.
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day; no
-rule reads a result beyond step 6's answer (the book's kind) and the sign of a book's return in its boxes.
+rule reads a result beyond step 6's answer (the book's kind), step 5's answer on the common record and the sign of a
+book's return in each of its boxes.
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -35,6 +38,15 @@ HEADER = ["| Version | Commit | Candidates | Books | Portfolio coins: Sharpe (ho
           "|---|---|---|---|---|---|---|---|"]
 HOLDING = "holding the same coins, equal weight, the same days"
 VERSION_LINE = re.compile(r"^\| (v\d+\w*) \|")
+# The rules in force (the card, "The rules"): one place, written in each version's portfolio.json (`rules`); step 10
+# builds a version when they differ from the last version's. A parameter's change changes them.
+RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
+         "2 admit": "paying on its own run; step 5 confirmed on its common record; its return above 0 in each of its boxes",
+         "3 one per family": "dropped",
+         "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
+         "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
+# The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
+RULES_BEFORE = {**RULES, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
 AT_FALL = "at_worst_fall_20pct"
 
@@ -60,13 +72,14 @@ def versions():
 
 
 def last_list():
-    """(the last version built on the common records, its candidates), or (None, None)."""
+    """(the last version built on the common records, its candidates, its rules: RULES_BEFORE when it has none), or
+    (None, None, None)."""
     for v in reversed(versions()):
         f = PORTFOLIOS / v / "portfolio.json"
         p = json.loads(f.read_text()) if f.exists() else {}
         if "candidates" in p:
-            return v, p["candidates"]
-    return None, None
+            return v, p["candidates"], p.get("rules", RULES_BEFORE)
+    return None, None, None
 
 
 def next_name():
@@ -208,7 +221,7 @@ def build(name, keys, rows, data=bx.DATA):
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     c.to_csv(out / "boxes.csv", index=False)
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys),
+        "records": "common", "candidates": list(keys), "rules": RULES,
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
         "box_counts": {f"{p} {s}": n for (p, s), n in sorted(crowd.items())}, "left_out": log}, indent=1))
@@ -221,15 +234,16 @@ def build(name, keys, rows, data=bx.DATA):
 
 
 def update(data=bx.DATA):
-    """Step 10: the next version when the list of candidates changed; (its name, its measures) or (None, why)."""
+    """Step 10: the next version when the list of candidates or the rules changed; (its name, its measures) or
+    (None, why)."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
     keys = candidates(books)
     if not keys:
         return None, "no candidate has a common record: no version"
-    last, before = last_list()
-    if before == keys:
-        return None, f"the list of candidates ({len(keys)}) is that of {last}: no new version"
+    last, before, rules = last_list()
+    if before == keys and rules == RULES:
+        return None, f"the list of candidates ({len(keys)}) and the rules are those of {last}: no new version"
     name = next_name()
     _, m = build(name, keys, rows, data)
     return name, m
