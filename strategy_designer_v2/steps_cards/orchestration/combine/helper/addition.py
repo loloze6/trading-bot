@@ -9,8 +9,7 @@ file's name, needed for a batch (default: the run's name). Prints the table and 
 the run's reading to quote (runs/NIGHT_RULES.md). It builds no version and writes nothing in `../portfolios/`. The
 file holds no date and no commit: the same candidates give the same file.
 Why this cannot leak: it reads finished records after the fact; the rules that build both portfolios read no result
-beyond step 6's answer, step 5's answer on the common record and the sign of a book's return in each of its boxes;
-the risk factor of a day reads only the returns of the days before it.
+beyond step 6's answer, step 5's answer on the common record and the sign of a book's return in each of its boxes.
 """
 import argparse, fnmatch, json, sys
 from pathlib import Path
@@ -73,8 +72,7 @@ def addition(runs, data=None):
     weights, coin_day = {}, {}
     for side, ks in (("with", keys), ("without", rest)):
         weights[side] = up.select(ks, rows, data, cells)[1] if ks else {}
-        coin_day[side] = (cb.per_coin(up.applied(weights[side], rows, up.COMMON, risk=True)[0], rows, up.COMMON)[0]
-                          if weights[side] else None)                  # rule 5 with its risk factor, as step 10 builds
+        coin_day[side] = cb.per_coin(weights[side], rows, up.COMMON)[0] if weights[side] else None
     both = [c for c in coin_day.values() if c is not None]
     same = both[0].index.intersection(both[1].index) if len(both) == 2 else None      # the same coin-days for both
     out["coin_days"] = None if same is None else len(same)

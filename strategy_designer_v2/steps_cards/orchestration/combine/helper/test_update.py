@@ -90,7 +90,7 @@ def test_a_changed_list_builds_the_next_version_and_an_unchanged_one_does_not(wo
 
     snapshot = idx
     name, why = up.update(world["data"])
-    assert name is None and "that of v3" in why
+    assert name is None and "those of v3" in why
     assert (world["func"] / "portfolios" / "INDEX.md").read_text() == snapshot
 
     add_book(world, 4)
@@ -335,45 +335,27 @@ def test_a_candidate_must_earn_in_every_box_it_is_placed_in():
     assert w == {"a": 1.0} and log == ["not admitted (does not earn in its box falling calm long -0.001): b"]
 
 
-def test_the_volatility_of_a_day_reads_only_the_days_before_it():
-    """Rule 5's risk factor: the standard deviation of the 365 days before the day, the day excluded; unknown under 90
-    returns; a change on day d moves the volatility from day d+1 on, never on day d or before."""
-    days = pd.date_range("2020-01-01", periods=800, freq="D")
-    d = pd.Series(0.01 * np.random.default_rng(3).standard_normal(len(days)), index=days)
-    v = cb.volatility(d)
-    assert v.iloc[:90].isna().all() and not np.isnan(v.iloc[90])
-    assert abs(v.iloc[500] - d.iloc[500 - 365:500].std()) < 1e-12
-    e = d.copy(); e.iloc[500] = 0.5
-    ve = cb.volatility(e)
-    assert ve.iloc[:501].equals(v.iloc[:501]) and ve.iloc[501] > v.iloc[501]
-    assert cb.RISK_DAYS == 365 and cb.RISK_MIN == 90                     # fixed before any result (the card, rule 5)
+def test_a_change_of_the_rules_builds_the_next_version(world, monkeypatch):
+    """Step 10 (2026-12-02): the same candidates under other rules give a new version; each version records its rules."""
+    add_book(world, 1)
+    first, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / first / "portfolio.json").read_text())
+    assert p["rules"] == up.RULES
+    assert up.update(world["data"])[0] is None                                  # nothing changed: nothing written
+    monkeypatch.setattr(up, "RULES", {**up.RULES, "4 unrelated": "another bar"})
+    second, _ = up.update(world["data"])
+    assert first == "v3" and second == "v4"                                    # after v2b
+    assert json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["rules"]["4 unrelated"] == "another bar"
 
 
-def test_the_risk_factor_equalises_risk_and_keeps_rule_5s_sum(world):
-    """Two books, one twice as volatile as the other: on each day both are known, its factor is half the other's
-    (each contributes the same risk at equal rule 5 weight) and the weights add up to rule 5's; before 90 days, factor 1."""
-    rng = np.random.default_rng(11)
-    calm = 0.01 * rng.standard_normal(N); wild = 2 * 0.01 * rng.standard_normal(N)
-    a = add_book(world, 1, value=lambda c: 1000 * np.cumprod(1 + calm))
-    b = add_book(world, 2, value=lambda c: 1000 * np.cumprod(1 + wild))
-    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
-    w, F = up.applied({a: 0.5, b: 0.25}, rows, up.COMMON, risk=True)
-    known = F.index[F.index >= F.index[0] + pd.Timedelta(days=200)]
-    ratio = (F.loc[known, a] / F.loc[known, b])
-    assert ((ratio > 1.6) & (ratio < 2.5)).all()                         # about twice: half the other's volatility
-    assert np.allclose((w[a] + w[b]).loc[known], 0.75)
-    assert (F.iloc[:90] == 1.0).all().all()                             # unknown volatility: rule 5's weight
-    assert up.applied({a: 0.5}, rows, up.COMMON, risk=False) == ({a: 0.5}, None)
-
-
-def test_a_version_is_built_with_the_risk_factor_and_an_older_one_is_measured_as_built(world):
-    """Step 10 writes `weight_rule` and measures with the factor; a version without it (v1 to v7) keeps fixed weights."""
-    a, b = add_book(world, 1), add_book(world, 2)
-    name, m = up.update(world["data"])
-    p = json.loads((world["func"] / "portfolios" / name / "portfolio.json").read_text())
-    assert up.risk_of(p) and "risk_factor" in m["portfolio_coins"]["this version"]
-    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
-    weights = {x["key"]: x["weight"] for x in p["books"]}
-    assert m["portfolio_coins"]["this version"]["sharpe"] == up.measure(weights, rows, data=world["data"], risk=True)["this version"]["sharpe"]
-    del p["weight_rule"]
-    assert not up.risk_of(p)
+def test_a_version_without_rules_was_built_by_the_rules_before(world):
+    """A version built before `rules` was recorded (v1 to v7) is read as built by RULES_BEFORE: with the same
+    candidates, the current rules give a new version."""
+    k = add_book(world, 1)
+    old = world["func"] / "portfolios" / "v7"; old.mkdir()
+    (old / "portfolio.json").write_text(json.dumps({"version": "v7", "candidates": [k], "books": []}))
+    idx = world["func"] / "portfolios" / "INDEX.md"
+    idx.write_text(idx.read_text() + "| v7 | 0000000000 | 1 | 0 | - | - | not ready | not made |\n")
+    assert up.last_list() == ("v7", [k], up.RULES_BEFORE) and up.RULES_BEFORE != up.RULES
+    name, _ = up.update(world["data"])
+    assert name == "v8"

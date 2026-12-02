@@ -118,10 +118,10 @@ def contributions(weights, rows, steps=STEPS):
         b = book_coin_days(rows[k], steps)
         if b is None:
             continue
-        b = b.assign(key=k, weight=cb.weight_on(w, b.day))
+        b = b.assign(key=k, weight=w)
         side = np.where(b.prev_position > 1e-9, "long", np.where(b.prev_position < -1e-9, "short", ""))
         b["group"] = np.where(b.regime.isna(), NO_BOX, np.where(side == "", NO_POSITION, b.regime.astype(str) + " " + side))
-        b["wr"] = b.weight * b.ret
+        b["wr"] = w * b.ret
         parts.append(b[["key", "coin", "day", "w", "group", "wr", "regime"]])
     c = pd.concat(parts, ignore_index=True)
     n = c.groupby("day").coin.nunique()
@@ -272,9 +272,8 @@ def direction(shares, strategies, need_from, sup):
 def analyse(v, steps=STEPS, out_dir=None):
     p, rows, weights = version(v, steps)
     cat = {k: category_of(rows[k], steps) for k in weights}
-    daily_w, _ = up.applied(weights, rows, up.COMMON, up.risk_of(p))       # rule 5's, or with its risk factor by day
-    c = contributions(daily_w, rows, steps)
-    port_cd, _ = cb.per_coin(daily_w, rows, up.COMMON)
+    c = contributions(weights, rows, steps)
+    port_cd, _ = cb.per_coin(weights, rows, up.COMMON)
     port = port_cd.groupby(level="day").mean().dropna()
     hold = up.holding(weights, rows)
     wday = c.groupby("day").w.first()

@@ -7,8 +7,7 @@ Reads `../boxes.csv` (boxes.py), the register (books.json, the books' daily retu
 alternative (a) and P4's 20 strategies), and a line in `../portfolios/INDEX.md`. The unseen coins are judged later
 (next steps 1u), on the same version.
 Why this cannot leak: it reads finished records after the fact; no rule reads a result beyond step 6's answer, step
-5's answer on the common record and the sign of a book's return in each of its boxes; rule 5's risk factor reads, for
-each day, only returns of the days before it.
+5's answer on the common record and the sign of a book's return in each of its boxes.
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
@@ -27,8 +26,6 @@ RELATED = 0.6                  # rule 4: correlation in size at or above it, on 
                                # bet. PROVISIONAL (operator, 2026-12-01): to be confirmed on the unseen coins before it is
                                # fixed; if it does not hold there, 0.5 stays (the card, rule 4)
 MIN_DAYS = 365                 # under a year of days of the shared boxes in common: not comparable (common/measures.md)
-RISK_DAYS = 365                # rule 5's risk factor: a strategy's volatility over the 365 calendar days before each day
-RISK_MIN = 90                  # fewer daily returns in them: its volatility is unknown, its factor 1 (the card, rule 5)
 
 
 def coin_day_regimes(r, records="", data=None):
@@ -131,23 +128,17 @@ def coin_returns(r, records=""):
     return b.set_index(["day", "coin"])[["ret", "position"]]
 
 
-def weight_on(w, days):
-    """A book's weight on each of `days`: a number (fixed) or, with the risk factor, its weight by day (daily_weights)."""
-    return w.reindex(days).to_numpy() if isinstance(w, pd.Series) else w
-
-
 def per_coin(weights, rows, records=""):
     """Rule 6, coin by coin: the weighted sum of the books' returns on each of the portfolio's coin-days (a coin and a
-    day for which at least one book has a return); a weight is a number or a series by day (daily_weights). Also how
-    often, coin-day by coin-day, the weighted positions add up to more than one full position."""
+    day for which at least one book has a return). Also how often, coin-day by coin-day, the weighted positions add up
+    to more than one full position."""
     ret, pos = [], []
     for k, w in weights.items():
         cr = coin_returns(rows[k], records)
         if cr is None:
             continue
         cr = cr[~cr.index.duplicated()]
-        wd = weight_on(w, cr.index.get_level_values("day"))
-        ret.append(cr.ret.rename(k) * wd); pos.append(cr.position.abs().rename(k) * wd)
+        ret.append(cr.ret.rename(k) * w); pos.append(cr.position.abs().rename(k) * w)
     R = pd.concat(ret, axis=1); P = pd.concat(pos, axis=1)
     return R.sum(axis=1, min_count=1).dropna(), (P.sum(axis=1) > 1 + 1e-9).mean()
 
@@ -157,38 +148,6 @@ def portfolio(weights, rows, records=""):
     overlap share (per_coin)."""
     coin_day, over = per_coin(weights, rows, records)
     return coin_day.groupby(level="day").mean().dropna(), over
-
-
-def volatility(d, days=None):
-    """Rule 5's risk factor, its first word: a book's volatility on each day, the standard deviation of its daily
-    returns `d` (rule 6 applied to it alone: the mean over its coins that day) on the RISK_DAYS calendar days before
-    the day, the day itself excluded; unknown (NaN) with fewer than RISK_MIN returns in them, or when it is 0. Why this
-    cannot leak: the value on day d reads returns of days up to d-1 only, known at the close of d-1, when the position
-    that earns day d's return is taken. `days`: the days wanted (default: the book's own)."""
-    days = d.index if days is None else days
-    if d.empty:
-        return pd.Series(np.nan, index=days)
-    full = d.reindex(pd.date_range(d.index.min(), max(d.index.max(), days.max()), freq="D"))   # no return: none
-    v = full.rolling(f"{RISK_DAYS}D", closed="left", min_periods=RISK_MIN).std()
-    return v.where(v > 0).reindex(days)
-
-
-def daily_weights(weights, rows, records=""):
-    """Rule 5 with its risk factor (the card, rule 5): each book's weight on each day is its rule 5 weight times its
-    factor that day; for the books whose volatility is known that day, the factor is a reference volatility over its
-    own, the reference keeping the sum of their weights equal to the sum of their rule 5 weights; a book whose
-    volatility is unknown keeps factor 1. Days: every day on which one of the books has a return. Returns
-    ({key: its weight by day}, the factors as a table day x key)."""
-    if not weights:
-        return {}, pd.DataFrame()
-    own = {k: portfolio({k: 1.0}, rows, records)[0] for k in weights}
-    days = pd.DatetimeIndex(sorted(set().union(*[set(d.index) for d in own.values()])))
-    V = pd.DataFrame({k: volatility(own[k], days) for k in weights}, index=days)
-    w5 = pd.Series(weights, dtype=float)
-    known = V.notna()
-    ref = (known * w5).sum(axis=1) / (w5 / V).sum(axis=1, min_count=1)   # sum of w5 / sum of w5/vol, known books only
-    F = V.rdiv(ref, axis=0).where(known, 1.0)
-    return {k: (w5[k] * F[k]).rename(k) for k in weights}, F
 
 
 def stats(r):

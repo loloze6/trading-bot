@@ -37,8 +37,7 @@ def test_with_and_without_a_runs_candidates_on_the_same_coin_days(world):
     whole = out["periods"][0][1]
     assert whole["with"]["days"] == whole["without"]["days"] == N - 1
     rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
-    applied = up.applied(out["weights"]["without"], rows, up.COMMON, risk=True)[0]       # rule 5 with its risk factor
-    alone = cb.per_coin(applied, rows, up.COMMON)[0].groupby(level="day").mean()
+    alone = cb.per_coin(out["weights"]["without"], rows, up.COMMON)[0].groupby(level="day").mean()
     assert whole["without"]["sharpe"] == cb.stats(alone)["sharpe"]
     labels = [p for p, _ in out["periods"]][1:]                               # windows, named with their year
     assert labels[0] == "w10 (2019)" and labels[-1] == "w22 (2023)" and len(labels) == 13

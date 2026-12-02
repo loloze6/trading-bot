@@ -1,6 +1,6 @@
 """combine, steps 10 and 11 of common/data_use.md (card: ../card.md, "Versions by rule"): a new portfolio version when
-the list of candidates changes, built by the card's rules 1 to 5 (rule 3 dropped, 2026-12-01; rule 2 on the common
-record's step 5 and per box, rule 5 with its risk factor, 2026-12-02) on each candidate's common record, then measured on
+the list of candidates or the rules in force change (RULES), built by the card's rules 1 to 5 (rule 3 dropped,
+2026-12-01; rule 2 on the common record's step 5 and per box, 2026-12-02) on each candidate's common record, then measured on
 the portfolio coins against holding the same coins (equal weight, the same days); ready for the final test when its
 Sharpe is above holding's.
 
@@ -9,9 +9,10 @@ Sharpe is above holding's.
 
 A candidate: a register book of kind `paying` (books.json) with a common record (data_use.md, step 9): its chart file
 `04_backtest/<run>/common/backtests/<plan id>/chart_bars.csv.gz` and its result
-`orchestration/common_record/<run>/<plan id>.json`. The list is compared with the last version built by this helper
-(`../portfolios/INDEX.md`, each version's `portfolio.json`, its `candidates`); when it differs (and is not empty), the
-next version `v<n+1>` is written: `boxes.csv`, `portfolio.json`, `measures.json`, its INDEX line. Otherwise nothing is
+`orchestration/common_record/<run>/<plan id>.json`. The list and the rules in force (RULES) are compared with the last
+version built by this helper (`../portfolios/INDEX.md`, each version's `portfolio.json`, its `candidates` and `rules`;
+a version without `rules` was built by RULES_BEFORE); when either differs (and the list is not empty), the next
+version `v<n+1>` is written: `boxes.csv`, `portfolio.json`, `measures.json`, its INDEX line. Otherwise nothing is
 written. Prints one line: what it did.
 `--measure-again`: a version already built, its strategies and weights as stored, measured by the current measures;
 writes `measured_again.json` beside its untouched `measures.json` and its INDEX line.
@@ -19,7 +20,7 @@ Holding (step 11's bar) is read from the coins' daily data files on the portfoli
 one number"). Why this cannot leak: the closes are read after the fact, for a comparison; no decision uses them.
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day; no
 rule reads a result beyond step 6's answer (the book's kind), step 5's answer on the common record and the sign of a
-book's return in each of its boxes; the risk factor of a day reads only the returns of the days before it.
+book's return in each of its boxes.
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -37,7 +38,15 @@ HEADER = ["| Version | Commit | Candidates | Books | Portfolio coins: Sharpe (ho
           "|---|---|---|---|---|---|---|---|"]
 HOLDING = "holding the same coins, equal weight, the same days"
 VERSION_LINE = re.compile(r"^\| (v\d+\w*) \|")
-WEIGHT_RULE = "rule 5 x the risk factor (card, rule 5; 2026-12-02)"   # a version built with it says so; one without: fixed weights
+# The rules in force (the card, "The rules"): one place, written in each version's portfolio.json (`rules`); step 10
+# builds a version when they differ from the last version's. A parameter's change changes them.
+RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
+         "2 admit": "paying on its own run; step 5 confirmed on its common record; its return above 0 in each of its boxes",
+         "3 one per family": "dropped",
+         "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
+         "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
+# The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
+RULES_BEFORE = {**RULES, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
 AT_FALL = "at_worst_fall_20pct"
 
@@ -63,13 +72,14 @@ def versions():
 
 
 def last_list():
-    """(the last version built on the common records, its candidates), or (None, None)."""
+    """(the last version built on the common records, its candidates, its rules: RULES_BEFORE when it has none), or
+    (None, None, None)."""
     for v in reversed(versions()):
         f = PORTFOLIOS / v / "portfolio.json"
         p = json.loads(f.read_text()) if f.exists() else {}
         if "candidates" in p:
-            return v, p["candidates"]
-    return None, None
+            return v, p["candidates"], p.get("rules", RULES_BEFORE)
+    return None, None, None
 
 
 def next_name():
@@ -153,37 +163,12 @@ def at_fall(r, fall=FALL):
     return {"scale": round(hi, 3), "yearly": round(float((1 + hi * r).prod() ** (365 / len(r)) - 1), 4)}
 
 
-def applied(weights, rows, records=COMMON, risk=False):
-    """The weights rule 6 applies: rule 5's as they are, or with risk=True rule 5's times the risk factor, by day, read
-    on `records` (combine.daily_weights). Returns (the weights, the factors by day or None)."""
-    if not risk or not weights:
-        return weights, None
-    return cb.daily_weights(weights, rows, records)
-
-
-def risk_of(p):
-    """Whether a version (its portfolio.json) was built with rule 5's risk factor."""
-    return p.get("weight_rule") == WEIGHT_RULE
-
-
-def factors_shown(F):
-    """The risk factors, shown (in no rule): the largest and the smallest, whose they are, the share of book-days at 1
-    for want of a known volatility."""
-    if F is None or F.empty:
-        return None
-    st = F.stack()
-    return {"largest": round(float(st.max()), 3), "largest_of": st.idxmax()[1], "smallest": round(float(st.min()), 3),
-            "smallest_of": st.idxmin()[1], "mean_by_book": {k: round(float(v), 3) for k, v in F.mean().items()}}
-
-
-def measure(weights, rows, records=COMMON, data=None, risk=False):
+def measure(weights, rows, records=COMMON, data=None):
     """Step 11 (and step 12 on the final records): the version against holding the same coins; ready when its Sharpe
-    is above holding's. Also, informative, its scale and yearly return at a worst fall of 20 % (at_fall). `weights`:
-    rule 5's; with risk=True, times the risk factor by day (applied)."""
+    is above holding's. Also, informative, its scale and yearly return at a worst fall of 20 % (at_fall)."""
     if not weights:
         return {"this version": None, HOLDING: None, "ready": False, "why": "no book admitted"}
-    w, F = applied(weights, rows, records, risk)
-    day, over = cb.portfolio(w, rows, records)
+    day, over = cb.portfolio(weights, rows, records)
     by_coin = holding_coin_days(weights, rows, records, data)
     hold = by_coin.groupby(level="day").mean().dropna()
     same = day.index.intersection(hold.index)                 # the same days for both
@@ -192,8 +177,7 @@ def measure(weights, rows, records=COMMON, data=None, risk=False):
                     for c in cr.index.get_level_values("coin")})
     v, h = cb.stats(day), cb.stats(hold)
     return {"this version": {**v, AT_FALL: at_fall(day), "overlap_share": round(over, 4), "coins": coins,
-                             "years": f"{day.index.min():%Y}-{day.index.max():%Y}",
-                             **({"risk_factor": factors_shown(F)} if risk else {})},
+                             "years": f"{day.index.min():%Y}-{day.index.max():%Y}"},
             HOLDING: {**h, "read_from": "the coins' daily data files, on the version's coin-days",
                       "coin_days": len(by_coin), "coin_days_without_a_close_to_close": int(by_coin.isna().sum())},
             "ready": bool(v["sharpe"] > h["sharpe"])}
@@ -221,8 +205,8 @@ def write_index_line(name, line):
 
 
 def select(keys, rows, data=bx.DATA, c=None):
-    """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, rule 5's weights
-    (the risk factor is applied by `applied`, day by day), each book's boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
+    """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
+    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
@@ -237,11 +221,11 @@ def build(name, keys, rows, data=bx.DATA):
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     c.to_csv(out / "boxes.csv", index=False)
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys), "weight_rule": WEIGHT_RULE,
+        "records": "common", "candidates": list(keys), "rules": RULES,
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
         "box_counts": {f"{p} {s}": n for (p, s), n in sorted(crowd.items())}, "left_out": log}, indent=1))
-    m = {"portfolio_coins": measure(weights, rows, data=data, risk=True),
+    m = {"portfolio_coins": measure(weights, rows, data=data),
          "ready_rule": f"ready when this version's Sharpe after costs is above {HOLDING} (common/data_use.md, step 11)"}
     m["ready"] = m["portfolio_coins"].pop("ready")
     cb.write_atomic(out / "measures.json", json.dumps(m, indent=1))
@@ -250,15 +234,16 @@ def build(name, keys, rows, data=bx.DATA):
 
 
 def update(data=bx.DATA):
-    """Step 10: the next version when the list of candidates changed; (its name, its measures) or (None, why)."""
+    """Step 10: the next version when the list of candidates or the rules changed; (its name, its measures) or
+    (None, why)."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
     keys = candidates(books)
     if not keys:
         return None, "no candidate has a common record: no version"
-    last, before = last_list()
-    if before == keys:
-        return None, f"the list of candidates ({len(keys)}) is that of {last}: no new version"
+    last, before, rules = last_list()
+    if before == keys and rules == RULES:
+        return None, f"the list of candidates ({len(keys)}) and the rules are those of {last}: no new version"
     name = next_name()
     _, m = build(name, keys, rows, data)
     return name, m
@@ -271,7 +256,7 @@ def measure_again(name, data=None):
     p = json.loads((folder / "portfolio.json").read_text())
     rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
     weights = {b["key"]: b["weight"] for b in p["books"]}
-    pc = measure(weights, rows, data=data, risk=risk_of(p))
+    pc = measure(weights, rows, data=data)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     m = {"version": name, "measured_utc": cb.utc_now(), "commit": sha,
          "what": "the version's books and weights as stored in portfolio.json, measured by the measures of this commit",
