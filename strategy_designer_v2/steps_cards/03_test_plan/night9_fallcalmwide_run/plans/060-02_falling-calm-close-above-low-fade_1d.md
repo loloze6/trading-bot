@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, calm market, a day's close sits above that day's low, measured against the coin's 30-day swing of daily returns -> kept: (close − low)/close over the 30-day return std, built as the day's range in usual moves minus its high-to-close drop in usual moves; the profile is added by code.

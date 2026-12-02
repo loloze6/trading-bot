@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 5a7846f8b001
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a falling, calm market, with a coin's 20-day mean up-day volume set against its mean down-day volume -> kept: the falling calm profile is added by code, and inside it the lean is the log ratio over 20 bars.

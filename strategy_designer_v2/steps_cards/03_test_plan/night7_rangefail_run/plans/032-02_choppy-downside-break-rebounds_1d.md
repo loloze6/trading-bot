@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a choppy market, the daily close is below the lowest low of its prior 20 days -> kept: the choppy profile is added by code, and a regime rule fires only when the close is below the prior 20-day low.

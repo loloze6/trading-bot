@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a choppy, agitated market, the daily close sits near the top of the day's high-low range -> adapted: the profile is added by code, and "near the top" becomes a regime where the close is in the top 20% of the range (the conventional IBS of 0.8).

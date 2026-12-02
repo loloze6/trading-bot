@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's one-day rise, in units of its own 30-day standard deviation of daily returns, in a falling calm market -> adapted: the rise in 30-day swing units is kept and graded (the larger the rise, the larger the short); the falling calm market is the brief's profile, added by code.

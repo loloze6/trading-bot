@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's fall over the past five days, in a falling, agitated market -> kept: 5-bar return, long only while it is negative; the profile is added by code.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a one-day rise that is large against the 30-day standard deviation of daily returns, in a falling, calm market -> kept: a regime holds only when the rise is at least 2 standard deviations (the usual "large move" level). Inside it the short is graded by the scaled rise. The falling calm profile is added by code.

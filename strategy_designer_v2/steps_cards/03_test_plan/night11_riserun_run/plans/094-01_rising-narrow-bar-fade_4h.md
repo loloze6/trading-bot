@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: d0296c609f21
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a 4-hour bar's high-low range in a rising market, judged by how narrow it is -> kept: the bar's range against its 14-day (84-bar) mean bar range; the rising market is the brief's profile, which code adds.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: f9d41455da54
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, a day whose high-low range is wide against the coin's 30-day average daily range -> adapted: "wide" becomes a regime condition, the day's range at or above 1.5 times its 30-day mean range (the usual wide-range-bar convention); inside it the position is graded by that ratio, and code adds the falling profile.

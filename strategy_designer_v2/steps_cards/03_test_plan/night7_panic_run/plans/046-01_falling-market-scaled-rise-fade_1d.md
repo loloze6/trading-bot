@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, an up day, sized by its rise in units of the 30-day daily-return swing -> kept: the falling trend comes from the brief's profile, and the up day is the one-day return over the 30-day return std, clipped to rises only (exactly 0 on down days, graded on up days).

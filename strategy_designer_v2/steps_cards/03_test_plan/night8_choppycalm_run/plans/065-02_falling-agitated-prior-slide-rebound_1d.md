@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a falling, agitated market with a fall over the four days before the latest day -> kept: the profile is added by code, and the depth is the negated 4-day return ending at the prior close (lag 1), clipped at 0

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: e8f4c1171351
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, a day the coin closes lower -> kept: the component is 0 unless the day closed down; the code adds the agitated profile.

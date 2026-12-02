@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin that has risen over the last 7 days, in a falling calm market -> kept: the 7-day return clipped at 0, so nothing is held after a 7-day fall; the profile is added by code.

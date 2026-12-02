@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, an up day with a wide high-to-low range against the past 20 days' average range -> adapted: the falling market is the brief's profile, added by code; "up day and range above its 20-day average" is a regime; inside it the size is graded by the range multiple.

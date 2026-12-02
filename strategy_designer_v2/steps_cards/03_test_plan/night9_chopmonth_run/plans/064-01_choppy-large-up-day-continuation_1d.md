@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a choppy coin's one-day return is a large rise against its 30-day daily swing -> adapted: "large" is a regime at 2 swings or more (no number in the idea or brief, so the most common convention), graded by size inside it; the choppy profile is added by code.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a daily close near the top of that day's high-to-low range, in an agitated market -> adapted: "near the top" is made graded. The position is zero at or below mid-range and grows as the close nears the day's high. The agitated profile is added by code.

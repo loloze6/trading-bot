@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's one-day fall in a falling, agitated market -> adapted: the falling agitated profile is added by code as the regime; inside it the fall size is graded, 0 on up days

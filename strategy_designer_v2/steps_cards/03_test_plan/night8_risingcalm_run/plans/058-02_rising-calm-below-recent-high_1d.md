@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising, calm market, the close sits below its highest close of the past 5 days -> kept: the profile "rising calm" is added by code, and the distance below the 5-day closing high (bar t included) is measured as stated.

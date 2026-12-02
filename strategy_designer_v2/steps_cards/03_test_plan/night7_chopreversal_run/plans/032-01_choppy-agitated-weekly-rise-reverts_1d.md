@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's 7-day rise, the larger the stronger -> kept: the 7-day return, short only while it is positive and graded by its size.

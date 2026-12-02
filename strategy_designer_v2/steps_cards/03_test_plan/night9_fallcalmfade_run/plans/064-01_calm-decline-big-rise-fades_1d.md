@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, calm market, a one-day rise that is large against the past 20 days' daily swing -> adapted: the profile is added by code; "large" is a regime condition at the usual 2 swings (20-day std of daily returns), graded inside it by the rise in swings.

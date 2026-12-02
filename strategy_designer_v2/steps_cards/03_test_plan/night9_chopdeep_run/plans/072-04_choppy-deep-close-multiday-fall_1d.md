@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a choppy market, close below its 20-day high, in 20-day daily-return std units -> kept: the profile is added by code; the depth is graded by `VolatilityScaledDistanceFromHighComponent` (20, 20).

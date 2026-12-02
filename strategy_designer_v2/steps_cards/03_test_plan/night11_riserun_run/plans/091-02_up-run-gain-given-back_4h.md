@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 6273076d1c09
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, an unbroken run of consecutive rising 4h bars, and its total gain -> kept: the falling profile is added by code; the run's gain from its start, counted in the coin's usual one-bar moves, is 0 off a run.

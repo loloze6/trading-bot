@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a choppy market, after a five-day rise -> adapted: "after" becomes "while" the 5-day return is positive; the code adds the choppy profile; the forecast is zero on bars with no rise.

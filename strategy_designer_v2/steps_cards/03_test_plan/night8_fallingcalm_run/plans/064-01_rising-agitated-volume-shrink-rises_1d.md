@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 6002f52a0948
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a rising, agitated market where the coin's 30-day volume has shrunk against the 30 days before -> adapted: the profile comes from the header, and the shrinkage is graded as max(0, -ln(last-30-day mean volume / prior-30-day mean volume)).

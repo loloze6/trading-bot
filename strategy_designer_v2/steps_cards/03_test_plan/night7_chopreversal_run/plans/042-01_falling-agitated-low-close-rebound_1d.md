@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's close sits low within that day's high-low range, in a falling agitated market -> kept: the close's place in the day's range, measured by `CloseLocationInRangeComponent` "high", inside the falling agitated profile that code adds.

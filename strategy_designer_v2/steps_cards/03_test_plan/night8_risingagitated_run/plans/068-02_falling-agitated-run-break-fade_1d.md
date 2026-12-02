@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 503ce793b4fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, agitated market, a day that closes up after an unbroken run of down days -> kept: the profile is added by code, and the regime fires only when `PriorDownRunOnUpCloseComponent` is 1 or more.

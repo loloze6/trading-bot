@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, a daily close near the bottom of that day's range -> kept: the code adds the agitated profile, and a regime rule selects bars whose close sits in the bottom quarter of the day's range (the most common convention for "near the low").

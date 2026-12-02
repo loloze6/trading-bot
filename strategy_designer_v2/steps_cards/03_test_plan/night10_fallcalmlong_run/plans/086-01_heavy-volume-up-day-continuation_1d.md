@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling calm market, a day closing up on volume heavy against its 20-day average -> adapted: falling calm is the profile, added by code; the up close is a regime rule (1-day return above 0); "heavy" is a regime rule at the convention of 1.5x the prior 20-day mean volume, with the position graded by the volume ratio inside it.

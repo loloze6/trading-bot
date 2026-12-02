@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, the close sits below its 20-day average, in units of the 20-day standard deviation of daily returns -> kept: the agitated profile is added by code, and the depth is read by `MovingAverageDistanceComponent` (sma 20, usual_moves, vol_period 20), clipped to the below side.

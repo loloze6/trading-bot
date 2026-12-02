@@ -161,3 +161,16 @@ def test_a_config_is_of_the_regime_in_force_only_when_it_holds_what_the_method_b
     built = m.add_regime(copy.deepcopy(cfg), "rising calm", "1d", other)
     assert R.built_for(built, "rising calm", 1, other) and not R.built_for(built, "rising calm", 1)   # another method's settings
     assert R.veto_rules("rising calm", 1) == [("regime_trend", "lt", 20), ("regime_agitation", "gt", -20)]
+
+
+def test_a_plan_made_under_the_old_state_is_read_by_the_method_in_force(tmp_path):
+    """A plan marked `regime-method: old-state (...)` (common/regime.md, "A plan made under the old state"): the line
+    is read, and the coin's regime on its record is the method in force's."""
+    assert R.declared_method(R.OLD_STATE_LINE) == R.standard_method()
+    plan = tmp_path / "plans" / "p.md"
+    plan.parent.mkdir()
+    plan.write_text(f"---\nidea: x\n{R.METHOD_FIELD}: {R.OLD_STATE_LINE}\n---\nRegime: falling agitated\n")
+    rec = tmp_path / "rec"
+    rec.mkdir()
+    (rec / "run.md").write_text("# Backtest\n\n- Plan: `../plans/p.md`\n")
+    assert R.plan_method(rec) == R.standard_method()

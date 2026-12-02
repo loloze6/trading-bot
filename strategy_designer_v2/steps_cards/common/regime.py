@@ -31,6 +31,9 @@ UNKNOWN = "unknown"
 # bars.csv.gz, and the method in run.md), read everywhere (steps 5, 6, 7, the regime's measures read the columns).
 STANDARD = "standard"                                     # the one method today: the rule above
 METHODS = (STANDARD,)
+OLD_STATE = "old-state"                                   # a retired rule: the market profile's changing state (before
+RETIRED = (OLD_STATE,)                                    # 2026-11-30); a plan made under it says so (common/regime.md)
+OLD_STATE_LINE = f"{OLD_STATE} (the market profile's changing state, before 2026-11-30)"
 COLUMNS = {"trend": "regime_trend", "agitation": "regime_agitation"}   # the record's two columns, by element
 METHOD_FIELD = "regime-method"                            # the plan's header field
 METHOD_LINE = "- Regime method: "                         # run.md's header line
@@ -49,11 +52,16 @@ def method_text(method=None):
 
 def declared_method(text):
     """The declaration a line holds (`method_text`'s form). A plan or a record that declares none (made before the
-    contract, 2026-11-30) is read as declaring the standard method: the only one there has been since B23."""
+    contract, 2026-11-30) is read as declaring the standard method: the only one there has been since B23. A plan that
+    declares a retired rule (`RETIRED`) is read the same way: the line says how its strategy was confined, not how the
+    coin's regime is read."""
     text = (text or "").strip()
     if not text:
         return standard_method()
     name, _, rest = text.partition(" ")
+    if name in RETIRED:           # a plan made under a retired rule: its strategy was confined by that rule (its config);
+        return standard_method()  # the coin's regime on its bars is read by the method in force, as for a record made
+                                  # before the contract (common/regime.md, "A plan made under the old state")
     return {"name": name, "settings": json.loads(rest) if rest.strip() else standard_method()["settings"]}
 
 

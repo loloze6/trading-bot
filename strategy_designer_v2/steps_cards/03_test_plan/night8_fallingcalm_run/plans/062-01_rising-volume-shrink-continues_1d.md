@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: ca7c09a81ba4
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising market, volume over the past 30 days shrunk against the 30 days before -> kept: the profile code keeps the rising market, and the shrink is ln(mean volume of days t-29..t / mean volume of days t-59..t-30).

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 5a7846f8b001
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: the coin's 5-day return divided by the standard deviation of its daily returns over 30 days, in a falling calm market -> kept: `VolatilityScaledReturnComponent` (period 5, vol_period 30). Its extra constant factor sqrt(5) cancels under standardise. The profile is added by code.

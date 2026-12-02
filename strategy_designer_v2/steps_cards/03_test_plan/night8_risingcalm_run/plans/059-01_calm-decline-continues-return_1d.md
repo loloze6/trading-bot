@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's 14-day return fallen below zero, in units of its 30-day daily swing, in a calm market -> kept: the 14-day return over the 30-day std of daily returns, short side only; the calm condition is the brief's profile, added by code

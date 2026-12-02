@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a down day in a falling, agitated market -> kept: the profile is added by code, and the forecast is 0 on every bar that did not close down.

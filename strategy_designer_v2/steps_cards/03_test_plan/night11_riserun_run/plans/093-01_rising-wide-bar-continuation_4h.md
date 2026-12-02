@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: d0296c609f21
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising market, a 4h bar's high-to-low range is wide -> kept: the profile "rising" holds the book flat elsewhere, and inside it the bar's range is measured as stated.

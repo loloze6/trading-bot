@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's fall over the past 7 days, larger or smaller -> adapted: the 7-day fall is graded, and the position is zero when the coin did not fall.

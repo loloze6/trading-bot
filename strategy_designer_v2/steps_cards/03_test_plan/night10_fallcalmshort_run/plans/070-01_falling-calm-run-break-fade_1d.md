@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling calm market, the first up day after a run of consecutive down days -> kept: a regime on the length of the down run broken by today's up close (2 or more down days), inside the falling calm profile added by code.

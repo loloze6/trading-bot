@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, a day whose high-low range is narrow against its 30-day daily-return swing -> kept: the brief's falling profile, plus RangeInReturnStdComponent (vol_period 30), graded so a narrower day gives a larger long.

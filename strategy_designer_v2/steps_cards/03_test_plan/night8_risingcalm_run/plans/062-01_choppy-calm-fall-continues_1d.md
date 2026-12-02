@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a more negative 5-day return, measured against the 30-day daily swing, in a choppy calm market -> adapted: the 5-day return in units of the 30-day daily standard deviation, short side only, graded by size; the profile is added by code.

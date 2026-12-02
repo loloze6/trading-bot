@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 8ae04f0765bb
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, a one-day fall measured against the 30-day average daily range, with the close near the day's low -> kept: FallCloseLocationComponent multiplies the close-to-close fall, in prior 30-day mean daily ranges, by the close's nearness to the low. It is 0 on days that do not fall, and the agitated profile is added by code.

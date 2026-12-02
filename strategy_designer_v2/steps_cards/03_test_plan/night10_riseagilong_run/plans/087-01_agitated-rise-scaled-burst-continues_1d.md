@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: rising agitated market, 3-day return large against the 30-day daily return std -> kept: the profile is added by code, and "large" is a regime at 2 daily swings, graded inside.

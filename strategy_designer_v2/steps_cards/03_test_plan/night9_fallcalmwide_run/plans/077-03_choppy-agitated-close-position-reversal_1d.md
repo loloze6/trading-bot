@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: eeccfd98cf40
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a day in a choppy, agitated market, closing away from its range's middle -> kept: the profile is added by code, and the close's signed distance from mid-range is measured on each day.

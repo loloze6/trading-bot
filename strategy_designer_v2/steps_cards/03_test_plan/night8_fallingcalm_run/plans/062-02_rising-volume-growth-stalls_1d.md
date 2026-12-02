@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: ca7c09a81ba4
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising market, volume over the past 30 days against the 30 days before -> kept: the profile "rising" is added by code, and the 30-day over prior 30-day log volume ratio is measured inside it.

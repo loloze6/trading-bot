@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising market, after a Thursday or Friday close -> adapted: the rising profile is added by code; "after the close" becomes "while the coming bar is a Friday or a Saturday", a regime rule on the weekday.

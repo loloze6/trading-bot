@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a falling, agitated market, after a week in which the coin rose -> adapted: the profile is added by code; "after an up week" becomes "while the 7-day return is above 0", a regime rule.

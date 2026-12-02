@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, agitated market, a daily close below the lowest close of the previous 30 days -> adapted: the profile is added by code, and the break below the prior 30-day closing low is a regime condition (flat on every other bar)

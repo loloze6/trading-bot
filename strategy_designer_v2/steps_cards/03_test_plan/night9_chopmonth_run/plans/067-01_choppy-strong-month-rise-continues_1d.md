@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's 30-day return above zero, in a choppy market -> adapted: the 30-day return is graded and clipped at 0, so the book is flat at or below zero; the choppy profile is added by code

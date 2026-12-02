@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 6273076d1c09
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, a one-day rise that is large against the coin's usual daily moves -> adapted: "after the rise" made "while the rise day is yesterday". The rise is the day's return in 20-day standard deviations, read with a 1-bar lag. The profile `falling` is kept, and a regime holds only rises of 2 or more usual moves (the convention), graded by their size inside it.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, how near the daily close sits to the day's high within its high-low range -> kept: the profile keeps the agitation, and the forecast is graded by the close's place in the day's range

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 0e977cd77240
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a one-day rise, large against the coin's 30-day daily swing -> kept: the day's return over the 30-day std of daily returns, counted only when the day rose (calm profile added by code).

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising calm market, the 3-day return has fallen below zero -> kept: the profile is added by code, and the forecast is exactly 0 when the 3-day return is at or above zero.

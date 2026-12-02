@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: f090b5ff5633
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising market, how close the daily close sits below its 20-day high, in units of its 20-day daily-return standard deviation -> kept: the profile "rising" is added by code, and `VolatilityScaledDistanceFromHighComponent` (period 20, vol_period 20) measures that distance.

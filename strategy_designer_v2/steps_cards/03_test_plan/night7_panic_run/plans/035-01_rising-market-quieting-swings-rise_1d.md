@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin in a rising market whose 14-day swings are low against the 90 days before -> adapted: the rising market is the profile (added by code), and the quieting is graded inside it

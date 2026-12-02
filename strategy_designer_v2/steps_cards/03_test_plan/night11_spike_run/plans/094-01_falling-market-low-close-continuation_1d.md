@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 6273076d1c09
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, a down day closing near its low -> adapted: the profile "falling" is added by code; "down day" (close below the prior close) and "near its low" (close in the lower half of the day's range, per the brief's contrast with the "upper part") are regime rules; inside the regime the position is graded by how close the close is to the low.

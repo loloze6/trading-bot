@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: ad4516fba127
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a choppy, calm market, the 14-day return is large and positive against the coin's daily swing over the past 30 days -> kept: the profile is added by code, and "large and positive" is a regime: the 14-day return is at least one usual 14-day move (the daily std times √14, the conventional line between ordinary and large); inside it the size is graded.

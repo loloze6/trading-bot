@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: an up day in a falling, agitated market, sized by its rise in units of the 30-day average daily range -> kept: BreakoutInMeanRangesComponent gives the close-to-close rise over the 30-day mean bar range; it is 0 on every non-up day, and the code adds the profile.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: d0296c609f21
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, the coin rose over the past day -> kept: the falling market comes from the `falling` profile, and a 6-bar net rise is required, with the value 0 otherwise.

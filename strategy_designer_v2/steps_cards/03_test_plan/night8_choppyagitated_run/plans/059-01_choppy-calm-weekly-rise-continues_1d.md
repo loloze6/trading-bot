@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's rise over the past 7 days, set against its usual daily swing over the past 30 days, in a choppy calm market -> adapted: graded as the 7-bar return over the 30-bar standard deviation of daily returns, long only when that return is positive; the choppy calm profile is added by code.

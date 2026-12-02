@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 0e977cd77240
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's drop from the day's open to its close, in percent, in a falling, agitated market -> kept: the profile is added by code, and the drop is measured as (open − close) / open x 100 on down days and is 0 on up days.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, calm market, a coin that has fallen over its last 30 days, with its 30-day volume set against its past-year average -> kept: the profile is added by code; "fallen over 30 days" is a regime (30-day return below 0); volume is a 30-bar against 365-bar mean ratio

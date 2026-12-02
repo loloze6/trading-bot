@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: the day trades below its lowest price of the past 30 days but closes back above that low -> kept: a regime is active when low[t] is under the prior 30-day low (bars t-30..t-1) and close[t] is at or above it.

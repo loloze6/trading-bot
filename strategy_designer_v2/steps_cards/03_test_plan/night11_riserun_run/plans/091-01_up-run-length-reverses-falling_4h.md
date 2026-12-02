@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 6273076d1c09
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, a run of consecutive rising 4h bars that has just ended -> adapted: "just ended" becomes "on the bar whose down close ends the up run", a regime; the falling market is the brief's profile.

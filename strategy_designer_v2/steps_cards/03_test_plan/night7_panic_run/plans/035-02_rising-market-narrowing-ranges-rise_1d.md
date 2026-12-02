@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin in a rising market, its last 14 days' mean daily high-to-low range low against the 90 days before -> kept: the rising market is the profile; the range ratio is read on every bar inside it and sizes the long.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a wide day that closes near its high, wider against its 30-day swing and nearer the high -> kept: a regime holds the wide, high-closing day (range at or above its 30-day mean, close in the top quarter); inside it the forecast grows with range in 30-day return std and with close location.

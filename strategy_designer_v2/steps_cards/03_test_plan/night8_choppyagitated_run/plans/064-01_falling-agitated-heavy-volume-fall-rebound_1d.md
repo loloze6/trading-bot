@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a down day, in a falling agitated market, on volume above the coin's own 20-day average -> kept: a regime rule requires a negative one-day return and a volume ratio to the prior 20 days above 1; the profile is added by code.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a one-day fall, large against the 60-day swing, in a falling agitated market -> adapted: the fall in 60-day standard deviations is graded, exactly 0 on up days, with the strongest graded dead zone; the profile is added by code.

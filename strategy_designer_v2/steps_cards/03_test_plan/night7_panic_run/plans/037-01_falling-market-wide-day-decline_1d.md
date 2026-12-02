@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a day in a falling market whose high-low range is wide -> adapted: a "wide" day is a regime of the regime detector (range of at least 2 usual swings, the common two-standard-deviation convention), and the forecast is graded by width inside it; the falling-market profile is added by code.

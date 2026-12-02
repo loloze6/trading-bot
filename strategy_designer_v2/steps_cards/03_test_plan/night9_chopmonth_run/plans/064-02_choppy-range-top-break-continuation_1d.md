@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a choppy market, a close above the highest close of the past 30 days -> kept: a regime rule on the close's distance above the prior 30-day closing high (> 0); the choppy profile is added by code

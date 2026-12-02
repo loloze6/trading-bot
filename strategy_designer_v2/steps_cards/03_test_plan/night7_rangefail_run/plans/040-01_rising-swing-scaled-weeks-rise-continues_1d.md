@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: adf647c613f7
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's 20-day rise in a rising market -> kept: the 20-day return is held only while it is positive, and the code adds the rising profile.

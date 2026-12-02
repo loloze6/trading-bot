@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: ad4516fba127
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in the profile, a 14-day return that is large and negative -> kept: the regime holds only bars where the 14-day return in usual moves is -2 or lower; "large" takes the conventional 2-sigma level, and the short is graded by the size of the fall inside it.

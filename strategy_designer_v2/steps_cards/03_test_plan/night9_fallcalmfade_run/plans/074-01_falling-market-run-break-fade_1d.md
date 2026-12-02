@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, the first up day after a run of consecutive down days -> kept: the falling profile is added by code, and a regime rule fires on an up close that ends a run of 2 or more down closes.

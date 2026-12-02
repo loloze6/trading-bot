@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a one-day rise, measured against the 30-day standard deviation of daily returns, in an agitated market -> adapted: graded by the scaled rise (zero on down days); the agitated profile is added by code.

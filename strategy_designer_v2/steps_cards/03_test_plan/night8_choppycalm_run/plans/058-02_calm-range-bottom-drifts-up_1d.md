@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: the close's nearness to the bottom of its 20-day high-low range, in a choppy calm market -> kept. The range position is graded, and the profile is added by code.

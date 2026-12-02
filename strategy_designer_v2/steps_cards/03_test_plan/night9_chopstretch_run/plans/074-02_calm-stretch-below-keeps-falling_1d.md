@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: the coin's close sits below its 20-day average, in a calm market -> kept: the calm market is the brief's profile, which code adds; the close's distance below the 20-day SMA is measured as stated.

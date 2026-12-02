@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: one-day fall, large against the 30-day standard deviation of daily returns, in a calm market -> kept: the day's return over its 30-day return std, falls only; the calm profile is added by code.

@@ -166,6 +166,19 @@ reading; the day the method or its settings change, the results of the previous 
 list and no edit. (Open, if a strategy may one day choose its own method: "the method in force" becomes "a method the
 workflow builds", `METHODS`; today there is one.)
 
+## A plan made under the old state (the operator, 2026-12-02; next steps A21)
+**Business objective: a person reading a stored plan sees at once that its regime's name meant the old state.**
+The 479 plans written before 2026-11-30 that name a regime were confined by the market profile's state, which changed
+every 3 to 4 days (the list: `topics/57_review/regime_retest/order.json`). Each carries one line in its header, rule 1
+of the contract's own field: `regime-method: old-state (the market profile's changing state, before 2026-11-30)`.
+Nothing else in them changes, nothing is moved or removed. Plans naming no regime, and every plan made since, carry no
+such line (step 3 writes the method in force).
+- **What the line is for:** reading. Which results belong to today's regime is decided from the config (above, "A
+  result of the regime in force"), not from this line.
+- **How the tools read it:** `regime.py`'s `declared_method` knows the retired name (`RETIRED`); a reader asking for
+  the coin's regime on such a record gets it by the method in force, as for any record made before the contract.
+- Written once by `runs/old_state_mark/mark.py` (`runs/OLD_STATE_MARK_RUN.md`).
+
 ## A regime's measures, after a backtest
 Computed from a backtest's record (its regime columns, the contract above), for every backtest, by one shared calculation (`regime.py`, `record_measures`),
 written by step 4 at the end of the backtest's `run.md` and in `regime_measures.json` beside it (it also answers topic

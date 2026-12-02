@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: b5764dedf919
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's last 20 days' volume leans to up days, in a falling calm market -> adapted: the up-day share of 20-day volume, graded above one half (long only); the falling calm profile is added by code.

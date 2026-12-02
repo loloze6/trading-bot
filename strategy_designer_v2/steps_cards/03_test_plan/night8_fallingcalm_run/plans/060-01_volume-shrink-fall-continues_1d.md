@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling market, how much 30-day volume has shrunk against the prior 30 days -> adapted: the falling market is the brief's profile; the shrinkage is graded, and the position is zero where volume grew.

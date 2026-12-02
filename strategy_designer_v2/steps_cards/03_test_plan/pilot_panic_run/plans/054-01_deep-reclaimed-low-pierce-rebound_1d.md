@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, agitated market, a day trades below its lowest price of the past 30 days but closes back above that low -> kept: the profile is added by code, and the pierce-and-reclaim is a regime rule (`ReclaimedPriorLowPierceDepthComponent` above 0).

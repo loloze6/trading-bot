@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: f090b5ff5633
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a daily close above the prior 20-day high, in a rising market -> kept: a regime holds only while the close is above the highest close of the prior 20 bars; code adds the rising profile.

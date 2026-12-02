@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's 3-day return, in units of its 30-day daily-return std, in a rising market -> kept: the profile keeps "rising", and VolatilityScaledReturnComponent with period 3 and vol_period 30 measures the scaled rise; its constant sqrt(3) is cancelled by standardise.

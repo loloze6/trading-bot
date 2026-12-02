@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: close standing above its 20-day average price, in a rising agitated market -> adapted: the profile is added by code, and the distance above the 20-day SMA is graded and zero at or below the average.

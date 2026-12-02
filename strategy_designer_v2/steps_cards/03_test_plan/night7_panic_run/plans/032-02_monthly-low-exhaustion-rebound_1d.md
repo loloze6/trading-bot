@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 18d3cc56dd45
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin closes below the lowest close of its previous 30 days, in a falling, agitated market -> kept: the profile is added by code, and the break below the prior 30-day closing low is a regime condition.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: f090b5ff5633
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: the daily close has slipped below its 20-day high, in a rising market -> kept: the close's distance under the highest close of the prior 20 days, clipped to 0 at or above that high, so the book is flat there (the profile is added by code).

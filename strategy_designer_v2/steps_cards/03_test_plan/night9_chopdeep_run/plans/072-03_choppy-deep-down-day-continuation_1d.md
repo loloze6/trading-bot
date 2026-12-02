@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 607e0219f5c3
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a choppy-market day that closed down, with its close far below the 20-day high in 20-day return-std units -> kept: the down close is a regime rule, and the depth is graded by VolatilityScaledDistanceFromHighComponent (20, 20); code adds the choppy profile.

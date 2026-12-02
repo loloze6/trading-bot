@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: f9d41455da54
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's 3-day return, in units of its average daily high-low range over the last 30 days, in a rising market -> kept (rising market is the brief's profile, added by code)

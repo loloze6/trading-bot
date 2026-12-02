@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 0e977cd77240
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's one-day percent fall, larger or smaller -> adapted: the one-day close-to-close fall, graded by its size in the coin's usual daily moves, and 0 on up days.

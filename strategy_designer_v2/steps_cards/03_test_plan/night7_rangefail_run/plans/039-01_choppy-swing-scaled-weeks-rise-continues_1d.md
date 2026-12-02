@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: adf647c613f7
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin in a choppy market, with its 20-day rise measured in its own 20-day daily swings -> kept (choppy is the brief's profile, built by code; the 20-day return is divided by the 20-day std of daily returns)

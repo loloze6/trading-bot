@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, a one-day rise that stays within the 30-day daily swing -> kept: the profile line adds agitation, and a regime holds only bars whose rise is 0 to 1 times the 30-day daily return std.

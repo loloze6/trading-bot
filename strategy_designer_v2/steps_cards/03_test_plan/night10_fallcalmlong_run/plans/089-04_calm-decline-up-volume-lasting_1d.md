@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: b5764dedf919
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, calm market, the share of the last 20 days' volume traded on up days -> kept: the 20-bar up-day volume share; the falling calm profile is added by code.

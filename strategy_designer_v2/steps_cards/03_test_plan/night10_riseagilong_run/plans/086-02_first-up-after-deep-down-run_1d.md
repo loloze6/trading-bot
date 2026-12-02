@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: bd33e939b067
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: first up day after a run of consecutive down days, in a rising agitated market -> adapted: the profile is added by code; the run is a regime of at least 2 down closes broken by an up close.
