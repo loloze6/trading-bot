@@ -1,0 +1,1 @@
+077-01.b1.b2_choppy-calm-swing-momentum_1d: no effect (fit: exact) [main: 0.000659904; slope t (day-clustered) 0.998885; grid cases with nonzero forecast 587, long cases 315, short cases 272, days with cases 224]

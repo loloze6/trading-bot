@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 7-bar forward excess return (minus coin's normal 7-bar drift) on the forecast",
+    "value": 0.0006599042828678339,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.9988854290723604
+    },
+    "threshold": "t >= 2 confirms (with both sides carrying); t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return >0 on longs and <0 on shorts (value: long mean minus short mean)",
+    "value": 0.015497556447254233,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with nonzero forecast": 587,
+    "long cases": 315,
+    "short cases": 272,
+    "days with cases": 224
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.999 (below 1), 224 cases (30 needed).",
+  "reading": "Situation = a nonzero 14-day swing-scaled move (raw last_history_value, recomputed from closes where missing) with forecast sign equal to its sign; drift = coin's mean 7-bar return over all grid bars of all its windows; slope by OLS with intercept on all grid cases, t from standard errors clustered by UTC day (cases of one day combined, G/(G-1) correction); the plan's 'fewer cases is inconclusive' minimum is reported as 'not observable' per the workflow; no extra regime filter beyond nonzero forecast.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 4230,
+    "in_regime": 4230,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.999 (below 1), 224 cases (30 needed)",
+    "t_in_idea_direction": 0.9988854290723604,
+    "cases": 224
+  }
+}
