@@ -125,9 +125,9 @@ Three rules:
    config (the engine's own detector, which acts on it).
 
 4. **A label's later verdict is read after the fact only** (2026-12-02; the section below). It reads closes after
-   the bar on purpose: it is never an input to a decision. Its readers: the "regime or strategy" reader
-   (`orchestration/portfolio_analysis/helper/regime_or_strategy.py`), the portfolio's analysis (beside its tables and its
-   direction's score, never in a rule) and, once the operator approves it, step 7's reading of a record. **Never read
+   the bar on purpose: it is never an input to a decision. Its one reader: the "regime or strategy" function
+   (`orchestration/regime_or_strategy/`), called by hand, on demand, by the operator or the designer; no step and no
+   orchestrator calls it, and no rule, score, admission, ranking or prompt reads what it gives. **Never read
    by steps 3 to 6 (their code and prompts; step 3's config builder), the engine or its wrapper (`trading-bot/`)**:
    `test_regime.py` (`test_no_step_3_to_6_code_nor_the_engine_reads_the_later_verdict`) fails if their code names it
    (`hindsight_`, `HINDSIGHT`, `regime_or_strategy`). It is not written in a record.
@@ -176,14 +176,14 @@ label known at the close cannot judge itself.
   on purpose, to judge its label after the fact. It reads no close after the record's own last bar (a later bar's
   close, the sealed holdout's included, is never read: such a verdict is undetermined). Read after a result is finished
   only (the contract's rule 4): never by steps 3 to 6, the engine or its wrapper.
-- **The split of a result** (`orchestration/portfolio_analysis/helper/regime_or_strategy.py`): any result, a portfolio
+- **The split of a result** (the function `orchestration/regime_or_strategy/`, its card): any result, a portfolio
   version's contributions or one backtest record alone (as a portfolio of that strategy alone), on its coin-days in a
   box (a position held at the previous close, in a known regime): the two parts and their coin-days, by element, by box
-  and by window; and the one line a step 7 line can read ("the loss is the regime's / the strategy's / both / none
-  beyond noise").
+  and by window; and one line saying whose loss it is. On demand only (the operator, 2026-12-02).
 - **What it supports:** a loss that is the regime's does not drop an idea for it (the lever is the regime's reading at
   turns, or an idea written for the turn); a loss that is the strategy's says the idea fails where it trades; a box's
-  money taken on late labels is money for a turn, not for a specialist of the box (`direction.md`, shown beside the score).
+  money taken on late labels is money for a turn, not for a specialist of the box. These are decisions for people;
+  no rule reads it.
 
 ## A result of the regime in force (the operator, 2026-12-01; next steps A19)
 **Business objective, one question: which stored results belong to the strategies of today's regime, so that what reads

@@ -1,5 +1,5 @@
 """REGIME_OR_STRATEGY_TOOL_BUILD_RUN, proof (b): the new code (common/regime.py's later verdict, the reader
-orchestration/portfolio_analysis/helper/regime_or_strategy.py) on the picture's fixed inputs gives the picture's
+orchestration/regime_or_strategy/helper/regime_or_strategy.py) on the picture's fixed inputs gives the picture's
 numbers (topics/57_review/regime_or_strategy/out/split.csv on branch regime-or-strategy-picture, candidate 0,
 `v_confirmed`: right = held, wrong = late). Reads finished records only; writes proof_b.md beside it.
 
@@ -18,6 +18,7 @@ STEPS = HERE.parents[1]
 sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
 sys.path.insert(0, str(STEPS / "orchestration" / "portfolio_analysis" / "helper"))
+sys.path.insert(0, str(STEPS / "orchestration" / "regime_or_strategy" / "helper"))
 import analyse_portfolio as A  # noqa: E402
 import regime_or_strategy as RS  # noqa: E402
 

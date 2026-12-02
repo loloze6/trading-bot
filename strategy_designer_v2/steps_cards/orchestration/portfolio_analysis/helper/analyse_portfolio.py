@@ -264,24 +264,6 @@ def money(hcd, c, windows):
     return need, sup, take
 
 
-def need_by_label(hcd, c, windows):
-    """Beside the score, never in it (common/direction.md): each box's need split by the later verdict of the label it
-    was read under (common/regime.md, "A label's later verdict"), per element: {box: {element: {verdict: points}}}.
-    Held: a specialist of the box could take it; late: only a better reading of the regime, or an idea for the turn."""
-    import regime_or_strategy as RS
-    n = c.groupby("day").coin.nunique()
-    h = hcd[hcd.w.isin(windows) & hcd.regime.notna()]
-    pts = 100 * h.hold / h.day.map(n)
-    out = {}
-    for p in REGIMES:
-        for s in SIDES:
-            sign = 1 if s == "long" else -1
-            m = h.regime == p
-            out[f"{p} {s}"] = {el: {v: round(sign * float(pts[m & (h[RS.R.HINDSIGHT[el]] == v)].sum()), 2) + 0.0
-                                    for v in RS.R.VERDICTS} for el in RS.ELEMENTS}
-    return out
-
-
 def kind_values(q):
     return IC.SOURCES + [IC.NO_SOURCE] if q == "source_of_return" else IC.HORIZONS
 
@@ -315,11 +297,8 @@ def holding_by_coin_day(weights, rows, c, wday, weak):
     """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, its regime at the previous close
     (the contributions' own, so need and supply are read on the same box), its window, weak or not."""
     hcd = up.holding_coin_days(weights, rows).rename("hold").reset_index()
-    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"])               # every portfolio coin-day has a book
-    ix = pd.MultiIndex.from_arrays([hcd.coin, hcd.day])
-    hcd["regime"] = at.regime.reindex(ix).to_numpy()
-    for col in [x for x in c if x.startswith("hindsight_")]:      # the label's later verdict, the same row's (beside only)
-        hcd[col] = at[col].reindex(ix).to_numpy()
+    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
+    hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
     hcd["w"] = hcd.day.map(wday)
     hcd["weak"] = hcd.w.isin(weak)
     return hcd
@@ -329,8 +308,6 @@ def analyse(v, steps=STEPS, out_dir=None):
     p, rows, weights = version(v, steps)
     cat = {k: category_of(rows[k], steps) for k in weights}
     c = contributions(weights, rows, steps)
-    import regime_or_strategy as RS          # the label's later verdict: read after the fact, beside, never in a rule
-    c = RS.with_verdicts(c, {k: record_of(rows[k], steps) for k in weights})
     port_cd, _ = cb.per_coin(weights, rows, up.COMMON)
     port = port_cd.groupby(level="day").mean().dropna()
     hold = up.holding(weights, rows)
@@ -364,15 +341,12 @@ def analyse(v, steps=STEPS, out_dir=None):
     every_window = sorted(int(w) for w in c.w.unique())
     d = direction(*money(hcd, c, weak or every_window), {"version": v, "weak_windows": weak, "read_on":
                   "the weak windows" if weak else "every window (no window is weak)"}, sup)
-    d["need_by_label"] = need_by_label(hcd, c, weak or every_window)
     every = direction(*money(hcd, c, every_window), {"version": v, "read_on": "every window"}, sup) if weak else None
-    rs = RS.boxed(c)
-    rs_split = pd.concat([RS.split(rs, el, ("w", "group")) for el in RS.ELEMENTS], ignore_index=True)
     res = {"version": v, "periods": per, "holding_coin_days": hcd, "check": check, "contributions": contrib, "c": c, "supply": sup, "direction": d,
            "every_window": every, "categories": cat, "weights": weights, "bars": bars, "tried": len(tried),
            "tried_no_regime": sum(1 for x in tried if not x["regime"]),
            "tried_no_side": sum(1 for x in tried if x["regime"] and not x["side"]), "hold": hold,
-           "port_cd": port_cd, "rs_split": rs_split}
+           "port_cd": port_cd}
     if out_dir is not False:
         write(res, out_dir or FUNC / v)
     return res
@@ -404,10 +378,7 @@ def write(res, d):
         w = csv.DictWriter(f, fieldnames=list(res["supply"][0]), lineterminator="\n")
         w.writeheader()
         w.writerows(res["supply"])
-    rs = res["rs_split"]
-    rs[rs.coin_days > 0].round({"net": 4, "se": 4}).to_csv(d / "regime_or_strategy.csv", index=False, lineterminator="\n")
-    dj = {k: res["direction"][k] for k in ("regime", "side", "none", "kinds", "need_from", "table", "need_by_label")
-          if k in res["direction"]}
+    dj = {k: res["direction"][k] for k in ("regime", "side", "none", "kinds", "need_from", "table") if k in res["direction"]}
     if res["every_window"]:
         dj["with_every_window"] = {"regime": res["every_window"]["regime"], "side": res["every_window"]["side"]}
     write_atomic(d / "direction.json", json.dumps(dj, indent=1, default=int) + "\n")
@@ -454,50 +425,9 @@ def direction_text(d, every):
         out += ["", f"With every window counted (the same rule): {box_or_none(every)}."]
     out += ["", "The ranked list behind it (need: a full position on the box's side, on the portfolio's coin-days in the "
             "box, as a contribution is counted; supply: the portfolio's contributions in the box, every strategy; points):",
-            "", TB.money_table_md(d["table"])]
-    if d.get("need_by_label"):
-        out += ["", "Beside the score, never in it: each box's need split by the later verdict of the label it was read "
-                "under (`common/regime.md`, \"A label's later verdict\"): held, a specialist of the box could take it; "
-                "late, only a better reading of the regime or an idea for the turn could. The box's label (both elements), "
-                "then the trend element alone; points; undetermined: the last days of the data.", ""]
-        nb = d["need_by_label"]
-        out += table(["Box", "Need", "Label held", "Label late", "Undetermined", "Trend held", "Trend late"],
-                     [[f"{r['regime']}, {r['side']}", f"{r['need']:+.2f}"]
-                      + [f"{nb[r['regime'] + ' ' + r['side']]['regime'][v]:+.2f}" for v in ("held", "late", "undetermined")]
-                      + [f"{nb[r['regime'] + ' ' + r['side']]['trend'][v]:+.2f}" for v in ("held", "late")]
-                      for r in d["table"]])
-    return out
-
-
-def regime_or_strategy_text(res):
-    """Part 7: every boxed result split by whether its label held or was late (regime_or_strategy.py), by box, over
-    every window and the weak ones."""
-    import regime_or_strategy as RS
-    c = RS.boxed(res["c"])
-    weak = [p["window"] for p in res["periods"] if p["weak"]]
-    out = ["## 7. Regime or strategy (`common/regime.md`, \"A label's later verdict\"; `helper/regime_or_strategy.py`)", "",
-           "Each box's contribution split by the later verdict of the coin's label at the previous close: late (the "
-           "regime's part: the coin was not in the regime the label said), held (the strategy's part); net in points "
-           "± one standard error by day (a floor). A part loses when its net is under minus two standard errors. "
-           "Read after the fact only: no rule of this analysis reads it. `regime_or_strategy.csv`: by window and box.", ""]
-    for title, sub in (("every window", c), ("the weak windows", c[c.w.isin(weak)])):
-        if sub.empty:
-            continue
-        out += [f"**By box, {title}** (late / held; coin-days late / held)", ""]
-        rows = []
-        for g in GROUPS[:-2]:
-            x = sub[sub.group == g]
-            if x.empty:
-                continue
-            cells = []
-            for el in RS.ELEMENTS:
-                p = RS.parts(x, el)
-                cells.append(f"{p['late']['net']:+.1f} ± {p['late']['se']:.1f} / {p['held']['net']:+.1f} ± {p['held']['se']:.1f}")
-            p = RS.parts(x, "regime")
-            rows.append([g, f"{100 * x.contribution.sum():+.1f}"] + cells + [f"{p['late']['coin_days']} / {p['held']['coin_days']}",
-                                                                              RS.reading(p)])
-        out += table(["Box", "Net", "Trend: late / held", "Agitation: late / held", "Both (the box's label): late / held",
-                      "Coin-days (both)", "The loss (both)"], rows) + [""]
+            "", TB.money_table_md(d["table"]),
+            "", "Beside the score, when the \"regime or strategy\" diagnostic exists: the split of each box's money by "
+            "whether the label was right or late (not in this version of the rule)."]
     return out
 
 
@@ -603,7 +533,6 @@ def text(res):
                                              for v in vals] for b in GROUPS[:-2]]) + [""]
 
     out += ["## 6. The direction (`common/direction.md`)", ""] + direction_text(d, res["every_window"])
-    out += [""] + regime_or_strategy_text(res)
     return "\n".join(out) + "\n"
 
 

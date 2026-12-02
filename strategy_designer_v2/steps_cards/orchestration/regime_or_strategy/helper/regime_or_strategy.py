@@ -1,10 +1,13 @@
-"""Regime or strategy (common/regime.md, "A label's later verdict"; card: ../card.md, "Regime or strategy"): any result
+"""Regime or strategy (card: ../card.md; definition: common/regime.md, "A label's later verdict"): any result
 (a portfolio version's contributions, or one backtest record alone) split by whether the regime label it was made
 under held or was late, with coin-days and one standard error by day; by box and by window; and the one line a step 7
 line can read ("the loss is the regime's / the strategy's / both / none beyond noise").
 
-  VENV_PYTHON orchestration/portfolio_analysis/helper/regime_or_strategy.py --record RECORD [--windows 3,7] [--json FILE]
-  VENV_PYTHON orchestration/portfolio_analysis/helper/regime_or_strategy.py --version v8 [--windows 3,7] [--json FILE]
+  VENV_PYTHON orchestration/regime_or_strategy/helper/regime_or_strategy.py --record RECORD [--windows 3,7] [--json FILE]
+  VENV_PYTHON orchestration/regime_or_strategy/helper/regime_or_strategy.py --version v8 [--windows 3,7] [--json FILE]
+
+Called by hand, on demand, by the operator or the designer, to answer a stated question; no step and no orchestrator
+calls it, and nothing it prints or writes is read by a rule.
 
 Business definition: a strategy written for a regime loses either because the coin was not really in that regime (the
 label was late: the REGIME failed) or because it was and the strategy lost (the STRATEGY failed). The label of a
@@ -13,7 +16,7 @@ later verdict (regime.hindsight_verdicts), per element: the trend, the agitation
 
 WHY THIS CANNOT LEAK, AND WHY IT MUST NEVER FEED A DECISION: the verdicts read closes after the day, on purpose, to
 judge a label after the fact, and no close after the record's own last bar. This reader is read after a result is
-finished (the portfolio's analysis, step 7's reading, the operator); steps 3 to 6, step 3's config builder, the engine
+finished, by a person (the operator, the designer); steps 3 to 6, step 3's config builder, the engine
 and its wrapper never read it (common/regime.md, the contract's rule 4; test_regime.py fails if their code names it).
 """
 import argparse, json, sys
@@ -23,7 +26,10 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+STEPS = HERE.parents[2]
+sys.path.insert(0, str(STEPS / "common"))
+sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
+sys.path.insert(0, str(STEPS / "orchestration" / "portfolio_analysis" / "helper"))
 import analyse_portfolio as A  # noqa: E402  (the contributions, the one regime reader, the common records)
 import regime as R  # noqa: E402  (common/regime.py: the later verdict)
 from lib import coin_days  # noqa: E402
@@ -176,4 +182,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

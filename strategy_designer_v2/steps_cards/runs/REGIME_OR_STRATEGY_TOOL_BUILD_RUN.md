@@ -29,7 +29,18 @@ minus two standard errors: the regime's, the strategy's, both, or none beyond no
 | P2 | The new code gives the picture's numbers: 038-02 all windows late -47.0 / held +267.7, falling-market windows -22.3 / +6.7; 070-01.b1.b1 late -14.4 / held +64.0; 001-01 falling-market windows late +22.7 / held -59.9; any difference explained | `regime_or_strategy_tool/proof.py`, `proof_b.md` |
 | P3 | On v8: the table by box and the direction's split (falling calm short: how much of its +40.3 need is on held labels and how much on late ones); the analysis's other files unchanged | the analysis rerun into a scratch folder |
 
-## What was built
+## The operator's decisions on the build (2026-12-02, after the first proofs; relayed by the designer)
+1. **On demand only.** Nothing automatic: the portfolio's analysis does not compute it (its part 7,
+   `regime_or_strategy.csv` and `need_by_label` beside the direction's score, built and proven below, were removed;
+   the analysis's outputs are byte-identical to before the build). The calculation, the reader, the contract's rule 4,
+   the guard test and `regime.md`'s section stay. Reason: the workflow found paying strategies without it; it must
+   inform without steering.
+2. **Its own card and folder:** `orchestration/regime_or_strategy/` (`card.md`, `helper/`), called by hand by the
+   operator or the designer; the later uses (with each analysis, in the direction, in step 7) are written there as
+   possible, not adopted.
+The tables below say what was built first; "What stays" says the state after these decisions.
+
+## What was built (first)
 | Part | Where | What |
 |---|---|---|
 | The calculation | `common/regime.py`: `hindsight_verdicts`, `hindsight_at`; names `HINDSIGHT`, `HELD`, `LATE`, `UNDETERMINED` | per bar and element, the label held / late / undetermined: the state the rule gives 19 bars later (`hold x bars per day - 1`), on the states the record's method gives at its bar size (the series its columns come from), **cut at the record's last bar** |
@@ -39,6 +50,16 @@ minus two standard errors: the regime's, the strategy's, both, or none beyond no
 | A small refactor | `analyse_portfolio.py` | `record_coin_days(record)` (was inside `book_coin_days`) and `weighted({key: (weight, coin-days)})` (was inside `contributions`), so that one record alone is read by the same code as a version |
 | For step 7 | proposal only (`card.md`, "Regime or strategy: the reader") | step 7's prompts unchanged |
 | Cards | `common/regime.md`, `common/direction.md` ("Shown beside the score": the need by the label's later verdict, replacing "Not in this rule (later)"), `common/README.md`, `orchestration/portfolio_analysis/card.md` | |
+
+## What stays (after the operator's decisions)
+| Part | Where |
+|---|---|
+| The calculation | `common/regime.py`: `hindsight_verdicts`, `hindsight_at` |
+| The contract | `common/regime.md`: rule 4 (its one reader: the function below, on demand) and "A label's later verdict" |
+| The guard | `common/test_regime.py`, `test_no_step_3_to_6_code_nor_the_engine_reads_the_later_verdict` |
+| The function | `orchestration/regime_or_strategy/card.md`, `helper/regime_or_strategy.py` (`pinned.ensure()` first, as every helper), `helper/test_regime_or_strategy.py` |
+| The refactor | `analyse_portfolio.py`: `record_coin_days`, `weighted` (outputs unchanged) |
+| Cards | `common/direction.md` ("Not in this rule": the split written as a possible later use, not adopted), `common/README.md`; `orchestration/portfolio_analysis/card.md` as before the build |
 
 **Why this cannot leak, and why it must never feed a decision:** the later verdict reads closes after a day on
 purpose; it reads none after the record's own last bar (a test: the verdicts are those of the states cut there,
@@ -52,9 +73,10 @@ contract's rule 4 lists its readers; `test_no_step_3_to_6_code_nor_the_engine_re
 The cards' tests: **308 passed** (pinned venv, pandas 2.3.3; before the build 301: 7 new).
 
 New tests: `common/test_regime.py` (the verdicts on hand-made states, trend and agitation and both; the cut at the
-record's last bar; the guard), `orchestration/portfolio_analysis/helper/test_regime_or_strategy.py` (a hand-made record:
+record's last bar; the guard), `orchestration/regime_or_strategy/helper/test_regime_or_strategy.py` since its move (a hand-made record:
 each coin-day judged on its label at the previous close, cut at the last bar; the parts add up by element, box and
-window; the line's one rule), `test_analyse_portfolio.py` (the need's split adds up to the need, signed by side).
+window; the line's one rule), `test_analyse_portfolio.py` (the need's split adds up to the need, signed by side; removed
+with the need's split).
 
 ### P2, the picture's numbers (trend element; `regime_or_strategy_tool/proof_b.md`)
 | Result | Picture: late / held | New code: late / held (± one standard error) | Difference |
@@ -72,7 +94,9 @@ record or a price file changed by one coin-day between the picture's base and th
 The lines for step 7: 038-02 in falling-market windows "the loss is the regime's"; 070-01.b1.b1 "the regime's"; 001-01
 in falling-market windows "the strategy's"; 074-01.b1.d2 "none beyond noise"; as the picture read them.
 
-### P3, v8 (rerun into a scratch folder; the published analysis untouched)
+### P3, v8, as first built (rerun into a scratch folder; the published analysis untouched; removed from the analysis since)
+These numbers are what the function gives on v8 today (`--version v8 --windows 12,18,21,28,30,31`, by box), read once;
+the analysis no longer writes them.
 - `periods.csv`, `contributions.csv.gz`, `supply.csv`: **the same bytes** as the published v8; `direction.json`: the
   same apart from the new key `need_by_label`; `analysis.md`: the same apart from the need's split (part 6) and part 7.
   Rerun twice: every file the same bytes both times (`regime_or_strategy.csv`: 1,735 rows, 91 KB, a verdict with no coin-day left out).
@@ -96,19 +120,21 @@ in falling-market windows "the strategy's"; 074-01.b1.d2 "none beyond noise"; as
   box's parts are within a few points; the regime's in rising agitated long (-1.2 ± 0.5), the strategy's in choppy calm
   long (-3.1 ± 1.3).
 
+### P4, after the operator's decisions
+P4_RESULT
+
 ## Step back
 **What does it show?** The standard reproduces the picture exactly on its inputs, and on v8 it changes the reading of
 the direction: the recommended box (falling calm, short) has its money on labels that held, so a specialist can take
-it; the two boxes behind it have theirs at turns. Nothing in the direction's rule was changed (beside, not in).
-**The one change a practitioner would make next:** give step 7 the line (the proposal below), so that a loss at the
-turns stops being read as a failed idea at the moment ideas are proposed; then reread the falling specialists that
-failed on the 25 coins (070-01.b1.b1 is the first case: its loss is the regime's).
-**The proposal for step 7 (the operator's go):** `07_common/helper/analyse.py` adds the record's line
+it; the two boxes behind it have theirs at turns. The operator kept it on demand only: it informs, it does not steer.
+**The one use a practitioner would make next, by hand:** reread the falling specialists that failed on the 25 coins
+with the function (070-01.b1.b1 is the first case: its loss is the regime's), and decide on them as people.
+**A possible later use, not adopted (the function's card):** `07_common/helper/analyse.py` adds the record's line
 (`regime_or_strategy.record_result` then `summary`) to the material of a line's first call, beside step 5's verdict and
 step 6's check, for the element the tested idea names (its trend, its agitation, or the box's label when both; all
 three when it names none). Gain: the line reads "the regime's" before proposing a refinement of a sound idea. Effort:
 small (one function call, one paragraph in `common_rules.md`). Risk: a model reads "the regime's" as license to keep a
-weak idea; the line carries its standard errors.
+weak idea; the line carries its standard errors. Before adopting: a run with and without it, compared.
 
 ## What is untested
 - The agitation element and the box's label (both elements): computed and shown; never checked against an expectation.
@@ -117,7 +143,6 @@ weak idea; the line carries its standard errors.
   as the rule is; the picture read them on the daily rule. No hourly record is among the proof's inputs.
 - A record that ends before the research windows' end: its last 19 days undetermined (by design: no close after the
   record's last bar).
-- Step 7's line: not wired (proposal). `run_idea` and the loop do not call the reader.
-- The designer reruns the published analyses (v6 to v8) after the merge; not done here (the rule: do not overwrite
-  published analyses).
+- Step 7's line: not wired (a possible later use). No step, no orchestrator and no analysis calls the function.
+- The published analyses need no rerun: the analysis's outputs are unchanged by the build.
 - No unseen coins, no final coins, no holdout.

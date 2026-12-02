@@ -36,7 +36,7 @@ target_box.md`); the category is in a census, not in any result. Three readings 
   (`../combine/helper/update.py`, `holding_coin_days`).
 
 ## Output
-One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with seven parts:
+One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with six parts:
 1. **By period:** each window's Sharpe and Calmar against step 6's bars (read from its rule), return, sum of daily
    returns, compounding gap, holding's return, Sharpe minus holding's, deepest fall, days; the weak windows and weak
    stretches by the rule (`../../common/period.md`); every window ranked from the weakest; the years as names.
@@ -51,12 +51,7 @@ One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with se
 6. **The direction** (`../../common/direction.md`; by the money since 2026-12-02): one recommended target (a box,
    and for each of questions 2 and 4 the values tied at the top inside it), or none when no box has money left; its
    reason, the twelve boxes' need (a full position on the box's side, on the portfolio's coin-days there), supply (what
-   the portfolio took there) and score (the money left), and the box with every window counted beside; beside the
-   score, never in it, each box's need split by the later verdict of its label (held, late; since 2026-12-02).
-7. **Regime or strategy** (since 2026-12-02; `../../common/regime.md`, "A label's later verdict"): each box's
-   contribution split by whether the label it was made under held (the strategy's part) or was late (the regime's
-   part), per element, ± one standard error by day, over every window and the weak ones; by window and box in
-   `regime_or_strategy.csv`. Read after the fact: no rule of the analysis reads it.
+   the portfolio took there) and score (the money left), and the box with every window counted beside.
 
 ## What an analysis is
 **An analysis is the portfolio version's result taken apart, by rules fixed before it is read, into parts that add
@@ -90,12 +85,7 @@ recommended target for the next run.** Standard practice: **performance attribut
    - For: the next run's target, by rule.
    - Used by: `run_brief --target-box auto` (`target_box.py`).
    - Without it: the target ignores where the portfolio does not earn.
-5. **`regime_or_strategy.csv`** (since 2026-12-02): one row per window x box x element (trend, agitation, the box's
-   label) x verdict (held, late, undetermined): net (points), coin-days, one standard error by day (a verdict with no coin-day: no row).
-   - For: whether a box's result, in a window, is the regime's or the strategy's.
-   - Used by: the operator, the run's reading; step 7 (proposed, reading one record with the same reader).
-   - Without it: a loss at the regime's turns is read as a failed idea.
-6. **`analysis.md`**: the seven parts as tables, a reading order (below), and the counts beside every cell.
+5. **`analysis.md`**: the six parts as tables, a reading order (below), and the counts beside every cell.
    - For: the operator's reading.
    - Used by: the operator, the run's reading (`../../runs/NIGHT_RULES.md`).
    - Without it: CSV files nobody reads.
@@ -105,9 +95,7 @@ recommended target for the next run.** Standard practice: **performance attribut
 orchestration/portfolio_analysis/
   card.md
   helper/analyse_portfolio.py        (when built) the analysis of one version; test_analyse_portfolio.py
-  helper/regime_or_strategy.py       the "regime or strategy" reader: a version or ONE backtest record (`--record`),
-                                     split by the label's later verdict, the line for step 7; test_regime_or_strategy.py
-  <v>/analysis.md, periods.csv, contributions.csv.gz, supply.csv, direction.json, regime_or_strategy.csv
+  <v>/analysis.md, periods.csv, contributions.csv.gz, supply.csv, direction.json
   INDEX.md                           one line per version: weak windows (by number), the direction, the gap
 ```
 Small enough to commit (`contributions.csv.gz`: one row per window x strategy x box group, 2,490 rows on v6).
@@ -164,16 +152,6 @@ The operator; the proof below, by code.
 ## Open (for the operator)
 Topic 59, "Status and next": the kinds of idea tie on every value when the box has no paying strategy (v6: all of
 them), and 73 of the portfolio's 207 points are earned on coin-days whose regime is unknown ("no box").
-
-## Regime or strategy: the reader (`helper/regime_or_strategy.py`, 2026-12-02)
-**Business objective, one question: is a result's loss the regime's (its label was late) or the strategy's (its label
-held)?** Definitions: `../../common/regime.md`, "A label's later verdict". Usable on a version (`--version v8`) and on
-one backtest record (`--record RECORD`, the record alone as a portfolio of that strategy, weight 1), on every window or
-some (`--windows 12,18`); prints one line per element, `--json` writes the parts, by box and by window. The analysis
-calls the same functions (part 7, the need's split). **The line for step 7** (proposal, not built: step 7's prompts are
-unchanged): `07_common/helper/analyse.py` would add the record's line to the material of the line's first call, beside
-step 5's verdict and step 6's check, for the element the tested idea names (its trend, its agitation, or the box's label
-when it names both; all three when it names none). Read after the fact: allowed to step 7, never to steps 3 to 6.
 
 ## What this function does not do
 It does not build, judge or change a portfolio version; admit or drop a strategy; write a brief or an idea; read the
