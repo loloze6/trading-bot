@@ -1,0 +1,1 @@
+059-01.b1.b1.d1.b1.b1.d1.d2_range-break-rise-continues_1d: no effect (fit: exact) [main: 0.0361779; t of the weighted mean, cases pooled by day 0.790471; grid bars with forecast > 0 157, distinct days 69]
