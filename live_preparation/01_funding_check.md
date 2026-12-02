@@ -110,7 +110,7 @@ The net-long coin-days cost +1.26 points a year; the net-short ones bring −0.0
 (1.9 in the pessimistic case for the years with no data), up to 4 points in the bull years 2020 and 2021, all from
 v8's long side. v8 holds: Sharpe 2.04 instead of 2.16, yearly 20.2 % instead of 21.6 %, the worst fall unchanged, still
 far above holding the coins (Sharpe 1.06). The operator's "funding does not change the result critically" holds; it is
-not negligible, it is a cost of about a sixth of a point of Sharpe.
+not negligible, it costs 0.12 of Sharpe.
 For stage 3 (the bot's parameters): at a 20 % worst fall (×3.15) funding grows with the scale: 6.9 points a year.
 For the final test: the final coins' report will be spot-based like v8's; subtract about 1 to 1.5 points a year.
 
