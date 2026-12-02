@@ -152,7 +152,7 @@ not by hand (the designer runs `update.py` after the merge).
 
 | # | Proof | Result |
 |---|---|---|
-| 1 | The cards' tests | see below (the rerun after the caller's fix) |
+| 1 | The cards' tests (pinned environment) | **298 passed** after the caller's fix (294 + 2 for rule 2 + 2 for the rules trigger; the 3 risk-factor tests removed with the code) |
 | 2 | Step 10 itself (`update.update()`) on a **copy** of `portfolios/` (`proof_update.py`, `proof_update.json`) | **v8 built because the rules changed** (122 candidates, v7's list): the same 15 strategies, largest weight difference 0.0; Sharpe 2.161 (holding 1.058), worst fall 6.57 %, +80.07 % a year at a 20 % fall (scale 3.154), ready. Its INDEX line: `\| v8 \| … \| 122 \| 15 \| 2.161 (1.058) \| +80.1% (x 3.154) \| ready \| not made \|` |
 | 3 | A second call, nothing changed | **writes nothing**: "the list of candidates (122) and the rules are those of v8: no new version" |
 | 4 | The real `portfolios/` | untouched (git status clean there); the analysis of v8 not run (the designer's `update.py` call runs it) |
