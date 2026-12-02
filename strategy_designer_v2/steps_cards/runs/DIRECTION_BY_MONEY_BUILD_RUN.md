@@ -36,7 +36,7 @@ brief wrote "need = the box's money left" for the kinds; I used the box's need, 
 subtracts every kind's take and would count a kind's take twice. The ranking of the kinds is identical either way.
 
 ## Reading
-**(a) Tests:** the cards' tests, see "Tests" below.
+**(a) Tests:** 301 passed (below).
 
 **(b) v6 and the one generation** (`direction_by_money/proof.py`, the analysis's own functions; `out/proof.md`):
 | Portfolio | Weak windows | New rule | need / supply / score (points) | The picture's numbers | The old rule |
@@ -96,3 +96,6 @@ The old rule's box is last: a full long there lost 40.30 points on v8's weak win
 - The no-box case on real data (it is not reached on any of the three portfolios).
 
 ## Tests
+The cards' tests (pinned venv, pandas 2.3.3): **301 passed**, 0 failed (`pytest -q strategy_designer_v2/steps_cards`, 6 min);
+of them new: 3 in `test_analyse_portfolio.py` (need and supply on a hand-made portfolio, ties and the all-negative
+case, the supply's counts split out of the old direction test) and 1 in `test_target_box.py` (`auto` with no box).
