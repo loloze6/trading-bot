@@ -56,7 +56,7 @@ Without it, every run, merge and version waits for the designer, and parallel ru
 ## The design (2026-12-02, decided points marked)
 | Part | Rule |
 |---|---|
-| **Slots** | a fixed number of runs at once (decided: **4**); each run on its own branch, one brief, one target, a budget (decided: **25 USD**) |
+| **Slots** | a fixed number of runs at once (decided: **4**); each run on its own branch, one brief, one target, a budget (decided: **30 USD**, see "The budget of a run") |
 | **Targets** | each running slot gets a different box: the direction's ranking, skipping boxes another slot is searching. A box's score is divided by (1 + the ideas already tried in that box that did not become candidates) (decided; the counts are the direction's visibility table: no new record) |
 | **Merging** | rolling, one at a time: when a run ends, its branch is merged (`night_merge`), the register rebuilt, `update.py` called (a version when the candidates or the rules change: today's rule, decided), the analysis written, the direction renewed. Only the merge writes the shared files; a run writes only its branch |
 | **The conductor** | a scheduled task every hour (decided) starts a short session that reads the state from git (runs running, finished, merged; slots free), merges what is finished, launches what is due, writes one line of journal, and stops. No memory of its own: a dead session loses nothing |
@@ -64,6 +64,28 @@ Without it, every run, merge and version waits for the designer, and parallel ru
 | **Data** | every session gets the price files from the cloud environment's setup script (decided; the operator approves the environment change) |
 | **Models** | each step's default (decided; revisited after a first round with the costs) |
 | **Stays the operator's** | the final test, any rule change, the budget, restarting after a stop |
+
+## The budget of a run (2026-12-02, the operator: "a default that allows to still deep dive into a run without overfocusing on that")
+Measured on the 55 past runs of 5 ideas or more (`orchestration/run_idea/*/table.md`, the cumulative USD at each idea;
+an idea paying = step 5 confirmed and step 6 profitable enough as recorded then): 117 paying ideas from 65 families
+(a family: the ideas descending from one first idea of a brief).
+| Budget | Families with a paying idea already found | Paying ideas already found |
+|---|---|---|
+| 15 USD | 48 % | 35 % |
+| 20 USD | 62 % | 52 % |
+| 25 USD | 82 % | 70 % |
+| **30 USD** | **98 %** | 89 % |
+| 35 USD | 100 % | 100 % |
+- A new family (a new bet) is found by 30 USD in 98 % of cases; what comes after is mostly more variants of families
+  already found, which the portfolio's similarity rule (rule 4) keeps one of: the deep dive is kept, the over-focus cut.
+- Limit: the past runs stopped at their own budgets (median spend 31.7 USD, at most 53.5): what lies beyond 35 USD is
+  not observed.
+
+## How it lives beside today's way of working
+The loop encapsulates today's tools; it replaces none. A run started by hand (`run_brief`, `loop`, a budget chosen by
+the operator, in a session started by hand) works as today. The conductor manages only the runs it launched (marked in
+their journal); a run started by hand is merged by hand as today, and the conductor reads the version it produced
+from git like any other. Stopping the loop leaves the manual way untouched.
 
 ## Not decided, on purpose
 - The "regime or strategy" diagnostic (`../orchestration/regime_or_strategy/`) choosing the kind of run per box
@@ -82,7 +104,7 @@ Recommended: **A**, after one supervised round by hand on this design.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
-| 2026-12-02 | Slots 4; 25 USD per run; stop after 4 runs without the portfolio changing; an hourly conductor; data by the environment's setup script; models as today | the operator ("I favor simplicity and standardization, even if we change after based on observation") | the simplest standard choices; numbers from the paper simulation | 2 or 6 slots; a run-end trigger (a dead session would stop the loop) |
+| 2026-12-02 | Slots 4; 30 USD per run (from the measure above; 25 USD first proposed: 82 % of families found); stop after 4 runs without the portfolio changing; an hourly conductor; data by the environment's setup script; models as today | the operator ("I favor simplicity and standardization, even if we change after based on observation") | the simplest standard choices; numbers from the paper simulation | 2 or 6 slots; a run-end trigger (a dead session would stop the loop) |
 | 2026-12-02 | A box tried without success: score / (1 + ideas tried there that did not become candidates) | the operator, on the designer's simplified proposal | the counts already exist; without it the loop chases one box forever | a count of failed runs since the portfolio last changed (a new record to keep); no rule |
 | 2026-12-02 | Versions: today's rule (the candidates or the rules change) | the operator, on the designer's review | identical versions are clutter, not harm; the rule is built and tested | a version only when the strategies change (a new comparison to build) |
 
