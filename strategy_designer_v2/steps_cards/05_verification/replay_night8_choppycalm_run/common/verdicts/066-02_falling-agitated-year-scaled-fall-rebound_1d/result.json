@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, over bars with forecast > 0",
+    "value": 0.00019689058423526224,
+    "statistic": {
+      "name": "slope t, cases of one day pooled (clustered by day)",
+      "value": 0.8736570528426838
+    },
+    "threshold": "confirm if slope t >= 2 with mean excess > 0; reject if slope t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return over bars with forecast > 0 is above 0",
+    "value": 0.002099702796709734,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0": 2080,
+    "distinct days": 727
+  },
+  "decided_by": "The slope's t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.874 (below 1), 727 cases (30 needed).",
+  "reading": "The situation is any one-day fall (raw value < 0), because 'large' is graded, and the side is long. The sample is every bar with forecast > 0 that has a next close in the same window (horizon 1, so every bar is on the grid). The coin's mean is the mean of all its in-window next-day returns. The slope comes from OLS with an intercept, and its t uses a standard error clustered by UTC calendar day, with the G/(G-1) correction.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2109,
+    "in_regime": 2109,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.874 (below 1), 727 cases (30 needed)",
+    "t_in_idea_direction": 0.8736570528426838,
+    "cases": 727
+  }
+}
