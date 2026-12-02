@@ -179,7 +179,6 @@ def main():
     for label, keep in (("All 122 candidates", C.s), ("Confirmed and paying candidates", C.s[C.confirmed_paying]), ("v7's 19 strategies", C.s[C.in_v7])):
         txt, m1 = measures(A[A.s.isin(set(keep))], label, moves)
         parts.append(txt)
-        m1.to_csv(HERE / f"m1_{label.split()[0].lower()}.csv", index=False)
     (HERE / "results.md").write_text("\n".join(head + parts) + "\n")
     print("written", HERE / "results.md")
 
