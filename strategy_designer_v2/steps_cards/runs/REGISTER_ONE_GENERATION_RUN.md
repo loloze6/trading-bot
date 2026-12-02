@@ -89,8 +89,8 @@ idea names a regime), by cell:
 The strategies acting in every regime are unchanged (81 long, 2 short, 14 both). Lines 7.e and 7.g read this map
 to look for discoveries: the falling cells now read thin.
 
-**Tests** (the pinned venv, pandas 2.3.3): before, on a clean copy of `3f0ceb7f5d3`: **287 passed**. After: see the
-last line of this section.
+**Tests** (the pinned venv, pandas 2.3.3): before, on a clean copy of `3f0ceb7f5d3`: **287 passed**. After, on this branch:
+**290 passed**, 0 failed (the 3 new tests: the regime's `built_for`, the register's rule, the final test's refusal).
 
 ## Step back
 - **What it shows:** the rule makes the register hold one generation, with no list and no hand edit: the 120 named
