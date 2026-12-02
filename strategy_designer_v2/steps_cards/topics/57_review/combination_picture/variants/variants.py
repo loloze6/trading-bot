@@ -17,6 +17,7 @@ import update as up, combine as cb, boxes as bx
 import analyse_portfolio as A
 
 OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
+A.FUNC = OUT                     # the analysis writes its INDEX line here, not in portfolio_analysis/
 CACHE = OUT / "cache.pkl"
 books = json.loads((cb.REG / "books.json").read_text()); rows = {r["key"]: r for r in books}
 v7 = json.loads((STEPS / "orchestration/combine/portfolios/v7/portfolio.json").read_text())
