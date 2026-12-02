@@ -54,10 +54,11 @@ earned there is set against it; the difference is **the money left**.
   box. On the picture's numbers it points at **rising agitated, short** for v6 (need +14.8, taken +0.7) and **falling
   calm, short** for the one generation (+39.6, +2.5); the build's proof (`runs/DIRECTION_BY_MONEY_BUILD_RUN.md`)
   reruns both and v8.
-- **Not in this rule (later):** a box's money is of two kinds, taken while the regime label was right (a specialist of
-  the regime can take it) or while it was late (only a better reading of the regime, or an idea for the turn, can).
-  That split needs the "regime or strategy" diagnostic, not yet approved; when the tool exists, the split will be shown
-  **beside the score**, never in it.
+- **Not in this rule; a possible later use, not adopted (the operator, 2026-12-02):** a box's money is of two kinds,
+  made while the regime label held (a specialist of the regime can take it) or while it was late (only a better reading
+  of the regime, or an idea for the turn, can). The "regime or strategy" function (`orchestration/regime_or_strategy/`)
+  splits a version's results so, on demand; the direction neither reads nor shows it. Counting it in the direction, or
+  showing it beside the score, would need the operator's go.
 - **Shown beside the score, never in it** (visibility, unchanged): for each cell, the ideas tried (a step 5 verdict),
   confirmed, paying, in the portfolio, named exactly; so an **empty cell** (nothing tried) is told apart from a **cell
   tried and failed** (tried, none paying). The tried ideas whose plan names no regime, or whose side is not known, are

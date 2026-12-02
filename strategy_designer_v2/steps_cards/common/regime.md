@@ -6,7 +6,8 @@
 Read by steps 1, 2, 3 and 7 (their prompts), step 3's code (it builds it and declares its method), step 4's code (it
 writes each bar's regime in the record, and its measures), steps 5 and 6 (they read the record's columns), the regime
 map, the target box and the combination's boxes. **The one calculation is `regime.py`; how it travels through the
-steps: "The regime's contract" below.**)
+steps: "The regime's contract" below.** A label's later verdict (the "regime or strategy" diagnostic, 2026-12-02): read
+after the fact only, by the readers its section names, never by steps 3 to 6 or the engine.)
 
 ## Business objective, one question
 **What kind of period is this coin in, so that a strategy acts only in the kind of period its idea was written for?**
@@ -123,6 +124,14 @@ Three rules:
    the columns in the bars), the chart file (it carries them). A regime is computed only by step 4 and step 3's
    config (the engine's own detector, which acts on it).
 
+4. **A label's later verdict is read after the fact only** (2026-12-02; the section below). It reads closes after
+   the bar on purpose: it is never an input to a decision. Its one reader: the "regime or strategy" function
+   (`orchestration/regime_or_strategy/`), called by hand, on demand, by the operator or the designer; no step and no
+   orchestrator calls it, and no rule, score, admission, ranking or prompt reads what it gives. **Never read
+   by steps 3 to 6 (their code and prompts; step 3's config builder), the engine or its wrapper (`trading-bot/`)**:
+   `test_regime.py` (`test_no_step_3_to_6_code_nor_the_engine_reads_the_later_verdict`) fails if their code names it
+   (`hindsight_`, `HINDSIGHT`, `regime_or_strategy`). It is not written in a record.
+
 **A record made before the contract** (no columns, no method line; 2026-11-30): one rule for every reader: it gets
 the columns from step 4's own calculation (`with_columns`: `bar_states`, the standard method, the record's bar size),
 in memory, never written back. Why: such a record declares nothing, and the standard method is the only one there has
@@ -134,6 +143,47 @@ method line after its data line; the designer, 2026-11-30, for the 466 replayed 
 
 **What the contract does not do:** it does not choose a method (the research may, later, per strategy), nor change the
 engine: the columns are written by the workflow's step 4, not by the bot.
+
+## A label's later verdict: regime or strategy (the operator, 2026-12-01 and 02; next steps A23)
+(Asked on 2026-12-01: "in the research workflow we do not have a way to see whether the regime or the strategy explains
+a bad result"; the standard chosen by `runs/REGIME_OR_STRATEGY_PICTURE_RUN.md`; approved to build 2026-12-02; built by
+`runs/REGIME_OR_STRATEGY_TOOL_BUILD_RUN.md`.)
+
+**Business objective, one question: when a result made under a regime label is bad, was the coin not really in that
+regime (the regime failed), or was it, and the strategy lost (the strategy failed)?**
+
+**What it is: a coin-day's label held when the same rule, reading the closes from that day to the end of its
+confirmation length, gives the same state; it was late otherwise. A result made under a label that held is the
+strategy's; a result made under a label that was late is the regime's.** It is the rule's own definition with its
+confirmation window read after the day instead of before: **no new number** (the method's own holding length, 20 days,
+from its settings), the label in force judged by itself. "Really in the regime" can only be read with later prices: a
+label known at the close cannot judge itself.
+| Word | What it is |
+|---|---|
+| **The later verdict of a bar's label**, per element | **held**: the state the rule gives at the bar 19 bars later (its 20 closes from the bar on; 19 days on daily bars, the lengths multiplied by the bars per day otherwise) is the label's; **late**: another state (an agitation still unsettled then, "unknown", is another state); **undetermined**: the label is unknown, or no bar that far is read (the last 19 days of a record) |
+| **The elements** | the trend and the agitation, each judged the same way; **the box's label** (both elements, the combined regime): late when either element is late, else undetermined when either is, else held |
+| **A coin-day's label** | the coin's regime at the previous close, as a contribution's box reads it (`contribution.md`): the label the position that earned the day was held under |
+| **The regime's part / the strategy's part** of a result | its net (points, a sum of contributions) on the coin-days whose label was late / held, each with one standard error read by day (the day's contributions summed; positions held several days make it too small: a floor) |
+| **Whose loss it is** (one rule) | a part **loses** when its net is under minus two standard errors; the loss is **the regime's** (only the late part loses), **the strategy's** (only the held part), **both**, or **none beyond noise** |
+- **Why the trend and the agitation alike:** the picture read the trend only; the agitation is a regime element of the
+  same rule (a state held 20 days), so it is judged by the same rule, with no other number. Its readings are untested
+  against any expectation (`runs/REGIME_OR_STRATEGY_TOOL_BUILD_RUN.md`, untested).
+- **The calculation:** `regime.py`, `hindsight_verdicts` (the verdicts of a frame of states) and `hindsight_at` (a
+  record's bars: the states its method gives at its bar size, the series its columns come from, **cut at the record's
+  last bar**). Every name starts with `hindsight_` (`hindsight_trend`, `hindsight_agitation`, `hindsight_regime`), never
+  `regime_`, so that no step takes it for the regime in force.
+- **Why this cannot leak, and why it must never feed a decision:** a bar's later verdict reads the closes after the bar
+  on purpose, to judge its label after the fact. It reads no close after the record's own last bar (a later bar's
+  close, the sealed holdout's included, is never read: such a verdict is undetermined). Read after a result is finished
+  only (the contract's rule 4): never by steps 3 to 6, the engine or its wrapper.
+- **The split of a result** (the function `orchestration/regime_or_strategy/`, its card): any result, a portfolio
+  version's contributions or one backtest record alone (as a portfolio of that strategy alone), on its coin-days in a
+  box (a position held at the previous close, in a known regime): the two parts and their coin-days, by element, by box
+  and by window; and one line saying whose loss it is. On demand only (the operator, 2026-12-02).
+- **What it supports:** a loss that is the regime's does not drop an idea for it (the lever is the regime's reading at
+  turns, or an idea written for the turn); a loss that is the strategy's says the idea fails where it trades; a box's
+  money taken on late labels is money for a turn, not for a specialist of the box. These are decisions for people;
+  no rule reads it.
 
 ## A result of the regime in force (the operator, 2026-12-01; next steps A19)
 **Business objective, one question: which stored results belong to the strategies of today's regime, so that what reads

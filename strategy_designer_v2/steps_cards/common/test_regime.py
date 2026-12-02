@@ -174,3 +174,60 @@ def test_a_plan_made_under_the_old_state_is_read_by_the_method_in_force(tmp_path
     rec.mkdir()
     (rec / "run.md").write_text("# Backtest\n\n- Plan: `../plans/p.md`\n")
     assert R.plan_method(rec) == R.standard_method()
+
+
+# A label's later verdict (common/regime.md): the diagnostic of "regime or strategy", read after the fact only.
+def test_a_label_held_when_the_rule_gives_the_same_state_at_the_end_of_its_confirmation_length():
+    """Hand-made states, hold 20 (the standard method): a bar's label is held when the state 19 bars later is the same,
+    late when another (an agitation still unsettled then included), undetermined when unknown or past the last bar."""
+    trend = ["unknown"] * 5 + ["rising"] * 40 + ["choppy"] * 30 + ["falling"] * 25
+    agit = ["unknown"] * 5 + ["calm"] * 50 + ["unknown"] * 10 + ["agitated"] * 35
+    st = pd.DataFrame({"trend": trend, "agitation": agit})
+    v = R.hindsight_verdicts(st)
+    assert list(v.columns) == ["hindsight_trend", "hindsight_agitation", "hindsight_regime"]
+    t = v.hindsight_trend
+    assert (t[:5] == R.UNDETERMINED).all()                                  # an unknown label is not judged
+    assert (t[5:26] == R.HELD).all() and (t[26:45] == R.LATE).all()         # rising until bar 44: bars 26 to 44 are late
+    assert (t[45:56] == R.HELD).all() and (t[56:75] == R.LATE).all()        # choppy until bar 74
+    assert (t[75:81] == R.HELD).all() and (t[81:] == R.UNDETERMINED).all()  # the last 19 bars: no bar that far
+    a = v.hindsight_agitation
+    assert (a[5:36] == R.HELD).all() and (a[36:55] == R.LATE).all()        # calm, then unsettled: late
+    r = v.hindsight_regime
+    assert (r[(t == R.LATE) | (a == R.LATE)] == R.LATE).all()
+    assert (r[(t == R.HELD) & (a == R.HELD)] == R.HELD).all()
+    assert (r[(t != R.LATE) & (a != R.LATE) & ((t == R.UNDETERMINED) | (a == R.UNDETERMINED))] == R.UNDETERMINED).all()
+    st.columns = list(R.COLUMNS.values())                                  # the record's columns: the same verdicts
+    assert R.hindsight_verdicts(st).equals(v)
+
+
+def test_the_later_verdict_reads_no_close_after_the_record_s_last_bar(tmp_path):
+    """hindsight_at: on the record's states, cut at its last bar: the later verdicts before the cut are those of the
+    states cut there, whatever the price file holds after it; the bars within 19 of the cut are undetermined."""
+    data = tmp_path / "data"; data.mkdir()
+    close = price_file(data, "AUSD", n=900)
+    rec = tmp_path / "rec"; rec.mkdir()
+    (rec / "run.md").write_text("- Data: A as AUSD; 1d bars; fold A\n")
+    end = close.index[700]
+    bars = pd.DataFrame({"timestamp": close.index[600:701].strftime("%Y-%m-%d")})
+    got = R.hindsight_at(bars, "AUSD", rec, end, data)
+    cut = R.hindsight_verdicts(R.coin_regime(close.iloc[:701]))
+    assert got.reset_index(drop=True).equals(cut.iloc[600:701].reset_index(drop=True))
+    assert (got.iloc[-19:] == R.UNDETERMINED).all().all() and (got.iloc[:-19] != R.UNDETERMINED).any().any()
+    full = R.hindsight_verdicts(R.coin_regime(close))                       # with the later closes: differs at the end
+    assert not full.iloc[682:701].reset_index(drop=True).equals(got.iloc[-19:].reset_index(drop=True))
+
+
+def test_no_step_3_to_6_code_nor_the_engine_reads_the_later_verdict():
+    """The contract's rule 4 (common/regime.md): the later verdict reads later closes; it is read after the fact only,
+    never by steps 3 to 6 (their helpers, prompts included; step 3's config builder), the engine or its wrapper
+    (trading-bot/, its price data left out)."""
+    steps = Path(__file__).resolve().parents[1]
+    bot = steps.parents[1] / "trading-bot"
+    files = [f for d in ("03_test_plan", "04_backtest", "05_verification", "06_profitability")
+             for f in (steps / d / "helper").rglob("*") if f.suffix in (".py", ".md", ".yaml", ".json")]
+    files += [f for f in bot.rglob("*.py") if "local_data" not in f.parts]
+    assert any(f.name == "make_test_plan.py" for f in files) and any(f.name == "run_protocol.py" for f in files)
+    import re
+    names = re.compile(r"hindsight_|regime_or_strategy|\bHINDSIGHT\b(?=[\[.,)\]])")   # its names; not the word in prose
+    bad = [str(f) for f in files if names.search(f.read_text(errors="ignore"))]
+    assert bad == []

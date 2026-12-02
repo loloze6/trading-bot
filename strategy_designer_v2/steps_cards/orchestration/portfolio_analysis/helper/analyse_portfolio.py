@@ -85,9 +85,13 @@ def record_of(r, steps=STEPS):
 
 
 def book_coin_days(r, steps=STEPS):
-    """A book's common record per coin and day: its return (inside a window), the position held at the previous close,
+    """A book's common record per coin and day (`record_coin_days`)."""
+    return record_coin_days(record_of(r, steps))
+
+
+def record_coin_days(rec):
+    """A backtest record per coin and day: its return (inside a window), the position held at the previous close,
     the window's number; deduplicated as combine reads it."""
-    rec = record_of(r, steps)
     b = coin_days(rec)
     if b is None:
         return None
@@ -113,9 +117,14 @@ def prev_regime(b, record):
 def contributions(weights, rows, steps=STEPS):
     """One row per (book, coin, day): its contribution w x r / N_d, its box group, its window. N_d: the coins with a
     portfolio return that day (combine's per_coin)."""
+    return weighted({k: (w, book_coin_days(rows[k], steps)) for k, w in weights.items()})
+
+
+def weighted(books):
+    """The contributions of books given as {key: (weight, record_coin_days)}: a portfolio version's, or one record
+    alone (weight 1: a portfolio of that strategy alone, its N_d the coins it has a return on that day)."""
     parts = []
-    for k, w in weights.items():
-        b = book_coin_days(rows[k], steps)
+    for k, (w, b) in books.items():
         if b is None:
             continue
         b = b.assign(key=k, weight=w)
