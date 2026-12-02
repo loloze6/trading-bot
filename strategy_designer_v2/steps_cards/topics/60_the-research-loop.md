@@ -104,6 +104,7 @@ Recommended: **A**, after one supervised round by hand on this design.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-12-02 | The daily budget: 250 USD (about 8 runs of 30 USD a day) | the operator ("we could even raise budget to 250") | the operator's amount | 150 USD, used for the first night's single round |
 | 2026-12-02 | Slots 4; 30 USD per run (from the measure above; 25 USD first proposed: 82 % of families found); stop after 4 runs without the portfolio changing; an hourly conductor; data by the environment's setup script; models as today | the operator ("I favor simplicity and standardization, even if we change after based on observation") | the simplest standard choices; numbers from the paper simulation | 2 or 6 slots; a run-end trigger (a dead session would stop the loop) |
 | 2026-12-02 | A box tried without success: score / (1 + ideas tried there that did not become candidates) | the operator, on the designer's simplified proposal | the counts already exist; without it the loop chases one box forever | a count of failed runs since the portfolio last changed (a new record to keep); no rule |
 | 2026-12-02 | Versions: today's rule (the candidates or the rules change) | the operator, on the designer's review | identical versions are clutter, not harm; the rule is built and tested | a version only when the strategies change (a new comparison to build) |
