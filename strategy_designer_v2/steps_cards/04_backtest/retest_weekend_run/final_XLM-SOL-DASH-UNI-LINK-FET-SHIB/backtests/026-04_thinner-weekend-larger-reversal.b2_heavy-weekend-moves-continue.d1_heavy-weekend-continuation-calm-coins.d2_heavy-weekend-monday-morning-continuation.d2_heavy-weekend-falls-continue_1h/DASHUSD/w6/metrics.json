@@ -1,0 +1,1184 @@
+{
+  "core": {
+    "net_return_pct": 0.616,
+    "sharpe": 1.053,
+    "max_drawdown_pct": -0.346,
+    "trade_count": 4,
+    "win_rate": 25.0,
+    "avg_trade_net_pnl": 1.494321,
+    "fees_paid": 0.267508,
+    "gross_pnl": 6.24479,
+    "net_pnl": 5.977283,
+    "cost_drag_pct": 4.2837,
+    "forecast_return_corr": null,
+    "forecast_return_corr_pvalue": null,
+    "forecast_return_corr_pvalue_block_adjusted": null,
+    "forecast_return_corr_n_eff": null,
+    "forecast_return_corr_all_bars": 0.004193,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.966392,
+    "forecast_return_corr_all_bars_n_eff": 104,
+    "gap_skipped_pairs": 33,
+    "gap_skipped_pct": 1.1415,
+    "avg_trade_duration_bars": 6.25,
+    "sigma_bar_bps": 195.6142,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": null,
+    "post_backtest_route": null,
+    "post_backtest_route_rationale": null,
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 90.6418,
+    "post_backtest_cost_check_real": null,
+    "post_backtest_route_real": null,
+    "post_backtest_route_real_rationale": null,
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "trending": {
+      "bar_count": 4,
+      "avg_forecast": -3.504039,
+      "trade_count": 4,
+      "total_net_pnl": 5.977282
+    },
+    "unknown": {
+      "bar_count": 2888,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "minus_10_to_minus_5": {
+      "total_forecasts": 1,
+      "profitable_trades": 1,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 9.4714,
+      "avg_pnl_per_trade_usd": 9.4714
+    },
+    "minus_5_to_0": {
+      "total_forecasts": 3,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -3.4941,
+      "avg_pnl_per_trade_usd": -1.1647
+    }
+  },
+  "dynamic": {
+    "debug_info.components.weekend_fall.last_history_value": {
+      "trending": {
+        "mean": 6.796068,
+        "std": 15.245959
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.weekend_fall.post_pipeline_value": {
+      "trending": {
+        "mean": -3.504039,
+        "std": 2.602555
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.weekend_fall.weight_normalized": {
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.weekend_fall.weighted_contribution": {
+      "trending": {
+        "mean": -3.504039,
+        "std": 2.602555
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "trending": {
+      "forward_return_mean": -0.01462471,
+      "forward_return_std": 0.02302807,
+      "n_bars": 3,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.0005457,
+      "forward_return_std": 0.01949494,
+      "n_bars": 2888,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -0.3872,
+    "sharpe": 1.0234,
+    "sortino": 3.5337,
+    "exposure_pct": 0.8299,
+    "turnover": 0.452101,
+    "n_bars_total": 2892,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 4,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 116,
+    "events": [
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-03 04:00:00",
+        "previous_timestamp": "2017-05-03 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-03 20:00:00",
+        "previous_timestamp": "2017-05-03 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-04 00:00:00",
+        "previous_timestamp": "2017-05-03 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-04 05:00:00",
+        "previous_timestamp": "2017-05-04 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-04 09:00:00",
+        "previous_timestamp": "2017-05-04 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-05 06:00:00",
+        "previous_timestamp": "2017-05-05 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-06 00:00:00",
+        "previous_timestamp": "2017-05-05 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-06 02:00:00",
+        "previous_timestamp": "2017-05-06 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-06 08:00:00",
+        "previous_timestamp": "2017-05-06 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-06 10:00:00",
+        "previous_timestamp": "2017-05-06 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-06 16:00:00",
+        "previous_timestamp": "2017-05-06 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-07 04:00:00",
+        "previous_timestamp": "2017-05-07 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-07 07:00:00",
+        "previous_timestamp": "2017-05-07 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-07 10:00:00",
+        "previous_timestamp": "2017-05-07 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-08 20:00:00",
+        "previous_timestamp": "2017-05-08 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-09 00:00:00",
+        "previous_timestamp": "2017-05-08 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-09 20:00:00",
+        "previous_timestamp": "2017-05-09 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-10 03:00:00",
+        "previous_timestamp": "2017-05-10 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-10 08:00:00",
+        "previous_timestamp": "2017-05-10 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-11 13:00:00",
+        "previous_timestamp": "2017-05-11 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-12 00:00:00",
+        "previous_timestamp": "2017-05-11 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-12 09:00:00",
+        "previous_timestamp": "2017-05-12 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-12 16:00:00",
+        "previous_timestamp": "2017-05-12 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-13 12:00:00",
+        "previous_timestamp": "2017-05-13 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-13 18:00:00",
+        "previous_timestamp": "2017-05-13 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-13 22:00:00",
+        "previous_timestamp": "2017-05-13 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-16 11:00:00",
+        "previous_timestamp": "2017-05-16 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-16 16:00:00",
+        "previous_timestamp": "2017-05-16 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-16 23:00:00",
+        "previous_timestamp": "2017-05-16 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-19 00:00:00",
+        "previous_timestamp": "2017-05-18 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-20 17:00:00",
+        "previous_timestamp": "2017-05-20 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-21 18:00:00",
+        "previous_timestamp": "2017-05-21 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-22 00:00:00",
+        "previous_timestamp": "2017-05-21 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-29 07:00:00",
+        "previous_timestamp": "2017-05-29 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-30 08:00:00",
+        "previous_timestamp": "2017-05-30 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-31 00:00:00",
+        "previous_timestamp": "2017-05-30 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-05-31 04:00:00",
+        "previous_timestamp": "2017-05-31 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-03 08:00:00",
+        "previous_timestamp": "2017-06-03 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-03 12:00:00",
+        "previous_timestamp": "2017-06-03 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-03 18:00:00",
+        "previous_timestamp": "2017-06-03 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-03 23:00:00",
+        "previous_timestamp": "2017-06-03 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-04 04:00:00",
+        "previous_timestamp": "2017-06-04 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-04 06:00:00",
+        "previous_timestamp": "2017-06-04 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-05 05:00:00",
+        "previous_timestamp": "2017-06-05 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-06 22:00:00",
+        "previous_timestamp": "2017-06-06 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-08 11:00:00",
+        "previous_timestamp": "2017-06-08 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-09 01:00:00",
+        "previous_timestamp": "2017-06-08 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-09 10:00:00",
+        "previous_timestamp": "2017-06-09 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-10 11:00:00",
+        "previous_timestamp": "2017-06-10 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-10 21:00:00",
+        "previous_timestamp": "2017-06-10 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-18 05:00:00",
+        "previous_timestamp": "2017-06-18 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-21 03:00:00",
+        "previous_timestamp": "2017-06-21 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-21 10:00:00",
+        "previous_timestamp": "2017-06-21 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-22 10:00:00",
+        "previous_timestamp": "2017-06-22 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-22 15:00:00",
+        "previous_timestamp": "2017-06-22 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-23 08:00:00",
+        "previous_timestamp": "2017-06-23 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-25 08:00:00",
+        "previous_timestamp": "2017-06-25 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-25 12:00:00",
+        "previous_timestamp": "2017-06-25 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-30 11:00:00",
+        "previous_timestamp": "2017-06-30 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-06-30 16:00:00",
+        "previous_timestamp": "2017-06-30 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-01 01:00:00",
+        "previous_timestamp": "2017-06-30 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-01 11:00:00",
+        "previous_timestamp": "2017-07-01 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-01 16:00:00",
+        "previous_timestamp": "2017-07-01 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-01 23:00:00",
+        "previous_timestamp": "2017-07-01 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-03 03:00:00",
+        "previous_timestamp": "2017-07-03 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-08 21:00:00",
+        "previous_timestamp": "2017-07-08 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-09 08:00:00",
+        "previous_timestamp": "2017-07-09 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-09 11:00:00",
+        "previous_timestamp": "2017-07-09 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-13 22:00:00",
+        "previous_timestamp": "2017-07-13 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-19 11:00:00",
+        "previous_timestamp": "2017-07-19 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-22 05:00:00",
+        "previous_timestamp": "2017-07-22 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-23 18:00:00",
+        "previous_timestamp": "2017-07-23 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-27 02:00:00",
+        "previous_timestamp": "2017-07-27 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-27 20:00:00",
+        "previous_timestamp": "2017-07-27 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-28 21:00:00",
+        "previous_timestamp": "2017-07-28 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-31 04:00:00",
+        "previous_timestamp": "2017-07-31 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-07-31 07:00:00",
+        "previous_timestamp": "2017-07-31 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-08-03 05:00:00",
+        "previous_timestamp": "2017-08-03 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-08-10 18:00:00",
+        "previous_timestamp": "2017-08-10 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-08-14 08:00:00",
+        "previous_timestamp": "2017-08-14 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-08-19 04:00:00",
+        "previous_timestamp": "2017-08-19 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-08-19 06:00:00",
+        "previous_timestamp": "2017-08-19 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-08-19 09:00:00",
+        "previous_timestamp": "2017-08-19 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-09-17 12:00:00",
+        "previous_timestamp": "2017-09-17 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-09-24 07:00:00",
+        "previous_timestamp": "2017-09-24 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-09-24 13:00:00",
+        "previous_timestamp": "2017-09-24 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-09-30 01:00:00",
+        "previous_timestamp": "2017-09-29 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-09-30 21:00:00",
+        "previous_timestamp": "2017-09-30 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-09-30 23:00:00",
+        "previous_timestamp": "2017-09-30 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-01 01:00:00",
+        "previous_timestamp": "2017-09-30 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-01 06:00:00",
+        "previous_timestamp": "2017-10-01 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-01 15:00:00",
+        "previous_timestamp": "2017-10-01 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-01 18:00:00",
+        "previous_timestamp": "2017-10-01 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-05 03:00:00",
+        "previous_timestamp": "2017-10-05 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-07 14:00:00",
+        "previous_timestamp": "2017-10-07 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-07 17:00:00",
+        "previous_timestamp": "2017-10-07 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-11 10:00:00",
+        "previous_timestamp": "2017-10-11 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-17 04:00:00",
+        "previous_timestamp": "2017-10-17 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-19 12:00:00",
+        "previous_timestamp": "2017-10-19 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-19 19:00:00",
+        "previous_timestamp": "2017-10-19 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-19 23:00:00",
+        "previous_timestamp": "2017-10-19 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-20 11:00:00",
+        "previous_timestamp": "2017-10-20 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-22 06:00:00",
+        "previous_timestamp": "2017-10-22 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-23 00:00:00",
+        "previous_timestamp": "2017-10-22 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-25 00:00:00",
+        "previous_timestamp": "2017-10-24 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-25 18:00:00",
+        "previous_timestamp": "2017-10-25 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-25 23:00:00",
+        "previous_timestamp": "2017-10-25 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-27 21:00:00",
+        "previous_timestamp": "2017-10-27 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-10-29 05:00:00",
+        "previous_timestamp": "2017-10-29 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-11-02 13:00:00",
+        "previous_timestamp": "2017-11-02 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-11-04 09:00:00",
+        "previous_timestamp": "2017-11-04 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-11-05 05:00:00",
+        "previous_timestamp": "2017-11-05 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-11-05 19:00:00",
+        "previous_timestamp": "2017-11-05 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-11-06 09:00:00",
+        "previous_timestamp": "2017-11-06 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-11-08 08:00:00",
+        "previous_timestamp": "2017-11-08 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "DASHUSD",
+        "timestamp": "2017-12-26 03:00:00",
+        "previous_timestamp": "2017-12-26 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
