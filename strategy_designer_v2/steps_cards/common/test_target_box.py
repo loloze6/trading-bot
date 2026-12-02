@@ -138,14 +138,18 @@ def test_a_direction_has_each_part_optional():
     assert p("source: rumours") is None and p("falling, long") is None and p("horizon: years") is None
 
 
-def fake_analysis(tmp_path, monkeypatch, d):
+def fake_analysis(tmp_path, monkeypatch, d, failed=None):
     f = tmp_path / "orchestration" / "portfolio_analysis" / "v9" / "direction.json"
     f.parent.mkdir(parents=True)
     f.write_text(json.dumps(d))
     monkeypatch.setattr(tb, "direction_file", lambda steps=None: (d, "v9"))
+    monkeypatch.setattr(tb, "failed_tries", lambda steps=None: dict(failed or {}))
 
 
-DIRECTION = {"regime": "falling calm", "side": "long", "need_from": {"version": "v9", "weak_windows": [3]}, "table": [],
+TABLE = [{"regime": "falling calm", "side": "long", "need": 10.0, "supply": 1.0, "score": 9.0},
+         {"regime": "rising calm", "side": "short", "need": 8.0, "supply": 2.0, "score": 6.0},
+         {"regime": "choppy calm", "side": "long", "need": 3.0, "supply": 4.0, "score": -1.0}]
+DIRECTION = {"regime": "falling calm", "side": "long", "need_from": {"version": "v9", "weak_windows": [3]}, "table": TABLE,
              "kinds": {"source_of_return": {"values": ["carry", "value"]}, "horizon": {"values": ["weeks"]}}}
 
 
@@ -180,3 +184,62 @@ def test_an_idea_of_the_kinds_is_recorded_not_enforced():
     assert tb.in_kinds({"source_of_return": "trend + seasonality", "horizon": "weeks"}, kinds) is True
     assert tb.in_kinds({"source_of_return": "reversal", "horizon": "weeks"}, kinds) is False
     assert tb.in_kinds(None, kinds) is None
+
+
+# --- the failed tries (common/direction.md, "The failed tries"; topic 60) -------------------------------------------
+
+def tried(run, pid, regime, side):
+    return {"run": run, "id": pid, "regime": regime, "side": side}
+
+
+def test_a_box_s_failed_tries_are_its_tried_ideas_that_did_not_become_candidates():
+    t = [tried("a_run", "001-01_x_1d", "falling calm", "long"),          # failed, long
+         tried("a_run", "001-02_x_1d", "falling calm", "long"),          # became a candidate: not counted
+         tried("b_run", "002-01_x_1d", "falling calm", "both"),          # both: counted on each side
+         tried("b_run", "002-02_x_1d", "falling", "long"),               # a wider regime: not placed (exact names only)
+         tried("b_run", "002-03_x_1d", None, "long"),                    # no regime: not placed
+         tried("b_run", "002-04_x_1d", "rising calm", None)]             # side unknown: not placed
+    f = tb.failed_tries(tried=t, candidates={"a_run__001-02_x_1d"})
+    assert f[("falling calm", "long")] == 2 and f[("falling calm", "short")] == 1
+    assert sum(f.values()) == 3 and len(f) == 12
+
+
+def test_the_ranking_divides_the_money_left_by_one_plus_the_failed_tries():
+    r = tb.ranking(TABLE, {("falling calm", "long"): 2})                 # 9 / 3 = 3 < 6
+    assert [(x["regime"], x["side"]) for x in r][:2] == [("rising calm", "short"), ("falling calm", "long")]
+    assert r[1]["ranked"] == 3.0 and r[1]["failed"] == 2 and r[0]["ranked"] == 6.0 and r[0]["failed"] == 0
+    assert r[-1]["ranked"] == -1.0                                       # a sign never changes
+
+
+def test_with_no_failed_try_the_ranking_is_the_money_s_order():
+    need = {("falling calm", "long"): 10.0, ("rising calm", "short"): 8.0, ("falling calm", "short"): 8.0}
+    sup = {("falling calm", "long"): 1.0, ("rising calm", "short"): 2.0, ("falling calm", "short"): 2.0}
+    m = tb.by_money(need, sup)
+    r = tb.ranking(m["table"], {})
+    assert [(x["regime"], x["side"]) for x in r] == [(x["regime"], x["side"]) for x in m["table"]]
+    assert all(x["ranked"] == x["score"] for x in r)
+
+
+def test_ranked_ties_go_to_the_larger_need_then_the_map_s_order():
+    t = [{"regime": "rising calm", "side": "long", "need": 4.0, "supply": 0.0, "score": 4.0},
+         {"regime": "falling calm", "side": "long", "need": 8.0, "supply": 0.0, "score": 8.0},
+         {"regime": "choppy calm", "side": "long", "need": 4.0, "supply": 0.0, "score": 4.0}]
+    r = tb.ranking(t, {("falling calm", "long"): 1})                     # 8 / 2 = 4: a tie of three at 4
+    assert [x["regime"] for x in r] == ["falling calm", "rising calm", "choppy calm"]
+
+
+def test_auto_takes_the_ranking_s_first_box_and_the_kinds_only_for_the_analysis_s_box(tmp_path, monkeypatch):
+    fake_analysis(tmp_path, monkeypatch, DIRECTION, failed={("falling calm", "long"): 2})
+    b = tb.start("f_run", "auto", tmp_path)
+    d = tb.run_direction("f_run", tmp_path)
+    assert (b["regime"], b["side"]) == ("rising calm", "short")
+    assert d["kinds"] == {} and d["kinds_from"].startswith("none: the analysis of portfolio v9 names kinds for its box falling calm, long")
+    assert d["table"][0]["ranked"] == 6.0 and d["table"][1]["failed"] == 2 and "failed_from" in d
+
+
+def test_auto_gives_no_box_when_no_divided_score_is_above_zero(tmp_path, monkeypatch):
+    t = [{"regime": "falling calm", "side": "long", "need": 1.0, "supply": 1.0, "score": 0.0}]
+    fake_analysis(tmp_path, monkeypatch, {**DIRECTION, "regime": None, "side": None, "table": t, "kinds": {}},
+                  failed={("falling calm", "long"): 3})
+    assert tb.start("z_run", "auto box", tmp_path) is None
+    assert tb.run_direction("z_run", tmp_path)["box_from"].startswith("none")

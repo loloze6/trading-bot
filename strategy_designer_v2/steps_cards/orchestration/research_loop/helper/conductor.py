@@ -1,0 +1,424 @@
+"""research_loop's conductor (card: ../card.md; topic 60): decides and records what is due now in a campaign, from
+its files only. It starts no session and merges nothing: the conductor session executes what `tick` prints.
+
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NAME_campaign --daily-budget USD --python VENV_PYTHON
+                                                              [--slots 4] [--run-budget 30] [--stop-count N] [--branch BRANCH]
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign [--run RUN] (launched [--session ID] | merged | failed --why TEXT | reported)
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py status --campaign NAME_campaign
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py stop   --campaign NAME_campaign [--why TEXT]
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py resume --campaign NAME_campaign
+
+The state is the campaign's journal on the working branch, each loop run's branch and done mark, the last portfolio
+version, and the direction's ranking (common/direction.md). Why this cannot leak: it reads finished records and git's
+refs; no bar of any data is read.
+"""
+import argparse, json, re, subprocess, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FUNC = HERE.parent
+STEPS = FUNC.parents[1]
+ROOT = STEPS.parents[1]
+SC = "strategy_designer_v2/steps_cards"
+FUNC_REL = f"{SC}/orchestration/research_loop"
+sys.path.insert(0, str(STEPS / "common"))
+from lib import write_atomic  # noqa: E402
+
+DEFAULTS = {"slots": 4, "run_budget": 30.0}
+
+
+# --- time, files, git ------------------------------------------------------------------------------------------------
+
+def stamp(now):
+    return now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def campaign_dir(root, campaign):
+    return Path(root) / FUNC_REL / campaign
+
+
+def params(root, campaign):
+    f = campaign_dir(root, campaign) / "campaign.json"
+    if not f.exists():
+        sys.exit(f"{campaign}: no such campaign (start it first)")
+    return json.loads(f.read_text())
+
+
+def journal(root, campaign):
+    f = campaign_dir(root, campaign) / "journal.jsonl"
+    return [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+
+
+def append(root, campaign, now, kind, **fields):
+    line = {"at": stamp(now), "kind": kind, **fields}
+    with open(campaign_dir(root, campaign) / "journal.jsonl", "a") as f:
+        f.write(json.dumps(line) + "\n")
+    return line
+
+
+def git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+
+
+def has_origin(root):
+    return "origin" in git(root, "remote").stdout.split()
+
+
+def branch_ref(root, branch):
+    """The branch as git knows it: origin's copy first (the session pushed it), else a local branch; None when neither."""
+    for ref in (f"origin/{branch}", branch):
+        if git(root, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}").returncode == 0:
+            return ref
+    return None
+
+
+def show(root, ref, path):
+    r = git(root, "show", f"{ref}:{path}")
+    return r.stdout if r.returncode == 0 else None
+
+
+def last_commit(root, ref):
+    return git(root, "log", "-1", "--format=%cI", ref).stdout.strip() or None
+
+
+# --- what the conductor reads besides git (injected in the tests) -------------------------------------------------------
+
+class Portfolio:
+    """The last portfolio version and its strategies (combine/portfolios/<v>/portfolio.json, `books`)."""
+
+    def __init__(self, root=ROOT):
+        sys.path.insert(0, str(Path(root) / SC / "orchestration" / "combine" / "helper"))
+        import update
+        self.update = update
+
+    def last(self):
+        return self.update.last_list()[0]
+
+    def keys(self, v):
+        f = self.update.PORTFOLIOS / str(v) / "portfolio.json"
+        return sorted(b["key"] for b in json.loads(f.read_text()).get("books", [])) if v and f.exists() else []
+
+
+def direction_ranking(root=ROOT):
+    """The direction's ranking of the last version (common/direction.md; target_box.ranked_boxes): rows with regime,
+    side, ranked, or None when the last version has no analysis."""
+    import target_box
+    return target_box.ranked_boxes()[0]
+
+
+# --- the state, from the journal and the branches ---------------------------------------------------------------------
+
+def runs_of(lines):
+    """{run: its life in the journal}, in the order of the launch decisions."""
+    runs = {}
+    for l in lines:
+        r, k = l.get("run"), l["kind"]
+        if k == "launch":
+            runs[r] = {"run": r, "branch": l["branch"], "target": l["target"], "budget": l["budget"],
+                       "day": l["at"][:10], "launched": False, "merge": False, "merged": False, "merge_failed": False}
+        elif r in runs and k == "launched":
+            runs[r]["launched"] = True
+        elif r in runs and k == "merge":
+            runs[r]["merge"] = True
+        elif r in runs and k == "merged":
+            runs[r]["merged"], runs[r]["merge_failed"] = True, False
+        elif r in runs and k == "failed" and l.get("of") == "merge":
+            runs[r]["merge_failed"] = True
+        elif k == "resume":                       # the operator fixed the cause: the failed merge is due again
+            for x in runs.values():
+                x["merge_failed"] = False
+    return runs
+
+
+def stopped(lines):
+    """(whether the campaign is stopped, why, whether that stop is reported): the last stop not followed by a resume."""
+    st, why, reported = False, None, False
+    for l in lines:
+        if l["kind"] == "stop":
+            st, why, reported = True, l["why"], False
+        elif l["kind"] == "resume":
+            st, why, reported = False, None, False
+        elif l["kind"] == "reported":
+            reported = True
+    return st, why, reported
+
+
+def streak(lines):
+    """The merges in a row, since the start or the last resume, that did not change the portfolio's strategies."""
+    n = 0
+    for l in lines:
+        if l["kind"] in ("start", "resume"):
+            n = 0
+        elif l["kind"] == "merged":
+            n = 0 if l["changed"] else n + 1
+    return n
+
+
+def last_strategies_version(lines):
+    """The version whose strategies the next merge is compared with: the last merge's, else the start's."""
+    v = None
+    for l in lines:
+        if l["kind"] in ("start", "merged"):
+            v = l["version"]
+    return v
+
+
+def done_mark(root, campaign, run):
+    """A loop run's done mark, read on its branch only (the run's session writes it there): its content, or None."""
+    ref = branch_ref(root, run)
+    text = show(root, ref, f"{FUNC_REL}/{campaign}/done/{run}.json") if ref else None
+    return json.loads(text) if text else None
+
+
+def run_name(campaign, n):
+    return f"{campaign[:-len('_campaign')]}_r{n:02d}_run"
+
+
+# --- the prompts and commands an action carries ------------------------------------------------------------------------
+
+def venv_dir(python):
+    p = Path(python)
+    return str(p.parent.parent) if p.parent.name == "bin" else str(p.parent)
+
+
+def session_prompt(c, run, box, budget):
+    py, vd, wb = c["python"], venv_dir(c["python"]), c["branch"]
+    return "\n".join([
+        f"You run loop run {run} of the research loop's campaign {c['campaign']}. Read CLAUDE.md first and obey it.",
+        f"1. If {py} does not exist: python3 -m venv {vd} && {vd}/bin/pip install -q -r trading-bot/requirements.txt",
+        f"2. git fetch origin {wb} && (git checkout {run} 2>/dev/null || git checkout -b {run} origin/{wb}); git push -u origin {run} at once.",
+        f"3. In the background, every 20 minutes: git add -A strategy_designer_v2 && git commit -q -m \"{run}: records\" ; git push -q origin {run}",
+        f"4. python3 {SC}/orchestration/run_brief/helper/run_brief.py --run {run} --python {py} --data-use 2 "
+        f"--target-box \"{box}\" --theme \"The run's target box: {box}.\" --budget {budget:g}",
+        f"   If the session restarts: python3 {SC}/orchestration/loop/helper/loop.py --run {run} --python {py} --budget {budget:g}",
+        f"5. When the loop has stopped: {py} {FUNC_REL}/helper/conductor.py done --campaign {c['campaign']} --run {run}",
+        f"6. Commit and push {run}. Never merge, never push another branch. Then stop."])
+
+
+def merge_command(c, branch):
+    return f"python3 {SC}/orchestration/night_merge/helper/night_merge.py {branch} --python {c['python']}"
+
+
+def launch_action(c, r):
+    return {"action": "launch", "run": r["run"], "branch": r["branch"], "target": r["target"], "budget": r["budget"],
+            "session_prompt": session_prompt(c, r["run"], r["target"], r["budget"])}
+
+
+def merge_action(c, r):
+    return {"action": "merge", "run": r["run"], "branch": r["branch"], "command": merge_command(c, r["branch"])}
+
+
+# --- the subcommands ---------------------------------------------------------------------------------------------------
+
+def start(root, campaign, now, daily_budget, python, slots=4, run_budget=30.0, stop_count=None, branch=None,
+          portfolio=None):
+    if not campaign.endswith("_campaign") or not re.fullmatch(r"[a-z0-9_]+", campaign):
+        sys.exit(f"{campaign}: a campaign's name is lower-case letters, digits and _, ending in _campaign")
+    if daily_budget is None or daily_budget <= 0 or run_budget <= 0 or slots < 1:
+        sys.exit("--daily-budget (required) and --run-budget are positive amounts; --slots at least 1")
+    d = campaign_dir(root, campaign)
+    if (d / "campaign.json").exists():
+        sys.exit(f"{campaign}: already started (its parameters are set once)")
+    branch = branch or git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    portfolio = portfolio or Portfolio(root)
+    v = portfolio.last()
+    c = {"campaign": campaign, "slots": slots, "run_budget": float(run_budget), "daily_budget": float(daily_budget),
+         "stop_count": stop_count or slots, "python": python, "branch": branch, "at": stamp(now)}
+    d.mkdir(parents=True, exist_ok=True)
+    write_atomic(d / "campaign.json", json.dumps(c, indent=1) + "\n")
+    append(root, campaign, now, "start", version=v, strategies=len(portfolio.keys(v)))
+    return c
+
+
+def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True):
+    """One turn (card, "The rules"): records what is due now and returns {campaign, at, state, actions}."""
+    c = params(root, campaign)
+    if fetch and has_origin(root):
+        git(root, "fetch", "-q", "--prune", "origin")
+    lines = journal(root, campaign)
+    runs = runs_of(lines)
+    # rule 8: a launch decided and not recorded, whose branch exists, was done: recorded as found
+    for r in runs.values():
+        if not r["launched"] and branch_ref(root, r["branch"]):
+            append(root, campaign, now, "launched", run=r["run"], found="its branch exists")
+            r["launched"] = True
+    held = [r for r in runs.values() if not r["merged"]]
+    finished = []
+    for r in held:
+        if r["launched"]:
+            m = done_mark(root, campaign, r["run"])
+            if m:
+                finished.append({**r, "done_at": m.get("at", "")})
+    finished.sort(key=lambda r: (r["done_at"], r["run"]))
+    lines = journal(root, campaign)
+    st, why, reported = stopped(lines)
+    actions, notes = [], []
+    # rule 3 and rule 6: a failed merge, or the stop count reached, stops the campaign
+    failed = [r for r in held if r["merge_failed"]]
+    if not st and failed:
+        why = f"the merge of {failed[0]['run']} failed (the shared files may be half-changed: the operator looks)"
+        append(root, campaign, now, "stop", why=why); st, reported = True, False
+    if not st and streak(lines) >= c["stop_count"]:
+        why = (f"{streak(lines)} merges in a row without the portfolio's strategies changing (stop count "
+               f"{c['stop_count']}): a dead end means step back")
+        append(root, campaign, now, "stop", why=why); st, reported = True, False
+    if st and not reported:
+        actions.append({"action": "report", "why": why})
+    # rule 2: merges first, one at a time, in the order they finished; no launch in the same tick
+    due = [] if failed else finished
+    if due:
+        r = due[0]
+        if not r["merge"]:
+            append(root, campaign, now, "merge", run=r["run"], branch=r["branch"])
+        actions.append(merge_action(c, r))
+    elif not st:
+        actions += launches(root, campaign, now, c, runs, held, ranking, notes)
+    after = journal(root, campaign)
+    held_after = [r["run"] for r in runs_of(after).values() if not r["merged"]]
+    state = {"held": held_after, "finished": [r["run"] for r in finished], "free": c["slots"] - len(held_after),
+             "spent_today": spent(runs_of(after), now), "stopped": st, "streak": streak(after)}
+    append(root, campaign, now, "tick", **state, actions=[f"{a['action']} {a.get('run', '')}".strip() for a in actions],
+           **({"notes": notes} if notes else {}))
+    return {"campaign": campaign, "at": stamp(now), "state": state, "actions": actions}
+
+
+def spent(runs, now):
+    """The day's spent budget (card, "The day's budget"): the budgets of the loop runs launched that UTC day."""
+    return round(sum(r["budget"] for r in runs.values() if r["day"] == stamp(now)[:10]), 2)
+
+
+def launches(root, campaign, now, c, runs, held, ranking, notes):
+    """Rule 8, then rules 4 and 5: the launches decided and not done are printed again; each other free slot gets the
+    ranking's next box above 0 no held slot searches, within the day's budget."""
+    out = [launch_action(c, r) for r in held if not r["launched"]]
+    free = c["slots"] - len(held)
+    if free <= 0:
+        return out
+    rows = (ranking or direction_ranking)()
+    if rows is None:
+        notes.append("the last version has no analysis: no direction, no launch")
+        return out
+    searched = {r["target"] for r in held}
+    boxes = [f"{x['regime']}, {x['side']}" for x in rows if x["ranked"] > 0]
+    boxes = [b for b in boxes if b not in searched]
+    day = stamp(now)[:10]
+    for _ in range(free):
+        if not boxes:
+            notes.append("no box left with money that no held slot searches: the slot stays free")
+            break
+        if spent(runs, now) + c["run_budget"] > c["daily_budget"] + 1e-9:
+            if not any(l["kind"] == "pause" and l["day"] == day for l in journal(root, campaign)):
+                append(root, campaign, now, "pause", day=day,
+                       why=f"the day's budget: {spent(runs, now):g} of {c['daily_budget']:g} USD launched, a run is {c['run_budget']:g}")
+            notes.append("the day's budget is spent: no launch until the next UTC day")
+            break
+        run = run_name(campaign, len(runs) + 1)
+        box = boxes.pop(0)
+        append(root, campaign, now, "launch", run=run, branch=run, target=box, budget=c["run_budget"],
+               why=f"the direction's ranking's first box above 0 not searched by a held slot ({', '.join(sorted(searched)) or 'none held'})")
+        runs[run] = runs_of([{"at": stamp(now), "kind": "launch", "run": run, "branch": run, "target": box,
+                              "budget": c["run_budget"]}])[run]
+        searched.add(box)
+        out.append(launch_action(c, runs[run]))
+    return out
+
+
+def record(root, campaign, now, what, run=None, session=None, why=None, portfolio=None):
+    """The result of an action, recorded by the conductor session (card, "The actions tick prints")."""
+    lines = journal(root, campaign)
+    runs = runs_of(lines)
+    if what == "reported":
+        return append(root, campaign, now, "reported")
+    if run not in runs:
+        sys.exit(f"{run}: not a loop run of {campaign} (a run started by hand is not the conductor's)")
+    if what == "launched":
+        return append(root, campaign, now, "launched", run=run, **({"session": session} if session else {}))
+    if what == "failed":
+        return append(root, campaign, now, "failed", run=run, of="merge" if runs[run]["merge"] else "launch", why=why or "")
+    if what == "merged":
+        portfolio = portfolio or Portfolio(root)
+        before, v = last_strategies_version(lines), portfolio.last()
+        a, b = portfolio.keys(before), portfolio.keys(v)
+        return append(root, campaign, now, "merged", run=run, version=v, strategies=len(b),
+                      changed=a != b, added=sorted(set(b) - set(a)), removed=sorted(set(a) - set(b)))
+    sys.exit(f"record: unknown result {what}")
+
+
+def done(root, campaign, run, now):
+    """A loop run's done mark, written in its session on its branch: the loop's stop line (orchestration/loop/<run>/
+    loop.jsonl), or none when the loop wrote none (a run marked done by hand)."""
+    f = Path(root) / SC / "orchestration" / "loop" / run / "loop.jsonl"
+    stops = [json.loads(l) for l in (f.read_text().splitlines() if f.exists() else []) if '"stop"' in l]
+    mark = {"run": run, "at": stamp(now), "stop": stops[-1].get("stop") if stops else None,
+            "spent": stops[-1].get("spent") if stops else None}
+    d = campaign_dir(root, campaign) / "done"
+    d.mkdir(parents=True, exist_ok=True)
+    write_atomic(d / f"{run}.json", json.dumps(mark, indent=1) + "\n")
+    return mark
+
+
+def status(root, campaign, now):
+    c, lines = params(root, campaign), journal(root, campaign)
+    runs = runs_of(lines)
+    st, why, _ = stopped(lines)
+    rows = []
+    for r in runs.values():
+        ref = branch_ref(root, r["branch"])
+        life = ("merged" if r["merged"] else "merge failed" if r["merge_failed"] else
+                "finished" if r["launched"] and done_mark(root, campaign, r["run"]) else
+                "running" if r["launched"] else "decided, not started")
+        rows.append({"run": r["run"], "target": r["target"], "life": life,
+                     "last_commit": last_commit(root, ref) if ref else None})
+    return {"campaign": campaign, "parameters": c, "stopped": st, "why": why, "streak": streak(lines),
+            "spent_today": spent(runs, now), "runs": rows}
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("command", choices=["start", "tick", "record", "done", "status", "stop", "resume"])
+    a.add_argument("result", nargs="?", choices=["launched", "merged", "failed", "reported"])
+    a.add_argument("--campaign", required=True)
+    a.add_argument("--run")
+    a.add_argument("--daily-budget", type=float)
+    a.add_argument("--run-budget", type=float, default=DEFAULTS["run_budget"])
+    a.add_argument("--slots", type=int, default=DEFAULTS["slots"])
+    a.add_argument("--stop-count", type=int)
+    a.add_argument("--python")
+    a.add_argument("--branch")
+    a.add_argument("--session")
+    a.add_argument("--why")
+    args = a.parse_args()
+    now = datetime.now(timezone.utc)
+    if args.command == "start":
+        if not args.python:
+            sys.exit("--python: the pinned venv's interpreter in the sessions (common/pinned_environment.md)")
+        out = start(ROOT, args.campaign, now, args.daily_budget, args.python, args.slots, args.run_budget,
+                    args.stop_count, args.branch)
+    elif args.command == "tick":
+        out = tick(ROOT, args.campaign, now)
+    elif args.command == "record":
+        if not args.result:
+            sys.exit("record: launched, merged, failed or reported")
+        out = record(ROOT, args.campaign, now, args.result, args.run, args.session, args.why)
+    elif args.command == "done":
+        if not args.run:
+            sys.exit("done: --run")
+        out = done(ROOT, args.campaign, args.run, now)
+    elif args.command == "status":
+        out = status(ROOT, args.campaign, now)
+    elif args.command == "stop":
+        params(ROOT, args.campaign)
+        out = append(ROOT, args.campaign, now, "stop", why=args.why or "the operator")
+    else:
+        params(ROOT, args.campaign)
+        out = append(ROOT, args.campaign, now, "resume")
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
+    main()

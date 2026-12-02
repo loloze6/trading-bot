@@ -1,0 +1,209 @@
+# research_loop: runs, merges and the direction following one another by themselves (designed 2026-12-02; not launched)
+
+(Function card, `../../HOW_WE_DESIGN_A_CARD.md`. No model call of its own, so no prompt or model sections; like `loop`
+it has what a step card has not: its turn (the tick), its rules, failures, where its state lives. Its design and the
+operator's decisions: `../../topics/60_the-research-loop.md`. It encapsulates `run_brief`, `loop`, `night_merge`
+(which calls `combine/helper/update.py` and `portfolio_analysis`) and the direction (`../../common/direction.md`); it
+replaces none of them.)
+
+## Business objective, one question
+**Which runs should be going now, on which boxes, and which finished runs should be merged now, so that each run
+searches where the portfolio lacks money, nothing piles up, the money spent stays within the operator's daily budget,
+and the operator is told when the portfolio stops changing?**
+
+## The words (each defined before a rule uses it)
+| Word | What it is, in plain words |
+|---|---|
+| **A loop run** | one run of the research workflow the campaign launched: `run_brief` on one target box, then its `loop`, until its budget; in its own session, on its own branch named after the run. Marked as the campaign's by a `launch` line in the campaign's journal: **a run started by hand is not a loop run** (no such line), whatever its name or branch |
+| **A slot** | a place for one loop run at a time. The campaign has a fixed number (default **4**). A slot is **held** from the run's launch until its merge, **free** otherwise |
+| **A campaign** | the conductor's whole work from `start` to its stop: its parameters (set once, `campaign.json`) and its journal (`journal.jsonl`), under `orchestration/research_loop/<campaign>/`. One name, chosen at start, ending in `_campaign` |
+| **A target** | the box (`../../common/regime.md`: a regime and a side) a loop run searches, given to `run_brief --target-box` in words. Chosen by the direction's ranking (below) |
+| **The direction's ranking** | the twelve boxes of the last portfolio version's analysis (`portfolio_analysis/<v>/direction.json`, the money left: need minus supply), each score divided by (1 + the box's failed tries), highest first (`../../common/direction.md`, "The failed tries"; `target_box.ranking`) |
+| **A box's failed tries** | the ideas tried in the box (a step 5 verdict and a config, placed in the box as the direction's visibility table places them: the plan names the box's regime exactly, the idea's side is the box's or both) whose book is not a candidate of the last version |
+| **Finished** | a loop run whose session wrote its done mark on its branch (`done/<run>.json`, by `conductor.py done`) at the end of its loop |
+| **A merge** | a finished loop run's branch brought into the working branch by `night_merge` (the register rebuilt, then `update.py`: a new version when the candidates or the rules change, and its analysis); recorded `merged` only when `night_merge` ended without fault |
+| **The portfolio's strategies** | the keys of the books in the last version's `portfolio.json` (`books`). **Changed** by a merge: the list after it differs from the list before it |
+| **A tick** | one turn of the conductor: read the state from files, decide what is due now, record it, print it. Started by the hourly conductor session, and again after each action it executes |
+| **The day's budget** | the operator's amount in USD per UTC day. **Spent on a day**: the budgets of the loop runs launched that day (a run's budget counts in full when it is launched: its real spend is known only at its end, on its branch; counted so, the runs launched on a day can never be allowed more than the day's budget) |
+| **A stop** | the end of launches: no loop run is launched any more; the runs already going finish and are merged (their cost is committed, their work kept). Decided by the stop rule, by a failed merge, or by the operator. Only the operator restarts (`resume`) |
+| **A pause** | the day's budget spent: no launch until the next UTC day; merges go on. Not a stop |
+
+## Inputs
+- The launch parameters, set once at `start` and recorded in `campaign.json`:
+  | Parameter | Default | |
+  |---|---|---|
+  | `--daily-budget USD` | **none: required** (the operator's) | the day's budget |
+  | `--slots N` | 4 | the number of loop runs at once (topic 60, decided) |
+  | `--run-budget USD` | 30 | each loop run's `--budget` (topic 60, "The budget of a run") |
+  | `--stop-count N` | the number of slots | the stop rule's count (topic 60: one round of slots) |
+  | `--python PATH` | required | the pinned venv's interpreter in the sessions (`../../common/pinned_environment.md`) |
+  | `--branch NAME` | the branch checked out | the working branch: where runs start from and are merged into |
+- The state, read from git only: the journal on the working branch; each loop run's branch and its done mark; the last
+  portfolio version and its analysis (`combine/portfolios/`, `portfolio_analysis/`); the tried ideas (the direction's
+  visibility table's own reading).
+
+## Outputs
+- `campaign.json` (written once) and `journal.jsonl` (one line per action, appended), committed on the working branch.
+- What `tick` prints: one JSON object, `{"campaign", "at", "state", "actions": [...]}`; each action carries the exact
+  commands the conductor session runs (below).
+
+## The rules
+1. **State from files only.** A tick reads the journal, the branches and the portfolio's files; the conductor session
+   keeps no memory. A dead session loses nothing: the next tick reads the same files.
+2. **Merges first, one at a time, in order.** The finished loop runs not yet merged are merged in the order they
+   finished (the time in their done mark; a tie by name). A tick that finds one due prints that merge only, and no
+   launch: a free slot's target waits for the direction the merge renews. The conductor session runs `tick` again
+   after each action.
+3. **A failed merge stops the campaign, merges included** (the shared files may be half-changed: the operator looks).
+   Recorded, reported. After `resume`, the failed merge is printed again (the operator fixed its cause), unless the
+   operator recorded it merged by hand (`record merged`).
+4. **Free slots get distinct targets.** For each free slot, in turn: the first box of the direction's ranking whose
+   divided score is above 0 and that no held slot searches (a slot is held from its run's launch to its merge, so a
+   finished run's box is skipped until its tries are merged). No such box left: the slot stays free, said in the tick's
+   line (the direction recommends no box when no money is left: `direction.md`).
+5. **The day's budget.** A launch is decided only when the day's spent budget plus the run's budget is within the day's
+   budget; otherwise the campaign pauses until the next UTC day, said once in the journal that day.
+6. **The stop rule.** After the stop count of merges in a row whose merge did not change the portfolio's strategies,
+   the campaign stops and the operator is told (the operator's rule: a dead end means step back, never a conclusion).
+   Counted over merges recorded since the start or the last `resume`.
+7. **Only the campaign's runs.** A run started by hand (no `launch` line in this campaign) is never merged, counted,
+   waited for or stopped by the conductor; its version, once merged by hand, is read from git like any other.
+8. **Nothing done twice.** A decision not yet recorded as done is printed again, identical, by the next tick: a launch
+   whose branch already exists is recorded as launched (found), not launched again; a merge already in the working
+   branch makes `night_merge` change nothing and `update.py` write nothing new. A launch keeps its run name and target
+   until it is done.
+9. **No gate the operator did not ask for.** No timeout on a run, no retry limit: a run whose session died holds its
+   slot until the operator resumes it or marks it done by hand (`conductor.py done`); `status` shows, for each held
+   slot, the time of its branch's last commit (visibility).
+
+## The split of work
+A Python helper cannot start a cloud session; a Claude session can. So:
+- **`helper/conductor.py`** (deterministic, tested) decides and records; it starts nothing and merges nothing.
+- **The conductor session** (a short Claude session started every hour by a scheduled task, created by the operator)
+  runs `tick`, executes exactly the actions it prints, records each result with the helper, commits and pushes the
+  journal, and stops.
+- **A loop run's session** runs `run_brief` then its loop on its own branch, pushes every 20 minutes, writes its done
+  mark at the end, and stops.
+
+## Storage and naming
+```
+orchestration/research_loop/
+  card.md                        this card
+  helper/conductor.py, test_conductor.py
+  <name>_campaign/
+    campaign.json                the launch parameters, the start's version and strategies (written once)
+    journal.jsonl                one line per action: start, tick, launch, launched, merge, merged, failed, pause, stop, report, resume
+    done/<run>.json              a loop run's done mark (written on the run's branch; arrives with its merge)
+```
+- A loop run: `<name>_r<NN>_run` (`NN`: 01, 02, ... in the order of the launches), on the branch of the same name, from
+  the working branch's head at launch. Its records are the workflow's usual ones (`orchestration/loop/<run>/`, ...).
+- Times in UTC (files); the operator is told in Paris time.
+
+## How to call it (`VENV_PYTHON`, the pinned venv; `pinned.ensure()` first, as every helper)
+```
+VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NAME_campaign --daily-budget USD --python VENV_PYTHON [--slots 4] [--run-budget 30] [--stop-count N] [--branch BRANCH]
+VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
+VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --run RUN (launched [--session ID] | merged | failed --why TEXT)
+VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign reported
+VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN      (in the run's session, on its branch)
+VENV_PYTHON orchestration/research_loop/helper/conductor.py status --campaign NAME_campaign
+VENV_PYTHON orchestration/research_loop/helper/conductor.py stop   --campaign NAME_campaign [--why TEXT]   (the operator)
+VENV_PYTHON orchestration/research_loop/helper/conductor.py resume --campaign NAME_campaign               (the operator, after a stop)
+```
+(paths from `strategy_designer_v2/steps_cards/`). `tick` runs `git fetch origin` first when the repository has an origin.
+
+### The actions `tick` prints
+| Action | Fields | The conductor session does |
+|---|---|---|
+| `merge` | `run`, `branch`, `command` | runs `command` (`night_merge.py <branch> --python VENV_PYTHON`, from the repository root, on the working branch); exit 0: `record --run R merged`; else `record --run R failed --why "<last lines>"`; pushes the working branch |
+| `launch` | `run`, `branch`, `target`, `budget`, `session_prompt` | starts one cloud session (`create_session`, the same repository, `outcome_branch` = `branch`, the prompt = `session_prompt`); then `record --run R launched --session <id>`; on a failure, `record --run R failed --why ...` |
+| `report` | `why` | tells the operator (`send_message` to the operator's session, or the scheduled task's notification), then `record reported` |
+
+### The conductor session's prompt (the scheduled task's, ready to paste; the operator creates the task)
+```
+You are the research loop's conductor for campaign <NAME>_campaign, on branch <WORKING_BRANCH> of this repository.
+Read CLAUDE.md, then strategy_designer_v2/steps_cards/orchestration/research_loop/card.md. Do only this:
+1. If <VENV_PYTHON> does not exist: python3 -m venv <VENV_DIR> && <VENV_DIR>/bin/pip install -q -r trading-bot/requirements.txt
+2. git checkout <WORKING_BRANCH> && git pull --ff-only origin <WORKING_BRANCH>
+3. From strategy_designer_v2/steps_cards/: <VENV_PYTHON> orchestration/research_loop/helper/conductor.py tick --campaign <NAME>_campaign
+4. Execute exactly the actions it prints, one at a time, as the card's table "The actions tick prints" says, recording
+   each result with conductor.py record. Change nothing else; decide nothing yourself.
+5. Commit the journal (and what night_merge committed) and push <WORKING_BRANCH>.
+6. Go back to 3 until tick prints no action, or an action failed. Then stop.
+Never merge anything but what tick prints; never start a run tick did not print; never change the cloud environment.
+```
+
+### A loop run's session prompt (`session_prompt`, filled by `tick`)
+```
+You run loop run <RUN> of the research loop's campaign <NAME>_campaign. Read CLAUDE.md first and obey it.
+1. If <VENV_PYTHON> does not exist: python3 -m venv <VENV_DIR> && <VENV_DIR>/bin/pip install -q -r trading-bot/requirements.txt
+2. git checkout -b <RUN> origin/<WORKING_BRANCH> (or git checkout <RUN> if it exists); git push -u origin <RUN> at once.
+3. In the background, every 20 minutes: git add -A strategy_designer_v2 && git commit -q -m "<RUN>: records" ; git push -q origin <RUN>
+4. python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run <RUN> --python <VENV_PYTHON>
+   --data-use 2 --target-box "<BOX>" --theme "The run's target box: <BOX>." --budget <BUDGET>
+   If the session restarts: python3 strategy_designer_v2/steps_cards/orchestration/loop/helper/loop.py --run <RUN> --python <VENV_PYTHON> --budget <BUDGET>
+5. When the loop has stopped: <VENV_PYTHON> strategy_designer_v2/steps_cards/orchestration/research_loop/helper/conductor.py done --campaign <NAME>_campaign --run <RUN>
+6. Commit and push <RUN>. Never merge, never push another branch. Then stop.
+```
+
+## Preconditions (the operator's, before the first launch; none is built here)
+1. **The price files a run needs are in git** (`trading-bot/local_data/`, `coverage.yaml`: 85 files on 2026-12-02); a
+   missing file is fetched and committed like the others (`../../runs/DATA_COINS_RUN.md`). No cloud setup script is
+   needed for prices.
+2. **The register's full rebuild in a fresh container: a blocker for the automatic merge today.** `night_merge` rebuilds
+   the register with `ideas_similarities_check.py --all`, which compares every book and rebuilds a confirmed book's
+   returns from its record's window bars when they are missing (`returns/confirmed/` and the bars are git-ignored). In a
+   fresh container **24 confirmed hourly books** (`hold_confirmed_1h_run`, `hold_ideas_1h_run`, `more_coins_1h_run`,
+   `std_time_pilot_run`) have neither bars, nor a chart file, nor committed returns
+   (`../../runs/REGISTER_ONE_GENERATION_RUN.md`); `--all` stops at the first, so `night_merge` stops after the merge
+   commit, before `update.py`: rule 3 then stops the campaign at its first merge. The operator's choice, before the
+   launch: make those 24 books' returns available in git (as the held books' are), or another rule for them in the
+   register's card. Not built around here.
+3. The pinned venv: each session builds it from `trading-bot/requirements.txt` (the prompts' first line; a few minutes).
+4. The working branch is the conductor's: no loop runs on it by hand while the campaign runs (CLAUDE.md: never merge
+   into the working branch while a loop runs on it), and merging it into master stays the operator's go.
+5. The scheduled task (hourly, a fresh session each time, the prompt above), created by the operator after review.
+
+## Quality criteria
+- Every action has its line in the journal; a run's whole life (launch, launched, merge, merged) can be read there.
+- Two held slots never search the same box; a box's failed tries lower its rank.
+- No day's launched budgets above the day's budget.
+- The same files give the same tick (deterministic); a tick after a dead session neither loses nor repeats an action.
+- A run started by hand is never touched.
+
+## Fixed inputs (the proof)
+Hand-made campaigns in temporary git repositories (`helper/test_conductor.py`): a scripted history of fake runs
+(branches with done marks, versions with given strategies, a given ranking), its journal compared with the expected
+one; and `--target-box auto`'s ranking on today's v8 (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`).
+
+## Who judges
+The operator: the campaign's reading after a first round; the stop's report. The designer: the build's proof.
+
+## Decisions (topic 60, the operator, 2026-12-02)
+| Decision | Here |
+|---|---|
+| 4 slots, 30 USD per run | the defaults of `--slots`, `--run-budget` |
+| A box's score / (1 + ideas tried there that did not become candidates) | the direction's ranking (`direction.md`), also for any `--target-box auto` |
+| Stop after 4 runs in a row without the portfolio's strategies changing (one round of slots) | rule 6, `--stop-count` (default: the slots) |
+| An hourly conductor | the scheduled task, the prompt above |
+| Versions: today's rule (the candidates or the rules change) | `night_merge` calls `update.py` unchanged |
+| Models: each step's default | the commands name no model |
+| The manual way stays | rule 7 |
+| The daily budget is the operator's | `--daily-budget`, required, no default |
+| Data in git, not by a setup script (the designer's correction, 2026-12-02) | precondition 1 |
+
+## Open (for the operator)
+- **Kinds for every slot.** The analysis names kinds of idea for its own top box only; the conductor gives each slot a
+  box only, no kinds. Giving kinds to every slot needs the analysis to write them for each box (a change to
+  `portfolio_analysis`).
+- **A run whose session died** holds its slot (rule 9): an automatic rule (a time without a commit) is not built.
+- **Precondition 2** (above).
+
+## Done when
+The cards' tests pass on the pinned venv; the dry campaign's journal equals the expected one; `--target-box auto` on
+v8 gives the box it gave before when no box has failed tries, and its box with today's counts is recorded.
+Status: built 2026-12-02, **not launched** (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`).
+
+## What this function does not do
+It does not start a session, merge a branch, create the scheduled task, change the cloud environment, run the final
+test, change a rule, or touch a run started by hand.

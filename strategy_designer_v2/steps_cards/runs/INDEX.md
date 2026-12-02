@@ -96,3 +96,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | build record | `DIRECTION_BY_MONEY_BUILD_RUN.md` | The direction by the money (2026-12-02): build and proof |
 | build record | `REGIME_OR_STRATEGY_TOOL_BUILD_RUN.md` | Regime or strategy, the tool (2026-12-02): a label's later verdict, the split of any result, a function called on demand (`orchestration/regime_or_strategy/`); build and proof |
 | measure | `FINAL_TEST_PREP_RUN.md` | Final test prep (2026-12-02): the final coins' missing hourly files, and a dry check of v8's final test (dates only) |
+| build record | `RESEARCH_LOOP_BUILD_RUN.md` | The research loop (2026-12-02): build and proof (`orchestration/research_loop/`; topic 60, E23) |

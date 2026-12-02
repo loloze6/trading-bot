@@ -8,7 +8,9 @@ for further research workflow runs"; "Writer can be told and would know what it 
 also can be told one of them only or none". Code: `common/target_box.py`; the analysis that recommends it:
 `orchestration/portfolio_analysis/`.)
 **Changed 2026-12-02 (the operator's decision; `runs/DIRECTION_BY_MONEY_BUILD_RUN.md`): the box and the kinds are
-chosen by the money, no longer by the market's days and the strategies named** (below, "The rule").
+chosen by the money, no longer by the market's days and the strategies named** (below, "The rule"). **And the same day
+(topic 60): a box's money left is divided by (1 + its failed tries)** (below, "The failed tries";
+`runs/RESEARCH_LOOP_BUILD_RUN.md`).
 
 ## Business objective, one question
 **Where should the next run search, and with what kind of idea, so that what it finds fills what the portfolio lacks
@@ -68,10 +70,30 @@ earned there is set against it; the difference is **the money left**.
   kinds by the same count. `target_box.md`'s rule (the shares on every window) stays only for `auto` when the last
   version has no analysis.
 
+## The failed tries: a box tried without success ranks lower (topic 60; the operator, 2026-12-02)
+**Business definition first.** The money left says where the portfolio lacks money; it does not say whether the research
+already tried there and failed. Without it, an unchanged portfolio gives an unchanged direction, and runs chase one box
+forever (falling calm long: 9 ideas tried, 0 confirmed, before 2026-12-02).
+| Word | What it is, in plain words |
+|---|---|
+| **A box's failed tries** | the ideas tried in the box whose book did not become a candidate of the last version. **Tried and placed** as the visibility table places them (`portfolio_analysis`, `tried_ideas`): a step 5 verdict and a config; the plan names the box's regime exactly; the idea's side is the box's, or both (counted on each side). **A candidate** (`orchestration/combine/card.md`): a paying book with a common record, as listed in the last version's `portfolio.json` |
+| **The direction's ranking** | each box's score (the money left) divided by (1 + its failed tries), to the hundredth; highest first; ties to the larger need, then the map's order (the ties above) |
+- **`auto`'s box is the first of the ranking whose divided score is above 0** (dividing never changes a sign: no box when
+  no money is left, as before). With no failed try anywhere, the ranking is the money's order: the same box as before.
+- **Read when the box is chosen, not when the version is analysed:** a run that adds no candidate makes no new version
+  (`combine`'s rule), and its tries must still count. No new record: the counts come from the tried ideas' files and the
+  last version's candidates, both already kept. Kept in the run's `target_box.json`: the table with each box's
+  `failed` and `ranked`, and `failed_from`.
+- **The kinds** the analysis names are for its own top box: given to a run (`auto`, `auto kinds`) only when the ranking
+  keeps that box first; otherwise none, said in `kinds_from`.
+- **The research loop** (`orchestration/research_loop/`) gives its free slots the ranking's boxes in order, skipping
+  the boxes its other runs search.
+- Code: `target_box.py`, `failed_tries`, `ranking`, `ranked_boxes`; tests: `test_target_box.py`.
+
 ## How a run is given it (`run_brief --target-box`, parts separated by ";")
 | Value | The run's direction |
 |---|---|
-| `auto` | the box and the kinds the last analysis recommends (`orchestration/portfolio_analysis/<v>/direction.json`); when it recommends no box, no box (said in `target_box.json`, `box_from`); with no analysis of the last version: the box by `target_box.md`'s rule, no kinds |
+| `auto` | the first box of the direction's ranking (the last analysis's money left, `orchestration/portfolio_analysis/<v>/direction.json`, divided by the failed tries: above) and the kinds the analysis recommends when that box is the analysis's own; when it recommends no box, no box (said in `target_box.json`, `box_from`); with no analysis of the last version: the box by `target_box.md`'s rule, no kinds |
 | `auto box` / `auto kinds` | the box only / the kinds only, from the analysis |
 | `falling calm, long` | that box (the operator's choice), as before |
 | `source: trend, carry` / `horizon: weeks` | those kinds (the operator's choice); with a box or alone |
