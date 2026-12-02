@@ -6,3 +6,4 @@
 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d: no effect (fit: exact) [main: 0.00261149; t of the weighted mean, cases of one day pooled 0.9945; cases 2080, distinct days 727]
 066-02_falling-agitated-year-scaled-fall-rebound_1d: no effect (fit: adapted) [main: 0.000196891; slope t, cases of one day pooled (clustered by day) 0.873657; bars with forecast > 0 2080, distinct days 727]
 058-02.b2.b1_calm-range-continuation-more-coins_1d: no effect (fit: exact) [main: 0.000166641; slope t, day-clustered 0.411092; grid cases with a nonzero forecast 820, distinct days 311]
+058-02.b2_calm-range-position-continues_1d: no effect (fit: exact) [main: 0.000166641; day-clustered t of the slope 0.410841; grid cases inside the profile 820, distinct days 311]
