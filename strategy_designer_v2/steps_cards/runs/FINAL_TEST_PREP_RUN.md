@@ -37,7 +37,7 @@ Committed on `final-test-prep` beside the other Kraken files, exactly as they ar
 is tracked: 85 files before, 93 now), with their 40 lines of `coverage.yaml`. Data files only: **no code changed** in
 `trading-bot/` (the same act as `DATA_COINS_RUN.md`, which also added files under the shared folder). A data branch
 `final-coins-data` was first pushed with the files as one archive (the brief said the files were git-ignored; the
-designer corrected it, 2026-12-02) and then deleted.
+designer corrected it, 2026-12-02); it is obsolete, and its deletion was refused from this session (git push --delete and the GitHub API both refused by the environment): to delete by hand on GitHub.
 
 ## Why this can't leak
 Raw price files only: each row a finished UTC hour (4h: a block of finished hours, stamped at its opening), all before
