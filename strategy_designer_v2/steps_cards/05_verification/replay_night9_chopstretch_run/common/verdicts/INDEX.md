@@ -1,0 +1,1 @@
+077-01.b1.b1_graded-swing-rise-carries-on_1d: inconclusive (fit: exact) [main: 0.00177984; t with deviations summed per day 1.37229; grid cases with forecast > 0 315, distinct days of grid cases with forecast > 0 139, in-profile grid cases 587]

@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 7-bar unusual move (forward return minus drift) on forecast, in-profile grid bars",
+    "value": 0.001779837202650749,
+    "statistic": {
+      "name": "t with deviations summed per day",
+      "value": 1.3722869952091823
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting mean > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual 7-bar move over grid cases with forecast > 0 above 0",
+    "value": 0.006118415404941863,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 315,
+    "distinct days of grid cases with forecast > 0": 139,
+    "in-profile grid cases": 587
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The slope is an OLS fit with intercept over all in-profile grid bars (regime_trend 'choppy' and regime_agitation 'calm', forecast 0 included), the drift is the coin's mean 7-bar return on the non-overlapping grid of all its windows, the per-day clustered variance carries a G/(G-1) correction, and a missed minimum count gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2330,
+    "in_regime": 2330,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.372 (not below 1), 139 cases (30 needed)",
+    "t_in_idea_direction": 1.3722869952091823,
+    "cases": 139
+  }
+}
