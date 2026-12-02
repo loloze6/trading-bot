@@ -130,6 +130,7 @@ line names the research windows file (the runner's fixed text); the window run i
 ```
 python3 orchestration/forward_record/helper/forward_record.py VERSION --python VENV_PYTHON [--update-data]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - The first call writes `frozen.json` and an empty `days.csv`. A call with no new complete day adds nothing.
 - `--update-data` needs the network (Kraken's public API, no key).
 - Engine time only, 0 USD. One update of v4 (11 strategies, 25 coins, 60 or 122 days): 9 to 10 minutes on 4 cores

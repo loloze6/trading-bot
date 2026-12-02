@@ -1,9 +1,9 @@
 """Brief helper, step 1. One closed-book model call writes one brief; this script checks its shape,
 saves it as NNN_short-name.md in the briefs folder and adds its line to INDEX.md.
 
-  python make_brief.py                          no theme: a theory of the helper's choice
-  python make_brief.py --theme "..."            a theme in the operator's words
-  python make_brief.py --source page.txt        a source pasted into a text file
+  VENV_PYTHON make_brief.py                          no theme: a theory of the helper's choice
+  VENV_PYTHON make_brief.py --theme "..."            a theme in the operator's words
+  VENV_PYTHON make_brief.py --source page.txt        a source pasted into a text file
 A request that can only be met by a theory about several coins together gets "not researchable", with the reason:
 no brief is written.
 Options: --briefs-dir (default: ../briefs next to this folder), --model (default: the strongest).
@@ -148,4 +148,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

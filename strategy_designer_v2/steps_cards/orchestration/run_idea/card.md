@@ -145,6 +145,7 @@ A run name ends in `_run` (for example `demo_run`).
 ```
 python3 orchestration/run_idea/helper/run_idea.py IDEA_FILE --run NAME_run --python VENV_PYTHON [--brief BRIEF_FILE] [--model MODEL]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - `IDEA_FILE`: the idea (step 2's or step 7's format).
 - `--run`: the run's name; its folders are created when needed.
 - `--python`: the interpreter of a venv with `trading-bot/requirements.txt` (steps 4, 5 and 7 run code on the record with it).

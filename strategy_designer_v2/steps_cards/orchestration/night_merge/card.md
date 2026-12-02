@@ -64,6 +64,7 @@ the register's rebuild commit. What it prints is the morning's record (the readi
 ```
 python3 strategy_designer_v2/steps_cards/orchestration/night_merge/helper/night_merge.py BRANCH [BRANCH ...] --python VENV_PYTHON [--no-tests]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 A branch is fetched from origin when it is there, else taken locally.
 
 ## Checks in code

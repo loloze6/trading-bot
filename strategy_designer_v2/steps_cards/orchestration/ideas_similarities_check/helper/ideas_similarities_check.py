@@ -3,8 +3,8 @@ portfolio's, register/held.json) and with holding
 (card: orchestration/ideas_similarities_check/card.md; definitions: common/measures.md, "A paying book, and what it shares with the
 books we have"). Code only, no model call. It records; it decides nothing.
 
-  python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run [--no-compare]
-  python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all
+  VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run [--no-compare]
+  VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all
 
 Why this can't leak: it reads finished records after the fact; it changes no decision of any step.
 """
@@ -481,4 +481,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

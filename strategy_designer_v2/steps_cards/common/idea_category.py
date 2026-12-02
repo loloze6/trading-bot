@@ -2,7 +2,7 @@
 common/idea_category_record.md: the record written beside every plan). The one calculation: step 3's code writes the
 record with it, and every reader (the census B21, the portfolio's analysis) reads an idea tested before through it.
 
-  python3 common/idea_category.py CONFIG_JSON BAR     an idea's category record (BAR: 1d, 4h, 1h)
+  VENV_PYTHON common/idea_category.py CONFIG_JSON BAR     an idea's category record (BAR: 1d, 4h, 1h)
 
 The classing of the bot's components (by hand, from each class's docstring and catalogue row) is
 `idea_category_components.csv`, beside this file. A class without a row there is read as "unclassed component".
@@ -178,4 +178,6 @@ def read_category(config_path):
 
 
 if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
     print(json.dumps(category(json.loads(Path(sys.argv[1]).read_text()), sys.argv[2]), indent=1))
