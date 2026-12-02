@@ -50,15 +50,16 @@ def chart(w, records, run, rid, value, coins=COINS):
                              "forecast": 0.0, "position": 0.5, "value": value(c)}) for c in coins]).to_csv(d / "chart_bars.csv.gz", index=False)
 
 
-def add_book(w, n, kind="paying", common=True, value=None, rid=None):
-    """Register book n, with its common record unless common=False (`rid`: its plan id, by default its own idea)."""
+def add_book(w, n, kind="paying", common=True, value=None, rid=None, step5="confirmed"):
+    """Register book n, with its common record unless common=False (`rid`: its plan id, by default its own idea;
+    `step5`: step 5's answer on its common record)."""
     run, rid = "x_run", rid or f"{n:03d}-01_book-{n}_1d"
     rng = np.random.default_rng(100 + n)
     value = value or (lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * rng.standard_normal(N)))
     if common:
         chart(w, "common", run, rid, value)
         j = w["root"] / "orchestration" / "common_record" / run; j.mkdir(parents=True, exist_ok=True)
-        (j / f"{rid}.json").write_text("{}")
+        (j / f"{rid}.json").write_text(json.dumps({"step5": {"status": step5}}))
     books = json.loads((w["reg"] / "books.json").read_text())
     books.append({"key": f"{run}__{rid}", "run": run, "id": rid, "kind": kind, "side": "long", "made_utc": f"2026-11-0{n}T00:00:00"})
     (w["reg"] / "books.json").write_text(json.dumps(books))
@@ -108,11 +109,11 @@ def test_ready_when_its_sharpe_is_above_holding(world):
 
 
 def test_not_ready_when_it_earns_less_than_holding(world):
-    # half the coin's move, less a cost: it earns (admitted) but its Sharpe is below holding's
-    def half(c):
-        r = pd.Series(world["close"][c]).pct_change().fillna(0).values
-        return 1000 * np.cumprod(1 + 0.5 * r - 0.0002)
-    add_book(world, 1, value=half)
+    # a small gain in a wide noise, the same on both coins: it earns in each of its boxes (admitted, rule 2 per box;
+    # seed 36 is one where it does on these coins) but its Sharpe (0.15) is below holding's (0.53). Half the coin's
+    # move, used until 2026-12-02, loses in one box of these coins and is no longer admitted.
+    z = np.random.default_rng(36).standard_normal(N)
+    add_book(world, 1, value=lambda c: 1000 * np.cumprod(1 + 0.0003 + 0.012 * z))
     _, m = up.update(world["data"])
     assert m["portfolio_coins"]["this version"] is not None and m["ready"] is False
     assert "| not ready |" in (world["func"] / "portfolios" / "INDEX.md").read_text()
@@ -309,3 +310,70 @@ def test_the_correlation_is_read_on_the_days_of_the_shared_boxes_only():
     n, c = cb.shared_days_correlation(fa, fb, {"rising calm", "choppy calm"})
     assert n == 800 and c < 0.2
     assert cb.RELATED == 0.6 and cb.MIN_DAYS == 365          # the provisional bar (the card, rule 4)
+
+
+def test_a_candidate_not_confirmed_on_its_common_record_is_not_admitted(world):
+    """Rule 2 (the operator, 2026-12-02): step 5 confirmed on the common record; step 6's answer there is not asked."""
+    a = add_book(world, 1)
+    b = add_book(world, 2, step5="inconclusive")
+    name, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / name / "portfolio.json").read_text())
+    assert [x["key"] for x in p["books"]] == [a]
+    assert p["left_out"] == [f"not admitted (step 5 on its common record: inconclusive): {b}"]
+
+
+def test_a_candidate_must_earn_in_every_box_it_is_placed_in():
+    """Rule 2 per box (the operator, 2026-12-02): earning on the pool of its boxes is not enough; one losing box keeps
+    it out, with the box named."""
+    def cell(k, p, s, ret, inb=True):
+        return {"key": k, "regime": p, "box_side": s, "in_boxes": inb, "return": ret, "return_in_boxes": 0.001}
+    books = [{"key": k, "run": "r", "id": k, "kind": "paying", "made_utc": f"2026-11-0{i}"} for i, k in enumerate("ab", 1)]
+    cells = pd.DataFrame([cell("a", "rising calm", "long", 0.002), cell("a", "choppy calm", "long", 0.0005),
+                          cell("b", "rising calm", "long", 0.004), cell("b", "falling calm", "long", -0.001),
+                          cell("b", "falling calm", "short", -0.5, inb=False)])       # not placed there: not read
+    w, boxes, crowd, log = cb.choose(books, cells, related=lambda *x: False, step5=lambda r: "confirmed")
+    assert w == {"a": 1.0} and log == ["not admitted (does not earn in its box falling calm long -0.001): b"]
+
+
+def test_the_volatility_of_a_day_reads_only_the_days_before_it():
+    """Rule 5's risk factor: the standard deviation of the 365 days before the day, the day excluded; unknown under 90
+    returns; a change on day d moves the volatility from day d+1 on, never on day d or before."""
+    days = pd.date_range("2020-01-01", periods=800, freq="D")
+    d = pd.Series(0.01 * np.random.default_rng(3).standard_normal(len(days)), index=days)
+    v = cb.volatility(d)
+    assert v.iloc[:90].isna().all() and not np.isnan(v.iloc[90])
+    assert abs(v.iloc[500] - d.iloc[500 - 365:500].std()) < 1e-12
+    e = d.copy(); e.iloc[500] = 0.5
+    ve = cb.volatility(e)
+    assert ve.iloc[:501].equals(v.iloc[:501]) and ve.iloc[501] > v.iloc[501]
+    assert cb.RISK_DAYS == 365 and cb.RISK_MIN == 90                     # fixed before any result (the card, rule 5)
+
+
+def test_the_risk_factor_equalises_risk_and_keeps_rule_5s_sum(world):
+    """Two books, one twice as volatile as the other: on each day both are known, its factor is half the other's
+    (each contributes the same risk at equal rule 5 weight) and the weights add up to rule 5's; before 90 days, factor 1."""
+    rng = np.random.default_rng(11)
+    calm = 0.01 * rng.standard_normal(N); wild = 2 * 0.01 * rng.standard_normal(N)
+    a = add_book(world, 1, value=lambda c: 1000 * np.cumprod(1 + calm))
+    b = add_book(world, 2, value=lambda c: 1000 * np.cumprod(1 + wild))
+    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
+    w, F = up.applied({a: 0.5, b: 0.25}, rows, up.COMMON, risk=True)
+    known = F.index[F.index >= F.index[0] + pd.Timedelta(days=200)]
+    ratio = (F.loc[known, a] / F.loc[known, b])
+    assert ((ratio > 1.6) & (ratio < 2.5)).all()                         # about twice: half the other's volatility
+    assert np.allclose((w[a] + w[b]).loc[known], 0.75)
+    assert (F.iloc[:90] == 1.0).all().all()                             # unknown volatility: rule 5's weight
+    assert up.applied({a: 0.5}, rows, up.COMMON, risk=False) == ({a: 0.5}, None)
+
+
+def test_a_version_is_built_with_the_risk_factor_and_an_older_one_is_measured_as_built(world):
+    """Step 10 writes `weight_rule` and measures with the factor; a version without it (v1 to v7) keeps fixed weights."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    name, m = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / name / "portfolio.json").read_text())
+    assert up.risk_of(p) and "risk_factor" in m["portfolio_coins"]["this version"]
+    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
+    weights = {x["key"]: x["weight"] for x in p["books"]}
+    assert m["portfolio_coins"]["this version"]["sharpe"] == up.measure(weights, rows, data=world["data"], risk=True)["this version"]["sharpe"]
+    del p["weight_rule"]
+    assert not up.risk_of(p)

@@ -20,7 +20,8 @@ Why: the portfolio's weak years were found by hand, by calendar year, once (`../
 target_box.md`); the category is in a census, not in any result. Three readings made apart cannot be crossed.
 
 ## Input
-- **The portfolio version:** `../combine/portfolios/<v>/portfolio.json` (its strategies, weights, candidates).
+- **The portfolio version:** `../combine/portfolios/<v>/portfolio.json` (its strategies, weights, candidates; with
+  `weight_rule`, the weights by day of rule 5's risk factor, `update.applied`, 2026-12-02).
 - **The candidates' common records:** each strategy's chart file `04_backtest/<run>/common/backtests/<id>/chart_bars.csv.gz`
   (position and value per coin and day) and result `../common_record/<run>/<id>.json`; the 25 portfolio coins, the 32
   windows of `04_backtest/windows/research_2016.json`.

@@ -13,11 +13,13 @@ group (`common/coins.py`, FINAL). Then, in this order:
    windows and rule as step 9's common record; the designer, 2026-11-26): one call to step 9's runner,
    `common_record.backtest(..., coin_list=coins.FINAL)` (joined 2026-11-27: one runner for steps 9 and 12), then step
    4's chart files. The record: `04_backtest/<run>/<group>/backtests/<plan id>/` (per coin, as step 9's).
-3. The portfolio at the version's weights, coin by coin (combine.py's rule 6), against holding the same coins (equal
+3. The portfolio at the version's weights (rule 5's; for a version built with the risk factor, `weight_rule`, times
+   that factor by day, read on the final records' own past days, the same rule as on the common records), coin by
+   coin (combine.py's rule 6), against holding the same coins (equal
    weight, the same days); go when its Sharpe after costs is above 0 and above holding's. Written in the record
    (status "done"), in the version's measures.json (`final_test`) and in its INDEX line.
-Why this cannot leak: the version, its strategies and its weights are fixed before the run and written in the record;
-nothing read here changes them; each bar's decision is the engine's, on data up to that bar's close.
+Why this cannot leak: the version, its strategies and its weights (and the rule of its risk factor) are fixed before the
+run and written in the record; nothing read here changes them; the risk factor of a day reads only earlier days; each bar's decision is the engine's, on data up to that bar's close.
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
@@ -91,7 +93,7 @@ def final_test(version, python, run_book=run_book):
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     rec = {"group": group(), "coins": list(coins.FINAL), "version": version, "version_commit": port.get("commit"),
            "commit": sha, "started_utc": cb.utc_now(), "status": "started",
-           "books": weights,
+           "books": weights, "weight_rule": port.get("weight_rule", "rule 5, fixed"),
            "measures_expected": {"what": f"the version's daily Sharpe after costs on the final coins, against {up.HOLDING}",
                                  "days": "the windows of research_2016.json past each coin's first 90 days (as step 9)",
                                  "go_if": "Sharpe above 0 and above holding's (common/data_use.md, section 4)",
@@ -99,7 +101,7 @@ def final_test(version, python, run_book=run_book):
     MARKS.mkdir(parents=True, exist_ok=True)
     cb.write_atomic(mark(), json.dumps(rec, indent=1))           # before any run: the group is used from here
     ran = {k: run_book(rows[k], python) for k in weights}
-    m = up.measure(weights, rows, group()) if any(ran.values()) else {"this version": None, up.HOLDING: None}
+    m = up.measure(weights, rows, group(), risk=up.risk_of(port)) if any(ran.values()) else {"this version": None, up.HOLDING: None}
     m.pop("ready", None)
     rec.update({"status": "done", "finished_utc": cb.utc_now(), "coins_with_bars": ran, "result": m,
                 "go": go(m)})

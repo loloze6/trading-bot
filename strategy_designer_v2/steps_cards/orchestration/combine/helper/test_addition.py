@@ -19,7 +19,7 @@ def book(w, run, n, coins=("AUSD", "BUSD")):
     rng = np.random.default_rng(100 + n)
     chart(w, "common", run, rid, lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * rng.standard_normal(N)), coins=list(coins))
     j = w["root"] / "orchestration" / "common_record" / run; j.mkdir(parents=True, exist_ok=True)
-    (j / f"{rid}.json").write_text("{}")
+    (j / f"{rid}.json").write_text(json.dumps({"step5": {"status": "confirmed"}}))
     books = json.loads((w["reg"] / "books.json").read_text())
     books.append({"key": f"{run}__{rid}", "run": run, "id": rid, "kind": "paying", "side": "long", "made_utc": f"2026-11-0{n}T00:00:00"})
     (w["reg"] / "books.json").write_text(json.dumps(books))
@@ -37,7 +37,8 @@ def test_with_and_without_a_runs_candidates_on_the_same_coin_days(world):
     whole = out["periods"][0][1]
     assert whole["with"]["days"] == whole["without"]["days"] == N - 1
     rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
-    alone = cb.per_coin(out["weights"]["without"], rows, up.COMMON)[0].groupby(level="day").mean()
+    applied = up.applied(out["weights"]["without"], rows, up.COMMON, risk=True)[0]       # rule 5 with its risk factor
+    alone = cb.per_coin(applied, rows, up.COMMON)[0].groupby(level="day").mean()
     assert whole["without"]["sharpe"] == cb.stats(alone)["sharpe"]
     labels = [p for p, _ in out["periods"]][1:]                               # windows, named with their year
     assert labels[0] == "w10 (2019)" and labels[-1] == "w22 (2023)" and len(labels) == 13

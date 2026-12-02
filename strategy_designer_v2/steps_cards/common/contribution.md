@@ -20,7 +20,8 @@ group.
 ## The calculation
 The portfolio's daily return (`orchestration/combine/card.md`, rule 6):
 r_p(d) = (1 / N_d) x sum over coins c, sum over strategies s of w_s x r_s,c(d)
-where w_s is the strategy's weight in the version, r_s,c(d) its return on coin c on day d (its common record's value
+where w_s is the strategy's weight in the version (on day d: for a version built with rule 5's risk factor,
+`weight_rule`, its rule 5 weight times its factor that day; `combine/card.md`, rule 5), r_s,c(d) its return on coin c on day d (its common record's value
 after the day's last bar against the day before, inside a window; after costs), and N_d the number of coins with a
 portfolio return that day (a **coin-day of the portfolio**: at least one strategy has a return, `combine/card.md`).
 - **The contribution of strategy s on coin c, day d:** w_s x r_s,c(d) / N_d. Summed over s and c, it is r_p(d), to the
