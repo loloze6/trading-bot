@@ -2,7 +2,7 @@
 this script checks their shape, saves each as NNN-KK_short-name.md in the ideas folder, with the
 brief's name and header lines copied into its header, and adds its line to INDEX.md.
 
-  python make_ideas.py path/to/NNN_brief-name.md
+  VENV_PYTHON make_ideas.py path/to/NNN_brief-name.md
 Options: --ideas-dir (default: ../ideas next to this folder), --model (default: the strongest).
 
 The model sees only the system prompt, the index and the brief: no tools, no files, no web, no

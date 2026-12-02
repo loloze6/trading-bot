@@ -4,8 +4,8 @@ the list of candidates or the rules in force change (RULES), built by the card's
 the portfolio coins against holding the same coins (equal weight, the same days); ready for the final test when its
 Sharpe is above holding's.
 
-  python3 orchestration/combine/helper/update.py
-  python3 orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]
+  VENV_PYTHON orchestration/combine/helper/update.py
+  VENV_PYTHON orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]
 
 A candidate: a register book of kind `paying` (books.json) with a common record (data_use.md, step 9): its chart file
 `04_backtest/<run>/common/backtests/<plan id>/chart_bars.csv.gz` and its result

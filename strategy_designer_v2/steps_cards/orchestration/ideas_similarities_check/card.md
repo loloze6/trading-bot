@@ -125,9 +125,10 @@ are kept local only, and a new session must find what it compares with; any othe
 
 ## How to call it
 ```
-python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run      # one book
-python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all                       # every book again
+VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run      # one book
+VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all                       # every book again
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 
 ## When something fails
 - **The record is not a book of the register** (no confirmed verdict, or a result of another regime than the one in

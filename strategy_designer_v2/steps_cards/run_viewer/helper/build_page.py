@@ -3,7 +3,7 @@
 Read only. Standard library only. No price data, no model call. Every figure on the page is a field of a committed
 file, or a count, sum, mean or product of such fields (card: run_viewer/card.md).
 
-    python build_page.py [--cards STEPS_CARDS_DIR] [--out FILE]
+    VENV_PYTHON build_page.py [--cards STEPS_CARDS_DIR] [--out FILE]
 """
 import argparse
 import json

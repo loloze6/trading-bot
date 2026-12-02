@@ -2,7 +2,7 @@
 traded, after the backtest's own costs. It calculates only: no trade is rebuilt, no cost is computed, nothing is
 measured on the prices beyond holding the same coins. No model call.
 
-  python check_profitability.py path/to/04_backtest/backtests/<record>
+  VENV_PYTHON check_profitability.py path/to/04_backtest/backtests/<record>
 Option: --checks-dir (default: ../checks next to this folder).
 
 Definitions (the same for every backtest):

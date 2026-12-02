@@ -137,6 +137,7 @@ orchestration/loop/
 python3 orchestration/loop/helper/loop.py --run NAME_run --python VENV_PYTHON [IDEA_FILE [--brief BRIEF]]
     [--budget USD] [--model MODEL]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 Without `IDEA_FILE`, it continues with the ideas already in the run (a resumed run, or the brief's ideas `run_brief`
 wrote). No limit unless `--budget` is given.
 

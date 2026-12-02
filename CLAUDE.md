@@ -30,11 +30,13 @@ are topic cards in `steps_cards/topics/` (`NEXT_STEPS.md` lists them with the pl
 ```
 python3 strategy_designer_v2/steps_cards/orchestration/run_idea/helper/run_idea.py IDEA_FILE --run NAME_run --python VENV_PYTHON
 python3 strategy_designer_v2/steps_cards/orchestration/loop/helper/loop.py --run NAME_run --python VENV_PYTHON [IDEA_FILE] [--budget USD]
-python3 strategy_designer_v2/steps_cards/orchestration/select_next/helper/select_next.py --run NAME_run
+VENV_PYTHON strategy_designer_v2/steps_cards/orchestration/select_next/helper/select_next.py --run NAME_run
 VENV_PYTHON -m pytest -q strategy_designer_v2/steps_cards     # the cards' tests
 cd trading-bot && VENV_PYTHON -m pytest -q                   # the bot's tests (from its folder: 4 fail from the root)
 ```
-`VENV_PYTHON` is a virtual environment with `trading-bot/requirements.txt`. Each step's card says how to call its helper.
+`VENV_PYTHON` is a virtual environment with `trading-bot/requirements.txt`. Every helper runs only on it
+(`steps_cards/common/pinned_environment.md`): started with `python3 ... --python VENV_PYTHON` it starts again on the
+venv; a helper with no `--python` (`select_next`, `combine`, a step by hand) is started with `VENV_PYTHON`, or refuses. Each step's card says how to call its helper.
 
 ## Hard rules
 - **No secrets, no venvs in git.** If you see a key, stop and tell the operator; never echo it.

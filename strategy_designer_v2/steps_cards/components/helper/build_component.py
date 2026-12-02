@@ -1,7 +1,7 @@
 """components step: answer the open wishes of runs, one model call each: exists, built, or cannot build.
 
   python3 components/helper/build_component.py --runs NAME_run [NAME_run ...] --python VENV_PYTHON [--model M]
-  python3 components/helper/build_component.py --runs NAME_run [NAME_run ...] --list
+  VENV_PYTHON components/helper/build_component.py --runs NAME_run [NAME_run ...] --list
 
 For each open wish (a line of a run's COMPONENT_WISHLIST.md with no line in components/INDEX.md), one closed-book call
 reads it against the component catalogue as it stands (with what this call built before it). The answer:

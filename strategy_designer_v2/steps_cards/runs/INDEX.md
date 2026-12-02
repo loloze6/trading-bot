@@ -32,6 +32,7 @@ question answered from records or by the backtest), **build record** (what a bui
 | build record | `BUILD_B2_1.md` | Build B2.1: a run has a target box and keeps to it (2026-11-27, branch `build-b2-1`) |
 | build record | `BUILD_B_JOIN.md` | The search rules joined: B10, B11, B12, B2.1, B13 (2026-11-27) |
 | build record | `BUILD_IDEA_SIDES.md` | Build: the earlier ideas' sides (next steps B13 and A12; the operator's go, 2026-11-28) |
+| build record | `PINNED_PYTHON_BUILD_RUN.md` | PINNED_PYTHON_BUILD (2026-12-02): does a step's result still depend on which Python started it? (E16: every helper checks the pinned environment first, starts again under `--python` or refuses; proof: a fixed run whose step 6 differs under pandas 3.0.5, identical files when started with `python3`) |
 | run | `COMBINE_TEST_RUN.md` | Run brief: combining two strategies (2026-11-22, written before the test) |
 | run | `COMBINE_V1_RUN.md` | combine v1 on the unseen coins (2026-11-25; written before the run) |
 | run | `DATA_COINS_RUN.md` | Data coins: the daily Kraken files of 20 more coins (2026-11-26, branch `data-coins`) |

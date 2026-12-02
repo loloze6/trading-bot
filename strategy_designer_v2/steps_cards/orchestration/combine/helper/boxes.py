@@ -3,7 +3,7 @@ register, its presence in each box (a regime and a side), the market's own share
 coins and dates, its times the market, its boxes (presence at least 10 %), and its mean daily return on its days in a
 position inside its boxes.
 
-  python3 orchestration/combine/helper/boxes.py [--kind paying] [--out FILE]
+  VENV_PYTHON orchestration/combine/helper/boxes.py [--kind paying] [--out FILE]
 
 A coin-day is one coin on one day, read at the day's last bar (hourly books too). The position held at a day's close
 earns the next day's return; that day is read in the box of the position's side and the coin's regime at the close

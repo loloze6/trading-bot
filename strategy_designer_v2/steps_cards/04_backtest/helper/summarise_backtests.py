@@ -2,7 +2,7 @@
 engine's forecast-against-next-return correlation (all bars) per window. It reads only metrics.json files (the engine's
 figures); it reads no bars and judges nothing (that is step 5).
 
-  python summarise_backtests.py BACKTESTS_DIR
+  VENV_PYTHON summarise_backtests.py BACKTESTS_DIR
 """
 import glob, json, os, sys
 from pathlib import Path

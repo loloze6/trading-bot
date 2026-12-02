@@ -1,6 +1,6 @@
 """select_next: which idea of a run to test next.
 
-  python3 orchestration/select_next/helper/select_next.py --run NAME_run [--top N]
+  VENV_PYTHON orchestration/select_next/helper/select_next.py --run NAME_run [--top N]
 
 Candidates: the ideas written in the run (by step 2, or the run's starting idea, in 02_ideation/<run>/ideas/; by a step 7
 line in 07x_<line>/<run>/<backtest>/ideas/), not yet tested in the run (no plan for them in 03_test_plan/<run>/plans/,

@@ -2,7 +2,7 @@
 the portfolio built by the card's rules 1 to 5 (rule 3 dropped) on the common records twice, with every candidate and without the
 candidates of a run or of a batch (a list of runs), both measured on the same coin-days.
 
-  python3 orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]
+  VENV_PYTHON orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]
 
 `--runs`: run names as in the register (a shell pattern such as 'night9_*' names every run it matches). `--name`: the
 file's name, needed for a batch (default: the run's name). Prints the table and writes `../additions/<name>.md`, for

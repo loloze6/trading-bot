@@ -150,13 +150,14 @@ file over the final coins.
 
 ## How to call it (when built)
 ```
-python3 orchestration/combine/helper/boxes.py                    # each register book's presence by box
-python3 orchestration/combine/helper/combine.py --version NAME    # a version, by the rules above
-python3 orchestration/combine/helper/update.py                    # steps 10 and 11: a version if the list changed, then its analysis (../portfolio_analysis/)
-python3 orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]   # a built version, by today's measures
-python3 orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]    # A8: what a run or batch adds
+VENV_PYTHON orchestration/combine/helper/boxes.py                    # each register book's presence by box
+VENV_PYTHON orchestration/combine/helper/combine.py --version NAME    # a version, by the rules above
+VENV_PYTHON orchestration/combine/helper/update.py                    # steps 10 and 11: a version if the list changed, then its analysis (../portfolio_analysis/)
+VENV_PYTHON orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]   # a built version, by today's measures
+VENV_PYTHON orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]    # A8: what a run or batch adds
 python3 orchestration/combine/helper/final_test.py VERSION --python VENV_PYTHON   # step 12, once per final group
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day.
 
 ## Done when

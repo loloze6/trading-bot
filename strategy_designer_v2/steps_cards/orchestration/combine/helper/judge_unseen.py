@@ -1,7 +1,7 @@
 """combine, the judge on the unseen coins (card: ../card.md, rule 6; common/unseen_coins.md): a version's portfolio,
 unchanged, on each book's unseen-coins record, against alternative (a) and P4's strategies at equal weight.
 
-  python3 orchestration/combine/helper/judge_unseen.py --version NAME
+  VENV_PYTHON orchestration/combine/helper/judge_unseen.py --version NAME
 
 Reads `../portfolios/<version>/portfolio.json` (the books and weights, unchanged) and each book's unseen-coins record
 (`04_backtest/<run>/unseen_coins/backtests/<id>/`, made by `orchestration/unseen_test/` with `--coins`). Rule 6 by

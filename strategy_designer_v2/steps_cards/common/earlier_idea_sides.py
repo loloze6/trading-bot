@@ -5,9 +5,9 @@ One closed-book model call per idea (`lib.call`), the idea's own text only (its 
 "Why", which carries measured numbers). The sides go in one file, `common/earlier_idea_sides.json`; the earlier runs'
 idea files are not rewritten.
 
-  python3 common/earlier_idea_sides.py count                       the ideas concerned, by regime
-  python3 common/earlier_idea_sides.py sample --n 30 --seed 1      the sample: ids and texts (to read by hand)
-  python3 common/earlier_idea_sides.py ask --model haiku --file F [--ids a,b | --sample N SEED] [--max-usd 8]
+  VENV_PYTHON common/earlier_idea_sides.py count                       the ideas concerned, by regime
+  VENV_PYTHON common/earlier_idea_sides.py sample --n 30 --seed 1      the sample: ids and texts (to read by hand)
+  VENV_PYTHON common/earlier_idea_sides.py ask --model haiku --file F [--ids a,b | --sample N SEED] [--max-usd 8]
                                                                     ask the model, resumable (an id in F is not asked again)
 
 Why this cannot leak: the pass reads an idea's text only, never a result, a price or a bar.

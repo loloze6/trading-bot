@@ -78,6 +78,7 @@ python3 orchestration/run_brief/helper/run_brief.py --run NAME_run --python VENV
     (BRIEF_FILE | --theme "TEXT" | --source FILE) [--budget USD] [--model MODEL] [--data-use 2]
     [--target-box auto | --target-box "falling calm, long"]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 Called again with the same brief on the same run, it resumes. Called with another brief, it adds it to the run.
 
 **`--data-use 2`** (2026-11-26, `../../runs/BUILD_A4_RESEARCH.md`; `../../common/data_use.md`): the run in the new data

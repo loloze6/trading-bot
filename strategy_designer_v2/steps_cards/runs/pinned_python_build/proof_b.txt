@@ -1,0 +1,31 @@
+system python3: /usr/local/bin/python3, pandas 3.0.5; venv: /home/user/venv/bin/python, pandas 2.3.3
+reference (old step 6, pinned venv, by hand): profitable enough; Sharpe 3.894, Calmar 14.159, lowest Sharpe one window out 2.875
+
+== old: step 6 by hand, system python3
+  exit 0; 035-01_falling-agitated-scaled-fall-rebound_1d: profitable enough (every measure passed)
+  result: profitable enough; Sharpe 4.671, Calmar 16.438, lowest Sharpe one window out 3.544
+    result.json: DIFFERS from the reference
+    check.md: DIFFERS from the reference
+== old: run_idea, started as CLAUDE.md writes it: python3 ... --python VENV
+  exit 0; 035-01_falling-agitated-scaled-fall-rebound_1d: step 3 plan; step 5 inconclusive (+1.01); step 6 profitable enough; step 7: no line ran; cost in this run 0.00 USD
+  result: profitable enough; Sharpe 4.671, Calmar 16.438, lowest Sharpe one window out 3.544
+    result.json: DIFFERS from the reference
+    check.md: DIFFERS from the reference
+
+== new: step 6 by hand, system python3
+  exit 1; pinned environment (common/pinned_environment.md): check_profitability.py not run under /usr/local/bin/python3: python-binance not installed (pinned 1.0.37); py
+  no check written (folder absent)
+== new: run_idea, started as CLAUDE.md writes it: python3 ... --python VENV
+  exit 0; 035-01_falling-agitated-scaled-fall-rebound_1d: step 3 plan; step 5 inconclusive (+1.01); step 6 profitable enough; step 7: no line ran; cost in this run 0.00 USD
+  result: profitable enough; Sharpe 3.894, Calmar 14.159, lowest Sharpe one window out 2.875
+    result.json: identical to the reference
+    check.md: identical to the reference
+
+== cur: step 6 by hand, system python3
+  exit 1; pinned environment (common/pinned_environment.md): check_profitability.py not run under /usr/local/bin/python3: python-binance not installed (pinned 1.0.37); py
+  no check written (folder absent)
+== cur: run_idea, started as CLAUDE.md writes it: python3 ... --python VENV
+  exit 0; 035-01_falling-agitated-scaled-fall-rebound_1d: step 3 plan; step 5 inconclusive (+1.01); step 6 profitable enough; step 7: no line ran; cost in this run 0.00 USD
+  result: profitable enough; Sharpe 3.894, Calmar 14.159, lowest Sharpe one window out 2.875
+    result.json: identical to the reference
+    check.md: identical to the reference
