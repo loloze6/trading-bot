@@ -1,0 +1,1 @@
+038-01_calm-scaled-weekly-rise-continues_1d: not profitable enough [Sharpe 0.9388; Sharpe minus holding's Sharpe 0.5953; Calmar 0.646]
