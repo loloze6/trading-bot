@@ -132,3 +132,32 @@ The factors run from 0.001 to 22.9 (v8: 0.003 for 001-01 to 17.5 for 067-02); 36
   (`weight_rule` exists; a `rules` field naming rule 2's form would be added): v7 has neither, so the next call writes
   v8 and its analysis. Not built (not asked). If change 3 is parked, `build` measures with `risk=False` (one line) and
   `weight_rule` names rule 5 fixed.
+
+## After the operator's go (2026-12-02, relayed by the designer)
+**Decided:** changes 1 and 2 kept; change 3 parked (the reason and the measures in the card's decisions); step 10 builds
+a version when the candidates **or the rules** change, each version recording its rules; v8 published by the workflow,
+not by hand (the designer runs `update.py` after the merge).
+
+**Built:**
+- **Change 3 parked: its code removed**, not switched off. A future risk weight would read a different volatility (on
+  the days in a position), so this code would not come back in one line; git keeps it (commit `5ebf0b88501`). Reverted
+  with it: the weights by day in `analyse_portfolio.py`, `final_test.py`, `addition.py`, `common/contribution.md`, the
+  analysis card. `proof.py` and `diagnose.py` call the removed functions: they run only at `5ebf0b88501`, their outputs
+  are the record.
+- **The rules in force:** `RULES` in `update.py`, one line per rule with its parameters (read from the constants:
+  rule 1's 10 %, rule 4's 0.6 and 365 days); written in each version's `portfolio.json` (`rules`). A version without it
+  (v1 to v7) is read as `RULES_BEFORE` (rule 2 on the pool of its boxes). Defined in the card ("The rules in force").
+- One caller fixed: `common/target_box.py` read `last_list()` as a pair (it now also gives the rules); found by the
+  full suite (1 failure), fixed by taking the version's name only.
+
+| # | Proof | Result |
+|---|---|---|
+| 1 | The cards' tests | see below (the rerun after the caller's fix) |
+| 2 | Step 10 itself (`update.update()`) on a **copy** of `portfolios/` (`proof_update.py`, `proof_update.json`) | **v8 built because the rules changed** (122 candidates, v7's list): the same 15 strategies, largest weight difference 0.0; Sharpe 2.161 (holding 1.058), worst fall 6.57 %, +80.07 % a year at a 20 % fall (scale 3.154), ready. Its INDEX line: `\| v8 \| … \| 122 \| 15 \| 2.161 (1.058) \| +80.1% (x 3.154) \| ready \| not made \|` |
+| 3 | A second call, nothing changed | **writes nothing**: "the list of candidates (122) and the rules are those of v8: no new version" |
+| 4 | The real `portfolios/` | untouched (git status clean there); the analysis of v8 not run (the designer's `update.py` call runs it) |
+
+**What changes elsewhere, now:** v1 to v7 not rebuilt, their measures unchanged (fixed weights, as before). The next
+`update.py` call on the branch writes v8 and its analysis (the rules changed), then nothing until the candidates or the
+rules change again. `addition.py` builds with rule 2's new form: its readings before and after are not comparable.
+Every later change of a rule's parameter (for example rule 4's provisional 0.6 after A22) builds a version by itself.

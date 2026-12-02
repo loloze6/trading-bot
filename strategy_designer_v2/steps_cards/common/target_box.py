@@ -219,7 +219,7 @@ def market_shares(steps=STEPS):
     import pandas as pd
     sys.path.insert(0, str(steps / "orchestration" / "combine" / "helper"))
     import update
-    v, _ = update.last_list()
+    v = update.last_list()[0]
     if v is None:
         sys.exit("no portfolio version built on the common records: the rule has no share of market days")
     rows = pd.read_csv(update.PORTFOLIOS / v / "boxes.csv")
@@ -250,7 +250,7 @@ def direction_file(steps=STEPS):
     content, the version), or (None, the version) when that version has no analysis."""
     sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))      # the code; the files under `steps`
     import update
-    v, _ = update.last_list()
+    v = update.last_list()[0]
     f = steps / "orchestration" / "portfolio_analysis" / str(v) / "direction.json"
     return (json.loads(f.read_text()) if v and f.exists() else None), v
 
