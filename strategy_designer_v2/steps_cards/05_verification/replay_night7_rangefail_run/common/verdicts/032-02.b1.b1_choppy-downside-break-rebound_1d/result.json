@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return on mean_reversion bars in the choppy profile (cases summed per day)",
+    "value": 0.020834297893263,
+    "statistic": {
+      "name": "t of the mean (per-day sums)",
+      "value": 1.6234844182848842
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 on >= 30 days and depth slope > 0; reject: mean < 0 with t <= -2 on >= 30 days"
+  },
+  "supporting_check": {
+    "name": "slope of next-day excess return on depth below the prior 20-day low",
+    "value": 0.004006325249076806,
+    "passed": true
+  },
+  "counts": {
+    "days with a case": 217,
+    "cases (coin-bars)": 469
+  },
+  "decided_by": "The t of the mean excess next-day return lies between -2 and 2.",
+  "reading": "Cases are bars with regime 'mean_reversion' and regime_trend 'choppy'; the coin's mean daily return is over all its windows; the depth slope is an OLS of each coin-bar case's next-day excess return on the depth below the prior 20-day low (minus last_history_value, recomputed from prices where unrecorded); the t is the ordinary t of the mean over per-day summed excess returns.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 471,
+    "in_regime": 471,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.623 (not below 1), 217 cases (30 needed)",
+    "t_in_idea_direction": 1.6234844182848842,
+    "cases": 217
+  }
+}
