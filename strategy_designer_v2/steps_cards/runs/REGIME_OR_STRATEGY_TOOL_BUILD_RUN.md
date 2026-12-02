@@ -75,7 +75,7 @@ in falling-market windows "the strategy's"; 074-01.b1.d2 "none beyond noise"; as
 ### P3, v8 (rerun into a scratch folder; the published analysis untouched)
 - `periods.csv`, `contributions.csv.gz`, `supply.csv`: **the same bytes** as the published v8; `direction.json`: the
   same apart from the new key `need_by_label`; `analysis.md`: the same apart from the need's split (part 6) and part 7.
-  Rerun twice: SAME_TWICE.
+  Rerun twice: every file the same bytes both times (`regime_or_strategy.csv`: 1,735 rows, 91 KB, a verdict with no coin-day left out).
 - **The direction's split** (weak windows w12, w18, w21, w28, w30, w31; points):
 
 | Box | Need (the score's) | Label held (both elements) | Label late | Trend held / late | Agitation held / late |
