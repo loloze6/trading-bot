@@ -1,0 +1,1 @@
+067-01.b1.b1.b2.b1_calm-choppy-stretch-carry_1d: inconclusive (fit: exact) [main: 0.00096486; OLS slope t, clustered by day 1.12621; grid cases with a nonzero forecast 403, long cases 214, short cases 189, days 154]
