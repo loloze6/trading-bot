@@ -135,6 +135,37 @@ method line after its data line; the designer, 2026-11-30, for the 466 replayed 
 **What the contract does not do:** it does not choose a method (the research may, later, per strategy), nor change the
 engine: the columns are written by the workflow's step 4, not by the bot.
 
+## A result of the regime in force (the operator, 2026-12-01; next steps A19)
+**Business objective, one question: which stored results belong to the strategies of today's regime, so that what reads
+them (the similarity register, the portfolio) reads one generation of strategies?**
+
+Why: before 2026-11-29 an idea naming a regime ("falling agitated") was confined by the market profile's rule, a state
+that changed every 3 to 4 days; the same words now mean the rule above. A result made under the old rule keeps the
+regime's name, not its meaning: read beside today's results, two strategies with one name are two different things.
+
+**What it is: a result (a backtest and the verdicts made on it) is of the regime in force when the strategy it
+measures acted in the regime as the method in force builds it:**
+- **its idea names no regime** (it acts on every bar, whatever the method: nothing in it depends on the regime's
+  rule); **or**
+- **the config its backtest ran on holds the regime detector the method in force builds for the regime its idea
+  names** (each component and each veto step 3's code adds for that regime, `regime.py`, `built_for`).
+
+**A result made under another rule** (the market profile, or a method replaced later) **is of another generation.**
+It stays where it is (its plan, record and verdicts are not touched), and what reads one generation does not read it:
+- **the similarity register** (`orchestration/ideas_similarities_check/`): such a result is not a book of the
+  register; one already there leaves it when the register is compared again (`--all`), its line, comparison and
+  returns with it. The register is the one input of the portfolio's versions (`orchestration/combine/`).
+
+Why the config, and not the plan's declaration (`regime-method:`, rule 1 of the contract): measured on 2026-12-01, no
+plan on disk declares a method (step 3 writes the line since the contract, after the last run), and the replayed ideas'
+plans are the old plans' bytes, word for word (`Regime: ... (common/market_profile.md)`); only their configs differ
+(the market profile's `profile_trend`, a 60-day return, against `regime_trend`, the 200-day mean held 20 days). The
+config is what the engine acted on: the fact. For a new plan the two agree, the declaration building the config.
+**It stays true when the method changes:** a result is compared with what the method in force builds at the time of
+reading; the day the method or its settings change, the results of the previous one leave by the same rule, with no
+list and no edit. (Open, if a strategy may one day choose its own method: "the method in force" becomes "a method the
+workflow builds", `METHODS`; today there is one.)
+
 ## A regime's measures, after a backtest
 Computed from a backtest's record (its regime columns, the contract above), for every backtest, by one shared calculation (`regime.py`, `record_measures`),
 written by step 4 at the end of the backtest's `run.md` and in `regime_measures.json` beside it (it also answers topic

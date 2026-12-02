@@ -15,6 +15,14 @@ checked added 0 to 0.15 of Sharpe or less (`runs/NIGHT3_RUN.md`). Tomorrow, book
 books that make money on the same bars are one bet taken twice.
 
 ## Input
+- **One generation** (the operator, 2026-12-01; next steps A19): a book of the register is a result **of the regime in
+  force** (`../../common/regime.md`, "A result of the regime in force": its idea names no regime, or the config its
+  backtest ran on holds the regime detector the method in force builds). A result made under another rule (the market
+  profile) is not a book of the register: `add` refuses it, and `--all` first makes every such book leave
+  (`leave_by_rule`: its line, its comparison and its returns, the register's own files; the run's plans, records and
+  verdicts stay). Why there: `books.json` is not rebuilt from the runs, it is accumulated by `add` and merged by
+  `night_merge`; the rule sits in the one definition of a book (`kind_of`), read by both. The day the method changes,
+  the results of the previous one leave by the same rule.
 - One paying or confirmed book: its backtest record (`04_backtest/<run>/backtests/<id>/`, with each window's `bars.csv.gz`, or
   its committed `chart_bars.csv.gz` when the bars are not on this machine) and its
   step 5 and step 6 results (`05_verification/<run>/verdicts/<id>/result.json`, `06_profitability/<run>/checks/<id>/result.json`).
@@ -112,7 +120,8 @@ are kept local only, and a new session must find what it compares with; any othe
   `<run>__<id>`), then `--all` compares every book again and rewrites `INDEX.md` and `COMPARISONS.md`, so a book added on
   one branch is compared with those added on the other.
 - **The operator** (or the designer, on the operator's go), with `--all`, to compare every book again (after the
-  register is first filled, or a book is rerun).
+  register is first filled, or a book is rerun); it first makes the books that are no longer books of the register
+  leave (above).
 
 ## How to call it
 ```
@@ -121,13 +130,15 @@ python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.p
 ```
 
 ## When something fails
-- **The record is not a paying book** (no confirmed verdict, or no profitable check): refused (exit 1, its message).
+- **The record is not a book of the register** (no confirmed verdict, or a result of another regime than the one in
+  force): refused (exit 1, its message).
 - **A window's bars are missing** (kept local only, not on this machine): refused with the message "bars not found:
   rerun step 4 on the plan"; nothing is written.
 - **A pair with under one year in common:** written as "not comparable", not left out.
 
 ## Checks in code
-- The book is paying (step 5 and step 6 files read, never assumed).
+- The book is confirmed (step 5 and step 6 files read, never assumed) and of the regime in force (its plan, the one its
+  record's run.md links, and the config its record ran on, read, never assumed).
 - Returns are computed inside each window only; a period is kept only where both books have a return.
 - Each comparison's three readings use the same periods' lagged pairs only (no period across a window gap).
 
@@ -161,7 +172,10 @@ Status: **met** (`validation/reading.md`, 2026-11-22): 35 paying books in the re
 hand checks.
 
 ## What it changes elsewhere (each in its own card)
-- None yet (`run_idea`'s call is open: topic 41).
+- One generation (2026-12-01, `../../runs/REGISTER_ONE_GENERATION_RUN.md`): what reads `books.json` reads it:
+  `combine`'s candidates (step 10), `select_next`'s parent's difference, the regime map and the target box, the
+  portfolio's analysis. A version built before (v1 to v6) holds books that left: the final test refuses it
+  (`../combine/helper/final_test.py`); its analysis or a measure again cannot read them.
 
 ## What this function does not do
 It does not judge whether a book pays (step 6), choose ideas, gate anything, group books into families, or combine books

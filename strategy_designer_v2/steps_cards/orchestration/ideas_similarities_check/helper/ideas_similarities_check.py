@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
 from book_returns import bar_of, book_returns, timeframes_from, HOURS  # noqa: E402
 from lib import idea_code, write_atomic, utc_now  # noqa: E402
-from regime import regime_name, REGIMES  # noqa: E402
+from regime import regime_name, REGIMES, built_for, per_day, record_plan  # noqa: E402
 
 REGISTER = FUNC / "register"
 BAR_RE = re.compile(r"_(1d|1h|4h)$")                 # a record's bar suffix
@@ -37,12 +37,32 @@ def paying(run, rid, steps=STEPS):
     return json.loads(v.read_text()).get("status") == "confirmed" and json.loads(c.read_text()).get("status", "").startswith("profitable")
 
 
+def of_regime_in_force(run, rid, steps=STEPS):
+    """Whether a result is of the regime in force (common/regime.md, "A result of the regime in force"; operator,
+    2026-12-01): the plan its record was made from names no regime, or the config its backtest ran on acts in that
+    regime as the method in force builds it. The plan: the one the record's run.md links (else the run's own); the
+    config: the record's copy (else the plan's). An idea naming a regime with neither config on disk cannot be shown of
+    the regime in force: False."""
+    record = steps / "04_backtest" / run / "backtests" / rid
+    plan = record_plan(record) or steps / "03_test_plan" / run / "plans" / f"{rid}.md"
+    m = re.search(r"^Regime:\s*([a-z ]+?)\s*\(", plan.read_text(), re.M) if plan.exists() else None
+    name = regime_name(m.group(1)) if m else None
+    if not name:
+        return True
+    cfg = next((f for f in (record / "config.json", plan.with_name(f"{plan.stem}_config.json")) if f.exists()), None)
+    bar = BAR_RE.search(rid)
+    return bool(cfg) and built_for(json.loads(cfg.read_text()), name, per_day(bar.group(1) if bar else "1d"))
+
+
 def kind_of(run, rid, steps=STEPS):
     """The kind of book (operator, 2026-11-22): "paying" (step 5 confirmed, step 6 profitable enough), "confirmed" (step 5
-    confirmed, step 6 not profitable enough: a real idea whose book does not pay), or None (not a book of the register)."""
+    confirmed, step 6 not profitable enough: a real idea whose book does not pay), or None (not a book of the register:
+    not confirmed, or a result of another regime than the one in force, operator 2026-12-01)."""
     v = steps / "05_verification" / run / "verdicts" / rid / "result.json"
     c = steps / "06_profitability" / run / "checks" / rid / "result.json"
     if not (v.exists() and c.exists()) or json.loads(v.read_text()).get("status") != "confirmed":
+        return None
+    if not of_regime_in_force(run, rid, steps):
         return None
     return "paying" if json.loads(c.read_text()).get("status", "").startswith("profitable") else "confirmed"
 
@@ -226,7 +246,7 @@ def add(record, run, root=REGISTER, steps=STEPS):
     record = Path(record); rid = record.name
     kind = kind_of(run, rid, steps)
     if kind is None:
-        sys.exit(f"{rid}: not a book of the register in {run} (step 5 confirmed is needed)")
+        sys.exit(f"{rid}: not a book of the register in {run} (step 5 confirmed is needed, and a result of the regime in force)")
     bar = bar_of(record)
     m = json.loads(next(record.glob("*/w*/manifest.json")).read_text())
     row = {"key": key(run, rid), "run": run, "id": rid, "bar": bar, "kind": kind,
@@ -240,6 +260,22 @@ def add(record, run, root=REGISTER, steps=STEPS):
     write_returns(record, bar, f)
     write_books(rows + [row], root)
     return row
+
+
+def leave_by_rule(root=REGISTER, steps=STEPS):
+    """The register reads one generation (operator, 2026-12-01): each book that is no longer a book of the register
+    (`kind_of` None: today, a result made under another regime than the one in force) leaves it: its line, its
+    comparison and its returns, the register's own files (the run's plans, records and verdicts are not touched). A book
+    whose kind changed is not re-kinded here (`add` does it). Returns the keys that left."""
+    rows = books(root)
+    gone = [r for r in rows if kind_of(r["run"], r["id"], steps) is None]
+    if gone:
+        write_books([r for r in rows if r not in gone], root)
+        for r in gone:
+            for f in (root / "comparisons" / f"{r['key']}.json", root / "comparisons" / f"{r['key']}.md",
+                      root / "returns" / f"{r['key']}.csv.gz", root / "returns" / "confirmed" / f"{r['key']}.csv.gz"):
+                f.unlink(missing_ok=True)
+    return [r["key"] for r in gone]
 
 
 def comparison(k, root=REGISTER):
@@ -424,6 +460,9 @@ def main():
     a.add_argument("--no-compare", action="store_true", help="add the book only (to fill the register first)")
     args = a.parse_args()
     if args.all:
+        gone = leave_by_rule()
+        if gone:
+            print(f"ideas_similarities_check: {len(gone)} books left the register (not books of the register now: common/regime.md, a result of the regime in force)")
         fill_sides()
         for r in books():
             write_comparison(r["key"])
