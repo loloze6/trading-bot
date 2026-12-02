@@ -1,0 +1,37 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of 5-bar forward return minus normal drift on the forecast",
+    "value": 0.0008302704275958118,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.8830602360394644
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive; at least 100 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "non-overlapping in-profile cases": 2968
+  },
+  "decided_by": "The slope is positive with t of 2 or more (confirm rule).",
+  "reading": "The situation is graded over the whole range with no cut, so its side on a bar is the sign of the raw range position (above the middle long, below short); bars whose raw value cannot be read or rebuilt are left out of the agreement share. Cases are the grid bars (positions 0, 5, 10, ... of each window with a close 5 bars later in the same window) whose forecast is not zero; the normal drift is the coin's mean 5-bar return over all grid bars of all its windows; the slope is an OLS with intercept, and its t is slope over its standard error.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 15220,
+    "in_regime": 15220,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
