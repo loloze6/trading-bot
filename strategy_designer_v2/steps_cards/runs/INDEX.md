@@ -19,6 +19,7 @@ question answered from records or by the backtest), **build record** (what a bui
 | measure | `B17_RUN.md` | B17 (2026-11-28): on which coins does a strategy work, and could we have known? (written before the measurement) |
 | measure | `B18_RUN.md` | B18 (2026-11-28): do the short strategies confirm and pay on the calmer coins? (written before the run) |
 | measure | `B19_RUN.md` | B19 (2026-11-28): the mirror test: do the rising-market strategies work on prices turned upside down? (written before the run) |
+| measure | `BOX_PIECES_PICTURE_RUN.md` | Box pieces (2026-12-02): each strategy cut into one piece per box, the pieces competing under the portfolio's rules, tested across time |
 | run | `BOOK_REFLECTS_IDEA_RUN.md` | Book reflects the idea, phase A (topic 47, item 1a; operator's go 2026-11-23) |
 | build record | `BUILD_A12.md` | Build A12, parts 1 to 3 (2026-11-27): a run is given data that exists, and its box is held by the idea itself |
 | build record | `BUILD_A4_COMMON.md` | Build A4, part 4: step 9, a candidate's common record (2026-11-26) |

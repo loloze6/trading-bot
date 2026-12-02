@@ -46,3 +46,61 @@ pieces chosen on all 32 windows.
 My expectation: P1. Option B already showed that a strategy's past result per box does not carry to 2022+; the pieces
 add rule 4 and 1/n weights inside a box, which do not cure a noisy admission, and the all-window version will look
 much better than the fair one (the gap measures how much is chosen on the answers).
+
+## Reading (2022 onwards, windows 19 to 32, 1,690 days, 25 coins; `topics/57_review/box_pieces/results.json`)
+The script reproduces the earlier run's base, A and B to the digit.
+
+| Portfolio | Sharpe | Yearly | Worst fall | Yearly at a 20 % fall | Beats the base, of 14 (luck) | Falling-market windows* | Other windows* |
+|---|---|---|---|---|---|---|---|
+| Proven real (base) | 1.29 | +9.3 % | 7.0 % | +28.9 % | - | +0.5 % | +21.8 % |
+| Option B | 1.19 | +8.4 % | 7.4 % | +24.1 % | 3 (99 %) | -0.7 % | +20.1 % |
+| Option A, read on 2016-2021 | 1.37 | +12.0 % | 6.5 % | +40.4 % | 10 (9 %) | +2.0 % | +28.2 % |
+| **Pieces, chosen on 2016-2021 (fair)** | **0.88** | **+6.6 %** | **7.4 %** | **+18.4 %** | **4 (97 %)** | **+2.1 %** | **+11.7 %** |
+| Pieces, chosen on all 32 windows (not fair: saw 2022+) | 1.76 | +11.2 % | 4.1 % | +65.6 % | 11 (3 %) | +9.9 % | +32.7 % |
+*Mean return per window at equal risk (each portfolio scaled to a 20 % worst fall on 2022+). Falling-market windows:
+holding the coins lost more than 10 % (8 of 14: windows 19, 20, 21, 23, 26, 28, 30, 31).
+
+**Outcome: P1.** The fair pieces lose to the base (4 of 14 windows) and do worse than option B. Chosen on all windows
+they look best of all (Sharpe 1.76, +65.6 % at a 20 % fall): the gap between 0.88 and 1.76 is what was chosen on
+the answers.
+
+The pieces, chosen on 2016-2021:
+| | Count |
+|---|---|
+| Candidate pieces (101 strategies x their boxes with days) | 769 |
+| Earning in their box (admitted) | 679 |
+| Left out by rule 4 (related to a piece already in the box) | 449 |
+| Kept | 230, from 96 strategies |
+| Strategies used in one box only | 54 |
+| Strategies with all their pieces kept | 4 |
+| Kept pieces holding under 10 % of their strategy's held days | 164 |
+| Unknown regime, share of held coin-days on 2022+ | 25 % |
+
+By box: long boxes keep 12 to 21 pieces each, short boxes 2 to 7. The exception is **falling agitated long: 86 kept of
+86**. The regime "falling agitated" has only about 320 days in 2016-2021, under rule 4's 365, so no two pieces could
+be compared and all were kept at 1/86 each. This follows from the rule; nobody chose it.
+
+Does a piece's past result carry? Of the 769 pieces, 679 earned on 2016-2021: 550 of them also earned on 2022+ (81 %),
+129 lost. Of the 90 that lost, 53 earned on 2022+ (59 %). The rank correlation of before and after is 0.25: a weak
+link. Most pieces earn in both periods whatever they did before.
+
+## Step back
+- What it shows: the pieces do not lose through admission. Admission removed only 90 of 769 pieces. They lose through
+  what comes after: rule 4, read box by box in brief order, removes 449 of the 679 earning pieces. Each box ends up
+  holding the 12 to 21 first-made pieces instead of the 101 strategies the base averages over. So most strategies are
+  used in one or two boxes (54 in one only) because an earlier piece was in the way, not because they won there. The
+  idea of "real specialists" does not appear: in falling markets the pieces do slightly better (+2.1 % against
+  +0.5 %), elsewhere much worse (+11.7 % against +21.8 %).
+- One change a practitioner would make: **stop cutting strategies by box; keep option A** (whole strategies, each
+  required to earn in every box it trades in). It is the only box rule that holds across time (10 of 14). A box's past
+  result is a weak guide (rank correlation 0.25), and the piece version turns rule 4 into a pruning that throws away
+  diversification.
+- Not concluded (a dead end means step back): the piece failure is measured with rule 4 applied per box. The next
+  aspect to measure, if the operator wants to keep the idea: the same pieces with admission only (every earning piece
+  at 1 / n in its box, no rule 4). That would separate "the per-box past is noise" from "rule 4 per box prunes too much".
+
+## Untested
+- Trades re-simulated per box (costs at box edges; positions cut mid-trade): here only an approximation.
+- Pieces without rule 4 (above); with rule 1's 10 % applied; with unknown days left out (25 % of the held days, a large
+  share).
+- Another split date than 2021/2022; the final coins (not used, as required); the sealed holdout (never opened).
