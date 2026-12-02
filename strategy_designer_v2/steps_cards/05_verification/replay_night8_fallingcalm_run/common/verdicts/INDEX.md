@@ -1,1 +1,2 @@
 058-03.g1_calm-downtrend-weekly-continuation_1d: inconclusive (fit: exact) [main: 0.00689957; t of the mean, cases of one day taken together 1.15832; distinct days 363, cases 1790]
+060-02.d1.d2.d2_volume-dry-up-longer-hold_1d: no effect (fit: adapted) [main: -0.0266927; t of the mean, cases of one day pooled -1.04461; grid cases with a non-zero forecast 358, days of the cases 69, active bars 7733]

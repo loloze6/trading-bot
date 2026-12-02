@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar forward return minus coin mean 5-bar return on forecast (grid bars, forecast != 0, coins pooled)",
+    "value": 0.00015192012546093293,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.5369035525838232
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and check > 0); reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean of sign(forecast) x (5-bar fwd return - coin mean 5-bar return) on grid bars with |forecast| >= 10",
+    "value": 0.005068748222062902,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a non-zero forecast": 820,
+    "grid cases with |forecast| >= 10": 370
+  },
+  "decided_by": "The slope's |t| is below 2. No effect (common/verdicts.md): t in the idea's direction +0.537 (below 1), 370 cases (30 needed).",
+  "reading": "The coin's mean 5-bar return is taken over all its non-overlapping grid bars (positions 0,5,10,... of each window) of all windows. The regression is OLS with an intercept. A minimum count not reached gives 'not observable', as the workflow requires, in place of the plan's 'inconclusive'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 4225,
+    "in_regime": 4225,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.537 (below 1), 370 cases (30 needed)",
+    "t_in_idea_direction": 0.5369035525838232,
+    "cases": 370
+  }
+}
