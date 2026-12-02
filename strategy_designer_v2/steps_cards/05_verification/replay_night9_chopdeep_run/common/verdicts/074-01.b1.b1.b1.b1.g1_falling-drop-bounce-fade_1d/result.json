@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9817275747508306,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day unusual move on the cases, short direction",
+    "value": 0.01053335732706327,
+    "statistic": {
+      "name": "t of the mean, cases pooled by day",
+      "value": 1.968157819621201
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; on at least 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger-size half minus smaller-size half",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "case-days": 226,
+    "cases": 669
+  },
+  "decided_by": "The t of the mean unusual move is between -2 and 2.",
+  "reading": "Wide is the bar's range over the mean range of the last 20 bars including the current one (exclude_current = 0), fall5 is the recorded prior_fall raw value (recomputed from closes where absent) and active bars whose situation cannot be computed from the window's own bars are left out of the agreement; a case is a forecast move of at least 2 points further short from its lowest short level since the last bet, the t clusters cases by UTC day, and the supporting check splits cases into size strictly above the median versus at or below it.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 700,
+    "in_regime": 700,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.968 (not below 1), 226 cases (30 needed)",
+    "t_in_idea_direction": 1.968157819621201,
+    "cases": 226
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 7-bar forward return (forecast > 0 cases)",
+    "value": 0.0019105686593513744,
+    "statistic": {
+      "name": "t, cases of one day taken together",
+      "value": 0.12061669938580526
+    },
+    "threshold": "above 0 with t >= 2 to confirm; below 0 with t <= -2 to reject (t with cases of one day taken together)"
+  },
+  "supporting_check": {
+    "name": "mean excess return top third minus bottom third by forecast (Welch t -1.244)",
+    "value": -0.026632075980395183,
+    "passed": false
+  },
+  "counts": {
+    "cases": 240,
+    "distinct days": 109
+  },
+  "decided_by": "The t of the forecast-weighted mean excess return lies between -2 and +2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.121 (below 1), 240 cases (30 needed).",
+  "reading": "Thirds are floor(n/3) cases at each end after a stable sort by forecast; the coin's mean 7-bar return is over all grid bars of all its windows; the day-clustered t uses a D/(D-1) correction; the situation is a positive raw scaled week (7-bar price return where unrecorded) and a positive 30-bar price return (the detector's 'trending' decision on a window's first 30 bars), long side.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1733,
+    "in_regime": 1733,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.121 (below 1), 240 cases (30 needed)",
+    "t_in_idea_direction": 0.12061669938580526,
+    "cases": 240
+  }
+}
