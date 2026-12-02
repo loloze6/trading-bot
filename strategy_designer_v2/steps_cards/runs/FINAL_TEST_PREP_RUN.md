@@ -33,13 +33,11 @@ Every other file in `local_data/` kept its sha256 (all `*.csv` checked before an
 lines (8 entries), none changed or removed.
 
 ## Where the files are
-The price files are **not** committed on `final-test-prep` (the brief). They are on the data branch
-**`final-coins-data`**: one archive `final_coins_1h_4h.tar.gz` (9.8 MB: the 8 files, the `coverage.yaml` patch,
-their sha256) and a README with the restore commands. `coverage.yaml`'s 40 lines are in the archive's patch, not
-committed here either (they would announce files this branch does not hold).
-**Note:** the brief said the price files are git-ignored; they are not: the 85 files of `local_data/` are tracked,
-including the final coins' daily files and SOL, UNI, LINK's 1h and 4h. Committing the 8 files beside them would be
-the repository's usual way; not done, by the brief (the operator's choice).
+Committed on `final-test-prep` beside the other Kraken files, exactly as they are stored (`trading-bot/local_data/`
+is tracked: 85 files before, 93 now), with their 40 lines of `coverage.yaml`. Data files only: **no code changed** in
+`trading-bot/` (the same act as `DATA_COINS_RUN.md`, which also added files under the shared folder). A data branch
+`final-coins-data` was first pushed with the files as one archive (the brief said the files were git-ignored; the
+designer corrected it, 2026-12-02) and then deleted.
 
 ## Why this can't leak
 Raw price files only: each row a finished UTC hour (4h: a block of finished hours, stamped at its opening), all before
@@ -107,9 +105,9 @@ swings) leave FET and SHIB 5 or 6 windows each, SOL 7.
    strategies' common records cover 16 of the 25 portfolio coins, while the final test covers all 7 final coins.
    To decide (designer): extend every hourly file into 2026 (`tools/extend_kraken_hourly.py`, archive quarters then
    public trades; the holdout policy decides how far), or leave as is and record it.
-3. **The restore step is needed first:** a session that runs the final test must restore the archive of
-   `final-coins-data` into `trading-bot/local_data/` (README there); without it, XLM, DASH, FET and SHIB give no bars
-   for the 4 hourly/4h strategies (the rule counts them usable from the daily file).
+3. **The files must reach the branch the final test runs on:** they are on `final-test-prep` only; without them,
+   XLM, DASH, FET and SHIB give no bars for the 4 hourly/4h strategies (the rule counts them usable from the daily
+   file).
 
 The check is `runs/final_test_prep/dry_check.py` (run: `VENV_PYTHON -I dry_check.py VENV_PYTHON OUT.json`), its output `dry_check.json.gz` (every strategy x coin: windows kept, left out with the reason); the fetch, `fetch_members.py`.
 
