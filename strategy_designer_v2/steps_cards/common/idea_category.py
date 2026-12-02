@@ -178,4 +178,6 @@ def read_category(config_path):
 
 
 if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
     print(json.dumps(category(json.loads(Path(sys.argv[1]).read_text()), sys.argv[2]), indent=1))

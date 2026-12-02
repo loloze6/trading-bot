@@ -352,6 +352,8 @@ def table_md(c):
 
 
 if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
     c = choose()
     print(f"The box chosen: {c['box'][0]}, {c['box'][1]}\n")
     print(table_md(c))

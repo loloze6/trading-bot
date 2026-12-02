@@ -179,4 +179,6 @@ def main():
 
 
 if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
     main()
