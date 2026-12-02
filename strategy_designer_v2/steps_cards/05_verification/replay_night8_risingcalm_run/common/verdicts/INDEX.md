@@ -1,0 +1,1 @@
+061-01.d2_rising-calm-up-day-continuation_1d: inconclusive (fit: exact) [main: 0.00147585; OLS slope t, clustered by day 1.21961; grid cases with a positive forecast 387, days of the cases 181, active bars 2053]
