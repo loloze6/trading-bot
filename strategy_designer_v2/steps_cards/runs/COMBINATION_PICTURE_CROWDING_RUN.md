@@ -84,7 +84,7 @@ from 1 ("falling agitated short") to 13 ("falling calm long") strategies (`portf
   (`combine.shared_days_correlation`, its 365 days).
 
 ## Reading
-(2026-12-02, about 11:40 Paris; `topics/57_review/combination_picture/crowding/`: `results.md`, `control.md`,
+(2026-12-02, about 11:25 Paris; `topics/57_review/combination_picture/crowding/`: `results.md`, `control.md`,
 `similarity_rule4.md`, `candidates.csv`)
 
 **Marks first:** of the 122 candidates, **84** are confirmed and paying on their common record; of v7's 19, **7**
