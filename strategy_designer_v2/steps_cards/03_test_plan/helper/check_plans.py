@@ -2,7 +2,7 @@
 make_test_plan.py). For each plan: the config's hard rules, and markers of the criterion's required parts.
 Judgement items (faithful to the idea, same side, settings) stay with the reader.
 
-  python check_plans.py PLANS_DIR [PLANS_DIR ...]
+  VENV_PYTHON check_plans.py PLANS_DIR [PLANS_DIR ...]
 """
 import json, re, sys
 from pathlib import Path
@@ -69,4 +69,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

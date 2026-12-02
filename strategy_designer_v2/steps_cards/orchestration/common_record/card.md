@@ -92,6 +92,7 @@ python3 orchestration/common_record/helper/common_record.py PLAN --run NAME_run 
 python3 orchestration/common_record/helper/common_record.py --register --shard i/n --python VENV_PYTHON [--only KEYS]
 python3 orchestration/common_record/helper/common_record.py --register --keys-file FILE --shard i/n --python VENV_PYTHON
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - A step whose output exists is not called again (step 4's: `run.md` and one window run); a book whose result exists
   is not run again. So a stopped shard is resumed by calling it again.
 - Step 4 is step 4's own code (`04_backtest/helper/run_backtest.py`: `protocol` and `run_part`, unchanged), called

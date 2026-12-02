@@ -1,8 +1,8 @@
 """Chart files of a backtest record: the two small files the run viewer draws a backtest from (operator, 2026-11-17).
 
-  python chart_files.py RECORD [--local]  writes RECORD/chart_bars.csv.gz and RECORD/chart_trades.csv.gz (with --local:
+  VENV_PYTHON chart_files.py RECORD [--local]  writes RECORD/chart_bars.csv.gz and RECORD/chart_trades.csv.gz (with --local:
                                           chart_bars.local.csv.gz and chart_trades.local.csv.gz)
-  python chart_files.py --backfill        writes them for every backtest that has its windows' files on disk, under the
+  VENV_PYTHON chart_files.py --backfill        writes them for every backtest that has its windows' files on disk, under the
                                           name its worth gives; prints the counts
 
 chart_bars.csv.gz: coin, window, timestamp, close, forecast, position, value, and the record's regime columns
@@ -114,4 +114,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

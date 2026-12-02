@@ -1,7 +1,7 @@
 """A run's target box (common/target_box.md): the rule that chooses it, the run's file, the theme note that carries it
 into the prompts, the check of a boxed run's brief, and whether an idea acts in it (visibility only).
 
-  python3 common/target_box.py            the rule on today's map: the twelve boxes' counts, shares and scores
+  VENV_PYTHON common/target_box.py            the rule on today's map: the twelve boxes' counts, shares and scores
 
 Why this cannot leak: the choice reads finished records (the register, the last portfolio's box reading) before a run
 starts; the note, the brief's check and the field read header lines. No bar of a run's data is read.
@@ -380,6 +380,8 @@ def table_md(c):
 
 
 if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
     c = choose()
     print(f"The box chosen: {c['box'][0]}, {c['box'][1]}\n")
     print(table_md(c))

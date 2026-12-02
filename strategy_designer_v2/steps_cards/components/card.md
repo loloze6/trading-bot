@@ -97,8 +97,9 @@ existed).
 One command, the same for `loop` and for the operator:
 ```
 python3 components/helper/build_component.py --runs NAME_run [NAME_run ...] --python VENV_PYTHON [--model MODEL]
-python3 components/helper/build_component.py --runs NAME_run [NAME_run ...] --list
+VENV_PYTHON components/helper/build_component.py --runs NAME_run [NAME_run ...] --list
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - `--runs`: the runs whose open wishes are answered (`loop` passes the run in progress).
 - `--python`: the venv that runs the checks.
 - `--list`: prints the open wishes of those runs (run, plan id, wish name), with no model call and nothing built.

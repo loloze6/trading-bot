@@ -4,7 +4,7 @@ either a plan (forecast, config, criterion) or a refusal (untestable or missing-
 This script saves the plan as <idea id>_<bar>.md (and, for a plan, its config as <idea id>_<bar>_config.json) in the
 plans folder, writes its line in the folder's INDEX.md, and, for missing-components, its block in COMPONENT_WISHLIST.md.
 
-  python make_test_plan.py path/to/NNN-KK_idea.md --briefs-dir path/to/briefs
+  VENV_PYTHON make_test_plan.py path/to/NNN-KK_idea.md --briefs-dir path/to/briefs
 Options: --plans-dir (default: ../plans next to this folder), --model (default: the strongest),
 --bar (a bar size, such as 1h, overriding the idea's header and the default).
 
@@ -326,4 +326,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

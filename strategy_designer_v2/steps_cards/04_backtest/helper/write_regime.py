@@ -2,7 +2,7 @@
 the same writer step 4 calls for a new record (common/regime.py, write_record), for a record made before the contract
 (2026-11-30), so that steps 5 and 6 read it without rerunning the engine.
 
-  python write_regime.py RECORD [RECORD ...]
+  VENV_PYTHON write_regime.py RECORD [RECORD ...]
 
 What it writes: the two columns (regime_trend, regime_agitation) appended to every window's bars.csv.gz, by the method
 the record's plan declares (its `regime-method:` line; none, or the plan not on disk: the standard method), at the
@@ -27,4 +27,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

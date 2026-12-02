@@ -168,8 +168,9 @@ orchestration/select_next/
 
 ## How to call it
 ```
-python3 orchestration/select_next/helper/select_next.py --run NAME_run [--top N]
+VENV_PYTHON orchestration/select_next/helper/select_next.py --run NAME_run [--top N]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 Prints the ranking (score and its parts, candidates and duplicates). `loop` imports it.
 
 ## Checks in code

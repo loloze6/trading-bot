@@ -1,6 +1,6 @@
 """combine (card: ../card.md): one portfolio version from the register's books, by the card's rules 1 to 6.
 
-  python3 orchestration/combine/helper/combine.py --version NAME
+  VENV_PYTHON orchestration/combine/helper/combine.py --version NAME
 
 Reads `../boxes.csv` (boxes.py), the register (books.json, the books' daily returns) and each book's record. Writes
 `../portfolios/<version>/`: portfolio.json (the books, their boxes and weights), measures.json (in-sample, against
@@ -186,4 +186,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

@@ -1,7 +1,7 @@
 """portfolio_analysis (card: ../card.md; topic 59): one portfolio version's result taken apart by period, box and
 category, the supply beside it, and the next run's direction.
 
-  python3 orchestration/portfolio_analysis/helper/analyse_portfolio.py VERSION     writes portfolio_analysis/<VERSION>/
+  VENV_PYTHON orchestration/portfolio_analysis/helper/analyse_portfolio.py VERSION     writes portfolio_analysis/<VERSION>/
 
 Reads, under steps_cards/: the version (`orchestration/combine/portfolios/<v>/portfolio.json`), its books' common
 records (chart files: the regime from their columns, common/regime.md's contract), the coins' daily files (holding), step 6's rule (`06_profitability/helper/rule.yaml`),
@@ -539,4 +539,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()
