@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar forward return over holding the coin, on forecast > 0 grid cases",
+    "value": 0.0072945229688945075,
+    "statistic": {
+      "name": "t of the mean, cases pooled by day",
+      "value": 0.6800562895841444
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of excess 3-bar return on forecast",
+    "value": -0.00182093800838015,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 136,
+    "cases": 246
+  },
+  "decided_by": "The day-pooled t lies between -2 and 2: any other result is inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.680 (below 1), 136 cases (30 needed).",
+  "reading": "Situation taken as the push component's raw value (3-day return over 30-day std x sqrt 3) >= 1.1547 on the long side, read from last_history_value and recomputed from closes only where not recorded; the coin's mean 3-bar return is taken on the same non-overlapping grid over all its windows; the day-pooled t sums the cases' deviations per UTC day with a G/(G-1) correction; the plan's 30 case-days minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 721,
+    "in_regime": 721,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.680 (below 1), 136 cases (30 needed)",
+    "t_in_idea_direction": 0.6800562895841444,
+    "cases": 136
+  }
+}

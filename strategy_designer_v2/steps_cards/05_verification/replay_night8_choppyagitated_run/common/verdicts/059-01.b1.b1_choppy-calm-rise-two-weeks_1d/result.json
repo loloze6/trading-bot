@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the 14-bar excess forward return on the forecast (grid cells, forecast > 0, coins pooled)",
+    "value": 0.004880714925332459,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.327286206684738
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess > 0; reject: slope t <= -2 or mean-excess t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 14-bar return over the cells > 0",
+    "value": 0.006599935716673762,
+    "passed": true
+  },
+  "counts": {
+    "grid cells with forecast > 0": 157,
+    "days the cells fall on": 69
+  },
+  "decided_by": "Inconclusive rule: the slope's t (1.327286206684738) is between -2 and 2 and the mean excess return's t (0.22989454045297783) is above -2.",
+  "reading": "Situation = the raw scaled 7-day return (weekly_rise last_history_value, from prices where unrecorded) > 0 on long bars, the regime left to code; the coin's mean 14-bar return is the mean over all its grid cells in all windows; t's use day-clustered (CR, G/(G-1)) standard errors with an intercept in the slope's regression; the plan's 100-cell minimum, when unmet, gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2253,
+    "in_regime": 2253,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.327 (not below 1), 69 cases (30 needed)",
+    "t_in_idea_direction": 1.327286206684738,
+    "cases": 69
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 7-bar move of long cases (return minus coin's normal 7-bar drift)",
+    "value": 0.04817707038529259,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.4129034908126026
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and correlation > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "correlation of entry swing_rise post_pipeline_value with unusual move",
+    "value": 0.011837846736378176,
+    "passed": true
+  },
+  "counts": {
+    "cases": 123,
+    "distinct days": 88
+  },
+  "decided_by": "Mean unusual move positive with t >= 2 and the supporting correlation above 0: the confirm rule.",
+  "reading": "Situation checked as the raw 14-day swing-scaled return (swing_rise last_history_value, recomputed from closes only where unrecorded) >= 2.0 with a positive forecast, the choppy-calm profile left to code; cases are long bets (forecast rise >= 2 points from its low since the last bet, from 0 after flat) kept once per 7-bar grid cell from each window's first row with the 7-bar return inside the window; drift is the coin's mean non-overlapping 7-bar return over all its windows; the day-clustered t sums deviations per UTC day with a G/(G-1) correction; the minimum counts (30 cases, 20 days) are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 465,
+    "in_regime": 465,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
