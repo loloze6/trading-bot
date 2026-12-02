@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-day move after cases (forecast > 0), per-day clustered t",
+    "value": 0.006306251494568343,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 1.1159023668688755
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days and slope > 0; reject: mean < 0 with t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of unusual move on forecast (> 0)",
+    "value": 0.0012308064063840949,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 233,
+    "cases": 634
+  },
+  "decided_by": "t is between -2 and 2 (or not computable) over at least 30 case-days: inconclusive.",
+  "reading": "Down day read as the recorded raw scaled return < 0 (close below the previous close in the window where not recorded), side long = forecast > 0; cases are grid bars (positions 0,3,6,... per window) with forecast > 0 and a close 3 bars later in the same window; drift is the coin's mean 3-bar return on the same grid over all its windows; t uses the deviations from the mean summed per UTC day (cluster-robust standard error), and case-days count distinct UTC dates of cases.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2109,
+    "in_regime": 2109,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.116 (not below 1), 233 cases (30 needed)",
+    "t_in_idea_direction": 1.1159023668688755,
+    "cases": 233
+  }
+}
