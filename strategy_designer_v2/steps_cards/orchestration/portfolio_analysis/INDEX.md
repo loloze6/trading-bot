@@ -3,5 +3,5 @@
 | Version | Weak windows (step 6's Sharpe and Calmar on the window) | Direction | Sum of daily returns | Compounding gap |
 |---|---|---|---|---|
 | v6 | w18 (2021), w28 (2025), w30 (2025), w32 (2026) | falling calm, long | +207.0 % | +442.8 % |
-| v7 | w12 (2019), w18 (2021), w21 (2022), w28 (2025), w30 (2025), w31 (2026), w32 (2026) | falling calm, long | +182.2 % | +313.6 % |
-| v8 | w12 (2019), w18 (2021), w21 (2022), w28 (2025), w30 (2025), w31 (2026) | falling calm, long | +211.6 % | +481.4 % |
+| v7 | w12 (2019), w18 (2021), w21 (2022), w28 (2025), w30 (2025), w31 (2026), w32 (2026) | falling calm, short | +182.2 % | +313.6 % |
+| v8 | w12 (2019), w18 (2021), w21 (2022), w28 (2025), w30 (2025), w31 (2026) | falling calm, short | +211.6 % | +481.4 % |

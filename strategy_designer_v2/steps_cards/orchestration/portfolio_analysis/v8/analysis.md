@@ -391,28 +391,52 @@ Named exactly: the idea's plan names the box's regime and its side is the box's 
 
 ## 6. The direction (`common/direction.md`)
 
-**falling calm, long**: the box with the most market days in the weak windows (w12, w18, w21, w28, w30, w31) per strategy named exactly for it. Inside it, the kinds of idea with the fewest paying strategies named exactly (all named):
+**falling calm, short**: the box with the most money left in the weak windows (w12, w18, w21, w28, w30, w31): a full short position on the portfolio's coin-days there made +40.30 points, the portfolio took +2.66, +37.64 left. Inside it, the kinds of idea whose strategies took the least there (score = the box's need minus what the strategies of that kind took; ties all named):
 
-- source of return: trend, reversal, carry, value, volatility, seasonality, flow and liquidity, relative value between assets, event (score 0.359)
-- horizon: within a day, days, weeks, months (score 0.359)
+- source of return: carry, value, volatility, flow and liquidity, relative value between assets, event (score +40.30)
+- horizon: months (score +40.30)
 
-With every window counted (today's rule, the regime in force): falling calm, long.
+**source of return in the box: took (points) / score; tried / confirmed / paying / in the portfolio**
 
-The ranked list behind it:
+| Value | Took | Score | Tried / confirmed / paying / in the portfolio |
+|---|---|---|---|
+| trend | +2.26 | +38.04 | 14/3/5/0 |
+| reversal | +0.39 | +39.91 | 2/0/0/0 |
+| carry | +0.00 | +40.30 | 0/0/0/0 |
+| value | +0.00 | +40.30 | 0/0/0/0 |
+| volatility | +0.00 | +40.30 | 0/0/0/0 |
+| seasonality | +0.95 | +39.35 | 0/0/0/0 |
+| flow and liquidity | +0.00 | +40.30 | 1/0/0/0 |
+| relative value between assets | +0.00 | +40.30 | 0/0/0/0 |
+| event | +0.00 | +40.30 | 0/0/0/0 |
+| none named by the config | +0.00 | +40.30 | 0/0/0/0 |
 
-The map's strategies: 122; the shares from portfolio v8, the weak windows (122 common records: the 25 portfolio coins, 2016-2026).
+**horizon in the box: took (points) / score; tried / confirmed / paying / in the portfolio**
 
-| Rank | Box | Strategies naming it exactly | Strategies acting in it (the map) | Share of market days | Score = share / (1 + exact) |
-|---|---|---|---|---|---|
-| 1 | falling calm, long | 0 | 1 | 35.9 % | 0.3590 |
-| 2 | falling agitated, short | 0 | 2 | 17.6 % | 0.1763 |
-| 3 | rising agitated, short | 0 | 2 | 12.3 % | 0.1229 |
-| 4 | rising agitated, long | 0 | 6 | 12.3 % | 0.1229 |
-| 5 | choppy calm, long | 1 | 2 | 15.2 % | 0.0759 |
-| 6 | choppy calm, short | 1 | 2 | 15.2 % | 0.0759 |
-| 7 | choppy agitated, short | 0 | 0 | 7.6 % | 0.0757 |
-| 8 | falling calm, short | 5 | 8 | 35.9 % | 0.0598 |
-| 9 | falling agitated, long | 2 | 2 | 17.6 % | 0.0588 |
-| 10 | rising calm, short | 2 | 5 | 11.4 % | 0.0381 |
-| 11 | rising calm, long | 5 | 12 | 11.4 % | 0.0191 |
-| 12 | choppy agitated, long | 3 | 3 | 7.6 % | 0.0189 |
+| Value | Took | Score | Tried / confirmed / paying / in the portfolio |
+|---|---|---|---|
+| within a day | +0.02 | +40.28 | 0/0/0/0 |
+| days | +0.80 | +39.50 | 17/3/5/0 |
+| weeks | +1.84 | +38.46 | 0/0/0/0 |
+| months | +0.00 | +40.30 | 0/0/0/0 |
+
+With every window counted (the same rule): rising agitated, long.
+
+The ranked list behind it (need: a full position on the box's side, on the portfolio's coin-days in the box, as a contribution is counted; supply: the portfolio's contributions in the box, every strategy; points):
+
+| Rank | Box | Need: a full position there (points) | Supply: the portfolio took (points) | Score = need - supply, the money left |
+|---|---|---|---|---|
+| 1 | falling calm, short | +40.30 | +2.66 | +37.64 |
+| 2 | rising agitated, short | +19.32 | +0.43 | +18.89 |
+| 3 | choppy calm, short | +15.91 | +1.60 | +14.31 |
+| 4 | choppy agitated, short | +9.38 | +0.82 | +8.56 |
+| 5 | rising calm, short | +6.85 | +0.37 | +6.48 |
+| 6 | falling agitated, short | +0.94 | +0.50 | +0.44 |
+| 7 | falling agitated, long | -0.94 | -0.31 | -0.63 |
+| 8 | rising calm, long | -6.85 | -1.35 | -5.50 |
+| 9 | choppy agitated, long | -9.38 | +0.10 | -9.48 |
+| 10 | choppy calm, long | -15.91 | -1.90 | -14.01 |
+| 11 | rising agitated, long | -19.32 | -1.63 | -17.69 |
+| 12 | falling calm, long | -40.30 | -1.21 | -39.09 |
+
+Beside the score, when the "regime or strategy" diagnostic exists: the split of each box's money by whether the label was right or late (not in this version of the rule).
