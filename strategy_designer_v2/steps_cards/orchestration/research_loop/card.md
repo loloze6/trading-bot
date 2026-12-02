@@ -54,7 +54,9 @@ and the operator is told when the portfolio stops changing?**
    finished (the time in their done mark; a tie by name). A tick that finds one due prints that merge only, and no
    launch: a free slot's target waits for the direction the merge renews. The conductor session runs `tick` again
    after each action.
-3. **A failed merge stops the campaign** (the shared files may be half-changed: the operator looks). Recorded, reported.
+3. **A failed merge stops the campaign, merges included** (the shared files may be half-changed: the operator looks).
+   Recorded, reported. After `resume`, the failed merge is printed again (the operator fixed its cause), unless the
+   operator recorded it merged by hand (`record merged`).
 4. **Free slots get distinct targets.** For each free slot, in turn: the first box of the direction's ranking whose
    divided score is above 0 and that no held slot searches (a slot is held from its run's launch to its merge, so a
    finished run's box is skipped until its tries are merged). No such box left: the slot stays free, said in the tick's

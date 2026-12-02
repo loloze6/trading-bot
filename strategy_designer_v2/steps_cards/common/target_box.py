@@ -271,6 +271,52 @@ def money_table_md(table):
     return "\n".join(lines)
 
 
+# --- the failed tries (common/direction.md, "The failed tries"; topic 60, the operator, 2026-12-02) -----------------
+
+def last_candidates():
+    """The candidates of the last portfolio version built on the common records (its `portfolio.json`), as keys."""
+    sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
+    import update
+    return set(update.last_list()[1] or [])
+
+
+def failed_tries(steps=STEPS, tried=None, candidates=None):
+    """{(regime, side): the ideas tried in the box whose book is not a candidate} (common/direction.md). An idea is
+    tried and placed as the direction's visibility table places it (`portfolio_analysis`, `tried_ideas`: a step 5
+    verdict and a config; its plan names the box's regime exactly; its side is the box's or both); it became a
+    candidate when its book's key (`<run>__<plan id>`) is in the last version's candidates. Read when a box is chosen,
+    not when the version was analysed: a run that adds no candidate makes no version, and its tries must still count."""
+    if tried is None:
+        sys.path.insert(0, str(STEPS / "orchestration" / "portfolio_analysis" / "helper"))
+        import analyse_portfolio
+        tried = analyse_portfolio.tried_ideas(steps)
+    candidates = last_candidates() if candidates is None else set(candidates)
+    out = {b: 0 for b in BOXES}
+    for x in tried:
+        if x.get("regime") in REGIMES and f"{x['run']}__{x['id']}" not in candidates:
+            for s in SIDES:
+                if x.get("side") in (s, "both"):
+                    out[(x["regime"], s)] += 1
+    return out
+
+
+def ranking(table, failed):
+    """The direction's ranking (common/direction.md): the analysis's twelve boxes (need, supply, score = the money
+    left), each with its failed tries and `ranked` = score / (1 + failed tries), to the hundredth; highest first, ties
+    to the larger need, then the map's order (by_money's ties). With no failed try anywhere, by_money's order."""
+    order = {b: i for i, b in enumerate(BOXES)}
+    rows = [{**r, "failed": int(failed.get((r["regime"], r["side"]), 0)),
+             "ranked": round(r["score"] / (1 + int(failed.get((r["regime"], r["side"]), 0))), 2)} for r in table]
+    return sorted(rows, key=lambda r: (-r["ranked"], -r["need"], order[(r["regime"], r["side"])]))
+
+
+def ranked_boxes(steps=STEPS):
+    """The last version's analysis's boxes by the direction's ranking, read now: (rows, the version), or (None, the
+    version) when that version has no analysis."""
+    d, v = direction_file(steps)
+    return (ranking(d["table"], failed_tries(steps)) if d else None), v
+
+
 def direction_file(steps=STEPS):
     """The last portfolio version's analysis's direction (orchestration/portfolio_analysis/<v>/direction.json): (its
     content, the version), or (None, the version) when that version has no analysis."""
@@ -331,10 +377,15 @@ def start(run, value, steps=STEPS):
         return run_box(run, steps)
     d, v = (direction_file(steps) if "auto" in (want["box"], want["kinds"]) else (None, None))
     out = {}
+    top = None
+    if d and "auto" in (want["box"], want["kinds"]):
+        rank = ranking(d["table"], failed_tries(steps))
+        top = next(((r["regime"], r["side"]) for r in rank if r["ranked"] > 0), None)
     if want["box"] == "auto" and d:
-        out = {"regime": d["regime"], "side": d["side"], "chosen_by": "the rule (common/direction.md)",
-               "need_from": d["need_from"], "table": d["table"]}
-        if not d["regime"]:
+        out = {"regime": top[0] if top else None, "side": top[1] if top else None,
+               "chosen_by": "the rule (common/direction.md)", "need_from": d["need_from"], "table": rank,
+               "failed_from": f"the tried ideas read at {utc_now()}; the candidates of portfolio {v}"}
+        if not top:
             out["box_from"] = f"none: the analysis of portfolio {v} recommends no box ({d.get('none', '')})"
     elif want["box"] == "auto":
         c = choose(steps)
@@ -344,7 +395,11 @@ def start(run, value, steps=STEPS):
     elif want["box"]:
         out = {"regime": want["box"][0], "side": want["box"][1], "chosen_by": "the operator"}
     if want["kinds"] == "auto":
-        if d:
+        if d and top != (d["regime"], d["side"]) and d.get("regime"):
+            out["kinds"] = {}
+            out["kinds_from"] = (f"none: the analysis of portfolio {v} names kinds for its box {d['regime']}, "
+                                 f"{d['side']}; the failed tries rank {top[0] + ', ' + top[1] if top else 'no box'} first")
+        elif d:
             out["kinds"] = {q: k["values"] for q, k in (d.get("kinds") or {}).items()}
             out["kinds_from"] = f"the analysis of portfolio {v} (common/direction.md)"
         else:

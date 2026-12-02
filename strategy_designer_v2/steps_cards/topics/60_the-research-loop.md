@@ -1,6 +1,6 @@
 # Topic 60: the research loop (runs, portfolio, direction, runs again, by itself)
 
-Status: designing (decisions of 2026-12-02 below; nothing built)  
+Status: **built, not launched** (2026-12-02: `orchestration/research_loop/`, `runs/RESEARCH_LOOP_BUILD_RUN.md`; decisions below)  
 Where: `orchestration/` (a new function, the conductor, above `run_brief`, `loop`, `night_merge`, `combine/update.py`,
 `portfolio_analysis`)  
 Opened: 2026-12-02, by the operator: "we run multiple research workflows in different sessions; at some point a new
@@ -43,7 +43,7 @@ nothing at all about 20 %.
    count failed attempts (falling calm long had 9 ideas tried, 0 confirmed, before 2026-12-02).
 3. Waiting for the slowest run (1 to 7 hours) leaves about half the session time idle.
 4. "Stop when a cycle adds no candidate" would rarely trigger (20 %); the signal is "the portfolio stopped changing".
-5. Price files are not in git: sessions lacked them (the 13 four-hour ideas skipped; hourly files missing for 4 final
+5. (Corrected 2026-12-02: the price files are in git; what sessions lack is the records' window bars, below.) Price files were missing in sessions (the 13 four-hour ideas skipped; hourly files missing for 4 final
    coins; the register's full rebuild stops on 24 hourly books without bars).
 6. About 110 USD of model cost per round of 4 runs, plus 10 to 20 USD of sessions: about 180 USD per new portfolio
    strategy.
@@ -61,7 +61,7 @@ Without it, every run, merge and version waits for the designer, and parallel ru
 | **Merging** | rolling, one at a time: when a run ends, its branch is merged (`night_merge`), the register rebuilt, `update.py` called (a version when the candidates or the rules change: today's rule, decided), the analysis written, the direction renewed. Only the merge writes the shared files; a run writes only its branch |
 | **The conductor** | a scheduled task every hour (decided) starts a short session that reads the state from git (runs running, finished, merged; slots free), merges what is finished, launches what is due, writes one line of journal, and stops. No memory of its own: a dead session loses nothing |
 | **Stopping and reporting** | a daily budget (the operator's amount); after 4 runs in a row without the portfolio's strategies changing (decided: one round of slots), the conductor stops and reports (the operator's rule: a dead end means step back) |
-| **Data** | every session gets the price files from the cloud environment's setup script (decided; the operator approves the environment change) |
+| **Data** | the price files a run needs are in git (`trading-bot/local_data/`, `coverage.yaml`); a missing file is fetched and committed like the others (`runs/DATA_COINS_RUN.md`). No setup script (corrected 2026-12-02 by the designer: the files are tracked). What a fresh container lacks is the backtest records' window bars, which the register's full rebuild needs for 24 hourly books: a blocker for an automatic merge (`orchestration/research_loop/card.md`, precondition 2) |
 | **Models** | each step's default (decided; revisited after a first round with the costs) |
 | **Stays the operator's** | the final test, any rule change, the budget, restarting after a stop |
 
@@ -109,9 +109,12 @@ Recommended: **A**, after one supervised round by hand on this design.
 | 2026-12-02 | Versions: today's rule (the candidates or the rules change) | the operator, on the designer's review | identical versions are clutter, not harm; the rule is built and tested | a version only when the strategies change (a new comparison to build) |
 
 ## Status and next
-Designing. Next: the daily budget (the operator); then one supervised round by hand on this design (4 runs, rolling
-merges by the designer, the direction renewed after each), with its own run file; then the build of the conductor
-(its card, the target rule in `common/direction.md`, the environment's setup script).
+**Built, not launched** (2026-12-02): the card `orchestration/research_loop/card.md`, the failed-tries rule in
+`common/direction.md` (`target_box.py`: also every `--target-box auto`), `helper/conductor.py` and its tests; proof in
+`runs/RESEARCH_LOOP_BUILD_RUN.md` (on today's v8, `auto` moves from falling calm short, 17 failed tries, to rising
+agitated short). Next, the operator's: (1) precondition 2, the register's full rebuild in a fresh container (24 hourly
+books without bars: a blocker for an automatic merge); (2) the daily budget; (3) one supervised round by hand, `tick`
+run by hand; (4) the scheduled task (its prompt is in the card).
 
 ## Links
 `common/direction.md`, `common/target_box.md`, `orchestration/night_merge/card.md`, `orchestration/combine/card.md`,

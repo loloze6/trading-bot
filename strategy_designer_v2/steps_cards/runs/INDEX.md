@@ -95,3 +95,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | run | `B23_PROOF_RUN.md` | b23_proof_run (2026-11-29): one idea that names a regime, through run_idea end to end (written before the run) |
 | build record | `DIRECTION_BY_MONEY_BUILD_RUN.md` | The direction by the money (2026-12-02): build and proof |
 | build record | `REGIME_OR_STRATEGY_TOOL_BUILD_RUN.md` | Regime or strategy, the tool (2026-12-02): a label's later verdict, the split of any result, a function called on demand (`orchestration/regime_or_strategy/`); build and proof |
+| build record | `RESEARCH_LOOP_BUILD_RUN.md` | The research loop (2026-12-02): build and proof (`orchestration/research_loop/`; topic 60, E23) |
