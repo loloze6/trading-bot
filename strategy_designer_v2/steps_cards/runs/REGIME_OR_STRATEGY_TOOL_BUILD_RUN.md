@@ -121,7 +121,14 @@ the analysis no longer writes them.
   long (-3.1 ± 1.3).
 
 ### P4, after the operator's decisions
-P4_RESULT
+- **The portfolio's analysis is byte-identical to before the build:** v8 rerun into a scratch folder after the
+  merge of the latest `ccr-6624e33e-aakrpv` (pinned-python and the direction by money merged): `analysis.md`,
+  `contributions.csv.gz`, `direction.json`, `periods.csv`, `supply.csv` are the same bytes as the published
+  `orchestration/portfolio_analysis/v8/`, and no other file is written. The refactor (`record_coin_days`, `weighted`)
+  changes no output.
+- **Proof (b) rerun from the function's new folder:** `proof_b.md` the same bytes (20 of 24 rows 0 difference; the
+  4 rows of 001-01's one coin-day, as above).
+- **The cards' tests:** **315 passed** after the merge and the move (pinned venv; the pinned environment's structural test included: the function makes its check first).
 
 ## Step back
 **What does it show?** The standard reproduces the picture exactly on its inputs, and on v8 it changes the reading of
