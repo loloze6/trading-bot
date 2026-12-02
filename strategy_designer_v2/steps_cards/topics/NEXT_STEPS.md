@@ -130,6 +130,7 @@ card; one now only confirmed, 006-04.g1, is out by rule 2).
 Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the repository's root), one card per stage; the rows below are kept as history.
 | # | Business objective | Topic | Status | Next action |
 |---|---|---|---|---|
+| F0 (new, 2026-12-02) | The final test can be started safely, reports enough to decide, and leaves the decision to the operator | `orchestration/combine/card.md`, "The final test"; `live_preparation/00_plan.md` stage 0 | One plan rule with step 9 (`find_plan`; a plan not found refused before the mark: `FINAL_TEST_PREP_RUN.md` finding 1); the report: step 6's checks on the portfolio on the final coins and on the portfolio coins side by side, beside holding, and the analysis (parts 1 to 4) in `final_tests/<group>/`; the workflow's bar as information; the `decision` field filled by hand; step 13 redraws the group; the research not restarted. **Built 2026-12-02** (`runs/FINAL_TEST_REPORT_BUILD_RUN.md`) | **BUILT** on `final-test-report` (not merged) | the operator: merge; then the final test of v8 (the operator's act; finding 2 of FINAL_TEST_PREP_RUN, the hourly files ending 2025, still to decide) |
 | F1 | Several strategies run in one bot | P5, topic 10 | **AFTER A4** | when a portfolio holds on the holdout |
 | F2 | The short side and costs checked on real futures candles | topic 09 | **AFTER A4** | same |
 | F3 | Hosting, operations, a viewer of the live bot | topics 11, 12, 14 | **AFTER A4** | same |

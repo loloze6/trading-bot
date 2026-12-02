@@ -53,7 +53,7 @@ or judges a version: three rules do.
 |---|---|---|---|
 | **10, a new version** | **when the list of candidates or the rules in force change** (the rules since 2026-12-02), the next version (`v<n+1>`) is built by rules 1 to 5 above (rule 3 dropped; since 2026-12-02 rule 2 on the common record's step 5 and per box), each candidate read on its **common record** (all portfolio coins, the windows of `research_2016.json`; step 9) in place of its research record; rule 4's correlation on the common records' daily returns, on the days of the shared boxes | `helper/update.py`, called by `run_idea` right after a candidate's common record (version 2 runs only) and by `night_merge` at the end, after the register's rebuild | the version's folder and its INDEX line |
 | **11, ready for the final test** | the version's daily Sharpe after costs on the portfolio coins **above** holding the same coins (equal weight, the coin-days it trades, the same days) | `update.py`, on every new version | `measures.json` (`portfolio_coins`, `ready`; the scale and the yearly return at a worst fall of 20 %, informative), the INDEX line |
-| **12, the final test, once** | a ready version's strategies, unchanged, at its weights, on the **final coins** (`common/coins.py`, `FINAL`), over the windows of `research_2016.json` past each coin's first 90 days (the same windows and rule as step 9's common record: one kind of record for steps 11 and 12; the designer, 2026-11-26); **go** when its Sharpe after costs is above 0 and above holding the same coins; **once per final group** | `helper/final_test.py VERSION`, by hand (the operator's act) | `final_tests/<group>.json`, `measures.json` (`final_test`), the INDEX line |
+| **12, the final test, once** | a ready version's strategies, unchanged, at its weights, on the **final coins** (`common/coins.py`, `FINAL`), over the windows of `research_2016.json` past each coin's first 90 days (the same windows and rule as step 9's common record: one kind of record for steps 11 and 12; the designer, 2026-11-26); each strategy's plan found as step 9 finds it; **a report** (below), the workflow's bar shown as information; **the operator decides go or no-go** (2026-12-02); **once per final group** | `helper/final_test.py VERSION`, by hand (the operator's act) | `final_tests/<group>.json` (the record, with the operator's decision filled by hand), `final_tests/<group>/` (the report), `measures.json` (`final_test`), the INDEX line |
 
 - **A candidate:** a register book of kind `paying` (`books.json`; steps 5 and 6 answered) with a common record: its
   chart file `04_backtest/<run>/common/backtests/<plan id>/chart_bars.csv.gz` and its result
@@ -93,6 +93,51 @@ or judges a version: three rules do.
   by steps 11 and 12. **`judge_unseen.py` is no longer the judge**: it stays only to read the versions built on the
   research records (v1, v2, v2b), and goes with `unseen_coins.md` in the clean-up list of `data_use.md` (section 6,
   for the operator's go).
+
+## The final test (step 12): what it runs, what it reports, who decides (the operator, 2026-12-02)
+**The question:** on coins no step has used, do the version's strategies, unchanged and at its weights, still earn,
+and how does that compare with what they did on the portfolio coins? **It answers with a report; the operator
+decides go or no-go** (the workflow does not).
+
+**Each strategy's plan, as step 9 finds it** (one rule for steps 9 and 12): `common_record.find_plan` (its run's plan
+first, else the one other run whose plan's config equals the book's record config, e.g. `paying_rerun_run`'s books,
+whose plans are in `validation_run` and `night3_1h_run`; `../common_record/card.md`). Its plan and step 5's
+measure.py are written in the record. **A version any of whose plans cannot be found is refused before the record**
+(the group stays unused): found at run time, it would stop the test half-way with the group used
+(`../../runs/FINAL_TEST_PREP_RUN.md`, finding 1).
+
+**The refusals, all before the record:** the version has no `measures.json`, or is not ready (step 11); a test was
+already made for this final group; a strategy left the register; a plan cannot be found.
+
+**The report** (`final_tests/<group>/report.md`, its numbers also in the record), three parts:
+- **(a) Step 6's checks on the portfolio, on the final coins.** The portfolio is one book (`../../06_profitability/card.md`,
+  "On a portfolio"): its daily return is rule 6's (coin by coin the weighted sum of its strategies' returns, then the
+  mean over the coins of that day), on every day it has one (no regime: a portfolio acts on every day); holding is
+  the same coins, equal weight, on the same days (the coins' daily files, as step 11). Each of `rule.yaml`'s measures
+  with its value, its bar and passed or not: Sharpe; Sharpe minus holding's; the lowest Sharpe with one window left
+  out (the windows of `research_2016.json`, by number); Calmar; trades per day (every strategy's trades, a close
+  forced at a window's last bar not counted, over the portfolio's coin-days). Beside them, informative: the yearly
+  return, the worst fall, the daily standard deviation, the return at a 20 % worst fall, the days and coin-days.
+- **(b) The portfolio's analysis on the final records** (`../portfolio_analysis/card.md`, parts 1 to 4: the windows
+  and the weak windows, the contributions by box and side, by kind of idea, the crossings and the windows' table),
+  written in `final_tests/<group>/analysis/` (not in `portfolio_analysis/<v>/`, which keeps the version's analysis on
+  the portfolio coins). **Parts 5 and 6 (the supply and the direction) are not made:** they steer the next run, and
+  the final coins never steer the research.
+- **(c) The same as (a), for the version on the portfolio coins** (its common records), side by side with (a); the
+  version's own analysis on the portfolio coins is `portfolio_analysis/<v>/analysis.md`.
+
+**The workflow's bar, as information:** Sharpe after costs above 0 and above holding's (step 11's bar, on the final
+coins), shown "met" or "not met". It decides nothing.
+
+**The decision:** the record says "result; the operator decides go or no-go" and holds a field `decision`
+(`go_or_no_go`, `by`, `date`, `why`), empty when the test ends, filled by hand by the operator. `live_preparation/`
+stage 0 reads it.
+
+**After the test:** step 13 (`../../common/data_use.md`): **the final group is redrawn**, by `../../common/coins.md`'s
+rule (one coin per category, at least 4 years of data, a new seed), an act of the operator (or of a session on the
+operator's go), written in `coins.md` and `coins.py` (`FINAL`); the final test never redraws it. **The research does
+not restart by itself:** the final test starts no run and never starts the research loop (`../research_loop/`); the
+operator restarts it.
 
 ## What a run adds to the portfolio (next steps A8, 2026-11-27; `helper/addition.py`)
 **The question:** did this run, or this batch (a list of runs), make the portfolio better? A run is judged by the
@@ -143,7 +188,8 @@ Versions by rule (steps 10 to 12): the same folder, `boxes.csv` read on the comm
 their lines in INDEX.md's second table ("Versions by rule"); `measured_again.json` when a version built before a
 change of measure is measured again by the current one (`update.py --measure-again`: its strategies and weights as
 stored, its `measures.json` untouched); `additions/<name>.md`, what a run or batch adds (A8);
-`final_tests/<final group>.json`, one per final group;
+`final_tests/<final group>.json`, one per final group (with the operator's decision, filled by hand), and
+`final_tests/<final group>/` (`report.md`, `analysis/`: the report, "The final test" above);
 the final records in `04_backtest/<run>/<final group>/backtests/<plan id>/` (per coin, made by step 9's runner
 `common_record.backtest` with the final coins, joined 2026-11-27: one runner for steps 9 and 12), with the book's chart
 file over the final coins.
@@ -174,7 +220,10 @@ Holding from the data files (A10), the return at a 20 % fall (A11) and what a ru
 (`helper/test_update.py`, `helper/test_addition.py`); v3 and v4 measured again, nights 7 to 9 read; status 2026-11-27:
 built (`../../runs/BUILD_A8_A10.md`).
 
+The final test's plan rule, refusal and report (2026-12-02, `helper/test_update.py`; the whole test end to end on
+three portfolio coins standing in for the final group: `../../runs/FINAL_TEST_REPORT_BUILD_RUN.md`).
+
 ## What this function does not do
 It does not change a strategy, choose ideas (step 7 and `select_next` never read it), read the unseen results to
-choose, move money by the day (parked), or trade (the portfolio layer, P5); nor, after the final test, draw the next
-final group (step 13).
+choose, move money by the day (parked), or trade (the portfolio layer, P5); decide go or no-go after the final test (the operator does); nor, after it, draw
+the next final group (step 13) or restart the research.

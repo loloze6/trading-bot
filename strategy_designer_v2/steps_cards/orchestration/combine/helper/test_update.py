@@ -50,11 +50,27 @@ def chart(w, records, run, rid, value, coins=COINS):
                              "forecast": 0.0, "position": 0.5, "value": value(c)}) for c in coins]).to_csv(d / "chart_bars.csv.gz", index=False)
 
 
-def add_book(w, n, kind="paying", common=True, value=None, rid=None, step5="confirmed"):
+def plan_files(w, run, rid, config, plan=True, record=False):
+    """A book's plan and config (03_test_plan), its step 5 measure.py (05_verification) and, with record=True, its
+    record's config (04_backtest), as common_record.find_plan looks for them."""
+    root = w["root"]
+    if plan:
+        (root / "03_test_plan" / run / "plans").mkdir(parents=True, exist_ok=True)
+        (root / "03_test_plan" / run / "plans" / f"{rid}.md").write_text("---\n---\n")
+        (root / "03_test_plan" / run / "plans" / f"{rid}_config.json").write_text(json.dumps(config))
+        (root / "05_verification" / run / "verdicts" / rid).mkdir(parents=True, exist_ok=True)
+        (root / "05_verification" / run / "verdicts" / rid / "measure.py").write_text("def measure(bars): pass\n")
+    if record:
+        (root / "04_backtest" / run / "backtests" / rid).mkdir(parents=True, exist_ok=True)
+        (root / "04_backtest" / run / "backtests" / rid / "config.json").write_text(json.dumps(config))
+
+
+def add_book(w, n, kind="paying", common=True, value=None, rid=None, step5="confirmed", run="x_run", plan=True):
     """Register book n, with its common record unless common=False (`rid`: its plan id, by default its own idea;
-    `step5`: step 5's answer on its common record)."""
-    run, rid = "x_run", rid or f"{n:03d}-01_book-{n}_1d"
+    `step5`: step 5's answer on its common record; `plan`: its plan in its own run, else none)."""
+    rid = rid or f"{n:03d}-01_book-{n}_1d"
     rng = np.random.default_rng(100 + n)
+    plan_files(w, run, rid, {"book": n}, plan=plan)
     value = value or (lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * rng.standard_normal(N)))
     if common:
         chart(w, "common", run, rid, value)
@@ -196,12 +212,20 @@ def test_measure_again_adds_a_file_and_leaves_the_version_as_built(world):
     assert json.loads((folder / "measured_again.json").read_text())["ready"] == m["ready"]
 
 
-def fake_run_book(w, seen):
-    """In place of step 4: the book's chart file on the final coins, after checking the record was written first."""
-    def run(r, python):
-        rec = json.loads(ft.mark().read_text())
+def fake_run_book(w, seen, plans=None):
+    """In place of step 4: the book's chart files on the final coins (two trades a coin: one closed inside the window,
+    one forced at its last bar), after checking the record was written first; `plans` collects the plan it was given."""
+    def run(r, plan, python, coin_list=None):
+        rec = json.loads(ft.mark(coin_list).read_text())
         seen.append(rec["status"])
-        chart(w, ft.group(), r["run"], r["id"], lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * np.random.default_rng(7).standard_normal(N)))
+        if plans is not None:
+            plans.append(plan)
+        g = ft.group(coin_list)
+        chart(w, g, r["run"], r["id"], lambda c: 1000 * np.cumprod(1 + 0.002 + 0.01 * np.random.default_rng(7).standard_normal(N)))
+        days = w["days"].strftime("%Y-%m-%d")
+        pd.DataFrame([{"coin": c, "window": "w1", "entry_time": days[1], "exit_time": e, "direction": 1, "entry_price": 1,
+                       "exit_price": 1, "realized_return": 0.0} for c in COINS for e in (days[10], days[-1])]).to_csv(
+            w["root"] / "04_backtest" / r["run"] / g / "backtests" / r["id"] / "chart_trades.csv.gz", index=False)
         return COINS
     return run
 
@@ -225,10 +249,10 @@ def test_the_final_test_refuses_a_version_not_ready_and_a_used_group(world, monk
     rec = ft.final_test("v4", "python3", run_book=fake_run_book(world, seen))
     assert seen and set(seen) == {"started"}                 # the record existed before every run
     saved = json.loads(ft.mark().read_text())
-    assert saved["status"] == "done" and saved["version"] == "v4" and saved["go"] == rec["go"]
+    assert saved["status"] == "done" and saved["version"] == "v4"
     assert saved["measures_expected"]["step 11 on the portfolio coins"]["this version"]["sharpe"] is not None
     m = json.loads((world["func"] / "portfolios" / "v4" / "measures.json").read_text())
-    assert m["final_test"]["go"] == rec["go"] and m["final_test"]["this version"]["coins"] == COINS
+    assert m["final_test"]["this version"]["coins"] == COINS
     assert f"| {ft.group()}: " in (world["func"] / "portfolios" / "INDEX.md").read_text()
 
     with pytest.raises(SystemExit, match="already made"):    # once per final group
@@ -238,7 +262,7 @@ def test_the_final_test_refuses_a_version_not_ready_and_a_used_group(world, monk
 def test_a_final_test_that_fails_still_uses_the_group(world):
     add_book(world, 1); add_book(world, 2)
     up.update(world["data"])
-    def broken(r, python):
+    def broken(r, plan, python, coin_list=None):
         raise RuntimeError("the engine stopped")
     with pytest.raises(RuntimeError):
         ft.final_test("v3", "python3", run_book=broken)
@@ -257,6 +281,72 @@ def test_the_final_test_refuses_a_version_whose_strategies_left_the_register(wor
     with pytest.raises(SystemExit, match="no longer in the register"):
         ft.final_test("v3", "python3", run_book=fake_run_book(world, []))
     assert not ft.mark().exists()
+
+
+def two_books_one_plan_elsewhere(w):
+    """Book 1 with its plan in its own run; book 2 in a run that reran another run's plan (as paying_rerun_run): no
+    plan there, its record's config equal to the plan's config in src_run (common_record.find_plan)."""
+    a = add_book(w, 1)
+    rid = "002-01_book-2_1d"
+    b = add_book(w, 2, rid=rid, run="rerun_run", plan=False)
+    plan_files(w, "rerun_run", rid, {"book": 2}, plan=False, record=True)
+    plan_files(w, "src_run", rid, {"book": 2})
+    return a, b
+
+
+def test_the_final_test_finds_each_plan_as_step_9_and_reports_and_leaves_the_decision_to_the_operator(world, monkeypatch):
+    """The operator, 2026-12-02: the plans found as step 9 finds them; the report: (a) step 6's checks on the
+    portfolio on the final coins, (b) the analysis on the final records in the test's own folder (no direction),
+    (c) step 6's checks on the portfolio coins; the workflow's bar as information; the decision left to the operator;
+    nothing else started. The final group stood in for by the two hand-made coins (`coin_list`)."""
+    a, b = two_books_one_plan_elsewhere(world)
+    name, _ = up.update(world["data"])
+    started = []
+    real_run = ft.subprocess.run
+    monkeypatch.setattr(ft.subprocess, "run", lambda cmd, *x, **k: started.append(cmd) or real_run(cmd, *x, **k))
+    seen, given = [], []
+    rec = ft.final_test(name, "python3", run_book=fake_run_book(world, seen, given), coin_list=COINS, data=world["data"])
+    g = ft.group(COINS)
+    assert g == "final_AUSD-BUSD" and ft.mark(COINS).exists() and not ft.mark().exists()
+    assert sorted(Path(x).parts[-3] for x in given) == ["src_run", "x_run"]           # book 2's plan from src_run
+    assert rec["plans"][b] == {"plan": f"03_test_plan/src_run/plans/002-01_book-2_1d.md",
+                               "measure": "05_verification/src_run/verdicts/002-01_book-2_1d/measure.py",
+                               "found_in": ["src_run"]}
+    saved = json.loads(ft.mark(COINS).read_text())
+    assert saved["says"] == "result; the operator decides go or no-go" and "go" not in saved
+    assert saved["decision"] == {"go_or_no_go": None, "by": None, "date": None, "why": None}
+    assert saved["workflow_bar"]["met"] == ft.bar_met(saved["result"]) and saved["workflow_bar"]["decides"].startswith("nothing")
+    keys = [k for k, _, _ in ft.cp.MEASURES]
+    for part in ("final_coins", "portfolio_coins"):                                 # (a) and (c)
+        r = saved["report"][part]
+        assert [x["measure"] for x in r["checks"]] == keys
+        assert all({"value", "threshold", "comparison", "passed"} <= set(x) for x in r["checks"])
+    fin = saved["report"]["final_coins"]
+    assert abs(fin["checks"][0]["value"] - saved["result"]["this version"]["sharpe"]) < 1e-3   # one portfolio, one Sharpe
+    assert fin["informative"]["trades"] == 2 * len(COINS)       # 2 books x 2 coins x 1 trade (the forced close not counted)
+    assert fin["checks"][4]["value"] == 4 / fin["informative"]["coin_days"]
+    out = world["func"] / "final_tests" / g                                          # (b), in the test's own folder
+    assert {p.name for p in (out / "analysis").iterdir()} == {"analysis.md", "periods.csv", "contributions.csv.gz"}
+    assert "Parts 5 and 6" in (out / "analysis" / "analysis.md").read_text()
+    text = (out / "report.md").read_text()
+    assert "the operator decides go or no-go" in text and "(a) final coins" in text and "(c) portfolio coins" in text
+    m = json.loads((world["func"] / "portfolios" / name / "measures.json").read_text())
+    assert m["final_test"]["says"] == saved["says"] and "go" not in m["final_test"]
+    assert "the operator decides" in (world["func"] / "portfolios" / "INDEX.md").read_text()
+    assert all(c[:2] == ["git", "rev-parse"] for c in started)                         # nothing else started
+
+
+def test_a_version_with_a_plan_not_found_is_refused_before_the_mark(world):
+    """FINAL_TEST_PREP_RUN, finding 1: a plan read at run time and missing would stop the test half-way, the group used."""
+    add_book(world, 1)
+    rid = "002-01_book-2_1d"
+    add_book(world, 2, rid=rid, run="rerun_run", plan=False)
+    plan_files(world, "rerun_run", rid, {"book": 2}, plan=False, record=True)        # no run holds its plan
+    name, _ = up.update(world["data"])
+    assert json.loads((world["func"] / "portfolios" / name / "measures.json").read_text())["ready"] is True
+    with pytest.raises(SystemExit, match="plan of 1 strategies cannot be found"):
+        ft.final_test(name, "python3", run_book=fake_run_book(world, []))
+    assert not ft.mark().exists() and not (world["func"] / "final_tests").exists()
 
 
 def test_the_final_windows_are_step_9s_past_each_coins_first_90_days(tmp_path):
