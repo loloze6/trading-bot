@@ -49,7 +49,7 @@ contract's rule 4 lists its readers; `test_no_step_3_to_6_code_nor_the_engine_re
 
 ## Reading
 ### P1, the tests
-TESTS
+The cards' tests: **308 passed** (pinned venv, pandas 2.3.3; before the build 301: 7 new).
 
 New tests: `common/test_regime.py` (the verdicts on hand-made states, trend and agitation and both; the cut at the
 record's last bar; the guard), `orchestration/portfolio_analysis/helper/test_regime_or_strategy.py` (a hand-made record:
