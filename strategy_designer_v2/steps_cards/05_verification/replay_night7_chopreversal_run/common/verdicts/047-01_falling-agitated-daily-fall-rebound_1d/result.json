@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, bars with forecast > 0",
+    "value": 0.00021139937677016194,
+    "statistic": {
+      "name": "slope t, SE clustered by day",
+      "value": 0.7093313552174285
+    },
+    "threshold": "confirm: day-clustered slope t >= 2 and forecast-weighted mean excess return > 0; reject: t <= -2; otherwise inconclusive; at least 100 cases on at least 50 distinct days"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return > 0",
+    "value": 0.0030298834517092817,
+    "passed": true
+  },
+  "counts": {
+    "down-day cases": 2080,
+    "distinct days": 727
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.709 (below 1), 2080 cases (30 needed).",
+  "reading": "The situation is a bar whose raw one-day return (day_fall last_history_value, price return where not recorded) is below 0 with forecast > 0; cases are bars with forecast > 0 and a next close in the same window, pooled over all coins, the coin's mean daily return taken over all its in-window daily returns, and the slope's day-clustered SE uses the CR1 small-sample factor G/(G-1)*(N-1)/(N-K).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2109,
+    "in_regime": 2109,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.709 (below 1), 2080 cases (30 needed)",
+    "t_in_idea_direction": 0.7093313552174285,
+    "cases": 2080
+  }
+}
