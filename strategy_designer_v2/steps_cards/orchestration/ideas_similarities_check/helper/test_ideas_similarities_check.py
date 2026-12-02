@@ -128,7 +128,7 @@ def test_confirmed_books_are_compared_with_the_paying_books_and_a_repair_with_it
         pb.add(make_book(steps, run, "q-01_unclear_1d", "inconclusive", "not profitable enough", curve(x)), run, root=reg, steps=steps)
     kinds = {r["id"]: r["kind"] for r in pb.books(reg)}
     assert kinds == {"p-01_pay_1d": "paying", "c-01_real_1d": "confirmed", "c-01_real.d1_repair_1d": "confirmed"}
-    assert (reg / "returns" / "t_run__p-01_pay_1d.csv.gz").exists() and (reg / "returns" / "confirmed" / "t_run__c-01_real_1d.csv.gz").exists()
+    assert (reg / "returns" / "t_run__p-01_pay_1d.csv.gz").exists() and (reg / "returns" / "t_run__c-01_real_1d.csv.gz").exists()   # every book's returns in one place, committed (operator, 2026-12-02)
     p = pb.comparison("t_run__p-01_pay_1d", reg)
     assert [o["other"]["id"] for o in p["others"]] == [] and p["parent"] is None        # paying books compare with paying books only
     r = pb.comparison("t_run__c-01_real.d1_repair_1d", reg)

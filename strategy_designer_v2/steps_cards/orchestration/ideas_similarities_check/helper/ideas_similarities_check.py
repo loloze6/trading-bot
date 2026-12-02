@@ -132,11 +132,10 @@ def compare(new, other, hours):
 
 
 def returns_file(k, root=REGISTER):
-    """A held book's returns (paying, or in the portfolio) are committed (`returns/`), so any session compares with it; a
-    confirmed book's are kept local (`returns/confirmed/`, ignored by git: 89 hourly confirmed books would weigh about
-    90 MB) and rebuilt from its record when missing."""
-    f = root / "returns" / f"{k}.csv.gz"
-    return f if f.exists() else root / "returns" / "confirmed" / f"{k}.csv.gz"
+    """Every book's returns, whatever its kind (`returns/<key>.csv.gz`), committed when the book enters the register
+    (operator, 2026-12-02, option A), so that any session, a fresh container included, compares every book from the
+    clone alone. Rebuilt from its record only when missing (a book added before the rule, on a machine with its bars)."""
+    return root / "returns" / f"{k}.csv.gz"
 
 
 def series(k, timeframe, root=REGISTER, column="book"):
@@ -256,8 +255,7 @@ def add(record, run, root=REGISTER, steps=STEPS):
     if any(r["id"] == rid for r in rows):
         print(f"{rid}: a later record of this idea is already in the register; not added")
         return None
-    f = root / "returns" / (f"{row['key']}.csv.gz" if kind == "paying" else f"confirmed/{row['key']}.csv.gz")
-    write_returns(record, bar, f)
+    write_returns(record, bar, returns_file(row["key"], root))
     write_books(rows + [row], root)
     return row
 
@@ -273,7 +271,7 @@ def leave_by_rule(root=REGISTER, steps=STEPS):
         write_books([r for r in rows if r not in gone], root)
         for r in gone:
             for f in (root / "comparisons" / f"{r['key']}.json", root / "comparisons" / f"{r['key']}.md",
-                      root / "returns" / f"{r['key']}.csv.gz", root / "returns" / "confirmed" / f"{r['key']}.csv.gz"):
+                      returns_file(r["key"], root)):
                 f.unlink(missing_ok=True)
     return [r["key"] for r in gone]
 

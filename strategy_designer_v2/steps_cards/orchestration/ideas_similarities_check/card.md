@@ -30,8 +30,7 @@ books that make money on the same bars are one bet taken twice.
   (`register/held.json`, written from topic 44's fixed portfolio).
 
 ## Output
-- The book added to the register: its bar returns (one small file; committed for a held book, local for any other
-  confirmed one) and its line, with its kind.
+- The book added to the register: its bar returns (one small file, committed for every book, below) and its line, with its kind.
 - Its comparison with every held book of the register (and, for a repair, with its parent) and with holding its coins:
   `<id>.json` and `<id>.md`, one line in the register's `COMPARISONS.md` (its paying books, then its confirmed books from
   the least explained).
@@ -107,9 +106,15 @@ orchestration/ideas_similarities_check/
     COMPARISONS.md             one line per book: its nearest relative, share explained, who leads, what is left (t)
     REGIME_MAP.md             the regime map (common/regime.md): per regime, the paying books specialised in it
 ```
-The bar returns of the held books are committed (about 1.3 MB per hourly book, 7 significant digits): the records' bars
-are kept local only, and a new session must find what it compares with; any other confirmed book's are kept local
-(`returns/confirmed/`) and rebuilt from its record when missing.
+**Every book's returns are kept with the register, in git, from the day the book enters it** (operator, 2026-12-02,
+option A; `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). In business words: a book's returns are what the register
+compares, so whoever rebuilds the register (a fresh session, `night_merge`, the research loop) must find them in the
+clone, for a paying book and a confirmed one alike; a book whose returns are nowhere cannot be compared, and the rebuild
+stops on it. Why it is a record that stays small: it is the summary of a backtest, one row per period (day, 4 hours or
+hour) and its return, 7 significant digits, not the backtest itself (the window bars and trades stay local): about
+36 KB for a daily book, 0.26 MB for a 4-hour one, 1 MB for an hourly one (its hours, 4-hour blocks and days), smaller
+than the chart file it is drawn from. The record's bars stay local only. A book's returns are rebuilt from its record
+only when missing (a book entered before the rule, on a machine that has its bars).
 
 ## Who calls it, and when
 - **`run_idea`** (operator, 2026-11-22; topic 41), after step 6 and the chart files, for every idea step 5 confirmed, its
