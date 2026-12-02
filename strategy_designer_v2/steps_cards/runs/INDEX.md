@@ -83,6 +83,7 @@ question answered from records or by the backtest), **build record** (what a bui
 | measure | `REGIME_REPLAY_RUN.md` | The regime replay (night of 2026-11-30 to 12-01): the 466 past ideas on the merged workflow (new regime, step 6 on the days of the regime), their records kept; no model call |
 | run | `REPLAY_FOLLOWUP_RUN.md` | REPLAY_FOLLOWUP (2026-12-01): do the replay's paying books, judged real and run on the common data, raise the portfolio on calendar days? (74 pay, 25 real, 11 hold on 25 coins, 5 enter; not better at equal risk; step 6's pandas fault found and fixed) |
 | measure | `PORTFOLIO_RULES_QUICK_RUN.md` | Quick calculation (2026-12-01): the portfolio on one generation of strategies (the 97 naming no market + the replay's 25), rule 3 dropped, rule 4 on the shared box's days at bars 0.5 to 0.8; the 25 alone; nothing published |
+| build | `REGISTER_ONE_GENERATION_RUN.md` | REGISTER_ONE_GENERATION (2026-12-01): the register reads one generation of strategies, by rule (written before the rebuild) |
 | build | `REGIME_CONTRACT_RUN.md` | REGIME_CONTRACT (2026-11-30): the regime declared once, computed once in the record, read everywhere (written before the proofs) |
 | build | `A18_BUILD_RUN.md` | A18_BUILD (2026-11-30): step 6 judges a strategy on the days of its regime, and its proofs (written before the proofs) |
 | build | `B23_BUILD_RUN.md` | B23 built (2026-11-29): the regime in the workflow, and its proofs (written before the proofs) |
