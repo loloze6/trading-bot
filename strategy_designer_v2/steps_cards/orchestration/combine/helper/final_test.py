@@ -186,7 +186,8 @@ def report_text(rec, an):
     fi, bi = (final or {}).get("informative", {}), (base or {}).get("informative", {})
     for k in ("yearly", "worst_fall", "daily_standard_deviation", "holding_sharpe", up.AT_FALL, "worst_window_left_out",
               "days", "coin_days", "trades", "windows"):
-        show = lambda d: (f"{d[k]['yearly']:+.1%} (x {d[k]['scale']})" if k == up.AT_FALL and d.get(k) else fmt(d.get(k)))
+        show = lambda d: (f"{d[k]['yearly']:+.1%} (x {d[k]['scale']})" if k == up.AT_FALL and d.get(k) else
+                          f"{d[k]:+.1%}" if k in ("yearly", "worst_fall") and d.get(k) is not None else fmt(d.get(k)))
         out.append(f"| {k.replace('_', ' ')} | {show(fi)} | {show(bi)} |")
     out += ["", f"Coins: (a) {len(fi.get('coins', []))}, (c) {len(bi.get('coins', []))}.", "",
             "## (b) The portfolio's analysis on the final records (`analysis/analysis.md`)", ""]

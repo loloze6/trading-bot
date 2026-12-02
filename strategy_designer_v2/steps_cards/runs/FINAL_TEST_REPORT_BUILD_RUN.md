@@ -34,5 +34,37 @@ the final group used, it must report enough for the operator to decide, and it m
 | `portfolio_analysis/helper/analyse_portfolio.py` | `records` (default `common`): on a final group's records, parts 1 to 4, written only in the folder given |
 | `combine/helper/test_update.py` | plans in the fixture; the report and the decision; a plan in another run; a plan not found refused before the mark |
 
-## Reading
-(below, after the proofs)
+## Reading: which expected outcome happened (counts)
+| Expected | Happened |
+|---|---|
+| 1. the plan rule | **yes.** End to end (below): the four books' plans found by `find_plan`, `001-01` in `validation_run`, `018-05` in `night3_1h_run` (written in the record, `plans`, with `found_in`); the 1h book ran on its plan from `night3_1h_run`. A version holding a book whose plan no run holds (`nowhere_run`): `refusal` names it, `final_test` exits before the mark, no `final_tests_vU/` folder written. Hand-made tests: the same two cases. |
+| 2. the report | **yes, every part.** (a) and (c): the five measures with value, bar, passed, side by side; (b) `analysis/` holds `analysis.md`, `periods.csv`, `contributions.csv.gz`, and no `supply.csv` nor `direction.json`; `portfolio_analysis/` untouched (written only to the folder given; a call with none refuses). |
+| 3. the decision | **yes.** `says`: "result; the operator decides go or no-go"; `workflow_bar.met` shown, `decides`: "nothing: information"; `decision` all empty; no `go` key in the record nor in `measures.json`; the INDEX line ends "the operator decides". Hand-made test: the only command started is `git rev-parse` (no run, no research loop). |
+| 4. no change elsewhere | **yes.** Step 6, old code (this branch's start) against new on the same records, every file compared (`diff -r`): identical, 20 checks and the index (36 local records with bars, none holding a final coin; 16 share a name with another record and were overwritten in the same order by both). The analysis of v8, old against new (`--out`), 5 files: identical. |
+| 5. the cards' tests | see the last line |
+
+**The end-to-end proof** (`final_test_report_build/proof_e2e.py`; its small outputs beside it: `summary.json`, `report.md`, `analysis.md`): a stand-in steps folder in the scratch space (links to the real plans, verdicts and common records, read only; its own register copy, portfolios and `final_tests/`); a hand-made version `vT` of four v8 books at v8's weights (074-01.b1.d2 1d, 030-03 d1 1d, and the two `paying_rerun_run` books 001-01 c1 1d and 018-05 b1 1h); **BTC, ETH, LTC standing in for the final group** (`coin_list`), the real engine through `common_record.backtest`. Records: 11,684 bars for each 1d book, 266,319 for the 1h one; 8,602 trades counted (forced closes out).
+
+| Measure (vT, 4 books) | Bar | (a) the 3 stand-in coins | (c) the 25 portfolio coins |
+|---|---|---|---|
+| Sharpe | above 0 | 1.70 | 1.92 |
+| Sharpe minus holding's | above 0 | 0.61 | 0.86 |
+| Lowest Sharpe, one window left out | above 0 | 1.57 | 1.75 |
+| Calmar | above 0.75 | 1.67 | 2.20 |
+| Trades per day | at least 0.01 | 0.74 | 0.59 |
+
+(b) on the stand-in coins: 10 weak windows of 32. **These numbers prove the mechanics only:** BTC, ETH and LTC are portfolio coins, so (a) here is not new data and says nothing about v8.
+
+## Step back
+The final test can now be started on v8 without stopping half-way on a plan, and it ends on a report, not a verdict.
+One thing remains open from `FINAL_TEST_PREP_RUN.md` (finding 2): the hourly and 4h files end 2025-12-31, so the 1h
+and 4h books have no bars in w31 and w32 on any coin; to decide before the test (designer, operator).
+
+## Untested
+- The final test on the real final coins (by the brief: not run, no final coin read).
+- `report.md`'s formatting of the yearly return and worst fall as percentages was changed after the proof (a display
+  change; the copy beside this file shows the earlier raw fractions); the hand-made tests cover the new text.
+- The record's commit is empty in the proof (the stand-in folder is not a git repository); in the real test it is read
+  in `steps_cards/`.
+- The analysis's category columns on the final records read the same category files as on the portfolio coins; not
+  compared separately.
