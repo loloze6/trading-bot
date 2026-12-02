@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar forward return on forecast (grid bars with forecast > 0, pooled)",
+    "value": 0.0014758476078973552,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.2196085295030619
+    },
+    "threshold": "slope > 0 with day-clustered t >= 2 (confirm, with supporting check); slope < 0 with t <= -2 (reject); at least 100 grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, upper half of forecasts minus lower half",
+    "value": 0.020546689973939755,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a positive forecast": 387,
+    "days of the cases": 181,
+    "active bars": 2053
+  },
+  "decided_by": "The slope has |t| < 2 (inconclusive rule).",
+  "reading": "Situation = raw scaled_rise > 0 on the long side (sign recomputed from the 1-day return where not recorded); coin mean = mean 5-bar return over all grid bars of all its windows; t is an OLS cluster-robust t by UTC day (CR1 correction); halves = cases sorted by forecast (ties by coin, time), lower and upper floor(n/2), middle case dropped when n is odd; no extra regime filter is applied beyond forecast > 0; the plan's '<100 cases' rule is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2053,
+    "in_regime": 2053,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.220 (not below 1), 181 cases (30 needed)",
+    "t_in_idea_direction": 1.2196085295030619,
+    "cases": 181
+  }
+}

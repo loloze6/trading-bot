@@ -7,3 +7,4 @@
 034-02_rising-break-swings-continues_1d: profitable enough [Sharpe 1.643; Sharpe minus holding's Sharpe 0.6647; Calmar 1.127]
 035-01.b1_calm-market-nearness-to-high_1d: profitable enough [Sharpe 1.173; Sharpe minus holding's Sharpe 0.8293; Calmar 1.273]
 040-01_rising-swing-scaled-weeks-rise-continues_1d: profitable enough [Sharpe 1.676; Sharpe minus holding's Sharpe 0.6975; Calmar 1.744]
+038-01_calm-swing-scaled-rise-continues_1d: not profitable enough [Sharpe 0.8375; Sharpe minus holding's Sharpe 0.494; Calmar 0.6287]

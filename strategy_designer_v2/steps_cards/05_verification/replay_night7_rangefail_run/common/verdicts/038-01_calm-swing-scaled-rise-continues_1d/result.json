@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar excess return on forecast (grid bars with forecast > 0)",
+    "value": 0.0005480851112791147,
+    "statistic": {
+      "name": "OLS slope t, date-clustered",
+      "value": 0.9301340067673493
+    },
+    "threshold": "confirm if slope t >= 2 and mean excess return > 0; reject if slope t <= -2; else inconclusive; at least 100 grid cases with forecast > 0"
+  },
+  "supporting_check": {
+    "name": "mean 5-bar excess return on grid bars > 0",
+    "value": -0.0002232054169272077,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with forecast > 0": 1711,
+    "dates of those cases": 375
+  },
+  "decided_by": "Slope t = 0.93 lies between -2 and 2: inconclusive by the plan's rule. No effect (common/verdicts.md): t in the idea's direction +0.930 (below 1), 375 cases (30 needed).",
+  "reading": "Situation = raw scaled_rise value > 0 (a 5-day rise) with forecast > 0 (long), falling back to the in-window 5-day price return sign where the raw value is not recorded; the coin's mean 5-bar return is the mean of its non-overlapping grid returns (positions 0,5,10,... of each window) over all its windows; the grid is not filtered by regime beyond forecast > 0; 'cases on the same date pooled' is read as a date-clustered standard error of the OLS slope (per-date sums of centred-forecast x residual, with G/(G-1) correction); the plan's 'fewer than 100 grid cases' minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 8518,
+    "in_regime": 8518,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.930 (below 1), 375 cases (30 needed)",
+    "t_in_idea_direction": 0.9301340067673493,
+    "cases": 375
+  }
+}

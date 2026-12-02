@@ -7,3 +7,4 @@
 034-02_rising-break-swings-continues_1d: confirmed (fit: exact) [main: 0.043835; t of the weighted mean, cases of one day taken together 4.5021; cases 753, distinct days 485]
 035-01.b1_calm-market-nearness-to-high_1d: inconclusive (fit: exact) [main: 0.00168795; slope t (day-clustered) 1.61901; grid cases 3375, distinct days 507]
 040-01_rising-swing-scaled-weeks-rise-continues_1d: inconclusive (fit: exact) [main: 0.00304005; slope t (day-clustered) 1.04963; grid cases with forecast > 0 619, distinct days 161]
+038-01_calm-swing-scaled-rise-continues_1d: no effect (fit: exact) [main: 0.000548085; OLS slope t, date-clustered 0.930134; grid cases with forecast > 0 1711, dates of those cases 375]

@@ -3,6 +3,7 @@
 058-02.b1.b2.b1.b2.b2.e1_calm-range-edge-short-continuation_1d: inconclusive (fit: exact) [main: 1.49762; day-clustered OLS slope t 1.49762; grid cases 8588, distinct days 1297]
 058-02.b1.b2.b1.b2.b2.e2_choppy-calm-edge-continuation_1d: no effect (fit: exact) [main: 0.000166641; t of the OLS slope, standard errors clustered by day 0.410841; grid cases 820, days of the cases 311, active bars 4231]
 058-02.b1.b2.b1.b2.b2_calm-range-edge-continuation_1d: no effect (fit: exact) [main: 0.00335193; t, cases of one day pooled 0.711971; grid cases 3373, distinct days 507]
+058-02.b1.b2.b1.b2_calm-market-range-position_1d: no effect (fit: exact) [main: 0.000231464; OLS slope t, day-clustered 0.710052; non-overlapping in-profile cases 3375, distinct days 507]
 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d: no effect (fit: exact) [main: 0.00261149; t of the weighted mean, cases of one day pooled 0.9945; cases 2080, distinct days 727]
 066-02_falling-agitated-year-scaled-fall-rebound_1d: no effect (fit: adapted) [main: 0.000196891; slope t, cases of one day pooled (clustered by day) 0.873657; bars with forecast > 0 2080, distinct days 727]
 058-02.b2.b1_calm-range-continuation-more-coins_1d: no effect (fit: exact) [main: 0.000166641; slope t, day-clustered 0.411092; grid cases with a nonzero forecast 820, distinct days 311]

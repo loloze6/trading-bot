@@ -4,3 +4,4 @@
 077-01_choppy-calm-swing-rise-carries_1d: profitable enough [Sharpe 1.137; Sharpe minus holding's Sharpe 0.958; Calmar 1.491]
 077-01.b1.b1.b1_extreme-swing-scaled-moves-carry_1d: profitable enough [Sharpe 0.8837; Sharpe minus holding's Sharpe 0.7051; Calmar 0.8338]
 077-01.b1.b1_graded-swing-rise-carries-on_1d: profitable enough [Sharpe 0.9746; Sharpe minus holding's Sharpe 0.7959; Calmar 0.9342]
+067-01.b1.b1.b2.b1_calm-choppy-stretch-carry_1d: not profitable enough [Sharpe 0.6764; Sharpe minus holding's Sharpe 0.4978; Calmar 0.3793]

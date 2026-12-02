@@ -4,3 +4,4 @@
 077-01_choppy-calm-swing-rise-carries_1d: inconclusive (fit: exact) [main: 0.0171618; t of the mean, cases grouped by day 1.38402; case-days 160, cases 225]
 077-01.b1.b1.b1_extreme-swing-scaled-moves-carry_1d: no effect (fit: adapted) [main: 0.0156876; t of weighted mean, cases of one day together 0.955855; grid cases 583, distinct days 223]
 077-01.b1.b1_graded-swing-rise-carries-on_1d: inconclusive (fit: exact) [main: 0.00177984; t with deviations summed per day 1.37229; grid cases with forecast > 0 315, distinct days of grid cases with forecast > 0 139, in-profile grid cases 587]
+067-01.b1.b1.b2.b1_calm-choppy-stretch-carry_1d: inconclusive (fit: exact) [main: 0.00096486; OLS slope t, clustered by day 1.12621; grid cases with a nonzero forecast 403, long cases 214, short cases 189, days 154]

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "day-clustered t of the slope of 21-bar excess return (over normal drift) on forecast, grid cases with forecast > 0",
+    "value": 0.6575242836840592,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.6575242836840592
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess > 0; reject: slope t <= -2 or mean excess t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 21-bar excess return of cases > 0",
+    "value": -0.017210075403668455,
+    "passed": false
+  },
+  "counts": {
+    "cases": 74,
+    "distinct days": 37
+  },
+  "decided_by": "Inconclusive: the slope's t (0.66) is between -2 and 2 and no giveback. No effect (common/verdicts.md): t in the idea's direction +0.658 (below 1), 74 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 21, 42, ... of each window) with forecast > 0 and a full 21-bar forward return in the window; normal drift is the coin's mean non-overlapping 21-bar return over all its windows; slope and mean t use day-clustered standard errors (cluster sums per calendar day, with the G/(G-1) correction); the plan's minimum of 30 cases over 20 days, if not reached, gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2253,
+    "in_regime": 2253,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.658 (below 1), 74 cases (30 needed)",
+    "t_in_idea_direction": 0.6575242836840592,
+    "cases": 74
+  }
+}

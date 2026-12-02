@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the drift-adjusted 10-bar forward return on the forecast",
+    "value": 0.0009648603740699145,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.1262084720385814
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and both sides carry; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "carry on both sides (smaller of long mean and sign-flipped short mean of drift-adjusted return)",
+    "value": 0.012067482454602175,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a nonzero forecast": 403,
+    "long cases": 214,
+    "short cases": 189,
+    "days": 154
+  },
+  "decided_by": "The slope has |t| < 2.",
+  "reading": "Grid = bars 0,10,20,... of each window with the 10-bar return inside the window; the coin's mean 10-bar return is the mean over that grid in all its windows; the slope is OLS with intercept and its t uses standard errors clustered by UTC day (with the usual G/(G-1)*(n-1)/(n-2) correction); each side's carry is its mean drift-adjusted return (sign-flipped for shorts) above 0; too few cases gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 4231,
+    "in_regime": 4231,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.126 (not below 1), 189 cases (30 needed)",
+    "t_in_idea_direction": 1.1262084720385814,
+    "cases": 189
+  }
+}

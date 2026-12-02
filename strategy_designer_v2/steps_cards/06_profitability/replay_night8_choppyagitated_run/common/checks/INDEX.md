@@ -4,3 +4,4 @@
 059-01.b1.b1.d1.b1.b2.d2_choppy-calm-rise-month-up_1d: not profitable enough [Sharpe 0.6785; Sharpe minus holding's Sharpe 0.4998; Calmar 0.5056]
 059-01.b1.b1.d1_choppy-calm-swing-scaled-rise_1d: not profitable enough [Sharpe 0.7707; Sharpe minus holding's Sharpe 0.5921; Calmar 0.5344]
 059-01.b1.b1.d2_choppy-calm-rise-up-month_1d: profitable enough [Sharpe 0.9816; Sharpe minus holding's Sharpe 0.803; Calmar 0.8567]
+059-01.b1.b1.d1.b1_choppy-calm-rise-three-weeks_1d: not profitable enough [Sharpe 0.6288; Sharpe minus holding's Sharpe 0.4501; Calmar 0.3354]
