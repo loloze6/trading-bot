@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean signed excess 5-bar return",
+    "value": 0.0033519307653300276,
+    "statistic": {
+      "name": "t, cases of one day pooled",
+      "value": 0.711971463903288
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and convexity check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper minus lower half: mean signed excess per unit |raw position|",
+    "value": 0.00046053953796941613,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 3373,
+    "distinct days": 507
+  },
+  "decided_by": "The t of the weighted mean signed excess return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.712 (below 1), 3373 cases (30 needed).",
+  "reading": "Situation side taken as the sign of the raw 20-day range position (positive = long, negative = short), recomputed from prices where unrecorded; the coin's mean 5-bar return is over all its grid bars in all windows; the day-pooled t uses per-day summed weighted deviations with a G/(G-1) correction; the supporting check splits cases into |raw| >= median (upper) and < median (lower) and compares mean signed excess divided by mean |raw| in each half; unmet minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 17372,
+    "in_regime": 17372,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.712 (below 1), 3373 cases (30 needed)",
+    "t_in_idea_direction": 0.711971463903288,
+    "cases": 3373
+  }
+}

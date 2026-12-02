@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 7-bar move after forecast rises of >= 2 points (one per 7-bar grid cell)",
+    "value": 0.01716180662569407,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": 1.3840191066709446
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: mean < 0 with t <= -2; at least 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above median forecast minus below median",
+    "value": 0.028608757852910664,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 160,
+    "cases": 225
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2.",
+  "reading": "A case is a rise of the long forecast of at least 2 points from its lowest level since its last bet (from 0 at each window's start and after a flat bar), the first such bar in each 7-bar grid cell counted from each window's first row; cases without 7 bars ahead in their window are dropped; the drift is the coin's mean of non-overlapping 7-bar returns over all its windows; t is the mean over a day-clustered standard error (deviations summed per UTC day, G/(G-1) correction); the supporting check splits cases strictly above and below the median signal-bar forecast; the plan's 'fewer than 30 case-days' is reported as not observable; the raw vsr is the recorded carry last_history_value, recomputed from closes where not recorded.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1157,
+    "in_regime": 1157,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.384 (not below 1), 160 cases (30 needed)",
+    "t_in_idea_direction": 1.3840191066709446,
+    "cases": 160
+  }
+}
