@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 14-bar unusual move of the long cases (return minus the coin's normal 14-bar drift)",
+    "value": 0.029718600965888832,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.635981847427282
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of the 14-bar unusual move on the forecast at the signal bar",
+    "value": 0.004485520720268386,
+    "passed": true
+  },
+  "counts": {
+    "cases on distinct days": 178,
+    "cases": 238
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "A case is the first long bet (forecast rise of at least 2 points from its lowest long level since the last bet, from 0 after flat) in each 14-bar grid cell counted from each window's first row, dropped if its 14-bar return leaves the window; the normal drift is the coin's mean non-overlapping 14-bar return on the same grid over all its windows; the day-clustered t uses the G/(G-1) correction so it equals the ordinary t with one case per day.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1202,
+    "in_regime": 1202,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.636 (not below 1), 178 cases (30 needed)",
+    "t_in_idea_direction": 1.635981847427282,
+    "cases": 178
+  }
+}

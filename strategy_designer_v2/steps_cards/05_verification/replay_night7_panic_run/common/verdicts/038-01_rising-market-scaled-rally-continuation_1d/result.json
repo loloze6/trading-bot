@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-bar forward return on forecast (rising-regime grid bars)",
+    "value": 0.0008552810773253391,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 4.148581789105126
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and mean strength > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean strength (unusual move / usual 3-bar move) of long cases",
+    "value": 0.023329032527913157,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0 (pooled)": 2555,
+    "grid cases in rising regime (all, incl. forecast 0)": 4961,
+    "supporting cases (bets)": 2715
+  },
+  "decided_by": "The slope is positive with t >= 2 and the mean unusual move (strength) of the cases is above 0.",
+  "reading": "The rising profile is read as regime_trend == 'rising' on the grid bar, the excess is the forward return minus the coin's mean non-overlapping 3-bar grid return over all windows, the slope's t is the OLS t with intercept, the supporting cases are the workflow's bets (forecast rise >= 2, first per 3-bar grid cell) on all bars without a regime filter, and the plan's minimum of 100 grid cases with forecast > 0 counts rising-regime grid bars with forecast > 0 and yields 'not observable' when unmet.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 7900,
+    "in_regime": 7900,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

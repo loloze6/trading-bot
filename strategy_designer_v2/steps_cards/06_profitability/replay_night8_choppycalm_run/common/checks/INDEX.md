@@ -5,3 +5,4 @@
 058-02.b1.b2.b1.b2.b2_calm-range-edge-continuation_1d: profitable enough [Sharpe 1.1; Sharpe minus holding's Sharpe 0.7561; Calmar 1.279]
 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d: not profitable enough [Sharpe 0.2794; Sharpe minus holding's Sharpe -0.3814; Calmar 0.1015]
 066-02_falling-agitated-year-scaled-fall-rebound_1d: not profitable enough [Sharpe 0.5985; Sharpe minus holding's Sharpe -0.06224; Calmar 0.3741]
+058-02.b2.b1_calm-range-continuation-more-coins_1d: not profitable enough [Sharpe 0.5846; Sharpe minus holding's Sharpe 0.406; Calmar 0.397]

@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the excess 5-bar forward return on the forecast (non-overlapping grid, nonzero forecast)",
+    "value": 0.00016664132062142053,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.41109236327373444
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive; at least 100 grid cases over at least 50 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases with a nonzero forecast": 820,
+    "distinct days": 311
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.411 (below 1), 820 cases (30 needed).",
+  "reading": "The situation holds on every bar and the expected side is the sign of the raw range position (last_history_value, recomputed from 20-bar highs/lows within the window where missing; a raw value of 0 counts as no side); the coin's mean 5-bar return is taken on the same non-overlapping grid over all its windows and bars; the slope is a one-variable OLS slope with intercept and its t uses day-clustered errors (score deviations summed per UTC day, G/(G-1) correction); the plan's minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 4231,
+    "in_regime": 4231,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.411 (below 1), 820 cases (30 needed)",
+    "t_in_idea_direction": 0.41109236327373444,
+    "cases": 820
+  }
+}

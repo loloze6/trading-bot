@@ -6,3 +6,4 @@
 034-01_rising-nearness-to-high-rises_1d: confirmed (fit: exact) [main: 0.00243245; slope t (day-clustered) 2.57438; independent in-profile grid cases 2968, distinct days 597]
 034-02_rising-break-swings-continues_1d: confirmed (fit: exact) [main: 0.043835; t of the weighted mean, cases of one day taken together 4.5021; cases 753, distinct days 485]
 035-01.b1_calm-market-nearness-to-high_1d: inconclusive (fit: exact) [main: 0.00168795; slope t (day-clustered) 1.61901; grid cases 3375, distinct days 507]
+040-01_rising-swing-scaled-weeks-rise-continues_1d: inconclusive (fit: exact) [main: 0.00304005; slope t (day-clustered) 1.04963; grid cases with forecast > 0 619, distinct days 161]
