@@ -417,3 +417,49 @@ def measures_md(m):
                          f"| {r['mean_days'] if r['mean_days'] is not None else '-'} | {r['days_in_position']} "
                          f"| {pct(r['mean_return_a_day'], 3)} |\n")
     return "".join(parts)
+
+
+# A label's later verdict (common/regime.md, "A label's later verdict"): the DIAGNOSTIC of "regime or strategy".
+# WHY THIS CANNOT LEAK, AND WHY IT MUST NEVER FEED A DECISION: a bar's later verdict reads the closes AFTER the bar, on
+# purpose (the rule's confirmation length that follows it): it judges a label after the fact. It is read after a
+# result is finished, by the readers the contract names (the portfolio's analysis, `regime_or_strategy.py`, step 7's
+# reading), never by steps 3 to 6, step 3's config builder, the engine or its wrapper (a test, `test_regime.py`, fails
+# if their code names it). Every name it gives starts with `hindsight_`, so that no step can take it for the regime in
+# force (`regime_trend`, `regime_agitation`). It reads no close after the last bar it is given (`hindsight_at`: the
+# record's own last bar): a verdict that would need a later close is undetermined.
+HINDSIGHT = {"trend": "hindsight_trend", "agitation": "hindsight_agitation", "regime": "hindsight_regime"}
+HELD, LATE, UNDETERMINED = "held", "late", "undetermined"
+VERDICTS = (HELD, LATE, UNDETERMINED)
+
+
+def hindsight_verdicts(states, per_day=1, method=None):
+    """Each bar's label judged by the rule's own later verdict, per element: `held` when the same rule gives the same
+    state at the end of its confirmation length counted from the bar (the state `hold` bars later, minus one: the
+    `hold` closes from the bar on), `late` when it gives another state (an agitation still unsettled then is another
+    state), `undetermined` when the bar's label is unknown or the frame holds no bar that far. `states`: a frame of
+    the two elements by bar, ending at the last bar the reading may read (coin_regime's `trend`/`agitation`, or the
+    record's columns). The combined label (`hindsight_regime`): late when either element is late, else undetermined
+    when either is, else held. Returns a frame of HINDSIGHT's three columns, on the same index."""
+    s = settings(method)
+    out = {}
+    for el in ("trend", "agitation"):
+        lab = (states[el] if el in states else states[COLUMNS[el]]).astype(object)
+        later = lab.shift(-(s[el]["hold"] * per_day - 1))
+        v = np.where((lab == UNKNOWN) | lab.isna() | later.isna(), UNDETERMINED, np.where(later == lab, HELD, LATE))
+        out[HINDSIGHT[el]] = v
+    t, a = out[HINDSIGHT["trend"]], out[HINDSIGHT["agitation"]]
+    out[HINDSIGHT["regime"]] = np.where((t == LATE) | (a == LATE), LATE,
+                                        np.where((t == UNDETERMINED) | (a == UNDETERMINED), UNDETERMINED, HELD))
+    return pd.DataFrame(out, index=states.index)
+
+
+def hindsight_at(bars, coin, record, end, data=None):
+    """The later verdicts of one coin's bars in a record (`bars`: with their `timestamp`), read on the states the
+    record's method gives at the record's bar size (`bar_states`: the same series the record's columns come from),
+    cut at `end` (the record's last bar): no close after it is read. A bar the price file lacks: undetermined."""
+    bar = record_bar(record)
+    st = bar_states(coin, bar, record_method(record), data)
+    st = st[st.index <= pd.Timestamp(end)]
+    v = hindsight_verdicts(st, per_day(bar), record_method(record))
+    t = pd.to_datetime(pd.Series(bars["timestamp"]), format="ISO8601", utc=True).dt.tz_localize(None)
+    return v.reindex(t.to_numpy()).fillna(UNDETERMINED).reset_index(drop=True)

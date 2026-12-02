@@ -139,3 +139,24 @@ def test_the_money_rule_ties_and_the_all_negative_case():
     d = A.direction({("falling calm", "short"): 3.0}, {("falling calm", "short"): 4.0}, {}, {"read_on": "x"}, [])
     assert d["regime"] is None and d["kinds"] == {} and "0 or less" in d["none"]
     assert A.box_or_none(d) == "none" and "No box recommended" in "\n".join(A.direction_text(d, None))
+
+
+def test_the_need_is_split_by_its_label_s_later_verdict_beside_the_score():
+    """need_by_label (common/direction.md): each box's need, split by whether the label it was read under held or was
+    late; the parts add up to the need; the score is not touched (money's need unchanged)."""
+    days = pd.date_range("2020-01-01", periods=4, freq="D")
+    hcd = pd.DataFrame({"coin": ["A", "B", "A", "B"], "day": [days[0], days[0], days[1], days[1]],
+                        "hold": [0.02, -0.01, 0.03, 0.01], "regime": ["falling calm"] * 3 + ["rising calm"], "w": 1,
+                        "hindsight_trend": ["held", "late", "late", "held"], "hindsight_agitation": ["held"] * 4,
+                        "hindsight_regime": ["held", "late", "late", "held"]})
+    c = pd.DataFrame({"coin": ["A", "B", "A", "B"], "day": hcd.day, "w": 1, "group": "no box", "contribution": 0.0,
+                      "source_of_return": "trend", "horizon": "days"})
+    nb = A.need_by_label(hcd, c, [1])
+    need, _, _ = A.money(hcd, c, [1])
+    for box, parts in nb.items():
+        p, s = box.rsplit(" ", 1)
+        for el in ("trend", "agitation", "regime"):
+            assert abs(sum(parts[el].values()) - need[(p, s)]) < 1e-9
+    assert nb["falling calm long"]["trend"] == {"held": 1.0, "late": 1.0, "undetermined": 0.0}      # 100 x 0.02 / 2 coins
+    assert nb["falling calm short"]["trend"] == {"held": -1.0, "late": -1.0, "undetermined": 0.0}
+    assert nb["rising calm long"]["regime"]["held"] == 0.5

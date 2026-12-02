@@ -93,3 +93,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | build | `B23_BUILD_RUN.md` | B23 built (2026-11-29): the regime in the workflow, and its proofs (written before the proofs) |
 | run | `B23_PROOF_RUN.md` | b23_proof_run (2026-11-29): one idea that names a regime, through run_idea end to end (written before the run) |
 | build record | `DIRECTION_BY_MONEY_BUILD_RUN.md` | The direction by the money (2026-12-02): build and proof |
+| build record | `REGIME_OR_STRATEGY_TOOL_BUILD_RUN.md` | Regime or strategy, the tool (2026-12-02): a label's later verdict, the split of any result, in the portfolio's analysis; build and proof |
