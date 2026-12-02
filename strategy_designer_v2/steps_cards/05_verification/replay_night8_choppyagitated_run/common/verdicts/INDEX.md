@@ -1,0 +1,1 @@
+059-01.b1.b1.d2_choppy-calm-rise-up-month_1d: inconclusive (fit: exact) [main: 0.0327995; t of the mean, cases of one day together 1.94001; cases 251, distinct days 183, grid cells with forecast > 0 120]
