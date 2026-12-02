@@ -24,8 +24,8 @@ real runs and any change to the cloud environment stay the operator's acts after
 | `runs/research_loop_build/` | `v8_ranking.py` and its output; `dry_campaign_expected.jsonl` (the dry campaign's expected journal, read by the test) |
 
 ## Reading
-**E1, the tests.** Cards' suite on the pinned venv: see "Tests" below. The research loop's 12 and the target box's 18
-pass.
+**E1, the tests. Met:** the cards' whole suite on the pinned venv (pandas 2.3.3), **333 passed**, 0 failed (6 min 13 s);
+the research loop's 12 and the target box's 18 among them.
 
 **E2, the dry campaign** (`test_conductor.py`, `dry_campaign`: 2 slots, 30 USD per run, 100 USD a day, stop count 2;
 the journal: `research_loop_build/dry_campaign_expected.jsonl`, 32 lines). Read line by line against the script:
@@ -65,8 +65,6 @@ printed again; a failed merge stops merges and launches until `resume`; `start` 
   falls to 4th (17 tried there, none a candidate). A conductor with 4 free slots would give rising agitated short,
   choppy calm short, rising calm short and falling calm short. `auto`'s run gets no kinds (they are the analysis's for
   falling calm short), said in `kinds_from`.
-
-**Tests.** The cards' whole suite on the pinned venv: (filled below after the run).
 
 ## Step back
 - What it shows: the loop's decisions are mechanical and replayable from files; the failed-tries rule moves the target
