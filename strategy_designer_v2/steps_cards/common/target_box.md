@@ -19,9 +19,11 @@ there, not wherever its ideas drift.
 
 **Since 2026-11-30 (topic 59, B24): the box is the first part of a run's direction (`direction.md`).** The same flag
 also takes kinds of idea (`source: ...`, `horizon: ...`), `auto box` and `auto kinds`, each part optional; `auto`
-reads the box and the kinds from the last portfolio version's analysis, whose need is the share below **on the
-portfolio's weak windows** (`period.md`; every window when none is weak, which is the rule below). With no analysis of
-the last version, `auto` is the rule below, unchanged.
+reads the box and the kinds from the last portfolio version's analysis. **Since 2026-12-02 that analysis chooses by the
+money, not by the rule below** (`direction.md`, "The rule": need = what a full position on the box's side made on the
+portfolio's coin-days in the box, supply = what the portfolio took there, score = need minus supply; the finding: the
+rule below said "falling calm, long" where a full long lost -149 points in the falling-market windows). With no
+analysis of the last version, `auto` is the rule below, unchanged.
 
 ## The rule that chooses it (`auto`)
 **The box with the most market days per strategy already named for it.**

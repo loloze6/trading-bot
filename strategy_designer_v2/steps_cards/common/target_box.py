@@ -245,6 +245,32 @@ def choose(steps=STEPS, strategies=None, shares=None):
             "shares_from": version, "candidates_read": read}
 
 
+def by_money(need, supply):
+    """The direction's rule (common/direction.md, since 2026-12-02): for each box, score = need - supply, the money left
+    (points). need: what a full position on the box's side made on the portfolio's coin-days in the box; supply: what the
+    portfolio took there. {'box': (regime, side) or None, 'table': [one row per box, the winner first]}. The highest
+    score wins; ties (equal to the hundredth of a point, as recorded) go to the larger need, then the map's order. No
+    box is recommended when the highest score is 0 or less: the portfolio already takes all the money there was."""
+    table = []
+    for i, (p, s) in enumerate(BOXES):
+        n, t = round(float(need.get((p, s), 0.0)), 2), round(float(supply.get((p, s), 0.0)), 2)
+        table.append({"regime": p, "side": s, "need": n, "supply": t, "score": round(n - t, 2), "_order": i})
+    table.sort(key=lambda r: (-r["score"], -r["need"], r["_order"]))
+    for r in table:
+        del r["_order"]
+    best = table[0]
+    return {"box": (best["regime"], best["side"]) if best["score"] > 0 else None, "table": table}
+
+
+def money_table_md(table):
+    """The twelve boxes by the money (common/direction.md), the winner first."""
+    lines = ["| Rank | Box | Need: a full position there (points) | Supply: the portfolio took (points) | Score = need - supply, the money left |",
+             "|---|---|---|---|---|"]
+    lines += [f"| {i} | {r['regime']}, {r['side']} | {r['need']:+.2f} | {r['supply']:+.2f} | {r['score']:+.2f} |"
+              for i, r in enumerate(table, 1)]
+    return "\n".join(lines)
+
+
 def direction_file(steps=STEPS):
     """The last portfolio version's analysis's direction (orchestration/portfolio_analysis/<v>/direction.json): (its
     content, the version), or (None, the version) when that version has no analysis."""
@@ -308,6 +334,8 @@ def start(run, value, steps=STEPS):
     if want["box"] == "auto" and d:
         out = {"regime": d["regime"], "side": d["side"], "chosen_by": "the rule (common/direction.md)",
                "need_from": d["need_from"], "table": d["table"]}
+        if not d["regime"]:
+            out["box_from"] = f"none: the analysis of portfolio {v} recommends no box ({d.get('none', '')})"
     elif want["box"] == "auto":
         c = choose(steps)
         out = {"regime": c["box"][0], "side": c["box"][1], "chosen_by": "the rule (common/target_box.md)",
@@ -317,7 +345,7 @@ def start(run, value, steps=STEPS):
         out = {"regime": want["box"][0], "side": want["box"][1], "chosen_by": "the operator"}
     if want["kinds"] == "auto":
         if d:
-            out["kinds"] = {q: k["values"] for q, k in d["kinds"].items()}
+            out["kinds"] = {q: k["values"] for q, k in (d.get("kinds") or {}).items()}
             out["kinds_from"] = f"the analysis of portfolio {v} (common/direction.md)"
         else:
             out["kinds_from"] = f"none: portfolio {v} has no analysis (orchestration/portfolio_analysis)"

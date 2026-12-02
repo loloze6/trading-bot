@@ -10,7 +10,7 @@ contributions.csv.gz, supply.csv, direction.json, analysis.md, and the version's
 
 The definitions: common/period.md (a window, a weak window by step 6's rule read on the window), common/contribution.md
 (weight x return / the day's coins, coin-day by coin-day), common/idea_category_record.md (an idea's category),
-common/direction.md (need / (1 + supply)).
+common/direction.md (need minus supply: the money left).
 
 Why this cannot leak: it reads finished records after the fact; a coin-day's box uses the regime known at the previous
 close; no strategy's decision reads it.
@@ -233,41 +233,67 @@ def supply(tried, paying, held):
 
 # --- the direction (common/direction.md) -------------------------------------------------------------------------
 
-def market_shares(candidates, rows, windows=None, steps=STEPS):
-    """The market's share of each regime, as target_box reads it from boxes.csv (the box reader's `market`: each
-    candidate's common record, its coin-days with a known regime, the mean over the candidates), on the given windows
-    only (None: every window)."""
-    per = []
-    for k in candidates:
-        rec = record_of(rows[k], steps)
-        b = coin_days(rec)
-        if b is None or b.empty:
-            continue
-        if windows is not None:
-            b = b[b.window.str[1:].astype(int).isin(windows)]
-        reg = bx.day_regimes(b, rec, bx.DATA) if len(b) else pd.Series(dtype=object)
-        known = reg.dropna()
-        if len(known):
-            per.append({p: float((known == p).mean()) for p in REGIMES})
-    return {p: float(np.mean([x[p] for x in per])) if per else 0.0 for p in REGIMES}, len(per)
+def money(hcd, c, windows):
+    """The money by box on the given windows (common/direction.md): need[(regime, side)], what a full position on that
+    side made on the portfolio's coin-days in the box (holding's return on each coin-day with a known regime at the
+    previous close, divided by the day's coin count as a contribution is, signed by the side); supply[(regime, side)],
+    what the portfolio took there (its contributions in the box, every strategy, whatever regime its idea names);
+    take[(regime, side)][question][value], the part of the supply taken by the strategies of each kind. In points."""
+    n = c.groupby("day").coin.nunique()
+    h = hcd[hcd.w.isin(windows) & hcd.regime.notna()]
+    held = (100 * h.hold / h.day.map(n)).groupby(h.regime).sum()
+    cw = c[c.w.isin(windows)]
+    took = (100 * cw.contribution).groupby(cw.group).sum()
+    need, sup, take = {}, {}, {}
+    for p in REGIMES:
+        for s in SIDES:
+            need[(p, s)] = (1 if s == "long" else -1) * float(held.get(p, 0.0))
+            sup[(p, s)] = float(took.get(f"{p} {s}", 0.0))
+            box = cw[cw.group == f"{p} {s}"]
+            take[(p, s)] = {q: {v: float(100 * box.contribution[[v in values({q: x}, q) for x in box[q]]].sum())
+                                for v in kind_values(q)} for q in FIRST}
+    return need, sup, take
 
 
-def direction(shares, strategies, need_from, sup):
-    """The box by target_box's rule on these shares; inside it, the values of each first question tied at the top
-    score (need / (1 + paying named exactly in the box with that value)), all named."""
-    c = TB.choose(strategies=strategies, shares=shares)
-    p, s = c["box"]
-    kinds = {}
+def kind_values(q):
+    return IC.SOURCES + [IC.NO_SOURCE] if q == "source_of_return" else IC.HORIZONS
+
+
+def direction(need, sup, take, need_from, sup_counts):
+    """The box by the money (target_box.by_money); inside it, for each first question, score = the box's need minus
+    what the portfolio's strategies of that kind took in the box; the values tied at the top (to the hundredth of a
+    point) all named, "no source named by the config" never named. No box: no kinds."""
+    m = TB.by_money(need, sup)
+    out = {"regime": None, "side": None, "kinds": {}, "table": m["table"], "need_from": need_from}
+    if m["box"] is None:
+        out["none"] = "every box's money left is 0 or less: the portfolio already takes all the money there was"
+        return out
+    p, s = m["box"]
+    out["regime"], out["side"] = p, s
+    nb = round(need[(p, s)], 2)
     for q in FIRST:
-        cells = [r for r in sup if r["box"] == f"{p} {s}" and r["question"] == q]
-        best = min(r["paying"] for r in cells)
-        kinds[q] = {"values": [r["value"] for r in cells if r["paying"] == best and r["value"] != IC.NO_SOURCE],
-                    "score": round(shares[p] / (1 + best), 4),
-                    "cells": [{k: r[k] for k in ("value", "tried", "confirmed", "paying", "in_portfolio")} for r in cells]}
-    return {"regime": p, "side": s, "kinds": kinds, "table": c["table"], "need_from": need_from}
+        counts = {r["value"]: r for r in sup_counts if r["box"] == f"{p} {s}" and r["question"] == q}
+        cells = [{"value": v, "took": round(take[(p, s)][q][v], 2), "score": round(nb - round(take[(p, s)][q][v], 2), 2),
+                  **{k: counts[v][k] for k in ("tried", "confirmed", "paying", "in_portfolio") if v in counts}}
+                 for v in kind_values(q)]
+        best = max(x["score"] for x in cells if x["value"] != IC.NO_SOURCE)
+        out["kinds"][q] = {"values": [x["value"] for x in cells if x["score"] == best and x["value"] != IC.NO_SOURCE],
+                           "score": best, "cells": cells}
+    return out
 
 
 # --- the analysis ------------------------------------------------------------------------------------------------
+
+def holding_by_coin_day(weights, rows, c, wday, weak):
+    """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, its regime at the previous close
+    (the contributions' own, so need and supply are read on the same box), its window, weak or not."""
+    hcd = up.holding_coin_days(weights, rows).rename("hold").reset_index()
+    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
+    hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
+    hcd["w"] = hcd.day.map(wday)
+    hcd["weak"] = hcd.w.isin(weak)
+    return hcd
+
 
 def analyse(v, steps=STEPS, out_dir=None):
     p, rows, weights = version(v, steps)
@@ -302,20 +328,11 @@ def analyse(v, steps=STEPS, out_dir=None):
         s["category"] = category_of(s, steps)
     tried = tried_ideas(steps)
     sup = supply(tried, strategies, set(weights))
-    candidates = p.get("candidates", [])
-    need_windows = weak or None
-    shares, read = market_shares(candidates, rows, need_windows, steps)
-    d = direction(shares, strategies, {"version": v, "weak_windows": weak, "read_on": "the weak windows" if weak else
-                                       "every window (no window is weak)", "candidates_read": read}, sup)
-    every = None
-    if weak:
-        shares_all, _ = market_shares(candidates, rows, None, steps)
-        every = direction(shares_all, strategies, {"version": v, "read_on": "every window"}, sup)
-
-    hcd = up.holding_coin_days(weights, rows).rename("hold").reset_index()       # holding, coin-day by coin-day
-    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
-    hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
-    hcd["weak"] = hcd.day.map(wday).isin(weak)
+    hcd = holding_by_coin_day(weights, rows, c, wday, weak)
+    every_window = sorted(int(w) for w in c.w.unique())
+    d = direction(*money(hcd, c, weak or every_window), {"version": v, "weak_windows": weak, "read_on":
+                  "the weak windows" if weak else "every window (no window is weak)"}, sup)
+    every = direction(*money(hcd, c, every_window), {"version": v, "read_on": "every window"}, sup) if weak else None
     res = {"version": v, "periods": per, "holding_coin_days": hcd, "check": check, "contributions": contrib, "c": c, "supply": sup, "direction": d,
            "every_window": every, "categories": cat, "weights": weights, "bars": bars, "tried": len(tried),
            "tried_no_regime": sum(1 for x in tried if not x["regime"]),
@@ -352,11 +369,13 @@ def write(res, d):
         w = csv.DictWriter(f, fieldnames=list(res["supply"][0]), lineterminator="\n")
         w.writeheader()
         w.writerows(res["supply"])
-    dj = {k: res["direction"][k] for k in ("regime", "side", "kinds", "need_from", "table")}
+    dj = {k: res["direction"][k] for k in ("regime", "side", "none", "kinds", "need_from", "table") if k in res["direction"]}
     if res["every_window"]:
         dj["with_every_window"] = {"regime": res["every_window"]["regime"], "side": res["every_window"]["side"]}
     write_atomic(d / "direction.json", json.dumps(dj, indent=1, default=int) + "\n")
     write_atomic(d / "analysis.md", text(res))
+    if d.resolve() != (FUNC / res["version"]).resolve():        # a scratch folder (a proof): the index is left alone
+        return
     idx = FUNC / "INDEX.md"
     lines = [l for l in (idx.read_text().splitlines() if idx.exists() else
                          ["# The portfolio's analyses (card.md): one line per version", ""]) if not l.startswith(f"| {res['version']} |")]
@@ -364,9 +383,43 @@ def write(res, d):
         lines += ["| Version | Weak windows (step 6's Sharpe and Calmar on the window) | Direction | Sum of daily returns | Compounding gap |", "|---|---|---|---|---|"]
     weak = [p for p in per if p["weak"]]
     dr = res["direction"]
-    lines.append(f"| {res['version']} | {', '.join(wname(p['window']) for p in weak) or 'none'} | {dr['regime']}, {dr['side']} "
+    lines.append(f"| {res['version']} | {', '.join(wname(p['window']) for p in weak) or 'none'} | {box_or_none(dr)} "
                  f"| {pct(check['portfolio_sum'])} | {pct(check['gap'])} |")
     write_atomic(idx, "\n".join(lines) + "\n")
+
+
+def box_or_none(d):
+    return f"{d['regime']}, {d['side']}" if d["regime"] else "none"
+
+
+def direction_text(d, every):
+    """The direction's part of analysis.md: the box (or none), its reason, the kinds inside it, the twelve boxes."""
+    wins = ", ".join(f"w{w}" for w in d["need_from"].get("weak_windows", [])) or "all"
+    out = []
+    if d["regime"]:
+        t = d["table"][0]
+        out += [f"**{box_or_none(d)}**: the box with the most money left in {d['need_from']['read_on']} ({wins}): a full "
+                f"{d['side']} position on the portfolio's coin-days there made {t['need']:+.2f} points, the portfolio took "
+                f"{t['supply']:+.2f}, {t['score']:+.2f} left. Inside it, the kinds of idea whose strategies took the least "
+                "there (score = the box's need minus what the strategies of that kind took; ties all named):", ""]
+        for q, k in d["kinds"].items():
+            out += [f"- {q.replace('_', ' ')}: {', '.join(k['values'])} (score {k['score']:+.2f})"]
+        for q, k in d["kinds"].items():
+            out += ["", f"**{q.replace('_', ' ')} in the box: took (points) / score; tried / confirmed / paying / in the portfolio**", ""]
+            out += table(["Value", "Took", "Score", "Tried / confirmed / paying / in the portfolio"],
+                         [[x["value"], f"{x['took']:+.2f}", f"{x['score']:+.2f}",
+                           f"{x.get('tried', '')}/{x.get('confirmed', '')}/{x.get('paying', '')}/{x.get('in_portfolio', '')}"]
+                          for x in k["cells"]])
+    else:
+        out += [f"**No box recommended** in {d['need_from']['read_on']} ({wins}): {d['none']}."]
+    if every:
+        out += ["", f"With every window counted (the same rule): {box_or_none(every)}."]
+    out += ["", "The ranked list behind it (need: a full position on the box's side, on the portfolio's coin-days in the "
+            "box, as a contribution is counted; supply: the portfolio's contributions in the box, every strategy; points):",
+            "", TB.money_table_md(d["table"]),
+            "", "Beside the score, when the \"regime or strategy\" diagnostic exists: the split of each box's money by "
+            "whether the label was right or late (not in this version of the rule)."]
+    return out
 
 
 def table(head, rows):
@@ -470,29 +523,19 @@ def text(res):
                                                   for r in sup if r["box"] == b and r["question"] == q and r["value"] == v)
                                              for v in vals] for b in GROUPS[:-2]]) + [""]
 
-    out += ["## 6. The direction (`common/direction.md`)", "",
-            f"**{d['regime']}, {d['side']}**: the box with the most market days in {d['need_from']['read_on']} "
-            f"({', '.join(f'w{w}' for w in d['need_from'].get('weak_windows', [])) or 'all'}) per strategy named "
-            "exactly for it. Inside it, the kinds of idea with the fewest paying strategies named exactly (all named):", ""]
-    for q, k in d["kinds"].items():
-        out += [f"- {q.replace('_', ' ')}: {', '.join(k['values'])} (score {k['score']})"]
-    if res["every_window"]:
-        e = res["every_window"]
-        out += ["", f"With every window counted (today's rule, the regime in force): {e['regime']}, {e['side']}."]
-    out += ["", "The ranked list behind it:", "", TB.table_md({"strategies": len(TB.map_strategies()),
-            "shares_from": f"{res['version']}, {d['need_from']['read_on']}", "candidates_read": d['need_from'].get('candidates_read'),
-            "table": d["table"]})]
+    out += ["## 6. The direction (`common/direction.md`)", ""] + direction_text(d, res["every_window"])
     return "\n".join(out) + "\n"
 
 
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("version")
+    a.add_argument("--out", help="write the analysis there instead of portfolio_analysis/<version>/ (a proof); "
+                                 "INDEX.md is then left alone")
     args = a.parse_args()
-    res = analyse(args.version)
-    d = res["direction"]
-    print(f"{args.version}: weak windows {[p['window'] for p in res['periods'] if p['weak']]}; direction {d['regime']}, "
-          f"{d['side']}; sums {res['check']}")
+    res = analyse(args.version, out_dir=args.out)
+    print(f"{args.version}: weak windows {[p['window'] for p in res['periods'] if p['weak']]}; direction "
+          f"{box_or_none(res['direction'])}; sums {res['check']}")
 
 
 if __name__ == "__main__":
