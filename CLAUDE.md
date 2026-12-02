@@ -11,7 +11,7 @@ Nothing here trades live.
 | `strategy-research/` | The earlier research campaign, kept as reading material (its briefs, findings and results can feed ideas). Its code no longer runs since its backtest tools moved to `trading-bot/backtest/` (2026-11-16); its last runnable state is commit `c534774`. Still live inside it: the Kraken recorder (`tools/recorder/`) and the holdout-date check (`tools/holdout_date_gate.sh`) | reading material; not the current workflow |
 
 Also at the root: `deploy/kraken_recorder/` (records market data from Kraken), `run_tests.py` (runs the bot's, the
-recorder's and the cards' test suites), and `archive/` (history: the earlier session log and guided tour; read-only, do not follow
+recorder's and the cards' test suites), `live_preparation/` (the path from a portfolio that passed its final test to live trading: one card per stage, `00_plan.md` first), and `archive/` (history: the earlier session log and guided tour; read-only, do not follow
 its conventions or write to it).
 
 ## The workflow, in one paragraph

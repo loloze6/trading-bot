@@ -127,6 +127,7 @@ card; one now only confirmed, 006-04.g1, is out by rule 2).
 | E24 (new, 2026-12-02) | The loop chooses the kind of run by whether a box's money is at turns or not | Use the "regime or strategy" diagnostic (`orchestration/regime_or_strategy/`) at the loop's decision: for a target box whose money left is mostly on labels that held, a run for that market type; mostly on late labels, a run for ideas at the turn | On v8: falling calm short +47.6 on labels that held, -7.3 on late ones; rising agitated short and choppy calm short have their money at the turns. Today on demand only: the workflow found paying strategies without it; changing the loop and its decision input together would leave neither effect readable | **PARKED** | Reopen after the loop's first rounds: read the diagnostic by hand on each new version (3 or more); if runs aimed at boxes whose money is at the turns keep finding nothing, propose it, judged on rounds with and without it |
 
 ## F. Toward live
+Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the repository's root), one card per stage; the rows below are kept as history.
 | # | Business objective | Topic | Status | Next action |
 |---|---|---|---|---|
 | F1 | Several strategies run in one bot | P5, topic 10 | **AFTER A4** | when a portfolio holds on the holdout |
