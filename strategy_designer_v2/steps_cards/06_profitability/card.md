@@ -93,6 +93,16 @@ Of the 1,501 stored step 6 results, 12 failed that bar alone: they would pass un
   same chain as Calmar, compounded to one year.
 - **Trades:** the backtest's trades, minus those closed on a window's last bar (forced closes), per bar of the record.
 
+**On a portfolio** (the final test's report, `../orchestration/combine/card.md`, "The final test"; 2026-12-02): the
+same five measures, the same rule file and the same function (`judge` in `helper/check_profitability.py`), on a
+portfolio taken as one book. Its daily return is the portfolio's (`combine` rule 6: coin by coin the weighted sum of
+its strategies' returns, then the mean over the coins of that day), on **every day** it has one (no regime: a
+portfolio acts on every day; whether the whole earns all year is its question); holding: the same coins, equal
+weight, on the same days, from the coins' daily files; the windows: those of `research_2016.json`, by number (one
+number, one period, every coin); trades: every strategy's trades, a close forced on a window's last bar not counted,
+over the portfolio's coin-days (a coin and a day on which at least one strategy has a return). It is computed and
+shown; on a portfolio no step reads "profitable enough" as a decision.
+
 ## Storage and naming
 ```
 06_profitability/

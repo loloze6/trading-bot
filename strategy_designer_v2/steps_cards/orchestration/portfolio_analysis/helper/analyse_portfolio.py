@@ -79,14 +79,14 @@ def category_of(r, steps=STEPS):
 
 # --- contributions (common/contribution.md) -----------------------------------------------------------------------
 
-def record_of(r, steps=STEPS):
-    """A book's common record."""
-    return steps / "04_backtest" / r["run"] / up.COMMON / "backtests" / r["id"]
+def record_of(r, steps=STEPS, records=up.COMMON):
+    """A book's record: its common record, or with `records` the final group's name, its final record (step 12)."""
+    return steps / "04_backtest" / r["run"] / records / "backtests" / r["id"]
 
 
-def book_coin_days(r, steps=STEPS):
-    """A book's common record per coin and day (`record_coin_days`)."""
-    return record_coin_days(record_of(r, steps))
+def book_coin_days(r, steps=STEPS, records=up.COMMON):
+    """A book's record per coin and day (`record_coin_days`)."""
+    return record_coin_days(record_of(r, steps, records))
 
 
 def record_coin_days(rec):
@@ -114,10 +114,10 @@ def prev_regime(b, record):
     return pd.Series(at_close.reindex(prev).to_numpy(), index=b.index)
 
 
-def contributions(weights, rows, steps=STEPS):
+def contributions(weights, rows, steps=STEPS, records=up.COMMON):
     """One row per (book, coin, day): its contribution w x r / N_d, its box group, its window. N_d: the coins with a
     portfolio return that day (combine's per_coin)."""
-    return weighted({k: (w, book_coin_days(rows[k], steps)) for k, w in weights.items()})
+    return weighted({k: (w, book_coin_days(rows[k], steps, records)) for k, w in weights.items()})
 
 
 def weighted(books):
@@ -293,10 +293,10 @@ def direction(need, sup, take, need_from, sup_counts):
 
 # --- the analysis ------------------------------------------------------------------------------------------------
 
-def holding_by_coin_day(weights, rows, c, wday, weak):
+def holding_by_coin_day(weights, rows, c, wday, weak, records=up.COMMON):
     """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, its regime at the previous close
     (the contributions' own, so need and supply are read on the same box), its window, weak or not."""
-    hcd = up.holding_coin_days(weights, rows).rename("hold").reset_index()
+    hcd = up.holding_coin_days(weights, rows, records).rename("hold").reset_index()
     at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
     hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
     hcd["w"] = hcd.day.map(wday)
@@ -304,13 +304,17 @@ def holding_by_coin_day(weights, rows, c, wday, weak):
     return hcd
 
 
-def analyse(v, steps=STEPS, out_dir=None):
+def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
+    """The analysis of version `v` on its common records; with `records` a final group's name (step 12, the final
+    test's report), on its final records, parts 1 to 4 only: the supply and the direction steer the next run, and the
+    final coins never steer the research (the card, "Output"; combine/card.md, "The final test")."""
+    research = records == up.COMMON
     p, rows, weights = version(v, steps)
     cat = {k: category_of(rows[k], steps) for k in weights}
-    c = contributions(weights, rows, steps)
-    port_cd, _ = cb.per_coin(weights, rows, up.COMMON)
+    c = contributions(weights, rows, steps, records)
+    port_cd, _ = cb.per_coin(weights, rows, records)
     port = port_cd.groupby(level="day").mean().dropna()
-    hold = up.holding(weights, rows)
+    hold = up.holding(weights, rows, records)
     wday = c.groupby("day").w.first()
     daily = pd.DataFrame({"day": port.index, "ret": port.to_numpy(), "w": wday.reindex(port.index).to_numpy()})
     bars = rule_bars()
@@ -331,22 +335,30 @@ def analyse(v, steps=STEPS, out_dir=None):
     contrib = c.groupby(["w", "key", "group", "source_of_return", "horizon"], as_index=False).agg(
         contribution=("contribution", "sum"), coin_days=("contribution", "size"))
 
-    # the supply and the direction
+    res = {"version": v, "records": records, "periods": per, "check": check, "contributions": contrib, "c": c,
+           "categories": cat, "weights": weights, "bars": bars, "hold": hold, "port_cd": port_cd,
+           "holding_coin_days": holding_by_coin_day(weights, rows, c, wday, weak, records),
+           "supply": None, "direction": None, "every_window": None}
+    if not research:
+        if out_dir is None:     # never portfolio_analysis/<v>/: it keeps the version's analysis on the portfolio coins
+            raise ValueError("an analysis of final records is written in the final test's own folder (out_dir)")
+        if out_dir is not False:
+            write(res, out_dir)
+        return res
+    # the supply and the direction (on the common records only)
     strategies = TB.map_strategies(steps)
     for s in strategies:
         s["category"] = category_of(s, steps)
     tried = tried_ideas(steps)
     sup = supply(tried, strategies, set(weights))
-    hcd = holding_by_coin_day(weights, rows, c, wday, weak)
+    hcd = res["holding_coin_days"]
     every_window = sorted(int(w) for w in c.w.unique())
     d = direction(*money(hcd, c, weak or every_window), {"version": v, "weak_windows": weak, "read_on":
                   "the weak windows" if weak else "every window (no window is weak)"}, sup)
     every = direction(*money(hcd, c, every_window), {"version": v, "read_on": "every window"}, sup) if weak else None
-    res = {"version": v, "periods": per, "holding_coin_days": hcd, "check": check, "contributions": contrib, "c": c, "supply": sup, "direction": d,
-           "every_window": every, "categories": cat, "weights": weights, "bars": bars, "tried": len(tried),
-           "tried_no_regime": sum(1 for x in tried if not x["regime"]),
-           "tried_no_side": sum(1 for x in tried if x["regime"] and not x["side"]), "hold": hold,
-           "port_cd": port_cd}
+    res.update({"supply": sup, "direction": d, "every_window": every, "tried": len(tried),
+                "tried_no_regime": sum(1 for x in tried if not x["regime"]),
+                "tried_no_side": sum(1 for x in tried if x["regime"] and not x["side"])})
     if out_dir is not False:
         write(res, out_dir or FUNC / v)
     return res
@@ -374,6 +386,9 @@ def write(res, d):
         w.writerows([{k: (round(v, 6) if isinstance(v, float) and v != math.inf else v) for k, v in r.items()} for r in per])
     res["contributions"].round({"contribution": 8}).to_csv(d / "contributions.csv.gz", index=False, lineterminator="\n",
                                                            compression={"method": "gzip", "mtime": 0})   # the same bytes each time
+    if res["supply"] is None:                                   # a final test's analysis: parts 1 to 4, no index line
+        write_atomic(d / "analysis.md", text(res))
+        return
     with open(d / "supply.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(res["supply"][0]), lineterminator="\n")
         w.writeheader()
@@ -459,7 +474,8 @@ def text(res):
     per, c, check, d = res["periods"], res["c"], res["check"], res["direction"]
     n = check["coin_days"]
     weak = [p for p in per if p["weak"]]
-    out = [f"# The portfolio's analysis: {res['version']} (`orchestration/portfolio_analysis/card.md`)", "",
+    on = "" if res["records"] == up.COMMON else f", on the final records `{res['records']}` (step 12; parts 1 to 4)"
+    out = [f"# The portfolio's analysis: {res['version']}{on} (`orchestration/portfolio_analysis/card.md`)", "",
            f"{len(res['weights'])} strategies; {check['days']} days, {check['coin_days']} coin-days of the portfolio "
            f"({len(c)} strategy-coin-days). Contributions are sums of daily returns, in points (`common/contribution.md`): "
            f"they add up to the portfolio's sum of daily returns, {pct(check['portfolio_sum'])} "
@@ -517,6 +533,10 @@ def text(res):
         out += ["", f"### Window x {q.replace('_', ' ')}", ""]
         out += crossing(cw, "wn", q, wins, sorted(c[q].unique()), n)
 
+    if res["supply"] is None:
+        out += ["", "Parts 5 and 6 (the supply and the direction) are not made on the final records: they steer the next "
+                "run, and the final coins never steer the research (`orchestration/combine/card.md`, \"The final test\")."]
+        return "\n".join(out) + "\n"
     out += ["", "## 5. The supply beside the need (`supply.csv`)", "",
             f"Named exactly: the idea's plan names the box's regime and its side is the box's (or both), as the target "
             f"box counts. Tried: {res['tried']} ideas with a step 5 verdict and a config; paying: the regime map's "

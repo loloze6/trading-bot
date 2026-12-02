@@ -144,14 +144,16 @@ def load(record, regime=None):
     return eq(book), eq(hold), trades, bars, days, coins, on_days, all_days, periods
 
 
-def check(record, rule, regime=None):
-    book, hold, trades, bars, days, coins, on_days, all_days, periods = load(record, regime)
-    share_on = on_days / days if days else 0.0          # the share of (coin, day) pairs in a position
+def judge(book, hold, trades, days, rule):
+    """The rule's five measures, each with its value, bar and passed or not: one definition for a backtest's book
+    (check) and for a portfolio taken as one book (the card, "On a portfolio"; the final test's report). `book`, `hold`:
+    {window: daily returns}, holding keyed by the same windows; `trades`: the trades, forced closes not counted; `days`:
+    the coin-days they are counted over. Returns the rows, the book's and holding's returns chained in window order, the
+    Sharpe with each window left out."""
     windows = sorted(book)
     r = np.concatenate([book[w].to_numpy() for w in windows])
     h = np.concatenate([hold[w].to_numpy() for w in windows])
-    years = len(r) / 365
-    ann, fall, calmar = calmar_parts(r)
+    _, _, calmar = calmar_parts(r)
     loo = {w: sharpe(np.concatenate([book[x].to_numpy() for x in windows if x != w] or [np.empty(0)])) for w in windows}
     v = {
         "sharpe_min": sharpe(r),
@@ -164,6 +166,16 @@ def check(record, rule, regime=None):
     for key, label, cmp in MEASURES:
         ok = v[key] > rule[key] if cmp == "above" else v[key] >= rule[key]
         rows.append({"measure": key, "label": label, "value": v[key], "threshold": rule[key], "comparison": cmp, "passed": bool(ok)})
+    return rows, r, h, loo
+
+
+def check(record, rule, regime=None):
+    book, hold, trades, bars, days, coins, on_days, all_days, periods = load(record, regime)
+    share_on = on_days / days if days else 0.0          # the share of (coin, day) pairs in a position
+    rows, r, h, loo = judge(book, hold, trades, days, rule)
+    windows = sorted(book)
+    years = len(r) / 365
+    ann, fall, calmar = calmar_parts(r)
     facts = {"coins": coins, "windows": len(windows), "days": int(len(r)), "years": round(years, 2), "bars": bars,
              "trades": trades, "holding_sharpe": sharpe(h), "annualised_return": float(ann), "deepest_fall": fall,
              "worst_window_left_out": f"w{min(loo, key=loo.get)}",
