@@ -58,7 +58,7 @@ def test_a_weak_window_fails_step_6_s_sharpe_or_calmar_on_the_window():
     assert [p["window"] for p in r][:3] in ([2, 3, 5], [3, 2, 5]) and r[-1]["window"] in (1, 4)
 
 
-def test_the_supply_and_the_direction_follow_target_box_s_rule():
+def test_the_supply_counts_ideas_named_exactly():
     cat = lambda s, h: {"source_of_return": s, "horizon": h}
     tried = [{"regime": "falling calm", "side": "long", "verdict": "confirmed", "category": cat("trend", "days")},
              {"regime": "falling calm", "side": "both", "verdict": "no effect", "category": cat("reversal", "days")},
@@ -72,11 +72,70 @@ def test_the_supply_and_the_direction_follow_target_box_s_rule():
     assert cell("falling calm long", "source_of_return", "reversal")["tried"] == 1        # tried and failed
     assert cell("falling calm short", "source_of_return", "reversal")["tried"] == 1       # a "both" idea counts on each side
     assert cell("falling calm long", "source_of_return", "carry")["tried"] == 0           # empty
-    shares = {p: 0.1 for p in A.REGIMES}
-    shares["falling calm"] = 0.4
-    d = A.direction(shares, paying, {"read_on": "the weak windows"}, sup)
-    assert (d["regime"], d["side"]) == ("falling calm", "short")       # 0.4 / (1 + 0) beats 0.4 / (1 + 1) on the long side
-    assert "trend" in d["kinds"]["source_of_return"]["values"] and "carry" in d["kinds"]["source_of_return"]["values"]
-    assert A.IC.NO_SOURCE not in d["kinds"]["source_of_return"]["values"]
-    long_ = A.direction({**shares, "falling calm": 0.4}, paying[1:], {}, A.supply(tried, paying[1:], set()))
-    assert (long_["regime"], long_["side"]) == ("falling calm", "long")    # nothing named: the tie goes to the map's order
+
+
+# --- the direction by the money (common/direction.md, 2026-12-02) ---------------------------------------------------
+
+DAY = pd.Timestamp("2021-01-01")
+
+
+def hand_portfolio(rows):
+    """A hand-made portfolio: rows (coin, day offset, window, regime at the previous close, the coin's return, [(book,
+    weight x its return, side or None, source, horizon)]). Returns (hcd, c) as the analysis builds them."""
+    hcd, c = [], []
+    for coin, k, w, regime, hold, books in rows:
+        day = DAY + pd.Timedelta(days=k)
+        hcd.append({"coin": coin, "day": day, "hold": hold, "regime": regime, "w": w})
+        for key, wr, side, src, hor in books:
+            g = A.NO_BOX if regime is None else (A.NO_POSITION if side is None else f"{regime} {side}")
+            c.append({"key": key, "coin": coin, "day": day, "w": w, "group": g, "wr": wr, "regime": regime,
+                      "source_of_return": src, "horizon": hor})
+    c = pd.DataFrame(c)
+    c["contribution"] = c.wr / c.day.map(c.groupby("day").coin.nunique())
+    return pd.DataFrame(hcd), c
+
+
+def test_need_is_a_full_position_on_the_portfolio_s_coin_days_in_the_box_and_supply_what_it_took():
+    hcd, c = hand_portfolio([
+        # day 0: two coins (N = 2); A falls 10 % in falling calm, the book short there took +0.05 (half weight)
+        ("A", 0, 1, "falling calm", -0.10, [("k1", 0.05, "short", "trend", "days")]),
+        ("B", 0, 1, "rising calm", 0.04, [("k1", 0.02, "long", "trend", "days")]),
+        # day 1: one coin; A falls 4 % in falling calm; a book naming no market, long, lost 0.01; no box day ignored
+        ("A", 1, 2, "falling calm", -0.04, [("k2", -0.01, "long", "reversal", "weeks")]),
+        ("A", 2, 2, None, -0.50, [("k2", -0.20, "long", "reversal", "weeks")]),
+        # window 3: not read
+        ("A", 3, 3, "falling calm", 0.30, [("k1", 0.10, "long", "trend", "days")]),
+    ])
+    need, sup, take = A.money(hcd, c, [1, 2])
+    # need: holding / N, in points, signed by the side: (-0.10 / 2 + -0.04 / 1) = -0.09 -> long -9, short +9
+    assert abs(need[("falling calm", "long")] + 9.0) < 1e-9 and abs(need[("falling calm", "short")] - 9.0) < 1e-9
+    assert abs(need[("rising calm", "long")] - 2.0) < 1e-9 and need[("choppy calm", "long")] == 0.0
+    # supply: the contributions in the box, every strategy (k2 names no market, still counted): short +2.5, long -1
+    assert abs(sup[("falling calm", "short")] - 2.5) < 1e-9 and abs(sup[("falling calm", "long")] + 1.0) < 1e-9
+    assert abs(take[("falling calm", "short")]["source_of_return"]["trend"] - 2.5) < 1e-9
+    assert take[("falling calm", "short")]["source_of_return"]["reversal"] == 0.0
+    d = A.direction(need, sup, take, {"read_on": "the weak windows"}, [])
+    assert (d["regime"], d["side"]) == ("falling calm", "short")            # +9 - 2.5 = +6.5, the most money left
+    assert d["table"][0]["score"] == 6.5 and d["table"][0]["need"] == 9.0 and d["table"][0]["supply"] == 2.5
+    # the kinds: the box's need minus what the strategies of that kind took there; every untaken value ties at +9
+    src = d["kinds"]["source_of_return"]
+    assert src["score"] == 9.0 and "trend" not in src["values"] and "reversal" in src["values"]
+    assert A.IC.NO_SOURCE not in src["values"]
+    assert set(d["kinds"]["horizon"]["values"]) == set(A.IC.HORIZONS) - {"days"}
+
+
+def test_the_money_rule_ties_and_the_all_negative_case():
+    need = {(p, s): 0.0 for p in A.REGIMES for s in A.SIDES}
+    need.update({("rising calm", "short"): 5.0, ("rising calm", "long"): -5.0,
+                 ("choppy calm", "long"): 4.0, ("choppy calm", "short"): -4.0})
+    sup = {("choppy calm", "long"): -1.0}                                   # the portfolio lost 1 there: 5 left
+    m = A.TB.by_money(need, sup)
+    assert m["box"] == ("rising calm", "short")                              # 5 = 5: the larger need wins
+    assert [(r["regime"], r["side"], r["score"]) for r in m["table"][:2]] == [("rising calm", "short", 5.0), ("choppy calm", "long", 5.0)]
+    m = A.TB.by_money({("falling calm", "long"): 3.0, ("rising calm", "long"): 3.0}, {})
+    assert m["box"] == ("rising calm", "long")                               # equal need too: the map's order
+    m = A.TB.by_money({("falling calm", "short"): 3.0, ("falling calm", "long"): -3.0}, {("falling calm", "short"): 3.0})
+    assert m["box"] is None and m["table"][0]["score"] == 0.0               # nothing left anywhere: no box
+    d = A.direction({("falling calm", "short"): 3.0}, {("falling calm", "short"): 4.0}, {}, {"read_on": "x"}, [])
+    assert d["regime"] is None and d["kinds"] == {} and "0 or less" in d["none"]
+    assert A.box_or_none(d) == "none" and "No box recommended" in "\n".join(A.direction_text(d, None))

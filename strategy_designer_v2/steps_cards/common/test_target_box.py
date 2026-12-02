@@ -166,6 +166,15 @@ def test_auto_fills_what_the_analysis_recommends_and_each_part_can_be_left_out(t
     assert tb.theme_note("b_run", tmp_path) == tb.box_note(tb.run_box("b_run", tmp_path))
 
 
+def test_auto_gives_no_box_when_the_analysis_recommends_none(tmp_path, monkeypatch):
+    fake_analysis(tmp_path, monkeypatch, {"regime": None, "side": None, "none": "every box's money left is 0 or less",
+                                          "need_from": {"version": "v9"}, "table": [], "kinds": {}})
+    assert tb.start("n_run", "auto", tmp_path) is None                              # no box, no brief check, no box note
+    d = tb.run_direction("n_run", tmp_path)
+    assert d["box_from"].startswith("none: the analysis of portfolio v9 recommends no box") and d["kinds"] == {}
+    assert tb.theme_note("n_run", tmp_path) == ""
+
+
 def test_an_idea_of_the_kinds_is_recorded_not_enforced():
     kinds = {"source_of_return": ["trend"], "horizon": ["weeks"]}
     assert tb.in_kinds({"source_of_return": "trend + seasonality", "horizon": "weeks"}, kinds) is True

@@ -30,8 +30,10 @@ target_box.md`); the category is in a census, not in any result. Three readings 
 - **Each idea's category:** its `<id>_category.json`, or the same function on its stored config
   (`../../common/idea_category_record.md`); for a book rerun in another run, the plan its common record names.
 - **Step 6's rule:** `06_profitability/helper/rule.yaml` (its Sharpe and Calmar bars).
-- **The supply:** every tested idea (a backtest record, a step 5 verdict, a config: as the census B21 reads them), the register
+- **The supply's counts (visibility):** every tested idea (a backtest record, a step 5 verdict, a config: as the census B21 reads them), the register
   (`../ideas_similarities_check/register/books.json`), the regime map's placement rule (`../../common/regime.md`).
+- **Holding per coin-day** (the direction's need): each coin's close-to-close return on the portfolio's coin-days
+  (`../combine/helper/update.py`, `holding_coin_days`).
 
 ## Output
 One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with six parts:
@@ -46,9 +48,10 @@ One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with si
    strategies with a contribution, the share of the portfolio's coin-days.
 5. **The supply beside the need:** for the same box and box x category cells, the ideas tried, confirmed, paying (the
    candidates) and in the portfolio, so that an empty cell is told apart from a cell tried and failed.
-6. **The direction** (`../../common/direction.md`): one recommended target (a box, and for each of questions 2 and 4
-   the values tied at the top inside it), its counts and its reason, the ranked list behind it, and the box with every
-   window counted beside.
+6. **The direction** (`../../common/direction.md`; by the money since 2026-12-02): one recommended target (a box,
+   and for each of questions 2 and 4 the values tied at the top inside it), or none when no box has money left; its
+   reason, the twelve boxes' need (a full position on the box's side, on the portfolio's coin-days there), supply (what
+   the portfolio took there) and score (the money left), and the box with every window counted beside.
 
 ## What an analysis is
 **An analysis is the portfolio version's result taken apart, by rules fixed before it is read, into parts that add
@@ -76,8 +79,9 @@ recommended target for the next run.** Standard practice: **performance attribut
    - For: an empty cell told apart from a cell tried and failed.
    - Used by: the direction, the operator.
    - Without it: "nobody earns here" cannot say whether anybody tried.
-4. **`direction.json`**: the recommended box, the kinds of idea tied inside it with each cell's counts, the twelve
-   boxes' table (need, supply, score), the weak windows the need was read on, the box with every window counted.
+4. **`direction.json`**: the recommended box (`regime` and `side`; both null, with `none` saying why, when no box
+   has money left), the kinds of idea tied inside it with each cell's take, score and counts, the twelve boxes' table
+   (need, supply, score, in points), the weak windows the need was read on, the box with every window counted.
    - For: the next run's target, by rule.
    - Used by: `run_brief --target-box auto` (`target_box.py`).
    - Without it: the target ignores where the portfolio does not earn.
@@ -96,7 +100,8 @@ orchestration/portfolio_analysis/
 ```
 Small enough to commit (`contributions.csv.gz`: one row per window x strategy x box group, 2,490 rows on v6).
 The file holds no date and no commit: the same version and records give the same files. Called by
-`../combine/helper/update.py` right after a new version, and by hand: `analyse_portfolio.py VERSION`.
+`../combine/helper/update.py` right after a new version, and by hand: `analyse_portfolio.py VERSION` (`--out DIR`
+writes the analysis elsewhere, for a proof, and leaves `INDEX.md` alone).
 
 ## The AI
 None: every part is a sum over records by fixed rules. The reading of `analysis.md` is the operator's (and a run's
@@ -138,7 +143,9 @@ The operator; the proof below, by code.
 3. **The recorded category equals the census:** 1,474 of 1,474 ideas, 7 fields each, 0 differences
    (`../../runs/b24_build/proof_category.py`).
 4. **The direction keeps today's rule:** with every window counted, falling calm, long, as `target_box.py auto` today
-   (`../../runs/b24_build/proof_direction.py`).
+   (`../../runs/b24_build/proof_direction.py`). **Replaced 2026-12-02** by the direction by the money
+   (`../../runs/DIRECTION_BY_MONEY_BUILD_RUN.md`: v6, the one generation and v8 rerun; hand-made tests of the need, the
+   supply, the score, the ties and the no-box case).
 5. Tests on hand-made records (`helper/test_analyse_portfolio.py`): contributions add up and fall in the box of the
    previous close; a weak window by either check; stretches; the ranking; the supply and the direction.
 

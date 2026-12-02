@@ -92,3 +92,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | build | `A18_BUILD_RUN.md` | A18_BUILD (2026-11-30): step 6 judges a strategy on the days of its regime, and its proofs (written before the proofs) |
 | build | `B23_BUILD_RUN.md` | B23 built (2026-11-29): the regime in the workflow, and its proofs (written before the proofs) |
 | run | `B23_PROOF_RUN.md` | b23_proof_run (2026-11-29): one idea that names a regime, through run_idea end to end (written before the run) |
+| build record | `DIRECTION_BY_MONEY_BUILD_RUN.md` | The direction by the money (2026-12-02): build and proof |
