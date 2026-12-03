@@ -85,6 +85,7 @@ already carries (the coins' drift), which at equal risk need not help.
   8 boxes, once the candidate-level test looked strong); `q2c_marginal_sharpe.py` (the textbook condition, once the
   candidate's correlation with v9 came out as the best predictor).
 - The diagnostic's first call on 103-02's record named a wrong folder and failed; rerun with the right one.
+- The cards' tests on the pinned venv: 343 passed (6 min).
 - Nothing refused by a permission check. The other night session (admission gain) had pushed its v8 measure, no
   reading yet, when this file was written: not cited.
 
