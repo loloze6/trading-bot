@@ -1,0 +1,1 @@
+102-01_lower-shadow-length-rebound_1d: missing-components: Everything the idea needs is in one coin's own bars: open, high, low and close. The weighted mean cannot multiply [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
