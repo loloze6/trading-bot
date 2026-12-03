@@ -1,0 +1,47 @@
+{
+  "line": "7.c",
+  "backtest": "032-02.g1_calm-decline-fourteen-day-continuation_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3958301,
+  "findings": {
+    "F1": "The tested grading is absent at every horizon and every lookback. On the falling-calm grid, the day-clustered slope of excess return on the 14-day return has t 0.004 at 3 days (274 cases), t \u22120.14 at 1 day (839) and t 0.11 at 5 days (162). The 3-day excess by 14-day-return quintile is not monotonic: \u22121.49 % after the deepest falls, +0.04 % in the middle and \u22121.01 % after 14-day rises. The 30-day return grades nothing either: its quintiles run \u22120.82 %, \u22121.65 %, \u22120.95 %, \u22121.31 %, \u22120.76 %.",
+    "F2": "What the market did instead was fall in the regime regardless of the 14-day fall. The 3-day excess return (long-signed) is \u22120.62 % over all 306 falling-calm cases (t \u22121.17), but in raw terms the coins rose +0.25 % per 3 days. Holding the coin over all windows drifts higher still, so a short earns against holding but not in absolute terms, which is why step 6's book loses (Sharpe \u22120.06).",
+    "F3": "A shorter lookback does show continuation over a slightly longer horizon. The 3-day return predicts the 5-day excess with slope +0.30 (t 2.46, 175 cases), and the 1-day return does the same with slope +0.39 (t 1.98). At 3 days the 3-day return's slope is +0.09 (t 1.08), with the two lowest 3-day-return quintiles at \u22120.91 % and \u22122.30 % against +0.81 % in the fourth.",
+    "F4": "The continuation grows with how long the coin has been in the calm decline. The 3-day excess by days spent in falling calm runs +1.20 % after about 4 days (66 % of cases up), then \u22120.89 %, +0.67 % and \u22121.18 %, and reaches \u22122.92 % after about 81 days (36 % up). The clustered slope is \u22120.00037 per day (t \u22121.62, 306 cases) at 3 days and t \u22121.56 at 1 day (928 cases). The \u22122.92 % of the oldest periods is about 9 times the 0.32 % cost of a trade.",
+    "F5": "The effect is uneven across periods. The 3-day excess is \u22122.15 % in 2018 (137 cases) and \u22121.17 % in 2019 (73), but +2.98 % in 2020 (54) and +1.57 % in 2021 (23). By window it is \u22121.6 % to \u22122.5 % in w8, w9 and w12, and +1.6 % to +3.5 % in w13, w14 and w18. By coin it is negative in BTC (\u22120.85 %, 97 cases) and LTC (\u22121.22 %, 144), and positive in XMR (+0.35 %) and XRP (+2.04 %)."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, calm market, the larger a coin's fall over the past 3 days, the more it falls over the next 5 days.",
+      "consequence": "A trader in a calm decline would scale a short by the size of the last three days' fall and hold it about a week, not by the two-week fall.",
+      "name": "calm decline three-day continuation",
+      "from": "F3, F1",
+      "side": "short",
+      "regime": "falling calm",
+      "refs": [
+        "F3",
+        "F1"
+      ]
+    },
+    {
+      "idea": "In a falling, calm market, the more days the coin has already spent in this calm decline, the more it falls over the next 3 days.",
+      "consequence": "A trader would short a calm decline more heavily the longer it has lasted, and stay light in its first days, when it tends to bounce.",
+      "name": "aged calm decline keeps falling",
+      "from": "F4, F2",
+      "side": "short",
+      "regime": "falling calm",
+      "refs": [
+        "F4",
+        "F2"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "032-02.g1.c1_calm-decline-three-day-continuation",
+    "032-02.g1.c2_aged-calm-decline-keeps-falling"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

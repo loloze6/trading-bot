@@ -14,20 +14,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 050-01.b1.b1_large-calm-downtrend-falls-continue | 050-01.b1_calm-downtrend-fall-continuation-more-coins | plan | inconclusive (+1.49) | not profitable enough (failed: Calmar) | - | 7.b: 050-01.b1.b1.b1_calm-downtrend-falls-more-coins; 7.g: 050-01.b1.b1.g1_calm-downtrend-sharp-fall-continuation | 0.91 | 9.7 |
 | 096-02_rally-share-of-gap-fades | - | plan | no effect (+1.35) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-02.c1_weak-rally-keeps-falling, 096-02.c2_calm-decline-momentum-continues | 1.82 | 10.1 |
 | 096-03_close-near-holders-cost | - | plan | no effect (-0.72) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-03.c1_deep-below-cost-keeps-falling, 096-03.c2_deep-below-rally-fades; 7.g: no ideas: Nothing stood out from chance in falling calm markets for shorts. The tested VWAP closeness has no grading (F1), the one candidate pattern vanishes on other grid offsets and horizons and sits in a single stretch of years (F2, F3), and no other angle passes the bar that this many looks require (F5). | 1.08 | 9.9 |
+| 032-02.g1_calm-decline-fourteen-day-continuation | 032-02_calm-fall-below-high-continues | plan | no effect (+0.79) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 032-02.g1.c1_calm-decline-three-day-continuation, 032-02.g1.c2_aged-calm-decline-keeps-falling; 7.g: 032-02.g1.g1_calm-decline-down-day-persistence | 1.03 | 10.4 |
+| 040-02.g1_calm-downtrend-falls-persist | 040-02_falling-calm-range-scaled-continuation | plan | no effect (+0.15) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 040-02.g1.c1_swing-scaled-falls-continue-five-days; 7.g: no ideas: In falling calm markets, neither the scaled fall (F2) nor any of the 12 other angles grades what follows (F4, F5). The best candidate, the count of down days (F3), reaches a Welch t of 2.47 among 13 angles, under a multiple-testing bar near 2.9, and the book's gain sits in two windows (F1), so no pattern stands out enough to support an idea. | 1.04 | 9.9 |
 
 ## Consumption
-10 ideas, 10.33 USD, 94.7 minutes in all.
+12 ideas, 12.39 USD, 115.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.94 | 4.8 |
-| step4_backtest | 0.00 | 66.0 |
-| step5_verdict | 1.80 | 5.7 |
-| step6_check | 0.00 | 0.3 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 2.55 | 6.6 |
+| step3_plan | 2.10 | 5.6 |
+| step4_backtest | 0.00 | 80.0 |
+| step5_verdict | 2.15 | 6.8 |
+| step6_check | 0.00 | 0.4 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 3.29 | 8.6 |
 | step7_7.b | 0.96 | 2.6 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 2.50 | 7.0 |
+| step7_7.c | 3.31 | 9.2 |
 | step7_7.a | 0.58 | 1.3 |
