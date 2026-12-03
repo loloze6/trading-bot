@@ -1,4 +1,6 @@
+064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days_1d: no ideas: The theme's effect is not in the data for the short side in rising agitated markets. Grown 30-day volume was followed by returns at or above the coin's drift (F1, F3, F4), and the only volume gradient is a long-side rise after the largest dry-ups (F2), which this research's short box excludes.
 064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: 2 ideas (3 explorations)
+064-01.g2.c1.c2.c1_volume-swell-fades-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 064-01.g2.c1.c2_volume-surge-fades-rising-market_1d: 2 ideas (3 explorations)
 064-01.g2.c1_early-phase-volume-growth-fades_1d: 2 ideas (2 explorations)
 064-01.g2.c2.b1.b1_grown-volume-short-only_1d: 2 ideas (3 explorations)

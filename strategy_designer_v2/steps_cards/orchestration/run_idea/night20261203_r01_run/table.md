@@ -24,21 +24,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins | 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | plan | not observable | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: no ideas: The plan needs at least 30 cases on 30 distinct days, but the tested idea already ran on every available coin and fold and gave 31 cases on only 15 distinct days. No other bar size or coin set adds grid days, because the windows are about four months and the horizon is 40 days, so no available data could give the plan's minimum.; 7.g: no ideas: Nothing stands out in rising agitated markets for short positions. Across 33 feature-horizon tests (recent returns, volume growth and spikes, volatility level and ratio, distance from the high, close location, bar width, stretch, by year and coin), only one reached p = 0.02, about what chance alone would give, and the volume signal itself leans toward rises (F2). | 1.15 | 9.7 |
 | 064-01.g2.c1.c1_early-phase-volume-growth-falls | 064-01.g2.c1_early-phase-volume-growth-fades | plan | no effect (-0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days, 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation; 7.g: no ideas: In rising agitated markets on the short side, nothing new stands out after this many angles. The volume-growth lean is weak (t about 1.5) and changes sign between BTC and the other coins and between years. The phase-age split and the weekday and next-day patterns are within chance. The one clear pattern, distance below the 20-day high, is a nearness-to-high effect the map already holds for rising agitated shorts. | 1.54 | 11.2 |
 | 064-01.g2.c1.c2_volume-surge-fades-rising-market | 064-01.g2.c1_early-phase-volume-growth-fades | plan | no effect (+0.44) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c2.c1_volume-swell-fades-ten-days, 064-01.g2.c1.c2.c2_volume-surge-fades-weeks; 7.g: no ideas: I looked at about 25 angles in rising agitated markets on the short side: volume change, volatility and range expansion, returns, distance to highs, streaks, weekday, window and coin. No pattern stands out from chance once that many angles are counted (best |t| 2.22 on 54 cases, inconsistent across variants, windows and coins), and the market there kept rising against shorts (F1, F4). | 1.28 | 9.9 |
+| 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days | 064-01.g2.c1.c1_early-phase-volume-growth-falls | plan | no effect (+0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect is not in the data for the short side in rising agitated markets. Grown 30-day volume was followed by returns at or above the coin's drift (F1, F3, F4), and the only volume gradient is a long-side rise after the largest dry-ups (F2), which this research's short box excludes.; 7.g: no ideas: In rising agitated markets, every short-side pattern I examined (volume growth, wide-range days, distance below the recent high) has a day-clustered t under 2 and is inconsistent across years or coins, and the only steadier pattern is the long-side nearness-to-high effect already on the regime map, so nothing stands out enough to found a short idea. | 1.40 | 10.8 |
+| 064-01.g2.c1.c2.c1_volume-swell-fades-ten-days | 064-01.g2.c1.c2_volume-surge-fades-rising-market | plan | inconclusive (+1.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins; 7.g: no ideas: Across about thirty angles in rising agitated bars (past returns over 5 to 30 days, distance from the 20- and 50-day means, volatility level and change, range width, wicks, close position, up-day runs, volume growth and spikes, weekday), nothing graded a short with a t near 2 or held on all coins. The only pattern near significance is a long-side continuation (F4), which is off this research's short side and already resembles the rising-market continuation ideas the map holds. | 1.04 | 9.4 |
 
 ## Consumption
-20 ideas, 22.82 USD, 211.8 minutes in all.
+22 ideas, 25.26 USD, 232.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.95 | 10.9 |
-| step4_backtest | 0.00 | 147.0 |
-| step5_verdict | 3.93 | 13.5 |
-| step6_check | 0.00 | 0.5 |
+| step3_plan | 4.13 | 11.8 |
+| step4_backtest | 0.00 | 160.0 |
+| step5_verdict | 4.33 | 14.9 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.69 | 17.5 |
+| step7_7.g | 7.45 | 19.4 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.97 | 2.6 |
-| step7_7.b | 3.93 | 10.5 |
+| step7_7.b | 4.33 | 11.7 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 3.34 | 8.4 |
+| step7_7.c | 4.06 | 10.2 |
 | similarity_check | 0.00 | 0.1 |
