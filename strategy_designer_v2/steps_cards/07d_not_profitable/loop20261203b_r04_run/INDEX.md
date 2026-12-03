@@ -25,3 +25,4 @@
 077-02.e2_sharp-fall-next-day-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 077-02_falling-agitated-deep-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 103-01_aged-falling-agitated-stretch-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+103-02_long-below-mean-decline-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)

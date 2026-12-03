@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-day return on forecast, pooled",
+    "value": -0.0005759478971745759,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.7740966323417967
+    },
+    "threshold": "positive slope with t >= 2 confirms; negative slope with t <= -2 rejects"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent 5-bar cases": 371,
+    "distinct dates": 171
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.774 (below 1), 371 cases (30 needed).",
+  "reading": "Situation = raw MovingAverageAgeComponent(200) value below 0 (close below its 200-day SMA) with a long forecast, falling back to the sign of its post-pipeline value where the raw value is missing; cases are all grid bars with forecast > 0 (no extra regime filter), the coin's mean 5-day return is taken over the non-overlapping 5-bar grid of all its windows, the slope's t is the ordinary OLS t, and 'independent cases' are the grid cases with distinct dates counted on their UTC calendar day.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1933,
+    "in_regime": 1933,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.774 (below 1), 371 cases (30 needed)",
+    "t_in_idea_direction": -0.7740966323417967,
+    "cases": 371
+  }
+}
