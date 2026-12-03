@@ -2,6 +2,7 @@
 102-01_closeness-to-mean-in-swings_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-01_wide-range-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-02.d1.e1_wide-day-three-day-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 103-02.d1_wide-day-in-intact-uptrend_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 103-02.d2_wide-day-near-recent-high_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-02.d3_wide-day-ten-day-hold_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

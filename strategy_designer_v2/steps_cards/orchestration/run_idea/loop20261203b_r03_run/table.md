@@ -16,16 +16,18 @@ One row per idea run; every status is read from the step's own result file. Each
 | 102-01_closeness-to-mean-in-swings | - | plan | no effect (+0.02) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 102-01.c1_shallow-pullbacks-rise-more, 102-01.c2_agitated-uptrend-momentum-continues; 7.g: no ideas: Across ten bar features, five grid offsets, coins, windows and weekdays in only 115 independent rising-agitated cases on three coins, nothing stood clearly apart from chance. The best candidate, a rising short-term volatility ratio (t 2.02), weakened at other grid offsets and failed on XMR and in w17. | 2.20 | 11.6 |
 | 103-02.d1.e1.d1_wide-day-with-strong-momentum | 103-02.d1.e1_wide-day-three-day-rise | missing-components | - | - | - | - | 0.07 | 0.3 |
 | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 103-02.d1.e1_wide-day-three-day-rise | missing-components | - | - | - | - | 0.08 | 0.5 |
+| 103-02.d1.e2_agitated-uptrend-twenty-day-strength | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.32) | profitable enough | - | - | 0.25 | 28.4 |
+| 104-02_three-day-range-over-swing-rise | - | missing-components | - | - | - | - | 0.08 | 0.4 |
 
 ## Consumption
-12 ideas, 10.05 USD, 104.8 minutes in all.
+14 ideas, 10.38 USD, 133.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.05 | 5.5 |
-| step4_backtest | 0.00 | 75.9 |
-| step5_verdict | 1.71 | 6.0 |
-| step6_check | 0.00 | 0.3 |
+| step3_plan | 2.21 | 6.3 |
+| step4_backtest | 0.00 | 85.2 |
+| step5_verdict | 1.89 | 6.6 |
+| step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.e | 0.42 | 1.4 |
 | step7_7.d | 1.01 | 3.0 |
@@ -33,4 +35,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.g | 2.05 | 4.5 |
 | step7_7.b | 2.01 | 5.4 |
-| similarity_check | 0.00 | 0.2 |
+| similarity_check | 0.00 | 0.3 |
+| common_record | 0.00 | 15.2 |
+| portfolio_update | 0.00 | 2.8 |
