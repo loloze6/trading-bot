@@ -1,14 +1,14 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 23.42 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 25.14 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week | 7.e | 9 | 0.7846 | 0.0785 | candidate |
-| 2 | 063-01.d2.e1.e1.e1.e2.e2.e1_calm-big-day-five-days | 7.e | 9 | 0.7846 | 0.0785 | candidate |
-| 3 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues | 7.e | 9 | 0.7846 | 0.0785 | candidate |
-| 4 | 063-01.d2.e1.e1.e1.e1.e1.e2_calm-rise-big-day-continues | 7.e | 9 | 0.7846 | 0.0785 | candidate |
-| 5 | 063-01.d2.e1.e1.e1.e2.e2.e2_calm-five-day-rise-continues | 7.e | 9 | 0.7846 | 0.0785 | candidate |
+| 1 | 063-01.d2.e1.e1.e1.e2.e2.e1_calm-big-day-five-days | 7.e | 9 | 0.7879 | 0.0788 | candidate |
+| 2 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues | 7.e | 9 | 0.7879 | 0.0788 | candidate |
+| 3 | 063-01.d2.e1.e1.e1.e1.e1.e2_calm-rise-big-day-continues | 7.e | 9 | 0.7879 | 0.0788 | candidate |
+| 4 | 063-01.d2.e1.e1.e1.e2.e2.e2_calm-five-day-rise-continues | 7.e | 9 | 0.7879 | 0.0788 | candidate |
+| 5 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1_calm-rise-raw-week-continuation | 7.e | 10 | 0.7879 | 0.0716 | candidate |
 | 6 | 033-01.g1_calm-uptrend-dip-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
 | 7 | 038-01.g2_scaled-rally-continues-calm-uptrend | 7.g | 1 | 0.1356 | 0.0678 | candidate |
 | 8 | 058-02.b1.b1.b1_calm-uptrend-dips-bounce-briefly | 7.b | 3 | 0.2338 | 0.0585 | candidate |
@@ -51,21 +51,25 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 45 | 063-01.d2.e1.e1.e2.e2.e1.b1_signed-swing-day-more-coins | 7.b | 9 | 0.2338 | 0.0234 | candidate |
 | 46 | 074-01.b1.d1.b1.g1_wide-low-close-three-day-rebound | 7.g | 6 | 0.1356 | 0.0194 | candidate |
 | 47 | 074-01.b1.d1.b1.g2_rising-calm-wide-day-continuation | 7.g | 6 | 0.1356 | 0.0194 | candidate |
-| 48 | 058-03.b1.d1.c1_calm-stretch-keeps-rising | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 49 | 058-03.b1.d1.c2_calm-stretch-ten-day-continuation | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 50 | 063-01.d2.e1.c1_calm-uptrend-strong-week-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 51 | 063-01.d2.e1.c2_calm-uptrend-big-day-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 52 | 063-01.d2.e1.e1.e1.e2.e1.a1_calm-burst-all-coins | 7.a | 9 | 0.1111 | 0.0111 | candidate |
-| 53 | 063-01.d2.e1.e1.c1_calm-rise-big-day-continues | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 54 | 092-01.e1.e1.c1_calm-run-pause-five-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 55 | 063-01.d2.e1.e1.c2_strongest-calm-weeks-continue | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 56 | 092-01.e1.e1.c2_calm-run-pause-three-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 57 | 063-01.d2.e1.e1.e1.e1.c1_calm-uptrend-rise-only-continuation | 7.c | 8 | 0.0714 | 0.0079 | candidate |
-| 58 | 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound | 7.c | 8 | 0.0714 | 0.0079 | candidate |
-| 59 | 063-01.d2.e1.e1.e1.e1.e1.c1_calm-strong-week-continues-5d | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 60 | 063-01.d2.e1.e1.e2.e2.e2.c1_calm-uptrend-big-day-continues | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 61 | 063-01.d2.e1.e1.e1.e1.e1.c2_calm-strongest-weeks-continue-convexly | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 62 | 063-01.d2.e1.e1.e2.e2.e2.c2_calm-uptrend-big-day-ten-days | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 48 | 103-01_quiet-daily-moves-faster-rise | 7.g discovery | 8 | 0.1727 | 0.0192 | candidate |
+| 49 | 103-02_narrow-daily-range-faster-rise | 7.g discovery | 8 | 0.1727 | 0.0192 | candidate |
+| 50 | 058-03.b1.d1.c1_calm-stretch-keeps-rising | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 51 | 058-03.b1.d1.c2_calm-stretch-ten-day-continuation | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 52 | 063-01.d2.e1.c1_calm-uptrend-strong-week-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 53 | 063-01.d2.e1.c2_calm-uptrend-big-day-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 54 | 063-01.d2.e1.e1.e1.e2.e1.a1_calm-burst-all-coins | 7.a | 9 | 0.1111 | 0.0111 | candidate |
+| 55 | 063-01.d2.e1.e1.c1_calm-rise-big-day-continues | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 56 | 092-01.e1.e1.c1_calm-run-pause-five-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 57 | 063-01.d2.e1.e1.c2_strongest-calm-weeks-continue | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 58 | 092-01.e1.e1.c2_calm-run-pause-three-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 59 | 063-01.d2.e1.e1.e1.e1.c1_calm-uptrend-rise-only-continuation | 7.c | 8 | 0.0714 | 0.0079 | candidate |
+| 60 | 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound | 7.c | 8 | 0.0714 | 0.0079 | candidate |
+| 61 | 063-01.d2.e1.e1.e1.e1.e1.c1_calm-strong-week-continues-5d | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 62 | 063-01.d2.e1.e1.e2.e2.e2.c1_calm-uptrend-big-day-continues | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 63 | 063-01.d2.e1.e1.e1.e1.e1.c2_calm-strongest-weeks-continue-convexly | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 64 | 063-01.d2.e1.e1.e2.e2.e2.c2_calm-uptrend-big-day-ten-days | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 65 | 063-01.d2.e1.e1.e1.e1.e1.e1.c1_calm-rise-swing-week-continues | 7.c | 10 | 0.0714 | 0.0065 | candidate |
+| 66 | 063-01.d2.e1.e1.e1.e1.e1.e1.c2_calm-rise-week-short-follow | 7.c | 10 | 0.0714 | 0.0065 | candidate |
 | - | 102-01_light-volume-pullback-resumes | step 2 | 0 | 0.233 | 0.233 | tested: step 5 inconclusive (+1.32); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 102-02_thinning-pullback-volume-rebound | step 2 | 0 | 0.233 | 0.233 | tested: step 5 no effect (+0.48); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 063-01.d2_rising-calm-big-day | 7.d | 3 | 0.2963 | 0.0741 | tested: step 5 inconclusive (+1.25); step 6 profitable enough |
@@ -73,22 +77,23 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 058-03.b1.d1_calm-rise-moderate-stretch | 7.d | 2 | 0.2963 | 0.0988 | tested: step 5 no effect (-1.02); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 058-03.b1.d2_calm-rise-longer-hold | 7.d | 2 | 0.2963 | 0.0988 | tested: step 5 inconclusive (+1.89); step 6 profitable enough |
 | - | 061-01.d1.d1_rising-calm-big-day-follow-through | 7.d | 3 | 0.2963 | 0.0741 | tested: step 5 inconclusive (+1.88); step 6 profitable enough |
-| - | 063-01.d2.e1_calm-rise-strong-week-continues | 7.e | 4 | 0.7846 | 0.1569 | tested: step 5 no effect (+0.84); step 6 profitable enough |
-| - | 058-03.b1.d2.e1_calm-rise-signed-average-distance | 7.e | 3 | 0.7846 | 0.1962 | tested: step 5 confirmed (+2.49); step 6 profitable enough  GOAL REACHED |
-| - | 063-01.d2.e1.e1_calm-rise-strong-week-long | 7.e | 5 | 0.7846 | 0.1308 | tested: step 5 no effect (+0.70); step 6 profitable enough |
-| - | 092-01.e1.e1.e2_calm-long-run-pause-continuation | 7.e | 6 | 0.7846 | 0.1121 | tested: step 5 -; step 6 - |
-| - | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | 7.e | 6 | 0.7846 | 0.1121 | tested: step 5 inconclusive (+1.85); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | 7.e | 6 | 0.7846 | 0.1121 | tested: step 5 inconclusive (+1.00); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation | 7.e | 7 | 0.7846 | 0.0981 | tested: step 5 no effect (+0.82); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | 7.e | 7 | 0.7846 | 0.0981 | tested: step 5 inconclusive (+1.33); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 7.e | 7 | 0.7846 | 0.0981 | tested: step 5 inconclusive (+1.72); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation | 7.e | 8 | 0.7846 | 0.0872 | tested: step 5 no effect (+0.56); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation | 7.e | 8 | 0.7846 | 0.0872 | tested: step 5 confirmed (+2.47); step 6 profitable enough  GOAL REACHED |
-| - | 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues | 7.e | 8 | 0.7846 | 0.0872 | tested: step 5 not observable; step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
-| - | 063-01.d2.e1.e1.e1.e2.e2_calm-big-day-rise-continues | 7.e | 8 | 0.7846 | 0.0872 | tested: step 5 inconclusive (+1.84); step 6 profitable enough |
-| - | 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days | 7.e | 8 | 0.7846 | 0.0872 | tested: step 5 inconclusive (+1.55); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
-| - | 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most | 7.e | 8 | 0.7846 | 0.0872 | tested: step 5 no effect (+0.30); step 6 profitable enough |
+| - | 063-01.d2.e1_calm-rise-strong-week-continues | 7.e | 4 | 0.7879 | 0.1576 | tested: step 5 no effect (+0.84); step 6 profitable enough |
+| - | 058-03.b1.d2.e1_calm-rise-signed-average-distance | 7.e | 3 | 0.7879 | 0.197 | tested: step 5 confirmed (+2.49); step 6 profitable enough  GOAL REACHED |
+| - | 063-01.d2.e1.e1_calm-rise-strong-week-long | 7.e | 5 | 0.7879 | 0.1313 | tested: step 5 no effect (+0.70); step 6 profitable enough |
+| - | 092-01.e1.e1.e2_calm-long-run-pause-continuation | 7.e | 6 | 0.7879 | 0.1126 | tested: step 5 -; step 6 - |
+| - | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | 7.e | 6 | 0.7879 | 0.1126 | tested: step 5 inconclusive (+1.85); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | 7.e | 6 | 0.7879 | 0.1126 | tested: step 5 inconclusive (+1.00); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation | 7.e | 7 | 0.7879 | 0.0985 | tested: step 5 no effect (+0.82); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | 7.e | 7 | 0.7879 | 0.0985 | tested: step 5 inconclusive (+1.33); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 7.e | 7 | 0.7879 | 0.0985 | tested: step 5 inconclusive (+1.72); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation | 7.e | 8 | 0.7879 | 0.0875 | tested: step 5 no effect (+0.56); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation | 7.e | 8 | 0.7879 | 0.0875 | tested: step 5 confirmed (+2.47); step 6 profitable enough  GOAL REACHED |
+| - | 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues | 7.e | 8 | 0.7879 | 0.0875 | tested: step 5 not observable; step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 063-01.d2.e1.e1.e1.e2.e2_calm-big-day-rise-continues | 7.e | 8 | 0.7879 | 0.0875 | tested: step 5 inconclusive (+1.84); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days | 7.e | 8 | 0.7879 | 0.0875 | tested: step 5 inconclusive (+1.55); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
+| - | 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most | 7.e | 8 | 0.7879 | 0.0875 | tested: step 5 no effect (+0.30); step 6 profitable enough |
+| - | 063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week | 7.e | 9 | 0.7879 | 0.0788 | tested: step 5 no effect (+0.45); step 6 profitable enough |
 | - | 061-01.d1.d1.b1_rising-calm-big-day-all-coins | 7.b | 4 | 0.2338 | 0.0468 | duplicate of 061-01.d2.b1_rising-calm-continuation-more-coins |
 | - | 074-01.b1.d1.b1.b1_wide-low-close-three-day-rebound | 7.b | 6 | 0.2338 | 0.0334 | duplicate of 074-01.b1.d1.b2_low-close-three-day-rebound |
-| - | 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days | 7.e | 7 | 0.7846 | 0.0981 | duplicate of 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days |
+| - | 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days | 7.e | 7 | 0.7879 | 0.0985 | duplicate of 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days |
 | - | 063-01.d2.e1.e1.e1.e1.c2_calm-uptrend-two-week-rise-continues | 7.c | 8 | 0.0714 | 0.0079 | duplicate of 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues |
