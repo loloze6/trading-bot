@@ -5,6 +5,7 @@
 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation_1d: no effect (fit: exact) [main: 0.000921688; slope t, clustered by day 0.81697; in-regime grid cases 287, days 132]
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: inconclusive (fit: adapted) [main: 0.00147443; slope t, residual scores summed per day (day-clustered) 1.32946; grid cases with forecast above 0 337, cases in the top third 113, days of the cases 192]
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: inconclusive (fit: exact) [main: 0.00195847; slope t (day-clustered) 1.84835; grid cells 333, distinct days 187]
+063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days_1d: inconclusive (fit: exact) [main: 0.00310686; OLS slope t, cases of one day taken together 1.71621; cases 326, distinct days 219]
 063-01.d2.e1.e1.e2_calm-rise-big-day-continues_1d: inconclusive (fit: exact) [main: 0.00132526; OLS slope t 1.00351; grid bars in the regime 287, grid bars in the regime with a forecast above 0 142]
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: no effect (fit: exact) [main: 0.704416; OLS slope t, standard errors clustered by day 0.704416; positive-forecast grid cases 156, days 88]
 063-01.d2.e1_calm-rise-strong-week-continues_1d: no effect (fit: exact) [main: 0.010871; t of the mean, cases of one day summed 0.836493; grid cases 287, distinct days 132]

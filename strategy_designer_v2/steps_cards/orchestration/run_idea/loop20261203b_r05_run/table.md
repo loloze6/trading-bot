@@ -18,21 +18,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | 063-01.d2.e1.e1_calm-rise-strong-week-long | plan | inconclusive (+1.85) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e1.b1_calm-rise-week-strength-more-coins; 7.e: 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation, 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | 0.88 | 13.3 |
 | 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | 063-01.d2.e1.e1_calm-rise-strong-week-long | plan | inconclusive (+1.00) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e2.b1_calm-rise-big-day-more-coins, 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days; 7.e: 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days, 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 1.01 | 13.6 |
 | 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | plan | no effect (+0.82) | profitable enough | - | 7.c: 063-01.d2.e1.e1.e1.e1.c1_calm-uptrend-rise-only-continuation, 063-01.d2.e1.e1.e1.e1.c2_calm-uptrend-two-week-rise-continues, 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound; 7.e: 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation, 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation | 1.14 | 13.3 |
+| 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | plan | inconclusive (+1.33) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e1.e2.b1_calm-two-week-rise-more-coins; 7.e: 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues, 063-01.d2.e1.e1.e1.e2.e2_calm-big-day-rise-continues | 1.18 | 14.0 |
+| 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | plan | inconclusive (+1.72) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e2.e2.b1_raw-swing-rise-more-coins, 063-01.d2.e1.e1.e2.e2.b2_swing-rise-continues-immediately; 7.e: 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days, 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most | 1.16 | 13.5 |
 
 ## Consumption
-14 ideas, 14.88 USD, 174.8 minutes in all.
+16 ideas, 17.22 USD, 202.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.38 | 7.3 |
-| step4_backtest | 0.00 | 116.2 |
-| step5_verdict | 2.41 | 8.0 |
+| step3_plan | 2.56 | 8.2 |
+| step4_backtest | 0.00 | 136.0 |
+| step5_verdict | 2.80 | 9.4 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 1.70 | 4.3 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 2.03 | 5.8 |
-| step7_7.e | 3.76 | 10.2 |
+| step7_7.b | 2.76 | 7.9 |
+| step7_7.e | 4.81 | 13.2 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.c | 2.60 | 7.0 |
 | common_record | 0.00 | 11.7 |
