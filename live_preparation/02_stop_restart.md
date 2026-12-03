@@ -19,7 +19,7 @@ does the bot go on trading the portfolio the research tested?**
 |---|---|
 | each instance: the strategy's internal state, its record (cash, coins, last bet) | memory only |
 | each record's scale for the day | memory only |
-| the account's positions and total | `live`: the exchange (survives anything); `mock`, `paper`: the simulated exchange account |
+| the account's positions and total | `paper`, `live`: the exchange (survives anything); `backtest`, `mock`: the simulated exchange account |
 | the candles fed | disk (`candles/<COIN>.csv`) |
 
 ## The rule (agreed)

@@ -33,12 +33,11 @@ possible and no special case?**
 at market**. 16:00: difference 0.00002 → 0: no order. Had the 15:00 order been refused: at 16:00 the difference is
 still 0.00072: the order is sent again.
 
-## The three modes
+## The four modes (`02_modes.md`)
 The same steps 1 to 3; only who fills the order and where the total and the positions are read change.
 | Mode | Orders go to | The total and the positions are read from |
 |---|---|---|
-| `mock` | a simulated exchange account, filled at the bar's close with the backtest's costs | that simulated account |
-| `backtest` | a simulated exchange account, filled at the hour's close with the backtest's costs | that simulated account |
+| `backtest`, `mock` | a simulated exchange account, filled at the hour's close with the backtest's costs | that simulated account |
 | `paper` | **nothing is sent**: the orders are computed and recorded | Kraken Futures' API (the real account) |
 | `live` | Kraken Futures, market orders | Kraken Futures' API (`portfolioValue`, open positions: `live/kraken.py`, `account_snapshot`) |
 `paper` (revised 2026-12-03, `02_modes.md`): it reads the real account and sends nothing, so the real position stays as
