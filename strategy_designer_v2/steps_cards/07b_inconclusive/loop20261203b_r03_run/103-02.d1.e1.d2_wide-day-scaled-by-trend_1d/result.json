@@ -1,0 +1,37 @@
+{
+  "line": "7.b",
+  "backtest": "103-02.d1.e1.d2_wide-day-scaled-by-trend_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 1,
+  "cost": 0.2123841,
+  "findings": {
+    "F1": "The test's result is on the side the idea predicts but short of the bar. The pooled slope is +0.00057 with t 1.34 on 929 regime grid bars, and the forecast-weighted mean excess is +0.44 %. The size is +0.87 % unusual move per case (strength 0.125, t 1.00 over 139 days), only 163 to 229 cases, with half of the 12 brief coins absent from the explore record (only ADA, ETH, XMR, XRP ran).",
+    "F2": "The effect is mixed across coins and years. On grid bars with forecast > 0 the 3-day excess return is +5.85 % on XRP (11 cases), +0.74 % on XMR (23) and \u22120.56 % on ETH (29). By year it is +1.36 % in 2021 (51 cases) and \u22120.34 % in 2020 (12).",
+    "F3": "The day's width alone points the idea's way more clearly than the product with the 20-day rise. In the regime the 3-day excess return rises steadily over range quartiles (\u22121.35 %, +0.44 %, +1.20 %, +3.92 %; slope t 1.91, 170 cases), while the forecast's slope has t 0.86 on the same grid.",
+    "F4": "Width works on both up and down days. The widest quartile gains +4.38 % after down days (23 cases) and +3.40 % after up days (20 cases).",
+    "F5": "The 20-day-rise factor sets the forecast to zero on about two thirds of the regime grid bars (130 of 193), and on its own it shows no slope (t \u22120.08). Its quartiles rise only from \u22120.29 % to +2.01 %. So the multiplier mostly thins the cases rather than sharpening them.",
+    "F6": "The effect shows at 3 days and fades at other horizons. The forecast's slope has t 1.29 at 1 day, 0.86 at 3 days, 0.00 at 5 days and \u22120.06 at 10 days."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "wide day trend, more coins",
+      "from": "F1, F2",
+      "refs": [
+        "F1",
+        "F2"
+      ],
+      "idea": "In a rising, agitated market, the wider a day's high-to-low range is against the standard deviation of the coin's daily returns over the past 20 days, the larger the coin's rise over the next 3 days, the larger the 20-day return is above the coin's usual 20-day return, so that wide days after a stalled 20-day rise carry the least rise.",
+      "consequence": "A trader sizes a wide-day purchase by how far the coin's 20-day return is above its usual, so the book shrinks when the uptrend stalls, which is where its deepest fall came from.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "rising agitated",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "103-02.d1.e1.d2.b1_wide-day-trend-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -3,6 +3,7 @@
 102-01_closeness-to-mean-in-swings_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-01_wide-range-day-rise_1d: 2 ideas (2 explorations)
 103-02.d1.e1.d1_wide-day-with-strong-momentum_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+103-02.d1.e1.d2_wide-day-scaled-by-trend_1d: 1 ideas (1 explorations)
 103-02.d1.e1_wide-day-three-day-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 103-02.d1_wide-day-in-intact-uptrend_1d: 1 ideas (2 explorations)

@@ -1,33 +1,33 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 25.09 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 25.57 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 7.d | 4 | 0.2893 | 0.0579 | candidate |
-| 2 | 104-02_three-day-range-over-swing-rise | 7.g discovery | 1 | 0.1681 | 0.0841 | candidate |
-| 3 | 087-02.b1_scaled-three-day-rise-continues | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 4 | 103-01.b1_wide-range-day-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 5 | 104-01.b1_wide-three-day-range-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 6 | 104-03.b1_wide-three-day-rise-continues | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 7 | 104-04.b1_wide-three-day-rise-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 8 | 087-02.b2_scaled-rise-continues-five-days | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 9 | 103-01.b2_wide-range-day-3-day-rise | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 10 | 087-02.b3_push-off-low-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
-| 11 | 036-02.g1_rising-agitated-scaled-rally-continuation | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 12 | 036-02.g2_rising-agitated-rally-continues | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 13 | 064-01.b1_volume-shrink-rises-more-coins | 7.b | 3 | 0.2369 | 0.0592 | candidate |
-| 14 | 103-02.d1.b1_wide-day-uptrend-more-coins | 7.b | 3 | 0.2369 | 0.0592 | candidate |
-| 15 | 103-02.d2.b1_wide-day-near-high-more-coins | 7.b | 3 | 0.2369 | 0.0592 | candidate |
-| 16 | 103-02.d2.b2_wide-day-rises-three-days | 7.b | 3 | 0.2369 | 0.0592 | candidate |
-| 17 | 088-01_wide-up-day-range-continues | 7.g discovery | 2 | 0.1681 | 0.056 | candidate |
-| 18 | 064-02_rising-agitated-volume-growth-stalls | 7.g discovery | 2 | 0.1681 | 0.056 | candidate |
-| 19 | 088-02_up-day-range-ratio-continues | 7.g discovery | 2 | 0.1681 | 0.056 | candidate |
-| 20 | 062-01.g1_agitated-uptrend-volume-dry-up | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 21 | 087-01.g1_raw-swing-unit-push-continuation | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 22 | 103-01.g1_quiet-coin-in-agitated-uptrend | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 23 | 104-03.g1_wide-three-day-rise-continuation | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 24 | 104-04.g1_agitated-uptrend-volume-burst-continuation | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 1 | 104-02_three-day-range-over-swing-rise | 7.g discovery | 1 | 0.1681 | 0.0841 | candidate |
+| 2 | 087-02.b1_scaled-three-day-rise-continues | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 3 | 103-01.b1_wide-range-day-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 4 | 104-01.b1_wide-three-day-range-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 5 | 104-03.b1_wide-three-day-rise-continues | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 6 | 104-04.b1_wide-three-day-rise-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 7 | 087-02.b2_scaled-rise-continues-five-days | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 8 | 103-01.b2_wide-range-day-3-day-rise | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 9 | 087-02.b3_push-off-low-more-coins | 7.b | 2 | 0.2369 | 0.079 | candidate |
+| 10 | 036-02.g1_rising-agitated-scaled-rally-continuation | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 11 | 036-02.g2_rising-agitated-rally-continues | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 12 | 064-01.b1_volume-shrink-rises-more-coins | 7.b | 3 | 0.2369 | 0.0592 | candidate |
+| 13 | 103-02.d1.b1_wide-day-uptrend-more-coins | 7.b | 3 | 0.2369 | 0.0592 | candidate |
+| 14 | 103-02.d2.b1_wide-day-near-high-more-coins | 7.b | 3 | 0.2369 | 0.0592 | candidate |
+| 15 | 103-02.d2.b2_wide-day-rises-three-days | 7.b | 3 | 0.2369 | 0.0592 | candidate |
+| 16 | 088-01_wide-up-day-range-continues | 7.g discovery | 2 | 0.1681 | 0.056 | candidate |
+| 17 | 064-02_rising-agitated-volume-growth-stalls | 7.g discovery | 2 | 0.1681 | 0.056 | candidate |
+| 18 | 088-02_up-day-range-ratio-continues | 7.g discovery | 2 | 0.1681 | 0.056 | candidate |
+| 19 | 062-01.g1_agitated-uptrend-volume-dry-up | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 20 | 087-01.g1_raw-swing-unit-push-continuation | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 21 | 103-01.g1_quiet-coin-in-agitated-uptrend | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 22 | 104-03.g1_wide-three-day-rise-continuation | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 23 | 104-04.g1_agitated-uptrend-volume-burst-continuation | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 24 | 103-02.d1.e1.d2.b1_wide-day-trend-more-coins | 7.b | 5 | 0.2369 | 0.0395 | candidate |
 | 25 | 102-01.c1_shallow-pullbacks-rise-more | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 26 | 086-01.c2_shallow-pullback-turn-continues | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 27 | 102-01.c2_agitated-uptrend-momentum-continues | 7.c | 1 | 0.0714 | 0.0357 | candidate |
@@ -61,6 +61,6 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 103-02.d1.e1_wide-day-three-day-rise | 7.e | 3 | 0.7544 | 0.1886 | tested: step 5 confirmed (+2.80); step 6 not profitable enough (failed: Calmar) |
 | - | 103-02.d1.e2_agitated-uptrend-twenty-day-strength | 7.e | 3 | 0.7544 | 0.1886 | tested: step 5 confirmed (+2.32); step 6 profitable enough  GOAL REACHED |
 | - | 103-02.d1.e1.d1_wide-day-with-strong-momentum | 7.d | 4 | 0.2893 | 0.0579 | tested: step 5 confirmed (+2.59); step 6 not profitable enough (failed: Calmar) |
+| - | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 7.d | 4 | 0.2893 | 0.0579 | tested: step 5 inconclusive (+1.34); step 6 not profitable enough (failed: Calmar) |
 | - | 062-02.g1_agitated-uptrend-volume-dry-up | 7.g | 2 | 0.1356 | 0.0452 | duplicate of 062-01.g1_agitated-uptrend-volume-dry-up |
 | - | 087-01.b1.e1_scaled-burst-five-day-continuation | 7.e | 3 | 0.7544 | 0.1886 | duplicate of 087-01.b1.c1_scaled-push-continues-five-days |
-| - | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 7.d | 4 | 0.2893 | 0.0579 | duplicate of 103-02.d1.e1.d2_wide-day-scaled-by-trend |
