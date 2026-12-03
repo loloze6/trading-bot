@@ -24,20 +24,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 081-03_falling-calm-depth-times-high-close-fade | - | plan | no effect (-0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-03.c1_calm-downtrend-strong-up-close-fade, 081-03.c2_calm-downtrend-high-close-fade; 7.g: no ideas: Over about sixty cells looked at in falling calm markets (forecast inputs, 1-, 5-, 20- and 60-day returns, range, volume, weekday, coin, year, 1- and 3-day horizons, and the book's best and worst days), no pattern stood out from chance: the best graded slope, a 5-day fall continuing over 3 days, has t -1.69 and flips sign across coins and years (F4, F5). | 2.17 | 10.9 |
 | 059-01.b2.b1_falling-calm-decline-more-coins | 059-01.b2_falling-calm-decline-continues | plan | no effect (-1.17) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 059-01.b2.b1.c1_falling-calm-5-day-slide-continues, 059-01.b2.b1.c2_falling-calm-3-day-drop-continues; 7.g: 059-01.b2.b1.g1_calm-downtrend-sharp-leg-continues | 1.21 | 11.2 |
 | 059-02.b1.b1_falling-calm-declines-more-coins | 059-02.b1_falling-calm-declines-extend | plan | no effect (-0.04) | not profitable enough (failed: Calmar) | - | 7.c: 059-02.b1.b1.c1_falling-calm-depth-3-day-horizon, 059-02.b1.b1.c2_falling-calm-recent-slide-continues; 7.g: 059-02.b1.b1.g1_aged-calm-decline-continues | 1.06 | 10.4 |
+| 058-03.g1.b1.b2_calm-downtrend-falls-continue | 058-03.g1.b1_calm-downtrend-weekly-continuation-more-coins | plan | inconclusive (+1.18) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The continuation of calm-downtrend falls rests on a single year (F3), shows on no stable horizon or lookback (F4), runs against the brief's volume claim (F5), and is too small to cover a trade's cost (F1). No amended idea on the theme has a part of the data where it clearly shows, and no further data is available for the idea as tested (F2).; 7.g: no ideas: Every pattern I tested in falling calm markets on the short side (13 bar features at 3 horizons, volume against fall depth, weekdays, windows and years) stays within what chance gives over that many looks: the largest t is -1.99 (F1, F2). The tested continuation is about a third of one trade's cost (F3). The book's gain is one 2018 bear stretch, not a repeating pattern (F5). | 1.22 | 10.6 |
+| 059-02.b1.b2_falling-calm-declines-three-days | 059-02.b1_falling-calm-declines-extend | plan | no effect (+0.82) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 059-02.b1.b2.c1_falling-calm-depth-ten-days, 059-02.b1.b2.c2_two-week-decline-ten-days; 7.g: 059-02.b1.b2.g1_aged-calm-decline-continues | 1.24 | 10.6 |
 
 ## Consumption
-20 ideas, 22.89 USD, 201.1 minutes in all.
+22 ideas, 25.36 USD, 222.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.85 | 9.6 |
-| step4_backtest | 0.00 | 136.9 |
-| step5_verdict | 3.59 | 11.4 |
+| step3_plan | 4.00 | 10.3 |
+| step4_backtest | 0.00 | 150.8 |
+| step5_verdict | 3.95 | 12.5 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.41 | 16.7 |
-| step7_7.b | 0.96 | 2.7 |
+| step7_7.g | 7.18 | 18.8 |
+| step7_7.b | 1.54 | 4.1 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 7.50 | 21.1 |
+| step7_7.c | 8.11 | 22.8 |
 | step7_7.a | 0.58 | 1.4 |

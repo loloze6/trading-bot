@@ -9,6 +9,7 @@
 058-03.g1.b1.b2_calm-downtrend-falls-continue_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 059-01.b2.b1_falling-calm-decline-more-coins_1d: 2 ideas (3 explorations)
 059-02.b1.b1_falling-calm-declines-more-coins_1d: 2 ideas (2 explorations)
+059-02.b1.b2_falling-calm-declines-three-days_1d: 2 ideas (3 explorations)
 060-02_falling-calm-low-to-close-fade_1d: 1 ideas (2 explorations)
 064-01_falling-calm-stretch-keeps-falling_1d: 2 ideas (2 explorations)
 075-02_falling-calm-down-stretch-falls_1d: 2 ideas (3 explorations)

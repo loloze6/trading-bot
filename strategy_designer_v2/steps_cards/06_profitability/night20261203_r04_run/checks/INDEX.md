@@ -9,6 +9,7 @@
 058-03.g1.b1.b2_calm-downtrend-falls-continue_1d: not profitable enough [Sharpe 0.1705; Sharpe minus holding's Sharpe 0.09077; Calmar -0.0141]
 059-01.b2.b1_falling-calm-decline-more-coins_1d: not profitable enough [Sharpe -0.04592; Sharpe minus holding's Sharpe -0.1256; Calmar -0.1453]
 059-02.b1.b1_falling-calm-declines-more-coins_1d: not profitable enough [Sharpe 0.3042; Sharpe minus holding's Sharpe 0.2245; Calmar 0.04739]
+059-02.b1.b2_falling-calm-declines-three-days_1d: not profitable enough [Sharpe 0.256; Sharpe minus holding's Sharpe 0.1763; Calmar 0.01752]
 060-02_falling-calm-low-to-close-fade_1d: not profitable enough [Sharpe -0.7579; Sharpe minus holding's Sharpe -0.8376; Calmar -0.3726]
 064-01_falling-calm-stretch-keeps-falling_1d: not profitable enough [Sharpe 0.2136; Sharpe minus holding's Sharpe 0.1339; Calmar 0.00427]
 075-02_falling-calm-down-stretch-falls_1d: not profitable enough [Sharpe -0.2208; Sharpe minus holding's Sharpe -0.3005; Calmar -0.2199]

@@ -6,8 +6,10 @@
 050-01.b1.b1.b1_calm-downtrend-falls-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 050-01.b1.b1_large-calm-downtrend-falls-continue_1d: 1 ideas (1 explorations)
 050-01.b1_calm-downtrend-fall-continuation-more-coins_1d: 1 ideas (2 explorations)
+058-03.g1.b1.b2_calm-downtrend-falls-continue_1d: no ideas: The theme's effect is not in the data. The continuation of calm-downtrend falls rests on a single year (F3), shows on no stable horizon or lookback (F4), runs against the brief's volume claim (F5), and is too small to cover a trade's cost (F1). No amended idea on the theme has a part of the data where it clearly shows, and no further data is available for the idea as tested (F2).
 059-01.b2.b1_falling-calm-decline-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 059-02.b1.b1_falling-calm-declines-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+059-02.b1.b2_falling-calm-declines-three-days_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 060-02_falling-calm-low-to-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 064-01_falling-calm-stretch-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 075-02_falling-calm-down-stretch-falls_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
