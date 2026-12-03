@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar forward return on grid bars with forecast > 0",
+    "value": -0.002926867541511436,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -0.44140321735806165
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-bar return on forecast (> 0)",
+    "value": 0.0010207678496927265,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping cases with a forecast above 0": 466,
+    "days with cases": 235
+  },
+  "decided_by": "t lies between -2 and 2, which the plan reads as inconclusive whatever the slope. No effect (common/verdicts.md): t in the idea's direction -0.441 (below 1), 235 cases (30 needed).",
+  "reading": "Situation bars are those whose raw scaled 3-day return (last_history_value, or the in-window 3-bar return where unrecorded) is above 0 with a positive forecast; the coin's mean 3-bar return is taken on the same non-overlapping grid over all its windows; the day-clustered t uses SE = sqrt(D/(D-1) * sum over days of the summed deviations squared) / n; the plan's 'fewer than 30 cases' rule is reported as 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1430,
+    "in_regime": 1430,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.441 (below 1), 235 cases (30 needed)",
+    "t_in_idea_direction": -0.44140321735806165,
+    "cases": 235
+  }
+}

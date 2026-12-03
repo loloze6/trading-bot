@@ -24,22 +24,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 103-02.d1.e1_wide-day-three-day-rise | plan | inconclusive (+1.34) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d1.e1.d2.b1_wide-day-trend-more-coins | 0.57 | 10.4 |
 | 104-02_three-day-range-over-swing-rise | - | plan | confirmed (+2.25) | not profitable enough (failed: Calmar) | - | 7.d: 104-02.d1_stretch-with-close-near-low, 104-02.d2_range-stretch-ten-day-rise; 7.g: no ideas: Across about nine variables, three horizons and every grid offset, on only 49 to 101 independent rising-agitated cases from three coins, no pattern stands out from chance. The few t near 2 (the 3-day return, nearness to the 20-day high) appear on one grid offset and vanish or turn negative on the others. | 1.32 | 14.6 |
 | 104-02.d1_stretch-with-close-near-low | 104-02_three-day-range-over-swing-rise | plan | inconclusive (+1.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-02.d1.b1_stretch-near-low-more-coins; 7.g: no ideas: Across range width, close location, recent returns, distance from highs, volatility ratio, weekday, coin, window and grid offset, no pattern in the rising agitated long cases (115 grid cases) stood out from chance or kept its sign across grid offsets, so none supports a new idea. | 0.98 | 12.1 |
+| 104-02.d2_range-stretch-ten-day-rise | 104-02_three-day-range-over-swing-rise | plan | no effect (+0.51) | not profitable enough (failed: Calmar) | - | 7.c: 104-02.d2.c1_wide-range-closed-up-continues, 104-02.d2.c2_wide-range-in-strong-climb; 7.g: no ideas: The only pattern that reached t 2 (the 1-day range before a 3-day rise, F2) changes sign on the two shifted grids and appears at no other horizon (F3). It comes from about 170 cells on three coins (F4), against roughly fifteen angles tried (F5), so no pattern in this backtest can be told apart from chance and none supports an idea in rising agitated markets on the long side. | 1.03 | 12.0 |
+| 087-02.b1_scaled-three-day-rise-continues | 087-02_agitated-push-off-low-continues | plan | no effect (-0.44) | not profitable enough (failed: Calmar) | - | 7.c: 087-02.b1.c1_large-scaled-push-five-days; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.02 | 11.3 |
 
 ## Consumption
-20 ideas, 20.74 USD, 240.9 minutes in all.
+22 ideas, 22.79 USD, 264.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.07 | 10.9 |
-| step4_backtest | 0.00 | 163.3 |
-| step5_verdict | 3.54 | 12.1 |
-| step6_check | 0.00 | 0.7 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.e | 1.01 | 2.8 |
-| step7_7.d | 2.08 | 6.2 |
-| step7_7.c | 1.92 | 5.3 |
+| step3_plan | 4.23 | 11.6 |
+| step4_backtest | 0.00 | 180.4 |
+| step5_verdict | 3.93 | 13.5 |
+| step6_check | 0.00 | 0.8 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.e | 1.01 | 2.9 |
+| step7_7.d | 2.08 | 6.3 |
+| step7_7.c | 2.68 | 7.3 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.g | 4.80 | 11.1 |
+| step7_7.g | 5.54 | 13.0 |
 | step7_7.b | 3.32 | 9.3 |
 | similarity_check | 0.00 | 0.5 |
 | common_record | 0.00 | 15.2 |

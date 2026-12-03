@@ -1,4 +1,5 @@
 087-01.b1_scaled-burst-continues-more-coins_1d: no effect (fit: adapted) [main: 0.00676176; t of forecast-weighted mean, cases of one day clustered 0.609372; positive-forecast grid cases 464, days 235]
+087-02.b1_scaled-three-day-rise-continues_1d: no effect (fit: adapted) [main: -0.00292687; t of the mean, cases summed per day -0.441403; non-overlapping cases with a forecast above 0 466, days with cases 235]
 087-02_agitated-push-off-low-continues_1d: inconclusive (fit: adapted) [main: 0.0135652; t of the mean, cases clustered by day 1.49731; cases 153, days 113]
 102-01_closeness-to-mean-in-swings_1d: no effect (fit: exact) [main: 2.86925e-05; slope t, day-clustered 0.0194475; independent 5-bar cases (days) in the regime 213, cases (coin-bars) 559]
 103-01_wide-range-day-rise_1d: inconclusive (fit: adapted) [main: 0.00182262; slope t, cases summed per day 1.28902; grid cases in the regime 559, down-close grid cases in the regime 253, days of the regime cases 213, days of the down-close cases 126]
@@ -14,6 +15,7 @@
 103-04_wide-day-low-close-rise_1d: no effect (fit: exact) [main: -0.00770771; t of the mean, cases of one day taken together -0.808332; cases 258, distinct days 173]
 104-01_wide-three-day-range-rise_1d: inconclusive (fit: adapted) [main: 0.0124417; Welch t 1.22923; grid cases in upper half 279, grid cases in lower half 280, regime grid cases 559]
 104-02.d1_stretch-with-close-near-low_1d: inconclusive (fit: adapted) [main: 1.98729; OLS slope t 1.98729; grid cases with a forecast above 0 219]
+104-02.d2_range-stretch-ten-day-rise_1d: no effect (fit: exact) [main: 0.506783; day-clustered OLS t of slope 0.506783; grid cells in the regime 282, days 106, cells in supporting regression 226]
 104-02_three-day-range-over-swing-rise_1d: confirmed (fit: exact) [main: 0.0280779; Welch t 2.25429; grid cases in regime 559, grid cases in top third 186, grid cases in bottom third 186]
 104-03_wide-three-day-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00393963; slope t, cases clustered by day 1.28196; cases 251, days 123]
 104-04_wide-three-day-rise-continues_1d: inconclusive (fit: adapted) [main: 0.00414197; OLS slope t 2.7005; grid cases with a positive forecast 308]

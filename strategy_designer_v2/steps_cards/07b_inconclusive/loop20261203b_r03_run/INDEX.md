@@ -1,4 +1,5 @@
 087-01.b1_scaled-burst-continues-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
+087-02.b1_scaled-three-day-rise-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 087-02_agitated-push-off-low-continues_1d: 3 ideas (2 explorations)
 102-01_closeness-to-mean-in-swings_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-01_wide-range-day-rise_1d: 2 ideas (2 explorations)
@@ -14,6 +15,7 @@
 103-04_wide-day-low-close-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 104-01_wide-three-day-range-rise_1d: 1 ideas (2 explorations)
 104-02.d1_stretch-with-close-near-low_1d: 1 ideas (2 explorations)
+104-02.d2_range-stretch-ten-day-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 104-02_three-day-range-over-swing-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 104-03_wide-three-day-fall-rebound_1d: 1 ideas (2 explorations)
 104-04_wide-three-day-rise-continues_1d: 1 ideas (2 explorations)
