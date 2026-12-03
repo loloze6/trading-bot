@@ -23,56 +23,56 @@ coins, at fixed weights), with each strategy deciding exactly as its backtest de
 coin the position the portfolio's own arithmetic gives?**
 
 ### A.2 From the bot of today to a portfolio, one step at a time (in discussion)
-**Today:** the bot trades **1 coin with 1 strategy**. The whole account is that strategy's money on that coin; it is
-exactly one backtest of the research, run live.
+**Today:** the bot trades **1 coin with 1 strategy**: all the account's money is that strategy's, on that coin.
 
-Two things must be added: **several strategies** and **several coins**. Before choosing in which order to add them,
-here is how the research itself puts them together, because the bot must give the same result.
+**Three words** (the operator's vocabulary, 2026-12-03):
+| Word | Meaning | Example |
+|---|---|---|
+| **The coin's slice** | the money given to trading one coin: the account ÷ N coins | 10,000 USD, 25 coins: BTC's slice is 400 USD |
+| **A strategy's weight** | the part of a coin's slice given to one strategy | weight 0.2: 0.2 × 400 = 80 USD of BTC's slice for that strategy |
+| **What a strategy invests** | how much of its part the strategy puts in the coin, decided bar by bar by its own rules (forecast, sizing): from 0 (out) to 200 %, **bought (long)** or **sold short** | it invests 80 % of its 80 USD: it buys 64 USD of BTC |
 
-**The word "slice."** In the research, a strategy on a coin is backtested alone, with its own money (1,000 at the
-start of each window), never shared with another coin or another strategy. Call the money of one strategy on one coin
-**a slice**. One backtest = one slice. (The research's word "book" means a strategy in its register; this card no
-longer uses it for money.)
+**The weight is fixed, not recomputed at time t.** The research's rule 5 (`orchestration/combine/card.md`) sets it
+**once**, when the portfolio is built: 1 ÷ the number of strategies in the most crowded "box" the strategy trades in
+(a box is a market regime and a side, e.g. "falling calm, long"; a strategy's boxes are where it held positions on at
+least 10 % of its days in the research's backtests). The regime is used once, to set the weight; while trading, the
+weight does not change. That is why weights differ between strategies (v8, `portfolios/v8/portfolio.json`):
+| v8 strategy | Its most crowded box | Strategies in that box | Weight |
+|---|---|---|---|
+| 077-01 choppy-agitated-width-graded-rebound (1d) | choppy agitated, long | 3 | 1/3 = 0.333 |
+| 074-01 run-break-fade-steep-slide (1d) | falling calm, short | 5 | 1/5 = 0.2 |
+| 001-01 high-rsi-trend-continuation (1d) | falling calm, long | 10 | 1/10 = 0.1 |
+Moving the money each day to the strategies in position that day (weights changing at time t) was considered by the
+research and **parked** (combine card, "Parked", topic 53 option D).
+Since strategies of different regimes are rarely in a position at the same time, the weights of one coin add up to
+more than 1 (v8: 1.97): measured, the strategies' investments on a coin exceed the coin's slice on 0.06 % of
+coin-days.
 
-**The weight, in the research.** Yes, it is the research's concept: `orchestration/combine/card.md`, rule 5
-(the weight) and rule 6 (how it is used). **A strategy's weight is the fraction of a coin's money its slice receives.**
-It is 1 ÷ the number of strategies in its most crowded "box" (a market regime and a side): in v8, ten strategies trade
-"falling calm long", so each of them has 0.1; one strategy is in a box shared by 3, so it has 0.333. Rule 6 then
-builds the portfolio's daily return: on each coin, the sum of weight × the slice's return; then the mean over the
-coins. **The weights of one coin do not add up to 1** (v8: 1.97): strategies of different regimes are rarely in a
-position at the same time (measured in v8: the slices' positions add up to more than the coin's money on 0.06 % of
-coin-days), so the research gives each its full fraction instead of splitting the money as if they all traded at once.
-
-**Step 1: one coin, several strategies.** The coin's money is cut into slices, one per strategy, by weight. Each slice
-is one backtest: it decides alone, with its own money. The exchange holds **one** position per coin: the sum of the
-slices' positions.
-Example: BTC's money is 400 USD; three strategies trade BTC.
-| Strategy | Weight | Its slice | What its backtest holds now | Its position |
+**Step 1: one coin, several strategies.** BTC's slice is 400 USD. Three v8 strategies trade BTC (what they invest is
+an illustration):
+| Strategy | Weight | Its part of BTC's slice | What it invests now | What it holds |
 |---|---|---|---|---|
-| X | 0.2 | 80 USD | 80 % of its slice, long | +64 USD of BTC |
-| Y | 0.1 | 40 USD | 50 % of its slice, short | −20 USD of BTC |
-| Z | 0.1 | 40 USD | nothing | 0 |
-| **The account holds** | | | | **+44 USD of BTC** |
-If BTC rises 2 %: X's slice earns 1.28 USD, Y's loses 0.40, Z's 0: +0.88 USD; the account's +44 USD earns 0.88 USD too.
-The account is the sum of the slices: holding +44 USD is holding the three backtests at once.
+| 077-01 | 0.333 | 133 USD | 60 %, bought | **bought** 80 USD of BTC |
+| 074-01 | 0.2 | 80 USD | 50 %, sold short | **sold short** 40 USD of BTC |
+| 001-01 | 0.1 | 40 USD | nothing | nothing |
+| **The account holds on BTC** | | | | **bought 40 USD of BTC** (80 bought − 40 sold) |
+The exchange holds **one** BTC position for the account: what the three hold, added (a short counts negative).
+This is the research's rule 6: on a coin, each strategy's result × its weight, added. If BTC rises 2 %: 077-01 gains
+1.60 USD, 074-01 loses 0.80, 001-01 nothing: +0.80 USD; the account's 40 USD bought gains 0.80 USD too.
 
-**Why each slice must keep its own accounts.** The exchange shows only "+44 USD of BTC". But X decides as its backtest
-does, from **its own** position: for example, its backtest refuses a trade smaller than 0.2 of its slice (the band):
-if X now wants 70 % long, it compares 70 % with its own 80 %: a change of 10 %, under 20 %: no trade. To know it holds
-80 % of its slice, X cannot read the exchange (+44 is X, Y and Z together). So the bot keeps, for each slice, the same
-accounts its backtest keeps (its money, its position, the last bet it made, how long it has held it): the backtest's
-own simulated account, run by the backtest's own code (the live branch does this for its one slice, its "local
-book"). The slices decide; the exchange only holds their sum.
+**Why each strategy keeps its own accounts.** Each strategy decides as in its backtest, from **what it holds itself**.
+Example: its backtest refuses a change smaller than 20 % of its part (the band). 077-01 invests 60 %; if it now asks
+for 50 %, the change is 10 %: no trade. To know it holds 60 %, it cannot ask the exchange: the exchange says "bought 40
+USD of BTC", the three strategies together. So the bot keeps, for each strategy on each coin, the accounts its
+backtest keeps: its part, what it holds, its last bet and for how long (the live branch keeps exactly this for its
+single strategy: its "local book").
 
-**Step 2: several coins.** The account's money is cut into equal parts, one per coin (1/N, agreed): 10,000 USD on
-25 coins = 400 USD per coin; each coin does step 1. Once a day, every coin's money is set back to 1/N of the account
-(the research takes the mean over the coins day by day; agreed in B.6).
+**Step 2: several coins.** Each coin gets its slice (1/N, agreed) and does step 1. Once a day every slice is set back
+to account ÷ N (the research averages the coins day by day; agreed in B.6).
 
-**The other order: one strategy on several coins first, then several strategies.** The arithmetic gives the same
-slices (a slice is always account ÷ N × weight). But "one strategy with its money spread over several coins" does not
-exist in the research: each coin is a separate backtest with its own money. And the exchange holds positions per coin,
-so the sum must be made per coin anyway. **Recommended: coin first, as the research's rule 6 is written** (step 1, then
-step 2). The code is the same either way: slices, summed per coin.
+**The other order** (one strategy on several coins first): in the research a strategy never shares money between
+coins (each coin is a separate backtest), and the exchange holds one position per coin, so the adding is per coin in
+any case. **Recommended: coin first**, as rule 6 is written.
 
 ### A.3 The blocks
 ```
@@ -224,15 +224,15 @@ one short coin (TAO for one strategy, today) must not stop 334 other pairs.
 Example (v8 today): one pair of 335 would be left out (one daily strategy needs 962 days on TAO; Kraken's TAO
 perpetual has 889).
 
-### B.4 From the slices to one target per coin (the share 1/N agreed)
-**What it is.** A.2's steps 1 and 2, written as one formula: on coin c, the target position (in USD) is the sum of the
-positions of c's slices; a slice's position = (account ÷ N) × weight × the share of its slice its backtest holds.
+### B.4 From the strategies to one target per coin (the share 1/N agreed)
+**What it is.** A.2's steps 1 and 2, written as one formula: on coin c, what the account should hold (in USD) is the sum, over the
+strategies trading c, of (account ÷ N) × weight × what the strategy invests (bought +, sold short −).
 N is the number of coins in the launch configuration (agreed, Q6). ÷ the price: the target in coins.
 
-**The order, continuing A.2's example** (BTC at 55,000 USD): the target is +44 USD = +0.0008 BTC; the account holds
-+0.0005 BTC: **buy 0.0003 BTC** at market (Kraken Futures' minimum step: 0.0001 BTC). Next hour Y goes flat: the
-target becomes +64 USD = +0.00116 BTC: buy 0.00036, rounded to **0.0004 BTC** (the 0.00004 left is the rounding gap,
-recorded). X and Y partly cancel: one order instead of two, and lower costs than the research paid.
+**The order, continuing A.2's example** (BTC at 55,000 USD): the account should hold bought 40 USD = 0.00073 BTC;
+it holds 0.0005 BTC: **buy 0.00023**, rounded to Kraken Futures' minimum step (0.0001 BTC): **buy 0.0002 BTC** at
+market (the 0.00003 left is the rounding gap, recorded). If 074-01 then closes its short, the account should hold
+bought 80 USD = 0.00145 BTC: buy 0.00075, rounded **0.0008**. Two strategies that partly cancel need one order, not two.
 
 ### B.5 Execution: orders (market orders and the exchange minimum agreed)
 **What it is.** Bring each coin's real position to its target: one **market** order for (target − position), rounded
