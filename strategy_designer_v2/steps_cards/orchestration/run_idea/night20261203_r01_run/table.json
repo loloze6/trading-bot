@@ -290,5 +290,145 @@
         "seconds": 76.7
       }
     }
+  },
+  {
+    "idea": "064-01.g2.c1_early-phase-volume-growth-fades",
+    "backtest": "064-01.g2.c1_early-phase-volume-growth-fades_1d",
+    "parent": "064-01.g2_rising-agitated-volume-growth-fades",
+    "cost": 1.107,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.00)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "064-01.g2.c1.c1_early-phase-volume-growth-falls, 064-01.g2.c1.c2_volume-surge-fades-rising-market",
+      "7.g": "no ideas: I looked at volume growth, short-term returns over 1, 5 and 10 days, volatility, range, close location, distance to the 20-day high, age in the regime, weekday, year, coin and the book's sides. No short-side pattern in rising agitated markets reached t 2 (best t -1.64, after about 21 tests), so none is a finding to build a short idea on."
+    },
+    "finished_at": "2026-12-03T01:07:22Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.103,
+        "seconds": 34.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 395.5
+      },
+      "step5_verdict": {
+        "usd": 0.1873,
+        "seconds": 36.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.3984,
+        "seconds": 62.8
+      },
+      "step7_7.c": {
+        "usd": 0.4183,
+        "seconds": 71.1
+      }
+    }
+  },
+  {
+    "idea": "064-01.g2.c2_volume-growth-fades-over-weeks",
+    "backtest": "064-01.g2.c2_volume-growth-fades-over-weeks_1d",
+    "parent": "064-01.g2_rising-agitated-volume-growth-fades",
+    "cost": 1.0757,
+    "step3": "plan",
+    "category": {
+      "information": "volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 480,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.70)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "064-01.g2.c2.b1_volume-growth-fades-more-coins, 064-01.g2.c2.b2_volume-growth-fades-over-40-days",
+      "7.g": "no ideas: Every short-side pattern looked at in rising agitated markets stays inside what about 60 tests would throw up by chance. These were returns, z-scores, nearness to the high, range, close position, volume change over 7, 14 and 30 days, and realised volatility, at 5, 10 and 20 days, by coin, year and weekday. Volume growth (F1) is the tested idea itself with a t under 2. High volatility (F3, F4) is ungraded and changes sign by coin. The one stronger pattern (F8) is long, off this research's side."
+    },
+    "finished_at": "2026-12-03T01:15:42Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0756,
+        "seconds": 23.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 363.8
+      },
+      "step5_verdict": {
+        "usd": 0.181,
+        "seconds": 33.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.4193,
+        "seconds": 68.3
+      },
+      "step7_7.b": {
+        "usd": 0.3998,
+        "seconds": 75.2
+      }
+    }
   }
 ]

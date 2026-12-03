@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of 20-bar forward return minus coin drift on forecast, in-regime grid bars",
+    "value": 0.0030267036311869898,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.6959449033082348
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive; at least 30 independent 20-bar cases in regime"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent 20-bar cases in the regime": 180
+  },
+  "decided_by": "Inconclusive rule: the t lies between -2 and 2.",
+  "reading": "Regression includes an intercept; 'recorded forecast' means a non-missing forecast (zeros kept); the regime is regime_trend == 'rising' and regime_agitation == 'agitated'; the drift is the mean of each coin's 20-bar returns on the non-overlapping grid of all its windows; the plan's 'fewer than 30 cases' rule is reported as 'not observable' per the workflow; situation agreement counts active bars whose forecast sign is opposite the raw log volume ratio's sign (raw recomputed from volume only where unrecorded).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3795,
+    "in_regime": 3795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.696 (not below 1), 180 cases (30 needed)",
+    "t_in_idea_direction": 1.6959449033082348,
+    "cases": 180
+  }
+}
