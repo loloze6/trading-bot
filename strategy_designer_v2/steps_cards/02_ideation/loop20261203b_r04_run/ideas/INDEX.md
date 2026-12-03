@@ -1,0 +1,2 @@
+102-01_days-since-new-low-rise: In falling agitated markets, more days since the last new 30-day low means a larger rise over the next 5 days. [instruments: XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, regime: falling agitated, side: long]
+102-02_days-since-lowest-close-rise: In falling agitated markets, more days since the last lowest 30-day close means a larger rise over the next 5 days. [instruments: XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, regime: falling agitated, side: long]
