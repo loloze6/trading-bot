@@ -73,7 +73,8 @@ book holds 824 of 1,024, allocation 0.805. At the next daily bar X's forecast as
 0.70 with the book's **0.805**: a change of 0.105, under the 0.2 band, so **no trade**; X keeps 0.805. Two days later
 the forecast asks for 0.55: change 0.255 against its 0.805, a trade to 0.55.
 To make that decision, X must know it holds 0.805. The real account says "BTC: +0.0008 coins" (X's part, plus Y's
-short, plus Z's), from which X's 0.805 cannot be taken back. Same for the holding period ("hold 18 bars since my bet
+short, plus Z's), from which X's 0.805 cannot be taken back. (Simplified: with a sizing block, as in every v8 strategy, the band also passes on the change of the signal since
+the pair's last trade (`RiskManager`, D-176): one more thing only the pair's own memory holds.) Same for the holding period ("hold 18 bars since my bet
 started": X must remember its own bet) and the sizing (it scales on X's own book).
 So each pair keeps the record of its own part: **its book**, the backtest's simulated account, updated by the same
 code as in a backtest. The pair decides on it exactly as the backtest did; the real account only follows the sum.
