@@ -1,1 +1,2 @@
 058-03.b1.d2_calm-rise-longer-hold_1d: 1 ideas (2 explorations)
+063-01.d2_rising-calm-big-day_1d: no ideas: In rising calm, long, the big-day effect is ungraded and indistinguishable from chance, and no other angle stands out from chance after this many looks. The one near-significant pattern, nearness to the 60-day high (t 2.41), repeats the nearness-to-high ideas the map already holds in rising calm long.
