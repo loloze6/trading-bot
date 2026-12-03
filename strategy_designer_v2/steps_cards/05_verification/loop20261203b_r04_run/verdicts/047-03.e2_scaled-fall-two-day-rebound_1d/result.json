@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of excess 2-bar return on forecast (in-regime grid bars)",
+    "value": 0.08931546816917874,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 0.08931546816917874
+    },
+    "threshold": "confirm: t >= 2 with forecast-weighted mean excess > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 2-bar return (forecast > 0)",
+    "value": 0.0015763949338424043,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 574,
+    "days of those cases": 274,
+    "in-regime grid bars": 1197
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.089 (below 1), 274 cases (30 needed).",
+  "reading": "The coin's mean 2-bar return is taken over all its grid bars in all windows (any regime), the regression uses every in-regime grid bar including forecast 0, and 'cases summed per day' is read as a day-clustered sandwich standard error (each day's x-deviation-times-residual products summed, no small-sample correction); the plan's minimum of 30 cases, when not met, gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.089 (below 1), 274 cases (30 needed)",
+    "t_in_idea_direction": 0.08931546816917874,
+    "cases": 274
+  }
+}
