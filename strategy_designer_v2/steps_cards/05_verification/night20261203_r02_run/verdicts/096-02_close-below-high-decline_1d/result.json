@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-day excess return on |standardised shadow| (in-regime, non-overlapping grid)",
+    "value": 0.0002235997275962203,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.5377567018333169
+    },
+    "threshold": "confirm: slope t <= -2 with supporting check passing; reject: slope t >= +2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean of position x 3-day excess return > 0",
+    "value": -0.0007626499826850756,
+    "passed": false
+  },
+  "counts": {
+    "independent in-regime grid cases": 832
+  },
+  "decided_by": "The slope's t lies between -2 and +2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.538 (below 1), 832 cases (30 needed).",
+  "reading": "In-regime means regime_trend 'choppy' and regime_agitation 'calm' on the grid bar; the grid is rows 0, 3, 6, ... of each window with a full 3-bar forward return inside the window; the coin's mean 3-day return is the mean over that grid in all its windows; the position is postRebalance_current_allocation on the grid bar; the plan's 'fewer than 100 cases' minimum is treated as not observable per the workflow's rule.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2505,
+    "in_regime": 2505,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.538 (below 1), 832 cases (30 needed)",
+    "t_in_idea_direction": -0.5377567018333169,
+    "cases": 832
+  }
+}

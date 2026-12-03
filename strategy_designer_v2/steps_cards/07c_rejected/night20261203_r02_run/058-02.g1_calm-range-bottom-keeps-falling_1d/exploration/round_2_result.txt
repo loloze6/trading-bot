@@ -1,0 +1,67 @@
+## cc slope on range position, by range length and horizon
+       n   slope       t     h range  t_total
+0  155.0  0.0115  1.1463   3.0   p10   1.3729
+1  134.0  0.0163  1.5405   3.0   p20   1.8564
+2  105.0  0.0147  1.1669   3.0   p40   1.5529
+3   92.0  0.0333  1.9365   5.0   p10   2.0313
+4   82.0  0.0385  2.3332   5.0   p20   2.5312
+5   62.0  0.0465  2.2470   5.0   p40   2.5613
+6   45.0  0.0565  1.9098  10.0   p10   1.8682
+7   41.0  0.0608  2.0413  10.0   p20   2.1149
+8   30.0  0.0685  2.1010  10.0   p40   2.2983
+
+## cc h5 p20 slope, bottom half only
+n        35.0000
+slope     0.0053
+t         0.0839
+
+## cc h5 p20 slope, top half only
+n        47.0000
+slope     0.0412
+t         1.2004
+
+## cc h5 ex: bottom half minus top half
+bot_mean    -0.0447
+top_mean    -0.0024
+n_bot       35.0000
+n_top       47.0000
+welch_t     -2.1004
+
+## cc h5 slope by coin
+           n   slope       t
+coin                        
+ADAUSD   4.0     NaN     NaN
+BTCUSD  26.0  0.0469  1.5695
+LTCUSD  34.0  0.0157  0.5900
+XMRUSD  18.0  0.0566  1.4064
+
+## cc h5 slope by year
+         n   slope       t
+yr                        
+2016   9.0 -0.0368 -1.7210
+2017   0.0     NaN     NaN
+2018   3.0     NaN     NaN
+2019  11.0  0.0673  1.7759
+2020  22.0  0.0714  1.7016
+2021  37.0  0.0196  0.7967
+
+## cc h5 slope leave one coin out
+           n   slope       t
+ADAUSD  78.0  0.0351  2.0162
+BTCUSD  56.0  0.0334  1.6482
+LTCUSD  48.0  0.0528  2.5026
+XMRUSD  64.0  0.0355  1.9268
+
+## cc h5 slope on day means
+n        56.0000
+slope     0.0411
+t         1.9614
+
+## cc h5 slope on recorded forecast (bars in regime)
+n        43.0000
+slope     0.0005
+t         0.1739
+
+## cc h5 short side: share of bot-half cases falling
+share_ret_neg    0.5714
+mean_ret        -0.0346

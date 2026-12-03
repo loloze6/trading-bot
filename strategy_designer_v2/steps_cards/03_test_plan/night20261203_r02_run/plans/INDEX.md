@@ -1,3 +1,6 @@
 058-01_calm-range-top-drifts-down_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
+058-02.g1_calm-range-bottom-keeps-falling_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
+067-01.g2_calm-chop-scaled-fall-continues_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 096-01_upper-shadow-against-swing-decline_1d: plan (fit: exact) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
 096-02_close-below-high-decline_1d: plan (fit: exact) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
+096-03_range-top-rejection-decline_1d: missing-components: The situation is a condition, so it must be a regime rule. It needs bar t's high at or above [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]

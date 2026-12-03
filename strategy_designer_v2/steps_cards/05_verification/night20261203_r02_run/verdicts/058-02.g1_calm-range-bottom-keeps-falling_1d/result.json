@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return on forecast (choppy calm, range_pos <= 0 grid bars)",
+    "value": 0.0002959875430385363,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 0.310222316205647
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and check passes; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return where forecast <= -10 below 0",
+    "value": -0.0044635267544047875,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast < 0": 239,
+    "distinct days of those cases": 143,
+    "grid cases in sample": 239,
+    "grid cases with forecast <= -10": 128
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.310 (below 1), 128 cases (30 needed).",
+  "reading": "Situation is raw range_pos < 0 (below the middle) with forecast < 0, raw recomputed from prices where not recorded; the coin's mean 5-bar return is over all its grid bars in all windows; the slope's t uses cluster-robust (by UTC day, CR1) standard errors from OLS with an intercept; the plan's minimum counts give 'not observable' when not reached.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1240,
+    "in_regime": 1240,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.310 (below 1), 128 cases (30 needed)",
+    "t_in_idea_direction": 0.310222316205647,
+    "cases": 128
+  }
+}
