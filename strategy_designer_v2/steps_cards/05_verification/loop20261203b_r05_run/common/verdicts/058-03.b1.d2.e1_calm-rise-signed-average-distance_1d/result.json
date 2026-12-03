@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 15-bar excess return on ma_dist forecast",
+    "value": 0.002609943511178639,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.122672976295382
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; over at least 100 rising calm grid cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "rising calm grid cases": 255,
+    "active bars": 3954
+  },
+  "decided_by": "The slope of the 15-bar excess return on the forecast is positive with t >= 2 over at least 100 grid cases.",
+  "reading": "Grid bars are positions 0, 15, 30, ... of each window with a full 15-bar forward return inside the window, the coin's drift is the mean of those grid returns over all its windows and all regimes, the slope's t is the ordinary OLS t (scipy linregress), and the plan's 'fewer than 100 cases' is reported as not observable per the minimum-count rule.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3954,
+    "in_regime": 3954,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

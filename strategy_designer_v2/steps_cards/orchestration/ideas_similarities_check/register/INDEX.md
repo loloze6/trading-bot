@@ -62,6 +62,9 @@ An idea's latest record counts once.
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | paying | loop20261203b_r02_run | 1d | 12 | 4f8a38a38 | 2026-12-03T18:20:09 |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | paying | loop20261203b_r02_run | 1d | 12 | ef2084d27 | 2026-12-03T17:39:40 |
 | 103-02.g1_calm-chop-width-graded-rise_1d | confirmed | loop20261203b_r02_run | 1d | 12 | f4e1d922f | 2026-12-03T16:54:25 |
+| 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | paying | loop20261203b_r05_run | 1d | 12 | ccfdd346d | 2026-12-03T14:07:18 |
+| 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | paying | loop20261203b_r05_run | 1d | 12 | 5123404cb | 2026-12-03T17:32:49 |
+| 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | paying | loop20261203b_r05_run | 1d | 12 | aad87de1d | 2026-12-03T18:41:05 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-10-bar unusual return on forecast, rising calm grid bars",
+    "value": 0.0010569558820986771,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 0.5573349334955056
+    },
+    "threshold": "slope t >= 2 confirms (with supporting check); slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual 10-bar move on grid bars with forecast > 0",
+    "value": 0.005686599983712204,
+    "passed": true
+  },
+  "counts": {
+    "rising calm grid cases": 287,
+    "grid cases with forecast > 0": 156,
+    "distinct days of forecast > 0 cases": 88
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.557 (below 1), 88 cases (30 needed).",
+  "reading": "Grid = positions 0,10,20,... of each window, kept when regime_trend is rising and regime_agitation is calm and the 10-bar return stays inside the window; drift = coin's mean non-overlapping 10-bar return over all its windows (all regimes); slope t from pooled OLS with day-clustered (summed per day) standard errors with G/(G-1)*(N-1)/(N-K) correction; the plan's 'fewer cases is inconclusive' is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1649,
+    "in_regime": 1649,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.557 (below 1), 88 cases (30 needed)",
+    "t_in_idea_direction": 0.5573349334955056,
+    "cases": 88
+  }
+}

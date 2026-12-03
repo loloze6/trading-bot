@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on forecast (cases forecast > 0, non-overlapping 10-bar grid)",
+    "value": 0.001013559337249082,
+    "statistic": {
+      "name": "t of the OLS slope, cases summed per day (day-clustered)",
+      "value": 0.4453112544266562
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and top-minus-bottom third > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third of cases by forecast minus bottom third",
+    "value": 0.011218801168271886,
+    "passed": true
+  },
+  "counts": {
+    "cases with forecast above 0": 156,
+    "days the cases fall on": 88
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (or cannot be computed): inconclusive by the plan. No effect (common/verdicts.md): t in the idea's direction +0.445 (below 1), 88 cases (30 needed).",
+  "reading": "Situation taken as raw swing_rise > 0 with a long forecast; the coin's mean 10-bar return is taken on the same non-overlapping grid of all its windows; the slope is OLS with an intercept and its t uses a day-clustered standard error (sum over days of the summed x-deviation times residual, squared, without small-sample correction); top and bottom thirds are the floor(n/3) cases with the highest and lowest forecast; the plan's fewer-than-30-cases rule is reported as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1649,
+    "in_regime": 1649,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.445 (below 1), 88 cases (30 needed)",
+    "t_in_idea_direction": 0.4453112544266562,
+    "cases": 88
+  }
+}

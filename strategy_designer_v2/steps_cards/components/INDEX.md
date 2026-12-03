@@ -275,3 +275,6 @@ loop20261203b_r03_run | 103-02.d1.e1.d2_wide-day-scaled-by-trend_1d | RangeTimes
 loop20261203b_r03_run | 104-02_three-day-range-over-swing-rise_1d | MultiDayRangeInReturnStd | built: RangeInReturnStdComponent {"period": 3, "vol_period": 20}
 loop20261203b_r02_run | 102-01_long-lower-shadow-rise_1d | LowerWickMeanRange | built: LowerWickComponent {"base_period": 20, "relative_to": "range"}
 loop20261203b_r02_run | 103-01.g1.b1_range-multiple-lift-more-coins_1d | RangeMultiple | exists: RangeCompressionRatioComponent {"base": "mean_bar_range", "exclude_current": 0, "form": "width", "long_period": 20, "short_period": 1}
+loop20261203b_r05_run | 102-01_light-volume-pullback-resumes_1d | PullbackToAdvanceVolumeFade | built: PullbackToAdvanceVolumeFadeComponent {"advance_period": 10, "period": 10}
+loop20261203b_r05_run | 102-02_thinning-pullback-volume-rebound_1d | VolumeFadeSinceHighComponent | built: PullbackToAdvanceVolumeFadeComponent {"period": 10, "source": "close", "statistic": "log_slope"}
+loop20261203b_r05_run | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues_1d | LargestScaledRiseInWindowComponent | built: LargestScaledRiseInWindowComponent {"period": 5, "vol_period": 20}

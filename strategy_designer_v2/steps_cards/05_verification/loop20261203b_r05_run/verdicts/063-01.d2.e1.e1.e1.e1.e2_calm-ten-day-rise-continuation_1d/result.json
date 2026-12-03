@@ -1,0 +1,39 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of next-10-bar return minus coin drift on the forecast",
+    "value": 0.002179817933844705,
+    "statistic": {
+      "name": "OLS t of the slope",
+      "value": 2.465680246543408
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive; at least 100 grid cases with a non-zero forecast"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases with a non-zero forecast": 287
+  },
+  "decided_by": "The slope is positive (0.00218) with t = 2.47 >= 2 on 287 grid cases: the plan's confirm rule.",
+  "reading": "The side is checked as the forecast's sign matching the sign of the raw scaled 10-day move (long after a rise, short after a fall, as the kept graded relation reads); a coin's normal drift is the mean of its 10-bar returns on every point of the non-overlapping grid of all its windows; the slope is an ordinary least-squares fit with an intercept on the pooled grid cases with a non-zero forecast, with its ordinary OLS t; the plan's 'fewer than 100 grid cases' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3006,
+    "in_regime": 3006,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001117 on the check half (2022 onward) against +0.00218 on every window",
+    "main": 0.0011169012714684163,
+    "statistic": 1.0655532608052598,
+    "counts": {
+      "grid cases with a non-zero forecast": 193
+    }
+  }
+}

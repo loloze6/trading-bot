@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the 10-bar unusual move on the case's forecast",
+    "value": 0.0031068586245494474,
+    "statistic": {
+      "name": "OLS slope t, cases of one day taken together",
+      "value": 1.7162052627057327
+    },
+    "threshold": "slope > 0 with t >= 2 (confirm, with timing check); slope < 0 with t <= -2 (reject)"
+  },
+  "supporting_check": {
+    "name": "mean unusual move bars 3-10 minus mean unusual move bars 0-3 (must be > 0)",
+    "value": -0.00920053845296948,
+    "passed": false
+  },
+  "counts": {
+    "cases": 326,
+    "distinct days": 219
+  },
+  "reading": "A case is the first bet (forecast rise of >= 2 points from its lowest level since the last bet) in each 10-bar grid cell of a window, on a bar the record marks rising and calm, with close[t+10] in the window; drifts are the coin's mean non-overlapping 10-, 7- and 3-bar returns over all windows; the slope's t uses day-clustered (cases of one day summed) standard errors with a G/(G-1) correction.",
+  "status": "inconclusive",
+  "decided_by": "The slope t lies between -2 and 2.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.716 (not below 1), 326 cases (30 needed)",
+    "t_in_idea_direction": 1.7162052627057327,
+    "cases": 326
+  }
+}

@@ -11697,3 +11697,165 @@ class HighAbovePriorHighComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.period + 1
+
+
+class PullbackToAdvanceVolumeFadeComponent(SubStrategyComponent):
+    """
+    The fade of volume since the window's high, on every bar:
+
+        X = high (source "high", default) or close (source "close")
+        h = the bar of the highest X[i], i = t - period + 1 .. t  (the most recent one on a tie)
+        statistic = "log_ratio" (default):
+            h < t:  raw_value = ln( mean(volume[h - advance_period + 1 .. h]) / mean(volume[h + 1 .. t]) )
+            h = t:  raw_value = 0.0
+        statistic = "log_slope":
+            t - h >= 2:  raw_value = -c,  c = sum((x - xm)(y - ym)) / sum((x - xm)^2),
+                         y = ln(volume[h + x]), x = 0 .. t - h  (least-squares slope of log volume on bar index)
+            t - h < 2:   raw_value = 0.0
+
+    The defaults (source "high", statistic "log_ratio") give the original output, unchanged.
+    Range: unbounded, signed, no direction. 0 on the bar that makes the window's high (and, with "log_slope",
+    on the bar after it). Positive and growing as volume fades after the high, negative as it rises.
+    Warm-up: period + advance_period - 1 rows with "log_ratio"; period rows with "log_slope" (bar t included).
+
+    WHY THIS CANNOT LEAK: it reads only the `high` (or `close`) column over the last period rows and the `volume`
+    column over bars h - advance_period + 1 .. t ("log_ratio") or h .. t ("log_slope"), all at or before bar t,
+    the last row of data; every value is known at its bar's close.
+
+    NaN: a NaN in the X window gives NaN. A NaN volume among the volumes read gives NaN. A mean volume not
+    above 0 ("log_ratio"), or a volume not above 0 ("log_slope"), gives NaN (never on real bars).
+    Building the component raises for period < 2, advance_period < 1, a source other than "high" or "close",
+    or a statistic other than "log_ratio" or "log_slope".
+    """
+
+    def __init__(self, name="PullbackToAdvanceVolumeFade", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 10))
+        if self.period < 2:
+            raise ValueError(f"PullbackToAdvanceVolumeFadeComponent: period must be >= 2, got {self.period}")
+        self.advance_period = int(self.parameters.get("advance_period", 10))
+        if self.advance_period < 1:
+            raise ValueError(
+                f"PullbackToAdvanceVolumeFadeComponent: advance_period must be >= 1, got {self.advance_period}")
+        self.source = self.parameters.get("source", "high")
+        if self.source not in ("high", "close"):
+            raise ValueError(
+                f"PullbackToAdvanceVolumeFadeComponent: source must be 'high' or 'close', got {self.source!r}")
+        self.statistic = self.parameters.get("statistic", "log_ratio")
+        if self.statistic not in ("log_ratio", "log_slope"):
+            raise ValueError(
+                "PullbackToAdvanceVolumeFadeComponent: statistic must be 'log_ratio' or 'log_slope', "
+                f"got {self.statistic!r}")
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = len(data)
+        t = n - 1
+        x = data[self.source].astype(float).to_numpy()[-self.period:]
+        self.confidence = 1.0
+        if np.isnan(x).any():
+            self._raw_value = float("nan")
+            return
+        offset = int(np.flatnonzero(x == x.max())[-1])
+        h = n - self.period + offset
+        vol = data["volume"].astype(float).to_numpy()
+        if self.statistic == "log_ratio":
+            if h == t:
+                value = 0.0
+            else:
+                adv = vol[h - self.advance_period + 1:h + 1]
+                pull = vol[h + 1:]
+                if np.isnan(adv).any() or np.isnan(pull).any():
+                    value = float("nan")
+                else:
+                    a = float(adv.mean())
+                    p = float(pull.mean())
+                    value = float(np.log(a / p)) if (a > 0 and p > 0) else float("nan")
+        else:
+            if t - h < 2:
+                value = 0.0
+            else:
+                v = vol[h:]
+                if np.isnan(v).any() or (v <= 0).any():
+                    value = float("nan")
+                else:
+                    y = np.log(v)
+                    xs = np.arange(len(v), dtype=float)
+                    dx = xs - xs.mean()
+                    c = float((dx * (y - y.mean())).sum() / (dx * dx).sum())
+                    value = -c
+        self._raw_value = float(value)
+        self.debug_info = {'high_bar_offset_from_t': t - h, 'source': self.source, 'statistic': self.statistic}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        if self.statistic == "log_slope":
+            return self.period
+        return self.period + self.advance_period - 1
+
+
+class LargestScaledRiseInWindowComponent(SubStrategyComponent):
+    """
+    The largest one-bar rise of a recent window, in usual one-bar swings:
+
+        r[i] = close[i] / close[i-1] - 1
+        s    = std (ddof 1) of r[j], j = t - vol_period + 1 .. t   (bar t's return included)
+        raw_value = max over i = t - period + 1 .. t of max(0, r[i]) / s
+        raw_value = 0.0 when s = 0 (a flat return window, never seen on real bars)
+
+    Range: 0 and up, unbounded above, never negative. It is 0 when no bar of the window closed up, and it grows
+    linearly with the size of the window's biggest up-bar counted in usual one-bar swings. It grows with a rise.
+    Warm-up: max(period, vol_period) + 1 rows, bar t included.
+    NaN: a NaN close among the last max(period, vol_period) + 1 rows gives NaN. A close not above 0 among the
+    return bases gives NaN (never on real bars).
+    Building the component raises for a period below 1 or a vol_period below 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last max(period, vol_period) + 1 rows of data,
+    bar t (the last row) included and no later row; a bar's close is known at that bar's close.
+    """
+
+    def __init__(self, name="LargestScaledRise", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 5))
+        if self.period < 1:
+            raise ValueError(f"LargestScaledRiseInWindowComponent: period must be >= 1, got {self.period}")
+        self.vol_period = int(self.parameters.get("vol_period", 20))
+        if self.vol_period < 2:
+            raise ValueError(
+                f"LargestScaledRiseInWindowComponent: vol_period must be >= 2, got {self.vol_period}")
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.get_required_periods()
+        c = data['close'].astype(float).iloc[-n:].to_numpy()
+        if np.isnan(c).any() or (c[:-1] <= 0).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = c[1:] / c[:-1] - 1.0
+        s = float(np.std(r[-self.vol_period:], ddof=1))
+        top = float(np.maximum(r[-self.period:], 0.0).max())
+        if not s > 0:
+            self._raw_value = 0.0
+        else:
+            self._raw_value = float(top / s)
+        self.confidence = 1.0
+        self.debug_info = {'largest_rise': top, 'swing': s}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return max(self.period, self.vol_period) + 1
