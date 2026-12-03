@@ -1,2 +1,4 @@
+032-02.b1_calm-fall-depth-more-coins_1d: inconclusive (fit: exact) [main: -0.00698343; Welch t -1.79962; grid cases, deepest third 644, grid cases, shallowest third 644, distinct days, deepest third 299, distinct days, shallowest third 301, in-regime grid cases 1931]
 060-02_falling-calm-low-to-close-fade_1d: no effect (fit: adapted) [main: -0.000258086; day-clustered t of the mean -0.150533; distinct case days 774, cases 1653]
+086-02_down-up-volume-ratio-drift_1d: no effect (fit: adapted) [main: 0.00858003; t of the weighted mean, one day's cases summed together 1.10684; short cases on distinct days 272, short grid cells 599, in-regime forecast = 0 grid cells 547]
 096-01_close-near-mean-from-below_1d: not observable (fit: exact) [main: None; grid cases 1146, stronger half cases 0, weaker half cases 1146, coins 12]

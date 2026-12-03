@@ -6,20 +6,24 @@ One row per idea run; every status is read from the step's own result file. Each
 |---|---|---|---|---|---|---|---|---|
 | 096-01_close-near-mean-from-below | - | plan | not observable | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: no ideas: The idea could not be observed because the config's short-only cap zeroes its graded component, which leaves 0 stronger-half cases; the data is not the cause. The plan needs 30 cases per half (60 in total) and the data already gave 1,146 grid cases on 12 coins. More coins, folds or another bar size (of the brief's coins only BTC, ADA, XMR, AAVE, DOGE, XRP, INJ and LTC are available) would still give 0 stronger-half cases until step 3 rebuilds the forecast so that closeness to the mean grades the short. | 0.88 | 8.6 |
 | 060-02_falling-calm-low-to-close-fade | - | plan | no effect (-0.15) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 060-02.c1_close-location-next-day-fade | 0.67 | 8.6 |
+| 086-02_down-up-volume-ratio-drift | - | plan | no effect (+1.11) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 086-02.c1_heavy-up-day-volume-fails, 086-02.c2_up-volume-skew-ten-day-fall | 0.64 | 8.8 |
+| 096-02_rally-share-of-gap-fades | - | missing-components | - | - | - | - | 0.06 | 0.3 |
+| 096-03_close-near-holders-cost | - | missing-components | - | - | - | - | 0.05 | 0.2 |
+| 032-02.b1_calm-fall-depth-more-coins | 032-02_calm-fall-below-high-continues | plan | inconclusive (-1.80) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. With all available coins and folds already used, the depth effect disappears within each coin (F3), is not graded across quintiles (F2), changes sign between coins (F4), and is no stronger in falling calm than in other calm regimes (F5). No narrower case or horizon shows it clearly (F6).; 7.g: 032-02.b1.g1_aged-calm-decline-continues | 1.06 | 9.7 |
 
 ## Consumption
-2 ideas, 1.55 USD, 17.2 minutes in all.
+6 ideas, 3.36 USD, 36.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.22 | 1.3 |
-| step4_backtest | 0.00 | 12.3 |
-| step5_verdict | 0.35 | 1.1 |
+| step3_plan | 0.48 | 2.5 |
+| step4_backtest | 0.00 | 25.4 |
+| step5_verdict | 0.73 | 2.3 |
 | step6_check | 0.00 | 0.1 |
-| chart_files | 0.00 | 0.0 |
-| step7_7.g | 0.00 | 0.0 |
-| step7_7.b | 0.00 | 0.0 |
+| chart_files | 0.00 | 0.1 |
+| step7_7.g | 0.42 | 1.2 |
+| step7_7.b | 0.37 | 1.0 |
 | step7_7.d | 0.00 | 0.0 |
 | step7_7.e | 0.00 | 0.0 |
-| step7_7.c | 0.40 | 1.1 |
+| step7_7.c | 0.78 | 2.2 |
 | step7_7.a | 0.58 | 1.2 |

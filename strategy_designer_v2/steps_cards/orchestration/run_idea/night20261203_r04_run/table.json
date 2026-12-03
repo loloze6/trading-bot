@@ -136,5 +136,172 @@
         "seconds": 66.3
       }
     }
+  },
+  {
+    "idea": "086-02_down-up-volume-ratio-drift",
+    "backtest": "086-02_down-up-volume-ratio-drift_1d",
+    "parent": null,
+    "cost": 0.6366,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "flow and liquidity",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+1.11)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "086-02.c1_heavy-up-day-volume-fails, 086-02.c2_up-volume-skew-ten-day-fall"
+    },
+    "finished_at": "2026-12-03T00:26:31Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0745,
+        "seconds": 21.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 402.3
+      },
+      "step5_verdict": {
+        "usd": 0.189,
+        "seconds": 37.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.3731,
+        "seconds": 63.8
+      }
+    }
+  },
+  {
+    "idea": "096-02_rally-share-of-gap-fades",
+    "backtest": "096-02_rally-share-of-gap-fades_1d",
+    "parent": null,
+    "cost": 0.0572,
+    "step3": "missing-components",
+    "finished_at": "2026-12-03T00:26:47Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0572,
+        "seconds": 15.1
+      }
+    }
+  },
+  {
+    "idea": "096-03_close-near-holders-cost",
+    "backtest": "096-03_close-near-holders-cost_1d",
+    "parent": null,
+    "cost": 0.0539,
+    "step3": "missing-components",
+    "finished_at": "2026-12-03T00:26:59Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0539,
+        "seconds": 11.7
+      }
+    }
+  },
+  {
+    "idea": "032-02.b1_calm-fall-depth-more-coins",
+    "backtest": "032-02.b1_calm-fall-depth-more-coins_1d",
+    "parent": "032-02_calm-fall-below-high-continues",
+    "cost": 1.0624,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (-1.80)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "no ideas: The theme's effect is not in the data. With all available coins and folds already used, the depth effect disappears within each coin (F3), is not graded across quintiles (F2), changes sign between coins (F4), and is no stronger in falling calm than in other calm regimes (F5). No narrower case or horizon shows it clearly (F6).",
+      "7.g": "032-02.b1.g1_aged-calm-decline-continues"
+    },
+    "finished_at": "2026-12-03T00:35:38Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0741,
+        "seconds": 21.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 383.4
+      },
+      "step5_verdict": {
+        "usd": 0.1909,
+        "seconds": 39.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.3737,
+        "seconds": 60.4
+      },
+      "step7_7.g": {
+        "usd": 0.4237,
+        "seconds": 70.7
+      }
+    }
   }
 ]

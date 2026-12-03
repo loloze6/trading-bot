@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean 5-bar excess return (return minus coin's normal 5-bar drift) of in-regime short grid cells",
+    "value": 0.008580028543275156,
+    "statistic": {
+      "name": "t of the weighted mean, one day's cases summed together",
+      "value": 1.106840083555222
+    },
+    "threshold": "confirm: negative with t <= -2 (and supporting difference < 0); reject: positive with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of in-regime short cells minus that of in-regime forecast = 0 cells",
+    "value": 0.005631372104952658,
+    "passed": false
+  },
+  "counts": {
+    "short cases on distinct days": 272,
+    "short grid cells": 599,
+    "in-regime forecast = 0 grid cells": 547
+  },
+  "decided_by": "Inconclusive: the t of the weighted mean excess return is between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -1.107 (below 1), 272 cases (30 needed).",
+  "reading": "Several choices are fixed here. In-regime means regime_trend 'falling' and regime_agitation 'calm' on the cell's bar. The normal drift is the coin's mean 5-bar return over all grid cells of all its windows. The supporting means are unweighted. The t clusters the weighted deviations by UTC day with a G/(G-1) correction. The plan's 'fewer than 30 short cases on distinct days' is applied as the minimum count, giving not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3110,
+    "in_regime": 3110,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.107 (below 1), 272 cases (30 needed)",
+    "t_in_idea_direction": -1.106840083555222,
+    "cases": 272
+  }
+}
