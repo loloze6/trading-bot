@@ -11610,3 +11610,102 @@ class HighAbovePriorHighComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.period + 1
+
+
+class BelowAverageAgitatedAgeComponent(SubStrategyComponent):
+    """
+    How long the coin has been both below its moving average and agitated:
+
+        trend(i) = close[i] < mean(close[i-period+1 .. i])                          (bar i included)
+        r[j]     = (close[j] - close[j-1]) / close[j]
+        s[i]     = std (ddof 1) of r[i-vol_period+1 .. i]
+        agit(i)  = (number of k in i-lookback_period .. i with s[k] <= s[i]) / (lookback_period + 1) > 0.5
+        n_trend  = consecutive bars i ending at t (bar t included) with trend(i), capped at max_bars
+        n_agit   = consecutive bars i ending at t with agit(i), capped at max_bars
+        raw_value = min(n_trend, n_agit) - offset   when n_trend > 0 and n_agit > 0
+                  = 0                               otherwise
+
+    The swing and its median test are those of VolatilityMedianAgeComponent.
+    Range: 0 outside the stretch. Inside it, integers from 1 - offset to max_bars - offset. The size grows by one
+    with each further bar in the stretch. It jumps at entry and at exit, so it is a regime measure.
+    Warm-up: max(period + max_bars - 1, vol_period + lookback_period + max_bars) rows, bar t included.
+    NaN: a NaN close among those rows, or a close not above 0 there (never on real bars), gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last (warm-up) rows of data, ending at bar t,
+    the last row. Every state of bar i uses closes up to bar i <= t.
+    """
+
+    def __init__(self, name="BelowAverageAgitatedAge", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 200))
+        self.vol_period = int(self.parameters.get("vol_period", 90))
+        self.lookback_period = int(self.parameters.get("lookback_period", 365))
+        self.max_bars = int(self.parameters.get("max_bars", 365))
+        off = self.parameters.get("offset", 0)
+        try:
+            off = float(off)
+        except (TypeError, ValueError):
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: offset must be a number, got {off!r}")
+        if not np.isfinite(off):
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: offset must be finite, got {off!r}")
+        self.offset = off
+        if self.period < 2:
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: period must be >= 2, got {self.period}")
+        if self.vol_period < 2:
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: vol_period must be >= 2, got {self.vol_period}")
+        if self.lookback_period < 1:
+            raise ValueError(
+                f"BelowAverageAgitatedAgeComponent: lookback_period must be >= 1, got {self.lookback_period}")
+        if self.max_bars < 1:
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: max_bars must be >= 1, got {self.max_bars}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        m = self.get_required_periods()
+        close = data["close"].astype(float).to_numpy()[-m:]
+        if np.isnan(close).any() or not (close > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        t = m - 1
+        r = np.full(m, np.nan)
+        r[1:] = (close[1:] - close[:-1]) / close[1:]
+        first_s = t - self.max_bars + 1 - self.lookback_period
+        s = np.full(m, np.nan)
+        for i in range(first_s, m):
+            s[i] = float(np.std(r[i - self.vol_period + 1:i + 1], ddof=1))
+
+        n_trend = 0
+        for k in range(self.max_bars):
+            i = t - k
+            sma = float(np.mean(close[i - self.period + 1:i + 1]))
+            if close[i] < sma:
+                n_trend += 1
+            else:
+                break
+        n_agit = 0
+        for k in range(self.max_bars):
+            i = t - k
+            w = s[i - self.lookback_period:i + 1]
+            share = float(np.sum(w <= s[i])) / len(w)
+            if share > 0.5:
+                n_agit += 1
+            else:
+                break
+        if n_trend > 0 and n_agit > 0:
+            self._raw_value = float(min(n_trend, n_agit) - self.offset)
+        else:
+            self._raw_value = 0.0
+        self.confidence = 1.0
+        self.debug_info = {"n_trend": n_trend, "n_agit": n_agit, "offset": self.offset}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.period + self.max_bars - 1, self.vol_period + self.lookback_period + self.max_bars)

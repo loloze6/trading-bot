@@ -270,3 +270,4 @@ night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeCo
 night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
 loop20261203b_r04_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
 loop20261203b_r04_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r04_run | 103-01_aged-falling-agitated-stretch-rise_1d | FallingAgitatedStretchAgeComponent | built: BelowAverageAgitatedAgeComponent {"lookback_period": 365, "max_bars": 365, "offset": 19, "period": 200, "vol_period": 90}
