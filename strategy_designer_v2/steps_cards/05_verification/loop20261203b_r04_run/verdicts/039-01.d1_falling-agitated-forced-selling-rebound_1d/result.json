@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast (in-regime, forecast > 0, pooled)",
+    "value": 0.00022782384383232345,
+    "statistic": {
+      "name": "t of slope, clustered by day",
+      "value": 0.9292587651769946
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and mean excess > 0; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return (in-regime, forecast > 0) > 0",
+    "value": 0.0007928736068265326,
+    "passed": true
+  },
+  "counts": {
+    "in-regime bars with forecast > 0": 1187,
+    "distinct days": 576
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.929 (below 1), 576 cases (30 needed).",
+  "reading": "Situation bars are those with the recorded raw FallCloseLocation value > 0 (prices: close below the previous close and below the high, when the raw value is missing) and the side is forecast > 0; the slope's t uses OLS with standard errors clustered by UTC calendar day (CR1 correction); the coin's mean daily return is over every within-window next-day return of all its windows; the plan's 'fewer than 30 cases' rule is reported as 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.929 (below 1), 576 cases (30 needed)",
+    "t_in_idea_direction": 0.9292587651769946,
+    "cases": 576
+  }
+}
