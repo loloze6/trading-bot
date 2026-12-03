@@ -172,8 +172,8 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.5 | Execution: orders | **closed** (2026-12-03): `02_execution.md` |
 | B.6 | The clock: one hourly cycle | **closed** (2026-12-03): `02_clock.md` |
 | B.7 | State: stop and restart | **closed** (2026-12-03): `02_stop_restart.md` |
-| B.8 | Records | **in discussion** |
-| B.9 | The mock exchange and the proof | to discuss |
+| B.8 | Records | **closed** (2026-12-03): `02_records.md` |
+| B.9 | The mock exchange and the proof | **in discussion** |
 
 ### B.1 The launch configuration: what runs (closed 2026-12-03: `02_portfolio_config.md`)
 One `portfolio.json` (the coins; per strategy its config, bar size, weight) on top of the research's strategy configs,
@@ -211,56 +211,60 @@ A stop closes every position; a restart warms up again and starts every record f
 handled by the same rule (the first cycle closes what is left open); `paper`'s simulated account saved every hour.
 The full card: `02_stop_restart.md`.
 
-### B.8 Records (in discussion)
-**What it is.** What the run writes, so that (1) anyone can audit any hour, (2) a session can be replayed through the
-backtest and compared (B.9), (3) live can be compared every day with what the research expects (stage 6), (4) the
-operator sees the status at a glance.
+### B.8 Records (closed 2026-12-03: `02_records.md`)
+The live branch's run folder, extended: per start a session folder with the candles, each instance's per-bar record
+(the backtest's columns), the scales, each coin's targets and orders, the account's total; committed: only the
+portfolio's copies and `summary.md`. The full card: `02_records.md`.
 
-**Today.** The backtest writes, per coin and window, `bars.csv` (every bar: the decision chain's columns,
-`PortfolioStateTracker`), `trades.json`, `metrics.json`. The live branch writes `live_runs/<NAME>/`: `live_config.json`,
-`strategy_config.json`, `summary.md` (committed), `run.log`, and per start `session_NN/` with `session.json`,
-`candles.csv`, `local_book.csv` (the backtest's per-bar columns), `real_book.csv`, `local_trades.json`.
+### B.9 The mock exchange and the proof (in discussion)
+**What it is.** Two things: (1) the `mock` mode: the whole bot, unchanged, run on recorded prices with a simulated
+clock and a simulated exchange account; (2) the proof that the bot decides as the backtest, and that the account
+earns what the research's arithmetic gives.
 
-**Mechanism proposed: the live branch's run folder, extended to many instances.**
-```
-live_runs/<NAME>/
-  portfolio.json, strategies/    committed  the copies made at the first start (B.1)
-  summary.md                     committed  the status, rewritten every hour (below)
-  run.log                        local      the log, appended by every start
-  session_NN/                    local      one per start (each start is flat, B.7)
-    session.json                 the start: time, mode, code commit, total, each bar size's cut-off, each instance's warm-up
-    candles/<COIN>.csv           every hourly candle fed, warm-up included
-    records/<strategy>/<COIN>.csv   each instance's per-bar record: the backtest's own columns (as bars.csv)
-    scales.csv                   per day: the total, and per instance its record's value and its scale
-    coins.csv                    per hour and coin: the target, the position before, the rounded difference, the
-                                 order sent, its fill (quantity, price, fee), the rounding gap left
-    account.csv                  per hour: the account's total
-    account.json                 paper only: the simulated exchange account (B.7)
-```
-| File | For | Used by | Without it |
+**What `mock` is used for.** The build's tests; stage 5 (a recent month, fast-forwarded); the realistic check agreed
+in B.4 (the bot as it will trade, over a long period, against the research's numbers).
+
+**Today.** The live branch's session takes its exchange, clock and sleep as arguments, so a test can replay recorded
+candles on a simulated clock (`live/runner.py`, `LiveSession`); its proof `live/proof/replay_session.py` runs the
+backtest engine on a session's recorded candles and finds the per-bar record byte-identical (60 simulated days).
+
+**Mechanism proposed for `mock`.**
+1. **Prices:** hourly candles from files, served through the same functions as Kraken's (completed candles since a
+   time, up to the simulated now): the bot's code cannot tell the difference. The files: Kraken Futures hourly candles
+   (the prices live trades), fetched once per coin and stored in `trading-bot/local_data/` (as the live branch stores
+   `kraken_BTCUSD_1h.csv`); they exist from each perpetual's listing (from 2022-03 for the oldest).
+2. **The clock:** simulated; the hourly cycle (`02_clock.md`) runs hour after hour as fast as the machine allows.
+3. **The exchange account:** simulated, filling each order at the hour's close with the backtest's costs (Kraken
+   futures fee and the coin's slippage, `config/cost_model.json`), as `paper` does at live prices.
+4. **The sealed holdout:** every read goes through the bot's holdout guard (`data/data_manager.py`,
+   `_assert_request_window_unsealed`, `_assert_no_sealed_rows`): a mock period never crosses it.
+
+**The proof, three levels** (run on any session: `mock`, `paper`, `live`):
+| # | What is proven | How | Pass |
 |---|---|---|---|
-| `candles/` | the exact input of every decision | the replay proof (B.9), a restart's audit | no proof that live decided as the backtest |
-| `records/` | each instance's decisions, in the backtest's own columns | the replay proof (compared byte for byte), the reading of a strategy | a wrong decision could not be traced to its instance |
-| `scales.csv`, `coins.csv` | how each coin's target was made and what was traded | the daily comparison (stage 6), the audit of an order | the step from decisions to orders could not be checked |
-| `account.csv` | the account's path | the daily comparison with the research's expectation | no measure of the live result |
-| `summary.md` | the status in one page: mode, start, instances, last cycle, total, each coin's target and position, today's orders, any order refused, any candle missing | the operator | the operator must read the files to know if the bot is well |
-Committed: only the portfolio's copies and `summary.md` (CLAUDE.md: records stay small; the session files stay on
-the machine that runs the bot).
+| P1 | each instance decides as its backtest | the backtest engine, on the session's recorded candles, from the same warm-up start and cut-off (one window), for every instance; its per-bar record compared with `records/<strategy>/<COIN>.csv` | **byte-identical, every instance** (the live branch's proof, extended) |
+| P2 | the account holds the targets | `coins.csv`: after each hour's orders, every coin's position against its target | within one step, every coin and hour (outside a refused order, reported) |
+| P3 | the account earns the research's arithmetic | the account's daily return against rule 6 computed from the session's records (`combine.py`'s arithmetic, the session's weights and N) | within a tolerance set by stage 5 (the differences: rounding to steps, fees netted per coin) |
+And the realistic check (reported, no pass): `mock` over a long period, the portfolio's result against the research's
+on the same dates (the differences: futures against spot prices, the mechanics above).
 
-**Questions to close B.8.**
-1. These files, one session folder per start: agreed?
-2. Committed: only the copies and `summary.md`: agreed?
+**A finding to settle (2026-12-03).** A warm-up started today reaches back up to 962 days (v8), so it reads candles of
+the sealed holdout's period (the live branch's 912-day warm-up did the same in November). Nothing is judged on them
+(they only prime the strategies), but they would be **recorded** in `candles/` and **replayed through the backtest**
+by P1, whose guard refuses them. The same holds for a long `mock` period. Options: (a) warm-up and live reads are not
+research and may read those dates, with the backtest's replay for P1 passed an explicit permission written in the
+diff (the guard's own mechanism, `allow_sealed`); (b) live may not run before the holdout is opened by the research's
+final act. This is the operator's decision (the holdout is a research rule, CLAUDE.md).
 
-Parked: funding paid per coin (from Kraken's account log; `01_funding_check.md`); a viewer (topic 14);
-notifications (topic 12); how long session files are kept.
+**Questions to close B.9.**
+1. `mock` on Kraken Futures hourly candles stored once in `local_data/`, a simulated clock and account, through the
+   holdout guard: agreed?
+2. The three proofs (P1 byte-identical decisions; P2 positions within one step; P3 the account's return against rule 6
+   within stage 5's tolerance), and the realistic check reported: agreed?
+3. The holdout finding: (a) or (b)?
 
-### B.9 The mock exchange and the proof
-A mock with the exchange's interface (candles from recorded files on a simulated clock; fills at the close with the
-backtest's cost model), so the whole bot runs a past month in hours: stage 5's instrument, and the build's tests.
-The proof: every pair's record byte-identical to the backtest engine on the same candles from the same warm-up start;
-each coin's position equal to its target within the exchange minimum. To discuss last.
-
----
+Parked: the mocked month itself and P3's tolerance (stage 5); the realistic check's period (the futures candles start
+in 2022; the holdout splits it).
 
 ## C. Parked sub-topics (not discussed yet)
 | Topic | Belongs to | Note |
@@ -302,6 +306,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | B.5 closed, its card `02_execution.md`: every coin every hour, one market order for the difference rounded to the nearest step; `paper` in a simulated exchange account | the operator | "Yes to all three, close B.5" |
 | 2026-12-03 | B.6 closed, its card `02_clock.md`: one cycle per hour (fetch, decide, at 00:00 total and scales, orders, records) | the operator | "Sounds good" |
 | 2026-12-03 | B.7 closed, its card `02_stop_restart.md`: close at stop, start flat at restart, a crash by the same rule; paper's simulated account saved hourly | the operator | "Ok" |
+| 2026-12-03 | B.8 closed, its card `02_records.md`: the run folder, one session per start; committed only the copies and summary.md | the operator | "Yes to both" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
