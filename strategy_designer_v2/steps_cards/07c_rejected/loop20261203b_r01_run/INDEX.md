@@ -8,7 +8,9 @@
 103-02.b1_scaled-sharp-fall-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-02_down-day-low-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 104-01_up-day-no-dip-rise_1d: no ideas: In choppy agitated markets the depth of an up day's early dip predicts nothing graded or consistent at any horizon from 1 to 10 days (F1, F2), and neither close location nor up days as a group give an effect on the theme (F3–F5), so the theme's effect is not in the data.
+104-02.b1_open-at-low-next-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 104-02_up-day-open-at-low_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 105-01_range-bottom-close-rebound_1d: 2 ideas (2 explorations)
+106-01.b1_range-floor-rebound-more-coins_1d: 2 ideas (2 explorations)
 106-01_down-day-range-bottom-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 106-02_down-day-range-push-rebound_1d: 2 ideas (2 explorations)

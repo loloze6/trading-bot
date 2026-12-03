@@ -12,5 +12,6 @@
 104-02.b1_open-at-low-next-day-rise_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 104-02_up-day-open-at-low_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 105-01_range-bottom-close-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
+106-01.b1_range-floor-rebound-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 106-01_down-day-range-bottom-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 106-02_down-day-range-push-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]

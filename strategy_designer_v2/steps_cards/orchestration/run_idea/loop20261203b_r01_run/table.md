@@ -19,23 +19,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01.d2_sharp-drop-extending-decline-rebound | 103-01_scaled-sharp-drop-rebound | plan | no effect (+0.75) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 103-01.d2.c1_sharp-fall-next-day-rebound, 103-01.d2.c2_low-close-sharp-fall-rebound; 7.g: 103-01.d2.g1_extreme-scaled-fall-next-day-rebound, 103-01.d2.g2_scaled-fall-one-day-rebound | 1.20 | 11.4 |
 | 076-02.b1_wide-day-low-close-rebound | 076-02_choppy-agitated-low-close-rebound | plan | confirmed (+2.81) | profitable enough | - | 7.g: 076-02.b1.g1_volatility-scaled-fall-rebound, 076-02.b1.g2_open-to-close-drop-rebound | 0.96 | 24.0 |
 | 106-02_down-day-range-push-rebound | - | plan | no effect (+0.46) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 106-02.c1_range-position-continuation, 106-02.c2_down-day-closes-at-low; 7.g: no ideas: The only patterns that hold up across grids are the low-close and wide-down-day rebounds (F2, F4), which the regime map already holds in choppy agitated long. The tested fall-through-range grading (F1), the 3-day low-close effect (F3), the weekday effects (F5) and the other gradings (F6) cannot be told apart from chance across the many angles looked at. | 2.16 | 11.0 |
+| 104-02.b1_open-at-low-next-day-rise | 104-02_up-day-open-at-low | plan | inconclusive (-2.18) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-02.b1.b1_open-at-low-next-day-more-coins; 7.g: no ideas: the brief's no-dip up-day effect lasts one day, cannot be told from the close location (F2, F3, F4), and its size of −0.11 % per case is far under the 0.27 % trade cost. The patterns that stand out in this regime are rebounds after wide or low-closing or sharp-falling days (F1, F5, F6). The regime map already holds these in choppy agitated long (076-02.b1 wide day low close rebound, 077-01.b1 width graded rebound, 077-03.d1 low close rebound), and the weekday, volume, 5- and 20-day return angles showed nothing beyond chance. | 1.40 | 12.0 |
+| 106-01.b1_range-floor-rebound-more-coins | 106-01_down-day-range-bottom-rebound | plan | no effect (+1.00) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 106-01.b1.c1_sharp-fall-swing-scaled-rebound, 106-01.b1.c2_sharp-fall-five-day-rebound; 7.g: 106-01.b1.g1_swing-scaled-down-day-rebound, 106-01.b1.g2_down-day-size-rebound | 1.14 | 11.2 |
 
 ## Consumption
-15 ideas, 20.53 USD, 184.2 minutes in all.
+17 ideas, 23.06 USD, 207.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.01 | 10.8 |
-| step4_backtest | 0.00 | 107.1 |
-| step5_verdict | 2.69 | 9.0 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
+| step3_plan | 3.22 | 12.0 |
+| step4_backtest | 0.00 | 122.4 |
+| step5_verdict | 3.11 | 10.5 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 1.18 | 3.0 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.72 | 19.8 |
-| step7_7.g | 5.92 | 14.6 |
-| step7_7.b | 2.02 | 5.5 |
+| step7_7.c | 6.14 | 21.0 |
+| step7_7.g | 7.00 | 17.4 |
+| step7_7.b | 2.41 | 6.7 |
 | similarity_check | 0.00 | 0.3 |
 | common_record | 0.00 | 10.6 |
 | portfolio_update | 0.00 | 2.3 |
