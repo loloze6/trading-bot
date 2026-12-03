@@ -989,5 +989,145 @@
         "seconds": 69.1
       }
     }
+  },
+  {
+    "idea": "098-01_choppy-calm-close-location-fade",
+    "backtest": "098-01_choppy-calm-close-location-fade_1d",
+    "parent": null,
+    "cost": 1.4713,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.03)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "098-01.c1_up-day-high-close-two-day-fade, 098-01.c2_close-location-fade-two-days",
+      "7.g": "098-01.g1_calm-chop-up-day-fade, 098-01.g2_high-close-two-day-fade, 098-01.g3_stretched-high-close-fade"
+    },
+    "finished_at": "2026-12-03T02:26:45Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0739,
+        "seconds": 21.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 407.0
+      },
+      "step5_verdict": {
+        "usd": 0.1956,
+        "seconds": 43.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.5667,
+        "seconds": 85.8
+      },
+      "step7_7.g": {
+        "usd": 0.6351,
+        "seconds": 89.4
+      }
+    }
+  },
+  {
+    "idea": "099-01_depth-below-recent-high-continues",
+    "backtest": "099-01_depth-below-recent-high-continues_1d",
+    "parent": null,
+    "cost": 0.9072,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.04)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "099-01.c1_depth-below-high-10-days, 099-01.c2_recent-slide-keeps-sliding",
+      "7.g": "no ideas: In choppy calm markets for short positions, only the idea's own depth effect (F3, already refuted by the full test) and features that repeat it (F4) reached t near 2, which is not enough after 14 features and several groupings on 97 cases from 4 coins; no other pattern in the forecast, the bars, the weekdays, the windows or the book stood apart from chance."
+    },
+    "finished_at": "2026-12-03T02:35:44Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0744,
+        "seconds": 19.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 400.9
+      },
+      "step5_verdict": {
+        "usd": 0.1912,
+        "seconds": 38.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.2274,
+        "seconds": 41.0
+      },
+      "step7_7.c": {
+        "usd": 0.4142,
+        "seconds": 75.6
+      }
+    }
   }
 ]

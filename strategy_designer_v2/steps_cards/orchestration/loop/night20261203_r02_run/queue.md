@@ -1,71 +1,78 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 16.93 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 19.31 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 098-01_choppy-calm-close-location-fade | 7.g discovery | 1 | 0.1919 | 0.096 | candidate |
-| 2 | 099-01_depth-below-recent-high-continues | 7.g discovery | 1 | 0.1919 | 0.096 | candidate |
-| 3 | 098-02_close-stretch-above-low-fade | 7.g discovery | 1 | 0.1919 | 0.096 | candidate |
-| 4 | 099-02_range-scaled-slide-continues | 7.g discovery | 1 | 0.1919 | 0.096 | candidate |
-| 5 | 061-03_choppy-calm-scaled-fall-continues | 7.g discovery | 3 | 0.1919 | 0.048 | candidate |
-| 6 | 058-02.g1.g1_calm-chop-range-position-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
-| 7 | 072-02.b1.g1_choppy-calm-deep-up-day-fade | 7.g | 2 | 0.1437 | 0.0479 | candidate |
-| 8 | 072-03.b1.g1_choppy-calm-deep-bounce-fades | 7.g | 2 | 0.1437 | 0.0479 | candidate |
-| 9 | 072-04.b2.g1_choppy-calm-deep-close-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
-| 10 | 077-01.g1_choppy-calm-swing-fall-carries | 7.g | 2 | 0.1437 | 0.0479 | candidate |
-| 11 | 072-04.b1.g2_choppy-calm-deep-close-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
-| 12 | 058-01.c1_calm-range-lower-half-follow-through | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 13 | 096-01.c1_far-below-range-top-falls | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 14 | 096-02.c1_low-range-close-keeps-falling | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 15 | 096-03.c1_upper-shadow-ten-day-decline | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 16 | 058-01.c2_calm-range-lower-half-slow-fall | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 17 | 096-01.c2_choppy-calm-fall-continues | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 18 | 096-02.c2_weak-coins-keep-sliding | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 19 | 096-03.c2_rejected-push-share-decline | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 20 | 096-03.c3_failed-bounce-after-weak-week | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 21 | 062-01.b1.g1_choppy-calm-weeks-fall-continues | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 22 | 063-02.g1_choppy-calm-low-range-fall | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 23 | 097-01.g1_choppy-calm-rise-size-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 24 | 097-02.g1_choppy-calm-high-close-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 25 | 063-02.g2_raw-stretch-below-average | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 26 | 097-01.g2_raw-close-height-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 27 | 097-02.g2_small-upper-shadow-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
-| 28 | 061-01.g1.d1.d2.g1.b1_choppy-calm-far-below-high-decline | 7.b | 6 | 0.2476 | 0.0354 | candidate |
-| 29 | 065-01_choppy-calm-spike-reverses | 7.g discovery | 5 | 0.1919 | 0.032 | candidate |
-| 30 | 065-02_choppy-calm-spike-reverses-next-day | 7.g discovery | 5 | 0.1919 | 0.032 | candidate |
-| 31 | 078-02_choppy-calm-low-close-week-fall | 7.g discovery | 5 | 0.1919 | 0.032 | candidate |
-| 32 | 078-04_choppy-calm-low-close-later-fall | 7.g discovery | 5 | 0.1919 | 0.032 | candidate |
-| 33 | 078-05_choppy-calm-high-close-next-giveback | 7.g discovery | 5 | 0.1919 | 0.032 | candidate |
-| 34 | 058-02.g1.c1_calm-range-low-continues-down | 7.c | 2 | 0.0909 | 0.0303 | candidate |
-| 35 | 072-04.g2.c1_deep-calm-chop-close-five-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
-| 36 | 058-02.g1.c2_calm-long-range-slide | 7.c | 2 | 0.0909 | 0.0303 | candidate |
-| 37 | 072-04.g2.c2_deep-calm-chop-close-ten-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
-| 38 | 067-01.b1.g1.b2.g1_choppy-calm-range-low-fade | 7.g | 4 | 0.1437 | 0.0287 | candidate |
-| 39 | 077-01.b1.b1.g1_choppy-calm-swing-fall-carries | 7.g | 4 | 0.1437 | 0.0287 | candidate |
-| 40 | 062-01.b1.b1.g2_calm-choppy-range-low-continues | 7.g | 4 | 0.1437 | 0.0287 | candidate |
-| 41 | 062-01.b1.b1.b1.g1_choppy-calm-range-low-slide | 7.g | 5 | 0.1437 | 0.024 | candidate |
-| 42 | 062-01.b1.b1.b1.g2_choppy-calm-depth-below-high | 7.g | 5 | 0.1437 | 0.024 | candidate |
-| 43 | 063-02.c1_choppy-calm-slide-continues | 7.c | 3 | 0.0909 | 0.0227 | candidate |
-| 44 | 097-01.c1_big-rise-fades-in-chop | 7.c | 3 | 0.0909 | 0.0227 | candidate |
-| 45 | 063-02.c2_choppy-calm-weak-drift-continues | 7.c | 3 | 0.0909 | 0.0227 | candidate |
-| 46 | 097-01.c2_high-close-fades-in-chop | 7.c | 3 | 0.0909 | 0.0227 | candidate |
-| 47 | 067-01.b1.g1.b1.g1.d1.g2_calm-choppy-slides-keep-falling | 7.g | 6 | 0.1437 | 0.0205 | candidate |
-| 48 | 066-01.c1_choppy-calm-high-close-fades | 7.c | 4 | 0.0909 | 0.0182 | candidate |
-| 49 | 067-01.b1.g1.b2.c1_rally-rolling-over-continues | 7.c | 4 | 0.0909 | 0.0182 | candidate |
-| 50 | 066-01.c2_choppy-calm-sharp-fall-low-close | 7.c | 4 | 0.0909 | 0.0182 | candidate |
-| 51 | 067-01.b1.g1.b2.c2_weak-week-keeps-falling | 7.c | 4 | 0.0909 | 0.0182 | candidate |
-| 52 | 066-01.c3_narrow-range-low-close-continues | 7.c | 4 | 0.0909 | 0.0182 | candidate |
-| 53 | 061-01.b1.b1.b1.d2.d3.d2.g2_choppy-calm-big-day-continuation | 7.g | 7 | 0.1437 | 0.018 | candidate |
+| 1 | 098-02_close-stretch-above-low-fade | 7.g discovery | 1 | 0.1881 | 0.0941 | candidate |
+| 2 | 099-02_range-scaled-slide-continues | 7.g discovery | 1 | 0.1881 | 0.0941 | candidate |
+| 3 | 058-02.g1.g1_calm-chop-range-position-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 4 | 072-02.b1.g1_choppy-calm-deep-up-day-fade | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 5 | 072-03.b1.g1_choppy-calm-deep-bounce-fades | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 6 | 072-04.b2.g1_choppy-calm-deep-close-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 7 | 077-01.g1_choppy-calm-swing-fall-carries | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 8 | 098-01.g1_calm-chop-up-day-fade | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 9 | 072-04.b1.g2_choppy-calm-deep-close-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 10 | 098-01.g2_high-close-two-day-fade | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 11 | 098-01.g3_stretched-high-close-fade | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 12 | 061-03_choppy-calm-scaled-fall-continues | 7.g discovery | 3 | 0.1881 | 0.047 | candidate |
+| 13 | 058-01.c1_calm-range-lower-half-follow-through | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 14 | 096-01.c1_far-below-range-top-falls | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 15 | 096-02.c1_low-range-close-keeps-falling | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 16 | 096-03.c1_upper-shadow-ten-day-decline | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 17 | 058-01.c2_calm-range-lower-half-slow-fall | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 18 | 096-01.c2_choppy-calm-fall-continues | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 19 | 096-02.c2_weak-coins-keep-sliding | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 20 | 096-03.c2_rejected-push-share-decline | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 21 | 096-03.c3_failed-bounce-after-weak-week | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 22 | 062-01.b1.g1_choppy-calm-weeks-fall-continues | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 23 | 063-02.g1_choppy-calm-low-range-fall | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 24 | 097-01.g1_choppy-calm-rise-size-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 25 | 097-02.g1_choppy-calm-high-close-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 26 | 063-02.g2_raw-stretch-below-average | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 27 | 097-01.g2_raw-close-height-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 28 | 097-02.g2_small-upper-shadow-fade | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 29 | 061-01.g1.d1.d2.g1.b1_choppy-calm-far-below-high-decline | 7.b | 6 | 0.2476 | 0.0354 | candidate |
+| 30 | 065-01_choppy-calm-spike-reverses | 7.g discovery | 5 | 0.1881 | 0.0314 | candidate |
+| 31 | 065-02_choppy-calm-spike-reverses-next-day | 7.g discovery | 5 | 0.1881 | 0.0314 | candidate |
+| 32 | 078-02_choppy-calm-low-close-week-fall | 7.g discovery | 5 | 0.1881 | 0.0314 | candidate |
+| 33 | 078-04_choppy-calm-low-close-later-fall | 7.g discovery | 5 | 0.1881 | 0.0314 | candidate |
+| 34 | 078-05_choppy-calm-high-close-next-giveback | 7.g discovery | 5 | 0.1881 | 0.0314 | candidate |
+| 35 | 058-02.g1.c1_calm-range-low-continues-down | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 36 | 072-04.g2.c1_deep-calm-chop-close-five-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 37 | 098-01.c1_up-day-high-close-two-day-fade | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 38 | 099-01.c1_depth-below-high-10-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 39 | 058-02.g1.c2_calm-long-range-slide | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 40 | 072-04.g2.c2_deep-calm-chop-close-ten-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 41 | 098-01.c2_close-location-fade-two-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 42 | 099-01.c2_recent-slide-keeps-sliding | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 43 | 067-01.b1.g1.b2.g1_choppy-calm-range-low-fade | 7.g | 4 | 0.1437 | 0.0287 | candidate |
+| 44 | 077-01.b1.b1.g1_choppy-calm-swing-fall-carries | 7.g | 4 | 0.1437 | 0.0287 | candidate |
+| 45 | 062-01.b1.b1.g2_calm-choppy-range-low-continues | 7.g | 4 | 0.1437 | 0.0287 | candidate |
+| 46 | 062-01.b1.b1.b1.g1_choppy-calm-range-low-slide | 7.g | 5 | 0.1437 | 0.024 | candidate |
+| 47 | 062-01.b1.b1.b1.g2_choppy-calm-depth-below-high | 7.g | 5 | 0.1437 | 0.024 | candidate |
+| 48 | 063-02.c1_choppy-calm-slide-continues | 7.c | 3 | 0.0909 | 0.0227 | candidate |
+| 49 | 097-01.c1_big-rise-fades-in-chop | 7.c | 3 | 0.0909 | 0.0227 | candidate |
+| 50 | 063-02.c2_choppy-calm-weak-drift-continues | 7.c | 3 | 0.0909 | 0.0227 | candidate |
+| 51 | 097-01.c2_high-close-fades-in-chop | 7.c | 3 | 0.0909 | 0.0227 | candidate |
+| 52 | 067-01.b1.g1.b1.g1.d1.g2_calm-choppy-slides-keep-falling | 7.g | 6 | 0.1437 | 0.0205 | candidate |
+| 53 | 066-01.c1_choppy-calm-high-close-fades | 7.c | 4 | 0.0909 | 0.0182 | candidate |
+| 54 | 067-01.b1.g1.b2.c1_rally-rolling-over-continues | 7.c | 4 | 0.0909 | 0.0182 | candidate |
+| 55 | 066-01.c2_choppy-calm-sharp-fall-low-close | 7.c | 4 | 0.0909 | 0.0182 | candidate |
+| 56 | 067-01.b1.g1.b2.c2_weak-week-keeps-falling | 7.c | 4 | 0.0909 | 0.0182 | candidate |
+| 57 | 066-01.c3_narrow-range-low-close-continues | 7.c | 4 | 0.0909 | 0.0182 | candidate |
+| 58 | 061-01.b1.b1.b1.d2.d3.d2.g2_choppy-calm-big-day-continuation | 7.g | 7 | 0.1437 | 0.018 | candidate |
 | - | 058-01_calm-range-top-drifts-down | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (-0.22); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 063-02_choppy-calm-below-average-continues | 7.g discovery | 2 | 0.1919 | 0.064 | tested: step 5 no effect (-0.80); step 6 not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) |
-| - | 066-01_choppy-calm-low-close-continues | 7.g discovery | 3 | 0.1919 | 0.048 | tested: step 5 no effect (-0.82); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 063-02_choppy-calm-below-average-continues | 7.g discovery | 2 | 0.1881 | 0.0627 | tested: step 5 no effect (-0.80); step 6 not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) |
+| - | 066-01_choppy-calm-low-close-continues | 7.g discovery | 3 | 0.1881 | 0.047 | tested: step 5 no effect (-0.82); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-01_upper-shadow-against-swing-decline | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (-0.53); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-02_close-below-high-decline | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (+0.54); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-03_range-top-rejection-decline | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (-1.57); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 097-01_high-close-up-day-fade | 7.g discovery | 2 | 0.1919 | 0.064 | tested: step 5 no effect (+0.71); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 097-02_large-rise-strong-close-fade | 7.g discovery | 2 | 0.1919 | 0.064 | tested: step 5 inconclusive (-0.46); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 097-03_rise-times-close-height-fade | 7.g discovery | 2 | 0.1919 | 0.064 | tested: step 5 -; step 6 - |
+| - | 097-01_high-close-up-day-fade | 7.g discovery | 2 | 0.1881 | 0.0627 | tested: step 5 no effect (+0.71); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 097-02_large-rise-strong-close-fade | 7.g discovery | 2 | 0.1881 | 0.0627 | tested: step 5 inconclusive (-0.46); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 097-03_rise-times-close-height-fade | 7.g discovery | 2 | 0.1881 | 0.0627 | tested: step 5 -; step 6 - |
+| - | 098-01_choppy-calm-close-location-fade | 7.g discovery | 1 | 0.1881 | 0.0941 | tested: step 5 no effect (+0.03); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 099-01_depth-below-recent-high-continues | 7.g discovery | 1 | 0.1881 | 0.0941 | tested: step 5 no effect (-0.04); step 6 not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) |
 | - | 058-02.g1_calm-range-bottom-keeps-falling | 7.g | 1 | 0.1437 | 0.0719 | tested: step 5 no effect (+0.31); step 6 not profitable enough (failed: Calmar) |
 | - | 067-01.g2_calm-chop-scaled-fall-continues | 7.g | 1 | 0.1437 | 0.0719 | tested: step 5 inconclusive (+2.04); step 6 not profitable enough (failed: Calmar) |
 | - | 072-04.g2_choppy-calm-deep-close-fall | 7.g | 1 | 0.1437 | 0.0719 | tested: step 5 no effect (+0.42); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |

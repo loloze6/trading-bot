@@ -14,3 +14,5 @@
 097-02_large-rise-strong-close-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
 097-03_rise-times-close-height-fade_1d: missing-components: The idea's strength is a product: the day's rise in 30-day mean daily ranges times where the close sits in [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
 098-01_choppy-calm-close-location-fade_1d: plan (fit: exact) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
+098-02_close-stretch-above-low-fade_1d: plan (fit: exact) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
+099-01_depth-below-recent-high-continues_1d: plan (fit: adapted) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]

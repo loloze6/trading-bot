@@ -12,3 +12,5 @@
 096-03_range-top-rejection-decline_1d: no effect (fit: exact) [main: -0.0152689; t of the mean, cases clustered by day -1.57184; independent case-days 96, cases 130]
 097-01_high-close-up-day-fade_1d: no effect (fit: adapted) [main: 0.00222296; t of the mean, same-day cases pooled 0.70603; cases 643, distinct days 378]
 097-02_large-rise-strong-close-fade_1d: inconclusive (fit: adapted) [main: -0.00169252; t of the mean, cases of one day summed -0.462473; distinct case days 361, cases 541, cases above median 0, cases below median 233]
+098-01_choppy-calm-close-location-fade_1d: no effect (fit: exact) [main: 5.10556e-05; t of the mean, cases of one day summed 0.0335007; regime bars 2512, distinct days 1249, bars in bottom third 838, bars in middle third 837, bars in top third 837]
+099-01_depth-below-recent-high-continues_1d: no effect (fit: adapted) [main: -2.88609e-05; OLS slope t, day-clustered -0.0406557; grid cases in the regime 494, coins 12, days 248]

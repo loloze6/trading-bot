@@ -19,20 +19,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 067-01.b1.g1.b2_choppy-calm-fall-continues | 067-01.b1.g1_choppy-agitated-month-fall-continues | plan | no effect (-1.79) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 067-01.b1.g1.b2.c1_rally-rolling-over-continues, 067-01.b1.g1.b2.c2_weak-week-keeps-falling; 7.g: 067-01.b1.g1.b2.g1_choppy-calm-range-low-fade | 1.08 | 9.9 |
 | 062-01.b1.b1.b1_choppy-calm-long-falls-continue | 062-01.b1.b1_choppy-calm-falls-ten-days | plan | inconclusive (+1.51) | not profitable enough (failed: Calmar) | - | 7.b: 062-01.b1.b1.b1.b1_choppy-calm-falls-all-coins; 7.g: 062-01.b1.b1.b1.g1_choppy-calm-range-low-slide, 062-01.b1.b1.b1.g2_choppy-calm-depth-below-high | 1.04 | 10.1 |
 | 066-01_choppy-calm-low-close-continues | - | plan | no effect (-0.82) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 066-01.c1_choppy-calm-high-close-fades, 066-01.c2_choppy-calm-sharp-fall-low-close, 066-01.c3_narrow-range-low-close-continues; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.06 | 10.1 |
+| 098-01_choppy-calm-close-location-fade | - | plan | no effect (+0.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-01.c1_up-day-high-close-two-day-fade, 098-01.c2_close-location-fade-two-days; 7.g: 098-01.g1_calm-chop-up-day-fade, 098-01.g2_high-close-two-day-fade, 098-01.g3_stretched-high-close-fade | 1.47 | 10.9 |
+| 099-01_depth-below-recent-high-continues | - | plan | no effect (-0.04) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 099-01.c1_depth-below-high-10-days, 099-01.c2_recent-slide-keeps-sliding; 7.g: no ideas: In choppy calm markets for short positions, only the idea's own depth effect (F3, already refuted by the full test) and features that repeat it (F4) reached t near 2, which is not enough after 14 features and several groupings on 97 cases from 4 coins; no other pattern in the forecast, the bars, the weekdays, the windows or the book stood apart from chance. | 0.91 | 9.7 |
 
 ## Consumption
-15 ideas, 15.10 USD, 142.4 minutes in all.
+17 ideas, 17.48 USD, 163.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.28 | 6.7 |
-| step4_backtest | 0.00 | 96.6 |
-| step5_verdict | 2.76 | 9.1 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.46 | 12.5 |
+| step3_plan | 2.43 | 7.3 |
+| step4_backtest | 0.00 | 110.1 |
+| step5_verdict | 3.15 | 10.5 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 5.32 | 14.7 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 1.41 | 4.2 |
-| step7_7.c | 4.18 | 12.1 |
+| step7_7.b | 1.41 | 4.3 |
+| step7_7.c | 5.17 | 14.8 |

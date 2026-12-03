@@ -9,3 +9,5 @@
 096-03_range-top-rejection-decline_1d: no ideas: In choppy calm, the range-top rejection was followed by a rise rather than a fall (F1). Shadow length did not grade the move (F2). Beyond the regime's own downward drift (F3), none of the roughly 30 situations, weekdays and shapes examined gave a graded short effect that stands out from chance (F4, F5).
 097-01_high-close-up-day-fade_1d: 2 ideas (2 explorations)
 097-02_large-rise-strong-close-fade_1d: 2 ideas (2 explorations)
+098-01_choppy-calm-close-location-fade_1d: 3 ideas (3 explorations)
+099-01_depth-below-recent-high-continues_1d: no ideas: In choppy calm markets for short positions, only the idea's own depth effect (F3, already refuted by the full test) and features that repeat it (F4) reached t near 2, which is not enough after 14 features and several groupings on 97 cases from 4 coins; no other pattern in the forecast, the bars, the weekdays, the windows or the book stood apart from chance.
