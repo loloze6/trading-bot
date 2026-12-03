@@ -1,6 +1,7 @@
 033-01.d2_falling-agitated-fall-rebound_1d: inconclusive (fit: exact) [main: 0.000319758; slope t (day-clustered) 1.11768; in-regime fall-day cases 1187, distinct days 576]
 037-02.d2_falling-agitated-sweep-rebound_1d: inconclusive (fit: exact) [main: 0.00336878; t of the weighted mean, cases summed per day 1.30044; days with forecast > 0 (in regime) 576, cases 1182]
 039-01.d1_falling-agitated-forced-selling-rebound_1d: no effect (fit: adapted) [main: 0.000227824; t of slope, clustered by day 0.929259; in-regime bars with forecast > 0 1187, distinct days 576]
+039-02.d2_falling-market-low-close-rebound_1d: no effect (fit: exact) [main: -0.000597713; t of the mean over days -0.158975; distinct in-regime days with a nonzero forecast 982, days in the main measure 972, in-regime bars in the main measure 2407, top third bars 802, bottom third bars 803]
 040-01.d1_falling-agitated-fall-rebound_1d: no effect (fit: adapted) [main: 0.000155774; OLS slope t, day-clustered 0.612428; in-regime bars with forecast > 0 1187, distinct days 576, in-regime bars in the regression 2407]
 042-01.d1_lower-half-close-rebound_1d: no effect (fit: adapted) [main: -6.98422e-05; t of the OLS slope -0.514322; regime bars 2407, bars with forecast > 0 1194, bars with forecast = 0 1213, independent cases 2407]
 047-03.e1_sharp-fall-next-day-rebound_1d: no effect (fit: adapted) [main: 0.00239656; t of the mean, cases of one day taken together 0.826123; days with a forecast >= 10 case 278, forecast >= 10 cases 504, 0 < forecast < 2 cases 446]
