@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar excess return on forecast (deviations summed per day)",
+    "value": 2.8692463984424126e-05,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.01944749715317972
+    },
+    "threshold": "confirm if t >= 2 (with top-minus-bottom third > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, top third minus bottom third of forecasts",
+    "value": 0.0010800218988700778,
+    "passed": true
+  },
+  "counts": {
+    "independent 5-bar cases (days) in the regime": 213,
+    "cases (coin-bars)": 559
+  },
+  "decided_by": "The slope's t is between -2 and 2, which is inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.019 (below 1), 213 cases (30 needed).",
+  "reading": "The situation is read as the bars where the proximity component's raw value is recorded and lies in (0, 1] (a close at or below the mean counts as gap 0), with a long forecast; cases are grid bars with forecast > 0 and a 5-bar return inside the window, holding is the coin's mean over all its windows' grid bars, the slope's t uses an OLS with intercept and day-clustered (CR1) errors, and thirds are the n//3 lowest and highest forecasts by stable sort.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.019 (below 1), 213 cases (30 needed)",
+    "t_in_idea_direction": 0.01944749715317972,
+    "cases": 213
+  }
+}
