@@ -11774,3 +11774,68 @@ class ScaledFallTimesPriorDeclineComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.window + self.decline_period + 1
+
+
+class BarFallInWindowRangeComponent(SubStrategyComponent):
+    """
+    The current bar's closing fall as a share of the window's high-low range, on every bar:
+
+        H = max(high[t - period + 1 .. t]),  L = min(low[t - period + 1 .. t])   (bar t included)
+        raw_value = max(0, close[t-1] - close[t]) / (H - L),   0.0 when H - L == 0
+
+    Range and sign: 0 to 1 on real bars, never negative, no direction. It is 0 on up and flat bars and grows
+    linearly as the fall covers more of the range. It is bounded because bars t-1 and t both lie in the window
+    (period >= 2), so close[t-1] <= H and close[t] >= L.
+    Warm-up: period rows, bar t included (bar t-1 lies inside them).
+    NaN: a NaN close[t] or close[t-1], or a NaN high or low among the last period rows, gives NaN.
+    Building the component raises for a period that is not an integer >= 2.
+
+    WHY THIS CANNOT LEAK: it reads only the last period rows of data (high, low, and the closes of bars t-1 and t),
+    the last row being bar t; every value is known at bar t's close.
+    """
+
+    def __init__(self, name="BarFallInWindowRange", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool):
+            raise ValueError(f"BarFallInWindowRangeComponent: period must be an integer >= 2, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"BarFallInWindowRangeComponent: period must be an integer >= 2, got {p!r}")
+        if p_int != p or p_int < 2:
+            raise ValueError(f"BarFallInWindowRangeComponent: period must be an integer >= 2, got {p!r}")
+        self.period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.period
+        high = data['high'].astype(float).iloc[-n:].to_numpy()
+        low = data['low'].astype(float).iloc[-n:].to_numpy()
+        c_now = float(data['close'].iloc[-1])
+        c_prev = float(data['close'].iloc[-2])
+        if np.isnan(high).any() or np.isnan(low).any() or np.isnan(c_now) or np.isnan(c_prev):
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        H = float(high.max())
+        L = float(low.min())
+        rng = H - L
+        fall = max(0.0, c_prev - c_now)
+        if rng == 0:
+            self._raw_value = 0.0
+        else:
+            self._raw_value = float(fall / rng)
+        self.confidence = 1.0
+        self.debug_info = {'fall': fall, 'range_high': H, 'range_low': L}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.period
