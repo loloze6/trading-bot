@@ -19,10 +19,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from core.launcher import DEFAULT_INITIAL_BALANCE
 from core.trading_bot import TradingBot
 from live.runner import build_book
 
-RECORD_START = 1000.0     # as every research backtest starts (core/launcher.py, DEFAULT_INITIAL_BALANCE)
+RECORD_START = DEFAULT_INITIAL_BALANCE   # 1000, as every research backtest starts (the same number, written the same way)
 logger = logging.getLogger("trading_bot")
 
 

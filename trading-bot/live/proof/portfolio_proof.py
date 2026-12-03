@@ -125,6 +125,7 @@ def p1_replay(run_dir, portfolio):
     import logging
     from core.backtester import BacktestEngine
     from live.portfolio_run import warmup_start
+    from live.instance import RECORD_START
     from live.runner import build_book
     cfg = {Path(s["config"]).stem: (Path(run_dir) / s["config"], s["bar"]) for s in portfolio["strategies"]}
     iv = {"1h": 3600, "4h": 14400, "1d": 86400}
@@ -136,13 +137,13 @@ def p1_replay(run_dir, portfolio):
             path, bar = cfg[name]
             candles = pd.read_csv(s / "candles" / f"{coin}.csv", parse_dates=["timestamp"])
             with tempfile.TemporaryDirectory() as tmp:
-                parts = build_book(path, coin, iv[bar], 3600, 1000.0, tmp, mode="backtest")
+                parts = build_book(path, coin, iv[bar], 3600, RECORD_START, tmp, mode="backtest")
                 day = warmup_start(cutoff, parts["strategy"].required_bars, iv[bar])
                 data = candles[candles["timestamp"] >= pd.Timestamp(day)].reset_index(drop=True)
                 dm = parts.pop("data_manager")
                 engine = BacktestEngine(data_manager=dm, logger=logging.getLogger("trading_bot"),
                                         candle_interval_seconds=iv[bar], test_mode=True, symbols=[coin],
-                                        initial_capital=1000.0, exchange="kraken",
+                                        initial_capital=RECORD_START, exchange="kraken",
                                         warmup_cutoff_timestamp=cutoff, **parts)
                 engine.historical_data = {coin: data}
                 dm.historical_data = engine.historical_data

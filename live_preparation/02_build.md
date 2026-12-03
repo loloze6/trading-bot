@@ -97,3 +97,15 @@ slippage against 617.1 USD: 111.5 USD saved, 1.11 % of the start, in the account
 is rounding. The tolerance's reasoning ("the netted fees only lower the account's costs") was right in direction but
 did not size the effect; the result stays a fail against the tolerance written before the run. Proposed to the
 operator: P3 against rule 6 recomputed with the account's own costs, so that only rounding remains.
+
+## Test 2 (2026-12-03): the live path, every bar built from hourly files, one continuous start over w27 to w30
+Run hour by hour (one process), 67 minutes: `trading-bot/live_runs/test2_v8_12coins_w27-w30/`. The account: 10,000 →
+12,532.82 USD.
+| Check | Result | Tolerance | Verdict |
+|---|---|---|---|
+| P1 decisions | 177 of 180 records byte-identical to the backtest engine's (`run_backtest`, hourly candles combined); the 3 others (never traded) equal in every value, written `1000.0` where the engine writes `1000` | exact | values pass; the writing fixed (below) |
+| P2 positions | the largest gap left: 0.4999 of a step | at most 0.5 | pass |
+| P3, each day | 486 days; the largest daily difference 0.000246, the mean 0.000022 | at most 0.0005 | pass |
+| P3, cumulative | the account +25.33 %, rule 6 +24.12 %: 1.21 points | at most 0.5 point | **fail**, as Test 1: the netting's saved fees |
+**Fixed:** a record now starts at the backtest's own number (`DEFAULT_INITIAL_BALANCE`, `1000`) instead of `1000.0`
+(`live/instance.py`). Test 2 rerun in parallel with the fix (4 workers), to be compared file by file with this run.
