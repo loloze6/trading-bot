@@ -1,0 +1,42 @@
+{
+  "line": "7.g",
+  "backtest": "103-01.g2.d1_wide-cluster-lift-after-gains_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.4219959,
+  "findings": {
+    "F1": "On the choppy calm grid (3-day non-overlapping, 146 cases with history), the size of the coin's 5-day move in either direction, scaled by its 20-day daily standard deviation times \u221a5, predicts the next 3-day excess return better than any other measure tried: Spearman rho 0.29 (p 0.0005), OLS t 3.39. Its quartiles step from \u22123.83 % (t \u22123.06) to \u22122.46 % to +2.16 % to +2.45 %.",
+    "F2": "When the 3-day range widening (the tested idea's measure, alone rho 0.16, p 0.047, OLS t 2.31) and the scaled 5-day move size enter one regression, the move size keeps t 2.60 and the range widening falls to t 0.93. The disturbance that carries the next days' rise is the coin's displacement, not its daily range.",
+    "F3": "The direction of the 5-day move does not carry it. The signed scaled 5-day move has rho \u22120.007 (p 0.94). Above-median move sizes are followed by +4.92 % after falls (26 cases) and +0.86 % after rises (47). Below-median sizes are followed by \u22122.50 % (42) and \u22124.05 % (31).",
+    "F4": "The split between above- and below-median move size points the same way in all 5 coins:",
+    "F5": "The same split points the same way in all 4 years:",
+    "F6": "At a 5-day horizon the move-size effect is weaker but on the same side: rho 0.21 (p 0.052, 88 cases), top quartile +2.44 % against about \u22122.5 % to \u22123.2 % for the two lowest. The effect lives mostly in the first 3 days.",
+    "F7": "In the choppy calm grid as a whole, the 3-day excess return is about zero (\u22120.31 %, t \u22120.46, 183 cases), and 80 of the 183 cases fall in window w18 (mean \u22121.77 %). The quiet stretches that follow small moves pull this mean down, which matches the brief's \"sleepy drift lower\"."
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, calm market, the larger the coin's 5-day move in either direction against its usual daily swing over the past 20 days, the larger its rise over the next 3 days.",
+      "consequence": "In a sideways, quiet coin, buy after a multi-day push away from its level whichever way it went, sized by how far it moved against its normal swing, and hold about 3 days; stand aside while it sits still.",
+      "name": "calm chop displacement lift",
+      "from": "F1, F2, F3, F4, F5, F6, F7",
+      "side": "long",
+      "regime": "choppy calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "103-01.g2.d1.g1_calm-chop-displacement-lift"
+  ],
+  "no_ideas": null
+}

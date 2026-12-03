@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return of the cases over holding",
+    "value": -0.0001860437747267813,
+    "statistic": {
+      "name": "t of the mean, cases of one day as one",
+      "value": -0.022673801805194366
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "slope of 5-bar excess return on forecast size",
+    "value": 0.0005056202597608892,
+    "passed": true
+  },
+  "counts": {
+    "cases": 370,
+    "different days": 232
+  },
+  "decided_by": "The t of the mean excess 5-bar return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.023 (below 1), 370 cases (30 needed).",
+  "reading": "The situation is checked on active bars where the 1-day return (prior close in the same window) and the range expansion (recorded wide_day raw value, recomputed from high-low over 21 bars when missing) can be evaluated; a case is the first bet (forecast rise of at least 2 points on its side from its lowest level since the last bet) in each 5-bar grid cell of each window, its excess return is its 5-bar return minus the coin's mean 5-bar return on the non-overlapping grid of all its windows, the t clusters cases by calendar day, the slope is OLS of excess return on the forecast at the case, and unmet minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 664,
+    "in_regime": 664,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.023 (below 1), 370 cases (30 needed)",
+    "t_in_idea_direction": -0.022673801805194366,
+    "cases": 370
+  }
+}

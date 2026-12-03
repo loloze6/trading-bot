@@ -53,7 +53,7 @@ VolatilityWeightedFallComponent,4,0,price,,move,by sign,-1,,,,several rules comb
 IchimokuCloudPositionComponent,3,15,price,,level,by sign,+1,,,,one rule,where the close stands against the Ichimoku cloud
 MovingAverageAgeComponent,3,8,price,,move,by sign,+1,,,,one rule,how many bars the close has stayed above (+) or below (-) its average
 RecentToPriorVolatilityRatioComponent,3,6,price,,agitation,none (no direction),0,,,,one rule,the recent swing against the earlier one
-LowerWickComponent,3,4,price,,move,by sign,-1,,,,one rule,the bar's lower wick: an intrabar fall that was bought back
+LowerWickComponent,3,4,price,,move,by sign,-1,base_period=20:0,,,one rule,the bar's lower wick: an intrabar fall that was bought back
 PriorLowReclaimInRangeComponent,3,2,price,,failed_break,reversal,0,,,failed breakout,one rule,"how far the close came back above a pierced prior low, in the bar's range"
 ClosingRangeInUsualMovesComponent,3,0,price,,agitation,none (no direction),0,,,,one rule,"width of the recent closes, in usual moves"
 FailedBreakoutVolumeRatioComponent,3,0,price + volume,source=high:+price,failed_break,reversal,0,,,failed breakout,several rules combined,the volume of a breakout that failed

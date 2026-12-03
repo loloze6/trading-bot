@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 5-day excess return on the forecast, all coins pooled",
+    "value": 0.000613604063677507,
+    "statistic": {
+      "name": "t with errors clustered by day",
+      "value": 1.3321751067019192
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and supporting check passing; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean directional excess return, large |forecast| half minus small half",
+    "value": 0.02024326647381447,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 537,
+    "distinct days": 257
+  },
+  "decided_by": "The slope's |t| is below 2 (or undefined), which the plan calls inconclusive.",
+  "reading": "Cases are grid bars 0,5,10,... of each window with a full 5-bar forward return in the window; the coin's mean 5-day return uses all its grid bars over all windows; the slope is OLS with an intercept and its t uses a day-clustered sandwich error with the G/(G-1) small-sample factor; the large half is |forecast| > median and the small half |forecast| <= median; the plan's 'fewer than 50 cases or 30 days' rule is applied as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2781,
+    "in_regime": 2781,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.332 (not below 1), 537 cases (30 needed)",
+    "t_in_idea_direction": 1.3321751067019192,
+    "cases": 537
+  }
+}

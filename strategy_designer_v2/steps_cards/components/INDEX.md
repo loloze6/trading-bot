@@ -273,3 +273,5 @@ loop20261203b_r03_run | 102-02_pullback-share-toward-mean_1d | GapToAverageGiven
 loop20261203b_r03_run | 103-02.d1.e1.d1_wide-day-with-strong-momentum_1d | RangeInReturnStdTimesRiseComponent | built: RiseTimesRangeMultipleComponent {"base": "return_std", "exclude_current": 0, "range_period": 20, "rise_period": 20, "side": "up"}
 loop20261203b_r03_run | 103-02.d1.e1.d2_wide-day-scaled-by-trend_1d | RangeTimesExcessTrendReturn | built: RiseTimesRangeMultipleComponent {"base": "return_std", "exclude_current": 0, "range_period": 20, "rise_base": "excess_usual_moves", "rise_period": 20, "rise_window": 365, "side": "up"}
 loop20261203b_r03_run | 104-02_three-day-range-over-swing-rise_1d | MultiDayRangeInReturnStd | built: RangeInReturnStdComponent {"period": 3, "vol_period": 20}
+loop20261203b_r02_run | 102-01_long-lower-shadow-rise_1d | LowerWickMeanRange | built: LowerWickComponent {"base_period": 20, "relative_to": "range"}
+loop20261203b_r02_run | 103-01.g1.b1_range-multiple-lift-more-coins_1d | RangeMultiple | exists: RangeCompressionRatioComponent {"base": "mean_bar_range", "exclude_current": 0, "form": "width", "long_period": 20, "short_period": 1}

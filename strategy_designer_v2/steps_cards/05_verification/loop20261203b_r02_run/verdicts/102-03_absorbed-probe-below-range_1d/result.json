@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move per signal case",
+    "value": 0.01933624217878911,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 2.029953851851294
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (day-clustered) and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean unusual move (median forecast split)",
+    "value": 0.013760990632991769,
+    "passed": true
+  },
+  "counts": {
+    "cases (signal days)": 48,
+    "distinct days of the cases": 40
+  },
+  "decided_by": "Confirm rule met: mean unusual move above 0 with t >= 2, and the upper half beats the lower half.",
+  "reading": "situation computed from prices as low below the min low of the 20 prior bars of the same window with close at or above it, long side = forecast > 0; active bars in a window's first 20 rows (no 20 prior bars) are left out of the agreement share; a case is a bet bar (forecast rise >= 2 from its low since the last bet) kept once per 3-bar grid cell of its window, the t clusters cases by UTC date (deviations summed per day), the 30-case minimum is applied to the number of cases, and the median split puts forecasts above the median in the upper half and the rest in the lower half.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 111,
+    "in_regime": 111,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (31 cases, 31 days)",
+    "main": 0.0234545774288459,
+    "statistic": 2.1133483938128452,
+    "counts": {
+      "cases (signal days)": 38,
+      "distinct days of the cases": 31
+    }
+  }
+}

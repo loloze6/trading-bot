@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 7-bar move after a bet (return minus coin's mean 7-bar return)",
+    "value": 0.0053147429672402505,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.4036604575926835
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over at least 30 cases; reject: mean < 0 with t <= -2 over at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean unusual move (split at median forecast)",
+    "value": 0.050140767635992546,
+    "passed": true
+  },
+  "counts": {
+    "cases": 182,
+    "distinct days": 146
+  },
+  "decided_by": "t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.404 (below 1), 182 cases (30 needed).",
+  "reading": "Situation = raw swing_scaled_rise value > 0 (recomputed as the 14-day return's sign where not recorded) with a long forecast; a bet is a forecast rise >= 2 from its lowest positive level since the last bet (reset to 0 when flat), the first bet in each 7-bar cell from each window's first row is the case, cases without 7 bars ahead in the window are dropped; the day-clustered t uses per-day summed deviations with a G/(G-1) correction; the upper half is forecast > median, the lower half forecast <= median; fewer than 30 cases or 20 distinct days is treated as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1477,
+    "in_regime": 1477,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.404 (below 1), 182 cases (30 needed)",
+    "t_in_idea_direction": 0.4036604575926835,
+    "cases": 182
+  }
+}

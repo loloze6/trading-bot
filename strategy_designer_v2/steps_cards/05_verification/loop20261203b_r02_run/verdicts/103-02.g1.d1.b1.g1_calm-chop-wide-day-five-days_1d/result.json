@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar return on forecast (in-regime, non-overlapping grid)",
+    "value": 0.001153044613533798,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.940751990110539
+    },
+    "threshold": "confirm if slope t >= 2 (with top-third minus zero difference > 0); reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, top third of positive forecasts minus forecast 0",
+    "value": 0.021452338545208574,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a positive forecast": 268,
+    "grid cases with forecast 0": 269,
+    "in-regime grid cases": 537,
+    "top-third cases": 90
+  },
+  "decided_by": "The slope's t is strictly between -2 and 2.",
+  "reading": "Top third of positive forecasts taken as grid cases with forecast at or above the 2/3 quantile of the positive forecasts; the coin's mean 5-bar return is taken over its non-overlapping 5-bar grid of all bars in all its windows; in-regime means regime_trend 'choppy' and regime_agitation 'calm' on the grid bar.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.941 (not below 1), 90 cases (30 needed)",
+    "t_in_idea_direction": 1.940751990110539,
+    "cases": 90
+  }
+}

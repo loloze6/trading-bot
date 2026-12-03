@@ -1,0 +1,36 @@
+{
+  "line": "7.c",
+  "backtest": "063-01_choppy-calm-above-average-continues_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 3,
+  "cost": 0.587078,
+  "findings": {
+    "F1": "The tested continuation is not in the data. In choppy calm markets, on the 10-day grid above the average, the slope of the excess return on the swing-scaled distance is 0.0035 (t 0.36, 29 cases), and the mean excess return is \u22121.65 %. The graded forecast \u00d7 excess has t \u22120.44 over 18 days, and the verdict's own measure has t 0.79 over 132 cases (unusual move +0.84 %, t 0.64).",
+    "F2": "What the market did instead in choppy calm was give back. On every bucket above the average the 10-day excess return is negative (\u22120.9 %, \u22123.1 %, \u22121.4 % for distances 0\u20131, 1\u20132 and over 2). At 20 days the above side loses \u221211.3 % excess (15 cases), and the z-scored forecast \u00d7 excess has t \u22122.48, though only on 5 days.",
+    "F3": "The continuation the idea describes lives outside the regime, not inside it. Outside choppy calm the slope of the excess return on distance is positive at 3, 5 and 10 days (t 2.59, 2.96, 2.84 over 1036, 626 and 308 cases), and above the average at 10 days it is 0.024 (t 2.66, 155 cases).",
+    "F4": "Below the average in choppy calm the grading runs the other way: the deeper the close sits below its 20-day average, the higher the excess return that follows. The slope on depth is positive at every horizon:",
+    "F5": "The deeper-is-better grading on the below side comes with a negative level for most cases:",
+    "F6": "The evidence is thin and uneven:"
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, calm market, the farther a coin's close stands below its 20-day average price, measured in units of its own 20-day standard deviation of daily returns, the larger its rise over the next 10 days.",
+      "consequence": "In a calm sideways market, a long trader buys a coin that is deep below its average, sized by the depth, and does not buy shallow dips, which kept falling.",
+      "name": "choppy calm deep-dip rebound",
+      "from": "F4, F5, F2",
+      "side": "long",
+      "regime": "choppy calm",
+      "refs": [
+        "F4",
+        "F5",
+        "F2"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "063-01.c1_choppy-calm-deep-dip-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

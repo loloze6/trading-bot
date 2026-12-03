@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 3-day forward return on forecast, regime grid bars pooled",
+    "value": 0.0007915016626239379,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.4886814732412528
+    },
+    "threshold": "confirm if t >= 2 (with check), reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-day return on grid bars with forecast > 0",
+    "value": 0.009384531861755785,
+    "passed": true
+  },
+  "counts": {
+    "grid bars in the regime": 485,
+    "grid bars in the regime with forecast > 0": 306
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = 20-day close return > 0 and raw 3/20 mean-range ratio minus 1 > 0 (standardise only scales, so sign is kept), on the long side; bars whose 20-day return cannot be computed inside the window are left out of the check; regime sample = grid bars whose detector column `regime` is 'trending'; coin mean 3-day return = mean over all grid bars of all its windows; OLS with intercept, pooled over coins; the plan's minimum counts are reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 923,
+    "in_regime": 923,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.489 (not below 1), 306 cases (30 needed)",
+    "t_in_idea_direction": 1.4886814732412528,
+    "cases": 306
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-day return after a forecast rise of at least 2",
+    "value": 0.005459785390285289,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 0.9881399791564773
+    },
+    "threshold": "positive with t >= 2 to confirm; negative with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "slope of excess 3-day return on forecast",
+    "value": 0.00043744150721110217,
+    "passed": true
+  },
+  "counts": {
+    "cases": 439,
+    "distinct days": 275
+  },
+  "decided_by": "Inconclusive rule: the t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.988 (below 1), 439 cases (30 needed).",
+  "reading": "The situation is a close below the previous close with the component's raw width excess (range over its 20-bar mean including the bar, minus 1, recomputed from prices where not recorded) at least 0, long side; active bars whose previous close is not in the window are left out of the agreement; a case is a forecast rise of at least 2 from its lowest positive level since the last bet (from 0 after a flat), the first per 3-bar grid cell of each window; the t pools cases per UTC day (day-clustered standard error with D/(D-1) correction); the slope is an ordinary least-squares slope of excess return on the forecast at the signal bar.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 663,
+    "in_regime": 663,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.988 (below 1), 439 cases (30 needed)",
+    "t_in_idea_direction": 0.9881399791564773,
+    "cases": 439
+  }
+}
