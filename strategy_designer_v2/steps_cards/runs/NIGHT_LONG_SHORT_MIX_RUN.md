@@ -224,6 +224,9 @@ counts them; points on every window, a coin-day counted as a contribution is: di
   2026-12-03 knowing that short boxes come back only where a full short made money (the 93 short ideas of the weak
   windows' direction paid 0).
 
+## The cards' tests
+The whole suite on the pinned venv after the night's files: **343 passed** (no file under a step or function changed).
+
 ## Not done, untested
 - No backtest: the mix scales each short position's daily return; a real run at k x the short size would also scale
   its costs (already inside the returns, so scaled with them) but not change its trades: equal to the measure.
