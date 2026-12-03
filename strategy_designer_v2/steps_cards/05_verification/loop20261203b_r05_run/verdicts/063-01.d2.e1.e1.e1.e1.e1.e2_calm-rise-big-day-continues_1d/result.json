@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar forward return on forecast, in-regime 5-bar grid bars",
+    "value": 0.001180237967128574,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.8389675004946646
+    },
+    "threshold": "slope t >= 2 (with supporting check > 0) confirms; slope t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, top third minus bottom third by forecast (forecast > 0)",
+    "value": 0.018964239013045336,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid bars": 583,
+    "in-regime grid bars with forecast > 0": 301
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The regression uses all in-regime grid bars (forecast 0 included) with the coin's drift as the mean of its non-overlapping 5-bar grid returns over all windows; thirds are the floor(n/3) lowest and highest forecasts after a stable sort by forecast; a shortfall of the 100-case minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.839 (not below 1), 301 cases (30 needed)",
+    "t_in_idea_direction": 1.8389675004946646,
+    "cases": 301
+  }
+}

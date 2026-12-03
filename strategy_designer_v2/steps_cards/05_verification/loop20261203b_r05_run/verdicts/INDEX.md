@@ -3,6 +3,7 @@
 058-03.b1.d2_calm-rise-longer-hold_1d: inconclusive (fit: adapted) [main: 0.00541632; slope t, date-clustered 1.89491; in-regime grid cases with a forecast above 0 122, distinct dates of those cases 69, in-regime grid cases (all) 195, distinct dates (all in-regime cases) 93]
 061-01.d1.d1_rising-calm-big-day-follow-through_1d: inconclusive (fit: exact) [main: 0.00121877; OLS slope t 1.88141; grid cases with forecast > 0 301, in-regime grid cases 583]
 063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week_1d: no effect (fit: exact) [main: 0.00101356; t of the OLS slope, cases summed per day (day-clustered) 0.445311; cases with forecast above 0 156, days the cases fall on 88]
+063-01.d2.e1.e1.e1.e1.e1.e2_calm-rise-big-day-continues_1d: inconclusive (fit: exact) [main: 0.00118024; OLS slope t 1.83897; in-regime grid bars 583, in-regime grid bars with forecast > 0 301]
 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation_1d: no effect (fit: adapted) [main: 0.00105696; day-clustered OLS slope t 0.557335; rising calm grid cases 287, grid cases with forecast > 0 156, distinct days of forecast > 0 cases 88]
 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d: confirmed (fit: exact) [main: 0.00217982; OLS t of the slope 2.46568; grid cases with a non-zero forecast 287]
 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation_1d: no effect (fit: exact) [main: 0.000921688; slope t, clustered by day 0.81697; in-regime grid cases 287, days 132]
