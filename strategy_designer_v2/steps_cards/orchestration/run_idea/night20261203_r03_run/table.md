@@ -20,20 +20,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 098-02.g2.b1_light-volume-fade-all-coins | 098-02.g2_light-volume-high-close-fade | plan | inconclusive (-2.16) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. In rising calm markets, high closes are followed by a flat 2-day return rather than a fall, and the fall does not grow with nearness to the high (F2), lighter volume (F3) or a larger scaled rise (F4). The whole gradient comes from rebounds after low closes (F1), which is the brief's own condition for its theory being wrong, and the total move is below the cost of a trade on all the data available (F7).; 7.g: 098-02.g2.b1.g1_calm-uptrend-high-close-fade, 098-02.g2.b1.g2_narrow-full-body-close-giveback | 1.13 | 10.5 |
 | 098-02.g2.b2_big-rise-strong-close-fade | 098-02.g2_light-volume-high-close-fade | plan | no effect (-0.05) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In rising calm markets, strong closes after large rises are not followed by a fall at any horizon from 1 to 10 days (F1, F4, F5). The gradient that exists runs through rebounds after low closes over 2 days (F2) and continuation after big rises over 5 days (F3), both long-side, so on this research's short side the theme's effect is not in the data.; 7.g: no ideas: In rising calm markets no short-side pattern stands out from chance across about 40 angles (the best is Sunday at t 2.30, and the tested strong-close fade shows a t of -0.05 in its own cases). The gradient by close location lives in rebounds after low closes, and the other strong patterns (wide-range days, high volume, runs near the 20-day high) point long, where the map already holds continuation books. | 1.20 | 11.0 |
 | 098-03.g2_wide-day-high-close-fade | 098-03_scaled-rise-two-day-giveback | plan | no effect (+1.14) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-03.g2.c1_calm-uptrend-high-close-fade, 098-03.g2.c2_calm-uptrend-full-body-fade; 7.g: no ideas: In rising calm markets, the only give-back after near-high closes flips sign with the grid's start (F1), lives in one stretch of windows (F3), comes mostly from low-close rebounds rather than strong-close fades (F2), and no other feature, weekday, year or coin stands out after this many looks (F4, F5). The brief's short-side effect is not in these data, and no short pattern here is large enough to pay a 0.30 % trade against the uptrend's drift (F6). | 1.08 | 9.8 |
+| 096-02.c1_shock-decline-over-weeks | 096-02_large-fall-against-swing-continues | plan | no effect (-0.30) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-02.c1.c1_calm-uptrend-shock-delayed-decline, 096-02.c1.c2_graded-calm-uptrend-fall-continuation; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.27 | 11.6 |
+| 100-01_scaled-fall-weeks-decline | - | plan | no effect (-0.55) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 100-01.c1_delayed-slide-after-large-fall; 7.g: 100-01.g1_calm-uptrend-swing-awakening-fade | 1.18 | 10.4 |
 
 ## Consumption
-16 ideas, 19.01 USD, 164.9 minutes in all.
+18 ideas, 21.46 USD, 186.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.61 | 8.7 |
-| step4_backtest | 0.00 | 108.6 |
-| step5_verdict | 2.99 | 9.8 |
-| step6_check | 0.00 | 0.5 |
+| step3_plan | 2.83 | 10.0 |
+| step4_backtest | 0.00 | 122.5 |
+| step5_verdict | 3.42 | 11.5 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 6.40 | 17.1 |
+| step7_7.g | 7.34 | 19.6 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 1.44 | 4.2 |
+| step7_7.b | 1.44 | 4.3 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.c | 5.58 | 15.1 |
+| step7_7.c | 6.43 | 17.7 |
