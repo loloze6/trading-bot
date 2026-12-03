@@ -32,6 +32,11 @@ python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode
 `--start-value`: the simulated account's total at each start (the research starts each strategy at 1,000; the
 portfolio's result does not depend on it, except through the exchange's steps).
 
+**As built (2026-12-03, `trading-bot/live/portfolio_run.py`):** each instance's warm-up is loaded from the day the
+backtest computes (`run_backtest`: 2 × `required_bars` bars before the start, as a day), so its records can equal the
+research's; its candles are the research's files, read as the backtest reads them (`fetch_historical_data`, local file
+only). The exchange steps come from Kraken's instruments list at the run's start and are written in `session.json`.
+
 ## The two tests (agreed)
 | | Test 1: the research reproduced | Test 2: the live path |
 |---|---|---|

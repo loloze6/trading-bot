@@ -21,8 +21,10 @@ live_runs/<NAME>/
   run.log                        local      the log, appended by every start
   session_NN/                    local      one per start (each start is flat: 02_stop_restart.md)
     session.json                 the start: time, mode, code commit, total, each bar size's cut-off, each instance's warm-up
-    candles/<COIN>.csv           every hourly candle fed, warm-up included
-    records/<strategy>/<COIN>.csv   each instance's per-bar record: the backtest's own columns (as bars.csv)
+    candles/<COIN>.csv           every hourly candle fed, warm-up included (not in `backtest` mode: its input is
+                                 the research's files, named in session.json)
+    records/<strategy>/<COIN>/   each instance: record.csv, its per-bar record (byte for byte the engine's
+                                 portfolio_states.csv), and local_trades.json, its trades
     scales.csv                   per day: the total, and per instance its record's value and its scale
     coins.csv                    per hour and coin: the target, the position before, the rounded difference, the
                                  order sent, its fill (quantity, price, fee), the rounding gap left
