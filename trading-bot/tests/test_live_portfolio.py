@@ -149,3 +149,26 @@ def test_closing_leaves_no_remainder_and_the_account_is_valued_between_starts():
     assert acc.position("BTCUSD") == 0.0
     acc.fill("ETHUSD", 0.01, 3_000)
     assert acc.total({}) == pytest.approx(acc.cash + 0.01 * 3_000)   # a new start, no price yet: the last one seen
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_BTCUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_parallel_instances_give_the_same_files_as_hour_by_hour(tmp_path):
+    """The instances never read the account, so computing them first in worker processes, then running the cycle on
+    their decisions, gives exactly the files of feeding them hour by hour (02_build.md)."""
+    from live.portfolio_run import run_backtest_mode
+    folder = tmp_path / "pf"
+    (folder / "strategies").mkdir(parents=True)
+    doc = json.loads((V8 / "portfolio.json").read_text())
+    keep = [s for s in doc["strategies"] if Path(s["config"]).name.startswith(("074-01", "018-05"))]
+    for s in keep:
+        shutil.copyfile(V8 / s["config"], folder / s["config"])
+    (folder / "portfolio.json").write_text(json.dumps(dict(doc, coins=["BTCUSD", "ETHUSD"], strategies=keep)))
+    steps = {"BTCUSD": 0.0001, "ETHUSD": 0.001}
+    runs = [run_backtest_mode(folder / "portfolio.json", f"r{w}", "own", "windows", "w28-w29", 10_000, steps,
+                              root=tmp_path / "runs", workers=w) for w in (1, 2)]
+    files = sorted(p.relative_to(runs[0]) for p in runs[0].rglob("*")
+                   if p.is_file() and p.name not in ("session.json", "summary.md"))
+    assert len(files) >= 15
+    assert all((runs[0] / f).read_bytes() == (runs[1] / f).read_bytes() for f in files)

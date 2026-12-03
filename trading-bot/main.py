@@ -40,6 +40,8 @@ Examples:
     parser.add_argument("--windows", help="run_portfolio backtest: research windows by number, e.g. w27-w30")
     parser.add_argument("--start-value", type=float, help="run_portfolio backtest, mock: the simulated account's start")
     parser.add_argument("--days", type=int, help="run_portfolio mock: the last N completed days")
+    parser.add_argument("--workers", type=int, help="run_portfolio backtest, mock: processes computing the "
+                                                    "instances (default: the machine's cores; 1: hour by hour)")
 
     args = parser.parse_args()
 
@@ -66,11 +68,13 @@ Examples:
             coins = pf.load(args.portfolio).coins
             ex = kraken.make_exchange("real", with_keys=False)
             steps = kraken.instrument_steps(coins, ex)
+            import os
+            workers = args.workers or os.cpu_count() or 1
             if args.mode == "backtest":
                 print(run_backtest_mode(args.portfolio, args.run, args.bars, args.period, args.windows,
-                                        args.start_value, steps))
+                                        args.start_value, steps, workers=workers))
             else:
-                print(run_mock_mode(args.portfolio, args.run, args.days, args.start_value, steps, ex))
+                print(run_mock_mode(args.portfolio, args.run, args.days, args.start_value, steps, ex, workers=workers))
         elif args.function == "live_check":
             from live.runner import check
             check(args.symbol or "BTCUSD")

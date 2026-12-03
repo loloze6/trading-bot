@@ -71,3 +71,13 @@ a float remainder (e.g. 1e-17 coins) in the simulated account, which the next st
 that coin was known. Fixed in `live/sim_account.py` (a position is rounded to 12 decimals after each fill, as the
 exchange holds whole steps; the account keeps each coin's last price) with its test (13 passed). Test 1 rerun from
 the start; Test 2 (one start) was not affected and kept running.
+
+## Step 4: the instances computed in parallel in `backtest` and `mock` (the operator's go, 2026-12-03: "Yes, parallelize after the tests")
+**What changed** (`live/portfolio_run.py`): an instance never reads the account, so in `backtest` and `mock` a start
+can compute every instance through the whole start first, one worker process per core (pass 1), then run the same
+hourly cycle on their decisions (pass 2: each decision applied at the hour of the candle that closed its bar; the
+marks from the same candles). `--workers` (default: the machine's cores; `1`: the instances fed hour by hour inside the
+cycle, the shape `paper` and `live` use). The cycle's code (scales, targets, orders, records) is the same in both.
+**Proof so far:** a small run (2 strategies, 2 coins, windows w28 and w29), hour by hour and with 2 workers: 17 of 17
+files byte-identical (records, trades, scales, coins, account; `session.json` apart from its start time); kept as a
+test. The full proof (Tests 1 and 2 rerun in parallel, compared file by file with their hour-by-hour runs) once they end.
