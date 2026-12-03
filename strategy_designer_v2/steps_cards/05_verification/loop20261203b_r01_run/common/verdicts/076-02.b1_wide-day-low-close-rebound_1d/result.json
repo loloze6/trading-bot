@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return over holding, forecast > 0",
+    "value": 0.00990973513500807,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 2.3841734132184587
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast > 0",
+    "value": 0.0008433335189409514,
+    "passed": true
+  },
+  "counts": {
+    "cases": 500,
+    "distinct days": 330
+  },
+  "decided_by": "The mean excess return is positive with a t of 2 or more and the slope on the forecast is above 0.",
+  "reading": "the situation is rebuilt from prices as close location (close-low)/(high-low) < 0.5 and (range/close) over its 20-bar in-window mean including the current bar minus 1 > 0, active bars in a window's first 19 rows (no 20-bar history in the record) are left out of the agreement share; the one-bar grid takes every bar, holding is each coin's mean one-bar return over all its windows, and the day-clustered t sums the cases' deviations per UTC day with a G/(G-1) correction (the ordinary t when each day has one case).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 507,
+    "in_regime": 507,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

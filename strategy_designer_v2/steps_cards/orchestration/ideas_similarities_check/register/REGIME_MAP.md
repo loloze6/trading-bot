@@ -11,7 +11,7 @@ regime holding that one; on a side when it holds that side: long, short, or both
 | rising agitated | short | 2 | 034-01.b1 (rising, both): nearness to high 10 days; 034-01 (rising, both): rising nearness to high rises |
 | choppy calm | long | 2 | 035-01.b1 (calm, both): calm market nearness to high; 067-02.b1.b1.d3 (choppy calm, both): calm choppy month rise continues |
 | choppy calm | short | 2 | 035-01.b1 (calm, both): calm market nearness to high; 067-02.b1.b1.d3 (choppy calm, both): calm choppy month rise continues |
-| choppy agitated | long | 3 | 077-01.b1 (choppy agitated, long): choppy agitated width graded rebound; 077-01 (choppy agitated, long): choppy agitated wide low close rebound; 077-03.d1 (choppy agitated, long): choppy agitated low close rebound |
+| choppy agitated | long | 4 | 076-02.b1 (choppy agitated, long): wide day low close rebound; 077-01.b1 (choppy agitated, long): choppy agitated width graded rebound; 077-01 (choppy agitated, long): choppy agitated wide low close rebound; 077-03.d1 (choppy agitated, long): choppy agitated low close rebound |
 | choppy agitated | short | 0 | - |
 | falling calm | long | 1 | 035-01.b1 (calm, both): calm market nearness to high |
 | falling calm | short | 8 | 035-01.b1 (calm, both): calm market nearness to high; 070-01.b1.b1.b1 (falling calm, short): deep calm decline relief fade; 070-01.b1.b1 (falling calm, short): calm decline depth fade; 070-01.g1.d1.b1 (falling calm, short): deep slide run break fade more coins; 070-01.g1 (falling calm, short): calm decline long run break; 074-01.b1.d1.d1 (falling, short): run break fade after sharp leg; 074-01.b1.d1.d2 (falling, short): depth graded run break fade; 074-01.b1.g2 (falling calm, short): calm downtrend relief fade |

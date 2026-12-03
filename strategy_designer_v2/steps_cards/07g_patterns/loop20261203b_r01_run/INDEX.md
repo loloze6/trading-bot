@@ -1,3 +1,4 @@
+076-02.b1_wide-day-low-close-rebound_1d: 2 ideas (2 explorations)
 076-02_choppy-agitated-low-close-rebound_1d: 0 ideas, 1 discoveries (2 explorations)
 102-03_range-low-sweep-reclaim_1d: 0 ideas, 1 discoveries (2 explorations)
 103-01.d1_scaled-sharp-drop-three-day-rebound_1d: 1 ideas (2 explorations)

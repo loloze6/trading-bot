@@ -1,3 +1,4 @@
+076-02.b1_wide-day-low-close-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 076-02_choppy-agitated-low-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 102-02_intraday-fall-recovery-share_1d: 2 ideas (2 explorations)
 102-03_range-low-sweep-reclaim_1d: 2 ideas (2 explorations)
