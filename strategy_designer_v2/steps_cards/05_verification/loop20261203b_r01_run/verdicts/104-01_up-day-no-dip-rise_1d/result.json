@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Excess 3-day return, top third minus bottom third of forecast among cases",
+    "value": -0.0018185335751690812,
+    "statistic": {
+      "name": "Welch t",
+      "value": -0.23783179231866197
+    },
+    "threshold": "Welch t >= 2 confirms (with supporting check); Welch t <= -2 rejects; at least 30 cases in each third"
+  },
+  "supporting_check": {
+    "name": "Forecast-weighted mean excess 3-day return of cases above 0",
+    "value": -0.00020446016803764752,
+    "passed": false
+  },
+  "counts": {
+    "cases": 561,
+    "cases in top third": 187,
+    "cases in bottom third": 187
+  },
+  "decided_by": "Welch t of top minus bottom third lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.238 (below 1), 187 cases (30 needed).",
+  "reading": "Cases are pooled over all coins and windows, each case taken as the first bet bar (forecast rise of at least 2 from its lowest long level since the last bet, reset at 0) in each 3-bar grid cell from the window's first row, and the thirds are the n//3 lowest and n//3 highest forecasts after a stable sort, ties split by coin and time order; fewer than 30 cases in a third is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 958,
+    "in_regime": 958,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.238 (below 1), 187 cases (30 needed)",
+    "t_in_idea_direction": -0.23783179231866197,
+    "cases": 187
+  }
+}

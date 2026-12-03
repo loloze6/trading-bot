@@ -5,3 +5,4 @@
 103-01_scaled-sharp-drop-rebound_1d: not profitable enough [Sharpe 1.082; Sharpe minus holding's Sharpe -0.008063; Calmar 0.931]
 103-02.b1_scaled-sharp-fall-rebound_1d: not profitable enough [Sharpe 0.8713; Sharpe minus holding's Sharpe -0.2183; Calmar 0.6378]
 103-02_down-day-low-close-rebound_1d: not profitable enough [Sharpe 0.6327; Sharpe minus holding's Sharpe -0.4569; Calmar 0.2918]
+104-01_up-day-no-dip-rise_1d: not profitable enough [Sharpe 0.9043; Sharpe minus holding's Sharpe -0.1853; Calmar 1.004]
