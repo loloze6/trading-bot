@@ -12,7 +12,9 @@ stopped and the conflict reported (no guess):
 - every merged file checked: nothing lost, nothing invented, every Python class defined once;
 - the components' classing: rows keyed by class (an extended class's row merged column by column);
 - the similarity register's list of books: merged by key;
-- the register's derived files (pages, matrix, comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`).
+- the register's derived files (pages, matrix, comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`);
+- the portfolio's versions and their analysis: the merge's, never a branch's (the branch's changes there are not taken;
+  `update.py` builds the version after the register's rebuild).
 Then both test suites. It reports brief numbers used by more than one brief (next steps 3e). It never pushes.
 Card: ../card.md.
 """
@@ -32,6 +34,9 @@ CLASSING = f"{SC}/common/idea_category_components.csv"   # the components' class
 REGISTER = f"{SC}/orchestration/ideas_similarities_check"
 BOOKS = f"{REGISTER}/register/books.json"
 INPUTS = (BOOKS, f"{REGISTER}/register/held.json", f"{REGISTER}/register/returns/")   # what the register is built from
+
+
+VERSIONS = (f"{SC}/orchestration/combine/portfolios/", f"{SC}/orchestration/portfolio_analysis/")   # the merge's only
 
 
 def derived(path):
@@ -277,11 +282,16 @@ def merge_branch(branch, root):
             faults += [f"{path}: {x}" for x in f]
         elif derived(path):
             merged = ours                                     # rebuilt at the end
+        elif path.startswith(VERSIONS):
+            continue                                          # the branch's versions are not taken (below)
         else:
             faults.append(f"{path}: a conflict no rule covers")
             continue
         (Path(root) / path).write_text(merged)
         git("add", path, root=root)
+    for prefix in VERSIONS:                                   # this side's versions kept; the branch's added files leave
+        if git("ls-files", "--", prefix, root=root).strip():
+            git("restore", "--source=HEAD", "--staged", "--worktree", "--", prefix, root=root)
     if p.returncode and not conflicted:
         faults.append(f"git merge failed: {p.stderr.strip()[:300]}")
     cat = Path(root) / CATALOGUE

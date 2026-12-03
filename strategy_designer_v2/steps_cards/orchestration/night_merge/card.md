@@ -59,6 +59,14 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
    which first makes a book that is no longer a book of the register leave: `common/regime.md`, "A result of the regime
    in force").
    `held.json` is a decision (the held books): a conflict on it stops the merge.
+7. **The portfolio's versions and their analysis** (`combine/portfolios/`, `portfolio_analysis/`, 2026-12-03): the
+   merge's, never a branch's. A branch's changes there are not taken (this side's files kept, the branch's added files
+   removed); `update.py`, called after the register's rebuild, builds the version from every candidate merged.
+   - For: loop20261203b, every run built its own "v9" on its branch (`run_idea` calls `update.py` after a common
+     record), four different v9s; r03's was merged first and the next would conflict on it. A version must be built
+     on the union of the candidates, which only the merge sees.
+   - Without it: a run's version, built on its own candidates only, enters the working branch, and every later run's
+     merge stops on the same version name.
 
 **Checked on every file a rule resolved:** every line of each side kept as often as that side has it (unless the other
 side removed it); no line more often than the two sides' additions allow; the components file parses and defines each

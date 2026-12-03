@@ -127,3 +127,21 @@ def test_the_classing_is_merged_by_class_and_an_extended_class_row_merged():
     assert faults == ["row A: column in_strategy_configs changed on both sides ('0', '7')"]
     _, faults = nm.merge_rows(base, head + "A,6,-1,,x\n", head + "A,6,-1,,y\n")
     assert faults == ["row A: column why changed on both sides ('x', 'y')"]
+
+
+def test_a_branch_s_portfolio_versions_are_not_taken(tmp_path):
+    r = repo(tmp_path)
+    v = f"{nm.VERSIONS[0]}v9/portfolio.json"
+    for b in ("s1", "s2"):                                    # each run built its own v9 on its branch
+        g(r, "checkout", "-q", b)
+        (r / v).parent.mkdir(parents=True, exist_ok=True)
+        (r / v).write_text(f"{b}\n")
+        g(r, "add", "-A"); g(r, "commit", "-qm", "version")
+    g(r, "checkout", "-q", "work")
+    assert nm.merge_branch("s1", str(r))[0] == []
+    assert not (r / v).exists()                               # the branch's version is not taken
+    (r / v).parent.mkdir(parents=True, exist_ok=True)
+    (r / v).write_text("built by the merge\n")               # what update.py writes after the merge
+    g(r, "add", "-A"); g(r, "commit", "-qm", "update.py")
+    assert nm.merge_branch("s2", str(r))[0] == []             # no conflict on v9
+    assert (r / v).read_text() == "built by the merge\n"
