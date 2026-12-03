@@ -1,4 +1,6 @@
 064-01.g2.c1_early-phase-volume-growth-fades_1d: no effect (fit: exact) [main: -0.0119803; t of the mean, cases summed per day -1.00335; independent days with a nonzero forecast on the grid 130, cases 208]
+064-01.g2.c2.b1_volume-growth-fades-more-coins_1d: inconclusive (fit: exact) [main: 1.69594; OLS slope t 1.69594; grid cases in the regime 180]
+064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d: confirmed (fit: exact) [main: 0.0107016; OLS slope t 3.33884; grid cases 84, positive-forecast cases 53, negative-forecast cases 31]
 064-01.g2.c2_volume-growth-fades-over-weeks_1d: inconclusive (fit: exact) [main: 0.0030267; OLS slope t 1.69594; independent 20-bar cases in the regime 180]
 064-01.g2_rising-agitated-volume-growth-fades_1d: no effect (fit: exact) [main: 0.00222165; t of the mean (same-day cases summed) 0.307789; independent cases (days) in the regime 320, cases (coin-bars on the grid) 740]
 094-01.g1_rising-agitated-quiet-bar-fade_4h: inconclusive (fit: exact) [main: 0.00160135; t of the mean, cases of one day pooled 1.25507; cases 2776, distinct days 1376]

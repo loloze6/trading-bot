@@ -11,20 +11,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 064-01.g2_rising-agitated-volume-growth-fades | 064-01_rising-agitated-volume-shrink-rises | plan | no effect (+0.31) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1_early-phase-volume-growth-fades, 064-01.g2.c2_volume-growth-fades-over-weeks; 7.g: no ideas: In rising agitated markets, no short-side pattern stands out from chance (the tested volume ratio reached only t −1.34 on 73 days, and short coin-days lost 0.17 % a day), and the only near-significant patterns are long continuation that the regime map already holds. | 1.02 | 9.4 |
 | 064-01.g2.c1_early-phase-volume-growth-fades | 064-01.g2_rising-agitated-volume-growth-fades | plan | no effect (-1.00) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c1_early-phase-volume-growth-falls, 064-01.g2.c1.c2_volume-surge-fades-rising-market; 7.g: no ideas: I looked at volume growth, short-term returns over 1, 5 and 10 days, volatility, range, close location, distance to the 20-day high, age in the regime, weekday, year, coin and the book's sides. No short-side pattern in rising agitated markets reached t 2 (best t -1.64, after about 21 tests), so none is a finding to build a short idea on. | 1.11 | 10.1 |
 | 064-01.g2.c2_volume-growth-fades-over-weeks | 064-01.g2_rising-agitated-volume-growth-fades | plan | inconclusive (+1.70) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 064-01.g2.c2.b1_volume-growth-fades-more-coins, 064-01.g2.c2.b2_volume-growth-fades-over-40-days; 7.g: no ideas: Every short-side pattern looked at in rising agitated markets stays inside what about 60 tests would throw up by chance. These were returns, z-scores, nearness to the high, range, close position, volume change over 7, 14 and 30 days, and realised volatility, at 5, 10 and 20 days, by coin, year and weekday. Volume growth (F1) is the tested idea itself with a t under 2. High volatility (F3, F4) is ungraded and changes sign by coin. The one stronger pattern (F8) is long, off this research's side. | 1.08 | 9.5 |
+| 064-01.g2.c2.b1_volume-growth-fades-more-coins | 064-01.g2.c2_volume-growth-fades-over-weeks | plan | inconclusive (+1.70) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 064-01.g2.c2.b1.b1_grown-volume-short-only, 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade; 7.g: no ideas: Across 6 features, 3 horizons and 2 regimes (about 36 combinations, each over every grid offset with the cases of one day taken together), nothing in rising agitated markets on the short side stood out from chance. The volume pattern stayed near t -1.2 (F2), the only stable short-side pattern is already held (F4), and the regime's upward drift itself works against shorts (F1). | 1.05 | 9.7 |
+| 064-01.g2.c2.b2_volume-growth-fades-over-40-days | 064-01.g2.c2_volume-growth-fades-over-weeks | plan | confirmed (+3.34) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 0 ideas, 1 discoveries (2 explorations) | 0.76 | 8.5 |
 
 ## Consumption
-7 ideas, 7.26 USD, 80.8 minutes in all.
+9 ideas, 9.06 USD, 99.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.77 | 4.8 |
-| step4_backtest | 0.00 | 60.6 |
-| step5_verdict | 1.16 | 4.0 |
+| step3_plan | 1.92 | 5.5 |
+| step4_backtest | 0.00 | 73.3 |
+| step5_verdict | 1.54 | 5.2 |
 | step6_check | 0.00 | 0.2 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.56 | 4.1 |
+| step7_7.g | 2.45 | 6.4 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.0 |
-| step7_7.b | 1.15 | 2.9 |
+| step7_7.a | 0.00 | 0.1 |
+| step7_7.b | 1.53 | 3.9 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.61 | 4.1 |
+| similarity_check | 0.00 | 0.1 |

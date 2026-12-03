@@ -1,4 +1,6 @@
 064-01.g2.c1_early-phase-volume-growth-fades_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+064-01.g2.c2.b1_volume-growth-fades-more-coins_1d: 2 ideas (2 explorations)
+064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 064-01.g2.c2_volume-growth-fades-over-weeks_1d: 2 ideas (2 explorations)
 064-01.g2_rising-agitated-volume-growth-fades_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 094-01.g1_rising-agitated-quiet-bar-fade_4h: no ideas: The theme's effect is not in the data. Narrow 4-hour bars in rising agitated markets are followed by next-day moves indistinguishable from the coin's drift (F2, F3). The lag does not grow as the bar narrows (F1). The few positive pockets change sign across coins, years, windows and grid offsets (F4, F5), so neither more coins nor a narrower condition would turn this into a graded short.
