@@ -25,3 +25,30 @@ usable: `02_bot_portfolio.md`, E.2).
 | Fixed backtests of v8's 4h strategy (092-01) and one 1h strategy (018-05) on BTCUSD, window w28 (scratch script, same compare) | run | run | 16 of 16 files identical; the same allowed differences |
 | Bot suite (`cd trading-bot && pytest -q`) | 1,702 passed, 8 skipped | 1,708 passed, 8 skipped (the 6 live tests added) | 0 failed |
 | Cards' suite (`pytest -q strategy_designer_v2/steps_cards`) | | 338 passed | 0 failed |
+
+## Step 2: the portfolio run in `backtest` mode (built 2026-12-03)
+**What was built** (all new, in `trading-bot/live/`; no shared file changed beyond `main.py`'s new command):
+| File | What it is |
+|---|---|
+| `portfolio.py` | the portfolio file read and refused with every cause (`02_portfolio_config.md`); the three pure functions: scale, target, order (rounded to the nearest step) |
+| `instance.py` | one strategy on one coin: the backtest's own pieces (`runner.build_book`), fed through the live path (`ingest_completed_rows`); what the portfolio reads from its record (coins held, value) |
+| `sim_account.py` | the simulated exchange account of `backtest` and `mock` (cash, one position per coin, fills with the coin's slippage and the fee) |
+| `portfolio_run.py` | the hourly cycle (`02_clock.md`) and the `backtest` mode (`02_backtest_mode.md`: bars `own`/`1h`, period `windows`/`continuous`) |
+| `kraken.py` | + `instrument_steps`: each coin's step from Kraken's public instruments list |
+| `tools/portfolio_from_research.py` | a portfolio folder from a research version (configs copied unchanged; bar from the plan's `data-bar`) |
+| `proof/portfolio_proof.py` | P1 (against the research's records, or the engine's), P2, P3 |
+| `main.py` | `run_portfolio` (only `--mode backtest` accepted until the next modes are built) |
+The test portfolio: `trading-bot/portfolios/v8_12coins/` (v8's 15 strategies and weights; the 12 coins of
+`02_backtest_mode.md`).
+
+**A trial first** (2 strategies, one daily and one hourly, on BTC and ETH, window w28; scratch run): P1 4 of 4 records
+identical to the research's; P2 the largest gap left 0.494 of a step; P3 119 days, daily difference at most 0.000018,
+cumulative 2.6048 % against rule 6's 2.6065 %. Found on the way: the research's chart files are made from the engine's
+`bars.csv`, which rounds to 6 decimals (`reporting/run_artifact.py`, `write_bars_csv`); the proof writes our records the
+same way before comparing (the instance's own record is byte-identical to the engine's `portfolio_states.csv`).
+
+**Tolerance, written before the tests run** (P1 must hold exactly; P2 by construction):
+- P3, each day: |the account's return − rule 6's| at most **0.0005** (0.05 %). Why: rounding to the step leaves at most
+  half a step per coin (BTC: about 5 USD at 100,000 USD; on a 10,000 USD account a 5 % day moves it 0.0025 %), and the
+  netted fees only lower the account's costs.
+- P3, over the whole test: |the account's cumulative return − rule 6's| at most **0.005** (0.5 point).

@@ -12,6 +12,8 @@ Examples:
   python main.py live_check --symbol BTCUSD                       # Kraken Futures reachable? account (read-only)
   python main.py run_live --run NAME --strategy PATH --symbol BTCUSD   # start a live run (new folder)
   python main.py run_live --run NAME                              # restart an existing live run
+  python main.py run_portfolio --portfolio P.json --run NAME --mode backtest --bars own --period windows \
+         --windows w27-w30 --start-value 10000                    # a portfolio run (live/portfolio_run.py)
   python main.py simulate                                         # Run backtest simulation
   python main.py visualize_data                                   # Visualize historical data
         """,
@@ -21,6 +23,7 @@ Examples:
         choices=[
             "run_live",
             "live_check",
+            "run_portfolio",
             "visualize_data",
             "simulate",
             "analyze_past_data",
@@ -30,6 +33,12 @@ Examples:
     parser.add_argument("--run", help="run_live: the run's name (folder live_runs/<name>/)")
     parser.add_argument("--strategy", help="run_live: strategy config file (first start of a run)")
     parser.add_argument("--symbol", help="run_live / live_check: coin as in the research, e.g. BTCUSD")
+    parser.add_argument("--portfolio", help="run_portfolio: the portfolio.json to trade")
+    parser.add_argument("--mode", choices=["backtest", "mock", "paper", "live"], help="run_portfolio: the mode")
+    parser.add_argument("--bars", choices=["own", "1h"], help="run_portfolio backtest: each its own bar size, or 1h")
+    parser.add_argument("--period", choices=["windows", "continuous"], help="run_portfolio backtest: the period")
+    parser.add_argument("--windows", help="run_portfolio backtest: research windows by number, e.g. w27-w30")
+    parser.add_argument("--start-value", type=float, help="run_portfolio backtest: the simulated account's start")
 
     args = parser.parse_args()
 
@@ -39,6 +48,21 @@ Examples:
                 parser.error("run_live needs --run NAME")
             from live.runner import start
             start(args.run, args.strategy, args.symbol)
+        elif args.function == "run_portfolio":
+            if not (args.portfolio and args.run and args.mode):
+                parser.error("run_portfolio needs --portfolio, --run and --mode")
+            if args.mode != "backtest":
+                parser.error(f"mode {args.mode!r} is not built yet (live_preparation/02_modes.md): backtest first")
+            if not (args.bars and args.period and args.windows and args.start_value):
+                parser.error("mode backtest needs --bars, --period, --windows and --start-value")
+            import logging
+            from live import kraken, portfolio as pf
+            from live.portfolio_run import run_backtest_mode
+            from utils.logger import setup_logger
+            setup_logger("trading_bot", "logs/portfolio_run.log", logging.WARNING, console=True)
+            coins = pf.load(args.portfolio).coins
+            print(run_backtest_mode(args.portfolio, args.run, args.bars, args.period, args.windows,
+                                    args.start_value, kraken.instrument_steps(coins)))
         elif args.function == "live_check":
             from live.runner import check
             check(args.symbol or "BTCUSD")

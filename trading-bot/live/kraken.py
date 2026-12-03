@@ -97,6 +97,20 @@ def account_snapshot(ex, symbol: str) -> dict:
     return {"value": value, "position": position}
 
 
+def instrument_steps(coins, ex=None) -> dict:
+    """Each coin's step on Kraken Futures: the smallest quantity its linear perpetual accepts (public instruments
+    list, ccxt `precision.amount`), e.g. BTCUSD 0.0001, ZECUSD 0.01."""
+    ex = ex or make_exchange("real", with_keys=False)
+    ex.load_markets()
+    steps = {}
+    for c in coins:
+        market = ex.markets.get(ccxt_symbol(c))
+        if market is None or not market.get("linear"):
+            raise ValueError(f"{c}: no linear perpetual on Kraken Futures")
+        steps[c] = float(market["precision"]["amount"])
+    return steps
+
+
 def _ms(ts) -> int:
     ts = pd.Timestamp(ts)
     if ts.tzinfo is not None:

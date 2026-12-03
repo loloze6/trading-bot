@@ -1,0 +1,242 @@
+"""The portfolio run: several strategies on several coins in one account (stage 2, live_preparation/02_*.md).
+
+    python main.py run_portfolio --portfolio PORTFOLIO_JSON --run NAME --mode backtest \
+        --bars own|1h --period windows|continuous --windows wA-wB --start-value 10000
+
+The hourly cycle (02_clock.md), the same in every mode:
+  1. candles: each instance receives its coin's completed candles up to this hour (02_market_data.md);
+  2. decisions: each instance whose bar closed decides on its own record, exactly as its backtest (02_target_per_coin.md);
+  3. at 00:00 UTC (and at the start): the account's total is read and every record's scale is set;
+  4. orders: per coin, target - position, rounded to the exchange's step; a market order when not zero (02_execution.md);
+  5. records (02_records.md).
+At the end of a start: every record closes its position and the account follows (02_stop_restart.md).
+
+Mode `backtest` (02_backtest_mode.md) is built here: the research's price files (local_data/kraken_<COIN>_<bar>.csv),
+a clock as fast as the machine, a simulated exchange account (live/sim_account.py). Its settings: bars `own` (each
+instance reads its own bar size, the research's input) or `1h` (every instance builds its bar from the hourly file, as
+live); period `windows` (the research's windows, each a start and a stop) or `continuous` (one start). `mock`, `paper`
+and `live` are to be built next (02_modes.md).
+
+Why this cannot leak: an instance receives a candle only once its whole period has passed (hour h feeds the candles
+ending at or before h); the portfolio reads the records after their decisions and fills at the hour's close.
+"""
+from __future__ import annotations
+
+import copy
+import csv
+import datetime
+import json
+import logging
+import shutil
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+from data.data_manager import DataManager
+from live import portfolio as pf
+from live.instance import Instance, NotReady
+from live.sim_account import SimulatedAccount
+
+BOT = Path(__file__).resolve().parents[1]
+REPO = BOT.parent
+LIVE_RUNS = BOT / "live_runs"
+WINDOWS_FILE = REPO / "strategy_designer_v2" / "steps_cards" / "04_backtest" / "windows" / "research_2016.json"
+HOUR = datetime.timedelta(hours=1)
+logger = logging.getLogger("trading_bot")
+
+
+class RunRefused(RuntimeError):
+    """The run cannot start: every cause is listed."""
+
+
+# ---- the period -------------------------------------------------------------------------------------------------
+def research_windows(spec: str, path=WINDOWS_FILE):
+    """'w27-w30' -> [(label, start, end), ...] from the research's windows file (named by number, never by date)."""
+    wins = json.loads(Path(path).read_text(encoding="utf-8"))
+    a, _, b = spec.partition("-")
+    lo, hi = int(a.lstrip("w")), int((b or a).lstrip("w"))
+    if not 1 <= lo <= hi <= len(wins):
+        raise RunRefused(f"windows {spec!r}: the file has w1 to w{len(wins)}")
+    return [(f"w{k}", wins[k - 1]["test"]["start"], wins[k - 1]["test"]["end"]) for k in range(lo, hi + 1)]
+
+
+def starts(period: str, wins):
+    """windows: each window is a start; continuous: one start from the first window's start to the last's end."""
+    if period == "windows":
+        return wins
+    if period == "continuous":
+        return [(f"{wins[0][0]}-{wins[-1][0]}", wins[0][1], wins[-1][2])]
+    raise RunRefused(f"period {period!r}: windows or continuous")
+
+
+# ---- the candles of the backtest mode ----------------------------------------------------------------------------
+def warmup_start(cutoff: pd.Timestamp, required_bars: int, interval: int) -> str:
+    """The day the warm-up is loaded from, computed as the backtest computes it (core/launcher.py, run_backtest:
+    2 x required_bars bars before the start, as a day)."""
+    return (cutoff - datetime.timedelta(seconds=2 * required_bars * interval)).strftime("%Y-%m-%d")
+
+
+def read_candles(coin, interval, fetch_interval, start_day, end_day):
+    """The research's file for this coin, read as the backtest reads it (DataManager.fetch_historical_data, Kraken
+    cache, local file only)."""
+    dm = DataManager(symbols=[coin], interval_seconds=interval, mode="backtest", fetch_interval_seconds=fetch_interval)
+    rows = dm.fetch_historical_data(coin, start_day, end_day, exchange="kraken")
+    if rows is None or rows.empty:
+        raise RunRefused(f"{coin}: no candles of {fetch_interval} s from {start_day} to {end_day} in local_data")
+    rows = rows.sort_values("timestamp").reset_index(drop=True)
+    rows["_end"] = pd.to_datetime(rows["timestamp"]) + datetime.timedelta(seconds=fetch_interval)
+    return rows
+
+
+# ---- one start ---------------------------------------------------------------------------------------------------
+class Start:
+    """One start of the portfolio: instances built and warmed, then the hourly cycle until the end, then the stop."""
+
+    def __init__(self, portfolio, account, steps, session_dir, cutoff, end_day, bars):
+        self.p, self.account, self.steps, self.dir = portfolio, account, steps, Path(session_dir)
+        self.cutoff, self.end_day, self.bars = pd.Timestamp(cutoff), end_day, bars
+        self.dir.mkdir(parents=True)
+        self.instances, self.rows, self.fed = [], {}, {}
+        self.marks, self.mark_time = {}, {}
+        self.scales = {}
+        refusals, cache = [], {}
+        for s in self.p.strategies:
+            for c in self.p.coins:
+                fetch = s.interval if bars == "own" else 3600
+                inst = Instance(s, c, fetch, self.cutoff, self.dir / "records" / s.name / c)
+                key = (c, s.interval, fetch, warmup_start(self.cutoff, inst.required_bars, s.interval))
+                try:
+                    if key not in cache:
+                        cache[key] = read_candles(c, s.interval, fetch, key[3], end_day)
+                except Exception as e:   # a missing file or coverage: listed, the run refused below
+                    refusals.append(f"{s.name} on {c}: {e}")
+                    continue
+                self.instances.append(inst)
+                self.rows[id(inst)] = cache[key]
+                self.fed[id(inst)] = 0
+        if refusals:
+            raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
+
+    # warm-up: every candle that ended by the cut-off; then readiness checked on a copy (02_warm_up.md)
+    def warm_up(self):
+        self._feed_until(self.cutoff)
+        refusals = [f"{i.strategy.name} on {i.coin}: not ready after {i.parts['strategy'].data_buffer.size} warm-up "
+                    f"bars (required {i.required_bars})"
+                    for i in self.instances if not copy.deepcopy(i.parts["strategy"]).is_ready()]
+        if refusals:
+            raise RunRefused("not warmed:\n  " + "\n  ".join(refusals))
+
+    def _feed_until(self, h):
+        for inst in self.instances:
+            rows, k = self.rows[id(inst)], self.fed[id(inst)]
+            n = int(rows["_end"].searchsorted(h, side="right"))
+            if n > k:
+                part = rows.iloc[k:n]
+                inst.feed(part.drop(columns="_end"))
+                self.fed[id(inst)] = n
+                last = part.iloc[-1]
+                if self.mark_time.get(inst.coin) is None or last["_end"] > self.mark_time[inst.coin]:
+                    self.mark_time[inst.coin], self.marks[inst.coin] = last["_end"], float(last["close"])
+
+    @property
+    def last_hour(self):
+        return max(r["_end"].iloc[-1] for r in self.rows.values())
+
+    # the cycle -------------------------------------------------------------------------------------------------
+    def set_scales(self, h):
+        total = self.account.total(self.marks)
+        for inst in self.instances:
+            self.scales[id(inst)] = pf.scale(inst.strategy.weight, total, self.p.n_coins, inst.value)
+            self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
+                        [h, total, inst.strategy.name, inst.coin, inst.value, self.scales[id(inst)]])
+
+    def trade(self, h):
+        for c in self.p.coins:
+            if c not in self.marks:
+                continue
+            tgt = pf.target((self.scales[id(i)], i.units) for i in self.instances if i.coin == c)
+            before = self.account.position(c)
+            qty = pf.order(tgt, before, self.steps[c])
+            fill = self.account.fill(c, qty, self.marks[c]) if qty else {"price": "", "fee": ""}
+            self._write("coins.csv", ["hour", "coin", "target", "position_before", "order", "price", "fee",
+                                      "gap_left"],
+                        [h, c, tgt, before, qty, fill["price"], fill["fee"], tgt - self.account.position(c)])
+        self._write("account.csv", ["hour", "total"], [h, self.account.total(self.marks)])
+
+    def run(self):
+        self.warm_up()
+        self.set_scales(self.cutoff)
+        h, end = self.cutoff + HOUR, self.last_hour
+        while h <= end:
+            self._feed_until(h)
+            if h.hour == 0:
+                self.set_scales(h)
+            self.trade(h)
+            h += HOUR
+        for inst in self.instances:          # the stop: every record closes; the account follows
+            inst.stop()
+        self.trade(end)
+
+    def _write(self, name, header, row):
+        path = self.dir / name
+        new = not path.exists()
+        with open(path, "a", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            if new:
+                w.writerow(header)
+            w.writerow(row)
+
+
+# ---- the run -------------------------------------------------------------------------------------------------------
+def _commit():
+    r = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=BOT)
+    return r.stdout.strip()
+
+
+def prepare(portfolio_json, name, root=LIVE_RUNS):
+    """The run folder with its copies of the portfolio and its strategy configs (02_portfolio_config.md). A backtest
+    run is made once: an existing name is refused."""
+    p = pf.load(portfolio_json)
+    run_dir = Path(root) / name
+    if run_dir.exists():
+        raise RunRefused(f"run {name!r} exists: give a new name")
+    run_dir.mkdir(parents=True)
+    shutil.copyfile(portfolio_json, run_dir / "portfolio.json")
+    for s in p.strategies:                      # each config at the same place relative to portfolio.json
+        dest = run_dir / s.config.resolve().relative_to(p.folder.resolve())
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(s.config, dest)
+    return run_dir, pf.load(run_dir / "portfolio.json")
+
+
+def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, steps, root=LIVE_RUNS,
+                      windows_file=WINDOWS_FILE):
+    if bars not in ("own", "1h"):
+        raise RunRefused(f"bars {bars!r}: own or 1h")
+    plan = starts(period, research_windows(windows, windows_file))
+    run_dir, p = prepare(portfolio_json, name, root)
+    missing = [c for c in p.coins if c not in steps]
+    if missing:
+        raise RunRefused(f"no exchange step for {missing}")
+    account = SimulatedAccount(start_value, p.coins)
+    summary = []
+    for n, (label, start, end) in enumerate(plan, 1):
+        session = run_dir / f"session_{n:02d}"
+        st = Start(p, account, steps, session, pd.Timestamp(start), end, bars)
+        info = {"mode": "backtest", "bars": bars, "period": period, "window": label, "commit": _commit(),
+                "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                "total_at_start": account.total(st.marks),
+                "instances": len(st.instances), "steps": {c: steps[c] for c in p.coins},
+                "warm_up_bars": {f"{i.strategy.name}/{i.coin}": 2 * i.required_bars for i in st.instances}}
+        (session / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
+        st.run()
+        total = account.total(st.marks)
+        summary.append(f"| {label} | session_{n:02d} | {len(st.instances)} | {total:.2f} |")
+        logger.warning(f"PORTFOLIO {label}: {len(st.instances)} instances, total {total:.2f}")
+    (run_dir / "summary.md").write_text(
+        f"# Portfolio run {name} (mode backtest)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins\n"
+        f"- Bars: {bars}; period: {period} ({windows}); start value: {start_value}\n\n"
+        "| Start | Session | Instances | Total at its end |\n|---|---|---|---|\n" + "\n".join(summary) + "\n",
+        encoding="utf-8")
+    return run_dir
