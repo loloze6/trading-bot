@@ -12,6 +12,7 @@
 059-02.b1.b2_falling-calm-declines-three-days_1d: 2 ideas (3 explorations)
 060-02_falling-calm-low-to-close-fade_1d: 1 ideas (2 explorations)
 064-01_falling-calm-stretch-keeps-falling_1d: 2 ideas (2 explorations)
+074-01.b1.g2.d1_calm-downtrend-relief-fade-week_1d: 2 ideas (2 explorations)
 075-02_falling-calm-down-stretch-falls_1d: 2 ideas (3 explorations)
 081-01_falling-calm-high-close-fade_1d: 2 ideas (3 explorations)
 081-02_falling-calm-decline-depth-high-close-fade_1d: 2 ideas (3 explorations)
