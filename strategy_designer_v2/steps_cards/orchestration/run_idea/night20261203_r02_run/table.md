@@ -25,20 +25,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 097-03_rise-times-close-height-fade | - | plan | no effect (+0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 097-03.c1_high-close-fades-choppy-calm; 7.g: 097-03.g1_choppy-calm-range-scaled-rise-fade, 097-03.g2_choppy-calm-clean-high-close-fade, 097-03.g3_choppy-calm-up-run-fade | 2.15 | 10.8 |
 | 058-02.g1.g1_calm-chop-range-position-fall | 058-02.g1_calm-range-bottom-keeps-falling | plan | no effect (+0.46) | not profitable enough (failed: Calmar) | - | 7.c: 058-02.g1.g1.c1_range-low-fall-ten-days, 058-02.g1.g1.c2_low-close-after-slide; 7.g: no ideas: The only graded pattern that cleared t 2 (F1) is the tested idea itself, already found to have no effect. Across about 30 angles it reverses inside 7 of 11 coin-windows (F2), the regime's own underperformance (F3) is a condition and not a graded situation, and no other variable, weekday or move size stood out (F4, F5). | 1.08 | 10.1 |
 | 072-02.b1.g1_choppy-calm-deep-up-day-fade | 072-02.b1_choppy-deep-up-day-fade-more-coins | plan | no effect (+0.24) | not profitable enough (failed: Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 072-02.b1.g1.c1_low-in-range-up-day-fade, 072-02.b1.g1.c2_deep-up-day-two-day-fade, 072-02.b1.g1.c3_bounce-after-slide-fades; 7.g: no ideas: Across about 60 groupings (forecast depth, 1-, 3- and 10-day moves, close location, range, swing ratio, volume, up/down day, weekday, year, coin, window), the best cell reaches only |t| 2.2, which is no more than chance gives among that many looks; the one graded pattern (depth on up days, F3) is the tested idea itself, already found to be no effect over all windows. | 1.06 | 9.6 |
+| 072-03.b1.g1_choppy-calm-deep-bounce-fades | 072-03.b1_choppy-deep-bounce-fades | plan | inconclusive (+1.52) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.b: 072-03.b1.g1.b1_deep-bounce-fades-more-coins, 072-03.b1.g1.b2_choppy-calm-deep-close-falls; 7.g: 072-03.b1.g1.g1_choppy-calm-depth-ten-day-fall | 4.63 | 23.6 |
 
 ## Consumption
-21 ideas, 23.83 USD, 213.7 minutes in all.
+22 ideas, 28.47 USD, 237.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.81 | 9.5 |
-| step4_backtest | 0.00 | 143.4 |
-| step5_verdict | 4.10 | 13.7 |
-| step6_check | 0.00 | 0.7 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 7.27 | 20.2 |
-| step7_7.e | 0.00 | 0.2 |
+| step3_plan | 3.91 | 10.0 |
+| step4_backtest | 0.00 | 150.1 |
+| step5_verdict | 4.29 | 14.4 |
+| step6_check | 0.00 | 0.8 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 11.24 | 34.8 |
+| step7_7.e | 0.00 | 0.3 |
 | step7_7.d | 0.00 | 0.3 |
-| step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 1.41 | 4.3 |
+| step7_7.a | 0.00 | 0.3 |
+| step7_7.b | 1.79 | 5.3 |
 | step7_7.c | 7.23 | 20.8 |

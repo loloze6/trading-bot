@@ -7,6 +7,7 @@
 067-01.b1.g1.b2_choppy-calm-fall-continues_1d: 1 ideas (2 explorations)
 067-01.g2_calm-chop-scaled-fall-continues_1d: no ideas: I looked at 11 angles plus weekday, coin and window. In choppy calm, the coins fell more than their usual drift on 70 cases (t 3.17), but that excess is not graded by any situation. The most graded angles, the distance below the 20-day high (rho −0.23, p 0.08) and day width (rho −0.21, p 0.15), do not stand out from chance after that many looks.
 072-02.b1.g1_choppy-calm-deep-up-day-fade_1d: no ideas: Across about 60 groupings (forecast depth, 1-, 3- and 10-day moves, close location, range, swing ratio, volume, up/down day, weekday, year, coin, window), the best cell reaches only |t| 2.2, which is no more than chance gives among that many looks; the one graded pattern (depth on up days, F3) is the tested idea itself, already found to be no effect over all windows.
+072-03.b1.g1_choppy-calm-deep-bounce-fades_1d: 1 ideas (2 explorations)
 072-04.g2_choppy-calm-deep-close-fall_1d: 0 ideas, 1 discoveries (2 explorations)
 096-03_range-top-rejection-decline_1d: no ideas: In choppy calm, the range-top rejection was followed by a rise rather than a fall (F1). Shadow length did not grade the move (F2). Beyond the regime's own downward drift (F3), none of the roughly 30 situations, weekdays and shapes examined gave a graded short effect that stands out from chance (F4, F5).
 097-01_high-close-up-day-fade_1d: 2 ideas (2 explorations)
