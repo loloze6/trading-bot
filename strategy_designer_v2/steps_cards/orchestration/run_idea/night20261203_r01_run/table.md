@@ -19,21 +19,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 097-01.b1_sharp-fall-continues-more-coins | 097-01_agitated-rise-sharp-fall-continues | plan | inconclusive (+1.22) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The test already used every coin and fold, sharp 3-day falls in rising agitated markets do not extend beyond the coins' drift at any horizon (F3, F6), deeper falls rebound rather than decline further (F1, F2), and no coin or period shows it on enough cases to test (F5).; 7.g: no ideas: In rising agitated markets, no short-side pattern stands out from chance across the angles examined. The only effect that clears the bar is that coins near their 20-day high or after a strong 3-day rise keep rising (F2), which is a long effect outside this research's short-only box. The brief's sharp-fall continuation remains weak and ungraded (F3, F4), well below a size worth trading. | 1.05 | 9.1 |
 | 097-02.b1_peak-drop-extends-more-coins | 097-02_drop-from-recent-peak-extends | plan | inconclusive (-1.85) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: the theme's effect is not in the data. The few-day drop does not grade the fall that follows at any horizon from 3 to 20 days or with any peak length from 5 to 20 days (F2, F3). The weak slope comes only from coins at their recent high keeping on rising (F1). It changes sign between windows, years and coins (F4). The test already used all the data there is (F6).; 7.g: no ideas: Across about 40 feature, horizon, weekday and year angles in rising agitated bars, no short-side pattern stands out from chance. Sharp drops neither keep falling nor grade with depth (F1, F2), and the only near-significant effect is long-side rise continuation, which the map already holds and which rests on 2021 and XRP alone (F3, F4). | 1.05 | 9.7 |
 | 097-03.b1_swing-jump-decline-more-coins | 097-03_fall-swing-jump-extends-decline | plan | inconclusive (+1.74) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The tested idea already uses all the available data (F6), and the effect does not grow with the swing jump (F1) or with the depth of the fall (F2). It does not show at any other horizon (F3), and it changes sign between windows, years and coins without a clear part where it holds (F4, F5).; 7.g: no ideas: I looked at the tested idea's swing jump, at 2- to 10-day falls on four horizons, and at close position, range, volume, distance from the 20-day high, weekday, window and year. In rising agitated markets none of them graded a further short-side decline beyond what chance gives across that many angles (F4–F6), and the coins drifted up more than usual there (F2, F3). | 1.12 | 9.3 |
+| 064-01.g2.c2.b1.b1_grown-volume-short-only | 064-01.g2.c2.b1_volume-growth-fades-more-coins | plan | no effect (-1.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c2.b1.b1.c1_grown-volume-after-pullback, 064-01.g2.c2.b1.b1.c2_crowded-coin-s-pullback-extends; 7.g: no ideas: Across 32 feature-by-horizon splits, the weekday returns and the regime-age buckets, no short-side pattern in rising agitated markets reached |t| 2 (the best being wide days at t -1.80 and high volatility at t -1.71). The only patterns that stand out are long-side and continuation, which the regime map already holds in rising agitated (034-01, 034-01.e1, 038-02). | 1.23 | 9.5 |
+| 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | 064-01.g2.c2.b1_volume-growth-fades-more-coins | plan | not observable (+3.57) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins; 7.g: no ideas: I looked at about 40 feature, horizon and regime combinations (the forecast's volume growth, recent return, nearness to the high, range and its widening, close position, volume spikes, upper wicks, weekdays, years, and the book's position size). No short-side pattern in rising agitated markets cleared t 2 apart from nearness to the high, which the map already holds and which is not specific to this regime. With that many angles, nothing stands out from chance. | 1.16 | 9.4 |
+| 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins | 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | plan | not observable | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: no ideas: The plan needs at least 30 cases on 30 distinct days, but the tested idea already ran on every available coin and fold and gave 31 cases on only 15 distinct days. No other bar size or coin set adds grid days, because the windows are about four months and the horizon is 40 days, so no available data could give the plan's minimum.; 7.g: no ideas: Nothing stands out in rising agitated markets for short positions. Across 33 feature-horizon tests (recent returns, volume growth and spikes, volatility level and ratio, distance from the high, close location, bar width, stretch, by year and coin), only one reached p = 0.02, about what chance alone would give, and the volume signal itself leans toward rises (F2). | 1.15 | 9.7 |
 
 ## Consumption
-15 ideas, 16.47 USD, 162.1 minutes in all.
+18 ideas, 20.01 USD, 190.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.50 | 8.5 |
-| step4_backtest | 0.00 | 115.7 |
-| step5_verdict | 2.95 | 10.2 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 3.76 | 9.9 |
+| step4_backtest | 0.00 | 134.0 |
+| step5_verdict | 3.53 | 12.1 |
+| step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.48 | 11.9 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.1 |
+| step7_7.g | 5.66 | 15.0 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.a | 0.97 | 2.6 |
 | step7_7.b | 3.93 | 10.5 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 1.61 | 4.2 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.c | 2.16 | 5.5 |
 | similarity_check | 0.00 | 0.1 |

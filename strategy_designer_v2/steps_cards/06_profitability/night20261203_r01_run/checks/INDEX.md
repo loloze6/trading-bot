@@ -1,5 +1,7 @@
 064-01.g2.c1_early-phase-volume-growth-fades_1d: not profitable enough [Sharpe -0.523; Sharpe minus holding's Sharpe -0.8732; Calmar -0.3274]
 064-01.g2.c2.b1.b1_grown-volume-short-only_1d: not profitable enough [Sharpe -0.8413; Sharpe minus holding's Sharpe -1.152; Calmar -0.4521]
+064-01.g2.c2.b1.b2.a1_volume-fade-all-coins_1d: not profitable enough [Sharpe -0.7206; Sharpe minus holding's Sharpe -1.031; Calmar -0.4514]
+064-01.g2.c2.b1.b2_grown-volume-forty-day-fade_1d: not profitable enough [Sharpe -0.7206; Sharpe minus holding's Sharpe -1.031; Calmar -0.4514]
 064-01.g2.c2.b1_volume-growth-fades-more-coins_1d: not profitable enough [Sharpe -0.7268; Sharpe minus holding's Sharpe -1.037; Calmar -0.4562]
 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d: not profitable enough [Sharpe -0.01844; Sharpe minus holding's Sharpe -0.3287; Calmar -0.1965]
 064-01.g2.c2_volume-growth-fades-over-weeks_1d: not profitable enough [Sharpe -0.7268; Sharpe minus holding's Sharpe -1.037; Calmar -0.4562]

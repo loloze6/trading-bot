@@ -1047,5 +1047,215 @@
         "seconds": 62.7
       }
     }
+  },
+  {
+    "idea": "064-01.g2.c2.b1.b1_grown-volume-short-only",
+    "backtest": "064-01.g2.c2.b1.b1_grown-volume-short-only_1d",
+    "parent": "064-01.g2.c2.b1_volume-growth-fades-more-coins",
+    "cost": 1.2266,
+    "step3": "plan",
+    "category": {
+      "information": "volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 480,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.03)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "064-01.g2.c2.b1.b1.c1_grown-volume-after-pullback, 064-01.g2.c2.b1.b1.c2_crowded-coin-s-pullback-extends",
+      "7.g": "no ideas: Across 32 feature-by-horizon splits, the weekday returns and the regime-age buckets, no short-side pattern in rising agitated markets reached |t| 2 (the best being wide days at t -1.80 and high volatility at t -1.71). The only patterns that stand out are long-side and continuation, which the regime map already holds in rising agitated (034-01, 034-01.e1, 038-02)."
+    },
+    "finished_at": "2026-12-03T02:43:25Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0824,
+        "seconds": 24.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 360.4
+      },
+      "step5_verdict": {
+        "usd": 0.1928,
+        "seconds": 38.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.4076,
+        "seconds": 64.2
+      },
+      "step7_7.c": {
+        "usd": 0.5438,
+        "seconds": 80.5
+      }
+    }
+  },
+  {
+    "idea": "064-01.g2.c2.b1.b2_grown-volume-forty-day-fade",
+    "backtest": "064-01.g2.c2.b1.b2_grown-volume-forty-day-fade_1d",
+    "parent": "064-01.g2.c2.b1_volume-growth-fades-more-coins",
+    "cost": 1.1611,
+    "step3": "plan",
+    "category": {
+      "information": "volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "months",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 960,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable (+3.57)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.a": "064-01.g2.c2.b1.b2.a1_volume-fade-all-coins",
+      "7.g": "no ideas: I looked at about 40 feature, horizon and regime combinations (the forecast's volume growth, recent return, nearness to the high, range and its widening, close position, volume spikes, upper wicks, weekdays, years, and the book's position size). No short-side pattern in rising agitated markets cleared t 2 apart from nearness to the high, which the map already holds and which is not specific to this regime. With that many angles, nothing stands out from chance."
+    },
+    "finished_at": "2026-12-03T02:51:47Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0919,
+        "seconds": 29.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 367.0
+      },
+      "step5_verdict": {
+        "usd": 0.1991,
+        "seconds": 40.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.4781,
+        "seconds": 58.2
+      },
+      "step7_7.g": {
+        "usd": 0.392,
+        "seconds": 61.0
+      }
+    }
+  },
+  {
+    "idea": "064-01.g2.c2.b1.b2.a1_volume-fade-all-coins",
+    "backtest": "064-01.g2.c2.b1.b2.a1_volume-fade-all-coins_1d",
+    "parent": "064-01.g2.c2.b1.b2_grown-volume-forty-day-fade",
+    "cost": 1.1508,
+    "step3": "plan",
+    "category": {
+      "information": "volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "months",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 960,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.a": "no ideas: The plan needs at least 30 cases on 30 distinct days, but the tested idea already ran on every available coin and fold and gave 31 cases on only 15 distinct days. No other bar size or coin set adds grid days, because the windows are about four months and the horizon is 40 days, so no available data could give the plan's minimum.",
+      "7.g": "no ideas: Nothing stands out in rising agitated markets for short positions. Across 33 feature-horizon tests (recent returns, volume growth and spikes, volatility level and ratio, distance from the high, close location, bar width, stretch, by year and coin), only one reached p = 0.02, about what chance alone would give, and the volume signal itself leans toward rises (F2)."
+    },
+    "finished_at": "2026-12-03T03:00:27Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0857,
+        "seconds": 27.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 365.3
+      },
+      "step5_verdict": {
+        "usd": 0.1842,
+        "seconds": 34.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.3867,
+        "seconds": 62.2
+      },
+      "step7_7.a": {
+        "usd": 0.4942,
+        "seconds": 89.3
+      }
+    }
   }
 ]

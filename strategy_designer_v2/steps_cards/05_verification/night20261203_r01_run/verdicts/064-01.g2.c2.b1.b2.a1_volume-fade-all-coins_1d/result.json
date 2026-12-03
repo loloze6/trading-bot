@@ -1,0 +1,31 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-direction 40-bar excess return",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on |forecast| > 0",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 31,
+    "distinct days": 15
+  },
+  "decided_by": "the plan's minimum of 30 cases on at least 30 distinct days is not reached",
+  "reading": "Cases are grid bars (positions 0, 40, 80... of each window with a full 40-bar return inside it) with forecast < 0, the drift is the coin's mean 40-bar grid return over all its windows, and the t is the weighted mean over its day-clustered standard error (weighted deviations summed per day, G/(G-1) correction); the plan's minimum counts are reported as not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1480,
+    "in_regime": 1480,
+    "share": 1.0,
+    "passed": true
+  }
+}

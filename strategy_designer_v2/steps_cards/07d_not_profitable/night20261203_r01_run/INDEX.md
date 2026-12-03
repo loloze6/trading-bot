@@ -1,5 +1,7 @@
 064-01.g2.c1_early-phase-volume-growth-fades_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 064-01.g2.c2.b1.b1_grown-volume-short-only_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+064-01.g2.c2.b1.b2.a1_volume-fade-all-coins_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+064-01.g2.c2.b1.b2_grown-volume-forty-day-fade_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 064-01.g2.c2.b1_volume-growth-fades-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 064-01.g2.c2_volume-growth-fades-over-weeks_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
