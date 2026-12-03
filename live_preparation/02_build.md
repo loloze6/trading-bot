@@ -81,3 +81,19 @@ cycle, the shape `paper` and `live` use). The cycle's code (scales, targets, ord
 **Proof so far:** a small run (2 strategies, 2 coins, windows w28 and w29), hour by hour and with 2 workers: 17 of 17
 files byte-identical (records, trades, scales, coins, account; `session.json` apart from its start time); kept as a
 test. The full proof (Tests 1 and 2 rerun in parallel, compared file by file with their hour-by-hour runs) once they end.
+
+## Test 1 (2026-12-03): the research reproduced, v8's 15 strategies on 12 coins, windows w27 to w30
+Run in parallel (3 workers), 29.5 minutes: `trading-bot/live_runs/test1_v8_12coins_w27-w30/` (its summary committed;
+the sessions on the machine). The account: 10,000 → 12,511.49 USD.
+| Check | Result | Tolerance (written before) | Verdict |
+|---|---|---|---|
+| P1 decisions | 720 of 720 records (180 instances x 4 windows) identical to the research's common records, line by line | exact | pass |
+| P2 positions | the largest gap left: 0.4999 of a step (XRPUSD) | at most 0.5 | pass |
+| P3, each day | 483 days; the largest daily difference 0.000245, the mean 0.000022 | at most 0.0005 | pass |
+| P3, cumulative | the account +25.16 %, rule 6 +23.94 %: 1.22 points | at most 0.5 point | **fail** |
+**Why P3's cumulative check fails (measured):** the account nets the orders of the strategies on each coin; it traded
+466,994 USD against 566,493 USD for the records' own trades at their scale (82 %), and so paid 505.6 USD of fees and
+slippage against 617.1 USD: 111.5 USD saved, 1.11 % of the start, in the account's favour. The rest (about 0.1 point)
+is rounding. The tolerance's reasoning ("the netted fees only lower the account's costs") was right in direction but
+did not size the effect; the result stays a fail against the tolerance written before the run. Proposed to the
+operator: P3 against rule 6 recomputed with the account's own costs, so that only rounding remains.
