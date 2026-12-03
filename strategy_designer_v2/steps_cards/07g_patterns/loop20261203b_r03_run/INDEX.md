@@ -1,3 +1,4 @@
+087-01.b1_scaled-burst-continues-more-coins_1d: 0 ideas, 1 discoveries (2 explorations)
 087-02_agitated-push-off-low-continues_1d: 0 ideas, 2 discoveries (2 explorations)
 102-01_closeness-to-mean-in-swings_1d: no ideas: Across ten bar features, five grid offsets, coins, windows and weekdays in only 115 independent rising-agitated cases on three coins, nothing stood clearly apart from chance. The best candidate, a rising short-term volatility ratio (t 2.02), weakened at other grid offsets and failed on XMR and in w17.
 103-01_wide-range-day-rise_1d: 1 ideas (2 explorations)

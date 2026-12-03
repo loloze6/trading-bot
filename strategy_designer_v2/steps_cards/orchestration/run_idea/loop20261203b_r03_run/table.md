@@ -22,22 +22,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 104-03_wide-three-day-fall-rebound | - | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-03.b1_wide-three-day-rise-continues; 7.g: 104-03.g1_wide-three-day-rise-continuation | 1.05 | 11.6 |
 | 103-04_wide-day-low-close-rise | - | plan | no effect (-0.81) | not profitable enough (failed: Calmar) | - | 7.c: 103-04.c1_wide-up-day-continues, 103-04.c2_wide-high-close-day-continues; 7.g: no ideas: Across range width, close location, 1-, 5- and 20-day returns, distance to the 20-day high and low, volatility, volume, weekday, year and coin, nothing stood out after counting how many angles I looked at. The only p < 0.05 pattern (nearness to the 20-day high, F3) disappears on the other grid offsets and is already held in this regime, so the brief's wide-day effect is not in this data. | 1.08 | 11.3 |
 | 104-04_wide-three-day-rise-continues | - | plan | inconclusive (+2.70) | not profitable enough (failed: Calmar) | - | 7.b: 104-04.b1_wide-three-day-rise-more-coins; 7.g: 104-04.g1_agitated-uptrend-volume-burst-continuation | 0.98 | 11.3 |
+| 087-01.b1_scaled-burst-continues-more-coins | 087-01_agitated-rise-scaled-burst-continues | plan | no effect (+0.61) | profitable enough | - | 7.c: 087-01.b1.c1_scaled-push-continues-five-days; 7.e: 087-01.b1.e1_scaled-burst-five-day-continuation; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.68 | 13.1 |
 
 ## Consumption
-18 ideas, 14.65 USD, 179.3 minutes in all.
+19 ideas, 16.33 USD, 192.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.59 | 8.2 |
-| step4_backtest | 0.00 | 118.1 |
-| step5_verdict | 2.62 | 9.1 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.e | 0.42 | 1.5 |
-| step7_7.d | 1.01 | 3.0 |
-| step7_7.c | 1.56 | 4.3 |
+| step3_plan | 2.74 | 9.1 |
+| step4_backtest | 0.00 | 126.3 |
+| step5_verdict | 2.81 | 9.7 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.e | 1.01 | 2.8 |
+| step7_7.d | 1.01 | 3.1 |
+| step7_7.c | 1.92 | 5.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.g | 3.71 | 8.3 |
+| step7_7.g | 4.11 | 9.4 |
 | step7_7.b | 2.74 | 7.5 |
 | similarity_check | 0.00 | 0.3 |
 | common_record | 0.00 | 15.2 |
