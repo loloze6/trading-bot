@@ -7,6 +7,7 @@
 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation_1d: 2 ideas (2 explorations)
 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
+063-01.d2.e1.e1.e1.e2.e2.e1_calm-big-day-five-days_1d: 1 ideas (2 explorations)
 063-01.d2.e1.e1.e1.e2.e2_calm-big-day-rise-continues_1d: 2 ideas (2 explorations)
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: 2 ideas (2 explorations)
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: 2 ideas (2 explorations)

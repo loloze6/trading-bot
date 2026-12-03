@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move of the cases (return minus coin's mean 5-bar return)",
+    "value": 0.007545772878530055,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.7781331992551935
+    },
+    "threshold": "t >= 2 over at least 30 case-days to confirm (with slope > 0); t <= -2 over at least 30 case-days to reject"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of per-case unusual 5-bar move on the forecast",
+    "value": 0.0016062499597180062,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 166,
+    "cases": 301
+  },
+  "decided_by": "The main measure's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.778 (below 1), 166 cases (30 needed).",
+  "reading": "A case is a bar at positions 0, 5, 10, ... of each window with forecast > 0 and a close 5 bars later in the same window, the coin's drift is the mean 5-bar return on the same grid over all its windows, the t uses a standard error clustered by UTC day (case deviations summed per day), and the plan's 'fewer than 30 case-days' is reported as 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.778 (below 1), 166 cases (30 needed)",
+    "t_in_idea_direction": 0.7781331992551935,
+    "cases": 166
+  }
+}
