@@ -8,3 +8,4 @@
 104-01_up-day-no-dip-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 104-02_up-day-open-at-low_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 105-01_range-bottom-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+106-01_down-day-range-bottom-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)

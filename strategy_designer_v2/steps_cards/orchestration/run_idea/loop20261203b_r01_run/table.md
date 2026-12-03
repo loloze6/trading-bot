@@ -16,21 +16,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 102-03_range-low-sweep-reclaim | - | plan | no effect (-0.91) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 102-03.c1_low-close-next-day-rebound, 102-03.c2_range-scaled-fall-next-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 4.52 | 26.1 |
 | 104-01_up-day-no-dip-rise | - | plan | no effect (-0.24) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: no ideas: In choppy agitated markets the depth of an up day's early dip predicts nothing graded or consistent at any horizon from 1 to 10 days (F1, F2), and neither close location nor up days as a group give an effect on the theme (F3–F5), so the theme's effect is not in the data.; 7.g: no ideas: Across the dip, the close location, wicks, range, recent returns, volume, the weekday, the grid offsets and the book's days, the only steady pattern is the low-close rebound (F2), which is weak and already held in choppy agitated long; everything else changes sign with the grid or stands alone among many angles (F1, F3, F5). | 1.07 | 12.0 |
 | 104-02_up-day-open-at-low | - | plan | inconclusive (+2.09) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.b: 104-02.b1_open-at-low-next-day-rise; 7.g: 0 ideas, 2 discoveries (3 explorations) | 1.45 | 11.9 |
+| 105-01_range-bottom-close-rebound | - | plan | no effect (+0.96) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 105-01.c1_five-day-range-bottom-bounce, 105-01.c2_ten-day-range-bottom-rebound; 7.g: 0 ideas, 1 discoveries (3 explorations) | 1.26 | 11.0 |
+| 106-01_down-day-range-bottom-rebound | - | plan | inconclusive (+1.00) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 106-01.b1_range-floor-rebound-more-coins, 106-01.b2_deep-down-day-rebound; 7.g: 106-01.g1_choppy-agitated-sharp-fall-next-day-rebound | 1.11 | 11.0 |
+| 106-02_down-day-range-push-rebound | - | missing-components | - | - | - | - | 0.08 | 0.4 |
 
 ## Consumption
-12 ideas, 14.03 USD, 116.8 minutes in all.
+15 ideas, 16.47 USD, 139.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.46 | 7.9 |
-| step4_backtest | 0.00 | 69.0 |
-| step5_verdict | 1.72 | 5.7 |
-| step6_check | 0.00 | 0.3 |
+| step3_plan | 1.72 | 9.3 |
+| step4_backtest | 0.00 | 83.8 |
+| step5_verdict | 2.12 | 7.1 |
+| step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 1.18 | 2.9 |
+| step7_7.d | 1.18 | 3.0 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 4.53 | 16.9 |
-| step7_7.g | 3.54 | 9.0 |
-| step7_7.b | 1.60 | 4.4 |
+| step7_7.c | 4.93 | 17.9 |
+| step7_7.g | 4.50 | 11.5 |
+| step7_7.b | 2.02 | 5.5 |
 | similarity_check | 0.00 | 0.2 |
