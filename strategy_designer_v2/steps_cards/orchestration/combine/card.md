@@ -45,6 +45,44 @@ agitated").
 **Parked** (topic 53, option D): moving the money each day to the strategies that hold a position that day (more
 capital used, weights changing every day).
 
+## Open points
+**Rule 5 "box of the day"** (the operator's remark, 2026-12-03; measured, not adopted:
+`../../runs/RULE5_BOX_OF_THE_DAY_RUN.md`; built as an option, `combine.RULE5_BOX_OF_THE_DAY`, the default being the
+rule in force). **Measured on v8's 15 strategies:** Sharpe 2.22 against 2.16, but +77.4 % a year at a 20 % fall against
++80.1 %, better in 17 of 32 windows (all 14 falling ones, 3 of the 18 others), the same from 2022; the builder
+recommends not adopting it (the run's reading); the operator decides.
+- **In plain words:** a strategy's share of a coin's money is set by the box it is trading in today, not by the most
+  crowded box it can ever trade in. Today, a strategy placed in "falling calm long" (10 strategies in v8) runs at 0.1
+  every day, even on a "rising agitated short" day where it may be one of two; with the proposed rule it runs at 1/2
+  that day, and 1/10 only on its "falling calm long" days.
+- **The rule:** on each coin-day, the strategy's weight is 1 ÷ the number of portfolio strategies placed (rule 1) in
+  the box it trades that day. Its counts are rule 1's and rule 4's, the same as today's: only the box read changes.
+- **Which regime:** the coin's own, at the previous day's close (the close the position earning that day was decided
+  on), read from the record's regime columns: the same states the strategy's own regime filter used to decide
+  (`../../common/regime.md`, the regime's contract), and the same box the box reader and the portfolio's analysis give
+  that day's return ("the position held at a day's close earns the next day's return").
+- **Which side:** the side of the position held at that close.
+- **A day with no position at that close:** its weight would multiply a return of 0 for a daily strategy; an hourly
+  strategy can open and close inside the day, so it still has a weight: its fixed one (below).
+- **A day outside its boxes** (an unknown regime, or a box rule 1 did not place it in, under 10 % of its days, where
+  it still trades): **its fixed weight, the weight of its most crowded box** (today's rule). The simplest standard:
+  one fallback for every day outside its boxes; it never gives a strategy more money in a box nobody counted it in
+  (1 ÷ the number placed there could be 1 ÷ 0).
+- **Why this cannot leak:** day d's weight reads the box at d-1's close: the coin's regime there is computed from
+  closes up to that bar (`regime.py`: rolling means and medians ending at the bar), the position is the one decided at
+  that close; the box counts are rule 1's, read on the whole record exactly as today's fixed weights are. Confirmed in
+  code by the run (the regime of a day recomputed from closes up to that day only: the same; `combine.day_boxes`).
+- **What it changes elsewhere if adopted:** the version records `box_weights` per strategy (`update.py` writes and
+  `measure_again` reads them); the final test (`final_test.py`), the portfolio's analysis (contributions) and A8's
+  additions read today only the fixed weights: they would read the day weights too before a version is built with it.
+- **Relation to topic 53, option D (parked):** related, not the same. Option D moves the money each day to the
+  strategies **that hold a position that day**, whoever they are (the weight depends on the other strategies'
+  positions, a quantity that changes daily and that no count on this card fixes). "Box of the day" keeps rule 5's
+  count (the strategies **placed** in a box, fixed when the version is built): the weight changes only when the
+  coin's regime or the position's side changes, not when another strategy enters or leaves. A box with ten strategies
+  placed and one in a position that day still gives it 1/10 (option D would give it all). It is option D's first,
+  smaller step: the money follows the box, not the positions.
+
 ## Versions by rule, on the common records (`../../common/data_use.md`, steps 10 to 12; built 2026-11-26)
 Once `data_use.md` runs (a run whose `orchestration/loop/<run>/data_use.json` says `"version": 2`), no person builds
 or judges a version: three rules do.

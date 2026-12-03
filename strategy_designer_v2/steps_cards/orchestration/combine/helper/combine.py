@@ -26,6 +26,12 @@ RELATED = 0.6                  # rule 4: correlation in size at or above it, on 
                                # bet. PROVISIONAL (operator, 2026-12-01): to be confirmed on the unseen coins before it is
                                # fixed; if it does not hold there, 0.5 stays (the card, rule 4)
 MIN_DAYS = 365                 # under a year of days of the shared boxes in common: not comparable (common/measures.md)
+# Rule 5's two forms (the card, rule 5 and open points). FIXED, in force: one weight per strategy, 1 / the number of
+# strategies in its most crowded box, on every day. BOX_OF_THE_DAY (the operator's remark, 2026-12-03; measured, not
+# adopted): on each coin-day, 1 / the number of strategies placed in the box it trades that day (the coin's regime at
+# the previous close, the side of the position held then); on a coin-day in none of its boxes (no position at the
+# previous close, an unknown regime, or a box rule 1 did not place it in) the fixed weight.
+RULE5_FIXED, RULE5_BOX_OF_THE_DAY = "fixed", "box of the day"
 
 
 def coin_day_regimes(r, records="", data=None):
@@ -118,6 +124,38 @@ def choose(books, cells, related=None, step5=None):
     return weights, {k: boxes[k] for k in chosen}, crowd, log
 
 
+def box_weights(boxes, crowd):
+    """Rule 5 in its "box of the day" form: each strategy's weight in each box it is placed in, 1 / the number of
+    strategies placed in that box ({key: {(regime, side): weight}}; `boxes`, `crowd`: choose's)."""
+    return {k: {b: 1 / crowd[b] for b in bs} for k, bs in boxes.items()}
+
+
+def day_boxes(rec):
+    """A record per coin and day (inside a window, deduplicated as per_coin reads it): its return, the position held
+    at the previous close (`prev_position`) and the coin's regime at the previous close (`prev_regime`, None when
+    unknown or when the record has no previous day), as the portfolio's analysis reads a coin-day's box.
+    Why this cannot leak: the box of day d's return is read at d-1's close, from the record's regime columns (each
+    bar's states from closes up to that bar, common/regime.md) and the position decided at that close."""
+    b = bx.coin_days(rec)
+    if b is None:
+        return None
+    at = pd.Series(bx.day_regimes(b, rec, bx.DATA).to_numpy(), index=pd.MultiIndex.from_arrays([b.coin, b.day]))
+    at = at[~at.index.duplicated()]
+    b["prev_regime"] = at.reindex(pd.MultiIndex.from_arrays([b.coin, b.day - pd.Timedelta(days=1)])).to_numpy()
+    g = b.groupby(["coin", "window"])
+    b["ret"] = g.value.pct_change()
+    b["prev_position"] = g.position.shift(1)
+    return b.set_index(["day", "coin"])[["ret", "position", "prev_position", "prev_regime"]]
+
+
+def day_weight(d, fixed, in_box):
+    """Each coin-day's weight under rule 5's "box of the day" form: in_box[(regime, side)] for the box of the
+    position held at the previous close, else `fixed` (the most crowded box's weight)."""
+    side = np.where(d.prev_position > 1e-9, "long", np.where(d.prev_position < -1e-9, "short", None))
+    return pd.Series([in_box.get((p, s), fixed) if s is not None and isinstance(p, str) else fixed
+                      for p, s in zip(d.prev_regime, side)], index=d.index)
+
+
 def coin_returns(r, records=""):
     """A book's return and position per coin and day: its in-sample record, or with records="unseen_coins" its
     unseen-coins record (None when it has none)."""
@@ -128,12 +166,22 @@ def coin_returns(r, records=""):
     return b.set_index(["day", "coin"])[["ret", "position"]]
 
 
-def per_coin(weights, rows, records=""):
+def per_coin(weights, rows, records="", day_weights=None):
     """Rule 6, coin by coin: the weighted sum of the books' returns on each of the portfolio's coin-days (a coin and a
     day for which at least one book has a return). Also how often, coin-day by coin-day, the weighted positions add up
-    to more than one full position."""
+    to more than one full position. `day_weights` (box_weights): rule 5 in its "box of the day" form, each coin-day's
+    weight read by day_weight (`weights` then gives the fixed weight used outside the strategy's boxes), and the
+    positions read as held during the day (at the previous close); none: the fixed weights (rule 5 in force)."""
     ret, pos = [], []
     for k, w in weights.items():
+        if day_weights is not None:
+            d = day_boxes(STEPS / "04_backtest" / rows[k]["run"] / records / "backtests" / rows[k]["id"])
+            if d is None:
+                continue
+            d = d[~d.index.duplicated()]
+            wd = day_weight(d, w, day_weights.get(k, {}))
+            ret.append((d.ret * wd).rename(k)); pos.append((d.prev_position.abs() * wd).rename(k))
+            continue
         cr = coin_returns(rows[k], records)
         if cr is None:
             continue
@@ -143,10 +191,10 @@ def per_coin(weights, rows, records=""):
     return R.sum(axis=1, min_count=1).dropna(), (P.sum(axis=1) > 1 + 1e-9).mean()
 
 
-def portfolio(weights, rows, records=""):
+def portfolio(weights, rows, records="", day_weights=None):
     """Rule 6: coin by coin, the weighted sum of the books' returns; then the mean over the coins of that day. Also the
-    overlap share (per_coin)."""
-    coin_day, over = per_coin(weights, rows, records)
+    overlap share (per_coin; `day_weights`: rule 5's "box of the day" form)."""
+    coin_day, over = per_coin(weights, rows, records, day_weights)
     return coin_day.groupby(level="day").mean().dropna(), over
 
 
