@@ -23,9 +23,9 @@ let it send real orders?**
 ## What is missing: three mechanisms, built in this order
 | # | Mechanism | In plain words | Card | Status |
 |---|---|---|---|---|
-| 1 | **Size** | one number that multiplies every position: 1 as in the research, 0.5 half, 2 double | `03_size.md` | specified, to approve |
-| 2 | **Safety stop** | if the account falls X % below its highest value, the bot closes everything and stops; only the operator restarts it | `03_safety_stop.md` | to write |
-| 3 | **`live` mode** | the bot sends its orders to Kraken: the trading key, an order refused or partly filled, a switch at launch against sending by mistake | `03_live_mode.md` | to write (open from stage 2, `02_modes.md`) |
+| 1 | **Size** | one number that multiplies every position: 1 as in the research, 0.5 half, 2 double | `03_size.md` | built 2026-12-04 |
+| 2 | **Safety stop** | if the account falls X % below its highest value, the bot closes everything and stops; only the operator restarts it | `03_safety_stop.md` | built 2026-12-04 |
+| 3 | **`live` mode** | the bot sends its orders to Kraken: the trading key, an order refused or partly filled, a switch at launch against sending by mistake | `03_live_mode.md` | specified, to approve |
 
 ## After these three: what can be launched
 | Mode | Can run today | After the three mechanisms | Still needed before it runs for real |
@@ -37,7 +37,7 @@ let it send real orders?**
 
 ## Operational cases
 What the bot does in each case while it runs (a stop, a crash, a control, a change of setting or of portfolio):
-`03_operations.md` (proposed, to approve).
+`03_operations.md` (agreed and built 2026-12-04, except what comes with `live` mode and hosting).
 
 ## Clean-up proposed (2026-12-03; done only on the operator's go)
 The audit of stage 2's work against the card standard. Fixed already (documentation only): stale statuses in
@@ -65,3 +65,5 @@ scripts: `parameters/`.
 |---|---|---|---|
 | 2026-12-03 | This stage builds mechanisms, not values | the operator | "This session should not focus on parametization of the bot, but on building the mechanism" |
 | 2026-12-03 | Three mechanisms, in this order: size, safety stop, `live` mode | the operator | "Yes go" |
+| 2026-12-04 | The size built | the operator | "Yes go, build the size" |
+| 2026-12-04 | The operational cases agreed; the safety stop, `SIGTERM` and the lock built | the operator | "Please implement the changes then" |

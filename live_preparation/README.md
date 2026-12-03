@@ -32,9 +32,9 @@ report (`02_report.md`) closes a session.
 | `02_backtest_mode.md`, `02_mock_mode.md`, `02_paper_mode.md` | the first three modes | built |
 | `02_build.md`, `02_report.md` | stage 2's build with its proofs; the session's report | records |
 | `03_bot_parameters.md` | stage 3: the mechanisms that let the bot be set (size, safety stop, `live` mode); clean-up proposed; values measured for later | in progress |
-| `03_size.md` | one number multiplying every position | built, proof in the card |
-| `03_operations.md` | what the bot does in every operational case | proposed, to approve |
-| `03_safety_stop.md` | close everything at a fall from the highest value | specified, to approve |
+| `03_size.md` | one number multiplying every position | built 2026-12-04, proof in the card |
+| `03_operations.md` | what the bot does in every operational case | agreed, built 2026-12-04 (except `live` and hosting) |
+| `03_safety_stop.md` | close everything at a fall from the highest value; `SIGTERM`; one process per run | built 2026-12-04, proof in the card |
 | `03_live_mode.md` | orders sent to Kraken | specified, to approve |
 | `05_mock_paper_trading.md` | stage 5: the mocked fast-forward month | open |
 
@@ -43,4 +43,4 @@ report (`02_report.md`) closes a session.
 |---|---|
 | `funding/` | stage 1's scripts, fetched data and outputs |
 | `parameters/` | stage 3's measurements for later values (coin sets, rounding by account size, Kraken's steps on 2026-12-03) |
-| `size_proof/` | the size's proof: the run and the comparison |
+| `size_proof/`, `safety_stop_proof/` | each mechanism's proof: the run and the comparison |

@@ -267,3 +267,107 @@ def test_a_paper_run_decides_on_the_clock_and_replays_identically(tmp_path):
     assert not coins["sent"].any()
     assert (coins["order"] != 0).any(), "no order computed: the test proves little"
     assert proof(run.run_dir, "paper")
+
+
+# ---- the safety stop, the lock, SIGTERM (live_preparation/03_safety_stop.md, 03_operations.md) ---------------------
+@pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
+@pytest.mark.parametrize("stop_fall", [0, 1, -0.1, "x", True, None])
+def test_a_stop_fall_not_between_0_and_1_is_refused(tmp_path, stop_fall):
+    _portfolio(tmp_path, ["BTCUSD"], [])
+    p = tmp_path / "portfolio.json"
+    p.write_text(json.dumps({"stop_fall": stop_fall, "coins": ["BTCUSD"],
+                             "strategies": [{"config": "strategies/s.json", "bar": "1d", "weight": 0.1}]}))
+    with pytest.raises(pf.PortfolioError) as e:
+        pf.load(p)
+    assert "stop_fall" in str(e.value)
+
+
+@pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
+def test_no_stop_fall_means_no_safety_stop(tmp_path):
+    p = pf.load(_portfolio(tmp_path, ["BTCUSD"], [{"config": "strategies/s.json", "bar": "1d", "weight": 0.1}]))
+    assert p.stop_fall is None
+
+
+def test_the_safety_stop_trips_at_the_fall_and_remembers_the_highest(tmp_path):
+    from live import safety
+    s = safety.SafetyStop(tmp_path, 0.2)
+    assert not s.check("h1", 10_000) and not s.check("h2", 11_200) and not s.check("h3", 9_000)  # 19.6 %: not yet
+    assert safety.SafetyStop(tmp_path, 0.2).highest == 11_200          # a restart does not forget the highest
+    assert s.check("h4", 8_960)                                         # 20 % below 11,200
+    stopped = json.loads((tmp_path / "stopped.json").read_text())
+    assert stopped["hour"] == "h4" and stopped["highest"] == 11_200 and stopped["fall"] == pytest.approx(0.2)
+    with pytest.raises(safety.RunStopped):
+        safety.refuse_if_stopped(tmp_path)
+
+
+def test_one_process_per_run(tmp_path):
+    import os
+    import subprocess
+    from live import safety
+    (tmp_path / "run.lock").write_text(str(os.getppid()))              # another process, alive
+    with pytest.raises(RuntimeError, match="already running"):
+        safety.RunLock(tmp_path).__enter__()
+    dead = subprocess.run([sys.executable, "-c", "import os; print(os.getpid())"], capture_output=True, text=True)
+    (tmp_path / "run.lock").write_text(dead.stdout.strip())            # a process that died: taken over
+    with safety.RunLock(tmp_path):
+        assert (tmp_path / "run.lock").read_text() == str(os.getpid())
+    assert not (tmp_path / "run.lock").exists()
+
+
+def _small_paper(tmp_path, stop_fall=None):
+    folder = tmp_path / "pf"
+    (folder / "strategies").mkdir(parents=True, exist_ok=True)
+    doc = json.loads((V8 / "portfolio.json").read_text())
+    keep = [s for s in doc["strategies"] if Path(s["config"]).name.startswith("018-05")]
+    for s in keep:
+        shutil.copyfile(V8 / s["config"], folder / s["config"])
+    extra = {"stop_fall": stop_fall} if stop_fall else {}
+    (folder / "portfolio.json").write_text(json.dumps(dict(doc, coins=["BTCUSD"], strategies=keep, **extra)))
+    return folder / "portfolio.json"
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_BTCUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(600)
+def test_sigterm_is_a_clean_stop(tmp_path):
+    import os
+    import signal
+    from live.portfolio_paper import PaperRun
+    clock = Clock("2025-05-20 14:20:07")
+    sleeps = []
+
+    def sleep(seconds):
+        clock.sleep(seconds)
+        sleeps.append(seconds)
+        if len(sleeps) == 5:
+            os.kill(os.getpid(), signal.SIGTERM)                        # a host's stop, during the 5th wait
+    run = PaperRun(_small_paper(tmp_path), "paper", ClockedKraken(clock),
+                   lambda: {"total": 10_000.0, "positions": {"BTCUSD": 0.0}}, {"BTCUSD": 0.0001},
+                   clock=clock, sleep=sleep, root=tmp_path / "runs")
+    try:
+        run.run(max_cycles=48)
+    finally:
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
+    assert run.stopped and 0 < run.cycles < 48
+    assert "Stopped: the records closed" in (run.run_dir / "summary.md").read_text()
+    assert not (run.run_dir / "run.lock").exists()
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_BTCUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(600)
+def test_the_safety_stop_stops_a_paper_run_and_its_restart_is_refused(tmp_path):
+    from live import safety
+    from live.portfolio_paper import PaperRun
+    clock = Clock("2025-05-20 14:20:07")
+    totals = iter([10_000.0, 10_000.0, 10_500.0, 9_000.0, 8_300.0] + [8_000.0] * 100)   # 8,300: 21 % below 10,500
+    run = PaperRun(_small_paper(tmp_path, 0.2), "paper", ClockedKraken(clock),
+                   lambda: {"total": next(totals), "positions": {"BTCUSD": 0.0}}, {"BTCUSD": 0.0001},
+                   clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+    run.run(max_cycles=48)
+    assert run.tripped is not None and run.cycles == 4 and run.stopped
+    assert json.loads((run.run_dir / "stopped.json").read_text())["highest"] == 10_500.0
+    assert "Stopped by the safety stop" in (run.run_dir / "summary.md").read_text()
+    with pytest.raises(safety.RunStopped):
+        PaperRun(_small_paper(tmp_path, 0.2), "paper", ClockedKraken(clock), lambda: {}, {"BTCUSD": 0.0001},
+                 clock=clock, sleep=clock.sleep, root=tmp_path / "runs")

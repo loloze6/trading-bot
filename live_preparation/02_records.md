@@ -19,6 +19,8 @@ live_runs/<NAME>/
   portfolio.json, strategies/    committed  the copies made at the first start (02_portfolio_config.md)
   summary.md                     committed  the status, rewritten every hour
   run.log                        local      the log, appended by every start
+  run.lock                       local      while a process runs the run: its id (one process per run, 03_operations.md)
+  highest.json, stopped.json     local      the safety stop: the account's highest value; the trip, if any (03_safety_stop.md)
   session_NN/                    local      one per start (each start is flat: 02_stop_restart.md)
     session.json                 the start: time, mode, code commit, total, each bar size's cut-off, each instance's warm-up
     candles/<COIN>.csv           every hourly candle fed, warm-up included (not in `backtest` mode: its input is

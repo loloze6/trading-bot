@@ -16,7 +16,9 @@ a clock as fast as the machine, a simulated exchange account (live/sim_account.p
 instance reads its own bar size, the research's input) or `1h` (every instance builds its bar from the hourly file, as
 live); period `windows` (the research's windows, each a start and a stop) or `continuous` (one start).
 Mode `mock` (02_mock_mode.md): the same, with the exchange's candles fetched once at the start (run_mock_mode).
-`paper` and `live` are to be built next (02_modes.md).
+`paper`: live/portfolio_paper.py; `live`: 03_live_mode.md (to build).
+The safety stop (03_safety_stop.md, live/safety.py), when the portfolio gives `stop_fall`: checked every hour on the
+account's total after the orders; when it trips, every record closes at that hour and the run ends.
 
 Why this cannot leak: an instance receives a candle only once its whole period has passed (hour h feeds the candles
 ending at or before h); the portfolio reads the records after their decisions and fills at the hour's close.
@@ -37,6 +39,7 @@ import pandas as pd
 from data.data_manager import DataManager
 from live import portfolio as pf
 from live.instance import RECORD_START, Instance
+from live.safety import SafetyStop
 from live.sim_account import SimulatedAccount
 
 BOT = Path(__file__).resolve().parents[1]
@@ -180,12 +183,13 @@ class Start:
     processes (an instance never reads the account, so its decisions do not depend on the cycle); pass 2 runs the
     same cycle on their decisions. The two give the same files (live_preparation/02_build.md, the proof)."""
 
-    def __init__(self, portfolio, account, steps, session_dir, cutoff, candles, bars):
+    def __init__(self, portfolio, account, steps, session_dir, cutoff, candles, bars, safety=None):
         """`candles(coin, interval, fetch_interval, start_day)`: the completed candles of the coin from that day to
         the start's end (backtest: the research's files; mock: the exchange's, fetched at the start)."""
         from strategies.main_strategy import AdvancedStrategy
         self.p, self.account, self.steps, self.dir = portfolio, account, steps, Path(session_dir)
         self.cutoff, self.bars = pd.Timestamp(cutoff), bars
+        self.safety, self.tripped = safety, None
         self.dir.mkdir(parents=True, exist_ok=True)
         self.slots, self.instances = [], []
         self.marks, self.mark_time, self.scales = {}, {}, {}
@@ -235,7 +239,9 @@ class Start:
             self._write("coins.csv", ["hour", "coin", "target", "position_before", "order", "price", "fee",
                                       "gap_left"],
                         [h, c, tgt, before, qty, fill["price"], fill["fee"], tgt - self.account.position(c)])
-        self._write("account.csv", ["hour", "total"], [h, self.account.total(self.marks)])
+        total = self.account.total(self.marks)
+        self._write("account.csv", ["hour", "total"], [h, total])
+        return total
 
     def run(self, workers=1):
         if workers > 1:
@@ -260,7 +266,10 @@ class Start:
             self._feed_until(h)
             if h.hour == 0:
                 self.set_scales(h)
-            self.trade(h)
+            total = self.trade(h)
+            if self.safety is not None and self.safety.check(h, total):
+                self.tripped, end = h, h         # the safety stop: the run ends at this hour
+                break
             h += HOUR
         for inst in self.instances:          # the stop: every record closes; the account follows
             inst.stop()
@@ -308,11 +317,12 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
     if missing:
         raise RunRefused(f"no exchange step for {missing}")
     account = SimulatedAccount(start_value, p.coins)
-    summary = []
+    safety = SafetyStop(run_dir, p.stop_fall) if p.stop_fall else None
+    summary, tripped = [], None
     for n, (label, start, end) in enumerate(plan, 1):
         session = run_dir / f"session_{n:02d}"
         st = Start(p, account, steps, session, pd.Timestamp(start),
-                   lambda c, iv, fetch, day, end=end: read_candles(c, iv, fetch, day, end), bars)
+                   lambda c, iv, fetch, day, end=end: read_candles(c, iv, fetch, day, end), bars, safety)
         info = {"mode": "backtest", "bars": bars, "period": period, "window": label, "commit": _commit(),
                 "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "total_at_start": account.total(st.marks),
@@ -323,12 +333,20 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
         total = account.total(st.marks)
         summary.append(f"| {label} | session_{n:02d} | {len(st.instances)} | {total:.2f} |")
         logger.warning(f"PORTFOLIO {label}: {len(st.instances)} instances, total {total:.2f}")
+        if st.tripped is not None:
+            tripped = st.tripped
+            break
     (run_dir / "summary.md").write_text(
         f"# Portfolio run {name} (mode backtest)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; size {p.size:g}\n"
         f"- Bars: {bars}; period: {period} ({windows}); start value: {start_value}\n\n"
-        "| Start | Session | Instances | Total at its end |\n|---|---|---|---|\n" + "\n".join(summary) + "\n",
-        encoding="utf-8")
+        "| Start | Session | Instances | Total at its end |\n|---|---|---|---|\n" + "\n".join(summary) + "\n"
+        + _stopped_line(tripped), encoding="utf-8")
     return run_dir
+
+
+def _stopped_line(tripped):
+    return "" if tripped is None else (f"\n- **Stopped by the safety stop** at {tripped} (`stopped.json`): every "
+                                       "position closed; the run cannot be restarted\n")
 
 
 def _with_end(rows, fetch_interval):
@@ -367,7 +385,8 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
         return _with_end(rows.copy(), fetch)
 
     account = SimulatedAccount(start_value, p.coins)
-    st = Start(p, account, steps, session, cutoff, candles, "1h")
+    st = Start(p, account, steps, session, cutoff, candles, "1h",
+               SafetyStop(run_dir, p.stop_fall) if p.stop_fall else None)
     info = {"mode": "mock", "window": f"last {int(days)} days", "days": int(days), "cutoff": str(cutoff), "end": str(end), "commit": _commit(),
             "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "total_at_start": float(start_value), "instances": len(st.slots), "steps": {c: steps[c] for c in p.coins},
@@ -378,5 +397,5 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
     (run_dir / "summary.md").write_text(
         f"# Portfolio run {name} (mode mock)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; size {p.size:g}\n"
         f"- Period: the last {days} completed days; start value: {start_value}\n- Instances: {len(st.instances)}\n"
-        f"- Total at the end: {total:.2f}\n", encoding="utf-8")
+        f"- Total at the end: {total:.2f}\n" + _stopped_line(st.tripped), encoding="utf-8")
     return run_dir

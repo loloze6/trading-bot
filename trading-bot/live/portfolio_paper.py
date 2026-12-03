@@ -9,7 +9,10 @@ of its size forming at launch (02_warm_up.md); a run with any instance not warme
 (02_clock.md): a few seconds after the hour, each coin's candles completed since the last one fed (one retry if the
 last hour's is missing), the instances whose bar closed decide on their records, at 00:00 the real account's total is
 read and the scales set, each coin's order computed against the real account's position and recorded, the summary
-rewritten. At a stop (Ctrl+C) the records close and the closing orders are recorded (02_stop_restart.md).
+rewritten. At a stop (Ctrl+C, or SIGTERM: a host's stop) the records close and the closing orders are recorded
+(02_stop_restart.md). The safety stop (03_safety_stop.md), when the portfolio gives `stop_fall`: checked every hour on
+the account's total; when it trips, the same stop, and the run is marked stopped (a restart is refused). One process
+per run: a lock in the run folder (03_operations.md, case 14; live/safety.py).
 
 Everything that touches the outside world is passed in (exchange, account reader, clock, sleep), so a test replays
 recorded candles on a simulated clock; live, they are Kraken, the real account, the wall clock.
@@ -28,7 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from live import kraken, portfolio as pf
+from live import kraken, portfolio as pf, safety
 from live.portfolio_run import LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, warmup_start
 
 HOUR = datetime.timedelta(hours=1)
@@ -43,6 +46,7 @@ def prepare_run(portfolio_json, name, root=LIVE_RUNS):
     run_dir = Path(root) / name
     given = pf.load(portfolio_json)
     if run_dir.exists():
+        safety.refuse_if_stopped(run_dir)
         copy = pf.load(run_dir / "portfolio.json")
         same = Path(portfolio_json).read_bytes() == (run_dir / "portfolio.json").read_bytes() and all(
             a.config.read_bytes() == b.config.read_bytes() for a, b in zip(given.strategies, copy.strategies))
@@ -71,7 +75,8 @@ class PaperRun:
         n = 1 + len(list(self.run_dir.glob("session_*")))
         self.dir = self.run_dir / f"session_{n:02d}"
         self.marks, self.mark_time, self.scales = {}, {}, {}
-        self.cycles, self.stopped = 0, False
+        self.cycles, self.stopped, self.tripped = 0, False, None
+        self.safety = safety.SafetyStop(self.run_dir, self.p.stop_fall) if self.p.stop_fall else None
 
     # ---- launch ---------------------------------------------------------------------------------------------------
     def launch(self):
@@ -143,6 +148,8 @@ class PaperRun:
         if h.hour == 0:
             self._set_scales(h, account["total"])
         self._orders(h, account)
+        if self.safety is not None and self.safety.check(h, account["total"]):
+            self.tripped = h                      # the run loop stops after this cycle (03_safety_stop.md)
         self.cycles += 1
         self._summary(account, h)
 
@@ -165,10 +172,16 @@ class PaperRun:
         self._write("account.csv", ["hour", "decided_utc", "total"], [h, decided, account["total"]])
 
     def run(self, max_cycles=None):
-        """Launch, then a cycle a few seconds after each hour until Ctrl+C (or max_cycles, for tests); then the stop."""
+        """Launch, then a cycle a few seconds after each hour until Ctrl+C or SIGTERM, the safety stop (or max_cycles,
+        for tests); then the stop. One process per run (the lock)."""
+        safety.stop_on_sigterm()
+        with safety.RunLock(self.run_dir):
+            self._run(max_cycles)
+
+    def _run(self, max_cycles):
         self.launch()
         try:
-            while max_cycles is None or self.cycles < max_cycles:
+            while self.tripped is None and (max_cycles is None or self.cycles < max_cycles):
                 h = pd.Timestamp(self.clock()).floor("h") + HOUR
                 wait = (h + FIRST_TRY - pd.Timestamp(self.clock())).total_seconds()
                 if wait > 0:
@@ -211,7 +224,10 @@ class PaperRun:
         if getattr(self, "last_orders", None):
             lines += ["", "| Coin | Target | Position | Order (not sent) |", "|---|---|---|---|"]
             lines += [f"| {c} | {t:.6g} | {p:.6g} | {q:.6g} |" for c, (t, p, q) in self.last_orders.items()]
-        if self.stopped:
+        if self.tripped is not None:
+            lines.append(f"\n- **Stopped by the safety stop** at {self.tripped} (`stopped.json`): the records closed, the "
+                         "closing orders recorded, not sent; the run cannot be restarted")
+        elif self.stopped:
             lines.append("\n- Stopped: the records closed; the closing orders recorded, not sent")
         (self.run_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

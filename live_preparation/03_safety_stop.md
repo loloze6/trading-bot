@@ -2,7 +2,9 @@
 
 (Mechanism 2 of stage 3, `03_bot_parameters.md`. Words: `03_operations.md` (a run, a start, a clean stop),
 `02_target_per_coin.md` (the account's total).)
-Status: **specified, to approve by the operator** (2026-12-04). Nothing built.
+Status: **built** (2026-12-04, the operator's go "Please implement the changes then", on `03_operations.md`);
+code `trading-bot/live/safety.py`, used by `portfolio_run.py` (`backtest`, `mock`) and `portfolio_paper.py`; its proof
+below. On the working branch; merging into master stays the operator's go.
 
 ## Business objective, one question
 **If the account loses more than the operator accepts, does the bot stop trading by itself, flat, and stay stopped
@@ -34,6 +36,11 @@ per record exists in the bot, `risk/portfolio_risk_gate.py`, and stays off for t
 **Why this cannot leak:** it reads only the account's total after the hour's decisions; it decides no position, it
 only closes all of them.
 
+**In `backtest` and `mock` run in parallel** (`--workers` above 1), each strategy's record is computed ahead through
+the whole window: after a trip the account's files stop at the trip's hour, the records' files go on to the window's
+end. Run hour by hour (one worker), both stop at the trip. The account, which is what the safety stop protects, is the
+same either way.
+
 ## What it does not do
 - **Money withdrawn looks like a fall.** Withdrawing 30 % with a 20 % stop fall would trip it. Rule
   (`03_operations.md`, case 10): to withdraw, stop the run, withdraw, start a new run. Money added only raises the
@@ -60,3 +67,4 @@ only closes all of them.
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-04 | Built as specified, with `SIGTERM` as Ctrl+C and one process per run | the operator | "Please implement the changes then" (after `03_operations.md`) |

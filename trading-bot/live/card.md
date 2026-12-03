@@ -6,9 +6,9 @@ every strategy deciding exactly as in its backtest. Four modes, one more real pi
 say why. The business definitions and every decision are in the stage cards of `live_preparation/` (map below); this
 card is the entry point for whoever opens the code.
 
-Status (2026-12-04): `backtest`, `mock`, `paper` built and proven (stage 2, `live_preparation/02_build.md`); the size
-built (stage 3, `live_preparation/03_size.md`); the safety stop and `live` mode specified, to approve
-(`03_safety_stop.md`, `03_live_mode.md`).
+Status (2026-12-04): `backtest`, `mock`, `paper` built and proven (stage 2, `live_preparation/02_build.md`); the size,
+the safety stop, `SIGTERM` as a clean stop and one process per run built (stage 3, `03_size.md`, `03_safety_stop.md`,
+`03_operations.md`); `live` mode specified, to approve (`03_live_mode.md`).
 
 ## Business objective, one question
 **Does the account earn what the research's portfolio earns, with every strategy deciding as in its backtest, and can
@@ -16,7 +16,8 @@ each mode be trusted before the next one adds a real piece?**
 
 ## Input
 - A portfolio folder: `portfolio.json` (the coins, the strategies with their bar size and weight, the size) and the
-  research's strategy configs, unchanged (`live_preparation/02_portfolio_config.md`, `03_size.md`). Written from a
+  research's strategy configs, unchanged (`live_preparation/02_portfolio_config.md`, `03_size.md`); optionally the
+  stop fall (`03_safety_stop.md`). Written from a
   research version by `live/tools/portfolio_from_research.py`.
 - The mode and the run's name, at launch.
 - Prices: the research's files (`backtest`) or Kraken Futures' completed hourly candles (`mock`, `paper`, `live`).
@@ -53,6 +54,7 @@ python live/tools/portfolio_from_research.py VERSION --coins "BTC, ETH" --out po
 | `sim_account.py` | the simulated exchange account (`backtest`, `mock`): fills at the hour's close with the backtest's costs | `02_execution.md` |
 | `portfolio_run.py` | modes `backtest` and `mock`: warm-up, the hourly cycle, the records; instances in parallel | `02_backtest_mode.md`, `02_mock_mode.md`, `02_clock.md`, `02_records.md` |
 | `portfolio_paper.py` | mode `paper`: the real clock, the real account read, orders computed and recorded, not sent | `02_paper_mode.md` |
+| `safety.py` | the safety stop (the account's fall from its highest value), one process per run (a lock), `SIGTERM` as Ctrl+C | `03_safety_stop.md`, `03_operations.md` |
 | `kraken.py` | Kraken Futures: completed candles, the account's value and positions, each coin's step; keys from the environment only | `02_market_data.md` |
 | `tools/portfolio_from_research.py` | a portfolio folder from a research version | `02_portfolio_config.md` |
 | `proof/portfolio_proof.py` | the replay proof: the backtest engine on a session's candles against its records | `02_build.md` |
@@ -91,8 +93,8 @@ The operator, from each run's `summary.md` and the build's proofs.
 | `backtest` | Tests 1 and 2 pass | done (2026-12-03) |
 | `mock` | replay identical | done (2026-12-03) |
 | `paper` | a 10-day simulated run replays identically; a real run reads the account | offline done; real run: stage 4 (key and host) |
-| size | runs without it identical; at 0.5 every target half | `03_size.md` |
-| safety stop, operational cases | `03_safety_stop.md`, `03_operations.md` | specified, to approve |
+| size | runs without it identical; at 0.5 every target half | done (2026-12-04, `03_size.md`) |
+| safety stop, operational cases | it trips at its fall and the run cannot restart; without it, files identical; `SIGTERM` a clean stop; a second process refused | `03_safety_stop.md` (proof), `03_operations.md` |
 | `live` | `03_live_mode.md`'s tests with a fake Kraken; first real orders at stage 6 | specified, to approve |
 
 ## What this function does not do
