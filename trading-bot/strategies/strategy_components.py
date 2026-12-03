@@ -2472,29 +2472,47 @@ class RangeCompressionRatioComponent(SubStrategyComponent):
 
 class LowerWickComponent(SubStrategyComponent):
     """
-    The current bar's lower wick (the part of the bar below its body), relative to a base, on every bar:
+    The lower shadow of bar t against a base, on every bar:
 
-        wick[t] = min(open[t], close[t]) - low[t]
-        relative_to "range" (default): raw_value = wick[t] / (high[t] - low[t]); 0.0 when high[t] == low[t]
-        relative_to "close":           raw_value = wick[t] / close[t] x 100   (percent of price)
+        W = min(open[t], close[t]) - low[t]
+        relative_to = "range" (default): raw_value = W / B,
+            B = mean(high[i] - low[i]) over i = t - base_period + 1 .. t  (bar t included)
+            base_period = 1 (default): B = high[t] - low[t], the original output, unchanged
+            raw_value = 0.0 when B = 0
+        relative_to = "close": raw_value = W / close[t] x 100
 
-    Graded and non-negative on real bars: 0 when the body's bottom is the bar's low (no lower wick), growing
-    continuously as the low sits further below the body ("range": up to 1, the whole range below the body). No
-    direction. One measure, the lower wick; the setting is its base (merged on 2026-11-17 from LowerWickShareComponent
-    and LowerWickPercentComponent, the operator's rule: one component per measure, its base a setting).
+    With relative_to "range" and base_period 20 the output is
+    (min(open[t], close[t]) - low[t]) / mean(high[i] - low[i], i = t-19 .. t).
+    Range: "range" is 0 to base_period on real bars (the mean includes bar t's range, which is at least W),
+    0 to 1 at the default; "close" is 0 and up. Never negative on real bars, no direction: 0 with no lower
+    shadow, growing linearly as the shadow lengthens.
+    Warm-up: base_period rows with "range" (1 at the default), 1 row with "close".
 
-    Warm-up: 1 bar (bar t itself). NaN: a NaN open, high, low or close on bar t gives NaN, never a number. A missing
-    column raises. A `relative_to` other than "range" or "close" raises when the component is built.
+    WHY THIS CANNOT LEAK: it reads the open, low and close of bar t (the last row of data) and the high and low
+    of the last base_period rows, bar t included; nothing after bar t.
 
-    WHY THIS CANNOT LEAK: it reads only the `open`, `high`, `low` and `close` of the last row of the data (bar t), all
-    known at bar t's close; no earlier or later row is used.
+    NaN: a NaN in any value read gives NaN. With "close", a close[t] not above 0 gives NaN (never on real bars).
+    B = 0 reads 0.0. A missing column raises.
+    Building the component raises for a relative_to other than "range" or "close", a base_period below 1, or a
+    base_period other than 1 with "close".
     """
 
     def __init__(self, name="LowerWick", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.relative_to = str(self.parameters.get("relative_to", "range"))
+        self.relative_to = self.parameters.get("relative_to", "range")
         if self.relative_to not in ("range", "close"):
-            raise ValueError(f"LowerWickComponent: relative_to must be 'range' or 'close', got {self.relative_to!r}")
+            raise ValueError(
+                f"LowerWickComponent: relative_to must be 'range' or 'close', got {self.relative_to!r}")
+        bp = self.parameters.get("base_period", 1)
+        try:
+            bp_int = int(bp)
+        except (TypeError, ValueError):
+            raise ValueError(f"LowerWickComponent: base_period must be an integer >= 1, got {bp!r}")
+        if bp_int != bp or bp_int < 1:
+            raise ValueError(f"LowerWickComponent: base_period must be an integer >= 1, got {bp!r}")
+        if self.relative_to == "close" and bp_int != 1:
+            raise ValueError("LowerWickComponent: base_period is read only with relative_to 'range'")
+        self.base_period = bp_int
         self._raw_value = 0.0
 
     def update(self, data: pd.DataFrame):
@@ -2503,24 +2521,40 @@ class LowerWickComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        row = data.iloc[-1]
-        o, h, l, c = (float(row[k]) for k in ("open", "high", "low", "close"))
+        o = float(data['open'].iloc[-1])
+        h = float(data['high'].iloc[-1])
+        l = float(data['low'].iloc[-1])
+        c = float(data['close'].iloc[-1])
         if np.isnan(o) or np.isnan(h) or np.isnan(l) or np.isnan(c):
-            value = float("nan")
-        elif self.relative_to == "range":
-            rng = h - l
-            value = (min(o, c) - l) / rng if rng > 0 else 0.0
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        w = min(o, c) - l
+        if self.relative_to == "close":
+            if not c > 0:
+                self._raw_value = float("nan")
+            else:
+                self._raw_value = float(w / c * 100.0)
+            base = c
         else:
-            value = (min(o, c) - l) / c * 100.0 if c != 0 else float("nan")
-        self._raw_value = float(value)
+            n = self.base_period
+            hs = data['high'].iloc[-n:].astype(float).to_numpy()
+            ls = data['low'].iloc[-n:].astype(float).to_numpy()
+            if np.isnan(hs).any() or np.isnan(ls).any():
+                self._raw_value = float("nan")
+                self.confidence = 1.0
+                return
+            base = float(np.mean(hs - ls))
+            self._raw_value = float(w / base) if base != 0 else 0.0
         self.confidence = 1.0
-        self.debug_info = {'open': o, 'high': h, 'low': l, 'close': c, 'relative_to': self.relative_to}
+        self.debug_info = {'lower_wick': w, 'base': base, 'relative_to': self.relative_to,
+                           'base_period': self.base_period}
 
     def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
     def get_required_periods(self) -> int:
-        return 1
+        return self.base_period if self.relative_to == "range" else 1
 
 
 class CloseLocationInRangeComponent(SubStrategyComponent):
