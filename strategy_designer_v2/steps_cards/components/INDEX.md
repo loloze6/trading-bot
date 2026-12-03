@@ -260,3 +260,5 @@ night10_fallagishort_run | 048-01_falling-agitated-wide-rise-giveback_1d | Scale
 night10_fallagishort_run | 086-01_upper-shadow-further-fall_1d | UpperWickInMeanRangesComponent | built: UpperWickComponent {"base_period": 30, "exclude_current": 0, "relative_to": "mean_range"}
 night10_fallagishort_run | 086-02_rejected-rise-share-fall_1d | OpenRiseGivebackShare | built: OpenRiseGivebackShareComponent {}
 night11_riserun_run | 091-03_one-sided-rise-share-reverses_4h | UpBarShareOfRiseComponent | built: UpBarShareOfRiseComponent {"period": 6}
+night20261203_r04_run | 096-02_rally-share-of-gap-fades_1d | GapToAverageClosedShare | built: LowToAverageClosedShareComponent {"low_period": 10, "ma_period": 200}
+night20261203_r04_run | 096-03_close-near-holders-cost_1d | VwapBelowProximityComponent | built: VwapBelowProximityComponent {"period": 200}

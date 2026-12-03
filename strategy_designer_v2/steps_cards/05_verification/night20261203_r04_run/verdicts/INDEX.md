@@ -1,6 +1,7 @@
 032-02.b1_calm-fall-depth-more-coins_1d: inconclusive (fit: exact) [main: -0.00698343; Welch t -1.79962; grid cases, deepest third 644, grid cases, shallowest third 644, distinct days, deepest third 299, distinct days, shallowest third 301, in-regime grid cases 1931]
 040-01.b1_calm-downtrend-falls-more-coins_1d: no effect (fit: exact) [main: 0.000546823; t of the mean, cases of one day summed together 0.145042; independent case-days in the regime 371, cases 987]
 040-02.b1_calm-downtrend-falls-continue-all-coins_1d: no effect (fit: adapted) [main: 0.000546823; t of the mean, days taken together 0.145074; independent grid cases 987, days 371, larger half cases 493, smaller half cases 494]
+050-01.b1.b1_large-calm-downtrend-falls-continue_1d: inconclusive (fit: exact) [main: 0.0130864; t of the mean, cases of each day taken together 1.48585; independent case-days 187, cases 282]
 050-01.b1_calm-downtrend-fall-continuation-more-coins_1d: inconclusive (fit: exact) [main: 0.00553047; day-clustered t of the weighted mean 1.13805; grid cases with forecast below 0 1044, distinct days 395]
 060-02_falling-calm-low-to-close-fade_1d: no effect (fit: adapted) [main: -0.000258086; day-clustered t of the mean -0.150533; distinct case days 774, cases 1653]
 086-02_down-up-volume-ratio-drift_1d: no effect (fit: adapted) [main: 0.00858003; t of the weighted mean, one day's cases summed together 1.10684; short cases on distinct days 272, short grid cells 599, in-regime forecast = 0 grid cells 547]
