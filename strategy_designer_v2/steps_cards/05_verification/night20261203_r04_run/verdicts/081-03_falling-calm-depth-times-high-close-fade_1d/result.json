@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "abs(forecast)-weighted mean unusual next-day move in the short's direction",
+    "value": -0.00017280810056921093,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": -0.12346338628246484
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting check passes); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger minus smaller abs(forecast) half",
+    "value": -0.002224958477983349,
+    "passed": false
+  },
+  "counts": {
+    "cases": 2277,
+    "distinct days": 934
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.123 (below 1), 2277 cases (30 needed).",
+  "reading": "Situation checked from prices as close location (close-low)/(high-low) >= 0.5 with a negative forecast (bars with high == low count as not in the situation); cases are bars with forecast < 0 that have a next close in the same window; the t clusters weighted deviations by UTC calendar day; the median split puts abs(forecast) strictly above the median in the larger half and the rest in the smaller half, with unweighted means; the plan's minimum counts (100 cases, 50 days) give 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 2280,
+    "in_regime": 2280,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.123 (below 1), 2277 cases (30 needed)",
+    "t_in_idea_direction": -0.12346338628246484,
+    "cases": 2277
+  }
+}

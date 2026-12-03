@@ -20,21 +20,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 081-01_falling-calm-high-close-fade | - | plan | no effect (-0.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-01.c1_calm-downtrend-week-drop-high-close-fade, 081-01.c2_calm-downtrend-two-week-drop-fade; 7.g: no ideas: No pattern stands out from chance: the brief's close-location and decline-depth gradients do not hold, the one graded pattern (5-day fall continuation, p 0.04 after about 40 angles) repeats an idea the map already holds in falling calm short, and the regime's next-day move changes sign from year to year. | 1.30 | 10.8 |
 | 075-02_falling-calm-down-stretch-falls | - | plan | no effect (+0.13) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 075-02.c1_falling-calm-stretch-twenty-day-fall, 075-02.c2_falling-calm-five-day-fall-continues; 7.g: no ideas: Across about 35 angles on falling calm bars, nothing stands out from chance. The stretch does not grade the 10-day move, the only strong short-horizon pattern (the scaled 2-day fall) does not survive a shift of the grid's starting bar, and the remaining differences change sign across windows and years. | 1.39 | 11.6 |
 | 081-02_falling-calm-decline-depth-high-close-fade | - | plan | no effect (-0.10) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-02.c1_calm-downtrend-10-day-fade, 081-02.c2_calm-downtrend-5-day-fade; 7.g: no ideas: In falling calm markets, neither the close's place in the day's range nor the depth of the decline grades the next days' fall (F1, F2). The only cells that stand out are isolated and non-monotonic, or repeat strategies already held in falling calm short (F3, F4, F6). They were found among about 80 cells read by close location, 1-, 5-, 20- and 60-day returns, volatility, relative range, body, volume, distance from the 20-day high, weekday, window and coin. | 1.28 | 10.6 |
-| 081-03_falling-calm-depth-times-high-close-fade | - | missing-components | - | - | - | - | 0.08 | 0.4 |
+| 050-01.b1.b1.b1_calm-downtrend-falls-more-coins | 050-01.b1.b1_large-calm-downtrend-falls-continue | plan | no effect (+0.29) | not profitable enough (failed: Calmar) | - | 7.c: 050-01.b1.b1.b1.c1_calm-downtrend-sharp-fall-continuation, 050-01.b1.b1.b1.c2_calm-downtrend-weekly-fall-shorter; 7.g: 050-01.b1.b1.b1.g1_calm-downtrend-three-day-falls | 1.07 | 10.5 |
+| 081-03_falling-calm-depth-times-high-close-fade | - | plan | no effect (-0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-03.c1_calm-downtrend-strong-up-close-fade, 081-03.c2_calm-downtrend-high-close-fade; 7.g: no ideas: Over about sixty cells looked at in falling calm markets (forecast inputs, 1-, 5-, 20- and 60-day returns, range, volume, weekday, coin, year, 1- and 3-day horizons, and the book's best and worst days), no pattern stood out from chance: the best graded slope, a 5-day fall continuing over 3 days, has t -1.69 and flips sign across coins and years (F4, F5). | 2.17 | 10.9 |
 
 ## Consumption
-17 ideas, 17.46 USD, 158.5 minutes in all.
+18 ideas, 20.62 USD, 179.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.54 | 7.9 |
-| step4_backtest | 0.00 | 107.9 |
-| step5_verdict | 2.88 | 9.2 |
-| step6_check | 0.00 | 0.5 |
+| step3_plan | 3.69 | 8.9 |
+| step4_backtest | 0.00 | 121.9 |
+| step5_verdict | 3.24 | 10.3 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.85 | 12.5 |
-| step7_7.b | 0.96 | 2.6 |
+| step7_7.g | 5.62 | 14.5 |
+| step7_7.b | 0.96 | 2.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.65 | 15.9 |
+| step7_7.c | 6.52 | 18.6 |
 | step7_7.a | 0.58 | 1.4 |

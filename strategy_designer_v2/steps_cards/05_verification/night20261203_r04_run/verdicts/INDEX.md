@@ -11,6 +11,7 @@
 075-02_falling-calm-down-stretch-falls_1d: no effect (fit: adapted) [main: 0.00136297; t of the mean, cases of one day summed 0.132681; independent cases 294, days with cases 188]
 081-01_falling-calm-high-close-fade_1d: no effect (fit: exact) [main: -0.000394204; day-clustered t of the mean -0.330955; distinct days with short cases 1147, short cases 2895]
 081-02_falling-calm-decline-depth-high-close-fade_1d: no effect (fit: exact) [main: -0.000124156; t (cases of one day summed) -0.095448; case-days 934, cases 2274, deeper half cases 1137, shallower half cases 1137]
+081-03_falling-calm-depth-times-high-close-fade_1d: no effect (fit: adapted) [main: -0.000172808; t of weighted mean, cases summed per day -0.123463; cases 2277, distinct days 934]
 086-02_down-up-volume-ratio-drift_1d: no effect (fit: adapted) [main: 0.00858003; t of the weighted mean, one day's cases summed together 1.10684; short cases on distinct days 272, short grid cells 599, in-regime forecast = 0 grid cells 547]
 096-01_close-near-mean-from-below_1d: not observable (fit: exact) [main: None; grid cases 1146, stronger half cases 0, weaker half cases 1146, coins 12]
 096-02_rally-share-of-gap-fades_1d: no effect (fit: exact) [main: 0.0201126; OLS slope t 1.35347; non-overlapping in-regime cases 1146]

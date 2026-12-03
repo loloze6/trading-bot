@@ -11373,3 +11373,65 @@ class VwapBelowProximityComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.period
+
+
+class CloseLocationTimesPriorDeclineComponent(SubStrategyComponent):
+    """
+    The close's location in bar t's range, times the decline over the last decline_period bars:
+
+        loc = (close[t] - low[t]) / (high[t] - low[t])      (0.5 when high[t] == low[t])
+        dec = max(0, -(close[t] / close[t - decline_period] - 1)) x 100
+        raw_value = loc x dec
+
+    Range: 0 to below 100, never negative, no sign. It is 0 when the decline_period-bar return is 0 or positive,
+    and 0 with the close at the bar's low. It grows as the close nears the bar's high and as the decline deepens.
+    Warm-up: decline_period + 1 rows, bar t included.
+    NaN: a NaN in close[t], close[t - decline_period], high[t] or low[t] gives NaN. A close[t - decline_period]
+    not above 0 gives NaN (never on real bars).
+    Building the component raises for a decline_period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads close[t], close[t - decline_period], high[t] and low[t] only. All of them are
+    rows up to and including bar t, the last row of data.
+    """
+
+    def __init__(self, name="CloseLocationTimesPriorDecline", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("decline_period", 60)
+        if isinstance(p, bool):
+            raise ValueError(f"CloseLocationTimesPriorDeclineComponent: decline_period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"CloseLocationTimesPriorDeclineComponent: decline_period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"CloseLocationTimesPriorDeclineComponent: decline_period must be an integer >= 1, got {p!r}")
+        self.decline_period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        close = data['close'].astype(float)
+        c_t = float(close.iloc[-1])
+        c_b = float(close.iloc[-1 - self.decline_period])
+        h = float(data['high'].astype(float).iloc[-1])
+        l = float(data['low'].astype(float).iloc[-1])
+        if np.isnan(c_t) or np.isnan(c_b) or np.isnan(h) or np.isnan(l) or not c_b > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        rng = h - l
+        loc = 0.5 if rng == 0 else (c_t - l) / rng
+        dec = max(0.0, -(c_t / c_b - 1.0)) * 100.0
+        self._raw_value = float(loc * dec)
+        self.confidence = 1.0
+        self.debug_info = {'location': loc, 'decline_pct': dec}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.decline_period + 1
