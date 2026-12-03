@@ -53,6 +53,7 @@ An idea's latest record counts once.
 | 017-05_settlement-move-reverses-after.g1_volatile-coin-short-horizon-dip-rebound_1h | confirmed | intraday_1h_run | 1h | 6 | 2faf50047 | 2026-11-19T12:17:57 |
 | 102-03_absorbed-probe-below-range_1d | paying | loop20261203b_r02_run | 1d | 12 | 425a6b341 | 2026-12-03T14:23:13 |
 | 103-01.g1.b2_range-multiple-three-day-lift_1d | confirmed | loop20261203b_r02_run | 1d | 12 | 90f214e09 | 2026-12-03T16:26:48 |
+| 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | paying | loop20261203b_r02_run | 1d | 12 | 4f8a38a38 | 2026-12-03T18:20:09 |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | paying | loop20261203b_r02_run | 1d | 12 | ef2084d27 | 2026-12-03T17:39:40 |
 | 103-02.g1_calm-chop-width-graded-rise_1d | confirmed | loop20261203b_r02_run | 1d | 12 | f4e1d922f | 2026-12-03T16:54:25 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
