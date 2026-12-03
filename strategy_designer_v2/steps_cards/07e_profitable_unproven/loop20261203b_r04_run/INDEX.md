@@ -1,3 +1,4 @@
+033-01.d2_falling-agitated-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 039-01.d1_falling-agitated-forced-selling-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 040-01.d1_falling-agitated-fall-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 042-01.d1_lower-half-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

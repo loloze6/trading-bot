@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return (vs coin mean daily return) on forecast, in-regime forecast>0 bars",
+    "value": 0.0003197575012530446,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.1176811526227193
+    },
+    "threshold": "slope t >= 2 (with weighted mean > 0) confirms; t <= -2 rejects; at least 30 cases and 20 distinct days"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return > 0",
+    "value": 0.0022097021044794225,
+    "passed": true
+  },
+  "counts": {
+    "in-regime fall-day cases": 1187,
+    "distinct days": 576
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = a down day (raw scaled_fall < 0, else close below previous close) held long, regime excluded from this check; in-regime means regime_trend=='falling' and regime_agitation=='agitated'; every in-regime bar with forecast>0 and a next close in its window is a case (1-bar horizon grid = every bar); the slope's t uses a day-clustered standard error (per-day sums of (x-mean x)*residual, no small-sample correction); the plan's 'fewer than 30 cases or 20 days' is treated as a minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.118 (not below 1), 1187 cases (30 needed)",
+    "t_in_idea_direction": 1.1176811526227193,
+    "cases": 1187
+  }
+}

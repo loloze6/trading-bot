@@ -1,3 +1,4 @@
+033-01.d2_falling-agitated-fall-rebound_1d: inconclusive (fit: exact) [main: 0.000319758; slope t (day-clustered) 1.11768; in-regime fall-day cases 1187, distinct days 576]
 039-01.d1_falling-agitated-forced-selling-rebound_1d: no effect (fit: adapted) [main: 0.000227824; t of slope, clustered by day 0.929259; in-regime bars with forecast > 0 1187, distinct days 576]
 040-01.d1_falling-agitated-fall-rebound_1d: no effect (fit: adapted) [main: 0.000155774; OLS slope t, day-clustered 0.612428; in-regime bars with forecast > 0 1187, distinct days 576, in-regime bars in the regression 2407]
 042-01.d1_lower-half-close-rebound_1d: no effect (fit: adapted) [main: -6.98422e-05; t of the OLS slope -0.514322; regime bars 2407, bars with forecast > 0 1194, bars with forecast = 0 1213, independent cases 2407]
