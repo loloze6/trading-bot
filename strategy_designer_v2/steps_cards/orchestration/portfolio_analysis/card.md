@@ -81,7 +81,7 @@ recommended target for the next run.** Standard practice: **performance attribut
    - Without it: "nobody earns here" cannot say whether anybody tried.
 4. **`direction.json`**: the recommended box (`regime` and `side`; both null, with `none` saying why, when no box
    has money left), the kinds of idea tied inside it with each cell's take, score and counts, the twelve boxes' table
-   (need, supply, score, in points), the weak windows the need was read on, the box with every window counted.
+   (need, supply, score, in points), read on every window (since 2026-12-03, `common/direction.md`); the weak windows named, and beside, for reading only (`with_weak_windows_only`), the box and the twelve rows the same rule gives on the weak windows alone.
    - For: the next run's target, by rule.
    - Used by: `run_brief --target-box auto` (`target_box.py`).
    - Without it: the target ignores where the portfolio does not earn.
@@ -111,7 +111,8 @@ reading's), not a model call.
 The cells get thin: 12 boxes, 9 sources of return, 4 horizons and 32 windows against 11 strategies (v6) that, by B21,
 are nearly all trend or reversal, on a days or weeks horizon. So the analysis is read, and printed, in a fixed order:
 1. **Weak windows against the other windows (two groups) x box**: every coin-day has a box whatever the strategies, so
-   this is the least thin crossing, and the need is read there.
+   this is the least thin crossing. (The direction's need was read on the weak windows until 2026-12-03; it is read
+   on every window since, `../../common/direction.md`.)
 2. **Box x source of return, then box x horizon**, over all windows and over the weak ones.
 3. **Window by window** (period x box, period x category) last: 32 rows, for the stretch's shape.
 Every cell shows its strategies and coin-days; no cell is hidden or marked for its size (no threshold): a cell of one
@@ -145,7 +146,8 @@ The operator; the proof below, by code.
 4. **The direction keeps today's rule:** with every window counted, falling calm, long, as `target_box.py auto` today
    (`../../runs/b24_build/proof_direction.py`). **Replaced 2026-12-02** by the direction by the money
    (`../../runs/DIRECTION_BY_MONEY_BUILD_RUN.md`: v6, the one generation and v8 rerun; hand-made tests of the need, the
-   supply, the score, the ties and the no-box case).
+   supply, the score, the ties and the no-box case). **Read on every window since 2026-12-03** (`../../runs/DIRECTION_EVERY_WINDOW_BUILD_RUN.md`: v8 rerun
+   in a scratch folder; hand-made tests of the need on every window, the weak windows beside).
 5. Tests on hand-made records (`helper/test_analyse_portfolio.py`): contributions add up and fall in the box of the
    previous close; a weak window by either check; stretches; the ranking; the supply and the direction.
 

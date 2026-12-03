@@ -10,7 +10,7 @@ contributions.csv.gz, supply.csv, direction.json, analysis.md, and the version's
 
 The definitions: common/period.md (a window, a weak window by step 6's rule read on the window), common/contribution.md
 (weight x return / the day's coins, coin-day by coin-day), common/idea_category_record.md (an idea's category),
-common/direction.md (need minus supply: the money left).
+common/direction.md (need minus supply: the money left, on every window).
 
 Why this cannot leak: it reads finished records after the fact; a coin-day's box uses the regime known at the previous
 close; no strategy's decision reads it.
@@ -291,6 +291,17 @@ def direction(need, sup, take, need_from, sup_counts):
     return out
 
 
+def directions(hcd, c, sup, v, weak):
+    """The direction (common/direction.md, since 2026-12-03): the rule read on every window, the days step 6 judges a
+    book on; and beside it, for reading only (never in the score), the same rule read on the weak windows alone (None
+    when no window is weak)."""
+    every = sorted(int(w) for w in c.w.unique())
+    d = direction(*money(hcd, c, every), {"version": v, "read_on": "every window", "weak_windows": weak}, sup)
+    on_weak = (direction(*money(hcd, c, weak), {"version": v, "read_on": "the weak windows", "weak_windows": weak}, sup)
+               if weak else None)
+    return d, on_weak
+
+
 # --- the analysis ------------------------------------------------------------------------------------------------
 
 def holding_by_coin_day(weights, rows, c, wday, weak, records=up.COMMON):
@@ -338,7 +349,7 @@ def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
     res = {"version": v, "records": records, "periods": per, "check": check, "contributions": contrib, "c": c,
            "categories": cat, "weights": weights, "bars": bars, "hold": hold, "port_cd": port_cd,
            "holding_coin_days": holding_by_coin_day(weights, rows, c, wday, weak, records),
-           "supply": None, "direction": None, "every_window": None}
+           "supply": None, "direction": None, "on_weak_windows": None}
     if not research:
         if out_dir is None:     # never portfolio_analysis/<v>/: it keeps the version's analysis on the portfolio coins
             raise ValueError("an analysis of final records is written in the final test's own folder (out_dir)")
@@ -351,12 +362,8 @@ def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
         s["category"] = category_of(s, steps)
     tried = tried_ideas(steps)
     sup = supply(tried, strategies, set(weights))
-    hcd = res["holding_coin_days"]
-    every_window = sorted(int(w) for w in c.w.unique())
-    d = direction(*money(hcd, c, weak or every_window), {"version": v, "weak_windows": weak, "read_on":
-                  "the weak windows" if weak else "every window (no window is weak)"}, sup)
-    every = direction(*money(hcd, c, every_window), {"version": v, "read_on": "every window"}, sup) if weak else None
-    res.update({"supply": sup, "direction": d, "every_window": every, "tried": len(tried),
+    d, on_weak = directions(res["holding_coin_days"], c, sup, v, weak)
+    res.update({"supply": sup, "direction": d, "on_weak_windows": on_weak, "tried": len(tried),
                 "tried_no_regime": sum(1 for x in tried if not x["regime"]),
                 "tried_no_side": sum(1 for x in tried if x["regime"] and not x["side"])})
     if out_dir is not False:
@@ -394,8 +401,9 @@ def write(res, d):
         w.writeheader()
         w.writerows(res["supply"])
     dj = {k: res["direction"][k] for k in ("regime", "side", "none", "kinds", "need_from", "table") if k in res["direction"]}
-    if res["every_window"]:
-        dj["with_every_window"] = {"regime": res["every_window"]["regime"], "side": res["every_window"]["side"]}
+    if res["on_weak_windows"]:                                  # beside, for reading: never in the score
+        w = res["on_weak_windows"]
+        dj["with_weak_windows_only"] = {"regime": w["regime"], "side": w["side"], "table": w["table"]}
     write_atomic(d / "direction.json", json.dumps(dj, indent=1, default=int) + "\n")
     write_atomic(d / "analysis.md", text(res))
     if d.resolve() != (FUNC / res["version"]).resolve():        # a scratch folder (a proof): the index is left alone
@@ -416,9 +424,10 @@ def box_or_none(d):
     return f"{d['regime']}, {d['side']}" if d["regime"] else "none"
 
 
-def direction_text(d, every):
-    """The direction's part of analysis.md: the box (or none), its reason, the kinds inside it, the twelve boxes."""
-    wins = ", ".join(f"w{w}" for w in d["need_from"].get("weak_windows", [])) or "all"
+def direction_text(d, on_weak):
+    """The direction's part of analysis.md: the box (or none), its reason, the kinds inside it, the twelve boxes; the
+    reading on the weak windows alone beside it (not in the score)."""
+    wins = "the days step 6 judges a book on"
     out = []
     if d["regime"]:
         t = d["table"][0]
@@ -436,13 +445,16 @@ def direction_text(d, every):
                           for x in k["cells"]])
     else:
         out += [f"**No box recommended** in {d['need_from']['read_on']} ({wins}): {d['none']}."]
-    if every:
-        out += ["", f"With every window counted (the same rule): {box_or_none(every)}."]
+
     out += ["", "The ranked list behind it (need: a full position on the box's side, on the portfolio's coin-days in the "
             "box, as a contribution is counted; supply: the portfolio's contributions in the box, every strategy; points):",
             "", TB.money_table_md(d["table"]),
             "", "Beside the score, when the \"regime or strategy\" diagnostic exists: the split of each box's money by "
             "whether the label was right or late (not in this version of the rule)."]
+    if on_weak:
+        ws = ", ".join(f"w{w}" for w in on_weak["need_from"]["weak_windows"])
+        out += ["", f"Beside, for reading only (not in the score): the same rule read on the weak windows alone ({ws}) "
+                f"would say **{box_or_none(on_weak)}**:", "", TB.money_table_md(on_weak["table"])]
     return out
 
 
@@ -552,7 +564,7 @@ def text(res):
                                                   for r in sup if r["box"] == b and r["question"] == q and r["value"] == v)
                                              for v in vals] for b in GROUPS[:-2]]) + [""]
 
-    out += ["## 6. The direction (`common/direction.md`)", ""] + direction_text(d, res["every_window"])
+    out += ["## 6. The direction (`common/direction.md`)", ""] + direction_text(d, res["on_weak_windows"])
     return "\n".join(out) + "\n"
 
 

@@ -11,6 +11,8 @@ also can be told one of them only or none". Code: `common/target_box.py`; the an
 chosen by the money, no longer by the market's days and the strategies named** (below, "The rule"). **And the same day
 (topic 60): a box's money left is divided by (1 + its failed tries)** (below, "The failed tries";
 `runs/RESEARCH_LOOP_BUILD_RUN.md`).
+**Changed 2026-12-03 (the operator's decision; `runs/DIRECTION_EVERY_WINDOW_BUILD_RUN.md`): the money is read on every
+window, the days step 6 judges a book on, no longer on the weak windows only** (below, "The days read").
 
 ## Business objective, one question
 **Where should the next run search, and with what kind of idea, so that what it finds fills what the portfolio lacks
@@ -21,18 +23,19 @@ where it does not pay?**
 source of return, a horizon: `idea_category.md`'s questions 2 and 4).** A run's target box (`target_box.md`) is its
 first part. A run can be given both, the box only, the kinds only, or neither (a run as before).
 
-## The rule that recommends it: the money left (since 2026-12-02)
+## The rule that recommends it: the money left (since 2026-12-02; on every window since 2026-12-03)
 **Business definition first.** A box is worth searching when **there was money to take there and the portfolio did not
-take it**. This is the standard reading of **performance attribution against a benchmark**: the benchmark is a full
+take it**, on the days a strategy found there will be judged on. This is the standard reading of **performance attribution against a benchmark**: the benchmark is a full
 position on the box's side, held on every coin-day the portfolio trades that falls in the box; what the portfolio
 earned there is set against it; the difference is **the money left**.
 | Word | What it is, in plain words |
 |---|---|
-| **A box's need** | the money a full position on the box's side would have made on the portfolio's coin-days in the box: on each such coin-day, the coin's return (holding's, close to close) signed by the side (long: as is; short: its opposite), divided by the day's number of coins, as a contribution is counted (`contribution.md`); summed, in points |
+| **A box's need** | the money a full position on the box's side would have made **over every window** on the portfolio's coin-days in the box: on each such coin-day, the coin's return (holding's, close to close) signed by the side (long: as is; short: its opposite), divided by the day's number of coins, as a contribution is counted (`contribution.md`); summed, in points |
 | **A coin-day's box** | the coin's regime at the previous close (`regime.md`), as the contributions read it: need and supply are read on the same coin-days, in the same box |
 | **A box's supply** | what the portfolio already takes there: the version's contributions in the box (`contribution.md`: the coin's regime at the previous close, the side of the position held then), **every strategy, whatever regime its idea names** |
 | **A box's score** | **need minus supply: the money left**, in points |
-| **The days read** | the weak windows (`period.md`) of the last portfolio version; every window when no window is weak |
+| **The days read** | **every window** of the last portfolio version: the days step 6 judges a book on (each book on the days of its regime, A18), so the direction and the judge speak of the same money |
+| **The weak windows** (`period.md`) | no longer in the score. The same rule read on them alone is **shown beside, for reading** (`direction.json`, `with_weak_windows_only`: its box and its twelve rows; `analysis.md`, part 6, after the ranked list): where the portfolio is weak, which a hedge would serve (topic 58) |
 - **The highest score wins.** **Ties** (scores equal to the hundredth of a point, as recorded): the larger need (more
   money there), then the map's order. **No box is recommended when the highest score is 0 or less** (the portfolio
   already takes all the money there was, in every box); the analysis says so ("No box recommended", `direction.json`
@@ -56,6 +59,16 @@ earned there is set against it; the difference is **the money left**.
   box. On the picture's numbers it points at **rising agitated, short** for v6 (need +14.8, taken +0.7) and **falling
   calm, short** for the one generation (+39.6, +2.5); the build's proof (`runs/DIRECTION_BY_MONEY_BUILD_RUN.md`)
   reruns both and v8.
+- **Why every window (the finding of 2026-12-03,** `runs/SHORT_IDEAS_PICTURE_RUN.md`; the operator's decision the
+  same day): read on the 6 weak windows of v8 (falling-market windows), the rule sent the night's 4 loop runs to short
+  boxes (falling calm short +40.3 points of need, rising agitated short +19.3, choppy calm short +15.9, rising calm
+  short +6.9); they tested 93 short ideas: 0 paying. Over all past records short ideas pay 4.8 % of the time (24 of
+  503) against 30.4 % for long (221 of 727), and never outside a falling regime (0 of 116). The cause is crypto's
+  upward drift: in every box, even falling calm, the coins' mean next-day return over all windows is above 0, so a
+  full short loses on the days a book is judged on. The word at fault was **the days read**: the need was read on
+  days the judge does not judge on alone. Read on every window, the rule points to **rising agitated, long** on v8
+  (the build's proof, `runs/DIRECTION_EVERY_WINDOW_BUILD_RUN.md`). A short box comes back only where a full short made
+  money over every window.
 - **Not in this rule; a possible later use, not adopted (the operator, 2026-12-02):** a box's money is of two kinds,
   made while the regime label held (a specialist of the regime can take it) or while it was late (only a better reading
   of the regime, or an idea for the turn, can). The "regime or strategy" function (`orchestration/regime_or_strategy/`)
@@ -65,6 +78,8 @@ earned there is set against it; the difference is **the money left**.
   confirmed, paying, in the portfolio, named exactly; so an **empty cell** (nothing tried) is told apart from a **cell
   tried and failed** (tried, none paying). The tried ideas whose plan names no regime, or whose side is not known, are
   counted apart (not placed).
+- **The days it replaces** (2026-12-02 to 2026-12-03): the need and the supply read on the weak windows of the last
+  version (every window when none was weak); the rest of the rule unchanged.
 - **The rule it replaces** (2026-11-30 to 2026-12-02): score = need / (1 + supply), need the market's share of the
   regime on the weak windows, supply the proven and profitable strategies naming the regime exactly, on the side; the
   kinds by the same count. `target_box.md`'s rule (the shares on every window) stays only for `auto` when the last
@@ -93,7 +108,7 @@ forever (falling calm long: 9 ideas tried, 0 confirmed, before 2026-12-02).
 ## How a run is given it (`run_brief --target-box`, parts separated by ";")
 | Value | The run's direction |
 |---|---|
-| `auto` | the first box of the direction's ranking (the last analysis's money left, `orchestration/portfolio_analysis/<v>/direction.json`, divided by the failed tries: above) and the kinds the analysis recommends when that box is the analysis's own; when it recommends no box, no box (said in `target_box.json`, `box_from`); with no analysis of the last version: the box by `target_box.md`'s rule, no kinds |
+| `auto` | the first box of the direction's ranking (the last analysis's money left on every window, `orchestration/portfolio_analysis/<v>/direction.json`, divided by the failed tries: above) and the kinds the analysis recommends when that box is the analysis's own; when it recommends no box, no box (said in `target_box.json`, `box_from`); with no analysis of the last version: the box by `target_box.md`'s rule, no kinds |
 | `auto box` / `auto kinds` | the box only / the kinds only, from the analysis |
 | `falling calm, long` | that box (the operator's choice), as before |
 | `source: trend, carry` / `horizon: weeks` | those kinds (the operator's choice); with a box or alone |

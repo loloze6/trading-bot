@@ -139,3 +139,51 @@ def test_the_money_rule_ties_and_the_all_negative_case():
     d = A.direction({("falling calm", "short"): 3.0}, {("falling calm", "short"): 4.0}, {}, {"read_on": "x"}, [])
     assert d["regime"] is None and d["kinds"] == {} and "0 or less" in d["none"]
     assert A.box_or_none(d) == "none" and "No box recommended" in "\n".join(A.direction_text(d, None))
+
+
+# --- the need read on every window (common/direction.md, 2026-12-03) ------------------------------------------------
+
+def drift_portfolio():
+    """A coin that drifts up: in its weak window (w2) it falls 20 % in falling calm; in the other windows it rises 30 %
+    in rising agitated and 15 % in falling calm. On w2 alone a short looks rich; over every window the long is."""
+    return hand_portfolio([
+        ("A", 0, 1, "rising agitated", 0.30, [("k1", 0.03, "long", "trend", "days")]),
+        ("A", 1, 1, "falling calm", 0.15, [("k1", 0.00, None, "trend", "days")]),
+        ("A", 2, 2, "falling calm", -0.20, [("k1", 0.01, "short", "trend", "days")]),
+        ("A", 3, 3, "rising agitated", 0.10, [("k1", 0.00, None, "trend", "days")]),
+    ])
+
+
+def test_the_need_is_read_on_every_window_the_weak_windows_beside():
+    hcd, c = drift_portfolio()
+    d, on_weak = A.directions(hcd, c, [], "vX", [2])
+    # every window: rising agitated long need +40, took +3 -> +37 left; falling calm short: +20 - 15 = +5, took +1 -> +4
+    assert (d["regime"], d["side"]) == ("rising agitated", "long")
+    top = d["table"][0]
+    assert (top["need"], top["supply"], top["score"]) == (40.0, 3.0, 37.0)
+    fcs = next(r for r in d["table"] if (r["regime"], r["side"]) == ("falling calm", "short"))
+    assert (fcs["need"], fcs["supply"], fcs["score"]) == (5.0, 1.0, 4.0)
+    assert d["need_from"] == {"version": "vX", "read_on": "every window", "weak_windows": [2]}
+    # beside, for reading only: the weak window alone says falling calm short (+20 - 1 = +19)
+    assert (on_weak["regime"], on_weak["side"]) == ("falling calm", "short") and on_weak["table"][0]["score"] == 19.0
+    assert on_weak["need_from"]["read_on"] == "the weak windows"
+    # no weak window: the same direction, nothing beside
+    d2, none = A.directions(hcd, c, [], "vX", [])
+    assert none is None and d2["table"] == d["table"]
+
+
+def test_every_window_the_ties_and_the_all_negative_case_as_before():
+    # the coin only falls, and the portfolio's short already took more than a full short made: no box anywhere
+    hcd, c = hand_portfolio([("A", 0, 1, "falling calm", -0.10, [("k1", 0.12, "short", "trend", "days")]),
+                             ("A", 1, 2, "falling calm", -0.05, [("k1", 0.06, "short", "trend", "days")])])
+    d, on_weak = A.directions(hcd, c, [], "vX", [2])
+    assert d["regime"] is None and d["kinds"] == {} and "0 or less" in d["none"] and d["table"][0]["score"] == 0.0
+    # falling calm short: a full short made +15 over every window, the portfolio took +18: -3 left
+    assert next(r["score"] for r in d["table"] if (r["regime"], r["side"]) == ("falling calm", "short")) == -3.0
+    assert on_weak["regime"] is None
+    # equal money left in two boxes on every window: the larger need wins
+    hcd, c = hand_portfolio([("A", 0, 1, "rising calm", 0.05, [("k1", 0.00, None, "trend", "days")]),
+                             ("A", 1, 2, "choppy calm", 0.06, [("k1", 0.01, "long", "trend", "days")])])
+    d, _ = A.directions(hcd, c, [], "vX", [])
+    assert [(r["regime"], r["side"], r["need"], r["score"]) for r in d["table"][:2]] == [
+        ("choppy calm", "long", 6.0, 5.0), ("rising calm", "long", 5.0, 5.0)]
