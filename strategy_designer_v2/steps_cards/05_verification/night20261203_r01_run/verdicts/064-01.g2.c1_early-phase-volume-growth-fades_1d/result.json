@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (5-bar return minus the coin's mean 5-bar return), grid cases",
+    "value": -0.011980338618223575,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -1.0033499639800108
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 on >= 30 days; reject: mean < 0 with t <= -2 on >= 30 days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent days with a nonzero forecast on the grid": 130,
+    "cases": 208
+  },
+  "decided_by": "The t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -1.003 (below 1), 208 cases (30 needed).",
+  "reading": "The situation is read as the plan's graded comparison: on bars the detector set to 'trending' (its fresh-regime rule), the forecast must be short where 30-bar volume grew against the 30 bars before (raw log ratio > 0) and long where it shrank; the case t is the t of the per-day sums of the cases' values, and fewer than 30 independent days is reported as not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1064,
+    "in_regime": 1064,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.003 (below 1), 208 cases (30 needed)",
+    "t_in_idea_direction": -1.0033499639800108,
+    "cases": 208
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-10-bar return minus holding on forecast (grid, rising agitated, forecast != 0)",
+    "value": -0.0005090267784774422,
+    "statistic": {
+      "name": "OLS slope t, standard errors clustered by day",
+      "value": -0.08664024860010791
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 60 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 371,
+    "days": 158
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.087 (below 1), 371 cases (30 needed).",
+  "reading": "OLS with an intercept of (next-10-bar return minus the coin's mean 10-bar grid return over all its windows) on the forecast, at grid positions 0, 10, 20, ... with a full 10 bars ahead in the window, the slope's t from day-clustered (CR1) standard errors as 'cases of one day together'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3795,
+    "in_regime": 3795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.087 (below 1), 371 cases (30 needed)",
+    "t_in_idea_direction": -0.08664024860010791,
+    "cases": 371
+  }
+}

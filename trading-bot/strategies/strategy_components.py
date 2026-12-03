@@ -11461,3 +11461,93 @@ class CloseLocationTimesPriorDeclineComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.decline_period + 1
+
+
+class NewHighGatedUpperWickVolumeComponent(SubStrategyComponent):
+    """
+    The upper shadow of a new-high bar, in prior mean bar ranges, times the bar's relative volume:
+
+        G = 1 when high[t] > max(high[t-period .. t-1]), else 0       (strict: a tie is not a new high)
+        W = high[t] - max(open[t], close[t])                           (the upper shadow)
+        B = mean(high[i] - low[i]), i = t-base_period .. t-1           (bar t excluded)
+        V = mean(volume[t-volume_period .. t-1])                       (bar t excluded)
+        raw_value = G x W / B x volume[t] / V
+        The range factor W / B is 0.0 when B = 0.
+
+    Range & sign: 0 and up, unbounded above, never negative on real bars; no direction. It is 0 on every bar that
+    does not make a new `period`-bar high, and 0 when that bar has no upper shadow. It grows linearly with the
+    shadow in usual bar ranges and with the day's volume against its prior mean.
+    Warm-up: max(period, base_period, volume_period) + 1 rows, bar t included.
+
+    WHY THIS CANNOT LEAK: it reads open[t] and close[t], high over bars t-max(period, base_period) .. t, low over
+    bars t-base_period .. t-1, and volume over bars t-volume_period .. t. All of these are rows up to and including
+    bar t, the last row of data, and every value is known at bar t's close.
+
+    NaN: a NaN in any value read gives NaN, whatever the gate. A prior mean volume not above 0 gives NaN (never on
+    real bars). A prior mean range of 0 gives 0.0 (never on real bars).
+    Building the component raises for a period, base_period or volume_period below 1.
+    """
+
+    def __init__(self, name="NewHighUpperWickVolume", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 20))
+        self.base_period = int(self.parameters.get("base_period", 20))
+        self.volume_period = int(self.parameters.get("volume_period", 20))
+        if self.period < 1:
+            raise ValueError(f"NewHighGatedUpperWickVolumeComponent: period must be >= 1, got {self.period}")
+        if self.base_period < 1:
+            raise ValueError(
+                f"NewHighGatedUpperWickVolumeComponent: base_period must be >= 1, got {self.base_period}")
+        if self.volume_period < 1:
+            raise ValueError(
+                f"NewHighGatedUpperWickVolumeComponent: volume_period must be >= 1, got {self.volume_period}")
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        high = data['high'].astype(float).to_numpy()
+        low = data['low'].astype(float).to_numpy()
+        vol = data['volume'].astype(float).to_numpy()
+        o_t = float(data['open'].iloc[-1])
+        c_t = float(data['close'].iloc[-1])
+        n = len(high)
+        t = n - 1
+        p, bp, vp = self.period, self.base_period, self.volume_period
+
+        prior_highs = high[t - p:t]
+        base_hi = high[t - bp:t]
+        base_lo = low[t - bp:t]
+        vol_base = vol[t - vp:t]
+        h_t = high[t]
+        v_t = vol[t]
+
+        vals = np.concatenate([prior_highs, base_hi, base_lo, vol_base, np.array([h_t, v_t, o_t, c_t])])
+        if np.isnan(vals).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+
+        vbar = float(np.mean(vol_base))
+        if not vbar > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+
+        gate = 1.0 if h_t > float(np.max(prior_highs)) else 0.0
+        wick = h_t - max(o_t, c_t)
+        b = float(np.mean(base_hi - base_lo))
+        range_factor = wick / b if b > 0 else 0.0
+        vol_ratio = v_t / vbar
+        self._raw_value = float(gate * range_factor * vol_ratio)
+        self.confidence = 1.0
+        self.debug_info = {'gate': gate, 'wick': wick, 'mean_range': b, 'volume_ratio': vol_ratio}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return max(self.period, self.base_period, self.volume_period) + 1

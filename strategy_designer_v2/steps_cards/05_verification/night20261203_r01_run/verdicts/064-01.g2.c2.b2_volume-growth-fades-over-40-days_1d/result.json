@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 40-bar excess return (over coin drift) on post_pipeline_value",
+    "value": 0.010701567160014799,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.3388367447147957
+    },
+    "threshold": "slope t >= 2 with supporting check passing confirms; t <= -2 rejects; minimum 30 grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess return, positive minus negative forecast cases",
+    "value": 0.27298595864917263,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 84,
+    "positive-forecast cases": 53,
+    "negative-forecast cases": 31
+  },
+  "decided_by": "The slope's t is 2 or more, the positive-minus-negative excess difference is above 0, with at least 30 cases.",
+  "reading": "Sample = bars at positions 0, 40, 80, ... of each window with forecast != 0 and a close 40 bars later in the same window, regressor = vol_growth post_pipeline_value (forecast where missing), drift = the coin's mean 40-bar return on the same non-overlapping grid over all its windows, slope t = slope / OLS standard error.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3795,
+    "in_regime": 3795,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (20 cases, None days)",
+    "main": 0.009407243404259493,
+    "statistic": 2.5608667042191886,
+    "counts": {
+      "grid cases": 55,
+      "positive-forecast cases": 35,
+      "negative-forecast cases": 20
+    }
+  }
+}

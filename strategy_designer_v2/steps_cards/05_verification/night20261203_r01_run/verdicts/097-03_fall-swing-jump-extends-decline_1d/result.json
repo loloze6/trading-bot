@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 10-day excess return",
+    "value": 0.03127898218843252,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.384130482404882
+    },
+    "threshold": "confirm: t >= 2 over at least 30 cases with the check above 0; reject: t <= -2 over at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "upper minus lower half of |forecast|, mean short-direction excess return",
+    "value": -0.009094227143773524,
+    "passed": false
+  },
+  "counts": {
+    "cases": 63,
+    "days": 41
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The 3-day return is close[t]/close[t-3]-1 inside the window, so the first 3 rows of each window are left out of the situation check; the coin's mean 10-day return is the mean over all its windows' non-overlapping grid returns; the t sums deviations per UTC day with a D/(D-1) correction; the upper half is |forecast| above the median and the lower half at or below it; fewer than 30 cases is reported as not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 691,
+    "in_regime": 691,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.384 (not below 1), 63 cases (30 needed)",
+    "t_in_idea_direction": 1.384130482404882,
+    "cases": 63
+  }
+}

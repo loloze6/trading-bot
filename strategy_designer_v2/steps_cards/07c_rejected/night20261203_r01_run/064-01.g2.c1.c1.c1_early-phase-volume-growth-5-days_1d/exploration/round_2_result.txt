@@ -1,0 +1,175 @@
+## trending slot & RA: on raw lvr (recorded)
+        n   days     slope         t  t_dayagg  ex_top_half  ex_bot_half  short_top_half
+h                                                                                       
+1   567.0  351.0 -0.003618 -0.870990 -1.667794    -0.002060     0.000017        0.002060
+3   190.0  116.0 -0.001116 -0.100062 -1.202211     0.002892    -0.004032       -0.002892
+5   115.0   72.0 -0.029761 -1.266908 -2.217006     0.000253     0.008444       -0.000253
+10   59.0   37.0 -0.085481 -1.568780 -2.512483     0.021768     0.023321       -0.021768
+
+## trending slot & RA: on post-pipeline forecast input
+        n   days     slope         t  t_dayagg  ex_top_half  ex_bot_half  short_top_half
+h                                                                                       
+1   567.0  351.0  0.000089  0.440946  1.250775    -0.000228    -0.001808        0.000228
+3   190.0  116.0  0.000041  0.077025  1.296210    -0.003497     0.002357        0.003497
+5   115.0   72.0  0.000665  0.573565  1.731631     0.012468    -0.003561       -0.012468
+10   59.0   37.0  0.001681  0.611397  1.781278     0.038227     0.007412       -0.038227
+
+## all RA: on lv (recorded raw else window lvr)
+         n   days     slope         t  t_dayagg  ex_top_half  ex_bot_half  short_top_half
+h                                                                                        
+1   1040.0  589.0 -0.004083 -1.122284 -1.053282     0.003015     0.002520       -0.003015
+3    339.0  191.0 -0.003205 -0.296267 -0.280640     0.009701     0.009312       -0.009701
+5    200.0  115.0 -0.028662 -1.532750 -0.971059     0.010787     0.019384       -0.010787
+10    96.0   56.0 -0.071350 -1.702855 -1.466063     0.038690     0.031312       -0.038690
+
+## RA h5 by run-age bucket, slope on lv
+ageb                       
+(0, 20]      n                 65.000000
+             days              50.000000
+             slope             -0.016475
+             t                 -0.695293
+             t_dayagg          -1.092983
+             ex_top_half       -0.007547
+             ex_bot_half        0.000605
+             short_top_half     0.007547
+(20, 42]     n                 46.000000
+             days              36.000000
+             slope              0.013359
+             t                  0.307009
+             t_dayagg           0.328880
+             ex_top_half       -0.001295
+             ex_bot_half       -0.007151
+             short_top_half     0.001295
+(42, 62]     n                 34.000000
+             days              26.000000
+             slope             -0.201834
+             t                 -2.688015
+             t_dayagg          -2.864629
+             ex_top_half        0.014975
+             ex_bot_half        0.076215
+             short_top_half    -0.014975
+(62, 120]    n                 55.000000
+             days              37.000000
+             slope              0.015956
+             t                  0.346884
+             t_dayagg           1.165020
+             ex_top_half        0.031690
+             ex_bot_half        0.036680
+             short_top_half    -0.031690
+(120, 1000]  n                  0.000000
+
+## RA h3 by run-age bucket, slope on lv
+ageb                       
+(0, 20]      n                 110.000000
+             days               81.000000
+             slope              -0.002513
+             t                  -0.177642
+             t_dayagg           -0.919397
+             ex_top_half        -0.000616
+             ex_bot_half        -0.004200
+             short_top_half      0.000616
+(20, 42]     n                  76.000000
+             days               58.000000
+             slope               0.019605
+             t                   0.854286
+             t_dayagg            1.311559
+             ex_top_half         0.005492
+             ex_bot_half        -0.009404
+             short_top_half     -0.005492
+(42, 62]     n                  55.000000
+             days               41.000000
+             slope              -0.097619
+             t                  -2.259948
+             t_dayagg           -2.226445
+             ex_top_half        -0.002133
+             ex_bot_half         0.048824
+             short_top_half      0.002133
+(62, 120]    n                  98.000000
+             days               64.000000
+             slope               0.042564
+             t                   1.615216
+             t_dayagg            1.677595
+             ex_top_half         0.039016
+             ex_bot_half         0.008464
+             short_top_half     -0.039016
+(120, 1000]  n                   0.000000
+
+## RA age<=62 h5 by coin
+           n  days     slope         t  t_dayagg  ex_top_half  ex_bot_half  short_top_half
+coin                                                                                      
+BTCUSD  44.0  44.0 -0.031068 -0.745305 -0.745305    -0.010325     0.033669        0.010325
+ETHUSD  33.0  33.0  0.055725  1.391083  1.391083     0.028393    -0.011244       -0.028393
+XMRUSD  28.0  28.0  0.041434  0.757074  0.757074     0.012406    -0.001237       -0.012406
+XRPUSD  15.0  15.0 -0.107024 -1.607312 -1.607312    -0.053192     0.109126        0.053192
+ZECUSD  25.0  25.0  0.027819  0.572665  0.572665    -0.019723    -0.004821        0.019723
+
+## RA age<=62 h5 by year
+year                
+2017  n                 15.000000
+      days              15.000000
+      slope             -0.023067
+      t                 -0.459715
+      t_dayagg          -0.459715
+      ex_top_half       -0.010360
+      ex_bot_half        0.038556
+      short_top_half     0.010360
+2018  n                  1.000000
+2019  n                 12.000000
+      days              12.000000
+      slope             -0.134947
+      t                 -1.091559
+      t_dayagg          -1.091559
+      ex_top_half       -0.010929
+      ex_bot_half        0.016798
+      short_top_half     0.010929
+2020  n                 52.000000
+      days              33.000000
+      slope             -0.035038
+      t                 -1.726884
+      t_dayagg          -1.344183
+      ex_top_half       -0.028535
+      ex_bot_half       -0.015095
+      short_top_half     0.028535
+2021  n                 65.000000
+      days              25.000000
+      slope             -0.024183
+      t                 -0.564051
+      t_dayagg          -1.866718
+      ex_top_half        0.034786
+      ex_bot_half        0.029687
+      short_top_half    -0.034786
+
+## RA age<=62 h3 by lv quartile (short excess=-ex)
+    n        lv  short_ex         t
+q                                  
+0  61 -0.618962 -0.005449 -0.458213
+1  60 -0.238045 -0.006066 -0.494138
+2  60  0.059694 -0.010424 -0.853182
+3  60  0.641803  0.007098  0.559455
+
+## RA age<=62 h5 by lv quartile (short excess=-ex)
+    n        lv  short_ex         t
+q                                  
+0  37 -0.622723 -0.020120 -0.692781
+1  36 -0.247823 -0.005115 -0.239575
+2  36  0.037444 -0.012273 -0.753111
+3  36  0.663328  0.006555  0.304612
+
+## RA age<=62 h10 by lv quartile (short excess=-ex)
+    n        lv  short_ex         t
+q                                  
+0  19 -0.622448 -0.065525 -0.865062
+1  18 -0.247483  0.010972  0.309831
+2  18  0.008482 -0.021762 -0.559390
+3  19  0.709217 -0.007635 -0.145399
+
+## RA age<=62 h5 by 20d vol half
+          n  days     slope         t  t_dayagg  ex_top_half  ex_bot_half  short_top_half
+hv                                                                                       
+False  70.0  51.0  0.006483  0.217461   0.87970     0.006972    -0.008432       -0.006972
+True   70.0  41.0 -0.055545 -1.768268  -2.40989     0.008382     0.031303       -0.008382
+
+## coverage
+RA_bars_trending      567.000000
+RA_bars              1390.000000
+raw_present_in_RA       0.407914

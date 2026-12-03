@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of drift-adjusted 3-bar return on abs forecast",
+    "value": -0.0032357676629873005,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": -1.5240400837849692
+    },
+    "threshold": "confirm: slope < 0 with day-clustered t <= -2 and supporting check passes; reject: slope > 0 with t >= +2; else inconclusive; minimum 30 cases on 20 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 3-bar fall of the cases > 0",
+    "value": -0.010169459253469086,
+    "passed": false
+  },
+  "counts": {
+    "cases": 137,
+    "distinct days": 117
+  },
+  "decided_by": "The slope's |t| is below 2: inconclusive rule.",
+  "reading": "Cases are short bets (forecast magnitude rising >= 2 points from its lowest level since the last bet) on bars in the plan's rising-agitated regime read from regime_trend/regime_agitation, first such bet per 3-bar grid cell of each window; the t is the OLS slope over a day-clustered (cases summed per day, G/(G-1) corrected) standard error.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 496,
+    "in_regime": 496,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.524 (not below 1), 137 cases (30 needed)",
+    "t_in_idea_direction": 1.5240400837849692,
+    "cases": 137
+  }
+}

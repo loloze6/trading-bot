@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean drift-removed 3-bar return in the short's direction",
+    "value": 0.000472028248438227,
+    "statistic": {
+      "name": "t of weighted mean, cases of one day summed",
+      "value": 0.058708946534528496
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and correlation > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "correlation of forecast with drift-removed 3-bar return",
+    "value": -0.12308417689926679,
+    "passed": false
+  },
+  "counts": {
+    "cases": 572,
+    "distinct days": 299
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.059 (below 1), 572 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window) with forecast < 0 and regime_trend 'rising' and regime_agitation 'agitated' and a close 3 bars later in the window; drift is the coin's mean non-overlapping 3-bar return over all its windows; the t is the weighted mean over a day-clustered standard error (weighted deviations summed per UTC day, G/(G-1) correction); the correlation is unweighted Pearson between forecast and drift-removed return; the plan's 'at least 30 cases on distinct days' is read as at least 30 distinct days.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1751,
+    "in_regime": 1751,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.059 (below 1), 572 cases (30 needed)",
+    "t_in_idea_direction": 0.058708946534528496,
+    "cases": 572
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (20-bar return - coin mean 20-bar return) on non-overlapping grid cases",
+    "value": 0.03487580944315301,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.8734564317421589
+    },
+    "threshold": "confirm t >= 2 with Spearman > 0; reject t <= -2; at least 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, excess 20-bar return) > 0",
+    "value": 0.08614050190277411,
+    "passed": true
+  },
+  "counts": {
+    "cases": 180,
+    "independent cases (distinct days) in regime": 73
+  },
+  "decided_by": "t is strictly between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.873 (below 1), 73 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 20, 40, ... of each window, with a full 20-bar return inside the window) where forecast != 0; the coin's mean 20-bar return is taken over all grid bars of all its windows; the minimum of 30 counts distinct days of cases whose regime columns read rising and agitated; t uses deviations summed per day.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3795,
+    "in_regime": 3795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.873 (below 1), 73 cases (30 needed)",
+    "t_in_idea_direction": 0.8734564317421589,
+    "cases": 73
+  }
+}

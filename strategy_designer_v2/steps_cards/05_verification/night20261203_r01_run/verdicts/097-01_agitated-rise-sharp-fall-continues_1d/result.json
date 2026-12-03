@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 10-bar move per short case (short-signed, before costs)",
+    "value": 0.013215582031270214,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 1.2166984071557982
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and deeper half minus shallower half > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, deeper half minus shallower half of |forecast|",
+    "value": -0.01744547411401265,
+    "passed": false
+  },
+  "counts": {
+    "cases": 360,
+    "distinct days": 251
+  },
+  "decided_by": "Inconclusive: the t of the mean unusual move lies between -2 and 2.",
+  "reading": "Cases are the first short bet (forecast deepening by >= 2 points from its lowest short level since the last bet) in each 10-bar grid cell from each window's first row, dropped when the 10-bar return leaves the window; drift is the coin's mean non-overlapping 10-bar return over all its windows; t clusters cases by UTC day with a G/(G-1) correction; the deeper half is |forecast| >= median and the shallower half < median; and below the plan's minimum counts the status is 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1834,
+    "in_regime": 1834,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.217 (not below 1), 360 cases (30 needed)",
+    "t_in_idea_direction": 1.2166984071557982,
+    "cases": 360
+  }
+}

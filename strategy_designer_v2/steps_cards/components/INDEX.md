@@ -265,3 +265,4 @@ night20261203_r03_run | 097-02_range-widening-precedes-decline_1d | MeanRelative
 night20261203_r04_run | 096-02_rally-share-of-gap-fades_1d | GapToAverageClosedShare | built: LowToAverageClosedShareComponent {"low_period": 10, "ma_period": 200}
 night20261203_r04_run | 096-03_close-near-holders-cost_1d | VwapBelowProximityComponent | built: VwapBelowProximityComponent {"period": 200}
 night20261203_r04_run | 081-03_falling-calm-depth-times-high-close-fade_1d | CloseLocationTimesPriorDecline | built: CloseLocationTimesPriorDeclineComponent {"decline_period": 60}
+night20261203_r01_run | 096-03_rejection-times-volume-decline_1d | NewHighGatedUpperWickVolumeComponent | built: NewHighGatedUpperWickVolumeComponent {"base_period": 20, "period": 20, "volume_period": 20}
