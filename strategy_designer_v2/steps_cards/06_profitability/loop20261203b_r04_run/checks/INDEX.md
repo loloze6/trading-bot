@@ -1,4 +1,5 @@
 033-01.d2_falling-agitated-fall-rebound_1d: not profitable enough [Sharpe -0.1304; Sharpe minus holding's Sharpe -0.8418; Calmar -0.1382]
+037-02.d2_falling-agitated-sweep-rebound_1d: not profitable enough [Sharpe 0.1371; Sharpe minus holding's Sharpe -0.5744; Calmar 0.01592]
 039-01.d1_falling-agitated-forced-selling-rebound_1d: not profitable enough [Sharpe -0.2673; Sharpe minus holding's Sharpe -0.9788; Calmar -0.2091]
 040-01.d1_falling-agitated-fall-rebound_1d: not profitable enough [Sharpe -0.1311; Sharpe minus holding's Sharpe -0.8425; Calmar -0.1308]
 042-01.d1_lower-half-close-rebound_1d: not profitable enough [Sharpe -0.6968; Sharpe minus holding's Sharpe -1.408; Calmar -0.3264]
