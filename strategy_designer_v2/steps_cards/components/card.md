@@ -229,6 +229,20 @@ second night.
   and its spec left in the shared files with the note; the step's next start: files identical to git, the note
   removed, one journal line.
 
+## Open (for the operator): two runs in parallel changing the same existing class (proposed 2026-12-03, not built)
+What happened: night20261203's r02 and r03, in parallel, each added a setting to `FallCloseLocationComponent`. By luck
+it was the same setting (`side`, "down" default, "up" its mirror) with the same formula, so the two versions were
+combined by hand into the one already merged and proven (every config's output unchanged, each run's own configs
+giving the outputs its run recorded: `../runs/NIGHT_MERGE_FIXES_RUN.md`). Next time the two settings may differ.
+
+| Rule | How | For | Against |
+|---|---|---|---|
+| **A. At the merge, the earlier version stands and the later run is checked against it (recommended)** | `night_merge`, on a class both sides changed: keeps the version already merged, then compares, on real bars, every config of the later run that uses the class with that version against the run's own (`runs/night_merge_fixes/same_output.py`, made a helper); all equal: merged, the later run's setting is answered again as an open wish (rebuilt on the merged class by the next components call); any difference: the merge stops for the operator | no gate on the runs; the common case (the same setting, or a setting the later run's configs do not use) merges by itself; the proof is the one used today | a few minutes per such merge; when the later run's configs depend on its own version, the operator decides (its ideas rerun) |
+| B. Refuse while another run is in flight | the components step answers cannot build for a change to an existing class while another loop run of the campaign holds a slot | never two versions | a gate; blocks ideas for a whole round; the step must read the campaign's journal |
+| C. A change to an existing class goes to a new class | the step builds `<Class>V2`-like classes instead of settings | no conflict ever | breaks rule 1 (one component per measure), duplicates the catalogue, rewritten later by hand |
+
+Recommended: A: it keeps rule 1 and adds no gate; it makes today's hand resolution the rule.
+
 ## What this step does not do
 It does not test an idea, choose which ideas to run, change a component's output at its defaults, or change how the
 config combines components.
