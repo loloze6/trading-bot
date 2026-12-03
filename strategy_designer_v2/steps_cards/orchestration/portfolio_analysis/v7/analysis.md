@@ -390,38 +390,55 @@ Named exactly: the idea's plan names the box's regime and its side is the box's 
 
 ## 6. The direction (`common/direction.md`)
 
-**falling calm, short**: the box with the most money left in the weak windows (w12, w18, w21, w28, w30, w31, w32): a full short position on the portfolio's coin-days there made +39.60 points, the portfolio took +2.45, +37.15 left. Inside it, the kinds of idea whose strategies took the least there (score = the box's need minus what the strategies of that kind took; ties all named):
+**rising agitated, long**: the box with the most money left in every window (the days step 6 judges a book on): a full long position on the portfolio's coin-days there made +200.49 points, the portfolio took +29.34, +171.15 left. Inside it, the kinds of idea whose strategies took the least there (score = the box's need minus what the strategies of that kind took; ties all named):
 
-- source of return: carry, value, volatility, flow and liquidity, relative value between assets, event (score +39.60)
-- horizon: months (score +39.60)
+- source of return: carry, value, volatility, flow and liquidity, relative value between assets, event (score +200.49)
+- horizon: months (score +200.49)
 
 **source of return in the box: took (points) / score; tried / confirmed / paying / in the portfolio**
 
 | Value | Took | Score | Tried / confirmed / paying / in the portfolio |
 |---|---|---|---|
-| trend | +1.99 | +37.61 | 14/3/5/0 |
-| reversal | +0.46 | +39.14 | 2/0/0/0 |
-| carry | +0.00 | +39.60 | 0/0/0/0 |
-| value | +0.00 | +39.60 | 0/0/0/0 |
-| volatility | +0.00 | +39.60 | 0/0/0/0 |
-| seasonality | +0.86 | +38.74 | 0/0/0/0 |
-| flow and liquidity | +0.00 | +39.60 | 1/0/0/0 |
-| relative value between assets | +0.00 | +39.60 | 0/0/0/0 |
-| event | +0.00 | +39.60 | 0/0/0/0 |
-| none named by the config | +0.00 | +39.60 | 0/0/0/0 |
+| trend | +22.52 | +177.97 | 4/0/0/0 |
+| reversal | +10.20 | +190.29 | 2/0/0/0 |
+| carry | +0.00 | +200.49 | 0/0/0/0 |
+| value | +0.00 | +200.49 | 0/0/0/0 |
+| volatility | +0.00 | +200.49 | 0/0/0/0 |
+| seasonality | +6.28 | +194.21 | 0/0/0/0 |
+| flow and liquidity | +0.00 | +200.49 | 0/0/0/0 |
+| relative value between assets | +0.00 | +200.49 | 0/0/0/0 |
+| event | +0.00 | +200.49 | 0/0/0/0 |
+| none named by the config | +0.00 | +200.49 | 0/0/0/0 |
 
 **horizon in the box: took (points) / score; tried / confirmed / paying / in the portfolio**
 
 | Value | Took | Score | Tried / confirmed / paying / in the portfolio |
 |---|---|---|---|
-| within a day | +0.02 | +39.58 | 0/0/0/0 |
-| days | +0.77 | +38.83 | 17/3/5/0 |
-| weeks | +1.66 | +37.94 | 0/0/0/0 |
-| months | +0.00 | +39.60 | 0/0/0/0 |
-
-With every window counted (the same rule): rising agitated, long.
+| within a day | +0.60 | +199.89 | 0/0/0/0 |
+| days | +24.30 | +176.19 | 6/0/0/0 |
+| weeks | +4.44 | +196.05 | 0/0/0/0 |
+| months | +0.00 | +200.49 | 0/0/0/0 |
 
 The ranked list behind it (need: a full position on the box's side, on the portfolio's coin-days in the box, as a contribution is counted; supply: the portfolio's contributions in the box, every strategy; points):
+
+| Rank | Box | Need: a full position there (points) | Supply: the portfolio took (points) | Score = need - supply, the money left |
+|---|---|---|---|---|
+| 1 | rising agitated, long | +200.49 | +29.34 | +171.15 |
+| 2 | rising calm, long | +105.11 | +33.22 | +71.89 |
+| 3 | falling agitated, long | +72.68 | +5.84 | +66.84 |
+| 4 | choppy agitated, long | +77.10 | +15.46 | +61.64 |
+| 5 | choppy calm, long | +50.21 | +18.44 | +31.77 |
+| 6 | falling calm, short | +1.12 | +8.37 | -7.25 |
+| 7 | falling calm, long | -1.12 | +18.86 | -19.98 |
+| 8 | choppy calm, short | -50.21 | +0.98 | -51.19 |
+| 9 | falling agitated, short | -72.68 | -0.81 | -71.87 |
+| 10 | choppy agitated, short | -77.10 | -0.43 | -76.67 |
+| 11 | rising calm, short | -105.11 | -2.71 | -102.40 |
+| 12 | rising agitated, short | -200.49 | -0.75 | -199.74 |
+
+Beside the score, when the "regime or strategy" diagnostic exists: the split of each box's money by whether the label was right or late (not in this version of the rule).
+
+Beside, for reading only (not in the score): the same rule read on the weak windows alone (w12, w18, w21, w28, w30, w31, w32) would say **falling calm, short**:
 
 | Rank | Box | Need: a full position there (points) | Supply: the portfolio took (points) | Score = need - supply, the money left |
 |---|---|---|---|---|
@@ -437,5 +454,3 @@ The ranked list behind it (need: a full position on the box's side, on the portf
 | 10 | choppy calm, long | -15.50 | -1.75 | -13.75 |
 | 11 | rising agitated, long | -22.35 | -1.56 | -20.79 |
 | 12 | falling calm, long | -39.60 | -0.49 | -39.11 |
-
-Beside the score, when the "regime or strategy" diagnostic exists: the split of each box's money by whether the label was right or late (not in this version of the rule).
