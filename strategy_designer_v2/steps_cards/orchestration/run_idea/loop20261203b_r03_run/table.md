@@ -13,21 +13,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d1_wide-day-in-intact-uptrend | 103-02_range-over-return-swing-rise | plan | inconclusive (+1.38) | profitable enough | - | 7.b: 103-02.d1.b1_wide-day-uptrend-more-coins; 7.e: 103-02.d1.e1_wide-day-three-day-rise, 103-02.d1.e2_agitated-uptrend-twenty-day-strength | 1.05 | 11.6 |
 | 103-02.d2_wide-day-near-recent-high | 103-02_range-over-return-swing-rise | plan | inconclusive (+1.76) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d2.b1_wide-day-near-high-more-coins, 103-02.d2.b2_wide-day-rises-three-days | 0.65 | 10.6 |
 | 103-02.d3_wide-day-ten-day-hold | 103-02_range-over-return-swing-rise | plan | no effect (-0.29) | not profitable enough (failed: Calmar) | - | 7.c: 103-02.d3.c1_wide-day-three-day-rise, 103-02.d3.c2_ranked-wide-day-rebound | 0.70 | 10.2 |
+| 103-02.d1.e1_wide-day-three-day-rise | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.80) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.d1.e1.d1_wide-day-with-strong-momentum, 103-02.d1.e1.d2_wide-day-scaled-by-trend | 0.69 | 10.6 |
 
 ## Consumption
-9 ideas, 7.09 USD, 82.3 minutes in all.
+10 ideas, 7.78 USD, 92.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.76 | 3.9 |
-| step4_backtest | 0.00 | 59.9 |
-| step5_verdict | 1.35 | 4.7 |
+| step3_plan | 0.83 | 4.2 |
+| step4_backtest | 0.00 | 67.8 |
+| step5_verdict | 1.52 | 5.4 |
 | step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
 | step7_7.e | 0.42 | 1.4 |
-| step7_7.d | 0.57 | 1.5 |
+| step7_7.d | 1.01 | 3.0 |
 | step7_7.c | 0.41 | 1.2 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.g | 1.57 | 3.7 |
 | step7_7.b | 2.01 | 5.4 |
-| similarity_check | 0.00 | 0.1 |
+| similarity_check | 0.00 | 0.2 |

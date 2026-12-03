@@ -9,7 +9,7 @@ VolatilityScaledDistanceFromHighComponent,54,5,price,source=high:+price,level,by
 RangeCompressionRatioComponent,53,47,price,,agitation,none (no direction),0,,,,one rule,width of a short stretch of bars against a longer base: narrow or wide
 DonchianBreakoutComponent,47,5,price,source=high_low:+price,level,by sign,+1,,,,one rule,where the close sits in its recent channel (not a breakout event)
 CloseLocationInRangeComponent,45,69,price,,level,by sign,+1,reference=high:-1,,,one rule,where the close sits in the bar's range (1 at the high)
-MovingAverageDistanceComponent,38,24,price,,move,by sign,+1,,,,one rule,distance of the close from its moving average
+MovingAverageDistanceComponent,38,24,price,,move,by sign,+1,form=proximity:-1,,,one rule,distance of the close from its moving average
 PriceEvolutionOnPeriodComponent,32,97,price,,move,by sign,+1,,,,one rule,percent change of the close over a window
 BreakoutInMeanRangesComponent,27,3,price,,break,by sign,+1,side=down|below:-1; side=up|above:+1,,breakout,one rule,"how far the close went beyond a recent high (or low), in average bar ranges"
 VolumeWeightedScaledReturnComponent,22,0,price + volume,,move,by sign,+1,,,,several rules combined,the bar's return in usual moves times its volume against average
