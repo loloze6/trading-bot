@@ -3,6 +3,7 @@
 062-01.b1.b1.b1_choppy-calm-long-falls-continue_1d: plan (fit: adapted) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
 062-01.b1.b1_choppy-calm-falls-ten-days_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 063-02_choppy-calm-below-average-continues_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+066-01_choppy-calm-low-close-continues_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 067-01.b1.g1.b2_choppy-calm-fall-continues_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 067-01.g2_calm-chop-scaled-fall-continues_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 072-04.g2_choppy-calm-deep-close-fall_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
@@ -12,3 +13,4 @@
 097-01_high-close-up-day-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
 097-02_large-rise-strong-close-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
 097-03_rise-times-close-height-fade_1d: missing-components: The idea's strength is a product: the day's rise in 30-day mean daily ranges times where the close sits in [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]
+098-01_choppy-calm-close-location-fade_1d: plan (fit: exact) [BTC, TRX, XMR, INJ, FIL, DOGE, ADA, LTC, GRT, ALGO, DOT, ATOM, 1d, folds A, B, C, D]

@@ -17,20 +17,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 097-03_rise-times-close-height-fade | - | missing-components | - | - | - | - | 0.08 | 0.3 |
 | 062-01.b1.b1_choppy-calm-falls-ten-days | 062-01.b1_choppy-calm-falls-all-coins | plan | inconclusive (+1.01) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.b: 062-01.b1.b1.b1_choppy-calm-long-falls-continue; 7.g: 062-01.b1.b1.g1_calm-choppy-month-fall-continues, 062-01.b1.b1.g2_calm-choppy-range-low-continues | 1.03 | 10.1 |
 | 067-01.b1.g1.b2_choppy-calm-fall-continues | 067-01.b1.g1_choppy-agitated-month-fall-continues | plan | no effect (-1.79) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 067-01.b1.g1.b2.c1_rally-rolling-over-continues, 067-01.b1.g1.b2.c2_weak-week-keeps-falling; 7.g: 067-01.b1.g1.b2.g1_choppy-calm-range-low-fade | 1.08 | 9.9 |
+| 062-01.b1.b1.b1_choppy-calm-long-falls-continue | 062-01.b1.b1_choppy-calm-falls-ten-days | plan | inconclusive (+1.51) | not profitable enough (failed: Calmar) | - | 7.b: 062-01.b1.b1.b1.b1_choppy-calm-falls-all-coins; 7.g: 062-01.b1.b1.b1.g1_choppy-calm-range-low-slide, 062-01.b1.b1.b1.g2_choppy-calm-depth-below-high | 1.04 | 10.1 |
+| 066-01_choppy-calm-low-close-continues | - | plan | no effect (-0.82) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 066-01.c1_choppy-calm-high-close-fades, 066-01.c2_choppy-calm-sharp-fall-low-close, 066-01.c3_narrow-range-low-close-continues; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.06 | 10.1 |
 
 ## Consumption
-13 ideas, 13.00 USD, 122.3 minutes in all.
+15 ideas, 15.10 USD, 142.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.13 | 5.9 |
-| step4_backtest | 0.00 | 83.1 |
-| step5_verdict | 2.25 | 7.5 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 2.28 | 6.7 |
+| step4_backtest | 0.00 | 96.6 |
+| step5_verdict | 2.76 | 9.1 |
+| step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.64 | 10.2 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 1.18 | 3.6 |
-| step7_7.c | 3.80 | 10.9 |
+| step7_7.g | 4.46 | 12.5 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.b | 1.41 | 4.2 |
+| step7_7.c | 4.18 | 12.1 |
