@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed excess 7-bar forward return on short-forecast grid bars",
+    "value": 0.01664530313156697,
+    "statistic": {
+      "name": "t of mean (cases summed per day)",
+      "value": 2.043794929368587
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and larger-|forecast| half beats smaller half; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half mean minus smaller half mean",
+    "value": -0.0019888367467936832,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with a short forecast": 153,
+    "distinct days": 87
+  },
+  "decided_by": "t >= 2 but the larger-forecast half does not earn more than the smaller half, which the plan calls inconclusive.",
+  "reading": "Grid = positions 0,7,14,... of each window; coin mean 7-bar return = mean of all its grid forward returns over all windows; value = mean over cases, t = ordinary t of the per-day sums of the short-signed excess returns; supporting split: larger half = |forecast| > median, smaller half = |forecast| <= median (check fails if a half is empty); too few cases gives 'not observable' per the workflow rule.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1053,
+    "in_regime": 1053,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.044 (not below 1), 153 cases (30 needed)",
+    "t_in_idea_direction": 2.043794929368587,
+    "cases": 153
+  }
+}

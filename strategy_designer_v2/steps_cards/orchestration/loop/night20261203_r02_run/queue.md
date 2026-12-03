@@ -1,43 +1,48 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 3.75 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 6.34 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 067-01.g2_calm-chop-scaled-fall-continues | 7.g | 1 | 0.1455 | 0.0727 | candidate |
-| 2 | 072-04.g2_choppy-calm-deep-close-fall | 7.g | 1 | 0.1455 | 0.0727 | candidate |
-| 3 | 063-02_choppy-calm-below-average-continues | 7.g discovery | 2 | 0.1979 | 0.066 | candidate |
-| 4 | 062-01.b1.b1_choppy-calm-falls-ten-days | 7.b | 3 | 0.25 | 0.0625 | candidate |
-| 5 | 067-01.b1.g1.b2_choppy-calm-fall-continues | 7.b | 3 | 0.25 | 0.0625 | candidate |
-| 6 | 066-01_choppy-calm-low-close-continues | 7.g discovery | 3 | 0.1979 | 0.0495 | candidate |
-| 7 | 061-03_choppy-calm-scaled-fall-continues | 7.g discovery | 3 | 0.1979 | 0.0495 | candidate |
-| 8 | 058-02.g1.g1_calm-chop-range-position-fall | 7.g | 2 | 0.1455 | 0.0485 | candidate |
-| 9 | 072-02.b1.g1_choppy-calm-deep-up-day-fade | 7.g | 2 | 0.1455 | 0.0485 | candidate |
-| 10 | 072-03.b1.g1_choppy-calm-deep-bounce-fades | 7.g | 2 | 0.1455 | 0.0485 | candidate |
-| 11 | 072-04.b2.g1_choppy-calm-deep-close-fall | 7.g | 2 | 0.1455 | 0.0485 | candidate |
-| 12 | 077-01.g1_choppy-calm-swing-fall-carries | 7.g | 2 | 0.1455 | 0.0485 | candidate |
-| 13 | 072-04.b1.g2_choppy-calm-deep-close-fall | 7.g | 2 | 0.1455 | 0.0485 | candidate |
-| 14 | 058-01.c1_calm-range-lower-half-follow-through | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 15 | 096-01.c1_far-below-range-top-falls | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 16 | 096-02.c1_low-range-close-keeps-falling | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 17 | 058-01.c2_calm-range-lower-half-slow-fall | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 18 | 096-01.c2_choppy-calm-fall-continues | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 19 | 096-02.c2_weak-coins-keep-sliding | 7.c | 1 | 0.0909 | 0.0455 | candidate |
-| 20 | 062-01.b1.g1_choppy-calm-weeks-fall-continues | 7.g | 3 | 0.1455 | 0.0364 | candidate |
-| 21 | 061-01.g1.d1.d2.g1.b1_choppy-calm-far-below-high-decline | 7.b | 6 | 0.25 | 0.0357 | candidate |
-| 22 | 065-01_choppy-calm-spike-reverses | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
-| 23 | 065-02_choppy-calm-spike-reverses-next-day | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
-| 24 | 078-02_choppy-calm-low-close-week-fall | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
-| 25 | 078-04_choppy-calm-low-close-later-fall | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
-| 26 | 078-05_choppy-calm-high-close-next-giveback | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
-| 27 | 058-02.g1.c1_calm-range-low-continues-down | 7.c | 2 | 0.0909 | 0.0303 | candidate |
-| 28 | 058-02.g1.c2_calm-long-range-slide | 7.c | 2 | 0.0909 | 0.0303 | candidate |
-| 29 | 077-01.b1.b1.g1_choppy-calm-swing-fall-carries | 7.g | 4 | 0.1455 | 0.0291 | candidate |
-| 30 | 067-01.b1.g1.b1.g1.d1.g2_calm-choppy-slides-keep-falling | 7.g | 6 | 0.1455 | 0.0208 | candidate |
-| 31 | 061-01.b1.b1.b1.d2.d3.d2.g2_choppy-calm-big-day-continuation | 7.g | 7 | 0.1455 | 0.0182 | candidate |
+| 1 | 097-01_high-close-up-day-fade | 7.g discovery | 2 | 0.1979 | 0.066 | candidate |
+| 2 | 063-02_choppy-calm-below-average-continues | 7.g discovery | 2 | 0.1979 | 0.066 | candidate |
+| 3 | 097-02_large-rise-strong-close-fade | 7.g discovery | 2 | 0.1979 | 0.066 | candidate |
+| 4 | 097-03_rise-times-close-height-fade | 7.g discovery | 2 | 0.1979 | 0.066 | candidate |
+| 5 | 062-01.b1.b1_choppy-calm-falls-ten-days | 7.b | 3 | 0.25 | 0.0625 | candidate |
+| 6 | 067-01.b1.g1.b2_choppy-calm-fall-continues | 7.b | 3 | 0.25 | 0.0625 | candidate |
+| 7 | 066-01_choppy-calm-low-close-continues | 7.g discovery | 3 | 0.1979 | 0.0495 | candidate |
+| 8 | 061-03_choppy-calm-scaled-fall-continues | 7.g discovery | 3 | 0.1979 | 0.0495 | candidate |
+| 9 | 058-02.g1.g1_calm-chop-range-position-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 10 | 072-02.b1.g1_choppy-calm-deep-up-day-fade | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 11 | 072-03.b1.g1_choppy-calm-deep-bounce-fades | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 12 | 072-04.b2.g1_choppy-calm-deep-close-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 13 | 077-01.g1_choppy-calm-swing-fall-carries | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 14 | 072-04.b1.g2_choppy-calm-deep-close-fall | 7.g | 2 | 0.1437 | 0.0479 | candidate |
+| 15 | 058-01.c1_calm-range-lower-half-follow-through | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 16 | 096-01.c1_far-below-range-top-falls | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 17 | 096-02.c1_low-range-close-keeps-falling | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 18 | 058-01.c2_calm-range-lower-half-slow-fall | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 19 | 096-01.c2_choppy-calm-fall-continues | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 20 | 096-02.c2_weak-coins-keep-sliding | 7.c | 1 | 0.0909 | 0.0455 | candidate |
+| 21 | 062-01.b1.g1_choppy-calm-weeks-fall-continues | 7.g | 3 | 0.1437 | 0.0359 | candidate |
+| 22 | 061-01.g1.d1.d2.g1.b1_choppy-calm-far-below-high-decline | 7.b | 6 | 0.25 | 0.0357 | candidate |
+| 23 | 065-01_choppy-calm-spike-reverses | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
+| 24 | 065-02_choppy-calm-spike-reverses-next-day | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
+| 25 | 078-02_choppy-calm-low-close-week-fall | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
+| 26 | 078-04_choppy-calm-low-close-later-fall | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
+| 27 | 078-05_choppy-calm-high-close-next-giveback | 7.g discovery | 5 | 0.1979 | 0.033 | candidate |
+| 28 | 058-02.g1.c1_calm-range-low-continues-down | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 29 | 072-04.g2.c1_deep-calm-chop-close-five-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 30 | 058-02.g1.c2_calm-long-range-slide | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 31 | 072-04.g2.c2_deep-calm-chop-close-ten-days | 7.c | 2 | 0.0909 | 0.0303 | candidate |
+| 32 | 077-01.b1.b1.g1_choppy-calm-swing-fall-carries | 7.g | 4 | 0.1437 | 0.0287 | candidate |
+| 33 | 067-01.b1.g1.b1.g1.d1.g2_calm-choppy-slides-keep-falling | 7.g | 6 | 0.1437 | 0.0205 | candidate |
+| 34 | 061-01.b1.b1.b1.d2.d3.d2.g2_choppy-calm-big-day-continuation | 7.g | 7 | 0.1437 | 0.018 | candidate |
 | - | 058-01_calm-range-top-drifts-down | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (-0.22); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-01_upper-shadow-against-swing-decline | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (-0.53); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-02_close-below-high-decline | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 no effect (+0.54); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-03_range-top-rejection-decline | step 2 | 0 | 0.2474 | 0.2474 | tested: step 5 -; step 6 - |
-| - | 058-02.g1_calm-range-bottom-keeps-falling | 7.g | 1 | 0.1455 | 0.0727 | tested: step 5 no effect (+0.31); step 6 not profitable enough (failed: Calmar) |
-| - | 058-02.g1.g2_calm-chop-decline-continues | 7.g | 2 | 0.1455 | 0.0485 | duplicate of 096-02.c2_weak-coins-keep-sliding |
+| - | 058-02.g1_calm-range-bottom-keeps-falling | 7.g | 1 | 0.1437 | 0.0719 | tested: step 5 no effect (+0.31); step 6 not profitable enough (failed: Calmar) |
+| - | 067-01.g2_calm-chop-scaled-fall-continues | 7.g | 1 | 0.1437 | 0.0719 | tested: step 5 inconclusive (+2.04); step 6 not profitable enough (failed: Calmar) |
+| - | 072-04.g2_choppy-calm-deep-close-fall | 7.g | 1 | 0.1437 | 0.0719 | tested: step 5 no effect (+0.42); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 058-02.g1.g2_calm-chop-decline-continues | 7.g | 2 | 0.1437 | 0.0479 | duplicate of 096-02.c2_weak-coins-keep-sliding |
