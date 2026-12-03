@@ -6,6 +6,8 @@
 102-02_close-far-above-low_1d: no effect (fit: exact) [main: -0.000718036; t of the mean, deviations summed per day -0.161478; independent days of cases 435, cases 671]
 102-03_absorbed-probe-below-range_1d: confirmed (fit: adapted) [main: 0.0193362; t of the mean, cases of one day summed 2.02995; cases (signal days) 48, distinct days of the cases 40]
 103-01.b1_wide-day-lift-more-coins_1d: no effect (fit: exact) [main: 0.00683687; t of the weighted mean, clustered by day 0.694143; forecast-positive grid cases 268, distinct days 157, in-regime grid bars 537]
+103-01.g1.b2.d1_wide-down-day-lifts_1d: inconclusive (fit: adapted) [main: 0.00110294; slope t, cases of the same day clustered 1.20165; distinct days with a case 251, cases 432]
+103-01.g1.b2.d2_wide-day-five-day-lift_1d: inconclusive (fit: exact) [main: 0.0143121; OLS slope t 1.53775; independent grid cases (days) 257, independent grid cases with forecast > 0 (days) 157, grid cases before pooling 537]
 103-01.g1.b2_range-multiple-three-day-lift_1d: confirmed (fit: adapted) [main: 3.02306; slope t, day-clustered (same-day cases summed) 3.02306; grid cases 909, distinct days in the regime 431, grid cases with forecast above 0 422]
 103-01.g1_range-multiple-graded-lift_1d: inconclusive (fit: exact) [main: 0.0141666; Welch t 1.36362; grid cases in the regime 537, grid cases in the top third 179, grid cases in the bottom third 179]
 103-01_wide-day-range-rise_1d: inconclusive (fit: adapted) [main: 0.00115304; OLS slope t, day-clustered 1.61849; independent day-cases on the grid in the regime 257, cases with forecast > 0 (day-cases) 157, grid bars with forecast > 0 268]

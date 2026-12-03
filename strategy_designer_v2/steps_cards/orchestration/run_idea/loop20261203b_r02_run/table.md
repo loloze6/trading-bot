@@ -18,22 +18,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01.g1_range-multiple-graded-lift | 103-01_wide-day-range-rise | plan | inconclusive (+1.36) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.g1.b1_range-multiple-lift-more-coins, 103-01.g1.b2_range-multiple-three-day-lift; 7.g: 103-01.g1.g1_prior-range-multiple-ten-day-lift, 103-01.g1.g2_wide-day-high-close-lift | 0.87 | 9.7 |
 | 103-01.g1.b1_range-multiple-lift-more-coins | 103-01.g1_range-multiple-graded-lift | missing-components | - | - | - | - | 0.12 | 0.8 |
 | 103-01.g1.b2_range-multiple-three-day-lift | 103-01.g1_range-multiple-graded-lift | plan | confirmed (+3.02) | not profitable enough (failed: Calmar) | - | 7.d: 103-01.g1.b2.d1_wide-down-day-lifts, 103-01.g1.b2.d2_wide-day-five-day-lift; 7.g: 103-01.g1.b2.g1_range-multiple-five-day-lift | 1.32 | 10.6 |
+| 103-01.g1.b2.d1_wide-down-day-lifts | 103-01.g1.b2_range-multiple-three-day-lift | plan | inconclusive (+1.20) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 0.62 | 9.3 |
+| 103-01.g1.b2.d2_wide-day-five-day-lift | 103-01.g1.b2_range-multiple-three-day-lift | plan | inconclusive (+1.54) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.g1.b2.d2.b1_wide-day-lift-more-coins; 7.g: 103-01.g1.b2.d2.g1_wide-day-three-day-lift | 1.05 | 9.8 |
 
 ## Consumption
-14 ideas, 15.57 USD, 144.3 minutes in all.
+16 ideas, 17.24 USD, 163.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.47 | 7.8 |
-| step4_backtest | 0.00 | 86.4 |
-| step5_verdict | 2.43 | 8.0 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 2.66 | 8.9 |
+| step4_backtest | 0.00 | 100.1 |
+| step5_verdict | 2.79 | 9.1 |
+| step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 5.14 | 13.1 |
-| step7_7.d | 0.60 | 1.6 |
+| step7_7.g | 5.55 | 14.3 |
+| step7_7.d | 0.60 | 1.7 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.e | 0.53 | 1.1 |
-| step7_7.b | 0.71 | 2.3 |
+| step7_7.b | 1.42 | 4.1 |
 | step7_7.c | 3.69 | 9.9 |
 | common_record | 0.00 | 10.8 |
 | similarity_check | 0.00 | 0.2 |

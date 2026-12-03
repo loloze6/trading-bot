@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-day excess return on the raw range multiple (days pooled)",
+    "value": 0.014312078821869013,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.5377465714524996
+    },
+    "threshold": "confirm if t >= 2 with wide-minus-narrow difference > 0; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-day return, forecast > 0 minus forecast = 0 (Welch t 2.119)",
+    "value": 0.01799344925672166,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases (days)": 257,
+    "independent grid cases with forecast > 0 (days)": 157,
+    "grid cases before pooling": 537
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The grid holds the window's bars at positions 0, 5, 10, ... where wide_day is recorded; the coin's mean 5-day return is taken on the same grid over all bars of all its windows; 'cases of the same day pooled into one' is read as averaging the range multiple and the excess return per UTC day before the OLS, and the independent cases (all and with forecast > 0) are counted as those distinct days, while the supporting Welch comparison uses the grid cases unpooled.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.538 (not below 1), 157 cases (30 needed)",
+    "t_in_idea_direction": 1.5377465714524996,
+    "cases": 157
+  }
+}

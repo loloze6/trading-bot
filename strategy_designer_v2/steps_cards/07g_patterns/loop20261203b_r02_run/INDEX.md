@@ -5,6 +5,7 @@
 102-01_long-lower-shadow-rise_1d: no ideas: Across the shadow at four horizons, eleven other bar features, weekdays, positions, trades and windows in choppy calm (F1 to F8), no pattern stands out from chance after this many looks. The few large t's are single non-graded fifths or rest on a handful of cases, so they support no graded long idea in choppy calm, and the reading is that the theme's effect is not in the data.
 102-03_absorbed-probe-below-range_1d: no ideas: Across shadows, pierces, past returns, range position, width, weekday, coin and year in choppy calm, no long-side pattern stands out from chance after this many angles. The only graded hint (F3) rests on about 20 cases, and the one strong move (F2, a fall over 10 days) is on the short side, which this research excludes.
 103-01.b1_wide-day-lift-more-coins_1d: no ideas: The only graded pattern in choppy calm markets is that narrow days are followed by weakness (F2), and a long-only book cannot act on that. Wide days are not followed by a rise that can be told from the coin's drift (F2, F3), do not hold across coins or windows (F4), and no other bar reading, weekday or year stands out after the ten-odd angles examined (F5): the theme's long effect is not in the data.
+103-01.g1.b2.d2_wide-day-five-day-lift_1d: 1 ideas (2 explorations)
 103-01.g1.b2_range-multiple-three-day-lift_1d: 1 ideas (2 explorations)
 103-01.g1_range-multiple-graded-lift_1d: 2 ideas (2 explorations)
 103-01_wide-day-range-rise_1d: 2 ideas (3 explorations)

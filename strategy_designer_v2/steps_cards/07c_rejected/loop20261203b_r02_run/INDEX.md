@@ -6,6 +6,8 @@
 102-02_close-far-above-low_1d: 2 ideas (2 explorations)
 102-03_absorbed-probe-below-range_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 103-01.b1_wide-day-lift-more-coins_1d: 1 ideas (2 explorations)
+103-01.g1.b2.d1_wide-down-day-lifts_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+103-01.g1.b2.d2_wide-day-five-day-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-01.g1.b2_range-multiple-three-day-lift_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-01.g1_range-multiple-graded-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-01_wide-day-range-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-day return on forecast (forecast > 0, non-overlapping 3-bar grid)",
+    "value": 0.0011029397046402013,
+    "statistic": {
+      "name": "slope t, cases of the same day clustered",
+      "value": 1.2016492977158273
+    },
+    "threshold": "confirm if t >= 2 (with weighted mean excess > 0); reject if t <= -2; at least 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-day return > 0",
+    "value": 0.0006760347087969062,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with a case": 251,
+    "cases": 432
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation = bar closing below the prior close with the range multiple recorded, side long (forecast > 0); active bars on a window's first row are left out of the check since their prior close is not in the window; cases are all grid bars with forecast > 0 (no extra regime filter, as the criterion states); the coin's mean 3-bar return is taken over the non-overlapping grid of all its windows; the slope's t uses cluster-robust (by UTC day) standard errors with the G/(G-1) correction.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1348,
+    "in_regime": 1348,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.202 (not below 1), 251 cases (30 needed)",
+    "t_in_idea_direction": 1.2016492977158273,
+    "cases": 251
+  }
+}
