@@ -9283,154 +9283,201 @@ class VolatilityRatioWeightedScaledFallComponent(SubStrategyComponent):
 
 class RiseTimesRangeMultipleComponent(SubStrategyComponent):
     """
-    A move in percent times the current bar's range in multiples of its average bar range:
+    A move over rise_period bars times bar t's range against its usual size, on every bar:
 
         R = close[t] / close[t - rise_period] - 1
-        side = "up" (default): M = max(0, R)
-        side = "down":         M = max(0, -R)
-        exclude_current = 0 (default): base = mean(high[i] - low[i]), i = t-range_period+1 .. t (bar t included)
-        exclude_current = 1:           base = mean(high[i] - low[i]), i = t-range_period .. t-1 (bar t excluded)
-        raw_value = M x 100 x (high[t] - low[t]) / base,  0.0 when base = 0
+        x = R (side "up") or -R (side "down")
+        rise_base = "percent" (default):        F = max(0, x) x 100
+        rise_base = "excess_usual_moves":       F = max(0, x / m - 1),
+            m = mean over i = t-rise_window+1 .. t of abs(close[i] / close[i-rise_period] - 1)  (bar t included);
+            F = 0 when m = 0
+        base = "mean_range" (default): Q = (high[t] - low[t]) / mean(high[i] - low[i]),
+            i = t-range_period+1 .. t (exclude_current 0) or t-range_period .. t-1 (exclude_current 1);
+            Q = 0.0 when that mean is 0
+        base = "return_std": Q = (high[t] - low[t]) / close[t] / s, s = std (ddof 1) of the range_period one-bar
+            returns close[j] / close[j-1] - 1, j = t-exclude_current-range_period+1 .. t-exclude_current;
+            Q = 0.0 when s = 0
+        raw_value = F x Q
 
-    With rise_period 1, range_period 14, side "down", exclude_current 1:
-        max(0, -(close[t]/close[t-1] - 1)) x 100 x (high[t] - low[t]) / mean(high[i] - low[i], i = t-14 .. t-1).
-    The defaults (side "up", exclude_current 0) are the original output, unchanged.
+    The wished settings are rise_period 20, range_period 20, side "up", exclude_current 0, base "return_std",
+    rise_base "excess_usual_moves" and rise_window 365. They give
+    (high[t] - low[t]) / close[t] / s20 x max(0, (close[t] / close[t-20] - 1) / m365 - 1).
+    rise_base "percent" (the default) is the original output, unchanged, with every other setting.
+    Range: 0 and up, unbounded above, never negative; no direction. It is 0 when the move is not to the counted
+    side ("percent") or not beyond one usual move ("excess_usual_moves"), and 0 for a zero-range bar t.
+    Warm-up: max(rise_period + 1, range_period + exclude_current) with "mean_range", or
+    max(rise_period + 1, range_period + 1 + exclude_current) with "return_std". With "excess_usual_moves" it is
+    also at least rise_window + rise_period.
+    NaN: a NaN in any value read gives NaN, whatever the sign of the move. A close not above 0 among the closes
+    used as bases (or at bar t with "return_std") also gives NaN. A mean range, s or m of 0 gives 0.0.
 
-    Range & sign: 0 and up, unbounded above, never negative, no direction. It is 0 when the move is not to the
-    counted side, and 0 for a zero-range bar t. With exclude_current 0 the range multiple is at most range_period;
-    with 1 it is unbounded. Graded: continuous in the prices.
-    Warm-up: max(rise_period + 1, range_period + exclude_current) rows, bar t included.
-    NaN: a NaN close[t], close[t-rise_period], or a NaN high or low on bar t or in the base rows gives NaN,
-    whatever the sign of the move. A close[t-rise_period] not above 0 gives NaN (never on real bars). A base mean
-    of 0 gives 0.0 (range_period zero-range bars in a row, never on real bars).
-    Building the component raises for rise_period < 1, range_period < 2, side other than "up" or "down", and
-    exclude_current not 0 or 1.
-
-    WHY THIS CANNOT LEAK: it reads only close[t], close[t-rise_period], and the high and low of bar t and of the
-    base rows (at most bars t-range_period .. t), all rows up to and including bar t, the last row of data.
+    WHY THIS CANNOT LEAK: it reads only the close, high and low of rows up to and including bar t (the last row of
+    data), at most the last get_required_periods() rows; every value is known at bar t's close.
     """
 
     def __init__(self, name="RiseTimesRangeMultiple", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.rise_period = int(self.parameters.get("rise_period", 5))
+        p = self.parameters
+        self.rise_period = int(p.get("rise_period", 5))
+        self.range_period = int(p.get("range_period", 20))
+        self.side = p.get("side", "up")
+        ex = p.get("exclude_current", 0)
+        self.base = p.get("base", "mean_range")
+        self.rise_base = p.get("rise_base", "percent")
+        self.rise_window = int(p.get("rise_window", 365))
         if self.rise_period < 1:
             raise ValueError(f"RiseTimesRangeMultipleComponent: rise_period must be >= 1, got {self.rise_period}")
-        self.range_period = int(self.parameters.get("range_period", 20))
         if self.range_period < 2:
             raise ValueError(f"RiseTimesRangeMultipleComponent: range_period must be >= 2, got {self.range_period}")
-        self.side = self.parameters.get("side", "up")
         if self.side not in ("up", "down"):
             raise ValueError(f"RiseTimesRangeMultipleComponent: side must be 'up' or 'down', got {self.side!r}")
-        ex = self.parameters.get("exclude_current", 0)
-        if isinstance(ex, bool):
-            ex = int(ex)
-        if ex not in (0, 1):
+        if isinstance(ex, bool) or ex not in (0, 1):
             raise ValueError(f"RiseTimesRangeMultipleComponent: exclude_current must be 0 or 1, got {ex!r}")
         self.exclude_current = int(ex)
+        if self.base not in ("mean_range", "return_std"):
+            raise ValueError(
+                f"RiseTimesRangeMultipleComponent: base must be 'mean_range' or 'return_std', got {self.base!r}")
+        if self.rise_base not in ("percent", "excess_usual_moves"):
+            raise ValueError(
+                "RiseTimesRangeMultipleComponent: rise_base must be 'percent' or 'excess_usual_moves', "
+                f"got {self.rise_base!r}")
+        if self.rise_window < 1:
+            raise ValueError(f"RiseTimesRangeMultipleComponent: rise_window must be >= 1, got {self.rise_window}")
         self._raw_value = 0.0
 
-    def update(self, data):
+    def update(self, data: pd.DataFrame):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        close = data["close"].astype(float)
-        high = data["high"].astype(float)
-        low = data["low"].astype(float)
-        n = len(data)
-        c_t = float(close.iloc[-1])
-        c_b = float(close.iloc[-1 - self.rise_period])
-        h_t = float(high.iloc[-1])
-        l_t = float(low.iloc[-1])
-        ex = self.exclude_current
-        start = n - self.range_period - ex
-        stop = n - ex
-        hb = high.iloc[start:stop]
-        lb = low.iloc[start:stop]
-        if (np.isnan(c_t) or np.isnan(c_b) or np.isnan(h_t) or np.isnan(l_t)
-                or hb.isna().any() or lb.isna().any()):
-            self._raw_value = float("nan")
-            self.confidence = 1.0
-            return
-        if not c_b > 0:
-            self._raw_value = float("nan")
-            self.confidence = 1.0
+        close = data["close"].astype(float).to_numpy()
+        high = data["high"].astype(float).to_numpy()
+        low = data["low"].astype(float).to_numpy()
+        t = len(close) - 1
+        rp, n, ex = self.rise_period, self.range_period, self.exclude_current
+        nan = float("nan")
+        c_t, c_b, h_t, l_t = close[t], close[t - rp], high[t], low[t]
+        self.confidence = 1.0
+        if np.isnan([c_t, c_b, h_t, l_t]).any() or not c_b > 0:
+            self._raw_value = nan
             return
         r = c_t / c_b - 1.0
-        move = max(0.0, r) if self.side == "up" else max(0.0, -r)
-        base = float((hb - lb).mean())
-        if base == 0:
-            value = 0.0
+        # range factor
+        if self.base == "mean_range":
+            hs = high[t - ex - n + 1: t - ex + 1]
+            ls = low[t - ex - n + 1: t - ex + 1]
+            if np.isnan(hs).any() or np.isnan(ls).any():
+                self._raw_value = nan
+                return
+            b = float(np.mean(hs - ls))
+            q = (h_t - l_t) / b if b != 0 else 0.0
         else:
-            value = move * 100.0 * (h_t - l_t) / base
-        self._raw_value = float(value)
-        self.confidence = 1.0
-        self.debug_info = {"move_pct": move * 100.0, "bar_range": h_t - l_t, "base_range": base,
-                           "side": self.side, "exclude_current": ex}
+            cs = close[t - ex - n: t - ex + 1]
+            if np.isnan(cs).any() or not (cs > 0).all() or not c_t > 0:
+                self._raw_value = nan
+                return
+            rets = cs[1:] / cs[:-1] - 1.0
+            s = float(np.std(rets, ddof=1))
+            q = (h_t - l_t) / c_t / s if s != 0 else 0.0
+        # move factor
+        x = r if self.side == "up" else -r
+        if self.rise_base == "percent":
+            f = max(0.0, x) * 100.0
+            m = None
+        else:
+            cw = close[t - self.rise_window - rp + 1: t + 1]
+            if np.isnan(cw).any() or not (cw > 0).all():
+                self._raw_value = nan
+                return
+            m = float(np.mean(np.abs(cw[rp:] / cw[:-rp] - 1.0)))
+            f = max(0.0, x / m - 1.0) if m != 0 else 0.0
+        self._raw_value = float(f * q)
+        self.debug_info = {"move": r, "move_factor": f, "range_factor": q, "usual_move": m,
+                           "rise_base": self.rise_base, "base": self.base}
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self):
-        return max(self.rise_period + 1, self.range_period + self.exclude_current)
+    def get_required_periods(self) -> int:
+        if self.base == "mean_range":
+            req = max(self.rise_period + 1, self.range_period + self.exclude_current)
+        else:
+            req = max(self.rise_period + 1, self.range_period + 1 + self.exclude_current)
+        if self.rise_base == "excess_usual_moves":
+            req = max(req, self.rise_window + self.rise_period)
+        return req
 
 
 class RangeInReturnStdComponent(SubStrategyComponent):
     """
-    The current bar's range, as a share of its close, counted in usual one-bar return swings:
+    The high-low stretch of the last `period` bars, in usual one-bar return swings, on every bar:
 
-        r[j] = close[j] / close[j-1] - 1,   j = t - vol_period + 1 .. t   (bar t's return included)
-        s    = std (ddof 1) of those vol_period returns
-        raw_value = (high[t] - low[t]) / close[t] / s        (0.0 when s = 0)
+        H = max(high[t - period + 1 .. t]),  L = min(low[t - period + 1 .. t])   (bar t included)
+        s = std (ddof 1) of r[j] = close[j] / close[j-1] - 1, j = t - vol_period + 1 .. t  (bar t's return included)
+        raw_value = (H - L) / close[t] / s,  0.0 when s = 0
 
-    Range & sign: 0 and up, unbounded above, never negative on real bars (high >= low, close > 0); no direction.
-    It is 0 for a zero-range bar and grows as the bar's range widens against the recent return swing.
-    Warm-up: vol_period + 1 rows, bar t included (31 at the default).
-    NaN: a NaN high or low on bar t, or a NaN close in the last vol_period + 1 rows, gives NaN; a close not above 0
-    among those rows gives NaN (never on real bars). s = 0 (a flat return window, never on real bars) gives 0.0.
-    Building the component raises for a vol_period below 2.
+    period = 1 (default): (high[t] - low[t]) / close[t] / s, the original output, unchanged.
+    period = 3, vol_period = 20: (max(high[t-2..t]) - min(low[t-2..t])) / close[t] / s20.
+    Range: 0 and up, unbounded above, never negative on real bars (high >= low); no direction. It is 0 for a
+    zero-range stretch and grows as the stretch widens against the usual one-bar swing. Graded.
+    Warm-up: max(period, vol_period + 1) rows, bar t included (31 at the defaults).
 
-    WHY THIS CANNOT LEAK: it reads high and low of bar t (the last row of data) and the closes of the last
-    vol_period + 1 rows, all known at bar t's close; no later row exists in data.
+    NaN: a NaN high or low in the last `period` rows, or a NaN close in the last vol_period + 1 rows, gives NaN.
+    A close not above 0 among those closes gives NaN (never on real bars). s = 0 (a flat return window, never on
+    real bars) gives 0.0. A missing column raises.
+    Building the component raises for a vol_period below 2 or a period below 1.
+
+    WHY THIS CANNOT LEAK: it reads only the high and low of the last `period` rows and the closes of the last
+    vol_period + 1 rows of `data`, all ending at bar t (the last row); every value is known at bar t's close.
     """
 
     def __init__(self, name="RangeInReturnStd", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.vol_period = int(self.parameters.get("vol_period", 30))
+        vp = self.parameters.get("vol_period", 30)
+        if isinstance(vp, bool) or int(vp) != vp:
+            raise ValueError(f"RangeInReturnStdComponent: vol_period must be an integer >= 2, got {vp!r}")
+        self.vol_period = int(vp)
         if self.vol_period < 2:
             raise ValueError(f"RangeInReturnStdComponent: vol_period must be >= 2, got {self.vol_period}")
+        p = self.parameters.get("period", 1)
+        if isinstance(p, bool) or int(p) != p:
+            raise ValueError(f"RangeInReturnStdComponent: period must be an integer >= 1, got {p!r}")
+        self.period = int(p)
+        if self.period < 1:
+            raise ValueError(f"RangeInReturnStdComponent: period must be >= 1, got {self.period}")
         self._raw_value = 0.0
 
-    def update(self, data):
+    def update(self, data: pd.DataFrame):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
         n = self.vol_period
-        closes = data["close"].astype(float).to_numpy()[-(n + 1):]
-        high_t = float(data["high"].iloc[-1])
-        low_t = float(data["low"].iloc[-1])
-        if np.isnan(closes).any() or np.isnan(high_t) or np.isnan(low_t):
+        closes = data["close"].astype(float).iloc[-(n + 1):].to_numpy()
+        highs = data["high"].astype(float).iloc[-self.period:].to_numpy()
+        lows = data["low"].astype(float).iloc[-self.period:].to_numpy()
+        if np.isnan(closes).any() or np.isnan(highs).any() or np.isnan(lows).any():
             self._raw_value = float("nan")
         elif not (closes > 0).all():
             self._raw_value = float("nan")
         else:
             rets = closes[1:] / closes[:-1] - 1.0
             s = float(np.std(rets, ddof=1))
-            if s == 0.0:
+            stretch = float(highs.max() - lows.min())
+            if not s > 0:
                 self._raw_value = 0.0
             else:
-                self._raw_value = float((high_t - low_t) / closes[-1] / s)
-            self.debug_info = {"range_frac": (high_t - low_t) / closes[-1], "ret_std": s}
+                self._raw_value = float(stretch / closes[-1] / s)
+            self.debug_info = {"stretch": stretch, "return_std": s, "period": self.period}
         self.confidence = 1.0
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self):
-        return self.vol_period + 1
+    def get_required_periods(self) -> int:
+        return max(self.period, self.vol_period + 1)
 
 
 class FallTimesRangeExcessComponent(SubStrategyComponent):
