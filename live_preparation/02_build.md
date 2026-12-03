@@ -132,3 +132,8 @@ tolerance (0.0005 a day, 0.005 in total). Recomputed on the two runs:
 `kraken.account`, two requests for all coins), `main.py run_portfolio --mode paper` (refused without the read-only key),
 `portfolio_proof.py` kind `paper` (replay per bar size's cut-off, timing, completeness). Test: a 10-day paper run on a
 simulated clock with a fake Kraken and a fake account: PASS (`02_paper_mode.md`, "Tested").
+
+## Step 4's full proof (2026-12-03): Test 2 hour by hour with today's code, against Test 2 in parallel
+`live_runs/test2s_v8_12coins_w27-w30/` (one process, 67 minutes) against `live_runs/test2p_v8_12coins_w27-w30/` (4 workers,
+19 minutes): **209 of 209 files byte-identical** (180 records, their trades files, scales, coins, account;
+`session.json` apart from its start time). The parallel computation of the instances changes nothing.
