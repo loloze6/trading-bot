@@ -15,3 +15,4 @@
 098-01_choppy-calm-close-location-fade_1d: not profitable enough [Sharpe -0.4917; Sharpe minus holding's Sharpe -0.4702; Calmar -0.3452]
 098-02_close-stretch-above-low-fade_1d: not profitable enough [Sharpe -0.6839; Sharpe minus holding's Sharpe -0.6624; Calmar -0.4291]
 099-01_depth-below-recent-high-continues_1d: not profitable enough [Sharpe 0.07129; Sharpe minus holding's Sharpe 0.09274; Calmar -0.1179]
+099-02_range-scaled-slide-continues_1d: not profitable enough [Sharpe 0.1977; Sharpe minus holding's Sharpe 0.2191; Calmar -0.0378]

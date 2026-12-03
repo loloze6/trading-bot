@@ -15,3 +15,4 @@
 098-01_choppy-calm-close-location-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-02_close-stretch-above-low-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 099-01_depth-below-recent-high-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+099-02_range-scaled-slide-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

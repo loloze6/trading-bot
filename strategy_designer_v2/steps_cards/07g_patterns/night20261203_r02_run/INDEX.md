@@ -10,4 +10,6 @@
 097-01_high-close-up-day-fade_1d: 2 ideas (2 explorations)
 097-02_large-rise-strong-close-fade_1d: 2 ideas (2 explorations)
 098-01_choppy-calm-close-location-fade_1d: 3 ideas (3 explorations)
+098-02_close-stretch-above-low-fade_1d: no ideas: I examined close location, short- and long-horizon returns, range expansion, 20-day range position, volume, up runs, distances from the moving averages, drawdown, regime age, weekday and coin, at 1, 3 and 5 days inside choppy calm. Only an ungraded extra fall in the regime itself (F2, t about -2) and one weekday bucket (F5) show up, and neither stands out given how many angles were examined or gives a graded situation for a short idea.
 099-01_depth-below-recent-high-continues_1d: no ideas: In choppy calm markets for short positions, only the idea's own depth effect (F3, already refuted by the full test) and features that repeat it (F4) reached t near 2, which is not enough after 14 features and several groupings on 97 cases from 4 coins; no other pattern in the forecast, the bars, the weekdays, the windows or the book stood apart from chance.
+099-02_range-scaled-slide-continues_1d: 1 ideas (2 explorations)

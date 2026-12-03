@@ -21,20 +21,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 066-01_choppy-calm-low-close-continues | - | plan | no effect (-0.82) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 066-01.c1_choppy-calm-high-close-fades, 066-01.c2_choppy-calm-sharp-fall-low-close, 066-01.c3_narrow-range-low-close-continues; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.06 | 10.1 |
 | 098-01_choppy-calm-close-location-fade | - | plan | no effect (+0.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-01.c1_up-day-high-close-two-day-fade, 098-01.c2_close-location-fade-two-days; 7.g: 098-01.g1_calm-chop-up-day-fade, 098-01.g2_high-close-two-day-fade, 098-01.g3_stretched-high-close-fade | 1.47 | 10.9 |
 | 099-01_depth-below-recent-high-continues | - | plan | no effect (-0.04) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 099-01.c1_depth-below-high-10-days, 099-01.c2_recent-slide-keeps-sliding; 7.g: no ideas: In choppy calm markets for short positions, only the idea's own depth effect (F3, already refuted by the full test) and features that repeat it (F4) reached t near 2, which is not enough after 14 features and several groupings on 97 cases from 4 coins; no other pattern in the forecast, the bars, the weekdays, the windows or the book stood apart from chance. | 0.91 | 9.7 |
+| 098-02_close-stretch-above-low-fade | - | plan | no effect (-0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-02.c1_stretch-above-low-two-day-fade, 098-02.c2_high-close-wide-day-fade; 7.g: no ideas: I examined close location, short- and long-horizon returns, range expansion, 20-day range position, volume, up runs, distances from the moving averages, drawdown, regime age, weekday and coin, at 1, 3 and 5 days inside choppy calm. Only an ungraded extra fall in the regime itself (F2, t about -2) and one weekday bucket (F5) show up, and neither stands out given how many angles were examined or gives a graded situation for a short idea. | 1.07 | 10.2 |
+| 099-02_range-scaled-slide-continues | - | plan | no effect (-0.20) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 099-02.c1_failed-bounce-below-high, 099-02.c2_range-scaled-slide-ten-days, 099-02.c3_aging-high-keeps-sliding; 7.g: 099-02.g1_calm-chop-near-low-falls | 1.06 | 10.3 |
 
 ## Consumption
-17 ideas, 17.48 USD, 163.0 minutes in all.
+19 ideas, 19.61 USD, 183.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.43 | 7.3 |
-| step4_backtest | 0.00 | 110.1 |
-| step5_verdict | 3.15 | 10.5 |
+| step3_plan | 2.59 | 8.1 |
+| step4_backtest | 0.00 | 123.7 |
+| step5_verdict | 3.54 | 11.9 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 5.32 | 14.7 |
+| step7_7.g | 6.07 | 16.7 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 1.41 | 4.3 |
-| step7_7.c | 5.17 | 14.8 |
+| step7_7.c | 6.00 | 17.2 |
