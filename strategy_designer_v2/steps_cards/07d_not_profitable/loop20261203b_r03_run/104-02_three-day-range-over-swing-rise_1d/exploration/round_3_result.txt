@@ -1,0 +1,38 @@
+## book variants (explore half)
+                      yearly     maxdd    calmar    sharpe
+actual              0.406600 -0.242286  1.678183  1.008259
+flat if past20<0    0.896379 -0.116077  7.722271  2.500320
+flat if close<ma20  0.620724 -0.089290  6.951799  1.978946
+flat if regage<20   0.748275 -0.108637  6.887817  2.039550
+half if stretch>4   0.533924 -0.162083  3.294147  1.579421
+
+## grid fwd5/fwd10 by stretch quintile
+            st        f5       f10   n
+st_q                                  
+0     1.469987  0.026105  0.060524  21
+1     2.016499  0.011019 -0.025474  20
+2     2.571428  0.003951  0.036463  20
+3     3.163291  0.018249  0.069078  20
+4     5.006607  0.073579  0.157548  20
+
+## grid fwd5 by past20>=0 x fc
+           mean                     count        
+fc_t         lo       mid        hi    lo mid  hi
+pos20                                            
+False -0.007233  0.005247 -0.001661    19  13   8
+True   0.065404  0.014091  0.057837    15  20  26
+
+## grid fwd10 by past20>=0 x fc
+fc_t         lo       mid        hi
+pos20                              
+False -0.035572  0.030782  0.082085
+True   0.132387  0.016867  0.131748
+
+## hi-lo within past20 sign
+          hi-lo         t   nhi   nlo
+False  0.005572  0.095014   8.0  19.0
+True  -0.007567 -0.105008  26.0  15.0
+
+## fwd10 hi-lo all
+diff    0.083649
+t       1.281623

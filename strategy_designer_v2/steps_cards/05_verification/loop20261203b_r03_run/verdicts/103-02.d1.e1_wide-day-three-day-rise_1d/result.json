@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the pooled slope of 3-bar forward excess return (vs coin's mean 3-bar return) on forecast, rising agitated grid bars",
+    "value": 2.8045052981381313,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.8045052981381313
+    },
+    "threshold": "confirm if t >= 2 (with down-day slope > 0); reject if t <= -2; at least 100 grid cases in the regime"
+  },
+  "supporting_check": {
+    "name": "slope on wide down-day grid bars (close below prior close)",
+    "value": 0.0015962015314668295,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 929,
+    "down-day grid cases": 464
+  },
+  "decided_by": "The main slope has t >= 2 and the down-day slope estimate is above zero.",
+  "reading": "All rising-agitated grid bars (positions 0,3,6,... of each window) enter the regression including those with forecast 0, the holding mean is the coin's mean of non-overlapping 3-bar returns over all its windows, a down day needs a prior close in the same window, and the plan's 'fewer than 100 grid cases' rule is reported as not observable per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +3.074 on the check half (2022 onward) against +2.805 on every window",
+    "main": 3.0741648337681817,
+    "statistic": 3.0741648337681817,
+    "counts": {
+      "grid cases in the regime": 736,
+      "down-day grid cases": 373
+    }
+  }
+}

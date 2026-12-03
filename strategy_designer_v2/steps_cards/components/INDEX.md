@@ -268,3 +268,8 @@ night20261203_r04_run | 081-03_falling-calm-depth-times-high-close-fade_1d | Clo
 night20261203_r01_run | 096-03_rejection-times-volume-decline_1d | NewHighGatedUpperWickVolumeComponent | built: NewHighGatedUpperWickVolumeComponent {"base_period": 20, "period": 20, "volume_period": 20}
 night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeComponent | built: HighAbovePriorHighComponent {"period": 30}
 night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
+loop20261203b_r03_run | 102-01_closeness-to-mean-in-swings_1d | SmaProximityInUsualMoves | built: MovingAverageDistanceComponent {"average": "sma", "base": "usual_moves", "form": "proximity", "period": 200, "vol_period": 30}
+loop20261203b_r03_run | 102-02_pullback-share-toward-mean_1d | GapToAverageGivenBackShareComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r03_run | 103-02.d1.e1.d1_wide-day-with-strong-momentum_1d | RangeInReturnStdTimesRiseComponent | built: RiseTimesRangeMultipleComponent {"base": "return_std", "exclude_current": 0, "range_period": 20, "rise_period": 20, "side": "up"}
+loop20261203b_r03_run | 103-02.d1.e1.d2_wide-day-scaled-by-trend_1d | RangeTimesExcessTrendReturn | built: RiseTimesRangeMultipleComponent {"base": "return_std", "exclude_current": 0, "range_period": 20, "rise_base": "excess_usual_moves", "rise_period": 20, "rise_window": 365, "side": "up"}
+loop20261203b_r03_run | 104-02_three-day-range-over-swing-rise_1d | MultiDayRangeInReturnStd | built: RangeInReturnStdComponent {"period": 3, "vol_period": 20}

@@ -1,0 +1,100 @@
+## n rising agitated bars by coin
+coin
+ETHUSD    228
+XMRUSD    175
+XRPUSD    116
+
+## excess by horizon and width tercile (grid)
+     h              wq    n    mean_x         t  mean_tot
+0    1          narrow  171 -0.000477 -0.108938  0.002445
+1    1             mid  171  0.003548  0.876409  0.006451
+2    1            wide  174  0.005038  0.783172  0.007955
+3    1  slope_on_width  516 -0.001773 -0.641368       NaN
+4    3          narrow   54 -0.011750 -1.040156 -0.003857
+5    3             mid   62  0.008227  0.813481  0.016189
+6    3            wide   54  0.036324  1.848041  0.044344
+7    3  slope_on_width  170  0.020921  1.906740       NaN
+8    5          narrow   34  0.005329  0.325215  0.018495
+9    5             mid   30  0.032596  0.863988  0.046209
+10   5            wide   37  0.004834  0.238443  0.018083
+11   5  slope_on_width  101 -0.000430 -0.022788       NaN
+12  10          narrow   14  0.045293  1.147129  0.070611
+13  10             mid   17  0.013754  0.147898  0.042056
+14  10            wide   19  0.040499  1.116015  0.068083
+15  10  slope_on_width   50 -0.005590 -0.130059       NaN
+16  20          narrow    7 -0.183319 -1.862681 -0.123612
+17  20             mid    5 -0.005846 -0.062502  0.050206
+18  20            wide    9  0.290106  1.900269  0.347028
+19  20  slope_on_width   21  0.260173  3.561847       NaN
+
+## x10 by width x updown (grid)
+               count      mean
+wq     updown                 
+narrow down        7  0.033680
+       up          7  0.056906
+mid    down        8 -0.112277
+       up          9  0.125782
+wide   down       13  0.029636
+       up          6  0.064037
+
+## x10 by width x close location (grid)
+             count      mean
+wq     clvq                 
+narrow low       4  0.016339
+       midc      6  0.088297
+       high      4  0.009742
+mid    low       3 -0.009695
+       midc      7  0.114718
+       high      7 -0.077160
+wide   low       7  0.056938
+       midc      8  0.053030
+       high      4 -0.013331
+
+## x5 by width x updown (grid5)
+               count      mean
+wq     updown                 
+narrow down       17 -0.002584
+       up         17  0.013242
+mid    down       15  0.012925
+       up         15  0.052267
+wide   down       25 -0.005373
+       up         12  0.026097
+
+## x10 by coin x width
+        count               mean                    
+wq     narrow mid wide    narrow       mid      wide
+coin                                                
+ETHUSD      6   6    9  0.049823  0.017214  0.038943
+XMRUSD      6   6    5  0.092610 -0.034345  0.110575
+XRPUSD      2   5    5 -0.110246  0.067323 -0.026776
+
+## x10 by year x width
+      count               mean                    
+wq   narrow mid wide    narrow       mid      wide
+year                                              
+2020      6   6    4  0.006638 -0.092599  0.049896
+2021      8  11   15  0.074284  0.071766  0.037993
+
+## x3 by width x updown (grid3)
+               count      mean
+wq     updown                 
+narrow down       23 -0.008912
+       up         31 -0.013855
+mid    down       25  0.014489
+       up         37  0.003997
+wide   down       30  0.029737
+       up         24  0.044558
+
+## x10 by ret20>0 x width
+        count               mean                    
+wq     narrow mid wide    narrow       mid      wide
+r20pos                                              
+False       5   7   10  0.026687 -0.178909  0.064377
+True        9  10    9  0.055630  0.148619  0.013969
+
+## drift and usual 10
+         drift10   usual10
+ADAUSD -0.052791  0.124177
+ETHUSD  0.021992  0.161354
+XMRUSD  0.023008  0.140374
+XRPUSD  0.042224  0.275519

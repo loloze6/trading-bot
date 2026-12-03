@@ -1,0 +1,91 @@
+## cells per h
+h
+1     516
+3     170
+5     101
+10     50
+20     21
+
+## slope r3 h1
+slope -0.0020 t -1.10 n 516; corr r1 0.067; pos3 -0.099; ret3 -0.036
+
+## slope r3 h3
+slope 0.0005 t 0.10 n 170; corr r1 0.215; pos3 -0.121; ret3 0.016
+
+## slope r3 h5
+slope 0.0112 t 1.04 n 101; corr r1 0.083; pos3 -0.012; ret3 0.113
+
+## slope r3 h10
+slope 0.0129 t 0.51 n 50; corr r1 0.052; pos3 -0.180; ret3 0.068
+
+## slope r3 h20
+slope 0.1023 t 2.38 n 21; corr r1 0.486; pos3 -0.174; ret3 -0.010
+
+## quintile excess by h
+   q    mean  count   h
+0  0 -0.0019    104   1
+1  1  0.0052    103   1
+2  2  0.0044    103   1
+3  3  0.0064    103   1
+4  4 -0.0006    103   1
+0  0 -0.0020     34   3
+1  1  0.0018     34   3
+2  2  0.0147     34   3
+3  3  0.0140     34   3
+4  4  0.0256     34   3
+0  0  0.0135     21   5
+1  1 -0.0036     20   5
+2  2 -0.0090     20   5
+3  3  0.0061     20   5
+4  4  0.0592     20   5
+0  0  0.0021     10  10
+1  1  0.0829     10  10
+2  2 -0.0257     10  10
+3  3  0.0236     10  10
+4  4  0.0809     10  10
+0  0 -0.2653      5  20
+1  1  0.0736      4  20
+2  2  0.2195      4  20
+3  3  0.0284      4  20
+4  4  0.3347      4  20
+
+## h10 by coin x tercile
+q           lo     mid      hi
+coin                          
+ETHUSD  0.0312 -0.0168  0.0794
+XMRUSD  0.0102  0.0130  0.1285
+XRPUSD -0.1159  0.1941 -0.0827
+
+## h10 by year x tercile
+        mean                 count        
+q         lo     mid      hi    lo mid  hi
+year                                      
+2020  0.0320 -0.1180  0.0125     7   5   4
+2021 -0.0366  0.1249  0.0728    10  11  13
+
+## h10 range tercile x close position
+            mean                 count       
+q             lo     mid      hi    lo mid hi
+p                                            
+nearLow   0.0748 -0.0288  0.0811     5   7  5
+mid      -0.0406  0.2460  0.0251     5   4  7
+nearHigh -0.0447  0.0001  0.0830     7   5  5
+
+## h5 range tercile x close position
+            mean                 count        
+q             lo     mid      hi    lo mid  hi
+p                                             
+nearLow   0.0193 -0.0358  0.0339    14   9  11
+mid       0.0006  0.0254 -0.0007    13  10  10
+nearHigh -0.0113  0.0021  0.0625     7  14  13
+
+## h10 range tercile x 20d return
+       mean                 count       
+q        lo     mid      hi    lo mid hi
+r20                                     
+lo  -0.0828 -0.0467  0.0415     7   4  6
+mid  0.0327  0.0094  0.0200     4   5  7
+hi   0.0512  0.1319  0.1518     6   7  4
+
+## mean total h10 / ex
+0.0599 / 0.0327

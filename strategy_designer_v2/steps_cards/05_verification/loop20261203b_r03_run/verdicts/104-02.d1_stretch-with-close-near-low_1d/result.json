@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of 5-bar excess forward return on forecast (forecast > 0, non-overlapping grid, coins pooled)",
+    "value": 1.987291369254448,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.987291369254448
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess > 0 with >= 50 grid cases; reject: slope t <= -2 with >= 50 grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return over the same cases above 0",
+    "value": -0.010594665593331273,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 219
+  },
+  "decided_by": "Slope t lies between -2 and 2.",
+  "reading": "The situation is recomputed from prices as close < (max high + min low)/2 over the current and two previous bars of the same window (the detector's loc3 is not recorded), bars where it cannot be computed are left out of the agreement, and the coin's mean 5-bar return is taken on the same non-overlapping grid over all its windows.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1341,
+    "in_regime": 1341,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.987 (not below 1), 219 cases (30 needed)",
+    "t_in_idea_direction": 1.987291369254448,
+    "cases": 219
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "line": "7.b",
+  "backtest": "103-01_wide-range-day-rise_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3871581,
+  "findings": {
+    "F1": "Step 5's main slope is on the side the idea predicts but short of the bar, at +0.00182 with t 1.29 on 559 grid cases over 213 days, while the down-close slope is \u22120.00082. In the explore half only ETH, XMR, XRP and ADA ever reach the rising agitated regime (230, 176, 117 and 0 usable bars), so each 5-day grid holds just 101 cases.",
+    "F2": "Over 3 days instead of 5, the same graded relation shows. The excess return's slope on the range multiple is +0.040 (t 2.17, 170 non-overlapping cases), and its slope on the recorded forecast is +0.0042 (t 2.35). Over 5 days the slope is \u22120.0016 (t \u22120.05), and over 2 days it is \u22120.0021 (t \u22120.22).",
+    "F3": "Over 3 days the effect holds on down closes as well as up closes. The slope is +0.052 (t 1.52, 78 cases) on down-close days and +0.032 (t 1.57, 92 cases) on up-close days. In the widest quartile the excess is +2.85 % on down closes (25 cases) and +3.22 % on up closes (18 cases), against +2.26 % and \u22121.60 % in the narrowest. Over 5 days the down-close slope turns negative (\u22120.016, t \u22120.40), which is why the supporting check failed.",
+    "F4": "Over 5 days the relation is a hump, not a rise. The excess return by multiple quintile runs \u22122.4 %, +3.5 %, +4.4 %, +2.4 %, \u22121.1 % (about 20 cases each), so the widest days give back their move by day 5. Over 3 days the excess rises from the narrowest to the widest quartile.",
+    "F5": "The 3-day effect is the same sign on every coin but concentrated in one year. The slope is positive on ETH (+0.025, t 1.04, 76 cases), XMR (+0.043, t 1.66, 57) and XRP (+0.053, t 1.05, 37). By year it is +0.057 (t 2.55, 117 cases) in 2021 and \u22120.022 (t \u22120.67, 53 cases) in 2020, so the test has few independent periods of the regime.",
+    "F6": "The idea's size does not pay for a trade at the plan's horizon. The unusual move is \u22121.10 % per case (t \u22121.36, 325 days) and the total move is \u22120.56 % per case, against a 0.32 % cost per trade."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: XRP, TRX, XMR, INJ, DOGE, ADA, AAVE, ETH, BTC, LTC, ZEC, LINK, UNI, SOL, AVAX, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "wide range day, more coins",
+      "from": "F1, F5",
+      "refs": [
+        "F1",
+        "F5"
+      ],
+      "idea": "In a rising, agitated market, the wider a day's high-to-low range is against the coin's average daily high-to-low range over the past 20 days, the larger the coin's rise over the next 5 days.",
+      "consequence": "A wide day in an agitated uptrend marks a burst of forced trading that clears supply, and the uptrend resumes by more after a larger burst.",
+      "data": "instruments: XRP, TRX, XMR, INJ, DOGE, ADA, AAVE, ETH, BTC, LTC, ZEC, LINK, UNI, SOL, AVAX, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "rising agitated",
+      "side": "long"
+    },
+    {
+      "idea": "In a rising, agitated market, the wider a day's high-to-low range is against the coin's average daily high-to-low range over the past 20 days, the larger the coin's rise over the next 3 days, whether that day closed up or down.",
+      "consequence": "In an agitated uptrend, a trader buys after a wide day whichever way it closed, more after a wider day, and holds about three days rather than a week.",
+      "name": "wide range day, 3-day rise",
+      "from": "F2, F3, F4",
+      "side": "long",
+      "regime": "rising agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "103-01.b1_wide-range-day-more-coins",
+    "103-01.b2_wide-range-day-3-day-rise"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

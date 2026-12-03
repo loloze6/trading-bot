@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-bar forward return on forecast (regime grid bars, pooled)",
+    "value": 0.0005720899322394292,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3373635423586903
+    },
+    "threshold": "confirm: slope > 0 with t >= 2.0 and positive forecast-weighted mean; reject: slope < 0 with t <= -2.0"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return, forecast > 0",
+    "value": 0.004397510125559449,
+    "passed": true
+  },
+  "counts": {
+    "regime grid bars": 929,
+    "grid cases with forecast > 0": 229
+  },
+  "decided_by": "The slope's t lies between -2.0 and 2.0.",
+  "reading": "Situation bars are those whose recorded raw component value is > 0 (wide day times positive excess 20-day rise), side long; a missing raw value on an active bar counts as disagreement; regime grid bars are grid bars with regime_trend 'rising' and regime_agitation 'agitated' (forecast 0 included), the coin's mean 3-bar return is the mean over all its non-overlapping grid returns in all windows, and the supporting check and its count use regime grid bars with forecast > 0.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 702,
+    "in_regime": 702,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.337 (not below 1), 229 cases (30 needed)",
+    "t_in_idea_direction": 1.3373635423586903,
+    "cases": 229
+  }
+}

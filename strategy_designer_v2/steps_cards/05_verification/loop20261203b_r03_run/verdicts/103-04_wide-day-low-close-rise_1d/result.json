@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move per case (return minus coin's normal 5-bar drift)",
+    "value": -0.007707713231419688,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -0.8083321577350354
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 over >= 30 cases; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, upper-half forecast minus lower-half forecast",
+    "value": -0.004899318050215449,
+    "passed": false
+  },
+  "counts": {
+    "cases": 258,
+    "distinct days": 173
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.808 (below 1), 258 cases (30 needed).",
+  "reading": "Situation recomputed from prices as close location (close-low)/(high-low) < 0.5 with a positive forecast (zero-range bars count as outside it); cases are bets (forecast rise >= 2 points from its lowest long level since the last bet, reset at 0 after a flat) taking the first bet in each 5-bar grid cell from each window's first row, dropping cases without 5 bars left in the window; the median split puts cases with forecast above the median in the upper half and the rest in the lower half; the minimums are read as both 30 cases and 20 distinct days, either one unmet making it not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 473,
+    "in_regime": 473,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.808 (below 1), 258 cases (30 needed)",
+    "t_in_idea_direction": -0.8083321577350354,
+    "cases": 258
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return on post_pipeline_value, regime bars, 5-bar grid",
+    "value": 0.0018226199554938138,
+    "statistic": {
+      "name": "slope t, cases summed per day",
+      "value": 1.2890224985741163
+    },
+    "threshold": "confirm: t >= 2 with down-close slope > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "same slope on down-close grid cases, must be > 0",
+    "value": -0.0008151802739635808,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 559,
+    "down-close grid cases in the regime": 253,
+    "days of the regime cases": 213,
+    "days of the down-close cases": 126
+  },
+  "decided_by": "The main slope's t lies between -2 and 2.",
+  "reading": "Situation = any bar with a positive range multiple (graded, long side), raw value from last_history_value or recomputed as (high-low)/20-bar mean (bar t included); regime = regime_trend 'rising' and regime_agitation 'agitated'; grid = rows 0,5,10,... of each window; coin mean = mean of its grid 5-bar returns over all windows; forecast = recorded post_pipeline_value (rows without it left out); day pooling = slope t with errors summed per UTC day (cluster by day); down-close = close below the prior bar's close in the same window; the plan's minimum counts not reached give 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.289 (not below 1), 126 cases (30 needed)",
+    "t_in_idea_direction": 1.2890224985741163,
+    "cases": 126
+  }
+}
