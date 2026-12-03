@@ -219,17 +219,48 @@ def classing_of(line, name):
             "why": " ".join(str(c["why"]).split())}
 
 
-def with_classing(text, row):
-    """The classing file's text with the class's row replaced, or added at the end (its columns, in order)."""
+def with_classing(text, row, new_settings=None):
+    """The classing file's text with the class's row (common/idea_category.md: one row per class).
+    - A new class: its row added at the end.
+    - A class that exists (a setting added): its row kept as it is (its counts, direction, words); what the new
+      setting changes is written in the row's per-setting columns, as the file's format does: the wish's new settings
+      (`new_settings`, the ones the old class does not read) as the condition, e.g. `side=up:+1` in
+      `direction_by_setting` when the model's direction differs, `side=up:+volume` in `information_by_setting` for
+      information it adds, and in `source_by_setting` when the row's source is "by setting".
+    Written with LF line endings, like every other text file of the cards."""
     import csv, io
     rows = list(csv.DictReader(io.StringIO(text)))
     cols = list(rows[0]) if rows else list(row)
-    rows = [r for r in rows if r["component"] != row["component"]] + [{k: row.get(k, "") for k in cols}]
+    have = next((r for r in rows if r["component"] == row["component"]), None)
+    if have is None:
+        rows.append({k: row.get(k, "") for k in cols})
+    elif new_settings:
+        cond = "&".join(f"{k}={v}" for k, v in sorted(new_settings.items()))
+        def add(col, rule):
+            old = [x.strip() for x in have.get(col, "").split(";") if x.strip()]
+            if col in have and rule not in old:
+                have[col] = ";".join(old + [rule])
+        if str(row["direction"]) != str(have.get("direction")):
+            add("direction_by_setting", f"{cond}:{row['direction']}")
+        for v in set(row["information"].split(" + ")) - set(have.get("information", "").split(" + ")) - {""}:
+            add("information_by_setting", f"{cond}:+{v}")
+        if have.get("source_of_return") == "by setting" and row["source_of_return"] not in ("by setting", "by sign"):
+            add("source_by_setting", f"{cond}:{row['source_of_return']}")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=cols, lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
     return out.getvalue()
+
+
+def new_settings_of(old_source, name, settings):
+    """The wish's settings an older version of the class does not read (self.parameters.get("...")): what a build
+    adds to an existing class."""
+    src = class_source(old_source or "", name)
+    if src is None:
+        return {}
+    known = set(re.findall(r"parameters\.get\(\s*[\"'](\w+)[\"']", src))
+    return {k: v for k, v in settings.items() if k not in known}
 
 
 # ---- the checks -------------------------------------------------------------------------------------------------
@@ -315,7 +346,8 @@ def build(a, python, wish):
         write_atomic(COMPONENTS_FILE, module)
         write_atomic(CATALOGUE, with_count(with_row(saved[CATALOGUE], name, a["table"], a["row"]), len(classes_in(module))))
         if a.get("classing"):                    # its row in the components' classing (common/idea_category.md)
-            write_atomic(IC.CLASSING, with_classing(saved[IC.CLASSING] or "", a["classing"]))
+            write_atomic(IC.CLASSING, with_classing(saved[IC.CLASSING] or "", a["classing"],
+                                                    new_settings_of(saved[COMPONENTS_FILE], name, a["settings"])))
         SPECS.mkdir(parents=True, exist_ok=True)
         before = spec_settings(saved[SPECS / f"{name}.py"]) if saved[SPECS / f"{name}.py"] else []
         write_atomic(SPECS / f"{name}.py", spec_text(name, a["settings"], a["hand"], before))

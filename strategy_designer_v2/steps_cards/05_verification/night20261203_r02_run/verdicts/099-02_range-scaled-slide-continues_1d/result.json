@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "day-clustered t of the slope of 5-bar excess return on depth below the 30-bar high",
+    "value": -0.000533965845744108,
+    "statistic": {
+      "name": "OLS slope t, cases of one day summed",
+      "value": -0.1961252565576063
+    },
+    "threshold": "confirm: slope <= 0 with t <= -2 (and deepest third mean excess < 0); reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of the deepest third of depth below 0",
+    "value": -0.003654129060848665,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping cases": 494,
+    "distinct days": 248
+  },
+  "decided_by": "|t| < 2 (or the slope's sign and t disagree), meeting neither confirm nor reject (inconclusive rule) No effect (common/verdicts.md): t in the idea's direction +0.196 (below 1), 494 cases (30 needed).",
+  "reading": "Cases are the bars at positions 0,5,10,... of each window that are choppy-calm per the regime columns, with depth taken as the recorded component (recomputed from 30 in-window bars where not recorded) oriented so larger = deeper, the slope's t uses day-clustered errors (residual-weighted deviations summed per day), and the deepest third is cases with depth at or above the 2/3 quantile.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2181,
+    "in_regime": 2181,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.196 (below 1), 494 cases (30 needed)",
+    "t_in_idea_direction": 0.1961252565576063,
+    "cases": 494
+  }
+}

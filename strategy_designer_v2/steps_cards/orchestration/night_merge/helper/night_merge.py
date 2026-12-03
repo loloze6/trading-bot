@@ -10,6 +10,7 @@ stopped and the conflict reported (no guess):
   by line; lines both sides inserted at the same place are all kept; lines both sides changed differently stop the merge;
 - the catalogue's class count: derived, recomputed from the components file;
 - every merged file checked: nothing lost, nothing invented, every Python class defined once;
+- the components' classing: rows keyed by class (an extended class's row merged column by column);
 - the similarity register's list of books: merged by key;
 - the register's derived files (pages, matrix, comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`).
 Then both test suites. It reports brief numbers used by more than one brief (next steps 3e). It never pushes.
@@ -27,6 +28,7 @@ LINES = (                                   # appended to by every session: merg
     f"{SC}/components/journal.jsonl",
     f"{SC}/01_brief/briefs/INDEX.md",
 )
+CLASSING = f"{SC}/common/idea_category_components.csv"   # the components' classing: rows keyed by class
 REGISTER = f"{SC}/orchestration/ideas_similarities_check"
 BOOKS = f"{REGISTER}/register/books.json"
 INPUTS = (BOOKS, f"{REGISTER}/register/held.json", f"{REGISTER}/register/returns/")   # what the register is built from
@@ -181,6 +183,54 @@ def union_faults(path, base, ours, theirs, merged):
     return out
 
 
+def merge_rows(base, ours, theirs, key="component"):
+    """The components' classing (common/idea_category.md): one row per class, keyed by its class. A row one side added
+    or changed takes that side's; a row one side removed (the other unchanged) goes; the other side's new rows come
+    after this side's. A row both sides changed (an extended class, a class both added): merged column by column, the
+    per-setting columns (`*_by_setting`, rules joined by ";") as the union of both sides' rules, every other column
+    three-way; a column both changed differently is a fault. Written with LF line endings. Returns (text, faults)."""
+    import csv, io
+    read = lambda t: list(csv.DictReader(io.StringIO(t or "")))
+    b, o, t = ({r[key]: r for r in read(x)} for x in (base, ours, theirs))
+    cols = list((read(ours) or read(theirs) or [{}])[0])
+    faults, out = [], []
+
+    def merged_row(k):
+        x, y, z = b.get(k, {}), o[k], t[k]
+        row = {}
+        for c in cols:
+            vb, vo, vt = x.get(c, ""), y.get(c, ""), z.get(c, "")
+            if c.endswith("_by_setting"):
+                rules = []
+                for v in (vo, vt):
+                    rules += [r.strip() for r in v.split(";") if r.strip() and r.strip() not in rules]
+                row[c] = ";".join(rules)
+            elif vo == vt or vt == vb:
+                row[c] = vo
+            elif vo == vb:
+                row[c] = vt
+            else:
+                faults.append(f"row {k}: column {c} changed on both sides ({vo!r}, {vt!r})")
+                row[c] = vo
+        return row
+
+    for k, r in o.items():
+        if k in t:
+            out.append(r if t[k] == r or t[k] == b.get(k) else t[k] if r == b.get(k) else merged_row(k))
+        elif k in b and r == b[k]:
+            continue                                      # theirs removed it, ours did not change it
+        else:
+            out.append(r)
+    out += [r for k, r in t.items() if k not in o and k not in b]
+    f = io.StringIO()
+    w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+    w.writeheader()
+    w.writerows([{c: r.get(c, "") for c in cols} for r in out])
+    keys = collections.Counter(r[key] for r in out)
+    faults += [f"row {k} {n} times" for k, n in keys.items() if n > 1]
+    return f.getvalue(), faults
+
+
 def merge_books(base, ours, theirs):
     """The register's books by key: ours, then theirs' new keys; a key both sides changed differently is a fault."""
     b = {x["key"]: x for x in json.loads(base or "[]")}
@@ -219,6 +269,9 @@ def merge_branch(branch, root):
                 base, ours, theirs = (COUNT.sub("There are N classes", x) for x in (base, ours, theirs))
             merged, f = (merge_python if path == COMPONENTS else merge_lines)(base, ours, theirs)
             faults += [f"{path}: {x}" for x in f + union_faults(path, base, ours, theirs, merged)]
+        elif path == CLASSING:
+            merged, f = merge_rows(base, ours, theirs)
+            faults += [f"{path}: {x}" for x in f]
         elif path == BOOKS:
             merged, f = merge_books(base, ours, theirs)
             faults += [f"{path}: {x}" for x in f]

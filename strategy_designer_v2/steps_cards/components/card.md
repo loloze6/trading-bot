@@ -126,7 +126,12 @@ The same for every component, by a standard harness the model does not write (`t
 - **a built class has its row in the components' classing** (`common/idea_category_components.csv`; the operator,
   2026-11-30, topic 59): the model's `classing:` line, each value from `common/idea_category.md`'s fixed lists, checked
   by code (`classing_of`), written with the class and undone with it (`with_classing`); so every new idea's category
-  (`common/idea_category_record.md`) can be read;
+  (`common/idea_category_record.md`) can be read. **One row per class** (2026-12-03, after night20261203's r03 replaced
+  two classes' rows): a new class adds its row at the end; a class given a new setting keeps its row as it is (its
+  counts, direction and words), and what the new setting changes is written as a rule on that setting in the row's
+  per-setting columns, as the file's format does (`side=up:+1` in `direction_by_setting`; `information_by_setting`;
+  `source_by_setting` when the row's source is "by setting"); the file is written with LF line endings, like every
+  other text file of the cards;
 - a class given a new setting: its output at the old defaults is unchanged on real data, and its output at the wish's
   settings differs, on real data, from the output without the new setting (rule 2);
 - **the bot's suite passes** (every existing component's and the engine's tests).
@@ -223,6 +228,20 @@ second night.
   check (output changed on every coin), 15 s, files put back; a new class killed during its checks: the class, its row
   and its spec left in the shared files with the note; the step's next start: files identical to git, the note
   removed, one journal line.
+
+## Open (for the operator): two runs in parallel changing the same existing class (proposed 2026-12-03, not built)
+What happened: night20261203's r02 and r03, in parallel, each added a setting to `FallCloseLocationComponent`. By luck
+it was the same setting (`side`, "down" default, "up" its mirror) with the same formula, so the two versions were
+combined by hand into the one already merged and proven (every config's output unchanged, each run's own configs
+giving the outputs its run recorded: `../runs/NIGHT_MERGE_FIXES_RUN.md`). Next time the two settings may differ.
+
+| Rule | How | For | Against |
+|---|---|---|---|
+| **A. At the merge, the earlier version stands and the later run is checked against it (recommended)** | `night_merge`, on a class both sides changed: keeps the version already merged, then compares, on real bars, every config of the later run that uses the class with that version against the run's own (`runs/night_merge_fixes/same_output.py`, made a helper); all equal: merged, the later run's setting is answered again as an open wish (rebuilt on the merged class by the next components call); any difference: the merge stops for the operator | no gate on the runs; the common case (the same setting, or a setting the later run's configs do not use) merges by itself; the proof is the one used today | a few minutes per such merge; when the later run's configs depend on its own version, the operator decides (its ideas rerun) |
+| B. Refuse while another run is in flight | the components step answers cannot build for a change to an existing class while another loop run of the campaign holds a slot | never two versions | a gate; blocks ideas for a whole round; the step must read the campaign's journal |
+| C. A change to an existing class goes to a new class | the step builds `<Class>V2`-like classes instead of settings | no conflict ever | breaks rule 1 (one component per measure), duplicates the catalogue, rewritten later by hand |
+
+Recommended: A: it keeps rule 1 and adds no gate; it makes today's hand resolution the rule.
 
 ## What this step does not do
 It does not test an idea, choose which ideas to run, change a component's output at its defaults, or change how the

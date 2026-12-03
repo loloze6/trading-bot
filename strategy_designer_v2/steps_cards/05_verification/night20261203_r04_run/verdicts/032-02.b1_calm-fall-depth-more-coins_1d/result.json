@@ -1,0 +1,43 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "3-bar forward return, deepest depth third minus shallowest third",
+    "value": -0.00698343160759087,
+    "statistic": {
+      "name": "Welch t",
+      "value": -1.7996248013096499
+    },
+    "threshold": "confirm: deepest-minus-shallowest < 0 with Welch t <= -2 (and supporting check passes); reject: difference > 0 with Welch t >= +2; otherwise inconclusive; each compared third >= 30 grid cases on >= 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "deepest third mean 3-bar return minus coin's normal 3-bar drift, below 0",
+    "value": -0.00037117352983646217,
+    "passed": true
+  },
+  "counts": {
+    "grid cases, deepest third": 644,
+    "grid cases, shallowest third": 644,
+    "distinct days, deepest third": 299,
+    "distinct days, shallowest third": 301,
+    "in-regime grid cases": 1931
+  },
+  "decided_by": "The Welch t lies strictly between -2 and +2 (or its sign disagrees with the difference), which is inconclusive.",
+  "reading": "Situation bars are bars with regime_trend 'falling' and regime_agitation 'calm' and a recorded depth (recomputed from the window's closes over 30 bars when missing) strictly below 0, expected side short; the grid is positions 0,3,6,... of each window, and the sample keeps its in-regime rows with a recorded depth and a 3-bar return inside the window; terciles are the pooled 1/3 and 2/3 quantiles of depth (deepest = depth <= the 1/3 quantile, shallowest = depth >= the 2/3 quantile, ties kept in); the coin's normal drift is the mean 3-bar return on the same grid over all bars of all its windows; the 30 distinct days minimum is applied to each compared third's own cases.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 5585,
+    "in_regime": 5585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.800 (not below 1), 644 cases (30 needed)",
+    "t_in_idea_direction": 1.7996248013096499,
+    "cases": 644
+  }
+}

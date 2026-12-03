@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-bar short-direction return minus the coin's mean daily return, over cases",
+    "value": -0.00012415588154544407,
+    "statistic": {
+      "name": "t (cases of one day summed)",
+      "value": -0.095447984334846
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 over >= 100 case-days and check difference > 0; reject: mean < 0 with t <= -2, or check Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper minus shallower half mean short excess return (Welch t = 0.828)",
+    "value": 0.0013087631947251031,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 934,
+    "cases": 2274,
+    "deeper half cases": 1137,
+    "shallower half cases": 1137
+  },
+  "decided_by": "Inconclusive: the main t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.095 (below 1), 934 cases (30 needed).",
+  "reading": "Close location = (close - low)/(high - low); cases are bars with forecast < 0 on the 1-bar grid (every bar) with a next close in the same window; the coin's mean daily return is the mean of all its 1-bar returns over all windows; the day-clustered t uses per-day summed deviations with a D/(D-1) correction; the median split puts |forecast| > median in the deeper half and <= median in the shallower half; the 100 case-day minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 2277,
+    "in_regime": 2277,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.095 (below 1), 934 cases (30 needed)",
+    "t_in_idea_direction": -0.095447984334846,
+    "cases": 934
+  }
+}

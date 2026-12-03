@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed unusual 10-bar move of short cases (return minus normal 10-bar drift, signed short)",
+    "value": 0.001362968802357365,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.13268140557026833
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and deep-minus-shallow > 0; reject: mean < 0 with t <= -2; at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "deep minus shallow mean signed unusual move (|forecast| vs cases' median)",
+    "value": 0.021223273971566793,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 294,
+    "days with cases": 188
+  },
+  "decided_by": "t lies between -2 and 2 No effect (common/verdicts.md): t in the idea's direction +0.133 (below 1), 188 cases (30 needed).",
+  "reading": "A case is the first short bet (forecast rise of at least 2 on its side) in each 10-bar grid cell of a window, the 30 independent cases are counted as these cases, the drift is the coin's mean non-overlapping 10-bar return over all its windows, and cases exactly at the median |forecast| belong to neither group.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 1517,
+    "in_regime": 1517,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.133 (below 1), 188 cases (30 needed)",
+    "t_in_idea_direction": 0.13268140557026833,
+    "cases": 188
+  }
+}

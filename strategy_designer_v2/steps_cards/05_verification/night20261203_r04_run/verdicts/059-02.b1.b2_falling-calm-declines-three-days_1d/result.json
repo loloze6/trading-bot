@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "size-weighted short excess 3-bar return (mean score)",
+    "value": 0.00305858617124417,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed together",
+      "value": 0.816285578918529
+    },
+    "threshold": "t >= 2 (with deep-minus-shallow > 0) confirms; t <= -2 rejects; at least 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "deep minus shallow mean excess 3-bar fall (halves by |forecast|)",
+    "value": 0.008001717518552151,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1695,
+    "distinct days": 541
+  },
+  "decided_by": "The main measure's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.816 (below 1), 1695 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window with t+3 inside it) with a nonzero forecast, the coin mean is the mean 3-bar return on that grid over all its windows, the t uses a day-clustered standard error (deviations summed per UTC day), and the halves are the top and bottom n//2 cases by |forecast| (stable sort, middle case dropped when n is odd).",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 5204,
+    "in_regime": 5204,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.816 (below 1), 1695 cases (30 needed)",
+    "t_in_idea_direction": 0.816285578918529,
+    "cases": 1695
+  }
+}

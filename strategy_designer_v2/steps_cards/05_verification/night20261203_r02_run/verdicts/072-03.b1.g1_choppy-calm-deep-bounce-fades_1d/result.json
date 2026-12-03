@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of short-direction excess 10-bar return on |forecast| (day-clustered t)",
+    "value": 0.0025601638007823053,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.518089961847863
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess > 0; reject: slope t <= -2; fewer than 30 independent days: not observable"
+  },
+  "supporting_check": {
+    "name": "mean short-direction excess 10-bar return over cases > 0",
+    "value": 0.007144608356376957,
+    "passed": true
+  },
+  "counts": {
+    "cases": 290,
+    "cases (independent days)": 211
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = close above the prior close in the same window and raw depth below 0 on bars with forecast < 0 (first bar of a window and bars with no raw value left out); a case is the first short bet (rise of the short forecast by >= 2 points from its lowest level since the last bet, reset at flat) in each 10-bar grid cell from each window's first row, all coins in the record used; holding = mean of non-overlapping 10-bar returns on the same grid over all the coin's windows; the slope's t uses a day-clustered (CR1) standard error, and the 30 minimum is read on the number of distinct case days.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1307,
+    "in_regime": 1307,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.518 (not below 1), 211 cases (30 needed)",
+    "t_in_idea_direction": 1.518089961847863,
+    "cases": 211
+  }
+}

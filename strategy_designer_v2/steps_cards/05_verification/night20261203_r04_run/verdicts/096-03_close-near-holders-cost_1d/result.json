@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of short-signed 5-bar excess return on |forecast|",
+    "value": -0.0006041480794087991,
+    "statistic": {
+      "name": "slope t, day-clustered standard error",
+      "value": -0.721453821424033
+    },
+    "threshold": "confirm: slope t >= 2 and weighted mean > 0; reject: slope t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "|forecast|-weighted mean short-signed excess return > 0",
+    "value": -0.0029635226175505746,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1143,
+    "distinct days": 343
+  },
+  "decided_by": "The slope on |forecast| has t between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.721 (below 1), 1143 cases (30 needed).",
+  "reading": "Situation bars are those where the raw vwap_near value is above 0 (close below the VWAP), bars without a recorded raw value count as not in the situation; cases are grid bars (positions 0,5,10,... of each window) with forecast < 0 and a 5-bar return inside the window; the coin's drift is the mean 5-bar return on that grid over all its windows; the slope is OLS with intercept and its standard error sums the (x - mean x) * residual terms per calendar day; fewer than 30 cases or 30 distinct days gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 5875,
+    "in_regime": 5875,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.721 (below 1), 1143 cases (30 needed)",
+    "t_in_idea_direction": -0.721453821424033,
+    "cases": 1143
+  }
+}

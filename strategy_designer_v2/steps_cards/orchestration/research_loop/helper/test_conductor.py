@@ -60,6 +60,10 @@ def commit_work(root):
         sh(root, "commit", "-q", "-m", "journal")
 
 
+def clean(root):
+    return subprocess.run(["git", "-C", str(root), "status", "--porcelain"], capture_output=True, text=True).stdout == ""
+
+
 def finish(root, campaign, run, at, create=True):
     """A loop run's session: its branch, its done mark on it (conductor.py done), back to the working branch."""
     commit_work(root)
@@ -67,8 +71,7 @@ def finish(root, campaign, run, at, create=True):
         sh(root, "checkout", "-q", "-b", run)
     else:
         sh(root, "checkout", "-q", run)
-    mark = C.done(root, campaign, run, at)
-    sh(root, "add", str(C.campaign_dir(root, campaign) / "done" / f"{run}.json")); sh(root, "commit", "-q", "-m", f"{run} done")
+    mark = C.done(root, campaign, run, at)                     # commits its done mark itself
     sh(root, "checkout", "-q", "work")
 
 
@@ -79,8 +82,9 @@ def open_branch(root, run):
 
 
 def merge(root, campaign, run, at, pf, version=None, keys=None):
-    """The conductor session's merge (night_merge stands in as git merge), then its record."""
-    commit_work(root)
+    """The conductor session's merge (night_merge stands in as git merge), then its record. The tree is clean before
+    it, with no commit by hand: the conductor committed its own lines (night_merge refuses a dirty tree)."""
+    assert clean(root)
     sh(root, "merge", "-q", "--no-edit", run)
     if version:
         pf.new(version, keys)
@@ -308,3 +312,36 @@ def dry_campaign(repo):
 
 def test_the_dry_campaign_gives_the_expected_journal(repo):
     assert dry_campaign(repo) == EXPECTED.read_text()
+
+
+def test_every_subcommand_commits_what_it_wrote_so_the_merge_finds_a_clean_tree(repo):
+    """night20261203: tick wrote its journal line and night_merge then refused the dirty tree. The rule: whoever writes
+    the journal commits it, at once (start, tick, record, done, stop, resume); only the campaign's folder."""
+    pf = FakePortfolio()
+    started(repo, pf, slots=1)
+    assert clean(repo)
+    (repo / "other.txt").write_text("not the conductor's\n")
+    sh(repo, "add", "other.txt")
+    tick(repo, T0)
+    staged = subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout
+    assert staged.split() == ["other.txt"], "only the campaign's folder is committed"
+    sh(repo, "commit", "-q", "-m", "other")
+    C.record(repo, "t_campaign", T0, "launched", run="t_r01_run", session="s1")
+    assert clean(repo)
+    msgs = subprocess.run(["git", "-C", str(repo), "log", "--format=%s"], capture_output=True, text=True).stdout.split("\n")
+    assert msgs[:4] == ["research_loop: t, t_r01_run launched", "other", "research_loop: t, tick", "research_loop: t, start"]
+    finish(repo, "t_campaign", "t_r01_run", T0 + timedelta(hours=1))
+    tick(repo, T0 + timedelta(hours=2))
+    assert clean(repo)                                               # the merge it prints can run
+
+
+def test_a_loop_run_session_keeps_itself_alive_until_the_loop_stops():
+    """night20261203: the loop run's prompt lacked "keep the session alive". The loop runs in the background, the
+    session wakes itself every 20 minutes and restarts the loop when it died without a stop line."""
+    c = {"python": "/v/bin/python", "branch": "work", "campaign": "t_campaign"}
+    p = C.session_prompt(c, "t_r01_run", "rising calm, short", 30.0)
+    assert "4. In the background (it must outlive this turn)" in p and "run_brief.py --run t_r01_run" in p
+    assert "wake yourself in 20 minutes (send_later)" in p and "wake yourself again in 20 minutes" in p
+    assert "orchestration/loop/t_r01_run/loop.jsonl has a line with \"stop\"" in p
+    assert "loop.py --run t_r01_run --python /v/bin/python --budget 30" in p
+    assert p.index("conductor.py done") > p.index("wake yourself again")

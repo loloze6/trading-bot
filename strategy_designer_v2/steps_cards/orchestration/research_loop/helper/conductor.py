@@ -63,6 +63,16 @@ def git(root, *args):
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
 
 
+def commit(root, campaign, what):
+    """What a subcommand wrote in the campaign's folder, committed at once on the branch checked out (the card's rule
+    10: whoever writes the journal commits it), so the action that follows starts from a clean tree (`night_merge`
+    refuses a dirty one: night20261203). Only the campaign's folder is committed; nothing is pushed."""
+    d = campaign_dir(root, campaign)
+    git(root, "add", "-A", "--", str(d))
+    if git(root, "diff", "--cached", "--quiet", "--", str(d)).returncode:
+        git(root, "commit", "-q", "-m", f"research_loop: {campaign[:-len('_campaign')]}, {what}", "--", str(d))
+
+
 def has_origin(root):
     return "origin" in git(root, "remote").stdout.split()
 
@@ -185,17 +195,26 @@ def venv_dir(python):
 
 
 def session_prompt(c, run, box, budget):
+    """A loop run's session prompt. The session keeps itself alive until the loop has stopped (night20261203: a session
+    that ran the loop in the foreground and ended its turn left it to die): the loop runs in the background, the session
+    wakes itself every 20 minutes, and restarts the loop when its process is gone and it wrote no stop line."""
     py, vd, wb = c["python"], venv_dir(c["python"]), c["branch"]
+    log, stops = f"/tmp/{run}.log", f"{SC}/orchestration/loop/{run}/loop.jsonl"
+    loop = f"python3 {SC}/orchestration/loop/helper/loop.py --run {run} --python {py} --budget {budget:g}"
     return "\n".join([
         f"You run loop run {run} of the research loop's campaign {c['campaign']}. Read CLAUDE.md first and obey it.",
         f"1. If {py} does not exist: python3 -m venv {vd} && {vd}/bin/pip install -q -r trading-bot/requirements.txt",
         f"2. git fetch origin {wb} && (git checkout {run} 2>/dev/null || git checkout -b {run} origin/{wb}); git push -u origin {run} at once.",
         f"3. In the background, every 20 minutes: git add -A strategy_designer_v2 && git commit -q -m \"{run}: records\" ; git push -q origin {run}",
-        f"4. python3 {SC}/orchestration/run_brief/helper/run_brief.py --run {run} --python {py} --data-use 2 "
-        f"--target-box \"{box}\" --theme \"The run's target box: {box}.\" --budget {budget:g}",
-        f"   If the session restarts: python3 {SC}/orchestration/loop/helper/loop.py --run {run} --python {py} --budget {budget:g}",
-        f"5. When the loop has stopped: {py} {FUNC_REL}/helper/conductor.py done --campaign {c['campaign']} --run {run}",
-        f"6. Commit and push {run}. Never merge, never push another branch. Then stop."])
+        f"4. In the background (it must outlive this turn), output to {log}: python3 {SC}/orchestration/run_brief/helper/run_brief.py "
+        f"--run {run} --python {py} --data-use 2 --target-box \"{box}\" --theme \"The run's target box: {box}.\" --budget {budget:g}",
+        f"5. Keep this session alive until the loop has stopped: wake yourself in 20 minutes (send_later), and at each wake:",
+        f"   - if {stops} has a line with \"stop\": go to 6;",
+        f"   - else, if no run_brief.py or loop.py process of {run} is running (it died, or the session restarted): start in the",
+        f"     background, output to {log}: {loop}",
+        f"   - then wake yourself again in 20 minutes.",
+        f"6. When the loop has stopped: {py} {FUNC_REL}/helper/conductor.py done --campaign {c['campaign']} --run {run}",
+        f"7. Commit and push {run}. Never merge, never push another branch. Then stop."])
 
 
 def merge_command(c, branch):
@@ -230,6 +249,7 @@ def start(root, campaign, now, daily_budget, python, slots=4, run_budget=30.0, s
     d.mkdir(parents=True, exist_ok=True)
     write_atomic(d / "campaign.json", json.dumps(c, indent=1) + "\n")
     append(root, campaign, now, "start", version=v, strategies=len(portfolio.keys(v)))
+    commit(root, campaign, "start")
     return c
 
 
@@ -282,6 +302,7 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True):
              "spent_today": spent(runs_of(after), now), "stopped": st, "streak": streak(after)}
     append(root, campaign, now, "tick", **state, actions=[f"{a['action']} {a.get('run', '')}".strip() for a in actions],
            **({"notes": notes} if notes else {}))
+    commit(root, campaign, "tick")
     return {"campaign": campaign, "at": stamp(now), "state": state, "actions": actions}
 
 
@@ -327,7 +348,13 @@ def launches(root, campaign, now, c, runs, held, ranking, notes):
 
 
 def record(root, campaign, now, what, run=None, session=None, why=None, portfolio=None):
-    """The result of an action, recorded by the conductor session (card, "The actions tick prints")."""
+    """The result of an action, recorded by the conductor session (card, "The actions tick prints"), and committed."""
+    line = record_line(root, campaign, now, what, run, session, why, portfolio)
+    commit(root, campaign, f"{run + ' ' if run else ''}{what}")
+    return line
+
+
+def record_line(root, campaign, now, what, run=None, session=None, why=None, portfolio=None):
     lines = journal(root, campaign)
     runs = runs_of(lines)
     if what == "reported":
@@ -357,6 +384,7 @@ def done(root, campaign, run, now):
     d = campaign_dir(root, campaign) / "done"
     d.mkdir(parents=True, exist_ok=True)
     write_atomic(d / f"{run}.json", json.dumps(mark, indent=1) + "\n")
+    commit(root, campaign, f"{run} done")
     return mark
 
 
@@ -412,9 +440,11 @@ def main():
     elif args.command == "stop":
         params(ROOT, args.campaign)
         out = append(ROOT, args.campaign, now, "stop", why=args.why or "the operator")
+        commit(ROOT, args.campaign, "stop")
     else:
         params(ROOT, args.campaign)
         out = append(ROOT, args.campaign, now, "resume")
+        commit(ROOT, args.campaign, "resume")
     print(json.dumps(out, indent=1))
 
 

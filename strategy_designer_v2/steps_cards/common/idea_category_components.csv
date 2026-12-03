@@ -37,6 +37,7 @@ IchimokuCloudSlopeComponent,7,10,price,,move,by sign,+1,,,,one rule,how the Ichi
 RsiMidlineAgeComponent,7,0,price,,move,by sign,+1,,,,one rule,"how long the RSI has stayed on its side of 50, signed"
 FailedBreakoutDepthComponent,6,1,price,source=high:+price,failed_break,reversal,0,,,failed breakout,one rule,how far the close fell back after breaking a recent high
 CloseOffMidRangeInUsualMovesComponent,6,0,price,,level,by sign,+1,,,,one rule,"the close against the bar's middle, in usual moves"
+FallCloseLocationComponent,6,0,price,,move,by sign,-1,side=up:+1,,,several rules combined,today's fall times how low the close sits in the bar
 IchimokuCloudWidthComponent,6,0,price,,agitation,none (no direction),0,,,,one rule,the thickness of the Ichimoku cloud
 RiseTimesRangeMultipleComponent,6,0,price,,move,by sign,+1,side=down|below:-1; side=up|above:+1,,,several rules combined,a rise times today's range against its average
 VolatilityRatioToAverageComponent,5,21,price,,agitation,none (no direction),0,,,,one rule,the swing now against its recent average
@@ -45,6 +46,7 @@ ScaledMoveSmallnessComponent,5,1,price,,agitation,none (no direction),0,,,,one r
 FlatnessWeightedRangePositionComponent,5,0,price,source=high_low:+price,level,by sign,+1,,,,several rules combined,position in the range times how flat the stretch is
 EfficiencyRatioRegimeComponent,4,26,price,,trend_strength,none (no direction),0,,,,one rule,"Kaufman's efficiency ratio: net move over the sum of moves, 0 choppy to 1 straight, no direction"
 BarBodySizeComponent,4,17,price,,agitation,none (no direction),0,,,,one rule,the size of the bar's body
+MeanBarRangeRatioComponent,4,12,price,,agitation,none (no direction),0,,,,one rule,average bar range long against short
 DownStreakVolumeFadeComponent,4,7,price + volume,,move,by sign,-1,side=down|below:-1; side=up|above:+1,,,several rules combined,a down streak's length times how its volume fades
 ReclaimedPriorLowPierceDepthComponent,4,7,price,,failed_break,reversal,0,,,failed breakout,one rule,how far the low pierced a prior low before the close came back above it
 VolatilityWeightedFallComponent,4,0,price,,move,by sign,-1,,,,several rules combined,today's fall times the swing
@@ -143,5 +145,8 @@ VarianceRatioComponent,0,0,price,,trend_strength,none (no direction),0,,,,one ru
 VolatilityRankedFallComponent,0,0,price,,move,by sign,-1,,,,several rules combined,today's fall in usual moves times the rank of today's swing
 VolumeExpansionHedgeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,on/off: up bars on below-average volume
 WhaleLargeTradeImbalanceComponent,0,0,trades and the order book,,flow,flow and liquidity,+1,,,,one rule,signed share of large trades' notional held for several bars (a trades feed)
-FallCloseLocationComponent,0,0,price,,move,by sign,+1,,,,several rules combined,the day's rise in usual one-bar moves (clipped at 0) times how near the close is to the day's high
-MeanBarRangeRatioComponent,0,0,price,,agitation,none (no direction),0,,,,one rule,"the recent mean bar range (optionally in percent of each close) against its long mean, as long over short or as short over long minus 1"
+LowToAverageClosedShareComponent,0,0,price,,level,by sign,+1,,,,one rule,"where the close sits between its 10-day low and its 200-day SMA, as the share of that gap closed, clipped to 0..1"
+VwapBelowProximityComponent,0,0,price + volume,,level,by sign,+1,,,,one rule,"the nearness, 0 to 1, of a close below its period-bar volume-weighted average close; 0 at or above it"
+CloseLocationTimesPriorDeclineComponent,0,0,price,,move,by sign,+1,,,,several rules combined,"the close's location from the bar's low times the 60-bar percent decline, 0 unless the window fell"
+NewHighGatedUpperWickVolumeComponent,0,0,price + volume,,failed_break,reversal,0,,,failed breakout,several rules combined,"the upper shadow of a new 20-bar-high bar in prior mean bar ranges, times its volume over the prior mean volume"
+HighAbovePriorHighComponent,0,0,price,,break,by sign,+1,,,breakout,one rule,the percent distance of bar t's high above (or below) the highest high of the prior period bars

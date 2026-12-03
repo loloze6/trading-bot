@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar return on forecast, day-clustered",
+    "value": 8.436254098200663e-05,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 0.11787290019560784
+    },
+    "threshold": "confirm if t >= 2 with supporting check passing; reject if t <= -2; fewer than 30 independent cases is not decidable"
+  },
+  "supporting_check": {
+    "name": "mean of (forecast/10) x excess 5-bar return > 0",
+    "value": 0.000955850576243478,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (days)": 177,
+    "cases": 337
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.118 (below 1), 177 cases (30 needed).",
+  "reading": "Situation bars are the detector's 'trending' slot (its age components are not recorded and need 200+ bars of warm-up), on the side opposite to the sign of the raw log volume ratio; cases are grid bars 0,5,10,... of each window with nonzero forecast and a full 5-bar return inside the window; the coin's mean 5-bar return uses every grid bar of all its windows; the slope's t is OLS with intercept and CR1 standard errors clustered by UTC day; 'independent cases' is the number of distinct days the cases fall on, and the plan's 'fewer than 30' rule is applied as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1713,
+    "in_regime": 1713,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.118 (below 1), 177 cases (30 needed)",
+    "t_in_idea_direction": 0.11787290019560784,
+    "cases": 177
+  }
+}

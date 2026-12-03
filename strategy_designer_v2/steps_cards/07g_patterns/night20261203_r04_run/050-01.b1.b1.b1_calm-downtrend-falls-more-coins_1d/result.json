@@ -1,0 +1,37 @@
+{
+  "line": "7.g",
+  "backtest": "050-01.b1.b1.b1_calm-downtrend-falls-more-coins_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3739179,
+  "findings": {
+    "F1": "In falling calm markets, the 3-day fall scaled by the coin's 30-day daily-return swing predicts the short-signed unusual 5-day move in a graded way: Spearman rho \u22120.207 (p 0.0096, 156 grid cases); by quintile the mean unusual move runs 7.48 %, 0.28 %, 0.35 %, 0.24 % and \u22120.06 % from the deepest scaled fall to the shallowest; the effect holds when regime age is controlled (OLS slope on s3 \u22120.023, t \u22123.18).",
+    "F2": "The tested measure, the 7-day scaled fall, does not grade the continuation on the same cases: rho \u22120.061, p 0.45, and the quintile means are not monotone (4.48 %, 0.82 %, \u22120.67 %, 3.74 %, 0.01 %). The tested idea's 7-day window looks too long to catch the carry-on.",
+    "F3": "The scaled 1-day return points the same way as F1, but more weakly: rho \u22120.174, p 0.030, with quintile means falling from 3.79 % (deepest scaled day) to \u22120.88 % (strongest scaled day).",
+    "F4": "Inside the oldest third of falling calm periods, the 3-day scaled fall still grades the continuation: tercile means 5.12 %, 1.19 % and 1.11 % (30 cases each). In the whole sample the deepest tercile averages 3.78 %, about 12 times the 0.32 % cost of a trade.",
+    "F5": "The age of the falling calm period looks like a pattern at first and is not one. The latest quartile (day 55 to 106) shows a +4.23 % unusual move (t 1.83, 23 days) against \u22121.31 % for the earliest, and old minus young gives Welch t 2.07. But the rank within each coin-window has rho \u22120.056 (p 0.46), and the old cases sit mostly in 2018 and 2019 (82 of 90). So this is a difference between windows, not a finding to build on.",
+    "F6": "All falling calm grid cases together give a +1.07 % unusual short move with an ordinary t of 1.57 over 181 cases, which matches the step-5 \"no effect\". The windows disagree: w8, w9 and w12 are near +3 %, while w13, w14 and w18 are negative. Any idea from these data should be checked on the held-out windows."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, calm market, a coin whose fall over the last 3 days is large against its 30-day daily-return swing keeps falling over the next 5 days, and the further fall grows with how many units of its usual 3-day swing the fall spans.",
+      "consequence": "In a calm downtrend, a sharp scaled fall over the last few days, more than over the last week, is a reason to sell for the following week, sized by how unusual the fall is.",
+      "name": "calm downtrend three-day falls",
+      "from": "F1, F2, F3, F4",
+      "side": "short",
+      "regime": "falling calm",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "050-01.b1.b1.b1.g1_calm-downtrend-three-day-falls"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

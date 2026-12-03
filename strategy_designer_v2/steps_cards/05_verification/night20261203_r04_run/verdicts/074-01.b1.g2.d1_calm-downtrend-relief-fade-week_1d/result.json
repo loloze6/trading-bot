@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move per short case (signed for a short), day-clustered t",
+    "value": 0.0008116022162552929,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 0.17780201280180918
+    },
+    "threshold": "confirm: mean > 0 with t >= 2.0; reject: mean < 0 with t <= -2.0"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on abs forecast (t=1.679)",
+    "value": 0.000821322239755712,
+    "passed": false
+  },
+  "counts": {
+    "cases": 986,
+    "distinct days": 479
+  },
+  "decided_by": "Inconclusive: main t is between -2 and 2 (or undefined) and no reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.178 (below 1), 986 cases (30 needed).",
+  "reading": "Situation = up close after a down close (raw run_depth > 0 where recorded), short side, regime not checked; a case is the first short bet (forecast magnitude rising >= 2 points from its lowest short level since the last bet, reset at flat/long) in each 5-bar grid cell from each window's first row; drift = coin's mean non-overlapping 5-bar return over all its windows; main t clusters deviations by UTC day (with G/(G-1) correction); slope t is plain OLS (the plan gives no clustering for it); fewer than 30 cases or 30 days is 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 1505,
+    "in_regime": 1505,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.178 (below 1), 986 cases (30 needed)",
+    "t_in_idea_direction": 0.17780201280180918,
+    "cases": 986
+  }
+}

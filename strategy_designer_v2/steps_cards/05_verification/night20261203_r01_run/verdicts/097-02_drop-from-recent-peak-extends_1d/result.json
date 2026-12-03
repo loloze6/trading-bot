@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (forecast/10) x excess 10-bar return on regime grid cases",
+    "value": 0.02762204405846796,
+    "statistic": {
+      "name": "t of the mean (cases of a day summed)",
+      "value": 1.6104146249801423
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "excess 10-bar return, deeper half minus shallower half (Welch t 0.44)",
+    "value": 0.008192275786635044,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with a nonzero forecast": 255,
+    "distinct days": 121
+  },
+  "decided_by": "The main t lies between -2 and 2.",
+  "reading": "Situation = recorded raw drop > 0 (price rebuild where missing) with forecast < 0; grid = rows 0,10,20,... of each window with a full 10-bar return; coin mean 10-bar return over all its windows' grid; main t = mean over cases with standard error from per-day summed deviations; deeper half = |forecast| strictly above the median; the plan's minimum (30 cases on 30 distinct days) is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2856,
+    "in_regime": 2856,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.610 (not below 1), 255 cases (30 needed)",
+    "t_in_idea_direction": 1.6104146249801423,
+    "cases": 255
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean flipped 3-bar excess return (forward minus coin's mean 3-bar return, short side positive)",
+    "value": 0.005530474019567263,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": 1.1380547344863707
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of flipped excess return on |forecast|",
+    "value": 0.00045798505879805036,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast below 0": 1044,
+    "distinct days": 395
+  },
+  "decided_by": "The t of the weighted mean flipped excess return lies between -2 and 2 (or is not computable), which the plan calls inconclusive.",
+  "reading": "Grid cases are bars at positions 0,3,6,... of each window with forecast < 0 and a 3-bar forward return inside the window; the coin's mean 3-bar return is over the same grid on all its windows; the weighted t clusters the |forecast|-weighted deviations by UTC day (with a G/(G-1) correction); the slope is an unweighted OLS; the plan's minimum counts (30 cases, 20 days) are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3268,
+    "in_regime": 3268,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.138 (not below 1), 1044 cases (30 needed)",
+    "t_in_idea_direction": 1.1380547344863707,
+    "cases": 1044
+  }
+}

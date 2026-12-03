@@ -1,0 +1,38 @@
+{
+  "line": "7.g",
+  "backtest": "059-02.b1.b1_falling-calm-declines-more-coins_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3979816,
+  "findings": {
+    "F1": "In falling calm cases on the 5-day grid, the longer the coin had already stayed in the regime, the lower its 5-day return against its normal drift (Spearman \u22120.23, p 0.002, 181 cases): about +0.2 % after 0\u201314 days in the regime, \u22120.2 % after 15\u201340 days, and \u22123.2 % after 41+ days, when the raw 5-day return was \u22121.6 %.",
+    "F2": "This age effect holds on all five offsets of the 5-day grid (Spearman \u22120.18 to \u22120.23, p 0.002 to 0.019) and with any one window left out (\u22120.17 to \u22120.28). The 41+ day bucket has an excess return of \u22123.2 % to \u22123.6 % on every offset, with t \u22121.75 to \u22122.22 on about 31 days each.",
+    "F3": "The age effect is not equally strong everywhere. It is negative on BTC (\u22120.15), LTC (\u22120.20) and XMR (\u22120.35), but positive on XRP (+0.10, 12 cases). It is negative in windows w12 (\u22120.28), w13 and w9, and positive in w3, w8 and w14, so it leans on the longest regime periods (w9 up to 105 days, w12 up to 72).",
+    "F4": "Daily, the book makes its money late in the regime. With 41+ days in falling calm, the next day's coin return averaged \u22120.35 % and the book gained +0.46 % a coin-day at a mean position of \u22120.61. In the first 14 days it lost \u22120.27 % a coin-day while the coin rose +0.46 %.",
+    "F5": "The tested situation itself, the 14-day depth below the high scaled by the 30-day swing, does not grade the move. The deepest third had \u22122.3 % against \u22121.6 % in the shallowest third, and the Spearman of +0.07 (p 0.37) points the wrong way. Neither the 14-day return (+0.07, p 0.38) nor the 5-day return (+0.10, p 0.22) did better.",
+    "F6": "The one other pattern I looked at did not hold. The last day's swing-scaled return was significant on one grid offset only (Spearman +0.17, p 0.03), and its p was 0.34 to 0.99 on the four other offsets."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, calm market, the longer the coin has already stayed in that falling, calm state, counted in days, the larger its fall over the next 5 days.",
+      "consequence": "A trader would short coins in a long-lasting quiet bear more heavily than coins that have just entered one, where shorts get squeezed.",
+      "name": "aged calm decline continues",
+      "from": "F1, F2, F4, F5",
+      "side": "short",
+      "regime": "falling calm",
+      "theme": "on",
+      "refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "059-02.b1.b1.g1_aged-calm-decline-continues"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

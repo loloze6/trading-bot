@@ -1,6 +1,6 @@
 """Spec of FallCloseLocationComponent for the standard checks (component_harness.py), written by the components step: its settings (the defaults first) and a hand computation that uses only the rows up to bar t."""
 CLASS = 'FallCloseLocationComponent'
-SETTINGS = [{}, {"vol_period": 60}, {"vol_period": 30, "base": "mean_bar_range", "exclude_current": 1}, {"vol_period": 30, "base": "std", "exclude_current": 0, "side": "up"}]
+SETTINGS = [{}, {"vol_period": 60}, {"vol_period": 30, "base": "mean_bar_range", "exclude_current": 1}, {"vol_period": 30, "base": "std", "exclude_current": 0, "side": "up"}, {"vol_period": 30, "base": "mean_bar_range", "exclude_current": 1, "side": "up"}]
 
 
 def hand(df, params):
