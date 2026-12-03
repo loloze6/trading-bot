@@ -9,20 +9,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 092-01.e1.e1.e2_calm-long-run-pause-continuation | 092-01.e1.e1_calm-run-pause-ten-days | untestable | - | - | - | - | 0.20 | 1.5 |
 | 058-03.b1.d1_calm-rise-moderate-stretch | 058-03.b1_calm-rise-continuation-all-coins | plan | no effect (-1.02) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 058-03.b1.d1.c1_calm-stretch-keeps-rising, 058-03.b1.d1.c2_calm-stretch-ten-day-continuation | 0.85 | 12.2 |
 | 058-03.b1.d2_calm-rise-longer-hold | 058-03.b1_calm-rise-continuation-all-coins | plan | inconclusive (+1.89) | profitable enough | - | 7.b: 058-03.b1.d2.b1_calm-rise-stretch-three-days, 058-03.b1.d2.b2_furthest-stretched-calm-rise-continuation; 7.e: 058-03.b1.d2.e1_calm-rise-signed-average-distance; 7.g: 058-03.b1.d2.g1_calm-rise-quieting-continuation | 1.57 | 12.0 |
+| 058-03.b1.d2.e1_calm-rise-signed-average-distance | 058-03.b1.d2_calm-rise-longer-hold | plan | confirmed (+2.49) | profitable enough | - | - | 0.25 | 23.9 |
 
 ## Consumption
-5 ideas, 2.75 USD, 26.3 minutes in all.
+6 ideas, 3.00 USD, 50.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.52 | 3.1 |
-| step4_backtest | 0.00 | 17.2 |
-| step5_verdict | 0.40 | 1.4 |
+| step3_plan | 0.59 | 3.5 |
+| step4_backtest | 0.00 | 25.3 |
+| step5_verdict | 0.58 | 2.0 |
 | step6_check | 0.00 | 0.1 |
-| chart_files | 0.00 | 0.0 |
+| chart_files | 0.00 | 0.1 |
 | step7_7.g | 0.40 | 1.2 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.b | 0.36 | 1.0 |
 | step7_7.e | 0.54 | 1.2 |
 | step7_7.d | 0.00 | 0.0 |
 | step7_7.c | 0.53 | 1.0 |
+| common_record | 0.00 | 11.7 |
+| similarity_check | 0.00 | 0.1 |
+| portfolio_update | 0.00 | 2.9 |
