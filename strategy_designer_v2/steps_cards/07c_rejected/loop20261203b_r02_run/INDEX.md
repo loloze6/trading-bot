@@ -2,6 +2,7 @@
 058-02.b1.b2.b1.b1_choppy-calm-range-position_1d: 1 ideas (2 explorations)
 063-01_choppy-calm-above-average-continues_1d: 1 ideas (3 explorations)
 077-01.b1.b1.b2_largest-swing-scaled-rises-carry_1d: 1 ideas (2 explorations)
+077-02.g2_choppy-calm-swing-rise-carries_1d: 1 ideas (2 explorations)
 102-01_long-lower-shadow-rise_1d: 2 ideas (2 explorations)
 102-02_close-far-above-low_1d: 2 ideas (2 explorations)
 102-03_absorbed-probe-below-range_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)

@@ -2,6 +2,7 @@
 058-02.b1.b2.b1.b1_choppy-calm-range-position_1d: no effect (fit: exact) [main: 0.000121561; slope t, day-clustered 0.270082; grid cases in the regime 537, days 257]
 063-01_choppy-calm-above-average-continues_1d: no effect (fit: exact) [main: 0.0234863; t of the mean, cases summed per day 0.794415; cases 132, days 72]
 077-01.b1.b1.b2_largest-swing-scaled-rises-carry_1d: no effect (fit: adapted) [main: 0.00531474; t of the mean, cases of one day taken together 0.40366; cases 182, distinct days 146]
+077-02.g2_choppy-calm-swing-rise-carries_1d: no effect (fit: adapted) [main: 0.00531474; t of the mean, cases of one day taken together 0.40366; cases 182, distinct days 146]
 102-01_long-lower-shadow-rise_1d: no effect (fit: adapted) [main: 0.000616822; t of the mean, cases on the same day summed 0.118661; cases 353, distinct days 241]
 102-02_close-far-above-low_1d: no effect (fit: exact) [main: -0.000718036; t of the mean, deviations summed per day -0.161478; independent days of cases 435, cases 671]
 102-03_absorbed-probe-below-range_1d: confirmed (fit: adapted) [main: 0.0193362; t of the mean, cases of one day summed 2.02995; cases (signal days) 48, distinct days of the cases 40]

@@ -27,3 +27,4 @@ the figures measured again are in its `measured_again.json`.
 | v8 | 9a7343d93d | 122 | 15 | 2.161 (1.058) | +80.1% (x 3.154) | ready | final_XLM-SOL-DASH-UNI-LINK-FET-SHIB: Sharpe 1.479 (holding 0.375); the workflow's bar met; the operator decides |
 | v9 | 6f84fe0658 | 123 | 15 | 2.161 (1.058) | +80.1% (x 3.154) | ready | not made |
 | v10 | d6eeb65e03 | 124 | 16 | 2.154 (1.058) | +78.7% (x 3.067) | ready | not made |
+| v11 | f647d3019b | 125 | 16 | 2.154 (1.058) | +78.7% (x 3.067) | ready | not made |

@@ -2,6 +2,7 @@
 058-02.b1.b2.b1.b1_choppy-calm-range-position_1d: not profitable enough [Sharpe 0.4912; Sharpe minus holding's Sharpe 0.158; Calmar 0.2256]
 063-01_choppy-calm-above-average-continues_1d: not profitable enough [Sharpe 0.691; Sharpe minus holding's Sharpe 0.3578; Calmar 0.445]
 077-01.b1.b1.b2_largest-swing-scaled-rises-carry_1d: profitable enough [Sharpe 1.29; Sharpe minus holding's Sharpe 0.957; Calmar 1.644]
+077-02.g2_choppy-calm-swing-rise-carries_1d: profitable enough [Sharpe 1.29; Sharpe minus holding's Sharpe 0.957; Calmar 1.644]
 102-01_long-lower-shadow-rise_1d: not profitable enough [Sharpe 0.4233; Sharpe minus holding's Sharpe 0.09011; Calmar 0.1445]
 102-02_close-far-above-low_1d: not profitable enough [Sharpe 0.272; Sharpe minus holding's Sharpe -0.06123; Calmar 0.008079]
 102-03_absorbed-probe-below-range_1d: profitable enough [Sharpe 0.8585; Sharpe minus holding's Sharpe 0.5253; Calmar 1]
