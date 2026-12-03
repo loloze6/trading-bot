@@ -1,6 +1,6 @@
 # The final test of v8 on final_XLM-SOL-DASH-UNI-LINK-FET-SHIB (`orchestration/combine/card.md`, "The final test")
 
-**result; the operator decides go or no-go.** The operator's decision: `not yet written` (the record `final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB.json`, field `decision`, filled by hand).
+**result; the operator decides go or no-go.** The operator's decision: **go** (2026-12-03) (the record `final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB.json`, field `decision`, filled by hand).
 
 Coins: XLM, SOL, DASH, UNI, LINK, FET, SHIB. Strategies: 15, at the version's weights.
 

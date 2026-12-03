@@ -49,4 +49,5 @@ Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-03 | Stage 0 done: **go** for v8 (the final test on final_XLM-SOL-DASH-UNI-LINK-FET-SHIB: all five step 6 checks met; Sharpe 1.48 against holding's 0.37; Sharpe minus holding's 1.10, as on the portfolio coins; worst fall 13.9 % against 6.6 % on the portfolio coins) | the operator | "Both go!"; the report `strategy_designer_v2/steps_cards/orchestration/combine/final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB/report.md` |
 | 2026-12-02 | This plan and its order; futures prices not reopened; position size decided with the bot's parameters; paper trading as 2 to 3 days of connectivity plus a mocked fast-forward month; research not restarted automatically after the final test | the operator | "we close now point 1 (funding); then the bot's features; then its parameters; then hosting and a few days of paper trading for connectivity; in parallel the mock; then live, closely watched, with small money" |
