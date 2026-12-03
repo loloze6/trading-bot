@@ -203,6 +203,29 @@ refuses to start if the strategy is not ready.
 rebound) needs 962 days on TAO; Kraken's TAO perpetual has 889. The run does not start; stage 3 leaves TAO out, or
 waits until about mid-February 2027.
 
+**The operator's three questions (2026-12-03), answered:**
+- *The check on a copy: any operational impact?* None. To say whether a strategy is ready, the bot must classify the
+  bar's regime, and classifying counts things inside the strategy (how many bars in the current regime, the
+  consecutive bars of a veto: `strategies/regime_engine.py`, `classify`, `_tick`). Done on the real strategy before
+  its first traded bar, it would count one bar twice: the live branch measured it (one record column differed on
+  replay, `live/validation/reading.md`), and a veto's streak could even move a decision. So the check is made on a
+  copy (`copy.deepcopy`, `core/trading_bot.py`) that is then thrown away: the real strategy is untouched. Cost: one
+  copy of each instance, once, at start.
+- *Launched at 14:20, the first bar traded?* Aligned: for a 1h strategy, the bar 14:00 to 15:00, decided at about
+  15:00:03 with its close. At launch it is still forming, so it is not in the history (only completed candles are
+  fetched): the warm-up ends with the 13:00 bar. A 4h strategy: the bar 12:00 to 16:00, decided at 16:00 (its 12:00
+  and 13:00 hours are already in, its bar closes when 15:00's candle arrives). A 1d strategy: today's bar, decided at
+  00:00 tomorrow. This is what a backtest starting at the cut-off does: its first decision is on the cut-off's bar,
+  at its close.
+- *One instance per strategy and coin, each warmed with its own data: how does it know hourly or daily?* Yes, one
+  instance per (strategy, coin): its own strategy object, decision code, simulated account and bar builder. The
+  warm-up does not need to know: every instance of a coin receives **the same hourly candles**, and each instance's
+  bar builder turns them into its own bar size, which it gets at creation from `portfolio.json`'s `bar` field
+  (`02_portfolio_config.md`). The only thing that differs per instance is **from which hour** it is fed: 2 ×
+  `required_bars` × its bar size before its cut-off (a daily strategy with `required_bars` 61: 122 days, 2,928 hourly
+  candles; an hourly one with 1,441: 2,882 hours, 120 days). `required_bars` is counted in the strategy's own bars;
+  the bar size turns it into time.
+
 **Question to close B.3:** is "exactly 2 × `required_bars` per strategy, from one history fetched per coin" the rule?
 
 Parked: leaving a not-warmed pair out instead of refusing the run (part C); warming again after a long data gap
