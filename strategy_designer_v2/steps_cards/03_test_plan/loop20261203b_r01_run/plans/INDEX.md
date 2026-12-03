@@ -2,7 +2,7 @@
 076-02_choppy-agitated-low-close-rebound_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 102-01_lower-shadow-length-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 102-02_intraday-fall-recovery-share_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
-102-03_range-low-sweep-reclaim_1d: missing-components: The idea sizes the position by how deep the low pierced the prior 20-day low, counted in the coin's mean [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
+102-03_range-low-sweep-reclaim_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-01.d1_scaled-sharp-drop-three-day-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-01.d2_sharp-drop-extending-decline-rebound_1d: missing-components: The idea needs the scaled one-day fall to grow with the prior 5-day fall, and to stay zero on days [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-01_scaled-sharp-drop-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
