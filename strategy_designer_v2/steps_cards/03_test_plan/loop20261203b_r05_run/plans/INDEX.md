@@ -4,6 +4,7 @@
 061-01.d1.d1_rising-calm-big-day-follow-through_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e1.e1.e1.e1_calm-rise-raw-week-continuation_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
+063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues_1d: missing-components: The idea is sized by the maximum of the swing-scaled daily rise over the last 5 bars. The catalogue has [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e1.e1.e2_calm-rise-big-day-continues_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation_1d: plan (fit: adapted) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]

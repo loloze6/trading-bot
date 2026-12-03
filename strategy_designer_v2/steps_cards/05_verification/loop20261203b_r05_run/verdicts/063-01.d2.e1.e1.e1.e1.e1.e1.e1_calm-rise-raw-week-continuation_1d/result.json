@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar forward excess return (minus coin drift) on forecast, rising-calm grid bars",
+    "value": 0.0008692596941636368,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 0.7529729800085702
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and top-minus-bottom third > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third of forecast: mean excess 10-bar return",
+    "value": 0.009854455172626885,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 287,
+    "distinct days": 132
+  },
+  "decided_by": "Inconclusive rule: the slope's t is between -2 and 2 (or could not be computed). No effect (common/verdicts.md): t in the idea's direction +0.753 (below 1), 287 cases (30 needed).",
+  "reading": "Cases are every rising-calm bar (regime_trend 'rising', regime_agitation 'calm') on each window's 10-bar grid with a full 10-bar forward return, forecast 0 included; drift is the coin's mean 10-bar grid return over all its windows and bars; the slope is from OLS with intercept and day-clustered standard errors (CR1 small-sample correction); the thirds are the floor(n/3) lowest and highest forecasts after a stable sort.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3006,
+    "in_regime": 3006,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.753 (below 1), 287 cases (30 needed)",
+    "t_in_idea_direction": 0.7529729800085702,
+    "cases": 287
+  }
+}

@@ -270,3 +270,4 @@ night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeCo
 night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
 loop20261203b_r05_run | 102-01_light-volume-pullback-resumes_1d | PullbackToAdvanceVolumeFade | built: PullbackToAdvanceVolumeFadeComponent {"advance_period": 10, "period": 10}
 loop20261203b_r05_run | 102-02_thinning-pullback-volume-rebound_1d | VolumeFadeSinceHighComponent | built: PullbackToAdvanceVolumeFadeComponent {"period": 10, "source": "close", "statistic": "log_slope"}
+loop20261203b_r05_run | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues_1d | LargestScaledRiseInWindowComponent | built: LargestScaledRiseInWindowComponent {"period": 5, "vol_period": 20}
