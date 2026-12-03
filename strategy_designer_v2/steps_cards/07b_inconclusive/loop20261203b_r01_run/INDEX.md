@@ -2,6 +2,7 @@
 102-02_intraday-fall-recovery-share_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 102-03_range-low-sweep-reclaim_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-01.d1_scaled-sharp-drop-three-day-rebound_1d: 2 ideas (2 explorations)
+103-01.d2_sharp-drop-extending-decline-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-01_scaled-sharp-drop-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-02.b1_scaled-sharp-fall-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-02_down-day-low-close-rebound_1d: 2 ideas (2 explorations)

@@ -2,6 +2,7 @@
 102-02_intraday-fall-recovery-share_1d: not profitable enough [Sharpe 0.4914; Sharpe minus holding's Sharpe -0.5981; Calmar 0.2667]
 102-03_range-low-sweep-reclaim_1d: not profitable enough [Sharpe -0.1655; Sharpe minus holding's Sharpe -1.255; Calmar -0.1548]
 103-01.d1_scaled-sharp-drop-three-day-rebound_1d: not profitable enough [Sharpe 0.9958; Sharpe minus holding's Sharpe -0.09375; Calmar 0.7288]
+103-01.d2_sharp-drop-extending-decline-rebound_1d: not profitable enough [Sharpe 0.8721; Sharpe minus holding's Sharpe -0.2175; Calmar 0.6028]
 103-01_scaled-sharp-drop-rebound_1d: not profitable enough [Sharpe 1.082; Sharpe minus holding's Sharpe -0.008063; Calmar 0.931]
 103-02.b1_scaled-sharp-fall-rebound_1d: not profitable enough [Sharpe 0.8713; Sharpe minus holding's Sharpe -0.2183; Calmar 0.6378]
 103-02_down-day-low-close-rebound_1d: not profitable enough [Sharpe 0.6327; Sharpe minus holding's Sharpe -0.4569; Calmar 0.2918]
