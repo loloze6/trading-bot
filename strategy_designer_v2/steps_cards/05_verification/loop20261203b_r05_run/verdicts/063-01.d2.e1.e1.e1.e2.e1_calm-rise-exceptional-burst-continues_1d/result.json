@@ -1,0 +1,31 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 10-bar return (cases with forecast > 0)",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: > 0 with t >= 2 and slope > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on forecast",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases with forecast > 0": 66,
+    "days": 39
+  },
+  "decided_by": "Only 66 cases with forecast > 0, below the plan's minimum of 100.",
+  "reading": "Grid cases are bars at positions 0,10,20,... of each window with a full 10-bar return inside the window; the coin's mean is the mean of all its grid 10-bar returns over all windows; days are UTC dates.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 729,
+    "in_regime": 729,
+    "share": 1.0,
+    "passed": true
+  }
+}
