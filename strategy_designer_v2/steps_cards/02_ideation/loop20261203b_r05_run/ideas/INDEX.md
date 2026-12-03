@@ -1,0 +1,2 @@
+102-01_light-volume-pullback-resumes: In rising calm markets, the lighter a pullback's volume against the prior 10-day advance's volume, the larger the 5-day rise after it. [instruments: BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, regime: rising calm, side: long]
+102-02_thinning-pullback-volume-rebound: In rising calm markets, the faster volume shrinks day by day during a pullback from the 10-day high, the larger the 5-day rise after it. [instruments: BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, regime: rising calm, side: long]
