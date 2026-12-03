@@ -1,15 +1,15 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 23.29 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 24.20 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 103-02.g1.d1.e2_calm-chop-width-five-day-lift | 7.e | 4 | 0.7368 | 0.1474 | candidate |
-| 2 | 103-02.g1.d1.b1_wide-day-lift-more-coins | 7.b | 4 | 0.234 | 0.0468 | candidate |
-| 3 | 077-02.g2_choppy-calm-swing-rise-carries | 7.g | 2 | 0.1341 | 0.0447 | candidate |
-| 4 | 103-01.g2_wide-cluster-short-lift | 7.g | 2 | 0.1341 | 0.0447 | candidate |
-| 5 | 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 7.b | 5 | 0.234 | 0.039 | candidate |
-| 6 | 103-01.g1.b2.d2.b1_wide-day-lift-more-coins | 7.b | 5 | 0.234 | 0.039 | candidate |
+| 1 | 103-02.g1.d1.b1_wide-day-lift-more-coins | 7.b | 4 | 0.234 | 0.0468 | candidate |
+| 2 | 077-02.g2_choppy-calm-swing-rise-carries | 7.g | 2 | 0.1341 | 0.0447 | candidate |
+| 3 | 103-01.g2_wide-cluster-short-lift | 7.g | 2 | 0.1341 | 0.0447 | candidate |
+| 4 | 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 7.b | 5 | 0.234 | 0.039 | candidate |
+| 5 | 103-01.g1.b2.d2.b1_wide-day-lift-more-coins | 7.b | 5 | 0.234 | 0.039 | candidate |
+| 6 | 103-02.g1.d1.e2.b1_calm-chop-width-lift-more-coins | 7.b | 5 | 0.234 | 0.039 | candidate |
 | 7 | 102-01.c1_hammer-after-short-slide | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 8 | 102-02.c1_long-shadow-five-day-rise | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 9 | 102-01.c2_lower-shadow-next-day-rise | 7.c | 1 | 0.0714 | 0.0357 | candidate |
@@ -65,6 +65,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 103-01.g1.b2.d1_wide-down-day-lifts | 7.d | 4 | 0.2893 | 0.0579 | tested: step 5 inconclusive (+1.20); step 6 not profitable enough (failed: Calmar) |
 | - | 103-01.g1.b2.d2_wide-day-five-day-lift | 7.d | 4 | 0.2893 | 0.0579 | tested: step 5 inconclusive (+1.54); step 6 not profitable enough (failed: Calmar) |
 | - | 103-02.g1.d1.e1_calm-chop-wide-down-day-lift | 7.e | 4 | 0.7368 | 0.1474 | tested: step 5 no effect (-0.00); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 103-02.g1.d1.e2_calm-chop-width-five-day-lift | 7.e | 4 | 0.7368 | 0.1474 | tested: step 5 inconclusive (+1.94); step 6 not profitable enough (failed: Calmar) |
 | - | 058-02.b1.b2.b1.b1_choppy-calm-range-position | 7.b | 4 | 0.234 | 0.0468 | tested: step 5 no effect (+0.27); step 6 not profitable enough (failed: Calmar) |
 | - | 039-01.b1.b1_swing-continuation-full-coins | 7.b | 2 | 0.234 | 0.078 | duplicate of 039-01.b1_choppy-calm-swing-continuation |
 | - | 103-01.g1.b2.g1_range-multiple-five-day-lift | 7.g | 4 | 0.1341 | 0.0268 | duplicate of 103-01.g1.b2.d2_wide-day-five-day-lift |

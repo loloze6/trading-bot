@@ -12,6 +12,7 @@
 103-01.g1_range-multiple-graded-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-01_wide-day-range-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-02.g1.d1.e1_calm-chop-wide-down-day-lift_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+103-02.g1.d1.e2_calm-chop-width-five-day-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-02.g1.d1_calm-chop-width-short-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 103-02.g1.d2_calm-chop-wide-down-day-lift_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-02.g1_calm-chop-width-graded-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
