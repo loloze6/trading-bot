@@ -30,20 +30,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 041-02.b2_agitated-fall-down-day-bounce | 041-02_agitated-fall-rise-vs-range-giveback | plan | no effect (+0.89) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 041-02.b2.c1_agitated-fall-three-day-bounce, 041-02.b2.c2_return-scaled-fall-two-day-bounce; 7.g: 041-02.b2.g1_agitated-fall-three-day-rebound | 1.57 | 10.9 |
 | 033-01.d2.d3_agitated-decline-low-close-rebound | 033-01.d2_low-close-rebound-long-side | plan | no effect (+0.08) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 033-01.d2.d3.c1_deep-fall-low-close-rebound, 033-01.d2.d3.c2_sharp-fall-two-day-rebound, 033-01.d2.d3.c3_wide-day-low-close-rebound; 7.g: 033-01.d2.d3.g1_deep-fall-low-close-rebound | 1.32 | 11.2 |
 | 077-02_falling-agitated-deep-close-rebound | - | plan | inconclusive (+1.41) | profitable enough | - | 7.b: 077-02.b1_deep-close-rebound-more-coins, 077-02.b2_deep-close-ten-day-rebound; 7.e: 077-02.e1_deep-down-day-close-rebounds, 077-02.e2_sharp-fall-next-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.59 | 11.6 |
+| 077-02.e1_deep-down-day-close-rebounds | 077-02_falling-agitated-deep-close-rebound | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 077-02.e1.b1_deep-down-close-rebound-more-coins | 0.95 | 10.0 |
 
 ## Consumption
-26 ideas, 19.85 USD, 255.1 minutes in all.
+27 ideas, 20.80 USD, 265.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.13 | 10.5 |
-| step4_backtest | 0.00 | 179.4 |
-| step5_verdict | 4.59 | 15.9 |
-| step6_check | 0.00 | 0.8 |
+| step3_plan | 3.22 | 10.9 |
+| step4_backtest | 0.00 | 186.5 |
+| step5_verdict | 4.78 | 16.5 |
+| step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
 | step7_7.g | 1.95 | 4.8 |
-| step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 2.30 | 6.8 |
+| step7_7.a | 0.00 | 0.3 |
+| step7_7.b | 2.98 | 8.5 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.98 | 2.6 |
 | step7_7.c | 6.89 | 19.4 |

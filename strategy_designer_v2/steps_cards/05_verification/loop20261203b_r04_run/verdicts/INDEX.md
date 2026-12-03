@@ -21,4 +21,5 @@
 048-06_falling-agitated-down-week-rebound_1d: no effect (fit: adapted) [main: 0.00519554; t of weighted mean, same-day deviations summed 0.872849; cases 387, distinct days 193]
 051-02_falling-agitated-range-scaled-next-day-rebound_1d: no effect (fit: adapted) [main: 0.00162288; t of weighted mean, cases of one day summed 0.702218; distinct days with cases 576, cases 1187, top half cases 593, bottom half cases 594]
 052-01.d2_falling-agitated-low-close-rebound_1d: no effect (fit: exact) [main: -0.0083915; slope t, clustered by day -0.90061; in-regime down-day cases 1187, bottom-quarter cases (in regime) 551, forecast > 0 cases measured 1187, days of the cases 576, bottom-quarter cases measured 551]
+077-02.e1_deep-down-day-close-rebounds_1d: inconclusive (fit: adapted) [main: 0.000720809; t (day-clustered) 1.78228; cases 1187, days 576]
 077-02_falling-agitated-deep-close-rebound_1d: inconclusive (fit: exact) [main: 0.000761858; OLS slope t 1.41327; grid cases in the regime 788, active bars 2432]

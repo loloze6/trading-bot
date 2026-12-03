@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on the forecast (forecast > 0 bars)",
+    "value": 0.0007208085657675143,
+    "statistic": {
+      "name": "t (day-clustered)",
+      "value": 1.7822754541314227
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting mean > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean of position x next-day excess return on the same bars",
+    "value": 0.0009762544768342311,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1187,
+    "days": 576
+  },
+  "decided_by": "The slope's |t| is below 2.",
+  "reading": "The situation is a down close (close below the previous close in the same window, first rows of windows left out of the check) with a recorded depth value at or below 0 and a positive forecast; cases are all bars with forecast > 0 and a next close in the same window; the slope is OLS with an intercept, its t from day-clustered standard errors (CR1 small-sample factor); the minimum of 100 cases over 50 days is read as cases with forecast > 0 and distinct UTC dates.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.782 (not below 1), 1187 cases (30 needed)",
+    "t_in_idea_direction": 1.7822754541314227,
+    "cases": 1187
+  }
+}
