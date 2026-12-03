@@ -2,3 +2,4 @@
 102-01_lower-shadow-length-rebound_1d: missing-components: Everything the idea needs is in one coin's own bars: open, high, low and close. The weighted mean cannot multiply [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 102-02_intraday-fall-recovery-share_1d: missing-components: The bars hold everything needed: the regime comes from the header, and the sharp open-to-low fall from `OpenToLowDropComponent`. But no [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 102-03_range-low-sweep-reclaim_1d: missing-components: The idea sizes the position by how deep the low pierced the prior 20-day low, counted in the coin's mean [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
+103-01_scaled-sharp-drop-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
