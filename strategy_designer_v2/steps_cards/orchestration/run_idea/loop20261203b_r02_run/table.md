@@ -23,15 +23,16 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.g1_calm-chop-width-graded-rise | 103-02_wide-down-day-rise | plan | confirmed (+2.34) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.g1.d1_calm-chop-width-short-lift, 103-02.g1.d2_calm-chop-wide-down-day-lift; 7.g: no ideas: Across the angles examined, nothing stands out beyond chance except the tested width effect. That effect sits in narrow days falling, not in wide days rising above drift (F1, F3). Its long-side move does not exceed drift or the 0.35 % trade cost at any horizon measured (F2, F5), so no long, choppy-calm idea with a larger move is supported. | 1.36 | 11.1 |
 | 103-02.g1.d1_calm-chop-width-short-lift | 103-02.g1_calm-chop-width-graded-rise | plan | inconclusive (+1.74) | profitable enough | - | 7.b: 103-02.g1.d1.b1_wide-day-lift-more-coins; 7.e: 103-02.g1.d1.e1_calm-chop-wide-down-day-lift, 103-02.g1.d1.e2_calm-chop-width-five-day-lift | 1.12 | 10.1 |
 | 103-02.g1.d2_calm-chop-wide-down-day-lift | 103-02.g1_calm-chop-width-graded-rise | plan | no effect (+0.99) | not profitable enough (failed: Calmar) | - | 7.c: 103-02.g1.d2.c1_wide-down-day-five-day-lift, 103-02.g1.d2.c2_outsized-fall-five-day-rebound | 0.68 | 9.4 |
+| 103-02.g1.d1.e1_calm-chop-wide-down-day-lift | 103-02.g1.d1_calm-chop-width-short-lift | plan | no effect (-0.00) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift, 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 0.72 | 8.9 |
 
 ## Consumption
-19 ideas, 20.40 USD, 194.0 minutes in all.
+20 ideas, 21.12 USD, 202.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.93 | 10.3 |
-| step4_backtest | 0.00 | 120.7 |
-| step5_verdict | 3.34 | 10.9 |
+| step3_plan | 3.04 | 10.9 |
+| step4_backtest | 0.00 | 127.3 |
+| step5_verdict | 3.53 | 11.5 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 6.17 | 15.8 |
@@ -39,7 +40,7 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.e | 0.99 | 2.5 |
 | step7_7.b | 1.81 | 5.1 |
-| step7_7.c | 4.08 | 10.9 |
+| step7_7.c | 4.50 | 12.0 |
 | common_record | 0.00 | 10.8 |
 | similarity_check | 0.00 | 0.2 |
 | portfolio_update | 0.00 | 2.4 |

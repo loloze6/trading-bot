@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move of the cases (return minus normal drift), before costs",
+    "value": -2.5022666112175352e-05,
+    "statistic": {
+      "name": "t of the mean, deviations summed per day",
+      "value": -0.003079413655696191
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on signal-bar forecast",
+    "value": 0.0006997004720444245,
+    "passed": true
+  },
+  "counts": {
+    "cases": 405,
+    "distinct days": 250
+  },
+  "decided_by": "The t is between -2 and 2, which is inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.003 (below 1), 405 cases (30 needed).",
+  "reading": "Cases are taken from the recorded forecast as is (its regime veto already applied), the minimum is read as at least 30 cases and at least 30 distinct days, the day-clustered t uses a G/(G-1) correction, and the slope is the ordinary least-squares slope of the unusual move on the forecast.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 664,
+    "in_regime": 664,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.003 (below 1), 405 cases (30 needed)",
+    "t_in_idea_direction": -0.003079413655696191,
+    "cases": 405
+  }
+}
