@@ -1,0 +1,2 @@
+096-01_wide-low-close-day-continues-down: In rising calm markets, a down day with a wide range against its 30-day usual range, closing near its low, precedes a 5-day fall. [instruments: BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, regime: rising calm, side: short]
+096-02_large-fall-against-swing-continues: In rising calm markets, a low-closing day with a one-day fall large against its 30-day usual move precedes a 5-day decline. [instruments: BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, regime: rising calm, side: short]
