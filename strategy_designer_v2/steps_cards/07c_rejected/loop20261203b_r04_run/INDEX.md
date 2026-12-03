@@ -25,3 +25,4 @@
 077-02.e2_sharp-fall-next-day-rebound_1d: 3 ideas (2 explorations)
 077-02_falling-agitated-deep-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 103-01_aged-falling-agitated-stretch-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+103-02_long-below-mean-decline-rise_1d: 3 ideas (2 explorations)
