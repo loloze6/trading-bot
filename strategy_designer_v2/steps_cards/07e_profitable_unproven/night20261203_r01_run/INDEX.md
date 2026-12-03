@@ -8,3 +8,4 @@
 096-02_rejected-high-volume-decline_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 096-03_rejection-times-volume-decline_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 097-01_agitated-rise-sharp-fall-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+097-02_drop-from-recent-peak-extends_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

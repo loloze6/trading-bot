@@ -8,3 +8,4 @@
 096-02_rejected-high-volume-decline_1d: inconclusive (fit: exact) [main: -0.000157877; t of the slope, clustered by day -0.10374; cases 134, days 119]
 096-03_rejection-times-volume-decline_1d: inconclusive (fit: exact) [main: -0.00323577; day-clustered OLS slope t -1.52404; cases 137, distinct days 117]
 097-01_agitated-rise-sharp-fall-continues_1d: inconclusive (fit: exact) [main: 0.0132156; t of the mean, cases clustered by day 1.2167; cases 360, distinct days 251]
+097-02_drop-from-recent-peak-extends_1d: inconclusive (fit: exact) [main: 0.027622; t of the mean (cases of a day summed) 1.61041; grid cases with a nonzero forecast 255, distinct days 121]
