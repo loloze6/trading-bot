@@ -1,4 +1,5 @@
 058-03.b1.d1_calm-rise-moderate-stretch_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+058-03.b1.d2_calm-rise-longer-hold_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 092-01.e1.e1.e2_calm-long-run-pause-continuation_4h: untestable: The run length is nonzero only on the one bar that breaks the run, so its history is mostly zeros. [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
 102-01_light-volume-pullback-resumes_1d: missing-components: The comparison uses two volume windows that move with the date of the 10-day high: the pullback days after it, [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 102-02_thinning-pullback-volume-rebound_1d: missing-components: The idea measures how fast volume shrinks over the bars since the 10-day high. No component anchors a volume trend [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
