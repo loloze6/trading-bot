@@ -1,0 +1,37 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "upper-half minus lower-half mean excess 5-bar return (forecast split at regime cases' median)",
+    "value": 0.012441732715168262,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.2292262392107418
+    },
+    "threshold": "confirm Welch t >= 2; reject Welch t <= -2; otherwise inconclusive; at least 30 grid cases in each half"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in upper half": 279,
+    "grid cases in lower half": 280,
+    "regime grid cases": 559
+  },
+  "decided_by": "Welch t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The median is taken over the forecasts of the rising-agitated grid cases pooled across all coins and windows, each coin's mean 5-bar return is its pooled non-overlapping-grid mean over all its windows, and the situation check counts an active bar as agreeing when the raw range ratio (recomputed from prices where not recorded) is positive and the forecast is long.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.229 (not below 1), 279 cases (30 needed)",
+    "t_in_idea_direction": 1.2292262392107418,
+    "cases": 279
+  }
+}
