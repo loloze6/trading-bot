@@ -59,6 +59,7 @@
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.10 | same period | + | -0.0271 % (-0.65) |
 | 020-03_resistance-breakout-continues-up.b2_breakout-after-a-run.b1_resistance-breakout-all-coins_1d | paying_rerun_run | 1d | 1d | 2898 | 0.10 | same period | + | -0.0102 % (-0.24) |
 | 058-03.e1_calm-rise-stretch-ten-days_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.09 | same period | + | +0.0050 % (0.12) |
+| 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 1d | 2779 | 0.09 | same period | + | +0.0145 % (0.34) |
 | 031-03.g1.b1.g2_swelling-volume-after-rises_1d | night6_longreversal_run | 1d | 1d | 2898 | 0.09 | same period | + | -0.0087 % (-0.21) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1d | paying_rerun_run | 1d | 1d | 2898 | 0.09 | same period | + | -0.0009 % (-0.02) |
 | 031-03.b1.b1.e2.e1_extreme-scaled-rise-continues_1d | night6_streak_run | 1d | 1d | 2898 | 0.09 | same period | + | -0.0090 % (-0.21) |

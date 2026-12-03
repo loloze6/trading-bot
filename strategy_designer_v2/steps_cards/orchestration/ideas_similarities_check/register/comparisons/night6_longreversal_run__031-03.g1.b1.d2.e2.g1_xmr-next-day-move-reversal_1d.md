@@ -110,6 +110,7 @@
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2897 | 0.00 | new one period behind | - | +0.0828 % (2.25) |
 | 022-02_combination-beats-best-single.d1_combination-only-in-downtrends.d2_momentum-inside-90-day-rises_1d | paying_rerun_run | 1d | 1d | 2897 | 0.00 | new one period behind | - | +0.0855 % (2.31) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d2_five-day-rise-keeps-going_1d | paying_rerun_run | 1d | 1d | 2897 | 0.00 | new one period behind | - | +0.0860 % (2.33) |
+| 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 1d | 2779 | 0.00 | new one period behind | - | +0.0772 % (2.03) |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 1d | 2897 | 0.00 | new one period behind | - | +0.0876 % (2.37) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2897 | 0.00 | new one period behind | - | +0.0879 % (2.38) |
 | 048-01_scaled-up-week-continuation_1d | night7_panic_run | 1d | 1d | 2897 | 0.00 | new one period behind | - | +0.0853 % (2.31) |

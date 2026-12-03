@@ -1,11 +1,12 @@
 # 103-02_range-over-return-swing-rise_1d (loop20261203b_r03_run, 1d, confirmed): what it shares with the paying books
 
-- Nearest relative: 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h (paying_rerun_run, 1h): share explained 0.33, same period, direction +, what is left -0.0075 % per period (t -0.67), on 1d, 2779 days in common
-- Nearest held book (paying, or in the portfolio): 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h (paying_rerun_run, 1h): share explained 0.33, same period, direction +, what is left -0.0075 % per period (t -0.67), on 1d, 2779 days in common
+- Nearest relative: 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d (loop20261203b_r03_run, 1d): share explained 0.64, same period, direction +, what is left -0.0056 % per period (t -0.74), on 1d, 3020 days in common
+- Nearest held book (paying, or in the portfolio): 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d (loop20261203b_r03_run, 1d): share explained 0.64, same period, direction +, what is left -0.0056 % per period (t -0.74), on 1d, 3020 days in common
 - Against holding its coins: share explained 0.22, same period, direction +, what is left +0.0097 % per period (t 0.87), on 1d, 3020 days in common
 
 | Other held book | Run | Bar | Timeframe | Days in common | Share explained | Who leads | Direction | What is left per period (t) |
 |---|---|---|---|---|---|---|---|---|
+| 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 1d | 3020 | 0.64 | same period | + | -0.0056 % (-0.74) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h | paying_rerun_run | 1h | 1d | 2779 | 0.33 | same period | + | -0.0075 % (-0.67) |
 | 032-02.b1.e1.e1.e1.e2.e1_tight-ranges-break-out-further_1d | night7c_rangefail_run | 1d | 1d | 2779 | 0.28 | same period | + | -0.0009 % (-0.08) |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | validation_run | 1d | 1d | 2779 | 0.26 | same period | + | -0.0003 % (-0.02) |
