@@ -9,6 +9,7 @@
 064-01_falling-calm-stretch-keeps-falling_1d: not profitable enough [Sharpe 0.2136; Sharpe minus holding's Sharpe 0.1339; Calmar 0.00427]
 075-02_falling-calm-down-stretch-falls_1d: not profitable enough [Sharpe -0.2208; Sharpe minus holding's Sharpe -0.3005; Calmar -0.2199]
 081-01_falling-calm-high-close-fade_1d: not profitable enough [Sharpe -0.9689; Sharpe minus holding's Sharpe -1.049; Calmar -0.3548]
+081-02_falling-calm-decline-depth-high-close-fade_1d: not profitable enough [Sharpe -0.3507; Sharpe minus holding's Sharpe -0.4303; Calmar -0.199]
 086-02_down-up-volume-ratio-drift_1d: not profitable enough [Sharpe -0.3867; Sharpe minus holding's Sharpe -0.4664; Calmar -0.2264]
 096-01_close-near-mean-from-below_1d: not profitable enough [Sharpe -0.2266; Sharpe minus holding's Sharpe -0.3063; Calmar -0.1202]
 096-02_rally-share-of-gap-fades_1d: not profitable enough [Sharpe -0.4412; Sharpe minus holding's Sharpe -0.5208; Calmar -0.2791]

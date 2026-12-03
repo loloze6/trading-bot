@@ -18,20 +18,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 040-02.g1_calm-downtrend-falls-persist | 040-02_falling-calm-range-scaled-continuation | plan | no effect (+0.15) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 040-02.g1.c1_swing-scaled-falls-continue-five-days; 7.g: no ideas: In falling calm markets, neither the scaled fall (F2) nor any of the 12 other angles grades what follows (F4, F5). The best candidate, the count of down days (F3), reaches a Welch t of 2.47 among 13 angles, under a multiple-testing bar near 2.9, and the book's gain sits in two windows (F1), so no pattern stands out enough to support an idea. | 1.04 | 9.9 |
 | 064-01_falling-calm-stretch-keeps-falling | - | plan | no effect (+0.80) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.c1_calm-stretch-falls-ten-days, 064-01.c2_calm-swing-scaled-fall-continues; 7.g: no ideas: I looked at 12 features of the bars, 2 horizons, weekdays, coins, windows and the period's age. None stood out once the cases of one day were taken together: the best was a 5-day fall continuing, at t -1.86, which disappears over 10 days. So no pattern here is strong enough to support an idea in falling calm markets on the short side. | 1.02 | 10.1 |
 | 081-01_falling-calm-high-close-fade | - | plan | no effect (-0.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-01.c1_calm-downtrend-week-drop-high-close-fade, 081-01.c2_calm-downtrend-two-week-drop-fade; 7.g: no ideas: No pattern stands out from chance: the brief's close-location and decline-depth gradients do not hold, the one graded pattern (5-day fall continuation, p 0.04 after about 40 angles) repeats an idea the map already holds in falling calm short, and the regime's next-day move changes sign from year to year. | 1.30 | 10.8 |
+| 075-02_falling-calm-down-stretch-falls | - | plan | no effect (+0.13) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 075-02.c1_falling-calm-stretch-twenty-day-fall, 075-02.c2_falling-calm-five-day-fall-continues; 7.g: no ideas: Across about 35 angles on falling calm bars, nothing stands out from chance. The stretch does not grade the 10-day move, the only strong short-horizon pattern (the scaled 2-day fall) does not survive a shift of the grid's starting bar, and the remaining differences change sign across windows and years. | 1.39 | 11.6 |
+| 081-02_falling-calm-decline-depth-high-close-fade | - | plan | no effect (-0.10) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-02.c1_calm-downtrend-10-day-fade, 081-02.c2_calm-downtrend-5-day-fade; 7.g: no ideas: In falling calm markets, neither the close's place in the day's range nor the depth of the decline grades the next days' fall (F1, F2). The only cells that stand out are isolated and non-monotonic, or repeat strategies already held in falling calm short (F3, F4, F6). They were found among about 80 cells read by close location, 1-, 5-, 20- and 60-day returns, volatility, relative range, body, volume, distance from the 20-day high, weekday, window and coin. | 1.28 | 10.6 |
+| 081-03_falling-calm-depth-times-high-close-fade | - | missing-components | - | - | - | - | 0.08 | 0.4 |
 
 ## Consumption
-14 ideas, 14.71 USD, 135.9 minutes in all.
+17 ideas, 17.46 USD, 158.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.27 | 6.5 |
-| step4_backtest | 0.00 | 93.8 |
-| step5_verdict | 2.51 | 8.0 |
+| step3_plan | 2.54 | 7.9 |
+| step4_backtest | 0.00 | 107.9 |
+| step5_verdict | 2.88 | 9.2 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.04 | 10.6 |
+| step7_7.g | 4.85 | 12.5 |
 | step7_7.b | 0.96 | 2.6 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 4.36 | 12.1 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.c | 5.65 | 15.9 |
 | step7_7.a | 0.58 | 1.4 |
