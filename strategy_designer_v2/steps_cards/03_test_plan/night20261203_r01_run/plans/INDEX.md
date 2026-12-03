@@ -1,3 +1,5 @@
+064-01.g2.c1_early-phase-volume-growth-fades_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
+064-01.g2_rising-agitated-volume-growth-fades_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 094-01.g1_rising-agitated-quiet-bar-fade_4h: plan (fit: exact) [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
 096-01_rejected-high-shadow-decline_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
 096-02_rejected-high-volume-decline_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
