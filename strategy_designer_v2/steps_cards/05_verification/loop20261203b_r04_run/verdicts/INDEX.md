@@ -24,3 +24,4 @@
 077-02.e1_deep-down-day-close-rebounds_1d: inconclusive (fit: adapted) [main: 0.000720809; t (day-clustered) 1.78228; cases 1187, days 576]
 077-02.e2_sharp-fall-next-day-rebound_1d: no effect (fit: exact) [main: 0.000206883; day-clustered slope t 0.719868; cases 1187, distinct days 576]
 077-02_falling-agitated-deep-close-rebound_1d: inconclusive (fit: exact) [main: 0.000761858; OLS slope t 1.41327; grid cases in the regime 788, active bars 2432]
+103-01_aged-falling-agitated-stretch-rise_1d: inconclusive (fit: exact) [main: 0.00199103; day-clustered OLS slope t 1.31782; grid cases 276, distinct days 161]
