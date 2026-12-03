@@ -149,8 +149,8 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 |---|---|---|
 | A.2 | From one coin and one strategy to a portfolio: the two steps, their order, the weight | **agreed** (2026-12-03); the definition: `02_slice.md` |
 | B.0 | The base: the live branch merged | agreed (Q1, 2026-12-03); the merge itself is step 1 of the build |
-| B.1 | The launch configuration: what runs | **in discussion**: one `portfolio.json` on top of unchanged strategy configs; mode at launch |
-| B.2 | Market data and bars | to discuss |
+| B.1 | The launch configuration: what runs | **closed** (2026-12-03): `02_portfolio_config.md` |
+| B.2 | Market data and bars | **in discussion** |
 | B.3 | Warm-up | **agreed**: refuse to start when a pair is not warmed (2026-12-03); details parked |
 | B.4 | From the pairs to one target per coin | to discuss (the share 1/N agreed) |
 | B.5 | Execution: orders | to discuss (market orders, exchange minimum agreed) |
@@ -159,81 +159,53 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.8 | Records | to discuss |
 | B.9 | The mock exchange and the proof | to discuss |
 
-### B.1 The launch configuration: what runs (in discussion)
-**What it is.** Everything a run trades is written in files given at launch; nothing about a portfolio is in the
-code. Today the live branch takes one strategy config and one coin on the command line (`run_live --strategy PATH
---symbol BTCUSD`) and writes its settings in `live_runs/<name>/live_config.json`.
+### B.1 The launch configuration: what runs (closed 2026-12-03: `02_portfolio_config.md`)
+One `portfolio.json` (the coins; per strategy its config, bar size, weight) on top of the research's strategy configs,
+unchanged; the mode (`mock`, `paper`, `live`) in the launch command; the exchange fixed in the code; every strategy
+trades every coin, the pairs controlled by data and warm-up at start, not by a parameter. The full card:
+`02_portfolio_config.md`.
 
-**Mechanism proposed (the operator, 2026-12-03: "standard, simple"): one new file, `portfolio.json`, on top of the
-strategy configs, which stay exactly the research's strategy configs.**
-- **The strategy configs**: unchanged, the same files the backtest reads (`strategy_config.json` format,
-  `AdvancedStrategy(config_path)`), byte copies of the research's. Nothing is added to them.
-- **`portfolio.json`**: only what turns one strategy on one coin into several strategies on several coins: the coins
-  (their number N gives each coin's slice, `02_slice.md`) and, per strategy, its config file, its bar size and its
-  weight (the bar size is not in a strategy config: in the research it is the plan's `data-bar`, the backtest's
-  `interval_seconds`).
-- **No `run.json`**: the exchange is Kraken Futures, fixed in the code for now (as on the live branch); **the mode is
-  given at launch** in the command.
-- What the backtest reads from the bot's own files stays there, read the same way: the band and risk controls
-  (`config.json`, `risk_management`), the costs (`config/cost_model.json`).
+### B.2 Market data and bars (in discussion)
+**What it is.** Each strategy on each coin needs, at the end of each of its bars, that bar's candle (open, high, low,
+close, volume) of its coin, as the backtest gives it, and nothing before the bar has ended.
 
-```
-portfolios/<name>/                   (where the operator keeps a portfolio to trade)
-  portfolio.json
-  strategies/
-    074-01.b1.d2_run-break-fade-steep-slide_1d.json      a strategy config, unchanged
-    092-01.e1.e1.e1_long-run-pause-continues_4h.json
-```
-`portfolio.json`:
-```json
-{
-  "coins": ["BTCUSD", "ETHUSD", "XRPUSD"],
-  "strategies": [
-    {"config": "strategies/074-01.b1.d2_run-break-fade-steep-slide_1d.json", "bar": "1d", "weight": 0.2},
-    {"config": "strategies/092-01.e1.e1.e1_long-run-pause-continues_4h.json", "bar": "4h", "weight": 0.1}
-  ]
-}
-```
-- `coins`: the portfolio's coins (any number).
-- per strategy: `config` (path from `portfolio.json`'s folder), `bar` (1h, 4h, 1d), `weight`. **Every strategy trades
-  every coin of the portfolio** (the operator, 2026-12-03: no per-strategy coins). Why: the research never chooses a
-  strategy's coins; its common records run each strategy on every portfolio coin, and a coin is missing only where
-  data is missing (the hourly and 4-hour strategies ran on the 16 coins with hourly files; two daily ones on 23, the
-  warm-up not covered). Kraken Futures has hourly candles for every coin, so live has no such gap; a coin whose
-  history does not cover a strategy's warm-up makes the run refuse to start (B.3), and stage 3 then leaves that coin
-  out of the portfolio.
-- Launch: `python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode mock|paper|live --run NAME`.
-  At the first start, the run folder (`live_runs/<NAME>/`, as today) receives a copy of `portfolio.json` and the
-  configs, so a later edit of the originals changes nothing in a running run (the live branch's rule for its one
-  config).
+**What the backtest does.** It reads the coin's price file at the strategy's bar size
+(`local_data/kraken_<COIN>_<bar>.csv`, Kraken spot) and feeds the bars one by one to the bot's `CandleBuilder`, which
+hands each completed bar to `TradingBot._process_symbol_candle_completion`.
 
-**The three modes** (agreed), chosen in the command:
-| Mode | Prices | Orders | Clock |
+**What the live branch does today (one strategy, one coin).** Every 60 s it asks Kraken Futures for the **hourly**
+candles completed since the last one it fed (the one still forming is dropped: `live/kraken.py`,
+`fetch_completed_candles`), writes them to `candles.csv`, and feeds them to the same `CandleBuilder`
+(`DataManager.ingest_completed_rows`), which builds the strategy's bar (1h, 4h or 1d) from them and closes it as soon
+as its last hour is in. Measured: daily bars built from hourly futures candles equal Kraken's own daily candles on 913
+of 913 days; Kraken publishes an hour's candle within 2 s of the hour and did not change it afterwards.
+
+**Mechanism proposed for a portfolio: the same path, one feed per coin.**
+1. Every hour, for each coin of the portfolio: one request for the hourly candles completed since the last one fed.
+2. The coin's candles are written once (`candles/<COIN>.csv`: what a replay and the mock read).
+3. The same candles are handed to every strategy trading that coin; each strategy's own `CandleBuilder` builds its
+   own bar size and decides when its bar closes (unchanged code).
+
+**Example: what happens at 00:00 UTC** (the hour 23:00 to 24:00 just ended; a portfolio of 25 coins, with 1h, 4h and
+1d strategies):
+| Time (UTC) | What happens |
+|---|---|
+| 00:00:00 | the 23:00 hourly candle of every coin is complete on Kraken |
+| ~00:00:03 | one request per coin: 25 requests, each returns the 23:00 candle |
+| then, coin by coin | BTC's 23:00 candle is given to every strategy on BTC: the **1h** strategies close their 23:00 bar and decide; the **4h** strategies close their 20:00 to 24:00 bar (its last hour is in) and decide; the **1d** strategies close the day and decide. Then ETH, and so on |
+| at 01:00 | only the 1h strategies have a bar to close; 4h at 04:00, 08:00 ... 20:00 and 24:00; 1d at 24:00 |
+4h bars start at 00, 04, 08, 12, 16, 20 UTC (the bot's `CandleBuilder._align`, as the research's 4h files).
+
+**Choices.**
+| # | Question | Options | Recommended |
 |---|---|---|---|
-| `mock` | recorded candles (files) | computed, filled by the mock with the backtest's costs | simulated: a past month in hours |
-| `paper` | the exchange's, live | computed and recorded, **not sent** | real |
-| `live` | the exchange's, live | sent | real |
+| 1 | Who fetches | (a) one request per coin, shared by its strategies; (b) one per strategy and coin | **(a)**: one source of truth per coin, 25 requests an hour instead of up to 15 × 25 |
+| 2 | When | (a) every 60 s, as today (a bar decided 0 to 60 s after it ends); (b) on the clock: a few seconds after each hour, one retry a few seconds later if a candle is not there (the live branch's planned step 3b, operator 2026-11-18: "needed before real orders") | **(b)**: 2 requests an hour per coin instead of 60, and the decision as close to the bar's end as the exchange allows |
+| 3 | The candles' source | Kraken Futures hourly candles (the price the bot trades), while the research used Kraken spot | futures: known and accepted (topic 09: 5 decisions in 321 days differ, all at the 0.2 band's edge) |
 
-**How a research portfolio becomes this folder.** A small tool reads a research version (its strategies and
-weights), finds each strategy's config as the research does (`common_record.find_plan`) and its bar size (the plan's
-`data-bar`), and writes the folder; the coins are given to it (stage 3's choice).
-
-Parked: the mock's own inputs (which recorded month, the start value): B.9.
-
-### B.2 Market data and bars
-**What it is.** Each pair needs the completed candles of its coin at its bar size (1h, 4h, 1d), on the exchange it
-trades.
-
-**Mechanism proposed.** Every hour, for each coin of the run: fetch the completed hourly candles since the last one
-fed (one request per coin), record them, and give the same rows to every pair of that coin; each pair's own
-`CandleBuilder` closes its 1h, 4h or 1d bar and the pair decides (the live branch's path, unchanged:
-`ingest_completed_rows`). Hourly to daily on Kraken Futures was measured exact on the live branch (913 of 913 days).
-
-**Choice.** One hourly feed per coin shared by its pairs (recommended: one request per coin and hour, one source of
-truth per coin), or one feed per pair (simpler code, up to 15 identical requests per coin).
-
-Parked: spot versus futures candles (topic 09, known and accepted); a candle missing or revised (the gap policy
-applies as in backtests); exchange rate limits.
+Parked: data missing or late for a while (the backtest's gap policy applies meanwhile; the operator's parked use case,
+`02_portfolio_config.md`); the exchange's request limits (25 requests an hour is far below them: to measure); candles
+revised after use (measured unchanged on the live branch; recorded if it happens).
 
 ### B.3 Warm-up (the operator's question: how is it done, what happens if a strategy is not warmed)
 **How it is done today, everywhere the same rule:**
@@ -358,6 +330,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | The operator's remark on rule 5 (weight per box) sent to the research designer; not a stage 2 matter | the operator | "send it to the designer. Then we forget and continue" |
 | 2026-12-03 | B.1: no `run.json` (the exchange fixed in the code for now; the mode given at launch); strategy configs unchanged; one `portfolio.json` on top | the operator | "I don't think we need run.json ... the mod could be set at launch ... standard, simple" |
 | 2026-12-03 | B.1: no per-strategy coins; every strategy trades every coin of the portfolio | the operator | "If it's not used in research workflow, let's discard that. We do simple" |
+| 2026-12-03 | B.1 closed, its card `02_portfolio_config.md`; which pairs trade is controlled by data and warm-up, not a parameter; data missing during a run parked | the operator | "it should not be a parameter"; "B1 closed when you will have created a dedicated section" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
