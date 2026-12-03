@@ -1,4 +1,4 @@
-076-02.b1_wide-day-low-close-rebound_1d: missing-components: The idea sizes the position by the close's distance below the day's high as a share of price, (high[t] - [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
+076-02.b1_wide-day-low-close-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 076-02_choppy-agitated-low-close-rebound_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 102-01_lower-shadow-length-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 102-02_intraday-fall-recovery-share_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
