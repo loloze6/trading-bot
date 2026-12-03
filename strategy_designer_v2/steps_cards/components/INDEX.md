@@ -261,3 +261,4 @@ night10_fallagishort_run | 086-01_upper-shadow-further-fall_1d | UpperWickInMean
 night10_fallagishort_run | 086-02_rejected-rise-share-fall_1d | OpenRiseGivebackShare | built: OpenRiseGivebackShareComponent {}
 night11_riserun_run | 091-03_one-sided-rise-share-reverses_4h | UpBarShareOfRiseComponent | built: UpBarShareOfRiseComponent {"period": 6}
 night20261203_r03_run | 098-01_big-rise-high-close-giveback_1d | RiseCloseLocationComponent | built: FallCloseLocationComponent {"base": "std", "exclude_current": 0, "side": "up", "vol_period": 30}
+night20261203_r03_run | 097-02_range-widening-precedes-decline_1d | MeanRelativeRangeRatio | built: MeanBarRangeRatioComponent {"form": "expansion", "long_period": 90, "range": "relative", "short_period": 10}

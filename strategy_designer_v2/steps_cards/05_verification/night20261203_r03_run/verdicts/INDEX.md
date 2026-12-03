@@ -2,6 +2,8 @@
 096-01_wide-low-close-day-continues-down_1d: no effect (fit: adapted) [main: 0.00176736; t of the mean, cases pooled by day 0.328608; cases 494, distinct days 325]
 096-02_large-fall-against-swing-continues_1d: no effect (fit: adapted) [main: -0.00503366; t of the mean, days clustered -0.420103; cases 54, distinct days 43]
 097-01_return-swing-widening-precedes-decline_1d: no effect (fit: adapted) [main: -0.00817889; t of the mean, cases of one day taken together -0.810425; distinct days with cases 167, cases 217, grid bars with larger shorts 114, grid bars at forecast 0 346]
+097-02_range-widening-precedes-decline_1d: no effect (fit: exact) [main: -0.00475966; t of the mean, deviations summed per day -0.476303; days of cases 153, cases 263]
+098-01_big-rise-high-close-giveback_1d: no effect (fit: adapted) [main: 0.000263839; t of the mean, cases of one day summed 0.0643686; independent cases (days) 425, cases (coin-bars on the 2-bar grid) 733]
 098-02.g1_calm-uptrend-high-close-fade_1d: no effect (fit: adapted) [main: -0.000266826; OLS slope t -0.937722; independent grid cases in the regime 1457, cases in the top third 486]
 098-02_up-day-high-close-giveback_1d: no effect (fit: adapted) [main: -0.000392281; OLS slope t -0.668658; cases 733, distinct days 425]
 098-03_scaled-rise-two-day-giveback_1d: no effect (fit: exact) [main: -0.000147404; slope t, day-clustered -0.46386; grid bars of nonzero forecast 733, distinct days of those bars 425, rising calm grid bars in the regression 1457, distinct days in the regression 682]

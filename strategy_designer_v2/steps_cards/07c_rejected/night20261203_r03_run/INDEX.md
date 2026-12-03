@@ -2,6 +2,7 @@
 096-01_wide-low-close-day-continues-down_1d: no ideas: In rising calm markets, wide low-closing down days are followed by a rebound over 1–3 days (F2, F4), and the regime's own rise works against every short (F5). The only sign of a graded 5-day decline flips with the sampling grid and rests on 11 cases (F3, F4), so the theme's short-side effect is not in the data.
 096-02_large-fall-against-swing-continues_1d: 2 ideas (3 explorations)
 097-01_return-swing-widening-precedes-decline_1d: 2 ideas (2 explorations)
+098-01_big-rise-high-close-giveback_1d: 2 ideas (2 explorations)
 098-02.g1_calm-uptrend-high-close-fade_1d: 2 ideas (2 explorations)
 098-02_up-day-high-close-giveback_1d: 2 ideas (2 explorations)
 098-03_scaled-rise-two-day-giveback_1d: 2 ideas (3 explorations)

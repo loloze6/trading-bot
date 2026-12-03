@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean per-case short gain: -(2-bar return - drift) x (-forecast/10), day-clustered t",
+    "value": 0.00026383910687290097,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.06436861657928451
+    },
+    "threshold": "confirm: t >= 2 and supporting check passes; reject: t <= -2; at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean 2-bar return minus drift, top third by -forecast",
+    "value": 0.0006890987782473207,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (days)": 425,
+    "cases (coin-bars on the 2-bar grid)": 733
+  },
+  "decided_by": "The main measure's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.064 (below 1), 425 cases (30 needed).",
+  "reading": "Cases are the 2-bar-grid bars with forecast < 0 (the forecast alone selects the rising-calm days); the per-case gain is the short's gain -(return - drift) x (-forecast/10) so a fall scores positive as the reject rule implies; the drift is the coin's mean grid 2-bar return over all its windows; the t sums deviations per UTC day; the 30 independent cases are counted as distinct days; the top third is the floor(n/3) (at least 1) cases with largest -forecast; a minimum count not reached is 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1540,
+    "in_regime": 1540,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.064 (below 1), 425 cases (30 needed)",
+    "t_in_idea_direction": 0.06436861657928451,
+    "cases": 425
+  }
+}
