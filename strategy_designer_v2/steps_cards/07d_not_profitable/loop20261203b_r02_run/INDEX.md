@@ -11,6 +11,7 @@
 103-01.g1.b2_range-multiple-three-day-lift_1d: 2 ideas (2 explorations)
 103-01.g1_range-multiple-graded-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 103-01_wide-day-range-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
+103-02.g1.d1.b1.g1_calm-chop-wide-day-five-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 103-02.g1.d1.b1_wide-day-lift-more-coins_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 103-02.g1.d1.e1_calm-chop-wide-down-day-lift_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 103-02.g1.d1.e2_calm-chop-width-five-day-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)

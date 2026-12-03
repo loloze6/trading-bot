@@ -26,22 +26,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.g1.d1.e1_calm-chop-wide-down-day-lift | 103-02.g1.d1_calm-chop-width-short-lift | plan | no effect (-0.00) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift, 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 0.72 | 8.9 |
 | 103-02.g1.d1.e2_calm-chop-width-five-day-lift | 103-02.g1.d1_calm-chop-width-short-lift | plan | inconclusive (+1.94) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.g1.d1.e2.b1_calm-chop-width-lift-more-coins; 7.g: no ideas: Every angle examined in choppy calm long cases is either the tested width idea, which does not survive a shift of the grid's start (F1), or a pattern resting on about 20 cases among many tries (F3, F4); nothing stands out enough to support a new long idea in this regime. | 0.92 | 9.0 |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins | 103-02.g1.d1_calm-chop-width-short-lift | plan | confirmed (+2.33) | profitable enough | - | 7.g: 103-02.g1.d1.b1.g1_calm-chop-wide-day-five-days, 103-02.g1.d1.b1.g2_calm-chop-wide-low-close | 0.87 | 21.9 |
+| 103-02.g1.d1.b1.g1_calm-chop-wide-day-five-days | 103-02.g1.d1.b1_wide-day-lift-more-coins | plan | inconclusive (+1.94) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.g1.d1.b1.g1.b1_calm-chop-wide-day-more-coins; 7.g: no ideas: The only effect that stands out after looking at many angles is the width effect over 1 to 2 days (F2, F3), which is the brief's own idea and is already held in choppy calm long (103-02.g1.d1.b1). Its 5-day version depends on the grid's alignment (F1), and the other angles show only noise (F4, F5). | 0.90 | 9.7 |
 
 ## Consumption
-22 ideas, 22.91 USD, 233.8 minutes in all.
+23 ideas, 23.81 USD, 243.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.22 | 11.8 |
-| step4_backtest | 0.00 | 139.9 |
-| step5_verdict | 3.91 | 12.7 |
+| step3_plan | 3.31 | 12.2 |
+| step4_backtest | 0.00 | 146.7 |
+| step5_verdict | 4.08 | 13.2 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 7.17 | 18.0 |
-| step7_7.d | 1.08 | 3.2 |
-| step7_7.a | 0.00 | 0.2 |
+| step7_7.g | 7.56 | 19.0 |
+| step7_7.d | 1.08 | 3.3 |
+| step7_7.a | 0.00 | 0.3 |
 | step7_7.e | 0.99 | 2.5 |
-| step7_7.b | 2.04 | 5.9 |
+| step7_7.b | 2.29 | 6.7 |
 | step7_7.c | 4.50 | 12.0 |
 | common_record | 0.00 | 21.8 |
 | similarity_check | 0.00 | 0.3 |
