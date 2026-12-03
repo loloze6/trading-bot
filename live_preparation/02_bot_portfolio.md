@@ -64,12 +64,19 @@ coin the position the portfolio's own arithmetic gives?**
 | **Two layers in one process (chosen to discuss)** | every pair is the backtest's code, so its decisions can be proven identical by replay (already done for one pair); the portfolio layer is small, new, and testable by hand values |
 
 ### A.5 Why each pair keeps its own simulated book (a key point)
-A pair's decision depends on its own book, not only on prices: the 0.2 band compares the new target with the book's
-**actual** allocation (which drifts with the price); the holding period and the sizing band remember the book's last
-bet (`core/trading_bot.py`, `_process_symbol_candle_completion`; `core/holding_period.py`). If the pairs read the real
-account instead, a rounding, a fee or another strategy's trade on the same coin would change their decisions, and they
-would no longer be the backtest's. So: **each pair runs exactly as in a backtest, on its simulated book; the real
-account only follows.** The live branch already does this for one pair (its "local book" beside the "real book").
+**The real account holds the sum, not the parts.** On BTC the account holds one position: the net of every strategy
+trading BTC. A strategy cannot read "its" part there. But a strategy's decision depends on its part, exactly as in
+its backtest:
+
+Example: strategy X on BTC, its backtest book 1,000 USD, holding 800 USD of BTC (allocation 0.80). BTC rises 3 %: its
+book holds 824 of 1,024, allocation 0.805. At the next daily bar X's forecast asks for 0.70. The backtest compares
+0.70 with the book's **0.805**: a change of 0.105, under the 0.2 band, so **no trade**; X keeps 0.805. Two days later
+the forecast asks for 0.55: change 0.255 against its 0.805, a trade to 0.55.
+To make that decision, X must know it holds 0.805. The real account says "BTC: +0.0008 coins" (X's part, plus Y's
+short, plus Z's), from which X's 0.805 cannot be taken back. Same for the holding period ("hold 18 bars since my bet
+started": X must remember its own bet) and the sizing (it scales on X's own book).
+So each pair keeps the record of its own part: **its book**, the backtest's simulated account, updated by the same
+code as in a backtest. The pair decides on it exactly as the backtest did; the real account only follows the sum.
 
 ### A.6 What is reused, what is new
 | Block | Reused (where) | New |
@@ -94,55 +101,59 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | # | Feature | Status |
 |---|---|---|
 | B.0 | The base: the live branch merged | agreed (Q1, 2026-12-03); the merge itself is step 1 of the build |
-| B.1 | The launch configuration: what runs | **to discuss first** |
+| B.1 | The launch configuration: what runs | **in discussion** (split by meaning; three modes) |
 | B.2 | Market data and bars | to discuss |
-| B.3 | Warm-up | to discuss (the operator's questions answered below) |
+| B.3 | Warm-up | **agreed**: refuse to start when a pair is not warmed (2026-12-03); details parked |
 | B.4 | From the pairs to one target per coin | to discuss (the share 1/N agreed) |
 | B.5 | Execution: orders | to discuss (market orders, exchange minimum agreed) |
-| B.6 | The clock: when each thing happens | to discuss |
+| B.6 | The clock: when each thing happens | **agreed**: the backtest's rule (2026-12-03) |
 | B.7 | State: stop and restart | to discuss |
 | B.8 | Records | to discuss |
 | B.9 | The mock exchange and the proof | to discuss |
 
 ### B.1 The launch configuration: what runs
-**What it is.** One file, given at launch, that says everything the run does; nothing about a portfolio is written in
-the code. Today the live branch takes one strategy file and one coin on the command line (`run_live --strategy PATH
---symbol BTCUSD`) and its settings in `live_runs/<name>/live_config.json`.
+**What it is.** Everything a run does is written in its run folder, given at launch; nothing about a portfolio is
+written in the code. Today the live branch takes one strategy file and one coin on the command line (`run_live
+--strategy PATH --symbol BTCUSD`) and its settings in one file, `live_runs/<name>/live_config.json`.
 
-**Mechanism proposed.** The same run folder and `live_config.json`, extended with a list of strategies:
+**Mechanism proposed: one folder per run, split by business meaning** (the operator, 2026-12-03: "split the file in
+relevant business meaning subfiles"):
+```
+live_runs/<name>/
+  run.json          HOW it runs: the mode (below), the venue, the start value for the mock
+  portfolio.json    WHAT it trades: the coins (their number N gives each coin's share), the strategies with their
+                    weight, bar size and coins
+  strategies/       HOW each strategy decides: one config per strategy, a byte copy of the research's (as the live
+    <name>.json     branch copies it today), never edited here
+```
+`portfolio.json`:
 ```json
 {
-  "venue": "krakenfutures",
-  "target": "mock",
-  "orders": "off",
-  "coins": ["BTCUSD", "ETHUSD", "..."],
+  "coins": ["BTCUSD", "ETHUSD", "XRPUSD"],
   "strategies": [
-    {"name": "074-01.b1.d2_run-break-fade-steep-slide_1d",
-     "config": "strategies/074-01.b1.d2_run-break-fade-steep-slide_1d.json",
-     "bar": "1d", "weight": 0.2, "coins": "all"},
-    {"name": "092-01.e1.e1.e1_long-run-pause-continues_4h",
-     "config": "strategies/092-01.e1.e1.e1_long-run-pause-continues_4h.json",
-     "bar": "4h", "weight": 0.1, "coins": ["BTCUSD", "ETHUSD"]}
+    {"name": "074-01.b1.d2_run-break-fade-steep-slide_1d", "bar": "1d", "weight": 0.2, "coins": "all"},
+    {"name": "092-01.e1.e1.e1_long-run-pause-continues_4h", "bar": "4h", "weight": 0.1, "coins": ["BTCUSD", "ETHUSD"]}
   ]
 }
 ```
-- `coins`: the run's coins; their number N gives each coin's share (1/N, agreed). Any number.
-- each strategy: its config file (a byte copy in the run folder, as the live branch copies it), its bar size, its
-  weight, its coins (`all` = the run's coins, or a list). The pairs are every (strategy, coin) so listed.
-- `orders`: `off` (decide and record only) | `log` (orders computed and written, not sent) | `on` (sent).
-- `target`: `mock` | `real`.
+(`name` points to `strategies/<name>.json`; `"all"` = the run's coins; the pairs are every strategy on each of its
+coins.)
 
-**How a research portfolio becomes this file.** A small tool reads a portfolio version (`portfolio.json`: keys and
-weights), finds each strategy's config as the research does (`common_record.find_plan`), and writes the file; the
-coins are a stage 3 choice given to the tool. The file is what trades; the tool only saves typing.
+**The three modes** (the operator, 2026-12-03: "there should be 3 targets"), in `run.json`:
+| Mode | Prices | Orders | Clock | Used for |
+|---|---|---|---|---|
+| `mock` | recorded candles (files) | computed, filled by the mock exchange with the backtest's costs | simulated: a past month in hours | stage 5, and the tests |
+| `paper` | the exchange's, live | computed and recorded, **not sent** | real | stage 4's connectivity run |
+| `live` | the exchange's, live | sent | real | stage 6 |
+The same code in all three; only the source of prices, the receiver of orders and the clock change. This replaces the
+live branch's two settings (`target` real/test, `orders` on/off).
 
-**Choices.**
-| Option | For | Against |
-|---|---|---|
-| (a) one file listing strategies, weights, coins (above) | everything visible in one place; any portfolio, any coins; no link to the research's folders at run time | a tool is needed to write it from a portfolio version |
-| (b) the file names a `portfolio.json` and the bot reads the research's folders | no copy | the live bot depends on the research's repository layout; a later research change would change what trades |
+**How a research portfolio becomes this folder.** A small tool reads a portfolio version (its strategies and
+weights), finds each strategy's config as the research does (`common_record.find_plan`) and writes `portfolio.json`
+and `strategies/`; the coins are given to it (stage 3's choice). The folder is what trades; the bot never reads the
+research's folders while running.
 
-Recommended: **(a)**.
+To discuss: the three files and their fields; whether the coins deserve a file of their own.
 
 ### B.2 Market data and bars
 **What it is.** Each pair needs the completed candles of its coin at its bar size (1h, 4h, 1d), on the exchange it
@@ -175,7 +186,11 @@ applies as in backtests); exchange rate limits.
 | The backtest engine | if the copy is still not ready at the first traded bar, the run **stops** (`core/backtester.py:367`) |
 | The live branch (one pair) | the whole run **refuses to start** (`SystemExit`, `live/runner.py`, `warm_up`) |
 
-**Proposed for the portfolio: one rule, the research's.** At start, each pair is warmed from its coin's history; a
+**Decided (the operator, 2026-12-03): refuse to start**, as the live branch does: if any pair is not warmed, the run
+does not start, and the message names each such pair and why. The per-pair alternative below is parked (part C).
+Consequence: the launch configuration (stage 3) lists only pairs whose history covers their warm-up.
+
+*Parked alternative (not adopted):* one rule, the research's. At start, each pair is warmed from its coin's history; a
 pair whose history does not cover its warm-up, or which is not ready after it, is **left out**: it does not trade, it
 counts as allocation 0 in its coin's target, and the reason is written in the run's summary. The other pairs run. It
 is checked again at each start (a restart after the history has grown includes it). Not a refusal of the whole run:
@@ -189,9 +204,28 @@ perpetual has 889).
 `target_c = (account value ÷ N) × Σ over c's pairs of (weight × allocation)`, in USD; ÷ the price: in coins. N is the
 number of coins in the launch configuration (agreed, Q6).
 
-**Example.** Account 10,000 USD, N = 25: BTC's share is 400 USD. On BTC, strategy X (weight 0.2) holds allocation
-+0.8 and strategy Y (weight 0.1) holds −0.5: Σ = 0.16 − 0.05 = 0.11; target = 400 × 0.11 = +44 USD long BTC. X and Y
-partly cancel: one position of +44, not +64 and −20 (and one order, not two).
+**Example, step by step.** A run with N = 25 coins; the account is worth 10,000 USD; BTC is at 55,000 USD. Three
+strategies trade BTC:
+| Strategy | Weight w | Its book's allocation a (after its last decision) | w × a |
+|---|---|---|---|
+| X (daily) | 0.2 | +0.80 (long) | +0.160 |
+| Y (hourly) | 0.1 | −0.50 (short) | −0.050 |
+| Z (daily) | 0.1 | 0 (out) | 0 |
+| **Sum** | | | **+0.110** |
+1. BTC's share of the account: 10,000 ÷ 25 = **400 USD**.
+2. The target: 400 × 0.110 = **+44 USD** long BTC = 44 ÷ 55,000 = **+0.0008 BTC**.
+3. The account holds +0.0005 BTC: the order is **buy 0.0003 BTC**, rounded to the exchange's minimum (0.0001 BTC on
+   Kraken Futures): buy 0.0003 BTC, at market.
+4. Next hour, hourly strategy Y decides to go flat (a = 0): sum = +0.160, target = 400 × 0.160 = +64 USD =
+   +0.00116 BTC; the account holds 0.0008: buy 0.00036, rounded: **buy 0.0004 BTC** (the 0.00004 left is the rounding
+   gap, recorded).
+
+**Why this is the research's arithmetic.** If BTC then rises 2 %: in the research, X's book earns 0.80 × 2 % = 1.6 %,
+Y's −0.50 × 2 % = −1.0 %, Z's 0; BTC's portfolio return is 0.2 × 1.6 % + 0.1 × (−1.0 %) = +0.22 %, and BTC counts
+1/25 in the portfolio's mean: +0.0088 % of the portfolio. In the account: the +44 USD position earns 0.88 USD =
++0.0088 % of 10,000. The same number: holding the target is holding the research's portfolio.
+X and Y partly cancel: one position of +44 USD, not +64 and −20 (one order, and fewer costs than the research's,
+which paid both).
 
 To discuss later in this feature: which account value is used (B.6 says when it is read).
 
@@ -213,8 +247,11 @@ its target (its value moves, the account's value moves). When do we recompute th
 | (a) every hour, every coin | recompute all targets each hour, order where the difference reaches the minimum | one rule, simplest | many tiny orders (costs) that the research never paid: within a day, its books just drift with the price |
 | (b) **a coin when one of its pairs decided, and every coin once a day at 00:00 UTC** | within a day positions drift, as the research's books do; once a day every coin is reset to its share, as the research's daily weighting does | matches the research's arithmetic (a daily return per pair, weighted each day) | two triggers instead of one |
 
-Recommended: **(b)**, because it is what the research's returns assume. To confirm by measuring both on recorded
-candles in the mock (the number of orders and the gap to the research's portfolio).
+**Agreed (the operator, 2026-12-03): follow the backtest's rule, which is (b).** Why (b) is the backtest's rule: in
+the research, a pair's book changes its position only when the pair trades, and drifts with the price between trades;
+the portfolio weighs the pairs' returns **day by day** (rule 6), which is the same as giving every coin back its share
+once a day. So: a coin is rebalanced when one of its pairs trades, and every coin at 00:00 UTC (when the daily bars
+close). The mock measures the gap that remains (rounding, timing).
 
 ### B.7 State: stop and restart (the operator's question: what is done now)
 **What is done now: close.** The backtest closes every position at the end of each 4-month window
@@ -246,6 +283,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 ## C. Parked sub-topics (not discussed yet)
 | Topic | Belongs to | Note |
 |---|---|---|
+| Warm-up: leave a not-warmed pair out instead of refusing the run; re-check at each start | B.3 | parked by the operator, 2026-12-03 |
 | Account-level risk limits (a stop on a fall, a cap on exposure) | stage 3 | the risk gate exists per pair, off; nothing added without the operator's ask |
 | Funding paid: recorded per coin and day | B.8 | `01_funding_check.md`: about 1.2 points a year on v8 |
 | Order refused, partly filled, exchange down | B.5 | |
@@ -268,6 +306,9 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | Q5: the smallest order is the exchange's own minimum | the operator | "Exchange own minimum" |
 | 2026-12-03 | Q6: each coin's share is 1/N, N the number of coins in the run (any number) | the operator | "1 on number of coins parallelized (can be 25 or more or less)" |
 | 2026-12-03 | Q7: market orders | the operator | "Market order" |
+| 2026-12-03 | B.3: a run refuses to start when any pair is not warmed (the live branch's rule); the per-pair alternative parked | the operator | "I will go simple and refuse to start. We can park the topic" |
+| 2026-12-03 | B.6: rebalance by the backtest's rule: a coin when one of its pairs trades, every coin once a day at 00:00 UTC | the operator | "We should indeed follow the backtest rule" |
+| 2026-12-03 | B.1: the configuration split by business meaning; three modes: mock, paper (real prices, no orders), live | the operator | "split the file in relevant business meaning subfile. There should be 3 targets" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
