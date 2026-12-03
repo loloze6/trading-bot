@@ -40,12 +40,14 @@ def walk(x, cls, out):
             walk(v, cls, out)
 
 
-def param_sets(cls, refs):
-    sets = {("1d", "{}")}
+def param_sets(cls, refs, only=None, defaults=True):
+    sets = {("1d", "{}")} if defaults else set()
     for ref in refs:
         files = git("grep", "-l", cls, ref, "--", "*_config.json").splitlines()
         for f in files:
             path = f.split(":", 1)[1]
+            if only and only not in path:
+                continue
             m = re.search(r"_(1d|4h|1h)_config\.json$", path)
             found = []
             walk(json.loads(git("show", f"{ref}:{path}")), cls, found)
@@ -72,13 +74,14 @@ def main():
     a.add_argument("--old", required=True)
     a.add_argument("--new", required=True)
     a.add_argument("--configs", nargs="+", required=True)
+    a.add_argument("--only", help="only the configs whose path holds this text (a run's own plans)")
     a.add_argument("--extra", action="append", default=[], help="CLASS:BAR:JSON params also compared")
     args = a.parse_args()
     old_src, new_src = source(args.old), source(args.new)
     data, total_diff = {}, 0
     for cls in args.cls:
         old, new = H.load_class_from_source(old_src, cls), H.load_class_from_source(new_src, cls)
-        sets = param_sets(cls, args.configs)
+        sets = param_sets(cls, args.configs, args.only, defaults=not args.only)
         sets += [(e.split(":", 2)[1], e.split(":", 2)[2]) for e in args.extra if e.split(":", 2)[0] == cls]
         for bar, p in sets:
             data.setdefault(bar, bars(bar))
