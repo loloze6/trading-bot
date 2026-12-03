@@ -75,6 +75,12 @@ and the operator is told when the portfolio stops changing?**
 9. **No gate the operator did not ask for.** No timeout on a run, no retry limit: a run whose session died holds its
    slot until the operator resumes it or marks it done by hand (`conductor.py done`); `status` shows, for each held
    slot, the time of its branch's last commit (visibility).
+10. **Whoever writes the journal commits it, at once** (2026-12-03). Every subcommand that writes the campaign's folder
+   (`start`, `tick`, `record`, `done`, `stop`, `resume`) commits that folder before it returns ("research_loop:
+   <name>, <what>"), and only that folder; it pushes nothing. So the action `tick` prints starts from a clean tree.
+   - Why in the helper, not in the session's prompt: one place, the same for every caller; a prompt step can be
+     skipped (night20261203: `tick` wrote its line, the session acted at once, `night_merge` refused the dirty tree
+     and the merge was recorded failed).
 
 ## The split of work
 A Python helper cannot start a cloud session; a Claude session can. So:
@@ -128,7 +134,7 @@ Read CLAUDE.md, then strategy_designer_v2/steps_cards/orchestration/research_loo
 3. From strategy_designer_v2/steps_cards/: <VENV_PYTHON> orchestration/research_loop/helper/conductor.py tick --campaign <NAME>_campaign
 4. Execute exactly the actions it prints, one at a time, as the card's table "The actions tick prints" says, recording
    each result with conductor.py record. Change nothing else; decide nothing yourself.
-5. Commit the journal (and what night_merge committed) and push <WORKING_BRANCH>.
+5. Push <WORKING_BRANCH> (conductor.py commits its own journal lines; night_merge commits its merges).
 6. Go back to 3 until tick prints no action, or an action failed. Then stop.
 Never merge anything but what tick prints; never start a run tick did not print; never change the cloud environment.
 ```
@@ -139,12 +145,20 @@ You run loop run <RUN> of the research loop's campaign <NAME>_campaign. Read CLA
 1. If <VENV_PYTHON> does not exist: python3 -m venv <VENV_DIR> && <VENV_DIR>/bin/pip install -q -r trading-bot/requirements.txt
 2. git checkout -b <RUN> origin/<WORKING_BRANCH> (or git checkout <RUN> if it exists); git push -u origin <RUN> at once.
 3. In the background, every 20 minutes: git add -A strategy_designer_v2 && git commit -q -m "<RUN>: records" ; git push -q origin <RUN>
-4. python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run <RUN> --python <VENV_PYTHON>
+4. In the background (it must outlive this turn), output to /tmp/<RUN>.log:
+   python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run <RUN> --python <VENV_PYTHON>
    --data-use 2 --target-box "<BOX>" --theme "The run's target box: <BOX>." --budget <BUDGET>
-   If the session restarts: python3 strategy_designer_v2/steps_cards/orchestration/loop/helper/loop.py --run <RUN> --python <VENV_PYTHON> --budget <BUDGET>
-5. When the loop has stopped: <VENV_PYTHON> strategy_designer_v2/steps_cards/orchestration/research_loop/helper/conductor.py done --campaign <NAME>_campaign --run <RUN>
-6. Commit and push <RUN>. Never merge, never push another branch. Then stop.
+5. Keep this session alive until the loop has stopped: wake yourself in 20 minutes (send_later), and at each wake:
+   - if orchestration/loop/<RUN>/loop.jsonl has a line with "stop": go to 6;
+   - else, if no run_brief.py or loop.py process of <RUN> is running (it died, or the session restarted): start in the
+     background, output to /tmp/<RUN>.log: python3 .../loop/helper/loop.py --run <RUN> --python <VENV_PYTHON> --budget <BUDGET>
+   - then wake yourself again in 20 minutes.
+6. When the loop has stopped: <VENV_PYTHON> strategy_designer_v2/steps_cards/orchestration/research_loop/helper/conductor.py done --campaign <NAME>_campaign --run <RUN>
+7. Commit and push <RUN>. Never merge, never push another branch. Then stop.
 ```
+Why steps 4 and 5 (2026-12-03): a session ends its turn when it has nothing left to do; a loop started in the
+foreground, or in the background with no wake, dies with the session (night20261203). The wake is the session's own,
+and a restart resumes the run from its files (`loop`, "resume").
 
 ## Preconditions (the operator's, before the first launch; none is built here)
 1. **The price files a run needs are in git** (`trading-bot/local_data/`, `coverage.yaml`: 85 files on 2026-12-02); a
