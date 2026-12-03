@@ -32,23 +32,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 077-02_falling-agitated-deep-close-rebound | - | plan | inconclusive (+1.41) | profitable enough | - | 7.b: 077-02.b1_deep-close-rebound-more-coins, 077-02.b2_deep-close-ten-day-rebound; 7.e: 077-02.e1_deep-down-day-close-rebounds, 077-02.e2_sharp-fall-next-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.59 | 11.6 |
 | 077-02.e1_deep-down-day-close-rebounds | 077-02_falling-agitated-deep-close-rebound | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 077-02.e1.b1_deep-down-close-rebound-more-coins | 0.95 | 10.0 |
 | 077-02.e2_sharp-fall-next-day-rebound | 077-02_falling-agitated-deep-close-rebound | plan | no effect (+0.72) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 077-02.e2.c1_sharp-fall-two-day-rebound, 077-02.e2.c2_two-day-slide-rebound, 077-02.e2.c3_sharp-fall-three-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.07 | 10.9 |
-| 103-01_aged-falling-agitated-stretch-rise | - | missing-components | - | - | - | - | 0.07 | 0.4 |
+| 103-01_aged-falling-agitated-stretch-rise | - | plan | inconclusive (+1.32) | profitable enough | - | 7.b: 103-01.b1_stretch-age-on-more-coins; 7.e: 103-01.e1_aged-agitated-decline-ten-day-rebound; 7.g: no ideas: The explore half holds one coin with 33 grid cases in its falling agitated regime. Age does not grade the rebound there (t 0.44), and none of the other angles stands out from chance, beyond a weak low-close tilt (p 0.08) that the regime map already holds as falling agitated rebound ideas. | 2.63 | 15.7 |
+| 103-01.e1_aged-agitated-decline-ten-day-rebound | 103-01_aged-falling-agitated-stretch-rise | missing-components | - | - | - | - | 0.11 | 0.7 |
 
 ## Consumption
-29 ideas, 21.94 USD, 276.4 minutes in all.
+30 ideas, 24.61 USD, 292.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.37 | 11.7 |
-| step4_backtest | 0.00 | 194.2 |
-| step5_verdict | 4.96 | 17.1 |
+| step3_plan | 4.56 | 12.8 |
+| step4_backtest | 0.00 | 204.8 |
+| step5_verdict | 5.16 | 17.9 |
 | step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
-| step7_7.g | 2.34 | 5.9 |
+| step7_7.g | 2.69 | 6.8 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.b | 2.98 | 8.5 |
+| step7_7.b | 3.34 | 9.5 |
 | step7_7.d | 0.00 | 0.3 |
-| step7_7.e | 0.98 | 2.6 |
+| step7_7.e | 1.54 | 4.1 |
 | step7_7.c | 7.32 | 20.5 |
 | common_record | 0.00 | 11.5 |
 | similarity_check | 0.00 | 0.1 |
