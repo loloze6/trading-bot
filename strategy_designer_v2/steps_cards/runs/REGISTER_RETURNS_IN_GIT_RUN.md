@@ -68,7 +68,7 @@ here)
 | E3 | 417 of 417 books with committed returns | **417 of 417**; no returns file of no book; all returns **114.7 MB** (25.1 before) | met |
 | E4 | `--all` runs to the end in a fresh clone | fresh shallow clone of the branch from GitHub (`0f4d0518bd7`): **exit 0, "417 books compared", 1,791 s** | met |
 | E5 | outputs equal but where a recovered file changes a comparison | `books.json`, `INDEX.md`, `MATRIX.md`, `matrix.csv`, `REGIME_MAP.md` **byte-identical**; of 423 committed comparisons, **399 identical** (their time of making apart), **24 changed**: exactly the 24 rerun books, see below; `COMPARISONS.md`: 3 lines | met, with a finding |
-| E6 | `night_merge` on a small fixture in a fresh clone | its tests pass there (8); and the helper itself, on a new fresh clone (`109e97a3504`): see below | see below |
+| E6 | `night_merge` on a small fixture in a fresh clone | its tests pass there (8); the helper itself on a new fresh clone (`109e97a3504`): **merged, register rebuilt (exit 0, 417 books), portfolio update exit 0 (no new version), 1,809 s**; the register after it equal to the committed one | met |
 | E7 | the cards' tests pass | **333 passed** on the branch; **334 passed** in the fresh clone (with the new test) | met |
 
 **E2: step 4 "unchanged" means at the record's own commit.** Rerun first with today's code, the first book gave other
@@ -98,7 +98,13 @@ that left before `leave_by_rule` existed (3 of `hold_confirmed_1h_run`, 2 of `ni
 `--all` now removes any comparison or returns file of a key that is no book (`no_book_files`, one rule; its test); the
 12 files are removed.
 
-**E6, `night_merge`.** (below)
+**E6, `night_merge`.** The fixture, on a new fresh shallow clone of the branch: a base commit with one of the 24 hourly
+books removed (its line, returns and comparison), the working branch moved on by one commit, and a night branch that
+brings the book back with its committed returns. `night_merge.py night-fixture --python VENV --no-tests`: merged (0
+conflicts), `--all` exit 0 ("417 books compared"), `update.py` exit 0 ("the list of candidates (122) and the rules are
+those of v8: no new version"), its two commits written, nothing pushed. The register after it against the committed
+one: `books.json` and the 5 pages byte-identical, 417 of 417 comparisons identical (their time of making apart). It
+also printed brief numbers used by several briefs (031 to 094), as on any merge: not of this run.
 
 ## Untested
 - `night_merge` on real night branches (only the fixture above); a conflict on a returns file (two branches writing the
