@@ -1,2 +1,7 @@
 096-01_wide-low-close-day-continues-down_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 096-02_large-fall-against-swing-continues_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+097-01_return-swing-widening-precedes-decline_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+097-02_range-widening-precedes-decline_1d: missing-components: The idea's measure is a ratio of mean relative daily ranges, (high − low) / close, over 10 days against [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+098-01_big-rise-high-close-giveback_1d: missing-components: The idea's situation is the product of two features: the day's rise in usual 30-day moves, clipped at 0, and [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+098-02_up-day-high-close-giveback_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+098-03_scaled-rise-two-day-giveback_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
