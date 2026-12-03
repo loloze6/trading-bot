@@ -1,1 +1,2 @@
 058-03.b1.d1_calm-rise-moderate-stretch_1d: 2 ideas (2 explorations)
+058-03.b1.d2_calm-rise-longer-hold_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)

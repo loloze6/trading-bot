@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "cluster-by-date t of the slope of excess 15-bar return on forecast (rising calm grid)",
+    "value": 0.0054163160147040045,
+    "statistic": {
+      "name": "slope t, date-clustered",
+      "value": 1.894905237714576
+    },
+    "threshold": "confirm if t >= 2 (with top-minus-bottom third > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 15-bar return, top third by forecast minus bottom third (zeros included)",
+    "value": 0.057290162421543736,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cases with a forecast above 0": 122,
+    "distinct dates of those cases": 69,
+    "in-regime grid cases (all)": 195,
+    "distinct dates (all in-regime cases)": 93
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Grid = rows 0,15,30,... of each window with a full 15-bar forward return; the coin's mean is the mean of all its grid 15-bar returns over all windows; same-date cases are combined by summing their score contributions per date (date-clustered sandwich SE with G/(G-1)); thirds are the floor(n/3) lowest and highest cases by forecast, ties broken by date then coin; the plan's 'fewer than 100 cases / 30 dates' rule is treated as the minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1759,
+    "in_regime": 1759,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.895 (not below 1), 69 cases (30 needed)",
+    "t_in_idea_direction": 1.894905237714576,
+    "cases": 69
+  }
+}

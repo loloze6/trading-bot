@@ -1,1 +1,2 @@
 058-03.b1.d1_calm-rise-moderate-stretch_1d: no effect (fit: exact) [main: -0.00758227; t of the mean, cases of one day pooled -1.01983; cases 352, extreme cases 96, days of cases 200]
+058-03.b1.d2_calm-rise-longer-hold_1d: inconclusive (fit: adapted) [main: 0.00541632; slope t, date-clustered 1.89491; in-regime grid cases with a forecast above 0 122, distinct dates of those cases 69, in-regime grid cases (all) 195, distinct dates (all in-regime cases) 93]
