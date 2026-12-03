@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar forward return on gap_closed raw share",
+    "value": 0.020112567639763348,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3534657352088693
+    },
+    "threshold": "slope t <= -2 confirms (with supporting check), t >= +2 rejects, otherwise inconclusive; at least 30 non-overlapping in-regime cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return in the short's direction > 0",
+    "value": -0.0016883171377799807,
+    "passed": false
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 1146
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -1.353 (below 1), 1146 cases (30 needed).",
+  "reading": "The situation is a recorded gap_closed share in 0..1 on a short forecast; the coin's mean 5-bar return is taken over each coin's non-overlapping 5-bar grid of all its windows; the regression is pooled over all coins and windows with an intercept, and the minimum count is the number of in-regime nonzero-forecast grid cases with a forward return and a share.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 5882,
+    "in_regime": 5882,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.353 (below 1), 1146 cases (30 needed)",
+    "t_in_idea_direction": -1.3534657352088693,
+    "cases": 1146
+  }
+}

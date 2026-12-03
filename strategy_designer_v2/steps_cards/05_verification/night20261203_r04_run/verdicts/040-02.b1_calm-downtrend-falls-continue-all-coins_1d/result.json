@@ -1,0 +1,43 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar decline after forecast < 0 (sign flipped, vs coin's mean 3-bar return)",
+    "value": 0.0005468228179523242,
+    "statistic": {
+      "name": "t of the mean, days taken together",
+      "value": 0.14507393436544908
+    },
+    "threshold": "t (days taken together) >= 2 confirms; <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "larger-minus-smaller |forecast| half mean excess decline (Welch t)",
+    "value": 0.005564908127721301,
+    "passed": true,
+    "welch_t": 1.3036188863453484
+  },
+  "counts": {
+    "independent grid cases": 987,
+    "days": 371,
+    "larger half cases": 493,
+    "smaller half cases": 494
+  },
+  "decided_by": "The main-measure t is between -2 and 2 (or undefined) and no reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.145 (below 1), 493 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window) with forecast < 0 and a close 3 bars later in the same window; the coin's mean is its mean grid 3-bar return over all windows; the t sums each day's deviations and takes the ordinary t of those daily sums; the larger half is |forecast| strictly above the median, the smaller half the rest; fewer than 30 cases gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3103,
+    "in_regime": 3103,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.145 (below 1), 493 cases (30 needed)",
+    "t_in_idea_direction": 0.14507393436544908,
+    "cases": 493
+  }
+}

@@ -1,0 +1,49 @@
+## short-signed unusual, falling calm, large fall vs rest, offsets
+    h   group  mean_over_offsets  t_mean_over_offsets     min_t       n_avg
+0   2  s7<=-1           0.016186             1.396158  1.376005   67.500000
+1   2   s7>-1           0.004688             1.292309  1.121188  330.000000
+2   3  s7<=-1           0.026672             1.686886  0.927983   45.000000
+3   3   s7>-1           0.005874             1.037147  0.788875  217.333333
+4   5  s7<=-1           0.037420             1.473709  0.449024   27.000000
+5   5   s7>-1           0.009595             0.935281  0.730458  127.200000
+6   7  s7<=-1           0.055500             1.596202  0.448393   19.285714
+7   7   s7>-1           0.015576             1.019465  0.612895   88.571429
+8  10  s7<=-1           0.063050             1.516830  0.307497   13.500000
+9  10   s7>-1           0.020467             0.894045  0.311360   59.600000
+
+## h5 short-signed by year, large vs rest (overlapping, info)
+      count            mean          
+large False True      False     True 
+year                                 
+2016     52     5  0.000490 -0.000061
+2018    269    97  0.027873  0.056796
+2019    175    25  0.025567 -0.017053
+2020     82     1 -0.051388  0.008481
+2021     58     7 -0.029002  0.006372
+
+## h5 grade: spearman s7 vs short-signed u5 among s7<=-0.5
+n      54.000000
+rho    -0.094797
+p       0.495333
+
+## h5 short-signed: large vs rest by lookback
+   lookback  n_large  mean_large  n_rest  mean_rest  welch_t_large_minus_rest
+0         3       24    0.082175     132   0.005075                  3.469717
+1         7       31    0.047040     125   0.009471                  2.070584
+2        14       32    0.013594     124   0.017799                 -0.182860
+
+## active fc<0 grid h5
+n                 33.000000
+mean               0.041308
+share_s7_le_-1     0.939394
+corr_fc_s7         0.466059
+
+## active fc<0 grid h5 by window
+     count      mean
+win                 
+w12      4  0.019417
+w14      1  0.008481
+w18      3 -0.007698
+w3       2 -0.002295
+w8      11  0.051554
+w9      12  0.061467

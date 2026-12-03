@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short 5-bar return of the short bets (coin return minus its normal 5-bar drift, negated)",
+    "value": 0.013086435469837277,
+    "statistic": {
+      "name": "t of the mean, cases of each day taken together",
+      "value": 1.4858537906783824
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess short return, larger half of |forecast| minus smaller half",
+    "value": 0.01820962122797188,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 187,
+    "cases": 282
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "Situation checked as the raw wk_fall value <= -1 with a negative forecast (the regime is left to the regime columns); a case is the first short bet (forecast falling at least 2 points below its least-negative level since the last short bet, reset at flat or long) in each 5-bar grid cell of a window, its return taken from that bet's close to 5 bars later inside the window; the coin's drift is the mean of its non-overlapping 5-bar returns on the grid of all its windows; the t clusters cases by UTC date with a G/(G-1) correction; the check splits cases into absolute forecast above the median versus at or below it.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 935,
+    "in_regime": 935,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.486 (not below 1), 187 cases (30 needed)",
+    "t_in_idea_direction": 1.4858537906783824,
+    "cases": 187
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed unusual 5-bar move on forecast<0 grid cases",
+    "value": 0.0033483945500250986,
+    "statistic": {
+      "name": "t of the mean, same-day cases taken together",
+      "value": 0.2857696684988349
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short-signed unusual move on |forecast|",
+    "value": 0.0025570425105015614,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 194,
+    "independent cases (same-day cases merged)": 94
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.286 (below 1), 94 cases (30 needed).",
+  "reading": "Agreement is the share of bars with forecast != 0 whose 7-day volatility-scaled return (recorded scaled_fall raw value, recomputed from closes where missing) is <= -1 with a negative forecast; the day-clustered t uses per-day summed deviations with a D/(D-1) correction, independent cases are the distinct days of grid cases, the slope is an OLS of the short-signed unusual move on |forecast|, and the plan's minimum of 30 independent cases is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 935,
+    "in_regime": 935,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.286 (below 1), 94 cases (30 needed)",
+    "t_in_idea_direction": 0.2857696684988349,
+    "cases": 94
+  }
+}

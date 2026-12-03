@@ -1,0 +1,43 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short return over 3 bars (net of coin drift), forecast < 0, non-overlapping grid",
+    "value": 0.0005468228179523242,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.14504237859494004
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (day-clustered); reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-half minus smaller-half mean excess short return, split at median |forecast|",
+    "value": 0.005447102648958454,
+    "passed": true,
+    "welch_t": 1.2758677915761354,
+    "n_larger": 493,
+    "n_smaller": 494
+  },
+  "counts": {
+    "independent case-days": 371,
+    "cases": 987
+  },
+  "decided_by": "Inconclusive: the main t is between -2 and 2 (or undefined) and no reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.145 (below 1), 371 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window, with t+3 inside the window) where forecast < 0; the drift is the coin's mean 3-bar return on that grid over all its windows; t clusters deviations by UTC day; the larger half is |forecast| strictly above the median, the smaller half at or below it; the plan's 30 case-day minimum, if not reached, gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3103,
+    "in_regime": 3103,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.145 (below 1), 371 cases (30 needed)",
+    "t_in_idea_direction": 0.14504237859494004,
+    "cases": 371
+  }
+}

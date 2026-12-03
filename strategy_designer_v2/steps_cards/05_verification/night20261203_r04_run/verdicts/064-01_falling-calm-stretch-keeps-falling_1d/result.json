@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of excess 5-bar return on forecast (falling calm grid cases, forecast < 0)",
+    "value": 0.7969800074042733,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.7969800074042733
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting mean > 0; reject: slope t <= -2 or supporting t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move in the short direction (minus excess 5-bar return)",
+    "value": -0.0007591010976827552,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 722,
+    "distinct days": 243
+  },
+  "decided_by": "Neither confirm nor reject rule met (slope t = 0.7969800074042733, supporting mean t = -0.11309137525402654). No effect (common/verdicts.md): t in the idea's direction +0.797 (below 1), 722 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with a full 5-bar forward return inside the window; normal drift is the coin's mean non-overlapping 5-bar return over all its windows; slope t is the ordinary OLS t; the supporting t is the mean over its standard error with deviations summed per UTC day, without small-sample correction; the plan's minimum counts, when unmet, give 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3654,
+    "in_regime": 3654,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.797 (below 1), 722 cases (30 needed)",
+    "t_in_idea_direction": 0.7969800074042733,
+    "cases": 722
+  }
+}

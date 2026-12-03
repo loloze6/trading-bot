@@ -1,0 +1,29 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar forward return, stronger half minus weaker half (split at median |forecast|)",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: Welch t <= -2 with supporting check passing; reject: Welch t >= +2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases": 1146,
+    "stronger half cases": 0,
+    "weaker half cases": 1146,
+    "coins": 12
+  },
+  "decided_by": "The plan's minimum counts are not reached: 0 stronger-half cases < 30.",
+  "reading": "Grid positions 0,5,10,... from each window's first row, cases need close[t+5] inside the window; the stronger half is |forecast| strictly above the median and the weaker half at or below it; the coin's normal drift is its mean non-overlapping 5-bar return over all its windows, subtracted per case before averaging the stronger half; a coin counts toward the 3-coin minimum if it has at least one case; the plan's minimum counts, when not reached, give 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 5887,
+    "in_regime": 5887,
+    "share": 1.0,
+    "passed": true
+  }
+}
