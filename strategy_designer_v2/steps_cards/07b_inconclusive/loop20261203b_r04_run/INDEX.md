@@ -1,3 +1,4 @@
+032-01.b1_monthly-low-exhaustion-rebound_1d: 1 ideas (2 explorations)
 033-01.d2_falling-agitated-fall-rebound_1d: 2 ideas (2 explorations)
 037-02.d2_falling-agitated-sweep-rebound_1d: 2 ideas (2 explorations)
 039-01.d1_falling-agitated-forced-selling-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

@@ -20,20 +20,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 042-01.d2_down-day-low-close-rebound | 042-01_falling-agitated-low-close-rebound | plan | inconclusive (+1.30) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 042-01.d2.b1_graded-fall-low-close-rebound, 042-01.d2.b2_low-close-rebound-more-coins | 0.66 | 9.8 |
 | 052-01.d2_falling-agitated-low-close-rebound | 052-01_down-day-low-close-rebound | plan | no effect (-0.90) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 052-01.d2.c1_scaled-fall-next-day-rebound | 0.68 | 9.8 |
 | 040-02.d4_falling-agitated-fall-rebound | 040-02_agitated-fall-vs-swing-rebound | plan | no effect (+0.74) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 040-02.d4.c1_agitated-weak-day-rebound, 040-02.d4.c2_agitated-low-close-fall-rebound | 0.70 | 9.6 |
+| 032-01.b1_monthly-low-exhaustion-rebound | 032-01_monthly-low-break-cascade | plan | inconclusive (+1.05) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 032-01.b1.b1_monthly-low-rebound-all-coins | 0.66 | 9.4 |
 
 ## Consumption
-16 ideas, 11.14 USD, 141.0 minutes in all.
+17 ideas, 11.80 USD, 150.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.32 | 6.5 |
-| step4_backtest | 0.00 | 106.6 |
-| step5_verdict | 2.72 | 9.5 |
+| step3_plan | 2.41 | 7.0 |
+| step4_backtest | 0.00 | 113.5 |
+| step5_verdict | 2.92 | 10.3 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 1.16 | 3.4 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.b | 1.53 | 4.5 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.e | 0.45 | 1.4 |
-| step7_7.c | 4.49 | 12.5 |
+| step7_7.c | 4.49 | 12.6 |
