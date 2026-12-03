@@ -373,5 +373,215 @@
         "seconds": 100.8
       }
     }
+  },
+  {
+    "idea": "103-02_wide-down-day-rise",
+    "backtest": "103-02_wide-down-day-rise_1d",
+    "parent": null,
+    "cost": 1.1894,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.02)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "103-02.c1_calm-chop-range-swing-rise, 103-02.c2_wide-day-next-day-lift",
+      "7.g": "103-02.g1_calm-chop-width-graded-rise"
+    },
+    "finished_at": "2026-12-03T15:17:00Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1138,
+        "seconds": 38.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 441.8
+      },
+      "step5_verdict": {
+        "usd": 0.1952,
+        "seconds": 39.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.c": {
+        "usd": 0.4331,
+        "seconds": 67.1
+      },
+      "step7_7.g": {
+        "usd": 0.4473,
+        "seconds": 75.0
+      }
+    }
+  },
+  {
+    "idea": "103-03_range-burst-after-quiet-rise",
+    "backtest": "103-03_range-burst-after-quiet-rise_1d",
+    "parent": null,
+    "cost": 1.2706,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.97)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.c": "103-03.c1_range-ratio-full-gradient, 103-03.c2_range-against-month-gradient",
+      "7.g": "no ideas: Across 11 bar features, 3 horizons, 5 grid offsets, weekday, window, coin and the range-by-direction and range-by-close splits in choppy calm long, nothing stands out beyond chance; the one hint, the range ratio itself (F1), is the tested idea and fades on every other grid offset and horizon."
+    },
+    "finished_at": "2026-12-03T15:26:19Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0982,
+        "seconds": 31.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 391.1
+      },
+      "step5_verdict": {
+        "usd": 0.184,
+        "seconds": 35.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.3859,
+        "seconds": 56.5
+      },
+      "step7_7.c": {
+        "usd": 0.6025,
+        "seconds": 96.5
+      }
+    }
+  },
+  {
+    "idea": "103-01.b1_wide-day-lift-more-coins",
+    "backtest": "103-01.b1_wide-day-lift-more-coins_1d",
+    "parent": "103-01_wide-day-range-rise",
+    "cost": 1.0565,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.69)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.c": "103-01.b1.c1_wide-down-day-lifts",
+      "7.g": "no ideas: The only graded pattern in choppy calm markets is that narrow days are followed by weakness (F2), and a long-only book cannot act on that. Wide days are not followed by a rise that can be told from the coin's drift (F2, F3), do not hold across coins or windows (F4), and no other bar reading, weekday or year stands out after the ten-odd angles examined (F5): the theme's long effect is not in the data."
+    },
+    "finished_at": "2026-12-03T15:35:03Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0813,
+        "seconds": 23.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 399.5
+      },
+      "step5_verdict": {
+        "usd": 0.1857,
+        "seconds": 36.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.c": {
+        "usd": 0.3971,
+        "seconds": 58.9
+      },
+      "step7_7.g": {
+        "usd": 0.3924,
+        "seconds": 60.1
+      }
+    }
   }
 ]

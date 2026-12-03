@@ -2,4 +2,7 @@
 063-01_choppy-calm-above-average-continues_1d: not profitable enough [Sharpe 0.691; Sharpe minus holding's Sharpe 0.3578; Calmar 0.445]
 102-02_close-far-above-low_1d: not profitable enough [Sharpe 0.272; Sharpe minus holding's Sharpe -0.06123; Calmar 0.008079]
 102-03_absorbed-probe-below-range_1d: profitable enough [Sharpe 0.8585; Sharpe minus holding's Sharpe 0.5253; Calmar 1]
+103-01.b1_wide-day-lift-more-coins_1d: not profitable enough [Sharpe 0.3374; Sharpe minus holding's Sharpe 0.00419; Calmar 0.03581]
 103-01_wide-day-range-rise_1d: not profitable enough [Sharpe 0.3374; Sharpe minus holding's Sharpe 0.00419; Calmar 0.03581]
+103-02_wide-down-day-rise_1d: not profitable enough [Sharpe 0.1451; Sharpe minus holding's Sharpe -0.1881; Calmar -0.09477]
+103-03_range-burst-after-quiet-rise_1d: not profitable enough [Sharpe 0.4898; Sharpe minus holding's Sharpe 0.1566; Calmar 0.1835]
