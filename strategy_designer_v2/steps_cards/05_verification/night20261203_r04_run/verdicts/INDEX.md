@@ -6,3 +6,5 @@
 060-02_falling-calm-low-to-close-fade_1d: no effect (fit: adapted) [main: -0.000258086; day-clustered t of the mean -0.150533; distinct case days 774, cases 1653]
 086-02_down-up-volume-ratio-drift_1d: no effect (fit: adapted) [main: 0.00858003; t of the weighted mean, one day's cases summed together 1.10684; short cases on distinct days 272, short grid cells 599, in-regime forecast = 0 grid cells 547]
 096-01_close-near-mean-from-below_1d: not observable (fit: exact) [main: None; grid cases 1146, stronger half cases 0, weaker half cases 1146, coins 12]
+096-02_rally-share-of-gap-fades_1d: no effect (fit: exact) [main: 0.0201126; OLS slope t 1.35347; non-overlapping in-regime cases 1146]
+096-03_close-near-holders-cost_1d: no effect (fit: adapted) [main: -0.000604148; slope t, day-clustered standard error -0.721454; cases 1143, distinct days 343]

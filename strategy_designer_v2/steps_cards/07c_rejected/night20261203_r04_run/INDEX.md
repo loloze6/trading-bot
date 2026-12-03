@@ -6,3 +6,5 @@
 060-02_falling-calm-low-to-close-fade_1d: 1 ideas (2 explorations)
 086-02_down-up-volume-ratio-drift_1d: 2 ideas (2 explorations)
 096-01_close-near-mean-from-below_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
+096-02_rally-share-of-gap-fades_1d: 2 ideas (3 explorations)
+096-03_close-near-holders-cost_1d: 2 ideas (2 explorations)
