@@ -22,18 +22,57 @@ measured state of the code that part A reuses.
 coins, at fixed weights), with each strategy deciding exactly as its backtest decides, and the account holding on each
 coin the position the portfolio's own arithmetic gives?**
 
-### A.2 The idea in five lines
-1. The research proved its strategies **one coin at a time**: the backtest's decision unit is one strategy on one
-   coin with its own simulated account (a "book").
-2. The research made the portfolio **after the fact**, by arithmetic on those books: each book's daily return times
-   the strategy's weight, added per coin, then averaged over the coins (`combine.py`, rule 6).
-3. So the live bot is built the same way, in **two layers**: below, the backtest's decision units, unchanged, one per
-   coin-strategy pair; above, a **portfolio layer** that applies the same arithmetic to their positions and turns it
-   into one position per coin on the real account.
-4. The line between the two layers is one number per pair: **the pair's allocation** (its book's position over its
-   book's value, after its last decision). The units never see the real account; the portfolio layer never decides.
-5. Everything else (candles in, orders out, records, restart) is plumbing around those two layers, mostly built
-   already on the operator's `live-kraken-futures` branch for one pair.
+### A.2 From the bot of today to a portfolio, one step at a time (in discussion)
+**Today:** the bot trades **1 coin with 1 strategy**. The whole account is that strategy's money on that coin; it is
+exactly one backtest of the research, run live.
+
+Two things must be added: **several strategies** and **several coins**. Before choosing in which order to add them,
+here is how the research itself puts them together, because the bot must give the same result.
+
+**The word "slice."** In the research, a strategy on a coin is backtested alone, with its own money (1,000 at the
+start of each window), never shared with another coin or another strategy. Call the money of one strategy on one coin
+**a slice**. One backtest = one slice. (The research's word "book" means a strategy in its register; this card no
+longer uses it for money.)
+
+**The weight, in the research.** Yes, it is the research's concept: `orchestration/combine/card.md`, rule 5
+(the weight) and rule 6 (how it is used). **A strategy's weight is the fraction of a coin's money its slice receives.**
+It is 1 ÷ the number of strategies in its most crowded "box" (a market regime and a side): in v8, ten strategies trade
+"falling calm long", so each of them has 0.1; one strategy is in a box shared by 3, so it has 0.333. Rule 6 then
+builds the portfolio's daily return: on each coin, the sum of weight × the slice's return; then the mean over the
+coins. **The weights of one coin do not add up to 1** (v8: 1.97): strategies of different regimes are rarely in a
+position at the same time (measured in v8: the slices' positions add up to more than the coin's money on 0.06 % of
+coin-days), so the research gives each its full fraction instead of splitting the money as if they all traded at once.
+
+**Step 1: one coin, several strategies.** The coin's money is cut into slices, one per strategy, by weight. Each slice
+is one backtest: it decides alone, with its own money. The exchange holds **one** position per coin: the sum of the
+slices' positions.
+Example: BTC's money is 400 USD; three strategies trade BTC.
+| Strategy | Weight | Its slice | What its backtest holds now | Its position |
+|---|---|---|---|---|
+| X | 0.2 | 80 USD | 80 % of its slice, long | +64 USD of BTC |
+| Y | 0.1 | 40 USD | 50 % of its slice, short | −20 USD of BTC |
+| Z | 0.1 | 40 USD | nothing | 0 |
+| **The account holds** | | | | **+44 USD of BTC** |
+If BTC rises 2 %: X's slice earns 1.28 USD, Y's loses 0.40, Z's 0: +0.88 USD; the account's +44 USD earns 0.88 USD too.
+The account is the sum of the slices: holding +44 USD is holding the three backtests at once.
+
+**Why each slice must keep its own accounts.** The exchange shows only "+44 USD of BTC". But X decides as its backtest
+does, from **its own** position: for example, its backtest refuses a trade smaller than 0.2 of its slice (the band):
+if X now wants 70 % long, it compares 70 % with its own 80 %: a change of 10 %, under 20 %: no trade. To know it holds
+80 % of its slice, X cannot read the exchange (+44 is X, Y and Z together). So the bot keeps, for each slice, the same
+accounts its backtest keeps (its money, its position, the last bet it made, how long it has held it): the backtest's
+own simulated account, run by the backtest's own code (the live branch does this for its one slice, its "local
+book"). The slices decide; the exchange only holds their sum.
+
+**Step 2: several coins.** The account's money is cut into equal parts, one per coin (1/N, agreed): 10,000 USD on
+25 coins = 400 USD per coin; each coin does step 1. Once a day, every coin's money is set back to 1/N of the account
+(the research takes the mean over the coins day by day; agreed in B.6).
+
+**The other order: one strategy on several coins first, then several strategies.** The arithmetic gives the same
+slices (a slice is always account ÷ N × weight). But "one strategy with its money spread over several coins" does not
+exist in the research: each coin is a separate backtest with its own money. And the exchange holds positions per coin,
+so the sum must be made per coin anyway. **Recommended: coin first, as the research's rule 6 is written** (step 1, then
+step 2). The code is the same either way: slices, summed per coin.
 
 ### A.3 The blocks
 ```
@@ -42,7 +81,7 @@ coin the position the portfolio's own arithmetic gives?**
    exchange ──candles──► [1 Market data]  one hourly feed per coin
                           │  same completed candles to every pair of that coin
                           ▼
-                       [2 Pairs]  one per (strategy, coin): the backtest's TradingBot + strategy + simulated book
+                       [2 Pairs]  one per (strategy, coin): the backtest's TradingBot + strategy + simulated account
                           │  each builds its own bar size (1h / 4h / 1d), warms up [3], decides at its bar's close
                           │  out: its allocation
                           ▼
@@ -63,23 +102,7 @@ coin the position the portfolio's own arithmetic gives?**
 | Make `TradingBot` multi-coin, multi-strategy | changes the backtest's own decision code: the research's results would no longer come from the code that trades; `TradingBot` refuses several coins on purpose ("a capable multi-symbol path is a separate orchestrator, not this class behind a flag", `core/trading_bot.py:97`) |
 | **Two layers in one process (chosen to discuss)** | every pair is the backtest's code, so its decisions can be proven identical by replay (already done for one pair); the portfolio layer is small, new, and testable by hand values |
 
-### A.5 Why each pair keeps its own simulated book (a key point)
-**The real account holds the sum, not the parts.** On BTC the account holds one position: the net of every strategy
-trading BTC. A strategy cannot read "its" part there. But a strategy's decision depends on its part, exactly as in
-its backtest:
-
-Example: strategy X on BTC, its backtest book 1,000 USD, holding 800 USD of BTC (allocation 0.80). BTC rises 3 %: its
-book holds 824 of 1,024, allocation 0.805. At the next daily bar X's forecast asks for 0.70. The backtest compares
-0.70 with the book's **0.805**: a change of 0.105, under the 0.2 band, so **no trade**; X keeps 0.805. Two days later
-the forecast asks for 0.55: change 0.255 against its 0.805, a trade to 0.55.
-To make that decision, X must know it holds 0.805. The real account says "BTC: +0.0008 coins" (X's part, plus Y's
-short, plus Z's), from which X's 0.805 cannot be taken back. (Simplified: with a sizing block, as in every v8 strategy, the band also passes on the change of the signal since
-the pair's last trade (`RiskManager`, D-176): one more thing only the pair's own memory holds.) Same for the holding period ("hold 18 bars since my bet
-started": X must remember its own bet) and the sizing (it scales on X's own book).
-So each pair keeps the record of its own part: **its book**, the backtest's simulated account, updated by the same
-code as in a backtest. The pair decides on it exactly as the backtest did; the real account only follows the sum.
-
-### A.6 What is reused, what is new
+### A.5 What is reused, what is new
 | Block | Reused (where) | New |
 |---|---|---|
 | 1 Market data | `live/kraken.py` `fetch_completed_candles`; `DataManager.ingest_completed_rows` → `CandleBuilder` (live branch) | one fetch per coin handed to all its pairs |
@@ -101,8 +124,9 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 
 | # | Feature | Status |
 |---|---|---|
+| A.2 | From one coin and one strategy to a portfolio: the two steps, their order, the weight | **in discussion** |
 | B.0 | The base: the live branch merged | agreed (Q1, 2026-12-03); the merge itself is step 1 of the build |
-| B.1 | The launch configuration: what runs | **in discussion** (split by meaning; three modes) |
+| B.1 | The launch configuration: what runs | after A.2 (split by meaning; three modes agreed) |
 | B.2 | Market data and bars | to discuss |
 | B.3 | Warm-up | **agreed**: refuse to start when a pair is not warmed (2026-12-03); details parked |
 | B.4 | From the pairs to one target per coin | to discuss (the share 1/N agreed) |
@@ -200,35 +224,15 @@ one short coin (TAO for one strategy, today) must not stop 334 other pairs.
 Example (v8 today): one pair of 335 would be left out (one daily strategy needs 962 days on TAO; Kraken's TAO
 perpetual has 889).
 
-### B.4 From the pairs to one target per coin (the share 1/N agreed)
-**What it is.** The research's portfolio arithmetic, written as a position: on coin c,
-`target_c = (account value ÷ N) × Σ over c's pairs of (weight × allocation)`, in USD; ÷ the price: in coins. N is the
-number of coins in the launch configuration (agreed, Q6).
+### B.4 From the slices to one target per coin (the share 1/N agreed)
+**What it is.** A.2's steps 1 and 2, written as one formula: on coin c, the target position (in USD) is the sum of the
+positions of c's slices; a slice's position = (account ÷ N) × weight × the share of its slice its backtest holds.
+N is the number of coins in the launch configuration (agreed, Q6). ÷ the price: the target in coins.
 
-**Example, step by step.** A run with N = 25 coins; the account is worth 10,000 USD; BTC is at 55,000 USD. Three
-strategies trade BTC:
-| Strategy | Weight w | Its book's allocation a (after its last decision) | w × a |
-|---|---|---|---|
-| X (daily) | 0.2 | +0.80 (long) | +0.160 |
-| Y (hourly) | 0.1 | −0.50 (short) | −0.050 |
-| Z (daily) | 0.1 | 0 (out) | 0 |
-| **Sum** | | | **+0.110** |
-1. BTC's share of the account: 10,000 ÷ 25 = **400 USD**.
-2. The target: 400 × 0.110 = **+44 USD** long BTC = 44 ÷ 55,000 = **+0.0008 BTC**.
-3. The account holds +0.0005 BTC: the order is **buy 0.0003 BTC**, rounded to the exchange's minimum (0.0001 BTC on
-   Kraken Futures): buy 0.0003 BTC, at market.
-4. Next hour, hourly strategy Y decides to go flat (a = 0): sum = +0.160, target = 400 × 0.160 = +64 USD =
-   +0.00116 BTC; the account holds 0.0008: buy 0.00036, rounded: **buy 0.0004 BTC** (the 0.00004 left is the rounding
-   gap, recorded).
-
-**Why this is the research's arithmetic.** If BTC then rises 2 %: in the research, X's book earns 0.80 × 2 % = 1.6 %,
-Y's −0.50 × 2 % = −1.0 %, Z's 0; BTC's portfolio return is 0.2 × 1.6 % + 0.1 × (−1.0 %) = +0.22 %, and BTC counts
-1/25 in the portfolio's mean: +0.0088 % of the portfolio. In the account: the +44 USD position earns 0.88 USD =
-+0.0088 % of 10,000. The same number: holding the target is holding the research's portfolio.
-X and Y partly cancel: one position of +44 USD, not +64 and −20 (one order, and fewer costs than the research's,
-which paid both).
-
-To discuss later in this feature: which account value is used (B.6 says when it is read).
+**The order, continuing A.2's example** (BTC at 55,000 USD): the target is +44 USD = +0.0008 BTC; the account holds
++0.0005 BTC: **buy 0.0003 BTC** at market (Kraken Futures' minimum step: 0.0001 BTC). Next hour Y goes flat: the
+target becomes +64 USD = +0.00116 BTC: buy 0.00036, rounded to **0.0004 BTC** (the 0.00004 left is the rounding gap,
+recorded). X and Y partly cancel: one order instead of two, and lower costs than the research paid.
 
 ### B.5 Execution: orders (market orders and the exchange minimum agreed)
 **What it is.** Bring each coin's real position to its target: one **market** order for (target − position), rounded
@@ -256,7 +260,7 @@ close). The mock measures the gap that remains (rounding, timing).
 
 ### B.7 State: stop and restart (the operator's question: what is done now)
 **What is done now: close.** The backtest closes every position at the end of each 4-month window
-(`BacktestEngine._end_of_backtest` → `TradingBot.stop`); the live branch closes its simulated book's position at a stop
+(`BacktestEngine._end_of_backtest` → `TradingBot.stop`); the live branch closes its simulated account's position at a stop
 (operator 2026-11-17: "close for security"; no real order exists yet), and a restart warms up again and starts the
 book flat.
 
