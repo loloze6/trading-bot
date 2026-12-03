@@ -32,10 +32,6 @@ python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode
 `--start-value`: the simulated account's total at each start (the research starts each strategy at 1,000; the
 portfolio's result does not depend on it, except through the exchange's steps).
 
-**The sealed holdout:** the windows come from the research's file (made by `backtest/research_folds.py`, which
-refuses any window touching the holdout); every read goes through the bot's holdout guard
-(`data/data_manager.py`, `_assert_request_window_unsealed`, `_assert_no_sealed_rows`).
-
 ## The two tests (agreed)
 | | Test 1: the research reproduced | Test 2: the live path |
 |---|---|---|

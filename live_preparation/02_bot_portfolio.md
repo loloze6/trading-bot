@@ -221,13 +221,6 @@ Four modes, one more real piece in each, built and proven in this order: `backte
 (`02_modes.md`, agreed 2026-12-03). The first, written: `02_backtest_mode.md` (its two settings, its two tests, its
 coins and windows). Next to discuss: `mock`, then `paper`, then `live`.
 
-Open, for `mock`, `paper` and `live` (found 2026-12-03): a warm-up started today reaches back up to 962 days (v8), so it
-reads candles of the sealed holdout's period (the live branch's 912-day warm-up did the same in November); nothing is
-judged on them, but they would be recorded and replayed through the backtest by the proof, whose guard refuses them.
-Options: (a) live reads are not research and may read those dates, the proof's replay passing the guard's explicit
-permission (`allow_sealed`, visible in the diff); (b) live waits until the research has opened the holdout. The
-operator's decision (the holdout is a research rule).
-
 ## C. Parked sub-topics (not discussed yet)
 | Topic | Belongs to | Note |
 |---|---|---|
@@ -271,6 +264,7 @@ operator's decision (the holdout is a research rule).
 | 2026-12-03 | B.8 closed, its card `02_records.md`: the run folder, one session per start; committed only the copies and summary.md | the operator | "Yes to both" |
 | 2026-12-03 | Four modes (backtest, mock, paper, live), one real piece added each, built in this order; `paper` reads the real account and sends nothing | the operator | "Step by step?"; "Yes, write backtest mode up" |
 | 2026-12-03 | Backtest mode: bars `own` or `1h`, period `windows` or `continuous`; Test 1 own + windows (the research reproduced), Test 2 1h + continuous (the live path) | the operator | "both capability ... test 1 and 2" |
+| 2026-12-03 | The holdout is not a matter for the bot's cards: its mentions removed | the operator | "No holdout and please delete what makes you mention holdout" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
@@ -284,7 +278,7 @@ coin, one window) → `BacktestEngine` → `TradingBot._process_symbol_candle_co
 | Config | `AdvancedStrategy(config_path)`; the 0.2 band from `config.json` unless overridden; `strategies.sizing` → `ForecastManager`; `strategies.min_holding_bars` → `HoldingPeriod` |
 | Venue, costs | `("kraken", "perp")` → `backtest/venue_resolver.py`: Kraken spot prices as a proxy, Kraken futures fee 5 bps and per-coin slippage (`config/cost_model.json`), no funding |
 | Bars | the plan's bar size; files `local_data/kraken_<COIN>_<bar>.csv` |
-| Warm-up | 2 × `required_bars`, holdout guarded; not ready → the run stops |
+| Warm-up | 2 × `required_bars`; not ready → the run stops |
 | Portfolio | none in the engine: `combine.py` after the fact |
 
 ### E.2 This branch's live path (`main.py run_bot`)
