@@ -1,3 +1,4 @@
 058-03.b1.d1_calm-rise-moderate-stretch_1d: no effect (fit: exact) [main: -0.00758227; t of the mean, cases of one day pooled -1.01983; cases 352, extreme cases 96, days of cases 200]
 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d: confirmed (fit: exact) [main: 0.00359851; OLS slope t 2.48761; rising calm grid cases 195, active bars 3006]
 058-03.b1.d2_calm-rise-longer-hold_1d: inconclusive (fit: adapted) [main: 0.00541632; slope t, date-clustered 1.89491; in-regime grid cases with a forecast above 0 122, distinct dates of those cases 69, in-regime grid cases (all) 195, distinct dates (all in-regime cases) 93]
+061-01.d1.d1_rising-calm-big-day-follow-through_1d: inconclusive (fit: exact) [main: 0.00121877; OLS slope t 1.88141; grid cases with forecast > 0 301, in-regime grid cases 583]
