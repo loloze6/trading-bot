@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day t of the slope of 2-bar excess return on short size (-forecast), rising calm",
+    "value": -0.779688131016186,
+    "statistic": {
+      "name": "slope t, cases of a day summed",
+      "value": -0.779688131016186
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and top-fifth mean excess < 0; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "top-fifth-by-short mean excess 2-day return < 0",
+    "value": -2.2315281994562994e-05,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases in rising calm": 1457,
+    "distinct days": 682
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.780 (below 1), 1457 cases (30 needed).",
+  "reading": "Situation bars are those whose recorded raw close location (recomputed from prices where missing) matches (close-low)/(high-low) and is above 0, active on the short side; the coin's mean 2-day return is taken over the non-overlapping grid of all its windows (all regimes); the slope's t uses OLS with score contributions summed per day (CR1 factor G/(G-1)); grid cases in rising calm with forecast 0 are kept as short size 0; the top fifth is the floor(n/5) cases with the largest short (stable sort, ties by record order).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2952,
+    "in_regime": 2952,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.780 (below 1), 1457 cases (30 needed)",
+    "t_in_idea_direction": 0.779688131016186,
+    "cases": 1457
+  }
+}

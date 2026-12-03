@@ -6,5 +6,7 @@
 098-01_big-rise-high-close-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-02.g1_calm-uptrend-high-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-02_up-day-high-close-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+098-03.g1_calm-uptrend-high-close-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-03_scaled-rise-two-day-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+099-01.b1_high-close-fade-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 099-01_close-location-two-day-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

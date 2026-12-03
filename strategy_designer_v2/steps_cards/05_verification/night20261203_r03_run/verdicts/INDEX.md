@@ -6,5 +6,7 @@
 098-01_big-rise-high-close-giveback_1d: no effect (fit: adapted) [main: 0.000263839; t of the mean, cases of one day summed 0.0643686; independent cases (days) 425, cases (coin-bars on the 2-bar grid) 733]
 098-02.g1_calm-uptrend-high-close-fade_1d: no effect (fit: adapted) [main: -0.000266826; OLS slope t -0.937722; independent grid cases in the regime 1457, cases in the top third 486]
 098-02_up-day-high-close-giveback_1d: no effect (fit: adapted) [main: -0.000392281; OLS slope t -0.668658; cases 733, distinct days 425]
+098-03.g1_calm-uptrend-high-close-giveback_1d: no effect (fit: exact) [main: -0.779688; slope t, cases of a day summed -0.779688; independent grid cases in rising calm 1457, distinct days 682]
 098-03_scaled-rise-two-day-giveback_1d: no effect (fit: exact) [main: -0.000147404; slope t, day-clustered -0.46386; grid bars of nonzero forecast 733, distinct days of those bars 425, rising calm grid bars in the regression 1457, distinct days in the regression 682]
+099-01.b1_high-close-fade-more-coins_1d: inconclusive (fit: adapted) [main: -0.0058825; Welch t -1.81929; grid cases bottom tercile 482, grid cases middle tercile 460, grid cases top tercile 506, grid cases total 1448]
 099-01_close-location-two-day-fade_1d: inconclusive (fit: exact) [main: -0.00395198; Welch t -1.20162; upper third grid cases 486, lower third grid cases 486, in-regime grid cases 1457]

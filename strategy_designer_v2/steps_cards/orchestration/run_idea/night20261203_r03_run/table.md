@@ -14,20 +14,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 099-01_close-location-two-day-fade | - | plan | inconclusive (-1.20) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 099-01.b1_high-close-fade-more-coins; 7.g: 099-01.g1_weak-week-high-close-fade | 1.08 | 10.1 |
 | 098-01_big-rise-high-close-giveback | - | plan | no effect (+0.06) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-01.c1_calm-uptrend-high-close-fade, 098-01.c2_moderate-rise-strong-close-giveback; 7.g: no ideas: In rising calm, short side, nothing stands out from chance after this many angles. The one strong-looking gradient (close location, t -2.72) reverses on the offset grid (t +1.09) and comes from low-close rebounds, a long-side effect outside this box, not from strong-close give-backs (-0.47 %, t -1.20). Angles looked at: close location, scaled rise, its product with close location, multi-day stretch, distance from highs and means, volatility ratio, range, streaks, wicks, body and weekday, over 1, 2, 3 and 5 days, by coin and by window. | 2.10 | 10.4 |
 | 097-02_range-widening-precedes-decline | - | plan | no effect (-0.48) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In rising calm markets a widening daily range is followed by a rise above the coin's drift at every horizon from 1 to 10 days, on either past direction, and on no coin or window with a reliable fall (F1–F5). The brief's own failure case, "widening swings bring no fall beyond the coin's drift", is met, so the theme's short-side effect is not in the data.; 7.g: no ideas: Across the 12 bar features, the weekday, the coin, the year and the stretch-by-widening split, no short-side pattern in rising calm markets stood out from chance. The best one, a large one-day fall continuing (t -1.91), is weaker than what 12 angles produce by luck. | 1.12 | 10.2 |
+| 099-01.b1_high-close-fade-more-coins | 099-01_close-location-two-day-fade | plan | inconclusive (-1.82) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 099-01.b1.b1_high-close-fade-all-coins; 7.g: no ideas: The brief's close-location fade appears on one grid offset only and reverses on the other (F1, F2), and no short-side pattern in rising calm survives both grids (F5, F6). Rising calm's drift of about +0.6 % per 2 days means a short would need a robust total fall well beyond the 0.30 % trade cost, which none of the angles above provides (F3). The one robust pattern, heavy relative volume followed by rises (F4), is long and outside this research's side. | 1.08 | 9.8 |
+| 098-03.g1_calm-uptrend-high-close-giveback | 098-03_scaled-rise-two-day-giveback | plan | no effect (-0.78) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-03.g1.c1_strong-close-after-pullback-fades; 7.g: no ideas: In rising calm markets, no short-side pattern stood out across about 60 cuts (close location, range, volume, wicks, scaled returns, distance to the high, volatility level, weekday, year, coin, three grid offsets and three horizons). The close-near-high give-back flips sign with the grid offset, and the only significant cuts are long-side rebounds that are within chance and outside the box. | 1.29 | 10.2 |
 
 ## Consumption
-10 ideas, 12.25 USD, 103.0 minutes in all.
+12 ideas, 14.63 USD, 123.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.97 | 5.2 |
-| step4_backtest | 0.00 | 67.9 |
-| step5_verdict | 1.89 | 6.3 |
-| step6_check | 0.00 | 0.3 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 3.92 | 10.5 |
+| step3_plan | 2.14 | 6.1 |
+| step4_backtest | 0.00 | 80.8 |
+| step5_verdict | 2.25 | 7.5 |
+| step6_check | 0.00 | 0.4 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 4.74 | 12.7 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 0.37 | 1.1 |
+| step7_7.b | 0.78 | 2.3 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.c | 4.11 | 11.3 |
+| step7_7.c | 4.71 | 12.7 |
