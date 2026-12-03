@@ -1,0 +1,51 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 2-bar excess forward return on forecast (choppy-calm, non-overlapping grid)",
+    "value": 0.000836712455992315,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.325802716354643
+    },
+    "threshold": "confirm: t >= 2 with supporting difference > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return, forecast > 0 minus forecast = 0",
+    "value": 0.008873116445185644,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cases": 1380,
+    "cases with forecast above 0": 651,
+    "distinct days of cases with forecast above 0": 360,
+    "distinct days of all in-regime grid cases": 652,
+    "cases with forecast 0": 729
+  },
+  "decided_by": "Confirm rule: the slope's t is 2 or more and the supporting difference is above 0.",
+  "reading": "Each coin's mean 2-bar return is taken over the non-overlapping 2-bar grid of all its windows (all regimes); the slope's t uses day-clustered standard errors (scores summed per UTC day, with G/(G-1) correction); the 30-distinct-days minimum is read as applying to the cases with forecast above 0, as the sentence attaches it to them; per the workflow, unmet minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0006622 on the check half (2022 onward) against +0.0008367 on every window",
+    "main": 0.0006621932759409911,
+    "statistic": 1.5777116654221341,
+    "counts": {
+      "in-regime grid cases": 1102,
+      "cases with forecast above 0": 520,
+      "distinct days of cases with forecast above 0": 265,
+      "distinct days of all in-regime grid cases": 467,
+      "cases with forecast 0": 582
+    }
+  }
+}
