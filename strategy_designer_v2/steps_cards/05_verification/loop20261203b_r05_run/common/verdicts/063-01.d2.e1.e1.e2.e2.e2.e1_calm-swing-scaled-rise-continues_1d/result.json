@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on scaled_rise post-pipeline value",
+    "value": 0.0032123292844200373,
+    "statistic": {
+      "name": "slope t, day-clustered SE",
+      "value": 1.8996909925039485
+    },
+    "threshold": "t >= 2 confirms (with supporting difference > 0); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third of forecast minus forecast 0",
+    "value": 0.04112397433633972,
+    "passed": true
+  },
+  "counts": {
+    "cases": 375,
+    "cases with a forecast above 0": 208,
+    "days": 136
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Cases are grid bars (0, 10, 20, ... of each window) read rising and calm with a full 10-bar forward return and a recorded post_pipeline_value, which serves as the case's forecast; 'cases of one day summed together' is a day-clustered standard error for the OLS slope (with a G/(G-1) correction); the coin's mean 10-bar return uses all its grid bars over all windows; the top third is the ceil(n/3) highest-forecast cases, keeping only those above 0.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2192,
+    "in_regime": 2192,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.900 (not below 1), 208 cases (30 needed)",
+    "t_in_idea_direction": 1.8996909925039485,
+    "cases": 208
+  }
+}

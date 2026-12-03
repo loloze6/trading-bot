@@ -28,15 +28,16 @@ One row per idea run; every status is read from the step's own result file. Each
 | 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most | 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | plan | no effect (+0.30) | profitable enough | - | 7.c: 063-01.d2.e1.e1.e2.e2.e2.c1_calm-uptrend-big-day-continues, 063-01.d2.e1.e1.e2.e2.e2.c2_calm-uptrend-big-day-ten-days; 7.e: 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues | 1.13 | 11.3 |
 | 063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week | 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation | plan | no effect (+0.45) | profitable enough | - | 7.c: 063-01.d2.e1.e1.e1.e1.e1.e1.c1_calm-rise-swing-week-continues, 063-01.d2.e1.e1.e1.e1.e1.e1.c2_calm-rise-week-short-follow; 7.e: 063-01.d2.e1.e1.e1.e1.e1.e1.e1_calm-rise-raw-week-continuation | 1.26 | 11.7 |
 | 063-01.d2.e1.e1.e1.e2.e2.e1_calm-big-day-five-days | 063-01.d2.e1.e1.e1.e2.e2_calm-big-day-rise-continues | plan | no effect (+0.78) | profitable enough | - | 7.c: 063-01.d2.e1.e1.e1.e2.e2.e1.c1_calm-uptrend-dip-rebounds, 063-01.d2.e1.e1.e1.e2.e2.e1.c2_calm-big-day-ten-days; 7.e: 063-01.d2.e1.e1.e1.e2.e2.e1.e1_calm-rise-outsized-day-convexity | 1.05 | 10.7 |
+| 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues | 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most | plan | confirmed (+2.36) | profitable enough | - | - | 0.28 | 22.1 |
 
 ## Consumption
-24 ideas, 24.20 USD, 303.4 minutes in all.
+25 ideas, 24.49 USD, 325.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.23 | 11.6 |
-| step4_backtest | 0.00 | 201.1 |
-| step5_verdict | 4.27 | 14.1 |
+| step3_plan | 3.31 | 12.0 |
+| step4_backtest | 0.00 | 208.7 |
+| step5_verdict | 4.47 | 14.9 |
 | step6_check | 0.00 | 1.0 |
 | chart_files | 0.00 | 0.5 |
 | step7_7.g | 1.70 | 4.3 |
@@ -45,6 +46,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.e | 7.07 | 19.4 |
 | step7_7.d | 0.00 | 0.3 |
 | step7_7.c | 4.38 | 11.9 |
-| common_record | 0.00 | 23.6 |
-| similarity_check | 0.00 | 0.2 |
-| portfolio_update | 0.00 | 5.2 |
+| common_record | 0.00 | 34.7 |
+| similarity_check | 0.00 | 0.3 |
+| portfolio_update | 0.00 | 7.3 |
