@@ -3,10 +3,11 @@
 
 What a portfolio is: the coins (their number N gives each coin's slice, the account's total / N) and the strategies,
 each with its config (the research's strategy config, unchanged), its bar size and its weight (its fixed part of each
-coin's slice). Every strategy trades every coin.
+coin's slice). Every strategy trades every coin. The size (03_size.md) multiplies every strategy's real money: 1 as in
+the research (and when absent), 0.5 half, 2 double.
 
 The arithmetic, three pure functions:
-  scale  = weight x (total / N) / the record's value       set once a day, at 00:00 UTC
+  scale  = size x weight x (total / N) / the record's value   set once a day, at 00:00 UTC
   target = sum over the coin's strategies of scale x the coins its record holds
   order  = target - the account's position, rounded to the nearest exchange step (0 = no order)
 
@@ -44,6 +45,7 @@ class Portfolio:
     folder: Path
     coins: tuple
     strategies: tuple
+    size: float = 1.0  # multiplies every strategy's real money (03_size.md); 1 when absent from the file
 
     @property
     def n_coins(self) -> int:
@@ -53,11 +55,14 @@ class Portfolio:
 def load(path) -> Portfolio:
     """Read portfolio.json; refuse, listing every cause, what cannot run (02_portfolio_config.md, "Refused at start"):
     a coin not named <COIN>USD or given twice, a strategy twice, a bar not 1h/4h/1d, a weight not above 0, a config
-    that is missing, does not load, or needs an aux feed (not supported live)."""
+    that is missing, does not load, or needs an aux feed (not supported live); a size not a number above 0."""
     from strategies.main_strategy import AdvancedStrategy
     path = Path(path)
     doc = json.loads(path.read_text(encoding="utf-8"))
     errors = []
+    size = doc.get("size", 1.0)
+    if not isinstance(size, (int, float)) or isinstance(size, bool) or not size > 0:
+        errors.append(f"size {size!r} is not a number above 0")
     coins = doc.get("coins") or []
     if not coins:
         errors.append("no coins")
@@ -91,15 +96,15 @@ def load(path) -> Portfolio:
         errors.append("a strategy is given twice")
     if errors:
         raise PortfolioError("portfolio refused:\n  " + "\n  ".join(errors))
-    return Portfolio(folder=path.parent, coins=tuple(coins), strategies=tuple(strategies))
+    return Portfolio(folder=path.parent, coins=tuple(coins), strategies=tuple(strategies), size=float(size))
 
 
-def scale(weight: float, total: float, n_coins: int, record_value: float) -> float:
-    """How many real coins per coin of the record: the strategy's real money (weight x the coin's slice) over its
-    record's value (02_target_per_coin.md). A record worth nothing holds nothing: scale 0."""
+def scale(weight: float, total: float, n_coins: int, record_value: float, size: float = 1.0) -> float:
+    """How many real coins per coin of the record: the strategy's real money (size x weight x the coin's slice) over
+    its record's value (02_target_per_coin.md, 03_size.md). A record worth nothing holds nothing: scale 0."""
     if not record_value > 0:
         return 0.0
-    return weight * (total / n_coins) / record_value
+    return size * weight * (total / n_coins) / record_value
 
 
 def target(holdings) -> float:

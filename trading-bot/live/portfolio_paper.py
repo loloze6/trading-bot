@@ -148,7 +148,7 @@ class PaperRun:
 
     def _set_scales(self, h, total):
         for u in self.instances:
-            self.scales[id(u)] = pf.scale(u.strategy.weight, total, self.p.n_coins, u.value)
+            self.scales[id(u)] = pf.scale(u.strategy.weight, total, self.p.n_coins, u.value, self.p.size)
             self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
                         [h, total, u.strategy.name, u.coin, u.value, self.scales[id(u)]])
 
@@ -203,7 +203,7 @@ class PaperRun:
 
     def _summary(self, account, h=None):
         lines = [f"# Paper run {self.run_dir.name} (orders computed, not sent)", "",
-                 f"- Portfolio: {len(self.p.strategies)} strategies on {self.p.n_coins} coins; "
+                 f"- Portfolio: {len(self.p.strategies)} strategies on {self.p.n_coins} coins; size {self.p.size:g}; "
                  f"{len(self.instances)} instances",
                  f"- Session: {self.dir.name}, launched {self.launched} UTC",
                  f"- Cycles: {self.cycles}; last hour: {h}",

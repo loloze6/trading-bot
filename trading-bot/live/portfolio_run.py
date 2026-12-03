@@ -220,7 +220,7 @@ class Start:
     def set_scales(self, h):
         total = self.account.total(self.marks)
         for inst in self.instances:
-            self.scales[id(inst)] = pf.scale(inst.strategy.weight, total, self.p.n_coins, inst.value)
+            self.scales[id(inst)] = pf.scale(inst.strategy.weight, total, self.p.n_coins, inst.value, self.p.size)
             self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
                         [h, total, inst.strategy.name, inst.coin, inst.value, self.scales[id(inst)]])
 
@@ -324,7 +324,7 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
         summary.append(f"| {label} | session_{n:02d} | {len(st.instances)} | {total:.2f} |")
         logger.warning(f"PORTFOLIO {label}: {len(st.instances)} instances, total {total:.2f}")
     (run_dir / "summary.md").write_text(
-        f"# Portfolio run {name} (mode backtest)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins\n"
+        f"# Portfolio run {name} (mode backtest)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; size {p.size:g}\n"
         f"- Bars: {bars}; period: {period} ({windows}); start value: {start_value}\n\n"
         "| Start | Session | Instances | Total at its end |\n|---|---|---|---|\n" + "\n".join(summary) + "\n",
         encoding="utf-8")
@@ -376,7 +376,7 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
     st.run(workers)
     total = account.total(st.marks)
     (run_dir / "summary.md").write_text(
-        f"# Portfolio run {name} (mode mock)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins\n"
+        f"# Portfolio run {name} (mode mock)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; size {p.size:g}\n"
         f"- Period: the last {days} completed days; start value: {start_value}\n- Instances: {len(st.instances)}\n"
         f"- Total at the end: {total:.2f}\n", encoding="utf-8")
     return run_dir

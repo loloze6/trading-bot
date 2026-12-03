@@ -73,6 +73,35 @@ def test_every_cause_is_listed_when_refused(tmp_path):
         assert cause in msg
 
 
+# ---- the size (live_preparation/03_size.md) ------------------------------------------------------------------------
+def test_the_size_multiplies_the_real_money():
+    # account 10,000, 20 coins, weight 0.1: 50 USD at size 1, 25 at 0.5, 100 at 2; record worth 1,000
+    assert pf.scale(0.1, 10_000, 20, 1000) == pytest.approx(50 / 1000)
+    assert pf.scale(0.1, 10_000, 20, 1000, size=0.5) == pytest.approx(25 / 1000)
+    assert pf.scale(0.1, 10_000, 20, 1000, size=2) == pytest.approx(100 / 1000)
+
+
+@pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
+def test_the_size_is_1_when_absent_and_read_when_given(tmp_path):
+    strat = [{"config": "strategies/s.json", "bar": "1d", "weight": 0.1}]
+    assert pf.load(_portfolio(tmp_path, ["BTCUSD"], strat)).size == 1.0
+    p = tmp_path / "portfolio.json"
+    p.write_text(json.dumps({"size": 0.5, "coins": ["BTCUSD"], "strategies": strat}))
+    assert pf.load(p).size == 0.5
+
+
+@pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
+@pytest.mark.parametrize("size", [0, -1, "x", True, None])
+def test_a_size_not_above_0_is_refused(tmp_path, size):
+    _portfolio(tmp_path, ["BTCUSD"], [])
+    p = tmp_path / "portfolio.json"
+    p.write_text(json.dumps({"size": size, "coins": ["BTCUSD"],
+                             "strategies": [{"config": "strategies/s.json", "bar": "1d", "weight": 0.1}]}))
+    with pytest.raises(pf.PortfolioError) as e:
+        pf.load(p)
+    assert "size" in str(e.value)
+
+
 # ---- the simulated account (02_execution.md) -----------------------------------------------------------------------
 def test_simulated_account_fills_with_slippage_and_fee():
     acc = SimulatedAccount(10_000, ["BTCUSD"])
