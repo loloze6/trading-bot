@@ -9,6 +9,7 @@
 103-01.g1.b2.d2_wide-day-five-day-lift_1d: 1 ideas (2 explorations)
 103-01.g1.b2_range-multiple-three-day-lift_1d: 1 ideas (2 explorations)
 103-01.g1_range-multiple-graded-lift_1d: 2 ideas (2 explorations)
+103-01.g2.d1_wide-cluster-lift-after-gains_1d: 0 ideas, 1 discoveries (2 explorations)
 103-01.g2_wide-cluster-short-lift_1d: 3 ideas (2 explorations)
 103-01_wide-day-range-rise_1d: 2 ideas (3 explorations)
 103-02.g1.d1.b1.g1_calm-chop-wide-day-five-days_1d: no ideas: The only effect that stands out after looking at many angles is the width effect over 1 to 2 days (F2, F3), which is the brief's own idea and is already held in choppy calm long (103-02.g1.d1.b1). Its 5-day version depends on the grid's alignment (F1), and the other angles show only noise (F4, F5).

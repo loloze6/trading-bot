@@ -30,22 +30,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close | 103-02.g1.d1.b1_wide-day-lift-more-coins | plan | confirmed (+3.95) | profitable enough | - | 7.g: no ideas: The only patterns that stand out are already covered. The narrow-day and quiet-volume drift lower (F1, F2) is a short-side effect, outside this long-only box. Its long mirror, a rise graded by the day's range, is the brief's own idea and is already held (103-02.g1.d1.b1, "wide day lift more coins"). Volume duplicates range (F3). The rest, over about 60 angles (close place, past returns, distance from the high, volatility, weekday, year, coin), does not stand out from chance (F4, F6). | 0.87 | 24.1 |
 | 077-02.g2_choppy-calm-swing-rise-carries | 077-02_choppy-calm-swing-fall-carries | plan | no effect (+0.40) | profitable enough | - | 7.c: 077-02.g2.c1_choppy-calm-swing-dip-rebounds; 7.e: no ideas: The book's gain in choppy calm comes from the coins' own rise, concentrated in 2020, XRP and a few large trades (F1–F4). The swing-scaled move, range position and regime age show no long-side effect at any horizon from 1 to 14 days (F5–F7), so no finding supports an idea the book captures.; 7.g: no ideas: In choppy calm long positions the swing-scaled move, the 30-day return, the range position, the day's shape, volume, the volatility change, the regime's age, the trend before the chop and the weekday showed no pattern with |t| ≥ 2 over about 20 angles. The book's profit rests on about ten coin-days, mostly one coin (XRP) and two windows (w13, w14), not on any effect. | 1.65 | 11.2 |
 | 103-01.g2_wide-cluster-short-lift | 103-01_wide-day-range-rise | plan | confirmed (+2.50) | not profitable enough (failed: Calmar) | - | 7.d: 103-01.g2.d1_wide-cluster-lift-after-gains; 7.g: 103-01.g2.g1_wide-cluster-next-day-lift, 103-01.g2.g2_calm-chop-volume-surge-lift, 103-01.g2.g3_wide-heavy-cluster-lift | 1.26 | 10.7 |
+| 103-01.g2.d1_wide-cluster-lift-after-gains | 103-01.g2_wide-cluster-short-lift | plan | inconclusive (+1.49) | profitable enough | - | 7.b: 103-01.g2.d1.b1_wide-cluster-more-coins; 7.e: 103-01.g2.d1.e1_calm-chop-widening-two-day-lift, 103-01.g2.d1.e2_widened-down-day-lift; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.36 | 11.0 |
 
 ## Consumption
-26 ideas, 27.58 USD, 289.6 minutes in all.
+27 ideas, 28.94 USD, 300.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.59 | 13.7 |
-| step4_backtest | 0.00 | 167.5 |
-| step5_verdict | 4.65 | 15.2 |
-| step6_check | 0.00 | 0.8 |
+| step3_plan | 3.68 | 14.2 |
+| step4_backtest | 0.00 | 174.4 |
+| step5_verdict | 4.83 | 15.8 |
+| step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
-| step7_7.g | 8.92 | 22.2 |
+| step7_7.g | 9.34 | 23.3 |
 | step7_7.d | 1.67 | 4.8 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.e | 1.56 | 3.7 |
-| step7_7.b | 2.29 | 6.7 |
+| step7_7.e | 1.99 | 4.9 |
+| step7_7.b | 2.53 | 7.4 |
 | step7_7.c | 4.90 | 13.1 |
 | common_record | 0.00 | 33.9 |
 | similarity_check | 0.00 | 0.5 |
