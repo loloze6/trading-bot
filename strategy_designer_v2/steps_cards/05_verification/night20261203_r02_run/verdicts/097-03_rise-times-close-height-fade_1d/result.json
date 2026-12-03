@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 2-day unusual move of short cases (day-pooled)",
+    "value": 0.0003513948025124761,
+    "statistic": {
+      "name": "t of the mean, cases pooled by day",
+      "value": 0.11723332002258896
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger minus smaller |forecast| half",
+    "value": -0.010277333109745483,
+    "passed": false
+  },
+  "counts": {
+    "distinct days carrying cases": 498,
+    "cases": 781
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.117 (below 1), 498 cases (30 needed).",
+  "reading": "Short bets are rises of -forecast by >= 2 points from its lowest level since the last bet (reset to 0 when flat), the first bet in each 2-bar grid cell of a window is the case, its return is close[t+2]/close[t]-1 inside the window, the drift is the coin's mean non-overlapping 2-bar return over all its windows, the day-pooled t uses per-day summed deviations with a D/(D-1) correction, the median split puts |forecast| above the median in the larger half and at or below it in the smaller half, and the plan's 30-day minimum gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1312,
+    "in_regime": 1312,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.117 (below 1), 498 cases (30 needed)",
+    "t_in_idea_direction": 0.11723332002258896,
+    "cases": 498
+  }
+}

@@ -1,4 +1,5 @@
 058-01_calm-range-top-drifts-down_1d: not profitable enough [Sharpe -0.6947; Sharpe minus holding's Sharpe -0.6733; Calmar -0.42]
+058-02.g1.g1_calm-chop-range-position-fall_1d: not profitable enough [Sharpe 0.4259; Sharpe minus holding's Sharpe 0.4474; Calmar 0.149]
 058-02.g1_calm-range-bottom-keeps-falling_1d: not profitable enough [Sharpe 0.4259; Sharpe minus holding's Sharpe 0.4474; Calmar 0.149]
 062-01.b1.b1.b1_choppy-calm-long-falls-continue_1d: not profitable enough [Sharpe 0.4975; Sharpe minus holding's Sharpe 0.5189; Calmar 0.2101]
 062-01.b1.b1_choppy-calm-falls-ten-days_1d: not profitable enough [Sharpe 0.0902; Sharpe minus holding's Sharpe 0.1116; Calmar -0.1017]
@@ -12,6 +13,7 @@
 096-03_range-top-rejection-decline_1d: not profitable enough [Sharpe -0.9714; Sharpe minus holding's Sharpe -0.95; Calmar -0.3391]
 097-01_high-close-up-day-fade_1d: not profitable enough [Sharpe -0.1204; Sharpe minus holding's Sharpe -0.09898; Calmar -0.206]
 097-02_large-rise-strong-close-fade_1d: not profitable enough [Sharpe -0.6959; Sharpe minus holding's Sharpe -0.6744; Calmar -0.3974]
+097-03_rise-times-close-height-fade_1d: not profitable enough [Sharpe -0.9902; Sharpe minus holding's Sharpe -0.9687; Calmar -0.5186]
 098-01_choppy-calm-close-location-fade_1d: not profitable enough [Sharpe -0.4917; Sharpe minus holding's Sharpe -0.4702; Calmar -0.3452]
 098-02_close-stretch-above-low-fade_1d: not profitable enough [Sharpe -0.6839; Sharpe minus holding's Sharpe -0.6624; Calmar -0.4291]
 099-01_depth-below-recent-high-continues_1d: not profitable enough [Sharpe 0.07129; Sharpe minus holding's Sharpe 0.09274; Calmar -0.1179]

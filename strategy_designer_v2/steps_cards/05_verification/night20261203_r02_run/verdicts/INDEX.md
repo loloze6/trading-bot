@@ -1,4 +1,5 @@
 058-01_calm-range-top-drifts-down_1d: no effect (fit: adapted) [main: -0.00162787; ordinary t of the mean -0.219171; grid cases 255, strongest third cases 85, weakest third cases 85]
+058-02.g1.g1_calm-chop-range-position-fall_1d: no effect (fit: adapted) [main: 0.00320195; t of weighted mean, cases summed per day 0.46103; days with cases 143, cases 239]
 058-02.g1_calm-range-bottom-keeps-falling_1d: no effect (fit: adapted) [main: 0.000295988; slope t, clustered by day 0.310222; grid cases with forecast < 0 239, distinct days of those cases 143, grid cases in sample 239, grid cases with forecast <= -10 128]
 062-01.b1.b1.b1_choppy-calm-long-falls-continue_1d: inconclusive (fit: adapted) [main: 0.0301809; day-clustered t of the weighted mean 1.51271; cases 112, distinct days 66]
 062-01.b1.b1_choppy-calm-falls-ten-days_1d: inconclusive (fit: exact) [main: 0.0112485; t of the mean, same-day cases summed as one (day-clustered) 1.01193; grid cases 120, grid cases on distinct days 78]
@@ -12,6 +13,7 @@
 096-03_range-top-rejection-decline_1d: no effect (fit: exact) [main: -0.0152689; t of the mean, cases clustered by day -1.57184; independent case-days 96, cases 130]
 097-01_high-close-up-day-fade_1d: no effect (fit: adapted) [main: 0.00222296; t of the mean, same-day cases pooled 0.70603; cases 643, distinct days 378]
 097-02_large-rise-strong-close-fade_1d: inconclusive (fit: adapted) [main: -0.00169252; t of the mean, cases of one day summed -0.462473; distinct case days 361, cases 541, cases above median 0, cases below median 233]
+097-03_rise-times-close-height-fade_1d: no effect (fit: exact) [main: 0.000351395; t of the mean, cases pooled by day 0.117233; distinct days carrying cases 498, cases 781]
 098-01_choppy-calm-close-location-fade_1d: no effect (fit: exact) [main: 5.10556e-05; t of the mean, cases of one day summed 0.0335007; regime bars 2512, distinct days 1249, bars in bottom third 838, bars in middle third 837, bars in top third 837]
 098-02_close-stretch-above-low-fade_1d: no effect (fit: exact) [main: -0.000100792; day-clustered OLS t -0.464705; in-regime coin-days 2512, distinct days 1249]
 099-01_depth-below-recent-high-continues_1d: no effect (fit: adapted) [main: -2.88609e-05; OLS slope t, day-clustered -0.0406557; grid cases in the regime 494, coins 12, days 248]

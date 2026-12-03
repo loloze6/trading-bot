@@ -1,4 +1,5 @@
 058-01_calm-range-top-drifts-down_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+058-02.g1.g1_calm-chop-range-position-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 058-02.g1_calm-range-bottom-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 062-01.b1.b1.b1_choppy-calm-long-falls-continue_1d: 1 ideas (1 explorations)
 062-01.b1.b1_choppy-calm-falls-ten-days_1d: 1 ideas (2 explorations)
@@ -12,6 +13,7 @@
 096-03_range-top-rejection-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 097-01_high-close-up-day-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 097-02_large-rise-strong-close-fade_1d: no ideas: The theme's effect is not in the data. The fade after strong up closes in choppy calm markets is positive in some windows and reverses across the full test (F1). It does not grow with the rise (F2), and it is weakest for the cleanest high closes (F4), so there is no graded effect left to amend the idea to.
+097-03_rise-times-close-height-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-01_choppy-calm-close-location-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-02_close-stretch-above-low-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 099-01_depth-below-recent-high-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

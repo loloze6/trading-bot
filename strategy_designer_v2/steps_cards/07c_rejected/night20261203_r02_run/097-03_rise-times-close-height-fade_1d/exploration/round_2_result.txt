@@ -1,0 +1,54 @@
+## corr -forecast vs score, regime up days (all bars)
+spearman                              0.93398
+share up days with -forecast>0        1.00000
+share down days with -forecast>0      0.00000
+n_up                                212.00000
+
+## plan cases (explore half): by up/down day and in regime
+               n   days  mean_un_long_%    t_long  mean_tot_%
+reg  ret                                                     
+True True  132.0  103.0       -1.286115 -2.143097   -0.751307
+
+## regime grid: all days by close location
+            n  days  mean_un_long_%    t_long  mean_tot_%
+clb                                                      
+c0-25    39.0  34.0        0.103445  0.084351    0.585153
+c25-50   47.0  42.0        0.943960  1.164271    1.471014
+c50-75   58.0  50.0       -0.151431 -0.208020    0.373540
+c75-100  58.0  45.0       -3.156431 -3.491623   -2.625791
+
+## regime grid: up days by close location
+            n  days  mean_un_long_%    t_long  mean_tot_%
+clb                                                      
+c0-25     2.0   2.0       -0.168596 -0.623226    0.522505
+c25-50   13.0  13.0        1.393981  1.059692    1.980497
+c50-75   40.0  35.0       -0.878705 -0.970552   -0.359526
+c75-100  56.0  43.0       -3.211184 -3.433463   -2.684317
+
+## up days close top quarter, by coin
+           n  days  mean_un_long_%    t_long  mean_tot_%
+coin                                                    
+ADAUSD   3.0   3.0       -6.243616 -1.543156   -7.280354
+BTCUSD  15.0  15.0       -3.181105 -1.545844   -2.599604
+LTCUSD  26.0  26.0       -2.906572 -2.672289   -2.215471
+XMRUSD  12.0  12.0       -3.150666 -2.084273   -2.657033
+
+## up days close top quarter, by year
+         n  days  mean_un_long_%    t_long  mean_tot_%
+year                                                  
+2016   9.0   9.0       -2.178208 -2.310620   -1.487107
+2018   4.0   4.0       -4.729135 -3.766376   -4.038034
+2019   2.0   2.0       -3.138133 -8.767186   -2.556631
+2020  10.0   6.0       -5.709770 -1.805378   -5.110790
+2021  31.0  22.0       -2.513933 -1.960735   -2.082726
+
+## spearman cl vs un, regime grid all days
+rho   -0.231638
+p      0.000910
+
+## spearman cl vs un, up days
+rho   -0.277132
+p      0.003233
+
+## book: share of regime bars short
+0.6125
