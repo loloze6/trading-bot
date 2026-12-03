@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day t of the slope of drift-adjusted next-10-day return on the forecast",
+    "value": 0.7044164101726034,
+    "statistic": {
+      "name": "OLS slope t, standard errors clustered by day",
+      "value": 0.7044164101726034
+    },
+    "threshold": "confirm if t >= 2 (with mean > 0 and >= 30 cases); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 10-day return of positive-forecast cases above 0",
+    "value": 0.005686599983712204,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast grid cases": 156,
+    "days": 88
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.704 (below 1), 156 cases (30 needed).",
+  "reading": "Grid bars at positions 0,10,20,... of each window with a full 10-bar forward return; the coin's mean 10-day return is the mean over that grid in all its windows; 'cases of the same day taken together' is read as an OLS slope (with intercept) whose standard error is clustered by UTC day (CR1 correction); the plan's 'fewer than 30 cases' is applied as the minimum count, giving 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1649,
+    "in_regime": 1649,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.704 (below 1), 156 cases (30 needed)",
+    "t_in_idea_direction": 0.7044164101726034,
+    "cases": 156
+  }
+}
