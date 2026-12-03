@@ -70,7 +70,7 @@ Check: the contributions sum to the version's sum of daily returns (v8 211.6 poi
 Nothing was changed outside `runs/`; no backtest, no model call; no final coin, no holdout file read.
 
 ## Readings
-(2026-12-04, about 02:00 Paris.) v8 and v11 give the same picture to the decimal on every reading (v11 adds one
+(2026-12-04, about 00:45 Paris.) v8 and v11 give the same picture to the decimal on every reading (v11 adds one
 book, +3.1 points); the tables show v8, the traded version, with v11 where it differs.
 
 ### 1. A25 (a): the coin-days of unknown regime ("no box")
