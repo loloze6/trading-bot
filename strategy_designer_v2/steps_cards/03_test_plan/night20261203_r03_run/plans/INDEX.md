@@ -5,6 +5,8 @@
 097-02_range-widening-precedes-decline_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 098-01_big-rise-high-close-giveback_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 098-02.g1_calm-uptrend-high-close-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+098-02.g2.b1_light-volume-fade-all-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+098-02.g2.b2_big-rise-strong-close-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 098-02.g2_light-volume-high-close-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 098-02_up-day-high-close-giveback_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 098-03.g1_calm-uptrend-high-close-giveback_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]

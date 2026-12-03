@@ -5,6 +5,8 @@
 097-02_range-widening-precedes-decline_1d: not profitable enough [Sharpe -0.9387; Sharpe minus holding's Sharpe -1.857; Calmar -0.4382]
 098-01_big-rise-high-close-giveback_1d: not profitable enough [Sharpe -1.421; Sharpe minus holding's Sharpe -2.338; Calmar -0.6197]
 098-02.g1_calm-uptrend-high-close-fade_1d: not profitable enough [Sharpe -1.413; Sharpe minus holding's Sharpe -2.33; Calmar -0.5792]
+098-02.g2.b1_light-volume-fade-all-coins_1d: not profitable enough [Sharpe -0.1342; Sharpe minus holding's Sharpe -1.052; Calmar -0.1406]
+098-02.g2_light-volume-high-close-fade_1d: not profitable enough [Sharpe -0.05435; Sharpe minus holding's Sharpe -0.9721; Calmar -0.1049]
 098-02_up-day-high-close-giveback_1d: not profitable enough [Sharpe -1.419; Sharpe minus holding's Sharpe -2.337; Calmar -0.5771]
 098-03.g1_calm-uptrend-high-close-giveback_1d: not profitable enough [Sharpe -1.413; Sharpe minus holding's Sharpe -2.33; Calmar -0.5792]
 098-03_scaled-rise-two-day-giveback_1d: not profitable enough [Sharpe -1.412; Sharpe minus holding's Sharpe -2.33; Calmar -0.5604]

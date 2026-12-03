@@ -5,6 +5,8 @@
 097-02_range-widening-precedes-decline_1d: no ideas: In rising calm markets a widening daily range is followed by a rise above the coin's drift at every horizon from 1 to 10 days, on either past direction, and on no coin or window with a reliable fall (F1–F5). The brief's own failure case, "widening swings bring no fall beyond the coin's drift", is met, so the theme's short-side effect is not in the data.
 098-01_big-rise-high-close-giveback_1d: 2 ideas (2 explorations)
 098-02.g1_calm-uptrend-high-close-fade_1d: 2 ideas (2 explorations)
+098-02.g2.b1_light-volume-fade-all-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+098-02.g2_light-volume-high-close-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 098-02_up-day-high-close-giveback_1d: 2 ideas (2 explorations)
 098-03.g1_calm-uptrend-high-close-giveback_1d: 1 ideas (3 explorations)
 098-03_scaled-rise-two-day-giveback_1d: 2 ideas (3 explorations)

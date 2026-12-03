@@ -5,6 +5,8 @@
 097-02_range-widening-precedes-decline_1d: no effect (fit: exact) [main: -0.00475966; t of the mean, deviations summed per day -0.476303; days of cases 153, cases 263]
 098-01_big-rise-high-close-giveback_1d: no effect (fit: adapted) [main: 0.000263839; t of the mean, cases of one day summed 0.0643686; independent cases (days) 425, cases (coin-bars on the 2-bar grid) 733]
 098-02.g1_calm-uptrend-high-close-fade_1d: no effect (fit: adapted) [main: -0.000266826; OLS slope t -0.937722; independent grid cases in the regime 1457, cases in the top third 486]
+098-02.g2.b1_light-volume-fade-all-coins_1d: inconclusive (fit: exact) [main: -0.00708382; Welch t -2.16312; situation cases on the grid 238, distinct days of situation cases 172, comparison cases (rising calm, forecast 0) on the grid 1219, active bars 510]
+098-02.g2_light-volume-high-close-fade_1d: inconclusive (fit: adapted) [main: 0.00621251; t of the mean, cases of one day summed 1.83239; cases on the grid 238, days 172]
 098-02_up-day-high-close-giveback_1d: no effect (fit: adapted) [main: -0.000392281; OLS slope t -0.668658; cases 733, distinct days 425]
 098-03.g1_calm-uptrend-high-close-giveback_1d: no effect (fit: exact) [main: -0.779688; slope t, cases of a day summed -0.779688; independent grid cases in rising calm 1457, distinct days 682]
 098-03_scaled-rise-two-day-giveback_1d: no effect (fit: exact) [main: -0.000147404; slope t, day-clustered -0.46386; grid bars of nonzero forecast 733, distinct days of those bars 425, rising calm grid bars in the regression 1457, distinct days in the regression 682]

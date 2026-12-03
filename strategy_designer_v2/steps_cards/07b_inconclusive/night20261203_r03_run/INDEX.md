@@ -5,6 +5,8 @@
 097-02_range-widening-precedes-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-01_big-rise-high-close-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-02.g1_calm-uptrend-high-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+098-02.g2.b1_light-volume-fade-all-coins_1d: no ideas: The theme's effect is not in the data. In rising calm markets, high closes are followed by a flat 2-day return rather than a fall, and the fall does not grow with nearness to the high (F2), lighter volume (F3) or a larger scaled rise (F4). The whole gradient comes from rebounds after low closes (F1), which is the brief's own condition for its theory being wrong, and the total move is below the cost of a trade on all the data available (F7).
+098-02.g2_light-volume-high-close-fade_1d: 2 ideas (1 explorations)
 098-02_up-day-high-close-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-03.g1_calm-uptrend-high-close-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 098-03_scaled-rise-two-day-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
