@@ -469,27 +469,25 @@ class MovingAverageDistanceComponent(SubStrategyComponent):
     """
     Distance of the close from its moving average, on every bar:
 
-        MA = mean(close[t-period+1 .. t])                     (average "sma", default; bar t included)
-        MA = EMA(close, span=period, adjust=False) at bar t   (average "ema")
-        base = "percent" (default):  raw_value = (close[t] - MA) / MA x 100
-        base = "usual_moves":        raw_value = (close[t] - MA) / MA / s
-            s = std (ddof 1) of the vol_period one-bar returns close[j] / close[j-1] - 1,
-                j = t-vol_period+1 .. t (bar t's return included); raw_value = 0 when s = 0
+        MA = mean(close[t-period+1 .. t])                 (average "sma", bar t included)
+        MA = EMA(close, span=period, adjust=False)[t]     (average "ema")
+        base "percent":      d = (close[t] - MA) / MA x 100
+        base "usual_moves":  d = (close[t] - MA) / MA / s,
+                             s = std (ddof 1) of close[j] / close[j-1] - 1, j = t-vol_period+1 .. t; d = 0 when s = 0
+        form "distance" (default): raw_value = d
+        form "proximity":          raw_value = 1 / (1 + max(0, d))
 
-    base "percent" is the original output, unchanged.
-    Range & sign: unbounded, signed; positive when the close is above its average, negative below, 0 at it.
-    With "usual_moves" the size is the distance counted in usual one-bar moves.
-    Warm-up: period rows ("percent"); max(period, vol_period + 1) rows ("usual_moves").
+    With period 200, "sma", "usual_moves", vol_period 30 and "proximity", the output is
+    1 / (1 + max(0, (close[t] - SMA200) / SMA200 / s30)).
+    Range: "distance" is unbounded and signed (positive above the average). "proximity" is above 0 and up to 1:
+    1 at or below the average, shrinking toward 0 as the close rises above it.
+    Warm-up: period ("percent"), max(period, vol_period + 1) ("usual_moves").
+    NaN: an SMA window holding a NaN close, or a NaN latest close, gives NaN. With "usual_moves", a NaN close or a
+    close not above 0 among the last vol_period + 1 rows gives NaN. An MA of 0 gives NaN (never on real bars).
+    The defaults (form "distance") give the original output, unchanged.
 
-    NaN: an SMA window holding a NaN close, or a NaN latest close, gives NaN (interior NaN closes are skipped
-    by the EWM with "ema"). With "usual_moves", a NaN close among the last vol_period + 1 rows, or a close not
-    above 0 there, gives NaN; s = 0 (never on real bars) gives 0.
-    Building the component raises for a period below 2, an average other than "sma" or "ema", a base other
-    than "percent" or "usual_moves", or a vol_period below 2.
-
-    WHY THIS CANNOT LEAK: it reads only the `close` column of the rows up to and including bar t (the last row
-    of data): the last period closes for the SMA (the window's closes up to bar t for the EMA) and the last
-    vol_period + 1 closes for s; a bar's close is known at that bar's close.
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the rows up to and including bar t (the last row of
+    data): the last period closes (or the EMA over the rows given) and the last vol_period + 1 closes.
     """
 
     def __init__(self, name="MovingAverageDistance", weight=1.0, parameters=None):
@@ -508,6 +506,10 @@ class MovingAverageDistanceComponent(SubStrategyComponent):
         self.vol_period = int(self.parameters.get("vol_period", 20))
         if self.vol_period < 2:
             raise ValueError(f"MovingAverageDistanceComponent: vol_period must be >= 2, got {self.vol_period}")
+        self.form = self.parameters.get("form", "distance")
+        if self.form not in ("distance", "proximity"):
+            raise ValueError(
+                f"MovingAverageDistanceComponent: form must be one of ('distance', 'proximity'), got {self.form!r}")
         self._raw_value = 0.0
 
     def update(self, data):
@@ -519,28 +521,32 @@ class MovingAverageDistanceComponent(SubStrategyComponent):
         close = data['close'].astype(float)
         c = float(close.iloc[-1])
         if self.average == "sma":
-            ma = float(close.iloc[-self.period:].mean(skipna=False))
+            w = close.iloc[-self.period:]
+            ma = float("nan") if w.isna().any() else float(w.mean())
         else:
             ma = float(close.ewm(span=self.period, adjust=False).mean().iloc[-1])
         if np.isnan(c) or np.isnan(ma) or ma == 0:
             self._raw_value = float("nan")
             self.confidence = 1.0
             return
-        rel = (c - ma) / ma
+        frac = (c - ma) / ma
         if self.base == "percent":
-            self._raw_value = float(rel * 100.0)
-            s = None
+            d = frac * 100.0
         else:
-            w = close.iloc[-(self.vol_period + 1):].to_numpy(dtype=float)
-            if np.isnan(w).any() or not (w[:-1] > 0).all():
+            cl = close.iloc[-(self.vol_period + 1):].to_numpy(dtype=float)
+            if np.isnan(cl).any() or (cl <= 0).any():
                 self._raw_value = float("nan")
                 self.confidence = 1.0
                 return
-            rets = w[1:] / w[:-1] - 1.0
-            s = float(np.std(rets, ddof=1))
-            self._raw_value = 0.0 if s == 0 else float(rel / s)
+            r = cl[1:] / cl[:-1] - 1.0
+            s = float(np.std(r, ddof=1))
+            d = 0.0 if s == 0 else frac / s
+        if self.form == "proximity":
+            self._raw_value = float(1.0 / (1.0 + max(0.0, d)))
+        else:
+            self._raw_value = float(d)
         self.confidence = 1.0
-        self.debug_info = {'close': c, 'ma': ma, 'average': self.average, 'base': self.base, 'std': s}
+        self.debug_info = {'ma': ma, 'distance': d, 'form': self.form}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
