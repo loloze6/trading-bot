@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean forecast-weighted de-drifted next-day return g",
+    "value": -0.0013597955666707138,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.8158869548457415
+    },
+    "threshold": "confirm: mean g > 0 with t >= 2 and supporting check passing; reject: mean g < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "de-drifted next-day return, most negative third minus least negative third (Welch t 1.710)",
+    "value": 0.0038274522055782366,
+    "passed": false
+  },
+  "counts": {
+    "regime bars": 2490,
+    "distinct days": 1239
+  },
+  "decided_by": "Inconclusive rule: the t of g lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.816 (below 1), 1239 cases (30 needed).",
+  "reading": "Situation check: active bars (forecast != 0) must have a close below the day's high (raw close location > 0) and a negative forecast, the regime being left to the regime columns; the minimum counts are taken on the main measure's cases (choppy-calm bars with non-zero forecast and a next-day return in the window), the thirds are cut by rank on all choppy-calm bars with a next-day return pooled over coins, and the t sums the deviations of one UTC day before the standard error.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2506,
+    "in_regime": 2506,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.816 (below 1), 1239 cases (30 needed)",
+    "t_in_idea_direction": -0.8158869548457415,
+    "cases": 1239
+  }
+}

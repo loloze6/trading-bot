@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 2-bar return minus coin's normal 2-bar drift, per case",
+    "value": 0.002222960328905429,
+    "statistic": {
+      "name": "t of the mean, same-day cases pooled",
+      "value": 0.706029678941591
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and check passes); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half |forecast| mean excess return",
+    "value": -0.0011702147076456735,
+    "passed": false
+  },
+  "counts": {
+    "cases": 643,
+    "distinct days": 378
+  },
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction +0.706 (below 1), 643 cases (30 needed).",
+  "reading": "Situation = close above the prior close with forecast < 0 (first row of each window not judged); normal drift = coin's mean 2-bar return on the non-overlapping grid of all its windows; t = mean / SE with per-day summed deviations (N/(N-1) correction); top half = |forecast| strictly above the median, bottom half = at or below; the plan's 'otherwise inconclusive' for too few cases is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1312,
+    "in_regime": 1312,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.706 (below 1), 643 cases (30 needed)",
+    "t_in_idea_direction": 0.706029678941591,
+    "cases": 643
+  }
+}

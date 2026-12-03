@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "weighted mean 5-bar short gain net of normal drift",
+    "value": 0.003201953269243629,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 0.46103021044173814
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and check passes); reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper minus shallower weighted short gain > 0",
+    "value": 0.009917401865873872,
+    "passed": true
+  },
+  "counts": {
+    "days with cases": 143,
+    "cases": 239
+  },
+  "decided_by": "The t of the weighted mean short gain net of drift lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.461 (below 1), 143 cases (30 needed).",
+  "reading": "Situation is the raw range position below the middle (< 0) with a short forecast; cases are bars on each window's non-overlapping 5-bar grid (positions 0,5,10,...) with a non-zero forecast, a full 5-bar return inside the window and a choppy calm regime per the record's regime columns; drift is the coin's mean 5-bar return on that grid over all its windows; t uses per-day summed weighted deviations; 'deeper' is |forecast| strictly above the cases' median; fewer than 30 days gives not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1240,
+    "in_regime": 1240,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.461 (below 1), 143 cases (30 needed)",
+    "t_in_idea_direction": 0.46103021044173814,
+    "cases": 143
+  }
+}

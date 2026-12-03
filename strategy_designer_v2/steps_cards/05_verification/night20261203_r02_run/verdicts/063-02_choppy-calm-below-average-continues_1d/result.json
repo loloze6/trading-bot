@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the 10-bar excess return on the forecast (regime bars with forecast < 0, non-overlapping 10-bar grid)",
+    "value": -0.001324482718513211,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.8041594121787852
+    },
+    "threshold": "confirm: slope t >= 2 with deepest-third mean excess return < 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return of the deepest third of forecasts below 0",
+    "value": -0.017828902130054974,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (grid bars in the regime with forecast < 0)": 116
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.804 (below 1), 116 cases (30 needed).",
+  "reading": "Cases pooled over all coins and windows on each window's grid 0,10,20,... (a grid bar without a close 10 bars later in the same window is dropped); the coin's mean 10-bar return is taken over all its grid bars in all windows; the deepest third is the floor(n/3) most negative forecasts; the plan's 'fewer than 50 cases' is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1178,
+    "in_regime": 1178,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.804 (below 1), 116 cases (30 needed)",
+    "t_in_idea_direction": -0.8041594121787852,
+    "cases": 116
+  }
+}

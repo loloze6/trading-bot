@@ -1,0 +1,41 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 494,
+    "coins": 12,
+    "days": 248
+  },
+  "reading": "Situation = raw depth below 0 on short bars; cases are bars at positions 0,5,10,... of each window with regime_trend 'choppy' and regime_agitation 'calm' and a non-missing forecast (zeros included); excess = 5-bar return minus the coin's mean non-overlapping 5-bar return over all its windows; slope t uses day-clustered OLS standard errors (with the usual G/(G-1)(N-1)/(N-2) correction); thirds are the floor(n/3) lowest and highest forecasts; the plan's minimum counts give 'not observable'.",
+  "status": "no effect",
+  "main_measure": {
+    "name": "slope of excess 5-bar return on forecast (in-regime, 5-bar grid)",
+    "value": -2.8860896053512742e-05,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": -0.04065565671755013
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting difference < 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deepest minus shallowest third mean excess 5-bar return (Welch difference)",
+    "value": 0.00028312122358913625,
+    "passed": false
+  },
+  "decided_by": "The slope's |t| is below 2 (or cannot be computed): inconclusive rule. No effect (common/verdicts.md): t in the idea's direction -0.041 (below 1), 494 cases (30 needed).",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2181,
+    "in_regime": 2181,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.041 (below 1), 494 cases (30 needed)",
+    "t_in_idea_direction": -0.04065565671755013,
+    "cases": 494
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean 10-day excess short return",
+    "value": 0.03018089883571094,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": 1.5127086174722535
+    },
+    "threshold": "confirm: |forecast|-weighted mean excess short return t >= 2 with slope on |forecast| > 0; reject: t <= -2; at least 30 cases on at least 20 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess short return on |forecast| > 0",
+    "value": 0.0009688616820790953,
+    "passed": true
+  },
+  "counts": {
+    "cases": 112,
+    "distinct days": 66
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are all grid bars (positions 0, 10, 20, ... of each window, with a 10-bar forward close in the same window) with forecast < 0, with no extra regime filter since the forecast already holds it; the coin's mean 10-day return is taken on the same grid over all its windows; the t is the weighted mean over a day-clustered standard error (weighted deviations summed per day, G/(G-1) correction); the slope is ordinary least squares of excess short return on |forecast|; the plan's minimum counts, if not reached, give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1127,
+    "in_regime": 1127,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.513 (not below 1), 112 cases (30 needed)",
+    "t_in_idea_direction": 1.5127086174722535,
+    "cases": 112
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move (2-bar return minus normal drift, short side) on short signals",
+    "value": -0.0016925160038654499,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.4624728213039795
+    },
+    "threshold": "confirm: mean unusual move > 0 with day-clustered t >= 2 and supporting check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Welch t, unusual move of cases above minus below median |forecast|",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 361,
+    "cases": 541,
+    "cases above median": 0,
+    "cases below median": 233
+  },
+  "decided_by": "t between -2 and 2 (inconclusive rule).",
+  "reading": "A case is the first short bet (short forecast rising >= 2 points from its low since the last bet) in each 2-bar grid cell from each window's first row, its forecast size is |forecast| at that bar, cases equal to the median are in neither group, and the day-clustered t uses the G/(G-1) correction.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 699,
+    "in_regime": 699,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction -0.462 (below 1), 0 cases (30 needed)",
+    "t_in_idea_direction": -0.4624728213039795,
+    "cases": 0
+  }
+}
