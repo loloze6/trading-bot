@@ -1,0 +1,228 @@
+"""Mode `paper` (live_preparation/02_paper_mode.md): the portfolio on the real clock, the exchange's candles fetched
+every hour, the real account read; the orders computed and recorded, NOT sent.
+
+    python main.py run_portfolio --portfolio PORTFOLIO_JSON --run NAME --mode paper
+
+At launch: the run folder (its copies of the portfolio, a new session per start: 02_stop_restart.md); each coin's
+hourly history fetched once from the exchange; every instance warmed with exactly its warm-up and starting at the bar
+of its size forming at launch (02_warm_up.md); a run with any instance not warmed is refused. Then one cycle per hour
+(02_clock.md): a few seconds after the hour, each coin's candles completed since the last one fed (one retry if the
+last hour's is missing), the instances whose bar closed decide on their records, at 00:00 the real account's total is
+read and the scales set, each coin's order computed against the real account's position and recorded, the summary
+rewritten. At a stop (Ctrl+C) the records close and the closing orders are recorded (02_stop_restart.md).
+
+Everything that touches the outside world is passed in (exchange, account reader, clock, sleep), so a test replays
+recorded candles on a simulated clock; live, they are Kraken, the real account, the wall clock.
+
+Why this cannot leak: only candles whose whole hour has passed at the clock's time are fetched; a bar is decided once
+all of it is in; the account is read after the decisions.
+"""
+from __future__ import annotations
+
+import csv
+import datetime
+import json
+import logging
+import shutil
+from pathlib import Path
+
+import pandas as pd
+
+from live import kraken, portfolio as pf
+from live.portfolio_run import LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, warmup_start
+
+HOUR = datetime.timedelta(hours=1)
+FIRST_TRY = datetime.timedelta(seconds=3)     # Kraken publishes an hour's candle within 2 s (live/validation)
+RETRY = 5                                     # seconds before the one retry
+logger = logging.getLogger("trading_bot")
+
+
+def prepare_run(portfolio_json, name, root=LIVE_RUNS):
+    """The run folder: created with its copies at the first start; read back at a restart, refused if the given
+    portfolio differs from the copy (02_portfolio_config.md)."""
+    run_dir = Path(root) / name
+    given = pf.load(portfolio_json)
+    if run_dir.exists():
+        copy = pf.load(run_dir / "portfolio.json")
+        same = Path(portfolio_json).read_bytes() == (run_dir / "portfolio.json").read_bytes() and all(
+            a.config.read_bytes() == b.config.read_bytes() for a, b in zip(given.strategies, copy.strategies))
+        if not same:
+            raise RunRefused(f"run {name!r} exists with another portfolio: give a new name")
+        return run_dir, copy
+    run_dir.mkdir(parents=True)
+    shutil.copyfile(portfolio_json, run_dir / "portfolio.json")
+    for s in given.strategies:
+        dest = run_dir / s.config.resolve().relative_to(given.folder.resolve())
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(s.config, dest)
+    return run_dir, pf.load(run_dir / "portfolio.json")
+
+
+class PaperRun:
+    def __init__(self, portfolio_json, name, exchange, read_account, steps, clock=kraken.utc_now,
+                 sleep=None, root=LIVE_RUNS):
+        import time
+        self.ex, self.read_account, self.steps = exchange, read_account, steps
+        self.clock, self.sleep = clock, sleep or time.sleep
+        self.run_dir, self.p = prepare_run(portfolio_json, name, root)
+        missing = [c for c in self.p.coins if c not in steps]
+        if missing:
+            raise RunRefused(f"no exchange step for {missing}")
+        n = 1 + len(list(self.run_dir.glob("session_*")))
+        self.dir = self.run_dir / f"session_{n:02d}"
+        self.marks, self.mark_time, self.scales = {}, {}, {}
+        self.cycles, self.stopped = 0, False
+
+    # ---- launch ---------------------------------------------------------------------------------------------------
+    def launch(self):
+        from strategies.main_strategy import AdvancedStrategy
+        now = pd.Timestamp(self.clock())
+        self.launched = now
+        self.cutoffs = {s.name: now.floor(f"{s.interval}s") for s in self.p.strategies}
+        required = {s.name: AdvancedStrategy(config_path=str(s.config)).required_bars for s in self.p.strategies}
+        first_day = min(warmup_start(self.cutoffs[s.name], required[s.name], s.interval) for s in self.p.strategies)
+        (self.dir / "candles").mkdir(parents=True)
+        hourly = {c: self._fetch(c, pd.Timestamp(first_day), now) for c in self.p.coins}
+        self.instances, refusals = [], []
+        for s in self.p.strategies:
+            day = pd.Timestamp(warmup_start(self.cutoffs[s.name], required[s.name], s.interval))
+            for c in self.p.coins:
+                rows = hourly[c][hourly[c]["timestamp"] >= day]
+                if rows.empty:
+                    refusals.append(f"{s.name} on {c}: no candles from the exchange from {day.date()}")
+                    continue
+                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, _with_end(rows.copy(), 3600))
+                self.instances.append(Fed(slot, self.cutoffs[s.name]))
+        if refusals:
+            raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
+        self._feed(now)
+        refusals = [w for w in (u.not_ready() for u in self.instances) if w]
+        if refusals:
+            raise RunRefused("not warmed:\n  " + "\n  ".join(refusals))
+        info = {"mode": "paper", "launched_utc": str(now), "commit": _commit(),
+                "cutoffs": {s.bar: str(self.cutoffs[s.name]) for s in self.p.strategies},
+                "instances": len(self.instances), "steps": {c: self.steps[c] for c in self.p.coins},
+                "warm_up_bars": {f"{s.name}/{c}": 2 * required[s.name] for s in self.p.strategies for c in self.p.coins}}
+        (self.dir / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
+        account = self.read_account()
+        self._set_scales(now, account["total"])           # at once, not waiting for 00:00 (02_stop_restart.md)
+        self._summary(account)
+        logger.warning(f"PAPER launched: {len(self.instances)} instances, first cycle at {now.ceil('h')}")
+
+    def _fetch(self, coin, since, now):
+        rows = kraken.fetch_completed_candles(self.ex, coin, 3600, since, now)
+        path = self.dir / "candles" / f"{coin}.csv"
+        rows.to_csv(path, mode="a", header=not path.exists(), index=False, date_format="%Y-%m-%d %H:%M:%S")
+        return rows
+
+    def _feed(self, h):
+        for u in self.instances:
+            last = u.advance(h)
+            if last is not None and (self.mark_time.get(u.coin) is None or last["_end"] > self.mark_time[u.coin]):
+                self.mark_time[u.coin], self.marks[u.coin] = last["_end"], float(last["close"])
+
+    # ---- the hourly cycle -----------------------------------------------------------------------------------------
+    def cycle(self, h):
+        """One cycle for the hour that ended at `h`."""
+        for c in self.p.coins:
+            last = self.mark_time.get(c)
+            since = last if last is not None else h - HOUR
+            rows = self._fetch(c, since, pd.Timestamp(self.clock()))
+            if rows.empty or rows["timestamp"].iloc[-1] + HOUR < h:          # the last hour's candle not there yet
+                self.sleep(RETRY)
+                more = self._fetch(c, since if rows.empty else rows["timestamp"].iloc[-1] + HOUR,
+                                   pd.Timestamp(self.clock()))
+                rows = pd.concat([rows, more]) if not more.empty else rows
+            if not rows.empty:
+                new = _with_end(rows.copy(), 3600)
+                for u in self.instances:
+                    if u.coin == c:
+                        u.rows = pd.concat([u.rows, new[new["_end"] > u.rows["_end"].iloc[-1]]], ignore_index=True)
+        self._feed(h)
+        account = self.read_account()
+        if h.hour == 0:
+            self._set_scales(h, account["total"])
+        self._orders(h, account)
+        self.cycles += 1
+        self._summary(account, h)
+
+    def _set_scales(self, h, total):
+        for u in self.instances:
+            self.scales[id(u)] = pf.scale(u.strategy.weight, total, self.p.n_coins, u.value)
+            self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
+                        [h, total, u.strategy.name, u.coin, u.value, self.scales[id(u)]])
+
+    def _orders(self, h, account):
+        decided = pd.Timestamp(self.clock())
+        self.last_orders = {}
+        for c in self.p.coins:
+            tgt = pf.target((self.scales[id(u)], u.units) for u in self.instances if u.coin == c)
+            pos = account["positions"].get(c, 0.0)
+            qty = pf.order(tgt, pos, self.steps[c])
+            self.last_orders[c] = (tgt, pos, qty)
+            self._write("coins.csv", ["hour", "decided_utc", "coin", "target", "position", "order", "mark", "sent"],
+                        [h, decided, c, tgt, pos, qty, self.marks.get(c, ""), False])
+        self._write("account.csv", ["hour", "decided_utc", "total"], [h, decided, account["total"]])
+
+    def run(self, max_cycles=None):
+        """Launch, then a cycle a few seconds after each hour until Ctrl+C (or max_cycles, for tests); then the stop."""
+        self.launch()
+        try:
+            while max_cycles is None or self.cycles < max_cycles:
+                h = pd.Timestamp(self.clock()).floor("h") + HOUR
+                wait = (h + FIRST_TRY - pd.Timestamp(self.clock())).total_seconds()
+                if wait > 0:
+                    self.sleep(wait)
+                try:
+                    self.cycle(h)
+                except Exception as e:            # a failed cycle: recorded; the next hour catches up (02_execution.md)
+                    logger.error(f"PAPER cycle {h} failed: {e}", exc_info=True)
+        except KeyboardInterrupt:
+            logger.warning("stop requested")
+        finally:
+            self.stop()
+
+    def stop(self):
+        """Every record closes; the closing orders are computed and recorded, not sent (02_stop_restart.md)."""
+        for u in self.instances:
+            u.stop()
+        account = self.read_account()
+        self._orders(pd.Timestamp(self.clock()), account)
+        self.stopped = True
+        self._summary(account)
+
+    # ---- records ---------------------------------------------------------------------------------------------------
+    def _write(self, name, header, row):
+        path = self.dir / name
+        new = not path.exists()
+        with open(path, "a", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            if new:
+                w.writerow(header)
+            w.writerow(row)
+
+    def _summary(self, account, h=None):
+        lines = [f"# Paper run {self.run_dir.name} (orders computed, not sent)", "",
+                 f"- Portfolio: {len(self.p.strategies)} strategies on {self.p.n_coins} coins; "
+                 f"{len(self.instances)} instances",
+                 f"- Session: {self.dir.name}, launched {self.launched} UTC",
+                 f"- Cycles: {self.cycles}; last hour: {h}",
+                 f"- Account total (read from the exchange): {account['total']:.2f}"]
+        if getattr(self, "last_orders", None):
+            lines += ["", "| Coin | Target | Position | Order (not sent) |", "|---|---|---|---|"]
+            lines += [f"| {c} | {t:.6g} | {p:.6g} | {q:.6g} |" for c, (t, p, q) in self.last_orders.items()]
+        if self.stopped:
+            lines.append("\n- Stopped: the records closed; the closing orders recorded, not sent")
+        (self.run_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def start(portfolio_json, name):
+    """The real paper run: Kraken Futures, the account read with the key in the environment (never in git)."""
+    if not kraken.keys_present():
+        raise RunRefused(f"paper reads the real account: set {kraken.KEY_VAR} and {kraken.SECRET_VAR} (read only)")
+    ex = kraken.make_exchange("real")
+    p = pf.load(portfolio_json)
+    steps = kraken.instrument_steps(p.coins, ex)
+    run = PaperRun(portfolio_json, name, ex, lambda: kraken.account(ex, p.coins), steps)
+    run.run()
+    return run.run_dir

@@ -173,7 +173,7 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.6 | The clock: one hourly cycle | **closed** (2026-12-03): `02_clock.md` |
 | B.7 | State: stop and restart | **closed** (2026-12-03): `02_stop_restart.md` |
 | B.8 | Records | **closed** (2026-12-03): `02_records.md` |
-| B.9 | The modes and the proof | **in progress**: four modes agreed (`02_modes.md`); `backtest` built (`02_backtest_mode.md`); `mock` agreed (`02_mock_mode.md`); `paper`, `live` to discuss |
+| B.9 | The modes and the proof | **in progress**: four modes agreed (`02_modes.md`); `backtest`, `mock`, `paper` built (`02_backtest_mode.md`, `02_mock_mode.md`, `02_paper_mode.md`); `live` to discuss |
 
 ### B.1 The launch configuration: what runs (closed 2026-12-03: `02_portfolio_config.md`)
 One `portfolio.json` (the coins; per strategy its config, bar size, weight) on top of the research's strategy configs,
@@ -218,8 +218,8 @@ portfolio's copies and `summary.md`. The full card: `02_records.md`.
 
 ### B.9 The modes and the proof (in progress)
 Four modes, one more real piece in each, built and proven in this order: `backtest`, `mock`, `paper`, `live`
-(`02_modes.md`, agreed 2026-12-03). Written: `02_backtest_mode.md` (built; its tests running) and
-`02_mock_mode.md`. Next to discuss: `paper`, then `live`.
+(`02_modes.md`, agreed 2026-12-03). Built: `02_backtest_mode.md`, `02_mock_mode.md`, `02_paper_mode.md`
+(paper tested offline). Next: `live`.
 
 ## C. Parked sub-topics (not discussed yet)
 | Topic | Belongs to | Note |

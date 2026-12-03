@@ -126,3 +126,9 @@ tolerance (0.0005 a day, 0.005 in total). Recomputed on the two runs:
   hour-by-hour run started before two fixes of the day (the account's position rounded after each fill, the record's
   start written `1000`), the parallel run has both; so this comparison mixes two code versions. A clean comparison
   (the hour-by-hour run again, with today's code) is running: `live_runs/test2s_v8_12coins_w27-w30/`.
+
+## Step 5: the `paper` mode (built 2026-12-03, in parallel with the runs: "Parallelize")
+`trading-bot/live/portfolio_paper.py` (launch, the hourly cycle on the clock, the stop; the real account read through
+`kraken.account`, two requests for all coins), `main.py run_portfolio --mode paper` (refused without the read-only key),
+`portfolio_proof.py` kind `paper` (replay per bar size's cut-off, timing, completeness). Test: a 10-day paper run on a
+simulated clock with a fake Kraken and a fake account: PASS (`02_paper_mode.md`, "Tested").

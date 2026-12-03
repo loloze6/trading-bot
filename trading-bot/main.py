@@ -54,8 +54,15 @@ Examples:
         elif args.function == "run_portfolio":
             if not (args.portfolio and args.run and args.mode):
                 parser.error("run_portfolio needs --portfolio, --run and --mode")
-            if args.mode not in ("backtest", "mock"):
-                parser.error(f"mode {args.mode!r} is not built yet (live_preparation/02_modes.md)")
+            if args.mode == "live":
+                parser.error("mode 'live' is not built yet (live_preparation/02_modes.md)")
+            if args.mode == "paper":
+                import logging
+                from live.portfolio_paper import start as paper
+                from utils.logger import setup_logger
+                setup_logger("trading_bot", "logs/portfolio_paper.log", logging.WARNING, console=True, mode="a")
+                print(paper(args.portfolio, args.run))
+                sys.exit(0)
             if args.mode == "backtest" and not (args.bars and args.period and args.windows and args.start_value):
                 parser.error("mode backtest needs --bars, --period, --windows and --start-value")
             if args.mode == "mock" and not (args.days and args.start_value):

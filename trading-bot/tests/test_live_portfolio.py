@@ -172,3 +172,69 @@ def test_parallel_instances_give_the_same_files_as_hour_by_hour(tmp_path):
                    if p.is_file() and p.name not in ("session.json", "summary.md"))
     assert len(files) >= 15
     assert all((runs[0] / f).read_bytes() == (runs[1] / f).read_bytes() for f in files)
+
+
+# ---- a paper run on a simulated clock: a fake Kraken serves the local hourly files up to the clock ----------------
+class Clock:
+    def __init__(self, t):
+        import pandas as pd
+        self.t = pd.Timestamp(t)
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, seconds):
+        import datetime
+        self.t += datetime.timedelta(seconds=seconds)
+
+
+class ClockedKraken(FakeKraken):
+    """As Kraken: candles up to the clock, the forming one included (fetch_completed_candles drops it)."""
+
+    def __init__(self, clock):
+        super().__init__()
+        self.clock = clock
+
+    def fetch_ohlcv(self, symbol, timeframe, since=None, limit=2000):
+        now_ms = int(self.clock().value // 1_000_000)
+        d = self.df[symbol]
+        rows = d[(d["ms"] >= since - since % 3_600_000) & (d["ms"] <= now_ms)].head(limit)
+        return rows[["ms", "open", "high", "low", "close", "volume"]].values.tolist()
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_a_paper_run_decides_on_the_clock_and_replays_identically(tmp_path):
+    import pandas as pd
+    from live.portfolio_paper import PaperRun
+    from live.proof.portfolio_proof import main as proof
+    folder = tmp_path / "pf"
+    (folder / "strategies").mkdir(parents=True)
+    doc = json.loads((V8 / "portfolio.json").read_text())
+    keep = [s for s in doc["strategies"] if Path(s["config"]).name.startswith(("074-01", "018-05", "092-01"))]
+    for s in keep:
+        shutil.copyfile(V8 / s["config"], folder / s["config"])
+    (folder / "portfolio.json").write_text(json.dumps(dict(doc, coins=["BTCUSD", "ETHUSD"], strategies=keep)))
+    clock = Clock("2025-05-20 14:20:07")
+    ex = ClockedKraken(clock)
+    fed_late = []
+    run = PaperRun(folder / "portfolio.json", "paper", ex,
+                   lambda: {"total": 10_000.0, "positions": {"BTCUSD": 0.0, "ETHUSD": 0.0}},
+                   {"BTCUSD": 0.0001, "ETHUSD": 0.001}, clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+    original = run._feed
+
+    def checked(h):
+        original(h)
+        for c, t in run.mark_time.items():
+            if t > clock():
+                fed_late.append((c, t, clock()))
+    run._feed = checked
+    run.run(max_cycles=24 * 10)
+    assert not fed_late, f"a candle fed before its hour ended: {fed_late[:3]}"
+    info = json.loads((run.dir / "session.json").read_text())
+    assert info["cutoffs"] == {"1d": "2025-05-20 00:00:00", "1h": "2025-05-20 14:00:00", "4h": "2025-05-20 12:00:00"}
+    coins = pd.read_csv(run.dir / "coins.csv")
+    assert not coins["sent"].any()
+    assert (coins["order"] != 0).any(), "no order computed: the test proves little"
+    assert proof(run.run_dir, "paper")

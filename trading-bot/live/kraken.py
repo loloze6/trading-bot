@@ -97,6 +97,21 @@ def account_snapshot(ex, symbol: str) -> dict:
     return {"value": value, "position": position}
 
 
+def account(ex, coins) -> dict:
+    """The real account, read only: its total in USD (Kraken's 'portfolioValue' of the multi-collateral account:
+    collateral plus open profit or loss and funding, as account_snapshot reads it) and the signed position in coins
+    on each coin's linear perpetual (0 when none). Two requests, whatever the number of coins."""
+    total = float(ex.privateGetAccounts()["accounts"]["flex"]["portfolioValue"])
+    ids = {instrument_id(ex, c).lower(): c for c in coins}
+    positions = {c: 0.0 for c in coins}
+    for p in ex.privateGetOpenpositions().get("openPositions", []):
+        c = ids.get(str(p.get("symbol", "")).lower())
+        if c is not None:
+            size = float(p["size"])
+            positions[c] += size if p.get("side") == "long" else -size
+    return {"total": total, "positions": positions}
+
+
 def instrument_steps(coins, ex=None) -> dict:
     """Each coin's step on Kraken Futures: the smallest quantity its linear perpetual accepts (public instruments
     list, ccxt `precision.amount`), e.g. BTCUSD 0.0001, ZECUSD 0.01."""

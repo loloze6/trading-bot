@@ -3,6 +3,7 @@
     python live/proof/portfolio_proof.py RUN_DIR research      # Test 1 (bars own, period windows)
     python live/proof/portfolio_proof.py RUN_DIR engine        # Test 2 (bars 1h, period continuous)
     python live/proof/portfolio_proof.py RUN_DIR replay        # a mock run: the engine on its recorded candles
+    python live/proof/portfolio_proof.py RUN_DIR paper         # a paper run: replay, timing, completeness
 
 P1, decisions. `research`: every instance's record, written as the research's chart file writes a record
 (strategy_designer_v2/steps_cards/04_backtest/helper/chart_files.py: coin, window, timestamp, close, forecast,
@@ -132,11 +133,15 @@ def p1_replay(run_dir, portfolio):
     iv = {"1h": 3600, "4h": 14400, "1d": 86400}
     rows = []
     for s, info in sessions(run_dir):
-        cutoff = pd.Timestamp(info["cutoff"])
         for rec in sorted((s / "records").glob("*/*/record.csv")):
             name, coin = rec.parent.parent.name, rec.parent.name
             path, bar = cfg[name]
+            cutoff = pd.Timestamp(info["cutoffs"][bar] if "cutoffs" in info else info["cutoff"])   # paper: per bar size
             candles = pd.read_csv(s / "candles" / f"{coin}.csv", parse_dates=["timestamp"])
+            # the backtest closes the last bar of its data; a run never closes an unfinished one: its candles left out
+            start = candles["timestamp"].dt.floor(f"{iv[bar]}s")
+            if candles["timestamp"].iloc[-1] + datetime.timedelta(hours=1) < start.iloc[-1] + datetime.timedelta(seconds=iv[bar]):
+                candles = candles[start < start.iloc[-1]]
             with tempfile.TemporaryDirectory() as tmp:
                 parts = build_book(path, coin, iv[bar], 3600, RECORD_START, tmp, mode="backtest")
                 day = warmup_start(cutoff, parts["strategy"].required_bars, iv[bar])
@@ -161,6 +166,17 @@ def p1_replay(run_dir, portfolio):
                          "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
                                                                          "engine": theirs[first][:200] if first < len(theirs) else None}})
     return rows
+
+
+def timing(run_dir):
+    """Paper and live: every cycle's decision time after its hour, and the hours missing between two cycles."""
+    worst, missing = 0.0, 0
+    for s, info in sessions(run_dir):
+        a = pd.read_csv(s / "account.csv", parse_dates=["hour", "decided_utc"])
+        cyc = a.iloc[:-1] if len(a) > 1 else a          # the last row is the stop's
+        worst = max(worst, float((cyc["decided_utc"] - cyc["hour"]).dt.total_seconds().max()))
+        missing += int(((cyc["hour"].diff().dt.total_seconds() / 3600).fillna(1) - 1).clip(lower=0).sum())
+    return {"latest_decision_seconds_after_the_hour": worst, "hours_missing": missing}
 
 
 def p2(run_dir, portfolio_steps):
@@ -243,11 +259,20 @@ def show_p3(r3):
 def main(run_dir, kind, max_daily=None, max_cum=None):
     run_dir = Path(run_dir)
     portfolio = json.loads((run_dir / "portfolio.json").read_text(encoding="utf-8"))
-    p1 = {"research": p1_research, "engine": p1_engine, "replay": p1_replay}[kind](run_dir, portfolio)
+    p1 = {"research": p1_research, "engine": p1_engine, "replay": p1_replay, "paper": p1_replay}[kind](run_dir, portfolio)
     n_ok = sum(r["identical"] for r in p1)
     print(f"P1 decisions ({kind}): {n_ok} of {len(p1)} records identical")
     for r in [r for r in p1 if not r["identical"]][:10]:
         print(f"   differs: {r['window']} {r['strategy']} {r['coin']}: {r['first_difference']}")
+    if kind == "paper":      # no order is sent: positions and return are not paper's to prove (02_paper_mode.md)
+        t = timing(run_dir)
+        print(f"Timing: the latest decision {t['latest_decision_seconds_after_the_hour']:.0f} s after its hour "
+              f"(pass: at most 60); hours missing: {t['hours_missing']} (pass: 0)")
+        ok = n_ok == len(p1) and t["latest_decision_seconds_after_the_hour"] <= 60 and t["hours_missing"] == 0
+        (run_dir / "proof.json").write_text(json.dumps({"kind": kind, "p1": p1, "timing": t, "pass": ok}, indent=1,
+                                                       default=str) + "\n", encoding="utf-8")
+        print("PASS" if ok else "FAIL")
+        return ok
     worst = p2(run_dir, None)
     p2_ok = all(x <= 0.5 + 1e-9 for x in worst.values())
     print(f"P2 positions: the largest gap left is {max(worst.values()):.3f} of a step (pass: at most 0.5)")
