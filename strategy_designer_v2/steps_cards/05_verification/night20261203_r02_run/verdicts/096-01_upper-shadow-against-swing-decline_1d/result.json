@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-day move of short signals in choppy calm, signed short",
+    "value": -0.00195410122248609,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -0.5311463404540698
+    },
+    "threshold": "confirm if t >= 2 with the check > 0; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of larger-forecast half minus smaller half",
+    "value": -0.006022163361362406,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 514,
+    "cases": 762
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.531 (below 1), 514 cases (30 needed).",
+  "reading": "Cases are short bets (the forecast's size on the short side rising by 2 or more from its lowest level since the last bet, from 0 after a flat), the first per 3-bar grid cell of each window on a bar read choppy and calm; the halves are the cases sorted by |forecast| (then time), the middle case left out when the count is odd; the day-clustered t uses a D/(D-1) correction.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2459,
+    "in_regime": 2459,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.531 (below 1), 514 cases (30 needed)",
+    "t_in_idea_direction": -0.5311463404540698,
+    "cases": 514
+  }
+}
