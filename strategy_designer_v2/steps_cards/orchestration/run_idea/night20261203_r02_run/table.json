@@ -207,20 +207,6 @@
     }
   },
   {
-    "idea": "096-03_range-top-rejection-decline",
-    "backtest": "096-03_range-top-rejection-decline_1d",
-    "parent": null,
-    "cost": 0.1037,
-    "step3": "missing-components",
-    "finished_at": "2026-12-03T00:30:47Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.1037,
-        "seconds": 36.9
-      }
-    }
-  },
-  {
     "idea": "058-02.g1_calm-range-bottom-keeps-falling",
     "backtest": "058-02.g1_calm-range-bottom-keeps-falling_1d",
     "parent": "058-02_calm-range-bottom-drifts-up",
@@ -567,6 +553,160 @@
       "step7_7.g": {
         "usd": 0.3793,
         "seconds": 64.7
+      }
+    }
+  },
+  {
+    "idea": "097-02_large-rise-strong-close-fade",
+    "backtest": "097-02_large-rise-strong-close-fade_1d",
+    "parent": null,
+    "cost": 1.181,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "breakout",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (-0.46)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "no ideas: The theme's effect is not in the data. The fade after strong up closes in choppy calm markets is positive in some windows and reverses across the full test (F1). It does not grow with the rise (F2), and it is weakest for the cleanest high closes (F4), so there is no graded effect left to amend the idea to.",
+      "7.g": "097-02.g1_choppy-calm-high-close-fade, 097-02.g2_small-upper-shadow-fade"
+    },
+    "finished_at": "2026-12-03T01:27:03Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1004,
+        "seconds": 32.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 438.7
+      },
+      "step5_verdict": {
+        "usd": 0.2115,
+        "seconds": 47.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4567,
+        "seconds": 69.5
+      },
+      "step7_7.b": {
+        "usd": 0.4124,
+        "seconds": 75.9
+      }
+    }
+  },
+  {
+    "idea": "096-03_range-top-rejection-decline",
+    "backtest": "096-03_range-top-rejection-decline_1d",
+    "parent": null,
+    "cost": 2.1706,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "breakout",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.57)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "096-03.c1_upper-shadow-ten-day-decline, 096-03.c2_rejected-push-share-decline, 096-03.c3_failed-bounce-after-weak-week",
+      "7.g": "no ideas: In choppy calm, the range-top rejection was followed by a rise rather than a fall (F1). Shadow length did not grade the move (F2). Beyond the regime's own downward drift (F3), none of the roughly 30 situations, weekdays and shapes examined gave a graded short effect that stands out from chance (F4, F5)."
+    },
+    "finished_at": "2026-12-03T01:39:48Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.1583999999999999,
+        "seconds": 64.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 426.9
+      },
+      "step5_verdict": {
+        "usd": 0.1981,
+        "seconds": 42.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3854,
+        "seconds": 64.1
+      },
+      "step7_7.g": {
+        "usd": 0.4287,
+        "seconds": 65.3
+      }
+    }
+  },
+  {
+    "idea": "097-03_rise-times-close-height-fade",
+    "backtest": "097-03_rise-times-close-height-fade_1d",
+    "parent": null,
+    "cost": 0.0763,
+    "step3": "missing-components",
+    "finished_at": "2026-12-03T01:40:10Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0763,
+        "seconds": 20.2
       }
     }
   }

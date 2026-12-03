@@ -7,26 +7,28 @@ One row per idea run; every status is read from the step's own result file. Each
 | 058-01_calm-range-top-drifts-down | - | plan | no effect (-0.22) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 058-01.c1_calm-range-lower-half-follow-through, 058-01.c2_calm-range-lower-half-slow-fall | 0.64 | 9.3 |
 | 096-01_upper-shadow-against-swing-decline | - | plan | no effect (-0.53) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-01.c1_far-below-range-top-falls, 096-01.c2_choppy-calm-fall-continues | 0.69 | 9.2 |
 | 096-02_close-below-high-decline | - | plan | no effect (+0.54) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-02.c1_low-range-close-keeps-falling, 096-02.c2_weak-coins-keep-sliding | 0.85 | 9.8 |
-| 096-03_range-top-rejection-decline | - | missing-components | - | - | - | - | 0.10 | 0.6 |
 | 058-02.g1_calm-range-bottom-keeps-falling | 058-02_calm-range-bottom-drifts-up | plan | no effect (+0.31) | not profitable enough (failed: Calmar) | - | 7.c: 058-02.g1.c1_calm-range-low-continues-down, 058-02.g1.c2_calm-long-range-slide; 7.g: 058-02.g1.g1_calm-chop-range-position-fall, 058-02.g1.g2_calm-chop-decline-continues | 1.04 | 10.4 |
 | 067-01.g2_calm-chop-scaled-fall-continues | 067-01_choppy-strong-month-rise-continues | plan | inconclusive (+2.04) | not profitable enough (failed: Calmar) | - | 7.b: no ideas: After a falling month in a choppy calm market the coin does keep falling over the next week (F4), but the size of the fall does not grade the move that follows: the largest falls continue least (F2), the grading's sign depends on the grid (F3), and no other measure of the fall grades it steadily (F5). The idea's graded claim is not in the data, and no part of the data or other horizon shows it, so no amended graded idea on the theme is supported.; 7.g: no ideas: I looked at 11 angles plus weekday, coin and window. In choppy calm, the coins fell more than their usual drift on 70 cases (t 3.17), but that excess is not graded by any situation. The most graded angles, the distance below the 20-day high (rho −0.23, p 0.08) and day width (rho −0.21, p 0.15), do not stand out from chance after that many looks. | 1.05 | 10.3 |
 | 072-04.g2_choppy-calm-deep-close-fall | 072-04_choppy-deep-close-multiday-fall | plan | no effect (+0.42) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 072-04.g2.c1_deep-calm-chop-close-five-days, 072-04.g2.c2_deep-calm-chop-close-ten-days; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.11 | 10.3 |
 | 097-01_high-close-up-day-fade | - | plan | no effect (+0.71) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 097-01.c1_big-rise-fades-in-chop, 097-01.c2_high-close-fades-in-chop; 7.g: 097-01.g1_choppy-calm-rise-size-fade, 097-01.g2_raw-close-height-fade | 1.10 | 10.6 |
 | 063-02_choppy-calm-below-average-continues | - | plan | no effect (-0.80) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 063-02.c1_choppy-calm-slide-continues, 063-02.c2_choppy-calm-weak-drift-continues; 7.g: 063-02.g1_choppy-calm-low-range-fall, 063-02.g2_raw-stretch-below-average | 1.00 | 9.8 |
+| 097-02_large-rise-strong-close-fade | - | plan | inconclusive (-0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The fade after strong up closes in choppy calm markets is positive in some windows and reverses across the full test (F1). It does not grow with the rise (F2), and it is weakest for the cleanest high closes (F4), so there is no graded effect left to amend the idea to.; 7.g: 097-02.g1_choppy-calm-high-close-fade, 097-02.g2_small-upper-shadow-fade | 1.18 | 11.2 |
+| 096-03_range-top-rejection-decline | - | plan | no effect (-1.57) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-03.c1_upper-shadow-ten-day-decline, 096-03.c2_rejected-push-share-decline, 096-03.c3_failed-bounce-after-weak-week; 7.g: no ideas: In choppy calm, the range-top rejection was followed by a rise rather than a fall (F1). Shadow length did not grade the move (F2). Beyond the regime's own downward drift (F3), none of the roughly 30 situations, weekdays and shapes examined gave a graded short effect that stands out from chance (F4, F5). | 2.17 | 11.1 |
+| 097-03_rise-times-close-height-fade | - | missing-components | - | - | - | - | 0.08 | 0.3 |
 
 ## Consumption
-9 ideas, 7.58 USD, 80.3 minutes in all.
+11 ideas, 10.90 USD, 102.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.74 | 3.8 |
-| step4_backtest | 0.00 | 55.3 |
-| step5_verdict | 1.48 | 4.9 |
-| step6_check | 0.00 | 0.3 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.95 | 5.7 |
+| step3_plan | 1.98 | 5.1 |
+| step4_backtest | 0.00 | 69.7 |
+| step5_verdict | 1.89 | 6.4 |
+| step6_check | 0.00 | 0.4 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 2.83 | 7.9 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 0.40 | 1.3 |
-| step7_7.c | 3.00 | 8.6 |
+| step7_7.b | 0.82 | 2.6 |
+| step7_7.c | 3.39 | 9.6 |

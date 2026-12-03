@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 3-bar move per case",
+    "value": -0.015268905684442455,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": -1.57183798157376
+    },
+    "threshold": "confirm: t >= 2 with positive mean; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper minus lower |forecast| half, Welch t",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "independent case-days": 96,
+    "cases": 130
+  },
+  "decided_by": "The main t is between -2 and 2 (or its mean is not positive), meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -1.572 (below 1), 96 cases (30 needed).",
+  "reading": "The situation is rebuilt per window from prices (high at or above the max high of the prior 30 bars, close below it), active bars without 30 prior bars in their window are left out of the agreement; a case is a short bet (forecast deepening on the short side by at least 2 points from its shallowest level since the last bet, from 0 after flat), the first such bet in each cell of a 3-bar grid counted from each window's first row, with its 3-bar return from that bar's close inside the window; the drift is the coin's mean 3-bar return on the same grid over all its windows; the t clusters cases by UTC day; the median split puts cases with |forecast| above the median in the upper half and the rest in the lower half; fewer than 30 case-days is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 157,
+    "in_regime": 157,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.572 (below 1), 96 cases (30 needed)",
+    "t_in_idea_direction": -1.57183798157376,
+    "cases": 96
+  }
+}

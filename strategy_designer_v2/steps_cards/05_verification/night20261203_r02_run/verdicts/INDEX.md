@@ -5,4 +5,6 @@
 072-04.g2_choppy-calm-deep-close-fall_1d: no effect (fit: adapted) [main: 0.000241444; t of OLS slope, day-clustered 0.417625; non-overlapping regime cases 832, distinct days 414]
 096-01_upper-shadow-against-swing-decline_1d: no effect (fit: exact) [main: -0.0019541; t of the mean, cases of one day pooled -0.531146; distinct days with cases 514, cases 762]
 096-02_close-below-high-decline_1d: no effect (fit: exact) [main: 0.0002236; OLS slope t 0.537757; independent in-regime grid cases 832]
+096-03_range-top-rejection-decline_1d: no effect (fit: exact) [main: -0.0152689; t of the mean, cases clustered by day -1.57184; independent case-days 96, cases 130]
 097-01_high-close-up-day-fade_1d: no effect (fit: adapted) [main: 0.00222296; t of the mean, same-day cases pooled 0.70603; cases 643, distinct days 378]
+097-02_large-rise-strong-close-fade_1d: inconclusive (fit: adapted) [main: -0.00169252; t of the mean, cases of one day summed -0.462473; distinct case days 361, cases 541, cases above median 0, cases below median 233]

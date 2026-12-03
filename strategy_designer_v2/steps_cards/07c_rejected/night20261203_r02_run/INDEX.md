@@ -5,4 +5,6 @@
 072-04.g2_choppy-calm-deep-close-fall_1d: 2 ideas (2 explorations)
 096-01_upper-shadow-against-swing-decline_1d: 2 ideas (2 explorations)
 096-02_close-below-high-decline_1d: 2 ideas (3 explorations)
+096-03_range-top-rejection-decline_1d: 3 ideas (2 explorations)
 097-01_high-close-up-day-fade_1d: 2 ideas (2 explorations)
+097-02_large-rise-strong-close-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
