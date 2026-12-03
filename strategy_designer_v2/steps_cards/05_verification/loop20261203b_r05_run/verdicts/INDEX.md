@@ -12,6 +12,7 @@
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: inconclusive (fit: adapted) [main: 0.00147443; slope t, residual scores summed per day (day-clustered) 1.32946; grid cases with forecast above 0 337, cases in the top third 113, days of the cases 192]
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: inconclusive (fit: exact) [main: 0.00195847; slope t (day-clustered) 1.84835; grid cells 333, distinct days 187]
 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days_1d: inconclusive (fit: exact) [main: 0.000871501; slope t (day-clustered) 1.54566; grid cases 583, distinct days 272]
+063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d: confirmed (fit: exact) [main: 0.00392193; slope t, day-clustered SE 2.35882; cases 287, cases with a forecast above 0 167, days 132]
 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most_1d: no effect (fit: adapted) [main: 0.000566724; slope t (day-clustered OLS) 0.297175; independent grid cases (days) inside the regime 130, grid cases (coin-days) inside the regime 284]
 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days_1d: inconclusive (fit: exact) [main: 0.00310686; OLS slope t, cases of one day taken together 1.71621; cases 326, distinct days 219]
 063-01.d2.e1.e1.e2_calm-rise-big-day-continues_1d: inconclusive (fit: exact) [main: 0.00132526; OLS slope t 1.00351; grid bars in the regime 287, grid bars in the regime with a forecast above 0 142]

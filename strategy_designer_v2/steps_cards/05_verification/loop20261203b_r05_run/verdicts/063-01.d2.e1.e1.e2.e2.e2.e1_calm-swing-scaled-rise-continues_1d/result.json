@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on scaled_rise post-pipeline value",
+    "value": 0.003921933357730066,
+    "statistic": {
+      "name": "slope t, day-clustered SE",
+      "value": 2.358822833638246
+    },
+    "threshold": "t >= 2 confirms (with supporting difference > 0); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third of forecast minus forecast 0",
+    "value": 0.05723730138535572,
+    "passed": true
+  },
+  "counts": {
+    "cases": 287,
+    "cases with a forecast above 0": 167,
+    "days": 132
+  },
+  "decided_by": "The slope's t is 2 or more and the top-third minus zero-forecast difference is above 0.",
+  "reading": "Cases are grid bars (0, 10, 20, ... of each window) read rising and calm with a full 10-bar forward return and a recorded post_pipeline_value, which serves as the case's forecast; 'cases of one day summed together' is a day-clustered standard error for the OLS slope (with a G/(G-1) correction); the coin's mean 10-bar return uses all its grid bars over all windows; the top third is the ceil(n/3) highest-forecast cases, keeping only those above 0.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1731,
+    "in_regime": 1731,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002073 on the check half (2022 onward) against +0.003922 on every window",
+    "main": 0.0020727683082058966,
+    "statistic": 1.292712942508339,
+    "counts": {
+      "cases": 193,
+      "cases with a forecast above 0": 106,
+      "days": 79
+    }
+  }
+}

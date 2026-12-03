@@ -12,6 +12,7 @@
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: profitable enough [Sharpe 1.586; Sharpe minus holding's Sharpe 0.5237; Calmar 2.266]
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: profitable enough [Sharpe 1.474; Sharpe minus holding's Sharpe 0.4116; Calmar 1.999]
 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days_1d: not profitable enough [Sharpe 0.9355; Sharpe minus holding's Sharpe -0.1272; Calmar 0.761]
+063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d: profitable enough [Sharpe 1.52; Sharpe minus holding's Sharpe 0.4571; Calmar 1.728]
 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most_1d: profitable enough [Sharpe 1.326; Sharpe minus holding's Sharpe 0.1001; Calmar 1.067]
 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days_1d: profitable enough [Sharpe 1.452; Sharpe minus holding's Sharpe 0.3898; Calmar 1.959]
 063-01.d2.e1.e1.e2_calm-rise-big-day-continues_1d: profitable enough [Sharpe 1.452; Sharpe minus holding's Sharpe 0.3898; Calmar 1.959]
