@@ -2,6 +2,7 @@
 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d: profitable enough [Sharpe 1.445; Sharpe minus holding's Sharpe 0.3829; Calmar 1.659]
 058-03.b1.d2_calm-rise-longer-hold_1d: profitable enough [Sharpe 1.823; Sharpe minus holding's Sharpe 0.7606; Calmar 2.578]
 061-01.d1.d1_rising-calm-big-day-follow-through_1d: profitable enough [Sharpe 1.508; Sharpe minus holding's Sharpe 0.4453; Calmar 2.4]
+063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week_1d: profitable enough [Sharpe 1.336; Sharpe minus holding's Sharpe 0.2736; Calmar 1.546]
 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation_1d: profitable enough [Sharpe 1.394; Sharpe minus holding's Sharpe 0.3309; Calmar 1.476]
 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d: profitable enough [Sharpe 1.312; Sharpe minus holding's Sharpe 0.2498; Calmar 1.404]
 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation_1d: profitable enough [Sharpe 1.161; Sharpe minus holding's Sharpe 0.09837; Calmar 1.029]
