@@ -14,21 +14,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01.d2_sharp-drop-extending-decline-rebound | 103-01_scaled-sharp-drop-rebound | missing-components | - | - | - | - | 0.09 | 0.5 |
 | 102-02_intraday-fall-recovery-share | - | plan | no effect (-1.24) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 102-02.c1_unrecovered-sharp-fall-rebounds, 102-02.c2_open-to-close-fall-next-day-rebound | 0.77 | 9.9 |
 | 102-03_range-low-sweep-reclaim | - | plan | no effect (-0.91) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 102-03.c1_low-close-next-day-rebound, 102-03.c2_range-scaled-fall-next-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 4.52 | 26.1 |
+| 104-01_up-day-no-dip-rise | - | plan | no effect (-0.24) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: no ideas: In choppy agitated markets the depth of an up day's early dip predicts nothing graded or consistent at any horizon from 1 to 10 days (F1, F2), and neither close location nor up days as a group give an effect on the theme (F3–F5), so the theme's effect is not in the data.; 7.g: no ideas: Across the dip, the close location, wicks, range, recent returns, volume, the weekday, the grid offsets and the book's days, the only steady pattern is the low-close rebound (F2), which is weak and already held in choppy agitated long; everything else changes sign with the grid or stands alone among many angles (F1, F3, F5). | 1.07 | 12.0 |
 
 ## Consumption
-10 ideas, 11.51 USD, 92.9 minutes in all.
+11 ideas, 12.58 USD, 104.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.05 | 5.4 |
-| step4_backtest | 0.00 | 53.6 |
-| step5_verdict | 1.33 | 4.4 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 1.19 | 6.2 |
+| step4_backtest | 0.00 | 61.9 |
+| step5_verdict | 1.53 | 5.1 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 1.18 | 2.9 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 4.11 | 15.8 |
-| step7_7.g | 2.63 | 6.7 |
+| step7_7.c | 4.53 | 16.9 |
+| step7_7.g | 2.94 | 7.6 |
 | step7_7.b | 1.21 | 3.4 |
 | similarity_check | 0.00 | 0.2 |
