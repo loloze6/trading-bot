@@ -22,7 +22,7 @@ measured state of the code that part A reuses.
 coins, at fixed weights), with each strategy deciding exactly as its backtest decides, and the account holding on each
 coin the position the portfolio's own arithmetic gives?**
 
-### A.2 From the bot of today to a portfolio, one step at a time (in discussion)
+### A.2 From the bot of today to a portfolio, one step at a time (agreed 2026-12-03; the full definition: `02_slice.md`)
 **Today:** the bot trades **1 coin with 1 strategy**: all the account's money is that strategy's, on that coin.
 
 **Three words** (the operator's vocabulary, 2026-12-03):
@@ -147,9 +147,9 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 
 | # | Feature | Status |
 |---|---|---|
-| A.2 | From one coin and one strategy to a portfolio: the two steps, their order, the weight | **in discussion** |
+| A.2 | From one coin and one strategy to a portfolio: the two steps, their order, the weight | **agreed** (2026-12-03); the definition: `02_slice.md` |
 | B.0 | The base: the live branch merged | agreed (Q1, 2026-12-03); the merge itself is step 1 of the build |
-| B.1 | The launch configuration: what runs | after A.2 (split by meaning; three modes agreed) |
+| B.1 | The launch configuration: what runs | **in discussion**: one `portfolio.json` on top of unchanged strategy configs; mode at launch |
 | B.2 | Market data and bars | to discuss |
 | B.3 | Warm-up | **agreed**: refuse to start when a pair is not warmed (2026-12-03); details parked |
 | B.4 | From the pairs to one target per coin | to discuss (the share 1/N agreed) |
@@ -159,49 +159,62 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.8 | Records | to discuss |
 | B.9 | The mock exchange and the proof | to discuss |
 
-### B.1 The launch configuration: what runs
-**What it is.** Everything a run does is written in its run folder, given at launch; nothing about a portfolio is
-written in the code. Today the live branch takes one strategy file and one coin on the command line (`run_live
---strategy PATH --symbol BTCUSD`) and its settings in one file, `live_runs/<name>/live_config.json`.
+### B.1 The launch configuration: what runs (in discussion)
+**What it is.** Everything a run trades is written in files given at launch; nothing about a portfolio is in the
+code. Today the live branch takes one strategy config and one coin on the command line (`run_live --strategy PATH
+--symbol BTCUSD`) and writes its settings in `live_runs/<name>/live_config.json`.
 
-**Mechanism proposed: one folder per run, split by business meaning** (the operator, 2026-12-03: "split the file in
-relevant business meaning subfiles"):
+**Mechanism proposed (the operator, 2026-12-03: "standard, simple"): one new file, `portfolio.json`, on top of the
+strategy configs, which stay exactly the research's strategy configs.**
+- **The strategy configs**: unchanged, the same files the backtest reads (`strategy_config.json` format,
+  `AdvancedStrategy(config_path)`), byte copies of the research's. Nothing is added to them.
+- **`portfolio.json`**: only what turns one strategy on one coin into several strategies on several coins: the coins
+  (their number N gives each coin's slice, `02_slice.md`) and, per strategy, its config file, its bar size and its
+  weight (the bar size is not in a strategy config: in the research it is the plan's `data-bar`, the backtest's
+  `interval_seconds`).
+- **No `run.json`**: the exchange is Kraken Futures, fixed in the code for now (as on the live branch); **the mode is
+  given at launch** in the command.
+- What the backtest reads from the bot's own files stays there, read the same way: the band and risk controls
+  (`config.json`, `risk_management`), the costs (`config/cost_model.json`).
+
 ```
-live_runs/<name>/
-  run.json          HOW it runs: the mode (below), the venue, the start value for the mock
-  portfolio.json    WHAT it trades: the coins (their number N gives each coin's share), the strategies with their
-                    weight, bar size and coins
-  strategies/       HOW each strategy decides: one config per strategy, a byte copy of the research's (as the live
-    <name>.json     branch copies it today), never edited here
+portfolios/<name>/                   (where the operator keeps a portfolio to trade)
+  portfolio.json
+  strategies/
+    074-01.b1.d2_run-break-fade-steep-slide_1d.json      a strategy config, unchanged
+    092-01.e1.e1.e1_long-run-pause-continues_4h.json
 ```
 `portfolio.json`:
 ```json
 {
   "coins": ["BTCUSD", "ETHUSD", "XRPUSD"],
   "strategies": [
-    {"name": "074-01.b1.d2_run-break-fade-steep-slide_1d", "bar": "1d", "weight": 0.2, "coins": "all"},
-    {"name": "092-01.e1.e1.e1_long-run-pause-continues_4h", "bar": "4h", "weight": 0.1, "coins": ["BTCUSD", "ETHUSD"]}
+    {"config": "strategies/074-01.b1.d2_run-break-fade-steep-slide_1d.json", "bar": "1d", "weight": 0.2},
+    {"config": "strategies/092-01.e1.e1.e1_long-run-pause-continues_4h.json", "bar": "4h", "weight": 0.1,
+     "coins": ["BTCUSD", "ETHUSD"]}
   ]
 }
 ```
-(`name` points to `strategies/<name>.json`; `"all"` = the run's coins; the pairs are every strategy on each of its
-coins.)
+- `coins`: the portfolio's coins (any number).
+- per strategy: `config` (path from `portfolio.json`'s folder), `bar` (1h, 4h, 1d), `weight`; `coins` optional, a
+  subset of the portfolio's coins (absent: all of them).
+- Launch: `python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode mock|paper|live --run NAME`.
+  At the first start, the run folder (`live_runs/<NAME>/`, as today) receives a copy of `portfolio.json` and the
+  configs, so a later edit of the originals changes nothing in a running run (the live branch's rule for its one
+  config).
 
-**The three modes** (the operator, 2026-12-03: "there should be 3 targets"), in `run.json`:
-| Mode | Prices | Orders | Clock | Used for |
-|---|---|---|---|---|
-| `mock` | recorded candles (files) | computed, filled by the mock exchange with the backtest's costs | simulated: a past month in hours | stage 5, and the tests |
-| `paper` | the exchange's, live | computed and recorded, **not sent** | real | stage 4's connectivity run |
-| `live` | the exchange's, live | sent | real | stage 6 |
-The same code in all three; only the source of prices, the receiver of orders and the clock change. This replaces the
-live branch's two settings (`target` real/test, `orders` on/off).
+**The three modes** (agreed), chosen in the command:
+| Mode | Prices | Orders | Clock |
+|---|---|---|---|
+| `mock` | recorded candles (files) | computed, filled by the mock with the backtest's costs | simulated: a past month in hours |
+| `paper` | the exchange's, live | computed and recorded, **not sent** | real |
+| `live` | the exchange's, live | sent | real |
 
-**How a research portfolio becomes this folder.** A small tool reads a portfolio version (its strategies and
-weights), finds each strategy's config as the research does (`common_record.find_plan`) and writes `portfolio.json`
-and `strategies/`; the coins are given to it (stage 3's choice). The folder is what trades; the bot never reads the
-research's folders while running.
+**How a research portfolio becomes this folder.** A small tool reads a research version (its strategies and
+weights), finds each strategy's config as the research does (`common_record.find_plan`) and its bar size (the plan's
+`data-bar`), and writes the folder; the coins are given to it (stage 3's choice).
 
-To discuss: the three files and their fields; whether the coins deserve a file of their own.
+Parked: the mock's own inputs (which recorded month, the start value): B.9.
 
 ### B.2 Market data and bars
 **What it is.** Each pair needs the completed candles of its coin at its bar size (1h, 4h, 1d), on the exchange it
@@ -336,7 +349,10 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | Q7: market orders | the operator | "Market order" |
 | 2026-12-03 | B.3: a run refuses to start when any pair is not warmed (the live branch's rule); the per-pair alternative parked | the operator | "I will go simple and refuse to start. We can park the topic" |
 | 2026-12-03 | B.6: rebalance by the backtest's rule: a coin when one of its pairs trades, every coin once a day at 00:00 UTC | the operator | "We should indeed follow the backtest rule" |
-| 2026-12-03 | B.1: the configuration split by business meaning; three modes: mock, paper (real prices, no orders), live | the operator | "split the file in relevant business meaning subfile. There should be 3 targets" |
+| 2026-12-03 | B.1: three modes: mock, paper (real prices, no orders), live (the split into several files replaced the same day, below) | the operator | "There should be 3 targets" |
+| 2026-12-03 | A.2: the slice (the coin's money, account ÷ N), the weight (a fixed part of the slice per strategy), each strategy deciding on its part as in its backtest, the account holding the sum per coin; its own card `02_slice.md` | the operator | "Clear"; "create a dedicated card for the slice" |
+| 2026-12-03 | The operator's remark on rule 5 (weight per box) sent to the research designer; not a stage 2 matter | the operator | "send it to the designer. Then we forget and continue" |
+| 2026-12-03 | B.1: no `run.json` (the exchange fixed in the code for now; the mode given at launch); strategy configs unchanged; one `portfolio.json` on top | the operator | "I don't think we need run.json ... the mod could be set at launch ... standard, simple" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
