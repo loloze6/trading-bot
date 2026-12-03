@@ -52,3 +52,15 @@ same way before comparing (the instance's own record is byte-identical to the en
   half a step per coin (BTC: about 5 USD at 100,000 USD; on a 10,000 USD account a 5 % day moves it 0.0025 %), and the
   netted fees only lower the account's costs.
 - P3, over the whole test: |the account's cumulative return − rule 6's| at most **0.005** (0.5 point).
+
+## Step 3: the `mock` mode (built 2026-12-03, while Tests 1 and 2 run)
+**What was built:** `live/portfolio_run.py`, `run_mock_mode` (the candles of every coin fetched once through the live
+function `kraken.fetch_completed_candles`, recorded in `candles/<COIN>.csv`, served hour by hour on a simulated clock;
+the same cycle and simulated account as `backtest`); the one-start code takes its candles from a function, so both
+modes share it; `live/proof/portfolio_proof.py` kind `replay` (the backtest engine on the recorded candles, its
+per-bar record against each instance's, byte for byte); `main.py run_portfolio --mode mock --days N`.
+**Proof so far:**
+| Check | Result |
+|---|---|
+| A real mock run: 2 strategies (074-01 daily, 018-05 hourly) on BTC and ETH, the last 10 days, Kraken Futures' candles (scratch run) | P1 4 of 4 records byte-identical on replay; P2 the largest gap left 0.474 of a step; P3 9 days, daily difference at most 0.000002, cumulative 0.0236 % against rule 6's 0.0234 %: PASS |
+| `tests/test_live_portfolio.py`: + a mock run offline (a fake Kraken serving the local hourly files; nothing served after the period's end; replay identical) | 12 passed |

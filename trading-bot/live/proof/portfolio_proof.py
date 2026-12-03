@@ -2,6 +2,7 @@
 
     python live/proof/portfolio_proof.py RUN_DIR research      # Test 1 (bars own, period windows)
     python live/proof/portfolio_proof.py RUN_DIR engine        # Test 2 (bars 1h, period continuous)
+    python live/proof/portfolio_proof.py RUN_DIR replay        # a mock run: the engine on its recorded candles
 
 P1, decisions. `research`: every instance's record, written as the research's chart file writes a record
 (strategy_designer_v2/steps_cards/04_backtest/helper/chart_files.py: coin, window, timestamp, close, forecast,
@@ -106,6 +107,49 @@ def p1_engine(run_dir, portfolio):
     return rows
 
 
+def p1_replay(run_dir, portfolio):
+    """The backtest engine on the session's recorded candles (as live/proof/replay_session.py does for one pair):
+    the same warm-up start (the backtest's day), cut-off and costs; its per-bar record against record.csv, byte for
+    byte."""
+    import logging
+    from core.backtester import BacktestEngine
+    from live.portfolio_run import warmup_start
+    from live.runner import build_book
+    cfg = {Path(s["config"]).stem: (Path(run_dir) / s["config"], s["bar"]) for s in portfolio["strategies"]}
+    iv = {"1h": 3600, "4h": 14400, "1d": 86400}
+    rows = []
+    for s, info in sessions(run_dir):
+        cutoff = pd.Timestamp(info["cutoff"])
+        for rec in sorted((s / "records").glob("*/*/record.csv")):
+            name, coin = rec.parent.parent.name, rec.parent.name
+            path, bar = cfg[name]
+            candles = pd.read_csv(s / "candles" / f"{coin}.csv", parse_dates=["timestamp"])
+            with tempfile.TemporaryDirectory() as tmp:
+                parts = build_book(path, coin, iv[bar], 3600, 1000.0, tmp, mode="backtest")
+                day = warmup_start(cutoff, parts["strategy"].required_bars, iv[bar])
+                data = candles[candles["timestamp"] >= pd.Timestamp(day)].reset_index(drop=True)
+                dm = parts.pop("data_manager")
+                engine = BacktestEngine(data_manager=dm, logger=logging.getLogger("trading_bot"),
+                                        candle_interval_seconds=iv[bar], test_mode=True, symbols=[coin],
+                                        initial_capital=1000.0, exchange="kraken",
+                                        warmup_cutoff_timestamp=cutoff, **parts)
+                engine.historical_data = {coin: data}
+                dm.historical_data = engine.historical_data
+                dm.initialize()
+                engine.simulate_on_loaded_data()
+                tracker = parts["portfolio_state_tracker"]
+                tracker.output_dir = tmp
+                theirs = Path(tracker.to_csv("replay.csv")).read_text(encoding="utf-8").splitlines()
+            ours = rec.read_text(encoding="utf-8").splitlines()
+            first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
+                         None if len(ours) == len(theirs) else min(len(ours), len(theirs)))
+            rows.append({"window": "mock", "strategy": name, "coin": coin, "bars": len(ours),
+                         "engine_bars": len(theirs), "identical": ours == theirs,
+                         "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
+                                                                         "engine": theirs[first][:200] if first < len(theirs) else None}})
+    return rows
+
+
 def p2(run_dir, portfolio_steps):
     worst = {}
     for s, info in sessions(run_dir):
@@ -148,7 +192,7 @@ def p3(run_dir, portfolio):
 def main(run_dir, kind, max_daily=None, max_cum=None):
     run_dir = Path(run_dir)
     portfolio = json.loads((run_dir / "portfolio.json").read_text(encoding="utf-8"))
-    p1 = p1_research(run_dir, portfolio) if kind == "research" else p1_engine(run_dir, portfolio)
+    p1 = {"research": p1_research, "engine": p1_engine, "replay": p1_replay}[kind](run_dir, portfolio)
     n_ok = sum(r["identical"] for r in p1)
     print(f"P1 decisions ({kind}): {n_ok} of {len(p1)} records identical")
     for r in [r for r in p1 if not r["identical"]][:10]:

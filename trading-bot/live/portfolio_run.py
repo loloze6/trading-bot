@@ -14,8 +14,9 @@ At the end of a start: every record closes its position and the account follows 
 Mode `backtest` (02_backtest_mode.md) is built here: the research's price files (local_data/kraken_<COIN>_<bar>.csv),
 a clock as fast as the machine, a simulated exchange account (live/sim_account.py). Its settings: bars `own` (each
 instance reads its own bar size, the research's input) or `1h` (every instance builds its bar from the hourly file, as
-live); period `windows` (the research's windows, each a start and a stop) or `continuous` (one start). `mock`, `paper`
-and `live` are to be built next (02_modes.md).
+live); period `windows` (the research's windows, each a start and a stop) or `continuous` (one start).
+Mode `mock` (02_mock_mode.md): the same, with the exchange's candles fetched once at the start (run_mock_mode).
+`paper` and `live` are to be built next (02_modes.md).
 
 Why this cannot leak: an instance receives a candle only once its whole period has passed (hour h feeds the candles
 ending at or before h); the portfolio reads the records after their decisions and fills at the hour's close.
@@ -84,19 +85,19 @@ def read_candles(coin, interval, fetch_interval, start_day, end_day):
     rows = dm.fetch_historical_data(coin, start_day, end_day, exchange="kraken")
     if rows is None or rows.empty:
         raise RunRefused(f"{coin}: no candles of {fetch_interval} s from {start_day} to {end_day} in local_data")
-    rows = rows.sort_values("timestamp").reset_index(drop=True)
-    rows["_end"] = pd.to_datetime(rows["timestamp"]) + datetime.timedelta(seconds=fetch_interval)
-    return rows
+    return _with_end(rows, fetch_interval)
 
 
 # ---- one start ---------------------------------------------------------------------------------------------------
 class Start:
     """One start of the portfolio: instances built and warmed, then the hourly cycle until the end, then the stop."""
 
-    def __init__(self, portfolio, account, steps, session_dir, cutoff, end_day, bars):
+    def __init__(self, portfolio, account, steps, session_dir, cutoff, candles, bars):
+        """`candles(coin, interval, fetch_interval, start_day)`: the completed candles of the coin from that day to
+        the start's end (backtest: the research's files; mock: the exchange's, fetched at the start)."""
         self.p, self.account, self.steps, self.dir = portfolio, account, steps, Path(session_dir)
-        self.cutoff, self.end_day, self.bars = pd.Timestamp(cutoff), end_day, bars
-        self.dir.mkdir(parents=True)
+        self.cutoff, self.bars = pd.Timestamp(cutoff), bars
+        self.dir.mkdir(parents=True, exist_ok=True)
         self.instances, self.rows, self.fed = [], {}, {}
         self.marks, self.mark_time = {}, {}
         self.scales = {}
@@ -108,7 +109,7 @@ class Start:
                 key = (c, s.interval, fetch, warmup_start(self.cutoff, inst.required_bars, s.interval))
                 try:
                     if key not in cache:
-                        cache[key] = read_candles(c, s.interval, fetch, key[3], end_day)
+                        cache[key] = candles(c, s.interval, fetch, key[3])
                 except Exception as e:   # a missing file or coverage: listed, the run refused below
                     refusals.append(f"{s.name} on {c}: {e}")
                     continue
@@ -223,7 +224,8 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
     summary = []
     for n, (label, start, end) in enumerate(plan, 1):
         session = run_dir / f"session_{n:02d}"
-        st = Start(p, account, steps, session, pd.Timestamp(start), end, bars)
+        st = Start(p, account, steps, session, pd.Timestamp(start),
+                   lambda c, iv, fetch, day, end=end: read_candles(c, iv, fetch, day, end), bars)
         info = {"mode": "backtest", "bars": bars, "period": period, "window": label, "commit": _commit(),
                 "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "total_at_start": account.total(st.marks),
@@ -239,4 +241,55 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
         f"- Bars: {bars}; period: {period} ({windows}); start value: {start_value}\n\n"
         "| Start | Session | Instances | Total at its end |\n|---|---|---|---|\n" + "\n".join(summary) + "\n",
         encoding="utf-8")
+    return run_dir
+
+
+def _with_end(rows, fetch_interval):
+    rows = rows.sort_values("timestamp").reset_index(drop=True)
+    rows["_end"] = pd.to_datetime(rows["timestamp"]) + datetime.timedelta(seconds=fetch_interval)
+    return rows
+
+
+def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=None, root=LIVE_RUNS):
+    """Mode `mock` (02_mock_mode.md): the last `days` completed days before `now`; every coin's completed hourly
+    candles fetched once through the live function (kraken.fetch_completed_candles) from the earliest warm-up start,
+    recorded in candles/<COIN>.csv, then served hour by hour on a simulated clock; a simulated account."""
+    from live import kraken
+    from strategies.main_strategy import AdvancedStrategy
+    now = pd.Timestamp(now if now is not None else kraken.utc_now())
+    end = now.floor("D")
+    cutoff = end - datetime.timedelta(days=int(days))
+    run_dir, p = prepare(portfolio_json, name, root)
+    missing = [c for c in p.coins if c not in steps]
+    if missing:
+        raise RunRefused(f"no exchange step for {missing}")
+    session = run_dir / "session_01"
+    (session / "candles").mkdir(parents=True)
+    first_day = min(warmup_start(cutoff, AdvancedStrategy(config_path=str(s.config)).required_bars, s.interval)
+                    for s in p.strategies)
+    hourly = {}
+    for c in p.coins:
+        rows = kraken.fetch_completed_candles(exchange, c, 3600, pd.Timestamp(first_day), end)
+        rows.to_csv(session / "candles" / f"{c}.csv", index=False, date_format="%Y-%m-%d %H:%M:%S")
+        hourly[c] = rows
+
+    def candles(c, interval, fetch, day):
+        rows = hourly[c][hourly[c]["timestamp"] >= pd.Timestamp(day)]
+        if rows.empty:
+            raise RunRefused(f"{c}: no candles from the exchange from {day}")
+        return _with_end(rows.copy(), fetch)
+
+    account = SimulatedAccount(start_value, p.coins)
+    st = Start(p, account, steps, session, cutoff, candles, "1h")
+    info = {"mode": "mock", "window": f"last {int(days)} days", "days": int(days), "cutoff": str(cutoff), "end": str(end), "commit": _commit(),
+            "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "total_at_start": float(start_value), "instances": len(st.instances), "steps": {c: steps[c] for c in p.coins},
+            "warm_up_bars": {f"{i.strategy.name}/{i.coin}": 2 * i.required_bars for i in st.instances}}
+    (session / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
+    st.run()
+    total = account.total(st.marks)
+    (run_dir / "summary.md").write_text(
+        f"# Portfolio run {name} (mode mock)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins\n"
+        f"- Period: the last {days} completed days; start value: {start_value}\n- Instances: {len(st.instances)}\n"
+        f"- Total at the end: {total:.2f}\n", encoding="utf-8")
     return run_dir

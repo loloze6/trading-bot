@@ -100,3 +100,43 @@ def test_a_small_run_reproduces_the_research(tmp_path):
     run = run_backtest_mode(folder / "portfolio.json", "small", "own", "windows", "w28", 10_000,
                             {"BTCUSD": 0.0001, "ETHUSD": 0.001}, root=tmp_path / "runs")
     assert proof(run, "research", 0.0005, 0.005)
+
+
+# ---- a small mock run: the exchange's candles served by a fake Kraken from the local hourly files ------------------
+class FakeKraken:
+    """fetch_ohlcv as Kraken answers it, from local_data/kraken_<COIN>_1h.csv, 2000 rows a page."""
+
+    def __init__(self):
+        import pandas as pd
+        self.df = {}
+        for c in ("BTC", "ETH"):
+            d = pd.read_csv(BOT / "local_data" / f"kraken_{c}USD_1h.csv",
+                            usecols=["timestamp", "open", "high", "low", "close", "volume"], parse_dates=["timestamp"])
+            d["ms"] = d["timestamp"].astype("int64") // 1_000_000
+            self.df[f"{c}/USD:USD"] = d
+
+    def fetch_ohlcv(self, symbol, timeframe, since=None, limit=2000):
+        d = self.df[symbol]
+        rows = d[d["ms"] >= since - since % 3_600_000].head(limit)
+        return rows[["ms", "open", "high", "low", "close", "volume"]].values.tolist()
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(600)
+def test_a_small_mock_run_replays_identically(tmp_path):
+    import pandas as pd
+    from live.portfolio_run import run_mock_mode
+    from live.proof.portfolio_proof import main as proof
+    folder = tmp_path / "pf"
+    (folder / "strategies").mkdir(parents=True)
+    doc = json.loads((V8 / "portfolio.json").read_text())
+    keep = [s for s in doc["strategies"] if Path(s["config"]).name.startswith(("074-01", "018-05"))]
+    for s in keep:
+        shutil.copyfile(V8 / s["config"], folder / s["config"])
+    (folder / "portfolio.json").write_text(json.dumps(dict(doc, coins=["BTCUSD", "ETHUSD"], strategies=keep)))
+    run = run_mock_mode(folder / "portfolio.json", "mock", 20, 10_000, {"BTCUSD": 0.0001, "ETHUSD": 0.001},
+                        FakeKraken(), now=pd.Timestamp("2025-06-10 13:27:11"), root=tmp_path / "runs")
+    candles = pd.read_csv(run / "session_01" / "candles" / "BTCUSD.csv", parse_dates=["timestamp"])
+    assert candles["timestamp"].max() + pd.Timedelta(hours=1) <= pd.Timestamp("2025-06-10")   # nothing after the end
+    assert proof(run, "replay", 0.0005, 0.005)

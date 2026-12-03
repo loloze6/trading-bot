@@ -38,7 +38,8 @@ Examples:
     parser.add_argument("--bars", choices=["own", "1h"], help="run_portfolio backtest: each its own bar size, or 1h")
     parser.add_argument("--period", choices=["windows", "continuous"], help="run_portfolio backtest: the period")
     parser.add_argument("--windows", help="run_portfolio backtest: research windows by number, e.g. w27-w30")
-    parser.add_argument("--start-value", type=float, help="run_portfolio backtest: the simulated account's start")
+    parser.add_argument("--start-value", type=float, help="run_portfolio backtest, mock: the simulated account's start")
+    parser.add_argument("--days", type=int, help="run_portfolio mock: the last N completed days")
 
     args = parser.parse_args()
 
@@ -51,18 +52,25 @@ Examples:
         elif args.function == "run_portfolio":
             if not (args.portfolio and args.run and args.mode):
                 parser.error("run_portfolio needs --portfolio, --run and --mode")
-            if args.mode != "backtest":
-                parser.error(f"mode {args.mode!r} is not built yet (live_preparation/02_modes.md): backtest first")
-            if not (args.bars and args.period and args.windows and args.start_value):
+            if args.mode not in ("backtest", "mock"):
+                parser.error(f"mode {args.mode!r} is not built yet (live_preparation/02_modes.md)")
+            if args.mode == "backtest" and not (args.bars and args.period and args.windows and args.start_value):
                 parser.error("mode backtest needs --bars, --period, --windows and --start-value")
+            if args.mode == "mock" and not (args.days and args.start_value):
+                parser.error("mode mock needs --days and --start-value")
             import logging
             from live import kraken, portfolio as pf
-            from live.portfolio_run import run_backtest_mode
+            from live.portfolio_run import run_backtest_mode, run_mock_mode
             from utils.logger import setup_logger
             setup_logger("trading_bot", "logs/portfolio_run.log", logging.WARNING, console=True)
             coins = pf.load(args.portfolio).coins
-            print(run_backtest_mode(args.portfolio, args.run, args.bars, args.period, args.windows,
-                                    args.start_value, kraken.instrument_steps(coins)))
+            ex = kraken.make_exchange("real", with_keys=False)
+            steps = kraken.instrument_steps(coins, ex)
+            if args.mode == "backtest":
+                print(run_backtest_mode(args.portfolio, args.run, args.bars, args.period, args.windows,
+                                        args.start_value, steps))
+            else:
+                print(run_mock_mode(args.portfolio, args.run, args.days, args.start_value, steps, ex))
         elif args.function == "live_check":
             from live.runner import check
             check(args.symbol or "BTCUSD")
