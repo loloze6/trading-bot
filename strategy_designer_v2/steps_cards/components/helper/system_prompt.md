@@ -50,6 +50,8 @@ classing: {"information": "<values of question 1 joined by ' + '>", "reading": "
 `by sign` is for a reading with a direction (a move, a level, a break): `direction` is +1 when its value grows with a
 rise, -1 when it grows with a fall; the config's sign then says trend or reversal. A reading without a direction names
 no source (`none (no direction)`, direction 0).
+For a setting added to an existing class, the classing line describes the class at the wish's settings: the code keeps
+the class's row and writes what differs as a rule on the new setting (e.g. `side=up:+1`).
 
 ## The class
 - `class <ClassName>(SubStrategyComponent):` with a docstring: the exact output on bar t as a formula, its range and

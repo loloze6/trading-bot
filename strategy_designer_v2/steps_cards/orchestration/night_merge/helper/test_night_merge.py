@@ -108,3 +108,22 @@ def test_the_same_change_on_both_sides_is_kept_once():
     fixed = base.replace("| `B` | 1 |", "| `B` | 2 |")
     merged, faults = nm.merge_lines(base, fixed, fixed.replace("| `C` | 1 |", "| `C` | 3 |"))
     assert faults == [] and merged == "| `A` | 1 |\n| `B` | 2 |\n| `C` | 3 |\n"
+
+
+def test_the_classing_is_merged_by_class_and_an_extended_class_row_merged():
+    """night20261203: r04's merge stopped on common/idea_category_components.csv (a conflict no rule covered). One row
+    per class: new rows from both sides kept, a row one side changed taken, an extended class's per-setting rules
+    joined; a column both sides changed differently stops; LF line endings."""
+    head = "component,in_strategy_configs,direction,direction_by_setting,why\r\n"
+    base = head + "A,6,-1,,a\r\nB,4,0,,b\r\nC,1,+1,,c\r\n"
+    ours = (head + "A,6,-1,side=up:+1,a\r\nB,4,0,,b\r\nC,1,+1,,c\r\nN1,0,+1,,n1\r\n").replace("\r\n", "\n")
+    theirs = head + "A,6,-1,extreme=low:-1,a\r\nB,5,0,,b\r\nN2,0,0,,n2\r\n"      # C removed, B's count changed
+    text, faults = nm.merge_rows(base, ours, theirs)
+    assert faults == [] and "\r" not in text
+    assert text.splitlines()[1:] == ["A,6,-1,side=up:+1;extreme=low:-1,a", "B,5,0,,b", "N1,0,+1,,n1", "N2,0,0,,n2"]
+    text, faults = nm.merge_rows(base, ours.replace("A,6,-1,", "A,0,+1,"), theirs)   # the r03 case: ours replaced A's
+    assert faults == [] and "A,0,+1,side=up:+1;extreme=low:-1,a" in text                # count and direction, theirs not
+    _, faults = nm.merge_rows(base, ours.replace("A,6,", "A,0,"), theirs.replace("A,6,", "A,7,"))
+    assert faults == ["row A: column in_strategy_configs changed on both sides ('0', '7')"]
+    _, faults = nm.merge_rows(base, head + "A,6,-1,,x\n", head + "A,6,-1,,y\n")
+    assert faults == ["row A: column why changed on both sides ('x', 'y')"]

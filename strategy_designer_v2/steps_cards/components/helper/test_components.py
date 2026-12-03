@@ -244,7 +244,7 @@ def test_a_built_class_gets_its_classing_row(tmp_path, monkeypatch):
     assert a["classing"]["information"] == "volume" and a["classing"]["source_of_return"] == "none (no direction)"
     text = "component,information,method,why\nAComponent,price,one rule,a\n"
     out = B.with_classing(text, {**a["classing"], "component": "AComponent", "information": "volume"})
-    assert out.count("AComponent") == 1 and "AComponent,volume" in out
+    assert out == text, "an existing class keeps its row as it is (one row per class)"
     assert B.with_classing(text, a["classing"]).splitlines()[-1].startswith("VolumeMeanRatioComponent,volume,one rule")
     comp, cat, specs = fake_files(tmp_path, monkeypatch)
     before = B.IC.CLASSING.read_text()
@@ -255,3 +255,27 @@ def test_a_built_class_gets_its_classing_row(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "suite", lambda python: (True, "suite ok"))
     ok, _ = B.build({**ANSWER, "classing": {**a["classing"], "component": "CComponent"}}, "python", WISH)
     assert ok and "CComponent,volume,one rule" in B.IC.CLASSING.read_text()
+
+
+def test_an_extended_class_keeps_its_row_and_its_new_setting_goes_in_the_per_setting_columns():
+    """night20261203: r03 extended FallCloseLocationComponent (side) and its build replaced the class's row (counts 6
+    -> 0, direction -1 -> +1, other words) and rewrote the file's line endings. The rule: one row per class; an
+    extended class keeps its row; the new setting's effect goes in the per-setting columns; LF line endings."""
+    cols = ("component,in_strategy_configs,in_regime_detector_configs,information,information_by_setting,reading,"
+            "source_of_return,direction,direction_by_setting,source_by_setting,signal_form,method,why")
+    text = (cols + "\r\nFallCloseLocationComponent,6,0,price,,move,by sign,-1,,,,several rules combined,"
+            "today's fall times how low the close sits in the bar\r\n")
+    model = {"component": "FallCloseLocationComponent", "in_strategy_configs": 0, "in_regime_detector_configs": 0,
+             "information": "price + volume", "information_by_setting": "", "reading": "move", "source_of_return": "by sign",
+             "direction": "+1", "direction_by_setting": "", "source_by_setting": "", "signal_form": "",
+             "method": "several rules combined", "why": "the day's rise times how near the close is to the high"}
+    old = 'class FallCloseLocationComponent(X):\n    def __init__(s):\n        s.parameters.get("vol_period")\n'
+    new = B.new_settings_of(old, "FallCloseLocationComponent", {"vol_period": 30, "side": "up"})
+    assert new == {"side": "up"}
+    out = B.with_classing(text, model, new)
+    assert "\r" not in out and out.count("FallCloseLocationComponent") == 1
+    assert out.splitlines()[1] == ("FallCloseLocationComponent,6,0,price,side=up:+volume,move,by sign,-1,side=up:+1,,,"
+                                   "several rules combined,today's fall times how low the close sits in the bar")
+    assert B.with_classing(out, model, new) == out, "the same build again changes nothing"
+    assert B.with_classing(text, {**model, "direction": "-1", "information": "price"}, new) == text.replace("\r\n", "\n")
+    assert B.new_settings_of("", "FallCloseLocationComponent", {"side": "up"}) == {}, "a new class: no setting is new"

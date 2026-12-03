@@ -126,7 +126,12 @@ The same for every component, by a standard harness the model does not write (`t
 - **a built class has its row in the components' classing** (`common/idea_category_components.csv`; the operator,
   2026-11-30, topic 59): the model's `classing:` line, each value from `common/idea_category.md`'s fixed lists, checked
   by code (`classing_of`), written with the class and undone with it (`with_classing`); so every new idea's category
-  (`common/idea_category_record.md`) can be read;
+  (`common/idea_category_record.md`) can be read. **One row per class** (2026-12-03, after night20261203's r03 replaced
+  two classes' rows): a new class adds its row at the end; a class given a new setting keeps its row as it is (its
+  counts, direction and words), and what the new setting changes is written as a rule on that setting in the row's
+  per-setting columns, as the file's format does (`side=up:+1` in `direction_by_setting`; `information_by_setting`;
+  `source_by_setting` when the row's source is "by setting"); the file is written with LF line endings, like every
+  other text file of the cards;
 - a class given a new setting: its output at the old defaults is unchanged on real data, and its output at the wish's
   settings differs, on real data, from the output without the new setting (rule 2);
 - **the bot's suite passes** (every existing component's and the engine's tests).

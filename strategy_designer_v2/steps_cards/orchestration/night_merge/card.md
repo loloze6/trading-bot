@@ -44,9 +44,17 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
    - For: every session adds rows; few edit the same row.
    - Without it: a session's rows lost, or two versions of one line kept (the catalogue's two counts).
 3. **The catalogue's class count:** derived, never merged: recomputed from the merged components file.
-4. **The register's books** (`register/books.json`): merged by key; a book both sessions changed differently stops the
+4. **The components' classing** (`common/idea_category_components.csv`, 2026-12-03): one row per class, keyed by its
+   class. A row one side added or changed takes that side's; a row one side removed (the other unchanged) goes; the
+   other side's new rows come after this side's. A row both sides changed (a class both extended, or both added) is
+   merged column by column: the per-setting columns (`*_by_setting`) as the union of both sides' rules, every other
+   column three-way; a column both changed differently stops the merge. Written with LF line endings.
+   - For: night20261203, r04's merge stopped on it (a conflict no rule covered): two runs each added rows and
+     rewrote the file's line endings.
+   - Without it: every night whose runs build components stops at this file.
+5. **The register's books** (`register/books.json`): merged by key; a book both sessions changed differently stops the
    merge.
-5. **The register's derived files** (every file under `register/` but its inputs: the books, `held.json`, the returns;
+6. **The register's derived files** (every file under `register/` but its inputs: the books, `held.json`, the returns;
    that is the pages, `matrix.csv`, the comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`,
    which first makes a book that is no longer a book of the register leave: `common/regime.md`, "A result of the regime
    in force").
@@ -89,7 +97,7 @@ Two defects of the script found by the replay and fixed before it passed: the re
 first stopped the merge) and the catalogue's count placeholder.
 
 ## Done when
-Its tests pass (`helper/test_night_merge.py`, 6) and the night 6 replay gives the hand-repaired files apart from the
+Its tests pass (`helper/test_night_merge.py`, 9) and the night 6 replay gives the hand-repaired files apart from the
 differences named above. Status: met 2026-11-25.
 
 ## What this function does not do
