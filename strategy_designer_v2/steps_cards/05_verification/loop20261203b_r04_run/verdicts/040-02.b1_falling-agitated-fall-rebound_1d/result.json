@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (in-regime, forecast > 0)",
+    "value": 0.0002829577154348023,
+    "statistic": {
+      "name": "slope t, day-clustered SE",
+      "value": 0.8936061803547494
+    },
+    "threshold": "confirm: slope t >= 2 and top-third mean excess > 0; reject: slope t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return, top third by forecast",
+    "value": 0.0037654195521694255,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0": 1187,
+    "distinct days": 576
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.894 (below 1), 576 cases (30 needed).",
+  "reading": "The coin's mean daily return is the mean of all its in-window next-day returns over all its windows; the slope is pooled OLS with intercept over all coins, t with day-clustered standard errors (CR1 small-sample factor); the top third is the n//3 sample bars with the largest forecast.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.894 (below 1), 576 cases (30 needed)",
+    "t_in_idea_direction": 0.8936061803547494,
+    "cases": 576
+  }
+}

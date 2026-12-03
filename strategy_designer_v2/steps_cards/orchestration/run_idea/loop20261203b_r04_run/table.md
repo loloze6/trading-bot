@@ -22,15 +22,16 @@ One row per idea run; every status is read from the step's own result file. Each
 | 040-02.d4_falling-agitated-fall-rebound | 040-02_agitated-fall-vs-swing-rebound | plan | no effect (+0.74) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 040-02.d4.c1_agitated-weak-day-rebound, 040-02.d4.c2_agitated-low-close-fall-rebound | 0.70 | 9.6 |
 | 032-01.b1_monthly-low-exhaustion-rebound | 032-01_monthly-low-break-cascade | plan | inconclusive (+1.05) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 032-01.b1.b1_monthly-low-rebound-all-coins | 0.66 | 9.4 |
 | 032-02.b1_monthly-low-rebound-more-coins | 032-02_monthly-low-exhaustion-rebound | plan | no effect (-0.63) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 032-02.b1.c1_monthly-low-ten-day-rebound, 032-02.b1.c2_range-bottom-ten-day-rise | 0.64 | 10.3 |
+| 040-02.b1_falling-agitated-fall-rebound | 040-02_agitated-daily-rise-next-day-giveback | plan | no effect (+0.89) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 040-02.b1.c1_swing-scaled-fall-two-day-rebound, 040-02.b1.c2_three-day-slide-next-day-rebound | 0.69 | 9.4 |
 
 ## Consumption
-18 ideas, 12.44 USD, 160.7 minutes in all.
+19 ideas, 13.13 USD, 170.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.51 | 7.5 |
-| step4_backtest | 0.00 | 121.7 |
-| step5_verdict | 3.10 | 10.8 |
+| step3_plan | 2.58 | 7.9 |
+| step4_backtest | 0.00 | 128.8 |
+| step5_verdict | 3.28 | 11.4 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
@@ -38,4 +39,4 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.b | 1.53 | 4.5 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.45 | 1.5 |
-| step7_7.c | 4.86 | 13.6 |
+| step7_7.c | 5.29 | 14.8 |

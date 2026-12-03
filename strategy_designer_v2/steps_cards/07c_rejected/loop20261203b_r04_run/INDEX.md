@@ -5,6 +5,7 @@
 039-01.d1_falling-agitated-forced-selling-rebound_1d: 1 ideas (2 explorations)
 039-02.d2_falling-market-low-close-rebound_1d: 2 ideas (2 explorations)
 040-01.d1_falling-agitated-fall-rebound_1d: 2 ideas (2 explorations)
+040-02.b1_falling-agitated-fall-rebound_1d: 2 ideas (2 explorations)
 040-02.d4_falling-agitated-fall-rebound_1d: 2 ideas (2 explorations)
 042-01.d1_lower-half-close-rebound_1d: 2 ideas (2 explorations)
 042-01.d2_down-day-low-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
