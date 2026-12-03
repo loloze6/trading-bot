@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar forward return on forecast (rising calm, forecast > 0, 5-bar grid)",
+    "value": 0.0014744344918908375,
+    "statistic": {
+      "name": "slope t, residual scores summed per day (day-clustered)",
+      "value": 1.3294565403600882
+    },
+    "threshold": "confirm if slope t >= 2 and top-third mean excess > 0; reject if slope t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return over top third of forecast > 0",
+    "value": 0.017937658069618227,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast above 0": 337,
+    "cases in the top third": 113,
+    "days of the cases": 192
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The top third is the cases with forecast at or above the 2/3 quantile of the cases' forecasts, the coin's mean 5-bar return is taken over every grid bar of all its windows, and the slope's t sums each day's (x - mean x) x residual products before squaring (day-clustered, with a G/(G-1) correction).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1731,
+    "in_regime": 1731,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.329 (not below 1), 113 cases (30 needed)",
+    "t_in_idea_direction": 1.3294565403600882,
+    "cases": 113
+  }
+}
