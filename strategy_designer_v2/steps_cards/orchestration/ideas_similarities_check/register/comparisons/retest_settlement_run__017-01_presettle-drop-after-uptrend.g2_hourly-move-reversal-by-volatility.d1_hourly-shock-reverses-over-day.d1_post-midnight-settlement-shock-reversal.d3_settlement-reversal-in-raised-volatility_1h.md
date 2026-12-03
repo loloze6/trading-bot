@@ -1,13 +1,15 @@
 # 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal.d3_settlement-reversal-in-raised-volatility_1h (retest_settlement_run, 1h, confirmed): what it shares with the paying books
 
-- Nearest relative: 031-01.b1.e2_wide-day-in-strong-run_1d (night6_indecision_run, 1d): share explained 0.01, same period, direction -, what is left +0.0872 % per period (t 2.62), on 1d, 2898 days in common
-- Nearest held book (paying, or in the portfolio): 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue_1h (retest_weekend_run, 1h): share explained 0.01, same period, direction -, what is left +0.0038 % per period (t 2.68), on 1h, 2918 days in common
+- Nearest relative: 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (loop20261203b_r05_run, 1d): share explained 0.01, same period, direction -, what is left +0.0860 % per period (t 2.59), on 1d, 2898 days in common
+- Nearest held book (paying, or in the portfolio): 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (loop20261203b_r05_run, 1d): share explained 0.01, same period, direction -, what is left +0.0860 % per period (t 2.59), on 1d, 2898 days in common
 - Against holding its coins: share explained 0.00, same period, direction +, what is left +0.0033 % per period (t 2.32), on 1h, 2918 days in common
 - Against its parent (the idea it repairs), 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal_1h: share explained 0.92, same period, direction +, what is left +0.0003 % per period (t 0.82), on 1h, 2918 days in common
 
 | Other held book | Run | Bar | Timeframe | Days in common | Share explained | Who leads | Direction | What is left per period (t) |
 |---|---|---|---|---|---|---|---|---|
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal_1h | retest_settlement_run | 1h | 1h | 2918 | 0.92 | same period | + | +0.0003 % (0.82) |
+| 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0860 % (2.59) |
+| 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0869 % (2.61) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue_1h | retest_weekend_run | 1h | 1h | 2918 | 0.01 | same period | - | +0.0038 % (2.68) |
 | 003-02_thin-volume-drop-rebounds.g1_heavy-volume-up-moves-continue_1d | volume_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0786 % (2.37) |
 | 031-01.b1.e2_wide-day-in-strong-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0872 % (2.62) |
@@ -45,6 +47,7 @@
 | 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.d1_nearness-with-rising-week.g2_falling-month-high-fades.g1_rising-month-weekly-momentum_1d | paying_rerun_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0839 % (2.52) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1h | 2918 | 0.00 | same period | + | +0.0034 % (2.38) |
 | 070-01.b1.b1.b1_deep-calm-decline-relief-fade_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.00 | new one period behind | + | +0.0715 % (2.13) |
+| 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.00 | new one period ahead | + | +0.0709 % (2.11) |
 | 031-01.b1.b1_wide-day-extends-run-more-coins_1d | night6_indecision_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0838 % (2.51) |
 | 031-02.b1.b1.b1.g1_wide-day-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0844 % (2.53) |
 | 070-01.g1.d1.b1_deep-slide-run-break-fade-more-coins_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.00 | new one period behind | + | +0.0723 % (2.15) |

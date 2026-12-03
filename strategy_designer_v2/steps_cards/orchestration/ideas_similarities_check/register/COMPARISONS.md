@@ -10,6 +10,9 @@
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d (1d) | 0.69 | same period | -0.0029 % (-0.47) | 0.12 |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d (1d) | 0.69 | same period | +0.0071 % (1.37) | 0.11 |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 032-02.b1.e1.e1.e1.e2.e1_tight-ranges-break-out-further_1d (1d) | 0.30 | same period | +0.0086 % (0.87) | 0.14 |
+| 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.79 | same period | +0.0147 % (1.70) | 0.05 |
+| 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d (1d) | 0.87 | same period | -0.0011 % (-0.17) | 0.03 |
+| 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.87 | same period | +0.0059 % (0.87) | 0.07 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h | night4_exhaustion_run | 4h | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.b1_break-size-in-ranges_4h (4h) | 0.79 | same period | -0.0003 % (-0.13) | 0.58 |
@@ -137,7 +140,7 @@
 | Book | Run | Bar | Nearest paying book | Share explained | Who leads | What is left per period (t) | Against holding: share explained |
 |---|---|---|---|---|---|---|---|
 | 017-05_settlement-move-reverses-after_1h | retest_settlement_run | 1h | 031-01.g1.d2_wide-low-close-in-volatile-coins_1d (1d) | 0.01 | same period | -0.1918 % (-10.97) | 0.00 |
-| 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal.d3_settlement-reversal-in-raised-volatility_1h | retest_settlement_run | 1h | 031-01.b1.e2_wide-day-in-strong-run_1d (1d) | 0.01 | same period | +0.0872 % (2.62) | 0.00 |
+| 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal.d3_settlement-reversal-in-raised-volatility_1h | retest_settlement_run | 1h | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.01 | same period | +0.0860 % (2.59) | 0.00 |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day.d1_post-midnight-settlement-shock-reversal_1h | retest_settlement_run | 1h | 031-02.b1.d1_sharp-fall-rebounds-in-turbulence_1d (1d) | 0.01 | same period | +0.0785 % (2.41) | 0.00 |
 | 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d | night20261203_r01_run | 1d | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d (1d) | 0.01 | new one period ahead | +0.0061 % (0.36) | 0.01 |
 | 017-02_presettle-rise-after-downtrend.g2_hourly-reversal-in-volatile-periods_1h | retest_settlement_run | 1h | 031-01.g1.d1_rebound-grows-with-volatility_1d (1d) | 0.01 | new one period ahead | -1.0500 % (-33.22) | 0.02 |
