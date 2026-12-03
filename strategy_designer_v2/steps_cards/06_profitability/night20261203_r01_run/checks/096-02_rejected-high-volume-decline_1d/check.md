@@ -1,0 +1,26 @@
+---
+backtest: 096-02_rejected-high-volume-decline_1d
+data: XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO as XRPUSD, ETHUSD, ZECUSD, CRVUSD, GRTUSD, DOGEUSD, TRXUSD, XMRUSD, INJUSD, BTCUSD, ADAUSD, ALGOUSD; 1d bars; windows research_2016, data use 2
+regime: rising agitated
+status: not profitable enough
+---
+| Measure | Value | Rule | Passed |
+|---|---|---|---|
+| Sharpe | -1.154 | above 0 | no |
+| Sharpe minus holding's Sharpe | -1.465 | above 0 | no |
+| Lowest Sharpe, one window left out | -1.418 | above 0 | no |
+| Calmar | -0.2808 | above 0.75 | no |
+| Trades per day | 0.06061 | at least 0.01 | yes |
+
+| Informative measure | Value |
+|---|---|
+| Daily standard deviation | 0.781 % |
+| Yearly return | -16.8 % (over 4.4 years) |
+| Days in a position | 14 % of the days of the regime |
+| Mean daily return, on days in a position | -33.79 bps |
+| Days of the regime | 16 % of the coins' days |
+| Periods of the regime | 99 |
+
+- Decided by: failed: Sharpe; Sharpe minus holding's Sharpe; Lowest Sharpe, one window left out; Calmar
+Record: `steps_cards/04_backtest/night20261203_r01_run/backtests/096-02_rejected-high-volume-decline_1d`
+Rule: `steps_cards/06_profitability/helper/rule.yaml`
