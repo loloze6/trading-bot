@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar forward return minus coin's mean 10-bar return on the forecast, in-regime grid bars",
+    "value": 0.0009216878646032,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 0.816970203151559
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 30 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "in-regime grid cases": 287,
+    "days": 132
+  },
+  "decided_by": "Slope with |t| < 2 (or t not computable) on 287 cases (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.817 (below 1), 287 cases (30 needed).",
+  "reading": "Situation = sign of the raw scaled_5d_move (5-day return sign from closes where it is missing) matching the forecast's sign on every nonzero-forecast bar; regime = regime_trend 'rising' and regime_agitation 'calm'; normal drift = mean 10-bar return on each coin's non-overlapping grid over all its windows; regression with an intercept, clustered-by-UTC-day standard errors with the CR1 small-sample factor; the count of 30 is the number of in-regime grid cases with a forward return.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3006,
+    "in_regime": 3006,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.817 (below 1), 287 cases (30 needed)",
+    "t_in_idea_direction": 0.816970203151559,
+    "cases": 287
+  }
+}

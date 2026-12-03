@@ -17,23 +17,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 102-01.b1_light-pullback-more-coins | 102-01_light-volume-pullback-resumes | plan | no effect (-0.07) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 102-01.b1.c1_light-pullback-resumes-slower, 102-01.b1.c2_shallow-pullback-keeps-rising; 7.g: no ideas: The volume-fade effect is absent (F1). The only pattern that comes near standing out after more than 12 angles is continuation near the 10-day high, which is at chance level and already held in rising calm long by several mapped strategies (F3). Nothing else separates from noise (F4), so no new idea on or off the theme is supported. | 1.03 | 13.6 |
 | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | 063-01.d2.e1.e1_calm-rise-strong-week-long | plan | inconclusive (+1.85) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e1.b1_calm-rise-week-strength-more-coins; 7.e: 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation, 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | 0.88 | 13.3 |
 | 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | 063-01.d2.e1.e1_calm-rise-strong-week-long | plan | inconclusive (+1.00) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e2.b1_calm-rise-big-day-more-coins, 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days; 7.e: 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days, 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 1.01 | 13.6 |
+| 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | plan | no effect (+0.82) | profitable enough | - | 7.c: 063-01.d2.e1.e1.e1.e1.c1_calm-uptrend-rise-only-continuation, 063-01.d2.e1.e1.e1.e1.c2_calm-uptrend-two-week-rise-continues, 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound; 7.e: 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation, 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation | 1.14 | 13.3 |
 
 ## Consumption
-13 ideas, 13.74 USD, 161.5 minutes in all.
+14 ideas, 14.88 USD, 174.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.31 | 6.9 |
-| step4_backtest | 0.00 | 106.6 |
-| step5_verdict | 2.23 | 7.5 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
+| step3_plan | 2.38 | 7.3 |
+| step4_backtest | 0.00 | 116.2 |
+| step5_verdict | 2.41 | 8.0 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
 | step7_7.g | 1.70 | 4.3 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 2.03 | 5.8 |
-| step7_7.e | 3.32 | 8.9 |
+| step7_7.e | 3.76 | 10.2 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.c | 2.15 | 5.7 |
+| step7_7.c | 2.60 | 7.0 |
 | common_record | 0.00 | 11.7 |
 | similarity_check | 0.00 | 0.1 |
 | portfolio_update | 0.00 | 2.9 |
