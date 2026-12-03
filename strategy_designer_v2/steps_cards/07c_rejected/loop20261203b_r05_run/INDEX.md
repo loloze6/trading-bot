@@ -3,6 +3,7 @@
 058-03.b1.d2_calm-rise-longer-hold_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 061-01.d1.d1_rising-calm-big-day-follow-through_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+063-01.d2.e1.e1.e2_calm-rise-big-day-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: 2 ideas (2 explorations)
 063-01.d2.e1_calm-rise-strong-week-continues_1d: 2 ideas (2 explorations)
 063-01.d2_rising-calm-big-day_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)

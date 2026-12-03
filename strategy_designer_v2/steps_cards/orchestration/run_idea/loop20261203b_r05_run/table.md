@@ -16,22 +16,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 102-02_thinning-pullback-volume-rebound | - | plan | no effect (+0.48) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 102-02.c1_light-pullback-volume-10-day-resumption, 102-02.c2_shallow-pullback-resumes-trend; 7.g: no ideas: Across the forecast, the brief's pullback-to-advance volume ratio, 16 bar features (on all cases and on pullbacks), weekdays, coins, windows and the book's best and worst days in rising calm, no pattern stands out beyond what about 32 tests on 188 cases would give by chance. The volume reading of pullbacks shows no graded resumption (F1, F2), so the theme's effect is not in this data. | 1.21 | 14.5 |
 | 102-01.b1_light-pullback-more-coins | 102-01_light-volume-pullback-resumes | plan | no effect (-0.07) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 102-01.b1.c1_light-pullback-resumes-slower, 102-01.b1.c2_shallow-pullback-keeps-rising; 7.g: no ideas: The volume-fade effect is absent (F1). The only pattern that comes near standing out after more than 12 angles is continuation near the 10-day high, which is at chance level and already held in rising calm long by several mapped strategies (F3). Nothing else separates from noise (F4), so no new idea on or off the theme is supported. | 1.03 | 13.6 |
 | 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength | 063-01.d2.e1.e1_calm-rise-strong-week-long | plan | inconclusive (+1.85) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e1.b1_calm-rise-week-strength-more-coins; 7.e: 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation, 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | 0.88 | 13.3 |
+| 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | 063-01.d2.e1.e1_calm-rise-strong-week-long | plan | inconclusive (+1.00) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e2.b1_calm-rise-big-day-more-coins, 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days; 7.e: 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days, 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 1.01 | 13.6 |
 
 ## Consumption
-12 ideas, 12.73 USD, 147.9 minutes in all.
+13 ideas, 13.74 USD, 161.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.23 | 6.6 |
-| step4_backtest | 0.00 | 96.2 |
-| step5_verdict | 2.07 | 7.0 |
+| step3_plan | 2.31 | 6.9 |
+| step4_backtest | 0.00 | 106.6 |
+| step5_verdict | 2.23 | 7.5 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.g | 1.70 | 4.3 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 1.66 | 4.8 |
-| step7_7.e | 2.93 | 7.7 |
-| step7_7.d | 0.00 | 0.1 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.b | 2.03 | 5.8 |
+| step7_7.e | 3.32 | 8.9 |
+| step7_7.d | 0.00 | 0.2 |
 | step7_7.c | 2.15 | 5.7 |
 | common_record | 0.00 | 11.7 |
 | similarity_check | 0.00 | 0.1 |
