@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 15-bar move per short case, short direction",
+    "value": 0.014243992803744322,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.919678325774695
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(|forecast| at signal, unusual move) > 0",
+    "value": -0.15424097349722868,
+    "passed": false
+  },
+  "counts": {
+    "cases": 92,
+    "separate days": 74
+  },
+  "reading": "A case is the first short bet (forecast magnitude rising >= 2 points from its lowest level since the last bet, reset to 0 after a flat or side change) in each 15-bar grid cell counted from each window's first row, with a full 15-bar forward return inside the window; normal drift is the coin's mean non-overlapping 15-bar return over all its windows; the t is the day-clustered t with a G/(G-1) correction; forecast size is |forecast| at the signal bar; the situation check counts an active bar as agreeing when the raw scaled 10-day return is <= -1 and the forecast is negative.",
+  "status": "no effect",
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.920 (below 1), 92 cases (30 needed).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 361,
+    "in_regime": 361,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.920 (below 1), 92 cases (30 needed)",
+    "t_in_idea_direction": 0.919678325774695,
+    "cases": 92
+  }
+}
