@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return of the short cases, signed for the short side",
+    "value": -0.00025808625991704474,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": -0.15053349208881897
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of signed next-day excess return on abs(forecast)",
+    "value": -0.0008116904830600531,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 774,
+    "cases": 1653
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.151 (below 1), 774 cases (30 needed).",
+  "reading": "Situation = regime_trend 'falling' and regime_agitation 'calm' and recorded push (recomputed from prices where not recorded) >= 1.0 with forecast < 0; the t is the day-clustered t (deviations from the mean summed per UTC day, with a G/(G-1) correction); the plan's 'fewer than 30 case days' is reported as not observable as the workflow requires; cases on a window's last bar have no next-day return and are left out.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 1654,
+    "in_regime": 1654,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.151 (below 1), 774 cases (30 needed)",
+    "t_in_idea_direction": -0.15053349208881897,
+    "cases": 774
+  }
+}

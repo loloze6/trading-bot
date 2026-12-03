@@ -1,0 +1,140 @@
+[
+  {
+    "idea": "096-01_close-near-mean-from-below",
+    "backtest": "096-01_close-near-mean-from-below_1d",
+    "parent": null,
+    "cost": 0.8755,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.a": "no ideas: The idea could not be observed because the config's short-only cap zeroes its graded component, which leaves 0 stronger-half cases; the data is not the cause. The plan needs 30 cases per half (60 in total) and the data already gave 1,146 grid cases on 12 coins. More coins, folds or another bar size (of the brief's coins only BTC, ADA, XMR, AAVE, DOGE, XRP, INJ and LTC are available) would still give 0 stronger-half cases until step 3 rebuilds the forecast so that closeness to the mean grades the short."
+    },
+    "finished_at": "2026-12-03T00:09:07Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1217,
+        "seconds": 47.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 357.3
+      },
+      "step5_verdict": {
+        "usd": 0.1781,
+        "seconds": 33.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.5757,
+        "seconds": 73.0
+      }
+    }
+  },
+  {
+    "idea": "060-02_falling-calm-low-to-close-fade",
+    "backtest": "060-02_falling-calm-low-to-close-fade_1d",
+    "parent": null,
+    "cost": 0.6741,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.15)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "060-02.c1_close-location-next-day-fade"
+    },
+    "finished_at": "2026-12-03T00:17:42Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0975,
+        "seconds": 30.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 383.5
+      },
+      "step5_verdict": {
+        "usd": 0.174,
+        "seconds": 31.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.4026,
+        "seconds": 66.3
+      }
+    }
+  }
+]

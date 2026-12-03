@@ -1,0 +1,79 @@
+## forecast<0 bars vs my cases
+fc<0 in regime    230
+push>=1           189
+both              189
+
+## clustered, cases vs non-cases vs all regime
+             n   days  mean_x_%  t_clustered
+case H1  189.0  131.0 -0.573310    -1.680508
+non H1   614.0  359.0 -0.243219    -1.124057
+all H1   928.0  486.0 -0.200804    -1.068929
+case H3   58.0   39.0 -1.253390    -1.238623
+non H3   204.0  117.0 -0.889514    -1.409765
+all H3   306.0  160.0 -0.618865    -1.163162
+case H5   39.0   26.0 -1.738139    -0.822956
+non H5   117.0   69.0 -1.678820    -1.682250
+all H5   181.0   96.0 -1.068963    -1.143888
+
+## Welch case minus non H1
+diff_%   -0.330092
+t        -0.983005
+
+## without LTC: caseall H1
+          n   days  mean_x_%  t_clustered
+case   98.0   90.0  0.027785     0.070532
+non   317.0  274.0 -0.180143    -0.790056
+all   489.0  391.0  0.003186     0.015777
+
+## all regime by coin H1 clustered
+            n   days  mean_x_%  t_clustered
+coin                                       
+ADAUSD   21.0   21.0  1.063931     0.889429
+BTCUSD  291.0  291.0 -0.220755    -1.045172
+LTCUSD  439.0  439.0 -0.428028    -2.007847
+XMRUSD  118.0  118.0  0.098180     0.276023
+XRPUSD   59.0   59.0  0.540165     1.137640
+
+## slope x1 on push (cases)
+slope_%     -0.720826
+t           -1.478232
+n          189.000000
+
+## up days by close location H1
+                   n   days  mean_x_%  t_clustered
+hi                                                
+up close high  306.0  202.0 -0.409838    -1.489168
+up close low    65.0   58.0 -0.460429    -0.576889
+
+## up days by close location H3
+                   n  days  mean_x_%  t_clustered
+hi                                               
+up close high  103.0  68.0 -0.430063    -0.560203
+up close low    18.0  15.0 -1.368519    -0.537915
+
+## body (close-open, vol units) quintile H1
+         n   days  mean_x_%  t_clustered
+bq                                      
+0.0  162.0  106.0  0.320749     0.703554
+1.0  158.0  124.0 -0.350739    -0.976048
+2.0  162.0  134.0 -0.469646    -1.545985
+3.0  160.0  131.0 -0.958553    -2.411978
+4.0  161.0  111.0 -0.153946    -0.431007
+
+## body quintile H3
+        n  days  mean_x_%  t_clustered
+bq                                    
+0.0  45.0  30.0 -0.279375    -0.190632
+1.0  57.0  44.0 -1.722872    -1.517925
+2.0  53.0  44.0 -0.994756    -0.939177
+3.0  57.0  48.0 -0.325825    -0.335934
+4.0  50.0  34.0 -1.441758    -1.290150
+
+## cases by year H1
+         n  days  mean_x_%  t_clustered
+day                                    
+2016  11.0  11.0 -0.655396    -1.809657
+2018  90.0  56.0 -0.767288    -1.329465
+2019  43.0  30.0 -0.523903    -0.666539
+2020  28.0  21.0 -0.168327    -0.329358
+2021  17.0  13.0 -0.285258    -0.370823
