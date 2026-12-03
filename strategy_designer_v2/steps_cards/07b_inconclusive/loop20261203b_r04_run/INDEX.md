@@ -1,5 +1,6 @@
 032-01.b1_monthly-low-exhaustion-rebound_1d: 1 ideas (2 explorations)
 032-02.b1_monthly-low-rebound-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+033-01.d2.d3_agitated-decline-low-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 033-01.d2_falling-agitated-fall-rebound_1d: 2 ideas (2 explorations)
 034-01.b2_falling-agitated-fall-rebound_1d: 2 ideas (2 explorations)
 037-02.d2_falling-agitated-sweep-rebound_1d: 2 ideas (2 explorations)

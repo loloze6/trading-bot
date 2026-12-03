@@ -1,5 +1,6 @@
 032-01.b1_monthly-low-exhaustion-rebound_1d: inconclusive (fit: exact) [main: 0.0208202; t of the mean, cases summed per day 1.04576; cases 62, distinct days 46]
 032-02.b1_monthly-low-rebound-more-coins_1d: no effect (fit: exact) [main: -0.00655858; Welch t -0.630763; cases on the grid across all coins and windows 53, other falling agitated grid bars 735]
+033-01.d2.d3_agitated-decline-low-close-rebound_1d: no effect (fit: adapted) [main: 0.00018227; t of weighted mean (deviations summed per day) 0.075241; active bars 1194, days 574]
 033-01.d2_falling-agitated-fall-rebound_1d: inconclusive (fit: exact) [main: 0.000319758; slope t (day-clustered) 1.11768; in-regime fall-day cases 1187, distinct days 576]
 034-01.b2_falling-agitated-fall-rebound_1d: inconclusive (fit: exact) [main: 0.000319758; slope t (day-clustered) 1.11671; cases (bars with a forecast above 0) 1187, days 576]
 037-02.d2_falling-agitated-sweep-rebound_1d: inconclusive (fit: exact) [main: 0.00336878; t of the weighted mean, cases summed per day 1.30044; days with forecast > 0 (in regime) 576, cases 1182]

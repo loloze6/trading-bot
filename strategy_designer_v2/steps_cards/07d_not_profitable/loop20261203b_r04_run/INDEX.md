@@ -1,5 +1,6 @@
 032-01.b1_monthly-low-exhaustion-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 032-02.b1_monthly-low-rebound-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+033-01.d2.d3_agitated-decline-low-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 033-01.d2_falling-agitated-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 034-01.b2_falling-agitated-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 037-02.d2_falling-agitated-sweep-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)

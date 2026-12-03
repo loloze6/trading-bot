@@ -1,5 +1,6 @@
 032-01.b1_monthly-low-exhaustion-rebound_1d: not profitable enough [Sharpe 0.1829; Sharpe minus holding's Sharpe -0.5285; Calmar 0.1188]
 032-02.b1_monthly-low-rebound-more-coins_1d: not profitable enough [Sharpe -0.1264; Sharpe minus holding's Sharpe -0.8378; Calmar -0.105]
+033-01.d2.d3_agitated-decline-low-close-rebound_1d: not profitable enough [Sharpe -0.6968; Sharpe minus holding's Sharpe -1.408; Calmar -0.3264]
 033-01.d2_falling-agitated-fall-rebound_1d: not profitable enough [Sharpe -0.1304; Sharpe minus holding's Sharpe -0.8418; Calmar -0.1382]
 034-01.b2_falling-agitated-fall-rebound_1d: not profitable enough [Sharpe -0.1304; Sharpe minus holding's Sharpe -0.8418; Calmar -0.1382]
 037-02.d2_falling-agitated-sweep-rebound_1d: not profitable enough [Sharpe 0.1371; Sharpe minus holding's Sharpe -0.5744; Calmar 0.01592]
