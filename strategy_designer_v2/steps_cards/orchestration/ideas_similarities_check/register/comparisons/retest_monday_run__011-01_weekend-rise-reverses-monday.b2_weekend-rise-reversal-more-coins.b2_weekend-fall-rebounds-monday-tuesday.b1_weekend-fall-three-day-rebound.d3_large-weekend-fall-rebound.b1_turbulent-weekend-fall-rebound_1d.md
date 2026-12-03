@@ -115,6 +115,8 @@
 | 058-02.b1.b2.b1.b2.b1_calm-rising-range-position_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0227 % (2.34) |
 | 013-03_breakout-above-high-continues.g1_near-30-day-high-continuation_1d | night_013_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0260 % (2.69) |
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0242 % (2.50) |
+| 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0272 % (2.88) |
+| 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0276 % (2.92) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2898 | 0.01 | same period | - | +0.0258 % (2.66) |
 | 026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h | retest_weekend_run | 1h | 1d | 2898 | 0.00 | same period | + | +0.0234 % (2.41) |
 | 031-01.g1.d2_wide-low-close-in-volatile-coins_1d | night6_indecision_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0277 % (2.83) |
@@ -144,6 +146,7 @@
 | 070-01.b1.b1.b1_deep-calm-decline-relief-fade_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0258 % (2.66) |
 | 045-01_rising-market-late-week-gain_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0249 % (2.56) |
 | 025-02_deeper-fall-bigger-giveback.b1_deeper-fall-bigger-giveback-more-coins.b1_bounce-fades-in-monthly-fall_1d | night4_fallingbounce_run | 1d | 1d | 2898 | 0.00 | new one period behind | + | +0.0251 % (2.56) |
+| 102-03_absorbed-probe-below-range_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.00 | same period | + | +0.0284 % (2.99) |
 | 026-03_weekend-reversal-exceeds-weekday.b1_midweek-moves-continue-into-weekend_1h | night4_weekend_run | 1h | 1d | 2898 | 0.00 | same period | - | +0.0254 % (2.62) |
 | 031-01.g1_weekly-gains-carry-into-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0251 % (2.58) |
 | 031-01.g1.g1.d1_midweek-gain-lifts-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0251 % (2.58) |

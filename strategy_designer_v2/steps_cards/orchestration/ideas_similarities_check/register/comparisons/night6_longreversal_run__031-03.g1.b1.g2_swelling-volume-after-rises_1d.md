@@ -88,8 +88,10 @@
 | 038-02_rising-market-range-scaled-continuation_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.21 | same period | + | +0.0520 % (2.44) |
 | 003-02_thin-volume-drop-rebounds.g1_heavy-volume-up-moves-continue_1d | volume_run | 1d | 1d | 2898 | 0.20 | same period | + | +0.0719 % (3.35) |
 | 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.g1_heavy-volume-selloff-next-day-rebound_1d | brief_absorption_run | 1d | 1d | 2898 | 0.19 | same period | + | +0.0502 % (2.33) |
+| 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.18 | same period | + | +0.0628 % (2.80) |
 | 022-01_learned-combined-signal-score.d2_four-week-momentum-alone.b1_four-week-momentum-more-coins_1d | paying_rerun_run | 1d | 1d | 2898 | 0.18 | same period | + | +0.0472 % (2.18) |
 | 023-01_flat-range-top-reverts-down.d1_flat-top-reverts-after-rise.b1_range-top-continues-in-risers_1d | night4_range_run | 1d | 1d | 2898 | 0.18 | same period | + | +0.0479 % (2.21) |
+| 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.17 | same period | + | +0.0684 % (3.03) |
 | 023-01_flat-range-top-reverts-down.d2_30-day-trend-continues-five-days.b1_trend-continuation-more-coins.b2_building-trend-continues-five-days_1d | night4_range_run | 1d | 1d | 2898 | 0.17 | same period | + | +0.0499 % (2.29) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.17 | same period | + | +0.0546 % (2.50) |
 | 067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d | replay_night9_chopmonth_run | 1d | 1d | 2898 | 0.16 | same period | + | +0.0534 % (2.44) |
@@ -121,6 +123,7 @@
 | 032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-lean_1d | night7c_chopreversal_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0620 % (2.66) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d1_heavy-weekend-extends-week_1h | retest_weekend_run | 1h | 1d | 2898 | 0.04 | same period | + | +0.0606 % (2.58) |
 | 013-03_breakout-above-high-continues.g1_near-30-day-high-continuation_1d | night_013_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0714 % (3.04) |
+| 102-03_absorbed-probe-below-range_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.03 | same period | + | +0.0742 % (3.04) |
 | 077-03.d1_choppy-agitated-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0617 % (2.61) |
 | 029-03_close-below-breakout-bar-low.d1_failed-breakout-after-small-run-up_1d | short_1d_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0809 % (3.43) |
 | 026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h | retest_weekend_run | 1h | 1d | 2898 | 0.03 | same period | + | +0.0636 % (2.69) |
