@@ -21,7 +21,7 @@ are theirs?**
 | A run | `run_brief --target-box auto`, then `loop` (`--budget`) | a brief's ideas through steps 3 to 7, then the next idea by `select_next`, until the budget |
 | Joining runs | `night_merge` | each run's branch merged into the working branch; the register rebuilt; `update.py` called |
 | A version | `combine/helper/update.py` | a new version when the candidates or the rules change; then its analysis |
-| The direction | `portfolio_analysis` (`direction.json`) | the box (regime x side) with the most money left on the weak windows (`common/direction.md`, by money since 2026-12-02) |
+| The direction | `portfolio_analysis` (`direction.json`) | the box (regime x side) with the most money left on every window, the days step 6 judges a book on (`common/direction.md`, by money since 2026-12-02, on every window since 2026-12-03; the weak windows shown beside, not in the score) |
 | Sessions | the designer's session starts others (`create_session`) | each run on its own branch; records pushed every 20 minutes (lesson of 2026-11-29) |
 
 **The paper simulation (2026-12-02), from the 63 past runs with 5 ideas or more** (`orchestration/run_idea/*/table.md`,
