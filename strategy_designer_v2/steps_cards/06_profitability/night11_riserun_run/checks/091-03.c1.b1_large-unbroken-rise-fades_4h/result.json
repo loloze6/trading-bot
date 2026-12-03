@@ -1,0 +1,60 @@
+{
+  "status": "not profitable enough",
+  "measures": [
+    {
+      "measure": "sharpe_min",
+      "label": "Sharpe",
+      "value": -0.5257234089082553,
+      "threshold": 0.0,
+      "comparison": "above",
+      "passed": false
+    },
+    {
+      "measure": "sharpe_vs_hold_min",
+      "label": "Sharpe minus holding's Sharpe",
+      "value": -1.8155973533783492,
+      "threshold": 0.0,
+      "comparison": "above",
+      "passed": false
+    },
+    {
+      "measure": "avg_daily_return_min",
+      "label": "Mean daily return, on days in a position",
+      "value": -0.0009940088587653546,
+      "threshold": 0.0005,
+      "comparison": "at least",
+      "passed": false
+    },
+    {
+      "measure": "leave_one_window_out_sharpe_min",
+      "label": "Lowest Sharpe, one window left out",
+      "value": -0.7750067369554512,
+      "threshold": 0.0,
+      "comparison": "above",
+      "passed": false
+    },
+    {
+      "measure": "calmar_min",
+      "label": "Calmar",
+      "value": -0.17835301981565266,
+      "threshold": 0.75,
+      "comparison": "above",
+      "passed": false
+    },
+    {
+      "measure": "trade_frequency_min",
+      "label": "Trades per day",
+      "value": 0.5174395989108355,
+      "threshold": 0.01,
+      "comparison": "at least",
+      "passed": true
+    }
+  ],
+  "decided_by": "failed: Sharpe; Sharpe minus holding's Sharpe; Mean daily return, on days in a position; Lowest Sharpe, one window left out; Calmar",
+  "informative": {
+    "daily_standard_deviation": 0.01316445617710771,
+    "yearly_return": -0.15119446845628393,
+    "years": 9.93,
+    "share_of_days_in_a_position": 0.36443791329904485
+  }
+}

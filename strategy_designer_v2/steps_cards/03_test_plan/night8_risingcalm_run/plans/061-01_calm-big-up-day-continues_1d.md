@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's one-day rise against the std of its daily returns over the past 30 days, in a calm market -> kept: the 1-day return over the 30-day std, signed; the calm profile is added by code.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's measure, and the test asks whether the next 5 days follow it in proportion.
 Forecast: One component, `VolatilityScaledReturnComponent` (`period` 1, `vol_period` 30, `lag` 0, `vol_lookback` 1). It gives today's return divided by the std of the last 30 daily returns, today's included. It is standardised over its past 60 values (min 20), so a usual-sized day reads about ±10, capped at ±20. The forecast is positive after an up day and negative after a down day, and it grows linearly with the day's size in swing units. It is 0 only on a flat day. The code keeps the book flat outside the calm profile.
 Config: 061-01_calm-big-up-day-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Sample the bars with a nonzero forecast at positions 0, 5, 10, … of each window. Regress each bar's 5-bar forward return, minus that coin's mean 5-bar return over all its windows, on the forecast (`post_pipeline_value`). Pool the coins, sum the deviations of cases on the same day, and read the t of the slope.

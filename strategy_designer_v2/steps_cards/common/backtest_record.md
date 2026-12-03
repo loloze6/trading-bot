@@ -17,6 +17,12 @@ Bars, one row per bar, in time order:
 - `total_portfolio_value`: the book's value at the bar's close, before the trade; `postRebalance_total_value`: after
   the trade and its fee.
 - `regime`: the regime the regime detector chose on that bar (exists on every bar).
+- `regime_trend`, `regime_agitation` (written by step 4, after the engine): the coin's regime at the bar's close, by
+  the method the record's `run.md` names (`- Regime method:`; common/regime.md): the trend (`rising`, `falling`,
+  `choppy`, `unknown`) and the agitation (`agitated`, `calm`, `unknown`). They exist on every bar, whether or not the
+  idea names a regime, and use only closes up to the bar's close. **They are the regime of the bar: a measure or a
+  check never computes a regime from prices; it reads these two columns.** (Not the same as `regime` above, which is
+  the regime detector's slot.)
 - `debug_info.components.<id>.last_history_value`: the raw value of the config's component `<id>` (after its history
   transforms, before the others); `debug_info.components.<id>.post_pipeline_value`: after all its transforms.
   **Limits:** only the components of the config's `strategies` are recorded, under their ids, and only on the bars

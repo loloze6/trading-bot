@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-day excess return on case forecast",
+    "value": -0.000832669396239682,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": -0.6346667816030901
+    },
+    "threshold": "slope > 0 with t >= 2 (and supporting difference > 0) to confirm; slope < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "cases minus far-below (>=5% under 20-day high) rises, mean 5-day excess return",
+    "value": 0.009071481248025802,
+    "passed": true
+  },
+  "counts": {
+    "cases": 133,
+    "distinct days": 114,
+    "far-below rises": 138
+  },
+  "decided_by": "The slope's |t| is below 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.635 (below 1), 133 cases (30 needed).",
+  "reading": "Situation = close equal to the highest close of the last 20 bars of its window (today included) with a positive one-day rise (recorded rise_sd > 0, else close above previous close) and a positive forecast; active bars without 20 bars of window history are left out of the check; a case is the first bet (forecast rise of >= 2 points from its lowest long level since the last bet, from 0 after flat) in each 5-bar grid cell from each window's first row, regressed with an intercept and day-clustered t; the supporting rises are bars in choppy calm with a positive return, close <= 95% of the 20-bar closing high and price-recomputed rise/30-day-std within the cases' min-max of the same recomputed value, read once per 5-bar grid cell; minimum counts not reached give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 288,
+    "in_regime": 288,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.635 (below 1), 133 cases (30 needed)",
+    "t_in_idea_direction": -0.6346667816030901,
+    "cases": 133
+  }
+}

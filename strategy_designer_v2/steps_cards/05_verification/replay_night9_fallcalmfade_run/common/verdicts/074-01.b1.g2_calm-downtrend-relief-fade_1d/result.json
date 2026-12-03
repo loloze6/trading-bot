@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9849372384937238,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed next-day excess return on short bars",
+    "value": 0.0021597506356679794,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.1281990731489342
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days; reject: mean < 0 with t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "slope of short-signed excess return on raw depth value",
+    "value": 0.0031033498149588097,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 475,
+    "cases": 1230
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed) with at least 30 case-days.",
+  "reading": "Situation checked from closes inside each window (close > previous close, and the two closes before each below their predecessor), active bars in a window's first 3 rows left out as unverifiable; next-day return inside the window; the coin's mean daily return over all its windows; t clusters the cases of one calendar day (deviations summed per day, days as units); case-days = distinct UTC days with a case; slope by ordinary least squares of the short-signed excess on the raw depth value.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 1239,
+    "in_regime": 1239,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.128 (not below 1), 475 cases (30 needed)",
+    "t_in_idea_direction": 1.1281990731489342,
+    "cases": 475
+  }
+}

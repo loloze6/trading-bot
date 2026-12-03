@@ -1,0 +1,56 @@
+{
+  "status": "not profitable enough",
+  "measures": [
+    {
+      "measure": "sharpe_min",
+      "label": "Sharpe",
+      "value": 0.4918530027296222,
+      "threshold": 0.0,
+      "comparison": "above",
+      "passed": true
+    },
+    {
+      "measure": "sharpe_vs_hold_min",
+      "label": "Sharpe minus holding's Sharpe",
+      "value": 0.1139764155041425,
+      "threshold": 0.0,
+      "comparison": "above",
+      "passed": true
+    },
+    {
+      "measure": "leave_one_window_out_sharpe_min",
+      "label": "Lowest Sharpe, one window left out",
+      "value": 0.30983681565897314,
+      "threshold": 0.0,
+      "comparison": "above",
+      "passed": true
+    },
+    {
+      "measure": "calmar_min",
+      "label": "Calmar",
+      "value": 0.2274493793920595,
+      "threshold": 0.75,
+      "comparison": "above",
+      "passed": false
+    },
+    {
+      "measure": "trade_frequency_min",
+      "label": "Trades per day",
+      "value": 0.17904389657245942,
+      "threshold": 0.01,
+      "comparison": "at least",
+      "passed": true
+    }
+  ],
+  "decided_by": "failed: Calmar",
+  "informative": {
+    "daily_standard_deviation": 0.016256793689599425,
+    "yearly_return": 0.11060243716542706,
+    "years": 5.62,
+    "share_of_days_in_a_position": 0.7760072158749248,
+    "mean_daily_return_on_days_in_a_position": 0.0005393342856979754,
+    "regime": "falling",
+    "share_of_days_of_the_regime": 0.37959370006847754,
+    "regime_periods": 126
+  }
+}

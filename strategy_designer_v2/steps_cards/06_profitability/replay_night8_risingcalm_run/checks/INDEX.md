@@ -1,0 +1,6 @@
+061-01.d2_rising-calm-up-day-continuation_1d: profitable enough [Sharpe 1.316; Sharpe minus holding's Sharpe 0.204; Calmar 1.613]
+061-01.g1.d1.d1_calm-big-rise-convex-follow-through_1d: profitable enough [Sharpe 0.8445; Sharpe minus holding's Sharpe 0.3997; Calmar 0.8318]
+061-01.g1.d1.d2.d2_calm-large-breakout-continues_1d: profitable enough [Sharpe 1.07; Sharpe minus holding's Sharpe 0.625; Calmar 1.278]
+061-01.g1.d1.d2.d3_calm-big-rise-longer-hold_1d: profitable enough [Sharpe 0.9358; Sharpe minus holding's Sharpe 0.491; Calmar 0.8413]
+061-01.g1.d1.d2_calm-big-rise-near-highs_1d: profitable enough [Sharpe 1.001; Sharpe minus holding's Sharpe 0.5561; Calmar 1.014]
+061-01.g1_choppy-calm-day-follow-through_1d: profitable enough [Sharpe 0.9506; Sharpe minus holding's Sharpe 0.5058; Calmar 0.9677]

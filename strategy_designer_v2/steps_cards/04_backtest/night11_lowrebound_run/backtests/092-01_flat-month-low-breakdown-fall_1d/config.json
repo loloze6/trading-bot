@@ -1,0 +1,140 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "range_pos",
+        "class": "strategies.strategy_components.DonchianBreakoutComponent",
+        "params": {
+          "period": 30,
+          "scaling_factor": 1.0,
+          "source": "close",
+          "form": "position",
+          "exclude_current": 0
+        }
+      }
+    ],
+    "vetoes": [],
+    "rules": [
+      {
+        "regime": "mean_reversion",
+        "any_of": [
+          [
+            {
+              "id": "range_pos",
+              "op": "lte",
+              "value": -0.8
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "mean_reversion": {
+        "components": [
+          {
+            "id": "short_base",
+            "class": "strategies.strategy_components.BuyAndHoldStrategy",
+            "params": {},
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "max": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ret_down",
+            "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+            "params": {
+              "comparison_period": 30
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "max": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ret_up",
+            "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+            "params": {
+              "comparison_period": 30
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "max": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 5
+  }
+}

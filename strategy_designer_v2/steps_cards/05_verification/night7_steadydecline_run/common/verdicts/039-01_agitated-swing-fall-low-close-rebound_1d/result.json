@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9946374706736677,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day return minus coin mean, on forecast, forecast > 0, day-summed cases",
+    "value": 0.00011123973815691138,
+    "statistic": {
+      "name": "t of the OLS slope",
+      "value": 1.2781969020455104
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book mean daily return before costs minus gain from market's rise",
+    "value": 0.0003802557861600971,
+    "passed": true
+  },
+  "counts": {
+    "days with a positive forecast": 2105,
+    "days in the regression": 2086
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Situation = raw FallCloseLocation value > 0 on a bar whose close is below the previous close (first bar of a window judged on the raw value alone) with regime not 'chop', long side; same-day cases are summed into one case by summing their forecasts and their excess next-day returns, then an OLS slope with intercept is fitted across days; the 100-day minimum counts distinct days with any coin's forecast above 0; the book's return before costs is the position held times the coin's next-bar return, averaged over coins each day.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.278 (not below 1), 2086 cases (30 needed)",
+    "t_in_idea_direction": 1.2781969020455104,
+    "cases": 2086
+  }
+}

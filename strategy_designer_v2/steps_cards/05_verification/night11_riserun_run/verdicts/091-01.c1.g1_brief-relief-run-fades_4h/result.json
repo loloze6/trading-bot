@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9995815024063611,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 18-bar move in the short direction per case",
+    "value": 0.0025418827708561264,
+    "statistic": {
+      "name": "t of the mean, cases of a day taken together",
+      "value": 0.866438932776134
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 (and brief-minus-long difference > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, runs <= 2 minus runs 3-4 (Welch t)",
+    "value": 0.011182821065547327,
+    "passed": true,
+    "welch_t": 2.1962966917508844
+  },
+  "counts": {
+    "cases": 1227,
+    "distinct days": 655,
+    "cases after runs of 1-2 bars": 850,
+    "cases after runs of 3-4 bars": 290
+  },
+  "decided_by": "Inconclusive: the main t is between -2 and 2 (or not computable) and no reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.866 (below 1), 290 cases (30 needed).",
+  "reading": "A case is a short bet (forecast magnitude rising by >= 2 from its lowest level since the last bet), the first one per 18-bar grid cell of each window; the day-clustered t sums deviations per UTC day of the signal bar with a D/(D-1) correction; groups use run.last_history_value at the signal bar (<= 2 versus 3-4); minimum counts not reached give 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.866 (below 1), 290 cases (30 needed)",
+    "t_in_idea_direction": 0.866438932776134,
+    "cases": 290
+  }
+}

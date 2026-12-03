@@ -1,0 +1,5 @@
+031-01.g1_sharp-drop-next-day-bounce_1d: inconclusive (fit: exact) [main: 0.000298394; day-clustered t of slope 2.12105; bars with forecast > 0 27715, distinct days 3287]
+031-03.g1.b1.d2.e2.g1.g1_reversal-scaled-by-volatility-excess_1d: inconclusive (fit: exact) [main: 6.32069e-05; OLS t of the slope 2.91202; bars with a non-zero forecast 46185, bars in the slope 45882]
+031-03.g1.b1.d2.e2.g1.g2_fade-during-volatility-bursts_1d: inconclusive (fit: exact) [main: 7.5624e-05; OLS slope t 3.28707; bars with a non-zero forecast 55085, bars in regression 55178]
+031-03.g1.b1.d2.e2.g1_xmr-next-day-move-reversal_1d: inconclusive (fit: exact) [main: 0.000114228; t of the mean 1.22912; bars with a non-zero position 54941, bars in the main measure 55178, bars with z < 0 27715, bars with z > 0 27370]
+031-03.g1.b1.g2_swelling-volume-after-rises_1d: confirmed (fit: adapted) [main: 0.00425612; slope t, clustered by day 2.29165; grid cases in the regime 1797, grid cases with forecast above 0 977, days of the regime grid cases 231]

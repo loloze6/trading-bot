@@ -1,5 +1,7 @@
 # Step card 7.e: Profitable but not proven (2026-11-12)
 
+(Line card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
+
 ## Business objective
 **Establish what a profitable book really earns from when the idea behind it was not shown real, and propose the idea it captures.**
 
@@ -20,10 +22,10 @@ Two things. Whether the gain comes from something else than the idea: the market
 ## What it proposes
 The idea the book actually captures, when the findings show one.
 
-The line is given the profile map (`../orchestration/ideas_similarities_check/register/PROFILE_MAP.md`,
-`../common/market_profile.md`; the operator, 2026-11-25, next steps 1q): it looks first for discoveries in the market
-profiles the map shows empty or thin, names the profile a pattern lives in, and does not write as a discovery an idea
-the map already lists in the same profile. Why: on night 7, 29 of 70 discoveries were the next-day rebound after a fall,
+The line is given the regime map (`../orchestration/ideas_similarities_check/register/REGIME_MAP.md`,
+`../common/regime.md`; the operator, 2026-11-25, next steps 1q): it looks first for discoveries in the market
+regimes the map shows empty or thin, names the regime a pattern lives in, and does not write as a discovery an idea
+the map already lists in the same regime. Why: on night 7, 29 of 70 discoveries were the next-day rebound after a fall,
 already held, and 31 of the 51 confirmed books were that one effect.
 
 Each idea is marked `theme: on` (on the brief's theme) or `theme: discovery` (off it; `../common/theme.md`). A

@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-removed 5-day forward return on the dist_high forecast",
+    "value": 0.0016190304035595682,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.515519267090641
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting difference negative; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "most-negative third minus nearest-0 third, drift-removed 5-day return (Welch t)",
+    "value": -2.045007862042795,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 1140,
+    "distinct days": 408
+  },
+  "decided_by": "the slope's t lies between -2 and 2",
+  "reading": "choppy profile read as the config's strategy regime 'unknown'; drift is the coin's mean 5-bar return over all grid cells of all its windows; the slope t uses day-clustered (CR1) standard errors; the thirds are the n//3 cases with the lowest forecast and the n//3 with the highest (nearest 0), ties kept in record order.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.516 (not below 1), 1140 cases (30 needed)",
+    "t_in_idea_direction": 1.515519267090641,
+    "cases": 1140
+  }
+}

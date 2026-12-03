@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.990546218487395,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-signed excess return on nonzero-forecast bars",
+    "value": 0.006587349977840442,
+    "statistic": {
+      "name": "t of the mean (cases summed per day)",
+      "value": 1.956633893548244
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short-signed excess on |forecast|",
+    "value": 0.0002532803983475033,
+    "passed": true
+  },
+  "counts": {
+    "cases": 950,
+    "distinct days": 337
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The run break is recomputed from in-window closes (up close after at least two down closes, falling back on a positive recorded run_depth raw value on the first three bars of a window) and the falling-agitated profile is read from the recorded regime being 'mean_reversion' since the 365-day volatility percentile cannot be rebuilt from ~120-bar windows; the main value is the mean per case, its t is the ordinary t of the per-day sums, and the slope is an OLS of per-case short-signed excess on absolute forecast.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.957 (not below 1), 950 cases (30 needed)",
+    "t_in_idea_direction": 1.956633893548244,
+    "cases": 950
+  }
+}

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 27e35f604dd2
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, agitated market, the day trades below its lowest price of the past 30 days but closes back above it -> kept: the profile line holds the market, and a regime detector rule holds the pierce-and-reclaim of the prior 30-day low.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the book is short only on reclaimed 30-day-low days in the named profile, sized by the idea's own nearness, so its 5-day result is the idea's claim.
 Forecast: The forecast is flat on every bar except days whose low pierces the lowest low of the prior 30 days while the close ends back above it. A detector rule on `ReclaimedPriorLowPierceDepthComponent`(30) > 0 selects those days. On them, `PriorLowReclaimInRangeComponent` (period 30, form "nearness") gives 1 − (close − low30)/(high − low). This is near 1 when the close sits just above the pierced low and shrinks as the close climbs toward the day's high. The value is standardised over its past 500 stored values (min 120), because the history is mostly zeros between events and a 60-bar window would often give 0 on a real event. It is then negated, so the forecast is always short and larger the weaker the reclaim. Deep-nearness days can reach the −20 cap. The profile (falling agitated) is added by code.
 Config: 054-04_weak-reclaim-low-continuation_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The unusual move of the cases, in the short direction. A case is a short bet (the forecast falls by at least 2 points), read once per 5-bar grid cell. The unusual move is the coin's 5-day return from the case bar's close minus the coin's normal 5-day drift over all windows. Its t uses the cases of one day taken together.

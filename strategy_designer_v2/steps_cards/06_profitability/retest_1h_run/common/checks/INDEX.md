@@ -1,0 +1,1 @@
+013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.g1_deep-drawdown-rebound-in-downtrends.g1_two-week-momentum-continuation.g1_momentum-continuation-in-uptrends_1h: profitable enough [Sharpe 1.265; Sharpe minus holding's Sharpe 0.2104; Calmar 1.289]

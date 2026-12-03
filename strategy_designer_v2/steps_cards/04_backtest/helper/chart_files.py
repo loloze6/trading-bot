@@ -1,11 +1,12 @@
 """Chart files of a backtest record: the two small files the run viewer draws a backtest from (operator, 2026-11-17).
 
-  python chart_files.py RECORD [--local]  writes RECORD/chart_bars.csv.gz and RECORD/chart_trades.csv.gz (with --local:
+  VENV_PYTHON chart_files.py RECORD [--local]  writes RECORD/chart_bars.csv.gz and RECORD/chart_trades.csv.gz (with --local:
                                           chart_bars.local.csv.gz and chart_trades.local.csv.gz)
-  python chart_files.py --backfill        writes them for every backtest that has its windows' files on disk, under the
+  VENV_PYTHON chart_files.py --backfill        writes them for every backtest that has its windows' files on disk, under the
                                           name its worth gives; prints the counts
 
-chart_bars.csv.gz: coin, window, timestamp, close, forecast, position, value: one row per bar of every window
+chart_bars.csv.gz: coin, window, timestamp, close, forecast, position, value, and the record's regime columns
+regime_trend, regime_agitation when its bars hold them (common/regime.md, the regime's contract): one row per bar of every window
 (position = postRebalance_current_allocation, value = postRebalance_total_value; 6 significant digits, forecast 2
 decimals). chart_trades.csv.gz: coin, window, entry_time, exit_time, direction, entry_price, exit_price,
 realized_return (the trade's net return in percent, after fees). Written beside run.md.
@@ -26,6 +27,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[1]
 BAR_COLS = ["timestamp", "close", "forecast", "postRebalance_current_allocation", "postRebalance_total_value"]
+REGIME_COLS = ["regime_trend", "regime_agitation"]   # common/regime.py, COLUMNS: written by step 4 in every record since 2026-11-30
 
 
 def g6(x):
@@ -48,11 +50,17 @@ def write(record, local=False):
     files = sorted(record.glob("*/w*/bars.csv.gz"), key=lambda p: (p.parts[-3], int(p.parent.name[1:])))
     if not files:
         return 0, 0
+    with gzip.open(files[0], "rt") as fh:
+        regime = set(REGIME_COLS) <= set(fh.readline().strip().split(","))   # a record made before 2026-11-30: none
+    if regime:
+        bars[0] += "," + ",".join(REGIME_COLS)
+    cols = BAR_COLS + (REGIME_COLS if regime else [])
     for f in files:
         coin, w = f.parts[-3], f.parent.name
-        d = pd.read_csv(f, usecols=BAR_COLS)[BAR_COLS]       # usecols keeps the file's own order: put them in ours
-        for t, c, fc, p, v in d.itertuples(index=False):
-            bars.append(f"{coin},{w},{t},{g6(c)},{'' if fc != fc else f'{float(fc):.2f}'},{g6(p)},{g6(v)}")
+        d = pd.read_csv(f, usecols=cols)[cols]       # usecols keeps the file's own order: put them in ours
+        for t, c, fc, p, v, *rg in d.itertuples(index=False):
+            bars.append(f"{coin},{w},{t},{g6(c)},{'' if fc != fc else f'{float(fc):.2f}'},{g6(p)},{g6(v)}"
+                        + "".join(f",{x}" for x in rg))
         tj = f.parent / "trades.json.gz"
         for x in (json.loads(gzip.decompress(tj.read_bytes())) if tj.exists() else []):
             trades.append(f"{coin},{w},{x.get('entry_time')},{x.get('exit_time')},{x.get('side')},"
@@ -106,4 +114,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

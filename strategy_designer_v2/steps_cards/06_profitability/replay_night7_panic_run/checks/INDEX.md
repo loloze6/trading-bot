@@ -1,0 +1,5 @@
+038-01_rising-market-scaled-rally-continuation_1d: profitable enough [Sharpe 1.187; Sharpe minus holding's Sharpe 0.6254; Calmar 1.029]
+038-02_rising-market-range-scaled-continuation_1d: profitable enough [Sharpe 1.206; Sharpe minus holding's Sharpe 0.6448; Calmar 1.093]
+045-01_rising-market-late-week-gain_1d: profitable enough [Sharpe 1.185; Sharpe minus holding's Sharpe 0.624; Calmar 1.194]
+047-01_falling-agitated-scaled-fall-rebound_1d: profitable enough [Sharpe 1.321; Sharpe minus holding's Sharpe 0.2597; Calmar 2.016]
+051-01_falling-agitated-scaled-fall-next-day-rebound_1d: profitable enough [Sharpe 1.294; Sharpe minus holding's Sharpe 0.2324; Calmar 1.468]

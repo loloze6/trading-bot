@@ -65,6 +65,14 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
    - For: telling a refusal written before a component was added from one written with it.
    - Used by: the components step's unblocking rule (`../components/card.md`).
    - Without it: an idea refused for a component that exists would be unblocked and refused again without end.
+6. **regime-method:** the regime's method, declared once for the strategy (`../common/regime.md`, the regime's contract,
+   rule 1; 2026-11-30): its name and its settings, `standard {"trend": {"mean": 200, "hold": 20}, "agitation": {"swing":
+   90, "year": 365, "hold": 20}}` today (`common/regime.py`, `method_text`), on every plan, whether its idea names a
+   regime or not. The regime's components in the config are built from these settings.
+   - For: the one place that says how this strategy's bars are put in regimes.
+   - Used by: step 4 (it computes each bar's regime by this method and writes it in the record).
+   - Without it: each later step would have to decide the regime's rule for itself (before 2026-11-30, step 5's
+     programs did, 424 of 466 with the old rule).
 
 **Body, from the model:**
 
@@ -86,13 +94,15 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
    - Without it: nothing to run.
    - **Sizing, added by code, the same for every plan** (operator, 2026-11-13; the engine's `strategies.sizing` block, as in v1): the forecast stays the signal, capped at ±20; the allocation is forecast ÷ 10 × target ÷ the coin's realised volatility over the last 60 days (in bars of the bar size), capped at 2×, the target being a 2 % daily move (0.382 a year). A more volatile coin gets a smaller position. The model does not write it.
    - **The holding period, added by code, the same rule for every plan** (operator, 2026-11-19 and 20; `../common/forecast.md`, point 7): `strategies.min_holding_bars` = the plan's horizon in bars (field 10), so each bet the forecast makes is held for the idea's horizon; never written by the model (`helper/make_test_plan.py`, `add_holding`). Checked on 2026-11-21: in all 214 plans with it, it equals the horizon.
-   - **The idea's market profile, built by code** (operator, 2026-11-24; topic 49, `../common/market_profile.md`): for
-     an idea with a `profile:` line (its trend, its agitation or both), the code adds the profile to the regime
-     detector: `profile_trend` (`PriceEvolutionComponent`, 60 days) and/or `profile_swing`
-     (`VolatilityPercentileRegimeComponent`, 30 days ranked over 365, no smoothing), and one veto for each condition the
-     bar does not meet, sending it to a regime with no position. The model writes the forecast as if the profile were
-     not there. The plan says so in a `Profile:` line. Why: a profile is part of the idea, fixed before its test, built
-     the same way for every idea (topic 44, P10 pilot: a profile chosen after the results repeats in 50 % of cells).
+   - **The idea's regime, built by code** (operator, 2026-11-24; topic 49, `../common/regime.md`): for
+     an idea with a `regime:` line (its trend, its agitation or both), the code adds the regime to the regime
+     detector: `regime_trend` (`MovingAverageAgeComponent`, period 200 days, `max_bars` 20 days) and/or `regime_agitation`
+     (`VolatilityMedianAgeComponent`, `vol_period` 90 days, `lookback_period` 365 days, `max_bars` 20 days; B23,
+     2026-11-29, `common/regime.py`), and one veto for each condition the
+     bar does not meet, sending it to a regime with no position. The model writes the forecast as if the regime were
+     not there. The plan says so in a `Regime:` line. The components' settings are the declared method's (header
+     field 6, `regime-method`). Why: a regime is part of the idea, fixed before its test, built
+     the same way for every idea (topic 44, P10 pilot: a regime chosen after the results repeats in 50 % of cells).
    - **The brief's side, enforced by code** (operator, 2026-11-22; topic 45, `../runs/SHORT_1D_RUN.md`): for a brief
      whose `side` is "short only", every strategy component's transforms end with `clip` `max` 0; for "long only", `clip`
      `min` 0; the combined forecast is a weighted mean of the components, so it keeps the side. Any other side adds
@@ -129,6 +139,8 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
     run_log*.txt               the logs of real runs
     NNN-KK_short-name_<bar>.md one test plan per idea and bar size
     NNN-KK_short-name_<bar>_config.json   its config (plans only)
+    NNN-KK_short-name_<bar>_category.json the idea's category, written by code from the config (plans only; since
+                                          2026-11-30, `common/idea_category_record.md`)
   validation/reading.md        the reading of the exercise that validated this card
   full_data_run/, hourly_run/, validation_run/   the plans of named runs
 ```

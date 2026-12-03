@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 18-bar excess return over coin mean (forecast < 0 grid cases)",
+    "value": 0.0001073607930587304,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed together",
+      "value": 0.027598214677294185
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and corr > 0; reject: t <= -2; fewer than 100 cases: not observable"
+  },
+  "supporting_check": {
+    "name": "correlation of |forecast| with short-direction excess return",
+    "value": 0.023582020405125977,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1212,
+    "days": 448
+  },
+  "decided_by": "t between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.028 (below 1), 1212 cases (30 needed).",
+  "reading": "Cases are grid bars 0, 18, 36, ... of each window with forecast < 0 and a full 18-bar forward return in the window, the coin's mean is the mean of its non-overlapping 18-bar grid returns over all its windows, days are UTC dates of the case bar (clustered t with G/(G-1) correction), and the falling profile is read from the recorded regime ('unknown' = not vetoed to chop).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.028 (below 1), 1212 cases (30 needed)",
+    "t_in_idea_direction": 0.027598214677294185,
+    "cases": 1212
+  }
+}

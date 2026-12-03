@@ -233,3 +233,30 @@ night7c_rangefail_run | 032-02.b1.e1.e2_unextended-breakouts-keep-rising_1d | Br
 night7c_rangefail_run | 032-01.b1.b1.e2_small-breaks-follow-through_1d | BreakProximityAboveHigh | cannot build: no answer passed the checks after 3 attempts
 night7c_rangefail_run | 032-02.b1.e1.e1.e1.e3_first-break-short-follow-through_1d | BreakoutMarginProximityComponent | built: BreakoutMarginProximityComponent {"period": 60}
 night7c_chopreversal_run | 032-03_reversal-grows-with-choppiness_1d | ChopWeightedScaledReversal | built: ChoppinessWeightedScaledReversalComponent {"er_period": 30, "period": 7, "vol_period": 30}
+night9_fallcalmfade_run | 070-01.b1.b1_calm-decline-depth-fade_1d | PriorDownRunLossOnUpClose | built: PriorDownRunLossOnUpCloseComponent {"base": "percent", "max_bars": 30, "window": 30}
+night9_fallcalmfade_run | 074-01.b1_falling-deep-run-break-fade_1d | PriorDownRunLossInUsualMoves | built: PriorDownRunLossOnUpCloseComponent {"base": "std", "window": 30}
+night9_fallcalmfade_run | 070-01.g1_calm-decline-long-run-break_1d | DownRunLengthBeyondFirstOnUpCloseComponent | built: PriorDownRunOnUpCloseComponent {"form": "beyond_first", "max_bars": 30}
+night9_fallcalmfade_run | 074-01.g1_falling-agitated-scaled-run-break-fade_1d | PriorDownRunLossInUsualMovesComponent | exists: PriorDownRunLossOnUpCloseComponent {"base": "usual_moves", "window": 30}
+night9_fallcalmfade_run | 070-01.b1.g1_calm-decline-depth-fade_1d | PriorDownRunLossInUsualMovesOnUpClose | built: PriorDownRunLossOnUpCloseComponent {"base": "usual_moves", "exclude_current": 1, "window": 20}
+night9_fallcalmfade_run | 070-01.b1.g2_falling-market-depth-fade_1d | PriorDownRunLossOnUpCloseInUsualMovesComponent | exists: PriorDownRunLossOnUpCloseComponent {"base": "usual_moves", "exclude_current": 1, "window": 20}
+night9_fallcalmfade_run | 074-01.b1.d2.g1_up-run-break-dip-rebound_1d | PriorUpRunGainOnDownCloseComponent | built: PriorDownRunLossOnUpCloseComponent {"base": "usual_moves", "exclude_current": 1, "max_bars": 30, "side": "up", "window": 30}
+night9_fallcalmfade_run | 074-01.b1.d1.g1_falling-market-rally-break-rebound_1d | PriorUpRunOnDownCloseComponent | built: PriorDownRunOnUpCloseComponent {"side": "up"}
+night9_fallcalmfade_run | 070-01.g1.d1_deep-slide-calm-run-break-fade_1d | RunBreakDepthComponent | built: ScaledFallTimesBrokenDownRunComponent {"max_bars": 30, "period": 20, "vol_period": 20}
+night9_chopstretch_run | 076-01_agitated-wide-high-close-fades_1d | CloseAboveLowInMeanRangesComponent | built: BreakoutInMeanRangesComponent {"base_exclude_current": 0, "base_period": 20, "extreme": "low", "high_current": 1, "period": 1, "side": "above", "source": "high"}
+night9_chopstretch_run | 076-01.b1.b1.b1_falling-agitated-wide-close-fade_1d | CloseAboveMidRangeInMeanRanges | built: CloseFromMidRangeInMeanRangesComponent {"base_period": 20}
+night9_fallcalmwide_run | 077-03_choppy-agitated-close-position-reversal_1d | ScaledCloseOffMidRange | built: CloseOffMidRangeInUsualMovesComponent {"vol_period": 30}
+night9_chopmonth_run | 077-03_agitated-high-close-later-rise_1d | LaggedCloseLocationInRangeComponent | built: CloseLocationInRangeComponent {"lag": 1, "reference": "low"}
+a4_research_run | 060-01.b1.g1_quiet-day-next-fade_1d | ScaledMoveSmallnessComponent | built: ScaledMoveSmallnessComponent {"vol_period": 20}
+night10_fallcalmlong_run | 089-01_calm-decline-up-volume-share_1d | UpDayVolumeShare | built: UpDayVolumeShareComponent {"form": "share", "period": 20}
+night10_fallcalmlong_run | 089-02_calm-decline-up-down-volume-ratio_1d | UpDownDayMeanVolumeRatio | built: UpDownMeanVolumeRatioComponent {"form": "ratio", "period": 20}
+night10_fallcalmlong_run | 089-03_calm-decline-thinning-down-volume_1d | DownDayVolumeFadeRatio | built: DownBarVolumeFadeComponent {"base_period": 20, "short_period": 10}
+night10_fallcalmlong_run | 089-03_calm-decline-thinning-down-volume_1d | DownDayVolumeFadeRatio (the same component; its base window B is the comparison) | measures | exists: DownBarVolumeFadeComponent {"base_period": 20, "short_period": 10}
+night10_fallcalmlong_run | 089-01.c1_calm-decline-down-volume-exhaustion_1d | DownToUpDayMeanVolumeRatio | exists: UpDownMeanVolumeRatioComponent {"form": "log", "period": 20}
+night10_fallcalmlong_run | 089-04.c1_heavy-up-day-volume-rebounds_1d | UpDayVolumeToUsualVolumeComponent | built: UpDayVolumeShareComponent {"base": "mean_volume", "base_period": 60, "period": 20}
+night10_fallcalmshort_run | 086-01_down-day-volume-share-drift_1d | DownDayVolumeShareComponent | built: DownDayVolumeShareComponent {"form": "share", "period": 10}
+night10_fallcalmshort_run | 060-02_falling-calm-low-to-close-fade_1d | CloseAboveLowInUsualMovesComponent | built: VolatilityScaledDistanceFromHighComponent {"base": "close", "exclude_current": 0, "extreme": "low", "period": 1, "source": "high", "vol_period": 30}
+night10_fallcalmshort_run | 086-02_down-up-volume-ratio-drift_1d | DownUpVolumeSkewComponent | built: DownUpVolumeSkewComponent {"form": "centred", "period": 20}
+night10_fallagishort_run | 048-01_falling-agitated-wide-rise-giveback_1d | ScaledRiseRangeMultiple | built: ScaledFallRangeMultipleComponent {"lag": 0, "period": 1, "scale": "std", "side": "up", "window": 30}
+night10_fallagishort_run | 086-01_upper-shadow-further-fall_1d | UpperWickInMeanRangesComponent | built: UpperWickComponent {"base_period": 30, "exclude_current": 0, "relative_to": "mean_range"}
+night10_fallagishort_run | 086-02_rejected-rise-share-fall_1d | OpenRiseGivebackShare | built: OpenRiseGivebackShareComponent {}
+night11_riserun_run | 091-03_one-sided-rise-share-reverses_4h | UpBarShareOfRiseComponent | built: UpBarShareOfRiseComponent {"period": 6}

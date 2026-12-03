@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's one-day fall against its 30-day daily swing, in an agitated market -> kept: the one-day return divided by the 30-day std of daily returns, falls only; the agitated profile is added by code
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's scaled fall itself, held over its three-day horizon inside its agitated profile.
 Forecast: One indicator: the day's return divided by the standard deviation of the last 30 daily returns (VolatilityScaledReturnComponent, period 1, vol_period 30). It is standardised against its own past 60 values, sign-flipped, and clipped at 0. The forecast is positive only on days that closed down, and it grows linearly with the fall measured in usual daily moves. It is 0 on up or flat days, so the book is long only. Code keeps the book flat outside the agitated profile.
 Config: 036-01_agitated-scaled-fall-three-day-rebound_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: The cases are the bars with forecast > 0 on the non-overlapping 3-bar grid of each window. For each case, take the coin's return over the next 3 bars minus the coin's mean 3-bar return over all its windows. Regress that excess return on the forecast; the measure is the slope's t, with cases of the same day taken together.

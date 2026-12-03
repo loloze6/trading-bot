@@ -1,0 +1,7 @@
+059-01.b1.b1.d1.b1.b1.d1.d2_range-break-rise-continues_1d: no effect (fit: exact) [main: 0.0325614; t of the weighted mean, cases pooled by day 0.964172; grid bars with forecast > 0 147, distinct days 60]
+059-01.b1.b1.d1.b1.b1.d3_choppy-calm-confirmed-rise-continues_1d: inconclusive (fit: adapted) [main: 0.0013978; OLS slope t 1.06892; independent grid cases 292]
+059-01.b1.b1.d1.b1.b2.d2_choppy-calm-rise-month-up_1d: no effect (fit: adapted) [main: -0.00434373; t, cases of one day taken together -0.344733; cases 224, distinct days 99]
+059-01.b1.b1.d1.b1_choppy-calm-rise-three-weeks_1d: no effect (fit: adapted) [main: 0.614645; slope t (day-clustered) 0.614645; cases 67, distinct days 29]
+059-01.b1.b1.d1_choppy-calm-swing-scaled-rise_1d: inconclusive (fit: adapted) [main: 0.0227153; t of the mean, cases of one day taken together 1.41871; cases on distinct days 170, cases 242]
+059-01.b1.b1.d2_choppy-calm-rise-up-month_1d: inconclusive (fit: exact) [main: 0.0252495; t of the mean, cases of one day together 1.65039; cases 247, distinct days 168, grid cells with forecast > 0 113]
+059-01.b1.b1_choppy-calm-rise-two-weeks_1d: inconclusive (fit: adapted) [main: 0.00362233; slope t, day-clustered 1.2491; grid cells with forecast > 0 147, days the cells fall on 60]

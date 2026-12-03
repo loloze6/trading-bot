@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 0e977cd77240
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in an agitated market, a day the coin closes lower -> kept: the down close is a regime (close below the prior close), and the agitated profile is added by code.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is long only on agitated down days, in proportion to the day's range multiple, and is judged on the next day's return.
 Forecast: On a bar whose close is below the prior close (the regime `mean_reversion`), the forecast is long. Its size is the bar's high-to-low range divided by the mean high-to-low range of the last 30 bars (`RangeCompressionRatioComponent`, `short_period` 1, `long_period` 30, `base` "mean_bar_range", `form` "width"). It is standardised against its own past 60 values, so a day of usual width gives about +10, a day twice as wide gives about +20 (the cap), and a narrow day gives a small long. On bars that close flat or up the forecast is 0. Outside the agitated profile it is also 0, a rule the code adds. It is never negative.
 Config: 044-02_agitated-down-day-range-rebound_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: Over the cases (bars with forecast > 0), the mean of forecast/10 x (the coin's next-bar return minus its mean daily return over all its windows). This is tested with a t that takes the cases of one day together.

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a one-day rise, measured against the 30-day standard deviation of daily returns, in an agitated market -> adapted: graded by the scaled rise (zero on down days); the agitated profile is added by code.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the scaled rise itself, held one day, so its next-day gains test the idea directly.
 Forecast: The forecast is the day's return divided by the standard deviation of the last 30 daily returns (`VolatilityScaledReturnComponent`, period 1, vol_period 30). It is standardised against its own past 60 values and clipped at 0, so it is long only. It is zero on down or flat days. On up days it is positive and grows linearly with the scaled rise, up to the cap of 20. Outside the agitated profile it is zero (the profile is added by code).
 Config: 041-01_agitated-scaled-rise-next-day-continues_1d_config.json
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On bars with forecast > 0, the forecast-weighted mean of the next-day return minus the coin's mean daily return over all windows. Its t treats the cases of one day as one piece of evidence.

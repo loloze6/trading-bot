@@ -1,0 +1,37 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 18-bar unusual move after a long-run break",
+    "value": 0.008156798065745978,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 3.0249356357222714
+    },
+    "threshold": "positive with t >= 2 over at least 100 cases to confirm; negative with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, runs >= 7 minus runs 5-6",
+    "value": 0.005387368610306776,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2378,
+    "days": 1231,
+    "cases with run >= 7": 529,
+    "cases with run 5-6": 1849
+  },
+  "decided_by": "Mean unusual move positive with t >= 2 over at least 100 cases, and runs of 7+ beat runs of 5-6.",
+  "reading": "A case is the first bar per 18-bar grid cell (from each window's first row) where the forecast rises from 0 to at least the 2-point band, with its 18-bar return inside the window; the situation's run length is last_history_value where recorded, else recomputed from closes; the supporting check fails if either run group has no case.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

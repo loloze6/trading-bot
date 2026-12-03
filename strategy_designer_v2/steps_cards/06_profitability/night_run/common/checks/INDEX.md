@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.d2_weekend-falls-rebound-early-week.g2_two-week-trend-continues-weekly_1d: not profitable enough [Sharpe 0.8656; Sharpe minus holding's Sharpe -0.1659; Calmar 0.7542]

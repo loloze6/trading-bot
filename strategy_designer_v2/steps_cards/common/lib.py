@@ -132,6 +132,13 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
+def write_atomic_bytes(path, data):
+    """Write a binary file whole or not at all."""
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
 def header(text):
     """The --- header lines of a Markdown file, word for word, and the body."""
     m = re.match(r"\s*---\n(.*?)---\n(.*)", text, re.S)
@@ -165,42 +172,33 @@ def with_common(text):
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: common_text(m.group(1).lower()), text)
 
 
-# The market profiles (common/market_profile.md; topic 49): the six names, and when a bar is in each. The trend is the
-# coin's 60-day return in percent, the agitation the rank of its 30-day swing over the past 365 days (0 to 1).
-PROFILE_TREND = {"rising": [("gt", 10)], "choppy": [("gte", -10), ("lte", 10)], "falling": [("lt", -10)]}
-PROFILE_AGITATION = {"calm": [("lte", 0.5)], "agitated": [("gt", 0.5)]}
-PROFILES = tuple(f"{t} {a}" for t in PROFILE_TREND for a in PROFILE_AGITATION)
+# Step 5's answers (common/verdicts.md, B11). Old records keep their words; a reader reads them through step5_answer.
+STEP5_ANSWERS = ("confirmed", "inconclusive", "no effect", "not observable", "mismatch")
+STEP5_OLD_WORDS = {"rejected": "no effect"}      # before 2026-11-27: "rejected" (the plan's reject rule met)
 
 
-def coin_profile(close):
-    """Each day's market profile of one coin from its daily closes (common/market_profile.md), as step 3's components
-    compute it (topic 49's proof: 0 differences with the engine on 17,524 bars): a DataFrame of `trend` (rising,
-    choppy, falling) and `agitation` (calm, agitated), each None until its own history exists (60 days; a year).
-    Why this cannot leak: a day's labels use closes up to that day only."""
-    import pandas as pd
-    tr = (close / close.shift(60) - 1) * 100
-    ret = close.diff() / close                       # one-day returns as the component reads them
-    rank = ret.rolling(30).std().rolling(365 + 1).apply(lambda w: (w <= w[-1]).mean(), raw=True)
-    trend = pd.Series([None if pd.isna(x) else "rising" if x > 10 else "falling" if x < -10 else "choppy" for x in tr], index=close.index)
-    agit = pd.Series([None if pd.isna(x) else "agitated" if x > 0.5 else "calm" for x in rank], index=close.index)
-    return pd.DataFrame({"trend": trend, "agitation": agit})
+def step5_answer(status):
+    """Step 5's answer as read today (common/verdicts.md): an old "rejected" is "no effect"; anything else unchanged."""
+    return STEP5_OLD_WORDS.get(status, status)
 
 
-def profile_name(text):
-    """An idea's profile from a line such as "falling, agitated", "Choppy market" or "calm": its trend, its agitation, or
-    both (trend first); None when the line names none ("none", empty) or names two trends or two agitations."""
-    words = re.findall(r"[a-z]+", (text or "").lower())
-    t = [w for w in words if w in PROFILE_TREND]
-    a = [w for w in words if w in PROFILE_AGITATION]
-    if len(t) > 1 or len(a) > 1 or not (t or a):
-        return None
-    return " ".join(t + a)
+# The regime (common/regime.md): its names, its rule and its calculation are in common/regime.py.
+
+
+IDEA_SIDES = ("long", "short", "both")      # what an idea bets (common/idea_definition.md), on its `side:` line
+
+
+def side_name(text):
+    """An idea's side from its `side:` line: "long", "short" or "both"; None for anything else (no line, a brief's
+    "long only", an unknown word)."""
+    v = (text or "").strip().lower().rstrip(".")
+    return v if v in IDEA_SIDES else None
 
 
 # What step 3 reads of an idea file (operator, 2026-11-14): the same subset whatever step wrote it (step 2 or step 7).
 # Anything else (a step 7 idea's "Why", with numbers measured on the data; a source line) never reaches a model that
 # plans or analyses the idea's test.
-IDEA_HEADER_FIELDS = ("brief", "instruments", "bar", "period", "profile")
+IDEA_HEADER_FIELDS = ("brief", "instruments", "bar", "period", "regime")
 IDEA_BODY_FIELDS = ("Idea", "Consequence")
 
 
@@ -253,3 +251,64 @@ def windows_of(plan_text, folds, record=None):
         return []
     fw = fold_windows(plan_text)
     return [w for f in folds for w in fw.get(f, [])]
+
+
+# The new data use (data_use.md, section 2; explore_and_check.md, "In the new data use"): a record backtested in it
+# holds the run's data_use.json; its windows are the research windows, named w1..wN in their file's order; the explore
+# half is the windows before coins.CHECK_FROM, the check half the windows from it.
+def record_data_use(record):
+    """The data use a record was backtested in (its data_use.json), or None (the old data use: the plan's folds)."""
+    p = Path(record) / "data_use.json"
+    return json.loads(p.read_text()) if record is not None and p.exists() else None
+
+
+def halves(du):
+    """(explore half, check half): the window names of the research windows in a data use (data_use.json's content)."""
+    from coins import CHECK_FROM
+    wins = json.loads((COMMON.parent / du["windows"]).read_text())
+    explore = [f"w{i}" for i, w in enumerate(wins, 1) if w["test"]["start"] < CHECK_FROM]
+    return explore, [f"w{i}" for i in range(len(explore) + 1, len(wins) + 1)]
+
+
+def check_windows(plan_text, record):
+    """What step 5's direction check reads: (its name in the files, its windows). The old data use: the check folds of
+    the plan (none when the record did not run on its folds); the new: the check half."""
+    du = record_data_use(record)
+    if du:
+        return "the check half (2022 onward)", halves(du)[1]
+    return "folds " + ", ".join(CHECK_FOLDS), windows_of(plan_text, CHECK_FOLDS, record)
+
+
+def exploration_windows(plan_text, record):
+    """What step 7 explores: (its name, its windows). The old data use: the exploration folds (none when the record did
+    not run on its plan's folds); the new: the explore half."""
+    du = record_data_use(record)
+    if du:
+        return "the explore half", halves(du)[0]
+    return "folds " + ", ".join(EXPLORATION_FOLDS), windows_of(plan_text, EXPLORATION_FOLDS, record)
+
+
+def coin_days(record):
+    import pandas as pd
+    """One row per coin, window and day: the position at the day's close and the coin's value then, and the record's
+    regime columns at that bar when it holds them (the chart file, else the bars kept on this machine)."""
+    from regime import COLUMNS
+    regime_columns = tuple(COLUMNS.values())
+    record = Path(record)
+    chart = record / "chart_bars.csv.gz"
+    if chart.exists():
+        b = pd.read_csv(chart, usecols=lambda c: c in ("coin", "window", "timestamp", "position", "value") + regime_columns)
+    else:
+        parts = []
+        for f in sorted(record.glob("*/w*/bars.csv.gz")):
+            x = pd.read_csv(f, usecols=lambda c: c in ("timestamp", "postRebalance_current_allocation",
+                                                       "postRebalance_total_value") + regime_columns)
+            parts.append(x.rename(columns={"postRebalance_current_allocation": "position", "postRebalance_total_value": "value"})
+                         .assign(coin=f.parent.parent.name, window=f.parent.name))
+        if not parts:
+            return None
+        b = pd.concat(parts, ignore_index=True)
+    b["day"] = pd.to_datetime(b.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
+    b = b.sort_values(["coin", "window", "timestamp"]).groupby(["coin", "window", "day"], as_index=False).last()
+    b["position"] = b.position.fillna(0.0)
+    return b

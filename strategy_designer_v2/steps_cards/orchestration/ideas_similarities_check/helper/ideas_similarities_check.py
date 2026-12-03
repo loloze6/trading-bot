@@ -3,8 +3,8 @@ portfolio's, register/held.json) and with holding
 (card: orchestration/ideas_similarities_check/card.md; definitions: common/measures.md, "A paying book, and what it shares with the
 books we have"). Code only, no model call. It records; it decides nothing.
 
-  python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run [--no-compare]
-  python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all
+  VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run [--no-compare]
+  VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all
 
 Why this can't leak: it reads finished records after the fact; it changes no decision of any step.
 """
@@ -19,7 +19,8 @@ STEPS = FUNC.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
 from book_returns import bar_of, book_returns, timeframes_from, HOURS  # noqa: E402
-from lib import idea_code, write_atomic, utc_now, profile_name, PROFILE_TREND, PROFILE_AGITATION  # noqa: E402
+from lib import idea_code, write_atomic, utc_now  # noqa: E402
+from regime import regime_name, REGIMES, built_for, per_day, record_plan  # noqa: E402
 
 REGISTER = FUNC / "register"
 BAR_RE = re.compile(r"_(1d|1h|4h)$")                 # a record's bar suffix
@@ -36,12 +37,32 @@ def paying(run, rid, steps=STEPS):
     return json.loads(v.read_text()).get("status") == "confirmed" and json.loads(c.read_text()).get("status", "").startswith("profitable")
 
 
+def of_regime_in_force(run, rid, steps=STEPS):
+    """Whether a result is of the regime in force (common/regime.md, "A result of the regime in force"; operator,
+    2026-12-01): the plan its record was made from names no regime, or the config its backtest ran on acts in that
+    regime as the method in force builds it. The plan: the one the record's run.md links (else the run's own); the
+    config: the record's copy (else the plan's). An idea naming a regime with neither config on disk cannot be shown of
+    the regime in force: False."""
+    record = steps / "04_backtest" / run / "backtests" / rid
+    plan = record_plan(record) or steps / "03_test_plan" / run / "plans" / f"{rid}.md"
+    m = re.search(r"^Regime:\s*([a-z ]+?)\s*\(", plan.read_text(), re.M) if plan.exists() else None
+    name = regime_name(m.group(1)) if m else None
+    if not name:
+        return True
+    cfg = next((f for f in (record / "config.json", plan.with_name(f"{plan.stem}_config.json")) if f.exists()), None)
+    bar = BAR_RE.search(rid)
+    return bool(cfg) and built_for(json.loads(cfg.read_text()), name, per_day(bar.group(1) if bar else "1d"))
+
+
 def kind_of(run, rid, steps=STEPS):
     """The kind of book (operator, 2026-11-22): "paying" (step 5 confirmed, step 6 profitable enough), "confirmed" (step 5
-    confirmed, step 6 not profitable enough: a real idea whose book does not pay), or None (not a book of the register)."""
+    confirmed, step 6 not profitable enough: a real idea whose book does not pay), or None (not a book of the register:
+    not confirmed, or a result of another regime than the one in force, operator 2026-12-01)."""
     v = steps / "05_verification" / run / "verdicts" / rid / "result.json"
     c = steps / "06_profitability" / run / "checks" / rid / "result.json"
     if not (v.exists() and c.exists()) or json.loads(v.read_text()).get("status") != "confirmed":
+        return None
+    if not of_regime_in_force(run, rid, steps):
         return None
     return "paying" if json.loads(c.read_text()).get("status", "").startswith("profitable") else "confirmed"
 
@@ -111,11 +132,10 @@ def compare(new, other, hours):
 
 
 def returns_file(k, root=REGISTER):
-    """A held book's returns (paying, or in the portfolio) are committed (`returns/`), so any session compares with it; a
-    confirmed book's are kept local (`returns/confirmed/`, ignored by git: 89 hourly confirmed books would weigh about
-    90 MB) and rebuilt from its record when missing."""
-    f = root / "returns" / f"{k}.csv.gz"
-    return f if f.exists() else root / "returns" / "confirmed" / f"{k}.csv.gz"
+    """Every book's returns, whatever its kind (`returns/<key>.csv.gz`), committed when the book enters the register
+    (operator, 2026-12-02, option A), so that any session, a fresh container included, compares every book from the
+    clone alone. Rebuilt from its record only when missing (a book added before the rule, on a machine with its bars)."""
+    return root / "returns" / f"{k}.csv.gz"
 
 
 def series(k, timeframe, root=REGISTER, column="book"):
@@ -178,11 +198,11 @@ def write_books(rows, root=REGISTER):
     write_atomic(root / "INDEX.md", "\n".join(lines) + "\n")
 
 
-SIDE_SHARE = 0.9                   # common/market_profile.md, a strategy's side
+SIDE_SHARE = 0.9                   # common/regime.md, a strategy's side
 
 
 def book_side(record):
-    """A strategy's side (common/market_profile.md): "long" when at least 90 % of its coin-days in a position are long,
+    """A strategy's side (common/regime.md): "long" when at least 90 % of its coin-days in a position are long,
     "short" when at least 90 % are short, else "both"; None when the record has no positions on this machine. Read from
     the committed chart file, else the bars."""
     record = Path(record)
@@ -225,7 +245,7 @@ def add(record, run, root=REGISTER, steps=STEPS):
     record = Path(record); rid = record.name
     kind = kind_of(run, rid, steps)
     if kind is None:
-        sys.exit(f"{rid}: not a book of the register in {run} (step 5 confirmed is needed)")
+        sys.exit(f"{rid}: not a book of the register in {run} (step 5 confirmed is needed, and a result of the regime in force)")
     bar = bar_of(record)
     m = json.loads(next(record.glob("*/w*/manifest.json")).read_text())
     row = {"key": key(run, rid), "run": run, "id": rid, "bar": bar, "kind": kind,
@@ -235,10 +255,36 @@ def add(record, run, root=REGISTER, steps=STEPS):
     if any(r["id"] == rid for r in rows):
         print(f"{rid}: a later record of this idea is already in the register; not added")
         return None
-    f = root / "returns" / (f"{row['key']}.csv.gz" if kind == "paying" else f"confirmed/{row['key']}.csv.gz")
-    write_returns(record, bar, f)
+    write_returns(record, bar, returns_file(row["key"], root))
     write_books(rows + [row], root)
     return row
+
+
+def leave_by_rule(root=REGISTER, steps=STEPS):
+    """The register reads one generation (operator, 2026-12-01): each book that is no longer a book of the register
+    (`kind_of` None: today, a result made under another regime than the one in force) leaves it: its line, its
+    comparison and its returns, the register's own files (the run's plans, records and verdicts are not touched). A book
+    whose kind changed is not re-kinded here (`add` does it). Returns the keys that left."""
+    rows = books(root)
+    gone = [r for r in rows if kind_of(r["run"], r["id"], steps) is None]
+    if gone:
+        write_books([r for r in rows if r not in gone], root)
+        for r in gone:
+            for f in (root / "comparisons" / f"{r['key']}.json", root / "comparisons" / f"{r['key']}.md",
+                      returns_file(r["key"], root)):
+                f.unlink(missing_ok=True)
+    return [r["key"] for r in gone]
+
+
+def no_book_files(root=REGISTER):
+    """The register's own files of a key that is no book of it (a comparison or returns left by a book that left
+    before `leave_by_rule` existed): removed, since the register holds the files of its books only. Returns them."""
+    keys = {r["key"] for r in books(root)}
+    of = lambda f: f.name[:-len(".csv.gz")] if f.name.endswith(".csv.gz") else f.name.rsplit(".", 1)[0]   # its key
+    files = [f for d in ("comparisons", "returns") for f in sorted((root / d).glob("*")) if f.is_file() and of(f) not in keys]
+    for f in files:
+        f.unlink()
+    return files
 
 
 def comparison(k, root=REGISTER):
@@ -320,47 +366,46 @@ def write_summary(root=REGISTER):
               "(real ideas that are not yet a profit; the least explained are the variations the research has found)", ""] + head + [l for _, l in con]
     write_atomic(root / "COMPARISONS.md", "\n".join(lines) + "\n")
     write_matrix(root)
-    write_profile_map(root)
+    write_regime_map(root)
 
 
-PROFILES = [f"{t} {a}" for t in PROFILE_TREND for a in PROFILE_AGITATION]
 
 
-def book_profile(r, steps=STEPS):
-    """The market profile a book's idea names (its plan's `Profile:` line, written by step 3's code), or None."""
+def book_regime(r, steps=STEPS):
+    """The regime a book's idea names (its plan's `Regime:` line, written by step 3's code), or None."""
     plan = steps / "03_test_plan" / r["run"] / "plans" / f"{r['id']}.md"
-    m = re.search(r"^Profile:\s*([a-z ]+?)\s*\(", plan.read_text(), re.M) if plan.exists() else None
-    return profile_name(m.group(1)) if m else None
+    m = re.search(r"^Regime:\s*([a-z ]+?)\s*\(", plan.read_text(), re.M) if plan.exists() else None
+    return regime_name(m.group(1)) if m else None
 
 
-def write_profile_map(root=REGISTER, steps=STEPS):
-    """`PROFILE_MAP.md` (common/market_profile.md, "The profile map", as the research keeps it): per market profile and
-    side, the paying books specialised in it, each with its idea; and the paying books acting in every profile, by side.
+def write_regime_map(root=REGISTER, steps=STEPS):
+    """`REGIME_MAP.md` (common/regime.md, "The regime map", as the research keeps it): per regime and
+    side, the paying books specialised in it, each with its idea; and the paying books acting in every regime, by side.
     Read by lines 7.e and 7.g (next steps 1q and 1t, the operator 2026-11-25)."""
     sides = ("long", "short")
-    cells = {(p, s): [] for p in PROFILES for s in sides}
+    cells = {(p, s): [] for p in REGIMES for s in sides}
     every = {"long": 0, "short": 0, "both": 0, "unknown": 0}
     for r in sorted((r for r in books(root) if r["kind"] == "paying"), key=lambda r: r["key"]):
-        named, side = book_profile(r, steps), r.get("side")
+        named, side = book_regime(r, steps), r.get("side")
         on = [side] if side in sides else list(sides) if side == "both" else []
         if not named:
             every[side if side in every else "unknown"] += 1
             continue
         what = f"{idea_code(BAR_RE.sub('', r['id']))} ({named}, {side or 'side unknown'}): {BAR_RE.sub('', r['id']).split('_', 1)[-1].replace('-', ' ')}"
-        for p in PROFILES:
+        for p in REGIMES:
             if all(w in p.split() for w in named.split()):
                 for s_ in on:
                     cells[(p, s_)].append(what)
-    lines = ["# The profile map: the proven and profitable strategies, by market profile and side",
-             "(written by code with the similarity register; definitions: common/market_profile.md. A strategy counts in",
-             "a profile when step 5 confirmed its idea, step 6 found its book profitable enough, and its idea names a",
-             "profile holding that one; on a side when it holds that side: long, short, or both.)", "",
-             "| Market profile | Side | Strategies specialised in it | Their ideas |", "|---|---|---|---|"]
+    lines = ["# The regime map: the proven and profitable strategies, by regime and side",
+             "(written by code with the similarity register; definitions: common/regime.md. A strategy counts in",
+             "a regime when step 5 confirmed its idea, step 6 found its book profitable enough, and its idea names a",
+             "regime holding that one; on a side when it holds that side: long, short, or both.)", "",
+             "| Regime | Side | Strategies specialised in it | Their ideas |", "|---|---|---|---|"]
     lines += [f"| {p} | {s_} | {len(v)} | {'; '.join(v) if v else '-'} |" for (p, s_), v in cells.items()]
-    lines += ["", "Proven and profitable strategies acting in every profile (their idea names none): "
+    lines += ["", "Proven and profitable strategies acting in every regime (their idea names none): "
               f"{every['long']} long, {every['short']} short, {every['both']} on both sides"
               + (f", {every['unknown']} of unknown side" if every["unknown"] else "") + "."]
-    write_atomic(root / "PROFILE_MAP.md", "\n".join(lines) + "\n")
+    write_atomic(root / "REGIME_MAP.md", "\n".join(lines) + "\n")
 
 
 def matrix(root=REGISTER):
@@ -424,6 +469,12 @@ def main():
     a.add_argument("--no-compare", action="store_true", help="add the book only (to fill the register first)")
     args = a.parse_args()
     if args.all:
+        gone = leave_by_rule()
+        if gone:
+            print(f"ideas_similarities_check: {len(gone)} books left the register (not books of the register now: common/regime.md, a result of the regime in force)")
+        stray = no_book_files()
+        if stray:
+            print(f"ideas_similarities_check: {len(stray)} files of no book removed")
         fill_sides()
         for r in books():
             write_comparison(r["key"])
@@ -442,4 +493,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

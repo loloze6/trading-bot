@@ -1,17 +1,18 @@
-"""combine, the box reader (card: ../card.md, "The words"; common/market_profile.md): for each book of the similarity
-register, its presence in each box (a market profile and a side), the market's own share of each profile on the same
+"""combine, the box reader (card: ../card.md, "The words"; common/regime.md): for each book of the similarity
+register, its presence in each box (a regime and a side), the market's own share of each regime on the same
 coins and dates, its times the market, its boxes (presence at least 10 %), and its mean daily return on its days in a
 position inside its boxes.
 
-  python3 orchestration/combine/helper/boxes.py [--kind paying] [--out FILE]
+  VENV_PYTHON orchestration/combine/helper/boxes.py [--kind paying] [--out FILE]
 
 A coin-day is one coin on one day, read at the day's last bar (hourly books too). The position held at a day's close
-earns the next day's return; that day is read in the box of the position's side and the coin's profile at the close
-it was decided on. A coin-day whose profile is not yet known (under a year of history for the agitation) is left out
-of the shares.
-Why this cannot leak: it reads finished records after the fact; each day's profile uses closes up to that day.
+earns the next day's return; that day is read in the box of the position's side and the coin's regime at the close
+it was decided on, read from the record's columns (common/regime.md, the regime's contract, rule 3; a record made before
+the contract gets them by step 4's own calculation, in memory). A coin-day whose regime is unknown (a history too short,
+or an element not held 20 days) is left out of the shares.
+Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day.
 """
-import argparse, functools, json, sys
+import argparse, json, sys
 from pathlib import Path
 import pandas as pd
 
@@ -20,41 +21,26 @@ STEPS = HERE.parents[2]
 DATA = STEPS.parents[1] / "trading-bot" / "local_data"
 REGISTER = STEPS / "orchestration" / "ideas_similarities_check" / "register"
 sys.path.insert(0, str(STEPS / "common"))
-from lib import coin_profile, PROFILES  # noqa: E402
+import regime as R  # noqa: E402
+from regime import REGIMES  # noqa: E402
+from lib import coin_days  # noqa: E402
 
 PLACE = 0.10                           # the card's rule 1: a box holding at least 10 % of its days in a position
-BOXES = [(p, s) for p in PROFILES for s in ("long", "short")]
+BOXES = [(p, s) for p in REGIMES for s in ("long", "short")]
 
 
-@functools.lru_cache(None)
-def profiles(coin, data=DATA):
-    d = pd.read_csv(Path(data) / f"kraken_{coin}_1d.csv", usecols=["timestamp", "close"])
-    d["day"] = pd.to_datetime(d.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
-    c = d.drop_duplicates("day").set_index("day").close
-    p = coin_profile(c)
-    return (p.trend + " " + p.agitation).where(p.trend.notna() & p.agitation.notna())
-
-
-def coin_days(record):
-    """One row per coin, window and day: the position at the day's close and the coin's value then (the chart file,
-    else the bars kept on this machine)."""
-    record = Path(record)
-    chart = record / "chart_bars.csv.gz"
-    if chart.exists():
-        b = pd.read_csv(chart, usecols=["coin", "window", "timestamp", "position", "value"])
-    else:
-        parts = []
-        for f in sorted(record.glob("*/w*/bars.csv.gz")):
-            x = pd.read_csv(f, usecols=["timestamp", "postRebalance_current_allocation", "postRebalance_total_value"])
-            parts.append(x.rename(columns={"postRebalance_current_allocation": "position", "postRebalance_total_value": "value"})
-                         .assign(coin=f.parent.parent.name, window=f.parent.name))
-        if not parts:
-            return None
-        b = pd.concat(parts, ignore_index=True)
-    b["day"] = pd.to_datetime(b.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
-    b = b.sort_values(["coin", "window", "timestamp"]).groupby(["coin", "window", "day"], as_index=False).last()
-    b["position"] = b.position.fillna(0.0)
-    return b
+def day_regimes(b, record, data=DATA):
+    """Each coin-day's regime at the day's close (the combined regime, None when unknown), read from the record's
+    columns at the day's last bar (`b`: lib.coin_days of the record, its `timestamp` and the columns when it holds
+    them); a record made before the contract (2026-11-30) gets them from step 4's own calculation (regime.with_columns).
+    THE ONE PLACE the box reader and the portfolio's analysis read a regime: they compute none."""
+    out = pd.Series(None, index=b.index, dtype=object)
+    for coin, g in b.groupby("coin"):
+        s = R.with_columns(g, coin, record, data)
+        t, a = s[R.COLUMNS["trend"]].to_numpy(), s[R.COLUMNS["agitation"]].to_numpy()
+        known = (t != R.UNKNOWN) & (a != R.UNKNOWN)
+        out.loc[g.index] = [f"{x} {y}" if k else None for x, y, k in zip(t, a, known)]
+    return out
 
 
 def read_book(record, data=DATA):
@@ -62,23 +48,21 @@ def read_book(record, data=DATA):
     b = coin_days(record)
     if b is None or b.empty:
         return None
-    b["profile"] = None
-    for coin, g in b.groupby("coin"):
-        b.loc[g.index, "profile"] = g.day.map(profiles(coin, data)).values
+    b["regime"] = day_regimes(b, record, data)
     g = b.groupby(["coin", "window"])
     b["next_return"] = g.value.shift(-1) / b.value - 1            # what the position held at this close earned
-    known = b[b.profile.notna()]
+    known = b[b.regime.notna()]
     held = known[known.position.abs() > 1e-9].copy()
     held["side"] = held.position.gt(0).map({True: "long", False: "short"})
     out = {}
     for p, s in BOXES:
-        inbox = held[(held.profile == p) & (held.side == s)]
+        inbox = held[(held.regime == p) & (held.side == s)]
         presence = len(inbox) / len(held) if len(held) else 0.0
-        market = (known.profile == p).mean() if len(known) else 0.0
+        market = (known.regime == p).mean() if len(known) else 0.0
         out[(p, s)] = {"presence": presence, "market": market, "times_market": presence / market if market else None,
                        "return": inbox.next_return.mean() if len(inbox) else None, "days": len(inbox)}
     boxes = [k for k, v in out.items() if v["presence"] >= PLACE]
-    inside = held[[(p, s) in boxes for p, s in zip(held.profile, held.side)]]
+    inside = held[[(p, s) in boxes for p, s in zip(held.regime, held.side)]]
     return {"boxes": boxes, "cells": out, "days_held": len(held), "return_in_boxes": inside.next_return.mean() if len(inside) else None}
 
 
@@ -95,7 +79,7 @@ def main():
         if res is None:
             rows.append({"key": r["key"], "status": "no record on this machine"}); continue
         for (p, s), v in res["cells"].items():
-            rows.append({"key": r["key"], "run": r["run"], "id": r["id"], "side": r.get("side"), "profile": p, "box_side": s,
+            rows.append({"key": r["key"], "run": r["run"], "id": r["id"], "side": r.get("side"), "regime": p, "box_side": s,
                          **{k: (round(x, 5) if isinstance(x, float) else x) for k, x in v.items()},
                          "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"], "days_held": res["days_held"]})
     pd.DataFrame(rows).to_csv(args.out, index=False)
@@ -103,4 +87,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

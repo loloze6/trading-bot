@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day unusual move over bars with forecast > 0 (return minus coin's all-window mean daily return)",
+    "value": 0.004948782413830745,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 2.262306152542614
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2 and slope > 0 with t >= 2; reject: mean < 0 with t <= -2 or slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of next-day unusual move on forecast (t, day-pooled: 1.0156)",
+    "value": 0.0003278492985518317,
+    "passed": false
+  },
+  "counts": {
+    "cases": 778,
+    "distinct case days": 471
+  },
+  "decided_by": "The mean unusual move is positive with t >= 2 but the slope is not positive with t >= 2 (the inconclusive rule).",
+  "reading": "Situation = bars where the raw scaled return is below 0 (a down day) with a positive forecast (long), the regime being checked separately; cases are all bars with forecast > 0 having a next close in the same window (horizon 1 bar, so every bar is on the grid); the coin's mean daily return is over every 1-bar return of all its windows; day-pooled t uses deviations summed per UTC day (cluster-robust, G/(G-1) correction); the plan's 'fewer than 30 distinct case days' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 788,
+    "in_regime": 788,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.262 (not below 1), 471 cases (30 needed)",
+    "t_in_idea_direction": 2.262306152542614,
+    "cases": 471
+  }
+}

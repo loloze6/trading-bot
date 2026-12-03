@@ -128,13 +128,60 @@ def test_confirmed_books_are_compared_with_the_paying_books_and_a_repair_with_it
         pb.add(make_book(steps, run, "q-01_unclear_1d", "inconclusive", "not profitable enough", curve(x)), run, root=reg, steps=steps)
     kinds = {r["id"]: r["kind"] for r in pb.books(reg)}
     assert kinds == {"p-01_pay_1d": "paying", "c-01_real_1d": "confirmed", "c-01_real.d1_repair_1d": "confirmed"}
-    assert (reg / "returns" / "t_run__p-01_pay_1d.csv.gz").exists() and (reg / "returns" / "confirmed" / "t_run__c-01_real_1d.csv.gz").exists()
+    assert (reg / "returns" / "t_run__p-01_pay_1d.csv.gz").exists() and (reg / "returns" / "t_run__c-01_real_1d.csv.gz").exists()   # every book's returns in one place, committed (operator, 2026-12-02)
     p = pb.comparison("t_run__p-01_pay_1d", reg)
     assert [o["other"]["id"] for o in p["others"]] == [] and p["parent"] is None        # paying books compare with paying books only
     r = pb.comparison("t_run__c-01_real.d1_repair_1d", reg)
     assert sorted(o["other"]["id"] for o in r["others"]) == ["c-01_real_1d", "p-01_pay_1d"]
     assert r["nearest_relative"]["other"]["id"] == "p-01_pay_1d"                      # the nearest relative is a paying book
     assert r["parent"]["other"]["id"] == "c-01_real_1d" and r["parent"]["share_explained"] > 0.9   # it kept its parent's idea
+
+
+def write_plan(steps, run, rid, regime, config):
+    """A plan (with or without its `Regime:` line) and the config the record ran on."""
+    plans = steps / "03_test_plan" / run / "plans"; plans.mkdir(parents=True, exist_ok=True)
+    (plans / f"{rid}.md").write_text("---\nidea: x\n---\n" + (f"Regime: {regime} (the idea): no position outside it\n" if regime else ""))
+    rec = steps / "04_backtest" / run / "backtests" / rid
+    (rec / "config.json").write_text(json.dumps(config))
+    (rec / "run.md").write_text(f"# Backtest of {rid}\n\n- Plan: `../../../../03_test_plan/{run}/plans/{rid}.md`\n")
+
+
+def test_a_result_of_another_regime_is_not_a_book_and_leaves_the_register_by_rule(tmp_path):
+    """Operator, 2026-12-01 (common/regime.md, "A result of the regime in force"): the register reads one generation. A
+    book whose idea names a regime and whose config was built by another rule (the market profile) is not added, and
+    one already in the register leaves it at `--all` with its comparison and returns; a book naming no regime, or built
+    by the method in force, stays as it was."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mtp", pb.STEPS / "03_test_plan/helper/make_test_plan.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    steps, reg = tmp_path / "steps", tmp_path / "register"
+    curve = lambda: 1000 * np.cumprod(1 + rng.normal(0, 0.01, 500))
+    old_cfg = {"regime_detector": {"components": [{"id": "profile_trend", "class": "strategies.strategy_components.PriceEvolutionComponent",
+                                                   "params": {"period": 60, "scaling_factor": 1.0}}],
+                                   "vetoes": [{"id": "profile_trend", "transforms": [{"op": "identity"}], "rules": [{"op": "lte", "value": 10}], "result": "chop"}]}}
+    new_cfg = m.add_regime({"strategies": {"regimes": {"trending": {}}}}, "rising", "1d")
+    run = "t_run"
+    for rid, regime, cfg in (("a-01_every_1d", None, {}), ("b-01_new_1d", "rising", new_cfg), ("c-01_old_1d", "rising", old_cfg)):
+        make_book(steps, run, rid, "confirmed", "profitable enough", curve())
+        write_plan(steps, run, rid, regime, cfg)
+    assert [pb.of_regime_in_force(run, r, steps) for r in ("a-01_every_1d", "b-01_new_1d", "c-01_old_1d")] == [True, True, False]
+    for rid in ("a-01_every_1d", "b-01_new_1d"):
+        pb.add(steps / "04_backtest" / run / "backtests" / rid, run, root=reg, steps=steps)
+    with pytest.raises(SystemExit):                                       # not added: another regime's result
+        pb.add(steps / "04_backtest" / run / "backtests" / "c-01_old_1d", run, root=reg, steps=steps)
+    # a register filled before the rule: the old book is there; --all's rule makes it leave, and only it
+    rows = pb.books(reg); old = {**rows[0], "key": f"{run}__c-01_old_1d", "id": "c-01_old_1d"}
+    pb.write_books(rows + [old], reg)
+    pb.write_returns(steps / "04_backtest" / run / "backtests" / "c-01_old_1d", "1d", reg / "returns" / f"{old['key']}.csv.gz")
+    for r in pb.books(reg):
+        pb.write_comparison(r["key"], reg)
+    before = {f.name: f.read_bytes() for f in (reg / "returns").glob("*.gz")}
+    assert pb.leave_by_rule(reg, steps) == [old["key"]]
+    assert [r["id"] for r in pb.books(reg)] == ["a-01_every_1d", "b-01_new_1d"]
+    assert not (reg / "comparisons" / f"{old['key']}.json").exists() and not (reg / "returns" / f"{old['key']}.csv.gz").exists()
+    assert {f.name: f.read_bytes() for f in (reg / "returns").glob("*.gz")} == {k: v for k, v in before.items() if not k.startswith(old["key"])}
+    assert (steps / "04_backtest" / run / "backtests" / "c-01_old_1d" / "config.json").exists()   # the run's files stay
+    assert pb.leave_by_rule(reg, steps) == []                             # the rule applied twice changes nothing
 
 
 def test_the_matrix_holds_every_pair_of_paying_books_with_similar_books_together(tmp_path):
@@ -189,9 +236,9 @@ def test_the_held_books_are_the_paying_books_and_the_portfolios(tmp_path):
     assert ISC.held_keys(tmp_path / "none") == set()
 
 
-def test_the_profile_map_places_each_paying_specialist_by_profile_and_side(tmp_path):
-    """Next steps 1q and 1t (2026-11-25): per market profile and side, the paying books whose idea names a profile
-    holding it; a "both" book on each side; the others counted by side as acting in every profile; confirmed books that
+def test_the_regime_map_places_each_paying_specialist_by_regime_and_side(tmp_path):
+    """Next steps 1q and 1t (2026-11-25): per regime and side, the paying books whose idea names a regime
+    holding it; a "both" book on each side; the others counted by side as acting in every regime; confirmed books that
     do not pay are left out."""
     reg = tmp_path / "register"; reg.mkdir()
     rows = [("r_run", "001-01_fall-rebounds_1d", "paying", "falling agitated", "long"), ("r_run", "002-01_breaks-continue_1d", "paying", "rising", "both"),
@@ -199,14 +246,14 @@ def test_the_profile_map_places_each_paying_specialist_by_profile_and_side(tmp_p
     (reg / "books.json").write_text(json.dumps([{"key": f"{r}__{i}", "run": r, "id": i, "kind": k, "side": sd} for r, i, k, _, sd in rows]))
     for r, i, k, p, _ in rows:
         plans = tmp_path / "03_test_plan" / r / "plans"; plans.mkdir(parents=True, exist_ok=True)
-        (plans / f"{i}.md").write_text("---\nidea: x\n---\n" + (f"Profile: {p} (the idea): no position outside it, by step 3's code\n" if p else ""))
-    pb.write_profile_map(reg, steps=tmp_path)
-    t = (reg / "PROFILE_MAP.md").read_text()
-    cell = {(l.split("|")[1].strip(), l.split("|")[2].strip()): l.split("|")[3].strip() for l in t.splitlines() if l.startswith("| ") and "Market profile" not in l}
+        (plans / f"{i}.md").write_text("---\nidea: x\n---\n" + (f"Regime: {p} (the idea): no position outside it, by step 3's code\n" if p else ""))
+    pb.write_regime_map(reg, steps=tmp_path)
+    t = (reg / "REGIME_MAP.md").read_text()
+    cell = {(l.split("|")[1].strip(), l.split("|")[2].strip()): l.split("|")[3].strip() for l in t.splitlines() if l.startswith("| ") and "Regime" not in l}
     assert cell[("falling agitated", "long")] == "1" and cell[("falling agitated", "short")] == "0"
     assert cell[("rising calm", "long")] == cell[("rising calm", "short")] == cell[("rising agitated", "short")] == "1"
     assert sum(int(v) for v in cell.values()) == 5 and "real not paying" not in t
-    assert "acting in every profile (their idea names none): 0 long, 1 short, 0 on both sides." in t
+    assert "acting in every regime (their idea names none): 0 long, 1 short, 0 on both sides." in t
 
 
 def test_a_book_s_side_from_its_positions(tmp_path):
@@ -218,3 +265,17 @@ def test_a_book_s_side_from_its_positions(tmp_path):
     pd.DataFrame({"position": [-0.2, -0.3]}).to_csv(rec / "chart_bars.csv.gz", index=False)
     assert pb.book_side(rec) == "short"
     assert pb.book_side(tmp_path / "none_1d") is None
+
+
+def test_files_of_no_book_leave_the_register(tmp_path):
+    """The register keeps the files of its books only (2026-12-03, runs/REGISTER_RETURNS_IN_GIT_RUN.md: 6 comparisons
+    were left by books that left before the rule): a comparison or returns file of a key that is no book is removed."""
+    reg = tmp_path / "register"
+    (reg / "comparisons").mkdir(parents=True); (reg / "returns").mkdir()
+    pb.write_books([{"key": "r__a.g1_x_1d", "run": "r", "id": "a.g1_x_1d", "bar": "1d", "coins": [], "git_sha": "", "made_utc": ""}], reg)
+    keep = [reg / "comparisons" / "r__a.g1_x_1d.json", reg / "comparisons" / "r__a.g1_x_1d.md", reg / "returns" / "r__a.g1_x_1d.csv.gz"]
+    gone = [reg / "comparisons" / "r__b_1d.json", reg / "comparisons" / "r__b_1d.md", reg / "returns" / "r__b_1d.csv.gz"]
+    for f in keep + gone:
+        f.write_text("x")
+    assert sorted(pb.no_book_files(reg)) == sorted(gone)
+    assert all(f.exists() for f in keep) and not any(f.exists() for f in gone)

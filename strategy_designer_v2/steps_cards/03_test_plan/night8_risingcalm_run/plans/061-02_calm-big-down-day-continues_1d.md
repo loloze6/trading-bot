@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: one-day fall, large against the 30-day standard deviation of daily returns, in a calm market -> kept: the day's return over its 30-day return std, falls only; the calm profile is added by code.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own graded measure, and each bet is held over its 5-day horizon.
 Forecast: Inside the calm profile, the forecast reads `VolatilityScaledReturnComponent` (period 1, vol_period 30). This is today's return divided by the standard deviation of the last 30 daily returns. It is standardised over its past 60 values (min_periods 20), keeping its sign. It is then clipped at a maximum of 0, so only down days count. The forecast is negative (short) on a down day and grows in size with the fall in swing units, capped at -20. It is 0 on up and flat days, and it is never long.
 Config: 061-02_calm-big-down-day-continues_1d_config.json
-Profile: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The cases are the grid bars t (positions 0, 5, 10, ... of each window) where the forecast is below 0. For each case, compute the position's excess gain: (forecast[t] / 10) x (close[t+5] / close[t] - 1 minus the coin's mean 5-bar return over all its windows). Take the mean of this gain over the cases. Its t counts cases on the same day as one.

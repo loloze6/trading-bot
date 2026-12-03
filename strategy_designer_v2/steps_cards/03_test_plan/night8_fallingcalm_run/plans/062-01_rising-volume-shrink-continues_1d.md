@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: ca7c09a81ba4
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a rising market, volume over the past 30 days shrunk against the 30 days before -> kept: the profile code keeps the rising market, and the shrink is ln(mean volume of days t-29..t / mean volume of days t-59..t-30).
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast and the 5-day return measure exactly the stated relation inside rising markets.
 Forecast: One indicator: the log ratio of the mean daily volume over the last 30 days to the mean over the 30 days before them (`VolumeRatioComponent`, short_period 30, period 30, exclude_current 30, form "log"). It is standardised over its past 60 values, negated so that a shrink reads positive, and clipped at 0. The forecast is therefore 0 when volume held up or grew. It is positive when volume shrank, and grows continuously with the depth of the shrink, up to +20. It is long only. The profile code keeps the book flat outside rising markets.
 Config: 062-01_rising-volume-shrink-continues_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: On the non-overlapping 5-bar grid of each window, take only the bars inside the rising profile (component recorded), all coins pooled. Measure the slope of the coin's 5-bar forward return, minus its normal 5-bar drift (holding the coin over all windows), on the bar's forecast, with its t.

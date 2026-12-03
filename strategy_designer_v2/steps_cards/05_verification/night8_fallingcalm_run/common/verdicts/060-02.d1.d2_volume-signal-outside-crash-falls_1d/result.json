@@ -1,0 +1,32 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9874591994502663,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-5-bar excess return on forecast",
+    "value": 0.00012678551413059294,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.6123191319580014
+    },
+    "threshold": "confirm: slope positive with t >= 2 and supporting check passes; reject: slope negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book mean daily return minus market-rise gain (timing), before costs",
+    "value": 0.00021322482155099743,
+    "passed": true
+  },
+  "counts": {
+    "grid cases where the forecast is not 0": 2129
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.612 (below 1), 2129 cases (30 needed).",
+  "reading": "Situation = falling profile (60-bar return below -10 %, the config's veto) and 20-bar return in [-20 %, 0 %), recomputed from closes inside each window and checked on active bars where it is computable (the detector's regime is used only if none is), the expected side being the sign of the raw log volume ratio; the main measure is one pooled OLS of (5-bar return minus the coin's mean grid 5-bar return over all windows) on the forecast across all coins; the supporting check uses the before-cost book built from the held position times the next bar's return, each day averaged over coins.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.612 (below 1), 2129 cases (30 needed)",
+    "t_in_idea_direction": 0.6123191319580014,
+    "cases": 2129
+  }
+}

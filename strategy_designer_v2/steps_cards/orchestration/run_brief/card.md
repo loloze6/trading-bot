@@ -36,6 +36,9 @@ lines propose from them, until a stop rule is met.**
    the run already holds ideas of this brief. "No ideas" ends the call, with step 2's reason.
 4. **`loop`** on the run, without a starting idea: the brief's ideas are its first candidates.
 
+A brief's own ideas in the run are those with its number whose header names it (B13, 2026-11-27: an idea a boxed run
+took from another run, written from another brief with the same number, is not this brief's; next steps E3).
+
 Steps 1 and 2 are two functions (`write_brief`, `write_ideas`) the loop also calls, to turn a discovery into a brief
 (`../loop/card.md`, "Discoveries become briefs"; topic 50): one way to write a brief and its first ideas. A brief
 written from a discovery gets a `discovery:` header field (the discovery's id), written by code: `select_next` ranks its
@@ -72,13 +75,41 @@ orchestration/run_brief/
 ## How to call it
 ```
 python3 orchestration/run_brief/helper/run_brief.py --run NAME_run --python VENV_PYTHON
-    (BRIEF_FILE | --theme "TEXT" | --source FILE) [--budget USD] [--model MODEL]
+    (BRIEF_FILE | --theme "TEXT" | --source FILE) [--budget USD] [--model MODEL] [--data-use 2]
+    [--target-box auto | --target-box "falling calm, long"]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 Called again with the same brief on the same run, it resumes. Called with another brief, it adds it to the run.
+
+**`--data-use 2`** (2026-11-26, `../../runs/BUILD_A4_RESEARCH.md`; `../../common/data_use.md`): the run in the new data
+use. Before step 1, it writes `orchestration/loop/<run>/data_use.json` once: `{"version": 2, "research_coins": the run's
+12 coins (common/coins.py, research_draw: seeded by the run's name, among the drawable coins of `data_use.md` 1.3,
+counted with the bot's own warm-up through `--python`), "windows": "04_backtest/windows/research_2016.json", "draw": the
+count the coins were drawn from}` (the file other helpers read; resumed, it is kept as written, with or without the
+flag: a run already started keeps its coins). **The brief's instruments are those coins, written by code** (next steps
+A12, 2026-11-27): step 1 is called with `--run` for the run's brief and for its discoveries' briefs, is not asked for
+instruments, and names no final-group coin (`../../01_brief/card.md`). `run_idea` then backtests every
+plan of the run on those coins and windows; step 7 explores the explore half, step 5 checks on the check half
+(`../../common/explore_and_check.md`). Refused: a run that has already tested ideas without it (`run_idea`'s
+`table.json` exists), or whose file names another version. Without the flag, nothing changes.
+
+**`--target-box auto` or `--target-box "falling calm, long"`** (2026-11-27, next steps B2.1;
+`../../common/target_box.md`; `../../runs/BUILD_B2_1.md`): the run's target box, the box (a regime and a side)
+where it searches. `auto` applies the rule (share of market days on the 25 portfolio coins / (1 + strategies whose idea
+names the box exactly); a tie of a regime's two sides to the side with fewer strategies acting there in the regime
+map); a box in words is the operator's choice. Before step 1 (after the data use), it writes
+`orchestration/loop/<run>/target_box.json` once: the regime, the side, who chose it, and for the rule its table of the
+twelve boxes. Resumed, the file is kept (with or without the option); a call naming another box is refused.
+**The brief must name the box:** its header's `regime:` line holds the box's regime and its `side:` line includes
+the box's side; otherwise the call ends, with the reason, before step 2. For a theme or a source, step 1 is called
+with `--run` and writes the brief inside the box, header lines included (the same for a discovery's brief in the loop).
+Then the box is part of the brief's theme: steps 1 and 2 and every step 7 line get it in their prompt
+(`theme_note`); the loop records, per turn, whether the idea acts in it. Nothing is filtered. Without the option,
+nothing changes.
 
 ## Checks in code
 Refused before any call: a run name not ending in `_run`; none or more than one of brief, theme, source; a brief file
-that does not exist; a budget that is not a positive number.
+that does not exist; a budget that is not a positive number; a target box that is not `auto` or one of the twelve boxes. In a boxed run, a brief whose header does not name a regime and a side holding the box (before step 2).
 
 ## Done when
 On one brief from step 1's list, with a small budget: step 2 writes the brief's ideas in the run, the loop's first

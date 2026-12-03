@@ -12,29 +12,39 @@ model's function on the record, in a separate process, with the venv's Python. S
 verdict.md (status and evidence), measure.py (the function), result.json (what it returned), size.json (the idea's size,
 computed by code from the record's prices and forecast: common/measures.md, "The size of an idea"; not for a mismatch).
 One line in INDEX.md.
+
+The regime (common/regime.md, the regime's contract): each bar's regime is in the record (its regime_trend and
+regime_agitation columns, written by step 4); the model's program reads them and never computes a regime. The part of
+the situation check "the strategy acts in its regime" is done here, by code, from those columns (regime_check).
 """
 import argparse, gzip, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "common"))
-from lib import common_text, call, write_atomic, CHECK_FOLDS, windows_of  # noqa: E402  (shared helpers, common/lib.py)
+COMMON = HERE.parents[1] / "common"
+sys.path.insert(0, str(COMMON))
+import regime as R  # noqa: E402  (the regime's names and the record's columns, common/regime.py)
+from lib import common_text, call, write_atomic, check_windows, record_data_use  # noqa: E402  (shared helpers, common/lib.py)
 from idea_size import size as idea_size  # noqa: E402  (the size of an idea, common/measures.md)
 
 ATTEMPTS = 3
-STATUSES = ("confirmed", "rejected", "inconclusive", "not observable", "mismatch")
+STATUSES = ("confirmed", "rejected", "inconclusive", "not observable", "mismatch")   # what measure(bars) may return: the plan's rules
+NO_EFFECT_CASES, NO_EFFECT_T = 30, 1.0   # common/verdicts.md: "no effect" needs 30 cases and a t below 1 in the idea's direction
+CONFIRM_T = re.compile(r"\bt\b[^0-9.;]{0,40}?([+\-−]?)\s*\d+(?:\.\d+)?")   # the first t threshold of a Confirm rule
 
 RUNNER = r'''
 import glob, json, os, sys
 import pandas as pd
-record, script = sys.argv[1], sys.argv[2]
-only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] else None   # these windows only (the check folds)
+record, script, common = sys.argv[1], sys.argv[2], sys.argv[3]
+only = set(sys.argv[4].split(",")) if len(sys.argv) > 4 and sys.argv[4] else None   # these windows only (the check folds)
+sys.path.insert(0, common)
+import regime   # the record's regime columns (common/regime.py, with_columns: an older record gets them in memory)
 bars = {}
 for coin in sorted(d for d in os.listdir(record) if os.path.isdir(os.path.join(record, d))):
     for w in sorted(glob.glob(os.path.join(record, coin, "w*", "bars.csv.gz")), key=lambda p: int(p.split(os.sep)[-2][1:])):
         if only is not None and w.split(os.sep)[-2] not in only:
             continue
-        df = pd.read_csv(w, low_memory=False)
+        df = regime.with_columns(pd.read_csv(w, low_memory=False), coin, record)
         df["timestamp"] = pd.to_datetime(df["timestamp"])
         bars.setdefault(coin, {})[w.split(os.sep)[-2]] = df
 ns = {}
@@ -105,6 +115,44 @@ def check_result(out):
             raise ValueError(f"{k} must be a sentence")
 
 
+REGIME_SHARE = 0.9                  # the situation check's 90 %, for its regime part (system_prompt.md)
+
+
+def plan_regime(plan_text):
+    """The regime the plan names (its `Regime:` line, written by step 3's code), or None."""
+    m = re.search(r"^Regime:\s*(.+)$", plan_text, re.M)
+    return R.regime_name(m.group(1).split("(")[0]) if m else None
+
+
+def regime_check(record, plan_text):
+    """The part "the strategy acts in its regime" of the situation check, done by code from the record's regime
+    columns (common/regime.md, the regime's contract), never by the model's program: the share of the active bars
+    (forecast not 0) that are in the regime the plan names. None when the plan names none."""
+    import pandas as pd
+    name = plan_regime(plan_text)
+    if not name:
+        return None
+    active = inside = 0
+    for coin in sorted(p for p in record.iterdir() if p.is_dir()):
+        for f in coin.glob("w*/bars.csv.gz"):
+            d = pd.read_csv(f, usecols=lambda c: c in ("timestamp", "forecast") + tuple(R.COLUMNS.values()))
+            d = R.with_columns(d, coin.name, record)
+            on = d["forecast"].fillna(0) != 0
+            active += int(on.sum())
+            inside += int((on & R.in_regime(d, name)).sum())
+    share = inside / active if active else None
+    return {"regime": name, "active_bars": active, "in_regime": inside, "share": share,
+            "passed": share is None or share >= REGIME_SHARE}
+
+
+def regime_line(rc):
+    """The regime part of the situation check, in one line."""
+    if rc["share"] is None:
+        return f"Regime check (code, the record's columns): no active bar; the plan's regime is {rc['regime']}."
+    return (f"Regime check (code, the record's columns): {pct(rc['share'])} of the active bars are in {rc['regime']} "
+            f"({rc['in_regime']} of {rc['active_bars']}; 90 % needed).")
+
+
 MIN_CASES, MIN_DAYS = 100, 30       # the verdict's own minimum (system_prompt.md), for the direction check too
 
 
@@ -115,7 +163,7 @@ def run_measure(python, record, code, only=None):
         script.write_text(code)
         runner = Path(tmp) / "runner.py"
         runner.write_text(RUNNER)
-        r = subprocess.run([python, "-I", str(runner), str(record), str(script)] + ([",".join(only)] if only else []),
+        r = subprocess.run([python, "-I", str(runner), str(record), str(script), str(COMMON)] + ([",".join(only)] if only else []),
                            cwd=tmp, capture_output=True, text=True, timeout=1800)
     m = re.search(r"^RESULT_JSON=(.*)$", r.stdout, re.M)
     if r.returncode or not m:
@@ -148,6 +196,34 @@ def direction_check(out, sub):
     return (w > 0) == (v > 0), f"main measure {w:+.4g} on the check folds against {v:+.4g} on every fold"
 
 
+def idea_direction(plan_text):
+    """common/verdicts.md: the side of the plan's confirm rule, from the sign of the first t threshold in its "Confirm:"
+    line: +1 (t ≥ 2), -1 (t ≤ -2), None when the line or its t threshold is not found."""
+    m = re.search(r"^- Confirm:(.*?)(?=^- Reject:|\Z)", plan_text, re.M | re.S)
+    k = CONFIRM_T.search(m.group(1)) if m else None
+    return None if not k else (-1 if k.group(1) in ("-", "−") else 1)
+
+
+def effect_check(out, plan_text):
+    """common/verdicts.md, the rule of "no effect", on an inconclusive or rejected result `out` of the plan's criterion.
+    Returns the check's record (None for any other status): no_effect True or False, and why."""
+    if out["status"] == "rejected":
+        return {"no_effect": True, "why": "the plan's reject rule is met"}
+    if out["status"] != "inconclusive":
+        return None
+    st = (out.get("main_measure") or {}).get("statistic")
+    t, side = (st.get("value") if isinstance(st, dict) else None), idea_direction(plan_text)
+    cases = count_of(out.get("counts") or {}, "case")
+    if not isinstance(t, (int, float)) or side is None or cases is None:
+        return {"no_effect": False, "why": "no t, no t threshold in the plan's confirm rule, or no count: absence is not shown",
+                "t_in_idea_direction": None, "cases": cases}
+    tt = side * t
+    ok = cases >= NO_EFFECT_CASES and tt < NO_EFFECT_T
+    why = (f"t in the idea's direction {tt:+.3f} ({'below' if tt < NO_EFFECT_T else 'not below'} {NO_EFFECT_T:g}), "
+           f"{fmt(cases)} cases ({NO_EFFECT_CASES} needed)")
+    return {"no_effect": ok, "why": why, "t_in_idea_direction": tt, "cases": cases}
+
+
 def pct(v):
     return f"{100 * v:.0f} %" if isinstance(v, (int, float)) else str(v)
 
@@ -174,6 +250,7 @@ def render(d, plan_id, h, out, plan_path, record, size=None):
     if out["status"] == "mismatch":
         lines = ["---", f"plan: {plan_id}", f"idea: {h.get('idea', '')}", f"fit: {h.get('fit', 'not given')}", "status: mismatch", "---",
                  f"Situation check: {pct(chk.get('agreement'))} of the active bars are bars of the plan's situation on its side (90 % needed).",
+                 ] + ([regime_line(out["regime_check"])] if out.get("regime_check") else []) + [
                  f"- Decided by: {out['decided_by']}", f"- Reading: {out['reading']}",
                  f"Plan: `steps_cards/{os.path.relpath(plan_path, HERE.parents[1])}`",
                  f"Record: `steps_cards/{os.path.relpath(record, HERE.parents[1])}`", "Measure: `measure.py`"]
@@ -183,13 +260,16 @@ def render(d, plan_id, h, out, plan_path, record, size=None):
     stat = f"; {mm['statistic'].get('name', 'statistic')}: {fmt(mm['statistic'].get('value'))}" if isinstance(mm.get("statistic"), dict) else ""
     lines = ["---", f"plan: {plan_id}", f"idea: {h.get('idea', '')}", f"fit: {h.get('fit', 'not given')}", f"status: {out['status']}", "---",
              f"Situation check: {pct(chk.get('agreement'))} of the active bars match the plan's situation and side",
+             ] + ([regime_line(out["regime_check"])] if out.get("regime_check") else []) + [
              "Evidence:",
              f"- Main measure: {mm.get('name', '')}: {fmt(mm.get('value'))}{stat} (threshold: {mm.get('threshold', '')})",
              (f"- Supporting check: {sc.get('name', '')}: {fmt(sc.get('value'))}, passed: {sc.get('passed')}" if isinstance(sc, dict) else "- Supporting check: none"),
              "- Counts: " + ", ".join(f"{k}: {fmt(v)}" for k, v in out["counts"].items()),
              f"- Decided by: {out['decided_by']}",
              f"- Reading: {out['reading']}",
-             size_line(size)] + ([check_line(out["direction_check"])] if out.get("direction_check") else []) + [
+             size_line(size)] + ([check_line(out["direction_check"])] if out.get("direction_check") else []) + (
+             [f"- Effect check (common/verdicts.md): {'no effect' if out['effect_check']['no_effect'] else 'unclear'}: "
+              f"{out['effect_check']['why']}"] if out.get("effect_check") else []) + [
 
              f"Plan: `steps_cards/{os.path.relpath(plan_path, HERE.parents[1])}`",
              f"Record: `steps_cards/{os.path.relpath(record, HERE.parents[1])}`",
@@ -200,7 +280,8 @@ def render(d, plan_id, h, out, plan_path, record, size=None):
 def check_line(c):
     """The direction check in one line (common/explore_and_check.md)."""
     said = {True: "agrees", False: "disagrees", None: "not judged"}[c.get("agrees")]
-    return f"- Direction check on folds {c.get('folds')} (the years step 7 does not explore): {said}: {c.get('why')}"
+    on = c["half"] if c.get("half") else f"folds {c.get('folds')}"
+    return f"- Direction check on {on} (the years step 7 does not explore): {said}: {c.get('why')}"
 
 
 def main():
@@ -257,9 +338,20 @@ def main():
     else:
         sys.exit(f"no valid function after {ATTEMPTS} attempts; cost {cost:.4f} USD")
 
+    # The situation check's regime part, by code from the record's columns (common/regime.md, the regime's contract):
+    # a strategy acting outside the regime its plan names does not match its plan.
+    rc = regime_check(record, plan_text)
+    if rc is not None:
+        out["regime_check"] = rc
+        if not rc["passed"] and out["status"] != "mismatch":
+            out["status"] = "mismatch"
+            out["decided_by"] = (f"The strategy acts outside the regime its plan names: {pct(rc['share'])} of its active "
+                                 f"bars are in {rc['regime']} (90 % needed; the record's regime columns).")
+
     # The direction check (common/explore_and_check.md): a confirm must point the same way on the check folds alone.
+    # In the new data use (the record's data_use.json), the check half (common/data_use.md).
     if out["status"] == "confirmed":
-        only = windows_of(plan_text, CHECK_FOLDS, record)
+        on, only = check_windows(plan_text, record)
         if only:
             try:
                 sub = run_measure(args.python, record, code, only)
@@ -268,15 +360,30 @@ def main():
             agrees, why = direction_check(out, sub)
         else:
             sub, agrees, why = None, None, "no check fold (the plan has none, or the backtest did not run on its folds)"
+        new = record_data_use(record) is not None
+        if new and why:   # the same words, for the check half
+            why = why.replace("on the check folds", f"on {on}").replace("on every fold", "on every window")
         smm = (sub or {}).get("main_measure") or {}
         st = smm.get("statistic")
-        out["direction_check"] = {"folds": ", ".join(CHECK_FOLDS), "agrees": agrees, "why": why,
+        where = {"half": on} if new else {"folds": on[len("folds "):]}
+        out["direction_check"] = {**where, "agrees": agrees, "why": why,
                                   "main": smm.get("value"), "statistic": st.get("value") if isinstance(st, dict) else None,
                                   "counts": (sub or {}).get("counts")}
         if agrees is False:
             out["status"] = "inconclusive"
-            out["decided_by"] = ("Confirmed on every fold, but the main measure points the other way on the check folds "
-                                 f"({', '.join(CHECK_FOLDS)}), the years step 7 does not explore: {why}.")
+            out["decided_by"] = ((f"Confirmed on every window, but the main measure points the other way on {on}, the "
+                                  f"years step 7 does not explore: {why}.") if new else
+                                 ("Confirmed on every fold, but the main measure points the other way on the check folds "
+                                  f"({on[len('folds '):]}), the years step 7 does not explore: {why}."))
+
+    # No effect (common/verdicts.md): the plan's reject rule met, or an unclear result with enough cases whose t in the
+    # idea's direction is below 1. Applied here, in code, after the plan's criterion and the direction check.
+    ec = effect_check(out, plan_text)
+    if ec is not None:
+        out["effect_check"] = ec
+        if ec["no_effect"]:
+            out["status"] = "no effect"
+            out["decided_by"] = f"{out['decided_by']} No effect (common/verdicts.md): {ec['why']}."
 
     d = args.verdicts_dir / plan_id
     d.mkdir(parents=True, exist_ok=True)
@@ -290,7 +397,8 @@ def main():
     render(d, plan_id, h, out, plan_path, record, s)
     fit = h.get("fit", "not given")
     if out["status"] == "mismatch":
-        index_line(f"{plan_id}: mismatch: the test does not match its plan (agreement {fmt(out['situation_check']['agreement'])}) (fit: {fit})")
+        rg = f", regime {fmt(out['regime_check']['share'])}" if out.get("regime_check") else ""
+        index_line(f"{plan_id}: mismatch: the test does not match its plan (agreement {fmt(out['situation_check']['agreement'])}{rg}) (fit: {fit})")
         print(f"{plan_id}: mismatch (agreement {fmt(out['situation_check']['agreement'])}); cost {cost:.4f} USD, attempts {attempt}")
         return
     mm = out["main_measure"]
@@ -301,4 +409,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

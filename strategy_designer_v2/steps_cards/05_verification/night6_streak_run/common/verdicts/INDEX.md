@@ -1,0 +1,1 @@
+031-02.b1.g2.b3_next-day-rebound-after-falls_1d: inconclusive (fit: exact) [main: 0.00498551; t of the mean over days 1.15281; distinct days with forecast > 0 3243, bars with forecast > 0 27099, bars per third 9033]

@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of 6-bar excess return on forecast (in-profile grid bars)",
+    "value": 0.0007044684724943965,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 3.1018067327960126
+    },
+    "threshold": "confirm if t >= 2 (with supporting check); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 6-bar return on forecast < 0 grid bars below 0",
+    "value": -0.00120326899678618,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast < 0": 5637,
+    "coins with grid bars with forecast < 0": 9,
+    "in-profile grid bars": 9718,
+    "days clustered": 2722
+  },
+  "decided_by": "Confirm: the slope's t is 2 or more and the mean excess return on forecast < 0 grid bars is below 0.",
+  "reading": "Rising profile read as regime 'unknown' with `narrow` recorded and narrowness as raw compression > 0; drift is the coin's mean 6-bar return on the 0,6,12,... grid of all its windows; the minimum is read as at least 100 forecast < 0 grid bars in total spread over at least 5 distinct coins; the reject's t is the ordinary t of the mean over those bars.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (9 cases, 1156 days)",
+    "main": 0.0003174581850379572,
+    "statistic": 1.805176371260245,
+    "counts": {
+      "grid bars with forecast < 0": 2687,
+      "coins with grid bars with forecast < 0": 9,
+      "in-profile grid bars": 4646,
+      "days clustered": 1156
+    }
+  }
+}

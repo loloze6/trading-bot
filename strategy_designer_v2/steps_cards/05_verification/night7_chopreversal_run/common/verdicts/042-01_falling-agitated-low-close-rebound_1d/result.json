@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on low_close raw value (in-profile)",
+    "value": 0.007604550054050378,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.4422223647466144
+    },
+    "threshold": "slope t >= +2 with bottom-fifth mean > 0 confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return, in-profile bars with raw >= 0.8",
+    "value": 0.0019829813451709435,
+    "passed": true
+  },
+  "counts": {
+    "in-profile bars": 6944,
+    "bottom-fifth bars": 1439,
+    "days (in-profile)": 1452,
+    "active bars": 6932
+  },
+  "decided_by": "The slope's t is between -2 and +2.",
+  "reading": "The falling agitated profile is read as the bars whose recorded regime is 'unknown' (the only regime with a strategy, the vetoes sending every other bar to 'chop'), the situation as an in-profile bar whose close sits below the day's high (raw value > 0) on the long side, the coin's mean daily return over all its windows' bars, every bar as a 1-bar case, and the slope's t as an OLS slope with day-clustered (per-day summed) standard error.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.442 (not below 1), 1439 cases (30 needed)",
+    "t_in_idea_direction": 1.4422223647466144,
+    "cases": 1439
+  }
+}

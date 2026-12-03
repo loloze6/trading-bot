@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9896462467644521,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction next-day excess return over cases (forecast < 0)",
+    "value": 0.004323712322930672,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.5309541065353727
+    },
+    "threshold": "confirm: >= 100 cases, mean > 0 with t >= 2 and slope > 0; reject: >= 100 cases, mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of short excess next-day return on |forecast| (post_pipeline_value)",
+    "value": 0.0008242193027697478,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1185,
+    "days with cases": 421,
+    "cases in slope": 1185
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2 (or not computable) with at least 100 cases.",
+  "reading": "The situation is checked as the regime rule rebuilt from closes inside each window (1-day return > 0 and 3-day return < 0, short side), on active bars whose 3 prior closes are in the window, without recomputing the falling-agitated profile whose 365-day volatility percentile needs history the record does not hold; the coin's mean daily return is the mean of all its 1-day returns pooled over its windows; the day-clustered t sums the cases' deviations per UTC day, with a D/(D-1) correction; the slope uses cases with a recorded post_pipeline_value.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.531 (not below 1), 421 cases (30 needed)",
+    "t_in_idea_direction": 1.5309541065353727,
+    "cases": 421
+  }
+}

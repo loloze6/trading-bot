@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return (return minus coin's mean daily return) on forecast > 0 bars",
+    "value": 0.01102216440535952,
+    "statistic": {
+      "name": "t with same-day cases summed",
+      "value": 3.0292408580148633
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and upper-minus-lower half > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return (split at median forecast)",
+    "value": 0.02162049406582068,
+    "passed": true
+  },
+  "counts": {
+    "cases": 430,
+    "distinct days": 278
+  },
+  "decided_by": "The mean excess return is positive with t >= 2 and the upper half beats the lower half.",
+  "reading": "Situation recomputed from prices as (high-low) / mean of the last 30 bars' (high-low) including the current bar >= 1 and (close-low)/(high-low) < 0.5, long side, over active bars where these can be computed inside the window (96 active bars in the first 29 bars of a window left out); cases are all bars with forecast > 0 and a next close in the same window, the coin's mean daily return is over all its next-day returns in all windows, the day-clustered t sums per-day deviations from the mean with a D/(D-1) correction, the upper half is forecast > median and the lower half forecast <= median, and too few cases give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 437,
+    "in_regime": 437,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.005457 on the check folds against +0.01102 on every fold",
+    "main": 0.005456899908848003,
+    "statistic": 1.6117957249655526,
+    "counts": {
+      "cases": 309,
+      "distinct days": 197
+    }
+  }
+}

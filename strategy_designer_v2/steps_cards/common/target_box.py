@@ -1,0 +1,442 @@
+"""A run's target box (common/target_box.md): the rule that chooses it, the run's file, the theme note that carries it
+into the prompts, the check of a boxed run's brief, and whether an idea acts in it (visibility only).
+
+  VENV_PYTHON common/target_box.py            the rule on today's map: the twelve boxes' counts, shares and scores
+
+Why this cannot leak: the choice reads finished records (the register, the last portfolio's box reading) before a run
+starts; the note, the brief's check and the field read header lines. No bar of a run's data is read.
+"""
+import functools, json, re, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+STEPS = HERE.parent
+sys.path.insert(0, str(HERE))
+from lib import header_fields, side_name, write_atomic, utc_now  # noqa: E402
+from regime import regime_name, REGIMES  # noqa: E402
+
+SIDES = ("long", "short")
+BOXES = [(p, s) for p in REGIMES for s in SIDES]          # the twelve boxes, in the map's order
+BRIEF_SIDE = {"long only": ("long",), "short only": ("short",), "long and short": SIDES}
+
+
+def box_file(run, steps=STEPS):
+    return steps / "orchestration" / "loop" / run / "target_box.json"
+
+
+def run_direction(run, steps=STEPS):
+    """The run's direction (common/direction.md): its file as written, with its box (`regime`, `side`) and its kinds
+    of idea (`kinds`), each optional; None for a run given neither."""
+    p = box_file(run, steps)
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def run_box(run, steps=STEPS):
+    """The run's target box {regime, side, ...}, or None (a run without one, or given the kinds of idea only)."""
+    d = run_direction(run, steps)
+    return d if d and d.get("regime") else None
+
+
+def parse_box(text):
+    """'rising agitated, long' -> ('rising agitated', 'long'); None when it is not one of the twelve boxes."""
+    words = re.findall(r"[a-z]+", (text or "").lower())
+    sides = [w for w in words if w in SIDES]
+    prof = regime_name(" ".join(w for w in words if w not in SIDES))
+    return (prof, sides[0]) if len(sides) == 1 and prof in REGIMES else None
+
+
+def box_name(box):
+    return f"{box['regime']}, {box['side']}"
+
+
+def holds(regime, box_regime):
+    """Whether a named regime holds the box's regime: it is that regime or a wider one ('rising' and 'agitated' hold
+    'rising agitated'; 'rising calm' does not). No regime: no."""
+    return bool(regime) and all(w in box_regime.split() for w in regime.split())
+
+
+# --- the theme note: the box in every prompt that writes ideas --------------------------------------------------
+
+def theme_note(run, steps=STEPS):
+    """The run's direction as part of the brief's theme (common/theme.md, common/direction.md), pasted after the brief
+    wherever a prompt is given one (step 1 for a run, step 2, every step 7 line): the box, then the kinds of idea, each
+    when the run was given it. Empty for a run given neither: the prompt as before."""
+    d = run_direction(run, steps) or {}
+    return box_note(d) + kinds_note(d.get("kinds"))
+
+
+# The questions a direction may name, in the order of common/idea_category.md, and the section that defines each.
+KIND_QUESTIONS = {"source_of_return": ("source", "Question 2.", "why the idea should earn (its source of return)"),
+                  "horizon": ("horizon", "Question 4.", "how long a position is held (its horizon)")}
+
+
+def category_words(question, steps=STEPS):
+    """{value: its business definition}, read from the question's table in common/idea_category.md (the definition
+    column only: the prompts get the standard's words, no example)."""
+    text = (HERE / "idea_category.md").read_text()          # the definition in force, beside this file
+    sec = text.split("## " + KIND_QUESTIONS[question][1], 1)[1].split("\n## ", 1)[0]
+    rows = re.findall(r"^\| \*\*(.+?)\*\* \| (.+?) \|", sec, re.M)
+    return {v: d.strip() for v, d in rows}
+
+
+def kinds_note(kinds, steps=STEPS):
+    """The kinds of idea a run is given (common/direction.md), each with its standard definition; empty without."""
+    kinds = {q: v for q, v in (kinds or {}).items() if v}
+    if not kinds:
+        return ""
+    lines = []
+    for q, vals in kinds.items():
+        words = category_words(q, steps)
+        lines.append(f"- {KIND_QUESTIONS[q][2]}: " + "; ".join(f"{v} ({words.get(v, '')})" for v in vals))
+    return ("\n[THE KINDS OF IDEA THIS RESEARCH LOOKS FOR: PART OF THE BRIEF'S THEME]\n"
+            "The ideas tested so far leave these kinds of idea empty where this research looks. They are part of the "
+            "brief's theme: every idea you write is of these kinds, for each question named here:\n"
+            + "\n".join(lines) + "\n")
+
+
+def box_note(box):
+    """The box's part of the theme note (target_box.md); empty when the run was given no box."""
+    if not box or not box.get("regime"):
+        return ""
+    p, s = box["regime"], box["side"]
+    return (f"\n[THE MARKET AND SIDE OF THIS RESEARCH: PART OF THE BRIEF'S THEME]\n"
+            f"This research is about one regime and one side: {p} markets, {s} positions. They are part of the "
+            f"brief's theme. Every idea you write keeps to them: its situation is in a {p} market, and it says so in a "
+            f"`regime: {p}` line; its position is {s} only, and it says so in a `side: {s}` line. A pattern off the "
+            f"brief's theme is looked for in {p} markets, "
+            f"for {s} positions, only. A brief written for this research has both in its header: `regime: {p}` and "
+            f"`side: {s} only`.\n")
+
+
+# --- the check of a boxed run's brief ---------------------------------------------------------------------------
+
+def brief_sides(text):
+    """The sides a brief names (its `side:` header line): ('long',), ('short',), both, or () when it names none."""
+    return BRIEF_SIDE.get(header_fields(text).get("side", "").strip().lower(), ())
+
+
+def brief_refusal(text, box):
+    """Why a boxed run cannot start from this brief (common/target_box.md), or None: its header must name a regime
+    (`regime:`) holding the box's, and a side (`side:`) including the box's."""
+    prof, sides = regime_name(header_fields(text).get("regime")), brief_sides(text)
+    why = []
+    if not holds(prof, box["regime"]):
+        why.append(f"its regime line names {prof or 'no regime'}, which does not hold {box['regime']}")
+    if box["side"] not in sides:
+        why.append(f"its side line names {' and '.join(sides) or 'no side'}, not {box['side']}")
+    return "; ".join(why) or None
+
+
+# --- the idea's side, and whether an idea acts in the box (visibility) ---------------------------------------------
+
+def brief_file(brief_id, run, steps=STEPS):
+    """An idea's brief: the run's copy, else step 1's lists (the first by name); None when it is not found."""
+    hits = [steps / "01_brief" / run / "briefs" / f"{brief_id}.md"] + sorted(steps.glob(f"01_brief/*/briefs/{brief_id}.md"))
+    return next((h for h in hits if h.exists()), None)
+
+
+def earlier_sides(steps=STEPS):
+    """The earlier ideas' sides file (common/earlier_idea_sides.json): {idea id: its record}; empty when there is none."""
+    f = steps / "common" / "earlier_idea_sides.json"
+    return _read_sides(f, f.stat().st_mtime_ns) if f.exists() else {}
+
+
+@functools.lru_cache(maxsize=4)
+def _read_sides(path, mtime):
+    return json.loads(path.read_text())["ideas"]
+
+
+def idea_side(text, run, steps=STEPS, idea_id=None, use_file=True):
+    """What an idea (its file's text) bets (common/target_box.md, "The idea's side"), read in this order: (1) its own
+    `side:` line (long, short or both); (2) for an idea written before that line existed, its brief's "long only" or
+    "short only"; (3) the earlier ideas' sides file, by the idea's id; else None (unknown, and `unknown` in the file stays
+    unknown). A brief's "long and short", or no side line, tells nothing of one idea's bet."""
+    h = header_fields(text)
+    own = side_name(h.get("side"))
+    if own:
+        return own
+    f = brief_file(h.get("brief", ""), run, steps)
+    sides = brief_sides(f.read_text()) if f else ()
+    if len(sides) == 1:
+        return sides[0]
+    if use_file and idea_id:
+        return side_name(earlier_sides(steps).get(idea_id, {}).get("side"))
+    return None
+
+
+def in_box(text, run, box, steps=STEPS, idea_id=None):
+    """Whether an idea (its file's text) acts in the box: its `regime:` line holds the box's regime, and its own side
+    is the box's side. Recorded, never used to refuse or filter (the operator, 2026-11-27)."""
+    return (holds(regime_name(header_fields(text).get("regime")), box["regime"])
+            and idea_side(text, run, steps, idea_id) == box["side"])
+
+
+# --- the ideas already written in the box (next steps B13) ------------------------------------------------------
+
+def answered(steps=STEPS):
+    """The ideas with a step 5 answer in some run (every run's `orchestration/run_idea/*/table.json`)."""
+    out = set()
+    for f in steps.glob("orchestration/run_idea/*_run/table.json"):
+        out |= {r["idea"] for r in json.loads(f.read_text()) if r.get("step5")}
+    return out
+
+
+def box_ideas(run, box, steps=STEPS):
+    """The untested ideas of every other run that name the box exactly and whose side is known and is the box's
+    (common/target_box.md, B13 and "The idea's side"): [(their run, the idea file)], one per id (the first run by
+    name), none already written in `run`."""
+    sys.path.insert(0, str(steps / "orchestration" / "select_next" / "helper"))
+    from select_next import written_in
+    done, have, out = answered(steps), {f.stem for f in written_in(run, steps)}, {}
+    runs = sorted({p.parent.name for p in steps.glob("02_ideation/*_run/ideas")}
+                  | {p.parents[1].name for p in steps.glob("07?_*/*_run/*/ideas")})
+    for r in runs:
+        if r == run:
+            continue
+        for f in written_in(r, steps):
+            if f.stem in done or f.stem in have or f.stem in out:
+                continue
+            text = f.read_text()
+            if regime_name(header_fields(text).get("regime")) == box["regime"] and idea_side(text, r, steps, f.stem) == box["side"]:
+                out[f.stem] = (r, f)
+    return list(out.values())
+
+
+# --- the rule that chooses it -----------------------------------------------------------------------------------
+
+def map_strategies(steps=STEPS):
+    """The regime map's strategies: the register's paying books, each with the regime its idea names and its side."""
+    sys.path.insert(0, str(steps / "orchestration" / "ideas_similarities_check" / "helper"))
+    import ideas_similarities_check as isc
+    reg = steps / "orchestration" / "ideas_similarities_check" / "register"
+    return [{**r, "named": isc.book_regime(r, steps)} for r in isc.books(reg) if r["kind"] == "paying"]
+
+
+def market_shares(steps=STEPS):
+    """The market's share of each regime on the portfolio's coins and days: the last portfolio version built on the
+    common records (common/data_use.md, steps 9 and 10: the 25 portfolio coins, 2016-2026), its `boxes.csv` (the box
+    reader on each candidate's common record), each candidate counted once. ({regime: share}, version, candidates)."""
+    import pandas as pd
+    sys.path.insert(0, str(steps / "orchestration" / "combine" / "helper"))
+    import update
+    v = update.last_list()[0]
+    if v is None:
+        sys.exit("no portfolio version built on the common records: the rule has no share of market days")
+    rows = pd.read_csv(update.PORTFOLIOS / v / "boxes.csv")
+    rows = rows[(rows.box_side == "long") & rows.market.notna()]
+    per = rows.groupby("regime").market.mean()
+    return {p: float(per.get(p, 0.0)) for p in REGIMES}, v, rows.key.nunique()
+
+
+def choose(steps=STEPS, strategies=None, shares=None):
+    """The rule (common/target_box.md): {'box': (regime, side), 'table': [one row per box, the winner first], ...}."""
+    strategies = map_strategies(steps) if strategies is None else strategies
+    version = read = None
+    if shares is None:
+        shares, version, read = market_shares(steps)
+    table = []
+    for p, s in BOXES:
+        on = [r for r in strategies if r.get("side") in (s, "both")]
+        n = sum(1 for r in on if r.get("named") == p)
+        table.append({"regime": p, "side": s, "named_exactly": n, "in_map": sum(1 for r in on if holds(r.get("named"), p)),
+                      "share": round(shares[p], 4), "score": round(shares[p] / (1 + n), 4)})
+    table.sort(key=lambda r: (-r["score"], -r["share"], r["in_map"]))
+    return {"box": (table[0]["regime"], table[0]["side"]), "table": table, "strategies": len(strategies),
+            "shares_from": version, "candidates_read": read}
+
+
+def by_money(need, supply):
+    """The direction's rule (common/direction.md, since 2026-12-02): for each box, score = need - supply, the money left
+    (points). need: what a full position on the box's side made on the portfolio's coin-days in the box; supply: what the
+    portfolio took there. {'box': (regime, side) or None, 'table': [one row per box, the winner first]}. The highest
+    score wins; ties (equal to the hundredth of a point, as recorded) go to the larger need, then the map's order. No
+    box is recommended when the highest score is 0 or less: the portfolio already takes all the money there was."""
+    table = []
+    for i, (p, s) in enumerate(BOXES):
+        n, t = round(float(need.get((p, s), 0.0)), 2), round(float(supply.get((p, s), 0.0)), 2)
+        table.append({"regime": p, "side": s, "need": n, "supply": t, "score": round(n - t, 2), "_order": i})
+    table.sort(key=lambda r: (-r["score"], -r["need"], r["_order"]))
+    for r in table:
+        del r["_order"]
+    best = table[0]
+    return {"box": (best["regime"], best["side"]) if best["score"] > 0 else None, "table": table}
+
+
+def money_table_md(table):
+    """The twelve boxes by the money (common/direction.md), the winner first."""
+    lines = ["| Rank | Box | Need: a full position there (points) | Supply: the portfolio took (points) | Score = need - supply, the money left |",
+             "|---|---|---|---|---|"]
+    lines += [f"| {i} | {r['regime']}, {r['side']} | {r['need']:+.2f} | {r['supply']:+.2f} | {r['score']:+.2f} |"
+              for i, r in enumerate(table, 1)]
+    return "\n".join(lines)
+
+
+# --- the failed tries (common/direction.md, "The failed tries"; topic 60, the operator, 2026-12-02) -----------------
+
+def last_candidates():
+    """The candidates of the last portfolio version built on the common records (its `portfolio.json`), as keys."""
+    sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
+    import update
+    return set(update.last_list()[1] or [])
+
+
+def failed_tries(steps=STEPS, tried=None, candidates=None):
+    """{(regime, side): the ideas tried in the box whose book is not a candidate} (common/direction.md). An idea is
+    tried and placed as the direction's visibility table places it (`portfolio_analysis`, `tried_ideas`: a step 5
+    verdict and a config; its plan names the box's regime exactly; its side is the box's or both); it became a
+    candidate when its book's key (`<run>__<plan id>`) is in the last version's candidates. Read when a box is chosen,
+    not when the version was analysed: a run that adds no candidate makes no version, and its tries must still count."""
+    if tried is None:
+        sys.path.insert(0, str(STEPS / "orchestration" / "portfolio_analysis" / "helper"))
+        import analyse_portfolio
+        tried = analyse_portfolio.tried_ideas(steps)
+    candidates = last_candidates() if candidates is None else set(candidates)
+    out = {b: 0 for b in BOXES}
+    for x in tried:
+        if x.get("regime") in REGIMES and f"{x['run']}__{x['id']}" not in candidates:
+            for s in SIDES:
+                if x.get("side") in (s, "both"):
+                    out[(x["regime"], s)] += 1
+    return out
+
+
+def ranking(table, failed):
+    """The direction's ranking (common/direction.md): the analysis's twelve boxes (need, supply, score = the money
+    left), each with its failed tries and `ranked` = score / (1 + failed tries), to the hundredth; highest first, ties
+    to the larger need, then the map's order (by_money's ties). With no failed try anywhere, by_money's order."""
+    order = {b: i for i, b in enumerate(BOXES)}
+    rows = [{**r, "failed": int(failed.get((r["regime"], r["side"]), 0)),
+             "ranked": round(r["score"] / (1 + int(failed.get((r["regime"], r["side"]), 0))), 2)} for r in table]
+    return sorted(rows, key=lambda r: (-r["ranked"], -r["need"], order[(r["regime"], r["side"])]))
+
+
+def ranked_boxes(steps=STEPS):
+    """The last version's analysis's boxes by the direction's ranking, read now: (rows, the version), or (None, the
+    version) when that version has no analysis."""
+    d, v = direction_file(steps)
+    return (ranking(d["table"], failed_tries(steps)) if d else None), v
+
+
+def direction_file(steps=STEPS):
+    """The last portfolio version's analysis's direction (orchestration/portfolio_analysis/<v>/direction.json): (its
+    content, the version), or (None, the version) when that version has no analysis."""
+    sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))      # the code; the files under `steps`
+    import update
+    v = update.last_list()[0]
+    f = steps / "orchestration" / "portfolio_analysis" / str(v) / "direction.json"
+    return (json.loads(f.read_text()) if v and f.exists() else None), v
+
+
+def parse_direction(value):
+    """--target-box's value (common/direction.md), parts separated by ';', each optional: 'auto' (the box and the
+    kinds the analysis recommends), 'auto box', 'auto kinds', a box ('falling calm, long'), 'source: a, b',
+    'horizon: a, b'. {'box': (regime, side) | 'auto' | None, 'kinds': {question: [values]} | 'auto' | None}, or None
+    when a part is not one of these."""
+    sys.path.insert(0, str(HERE))
+    import idea_category as IC
+    allowed = {"source_of_return": IC.SOURCES, "horizon": IC.HORIZONS}
+    out = {"box": None, "kinds": None}
+    for part in filter(None, (x.strip().lower() for x in (value or "").split(";"))):
+        if part in ("auto", "auto box", "auto kinds"):
+            if part != "auto kinds":
+                out["box"] = "auto"
+            if part != "auto box":
+                out["kinds"] = "auto"
+            continue
+        head = part.split(":", 1)[0].strip()
+        q = next((k for k, (word, _, _) in KIND_QUESTIONS.items() if head == word), None)
+        if q and ":" in part:
+            vals = [v.strip() for v in part.split(":", 1)[1].split(",") if v.strip()]
+            if not vals or set(vals) - set(allowed[q]):
+                return None
+            out["kinds"] = {**(out["kinds"] if isinstance(out["kinds"], dict) else {}), q: vals}
+            continue
+        box = parse_box(part)
+        if box is None:
+            return None
+        out["box"] = box
+    return out
+
+
+def start(run, value, steps=STEPS):
+    """run_brief's --target-box: the run's box written once (auto: the rule; else the operator's box), kept when
+    resumed; refused when the run already has another box. Returns the run's box, or None (no option, no file)."""
+    have = run_direction(run, steps)
+    if value is None:
+        return run_box(run, steps)
+    want = parse_direction(value)
+    if want is None:
+        sys.exit(f"--target-box: '{value}' is not a direction: 'auto', 'auto box', 'auto kinds', one of the twelve "
+                 f"boxes (a regime then a side: 'rising agitated, long'), 'source: <values>', 'horizon: <values>', "
+                 f"parts separated by ';' (common/direction.md)")
+    if have is not None:
+        box = want["box"] if isinstance(want["box"], tuple) else None
+        if box and box != (have.get("regime"), have.get("side")):
+            sys.exit(f"{run}: the run's direction is {box_name(have) if have.get('regime') else 'without a box'}, "
+                     f"not {box[0]}, {box[1]}")
+        return run_box(run, steps)
+    d, v = (direction_file(steps) if "auto" in (want["box"], want["kinds"]) else (None, None))
+    out = {}
+    top = None
+    if d and "auto" in (want["box"], want["kinds"]):
+        rank = ranking(d["table"], failed_tries(steps))
+        top = next(((r["regime"], r["side"]) for r in rank if r["ranked"] > 0), None)
+    if want["box"] == "auto" and d:
+        out = {"regime": top[0] if top else None, "side": top[1] if top else None,
+               "chosen_by": "the rule (common/direction.md)", "need_from": d["need_from"], "table": rank,
+               "failed_from": f"the tried ideas read at {utc_now()}; the candidates of portfolio {v}"}
+        if not top:
+            out["box_from"] = f"none: the analysis of portfolio {v} recommends no box ({d.get('none', '')})"
+    elif want["box"] == "auto":
+        c = choose(steps)
+        out = {"regime": c["box"][0], "side": c["box"][1], "chosen_by": "the rule (common/target_box.md)",
+               "strategies_in_map": c["strategies"], "shares_from": f"portfolio {c['shares_from']}, "
+               f"{c['candidates_read']} common records", "table": c["table"]}
+    elif want["box"]:
+        out = {"regime": want["box"][0], "side": want["box"][1], "chosen_by": "the operator"}
+    if want["kinds"] == "auto":
+        if d and top != (d["regime"], d["side"]) and d.get("regime"):
+            out["kinds"] = {}
+            out["kinds_from"] = (f"none: the analysis of portfolio {v} names kinds for its box {d['regime']}, "
+                                 f"{d['side']}; the failed tries rank {top[0] + ', ' + top[1] if top else 'no box'} first")
+        elif d:
+            out["kinds"] = {q: k["values"] for q, k in (d.get("kinds") or {}).items()}
+            out["kinds_from"] = f"the analysis of portfolio {v} (common/direction.md)"
+        else:
+            out["kinds_from"] = f"none: portfolio {v} has no analysis (orchestration/portfolio_analysis)"
+    elif want["kinds"]:
+        out["kinds"], out["kinds_from"] = want["kinds"], "the operator"
+    out = {**out, "at": utc_now()}
+    f = box_file(run, steps)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(f, json.dumps(out, indent=1) + "\n")
+    return run_box(run, steps)
+
+
+def in_kinds(category, kinds):
+    """Whether an idea's category (its record) is of the run's kinds: for each question named, one of its values is
+    named (a "trend + seasonality" idea is of the kind "trend"). Recorded, never used to refuse or filter."""
+    if not category:
+        return None
+    for q, vals in (kinds or {}).items():
+        if not set(category.get(q, "").split(" + ")) & set(vals):
+            return False
+    return True
+
+
+def table_md(c):
+    lines = [f"The map's strategies: {c['strategies']}; the shares from portfolio {c['shares_from']} "
+             f"({c['candidates_read']} common records: the 25 portfolio coins, 2016-2026).", "",
+             "| Rank | Box | Strategies naming it exactly | Strategies acting in it (the map) | Share of market days | Score = share / (1 + exact) |",
+             "|---|---|---|---|---|---|"]
+    lines += [f"| {i} | {r['regime']}, {r['side']} | {r['named_exactly']} | {r['in_map']} | {100 * r['share']:.1f} % | {r['score']:.4f} |"
+              for i, r in enumerate(c["table"], 1)]
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    import pinned  # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
+    c = choose()
+    print(f"The box chosen: {c['box'][0]}, {c['box'][1]}\n")
+    print(table_md(c))

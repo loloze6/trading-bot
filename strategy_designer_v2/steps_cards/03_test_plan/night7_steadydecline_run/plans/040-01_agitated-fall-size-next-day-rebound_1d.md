@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 00d5d6f5c07b
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin's one-day fall in an agitated market -> kept: the profile line keeps the agitation, and the fall is the day's percent return, zero on up days.
@@ -16,7 +17,7 @@ Fidelity:
 Forecast: The forecast uses one indicator, the day's own percent return (`PriceEvolutionComponent`, period 1 bar). It is standardised against its last 60 values, negated, then clipped at 0. It is positive only after a down day and grows in proportion to the size of that day's fall, about +10 for a fall of usual size and capped at +20. It is zero on up days and flat days. It is never negative, so the book is long only. The code adds the agitated profile, which keeps the book flat outside it.
 Config: 040-01_agitated-fall-size-next-day-rebound_1d_config.json
 Side: long only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: The slope of the next-day excess return on the forecast, with its t. The excess return is close[t+1]/close[t] - 1 minus the coin's mean daily return over all windows. The sample is every bar with forecast > 0, within windows only.

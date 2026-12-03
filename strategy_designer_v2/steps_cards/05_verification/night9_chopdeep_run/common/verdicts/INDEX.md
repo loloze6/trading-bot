@@ -1,0 +1,1 @@
+074-01.g1_falling-agitated-wide-up-fade_1d: confirmed (fit: adapted) [main: 0.00923329; t of the mean, cases of one day pooled 2.32723; cases 817, days 341, wider half cases 408, narrower half cases 409]

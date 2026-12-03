@@ -1,0 +1,34 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "timing gain before costs on forecast>0 bars (position x (next-day return - coin mean)), summed per day across coins, mean over days",
+    "value": 0.004985506743712483,
+    "statistic": {
+      "name": "t of the mean over days",
+      "value": 1.1528074648899278
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passes; reject: mean < 0 with t <= -2 and top-minus-bottom < 0"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return, top third minus bottom third by forecast",
+    "value": 0.004664219501280528,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with forecast > 0": 3243,
+    "bars with forecast > 0": 27099,
+    "bars per third": 9033
+  },
+  "reading": "Days are UTC calendar dates of the bar's timestamp; the 300-day minimum counts distinct dates of forecast>0 bars with a valid next-day return inside their window; thirds are the n//3 highest and n//3 lowest forecast>0 bars pooled across coins after a stable sort by forecast; the excess return removes the coin's mean daily return over all its windows.",
+  "status": "inconclusive",
+  "decided_by": "Inconclusive rule: the t of the daily timing gain lies between -2 and 2.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.153 (not below 1), 3243 cases (30 needed)",
+    "t_in_idea_direction": 1.1528074648899278,
+    "cases": 3243
+  }
+}

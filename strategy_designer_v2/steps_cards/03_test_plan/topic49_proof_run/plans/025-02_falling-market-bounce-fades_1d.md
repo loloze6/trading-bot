@@ -15,7 +15,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own measure, held only in falling markets over its 5-day horizon.
 Forecast: VolatilityScaledReturnComponent (period 3, vol_period 30) gives the 3-day return divided by the 30-day std of daily returns (and by a constant sqrt 3). `standardise` (60/20) scales it against its own past values. `clip` with min 0 keeps only rises, and `negate` makes those rises a short. The forecast is 0 after a flat or falling 3 days. It is negative after a rise, and the short grows linearly with the rise's size in usual moves. It is never positive. The falling profile, added by code, keeps the book flat outside falling markets.
 Config: 025-02_falling-market-bounce-fades_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: Cases are bars on each window's non-overlapping 5-bar grid where the forecast is below 0. On each case, take the coin's 5-bar forward return minus its mean 5-bar return over all windows (holding the coin). Regress that excess return on the case's |forecast|. Report the slope's t, with the cases of one day pooled.

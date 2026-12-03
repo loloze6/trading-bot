@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, agitated market, a daily close below the lowest close of the previous 30 days -> adapted: the profile is added by code, and the break below the prior 30-day closing low is a regime condition (flat on every other bar)
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the test bets only on fresh 30-day closing lows, sized by their depth, and judges the following 3-day move.
 Forecast: Only on bars where the close is below the lowest close of the prior 30 bars (bar t excluded) is the book short; on every other bar it is flat. The measure is DistanceFromHighComponent (`extreme` "low", `period` 30, `source` "close", `exclude_current` 1, `form` "percent"), the close's percent distance from the prior 30-day low. It is standardised over its past 60 values (`min_periods` 20) and clipped at 0. Inside the regime the forecast is therefore negative, and its size grows with the depth of the break.
 Config: 032-01_monthly-low-break-cascade_1d_config.json
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Over the cases (short bets on the 3-bar grid), the coin's 3-bar return from the signal bar's close, minus the coin's normal 3-bar drift, read in the short direction (the unusual move). Its t uses cases pooled by day.

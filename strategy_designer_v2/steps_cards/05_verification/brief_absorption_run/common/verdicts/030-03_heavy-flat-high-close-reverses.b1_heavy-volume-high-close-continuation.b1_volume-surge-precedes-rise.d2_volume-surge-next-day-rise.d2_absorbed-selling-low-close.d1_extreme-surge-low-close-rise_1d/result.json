@@ -1,0 +1,37 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return over bet bars (vs coin's mean daily return)",
+    "value": 0.0010769458771435925,
+    "statistic": {
+      "name": "ordinary t of the mean",
+      "value": 2.55492597816019
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 100 cases; reject: mean < 0 with t <= -2 over >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "top fifth by forecast minus other four fifths, mean excess return (Welch t > 0)",
+    "value": 2.675950626321475,
+    "passed": true,
+    "difference": 0.003031021932808064
+  },
+  "counts": {
+    "cases": 17801,
+    "top fifth cases": 3560,
+    "other cases": 14241
+  },
+  "decided_by": "The mean excess next-day return is above 0 with t >= 2 over at least 100 cases, and the top fifth beats the other four fifths (Welch t > 0).",
+  "reading": "Situation taken as the raw surge-times-low-close product being above 0 on a long (positive) forecast bar; cases are long bets (forecast rise >= 2 points from its lowest level since the last bet, from 0 after flat) with a next-day return inside the window; the top fifth is the floor(n/5) cases with the largest forecast (stable sort), the rest are the other four fifths.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed next-day excess return on short bars",
+    "value": 0.010108117100138956,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 3.429287271919638
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days; reject: mean < 0 with t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "slope of short-signed excess return on raw depth value",
+    "value": 0.007703780765833381,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 276,
+    "cases": 479
+  },
+  "decided_by": "The main mean is positive with t >= 2 over at least 30 case-days, and the supporting slope is above 0.",
+  "reading": "Situation checked from closes inside each window (close > previous close, and the two closes before each below their predecessor), active bars in a window's first 3 rows left out as unverifiable; next-day return inside the window; the coin's mean daily return over all its windows; t clusters the cases of one calendar day (deviations summed per day, days as units); case-days = distinct UTC days with a case; slope by ordinary least squares of the short-signed excess on the raw depth value.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 484,
+    "in_regime": 484,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.004339 on the check folds against +0.01011 on every fold",
+    "main": 0.0043392623440678384,
+    "statistic": 1.0522783142318264,
+    "counts": {
+      "case-days": 134,
+      "cases": 207
+    }
+  }
+}

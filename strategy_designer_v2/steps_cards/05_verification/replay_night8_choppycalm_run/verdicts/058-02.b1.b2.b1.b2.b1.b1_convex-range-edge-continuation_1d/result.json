@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 10-bar forward return minus coin's mean 10-bar return on the forecast",
+    "value": 0.0020299985212061645,
+    "statistic": {
+      "name": "t of OLS slope, clustered by day",
+      "value": 2.2104449431984423
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and top third of |forecast| beats bottom third); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third |forecast| mean excess return in forecast's direction",
+    "value": 0.03137097488085307,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping grid cases with a non-zero forecast": 387,
+    "days": 120,
+    "top third cases": 129,
+    "bottom third cases": 129
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top third of |forecast| earns more in its direction than the bottom third.",
+  "reading": "Grid at positions 0,10,20,... of each window; coin's mean = mean of all its non-overlapping 10-bar grid returns over all windows; t = OLS slope with standard error clustered by UTC day (G/(G-1) correction); thirds = cases sorted by |forecast|, bottom and top n//3; the plan's 'else inconclusive' for too few cases is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 4055,
+    "in_regime": 4055,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "too few cases on the check folds (87 cases, 70 days)",
+    "main": 0.0014657955095939569,
+    "statistic": 1.3621988772326272,
+    "counts": {
+      "non-overlapping grid cases with a non-zero forecast": 263,
+      "days": 70,
+      "top third cases": 87,
+      "bottom third cases": 87
+    }
+  }
+}

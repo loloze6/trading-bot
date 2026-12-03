@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: adf647c613f7
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin in a choppy market, with its 20-day rise measured in its own 20-day daily swings -> kept (choppy is the brief's profile, built by code; the 20-day return is divided by the 20-day std of daily returns)
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own measure inside its own profile, held for its 5-day horizon.
 Forecast: One component, `VolatilityScaledReturnComponent` with `period` 20, `vol_period` 20 and `lag` 0. It is the 20-day return divided by the std of the last 20 daily returns, times sqrt(20). The sqrt(20) is a constant and cancels under `standardise`. It is then standardised against its own last 60 values (min 20). The forecast is positive after a rise and negative after a fall, and its size grows with how many swings the move spans, up to the cap of 20. It is near 0 when the coin went nowhere. Step 3's code keeps it flat outside the choppy profile.
 Config: 039-01_choppy-swing-scaled-weeks-rise-continues_1d_config.json
-Profile: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The slope of the coin's 5-bar forward return, minus its normal drift over all windows, on the bar's forecast. Only bars with a nonzero forecast count, sampled on a non-overlapping 5-bar grid per window. Cases on the same day are pooled into one before the t is computed.

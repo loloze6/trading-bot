@@ -20,6 +20,10 @@ visibility: nothing in it controls a step (operator, 2026-11-15).
 step before it, and recorded under one run name.**
 
 - **It calls; it decides nothing.** No step is changed, skipped by judgment, or given anything its card does not say.
+- **The run's backtest data** (2026-11-26, `../../runs/BUILD_A4_RESEARCH.md`): when the run holds
+  `orchestration/loop/<run>/data_use.json` (started by `run_brief --data-use 2`, `../../common/data_use.md`), step 4 is
+  called with `--data-use` on it: every plan on the run's research coins and windows, in place of the plan's coins and
+  folds. This is the one place that decides it. Without the file, step 4 is called as before.
 - **The chart files** (2026-11-17): after step 6 it writes the record's chart files (`04_backtest/helper/chart_files.py`,
   code only), for the run viewer, for every backtest: under the committed names for a backtest confirmed by step 5 or
   profitable enough by step 6, under the local names (ignored by git) for any other; one journal line (`chart_files`).
@@ -28,9 +32,20 @@ step before it, and recorded under one run name.**
   book paying or not), it calls `orchestration/ideas_similarities_check/` (code only): the book added to the register and
   compared with the paying books, a repair also with the idea it repairs; one journal line (`similarity_check`).
   `select_next` reads the register for the next idea's order. The rule is step 5's result.
+- **Line 7.g's call** (the operator, 2026-11-27; next steps B10): after the similarity register, before the step 7 lines
+  start, line 7.g is called only when an idea it would write would rank first in the run's queue (select_next's own
+  score and order; the loop's failed ideas left out), or when nothing waits. A call not made is one journal line
+  (`step7_7.g`, `not called:` and the two priorities compared). The rule and its reason: `../../07g_patterns/card.md`,
+  "Entry condition". This is the one place it is decided; the other lines run on their own entry conditions.
 - **The unseen test** (2026-11-18): after step 7, for an idea step 5 confirmed and step 6 found profitable enough, it
   calls `orchestration/unseen_test/` (code only): the plan unchanged on every unseen period; one journal line
-  (`unseen_test`). Step 7 has run before it and never reads its files. The rule is steps 5 and 6's results.
+  (`unseen_test`). Step 7 has run before it and never reads its files. The rule is steps 5 and 6's results. **Not in
+  the new data use** (`data_use.json` version 2; joined 2026-11-27): its unseen dates lie inside the research windows,
+  and step 9's common record replaces it (`common/data_use.md`, "What it replaces").
+- **The portfolio update** (2026-11-26, `common/data_use.md` step 10): in a run whose `orchestration/loop/<run>/data_use.json`
+  says `"version": 2`, right after a candidate's common record (its chart file and its result exist), it calls
+  `orchestration/combine/helper/update.py` (code only): a new portfolio version when the list of candidates changed;
+  one journal line (`portfolio_update`). A run without that file never calls it. The rule is the record's existence.
 - **A step that fails stops it** (2026-11-21, night 3): a called step whose helper fails ends the run of the idea, for
   steps 3 to 6, whose outputs the next step reads (an output left on disk by an earlier call is not read as this call's
   answer: step 3 called again for an unblocked refusal failed on the usage limit, and its old refusal was read instead).
@@ -78,6 +93,13 @@ In `<name>_run/table.md` (and `table.json`, for code), one row per idea:
    - Without it: an idea turned again after a row (a refusal the components step unblocked) and cut before its end
      reads as finished, and is never backtested (017-02, intraday_1h_run, 2026-11-19).
 
+5c. **category, in_kinds** (`table.json` only, 2026-11-30, topic 59): the idea's category as step 3 recorded it
+   (`../../common/idea_category_record.md`); in a run given kinds of idea, whether the idea is of them
+   (`../../common/direction.md`).
+   - For: a result read by its kind of idea, as by its box.
+   - Used by: the run's reading; the portfolio's analysis.
+   - Without it: a census by hand each time.
+
 **Next to the table:**
 
 6. **The journal** (`journal.jsonl`): one line per step call: the time, the backtest, the step, called or skipped (its
@@ -123,6 +145,7 @@ A run name ends in `_run` (for example `demo_run`).
 ```
 python3 orchestration/run_idea/helper/run_idea.py IDEA_FILE --run NAME_run --python VENV_PYTHON [--brief BRIEF_FILE] [--model MODEL]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - `IDEA_FILE`: the idea (step 2's or step 7's format).
 - `--run`: the run's name; its folders are created when needed.
 - `--python`: the interpreter of a venv with `trading-bot/requirements.txt` (steps 4, 5 and 7 run code on the record with it).

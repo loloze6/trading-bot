@@ -1,0 +1,7 @@
+059-01.b1.b1.d1.b1.b1.d1.d2_range-break-rise-continues_1d: profitable enough [Sharpe 1.129; Sharpe minus holding's Sharpe 0.733; Calmar 1.318]
+059-01.b1.b1.d1.b1.b1.d3_choppy-calm-confirmed-rise-continues_1d: profitable enough [Sharpe 0.9928; Sharpe minus holding's Sharpe 0.5968; Calmar 1.165]
+059-01.b1.b1.d1.b1.b2.d2_choppy-calm-rise-month-up_1d: profitable enough [Sharpe 1.149; Sharpe minus holding's Sharpe 0.7526; Calmar 1.213]
+059-01.b1.b1.d1.b1_choppy-calm-rise-three-weeks_1d: profitable enough [Sharpe 0.941; Sharpe minus holding's Sharpe 0.545; Calmar 0.8637]
+059-01.b1.b1.d1_choppy-calm-swing-scaled-rise_1d: profitable enough [Sharpe 1.007; Sharpe minus holding's Sharpe 0.6105; Calmar 1.073]
+059-01.b1.b1.d2_choppy-calm-rise-up-month_1d: profitable enough [Sharpe 1.437; Sharpe minus holding's Sharpe 1.041; Calmar 2.404]
+059-01.b1.b1_choppy-calm-rise-two-weeks_1d: profitable enough [Sharpe 0.8439; Sharpe minus holding's Sharpe 0.4479; Calmar 0.7963]

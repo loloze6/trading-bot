@@ -11,7 +11,7 @@ Nothing here trades live.
 | `strategy-research/` | The earlier research campaign, kept as reading material (its briefs, findings and results can feed ideas). Its code no longer runs since its backtest tools moved to `trading-bot/backtest/` (2026-11-16); its last runnable state is commit `c534774`. Still live inside it: the Kraken recorder (`tools/recorder/`) and the holdout-date check (`tools/holdout_date_gate.sh`) | reading material; not the current workflow |
 
 Also at the root: `deploy/kraken_recorder/` (records market data from Kraken), `run_tests.py` (runs the bot's, the
-recorder's and the cards' test suites), and `archive/` (history: the earlier session log and guided tour; read-only, do not follow
+recorder's and the cards' test suites), `live_preparation/` (the path from a portfolio that passed its final test to live trading: one card per stage, `00_plan.md` first), and `archive/` (history: the earlier session log and guided tour; read-only, do not follow
 its conventions or write to it).
 
 ## The workflow, in one paragraph
@@ -30,11 +30,13 @@ are topic cards in `steps_cards/topics/` (`NEXT_STEPS.md` lists them with the pl
 ```
 python3 strategy_designer_v2/steps_cards/orchestration/run_idea/helper/run_idea.py IDEA_FILE --run NAME_run --python VENV_PYTHON
 python3 strategy_designer_v2/steps_cards/orchestration/loop/helper/loop.py --run NAME_run --python VENV_PYTHON [IDEA_FILE] [--budget USD]
-python3 strategy_designer_v2/steps_cards/orchestration/select_next/helper/select_next.py --run NAME_run
+VENV_PYTHON strategy_designer_v2/steps_cards/orchestration/select_next/helper/select_next.py --run NAME_run
 VENV_PYTHON -m pytest -q strategy_designer_v2/steps_cards     # the cards' tests
 cd trading-bot && VENV_PYTHON -m pytest -q                   # the bot's tests (from its folder: 4 fail from the root)
 ```
-`VENV_PYTHON` is a virtual environment with `trading-bot/requirements.txt`. Each step's card says how to call its helper.
+`VENV_PYTHON` is a virtual environment with `trading-bot/requirements.txt`. Every helper runs only on it
+(`steps_cards/common/pinned_environment.md`): started with `python3 ... --python VENV_PYTHON` it starts again on the
+venv; a helper with no `--python` (`select_next`, `combine`, a step by hand) is started with `VENV_PYTHON`, or refuses. Each step's card says how to call its helper.
 
 ## Hard rules
 - **No secrets, no venvs in git.** If you see a key, stop and tell the operator; never echo it.
@@ -87,6 +89,11 @@ cd trading-bot && VENV_PYTHON -m pytest -q                   # the bot's tests (
 - Every run has a purpose and the outcomes it expects, written before it starts; its reading says which happened.
 - After a run, step back before anything else: what does it show, and what one change would a practitioner make? Then
   decide. Do not keep going down a track because it is open.
+- **A dead end means step back, never a conclusion** (operator, 2026-11-29). When a line of work fails, go back to the
+  objective and take it word by word: each word names an aspect that could be at fault (the data drawn, the regime,
+  the brief, the idea generation, the test, the judge, the portfolio). List which aspects were measured and which
+  were not, and propose the next one to investigate. Never report "nothing more can be done" while an aspect is
+  untested, and never approve a dead end to close a subject.
 - Check the real state (files, running processes, the branch) before saying something is done or ready.
 - A change is proven by rerunning a fixed input and comparing outputs, not by reading the code.
 

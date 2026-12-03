@@ -1,0 +1,36 @@
+{
+  "line": "7.g",
+  "backtest": "092-01_long-up-run-pause-continues_4h",
+  "step5": "no effect",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.450239,
+  "findings": {
+    "F1": "Each case's 18-bar move above the coin's drift grows with the run's length: the slope is +0.29 % per extra up bar (t 2.25, day-clustered, 3,259 cases). Runs of 1\u20132 bars average \u22120.31 % and runs of 4 or more average +0.84 % (t 1.82, 382 days). Runs of 1 and 2 bars alone give \u22120.61 % (t \u22121.60, 551 days) and \u22120.66 % (t \u22121.29, 481 days). The idea's main measure fails because about two thirds of its cases are short runs that do slightly worse than drift. It does not fail because the length grading is absent.",
+    "F2": "The length grading lives in falling markets, where the 60-day return is below \u221210 %. There the slope is +0.84 % per up bar (t 2.48, 628 cases), runs of 4+ bars add +2.55 % (t 2.05, 64 days) and runs of 1\u20132 bars lose \u22121.29 %. In choppy markets the slope is \u22120.17 % (t \u22120.39). In rising markets it is +0.40 % (t 1.61). The grading fades at 6 bars (falling, t 0.60) and at 36 bars (falling, t 0.12).",
+    "F3": "The tested book earns from the coins' drift, not from timing. Its Sharpe of 1.309 beats holding by only 0.019, it is in a position on 99 % of coin-days, and its per-case total move of +0.64 % is almost all normal drift (+0.73 %).",
+    "F4": "The run-end cases change sign by year, so the effect is not stable over time. They average +1.78 % in 2017 (t 2.10), \u22121.84 % in 2018 (t \u22122.33) and \u22121.24 % in 2019 (t \u22122.34). Down-run ends follow the same pattern (2017 +2.30 %, 2018 \u22121.84 %).",
+    "F5": "The 4-hour bar opening at 16:00 UTC rises +0.14 % on average (t 5.04, 6,695 bars). It beats the other bars in every year from 2016 to 2021, by +0.07 % to +0.18 %. That is below the 0.24 % cost of one trade, and nothing I measured grades it.",
+    "F6": "After the lowest decile of 4-hour returns, the next bar rises +0.21 % (t 3.77). That reversal is gone over a day: the lowest volatility-scaled decile gives +0.16 % excess over 6 bars (t 0.38). It is also below the cost of a trade."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling market, when an unbroken run of rising 4-hour bars ends with its first down bar, the coin rises over the next three days, and the more rising bars the run lasted, the larger that rise.",
+      "consequence": "In a downtrend, a long patient climb that pauses is a buy whose expected gain grows with the run's length, while a one- or two-bar bounce that stalls is not.",
+      "name": "falling market long run continuation",
+      "from": "F1, F2",
+      "side": "long",
+      "profile": "falling",
+      "theme": "on",
+      "refs": [
+        "F1",
+        "F2"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "092-01.g1_falling-market-long-run-continuation"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

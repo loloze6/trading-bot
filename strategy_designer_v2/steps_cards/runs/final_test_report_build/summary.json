@@ -1,0 +1,261 @@
+{
+ "group": "final_BTC-ETH-LTC",
+ "coins_with_bars": {
+  "night9_fallcalmfade_run__074-01.b1.d2_run-break-fade-steep-slide_1d": [
+   "BTCUSD",
+   "ETHUSD",
+   "LTCUSD"
+  ],
+  "brief_absorption_run__030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d": [
+   "BTCUSD",
+   "ETHUSD",
+   "LTCUSD"
+  ],
+  "paying_rerun_run__001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d": [
+   "BTCUSD",
+   "ETHUSD",
+   "LTCUSD"
+  ],
+  "paying_rerun_run__018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h": [
+   "BTCUSD",
+   "ETHUSD",
+   "LTCUSD"
+  ]
+ },
+ "plans": {
+  "night9_fallcalmfade_run__074-01.b1.d2_run-break-fade-steep-slide_1d": {
+   "plan": "03_test_plan/night9_fallcalmfade_run/plans/074-01.b1.d2_run-break-fade-steep-slide_1d.md",
+   "measure": "05_verification/night9_fallcalmfade_run/verdicts/074-01.b1.d2_run-break-fade-steep-slide_1d/measure.py"
+  },
+  "brief_absorption_run__030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d": {
+   "plan": "03_test_plan/brief_absorption_run/plans/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d.md",
+   "measure": "05_verification/brief_absorption_run/verdicts/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d/measure.py"
+  },
+  "paying_rerun_run__001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d": {
+   "plan": "03_test_plan/validation_run/plans/001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d.md",
+   "measure": "05_verification/paying_rerun_run/verdicts/001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d/measure.py",
+   "found_in": [
+    "validation_run"
+   ]
+  },
+  "paying_rerun_run__018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h": {
+   "plan": "03_test_plan/night3_1h_run/plans/018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h.md",
+   "measure": "05_verification/paying_rerun_run/verdicts/018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h/measure.py",
+   "found_in": [
+    "night3_1h_run"
+   ]
+  }
+ },
+ "result": {
+  "this version": {
+   "days": 3864,
+   "sharpe": 1.7,
+   "yearly": 0.1095,
+   "worst_fall": 0.0654,
+   "calmar": 1.674,
+   "at_worst_fall_20pct": {
+    "scale": 3.19,
+    "yearly": 0.3745
+   },
+   "overlap_share": 0.0,
+   "coins": [
+    "BTCUSD",
+    "ETHUSD",
+    "LTCUSD"
+   ],
+   "years": "2016-2026"
+  },
+  "holding the same coins, equal weight, the same days": {
+   "days": 3864,
+   "sharpe": 1.09,
+   "yearly": 0.7107,
+   "worst_fall": 0.8971,
+   "calmar": 0.792,
+   "read_from": "the coins' daily data files, on the version's coin-days",
+   "coin_days": 11589,
+   "coin_days_without_a_close_to_close": 5
+  }
+ },
+ "workflow_bar": {
+  "rule": "Sharpe after costs above 0 and above holding's (step 11's bar, on the final coins)",
+  "met": true,
+  "decides": "nothing: information"
+ },
+ "says": "result; the operator decides go or no-go",
+ "decision": {
+  "go_or_no_go": null,
+  "by": null,
+  "date": null,
+  "why": null
+ },
+ "report": {
+  "final_coins": {
+   "records": "final_BTC-ETH-LTC",
+   "checks": [
+    {
+     "measure": "sharpe_min",
+     "label": "Sharpe",
+     "value": 1.7004361286335894,
+     "threshold": 0.0,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "sharpe_vs_hold_min",
+     "label": "Sharpe minus holding's Sharpe",
+     "value": 0.6107467742743127,
+     "threshold": 0.0,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "leave_one_window_out_sharpe_min",
+     "label": "Lowest Sharpe, one window left out",
+     "value": 1.5693730159857056,
+     "threshold": 0.0,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "calmar_min",
+     "label": "Calmar",
+     "value": 1.673648782513002,
+     "threshold": 0.75,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "trade_frequency_min",
+     "label": "Trades per day",
+     "value": 0.7422555871947536,
+     "threshold": 0.01,
+     "comparison": "at least",
+     "passed": true
+    }
+   ],
+   "all_passed": true,
+   "informative": {
+    "yearly": 0.1095,
+    "worst_fall": 0.0654,
+    "daily_standard_deviation": 0.0032592921629384895,
+    "holding_sharpe": 1.0896893543592767,
+    "at_worst_fall_20pct": {
+     "scale": 3.19,
+     "yearly": 0.3745
+    },
+    "worst_window_left_out": "w5",
+    "days": 3864,
+    "coin_days": 11589,
+    "trades": 8602,
+    "windows": 32,
+    "coins": [
+     "BTCUSD",
+     "ETHUSD",
+     "LTCUSD"
+    ]
+   }
+  },
+  "portfolio_coins": {
+   "records": "common",
+   "checks": [
+    {
+     "measure": "sharpe_min",
+     "label": "Sharpe",
+     "value": 1.9215028157328915,
+     "threshold": 0.0,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "sharpe_vs_hold_min",
+     "label": "Sharpe minus holding's Sharpe",
+     "value": 0.8630766679037714,
+     "threshold": 0.0,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "leave_one_window_out_sharpe_min",
+     "label": "Lowest Sharpe, one window left out",
+     "value": 1.7506296191152617,
+     "threshold": 0.0,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "calmar_min",
+     "label": "Calmar",
+     "value": 2.2035025822611414,
+     "threshold": 0.75,
+     "comparison": "above",
+     "passed": true
+    },
+    {
+     "measure": "trade_frequency_min",
+     "label": "Trades per day",
+     "value": 0.5913735613638809,
+     "threshold": 0.01,
+     "comparison": "at least",
+     "passed": true
+    }
+   ],
+   "all_passed": true,
+   "informative": {
+    "yearly": 0.095,
+    "worst_fall": 0.0431,
+    "daily_standard_deviation": 0.0025039790476918075,
+    "holding_sharpe": 1.0584261478291201,
+    "at_worst_fall_20pct": {
+     "scale": 4.701,
+     "yearly": 0.5021
+    },
+    "worst_window_left_out": "w5",
+    "days": 3864,
+    "coin_days": 55782,
+    "trades": 32988,
+    "windows": 32,
+    "coins": [
+     "AAVEUSD",
+     "ADAUSD",
+     "ALGOUSD",
+     "ATOMUSD",
+     "AVAXUSD",
+     "BCHUSD",
+     "BTCUSD",
+     "CRVUSD",
+     "DOGEUSD",
+     "DOTUSD",
+     "ETHUSD",
+     "FILUSD",
+     "GRTUSD",
+     "INJUSD",
+     "LDOUSD",
+     "LTCUSD",
+     "NEARUSD",
+     "ONDOUSD",
+     "PEPEUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "XMRUSD",
+     "XRPUSD",
+     "ZECUSD"
+    ]
+   }
+  },
+  "analysis": "orchestration/combine/final_tests/final_BTC-ETH-LTC/analysis",
+  "text": "orchestration/combine/final_tests/final_BTC-ETH-LTC/report.md"
+ },
+ "files": [
+  "final_tests/final_BTC-ETH-LTC.json",
+  "final_tests/final_BTC-ETH-LTC/analysis/analysis.md",
+  "final_tests/final_BTC-ETH-LTC/analysis/contributions.csv.gz",
+  "final_tests/final_BTC-ETH-LTC/analysis/periods.csv",
+  "final_tests/final_BTC-ETH-LTC/report.md"
+ ],
+ "unfound_plan": {
+  "refusal": "vU: the plan of 1 strategies cannot be found as step 9 finds it (common_record.find_plan): nowhere_run/074-01.b1.d2_run-break-fade-steep-slide_1d: no plan or measure.py in its run, and no record config to find them by",
+  "final_test": "final test refused: vU: the plan of 1 strategies cannot be found as step 9 finds it (common_record.find_plan): nowhere_run/074-01.b1.d2_run-break-fade-steep-slide_1d: no plan or measure.py in its run, and no record config to find them by",
+  "mark_written": false
+ }
+}

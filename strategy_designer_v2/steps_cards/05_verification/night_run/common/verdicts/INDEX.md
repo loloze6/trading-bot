@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.d2_weekend-falls-rebound-early-week.g2_two-week-trend-continues-weekly_1d: confirmed (fit: exact) [main: 0.138037; t of the mean 5.79583; independent 7-bar cases 7764]

@@ -1,0 +1,34 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of 5-bar excess return on forecast, positive-forecast grid bars",
+    "value": 0.0017845623190894785,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 6.016870464836961
+    },
+    "threshold": "confirm if t >= 2 with positive forecast-weighted mean excess; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean 5-bar excess return > 0",
+    "value": 0.009408124225825409,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast grid cases": 5291
+  },
+  "decided_by": "The slope's t is 2 or more and the forecast-weighted mean excess return is positive.",
+  "reading": "The normal drift is each coin's mean non-overlapping 5-bar grid return over all its windows, the regression pools all coins' positive-forecast grid cases into one OLS, and a grid bar whose 5-bar return would end beyond its window is dropped.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

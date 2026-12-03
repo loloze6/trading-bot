@@ -8,6 +8,8 @@ on the working branch; merging into master stays the operator's go, with the bui
 Its card has sections a step card usually has not ("When it is called", "Unblocking"): like `loop`, it is called by
 another function and changes what that function does next.
 
+(Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "Done when", its content (the checks and the status) is under "Validation (once, while the card is designed)".)
+
 ## Business objective, one question
 Which components must the bot gain so that the ideas waiting for them can be tested?
 
@@ -95,8 +97,9 @@ existed).
 One command, the same for `loop` and for the operator:
 ```
 python3 components/helper/build_component.py --runs NAME_run [NAME_run ...] --python VENV_PYTHON [--model MODEL]
-python3 components/helper/build_component.py --runs NAME_run [NAME_run ...] --list
+VENV_PYTHON components/helper/build_component.py --runs NAME_run [NAME_run ...] --list
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - `--runs`: the runs whose open wishes are answered (`loop` passes the run in progress).
 - `--python`: the venv that runs the checks.
 - `--list`: prints the open wishes of those runs (run, plan id, wish name), with no model call and nothing built.
@@ -120,6 +123,10 @@ The same for every component, by a standard harness the model does not write (`t
 - on every cached coin's real data, a value on every bar once warm;
 - the engine runs it in a config, and the config validator accepts it, as a forecast source and in a regime rule;
 - every class in the file has one catalogue row, and the catalogue's class count is the file's;
+- **a built class has its row in the components' classing** (`common/idea_category_components.csv`; the operator,
+  2026-11-30, topic 59): the model's `classing:` line, each value from `common/idea_category.md`'s fixed lists, checked
+  by code (`classing_of`), written with the class and undone with it (`with_classing`); so every new idea's category
+  (`common/idea_category_record.md`) can be read;
 - a class given a new setting: its output at the old defaults is unchanged on real data, and its output at the wish's
   settings differs, on real data, from the output without the new setting (rule 2);
 - **the bot's suite passes** (every existing component's and the engine's tests).

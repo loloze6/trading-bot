@@ -72,3 +72,63 @@ def test_the_check_reads_the_measures_own_count_names():
     assert m.direction_check(full, named)[0] is True
     assert m.direction_check(full, unnamed)[0] is False        # no count names cases: the smallest count is taken
     assert m.direction_check(full, few_days)[0] is None
+
+
+def test_the_new_data_use_checks_on_the_check_half(tmp_path):
+    """A record in the new data use (its data_use.json): step 7 explores the windows before 2022, step 5 checks on the
+    windows from 2022 (common/explore_and_check.md); the plan's folds are not read."""
+    import json, lib
+    rec = tmp_path / "rec"
+    (rec / "BTCUSD" / "w1").mkdir(parents=True)
+    (rec / "data_use.json").write_text(json.dumps({"version": 2, "research_coins": ["BTC"],
+                                                   "windows": "04_backtest/windows/research_2016.json"}))
+    plan = "---\ndata-period: folds A, B, C, D\n---\n"
+    on, check = lib.check_windows(plan, rec)
+    seen, explore = lib.exploration_windows(plan, rec)
+    assert on == "the check half (2022 onward)" and seen == "the explore half"
+    assert explore == [f"w{i}" for i in range(1, 19)] and check == [f"w{i}" for i in range(19, 33)]
+    old = tmp_path / "old"
+    (old / "BTCUSD" / "fold_A").mkdir(parents=True)
+    assert lib.check_windows(plan, old) == ("folds A, D", lib.windows_of(plan, lib.CHECK_FOLDS, old))
+    assert lib.exploration_windows(plan, old) == ("folds B, C", lib.windows_of(plan, lib.EXPLORATION_FOLDS, old))
+
+
+PLAN_UP = "- Confirm: The mean unusual move is above 0 with t ≥ 2, and the supporting check passes.\n- Reject: below 0 with t ≤ -2.\n"
+PLAN_DOWN = "- Confirm: The slope is negative with t ≤ −2, and the check passes.\n- Reject: The slope is positive with t ≥ 2.\n"
+
+
+def test_the_idea_direction_is_the_side_of_the_confirm_rule():
+    assert m.idea_direction(PLAN_UP) == 1 and m.idea_direction(PLAN_DOWN) == -1
+    assert m.idea_direction("- Confirm: The slope's t is -2 or less.\n- Reject: x\n") == -1
+    assert m.idea_direction("- Confirm: The slope's t is 2 or more.\n- Reject: t of -2 or less\n") == 1
+    assert m.idea_direction("no criterion") is None
+
+
+def test_no_effect_rule():
+    """common/verdicts.md (B11): rejected, or unclear with 30 cases and a t below 1 in the idea's direction."""
+    u = lambda t, n: dict(BASE, status="inconclusive", main_measure={"value": t, "statistic": {"name": "t", "value": t}},
+                          counts={"cases": n})
+    assert m.effect_check(dict(BASE, status="rejected"), PLAN_UP)["no_effect"]
+    assert m.effect_check(u(0.99, 30), PLAN_UP)["no_effect"]
+    assert m.effect_check(u(-3.0, 30), PLAN_UP)["no_effect"]
+    assert not m.effect_check(u(1.0, 30), PLAN_UP)["no_effect"]            # a sign of the effect: unclear
+    assert not m.effect_check(u(0.2, 29), PLAN_UP)["no_effect"]            # too few cases to show absence
+    assert not m.effect_check(u(-1.8, 500), PLAN_DOWN)["no_effect"]        # a falling slope: t -1.8 is a sign of it
+    assert m.effect_check(u(0.10, 500), PLAN_DOWN)["no_effect"]
+    assert not m.effect_check(dict(u(0.1, 500), main_measure={"value": 0.1, "statistic": None}), PLAN_UP)["no_effect"]
+    assert m.effect_check(BASE, PLAN_UP) is None                          # a confirm: the rule does not apply
+
+
+def test_the_regime_part_of_the_situation_check_is_code_on_the_record_s_columns(tmp_path):
+    """common/regime.md, the regime's contract, rule 3: the share of active bars (forecast not 0) in the plan's regime,
+    from the record's columns; None when the plan names none."""
+    import pandas as pd
+    d = tmp_path / "AUSD" / "w1"; d.mkdir(parents=True)
+    pd.DataFrame({"timestamp": ["2020-01-0%d" % i for i in range(1, 6)], "forecast": [0, 5, 5, -3, 0],
+                  "regime_trend": ["falling", "falling", "falling", "rising", "rising"],
+                  "regime_agitation": ["agitated"] * 5}).to_csv(d / "bars.csv.gz", index=False, compression="gzip")
+    plan = "Regime: falling agitated (the idea): no position outside it\n"
+    rc = m.regime_check(tmp_path, plan)
+    assert (rc["regime"], rc["active_bars"], rc["in_regime"], rc["passed"]) == ("falling agitated", 3, 2, False)
+    assert m.regime_check(tmp_path, "Criterion:\n") is None
+    assert m.regime_check(tmp_path, "Regime: agitated (the idea)\n")["passed"] is True

@@ -24,7 +24,9 @@ import yaml
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[1]
 sys.path.insert(0, str(STEPS / "common"))
-from lib import call, child_id, first_child_number, write_atomic, header_fields as header, idea_fields, with_common, profile_name, EXPLORATION_FOLDS, CHECK_FOLDS, windows_of  # noqa: E402  (shared helpers, common/lib.py)
+import target_box  # noqa: E402  (a run's target box, part of the brief's theme: common/target_box.md)
+from lib import step5_answer, call, child_id, first_child_number, write_atomic, header_fields as header, idea_fields, with_common, side_name, CHECK_FOLDS, record_data_use, exploration_windows as explore_view  # noqa: E402  (shared helpers, common/lib.py)
+from regime import regime_name  # noqa: E402  (common/regime.py)
 
 ATTEMPTS, MAX_WORDS, ROW_CAP, CHAR_CAP = 3, 300, 40, 15000
 DATE = re.compile(r"\b(19|20)\d\d-\d\d(-\d\d)?([ T]\d\d:\d\d(:\d\d)?(\.\d+)?([+-]\d\d:\d\d|Z)?)?\b")
@@ -40,7 +42,7 @@ for coin in sorted(d for d in os.listdir(record) if os.path.isdir(os.path.join(r
         if only is not None and f.split(os.sep)[-2] not in only:
             continue
         w = f.split(os.sep)[-2]
-        b = pd.read_csv(f, low_memory=False)
+        b = regime.with_columns(pd.read_csv(f, low_memory=False), coin, record)   # an older record: its columns in memory
         b["timestamp"] = pd.to_datetime(b["timestamp"], utc=True)
         data["bars"].setdefault(coin, {})[w] = b
         tf = os.path.join(os.path.dirname(f), "trades.json.gz")
@@ -76,10 +78,20 @@ def status_of(folder, rid):
     return json.loads(f.read_text())["status"] if f and f.exists() else "none"
 
 
-def entry_met(entry, s5, s6):
+def failed_of(folder, rid):
+    """How many of step 6's measures the check failed (its result.json; None without a check)."""
+    f = folder / rid / "result.json" if folder else None
+    return sum(m.get("passed") is False for m in json.loads(f.read_text()).get("measures", [])) if f and f.exists() else None
+
+
+def entry_met(entry, s5, s6, failed=None):
+    """A line's entry condition (its line.yaml): step 5's answer in step5_in and not in step5_not_in, step 6's status in
+    step6_in, and at most step6_failed_at_most of step 6's measures failed (B12: a repair only when it is close)."""
     entry = entry or {}
+    cap = entry.get("step6_failed_at_most")
     return ((not entry.get("step5_in") or s5 in entry["step5_in"]) and (s5 not in entry.get("step5_not_in", []))
-            and (not entry.get("step6_in") or s6 in entry["step6_in"]))
+            and (not entry.get("step6_in") or s6 in entry["step6_in"])
+            and (cap is None or (failed is not None and failed <= cap)))
 
 
 def data_summary(record, only=None):
@@ -103,16 +115,17 @@ def data_summary(record, only=None):
 
 
 def exploration_windows(plan_text, record):
-    """The windows step 7 explores (common/explore_and_check.md): the exploration folds' windows; every window when the
-    record did not run on its plan's folds or the plan has no exploration fold."""
-    return windows_of(plan_text, EXPLORATION_FOLDS, record) or None
+    """The windows step 7 explores (common/explore_and_check.md): the exploration folds' windows, or in the new data use
+    the explore half's; every window when the record did not run on its plan's folds or the plan has no exploration
+    fold."""
+    return explore_view(plan_text, record)[1] or None
 
 
 def run_explore(python, record, code, only=None):
     with tempfile.TemporaryDirectory() as tmp:
         script, runner = Path(tmp) / "explore.py", Path(tmp) / "runner.py"
         script.write_text(code)
-        runner.write_text(RUNNER)
+        runner.write_text(f"import sys; sys.path.insert(0, {str(STEPS / 'common')!r}); import regime\n" + RUNNER)   # the record's regime columns
         r = subprocess.run([python, "-I", str(runner), str(record), str(script), str(ROW_CAP), str(CHAR_CAP)]
                            + ([",".join(only)] if only else []), cwd=tmp,
                            capture_output=True, text=True, timeout=1200)
@@ -213,7 +226,7 @@ def parse_ideas(text, findings):
     blocks = re.split(r"(?m)^(?=idea:|same-idea-on:)", text[start.start():]) if start else []
     ideas = []
     for b in blocks:
-        g = {k: v.strip() for k, v in re.findall(r"^(idea|same-idea-on|consequence|name|from|data|profile|theme):\s*(.+)$", b, re.M)}
+        g = {k: v.strip() for k, v in re.findall(r"^(idea|same-idea-on|consequence|name|from|data|regime|side|theme):\s*(.+)$", b, re.M)}
         if not g:
             continue
         if "same-idea-on" in g:   # the tested idea unchanged, on other data: code copies its text
@@ -228,8 +241,10 @@ def parse_ideas(text, findings):
                 raise ValueError("a same-idea-on block rests on findings that exist, in 'from: F1, F3'")
             ideas.append(g)
             continue
-        if g.get("profile") and g["profile"].lower() != "none" and not profile_name(g["profile"]):
-            raise ValueError(f"the profile line names a market profile (its trend, its agitation, or both), or is left out: {g['profile']!r}")
+        if g.get("regime") and g["regime"].lower() != "none" and not regime_name(g["regime"]):
+            raise ValueError(f"the regime line names a regime (its trend, its agitation, or both), or is left out: {g['regime']!r}")
+        if not side_name(g.get("side")):      # what the idea bets (common/idea_definition.md): refused when missing or unknown
+            raise ValueError(f"every idea has a side line saying what it bets: long, short or both: {g.get('side', '(no side line)')!r}")
         for k in ("idea", "consequence", "from"):
             if not g.get(k):
                 raise ValueError(f"an idea block has no '{k}' line")
@@ -256,7 +271,7 @@ def is_discovery(g):
 def discovery_source(g, mk, line, rid, h, why):
     """A discovery written as a source for step 1 (topic 50): the pattern, where it was seen, what it rests on. Step 1
     writes the brief (its theory, in its own words, without the numbers); step 2 its first ideas."""
-    seen = f"{mk.get('bar', '1d')} bars of {mk.get('instruments', 'the core coins')}" + (f", in a {mk['profile']} market" if mk.get("profile") else "")
+    seen = f"{mk.get('bar', '1d')} bars of {mk.get('instruments', 'the core coins')}" + (f", in a {mk['regime']} market" if mk.get("regime") else "")
     return ("A pattern found in a backtest, off the theme of the brief that backtest tested: a theory of its own, to be "
             "researched from its first ideas.\n\n"
             f"The pattern: {g['idea']}\nWhat it would mean for a trader: {g['consequence']}\nSeen on: {seen}.\n"
@@ -264,11 +279,11 @@ def discovery_source(g, mk, line, rid, h, why):
             f"What it rests on:{why}\n")
 
 
-def profile_map():
-    """The profile map as the research keeps it (common/market_profile.md; written with the similarity register), for a
-    line prompt's {{PROFILE_MAP}} (lines 7.e and 7.g: next steps 1q, the operator 2026-11-25)."""
-    f = HERE.parents[1] / "orchestration" / "ideas_similarities_check" / "register" / "PROFILE_MAP.md"
-    return f.read_text() if f.exists() else "(no profile map yet: no proven and profitable strategy is in the register)"
+def regime_map():
+    """The regime map as the research keeps it (common/regime.md; written with the similarity register), for a
+    line prompt's {{REGIME_MAP}} (lines 7.e and 7.g: next steps 1q, the operator 2026-11-25)."""
+    f = HERE.parents[1] / "orchestration" / "ideas_similarities_check" / "register" / "REGIME_MAP.md"
+    return f.read_text() if f.exists() else "(no regime map yet: no proven and profitable strategy is in the register)"
 
 
 def slug(s, n=8):
@@ -302,10 +317,14 @@ def main():
         lines = [l for l in (index_path.read_text().splitlines() if index_path.exists() else []) if not l.startswith(rid + ":")]
         write_atomic(index_path, "".join(l + "\n" for l in sorted(lines + [text])))
 
-    s5, s6 = status_of(args.verdicts_dir.resolve(), rid), status_of(args.checks_dir.resolve(), rid)
-    if not entry_met(line.get("entry"), s5, s6):
-        index_line(f"{rid}: not run: entry condition not met (step 5: {s5}; step 6: {s6})")
-        print(f"{line['id']} {rid}: not run (step 5: {s5}; step 6: {s6})")
+    # step 5's answer as read today (common/verdicts.md: an old "rejected" is "no effect")
+    s5, s6 = step5_answer(status_of(args.verdicts_dir.resolve(), rid)), status_of(args.checks_dir.resolve(), rid)
+    failed = failed_of(args.checks_dir.resolve(), rid)
+    if not entry_met(line.get("entry"), s5, s6, failed):
+        cap = (line.get("entry") or {}).get("step6_failed_at_most")
+        more = f"; {failed} of step 6's measures failed, at most {cap}" if cap is not None else ""
+        index_line(f"{rid}: not run: entry condition not met (step 5: {s5}; step 6: {s6}{more})")
+        print(f"{line['id']} {rid}: not run (step 5: {s5}; step 6: {s6}{more})")
         return
 
     plan_text = args.plan.read_text()
@@ -319,16 +338,22 @@ def main():
     idea_file = args.idea or next(iter(sorted(HERE.parents[1].glob(f"**/{h.get('idea', '')}.md"))), None)
     idea_text = idea_fields(idea_file.read_text()) if idea_file and idea_file.exists() else "(not found)"
     only = exploration_windows(plan_text, record)
-    explore_note = (f"Your explorations see folds {', '.join(EXPLORATION_FOLDS)} of this backtest only (windows {only[0]} to {only[-1]}); "
-                    f"folds {', '.join(CHECK_FOLDS)} are kept to check the ideas you propose (common/explore_and_check.md): "
-                    "step 5 judges an idea on every fold and requires it to point the same way on those it does not show you."
+    seen = explore_view(plan_text, record)[0]
+    explore_note = ((f"Your explorations see {seen} of this backtest only (windows {only[0]} to {only[-1]}); the later "
+                     "windows (the check half) are kept to check the ideas you propose (common/explore_and_check.md): "
+                     "step 5 judges an idea on every window and requires it to point the same way on those it does not show you.")
+                    if only and record_data_use(record) else
+                    (f"Your explorations see {seen} of this backtest only (windows {only[0]} to {only[-1]}); "
+                     f"folds {', '.join(CHECK_FOLDS)} are kept to check the ideas you propose (common/explore_and_check.md): "
+                     "step 5 judges an idea on every fold and requires it to point the same way on those it does not show you.")
                     if only else "Your explorations see every window of this backtest.")
+    brief += target_box.theme_note(args.plan.resolve().parents[1].name)   # the run's box (empty without one)
     context = (f"[THE BRIEF]\n{brief}\n[THE IDEA THAT WAS TESTED]\n{idea_text}\n[THE TEST PLAN]\n{plan_text}\n[ITS CONFIG]\n{config.read_text() if config.exists() else '(none)'}\n"
                f"[THE VERDICT ON THE IDEA (step 5)]\n{no_paths(verdict) if verdict.exists() else s5}\n"
                f"[THE CHECK OF THE BOOK (step 6)]\n{no_paths(check) if check.exists() else s6}\n"
                f"[THE SIZE OF THE IDEA AND THE COST OF A TRADE]\n{size_and_cost(args.verdicts_dir / rid / 'size.json', record)}\n"
                f"[THE DATA]\n{(HERE / 'data_description.md').read_text()}\n{explore_note}\n[WHAT A BACKTEST RECORDS]\n{(COMMON / 'backtest_record.md').read_text()}\nThis backtest holds:\n{data_summary(record, only)}\n")
-    line_prompt = with_common((line_dir / "helper" / "line_prompt.md").read_text().replace("{{PROFILE_MAP}}", profile_map()))
+    line_prompt = with_common((line_dir / "helper" / "line_prompt.md").read_text().replace("{{REGIME_MAP}}", regime_map()))
     system = ((HERE / "common_rules.md").read_text() + "\n[HOW THE WORKFLOW MEASURES]\n" + MEASURES + "\n" + line_prompt + "\n"
               + (HERE / "output_one_call.md").read_text()
               ).replace("{{IDEA_DEFINITION}}", IDEA_DEFINITION)
@@ -368,7 +393,12 @@ def main():
     (d / "ideas").mkdir(exist_ok=True)
     names, found = [], []
     tested = {f: (re.search(rf"^{f}:\s*(.+)$", idea_text, re.M) or [None, ""])[1].strip() for f in ("Idea", "Consequence")}
-    tested_profile = profile_name(header(idea_text).get("profile"))
+    tested_regime = regime_name(header(idea_text).get("regime"))
+    # the tested idea's own side, for the same idea on other data (None for an idea written before the side line)
+    tested_side = side_name(header(idea_file.read_text()).get("side")) if idea_file and idea_file.exists() else None
+    du = record_data_use(record)
+    if du:      # the new data use: the backtest ran on the run's research coins, whatever the plan names (common/data_use.md)
+        market["instruments"] = ", ".join(du["research_coins"])
     # the run's other analyses by this line: numbering goes on after their ideas of the same parent (topic 46)
     others = [f.stem for f in out_dir.glob("*/*/*.md") if f.parent.name in ("ideas", "discoveries")
               and f.parent.parent != d and f.name != "INDEX.md"]
@@ -377,12 +407,15 @@ def main():
         if "same-idea-on" in g:
             g["idea"], g["consequence"], g["data"] = tested["Idea"], tested["Consequence"], g["same-idea-on"]
             g.setdefault("name", "same idea on other data")
-            g["profile"] = tested_profile             # the tested idea's profile, unchanged
+            g["regime"] = tested_regime             # the tested idea's regime, unchanged
+            g["side"] = tested_side                   # and its side
         mk = dict(market)
         for k, v in re.findall(r"(instruments|bar|period)\s*:\s*([^;]+)", g.get("data", "")):
             mk[k] = v.strip()
-        if profile_name(g.get("profile")):
-            mk["profile"] = profile_name(g["profile"])
+        if regime_name(g.get("regime")):
+            mk["regime"] = regime_name(g["regime"])
+        if side_name(g.get("side")):
+            mk["side"] = side_name(g["side"])
         iid = child_id(h.get('idea', rid), letter, i, slug(g.get('name') or g['idea']))   # topic 46
         why = "".join(f"\n- {r}: {findings[r]}" for r in g["refs"])
         if is_discovery(g):          # off the brief's theme: a theory of its own, for step 1 (common/theme.md)
@@ -415,4 +448,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

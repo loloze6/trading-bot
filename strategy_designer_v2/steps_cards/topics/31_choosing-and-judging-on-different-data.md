@@ -25,7 +25,7 @@ Should the years an idea is chosen on differ from the years it is judged on, to 
   sure on 8 years, the effect keeps its sign on 6 years in 100 %, on 4 years in 99 % (t >= 1: 87 %), on 2 years in 93 %.
   A check of the sign on the 2 folds the analyst did not see would cost almost no real effect.
 
-- **Three rules tested on past ideas (2026-11-24, the operator: "test the best 3 in parallel"; `47_review/fold_rules_test.py`,
+- **Three rules tested on past ideas (2026-11-24, the operator: "test the best 3 in parallel"; `47_review/fold_rules.py`,
   `fold_rules_test.csv`; no model call):** the 271 confirmed follow-ups with a register record, 62 of them tested on the
   unseen dates. T1, the effect points its own way on the newer folds (2022-25): keeps 82 %; holds on both unseen periods
   46 % kept, 62 % removed (8 tested). T2, a higher bar for the cases step 7 compared (median 98 rows seen per analysis,

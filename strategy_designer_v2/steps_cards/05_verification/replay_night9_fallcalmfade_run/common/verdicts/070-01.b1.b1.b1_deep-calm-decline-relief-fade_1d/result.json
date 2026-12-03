@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9833679833679834,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed excess next-day return (next-day return minus coin's all-window mean daily return, sign flipped)",
+    "value": 0.00581352390094653,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.7749551095125966
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (cases of one day pooled) and negative depth slope, at least 30 cases; reject: t <= -2 or depth slope positive with t >= 2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day return on run depth (negative required)",
+    "value": -0.004172491634436339,
+    "passed": true
+  },
+  "counts": {
+    "cases": 479,
+    "days": 221,
+    "cases with depth (slope)": 479
+  },
+  "decided_by": "Main t between -2 and 2 (or mean not positive) with no reject condition met.",
+  "reading": "Situation bars are bars whose recorded raw 'depth' value (recomputed from prices only where missing) is >= 3 on an up close, with short side = forecast < 0; cases are mean_reversion bars with nonzero forecast and an in-window next close; the day-pooled t sums deviations per UTC day with a D/(D-1) correction; the slope test regresses the raw (unsigned) next-day return on the recorded depth by OLS; the plan's 'fewer than 30 cases' is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 481,
+    "in_regime": 481,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.775 (not below 1), 479 cases (30 needed)",
+    "t_in_idea_direction": 1.7749551095125966,
+    "cases": 479
+  }
+}

@@ -9,7 +9,8 @@ profitable strategies: investigate ... what the research workflow is missing".
 ## Question
 Is it the market (nothing else pays on these coins), or the workflow (something else pays and the workflow does not keep it)?
 
-## Seen (scripts and numbers in `topics/45_review/`; daily bars, fold years 2018-2025 only, never the unseen or sealed periods)
+## Seen
+(scripts and numbers in `topics/45_review/`; daily bars, fold years 2018-2025 only, never the unseen or sealed periods)
 **A. The market (`facts.py`).** The core 6 coins rise +0.13 % a day on average with daily swings of 4.8 %; holding them
 has a Sharpe of 0.53 (0.6 to 0.9 on most of the 19 coins). The market rises even below its 200-day average (+0.08 % a
 day, against +0.17 % above). After a fall of more than 2 usual moves the next day averages +1.5 %; after a rise of more
@@ -47,7 +48,7 @@ above holding's. Five of them are unrelated to every paying book and trade both 
 | 022-04.b2 volatility power turns around (1d) | 0.68 | 0.01 | 1.04 → 1.23 | mean 0.044 %, Calmar 0.26 |
 Not yet tested on the unseen dates (the unseen test runs only on profitable books).
 
-## What went wrong in the past runs (2026-11-22, the operator's correction: the idea's verdict was forgotten)
+### What went wrong in the past runs (2026-11-22, the operator's correction: the idea's verdict was forgotten)
 1. **Success is a paying book, not a confirmed idea.** The loop's goal and `select_next`'s record count only an idea
    confirmed and profitable (since 2026-11-19, topic 30). A confirmed idea whose book does not pay counts for nothing:
    190 of 285 confirmed ideas; nothing records them as a result, and only paying books enter the similarity register.

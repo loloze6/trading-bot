@@ -5,7 +5,8 @@
 It calls the steps' own helpers in order (step 3's plan, step 4's backtest, step 5's verdict, step 6's check, every
 active step 7 line), skips a step whose output for the idea already exists in the run, stops where a step stops (a
 plan that is not testable), and writes the idea's row in orchestration/run_idea/<run>/table.md and table.json.
-It decides nothing: each step's own rules, entry conditions included, are the steps'.
+It decides nothing: each step's own rules, entry conditions included, are the steps', but one: whether line 7.g is
+called after this test, by select_next's score (07g_patterns/card.md, "Entry condition"; next steps B10).
 """
 import argparse, json, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -14,11 +15,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "common"))
-from lib import header_fields, write_atomic, utc_now, SERVICE_REFUSED  # noqa: E402  (shared helpers, common/lib.py)
+from lib import step5_answer, header_fields, write_atomic, utc_now, SERVICE_REFUSED  # noqa: E402  (shared helpers, common/lib.py)
+import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
+import target_box  # noqa: E402  (the run's direction, common/direction.md)
 sys.path.insert(0, str(STEPS / "components" / "helper"))
 import wishes  # noqa: E402  (the components step: which refusals are unblocked)
 sys.path.insert(0, str(STEPS / "04_backtest" / "helper"))
 import chart_files  # noqa: E402  (step 4's chart files, for the run viewer)
+sys.path.insert(0, str(STEPS / "orchestration" / "select_next" / "helper"))
+import select_next  # noqa: E402  (line 7.g's call rule: whether an idea it writes would rank first)
 
 import yaml  # noqa: E402
 
@@ -36,6 +41,15 @@ def folders(run):
             "table": HERE.parent / run}
 
 
+def data_use_version(run):
+    """The data-use mode of the run (common/data_use.md): the version in orchestration/loop/<run>/data_use.json, written
+    by the loop's mode; None when the file is absent or unreadable (the runs as before)."""
+    try:
+        return json.loads((STEPS / "orchestration" / "loop" / run / "data_use.json").read_text()).get("version")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def active_lines():
     """The step 7 lines to run: every line folder whose line.yaml does not say active: false."""
     out = []
@@ -44,6 +58,12 @@ def active_lines():
         if line.get("active", True):
             out.append((line["id"], y.parents[1]))
     return out
+
+
+def has_common_record(run, rid):
+    """A candidate's common record (common/data_use.md, step 9): its chart file and its result."""
+    return ((STEPS / "04_backtest" / run / "common" / "backtests" / rid / "chart_bars.csv.gz").exists()
+            and (STEPS / "orchestration" / "common_record" / run / f"{rid}.json").exists())
 
 
 def find_brief(brief_id):
@@ -128,6 +148,22 @@ class Journal:
             sys.exit(f"{self.rid}: {name}: its helper failed (exit {code}): {(out.strip().splitlines() or [''])[-1][:300]}")
         return out, cost
 
+    def not_called(self, name, why):
+        """A step not called by a rule: one line saying why, at no cost."""
+        self.use.setdefault(name, {"usd": 0.0, "seconds": 0.0})
+        entry = {"at": utc_now(), "run": self.run, "backtest": self.rid, "step": name, "action": f"not called: {why}",
+                 "usd": 0.0, "seconds": 0.0, "model_calls": 0, "longest_call_seconds": 0.0, "outputs": [], "log": None}
+        with open(self.dir / "journal.jsonl", "a") as fh:
+            fh.write(json.dumps(entry) + "\n")
+
+
+def call_patterns(run, idea_id):
+    """Line 7.g's call rule (next steps B10; 07g_patterns/card.md): called after a test only when an idea it would write
+    would rank first in the run's queue, as the loop ranks it (its failed ideas left out). Returns (call, why)."""
+    sys.path.insert(0, str(STEPS / "orchestration" / "loop" / "helper"))
+    import loop  # noqa: E402  (the ideas the loop does not pick again: loop.failed)
+    return select_next.discovery_call(run, idea_id, exclude=loop.failed(run))
+
 
 def copy_into(src, dst):
     """Copy a file into the run, unless it is already that file (a resumed run finds its own copies)."""
@@ -145,7 +181,7 @@ def verdict_label(rv):
     if not rv:
         return "no verdict"
     st = (rv.get("main_measure") or {}).get("statistic") or {}
-    return f"{rv['status']}" + (f" ({st.get('value'):+.2f})" if isinstance(st.get("value"), (int, float)) else "")
+    return f"{step5_answer(rv['status'])}" + (f" ({st.get('value'):+.2f})" if isinstance(st.get("value"), (int, float)) else "")
 
 
 def index_says(index, rid):
@@ -233,15 +269,24 @@ def main():
         sys.exit(f"step 3 wrote no plan for {rid}:\n{out[-800:]}")
     outcome = header_fields(plan.read_text()).get("outcome", "?")
     row["step3"] = outcome
+    cat = IC.read_category(plan.with_name(plan.stem + "_config.json"))
+    if cat:
+        row["category"] = cat          # the idea's category (common/idea_category_record.md), in table.json only
+    kinds = (target_box.run_direction(args.run) or {}).get("kinds")
+    if kinds:                          # a run given kinds of idea: whether this one is of them (visibility, not control)
+        row["in_kinds"] = target_box.in_kinds(cat, kinds)
     if outcome != "plan":
         write_row(f["table"], row)
         print(f"{rid}: step 3: {outcome}; the run of this idea stops here")
         return
 
-    # Step 4: the backtest (it skips a record it already holds)
+    # Step 4: the backtest (it skips a record it already holds). The one place that decides a run's backtest data: a
+    # run in the new data use (its data_use.json, common/data_use.md) runs every plan on its research coins and windows
     record = f["backtests"] / rid
+    du = (["--data-use", STEPS / "orchestration" / "loop" / args.run / "data_use.json"]
+          if data_use_version(args.run) == 2 else [])
     out, _ = j.step("step4_backtest", [STEPS / "04_backtest/helper/run_backtest.py", plan, "--python", args.python,
-                                       "--out-root", f["backtests"]], [record / "run.md"], done=(record / "run.md").exists(), required=True)
+                                       "--out-root", f["backtests"]] + du, [record / "run.md"], done=(record / "run.md").exists(), required=True)
     if not (record / "run.md").exists():
         sys.exit(f"step 4 wrote no record for {rid}:\n{out[-800:]}")
 
@@ -267,6 +312,15 @@ def main():
         row["step6"] = rc["status"] + (f" (failed: {', '.join(failed)})" if failed else "")
     else:
         row["step6"] = "not checked"
+    # Step 9, the candidate's common record (common/data_use.md; orchestration/common_record/card.md): right after a
+    # strategy becomes a candidate (confirmed and profitable enough), only in a run of the data-use mode (the loop's
+    # data_use.json with version 2); any other run is unchanged. Code only, no model call.
+    cr = STEPS / "orchestration" / "common_record"
+    if (data_use_version(args.run) == 2 and (result(v) or {}).get("status") == "confirmed"
+            and (rc or {}).get("status") == "profitable enough"):
+        j.step("common_record", [cr / "helper/common_record.py", plan, "--run", args.run, "--python", args.python],
+               [cr / args.run / f"{rid}.json"], done=(cr / args.run / f"{rid}.json").exists())
+        row["common_record"] = index_says(cr / "INDEX.md", f"{args.run}/{rid}") or "no answer"
     # The similarity register (code only; operator, 2026-11-22): every confirmed idea's book, paying or not, added and
     # compared with the paying books (a repair also with the idea it repairs); select_next reads it. After the chart
     # files: a confirmed book's returns are rebuilt from them where its bars are not kept.
@@ -275,10 +329,18 @@ def main():
         j.step("similarity_check", [isc / "helper/ideas_similarities_check.py", record, "--run", args.run],
                [isc / "register" / "comparisons" / f"{args.run}__{rid}.json"])
 
-    # Step 7: every active line, in parallel; each line's own entry condition decides whether it runs
+    # Step 7: every active line, in parallel; each line's own entry condition decides whether it runs, and line 7.g
+    # runs only when an idea it would write would rank first in the queue (B10), decided before the lines start
+    lines = active_lines()
+    patterns = {lid for lid, ldir in lines if lid == "7.g" and index_says(ldir / args.run / "INDEX.md", rid) is None}
+    call_g, why_g = call_patterns(args.run, idea_id) if patterns else (True, None)
+
     def run_line(line):
         lid, ldir = line
         out_dir = ldir / args.run
+        if lid in patterns and not call_g:
+            j.not_called(f"step7_{lid}", why_g)
+            return lid, None, 0.0
         _, c = j.step(f"step7_{lid}", [STEPS / "07_common/helper/analyse.py", ldir, record, "--plan", plan,
                                        "--briefs-dir", f["briefs"], "--verdicts-dir", f["verdicts"], "--checks-dir", f["checks"],
                                        "--python", args.python, "--out-dir", out_dir, "--idea", idea_file] + model,
@@ -291,17 +353,25 @@ def main():
         return lid, (", ".join(r["idea_ids"]) if r and r.get("idea_ids") else said), c
 
     with ThreadPoolExecutor() as ex:
-        done = list(ex.map(run_line, active_lines()))
+        done = list(ex.map(run_line, lines))
     row["step7"] = {lid: what for lid, what, _ in done if what is not None}
     row["cost"] += sum(c for _, _, c in done)
 
     # The unseen test (code only, no model call): a confirmed idea whose book pays, its plan unchanged on every unseen
     # period (common/unseen_dates.md). After step 7, which never reads its files. The rule is steps 5 and 6's results.
+    # Not in the new data use (version 2): its unseen dates lie inside the research windows, and step 9's common record
+    # replaces it (common/data_use.md, "What it replaces").
     unseen = STEPS / "orchestration" / "unseen_test"
-    if (result(v) or {}).get("status") == "confirmed" and (rc or {}).get("status") == "profitable enough":
+    if (data_use_version(args.run) != 2 and (result(v) or {}).get("status") == "confirmed"
+            and (rc or {}).get("status") == "profitable enough"):
         j.step("unseen_test", [unseen / "helper/unseen_test.py", plan, "--run", args.run, "--python", args.python],
                [unseen / args.run / f"{rid}.json"], done=(unseen / args.run / f"{rid}.json").exists())
         row["unseen"] = index_says(unseen / args.run / "INDEX.md", rid) or "no answer"
+    # Step 10 (common/data_use.md, version 2 only): right after a candidate's common record, a new portfolio version
+    # when the list of candidates changed (code only; orchestration/combine/card.md). The rule is the record's existence.
+    if data_use_version(args.run) == 2 and has_common_record(args.run, rid):
+        combine = STEPS / "orchestration" / "combine"
+        j.step("portfolio_update", [combine / "helper/update.py"], [combine / "portfolios" / "INDEX.md"])
     write_row(f["table"], row)
     print(f"{rid}: step 3 {row['step3']}; step 5 {row['step5']}; step 6 {row['step6']}; "
           + (f"unseen dates: {row['unseen']}; " if row.get("unseen") else "") +
@@ -309,4 +379,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

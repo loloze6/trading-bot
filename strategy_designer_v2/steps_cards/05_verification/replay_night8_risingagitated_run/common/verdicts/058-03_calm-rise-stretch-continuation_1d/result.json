@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of the drift-adjusted 5-bar return on the forecast (grid bars, forecast > 0, same-day cases pooled)",
+    "value": 2.3152529776289437,
+    "statistic": {
+      "name": "slope t, day-clustered (slope = 0.002191785006165934)",
+      "value": 2.3152529776289437
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive; minimum 100 grid cases and 60 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases with forecast > 0": 435,
+    "distinct days": 206
+  },
+  "decided_by": "Confirm rule met: the slope is positive with t >= 2.",
+  "reading": "Same-day cases are pooled by a day-clustered (cluster-robust) standard error of the OLS slope with the usual small-sample factor; the drift is the coin's mean 5-bar return on the non-overlapping grid of all its windows; the plan's minimum counts (100 cases, 60 days) are applied as 'not observable' when unmet.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2201,
+    "in_regime": 2201,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

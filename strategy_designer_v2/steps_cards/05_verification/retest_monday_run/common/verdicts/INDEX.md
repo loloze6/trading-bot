@@ -1,0 +1,1 @@
+011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d2_weekend-fall-after-decline.d2_weekend-fall-in-vol-units_1d: confirmed (fit: exact) [main: 0.0134947; ordinary t of the mean of forecast-scaled excess returns 6.76916; cases 3361]

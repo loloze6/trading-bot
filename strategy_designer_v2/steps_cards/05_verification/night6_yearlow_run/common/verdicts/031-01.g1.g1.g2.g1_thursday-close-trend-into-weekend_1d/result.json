@@ -1,0 +1,29 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 2-bar forward return minus the coin's mean 2-bar return, regressed on the forecast, on Thursday-close bars",
+    "value": 0.000453047163332662,
+    "statistic": {
+      "name": "t of the OLS slope, clustered by Thursday date",
+      "value": 1.9784409522964894
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; over at least 100 distinct Thursdays"
+  },
+  "supporting_check": null,
+  "counts": {
+    "distinct Thursdays": 548,
+    "cases (coin-Thursdays)": 7834
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which neither confirms nor rejects (the plan's inconclusive rule).",
+  "reading": "A Thursday-close bar is a bar whose next daily bar starts on a Friday (UTC); the expected side is the sign of the recorded 14-bar return (recomputed from closes where not recorded); the coin's mean 2-bar return is taken on the non-overlapping grid of all its windows; every Thursday-close bar with a recorded forecast (zero included) and an in-window 2-bar return is a case; the t is an OLS slope t with standard errors clustered by Thursday date (small-sample correction G/(G-1)*(N-1)/(N-2)); fewer than 100 distinct Thursdays gives 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.978 (not below 1), 7834 cases (30 needed)",
+    "t_in_idea_direction": 1.9784409522964894,
+    "cases": 7834
+  }
+}

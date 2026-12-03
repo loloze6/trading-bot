@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "abs(forecast)-weighted mean short next-day excess return on bars with forecast < 0",
+    "value": 0.010108117100138954,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 3.4292872719196374
+    },
+    "threshold": "positive with t >= 2 to confirm; negative with t <= -2 to reject; over at least 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return after breaks of >=2 down days minus after breaks of a single down day, falling calm bars",
+    "value": -0.00978742940263348,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 276,
+    "cases": 479,
+    "breaks of 2+ down days": 458,
+    "breaks of a single down day": 489
+  },
+  "decided_by": "The main measure is positive with t >= 2 over at least 30 case-days, and the supporting check is below 0.",
+  "reading": "The t of the weighted mean uses a day-clustered standard error (weighted deviations summed per UTC day, small-sample factor G/(G-1)); case-days are the distinct UTC days with a short case having a next close in the window; the supporting check reads falling calm from the regime_trend/regime_agitation columns, defines down/up days as a close below/above the previous close, and leaves out runs that reach the window's first bar.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 484,
+    "in_regime": 484,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.004339 on the check folds against +0.01011 on every fold",
+    "main": 0.0043392623440678384,
+    "statistic": 1.0522783142318264,
+    "counts": {
+      "case-days": 134,
+      "cases": 207,
+      "breaks of 2+ down days": 197,
+      "breaks of a single down day": 219
+    }
+  }
+}

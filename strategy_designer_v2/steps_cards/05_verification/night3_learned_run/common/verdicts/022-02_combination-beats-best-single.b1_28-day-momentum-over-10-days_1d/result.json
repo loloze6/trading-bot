@@ -1,0 +1,30 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the mean of forecast/10 x excess 10-bar return (net of the coin's mean 10-bar return)",
+    "value": 0.017573649267639376,
+    "statistic": {
+      "name": "t of the mean",
+      "value": 5.759630677218705
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 300 non-overlapping cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "non-overlapping cases": 5364
+  },
+  "decided_by": "The mean forecast-weighted excess 10-bar return is positive with t >= 2 over at least 300 non-overlapping cases.",
+  "reading": "Every grid bar (positions 0, 10, 20, ... of each window with close[t+10] inside the window and a forecast recorded) is a case, including those with forecast 0, and the coin's mean 10-bar return is the mean over the same non-overlapping grid returns of all its windows; the situation's side is the sign of the recorded raw 28-day return (recomputed from closes where missing).",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

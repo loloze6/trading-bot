@@ -1,0 +1,41 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (10-bar return - coin's mean 10-bar return), day-summed, on the 10-bar grid",
+    "value": 0.09196087979756558,
+    "statistic": {
+      "name": "t of the mean (day-summed)",
+      "value": 2.181242039977722
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; else inconclusive; minimum 100 grid cases on 50 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases": 387,
+    "distinct days": 120
+  },
+  "decided_by": "The mean is positive with t >= 2: excess 10-day returns follow the side and size of the range position.",
+  "reading": "Cases are grid bars (positions 0, 10, 20, ... of each window, with the 10-bar return inside the window) with a nonzero forecast; the coin's mean 10-bar return is the mean over that same grid across all its windows; the mean and its ordinary t are taken over the day-summed values; a count below the plan's minimum is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 4056,
+    "in_regime": 4056,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.07978 on the check folds against +0.09196 on every fold",
+    "main": 0.07978247846248823,
+    "statistic": 1.3556270430100157,
+    "counts": {
+      "grid cases": 263,
+      "distinct days": 70
+    }
+  }
+}

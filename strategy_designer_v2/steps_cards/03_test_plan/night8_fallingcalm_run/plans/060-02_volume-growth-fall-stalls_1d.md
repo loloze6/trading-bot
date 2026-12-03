@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: ca7c09a81ba4
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a falling market, with volume over the past 30 days grown against the 30 days before -> kept: the falling profile is added by code, and inside it the 30-day over prior-30-day volume ratio is graded.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: a 5-day return that rises with the volume ratio inside falling markets is exactly the claim, and a return that falls with it contradicts it.
 Forecast: One component, `VolumeRatioComponent` (period 30, short_period 30, exclude_current 30, form "log"). It reads ln(mean volume of bars t-29..t / mean volume of bars t-59..t-30), which is 0 when the two months traded the same. It is standardised over its last 60 values (min_periods 20). The forecast is positive (long) when recent volume has grown, negative (short) when it has shrunk, and zero at equal volume. Its size grows continuously with the log ratio. It is active only inside the falling profile, which step 3's code adds, and flat elsewhere.
 Config: 060-02_volume-growth-fall-stalls_1d_config.json
-Profile: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The slope, with its t, of a least-squares fit of the coin's 5-bar forward return minus its normal 5-bar drift on the forecast. The fit uses cases on bars with a nonzero forecast, taken on each window's non-overlapping 5-bar grid. The normal drift is the coin's mean 5-bar return over all its windows.

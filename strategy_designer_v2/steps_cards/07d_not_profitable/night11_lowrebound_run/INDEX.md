@@ -1,0 +1,8 @@
+091-01_down-month-closing-low-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+091-02_monthly-loss-depth-low-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+092-01_flat-month-low-breakdown-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+092-02_choppy-range-low-breakdown-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+092-03_light-volume-range-low-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+093-01_choppy-near-high-continuation-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+093-02_choppy-far-below-high-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
+094-01_light-volume-day-week-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)

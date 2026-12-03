@@ -1,0 +1,19 @@
+---
+plan: 034-02_rising-break-swings-continues_1d
+idea: 034-02_rising-break-swings-continues
+fit: exact
+status: confirmed
+---
+Situation check: 100 % of the active bars match the plan's situation and side
+Regime check (code, the record's columns): 100 % of the active bars are in rising (1615 of 1615; 90 % needed).
+Evidence:
+- Main measure: forecast-weighted mean excess 5-bar return of the cases: 0.0505196; t of the weighted mean, cases of one day taken together: 3.12301 (threshold: confirm: mean > 0 with t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2)
+- Supporting check: Spearman correlation forecast vs excess 5-bar return: 0.0519888, passed: True
+- Counts: cases: 609, distinct days: 385
+- Decided by: the forecast-weighted mean excess 5-bar return is above 0 with t >= 2 and the Spearman correlation is above 0
+- Reading: cases are the forecast's bets (rise of at least 2 points on its side from its lowest level since the last bet), the first bet in each non-overlapping 5-bar cell of each window, with no extra regime filter; weights are the forecast at the bet bar and the day-clustered t sums the weighted deviations per day.
+- Size: unusual move +3.72 % (t 3.59, the cases of one day together: 385 days) per case over 5 bars, 0.278 of the coin's usual move (11.89 %); normal drift in its direction +0.81 %, total +4.53 %; 609 cases
+- Direction check on folds A, D (the years step 7 does not explore): agrees: main measure +0.03465 on the check folds against +0.05052 on every fold
+Plan: `steps_cards/03_test_plan/replay_night7_rangefail_run/plans/034-02_rising-break-swings-continues_1d.md`
+Record: `steps_cards/04_backtest/replay_night7_rangefail_run/backtests/034-02_rising-break-swings-continues_1d`
+Measure: `measure.py`

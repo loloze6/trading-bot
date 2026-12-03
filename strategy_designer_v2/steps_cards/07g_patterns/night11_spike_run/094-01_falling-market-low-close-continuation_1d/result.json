@@ -1,0 +1,20 @@
+{
+  "line": "7.g",
+  "backtest": "094-01_falling-market-low-close-continuation_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4129332,
+  "findings": {
+    "F1": "The tested effect is absent at the case level. The short-direction unusual move is +0.12 % per case over 3 days (t 0.45, 1107 days, 3225 cases), or 0.007 of the coin's usual 9.13 % move. The total move is \u22120.14 %, against a trade cost of 0.32 %.",
+    "F2": "The effect is not graded either. On the explore windows, in falling coins on the 3-day grid, down days closing in the lowest quarter of their range moved \u22120.45 % against the coin's drift (t \u22120.41, 122 days, 260 cases). Down days closing in the 0.5\u20130.75 band moved \u22123.05 % (t \u22122.44, 115 days, 170 cases). Step 5's deep-minus-shallow difference is \u22120.13 %.",
+    "F3": "The book loses at every forecast strength. Mean net trade results by entry-forecast quartile are \u22121.49 %, \u22121.17 %, \u22120.71 % and \u22120.83 % (about 420 trades each), and the strongest short forecasts lose the most.",
+    "F4": "The broader falling-market grid shows no edge on its own. Falling cells average \u22120.03 % against drift (t \u22120.05, 353 days, 1093 cases) and non-falling cells +0.02 % (t 0.03, 574 days).",
+    "F5": "The past 5-day move shows a weak continuation slope in falling, low-volatility cells (beta 0.14 per unit of 5-day z, t 2.48, 219 days, 521 cases). It is absent in falling, high-volatility cells (beta \u22120.00, t \u22120.05, 162 days). It is not significant in falling cells overall (t 1.50, 305 days), and it flips sign from window to window, from w10 at t \u22123.27 to w7 at t +2.08.",
+    "F6": "No other angle stands out once the number of tests is counted. The best other readings are:"
+  },
+  "ideas": [],
+  "idea_ids": [],
+  "discovery_ids": [],
+  "no_ideas": "About 60 groupings were examined: close location by day direction, past 1-, 3-, 5-, 10- and 20-day moves, volatility level, weekday, year, coin, window and forecast strength. Two cells (t \u22122.44 and t 2.48) are expected by chance at that count, and neither is graded or stable across windows (F2, F5). The one with a direction, falling calm continuation, sits in the falling calm short cell, which the map already holds with 11 strategies, so nothing here stands out enough to propose."
+}

@@ -1,0 +1,1 @@
+017-05_settlement-move-reverses-after.d3_settlement-fall-rebound-eight-hours.d1_strong-settlement-fall-day-rebound.b2_deep-two-hour-fall-rebound_1h: not profitable enough [Sharpe 1.022; Sharpe minus holding's Sharpe -0.0322; Calmar 0.7391]

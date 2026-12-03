@@ -1,0 +1,35 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9921182773542139,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean signed 7-bar excess return",
+    "value": 0.013441411279899536,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 2.026921653953026
+    },
+    "threshold": "confirm: positive with t >= 2 and supporting check > 0; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean signed excess return (split at median |forecast|)",
+    "value": 0.006501735593240251,
+    "passed": true
+  },
+  "counts": {
+    "cases": 3598,
+    "days": 513
+  },
+  "decided_by": "The weighted mean is positive with t >= 2 and the upper-minus-lower half difference is above 0.",
+  "reading": "The 30-bar efficiency ratio, 7- and 30-bar returns are recomputed from closes inside each window, bars without 30 prior bars in the window are left out of the agreement; a case is a grid bar (positions 0,7,14,... of each window) with non-zero forecast and a 7-bar forward return inside the window, the coin's mean 7-bar return is the mean over all its windows' grid returns, the t is the weighted mean over a day-clustered standard error (weighted deviations summed per day), and the supporting check splits cases into |forecast| above the median versus at or below it, comparing unweighted mean signed excess returns.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

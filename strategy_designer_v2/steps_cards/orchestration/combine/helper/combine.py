@@ -1,13 +1,13 @@
 """combine (card: ../card.md): one portfolio version from the register's books, by the card's rules 1 to 6.
 
-  python3 orchestration/combine/helper/combine.py --version NAME
+  VENV_PYTHON orchestration/combine/helper/combine.py --version NAME
 
 Reads `../boxes.csv` (boxes.py), the register (books.json, the books' daily returns) and each book's record. Writes
 `../portfolios/<version>/`: portfolio.json (the books, their boxes and weights), measures.json (in-sample, against
 alternative (a) and P4's 20 strategies), and a line in `../portfolios/INDEX.md`. The unseen coins are judged later
 (next steps 1u), on the same version.
-Why this cannot leak: it reads finished records after the fact; no rule reads a result beyond step 6's answer and the
-sign of a book's return in its boxes.
+Why this cannot leak: it reads finished records after the fact; no rule reads a result beyond step 6's answer, step
+5's answer on the common record and the sign of a book's return in each of its boxes.
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
@@ -20,50 +20,92 @@ STEPS = FUNC.parents[1]
 REG = STEPS / "orchestration" / "ideas_similarities_check" / "register"
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(STEPS / "common"))
 import boxes as bx  # noqa: E402
-from lib import idea_code, write_atomic, utc_now  # noqa: E402
+from lib import write_atomic, utc_now  # noqa: E402
 
-RELATED = 0.5                  # rule 4: correlation in size at or above it: the same bet
-MIN_DAYS = 365                 # under a year of days in common: not comparable (common/measures.md)
-
-
-def family(r):
-    """The brief idea a book descends from, in its run (brief numbers are per run: next steps 3e)."""
-    return r["run"], idea_code(r["id"].rsplit("_", 1)[0]).split(".")[0]
+RELATED = 0.6                  # rule 4: correlation in size at or above it, on the days of the shared boxes: the same
+                               # bet. PROVISIONAL (operator, 2026-12-01): to be confirmed on the unseen coins before it is
+                               # fixed; if it does not hold there, 0.5 stays (the card, rule 4)
+MIN_DAYS = 365                 # under a year of days of the shared boxes in common: not comparable (common/measures.md)
 
 
-def generations(r):
-    return idea_code(r["id"].rsplit("_", 1)[0]).count(".")
+def coin_day_regimes(r, records="", data=None):
+    """A book's return and regime on each of its coin-days, on a record (its research record, or with records="common"
+    its common record): the return from the previous close to the day's close, the regime at the day's close (read
+    from the record's columns, boxes.day_regimes: the one reader); None when it has no record."""
+    rec = STEPS / "04_backtest" / r["run"] / records / "backtests" / r["id"]
+    b = bx.coin_days(rec)
+    if b is None:
+        return None
+    b["regime"] = bx.day_regimes(b, rec, bx.DATA if data is None else data)
+    b["ret"] = b.groupby(["coin", "window"]).value.pct_change()
+    b = b.dropna(subset=["ret"])
+    b = b[~b.set_index(["day", "coin"]).index.duplicated()]
+    return b.set_index(["day", "coin"])[["ret", "regime"]]
 
 
-def daily(key):
-    """A book's daily returns (the register's returns file, its 1d rows), one per day."""
-    f = REG / "returns" / f"{key}.csv.gz"
-    d = pd.read_csv(f)
-    d = d[d.timeframe == "1d"]
-    return d.groupby("period").book.mean()
+def shared_days_correlation(a, b, regimes):
+    """Rule 4's measure (common/regime.md, "the days of a shared box"): two books' coin-days (coin_day_regimes) kept
+    where the coin's regime is one of `regimes` (the regimes of the boxes both are placed in); each book's daily return
+    is the mean over its coins kept that day; (the days both have, the correlation in size of the two series on them)."""
+    d = [f[f.regime.isin(set(regimes))].ret.groupby(level="day").mean() for f in (a, b)]
+    j = pd.concat(d, axis=1, join="inner").dropna()
+    return len(j), (abs(j.corr().iloc[0, 1]) if len(j) > 2 else np.nan)
 
 
-def related(a, b):
-    j = pd.concat([daily(a), daily(b)], axis=1, join="inner").dropna()
-    return len(j) >= MIN_DAYS and abs(j.corr().iloc[0, 1]) >= RELATED
+def related_on(rows, records="", data=None):
+    """Rule 4: whether two books are the same bet, on the days of the boxes they share, on a record (each book read
+    once): at least MIN_DAYS such days in common and a correlation in size at or above RELATED."""
+    seen = {}
+
+    def of(k):
+        if k not in seen:
+            seen[k] = coin_day_regimes(rows[k], records, data)
+        return seen[k]
+
+    def related(a, b, regimes):
+        fa, fb = of(a), of(b)
+        if fa is None or fb is None:
+            return False
+        n, c = shared_days_correlation(fa, fb, regimes)
+        return n >= MIN_DAYS and c >= RELATED
+    return related
 
 
-def choose(books, cells):
-    """Rules 2 to 5: admitted, one per family, unrelated where they share a box, weights 1 / n."""
+def common_step5(r):
+    """Step 5's answer on the book's common record (`orchestration/common_record/<run>/<id>.json`), None without one."""
+    f = STEPS / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json"
+    return (json.loads(f.read_text()).get("step5") or {}).get("status") if f.exists() else None
+
+
+def choose(books, cells, related=None, step5=None):
+    """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, earning in every box it is placed
+    in), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
+    tells whether two books are the same bet on the days of `regimes` (default: on their research records; update.py
+    passes their common records'). `step5(row)`: step 5's answer on the common record (default: common_step5). Rule 3
+    (one per family) was dropped (the operator, 2026-12-01; the card's decisions)."""
     rows = {r["key"]: r for r in books}
-    boxes = cells[cells.in_boxes].groupby("key").apply(lambda g: list(zip(g.profile, g.box_side)), include_groups=False).to_dict()
-    ret = cells.groupby("key").return_in_boxes.first().to_dict()
-    log = []
-    adm = [k for k in rows if rows[k]["kind"] == "paying" and k in boxes and (ret.get(k) or 0) > 0]
-    log += [f"not admitted (return in its boxes {ret.get(k)}): {k}" for k in rows if rows[k]["kind"] == "paying" and k not in adm]
-    fam = {}
-    for k in sorted(adm, key=lambda k: (generations(rows[k]), rows[k].get("made_utc", ""))):
-        fam.setdefault(family(rows[k]), k)
-    kept = set(fam.values())
-    log += [f"same family as {fam[family(rows[k])]}: {k}" for k in adm if k not in kept]
+    related = related_on(rows) if related is None else related
+    step5 = common_step5 if step5 is None else step5
+    inbox = cells[cells.in_boxes]
+    boxes = inbox.groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
+    losing = inbox[~(inbox["return"] > 0)].groupby("key").apply(
+        lambda g: [f"{p} {s} {x}" for p, s, x in zip(g.regime, g.box_side, g["return"])], include_groups=False).to_dict()
+    log, adm = [], []
+    for k in rows:
+        if rows[k]["kind"] != "paying":
+            continue
+        if k not in boxes:
+            log.append(f"not admitted (no box): {k}")
+        elif (a := step5(rows[k])) != "confirmed":
+            log.append(f"not admitted (step 5 on its common record: {a}): {k}")
+        elif k in losing:
+            log.append(f"not admitted (does not earn in its box {'; '.join(losing[k])}): {k}")
+        else:
+            adm.append(k)
     chosen = []
-    for k in sorted(kept, key=lambda k: rows[k].get("made_utc", "")):
-        clash = next((o for o in chosen if set(boxes[o]) & set(boxes[k]) and related(o, k)), None)
+    for k in sorted(adm, key=lambda k: (rows[k].get("made_utc", ""), k)):      # brief order; a tie by key
+        clash = next((o for o in chosen if (shared := set(boxes[o]) & set(boxes[k]))
+                      and related(o, k, {p for p, _ in shared})), None)
         if clash:
             log.append(f"related to {clash} in a shared box: {k}")
         else:
@@ -86,9 +128,10 @@ def coin_returns(r, records=""):
     return b.set_index(["day", "coin"])[["ret", "position"]]
 
 
-def portfolio(weights, rows, records=""):
-    """Rule 6: coin by coin, the weighted sum of the books' returns; then the mean over the coins of that day. Also how
-    often, coin-day by coin-day, the weighted positions add up to more than one full position."""
+def per_coin(weights, rows, records=""):
+    """Rule 6, coin by coin: the weighted sum of the books' returns on each of the portfolio's coin-days (a coin and a
+    day for which at least one book has a return). Also how often, coin-day by coin-day, the weighted positions add up
+    to more than one full position."""
     ret, pos = [], []
     for k, w in weights.items():
         cr = coin_returns(rows[k], records)
@@ -97,10 +140,14 @@ def portfolio(weights, rows, records=""):
         cr = cr[~cr.index.duplicated()]
         ret.append(cr.ret.rename(k) * w); pos.append(cr.position.abs().rename(k) * w)
     R = pd.concat(ret, axis=1); P = pd.concat(pos, axis=1)
-    per_coin = R.sum(axis=1, min_count=1)
-    day = per_coin.groupby(level="day").mean().dropna()
-    over = (P.sum(axis=1) > 1 + 1e-9).mean()
-    return day, over
+    return R.sum(axis=1, min_count=1).dropna(), (P.sum(axis=1) > 1 + 1e-9).mean()
+
+
+def portfolio(weights, rows, records=""):
+    """Rule 6: coin by coin, the weighted sum of the books' returns; then the mean over the coins of that day. Also the
+    overlap share (per_coin)."""
+    coin_day, over = per_coin(weights, rows, records)
+    return coin_day.groupby(level="day").mean().dropna(), over
 
 
 def stats(r):
@@ -114,7 +161,7 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("--version", required=True); args = a.parse_args()
     books = json.loads((REG / "books.json").read_text()); rows = {r["key"]: r for r in books}
     cells = pd.read_csv(FUNC / "boxes.csv")
-    cells = cells[cells.profile.notna()]
+    cells = cells[cells.regime.notna()]
     weights, boxes, crowd, log = choose(books, cells)
     port, over = portfolio(weights, rows)
     alt_a, over_a = portfolio({k: 1 / len(weights) for k in weights}, rows)
@@ -139,4 +186,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()

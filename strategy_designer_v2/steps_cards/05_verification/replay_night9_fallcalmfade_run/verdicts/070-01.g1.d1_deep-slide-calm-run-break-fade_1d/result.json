@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9772727272727273,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side next-day return minus the coin's mean daily return, on case bars",
+    "value": 0.02517729363860017,
+    "statistic": {
+      "name": "t of the mean, cases on the same day summed",
+      "value": 3.010078290642007
+    },
+    "threshold": "confirm: mean > 0 with t >= 2.0 over >= 30 case-days; reject: mean < 0 with t <= -2.0 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean excess of upper |forecast| half minus lower half",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "case-days": 59,
+    "cases": 86
+  },
+  "decided_by": "a confirming t with a failed supporting check",
+  "reading": "Cases are bars where the short forecast rises at least 2 points above its lowest level since the last case (reset at flat), the coin mean is over all its windows' daily returns, the upper half is |forecast| strictly above the median and the lower half at or below it, and z20 (std ddof 1) is recomputed from the window's closes, falling back to the recorded regime or the raw component where fewer than 20 prior bars exist.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 88,
+    "in_regime": 88,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.010 (not below 1), 59 cases (30 needed)",
+    "t_in_idea_direction": 3.010078290642007,
+    "cases": 59
+  }
+}

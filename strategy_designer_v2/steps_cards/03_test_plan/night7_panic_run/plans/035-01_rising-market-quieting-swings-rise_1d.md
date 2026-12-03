@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 59f1baae24fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a coin in a rising market whose 14-day swings are low against the 90 days before -> adapted: the rising market is the profile (added by code), and the quieting is graded inside it
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own ratio, inside the idea's own profile, held for its own horizon.
 Forecast: The forecast uses RecentToPriorVolatilityRatioComponent with vol_period 14, base_period 90, base_lag 14 and form "centred". This is the std of the last 14 daily returns over the std of the 90 daily returns before them, minus 1. It is standardised over its own past 105 values, then negated, then clipped at 0. The forecast is positive when the recent 14 days swing less than the prior 90. It grows as they quiet further, up to the cap of 20. It is zero at equal or widening swings, because the idea claims less rise or none there, not a fall. Code keeps the book flat outside the rising profile.
 Config: 035-01_rising-market-quieting-swings-rise_1d_config.json
-Profile: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: rising (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 3 bars
 - Main measure: Use the 3-bar forward return on a non-overlapping grid of 3 bars per window. Subtract the coin's mean 3-bar return over all its windows. Take the forecast-weighted mean over grid bars with forecast > 0. Compute its t with the cases of one day pooled.

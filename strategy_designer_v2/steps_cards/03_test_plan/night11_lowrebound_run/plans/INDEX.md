@@ -1,0 +1,8 @@
+091-01_down-month-closing-low-rebound_1d: plan (fit: adapted) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+091-02_monthly-loss-depth-low-rebound_1d: plan (fit: exact) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+092-01_flat-month-low-breakdown-fall_1d: plan (fit: adapted) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+092-02_choppy-range-low-breakdown-fall_1d: plan (fit: adapted) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+092-03_light-volume-range-low-fall_1d: plan (fit: exact) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+093-01_choppy-near-high-continuation-rise_1d: plan (fit: exact) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+093-02_choppy-far-below-high-fall_1d: plan (fit: exact) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]
+094-01_light-volume-day-week-fall_1d: plan (fit: exact) [BCH, ADA, ZEC, CRV, FIL, DOGE, ATOM, INJ, GRT, ALGO, TRX, AAVE, 1d, folds A, B, C, D]

@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: exact
 catalogue: 503ce793b4fe
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: in a falling, agitated market, a day that closes up after an unbroken run of down days -> kept: the profile is added by code, and the regime fires only when `PriorDownRunOnUpCloseComponent` is 1 or more.
@@ -16,7 +17,7 @@ Fidelity:
 Forecast: The regime detector selects `mean_reversion` only on a day that closes up after at least one down day. On that day the forecast is short, sized by how many down days came just before it. The run length is standardised against its own past 60 values and negated. A clip at 0 keeps it short only. On every other bar the forecast is 0. Because most past values are 0, standardised values are large: a 1-day run gives about -12 to -20, and longer runs sit at the -20 cap. So the grading mainly separates 1-day runs from longer ones.
 Config: 068-02_falling-agitated-run-break-fade_1d_config.json
 Side: short only (the brief): each component's forecast capped at 0 by step 3's code
-Profile: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: falling agitated (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 1 bar
 - Main measure: On bars with forecast below 0, regress the next-day return, minus the coin's mean daily return over all windows, on the run length (`debug_info.components.down_run.last_history_value`). Cases on the same day are summed, and the slope's t is reported.

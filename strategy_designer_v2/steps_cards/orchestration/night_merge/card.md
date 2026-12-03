@@ -18,7 +18,8 @@ The names of the night's branches, in the order to merge; the working branch che
 
 ## Output
 One merge commit per branch on the working branch (or the merge stopped, with what stopped it); the similarity
-register rebuilt over every book, in its own commit; the brief numbers used twice; both test suites' results. Nothing
+register rebuilt over every book, in its own commit; then the portfolio update (`../combine/helper/update.py`,
+`common/data_use.md` step 10: a new version, in its own commit, only when the list of candidates changed); the brief numbers used twice; both test suites' results. Nothing
 is pushed.
 
 ## What a merged night is
@@ -46,7 +47,9 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
 4. **The register's books** (`register/books.json`): merged by key; a book both sessions changed differently stops the
    merge.
 5. **The register's derived files** (every file under `register/` but its inputs: the books, `held.json`, the returns;
-   that is the pages, `matrix.csv`, the comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`).
+   that is the pages, `matrix.csv`, the comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`,
+   which first makes a book that is no longer a book of the register leave: `common/regime.md`, "A result of the regime
+   in force").
    `held.json` is a decision (the held books): a conflict on it stops the merge.
 
 **Checked on every file a rule resolved:** every line of each side kept as often as that side has it (unless the other
@@ -61,6 +64,7 @@ the register's rebuild commit. What it prints is the morning's record (the readi
 ```
 python3 strategy_designer_v2/steps_cards/orchestration/night_merge/helper/night_merge.py BRANCH [BRANCH ...] --python VENV_PYTHON [--no-tests]
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 A branch is fetched from origin when it is there, else taken locally.
 
 ## Checks in code

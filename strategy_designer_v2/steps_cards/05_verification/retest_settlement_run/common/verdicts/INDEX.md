@@ -1,0 +1,1 @@
+017-05_settlement-move-reverses-after.d3_settlement-fall-rebound-eight-hours.d1_strong-settlement-fall-day-rebound.b2_deep-two-hour-fall-rebound_1h: confirmed (fit: adapted) [main: 0.000301372; OLS slope t 4.74512; cases pooled 17241, cases in the top quintile 3449]

@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9995908346972177,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 10-bar excess return on forecast (in-profile grid cases)",
+    "value": 0.007289469887080784,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 4.949137467670655
+    },
+    "threshold": "confirm: slope t >= 2 with top-minus-bottom third > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return, top third minus bottom third by forecast",
+    "value": 0.05209655618860866,
+    "passed": true
+  },
+  "counts": {
+    "grid cases inside the profile": 1185,
+    "distinct grid days": 204
+  },
+  "decided_by": "The slope's t is 2 or more and the top-minus-bottom difference is positive.",
+  "reading": "Expected side = sign(standardised near_high + 10) rebuilt from last_history_value (post_pipeline_value where under 60 recorded past values); in-profile grid cases are grid bars (positions 0,10,20,... per window) where near_high is recorded; the coin's mean 10-bar return is over all its grid bars in all windows; thirds are the n//3 lowest and highest forecasts; the plan's minimum counts are reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 12220,
+    "in_regime": 12220,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": true,
+    "why": "main measure +0.005195 on the check folds against +0.007289 on every fold",
+    "main": 0.005195238647027061,
+    "statistic": 3.9971967268205764,
+    "counts": {
+      "grid cases inside the profile": 741,
+      "distinct grid days": 115
+    }
+  }
+}

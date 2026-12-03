@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return (minus coin drift) on forecast, non-overlapping grid, forecast != 0",
+    "value": 0.0005554980864505233,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": 1.295682584886251
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases inside the profile": 386,
+    "distinct days": 220
+  },
+  "decided_by": "Inconclusive rule met: the slope's t lies between -2 and +2.",
+  "reading": "The situation side is the sign of the raw 20-day range position (recomputed from highs/lows/closes where not recorded), and 'cases taken together by day' is read as a day-clustered (CR1) standard error of the OLS slope with an intercept, with drift = the coin's mean 5-bar return on the same grid over all its windows; the plan's 'too few cases' rule is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1983,
+    "in_regime": 1983,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.296 (not below 1), 386 cases (30 needed)",
+    "t_in_idea_direction": 1.295682584886251,
+    "cases": 386
+  }
+}

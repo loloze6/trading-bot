@@ -15,6 +15,14 @@ checked added 0 to 0.15 of Sharpe or less (`runs/NIGHT3_RUN.md`). Tomorrow, book
 books that make money on the same bars are one bet taken twice.
 
 ## Input
+- **One generation** (the operator, 2026-12-01; next steps A19): a book of the register is a result **of the regime in
+  force** (`../../common/regime.md`, "A result of the regime in force": its idea names no regime, or the config its
+  backtest ran on holds the regime detector the method in force builds). A result made under another rule (the market
+  profile) is not a book of the register: `add` refuses it, and `--all` first makes every such book leave
+  (`leave_by_rule`: its line, its comparison and its returns, the register's own files; the run's plans, records and
+  verdicts stay). Why there: `books.json` is not rebuilt from the runs, it is accumulated by `add` and merged by
+  `night_merge`; the rule sits in the one definition of a book (`kind_of`), read by both. The day the method changes,
+  the results of the previous one leave by the same rule.
 - One paying or confirmed book: its backtest record (`04_backtest/<run>/backtests/<id>/`, with each window's `bars.csv.gz`, or
   its committed `chart_bars.csv.gz` when the bars are not on this machine) and its
   step 5 and step 6 results (`05_verification/<run>/verdicts/<id>/result.json`, `06_profitability/<run>/checks/<id>/result.json`).
@@ -22,15 +30,14 @@ books that make money on the same bars are one bet taken twice.
   (`register/held.json`, written from topic 44's fixed portfolio).
 
 ## Output
-- The book added to the register: its bar returns (one small file; committed for a held book, local for any other
-  confirmed one) and its line, with its kind.
+- The book added to the register: its bar returns (one small file, committed for every book, below) and its line, with its kind.
 - Its comparison with every held book of the register (and, for a repair, with its parent) and with holding its coins:
   `<id>.json` and `<id>.md`, one line in the register's `COMPARISONS.md` (its paying books, then its confirmed books from
   the least explained).
-- **The profile map** (the operator, 2026-11-25; next steps 1q; `../../common/market_profile.md`), rewritten with every
-  summary: `register/PROFILE_MAP.md`, per market profile the paying books whose idea names a profile holding it (read
-  from the plan's `Profile:` line, written by step 3's code), each with its idea, and the number of paying books acting
-  in every profile. Read by lines 7.e and 7.g, where they look for discoveries.
+- **The regime map** (the operator, 2026-11-25; next steps 1q; `../../common/regime.md`), rewritten with every
+  summary: `register/REGIME_MAP.md`, per regime the paying books whose idea names a regime holding it (read
+  from the plan's `Regime:` line, written by step 3's code), each with its idea, and the number of paying books acting
+  in every regime. Read by lines 7.e and 7.g, where they look for discoveries.
 - **The similarity matrix of the paying books** (operator, 2026-11-22; `../../common/measures.md`), rewritten with every
   summary: `register/MATRIX.md` (the numbered books, then one row and one column per book, the share explained in
   hundredths, "-" under one year in common; similar books together, so families show as blocks) and
@@ -97,11 +104,17 @@ orchestration/ideas_similarities_check/
     returns/<run>__<id>.csv.gz one book's bar returns: window, period start (UTC), return; and holding's return
     comparisons/<run>__<id>.json and .md   its comparison with every other book and with holding
     COMPARISONS.md             one line per book: its nearest relative, share explained, who leads, what is left (t)
-    PROFILE_MAP.md             the profile map (common/market_profile.md): per market profile, the paying books specialised in it
+    REGIME_MAP.md             the regime map (common/regime.md): per regime, the paying books specialised in it
 ```
-The bar returns of the held books are committed (about 1.3 MB per hourly book, 7 significant digits): the records' bars
-are kept local only, and a new session must find what it compares with; any other confirmed book's are kept local
-(`returns/confirmed/`) and rebuilt from its record when missing.
+**Every book's returns are kept with the register, in git, from the day the book enters it** (operator, 2026-12-02,
+option A; `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). In business words: a book's returns are what the register
+compares, so whoever rebuilds the register (a fresh session, `night_merge`, the research loop) must find them in the
+clone, for a paying book and a confirmed one alike; a book whose returns are nowhere cannot be compared, and the rebuild
+stops on it. Why it is a record that stays small: it is the summary of a backtest, one row per period (day, 4 hours or
+hour) and its return, 7 significant digits, not the backtest itself (the window bars and trades stay local): about
+36 KB for a daily book, 0.26 MB for a 4-hour one, 1 MB for an hourly one (its hours, 4-hour blocks and days), smaller
+than the chart file it is drawn from. The record's bars stay local only. A book's returns are rebuilt from its record
+only when missing (a book entered before the rule, on a machine that has its bars).
 
 ## Who calls it, and when
 - **`run_idea`** (operator, 2026-11-22; topic 41), after step 6 and the chart files, for every idea step 5 confirmed, its
@@ -112,22 +125,27 @@ are kept local only, and a new session must find what it compares with; any othe
   `<run>__<id>`), then `--all` compares every book again and rewrites `INDEX.md` and `COMPARISONS.md`, so a book added on
   one branch is compared with those added on the other.
 - **The operator** (or the designer, on the operator's go), with `--all`, to compare every book again (after the
-  register is first filled, or a book is rerun).
+  register is first filled, or a book is rerun); it first makes the books that are no longer books of the register
+  leave (above), and removes any comparison or returns file of a key that is no book (the register holds its books'
+  files only; 6 comparisons were left so by books that left before that rule, `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`).
 
 ## How to call it
 ```
-python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run      # one book
-python3 orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all                       # every book again
+VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run      # one book
+VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all                       # every book again
 ```
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 
 ## When something fails
-- **The record is not a paying book** (no confirmed verdict, or no profitable check): refused (exit 1, its message).
+- **The record is not a book of the register** (no confirmed verdict, or a result of another regime than the one in
+  force): refused (exit 1, its message).
 - **A window's bars are missing** (kept local only, not on this machine): refused with the message "bars not found:
   rerun step 4 on the plan"; nothing is written.
 - **A pair with under one year in common:** written as "not comparable", not left out.
 
 ## Checks in code
-- The book is paying (step 5 and step 6 files read, never assumed).
+- The book is confirmed (step 5 and step 6 files read, never assumed) and of the regime in force (its plan, the one its
+  record's run.md links, and the config its record ran on, read, never assumed).
 - Returns are computed inside each window only; a period is kept only where both books have a return.
 - Each comparison's three readings use the same periods' lagged pairs only (no period across a window gap).
 
@@ -161,7 +179,10 @@ Status: **met** (`validation/reading.md`, 2026-11-22): 35 paying books in the re
 hand checks.
 
 ## What it changes elsewhere (each in its own card)
-- None yet (`run_idea`'s call is open: topic 41).
+- One generation (2026-12-01, `../../runs/REGISTER_ONE_GENERATION_RUN.md`): what reads `books.json` reads it:
+  `combine`'s candidates (step 10), `select_next`'s parent's difference, the regime map and the target box, the
+  portfolio's analysis. A version built before (v1 to v6) holds books that left: the final test refuses it
+  (`../combine/helper/final_test.py`); its analysis or a measure again cannot read them.
 
 ## What this function does not do
 It does not judge whether a book pays (step 6), choose ideas, gate anything, group books into families, or combine books

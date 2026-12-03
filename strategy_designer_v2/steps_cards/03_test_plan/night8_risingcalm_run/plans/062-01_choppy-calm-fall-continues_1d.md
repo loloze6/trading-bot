@@ -7,6 +7,7 @@ data-period: folds A, B, C, D
 outcome: plan
 fit: adapted
 catalogue: 4510fe2da56d
+regime-method: old-state (the market profile's changing state, before 2026-11-30)
 ---
 Fidelity:
 - Situation: a more negative 5-day return, measured against the 30-day daily swing, in a choppy calm market -> adapted: the 5-day return in units of the 30-day daily standard deviation, short side only, graded by size; the profile is added by code.
@@ -15,7 +16,7 @@ Fidelity:
 - Verdict transfer: yes: the forecast is the idea's own scaled fall, inside its profile, held for its 5-day horizon.
 Forecast: The forecast uses one component, `VolatilityScaledReturnComponent` with `period` 5 and `vol_period` 30. It is the 5-day return divided by the standard deviation of the last 30 daily returns, times sqrt(5); that constant cancels under `standardise`. It is standardised over 60 bars with min_periods 20, then clipped at a maximum of 0. The forecast is negative (short) after a 5-day fall, and its size grows linearly with the fall in swing units. It is 0 after a 5-day rise or a flat stretch. It runs on every bar, and the code keeps the book flat outside the choppy calm profile.
 Config: 062-01_choppy-calm-fall-continues_1d_config.json
-Profile: choppy calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
+Regime: choppy calm (the idea): no position outside it, by step 3's code (common/market_profile.md)
 Criterion:
 - Horizon: 5 bars
 - Main measure: The sample is the bars of each window's 5-bar grid (positions 0, 5, 10, ...) where the forecast is below 0. On each, take the coin's 5-day return from the close minus its normal 5-day drift (the mean over all windows), signed in the short direction. Its mean, with t computed with each day's cases summed together.

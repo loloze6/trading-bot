@@ -1,0 +1,33 @@
+{
+  "situation_check": {
+    "agreement": 0.9875502008032129,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 2-bar return on forecast, grid bars with forecast > 0",
+    "value": 0.00027432061337112797,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.4270211604453944
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return on forecast > 0 grid bars",
+    "value": 0.0004625100219846128,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast > 0": 13382,
+    "distinct days": 1672
+  },
+  "reading": "Situation = bars whose raw component value (or its recomputation from prices when missing) is > 0 on a down close, long side; grid = rows 0,2,4,... of each window; the coin's mean 2-bar return is the mean over all its windows' grid returns; the slope's t uses a day-clustered standard error (per-day sums of the score, factor G/(G-1)); the plan's minimum counts, when not reached, give 'not observable'.",
+  "status": "inconclusive",
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.427 (not below 1), 1672 cases (30 needed)",
+    "t_in_idea_direction": 1.4270211604453944,
+    "cases": 1672
+  }
+}
