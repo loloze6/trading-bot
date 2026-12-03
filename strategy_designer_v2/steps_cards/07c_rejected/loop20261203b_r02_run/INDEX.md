@@ -1,3 +1,5 @@
 039-01.b1_choppy-calm-swing-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+063-01_choppy-calm-above-average-continues_1d: 1 ideas (3 explorations)
 102-02_close-far-above-low_1d: 2 ideas (2 explorations)
 102-03_absorbed-probe-below-range_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+103-01_wide-day-range-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

@@ -1,3 +1,5 @@
 039-01.b1_choppy-calm-swing-continuation_1d: inconclusive (fit: exact) [main: 0.000613604; t with errors clustered by day 1.33218; independent cases 537, distinct days 257]
+063-01_choppy-calm-above-average-continues_1d: no effect (fit: exact) [main: 0.0234863; t of the mean, cases summed per day 0.794415; cases 132, days 72]
 102-02_close-far-above-low_1d: no effect (fit: exact) [main: -0.000718036; t of the mean, deviations summed per day -0.161478; independent days of cases 435, cases 671]
 102-03_absorbed-probe-below-range_1d: confirmed (fit: adapted) [main: 0.0193362; t of the mean, cases of one day summed 2.02995; cases (signal days) 48, distinct days of the cases 40]
+103-01_wide-day-range-rise_1d: inconclusive (fit: adapted) [main: 0.00115304; OLS slope t, day-clustered 1.61849; independent day-cases on the grid in the regime 257, cases with forecast > 0 (day-cases) 157, grid bars with forecast > 0 268]

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x excess 10-bar return on in-regime grid cases with forecast > 0",
+    "value": 0.023486340364977938,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.7944148145727875
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 100 cases"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 10-bar return on forecast",
+    "value": 0.002029496241056497,
+    "passed": true
+  },
+  "counts": {
+    "cases": 132,
+    "days": 72
+  },
+  "decided_by": "t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.794 (below 1), 132 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,10,20,... of each window) with a full 10-bar forward return in the window, regime read as regime_trend 'choppy' and regime_agitation 'calm'; the coin's mean 10-bar return is taken on the same grid over all its windows; the value is the mean over cases and its t sums the cases' deviations from that mean per UTC day (with a D/(D-1) correction); the 100-case minimum counts cases, not days.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1432,
+    "in_regime": 1432,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.794 (below 1), 132 cases (30 needed)",
+    "t_in_idea_direction": 0.7944148145727875,
+    "cases": 132
+  }
+}

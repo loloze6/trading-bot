@@ -1,2 +1,4 @@
 039-01.b1_choppy-calm-swing-continuation_1d: no ideas: The idea's own move is absent here (-0.18 % per case, t -0.34, under the 0.35 % cost). Across the forecast, the sides, close position, range position, day width, volatility, weekday and the extreme book days, the only patterns (F3, F4) lose their sign or strength when the 5-day grid is shifted. That leaves nothing in choppy calm long that stands out after this many looks.
+063-01_choppy-calm-above-average-continues_1d: 0 ideas, 1 discoveries (2 explorations)
 102-03_absorbed-probe-below-range_1d: no ideas: Across shadows, pierces, past returns, range position, width, weekday, coin and year in choppy calm, no long-side pattern stands out from chance after this many angles. The only graded hint (F3) rests on about 20 cases, and the one strong move (F2, a fall over 10 days) is on the short side, which this research excludes.
+103-01_wide-day-range-rise_1d: 2 ideas (3 explorations)
