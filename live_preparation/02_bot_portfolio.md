@@ -150,8 +150,8 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | A.2 | From one coin and one strategy to a portfolio: the two steps, their order, the weight | **agreed** (2026-12-03); the definition: `02_slice.md` |
 | B.0 | The base: the live branch merged | agreed (Q1, 2026-12-03); the merge itself is step 1 of the build |
 | B.1 | The launch configuration: what runs | **closed** (2026-12-03): `02_portfolio_config.md` |
-| B.2 | Market data and bars | **in discussion** |
-| B.3 | Warm-up | **agreed**: refuse to start when a pair is not warmed (2026-12-03); details parked |
+| B.2 | Market data and bars | **closed** (2026-12-03): `02_market_data.md` |
+| B.3 | Warm-up | **in discussion** (refuse to start agreed 2026-12-03) |
 | B.4 | From the pairs to one target per coin | to discuss (the share 1/N agreed) |
 | B.5 | Execution: orders | to discuss (market orders, exchange minimum agreed) |
 | B.6 | The clock: when each thing happens | **agreed**: the backtest's rule (2026-12-03) |
@@ -165,76 +165,48 @@ unchanged; the mode (`mock`, `paper`, `live`) in the launch command; the exchang
 trades every coin, the pairs controlled by data and warm-up at start, not by a parameter. The full card:
 `02_portfolio_config.md`.
 
-### B.2 Market data and bars (in discussion)
-**What it is.** Each strategy on each coin needs, at the end of each of its bars, that bar's candle (open, high, low,
-close, volume) of its coin, as the backtest gives it, and nothing before the bar has ended.
+### B.2 Market data and bars (closed 2026-12-03: `02_market_data.md`)
+On the clock, a few seconds after each hour: one request per coin for its completed hourly candles (one retry if
+missing), recorded once per coin, handed to every strategy on that coin; each strategy builds its own 1h, 4h or 1d bar
+with the backtest's `CandleBuilder` and decides when its bar closes. Source: Kraken Futures. The full card:
+`02_market_data.md`.
 
-**What the backtest does.** It reads the coin's price file at the strategy's bar size
-(`local_data/kraken_<COIN>_<bar>.csv`, Kraken spot) and feeds the bars one by one to the bot's `CandleBuilder`, which
-hands each completed bar to `TradingBot._process_symbol_candle_completion`.
+### B.3 Warm-up (in discussion; the rule "refuse to start" agreed 2026-12-03)
+**What it is.** Before a strategy can decide, it must have seen enough past bars: `required_bars` (the bot's own
+count, `AdvancedStrategy.required_bars`). Warm-up is feeding it those past bars without trading.
 
-**What the live branch does today (one strategy, one coin).** Every 60 s it asks Kraken Futures for the **hourly**
-candles completed since the last one it fed (the one still forming is dropped: `live/kraken.py`,
-`fetch_completed_candles`), writes them to `candles.csv`, and feeds them to the same `CandleBuilder`
-(`DataManager.ingest_completed_rows`), which builds the strategy's bar (1h, 4h or 1d) from them and closes it as soon
-as its last hour is in. Measured: daily bars built from hourly futures candles equal Kraken's own daily candles on 913
-of 913 days; Kraken publishes an hour's candle within 2 s of the hour and did not change it afterwards.
+**The backtest's rule** (`core/launcher.py`, `run_backtest` with `warmup_prefetch`, which the research always sets):
+1. the first traded bar is the window's start (the cut-off);
+2. the strategy is fed **exactly 2 × `required_bars`** bars before the cut-off, without trading
+   (`TradingBot.warmup_cutoff_timestamp`). Why twice: a component is ready after `required_bars`, and its
+   standardisation needs a history of its own values after that; twice is the bound proven in `run_backtest`'s
+   docstring;
+3. at the first traded bar, readiness is checked on a **copy** of the strategy (checking the real one moves its
+   state); not ready: the backtest stops.
+The live branch applies the same rule to its one strategy, with the cut-off = the bar forming at the start, and
+refuses to start if the strategy is not ready.
 
-**Mechanism proposed for a portfolio: the same path, one feed per coin.**
-1. Every hour, for each coin of the portfolio: one request for the hourly candles completed since the last one fed.
-2. The coin's candles are written once (`candles/<COIN>.csv`: what a replay and the mock read).
-3. The same candles are handed to every strategy trading that coin; each strategy's own `CandleBuilder` builds its
-   own bar size and decides when its bar closes (unchanged code).
+**Mechanism proposed for a portfolio: the same rule for every strategy on every coin.**
+1. **Cut-off per bar size:** the bar forming at the start. Started at 14:20 UTC: the 1h strategies trade from the
+   14:00 bar, the 4h ones from the 12:00 bar, the 1d ones from today's bar (decided at 00:00 tomorrow).
+2. **History fetched once per coin:** the hourly candles covering the longest warm-up among the strategies (v8: 962
+   days for the longest daily strategy: about 23,000 hourly candles per coin; the live branch measured 912 days in
+   about 10 s, paging 2,000 candles a request; 25 coins: a few minutes).
+3. **Each strategy fed exactly its own 2 × `required_bars`** bars before its cut-off, taken from that history, not
+   more: so its state at the cut-off is the one a backtest starting at that cut-off would have (the condition for the
+   replay proof, B.9).
+4. **Readiness checked on a copy**, for each strategy on each coin.
+5. **Refuse to start** (agreed) if, for any strategy on any coin, the history does not cover its warm-up or it is not
+   ready after it; the message lists every such pair and why; nothing is traded.
 
-**Example: what happens at 00:00 UTC** (the hour 23:00 to 24:00 just ended; a portfolio of 25 coins, with 1h, 4h and
-1d strategies):
-| Time (UTC) | What happens |
-|---|---|
-| 00:00:00 | the 23:00 hourly candle of every coin is complete on Kraken |
-| ~00:00:03 | one request per coin: 25 requests, each returns the 23:00 candle |
-| then, coin by coin | BTC's 23:00 candle is given to every strategy on BTC: the **1h** strategies close their 23:00 bar and decide; the **4h** strategies close their 20:00 to 24:00 bar (its last hour is in) and decide; the **1d** strategies close the day and decide. Then ETH, and so on |
-| at 01:00 | only the 1h strategies have a bar to close; 4h at 04:00, 08:00 ... 20:00 and 24:00; 1d at 24:00 |
-4h bars start at 00, 04, 08, 12, 16, 20 UTC (the bot's `CandleBuilder._align`, as the research's 4h files).
+**Example (v8 on its 25 coins, today):** one pair is refused: the daily strategy 011-01 (turbulent weekend fall
+rebound) needs 962 days on TAO; Kraken's TAO perpetual has 889. The run does not start; stage 3 leaves TAO out, or
+waits until about mid-February 2027.
 
-**Choices.**
-| # | Question | Options | Recommended |
-|---|---|---|---|
-| 1 | Who fetches | (a) one request per coin, shared by its strategies; (b) one per strategy and coin | **(a)**: one source of truth per coin, 25 requests an hour instead of up to 15 × 25 |
-| 2 | When | (a) every 60 s, as today (a bar decided 0 to 60 s after it ends); (b) on the clock: a few seconds after each hour, one retry a few seconds later if a candle is not there (the live branch's planned step 3b, operator 2026-11-18: "needed before real orders") | **(b)**: 2 requests an hour per coin instead of 60, and the decision as close to the bar's end as the exchange allows |
-| 3 | The candles' source | Kraken Futures hourly candles (the price the bot trades), while the research used Kraken spot | futures: known and accepted (topic 09: 5 decisions in 321 days differ, all at the 0.2 band's edge) |
+**Question to close B.3:** is "exactly 2 × `required_bars` per strategy, from one history fetched per coin" the rule?
 
-Parked: data missing or late for a while (the backtest's gap policy applies meanwhile; the operator's parked use case,
-`02_portfolio_config.md`); the exchange's request limits (25 requests an hour is far below them: to measure); candles
-revised after use (measured unchanged on the live branch; recorded if it happens).
-
-### B.3 Warm-up (the operator's question: how is it done, what happens if a strategy is not warmed)
-**How it is done today, everywhere the same rule:**
-- A strategy needs `required_bars` bars before it can decide (the bot's own count, `AdvancedStrategy.required_bars`).
-- Before the first bar it trades, the bot feeds it **2 × `required_bars`** earlier bars **without trading**
-  (`run_backtest`, `warmup_prefetch`; `TradingBot.warmup_cutoff_timestamp`). Why twice: a component is ready after
-  `required_bars`, and its standardisation needs a history of its own values after that; twice is the bound proven in
-  `run_backtest`'s docstring.
-- At the first traded bar, readiness is checked on a **copy** of the strategy (checking the real one moves its state).
-
-**What happens when a strategy is not warmed, today:**
-| Where | Rule |
-|---|---|
-| The research (`common/data_use.md`, section 3) | **before** running, a coin's window is left out when the coin's history does not cover the warm-up; the reason is counted |
-| The backtest engine | if the copy is still not ready at the first traded bar, the run **stops** (`core/backtester.py:367`) |
-| The live branch (one pair) | the whole run **refuses to start** (`SystemExit`, `live/runner.py`, `warm_up`) |
-
-**Decided (the operator, 2026-12-03): refuse to start**, as the live branch does: if any pair is not warmed, the run
-does not start, and the message names each such pair and why. The per-pair alternative below is parked (part C).
-Consequence: the launch configuration (stage 3) lists only pairs whose history covers their warm-up.
-
-*Parked alternative (not adopted):* one rule, the research's. At start, each pair is warmed from its coin's history; a
-pair whose history does not cover its warm-up, or which is not ready after it, is **left out**: it does not trade, it
-counts as allocation 0 in its coin's target, and the reason is written in the run's summary. The other pairs run. It
-is checked again at each start (a restart after the history has grown includes it). Not a refusal of the whole run:
-one short coin (TAO for one strategy, today) must not stop 334 other pairs.
-
-Example (v8 today): one pair of 335 would be left out (one daily strategy needs 962 days on TAO; Kraken's TAO
-perpetual has 889).
+Parked: leaving a not-warmed pair out instead of refusing the run (part C); warming again after a long data gap
+(parked with B.1's missing-data case).
 
 ### B.4 From the strategies to one target per coin (the share 1/N agreed)
 **What it is.** A.2's steps 1 and 2, written as one formula: on coin c, what the account should hold (in USD) is the sum, over the
@@ -331,6 +303,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | B.1: no `run.json` (the exchange fixed in the code for now; the mode given at launch); strategy configs unchanged; one `portfolio.json` on top | the operator | "I don't think we need run.json ... the mod could be set at launch ... standard, simple" |
 | 2026-12-03 | B.1: no per-strategy coins; every strategy trades every coin of the portfolio | the operator | "If it's not used in research workflow, let's discard that. We do simple" |
 | 2026-12-03 | B.1 closed, its card `02_portfolio_config.md`; which pairs trade is controlled by data and warm-up, not a parameter; data missing during a run parked | the operator | "it should not be a parameter"; "B1 closed when you will have created a dedicated section" |
+| 2026-12-03 | B.2 closed, its card `02_market_data.md`: one request per coin, on the clock | the operator | "Yes and yes" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
