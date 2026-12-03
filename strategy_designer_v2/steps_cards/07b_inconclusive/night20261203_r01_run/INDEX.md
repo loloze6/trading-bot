@@ -1,1 +1,2 @@
 096-01_rejected-high-shadow-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+096-02_rejected-high-volume-decline_1d: no ideas: The theme's effect is not in the data. Rejected new-high days in rising agitated markets are followed by rises, which grow with the rejection rather than with a fall (F2, F4), with no volume grading (F3) and no coin or year where a short pays (F5), so no short idea on this theme is worth testing.
