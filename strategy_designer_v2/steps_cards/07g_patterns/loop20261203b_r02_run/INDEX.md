@@ -9,6 +9,7 @@
 103-01.g1.b2_range-multiple-three-day-lift_1d: 1 ideas (2 explorations)
 103-01.g1_range-multiple-graded-lift_1d: 2 ideas (2 explorations)
 103-01_wide-day-range-rise_1d: 2 ideas (3 explorations)
+103-02.g1.d1.b1_wide-day-lift-more-coins_1d: 2 ideas (2 explorations)
 103-02.g1.d1.e2_calm-chop-width-five-day-lift_1d: no ideas: Every angle examined in choppy calm long cases is either the tested width idea, which does not survive a shift of the grid's start (F1), or a pattern resting on about 20 cases among many tries (F3, F4); nothing stands out enough to support a new long idea in this regime.
 103-02.g1_calm-chop-width-graded-rise_1d: no ideas: Across the angles examined, nothing stands out beyond chance except the tested width effect. That effect sits in narrow days falling, not in wide days rising above drift (F1, F3). Its long-side move does not exceed drift or the 0.35 % trade cost at any horizon measured (F2, F5), so no long, choppy-calm idea with a larger move is supported.
 103-02_wide-down-day-rise_1d: 1 ideas (2 explorations)
