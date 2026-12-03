@@ -1,6 +1,8 @@
 058-01_calm-range-top-drifts-down_1d: no effect (fit: adapted) [main: -0.00162787; ordinary t of the mean -0.219171; grid cases 255, strongest third cases 85, weakest third cases 85]
 058-02.g1_calm-range-bottom-keeps-falling_1d: no effect (fit: adapted) [main: 0.000295988; slope t, clustered by day 0.310222; grid cases with forecast < 0 239, distinct days of those cases 143, grid cases in sample 239, grid cases with forecast <= -10 128]
+062-01.b1.b1_choppy-calm-falls-ten-days_1d: inconclusive (fit: exact) [main: 0.0112485; t of the mean, same-day cases summed as one (day-clustered) 1.01193; grid cases 120, grid cases on distinct days 78]
 063-02_choppy-calm-below-average-continues_1d: no effect (fit: exact) [main: -0.00132448; OLS slope t -0.804159; independent cases (grid bars in the regime with forecast < 0) 116]
+067-01.b1.g1.b2_choppy-calm-fall-continues_1d: no effect (fit: exact) [main: -0.00285805; slope t, clustered by day -1.78851; independent cases 104, distinct days 61]
 067-01.g2_calm-chop-scaled-fall-continues_1d: inconclusive (fit: adapted) [main: 0.0166453; t of mean (cases summed per day) 2.04379; grid cases with a short forecast 153, distinct days 87]
 072-04.g2_choppy-calm-deep-close-fall_1d: no effect (fit: adapted) [main: 0.000241444; t of OLS slope, day-clustered 0.417625; non-overlapping regime cases 832, distinct days 414]
 096-01_upper-shadow-against-swing-decline_1d: no effect (fit: exact) [main: -0.0019541; t of the mean, cases of one day pooled -0.531146; distinct days with cases 514, cases 762]

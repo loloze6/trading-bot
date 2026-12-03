@@ -1,6 +1,8 @@
 058-01_calm-range-top-drifts-down_1d: not profitable enough [Sharpe -0.6947; Sharpe minus holding's Sharpe -0.6733; Calmar -0.42]
 058-02.g1_calm-range-bottom-keeps-falling_1d: not profitable enough [Sharpe 0.4259; Sharpe minus holding's Sharpe 0.4474; Calmar 0.149]
+062-01.b1.b1_choppy-calm-falls-ten-days_1d: not profitable enough [Sharpe 0.0902; Sharpe minus holding's Sharpe 0.1116; Calmar -0.1017]
 063-02_choppy-calm-below-average-continues_1d: not profitable enough [Sharpe 0.2122; Sharpe minus holding's Sharpe 0.2336; Calmar 0.004122]
+067-01.b1.g1.b2_choppy-calm-fall-continues_1d: not profitable enough [Sharpe 0.1375; Sharpe minus holding's Sharpe 0.159; Calmar -0.026]
 067-01.g2_calm-chop-scaled-fall-continues_1d: not profitable enough [Sharpe 0.4244; Sharpe minus holding's Sharpe 0.4458; Calmar 0.1688]
 072-04.g2_choppy-calm-deep-close-fall_1d: not profitable enough [Sharpe -0.04953; Sharpe minus holding's Sharpe -0.02809; Calmar -0.1712]
 096-01_upper-shadow-against-swing-decline_1d: not profitable enough [Sharpe -0.647; Sharpe minus holding's Sharpe -0.6256; Calmar -0.4643]

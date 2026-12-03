@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side 10-day excess return over holding, forecast < 0 grid bars",
+    "value": 0.011248496425248139,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed as one (day-clustered)",
+      "value": 1.0119285610833952
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting check > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-half minus smaller-half mean excess at median |forecast|",
+    "value": 0.01126697146562415,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 120,
+    "grid cases on distinct days": 78
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), meeting neither the confirm nor the reject rule.",
+  "reading": "Holding is each coin's mean 10-day return on its non-overlapping grids of all windows; the t uses the mean over cases with a standard error from per-day summed deviations; the larger half is |forecast| strictly above the median and the smaller half at or below it.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1197,
+    "in_regime": 1197,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.012 (not below 1), 78 cases (30 needed)",
+    "t_in_idea_direction": 1.0119285610833952,
+    "cases": 78
+  }
+}

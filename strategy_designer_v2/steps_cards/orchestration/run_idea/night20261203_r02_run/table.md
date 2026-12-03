@@ -15,20 +15,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 097-02_large-rise-strong-close-fade | - | plan | inconclusive (-0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The fade after strong up closes in choppy calm markets is positive in some windows and reverses across the full test (F1). It does not grow with the rise (F2), and it is weakest for the cleanest high closes (F4), so there is no graded effect left to amend the idea to.; 7.g: 097-02.g1_choppy-calm-high-close-fade, 097-02.g2_small-upper-shadow-fade | 1.18 | 11.2 |
 | 096-03_range-top-rejection-decline | - | plan | no effect (-1.57) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-03.c1_upper-shadow-ten-day-decline, 096-03.c2_rejected-push-share-decline, 096-03.c3_failed-bounce-after-weak-week; 7.g: no ideas: In choppy calm, the range-top rejection was followed by a rise rather than a fall (F1). Shadow length did not grade the move (F2). Beyond the regime's own downward drift (F3), none of the roughly 30 situations, weekdays and shapes examined gave a graded short effect that stands out from chance (F4, F5). | 2.17 | 11.1 |
 | 097-03_rise-times-close-height-fade | - | missing-components | - | - | - | - | 0.08 | 0.3 |
+| 062-01.b1.b1_choppy-calm-falls-ten-days | 062-01.b1_choppy-calm-falls-all-coins | plan | inconclusive (+1.01) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.b: 062-01.b1.b1.b1_choppy-calm-long-falls-continue; 7.g: 062-01.b1.b1.g1_calm-choppy-month-fall-continues, 062-01.b1.b1.g2_calm-choppy-range-low-continues | 1.03 | 10.1 |
+| 067-01.b1.g1.b2_choppy-calm-fall-continues | 067-01.b1.g1_choppy-agitated-month-fall-continues | plan | no effect (-1.79) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 067-01.b1.g1.b2.c1_rally-rolling-over-continues, 067-01.b1.g1.b2.c2_weak-week-keeps-falling; 7.g: 067-01.b1.g1.b2.g1_choppy-calm-range-low-fade | 1.08 | 9.9 |
 
 ## Consumption
-11 ideas, 10.90 USD, 102.3 minutes in all.
+13 ideas, 13.00 USD, 122.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.98 | 5.1 |
-| step4_backtest | 0.00 | 69.7 |
-| step5_verdict | 1.89 | 6.4 |
+| step3_plan | 2.13 | 5.9 |
+| step4_backtest | 0.00 | 83.1 |
+| step5_verdict | 2.25 | 7.5 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 2.83 | 7.9 |
+| step7_7.g | 3.64 | 10.2 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 0.82 | 2.6 |
-| step7_7.c | 3.39 | 9.6 |
+| step7_7.b | 1.18 | 3.6 |
+| step7_7.c | 3.80 | 10.9 |
