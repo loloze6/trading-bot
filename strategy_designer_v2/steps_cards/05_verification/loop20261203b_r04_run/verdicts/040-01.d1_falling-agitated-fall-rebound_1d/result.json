@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, in-regime bars (day-clustered t)",
+    "value": 0.0001557743333343064,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 0.6124279989114363
+    },
+    "threshold": "slope t >= 2 with positive forecast-weighted mean excess return confirms; t <= -2 rejects; otherwise inconclusive; min 50 in-regime bars with forecast > 0 over >= 30 days"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess next-day return, in-regime bars with forecast > 0",
+    "value": 0.0020144586614867753,
+    "passed": true
+  },
+  "counts": {
+    "in-regime bars with forecast > 0": 1187,
+    "distinct days": 576,
+    "in-regime bars in the regression": 2407
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.612 (below 1), 576 cases (30 needed).",
+  "reading": "Situation check: active bars (forecast != 0) must be down days (day_fall raw value < 0, from last_history_value, else close/prev close - 1) with a positive forecast; the regression uses every in-regime bar with a next-day return in the same window (forecast 0 included), excess = next-day return minus the coin's mean next-day return over all its windows, slope t from OLS with day-clustered standard errors (CR1 correction); the plan's minimum counts are applied as 'not observable' per the workflow rule.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.612 (below 1), 576 cases (30 needed)",
+    "t_in_idea_direction": 0.6124279989114363,
+    "cases": 576
+  }
+}

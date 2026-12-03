@@ -1,4 +1,5 @@
 039-01.d1_falling-agitated-forced-selling-rebound_1d: no effect (fit: adapted) [main: 0.000227824; t of slope, clustered by day 0.929259; in-regime bars with forecast > 0 1187, distinct days 576]
+040-01.d1_falling-agitated-fall-rebound_1d: no effect (fit: adapted) [main: 0.000155774; OLS slope t, day-clustered 0.612428; in-regime bars with forecast > 0 1187, distinct days 576, in-regime bars in the regression 2407]
 047-03.e1_sharp-fall-next-day-rebound_1d: no effect (fit: adapted) [main: 0.00239656; t of the mean, cases of one day taken together 0.826123; days with a forecast >= 10 case 278, forecast >= 10 cases 504, 0 < forecast < 2 cases 446]
 047-03.e2_scaled-fall-two-day-rebound_1d: no effect (fit: exact) [main: 0.0893155; OLS slope t, day-clustered 0.0893155; grid cases with forecast > 0 574, days of those cases 274, in-regime grid bars 1197]
 047-03_falling-agitated-range-scaled-rebound_1d: no effect (fit: exact) [main: 0.00211167; t of the mean, cases of one day summed 0.381666; distinct case days 175, cases 349]
