@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "3-bar forward return, cases (forecast > 0) minus other falling agitated grid bars (forecast = 0), before costs",
+    "value": -0.0065585832993062,
+    "statistic": {
+      "name": "Welch t",
+      "value": -0.630762600130247
+    },
+    "threshold": "confirm: Welch t >= 2 with cases' mean above others' and Spearman > 0; reject: Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman correlation of forecast and 3-bar forward return among cases",
+    "value": 0.039590388646992415,
+    "passed": true
+  },
+  "counts": {
+    "cases on the grid across all coins and windows": 53,
+    "other falling agitated grid bars": 735
+  },
+  "decided_by": "Welch t is between -2 and 2: inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.631 (below 1), 53 cases (30 needed).",
+  "reading": "Grid bars are positions 0, 3, 6, ... of each window with a full 3-bar forward return inside the window, the regime is read on the grid bar itself, and the plan's 'fewer than 30 cases' rule is applied as the minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 209,
+    "in_regime": 209,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.631 (below 1), 53 cases (30 needed)",
+    "t_in_idea_direction": -0.630762600130247,
+    "cases": 53
+  }
+}
