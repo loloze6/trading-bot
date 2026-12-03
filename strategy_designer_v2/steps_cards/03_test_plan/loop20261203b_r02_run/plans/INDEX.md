@@ -12,6 +12,7 @@
 103-01.g1.b2.d2_wide-day-five-day-lift_1d: plan (fit: exact) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
 103-01.g1.b2_range-multiple-three-day-lift_1d: plan (fit: adapted) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
 103-01.g1_range-multiple-graded-lift_1d: plan (fit: exact) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
+103-01.g2.d1_wide-cluster-lift-after-gains_1d: plan (fit: adapted) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
 103-01.g2_wide-cluster-short-lift_1d: plan (fit: exact) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
 103-01_wide-day-range-rise_1d: plan (fit: adapted) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
 103-02.g1.d1.b1.g1_calm-chop-wide-day-five-days_1d: plan (fit: adapted) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]

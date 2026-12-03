@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-bar return on forecast (choppy calm grid cases)",
+    "value": 0.0009585254635638377,
+    "statistic": {
+      "name": "slope t (OLS)",
+      "value": 2.498765271930154
+    },
+    "threshold": "slope t >= 2 with positive supporting difference confirms; t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return forecast>0 minus forecast 0 (Welch t 2.13)",
+    "value": 0.012087578606373314,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 909,
+    "grid cases with forecast > 0": 462,
+    "grid cases with forecast 0": 447
+  },
+  "decided_by": "The slope's t is 2.50 (>= 2) and the supporting difference is above 0.",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window) with regime_trend 'choppy' and regime_agitation 'calm' and a full 3-bar forward return; the coin's mean is over all its grid 3-bar returns in all windows regardless of regime; the slope uses all such cases; the plan's 'fewer than 100 -> inconclusive' is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1434,
+    "in_regime": 1434,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0008951 on the check half (2022 onward) against +0.0009585 on every window",
+    "main": 0.0008950788459978272,
+    "statistic": 2.137155029856315,
+    "counts": {
+      "grid cases in regime": 726,
+      "grid cases with forecast > 0": 376,
+      "grid cases with forecast 0": 350
+    }
+  }
+}

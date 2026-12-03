@@ -1,10 +1,10 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 28.49 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 29.74 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 103-01.g2_wide-cluster-short-lift | 7.g | 2 | 0.1436 | 0.0479 | candidate |
+| 1 | 103-01.g2.d1_wide-cluster-lift-after-gains | 7.d | 3 | 0.2893 | 0.0723 | candidate |
 | 2 | 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 7.b | 5 | 0.2364 | 0.0394 | candidate |
 | 3 | 103-01.g1.b2.d2.b1_wide-day-lift-more-coins | 7.b | 5 | 0.2364 | 0.0394 | candidate |
 | 4 | 103-02.g1.d1.e2.b1_calm-chop-width-lift-more-coins | 7.b | 5 | 0.2364 | 0.0394 | candidate |
@@ -28,24 +28,27 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 22 | 078-06_choppy-calm-low-close-next-bounce | 7.g discovery | 5 | 0.1696 | 0.0283 | candidate |
 | 23 | 059-01.b1.b1.d1.b1.b1.d2.b1_choppy-calm-rise-two-weeks | 7.b | 8 | 0.2364 | 0.0263 | candidate |
 | 24 | 059-01.b1.b1.d1.b1.b1.d3.b1_scaled-rise-second-week | 7.b | 8 | 0.2364 | 0.0263 | candidate |
-| 25 | 103-01.g1.b2.d2.g1_wide-day-three-day-lift | 7.g | 5 | 0.1436 | 0.0239 | candidate |
-| 26 | 067-02.b1.b1.b1.b1.g2_choppy-calm-upside-stretch-continuation | 7.g | 5 | 0.1436 | 0.0239 | candidate |
-| 27 | 103-02.c1_calm-chop-range-swing-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 28 | 103-03.c1_range-ratio-full-gradient | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 29 | 103-02.c2_wide-day-next-day-lift | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 30 | 103-03.c2_range-against-month-gradient | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 31 | 059-01.b1.b1.d1.b1.b1.d1.d2.b1_range-break-rise-one-week | 7.b | 9 | 0.2364 | 0.0236 | candidate |
-| 32 | 058-02.b1.b2.b1.b2.e2.g1_choppy-calm-high-continuation | 7.g | 6 | 0.1436 | 0.0205 | candidate |
-| 33 | 063-01.c1_choppy-calm-deep-dip-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 34 | 077-02.g2.c1_choppy-calm-swing-dip-rebounds | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 35 | 103-01.b1.c1_wide-down-day-lifts | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 36 | 059-01.b1.b1.d1.b1.b1.d3.g1_choppy-calm-immediate-rise-continues | 7.g | 8 | 0.1436 | 0.016 | candidate |
-| 37 | 103-02.g1.d2.c1_wide-down-day-five-day-lift | 7.c | 4 | 0.0714 | 0.0143 | candidate |
-| 38 | 103-02.g1.d2.c2_outsized-fall-five-day-rebound | 7.c | 4 | 0.0714 | 0.0143 | candidate |
-| 39 | 058-02.b1.b2.b1.b1.c1_calm-chop-short-range-bottom-rebound | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 40 | 077-01.b1.b1.b2.c1_choppy-calm-swing-scaled-dip-rebounds | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 41 | 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 42 | 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 25 | 103-01.g2.g1_wide-cluster-next-day-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 26 | 103-01.g2.g2_calm-chop-volume-surge-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 27 | 103-01.g2.g3_wide-heavy-cluster-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 28 | 103-01.g1.b2.d2.g1_wide-day-three-day-lift | 7.g | 5 | 0.1436 | 0.0239 | candidate |
+| 29 | 067-02.b1.b1.b1.b1.g2_choppy-calm-upside-stretch-continuation | 7.g | 5 | 0.1436 | 0.0239 | candidate |
+| 30 | 103-02.c1_calm-chop-range-swing-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 31 | 103-03.c1_range-ratio-full-gradient | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 32 | 103-02.c2_wide-day-next-day-lift | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 33 | 103-03.c2_range-against-month-gradient | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 34 | 059-01.b1.b1.d1.b1.b1.d1.d2.b1_range-break-rise-one-week | 7.b | 9 | 0.2364 | 0.0236 | candidate |
+| 35 | 058-02.b1.b2.b1.b2.e2.g1_choppy-calm-high-continuation | 7.g | 6 | 0.1436 | 0.0205 | candidate |
+| 36 | 063-01.c1_choppy-calm-deep-dip-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 37 | 077-02.g2.c1_choppy-calm-swing-dip-rebounds | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 38 | 103-01.b1.c1_wide-down-day-lifts | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 39 | 059-01.b1.b1.d1.b1.b1.d3.g1_choppy-calm-immediate-rise-continues | 7.g | 8 | 0.1436 | 0.016 | candidate |
+| 40 | 103-02.g1.d2.c1_wide-down-day-five-day-lift | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 41 | 103-02.g1.d2.c2_outsized-fall-five-day-rebound | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 42 | 058-02.b1.b2.b1.b1.c1_calm-chop-short-range-bottom-rebound | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 43 | 077-01.b1.b1.b2.c1_choppy-calm-swing-scaled-dip-rebounds | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 44 | 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 45 | 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 7.c | 5 | 0.0714 | 0.0119 | candidate |
 | - | 063-01_choppy-calm-above-average-continues | 7.g discovery | 2 | 0.1696 | 0.0565 | tested: step 5 no effect (+0.79); step 6 not profitable enough (failed: Calmar) |
 | - | 102-01_long-lower-shadow-rise | step 2 | 0 | 0.2427 | 0.2427 | tested: step 5 no effect (+0.12); step 6 not profitable enough (failed: Calmar) |
 | - | 102-02_close-far-above-low | step 2 | 0 | 0.2427 | 0.2427 | tested: step 5 no effect (-0.16); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
@@ -57,6 +60,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 077-02.g2_choppy-calm-swing-rise-carries | 7.g | 2 | 0.1436 | 0.0479 | tested: step 5 no effect (+0.40); step 6 profitable enough |
 | - | 103-01.b1_wide-day-lift-more-coins | 7.b | 2 | 0.2364 | 0.0788 | tested: step 5 no effect (+0.69); step 6 not profitable enough (failed: Calmar) |
 | - | 103-01.g1_range-multiple-graded-lift | 7.g | 2 | 0.1436 | 0.0479 | tested: step 5 inconclusive (+1.36); step 6 not profitable enough (failed: Calmar) |
+| - | 103-01.g2_wide-cluster-short-lift | 7.g | 2 | 0.1436 | 0.0479 | tested: step 5 confirmed (+2.50); step 6 not profitable enough (failed: Calmar) |
 | - | 103-02.g1_calm-chop-width-graded-rise | 7.g | 2 | 0.1436 | 0.0479 | tested: step 5 confirmed (+2.34); step 6 not profitable enough (failed: Calmar) |
 | - | 103-01.g1.b1_range-multiple-lift-more-coins | 7.b | 3 | 0.2364 | 0.0591 | tested: step 5 -; step 6 - |
 | - | 103-01.g1.b2_range-multiple-three-day-lift | 7.b | 3 | 0.2364 | 0.0591 | tested: step 5 confirmed (+3.02); step 6 not profitable enough (failed: Calmar) |
