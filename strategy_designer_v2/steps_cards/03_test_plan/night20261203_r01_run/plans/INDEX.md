@@ -7,5 +7,8 @@
 096-01_rejected-high-shadow-decline_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
 096-02_rejected-high-volume-decline_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
 096-03_rejection-times-volume-decline_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
+097-01.b1_sharp-fall-continues-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 097-01_agitated-rise-sharp-fall-continues_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
+097-02.b1_peak-drop-extends-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 097-02_drop-from-recent-peak-extends_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
+097-03_fall-swing-jump-extends-decline_1d: plan (fit: adapted) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]

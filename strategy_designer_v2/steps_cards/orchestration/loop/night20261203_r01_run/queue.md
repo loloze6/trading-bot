@@ -1,23 +1,25 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 12.97 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 15.44 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 097-02_drop-from-recent-peak-extends | 7.g discovery | 4 | 0.1959 | 0.0392 | candidate |
-| 2 | 097-03_fall-swing-jump-extends-decline | 7.g discovery | 4 | 0.1959 | 0.0392 | candidate |
-| 3 | 097-01.b1_sharp-fall-continues-more-coins | 7.b | 5 | 0.2492 | 0.0415 | candidate |
-| 4 | 064-01.g2.c2.b1.b1_grown-volume-short-only | 7.b | 6 | 0.2492 | 0.0356 | candidate |
-| 5 | 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | 7.b | 6 | 0.2492 | 0.0356 | candidate |
-| 6 | 064-01.g2.c1.c1_early-phase-volume-growth-falls | 7.c | 5 | 0.087 | 0.0145 | candidate |
-| 7 | 064-01.g2.c1.c2_volume-surge-fades-rising-market | 7.c | 5 | 0.087 | 0.0145 | candidate |
+| 1 | 097-02.b1_peak-drop-extends-more-coins | 7.b | 5 | 0.2484 | 0.0414 | candidate |
+| 2 | 097-03.b1_swing-jump-decline-more-coins | 7.b | 5 | 0.2484 | 0.0414 | candidate |
+| 3 | 064-01.g2.c2.b1.b1_grown-volume-short-only | 7.b | 6 | 0.2484 | 0.0355 | candidate |
+| 4 | 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | 7.b | 6 | 0.2484 | 0.0355 | candidate |
+| 5 | 064-01.g2.c1.c1_early-phase-volume-growth-falls | 7.c | 5 | 0.087 | 0.0145 | candidate |
+| 6 | 064-01.g2.c1.c2_volume-surge-fades-rising-market | 7.c | 5 | 0.087 | 0.0145 | candidate |
 | - | 096-01_rejected-high-shadow-decline | step 2 | 0 | 0.25 | 0.25 | tested: step 5 no effect (-1.54); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-02_rejected-high-volume-decline | step 2 | 0 | 0.25 | 0.25 | tested: step 5 inconclusive (-0.10); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 096-03_rejection-times-volume-decline | step 2 | 0 | 0.25 | 0.25 | tested: step 5 inconclusive (-1.52); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 097-01_agitated-rise-sharp-fall-continues | 7.g discovery | 4 | 0.1959 | 0.0392 | tested: step 5 inconclusive (+1.22); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 097-02_drop-from-recent-peak-extends | 7.g discovery | 4 | 0.1959 | 0.0392 | tested: step 5 inconclusive (+1.61); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 097-03_fall-swing-jump-extends-decline | 7.g discovery | 4 | 0.1959 | 0.0392 | tested: step 5 inconclusive (+1.38); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 064-01.g2_rising-agitated-volume-growth-fades | 7.g | 3 | 0.1446 | 0.0361 | tested: step 5 no effect (+0.31); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 094-01.g1_rising-agitated-quiet-bar-fade | 7.g | 2 | 0.1446 | 0.0482 | tested: step 5 inconclusive (+1.26); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 097-01.b1_sharp-fall-continues-more-coins | 7.b | 5 | 0.2484 | 0.0414 | tested: step 5 inconclusive (+1.22); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 064-01.g2.c1_early-phase-volume-growth-fades | 7.c | 4 | 0.087 | 0.0174 | tested: step 5 no effect (-1.00); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 064-01.g2.c2_volume-growth-fades-over-weeks | 7.c | 4 | 0.087 | 0.0174 | tested: step 5 inconclusive (+1.70); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 064-01.g2.c2.b1_volume-growth-fades-more-coins | 7.b | 5 | 0.2492 | 0.0415 | tested: step 5 inconclusive (+1.70); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 064-01.g2.c2.b2_volume-growth-fades-over-40-days | 7.b | 5 | 0.2492 | 0.0415 | tested: step 5 confirmed (+3.34); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 064-01.g2.c2.b1_volume-growth-fades-more-coins | 7.b | 5 | 0.2484 | 0.0414 | tested: step 5 inconclusive (+1.70); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 064-01.g2.c2.b2_volume-growth-fades-over-40-days | 7.b | 5 | 0.2484 | 0.0414 | tested: step 5 confirmed (+3.34); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
