@@ -9,5 +9,7 @@
 096-03_rejection-times-volume-decline_1d: not profitable enough [Sharpe -0.4946; Sharpe minus holding's Sharpe -0.8049; Calmar -0.1863]
 097-01.b1_sharp-fall-continues-more-coins_1d: not profitable enough [Sharpe -0.3953; Sharpe minus holding's Sharpe -0.7055; Calmar -0.3115]
 097-01_agitated-rise-sharp-fall-continues_1d: not profitable enough [Sharpe -0.3953; Sharpe minus holding's Sharpe -0.7055; Calmar -0.3115]
+097-02.b1_peak-drop-extends-more-coins_1d: not profitable enough [Sharpe -0.5114; Sharpe minus holding's Sharpe -0.8216; Calmar -0.4099]
 097-02_drop-from-recent-peak-extends_1d: not profitable enough [Sharpe -0.5782; Sharpe minus holding's Sharpe -0.8885; Calmar -0.4235]
+097-03.b1_swing-jump-decline-more-coins_1d: not profitable enough [Sharpe -0.5366; Sharpe minus holding's Sharpe -0.8469; Calmar -0.2654]
 097-03_fall-swing-jump-extends-decline_1d: not profitable enough [Sharpe -0.5366; Sharpe minus holding's Sharpe -0.8469; Calmar -0.2654]

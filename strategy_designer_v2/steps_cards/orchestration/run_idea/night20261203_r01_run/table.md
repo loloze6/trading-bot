@@ -17,21 +17,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 097-02_drop-from-recent-peak-extends | - | plan | inconclusive (+1.61) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 097-02.b1_peak-drop-extends-more-coins | 0.52 | 7.9 |
 | 097-03_fall-swing-jump-extends-decline | - | plan | inconclusive (+1.38) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 097-03.b1_swing-jump-decline-more-coins; 7.g: no ideas: I found nothing that stands out inside rising agitated markets on the short side. I looked at 10 bar features, depth grading, coin, year, weekday, holding duration and entry forecast. None of them gives a graded, signed effect beyond |t| 2. The one near-edge, distance from the 20-day high, says shorting near highs loses, which is the nearness-to-high continuation the regime map already holds on the long side. | 0.90 | 8.9 |
 | 097-01.b1_sharp-fall-continues-more-coins | 097-01_agitated-rise-sharp-fall-continues | plan | inconclusive (+1.22) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The test already used every coin and fold, sharp 3-day falls in rising agitated markets do not extend beyond the coins' drift at any horizon (F3, F6), deeper falls rebound rather than decline further (F1, F2), and no coin or period shows it on enough cases to test (F5).; 7.g: no ideas: In rising agitated markets, no short-side pattern stands out from chance across the angles examined. The only effect that clears the bar is that coins near their 20-day high or after a strong 3-day rise keep rising (F2), which is a long effect outside this research's short-only box. The brief's sharp-fall continuation remains weak and ungraded (F3, F4), well below a size worth trading. | 1.05 | 9.1 |
+| 097-02.b1_peak-drop-extends-more-coins | 097-02_drop-from-recent-peak-extends | plan | inconclusive (-1.85) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: the theme's effect is not in the data. The few-day drop does not grade the fall that follows at any horizon from 3 to 20 days or with any peak length from 5 to 20 days (F2, F3). The weak slope comes only from coins at their recent high keeping on rising (F1). It changes sign between windows, years and coins (F4). The test already used all the data there is (F6).; 7.g: no ideas: Across about 40 feature, horizon, weekday and year angles in rising agitated bars, no short-side pattern stands out from chance. Sharp drops neither keep falling nor grade with depth (F1, F2), and the only near-significant effect is long-side rise continuation, which the map already holds and which rests on 2021 and XRP alone (F3, F4). | 1.05 | 9.7 |
+| 097-03.b1_swing-jump-decline-more-coins | 097-03_fall-swing-jump-extends-decline | plan | inconclusive (+1.74) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The tested idea already uses all the available data (F6), and the effect does not grow with the swing jump (F1) or with the depth of the fall (F2). It does not show at any other horizon (F3), and it changes sign between windows, years and coins without a clear part where it holds (F4, F5).; 7.g: no ideas: I looked at the tested idea's swing jump, at 2- to 10-day falls on four horizons, and at close position, range, volume, distance from the 20-day high, weekday, window and year. In rising agitated markets none of them graded a further short-side decline beyond what chance gives across that many angles (F4–F6), and the coins drifted up more than usual there (F2, F3). | 1.12 | 9.3 |
 
 ## Consumption
-13 ideas, 14.30 USD, 143.1 minutes in all.
+15 ideas, 16.47 USD, 162.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.33 | 7.7 |
-| step4_backtest | 0.00 | 103.4 |
-| step5_verdict | 2.53 | 8.7 |
+| step3_plan | 3.50 | 8.5 |
+| step4_backtest | 0.00 | 115.7 |
+| step5_verdict | 2.95 | 10.2 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.66 | 9.7 |
+| step7_7.g | 4.48 | 11.9 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 3.15 | 8.5 |
+| step7_7.b | 3.93 | 10.5 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.61 | 4.2 |
 | similarity_check | 0.00 | 0.1 |
