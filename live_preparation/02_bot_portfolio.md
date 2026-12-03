@@ -102,7 +102,14 @@ PATH --symbol BTCUSD`.
   (filled when the run ends).
 - `run_bot`: no test. The live branch: `tests/test_live_kraken.py` (5), `tests/test_live_session_parity.py` (parity).
 
-<!-- TESTS_RESULT -->
+| Suite (pinned venv, 2026-12-03) | Passed | Skipped | Failed |
+|---|---|---|---|
+| This branch, `cd trading-bot && pytest -q` | 1,702 | 8 | 0 |
+| The merged tree (scratch copy, gap-policy line adapted) | 1,700 | 16 | 0 |
+
+The merged count is not yet a proof: it ran on a scratch copy outside git (the extra 8 skips are not explained yet,
+likely tests that need the repository or files the copy lacks). B1 reruns it on the real merge and explains every
+difference before anything is committed.
 
 ### 2.6 What the research's wrapper does that live does not, and the reverse
 | The backtest does, live does not | Effect on comparing them |
