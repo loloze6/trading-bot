@@ -268,6 +268,9 @@ def merge_branch(branch, root):
     conflicted = [l for l in git("diff", "--name-only", "--diff-filter=U", root=root).splitlines() if l]
     faults = []
     for path in conflicted:
+        if path.startswith(VERSIONS):
+            continue                                          # the branch's versions are not taken (below); not read:
+                                                              # some are compressed (contributions.csv.gz)
         base, ours, theirs = stage(1, path, root), stage(2, path, root), stage(3, path, root)
         if path == COMPONENTS or path in LINES:
             if path == CATALOGUE:                             # the count is derived: set after the merge
@@ -282,8 +285,6 @@ def merge_branch(branch, root):
             faults += [f"{path}: {x}" for x in f]
         elif derived(path):
             merged = ours                                     # rebuilt at the end
-        elif path.startswith(VERSIONS):
-            continue                                          # the branch's versions are not taken (below)
         else:
             faults.append(f"{path}: a conflict no rule covers")
             continue

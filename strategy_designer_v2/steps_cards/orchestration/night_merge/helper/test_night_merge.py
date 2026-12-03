@@ -136,12 +136,19 @@ def test_a_branch_s_portfolio_versions_are_not_taken(tmp_path):
         g(r, "checkout", "-q", b)
         (r / v).parent.mkdir(parents=True, exist_ok=True)
         (r / v).write_text(f"{b}\n")
+        gz = r / f"{nm.VERSIONS[1]}v9/contributions.csv.gz"      # a compressed file both built: never read as text
+        gz.parent.mkdir(parents=True, exist_ok=True)
+        gz.write_bytes(b"\x1f\x8b\x08" + b.encode())
         g(r, "add", "-A"); g(r, "commit", "-qm", "version")
     g(r, "checkout", "-q", "work")
     assert nm.merge_branch("s1", str(r))[0] == []
     assert not (r / v).exists()                               # the branch's version is not taken
     (r / v).parent.mkdir(parents=True, exist_ok=True)
     (r / v).write_text("built by the merge\n")               # what update.py writes after the merge
+    gz = r / f"{nm.VERSIONS[1]}v9/contributions.csv.gz"
+    gz.parent.mkdir(parents=True, exist_ok=True)
+    gz.write_bytes(b"\x1f\x8b\x08merge")
     g(r, "add", "-A"); g(r, "commit", "-qm", "update.py")
     assert nm.merge_branch("s2", str(r))[0] == []             # no conflict on v9
     assert (r / v).read_text() == "built by the merge\n"
+    assert gz.read_bytes() == b"\x1f\x8b\x08merge"
