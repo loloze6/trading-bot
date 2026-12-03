@@ -137,3 +137,13 @@ simulated clock with a fake Kraken and a fake account: PASS (`02_paper_mode.md`,
 `live_runs/test2s_v8_12coins_w27-w30/` (one process, 67 minutes) against `live_runs/test2p_v8_12coins_w27-w30/` (4 workers,
 19 minutes): **209 of 209 files byte-identical** (180 records, their trades files, scales, coins, account;
 `session.json` apart from its start time). The parallel computation of the instances changes nothing.
+
+## The mock test (2026-12-03): v8's 15 strategies on 12 coins, the last 30 days, Kraken Futures' own candles
+`live_runs/mock_v8_12coins_last30d/` (2 workers, 10 minutes; the candles fetched once through the live function). The
+account: 10,000 → 10,067.05 USD.
+| Check | Result | Verdict |
+|---|---|---|
+| P1 decisions | 180 of 180 records byte-identical to the backtest engine replaying the recorded candles | pass |
+| P2 positions | the largest gap left: half a step | pass |
+| P3 before costs | 29 days; daily max 0.000055; cumulative 0.989 % vs 0.987 % | pass |
+| P3 after costs (shown) | 0.676 % vs 0.645 % (the netting's saving) | |
