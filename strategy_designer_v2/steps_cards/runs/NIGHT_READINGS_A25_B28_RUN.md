@@ -250,3 +250,6 @@ write "falling, and short", i.e. a bet that the fall goes on (the night of 2026-
 | B28 | The regime card's paragraph, the box note's sentence, and the fixed forward table in the card | writers stop reading "falling" as "will fall" | wording only (prompts read the card) | an operator's prompt change: to rerun one night to see the ideas change |
 Found on the way, for a topic card if the operator wants it: the hourly and 4-hour books' regime differs from the
 daily one on 17 to 21 % of their coin-days.
+
+**Cards' tests:** `VENV_PYTHON -m pytest -q strategy_designer_v2/steps_cards` on this branch: 343 passed (8 min 25 s;
+venv `/home/user/venv` created from `trading-bot/requirements.txt`). Nothing refused by a permission check during the night.
