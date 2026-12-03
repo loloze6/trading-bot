@@ -276,6 +276,17 @@ def leave_by_rule(root=REGISTER, steps=STEPS):
     return [r["key"] for r in gone]
 
 
+def no_book_files(root=REGISTER):
+    """The register's own files of a key that is no book of it (a comparison or returns left by a book that left
+    before `leave_by_rule` existed): removed, since the register holds the files of its books only. Returns them."""
+    keys = {r["key"] for r in books(root)}
+    of = lambda f: f.name[:-len(".csv.gz")] if f.name.endswith(".csv.gz") else f.name.rsplit(".", 1)[0]   # its key
+    files = [f for d in ("comparisons", "returns") for f in sorted((root / d).glob("*")) if f.is_file() and of(f) not in keys]
+    for f in files:
+        f.unlink()
+    return files
+
+
 def comparison(k, root=REGISTER):
     """The book's comparison with every other book of the register and with holding its own coins."""
     rows = {r["key"]: r for r in books(root)}
@@ -461,6 +472,9 @@ def main():
         gone = leave_by_rule()
         if gone:
             print(f"ideas_similarities_check: {len(gone)} books left the register (not books of the register now: common/regime.md, a result of the regime in force)")
+        stray = no_book_files()
+        if stray:
+            print(f"ideas_similarities_check: {len(stray)} files of no book removed")
         fill_sides()
         for r in books():
             write_comparison(r["key"])

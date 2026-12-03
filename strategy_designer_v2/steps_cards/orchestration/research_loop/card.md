@@ -150,15 +150,11 @@ You run loop run <RUN> of the research loop's campaign <NAME>_campaign. Read CLA
 1. **The price files a run needs are in git** (`trading-bot/local_data/`, `coverage.yaml`: 85 files on 2026-12-02); a
    missing file is fetched and committed like the others (`../../runs/DATA_COINS_RUN.md`). No cloud setup script is
    needed for prices.
-2. **The register's full rebuild in a fresh container: a blocker for the automatic merge today.** `night_merge` rebuilds
-   the register with `ideas_similarities_check.py --all`, which compares every book and rebuilds a confirmed book's
-   returns from its record's window bars when they are missing (`returns/confirmed/` and the bars are git-ignored). In a
-   fresh container **24 confirmed hourly books** (`hold_confirmed_1h_run`, `hold_ideas_1h_run`, `more_coins_1h_run`,
-   `std_time_pilot_run`) have neither bars, nor a chart file, nor committed returns
-   (`../../runs/REGISTER_ONE_GENERATION_RUN.md`); `--all` stops at the first, so `night_merge` stops after the merge
-   commit, before `update.py`: rule 3 then stops the campaign at its first merge. The operator's choice, before the
-   launch: make those 24 books' returns available in git (as the held books' are), or another rule for them in the
-   register's card. Not built around here.
+2. **The register's full rebuild in a fresh container: met (2026-12-03).** Every book's returns are committed with the
+   register (operator's option A, 2026-12-02): 417 of 417 books, 114.7 MB; the 24 hourly books that had no record
+   left were rerun once at their records' own commits (each record given back, 3,618 windows). In a fresh clone of
+   `register-returns-in-git`, `--all` runs to the end (417 books, 30 min) and `night_merge` runs
+   (`../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). Met once that branch is merged.
 3. The pinned venv: each session builds it from `trading-bot/requirements.txt` (the prompts' first line; a few minutes).
 4. The working branch is the conductor's: no loop runs on it by hand while the campaign runs (CLAUDE.md: never merge
    into the working branch while a loop runs on it), and merging it into master stays the operator's go.
@@ -197,7 +193,6 @@ The operator: the campaign's reading after a first round; the stop's report. The
   box only, no kinds. Giving kinds to every slot needs the analysis to write them for each box (a change to
   `portfolio_analysis`).
 - **A run whose session died** holds its slot (rule 9): an automatic rule (a time without a commit) is not built.
-- **Precondition 2** (above).
 
 ## Done when
 The cards' tests pass on the pinned venv; the dry campaign's journal equals the expected one; `--target-box auto` on

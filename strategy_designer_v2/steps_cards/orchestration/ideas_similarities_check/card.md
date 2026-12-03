@@ -126,7 +126,8 @@ only when missing (a book entered before the rule, on a machine that has its bar
   one branch is compared with those added on the other.
 - **The operator** (or the designer, on the operator's go), with `--all`, to compare every book again (after the
   register is first filled, or a book is rerun); it first makes the books that are no longer books of the register
-  leave (above).
+  leave (above), and removes any comparison or returns file of a key that is no book (the register holds its books'
+  files only; 6 comparisons were left so by books that left before that rule, `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`).
 
 ## How to call it
 ```
