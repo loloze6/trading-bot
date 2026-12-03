@@ -17,6 +17,20 @@ measured state of the code that part A reuses.
 
 ## A. The mechanism, as a whole
 
+### A.0 The words, and where each is defined
+| Word | In one line | Card |
+|---|---|---|
+| Portfolio | the coins, and the strategies with their weight and bar size, given at launch | `02_portfolio_config.md` |
+| Instance | one strategy on one coin: its strategy, decision code, simulated account and bar builder, as in the backtest | `02_warm_up.md` |
+| The coin's slice | the money given to one coin: the account ÷ N coins | `02_slice.md` |
+| A strategy's weight | its fixed part of each coin's slice (research rule 5) | `02_slice.md` |
+| A strategy's part | weight × the coin's slice | `02_slice.md` |
+| What a strategy invests | the share of its part it puts in the coin, bought or sold short, decided at each bar | `02_slice.md` |
+| The account's position on a coin | what the coin's instances hold, added: one position per coin on the exchange | `02_slice.md` |
+| Bar | a 1h, 4h or 1d candle built from the exchange's completed hourly candles | `02_market_data.md` |
+| Cut-off, warm-up, ready | the first traded bar; 2 × `required_bars` fed before it without trading; able to decide | `02_warm_up.md` |
+| Mode | `mock`, `paper`, `live`, given at launch | `02_portfolio_config.md` |
+
 ### A.1 Business objective, one question
 **Can the bot run, in one exchange account, any portfolio the research builds (several strategies, each on several
 coins, at fixed weights), with each strategy deciding exactly as its backtest decides, and the account holding on each
@@ -151,8 +165,8 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.0 | The base: the live branch merged | agreed (Q1, 2026-12-03); the merge itself is step 1 of the build |
 | B.1 | The launch configuration: what runs | **closed** (2026-12-03): `02_portfolio_config.md` |
 | B.2 | Market data and bars | **closed** (2026-12-03): `02_market_data.md` |
-| B.3 | Warm-up | **in discussion** (refuse to start agreed 2026-12-03) |
-| B.4 | From the pairs to one target per coin | to discuss (the share 1/N agreed) |
+| B.3 | Warm-up | **closed** (2026-12-03): `02_warm_up.md` |
+| B.4 | From the instances to one target per coin | **in discussion** |
 | B.5 | Execution: orders | to discuss (market orders, exchange minimum agreed) |
 | B.6 | The clock: when each thing happens | **agreed**: the backtest's rule (2026-12-03) |
 | B.7 | State: stop and restart | to discuss |
@@ -171,75 +185,70 @@ missing), recorded once per coin, handed to every strategy on that coin; each st
 with the backtest's `CandleBuilder` and decides when its bar closes. Source: Kraken Futures. The full card:
 `02_market_data.md`.
 
-### B.3 Warm-up (in discussion; the rule "refuse to start" agreed 2026-12-03)
-**What it is.** Before a strategy can decide, it must have seen enough past bars: `required_bars` (the bot's own
-count, `AdvancedStrategy.required_bars`). Warm-up is feeding it those past bars without trading.
+### B.3 Warm-up (closed 2026-12-03: `02_warm_up.md`)
+One instance per strategy and coin; one hourly history fetched per coin; each instance fed exactly 2 ×
+`required_bars` of its own bars before its cut-off (the bar forming at launch), readiness checked on a copy; the run
+refuses to start if any instance cannot be warmed. The full card: `02_warm_up.md`.
 
-**The backtest's rule** (`core/launcher.py`, `run_backtest` with `warmup_prefetch`, which the research always sets):
-1. the first traded bar is the window's start (the cut-off);
-2. the strategy is fed **exactly 2 × `required_bars`** bars before the cut-off, without trading
-   (`TradingBot.warmup_cutoff_timestamp`). Why twice: a component is ready after `required_bars`, and its
-   standardisation needs a history of its own values after that; twice is the bound proven in `run_backtest`'s
-   docstring;
-3. at the first traded bar, readiness is checked on a **copy** of the strategy (checking the real one moves its
-   state); not ready: the backtest stops.
-The live branch applies the same rule to its one strategy, with the cut-off = the bar forming at the start, and
-refuses to start if the strategy is not ready.
+### B.4 From the instances to one target per coin (in discussion; the slice 1/N agreed)
+**What it is.** The step that turns what every instance holds in its simulated account into what the real account
+must hold on each coin, so that the account earns what the research's portfolio earns (`02_slice.md`).
 
-**Mechanism proposed for a portfolio: the same rule for every strategy on every coin.**
-1. **Cut-off per bar size:** the bar forming at the start. Started at 14:20 UTC: the 1h strategies trade from the
-   14:00 bar, the 4h ones from the 12:00 bar, the 1d ones from today's bar (decided at 00:00 tomorrow).
-2. **History fetched once per coin:** the hourly candles covering the longest warm-up among the strategies (v8: 962
-   days for the longest daily strategy: about 23,000 hourly candles per coin; the live branch measured 912 days in
-   about 10 s, paging 2,000 candles a request; 25 coins: a few minutes).
-3. **Each strategy fed exactly its own 2 × `required_bars`** bars before its cut-off, taken from that history, not
-   more: so its state at the cut-off is the one a backtest starting at that cut-off would have (the condition for the
-   replay proof, B.9).
-4. **Readiness checked on a copy**, for each strategy on each coin.
-5. **Refuse to start** (agreed) if, for any strategy on any coin, the history does not cover its warm-up or it is not
-   ready after it; the message lists every such pair and why; nothing is traded.
+**The difficulty, in plain words.** Each instance's simulated account has its own size: it started at 1,000 USD at
+launch (as in a backtest) and has since grown or shrunk with its own results. The real money given to that instance
+is something else: its part = weight × the coin's slice. So the instance's holding must be **scaled** from its
+simulated account to its real part.
 
-**Example (v8 on its 25 coins, today):** one pair is refused: the daily strategy 011-01 (turbulent weekend fall
-rebound) needs 962 days on TAO; Kraken's TAO perpetual has 889. The run does not start; stage 3 leaves TAO out, or
-waits until about mid-February 2027.
+**The research's rule, read exactly** (rule 6, `combine.py`, `per_coin`): each day, a coin's return is the sum of
+weight × each instance's return **that day** (its simulated account's value at the day's close ÷ at the previous
+close − 1), then the mean over the coins. In money: at each day's start, every instance's part is set to weight ×
+the account ÷ N; during the day, that part grows or shrinks exactly as the instance's simulated account does (its
+intraday trades included); the next day starts again from weight × account ÷ N.
 
-**The operator's three questions (2026-12-03), answered:**
-- *The check on a copy: any operational impact?* None. To say whether a strategy is ready, the bot must classify the
-  bar's regime, and classifying counts things inside the strategy (how many bars in the current regime, the
-  consecutive bars of a veto: `strategies/regime_engine.py`, `classify`, `_tick`). Done on the real strategy before
-  its first traded bar, it would count one bar twice: the live branch measured it (one record column differed on
-  replay, `live/validation/reading.md`), and a veto's streak could even move a decision. So the check is made on a
-  copy (`copy.deepcopy`, `core/trading_bot.py`) that is then thrown away: the real strategy is untouched. Cost: one
-  copy of each instance, once, at start.
-- *Launched at 14:20, the first bar traded?* Aligned: for a 1h strategy, the bar 14:00 to 15:00, decided at about
-  15:00:03 with its close. At launch it is still forming, so it is not in the history (only completed candles are
-  fetched): the warm-up ends with the 13:00 bar. A 4h strategy: the bar 12:00 to 16:00, decided at 16:00 (its 12:00
-  and 13:00 hours are already in, its bar closes when 15:00's candle arrives). A 1d strategy: today's bar, decided at
-  00:00 tomorrow. This is what a backtest starting at the cut-off does: its first decision is on the cut-off's bar,
-  at its close.
-- *One instance per strategy and coin, each warmed with its own data: how does it know hourly or daily?* Yes, one
-  instance per (strategy, coin): its own strategy object, decision code, simulated account and bar builder. The
-  warm-up does not need to know: every instance of a coin receives **the same hourly candles**, and each instance's
-  bar builder turns them into its own bar size, which it gets at creation from `portfolio.json`'s `bar` field
-  (`02_portfolio_config.md`). The only thing that differs per instance is **from which hour** it is fed: 2 ×
-  `required_bars` × its bar size before its cut-off (a daily strategy with `required_bars` 61: 122 days, 2,928 hourly
-  candles; an hourly one with 1,441: 2,882 hours, 120 days). `required_bars` is counted in the strategy's own bars;
-  the bar size turns it into time.
+**Mechanism proposed: one scale per instance, set once a day.**
+1. **At 00:00 UTC** (after the daily bars are decided), for each instance:
+   `scale = its part ÷ its simulated account's value = (weight × account value ÷ N) ÷ simulated value`.
+2. **At any moment**, the instance's real holding (in coins) = scale × what its simulated account holds (in coins).
+   Between two trades of the simulated account, the real holding does not move: it drifts with the price, as the
+   simulated one does.
+3. **The coin's target** = the sum of its instances' real holdings (bought +, sold short −), in coins.
+4. The target changes only when an instance's simulated account trades (its holding changes) or at 00:00 (the scales
+   are set again). This is B.6's agreed rule ("a coin when one of its strategies trades, every coin once a day"),
+   which here comes out of the arithmetic by itself.
 
-**Question to close B.3:** is "exactly 2 × `required_bars` per strategy, from one history fetched per coin" the rule?
+**Example.** Account 10,000 USD at 00:00, N = 25 coins: BTC's slice 400 USD. BTC at 55,000 USD.
+| Instance on BTC | Weight | Its part | Its simulated account | Scale | Simulated holding | Real holding |
+|---|---|---|---|---|---|---|
+| 077-01 | 0.333 | 133.3 USD | 1,250 USD | 133.3 ÷ 1,250 = 0.1067 | bought 0.0136 BTC (750 USD: 60 %) | bought 0.00145 BTC (80 USD) |
+| 074-01 | 0.2 | 80 USD | 900 USD | 80 ÷ 900 = 0.0889 | sold short 0.0082 BTC (450 USD: 50 %) | sold short 0.00073 BTC (40 USD) |
+| 001-01 | 0.1 | 40 USD | 1,100 USD | 0.0364 | nothing | nothing |
+| **Target on BTC** | | | | | | **bought 0.00073 BTC (40 USD)** |
+If 074-01 later closes its short (its simulated holding becomes 0), the target becomes 077-01's holding alone,
+bought 0.00145 BTC: the order is buy 0.00073, rounded to the exchange's step (0.0001 BTC): **buy 0.0007 BTC**.
+If BTC rises 2 % during the day: 077-01's simulated account gains 15 USD (1.2 %), its part 1.60 USD; 074-01's loses
+9 USD (−1.0 %), its part −0.80 USD; the real BTC holding (40 USD) gains 0.80 USD: the research's +0.80.
 
-Parked: leaving a not-warmed pair out instead of refusing the run (part C); warming again after a long data gap
-(parked with B.1's missing-data case).
+**Why this is exact (and simple).** The real holding is the simulated holding times a number fixed for the day, so
+the real profit on the coin is that number times the simulated profit: weight × the slice × the instance's return
+that day, which is rule 6. The instances decide on their simulated accounts only; the real account never feeds back
+into a decision.
 
-### B.4 From the strategies to one target per coin (the share 1/N agreed)
-**What it is.** A.2's steps 1 and 2, written as one formula: on coin c, what the account should hold (in USD) is the sum, over the
-strategies trading c, of (account ÷ N) × weight × what the strategy invests (bought +, sold short −).
-N is the number of coins in the launch configuration (agreed, Q6). ÷ the price: the target in coins.
+**What is read, and where.**
+| Input | Source |
+|---|---|
+| Each instance's simulated value and holding | its simulated account (the backtest's `MockPortfolioInfo`), after its last decision |
+| The account value at 00:00 | the account the orders go to: the exchange account in `live`; a simulated exchange account in `mock` and `paper` (see the question below) |
+| Weights, N | `portfolio.json` |
 
-**The order, continuing A.2's example** (BTC at 55,000 USD): the account should hold bought 40 USD = 0.00073 BTC;
-it holds 0.0005 BTC: **buy 0.00023**, rounded to Kraken Futures' minimum step (0.0001 BTC): **buy 0.0002 BTC** at
-market (the 0.00003 left is the rounding gap, recorded). If 074-01 then closes its short, the account should hold
-bought 80 USD = 0.00145 BTC: buy 0.00075, rounded **0.0008**. Two strategies that partly cancel need one order, not two.
+**Questions to close B.4.**
+1. The scale set once a day at 00:00 from the account's value: agreed?
+2. In `paper`, orders are not sent, so the real account never holds the targets. To read an account value and
+   positions that follow the orders, `paper` would fill its orders in a **simulated exchange account** (the same as
+   `mock`'s, at the exchange's live prices): `mock` = recorded prices + simulated account; `paper` = live prices +
+   simulated account; `live` = live prices + the real account. Agreed?
+
+Parked: the account value's exact definition on Kraken Futures (margin balance with open profit or loss: B.5 / stage
+3); fees paid by the real account versus the simulated ones (B.8).
 
 ### B.5 Execution: orders (market orders and the exchange minimum agreed)
 **What it is.** Bring each coin's real position to its target: one **market** order for (target − position), rounded
@@ -327,6 +336,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | B.1: no per-strategy coins; every strategy trades every coin of the portfolio | the operator | "If it's not used in research workflow, let's discard that. We do simple" |
 | 2026-12-03 | B.1 closed, its card `02_portfolio_config.md`; which pairs trade is controlled by data and warm-up, not a parameter; data missing during a run parked | the operator | "it should not be a parameter"; "B1 closed when you will have created a dedicated section" |
 | 2026-12-03 | B.2 closed, its card `02_market_data.md`: one request per coin, on the clock | the operator | "Yes and yes" |
+| 2026-12-03 | B.3 closed, its card `02_warm_up.md`: exactly 2 × `required_bars` per instance from one hourly history per coin, readiness on a copy, refuse to start | the operator | "Yes, close B.3" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
