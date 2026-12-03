@@ -7,3 +7,4 @@
 103-02_down-day-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.000572484; slope t, cases summed per day 1.15608; down-day cases in the regime 1058, distinct days 698, forecast > 0 bars measured 1062, days in the regression 701]
 104-01_up-day-no-dip-rise_1d: no effect (fit: exact) [main: -0.00181853; Welch t -0.237832; cases 561, cases in top third 187, cases in bottom third 187]
 104-02_up-day-open-at-low_1d: inconclusive (fit: exact) [main: 0.00291274; OLS slope t, day-clustered 2.09146; cases 651, distinct days 453]
+105-01_range-bottom-close-rebound_1d: no effect (fit: adapted) [main: 0.000376478; slope t, SE clustered by day 0.961175; grid cases 707, grid cases with forecast > 0 396]

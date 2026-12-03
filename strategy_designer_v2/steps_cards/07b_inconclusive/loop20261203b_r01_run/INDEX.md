@@ -7,3 +7,4 @@
 103-02_down-day-low-close-rebound_1d: 2 ideas (2 explorations)
 104-01_up-day-no-dip-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 104-02_up-day-open-at-low_1d: 1 ideas (2 explorations)
+105-01_range-bottom-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

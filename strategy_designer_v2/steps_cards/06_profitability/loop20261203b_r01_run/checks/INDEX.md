@@ -7,3 +7,4 @@
 103-02_down-day-low-close-rebound_1d: not profitable enough [Sharpe 0.6327; Sharpe minus holding's Sharpe -0.4569; Calmar 0.2918]
 104-01_up-day-no-dip-rise_1d: not profitable enough [Sharpe 0.9043; Sharpe minus holding's Sharpe -0.1853; Calmar 1.004]
 104-02_up-day-open-at-low_1d: not profitable enough [Sharpe 0.9207; Sharpe minus holding's Sharpe -0.1689; Calmar 1.039]
+105-01_range-bottom-close-rebound_1d: not profitable enough [Sharpe 0.3819; Sharpe minus holding's Sharpe -0.7077; Calmar 0.157]
