@@ -11,3 +11,4 @@
 104-02_up-day-open-at-low_1d: inconclusive (fit: exact) [main: 0.00291274; OLS slope t, day-clustered 2.09146; cases 651, distinct days 453]
 105-01_range-bottom-close-rebound_1d: no effect (fit: adapted) [main: 0.000376478; slope t, SE clustered by day 0.961175; grid cases 707, grid cases with forecast > 0 396]
 106-01_down-day-range-bottom-rebound_1d: inconclusive (fit: adapted) [main: 0.00140726; slope t (day-clustered) 1.0004; cases on the grid across all coins and windows 215, days 151]
+106-02_down-day-range-push-rebound_1d: no effect (fit: exact) [main: 0.00326444; t of weighted mean, same-day cases pooled 0.462737; cases 321, distinct days 217]

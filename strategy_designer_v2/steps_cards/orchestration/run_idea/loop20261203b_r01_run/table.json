@@ -791,20 +791,6 @@
     }
   },
   {
-    "idea": "106-02_down-day-range-push-rebound",
-    "backtest": "106-02_down-day-range-push-rebound_1d",
-    "parent": null,
-    "cost": 0.0756,
-    "step3": "missing-components",
-    "finished_at": "2026-12-03T20:59:45Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0756,
-        "seconds": 22.2
-      }
-    }
-  },
-  {
     "idea": "103-01.d2_sharp-drop-extending-decline-rebound",
     "backtest": "103-01.d2_sharp-drop-extending-decline-rebound_1d",
     "parent": "103-01_scaled-sharp-drop-rebound",
@@ -953,6 +939,76 @@
       "portfolio_update": {
         "usd": 0.0,
         "seconds": 140.9
+      }
+    }
+  },
+  {
+    "idea": "106-02_down-day-range-push-rebound",
+    "backtest": "106-02_down-day-range-push-rebound_1d",
+    "parent": null,
+    "cost": 2.1599,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.46)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "106-02.c1_range-position-continuation, 106-02.c2_down-day-closes-at-low",
+      "7.g": "no ideas: The only patterns that hold up across grids are the low-close and wide-down-day rebounds (F2, F4), which the regime map already holds in choppy agitated long. The tested fall-through-range grading (F1), the 3-day low-close effect (F3), the weekday effects (F5) and the other gradings (F6) cannot be told apart from chance across the many angles looked at."
+    },
+    "finished_at": "2026-12-03T21:46:03Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.1606999999999998,
+        "seconds": 44.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 457.7
+      },
+      "step5_verdict": {
+        "usd": 0.1894,
+        "seconds": 37.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.396,
+        "seconds": 58.0
+      },
+      "step7_7.g": {
+        "usd": 0.4138,
+        "seconds": 58.3
       }
     }
   }

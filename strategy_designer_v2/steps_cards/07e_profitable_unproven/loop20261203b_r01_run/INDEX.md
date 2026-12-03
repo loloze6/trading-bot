@@ -11,3 +11,4 @@
 104-02_up-day-open-at-low_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 105-01_range-bottom-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 106-01_down-day-range-bottom-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+106-02_down-day-range-push-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

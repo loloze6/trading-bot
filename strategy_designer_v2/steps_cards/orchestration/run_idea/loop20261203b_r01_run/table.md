@@ -16,25 +16,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 104-02_up-day-open-at-low | - | plan | inconclusive (+2.09) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.b: 104-02.b1_open-at-low-next-day-rise; 7.g: 0 ideas, 2 discoveries (3 explorations) | 1.45 | 11.9 |
 | 105-01_range-bottom-close-rebound | - | plan | no effect (+0.96) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 105-01.c1_five-day-range-bottom-bounce, 105-01.c2_ten-day-range-bottom-rebound; 7.g: 0 ideas, 1 discoveries (3 explorations) | 1.26 | 11.0 |
 | 106-01_down-day-range-bottom-rebound | - | plan | inconclusive (+1.00) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 106-01.b1_range-floor-rebound-more-coins, 106-01.b2_deep-down-day-rebound; 7.g: 106-01.g1_choppy-agitated-sharp-fall-next-day-rebound | 1.11 | 11.0 |
-| 106-02_down-day-range-push-rebound | - | missing-components | - | - | - | - | 0.08 | 0.4 |
 | 103-01.d2_sharp-drop-extending-decline-rebound | 103-01_scaled-sharp-drop-rebound | plan | no effect (+0.75) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 103-01.d2.c1_sharp-fall-next-day-rebound, 103-01.d2.c2_low-close-sharp-fall-rebound; 7.g: 103-01.d2.g1_extreme-scaled-fall-next-day-rebound, 103-01.d2.g2_scaled-fall-one-day-rebound | 1.20 | 11.4 |
 | 076-02.b1_wide-day-low-close-rebound | 076-02_choppy-agitated-low-close-rebound | plan | confirmed (+2.81) | profitable enough | - | 7.g: 076-02.b1.g1_volatility-scaled-fall-rebound, 076-02.b1.g2_open-to-close-drop-rebound | 0.96 | 24.0 |
+| 106-02_down-day-range-push-rebound | - | plan | no effect (+0.46) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 106-02.c1_range-position-continuation, 106-02.c2_down-day-closes-at-low; 7.g: no ideas: The only patterns that hold up across grids are the low-close and wide-down-day rebounds (F2, F4), which the regime map already holds in choppy agitated long. The tested fall-through-range grading (F1), the 3-day low-close effect (F3), the weekday effects (F5) and the other gradings (F6) cannot be told apart from chance across the many angles looked at. | 2.16 | 11.0 |
 
 ## Consumption
-15 ideas, 18.44 USD, 173.5 minutes in all.
+15 ideas, 20.53 USD, 184.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.92 | 10.4 |
-| step4_backtest | 0.00 | 99.5 |
-| step5_verdict | 2.50 | 8.4 |
+| step3_plan | 3.01 | 10.8 |
+| step4_backtest | 0.00 | 107.1 |
+| step5_verdict | 2.69 | 9.0 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 1.18 | 3.0 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.32 | 18.9 |
-| step7_7.g | 5.50 | 13.7 |
+| step7_7.c | 5.72 | 19.8 |
+| step7_7.g | 5.92 | 14.6 |
 | step7_7.b | 2.02 | 5.5 |
 | similarity_check | 0.00 | 0.3 |
 | common_record | 0.00 | 10.6 |
