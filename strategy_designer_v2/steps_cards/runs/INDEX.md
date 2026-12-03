@@ -98,3 +98,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | measure | `FINAL_TEST_PREP_RUN.md` | Final test prep (2026-12-02): the final coins' missing hourly files, and a dry check of v8's final test (dates only) |
 | build record | `RESEARCH_LOOP_BUILD_RUN.md` | The research loop (2026-12-02): build and proof (`orchestration/research_loop/`; topic 60, E23) |
 | build record | `FINAL_TEST_REPORT_BUILD_RUN.md` | The final test's report (2026-12-02): one plan rule with step 9, a report, the operator decides; build and proof |
+| build record | `REGISTER_RETURNS_IN_GIT_RUN.md` | The register's returns in git (2026-12-02/03): every book's returns committed (operator's option A); the 24 hourly books rerun at their records' commits; the rebuild proven in a fresh clone (research loop, precondition 2) |

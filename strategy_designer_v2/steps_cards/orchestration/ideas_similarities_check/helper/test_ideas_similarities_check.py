@@ -128,7 +128,7 @@ def test_confirmed_books_are_compared_with_the_paying_books_and_a_repair_with_it
         pb.add(make_book(steps, run, "q-01_unclear_1d", "inconclusive", "not profitable enough", curve(x)), run, root=reg, steps=steps)
     kinds = {r["id"]: r["kind"] for r in pb.books(reg)}
     assert kinds == {"p-01_pay_1d": "paying", "c-01_real_1d": "confirmed", "c-01_real.d1_repair_1d": "confirmed"}
-    assert (reg / "returns" / "t_run__p-01_pay_1d.csv.gz").exists() and (reg / "returns" / "confirmed" / "t_run__c-01_real_1d.csv.gz").exists()
+    assert (reg / "returns" / "t_run__p-01_pay_1d.csv.gz").exists() and (reg / "returns" / "t_run__c-01_real_1d.csv.gz").exists()   # every book's returns in one place, committed (operator, 2026-12-02)
     p = pb.comparison("t_run__p-01_pay_1d", reg)
     assert [o["other"]["id"] for o in p["others"]] == [] and p["parent"] is None        # paying books compare with paying books only
     r = pb.comparison("t_run__c-01_real.d1_repair_1d", reg)
@@ -265,3 +265,17 @@ def test_a_book_s_side_from_its_positions(tmp_path):
     pd.DataFrame({"position": [-0.2, -0.3]}).to_csv(rec / "chart_bars.csv.gz", index=False)
     assert pb.book_side(rec) == "short"
     assert pb.book_side(tmp_path / "none_1d") is None
+
+
+def test_files_of_no_book_leave_the_register(tmp_path):
+    """The register keeps the files of its books only (2026-12-03, runs/REGISTER_RETURNS_IN_GIT_RUN.md: 6 comparisons
+    were left by books that left before the rule): a comparison or returns file of a key that is no book is removed."""
+    reg = tmp_path / "register"
+    (reg / "comparisons").mkdir(parents=True); (reg / "returns").mkdir()
+    pb.write_books([{"key": "r__a.g1_x_1d", "run": "r", "id": "a.g1_x_1d", "bar": "1d", "coins": [], "git_sha": "", "made_utc": ""}], reg)
+    keep = [reg / "comparisons" / "r__a.g1_x_1d.json", reg / "comparisons" / "r__a.g1_x_1d.md", reg / "returns" / "r__a.g1_x_1d.csv.gz"]
+    gone = [reg / "comparisons" / "r__b_1d.json", reg / "comparisons" / "r__b_1d.md", reg / "returns" / "r__b_1d.csv.gz"]
+    for f in keep + gone:
+        f.write_text("x")
+    assert sorted(pb.no_book_files(reg)) == sorted(gone)
+    assert all(f.exists() for f in keep) and not any(f.exists() for f in gone)
