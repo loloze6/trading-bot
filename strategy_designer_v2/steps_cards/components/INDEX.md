@@ -270,3 +270,4 @@ night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeCo
 night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
 loop20261203b_r01_run | 102-01_lower-shadow-length-rebound_1d | LowerWickComponent mean_range | built: LowerWickComponent {"base_period": 20, "exclude_current": 0, "relative_to": "range"}
 loop20261203b_r01_run | 102-02_intraday-fall-recovery-share_1d | OpenToLowRecoveryShare | built: OpenRiseGivebackShareComponent {"side": "fall"}
+loop20261203b_r01_run | 102-03_range-low-sweep-reclaim_1d | ReclaimedPriorLowPierceDepthInMeanRanges | built: ReclaimedPriorLowPierceDepthComponent {"base": "mean_bar_range", "period": 20}
