@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "day-clustered t of slope of next-bar excess return on forecast",
+    "value": 0.00020688347199751658,
+    "statistic": {
+      "name": "day-clustered slope t",
+      "value": 0.7198684948502064
+    },
+    "threshold": "slope t >= 2 confirms (with mean excess > 0), t <= -2 rejects, otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-bar excess return of cases > 0",
+    "value": 0.0007928736068265326,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1187,
+    "distinct days": 576
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.720 (below 1), 1187 cases (30 needed).",
+  "reading": "Situation = bars whose raw scaled_fall value (or, where not recorded, the 1-bar close return) is below 0, side long; cases need a next bar in the same window and a recorded post_pipeline_value; the slope's t uses an OLS with intercept and day-clustered (cases of the same UTC day together) sandwich standard errors with the usual G/(G-1)*(N-1)/(N-K) correction; the plan's minimum counts (100 cases, 60 days) are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.720 (below 1), 1187 cases (30 needed)",
+    "t_in_idea_direction": 0.7198684948502064,
+    "cases": 1187
+  }
+}

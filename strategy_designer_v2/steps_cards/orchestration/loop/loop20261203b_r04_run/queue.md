@@ -1,98 +1,105 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 22.76 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 24.31 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 077-02.e2_sharp-fall-next-day-rebound | 7.e | 2 | 0.7241 | 0.2414 | candidate |
-| 2 | 103-01_aged-falling-agitated-stretch-rise | 7.g discovery | 1 | 0.1802 | 0.0901 | candidate |
-| 3 | 103-02_long-below-mean-decline-rise | 7.g discovery | 1 | 0.1802 | 0.0901 | candidate |
-| 4 | 103-03_aged-agitation-decline-rise | 7.g discovery | 1 | 0.1802 | 0.0901 | candidate |
-| 5 | 032-01.b1.b1_monthly-low-rebound-all-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 6 | 033-01.d2.b1_fall-rebound-all-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 7 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 8 | 037-02.d2.b1_sweep-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 9 | 042-01.d2.b1_graded-fall-low-close-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 10 | 054-01.b1.b1_weak-close-reclaim-rebounds | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 11 | 054-02.b1.b1_reclaim-rebound-after-deep-fall | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 12 | 054-02.b2.b1_low-close-reclaim-all-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 13 | 077-02.b1_deep-close-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 14 | 033-01.d2.b2_outsized-fall-three-day-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 15 | 034-01.b2.b2_fall-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 16 | 037-02.d2.b2_wide-day-fall-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 17 | 042-01.d2.b2_low-close-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 18 | 077-02.b2_deep-close-ten-day-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
-| 19 | 032-01.g1_monthly-low-exhaustion-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 20 | 035-01.g1_second-down-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 21 | 036-01.g1_falling-agitated-scaled-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 22 | 036-02.g1_agitated-fall-next-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 23 | 040-01.g1_falling-agitated-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 24 | 041-01.g1_falling-agitated-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 25 | 041-01.g1_wide-down-day-range-bounce | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 26 | 041-02.g1_agitated-fall-down-day-range-bounce | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 27 | 042-01.g1_deep-close-in-usual-ranges | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 28 | 044-01.g1_falling-agitated-wide-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 29 | 045-01.g1_falling-agitated-low-close-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 30 | 032-01.g2_monthly-low-closing-off-lows | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 31 | 034-01.g2_falling-agitated-low-close-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 32 | 035-01.g2_scaled-fall-two-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 33 | 038-02.g2_agitated-fall-three-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 34 | 041-01.g2_agitated-fall-scaled-bounce | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 35 | 047-01.g2_agitated-wide-down-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
-| 36 | 066-01_falling-agitated-fortnight-fall-recovers | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
-| 37 | 066-03_falling-agitated-below-fortnight-high-recovers | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
-| 38 | 077-02.e1.b1_deep-down-close-rebound-more-coins | 7.b | 3 | 0.2319 | 0.058 | candidate |
-| 39 | 058-02.b1.g1.b2.b1.d1_second-day-selloff-rebound | 7.d | 5 | 0.2771 | 0.0462 | candidate |
-| 40 | 058-02.b1.g1.b2.b1.d2_low-close-selloff-rebound | 7.d | 5 | 0.2771 | 0.0462 | candidate |
-| 41 | 058-02.b1.g1.b2.b1.d3_capitulation-after-slide-rebounds | 7.d | 5 | 0.2771 | 0.0462 | candidate |
-| 42 | 033-01.d1.g1_falling-agitated-low-close-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 43 | 033-01.g1.g1_falling-agitated-low-close-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 44 | 041-02.b2.g1_agitated-fall-three-day-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 45 | 039-01.d1.g2_falling-wide-day-low-close-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
-| 46 | 047-03.c1_ranked-fall-rebound-falling-agitated | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 47 | 048-06.c1_down-week-rebound-over-ten-days | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 48 | 051-02.c1_wide-violent-fall-rebounds | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 49 | 047-03.c2_two-day-range-scaled-rebound | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 50 | 048-06.c2_up-week-continuation-in-downtrends | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 51 | 051-02.c2_scaled-fall-two-day-rebound | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 52 | 033-01.d2.d3.g1_deep-fall-low-close-rebound | 7.g | 3 | 0.1356 | 0.0339 | candidate |
-| 53 | 064-01.g1_deep-slide-heavy-volume-rebound | 7.g | 3 | 0.1356 | 0.0339 | candidate |
-| 54 | 092-02.g1_falling-agitated-spike-day-two | 7.g | 3 | 0.1356 | 0.0339 | candidate |
-| 55 | 063-01_falling-agitated-fall-rebounds | 7.g discovery | 5 | 0.1802 | 0.03 | candidate |
-| 56 | 063-02_falling-agitated-below-high-rebounds | 7.g discovery | 5 | 0.1802 | 0.03 | candidate |
-| 57 | 065-01.b1_slide-ending-sharp-day-rebound | 7.b | 7 | 0.2319 | 0.029 | candidate |
-| 58 | 065-02.b1_five-day-slide-three-day-rebound | 7.b | 7 | 0.2319 | 0.029 | candidate |
-| 59 | 065-03.b1_slide-depth-sets-rebound | 7.b | 7 | 0.2319 | 0.029 | candidate |
-| 60 | 075-01_falling-agitated-month-fall-reverses | 7.g discovery | 6 | 0.1802 | 0.0257 | candidate |
-| 61 | 032-02.b1.c1_monthly-low-ten-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 62 | 036-02.g1.c1_falling-agitated-rallies-continue-weekly | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 63 | 039-01.d1.c1_forced-selling-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 64 | 039-02.d2.c1_wide-day-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 65 | 040-01.d1.c1_big-agitated-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 66 | 040-02.b1.c1_swing-scaled-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 67 | 040-02.d4.c1_agitated-weak-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 68 | 041-01.b1.c1_swing-scaled-fall-two-day-bounce | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 69 | 041-02.b2.c1_agitated-fall-three-day-bounce | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 70 | 042-01.d1.c1_deep-fall-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 71 | 047-02.b1.c1_sharp-fall-three-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 72 | 047-03.e1.c1_ranged-fall-three-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 73 | 047-03.e2.c1_scaled-fall-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 74 | 052-01.d2.c1_scaled-fall-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 75 | 032-02.b1.c2_range-bottom-ten-day-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 76 | 039-02.d2.c2_big-fall-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 77 | 040-01.d1.c2_swing-scaled-fall-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 78 | 040-02.b1.c2_three-day-slide-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 79 | 040-02.d4.c2_agitated-low-close-fall-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 80 | 041-01.b1.c2_low-close-sharp-fall-bounce | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 81 | 042-01.d1.c2_wide-day-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 82 | 047-02.b1.c2_two-day-fall-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 83 | 047-03.e1.c2_volatility-scaled-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 84 | 078-02_spent-fade-rebound-after-bounce | 7.g discovery | 8 | 0.1802 | 0.02 | candidate |
-| 85 | 078-03_bounce-close-net-week-rise | 7.g discovery | 8 | 0.1802 | 0.02 | candidate |
-| 86 | 033-01.d2.d3.c1_deep-fall-low-close-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 87 | 033-01.d2.d3.c2_sharp-fall-two-day-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 88 | 033-01.d2.d3.c3_wide-day-low-close-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 89 | 065-03.g1_down-close-count-rebound | 7.g | 7 | 0.1356 | 0.0169 | candidate |
+| 1 | 103-01_aged-falling-agitated-stretch-rise | 7.g discovery | 1 | 0.1802 | 0.0901 | candidate |
+| 2 | 103-02_long-below-mean-decline-rise | 7.g discovery | 1 | 0.1802 | 0.0901 | candidate |
+| 3 | 103-03_aged-agitation-decline-rise | 7.g discovery | 1 | 0.1802 | 0.0901 | candidate |
+| 4 | 032-01.b1.b1_monthly-low-rebound-all-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 5 | 033-01.d2.b1_fall-rebound-all-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 6 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 7 | 037-02.d2.b1_sweep-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 8 | 042-01.d2.b1_graded-fall-low-close-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 9 | 054-01.b1.b1_weak-close-reclaim-rebounds | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 10 | 054-02.b1.b1_reclaim-rebound-after-deep-fall | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 11 | 054-02.b2.b1_low-close-reclaim-all-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 12 | 077-02.b1_deep-close-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 13 | 033-01.d2.b2_outsized-fall-three-day-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 14 | 034-01.b2.b2_fall-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 15 | 037-02.d2.b2_wide-day-fall-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 16 | 042-01.d2.b2_low-close-rebound-more-coins | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 17 | 077-02.b2_deep-close-ten-day-rebound | 7.b | 2 | 0.2319 | 0.0773 | candidate |
+| 18 | 032-01.g1_monthly-low-exhaustion-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 19 | 035-01.g1_second-down-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 20 | 036-01.g1_falling-agitated-scaled-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 21 | 036-02.g1_agitated-fall-next-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 22 | 040-01.g1_falling-agitated-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 23 | 041-01.g1_falling-agitated-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 24 | 041-01.g1_wide-down-day-range-bounce | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 25 | 041-02.g1_agitated-fall-down-day-range-bounce | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 26 | 042-01.g1_deep-close-in-usual-ranges | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 27 | 044-01.g1_falling-agitated-wide-fall-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 28 | 045-01.g1_falling-agitated-low-close-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 29 | 032-01.g2_monthly-low-closing-off-lows | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 30 | 034-01.g2_falling-agitated-low-close-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 31 | 035-01.g2_scaled-fall-two-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 32 | 038-02.g2_agitated-fall-three-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 33 | 041-01.g2_agitated-fall-scaled-bounce | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 34 | 047-01.g2_agitated-wide-down-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | candidate |
+| 35 | 066-01_falling-agitated-fortnight-fall-recovers | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 36 | 104-01_deep-below-mean-premium-rise | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 37 | 104-02_wide-swing-premium-rise | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 38 | 066-03_falling-agitated-below-fortnight-high-recovers | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 39 | 104-03_steep-month-fall-premium-rise | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 40 | 104-04_lull-between-bursts-rise | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 41 | 104-05_heavy-volume-decline-rise | 7.g discovery | 2 | 0.1802 | 0.0601 | candidate |
+| 42 | 077-02.e1.b1_deep-down-close-rebound-more-coins | 7.b | 3 | 0.2319 | 0.058 | candidate |
+| 43 | 058-02.b1.g1.b2.b1.d1_second-day-selloff-rebound | 7.d | 5 | 0.2771 | 0.0462 | candidate |
+| 44 | 058-02.b1.g1.b2.b1.d2_low-close-selloff-rebound | 7.d | 5 | 0.2771 | 0.0462 | candidate |
+| 45 | 058-02.b1.g1.b2.b1.d3_capitulation-after-slide-rebounds | 7.d | 5 | 0.2771 | 0.0462 | candidate |
+| 46 | 033-01.d1.g1_falling-agitated-low-close-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 47 | 033-01.g1.g1_falling-agitated-low-close-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 48 | 041-02.b2.g1_agitated-fall-three-day-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 49 | 039-01.d1.g2_falling-wide-day-low-close-rebound | 7.g | 2 | 0.1356 | 0.0452 | candidate |
+| 50 | 047-03.c1_ranked-fall-rebound-falling-agitated | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 51 | 048-06.c1_down-week-rebound-over-ten-days | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 52 | 051-02.c1_wide-violent-fall-rebounds | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 53 | 047-03.c2_two-day-range-scaled-rebound | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 54 | 048-06.c2_up-week-continuation-in-downtrends | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 55 | 051-02.c2_scaled-fall-two-day-rebound | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 56 | 033-01.d2.d3.g1_deep-fall-low-close-rebound | 7.g | 3 | 0.1356 | 0.0339 | candidate |
+| 57 | 064-01.g1_deep-slide-heavy-volume-rebound | 7.g | 3 | 0.1356 | 0.0339 | candidate |
+| 58 | 092-02.g1_falling-agitated-spike-day-two | 7.g | 3 | 0.1356 | 0.0339 | candidate |
+| 59 | 063-01_falling-agitated-fall-rebounds | 7.g discovery | 5 | 0.1802 | 0.03 | candidate |
+| 60 | 063-02_falling-agitated-below-high-rebounds | 7.g discovery | 5 | 0.1802 | 0.03 | candidate |
+| 61 | 065-01.b1_slide-ending-sharp-day-rebound | 7.b | 7 | 0.2319 | 0.029 | candidate |
+| 62 | 065-02.b1_five-day-slide-three-day-rebound | 7.b | 7 | 0.2319 | 0.029 | candidate |
+| 63 | 065-03.b1_slide-depth-sets-rebound | 7.b | 7 | 0.2319 | 0.029 | candidate |
+| 64 | 075-01_falling-agitated-month-fall-reverses | 7.g discovery | 6 | 0.1802 | 0.0257 | candidate |
+| 65 | 032-02.b1.c1_monthly-low-ten-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 66 | 036-02.g1.c1_falling-agitated-rallies-continue-weekly | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 67 | 039-01.d1.c1_forced-selling-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 68 | 039-02.d2.c1_wide-day-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 69 | 040-01.d1.c1_big-agitated-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 70 | 040-02.b1.c1_swing-scaled-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 71 | 040-02.d4.c1_agitated-weak-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 72 | 041-01.b1.c1_swing-scaled-fall-two-day-bounce | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 73 | 041-02.b2.c1_agitated-fall-three-day-bounce | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 74 | 042-01.d1.c1_deep-fall-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 75 | 047-02.b1.c1_sharp-fall-three-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 76 | 047-03.e1.c1_ranged-fall-three-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 77 | 047-03.e2.c1_scaled-fall-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 78 | 052-01.d2.c1_scaled-fall-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 79 | 032-02.b1.c2_range-bottom-ten-day-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 80 | 039-02.d2.c2_big-fall-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 81 | 040-01.d1.c2_swing-scaled-fall-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 82 | 040-02.b1.c2_three-day-slide-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 83 | 040-02.d4.c2_agitated-low-close-fall-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 84 | 041-01.b1.c2_low-close-sharp-fall-bounce | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 85 | 042-01.d1.c2_wide-day-low-close-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 86 | 047-02.b1.c2_two-day-fall-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 87 | 047-03.e1.c2_volatility-scaled-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 88 | 078-02_spent-fade-rebound-after-bounce | 7.g discovery | 8 | 0.1802 | 0.02 | candidate |
+| 89 | 078-03_bounce-close-net-week-rise | 7.g discovery | 8 | 0.1802 | 0.02 | candidate |
+| 90 | 033-01.d2.d3.c1_deep-fall-low-close-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 91 | 077-02.e2.c1_sharp-fall-two-day-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 92 | 033-01.d2.d3.c2_sharp-fall-two-day-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 93 | 077-02.e2.c2_two-day-slide-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 94 | 033-01.d2.d3.c3_wide-day-low-close-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 95 | 077-02.e2.c3_sharp-fall-three-day-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 96 | 065-03.g1_down-close-count-rebound | 7.g | 7 | 0.1356 | 0.0169 | candidate |
 | - | 047-03_falling-agitated-range-scaled-rebound | step 2 | 0 | 0.2381 | 0.2381 | tested: step 5 no effect (+0.38); step 6 profitable enough |
 | - | 048-06_falling-agitated-down-week-rebound | step 2 | 0 | 0.2381 | 0.2381 | tested: step 5 no effect (+0.87); step 6 not profitable enough (failed: Calmar) |
 | - | 051-02_falling-agitated-range-scaled-next-day-rebound | step 2 | 0 | 0.2381 | 0.2381 | tested: step 5 no effect (+0.70); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
@@ -119,6 +126,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 047-03.e2_scaled-fall-two-day-rebound | 7.e | 1 | 0.7241 | 0.3621 | tested: step 5 no effect (+0.09); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 052-01.d2_falling-agitated-low-close-rebound | 7.d | 1 | 0.2771 | 0.1386 | tested: step 5 no effect (-0.90); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 077-02.e1_deep-down-day-close-rebounds | 7.e | 2 | 0.7241 | 0.2414 | tested: step 5 inconclusive (+1.78); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 077-02.e2_sharp-fall-next-day-rebound | 7.e | 2 | 0.7241 | 0.2414 | tested: step 5 no effect (+0.72); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 033-01.d2.d3_agitated-decline-low-close-rebound | 7.d | 2 | 0.2771 | 0.0924 | tested: step 5 no effect (+0.08); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 034-02.g1_falling-agitated-low-close-rebound | 7.g | 1 | 0.1356 | 0.0678 | duplicate of 034-01.g2_falling-agitated-low-close-rebound |
 | - | 039-02.g2_downtrend-low-close-next-day-rebound | 7.g | 1 | 0.1356 | 0.0678 | duplicate of 039-02.d2_falling-market-low-close-rebound |

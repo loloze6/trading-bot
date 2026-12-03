@@ -31,23 +31,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 033-01.d2.d3_agitated-decline-low-close-rebound | 033-01.d2_low-close-rebound-long-side | plan | no effect (+0.08) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 033-01.d2.d3.c1_deep-fall-low-close-rebound, 033-01.d2.d3.c2_sharp-fall-two-day-rebound, 033-01.d2.d3.c3_wide-day-low-close-rebound; 7.g: 033-01.d2.d3.g1_deep-fall-low-close-rebound | 1.32 | 11.2 |
 | 077-02_falling-agitated-deep-close-rebound | - | plan | inconclusive (+1.41) | profitable enough | - | 7.b: 077-02.b1_deep-close-rebound-more-coins, 077-02.b2_deep-close-ten-day-rebound; 7.e: 077-02.e1_deep-down-day-close-rebounds, 077-02.e2_sharp-fall-next-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.59 | 11.6 |
 | 077-02.e1_deep-down-day-close-rebounds | 077-02_falling-agitated-deep-close-rebound | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 077-02.e1.b1_deep-down-close-rebound-more-coins | 0.95 | 10.0 |
+| 077-02.e2_sharp-fall-next-day-rebound | 077-02_falling-agitated-deep-close-rebound | plan | no effect (+0.72) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 077-02.e2.c1_sharp-fall-two-day-rebound, 077-02.e2.c2_two-day-slide-rebound, 077-02.e2.c3_sharp-fall-three-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.07 | 10.9 |
+| 103-01_aged-falling-agitated-stretch-rise | - | missing-components | - | - | - | - | 0.07 | 0.4 |
 
 ## Consumption
-27 ideas, 20.80 USD, 265.1 minutes in all.
+29 ideas, 21.94 USD, 276.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.22 | 10.9 |
-| step4_backtest | 0.00 | 186.5 |
-| step5_verdict | 4.78 | 16.5 |
+| step3_plan | 3.37 | 11.7 |
+| step4_backtest | 0.00 | 194.2 |
+| step5_verdict | 4.96 | 17.1 |
 | step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
-| step7_7.g | 1.95 | 4.8 |
+| step7_7.g | 2.34 | 5.9 |
 | step7_7.a | 0.00 | 0.3 |
 | step7_7.b | 2.98 | 8.5 |
-| step7_7.d | 0.00 | 0.2 |
+| step7_7.d | 0.00 | 0.3 |
 | step7_7.e | 0.98 | 2.6 |
-| step7_7.c | 6.89 | 19.4 |
+| step7_7.c | 7.32 | 20.5 |
 | common_record | 0.00 | 11.5 |
 | similarity_check | 0.00 | 0.1 |
 | portfolio_update | 0.00 | 2.4 |

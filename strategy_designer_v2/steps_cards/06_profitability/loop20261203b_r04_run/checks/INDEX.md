@@ -22,4 +22,5 @@
 051-02_falling-agitated-range-scaled-next-day-rebound_1d: not profitable enough [Sharpe -0.2837; Sharpe minus holding's Sharpe -0.9951; Calmar -0.2123]
 052-01.d2_falling-agitated-low-close-rebound_1d: not profitable enough [Sharpe -0.5235; Sharpe minus holding's Sharpe -1.235; Calmar -0.2901]
 077-02.e1_deep-down-day-close-rebounds_1d: not profitable enough [Sharpe 0.2457; Sharpe minus holding's Sharpe -0.4657; Calmar 0.1128]
+077-02.e2_sharp-fall-next-day-rebound_1d: not profitable enough [Sharpe -0.2875; Sharpe minus holding's Sharpe -0.9989; Calmar -0.2059]
 077-02_falling-agitated-deep-close-rebound_1d: profitable enough [Sharpe 0.869; Sharpe minus holding's Sharpe 0.1576; Calmar 1.213]
