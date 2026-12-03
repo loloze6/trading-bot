@@ -2,5 +2,7 @@
 102-01_closeness-to-mean-in-swings_1d: missing-components: `MovingAverageDistanceComponent` (`period` 200, `base` "usual_moves", `vol_period` 30) gives the gap, but it grows with the gap and is positive inside [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 102-02_pullback-share-toward-mean_1d: missing-components: The idea's measure is a ratio, (20-day high − close) / (20-day high − 200-day SMA). The catalogue has each [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-01_wide-range-day-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+103-02.d1_wide-day-in-intact-uptrend_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+103-02.d2_wide-day-near-recent-high_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-02_range-over-return-swing-rise_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-01_wide-three-day-range-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
