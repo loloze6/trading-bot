@@ -51,6 +51,7 @@ An idea's latest record counts once.
 | 016-02_down-grind-price-continuation.g1_late-utc-volatile-coin-drift.d2_evening-bounce-after-drops_1h | confirmed | hold_ideas_1h_run | 1h | 6 | 15bd748e9 | 2026-11-20T00:53:51 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d1_evening-fall-rebounds-next-day_1h | confirmed | hold_ideas_1h_run | 1h | 6 | 15bd748e9 | 2026-11-20T01:21:10 |
 | 017-05_settlement-move-reverses-after.g1_volatile-coin-short-horizon-dip-rebound_1h | confirmed | intraday_1h_run | 1h | 6 | 2faf50047 | 2026-11-19T12:17:57 |
+| 103-02.d1.e1.d1_wide-day-with-strong-momentum_1d | confirmed | loop20261203b_r03_run | 1d | 12 | b4822b66c | 2026-12-03T17:02:33 |
 | 103-02.d1.e1_wide-day-three-day-rise_1d | confirmed | loop20261203b_r03_run | 1d | 12 | e4adffa79 | 2026-12-03T14:43:13 |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | paying | loop20261203b_r03_run | 1d | 12 | a29365174 | 2026-12-03T15:24:16 |
 | 103-02_range-over-return-swing-rise_1d | confirmed | loop20261203b_r03_run | 1d | 12 | 9be785236 | 2026-12-03T14:00:33 |

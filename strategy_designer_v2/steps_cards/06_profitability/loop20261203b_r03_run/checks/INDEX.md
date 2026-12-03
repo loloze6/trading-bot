@@ -2,6 +2,8 @@
 087-02_agitated-push-off-low-continues_1d: not profitable enough [Sharpe 0.7178; Sharpe minus holding's Sharpe 0.6454; Calmar 0.5873]
 102-01_closeness-to-mean-in-swings_1d: not profitable enough [Sharpe 0.08746; Sharpe minus holding's Sharpe 0.01502; Calmar -0.03671]
 103-01_wide-range-day-rise_1d: not profitable enough [Sharpe 0.4904; Sharpe minus holding's Sharpe 0.418; Calmar 0.3104]
+103-02.d1.e1.d1_wide-day-with-strong-momentum_1d: not profitable enough [Sharpe 0.7583; Sharpe minus holding's Sharpe 0.6858; Calmar 0.7121]
+103-02.d1.e1.d2_wide-day-scaled-by-trend_1d: not profitable enough [Sharpe 0.4443; Sharpe minus holding's Sharpe 0.3718; Calmar 0.2615]
 103-02.d1.e1_wide-day-three-day-rise_1d: not profitable enough [Sharpe 0.6551; Sharpe minus holding's Sharpe 0.5827; Calmar 0.5395]
 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d: profitable enough [Sharpe 1.024; Sharpe minus holding's Sharpe 0.9519; Calmar 1.146]
 103-02.d1_wide-day-in-intact-uptrend_1d: profitable enough [Sharpe 0.9439; Sharpe minus holding's Sharpe 0.8714; Calmar 0.979]

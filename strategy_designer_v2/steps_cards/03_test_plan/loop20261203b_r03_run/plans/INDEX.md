@@ -4,7 +4,7 @@
 102-02_pullback-share-toward-mean_1d: missing-components: The idea's measure is a ratio, (20-day high − close) / (20-day high − 200-day SMA). The catalogue has each [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-01_wide-range-day-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-02.d1.e1.d1_wide-day-with-strong-momentum_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
-103-02.d1.e1.d2_wide-day-scaled-by-trend_1d: missing-components: Each factor is in the catalogue, but the idea sizes the position by their product (range width × excess 20-day [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+103-02.d1.e1.d2_wide-day-scaled-by-trend_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-02.d1.e1_wide-day-three-day-rise_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-02.d1_wide-day-in-intact-uptrend_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]

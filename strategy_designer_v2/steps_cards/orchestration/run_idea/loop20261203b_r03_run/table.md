@@ -14,7 +14,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d3_wide-day-ten-day-hold | 103-02_range-over-return-swing-rise | plan | no effect (-0.29) | not profitable enough (failed: Calmar) | - | 7.c: 103-02.d3.c1_wide-day-three-day-rise, 103-02.d3.c2_ranked-wide-day-rebound | 0.70 | 10.2 |
 | 103-02.d1.e1_wide-day-three-day-rise | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.80) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.d1.e1.d1_wide-day-with-strong-momentum, 103-02.d1.e1.d2_wide-day-scaled-by-trend | 0.69 | 10.6 |
 | 102-01_closeness-to-mean-in-swings | - | plan | no effect (+0.02) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 102-01.c1_shallow-pullbacks-rise-more, 102-01.c2_agitated-uptrend-momentum-continues; 7.g: no ideas: Across ten bar features, five grid offsets, coins, windows and weekdays in only 115 independent rising-agitated cases on three coins, nothing stood clearly apart from chance. The best candidate, a rising short-term volatility ratio (t 2.02), weakened at other grid offsets and failed on XMR and in w17. | 2.20 | 11.6 |
-| 103-02.d1.e1.d1_wide-day-with-strong-momentum | 103-02.d1.e1_wide-day-three-day-rise | missing-components | - | - | - | - | 0.07 | 0.3 |
 | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 103-02.d1.e1_wide-day-three-day-rise | missing-components | - | - | - | - | 0.08 | 0.5 |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.32) | profitable enough | - | - | 0.25 | 28.4 |
 | 104-02_three-day-range-over-swing-rise | - | missing-components | - | - | - | - | 0.08 | 0.4 |
@@ -23,23 +22,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-04_wide-day-low-close-rise | - | plan | no effect (-0.81) | not profitable enough (failed: Calmar) | - | 7.c: 103-04.c1_wide-up-day-continues, 103-04.c2_wide-high-close-day-continues; 7.g: no ideas: Across range width, close location, 1-, 5- and 20-day returns, distance to the 20-day high and low, volatility, volume, weekday, year and coin, nothing stood out after counting how many angles I looked at. The only p < 0.05 pattern (nearness to the 20-day high, F3) disappears on the other grid offsets and is already held in this regime, so the brief's wide-day effect is not in this data. | 1.08 | 11.3 |
 | 104-04_wide-three-day-rise-continues | - | plan | inconclusive (+2.70) | not profitable enough (failed: Calmar) | - | 7.b: 104-04.b1_wide-three-day-rise-more-coins; 7.g: 104-04.g1_agitated-uptrend-volume-burst-continuation | 0.98 | 11.3 |
 | 087-01.b1_scaled-burst-continues-more-coins | 087-01_agitated-rise-scaled-burst-continues | plan | no effect (+0.61) | profitable enough | - | 7.c: 087-01.b1.c1_scaled-push-continues-five-days; 7.e: 087-01.b1.e1_scaled-burst-five-day-continuation; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.68 | 13.1 |
+| 103-02.d1.e1.d1_wide-day-with-strong-momentum | 103-02.d1.e1_wide-day-three-day-rise | plan | confirmed (+2.59) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.d1.e1.d1.d1_wide-day-near-20-day-high, 103-02.d1.e1.d1.d2_wide-day-only-after-rise | 1.78 | 12.7 |
 
 ## Consumption
-19 ideas, 16.33 USD, 192.4 minutes in all.
+19 ideas, 18.04 USD, 204.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.74 | 9.1 |
-| step4_backtest | 0.00 | 126.3 |
-| step5_verdict | 2.81 | 9.7 |
+| step3_plan | 3.81 | 9.6 |
+| step4_backtest | 0.00 | 136.1 |
+| step5_verdict | 2.99 | 10.3 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 1.01 | 2.8 |
-| step7_7.d | 1.01 | 3.1 |
-| step7_7.c | 1.92 | 5.2 |
+| step7_7.d | 1.45 | 4.3 |
+| step7_7.c | 1.92 | 5.3 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.g | 4.11 | 9.4 |
 | step7_7.b | 2.74 | 7.5 |
-| similarity_check | 0.00 | 0.3 |
+| similarity_check | 0.00 | 0.4 |
 | common_record | 0.00 | 15.2 |
 | portfolio_update | 0.00 | 2.8 |
