@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on the case's forecast",
+    "value": 0.003229260057546008,
+    "statistic": {
+      "name": "slope t, cases of a day summed (day-clustered)",
+      "value": 1.8408171878382513
+    },
+    "threshold": "slope t >= 2 (with mean unusual move > 0) confirms; slope t <= -2 or mean unusual move t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual move (excess 10-bar return) above 0",
+    "value": 0.004866292581222475,
+    "passed": true
+  },
+  "counts": {
+    "cases": 326,
+    "cases on distinct days": 220
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2.",
+  "reading": "The situation is a raw scaled_rise value above 0 (the day's return from closes where the value is not recorded) on the long side; cases are bets (a rise of at least 2 points from the lowest long forecast since the last bet, from 0 after a flat) of the forecast set to 0 outside rising-calm bars (regime_trend/regime_agitation), the first in each window's 10-bar grid cell, its forward return inside the window, the regression on the case's forecast with day-clustered standard errors (G/(G-1) correction) and the mean unusual move's t with deviations summed per day; fewer than 30 distinct days is 'not observable'. Mean unusual move t (days summed) = 0.47312355332583644.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.841 (not below 1), 220 cases (30 needed)",
+    "t_in_idea_direction": 1.8408171878382513,
+    "cases": 220
+  }
+}
