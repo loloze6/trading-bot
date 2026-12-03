@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast (regime bars, forecast > 0)",
+    "value": 0.00022135871401971548,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 0.8889648750220189
+    },
+    "threshold": "confirm if slope t >= 2 and mean next-day excess return > 0; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return > 0",
+    "value": 0.0007928736068265326,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with forecast > 0": 576,
+    "cases": 1187
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.889 (below 1), 1187 cases (30 needed).",
+  "reading": "Situation = component raw value > 0 (a down close; recomputed from closes where the raw value is not recorded) with forecast > 0; the minimum of 30 distinct days is counted on the measured cases (falling-agitated regime bars, forecast > 0, next close in the same window); the slope's t uses a day-clustered (CR1) standard error with an intercept in the regression.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.889 (below 1), 1187 cases (30 needed)",
+    "t_in_idea_direction": 0.8889648750220189,
+    "cases": 1187
+  }
+}

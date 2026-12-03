@@ -9,6 +9,7 @@
 040-02.b1_falling-agitated-fall-rebound_1d: no effect (fit: adapted) [main: 0.000282958; slope t, day-clustered SE 0.893606; bars with forecast > 0 1187, distinct days 576]
 040-02.d4_falling-agitated-fall-rebound_1d: no effect (fit: exact) [main: 0.000165412; slope t, cases summed per day 0.743307; in-regime bars with a positive forecast 1187, in-regime bars in the slope 2407, days in the slope 972]
 041-01.b1_agitated-fall-swing-scaled-bounce_1d: no effect (fit: exact) [main: 0.0022097; t of the weighted mean, cases of one day summed 0.876148; distinct days with forecast > 0 in the regime 576, cases 1187]
+041-02.b2_agitated-fall-down-day-bounce_1d: no effect (fit: adapted) [main: 0.000221359; OLS slope t, day-clustered 0.888965; distinct days with forecast > 0 576, cases 1187]
 042-01.d1_lower-half-close-rebound_1d: no effect (fit: adapted) [main: -6.98422e-05; t of the OLS slope -0.514322; regime bars 2407, bars with forecast > 0 1194, bars with forecast = 0 1213, independent cases 2407]
 042-01.d2_down-day-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.000257644; OLS slope t 1.30035; down-day regime bars 1187]
 047-01.b1_scaled-fall-rebound-more-coins_1d: confirmed (fit: exact) [main: 0.00163652; slope t, day-clustered 2.32638; cases 349, distinct days 175]

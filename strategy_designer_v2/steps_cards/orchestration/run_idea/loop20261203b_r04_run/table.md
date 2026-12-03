@@ -27,23 +27,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 047-01.b1_scaled-fall-rebound-more-coins | 047-01_falling-agitated-scaled-fall-rebound | plan | confirmed (+2.33) | profitable enough | - | - | 0.26 | 23.2 |
 | 047-02.b1_falling-agitated-daily-fall-rebound | 047-02_falling-agitated-daily-rise-giveback | plan | no effect (+0.77) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 047-02.b1.c1_sharp-fall-three-day-rebound, 047-02.b1.c2_two-day-fall-rebound | 0.68 | 9.3 |
 | 034-01.b2_falling-agitated-fall-rebound | 034-01_agitated-scaled-fall-next-day-rebound | plan | inconclusive (+1.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 034-01.b2.b1_falling-agitated-fall-three-day-rebound, 034-01.b2.b2_fall-rebound-more-coins | 0.64 | 9.2 |
+| 041-02.b2_agitated-fall-down-day-bounce | 041-02_agitated-fall-rise-vs-range-giveback | plan | no effect (+0.89) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 041-02.b2.c1_agitated-fall-three-day-bounce, 041-02.b2.c2_return-scaled-fall-two-day-bounce; 7.g: 041-02.b2.g1_agitated-fall-three-day-rebound | 1.57 | 10.9 |
 
 ## Consumption
-23 ideas, 15.37 USD, 221.3 minutes in all.
+24 ideas, 16.93 USD, 232.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.89 | 9.3 |
-| step4_backtest | 0.00 | 158.1 |
-| step5_verdict | 4.02 | 13.9 |
+| step3_plan | 2.97 | 9.7 |
+| step4_backtest | 0.00 | 164.9 |
+| step5_verdict | 4.21 | 14.6 |
 | step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 0.00 | 0.0 |
+| step7_7.g | 0.91 | 1.9 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 1.91 | 5.6 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.45 | 1.5 |
-| step7_7.c | 6.10 | 17.3 |
+| step7_7.c | 6.49 | 18.3 |
 | common_record | 0.00 | 11.5 |
 | similarity_check | 0.00 | 0.1 |
 | portfolio_update | 0.00 | 2.4 |
