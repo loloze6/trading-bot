@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of size-weighted short-direction 5-bar excess return (rising calm, forecast < 0)",
+    "value": -0.004759660146838352,
+    "statistic": {
+      "name": "t of the mean, deviations summed per day",
+      "value": -0.47630273740103235
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check > 0; reject: mean < 0 with t <= -2; at least 30 days of cases"
+  },
+  "supporting_check": {
+    "name": "short-direction excess return, larger half of |forecast| minus smaller half",
+    "value": -0.01534079919286282,
+    "passed": false
+  },
+  "counts": {
+    "days of cases": 153,
+    "cases": 263
+  },
+  "decided_by": "The t lies strictly between -2 and 2 (or its sign disagrees with the mean), so neither confirm nor reject is met. No effect (common/verdicts.md): t in the idea's direction -0.476 (below 1), 153 cases (30 needed).",
+  "reading": "The main measure is the plain mean of (-forecast/10) x short-direction excess return per case (the plan says 'the mean of these values'), the drift is each coin's mean 5-bar return on the non-overlapping grid of all its windows, the day-clustered t uses a G/(G-1) correction, the halves split at the median of |forecast| (above vs at-or-below) with unweighted means, and the situation check counts an active bar as agreeing when its raw expansion is above 0 and its forecast is negative (raw recomputed from prices where not recorded).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1366,
+    "in_regime": 1366,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.476 (below 1), 153 cases (30 needed)",
+    "t_in_idea_direction": -0.47630273740103235,
+    "cases": 153
+  }
+}

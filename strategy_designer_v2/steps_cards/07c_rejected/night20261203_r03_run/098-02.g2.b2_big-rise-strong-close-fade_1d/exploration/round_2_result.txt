@@ -1,0 +1,103 @@
+## slope of excess (usual moves) on predictor, day-clustered
+    h                             part      var    n  days  slope      t
+0   1                              all     rise  795   467 -0.044 -1.307
+1   1                              all     cloc  795   467 -0.030 -0.826
+2   1                              all  stretch  795   467 -0.038 -1.165
+3   1                              all       r5  795   467  0.014  0.380
+4   1    upper half (rise>0, cloc>0.5)     rise  397   264 -0.022 -0.538
+5   1    upper half (rise>0, cloc>0.5)     cloc  397   264 -0.053 -1.195
+6   1    upper half (rise>0, cloc>0.5)  stretch  397   264 -0.037 -0.902
+7   1    upper half (rise>0, cloc>0.5)       r5  397   264  0.083  1.542
+8   1  lower half (rise<0 or cloc<0.5)     rise  398   259 -0.057 -1.309
+9   1  lower half (rise<0 or cloc<0.5)     cloc  398   259  0.011  0.239
+10  1  lower half (rise<0 or cloc<0.5)  stretch  398   259 -0.056 -0.627
+11  1  lower half (rise<0 or cloc<0.5)       r5  398   259 -0.048 -1.227
+12  2                              all     rise  391   230 -0.073 -1.477
+13  2                              all     cloc  391   230 -0.124 -2.406
+14  2                              all  stretch  391   230 -0.058 -1.494
+15  2                              all       r5  391   230  0.033  0.627
+16  2    upper half (rise>0, cloc>0.5)     rise  199   134 -0.024 -0.473
+17  2    upper half (rise>0, cloc>0.5)     cloc  199   134 -0.073 -1.206
+18  2    upper half (rise>0, cloc>0.5)  stretch  199   134 -0.038 -0.770
+19  2    upper half (rise>0, cloc>0.5)       r5  199   134  0.104  1.648
+20  2  lower half (rise<0 or cloc<0.5)     rise  192   121 -0.064 -0.795
+21  2  lower half (rise<0 or cloc<0.5)     cloc  192   121 -0.157 -2.457
+22  2  lower half (rise<0 or cloc<0.5)  stretch  192   121  0.002  0.024
+23  2  lower half (rise<0 or cloc<0.5)       r5  192   121  0.007  0.091
+24  3                              all     rise  260   153 -0.073 -1.517
+25  3                              all     cloc  260   153 -0.079 -1.227
+26  3                              all  stretch  260   153 -0.035 -0.773
+27  3                              all       r5  260   153  0.038  0.624
+28  3    upper half (rise>0, cloc>0.5)     rise  134    86  0.038  0.689
+29  3    upper half (rise>0, cloc>0.5)     cloc  134    86  0.009  0.146
+30  3    upper half (rise>0, cloc>0.5)  stretch  134    86  0.040  0.674
+31  3    upper half (rise>0, cloc>0.5)       r5  134    86  0.131  2.002
+32  3  lower half (rise<0 or cloc<0.5)     rise  126    85 -0.049 -0.781
+33  3  lower half (rise<0 or cloc<0.5)     cloc  126    85  0.020  0.208
+34  3  lower half (rise<0 or cloc<0.5)  stretch  126    85  0.058  0.874
+35  3  lower half (rise<0 or cloc<0.5)       r5  126    85 -0.008 -0.084
+36  5                              all     rise  150    88  0.115  1.697
+37  5                              all     cloc  150    88  0.074  1.034
+38  5                              all  stretch  150    88  0.054  1.020
+39  5                              all       r5  150    88  0.066  0.868
+... (72 rows, first 40 shown)
+
+## top stretch tercile, short-signed excess
+   h    n  days  short_ex_bp     t
+0  1  265   182         1.72  0.05
+1  2  131    91        62.05  1.25
+2  3   87    61        65.37  1.02
+3  5   50    39      -239.11 -1.41
+4  7   37    29       -70.52 -0.36
+
+## h1 top stretch by coin (short bp)
+          n  short_bp
+coin                 
+ADAUSD   10      16.2
+BTCUSD  105     -15.4
+ETHUSD   92      58.0
+XMRUSD   36     154.4
+ZECUSD   22    -408.5
+
+## h1 top stretch by year (short bp)
+        n  short_bp
+yr                 
+2016   32     -36.8
+2019   22     138.9
+2020  144       8.1
+2021   67     -38.6
+
+## h2 top stretch by coin (short bp)
+         n  short_bp
+coin                
+ADAUSD   5     -28.2
+BTCUSD  56      68.6
+ETHUSD  43      66.8
+XMRUSD  17     -13.4
+ZECUSD  10     178.5
+
+## h2 top stretch by year (short bp)
+       n  short_bp
+yr                
+2016  19       9.0
+2019  12     256.0
+2020  67      15.0
+2021  33     117.6
+
+## outside rising calm: big rise strong close, short-signed
+   h    n  days  short_ex_bp     t
+0  1  423   276        30.10  1.16
+1  2  205   135       -45.61 -1.06
+2  5   64    48      -112.62 -0.86
+
+## rc subsets short-signed
+   h                  part    n  days  short_ex_bp     t
+0  1   cloc>=0.75 & rise<1  155   123        -8.99 -0.24
+1  1  cloc>=0.75 & rise>=1  110    79        40.10  0.71
+2  1   rise>=1 & cloc<0.75   38    33      -141.94 -1.32
+3  2   cloc>=0.75 & rise<1   68    58        29.23  0.51
+4  2  cloc>=0.75 & rise>=1   63    43        74.80  1.00
+5  2   rise>=1 & cloc<0.75   20    19      -122.46 -0.66
+6  3   cloc>=0.75 & rise<1   41    35       112.90  1.34
+7  3  cloc>=0.75 & rise>=1   41    28        20.92  0.20
+8  3   rise>=1 & cloc<0.75   17    13        17.85  0.13

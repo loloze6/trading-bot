@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 2-bar excess over the coin's mean 2-bar return",
+    "value": 0.006212507314489717,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.8323899795753242
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 on >= 30 cases and gradient check passes; reject: mean < 0 with t <= -2 on >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "excess of stronger |forecast| half minus weaker half",
+    "value": 0.0028421182714045484,
+    "passed": true
+  },
+  "counts": {
+    "cases on the grid": 238,
+    "days": 172
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive.",
+  "reading": "Cases are grid bars (positions 0,2,4,... of each window) with forecast < 0 and a close 2 bars later in the same window; the coin's mean 2-bar return is taken on the same non-overlapping grid over all its windows; the t sums the cases' deviations per UTC day (with a D/(D-1) correction); the stronger half is |forecast| strictly above the median, the weaker half at or below it; the 30-case minimum not reached gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 510,
+    "in_regime": 510,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.832 (not below 1), 238 cases (30 needed)",
+    "t_in_idea_direction": 1.8323899795753242,
+    "cases": 238
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of top minus bottom |forecast| tercile mean 2-day return (rising calm, 2-bar grid)",
+    "value": -0.005882501543586828,
+    "statistic": {
+      "name": "Welch t",
+      "value": -1.8192899630546067
+    },
+    "threshold": "confirm: t <= -2 with middle tercile between; reject: t >= +2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "middle tercile mean between bottom and top",
+    "value": -0.0012678630712666076,
+    "passed": false
+  },
+  "counts": {
+    "grid cases bottom tercile": 482,
+    "grid cases middle tercile": 460,
+    "grid cases top tercile": 506,
+    "grid cases total": 1448
+  },
+  "decided_by": "The top-minus-bottom t lies between -2 and +2 (or is undefined), which the plan calls inconclusive.",
+  "reading": "Terciles of |forecast| are assigned within each coin-window (rank-based, ties broken by time order) among its rising-calm grid bars, then pooled across coin-windows for the Welch t, following the plan's 'comparing within one coin-period'; the grid is positions 0, 2, 4, ... of each window's rows, a bar is in the regime when regime_trend is 'rising' and regime_agitation is 'calm', and 'between' allows either order.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2952,
+    "in_regime": 2952,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.819 (not below 1), 460 cases (30 needed)",
+    "t_in_idea_direction": 1.8192899630546067,
+    "cases": 460
+  }
+}

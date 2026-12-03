@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 2-bar excess return on short size (-forecast), rising calm grid bars",
+    "value": -0.0002668262907682176,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.9377215453332357
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and top-third mean excess < 0; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return of the top third of short size",
+    "value": -0.0014184435994120843,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases in the regime": 1457,
+    "cases in the top third": 486
+  },
+  "decided_by": "The slope's t lies between -2 and +2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.938 (below 1), 486 cases (30 needed).",
+  "reading": "The grid uses every 2nd row from each window's first row; cases are rising-calm grid bars with a non-missing forecast (forecast 0 included as short size 0); the normal drift is the coin's mean non-overlapping 2-bar return over all its windows; the top third is the ceil(n/3) cases with the largest short size; the slope's t is the ordinary OLS t pooled over all coins; too few cases gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2952,
+    "in_regime": 2952,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.938 (below 1), 486 cases (30 needed)",
+    "t_in_idea_direction": 0.9377215453332357,
+    "cases": 486
+  }
+}

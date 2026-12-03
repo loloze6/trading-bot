@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move in the short direction per case",
+    "value": -0.008178888148025585,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -0.8104250380355351
+    },
+    "threshold": "confirm: positive with t >= 2 and supporting check passed; reject: negative with t <= -2; at least 30 distinct days with cases"
+  },
+  "supporting_check": {
+    "name": "Welch t of excess 5-day return, larger shorts minus forecast 0, rising calm grid bars",
+    "value": 0.26813334835449365,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 167,
+    "cases": 217,
+    "grid bars with larger shorts": 114,
+    "grid bars at forecast 0": 346
+  },
+  "decided_by": "The t of the unusual move lies between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction -0.810 (below 1), 167 cases (30 needed).",
+  "reading": "A case is the first short bet (forecast magnitude rising >= 2 from its lowest since the last bet, reset at flat) in rising calm per 5-bar grid cell of its window, its return taken from that bet's close over 5 bars inside the window, drift being the coin's mean non-overlapping 5-bar return over all its windows; the day-clustered standard error uses the summed per-day deviations with a D/(D-1) correction; fewer than 30 case days gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1184,
+    "in_regime": 1184,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.810 (below 1), 167 cases (30 needed)",
+    "t_in_idea_direction": -0.8104250380355351,
+    "cases": 167
+  }
+}

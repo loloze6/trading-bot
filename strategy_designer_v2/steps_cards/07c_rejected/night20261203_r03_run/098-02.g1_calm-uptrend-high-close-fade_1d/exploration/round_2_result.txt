@@ -1,0 +1,79 @@
+## x2 on raw cl
+slope -0.03780 t=-3.47 n=458 corr=-0.160
+
+## x2 on standardised cl (60)
+slope -0.00922 t=-3.34 n=396 corr=-0.166
+
+## x2 on recorded size (-forecast)
+slope -0.00220 t=-3.50 n=458 corr=-0.162
+
+## share size==0
+0.0
+
+## x2 on size, size>0 only
+slope -0.00220 t=-3.50 n=458 corr=-0.162
+
+## x2 on cl, up days only
+slope -0.05707 t=-3.01 n=251 corr=-0.187
+
+## x2 on zr, up days only
+slope -0.00352 t=-0.90 n=232 corr=-0.059
+
+## x2 on cl*max(zr,0), up days
+slope -0.00577 t=-1.29 n=232 corr=-0.084
+
+## cl quintile 0: mean x2, day-t, days
+0.0132 t=1.39 days=61
+
+## cl quintile 4: mean x2, day-t, days
+-0.0109 t=-1.83 days=68
+
+## cl top quintile x2 by window
+         mean  count
+win                 
+w11 -0.001623     10
+w13 -0.106299      2
+w14 -0.009439     23
+w15 -0.013389     19
+w18 -0.007822     26
+w3  -0.005673     10
+w4  -0.022997      2
+
+## cl bottom quintile x2 by window
+         mean  count
+win                 
+w10 -0.046263      2
+w11  0.016195     12
+w13 -0.029728      7
+w14  0.024743     25
+w15 -0.001277      9
+w18  0.022480     31
+w3   0.013968      5
+w8  -0.057516      1
+
+## top quintile minus middle three, welch t
+-0.0138 t=-2.08
+
+## x2 by range tercile x cl quintile
+rq    narrow       mid      wide
+q                               
+0   0.014957  0.003049  0.019710
+1   0.004164 -0.000056  0.025271
+2  -0.010477  0.004980  0.026239
+3  -0.007604 -0.001617 -0.002553
+4  -0.015742 -0.014146 -0.003760
+
+## n by range tercile x cl quintile
+rq  narrow  mid  wide
+q                    
+0       27   20    39
+1       31   27    24
+2       33   26    22
+3       26   37    23
+4       23   30    32
+
+## x2 on cl, wide days
+slope -0.04098 t=-2.19 n=140 corr=-0.183
+
+## x2 on cl, narrow days
+slope -0.03970 t=-2.16 n=140 corr=-0.181
