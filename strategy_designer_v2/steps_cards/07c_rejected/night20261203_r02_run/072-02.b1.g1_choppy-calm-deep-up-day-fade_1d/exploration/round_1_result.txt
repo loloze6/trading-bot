@@ -1,0 +1,101 @@
+## choppy calm: excess fwd return by depth quartile (h days)
+    h  side        q  mean_ex_%     t  days
+0   1    up     deep     -1.511 -1.66    43
+1   1    up       q2     -0.868 -1.67    51
+2   1    up       q3      0.019  0.04    50
+3   1    up  shallow     -0.670 -0.88    36
+4   1  down     deep      0.252  0.38    42
+5   1  down       q2     -0.984 -1.21    44
+6   1  down       q3      0.101  0.21    44
+7   1  down  shallow      0.652  1.10    36
+8   1   all     deep     -0.858 -1.46    82
+9   1   all       q2     -0.523 -1.17    95
+10  1   all       q3     -0.104 -0.24    91
+11  1   all  shallow     -0.114 -0.24    69
+12  2    up     deep     -2.893 -1.75    21
+13  2    up       q2     -1.767 -2.12    28
+14  2    up       q3     -1.912 -1.50    25
+15  2    up  shallow     -0.641 -0.52    19
+16  2  down     deep      0.073  0.05    21
+17  2  down       q2     -0.400 -0.23    20
+18  2  down       q3      1.090  0.89    20
+19  2  down  shallow      1.524  1.04    16
+20  2   all     deep     -0.870 -0.80    40
+21  2   all       q2     -1.489 -1.39    46
+22  2   all       q3      0.004  0.00    45
+23  2   all  shallow     -0.587 -0.63    34
+24  3    up     deep     -1.458 -1.09    12
+25  3    up       q2     -2.665 -1.70    16
+26  3    up       q3     -0.742 -0.53    16
+27  3    up  shallow     -0.317 -0.19    13
+28  3  down     deep     -3.205 -1.25    14
+29  3  down       q2     -0.994 -0.37    13
+30  3  down       q3      0.099  0.06    14
+31  3  down  shallow      1.410  0.50    11
+32  3   all     deep     -2.090 -1.54    27
+33  3   all       q2     -1.108 -0.72    31
+34  3   all       q3     -0.373 -0.21    28
+35  3   all  shallow     -0.382 -0.33    24
+36  5    up     deep     -3.797 -0.78     8
+37  5    up       q2     -6.672 -1.37     8
+38  5    up       q3     -3.868 -6.71     7
+39  5    up  shallow      2.687  1.64     6
+... (48 rows, first 40 shown)
+
+## cc h1 corr depth vs ex (spearman, alldown)
+all     0.0170
+up      0.0153
+down    0.1198
+
+## cc h1 by coin and day side
+     coin  side  mean_ex_%     t   n
+0  ADAUSD    up     -2.694 -1.69   9
+1  ADAUSD  down      0.007  0.01  13
+2  BTCUSD    up     -0.720 -1.15  74
+3  BTCUSD  down      0.065  0.16  59
+4  LTCUSD    up     -0.791 -1.60  87
+5  LTCUSD  down      0.250  0.56  78
+6  XMRUSD    up     -0.400 -0.65  47
+7  XMRUSD  down     -0.533 -0.83  42
+
+## cc h1 by year
+   year  side  mean_ex_%     t   n
+0  2016    up     -1.121 -2.58  22
+1  2016  down      0.196  0.45  22
+2  2018    up     -3.160 -1.52   8
+3  2018  down     -0.643 -0.45  10
+4  2019    up     -0.981 -2.04  30
+5  2019  down     -0.783 -1.05  25
+6  2020    up     -0.860 -0.97  36
+7  2020  down      0.543  0.67  32
+8  2021    up     -0.352 -0.63  65
+9  2021  down     -0.025 -0.05  59
+
+## h1 all regimes deepest quartile vs rest
+         tr        ag   deep  mean_ex_%     t    n
+0    choppy  agitated   True      0.113  0.17   92
+1    choppy  agitated  False      0.469  1.07  256
+2    choppy      calm   True     -0.858 -1.46   82
+3    choppy      calm  False     -0.247 -0.91  222
+4    choppy   unknown   True     -2.991 -1.13   28
+5    choppy   unknown  False      0.308  0.31   66
+6   falling  agitated   True      0.606  1.14   55
+7   falling  agitated  False      0.416  1.26  154
+8   falling      calm   True     -0.137 -0.29  131
+9   falling      calm  False     -0.415 -2.19  368
+10  falling   unknown   True     -0.210 -0.39   32
+11  falling   unknown  False     -0.569 -1.17   86
+12   rising  agitated   True      0.170  0.42  218
+13   rising  agitated  False      0.327  1.37  579
+14   rising      calm   True      0.063  0.13   95
+15   rising      calm  False     -0.102 -0.52  303
+16   rising   unknown   True     -0.840 -1.52   70
+17   rising   unknown  False      0.929  2.05  172
+
+## cc h1 by today's return quintile
+   ret1_quint  mean_ret1_%  mean_ex_%     t   n
+0           0        -5.42     -0.491 -0.78  64
+1           1        -1.56      0.364  1.00  72
+2           2         0.21     -0.647 -1.02  76
+3           3         1.98     -0.657 -1.27  73
+4           4         5.89     -0.577 -1.11  62

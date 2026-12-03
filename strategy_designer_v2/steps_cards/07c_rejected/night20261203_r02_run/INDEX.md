@@ -7,6 +7,7 @@
 066-01_choppy-calm-low-close-continues_1d: 3 ideas (2 explorations)
 067-01.b1.g1.b2_choppy-calm-fall-continues_1d: 2 ideas (2 explorations)
 067-01.g2_calm-chop-scaled-fall-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+072-02.b1.g1_choppy-calm-deep-up-day-fade_1d: 3 ideas (2 explorations)
 072-04.g2_choppy-calm-deep-close-fall_1d: 2 ideas (2 explorations)
 096-01_upper-shadow-against-swing-decline_1d: 2 ideas (2 explorations)
 096-02_close-below-high-decline_1d: 2 ideas (3 explorations)
