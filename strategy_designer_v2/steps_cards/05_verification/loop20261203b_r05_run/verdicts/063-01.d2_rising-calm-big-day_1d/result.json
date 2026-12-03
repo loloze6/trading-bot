@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-day forward return on forecast, rising calm, forecast > 0",
+    "value": 0.0016599837092188007,
+    "statistic": {
+      "name": "day-clustered t of slope",
+      "value": 1.2492253753205405
+    },
+    "threshold": "t >= 2 confirms (with check), t <= -2 rejects, else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 5-day return > 0",
+    "value": 0.014965335077533264,
+    "passed": true
+  },
+  "counts": {
+    "cases": 301,
+    "distinct days": 166
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window, with a 5-bar forward close in the window) where regime_trend is 'rising', regime_agitation is 'calm' and forecast > 0; the coin's mean is the mean 5-day return on the same grid over all its windows; the slope is OLS with intercept and its t uses a day-clustered sandwich variance without small-sample correction; a day is the UTC date of the bar.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.249 (not below 1), 301 cases (30 needed)",
+    "t_in_idea_direction": 1.2492253753205405,
+    "cases": 301
+  }
+}
