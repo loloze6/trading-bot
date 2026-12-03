@@ -35,6 +35,20 @@ let it send real orders?**
 | `paper` | yes, built and tested offline (no real run yet) | yes | the read-only key and the host (stage 4) |
 | `live` | no | yes | the trading key and the host (stage 4); the values chosen (coins, money, size, stop); stages 4 and 5 passed (`00_plan.md`) |
 
+## Operational cases
+What the bot does in each case while it runs (a stop, a crash, a control, a change of setting or of portfolio):
+`03_operations.md` (proposed, to approve).
+
+## Clean-up proposed (2026-12-03; done only on the operator's go)
+The audit of stage 2's work against the card standard. Fixed already (documentation only): stale statuses in
+`02_bot_portfolio.md` ("nothing is built", `paper` in a simulated account, B.9 "in progress"), `00_plan.md`'s stage 2
+and 3 lines, `02_modes.md` (where `live` is built), the missing decisions section of `02_slice.md`.
+Proposed, for the operator's go:
+| # | What | Why | Risk |
+|---|---|---|---|
+| 1 | **Remove the one-strategy live path** (the live branch's, 2026-11-18): commands `run_live` and `live_check` in `main.py`, `live/runner.py`, `live/proof/replay_session.py`, `tests/test_live_session_parity.py` (and the sizing test's check of `runner.py`, moved to `portfolio.py`), the three old run folders `live_runs/first_paper`, `high_rsi_trend_paper`, `uptrend_momentum_paper` | two live paths for one job: `run_portfolio` runs one strategy on one coin as well (a `portfolio.json` with one of each), with the same warm-up, records and proof; git keeps the old one | the bot's tests change (the old path's go away); the proof: the remaining suites pass, and the portfolio's Tests 1 and 2 are unchanged |
+| 2 | **Replace `live/card.md`** (the one-strategy card) by the bot's function card: what the portfolio bot is, its four modes, its commands, and a map from each file in `live/` to the card that specifies it (`live_preparation/02_*`, `03_*`); `live/validation/reading.md` (the old path's measured facts, e.g. Kraken publishes an hour's candle within 2 s) kept as history and referenced | one entry point for whoever opens `trading-bot/live/` | none (documentation) |
+
 ## Values, for later (measured 2026-12-03, not decided)
 Kept so they are not measured again; the operator chooses them when the mechanisms are built. The measurement
 scripts: `parameters/`.

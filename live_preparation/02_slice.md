@@ -94,3 +94,8 @@ topic 53 option D, measured as a new version); the bot follows whatever weights 
 
 ## What this card does not do
 It does not set the weights (the research does) nor the coins or the account (stage 3).
+
+## Decisions
+| Date | Decision | By | Why |
+|---|---|---|---|
+| 2026-12-03 | The slice (account ÷ N per coin), the weight (a fixed part of the slice per strategy), each strategy deciding on its part as in its backtest, the account holding the sum per coin; this card | the operator | "Clear"; "create a dedicated card for the slice" (`02_bot_portfolio.md`, part D) |

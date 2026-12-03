@@ -1,8 +1,7 @@
 # Stage 2: the bot runs a portfolio
 
-Status: **mechanism design, discussed feature by feature with the operator** (started 2026-12-03). Nothing is built;
-nothing in `trading-bot/` changes before the operator's go on the specification (CLAUDE.md, "Shared code needs the
-operator's go").
+Status: **specified and built for `backtest`, `mock` and `paper` (2026-12-03); the build and its proofs: `02_build.md`;
+the session's report: `02_report.md`.** `live` mode moved to stage 3 (`03_bot_parameters.md`).
 Where: `live_preparation/` (`00_plan.md`, stage 2). Branch `live-prep-bot-portfolio`.
 
 **Scope (the operator, 2026-12-03): this stage builds the bot's capabilities, not its parameters.** Which strategies,
@@ -199,7 +198,7 @@ the sum of scale × what each record holds. The full card: `02_target_per_coin.m
 
 ### B.5 Execution: orders (closed 2026-12-03: `02_execution.md`)
 Every hour, every coin: target − the account's position, rounded to the nearest exchange step; one market order per
-coin when not zero (self-correcting at the next hour). `mock` and `paper` fill in a simulated exchange account
+coin when not zero (self-correcting at the next hour). `backtest` and `mock` fill in a simulated exchange account; `paper` reads the real account and sends nothing
 (recorded prices / live prices); `live` sends to Kraken Futures. The full card: `02_execution.md`.
 
 ### B.6 The clock: one hourly cycle (closed 2026-12-03: `02_clock.md`)
@@ -216,10 +215,10 @@ The live branch's run folder, extended: per start a session folder with the cand
 (the backtest's columns), the scales, each coin's targets and orders, the account's total; committed: only the
 portfolio's copies and `summary.md`. The full card: `02_records.md`.
 
-### B.9 The modes and the proof (in progress)
+### B.9 The modes and the proof (built for three modes, 2026-12-03)
 Four modes, one more real piece in each, built and proven in this order: `backtest`, `mock`, `paper`, `live`
 (`02_modes.md`, agreed 2026-12-03). Built: `02_backtest_mode.md`, `02_mock_mode.md`, `02_paper_mode.md`
-(paper tested offline). Next: `live`.
+(paper tested offline). `live`: stage 3, `03_bot_parameters.md`.
 
 ## C. Parked sub-topics (not discussed yet)
 | Topic | Belongs to | Note |
