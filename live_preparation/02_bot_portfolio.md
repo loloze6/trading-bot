@@ -171,8 +171,8 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.4 | From the strategies' records to one target per coin | **closed** (2026-12-03): `02_target_per_coin.md` |
 | B.5 | Execution: orders | **closed** (2026-12-03): `02_execution.md` |
 | B.6 | The clock: one hourly cycle | **closed** (2026-12-03): `02_clock.md` |
-| B.7 | State: stop and restart | **in discussion** |
-| B.8 | Records | to discuss |
+| B.7 | State: stop and restart | **closed** (2026-12-03): `02_stop_restart.md` |
+| B.8 | Records | **in discussion** |
 | B.9 | The mock exchange and the proof | to discuss |
 
 ### B.1 The launch configuration: what runs (closed 2026-12-03: `02_portfolio_config.md`)
@@ -206,50 +206,53 @@ coin when not zero (self-correcting at the next hour). `mock` and `paper` fill i
 Every hour: fetch; the instances whose bar closed decide on their records; at 00:00 the total is read and the scales
 set; every coin compared with its target, orders; records written. The full card: `02_clock.md`.
 
-### B.7 State: stop and restart (in discussion)
-**What it is.** What the bot remembers, and what happens to the money, when the bot stops (on purpose, or a crash, or
-the machine restarts) and starts again.
+### B.7 State: stop and restart (closed 2026-12-03: `02_stop_restart.md`)
+A stop closes every position; a restart warms up again and starts every record flat (scales set at once); a crash is
+handled by the same rule (the first cycle closes what is left open); `paper`'s simulated account saved every hour.
+The full card: `02_stop_restart.md`.
 
-**What is done now: close, and start again flat.**
-- The research's backtest: every 4-month window starts **flat** with a fresh strategy and a fresh 1,000 USD, and every
-  position is **closed** at the window's end (`BacktestEngine._end_of_backtest` → `TradingBot.stop`). So the research's
-  results already contain a "restart from flat" every 4 months (32 times on 2016 to 2026).
-- The live branch: a stop closes its record's position (operator 2026-11-17: "close for security"; no real order yet);
-  a restart warms up again and starts its record flat.
+### B.8 Records (in discussion)
+**What it is.** What the run writes, so that (1) anyone can audit any hour, (2) a session can be replayed through the
+backtest and compared (B.9), (3) live can be compared every day with what the research expects (stage 6), (4) the
+operator sees the status at a glance.
 
-**What the bot holds in memory, for a portfolio.**
-| What | Where it lives |
-|---|---|
-| each instance: the strategy's internal state and its record (cash, coins, last bet) | in memory only |
-| each record's scale for the day | in memory only |
-| the account's positions and total | `live`: on the exchange (survives anything); `mock`, `paper`: the simulated exchange account |
-| the candles fed | on disk (`candles/<COIN>.csv`) |
+**Today.** The backtest writes, per coin and window, `bars.csv` (every bar: the decision chain's columns,
+`PortfolioStateTracker`), `trades.json`, `metrics.json`. The live branch writes `live_runs/<NAME>/`: `live_config.json`,
+`strategy_config.json`, `summary.md` (committed), `run.log`, and per start `session_NN/` with `session.json`,
+`candles.csv`, `local_book.csv` (the backtest's per-bar columns), `real_book.csv`, `local_trades.json`.
 
-**Options.**
-| Option | Stop | Restart | For | Against |
-|---|---|---|---|---|
-| **A. Close and start flat** (today's rule, extended) | close every coin's position (one market order each) | warm up again; every record starts flat at 1,000; scales set at once from the total | simplest; the research already restarts flat every window; **a crash needs no special case**: the records start flat, so at the first cycle every target is 0 and B.5 closes whatever the crash left open | one round trip of fees per restart; a strategy in a bet is out until its next bar re-enters it (a daily strategy: up to a day) |
-| B. Leave positions, resume by replay | leave the positions | rebuild every instance by feeding again all the candles recorded since the run's first warm-up (no orders), then continue: the state is exactly the uninterrupted one | no exit and re-entry; decisions as if never stopped | the replay grows with the run's length; the missed hours' decisions are replayed but could not be traded at their time; more code |
-| C. Save the state to a file every hour | leave the positions | load the file | fast restart | a saved Python object breaks when the code changes; a second copy of the state to keep consistent |
+**Mechanism proposed: the live branch's run folder, extended to many instances.**
+```
+live_runs/<NAME>/
+  portfolio.json, strategies/    committed  the copies made at the first start (B.1)
+  summary.md                     committed  the status, rewritten every hour (below)
+  run.log                        local      the log, appended by every start
+  session_NN/                    local      one per start (each start is flat, B.7)
+    session.json                 the start: time, mode, code commit, total, each bar size's cut-off, each instance's warm-up
+    candles/<COIN>.csv           every hourly candle fed, warm-up included
+    records/<strategy>/<COIN>.csv   each instance's per-bar record: the backtest's own columns (as bars.csv)
+    scales.csv                   per day: the total, and per instance its record's value and its scale
+    coins.csv                    per hour and coin: the target, the position before, the rounded difference, the
+                                 order sent, its fill (quantity, price, fee), the rounding gap left
+    account.csv                  per hour: the account's total
+    account.json                 paper only: the simulated exchange account (B.7)
+```
+| File | For | Used by | Without it |
+|---|---|---|---|
+| `candles/` | the exact input of every decision | the replay proof (B.9), a restart's audit | no proof that live decided as the backtest |
+| `records/` | each instance's decisions, in the backtest's own columns | the replay proof (compared byte for byte), the reading of a strategy | a wrong decision could not be traced to its instance |
+| `scales.csv`, `coins.csv` | how each coin's target was made and what was traded | the daily comparison (stage 6), the audit of an order | the step from decisions to orders could not be checked |
+| `account.csv` | the account's path | the daily comparison with the research's expectation | no measure of the live result |
+| `summary.md` | the status in one page: mode, start, instances, last cycle, total, each coin's target and position, today's orders, any order refused, any candle missing | the operator | the operator must read the files to know if the bot is well |
+Committed: only the portfolio's copies and `summary.md` (CLAUDE.md: records stay small; the session files stay on
+the machine that runs the bot).
 
-**Recommended: A**, for now: it is today's rule, it is what the research's results already contain every 4 months,
-and it handles a stop, a crash and a machine restart the same way, with no special case. B is parked: it becomes
-worth building if restarts turn out frequent (stage 4's connectivity run will count them).
+**Questions to close B.8.**
+1. These files, one session folder per start: agreed?
+2. Committed: only the copies and `summary.md`: agreed?
 
-One detail under A, for `paper`: its simulated exchange account (cash, positions per coin) is what the exchange
-remembers in `live`, so it is saved to a file every hour (`account.json`) and read at restart: `paper` then behaves
-as `live` across a restart. In `mock`, a run is not restarted (it replays a fixed period).
-
-**Questions to close B.7.**
-1. A: close at stop, start flat at restart (a crash handled by the same rule): agreed?
-2. `paper`'s simulated exchange account saved every hour and read at restart: agreed?
-
-Parked: B (resume by replay); a stop that keeps positions open on purpose (e.g. a short update).
-
-### B.8 Records
-What the run writes so that a reader can audit any hour and replay it: the candles fed, each pair's per-bar record
-(the backtest's own columns), each coin's target, position, order and fill, the account's value. Builds on the live
-branch's run folder. To discuss after B.7.
+Parked: funding paid per coin (from Kraken's account log; `01_funding_check.md`); a viewer (topic 14);
+notifications (topic 12); how long session files are kept.
 
 ### B.9 The mock exchange and the proof
 A mock with the exchange's interface (candles from recorded files on a simulated clock; fills at the close with the
@@ -298,6 +301,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | B.4 closed, its card `02_target_per_coin.md`: one record per strategy and coin, scaled once a day to its real money; the coin's target is their sum | the operator | "Yes, write B.4 considering our discussion" |
 | 2026-12-03 | B.5 closed, its card `02_execution.md`: every coin every hour, one market order for the difference rounded to the nearest step; `paper` in a simulated exchange account | the operator | "Yes to all three, close B.5" |
 | 2026-12-03 | B.6 closed, its card `02_clock.md`: one cycle per hour (fetch, decide, at 00:00 total and scales, orders, records) | the operator | "Sounds good" |
+| 2026-12-03 | B.7 closed, its card `02_stop_restart.md`: close at stop, start flat at restart, a crash by the same rule; paper's simulated account saved hourly | the operator | "Ok" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)

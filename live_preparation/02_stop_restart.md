@@ -1,0 +1,49 @@
+# Stop and restart: close, then start again flat
+
+(Feature B.7 of stage 2, `02_bot_portfolio.md`; closed with the operator 2026-12-03. Words: `02_target_per_coin.md`,
+`02_warm_up.md`, `02_execution.md`.)
+
+## Business objective, one question
+**When the bot stops (on purpose, a crash, the machine restarting) and starts again, what happens to the money, and
+does the bot go on trading the portfolio the research tested?**
+
+## Today
+- The research's backtest: every 4-month window starts **flat**, with a fresh strategy and a fresh 1,000 USD, and every
+  position is **closed** at the window's end (`BacktestEngine._end_of_backtest` → `TradingBot.stop`). The research's
+  results already contain a restart from flat every 4 months (32 times on 2016 to 2026).
+- The live branch: a stop closes its record's position (operator 2026-11-17: "close for security"); a restart warms up
+  again and starts flat.
+
+## What the bot holds
+| What | Where it lives |
+|---|---|
+| each instance: the strategy's internal state, its record (cash, coins, last bet) | memory only |
+| each record's scale for the day | memory only |
+| the account's positions and total | `live`: the exchange (survives anything); `mock`, `paper`: the simulated exchange account |
+| the candles fed | disk (`candles/<COIN>.csv`) |
+
+## The rule (agreed)
+- **At a stop:** every coin's position is closed (one market order per coin; in `paper`, in the simulated account).
+- **At a restart:** a new start like the first: warm up again (`02_warm_up.md`), every record starts flat at 1,000 USD,
+  the total is read and the scales set at once (not waiting for 00:00), then the hourly cycle (`02_clock.md`).
+- **A crash needs no special case:** after a crash the records restart flat, so at the first cycle every coin's target
+  is 0 and the execution rule (`02_execution.md`) closes whatever the crash left open.
+- **`paper`:** its simulated exchange account (cash, positions per coin) plays the exchange's memory: saved to a file
+  every hour (`account.json`) and read at restart, so `paper` behaves as `live` across a restart. **`mock`** is not
+  restarted (it replays a fixed period).
+
+**Cost of the rule:** one round trip of fees per restart; a strategy in a bet is out until its next bar re-enters it
+(a daily strategy: up to a day).
+
+## Options not taken (parked)
+| Option | Why parked |
+|---|---|
+| Leave positions, resume by replaying every candle recorded since the run's first warm-up | exact (as if never stopped), but the replay grows with the run and it is more code; worth building if restarts turn out frequent (stage 4's connectivity run counts them) |
+| Save the state to a file every hour and load it | a saved Python object breaks when the code changes; a second copy of the state to keep consistent |
+| A stop that keeps positions open on purpose (e.g. a short update) | with the replay above, if ever |
+
+## Decisions
+| Date | Decision | By | Why |
+|---|---|---|---|
+| 2026-12-03 | Close every position at a stop; start flat at a restart; a crash handled by the same rule | the operator | "Ok" (today's rule; the research restarts flat every window) |
+| 2026-12-03 | `paper`'s simulated exchange account saved every hour and read at restart | the operator | "Ok" |
