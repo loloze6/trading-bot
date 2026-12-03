@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (vs coin's mean daily return), in-regime bars with forecast > 0",
+    "value": 0.0033687778711872524,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 1.3004398638314962
+    },
+    "threshold": "confirm: > 0 with t >= 2 and check passing; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top half minus bottom half by forecast, mean next-day excess return",
+    "value": 0.007356855230566709,
+    "passed": true
+  },
+  "counts": {
+    "days with forecast > 0 (in regime)": 576,
+    "cases": 1182
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation = recorded raw product > 0 on a down day (price-based fall with range beyond the loss where no raw value); coin mean = mean of all 1-bar returns over all its windows; t = forecast-weighted mean over its day-clustered standard error (per day sum of forecast x (excess - mean), ratio-estimator SE); check = unweighted mean of the top floor(n/2) cases by forecast minus the bottom floor(n/2); fewer than 30 days with a case is treated as a minimum count, hence 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1201,
+    "in_regime": 1201,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.300 (not below 1), 1182 cases (30 needed)",
+    "t_in_idea_direction": 1.3004398638314962,
+    "cases": 1182
+  }
+}

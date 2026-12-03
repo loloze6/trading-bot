@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (post_pipeline_value), in-regime bars",
+    "value": 0.0001654116476279445,
+    "statistic": {
+      "name": "slope t, cases summed per day",
+      "value": 0.743306720606417
+    },
+    "threshold": "slope t >= 2 (with supporting check) confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return on positive-forecast bars > 0 with t >= 1",
+    "value": 0.0007928736068265326,
+    "passed": false
+  },
+  "counts": {
+    "in-regime bars with a positive forecast": 1187,
+    "in-regime bars in the slope": 2407,
+    "days in the slope": 972
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.743 (below 1), 972 cases (30 needed).",
+  "reading": "Situation checked as raw scaled_fall < 0 (day's return sign when unrecorded) with forecast > 0; in-regime = regime_trend 'falling' and regime_agitation 'agitated'; slope is OLS of excess return on post_pipeline_value over in-regime bars with that value recorded, its t clustered by UTC day (scores summed per day, G/(G-1) correction); positive-forecast bars use the forecast column; the supporting t is the ordinary t of the mean; the plan's minimum of 100 is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.743 (below 1), 972 cases (30 needed)",
+    "t_in_idea_direction": 0.743306720606417,
+    "cases": 972
+  }
+}

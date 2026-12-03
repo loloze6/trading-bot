@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (pooled, forecast > 0 regime bars)",
+    "value": 0.00025764401477057296,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3003535454969037
+    },
+    "threshold": "slope t >= 2 with forecast-weighted mean excess > 0 to confirm; t <= -2 to reject; at least 100 down-day regime bars"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return",
+    "value": 0.0021774835168227066,
+    "passed": true
+  },
+  "counts": {
+    "down-day regime bars": 1187
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Down-day regime bars are the pooled cases used in the regression: bars with regime_trend 'falling' and regime_agitation 'agitated', forecast above 0 and a next close inside the same window; the slope t is the ordinary OLS t (slope / its standard error) and the situation check takes the recorded raw component (>0, down day) where present, recomputing down day and close-below-high from prices elsewhere.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.300 (not below 1), 1187 cases (30 needed)",
+    "t_in_idea_direction": 1.3003535454969037,
+    "cases": 1187
+  }
+}

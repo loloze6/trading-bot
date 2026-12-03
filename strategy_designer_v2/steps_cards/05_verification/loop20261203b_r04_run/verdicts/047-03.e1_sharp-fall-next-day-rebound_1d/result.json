@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return on forecast >= 10 bars in the falling agitated regime",
+    "value": 0.0023965642232552987,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.8261228309322379
+    },
+    "threshold": "mean > 0 with t >= 2 to confirm, mean < 0 with t <= -2 to reject, over at least 30 days"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, forecast >= 10 minus 0 < forecast < 2, in the regime",
+    "value": 0.0038314552104780197,
+    "passed": true
+  },
+  "counts": {
+    "days with a forecast >= 10 case": 278,
+    "forecast >= 10 cases": 504,
+    "0 < forecast < 2 cases": 446
+  },
+  "decided_by": "The main measure's t lies between -2 and 2 (the inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.826 (below 1), 278 cases (30 needed).",
+  "reading": "The situation is a down day (the recorded raw fall-in-ranges value > 0, recomputed from prices only where not recorded) on the long side; the coin's mean daily return is the mean of every bar's next-row return over all its windows; 'in the regime' is regime_trend == 'falling' and regime_agitation == 'agitated'; the day-clustered t sums the cases' deviations per UTC day with a G/(G-1) correction; a missing small-fall group makes the supporting check fail.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1204,
+    "in_regime": 1204,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.826 (below 1), 278 cases (30 needed)",
+    "t_in_idea_direction": 0.8261228309322379,
+    "cases": 278
+  }
+}

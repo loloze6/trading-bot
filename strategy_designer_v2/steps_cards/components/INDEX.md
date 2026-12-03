@@ -278,3 +278,6 @@ loop20261203b_r02_run | 103-01.g1.b1_range-multiple-lift-more-coins_1d | RangeMu
 loop20261203b_r05_run | 102-01_light-volume-pullback-resumes_1d | PullbackToAdvanceVolumeFade | built: PullbackToAdvanceVolumeFadeComponent {"advance_period": 10, "period": 10}
 loop20261203b_r05_run | 102-02_thinning-pullback-volume-rebound_1d | VolumeFadeSinceHighComponent | built: PullbackToAdvanceVolumeFadeComponent {"period": 10, "source": "close", "statistic": "log_slope"}
 loop20261203b_r05_run | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues_1d | LargestScaledRiseInWindowComponent | built: LargestScaledRiseInWindowComponent {"period": 5, "vol_period": 20}
+loop20261203b_r04_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r04_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r04_run | 103-01_aged-falling-agitated-stretch-rise_1d | FallingAgitatedStretchAgeComponent | built: BelowAverageAgitatedAgeComponent {"lookback_period": 365, "max_bars": 365, "offset": 19, "period": 200, "vol_period": 90}

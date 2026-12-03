@@ -15,7 +15,7 @@ regime holding that one; on a side when it holds that side: long, short, or both
 | choppy agitated | short | 0 | - |
 | falling calm | long | 1 | 035-01.b1 (calm, both): calm market nearness to high |
 | falling calm | short | 8 | 035-01.b1 (calm, both): calm market nearness to high; 070-01.b1.b1.b1 (falling calm, short): deep calm decline relief fade; 070-01.b1.b1 (falling calm, short): calm decline depth fade; 070-01.g1.d1.b1 (falling calm, short): deep slide run break fade more coins; 070-01.g1 (falling calm, short): calm decline long run break; 074-01.b1.d1.d1 (falling, short): run break fade after sharp leg; 074-01.b1.d1.d2 (falling, short): depth graded run break fade; 074-01.b1.g2 (falling calm, short): calm downtrend relief fade |
-| falling agitated | long | 2 | 041-03 (falling agitated, long): agitated fall drop vs range rebound; 058-02.b1.g1.b2.b1 (falling agitated, long): agitated falling selloffs rebound |
+| falling agitated | long | 3 | 047-01.b1 (falling agitated, long): scaled fall rebound more coins; 041-03 (falling agitated, long): agitated fall drop vs range rebound; 058-02.b1.g1.b2.b1 (falling agitated, long): agitated falling selloffs rebound |
 | falling agitated | short | 2 | 074-01.b1.d1.d1 (falling, short): run break fade after sharp leg; 074-01.b1.d1.d2 (falling, short): depth graded run break fade |
 
 Proven and profitable strategies acting in every regime (their idea names none): 81 long, 2 short, 14 on both sides.

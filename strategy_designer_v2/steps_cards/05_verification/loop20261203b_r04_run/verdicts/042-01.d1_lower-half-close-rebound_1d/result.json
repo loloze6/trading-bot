@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess next-day return on forecast, falling agitated bars pooled",
+    "value": -6.984224382957293e-05,
+    "statistic": {
+      "name": "t of the OLS slope",
+      "value": -0.5143223451423994
+    },
+    "threshold": "confirm if slope t >= 2 with supporting difference > 0; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, forecast > 0 minus forecast = 0",
+    "value": -0.0004837461508951737,
+    "passed": false
+  },
+  "counts": {
+    "regime bars": 2407,
+    "bars with forecast > 0": 1194,
+    "bars with forecast = 0": 1213,
+    "independent cases": 2407
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.514 (below 1), 2407 cases (30 needed).",
+  "reading": "Excess return is the next-day close-to-close return inside the window minus the coin's mean 1-bar return over all its windows and bars, every regime bar is one non-overlapping case for the 1-bar horizon, and the plan's 'below that the result is inconclusive' minimum counts are applied as 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1214,
+    "in_regime": 1214,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.514 (below 1), 2407 cases (30 needed)",
+    "t_in_idea_direction": -0.5143223451423994,
+    "cases": 2407
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 7-bar return of the bets in the regime (over the coin's mean 7-bar return)",
+    "value": 0.020820190112381304,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.0457567426827843
+    },
+    "threshold": "confirm: t >= 2 and slope > 0 with >= 30 cases; reject: t <= -2 with >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "slope of excess 7-bar return on the signal-bar forecast",
+    "value": -0.00012928453996298108,
+    "passed": false
+  },
+  "counts": {
+    "cases": 62,
+    "distinct days": 46
+  },
+  "decided_by": "t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Bets are long forecast rises of >= 2 points from the lowest level since the last bet (from 0 after a flat), only on bars with regime_trend 'falling' and regime_agitation 'agitated', the first such bet per 7-bar cell (cells counted from each window's first row) kept and dropped if its 7-bar return leaves the window; the coin's drift is its mean 7-bar grid return over all its windows; t is clustered by signal day (deviations summed per day, K/(K-1) correction); the minimums read as at least 30 cases and at least 20 distinct days, either missing giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 209,
+    "in_regime": 209,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.046 (not below 1), 62 cases (30 needed)",
+    "t_in_idea_direction": 1.0457567426827843,
+    "cases": 62
+  }
+}

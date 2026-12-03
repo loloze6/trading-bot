@@ -1,0 +1,111 @@
+## n_falling_agitated_bars
+454
+
+## FA clv quintile x1
+   clvq   n  days    mean_bp         t
+0     0  89    53  78.318732  1.079772
+1     1  91    53  45.706394  0.654461
+2     2  90    65  35.397627  0.701358
+3     3  91    62  18.846187  0.401062
+4     4  91    48 -59.984263 -1.311462
+
+## FA clv quintile x2
+   clvq   n  days     mean_bp         t
+0     0  47    28   15.420274  0.122768
+1     1  48    28   53.307604  0.471466
+2     2  45    34  218.400150  1.808111
+3     3  41    30  -57.430427 -0.613768
+4     4  44    26   -5.604752 -0.061778
+
+## FA clv quintile x3
+   clvq   n  days     mean_bp         t
+0     0  24    17  199.183430  1.077210
+1     1  24    15  -33.961696 -0.267638
+2     2  31    23  317.240857  1.902445
+3     3  37    27 -172.029621 -1.382638
+4     4  34    17  135.264291  1.239955
+
+## FA clv quintile x5
+   clvq   n  days     mean_bp         t
+0     0  21    13 -186.804908 -0.835779
+1     1  28    14  133.072966  0.484536
+2     2  17    12   -8.405478 -0.046064
+3     3  10     5  452.096003  0.873875
+4     4  15     8  638.195832  2.122861
+
+## all regimes q0 vs q4 x1
+                 reg  q    n     mean_bp         t
+0    choppy_agitated  0  123  166.847218  2.306604
+1    choppy_agitated  4  125 -161.132721 -2.423834
+2        choppy_calm  0  133  -26.167835 -0.433089
+3        choppy_calm  4  131  -43.944556 -0.719249
+4     choppy_unknown  0   56  110.434570  1.224915
+5     choppy_unknown  4   56   -5.689096 -0.058030
+6   falling_agitated  0   89   78.318732  1.079772
+7   falling_agitated  4   91  -59.984263 -1.311462
+8       falling_calm  0  172   11.507504  0.286228
+9       falling_calm  4  172  -53.308236 -1.563291
+10   falling_unknown  0   40   75.391196  1.200914
+11   falling_unknown  4   41  -27.017160 -0.493680
+12   rising_agitated  0  237   74.978500  1.319792
+13   rising_agitated  4  230  -33.434549 -0.515202
+14       rising_calm  0   81  -18.831431 -0.249956
+15       rising_calm  4   85   19.588116  0.245086
+16    rising_unknown  0   81  119.743484  2.381521
+17    rising_unknown  4   83   22.333024  0.260642
+
+## FA lowhalf by coin
+        count        mean
+coin                     
+BCHUSD     35   32.520847
+LTCUSD     76   60.949624
+XMRUSD     17  116.454699
+XRPUSD     45   35.236669
+ZECUSD     24  136.459280
+
+## FA lowhalf by year
+      count        mean
+year                   
+2019     19   12.660468
+2020     96  112.237006
+2021     82   19.457345
+
+## FA x1 by down/lowclose
+               count       mean
+down lowclose                  
+down high         44  19.099488
+     low         150  85.356936
+up   high        211 -13.646022
+     low          47  -4.100779
+
+## FA x1 by width/lowclose
+                 count        mean
+wide   lowclose                   
+narrow high         91   16.023782
+       low          60   38.854294
+mid    high         92    8.499452
+       low          58   21.583156
+wide   high         72  -59.431208
+       low          79  114.274975
+
+## FA x1 by 5d ret/lowclose
+                   count        mean
+r5q      lowclose                   
+deepfall high         61  -29.461807
+         low          85   39.163995
+mid      high         80   36.587757
+         low          65   51.492448
+rise     high        107  -16.890741
+         low          39  161.250941
+
+## FA spearman clv x1
+SignificanceResult(statistic=np.float64(-0.10396805265267238), pvalue=np.float64(0.027086883696987186))
+
+## FA dayret quintile x1
+        count        mean
+dayret                   
+0          91  148.670412
+1          90    9.500481
+2          90  -20.827163
+3          90   37.731235
+4          91  -58.610404

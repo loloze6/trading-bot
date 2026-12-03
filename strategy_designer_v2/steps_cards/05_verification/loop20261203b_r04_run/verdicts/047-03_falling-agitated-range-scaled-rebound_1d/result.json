@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of in-regime long cases (vs coin's mean 3-bar return)",
+    "value": 0.002111665818270366,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.38166599105327004
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-bar return on post_pipeline_value",
+    "value": 0.001922421973064033,
+    "passed": true,
+    "t": 2.920977064530561
+  },
+  "counts": {
+    "distinct case days": 175,
+    "cases": 349
+  },
+  "decided_by": "Inconclusive: the main t is between -2 and 2 and no reject rule holds. No effect (common/verdicts.md): t in the idea's direction +0.382 (below 1), 175 cases (30 needed).",
+  "reading": "Situation = component raw value > 0 (a down close; from prices where the raw value is not recorded) with forecast > 0; cases are grid bars (0,3,6,... per window) with a full 3-bar forward return in the window, regime_trend 'falling' and regime_agitation 'agitated', forecast > 0; the coin's mean is the mean of its non-overlapping grid 3-bar returns over all its windows; main t is day-clustered (deviations summed per UTC day, G/(G-1) correction); the slope t is the ordinary OLS t on cases with a recorded post_pipeline_value; case days are distinct UTC dates.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.382 (below 1), 175 cases (30 needed)",
+    "t_in_idea_direction": 0.38166599105327004,
+    "cases": 175
+  }
+}
