@@ -79,32 +79,43 @@ def p1_research(run_dir, portfolio):
     return rows
 
 
-def p1_engine(run_dir, portfolio):
+def _engine_one(task):
+    """One instance against the engine (run in a worker process)."""
+    import os
+    os.chdir(BOT)
     from core.launcher import run_backtest
-    from live.portfolio_run import research_windows
-    rows = []
-    cfg = {Path(s["config"]).stem: (Path(run_dir) / s["config"], s["bar"]) for s in portfolio["strategies"]}
+    path, bar, coin, start, end, rec, window, name = task
     iv = {"1h": 3600, "4h": 14400, "1d": 86400}
+    with tempfile.TemporaryDirectory() as tmp:
+        rd = run_backtest(config_path=str(path), symbol=coin, start=start, end=end, results_root=tmp,
+                          trades_log_file=str(Path(tmp) / "t.json"), interval_seconds=iv[bar],
+                          warmup_prefetch=True, exchange="kraken", market_type="futures",
+                          fetch_interval_seconds=3600)
+        theirs = (Path(rd) / "portfolio_states.csv").read_text(encoding="utf-8").splitlines()
+    ours = Path(rec).read_text(encoding="utf-8").splitlines()
+    first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
+                 None if len(ours) == len(theirs) else min(len(ours), len(theirs)))
+    return {"window": window, "strategy": name, "coin": coin, "bars": len(ours), "engine_bars": len(theirs),
+            "identical": ours == theirs,
+            "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
+                                                            "engine": theirs[first][:200] if first < len(theirs) else None}}
+
+
+def p1_engine(run_dir, portfolio, workers=None):
+    """Every instance against the engine, one worker process per core (the instances are independent)."""
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+    from live.portfolio_run import research_windows
+    cfg = {Path(s["config"]).stem: (Path(run_dir).resolve() / s["config"], s["bar"]) for s in portfolio["strategies"]}
+    tasks = []
     for s, info in sessions(run_dir):
         a, _, b = info["window"].partition("-")
         start, end = research_windows(a)[0][1], research_windows(b or a)[0][2]
         for rec in sorted((s / "records").glob("*/*/record.csv")):
             name, coin = rec.parent.parent.name, rec.parent.name
-            path, bar = cfg[name]
-            with tempfile.TemporaryDirectory() as tmp:
-                rd = run_backtest(config_path=str(path), symbol=coin, start=start, end=end, results_root=tmp,
-                                  trades_log_file=str(Path(tmp) / "t.json"), interval_seconds=iv[bar],
-                                  warmup_prefetch=True, exchange="kraken", market_type="futures",
-                                  fetch_interval_seconds=3600)
-                theirs = (Path(rd) / "portfolio_states.csv").read_text(encoding="utf-8").splitlines()
-            ours = rec.read_text(encoding="utf-8").splitlines()
-            first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
-                         None if len(ours) == len(theirs) else min(len(ours), len(theirs)))
-            rows.append({"window": info["window"], "strategy": name, "coin": coin, "bars": len(ours),
-                         "engine_bars": len(theirs), "identical": ours == theirs,
-                         "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
-                                                                         "engine": theirs[first][:200] if first < len(theirs) else None}})
-    return rows
+            tasks.append((*cfg[name], coin, start, end, str(rec.resolve()), info["window"], name))
+    with ProcessPoolExecutor(max_workers=workers or os.cpu_count()) as pool:
+        return list(pool.map(_engine_one, tasks))
 
 
 def p1_replay(run_dir, portfolio):
