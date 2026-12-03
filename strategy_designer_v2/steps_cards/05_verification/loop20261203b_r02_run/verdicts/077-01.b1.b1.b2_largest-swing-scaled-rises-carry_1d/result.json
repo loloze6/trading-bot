@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 7-bar move of the cases",
+    "value": 0.0053147429672402505,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.4036604575926835
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and top-minus-bottom > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half mean unusual move (by forecast)",
+    "value": 0.050140767635992546,
+    "passed": true
+  },
+  "counts": {
+    "cases": 182,
+    "distinct days": 146
+  },
+  "decided_by": "Inconclusive: t is between -2 and 2 (or not computable). No effect (common/verdicts.md): t in the idea's direction +0.404 (below 1), 182 cases (30 needed).",
+  "reading": "Cases are bets (forecast rise of >= 2 points from its lowest level on its side since the last bet, 0 after a flat) on choppy-calm bars, the first one per 7-bar grid cell of each window, with a full 7-bar return inside the window; drift is the coin's mean 7-bar return on the non-overlapping grid of all its windows; t is clustered by UTC day with a G/(G-1) correction; top and bottom halves are the n//2 cases with the largest and smallest forecast (the middle case dropped when n is odd); a minimum count not reached gives 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1477,
+    "in_regime": 1477,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.404 (below 1), 182 cases (30 needed)",
+    "t_in_idea_direction": 0.4036604575926835,
+    "cases": 182
+  }
+}

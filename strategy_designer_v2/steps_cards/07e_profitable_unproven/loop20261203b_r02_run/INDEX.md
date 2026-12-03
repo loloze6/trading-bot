@@ -1,6 +1,8 @@
 039-01.b1_choppy-calm-swing-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 058-02.b1.b2.b1.b1_choppy-calm-range-position_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 063-01_choppy-calm-above-average-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+077-01.b1.b1.b2_largest-swing-scaled-rises-carry_1d: no ideas: The book earns from being long while XRP and ETH rose in 2020 (F1–F3), the coins' own drift in one period rather than any timing. None of the tested signals predicts a long-side move in choppy calm, at 7 or 14 days, by any look-back (F4–F6). The one graded effect found is a short-side continuation after falls (F7), which lies outside this research's long-only box and rests on only 6 to 13 cases.
+102-01_long-lower-shadow-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 102-02_close-far-above-low_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 102-03_absorbed-probe-below-range_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 103-01.b1_wide-day-lift-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
