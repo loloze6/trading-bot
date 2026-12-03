@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 3-bar return after the case minus the coin's mean 3-bar return, regressed on the case's forecast",
+    "value": 0.002912743345301366,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 2.0914608733369797
+    },
+    "threshold": "slope t >= 2 (with supporting check) confirms; t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return over all cases > 0",
+    "value": -0.0007440586890983147,
+    "passed": false
+  },
+  "counts": {
+    "cases": 651,
+    "distinct days": 453
+  },
+  "decided_by": "The slope's t is 2 or more but the supporting check fails (weighted mean excess return not above 0).",
+  "reading": "The situation is an up day read from prices (close > open, as the detector's drop = 0 and body > 0 rule), long side; a case is the first bar with forecast > 0 in each 3-bar grid cell counted from each window's first row, kept only when its 3-bar return lies inside the window; the coin's mean 3-bar return is over the non-overlapping grid samples of all its windows; the slope's t is a day-clustered (cases' score terms summed per day, G/(G-1) corrected) OLS t; the plan's 'fewer than 100 cases or 60 distinct days' minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1064,
+    "in_regime": 1064,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.091 (not below 1), 651 cases (30 needed)",
+    "t_in_idea_direction": 2.0914608733369797,
+    "cases": 651
+  }
+}

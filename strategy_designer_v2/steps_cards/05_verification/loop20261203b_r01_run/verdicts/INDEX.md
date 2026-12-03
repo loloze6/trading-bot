@@ -6,3 +6,4 @@
 103-02.b1_scaled-sharp-fall-rebound_1d: confirmed (fit: exact) [main: 0.000918652; slope t, day-clustered (cases on the same day summed) 2.03568; cases 1064, days 703, active bars 1073]
 103-02_down-day-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.000572484; slope t, cases summed per day 1.15608; down-day cases in the regime 1058, distinct days 698, forecast > 0 bars measured 1062, days in the regression 701]
 104-01_up-day-no-dip-rise_1d: no effect (fit: exact) [main: -0.00181853; Welch t -0.237832; cases 561, cases in top third 187, cases in bottom third 187]
+104-02_up-day-open-at-low_1d: inconclusive (fit: exact) [main: 0.00291274; OLS slope t, day-clustered 2.09146; cases 651, distinct days 453]
