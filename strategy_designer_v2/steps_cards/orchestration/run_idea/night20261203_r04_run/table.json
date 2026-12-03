@@ -834,5 +834,145 @@
         "seconds": 66.6
       }
     }
+  },
+  {
+    "idea": "064-01_falling-calm-stretch-keeps-falling",
+    "backtest": "064-01_falling-calm-stretch-keeps-falling_1d",
+    "parent": null,
+    "cost": 1.0185,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.80)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "064-01.c1_calm-stretch-falls-ten-days, 064-01.c2_calm-swing-scaled-fall-continues",
+      "7.g": "no ideas: I looked at 12 features of the bars, 2 horizons, weekdays, coins, windows and the period's age. None stood out once the cases of one day were taken together: the best was a 5-day fall continuing, at t -1.86, which disappears over 10 days. So no pattern here is strong enough to support an idea in falling calm markets on the short side."
+    },
+    "finished_at": "2026-12-03T02:03:05Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0831,
+        "seconds": 25.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 417.2
+      },
+      "step5_verdict": {
+        "usd": 0.1812,
+        "seconds": 35.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3532,
+        "seconds": 55.3
+      },
+      "step7_7.c": {
+        "usd": 0.401,
+        "seconds": 67.7
+      }
+    }
+  },
+  {
+    "idea": "081-01_falling-calm-high-close-fade",
+    "backtest": "081-01_falling-calm-high-close-fade_1d",
+    "parent": null,
+    "cost": 1.2999,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.33)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "081-01.c1_calm-downtrend-week-drop-high-close-fade, 081-01.c2_calm-downtrend-two-week-drop-fade",
+      "7.g": "no ideas: No pattern stands out from chance: the brief's close-location and decline-depth gradients do not hold, the one graded pattern (5-day fall continuation, p 0.04 after about 40 angles) repeats an idea the map already holds in falling calm short, and the regime's next-day move changes sign from year to year."
+    },
+    "finished_at": "2026-12-03T02:12:49Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.084,
+        "seconds": 25.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 415.0
+      },
+      "step5_verdict": {
+        "usd": 0.1781,
+        "seconds": 34.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3913,
+        "seconds": 60.9
+      },
+      "step7_7.c": {
+        "usd": 0.6465,
+        "seconds": 105.3
+      }
+    }
   }
 ]

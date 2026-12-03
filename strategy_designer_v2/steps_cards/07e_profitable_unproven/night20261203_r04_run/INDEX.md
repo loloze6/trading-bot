@@ -7,6 +7,7 @@
 050-01.b1_calm-downtrend-fall-continuation-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 060-02_falling-calm-low-to-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 064-01_falling-calm-stretch-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+081-01_falling-calm-high-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 086-02_down-up-volume-ratio-drift_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 096-01_close-near-mean-from-below_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
 096-02_rally-share-of-gap-fades_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

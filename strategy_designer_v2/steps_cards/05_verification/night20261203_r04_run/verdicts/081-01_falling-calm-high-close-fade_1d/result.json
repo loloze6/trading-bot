@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-direction excess return over coin drift (day-clustered t)",
+    "value": -0.0003942043344953022,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": -0.3309545326979898
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting check passes); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper minus lower |forecast| half mean short excess (Welch t > 0)",
+    "value": -0.0014801068432671767,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with short cases": 1147,
+    "short cases": 2895
+  },
+  "decided_by": "Main t between -2 and +2 (or not computable), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.331 (below 1), 1147 cases (30 needed).",
+  "reading": "Situation = raw close_loc > 0 (close above mid-range; prices used where the raw value is not recorded) on a short forecast; the coin's drift is the mean of all its within-window daily returns; the day-clustered t sums each day's deviations with a G/(G-1) correction; the median split puts |forecast| > median in the upper half and <= median in the lower; a day is the UTC date of the bar's timestamp; fewer than 30 distinct days is 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 2900,
+    "in_regime": 2900,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.331 (below 1), 1147 cases (30 needed)",
+    "t_in_idea_direction": -0.3309545326979898,
+    "cases": 1147
+  }
+}

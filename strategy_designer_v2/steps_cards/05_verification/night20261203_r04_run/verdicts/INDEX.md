@@ -7,6 +7,7 @@
 050-01.b1_calm-downtrend-fall-continuation-more-coins_1d: inconclusive (fit: exact) [main: 0.00553047; day-clustered t of the weighted mean 1.13805; grid cases with forecast below 0 1044, distinct days 395]
 060-02_falling-calm-low-to-close-fade_1d: no effect (fit: adapted) [main: -0.000258086; day-clustered t of the mean -0.150533; distinct case days 774, cases 1653]
 064-01_falling-calm-stretch-keeps-falling_1d: no effect (fit: exact) [main: 0.79698; OLS slope t 0.79698; grid cases 722, distinct days 243]
+081-01_falling-calm-high-close-fade_1d: no effect (fit: exact) [main: -0.000394204; day-clustered t of the mean -0.330955; distinct days with short cases 1147, short cases 2895]
 086-02_down-up-volume-ratio-drift_1d: no effect (fit: adapted) [main: 0.00858003; t of the weighted mean, one day's cases summed together 1.10684; short cases on distinct days 272, short grid cells 599, in-regime forecast = 0 grid cells 547]
 096-01_close-near-mean-from-below_1d: not observable (fit: exact) [main: None; grid cases 1146, stronger half cases 0, weaker half cases 1146, coins 12]
 096-02_rally-share-of-gap-fades_1d: no effect (fit: exact) [main: 0.0201126; OLS slope t 1.35347; non-overlapping in-regime cases 1146]
