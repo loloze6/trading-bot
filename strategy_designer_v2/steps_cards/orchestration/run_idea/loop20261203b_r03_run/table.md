@@ -20,23 +20,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 104-02_three-day-range-over-swing-rise | - | missing-components | - | - | - | - | 0.08 | 0.4 |
 | 103-03_wide-down-day-rebound | - | plan | no effect (-0.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-03.c1_wide-up-day-continues, 103-03.c2_wide-day-high-close; 7.g: no ideas: The tested width grade, the forecast, the prior returns, close location, volatility, weekday, year, coin and window show no pattern beyond chance; the one candidate, nearness to the 20-day high, fails across grid offsets, coins and windows and repeats ideas the regime map already holds in rising agitated long. | 1.16 | 11.3 |
 | 104-03_wide-three-day-fall-rebound | - | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-03.b1_wide-three-day-rise-continues; 7.g: 104-03.g1_wide-three-day-rise-continuation | 1.05 | 11.6 |
+| 103-04_wide-day-low-close-rise | - | plan | no effect (-0.81) | not profitable enough (failed: Calmar) | - | 7.c: 103-04.c1_wide-up-day-continues, 103-04.c2_wide-high-close-day-continues; 7.g: no ideas: Across range width, close location, 1-, 5- and 20-day returns, distance to the 20-day high and low, volatility, volume, weekday, year and coin, nothing stood out after counting how many angles I looked at. The only p < 0.05 pattern (nearness to the 20-day high, F3) disappears on the other grid offsets and is already held in this regime, so the brief's wide-day effect is not in this data. | 1.08 | 11.3 |
+| 104-04_wide-three-day-rise-continues | - | plan | inconclusive (+2.70) | not profitable enough (failed: Calmar) | - | 7.b: 104-04.b1_wide-three-day-rise-more-coins; 7.g: 104-04.g1_agitated-uptrend-volume-burst-continuation | 0.98 | 11.3 |
 
 ## Consumption
-16 ideas, 12.59 USD, 156.7 minutes in all.
+18 ideas, 14.65 USD, 179.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.40 | 7.2 |
-| step4_backtest | 0.00 | 101.7 |
-| step5_verdict | 2.26 | 7.9 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 2.59 | 8.2 |
+| step4_backtest | 0.00 | 118.1 |
+| step5_verdict | 2.62 | 9.1 |
+| step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.e | 0.42 | 1.4 |
+| step7_7.e | 0.42 | 1.5 |
 | step7_7.d | 1.01 | 3.0 |
-| step7_7.c | 1.17 | 3.3 |
+| step7_7.c | 1.56 | 4.3 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.g | 2.96 | 6.5 |
-| step7_7.b | 2.38 | 6.5 |
+| step7_7.g | 3.71 | 8.3 |
+| step7_7.b | 2.74 | 7.5 |
 | similarity_check | 0.00 | 0.3 |
 | common_record | 0.00 | 15.2 |
 | portfolio_update | 0.00 | 2.8 |

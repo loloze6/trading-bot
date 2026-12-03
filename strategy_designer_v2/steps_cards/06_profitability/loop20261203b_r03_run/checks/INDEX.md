@@ -8,5 +8,7 @@
 103-02.d3_wide-day-ten-day-hold_1d: not profitable enough [Sharpe 0.8087; Sharpe minus holding's Sharpe 0.7363; Calmar 0.7279]
 103-02_range-over-return-swing-rise_1d: not profitable enough [Sharpe 0.5888; Sharpe minus holding's Sharpe 0.5163; Calmar 0.4618]
 103-03_wide-down-day-rebound_1d: not profitable enough [Sharpe 0.07145; Sharpe minus holding's Sharpe -0.0009943; Calmar -0.08689]
+103-04_wide-day-low-close-rise_1d: not profitable enough [Sharpe 0.4158; Sharpe minus holding's Sharpe 0.3434; Calmar 0.2304]
 104-01_wide-three-day-range-rise_1d: not profitable enough [Sharpe 0.5969; Sharpe minus holding's Sharpe 0.5244; Calmar 0.4877]
 104-03_wide-three-day-fall-rebound_1d: not profitable enough [Sharpe -0.0231; Sharpe minus holding's Sharpe -0.09554; Calmar -0.1295]
+104-04_wide-three-day-rise-continues_1d: not profitable enough [Sharpe 0.6645; Sharpe minus holding's Sharpe 0.592; Calmar 0.5156]

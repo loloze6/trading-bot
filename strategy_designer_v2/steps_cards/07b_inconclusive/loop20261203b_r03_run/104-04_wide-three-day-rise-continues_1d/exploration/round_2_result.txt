@@ -1,0 +1,29 @@
+## slopes on up3 ra grid (corr col = mean x for halves)
+    h        var   n   slope_t      corr  t_mean_daycl
+0   3       mult  95  2.573936  0.257877           NaN
+1   3         fc  95  2.069662  0.209836           NaN
+2   3       ret3  95  3.283819  0.322341           NaN
+3   3      ret3n  95  3.278157  0.321843           NaN
+4   3        loc  95 -0.782719 -0.080898           NaN
+5   3  mult>=med  48       NaN  0.029579      1.631375
+6   3   mult<med  47       NaN  0.003711      0.258844
+7   5       mult  56  1.612588  0.214345           NaN
+8   5         fc  56  1.460230  0.194901           NaN
+9   5       ret3  56  0.578163  0.078436           NaN
+10  5      ret3n  56  1.197580  0.160848           NaN
+11  5        loc  56 -0.108160 -0.014717           NaN
+12  5  mult>=med  28       NaN  0.044006      2.020709
+13  5   mult<med  28       NaN  0.027923      0.737595
+
+## multireg x5 ~ mult + ret3n (std)
+           beta         t
+const  0.035965  1.795146
+mult   0.036864  1.068740
+ret3n -0.005627 -0.163146
+
+## x5 by ret3n tercile
+        n   mean_x5  mean_mult  mean_ret3n
+ret3n                                     
+0      19  0.034976   1.309001    0.283724
+1      18  0.019629   1.822348    0.827048
+2      19  0.052429   2.685826    2.365583

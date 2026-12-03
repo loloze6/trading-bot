@@ -1,3 +1,4 @@
+087-01.b1_scaled-burst-continues-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 087-02_agitated-push-off-low-continues_1d: plan (fit: adapted) [LTC, ETH, XMR, INJ, GRT, DOGE, XRP, TRX, 1d, folds A, B, C, D]
 102-01_closeness-to-mean-in-swings_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 102-02_pullback-share-toward-mean_1d: missing-components: The idea's measure is a ratio, (20-day high − close) / (20-day high − 200-day SMA). The catalogue has each [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
@@ -15,3 +16,4 @@
 104-01_wide-three-day-range-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-02_three-day-range-over-swing-rise_1d: missing-components: The idea needs (max high − min low over the last 3 bars) / close, divided by the 20-day std [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-03_wide-three-day-fall-rebound_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+104-04_wide-three-day-rise-continues_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
