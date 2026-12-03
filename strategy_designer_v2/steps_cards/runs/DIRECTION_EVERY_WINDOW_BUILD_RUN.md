@@ -30,7 +30,7 @@ the score; the same rule read on them alone is shown beside, for reading.
 analysis's twelve rows, which are now read on every window. One rule for both.
 
 ## Reading
-**(a) Tests:** see "Tests" below.
+**(a) Tests:** 338 passed, 0 failed (below).
 
 **(b) v8** (15 strategies, weak windows w12, w18, w21, w28, w30, w31), rerun into a scratch folder
 (`analyse_portfolio.py v8 --out ...`), not into `portfolio_analysis/v8/` (unchanged). `direction_every_window/proof.py`,
@@ -94,4 +94,6 @@ agitated short, r02 choppy calm short, r03 rising calm short, r04 falling calm s
 - A short's or a long's funding cost is not in the need (holding's return is close to close), as before.
 
 ## Tests
-See below (filled when the suite ends).
+The cards' tests (pinned venv built from `trading-bot/requirements.txt`): **338 passed**, 0 failed (`pytest -q
+strategy_designer_v2/steps_cards`, 6 min 24 s); of them new: 2 in `test_analyse_portfolio.py` (the need on every window
+with the weak windows beside, on a hand-made drifting coin; the all-negative case and the ties on every window).
