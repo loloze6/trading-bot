@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess next-day return on forecast (forecast > 0 bars, pooled)",
+    "value": 0.0005724842301662773,
+    "statistic": {
+      "name": "slope t, cases summed per day",
+      "value": 1.156077674526803
+    },
+    "threshold": "slope t >= 2 confirms (with top-third mean > 0); t <= -2 rejects; between is inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third forecast mean excess next-day return > 0",
+    "value": 0.008427977373261834,
+    "passed": true
+  },
+  "counts": {
+    "down-day cases in the regime": 1058,
+    "distinct days": 698,
+    "forecast > 0 bars measured": 1062,
+    "days in the regression": 701
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation check on active bars whose prior close is in the same window (a window's first bar is left out); main measure on all forecast > 0 bars with a next close in the window, excess return against the coin's mean next-day return over all its windows, slope t with residual scores summed per UTC day (clustered, G/(G-1) correction); cases counted as those bars that are down days with regime_trend 'choppy' and regime_agitation 'agitated'; top third = forecast at or above its 2/3 quantile.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1071,
+    "in_regime": 1071,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.156 (not below 1), 1058 cases (30 needed)",
+    "t_in_idea_direction": 1.156077674526803,
+    "cases": 1058
+  }
+}
