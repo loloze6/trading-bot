@@ -37,7 +37,6 @@ IchimokuCloudSlopeComponent,7,10,price,,move,by sign,+1,,,,one rule,how the Ichi
 RsiMidlineAgeComponent,7,0,price,,move,by sign,+1,,,,one rule,"how long the RSI has stayed on its side of 50, signed"
 FailedBreakoutDepthComponent,6,1,price,source=high:+price,failed_break,reversal,0,,,failed breakout,one rule,how far the close fell back after breaking a recent high
 CloseOffMidRangeInUsualMovesComponent,6,0,price,,level,by sign,+1,,,,one rule,"the close against the bar's middle, in usual moves"
-FallCloseLocationComponent,6,0,price,,move,by sign,-1,,,,several rules combined,today's fall times how low the close sits in the bar
 IchimokuCloudWidthComponent,6,0,price,,agitation,none (no direction),0,,,,one rule,the thickness of the Ichimoku cloud
 RiseTimesRangeMultipleComponent,6,0,price,,move,by sign,+1,side=down|below:-1; side=up|above:+1,,,several rules combined,a rise times today's range against its average
 VolatilityRatioToAverageComponent,5,21,price,,agitation,none (no direction),0,,,,one rule,the swing now against its recent average
@@ -145,3 +144,4 @@ VarianceRatioComponent,0,0,price,,trend_strength,none (no direction),0,,,,one ru
 VolatilityRankedFallComponent,0,0,price,,move,by sign,-1,,,,several rules combined,today's fall in usual moves times the rank of today's swing
 VolumeExpansionHedgeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,on/off: up bars on below-average volume
 WhaleLargeTradeImbalanceComponent,0,0,trades and the order book,,flow,flow and liquidity,+1,,,,one rule,signed share of large trades' notional held for several bars (a trades feed)
+FallCloseLocationComponent,0,0,price,,move,by sign,+1,,,,several rules combined,the day's rise in usual one-bar moves (clipped at 0) times how near the close is to the day's high

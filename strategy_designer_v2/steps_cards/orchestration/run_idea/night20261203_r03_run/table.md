@@ -12,20 +12,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 098-02_up-day-high-close-giveback | - | plan | no effect (-0.67) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-02.c1_calm-uptrend-high-close-fade, 098-02.c2_high-close-give-back-three-days; 7.g: 098-02.g1_calm-uptrend-high-close-fade, 098-02.g2_light-volume-high-close-fade | 1.12 | 10.2 |
 | 098-03_scaled-rise-two-day-giveback | - | plan | no effect (-0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-03.c1_calm-uptrend-high-close-giveback, 098-03.c2_no-shadow-close-two-day-fade; 7.g: 098-03.g1_calm-uptrend-high-close-giveback, 098-03.g2_wide-day-high-close-fade | 1.25 | 10.5 |
 | 058-02.g1.g1_rising-calm-dip-continues | 058-02.g1_choppy-agitated-dip-continues | plan | no effect (-0.05) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 058-02.g1.g1.c1_deep-20-day-slide-continues, 058-02.g1.g1.c2_rising-calm-dip-continues-10-days; 7.g: 058-02.g1.g1.g2_deep-calm-pullback-slides-further | 1.26 | 10.3 |
+| 098-02.g1_calm-uptrend-high-close-fade | 098-02_up-day-high-close-giveback | plan | no effect (-0.94) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-02.g1.c1_calm-uptrend-up-day-high-close-fade, 098-02.g1.c2_calm-uptrend-high-close-three-day-fade; 7.g: 098-02.g1.g1_narrow-day-high-close-fade, 098-02.g1.g2_thin-volume-high-close-fade | 1.05 | 10.5 |
+| 099-01_close-location-two-day-fade | - | plan | inconclusive (-1.20) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 099-01.b1_high-close-fade-more-coins; 7.g: 099-01.g1_weak-week-high-close-fade | 1.08 | 10.1 |
 
 ## Consumption
-8 ideas, 7.05 USD, 62.6 minutes in all.
+10 ideas, 9.18 USD, 83.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.69 | 3.6 |
-| step4_backtest | 0.00 | 40.8 |
-| step5_verdict | 1.16 | 4.0 |
+| step3_plan | 0.86 | 4.4 |
+| step4_backtest | 0.00 | 54.5 |
+| step5_verdict | 1.52 | 5.1 |
 | step6_check | 0.00 | 0.2 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 2.30 | 5.9 |
+| step7_7.g | 3.14 | 8.5 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 0.00 | 0.1 |
+| step7_7.b | 0.37 | 1.0 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.c | 2.90 | 7.8 |
+| step7_7.c | 3.29 | 9.0 |

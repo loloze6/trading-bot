@@ -1,5 +1,7 @@
 058-02.g1.g1_rising-calm-dip-continues_1d: 1 ideas, 1 discoveries (3 explorations)
 096-02_large-fall-against-swing-continues_1d: 0 ideas, 1 discoveries (2 explorations)
 097-01_return-swing-widening-precedes-decline_1d: 0 ideas, 1 discoveries (2 explorations)
+098-02.g1_calm-uptrend-high-close-fade_1d: 2 ideas (2 explorations)
 098-02_up-day-high-close-giveback_1d: 2 ideas (2 explorations)
 098-03_scaled-rise-two-day-giveback_1d: 2 ideas (2 explorations)
+099-01_close-location-two-day-fade_1d: 1 ideas (2 explorations)
