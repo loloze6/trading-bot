@@ -118,3 +118,11 @@ tolerance (0.0005 a day, 0.005 in total). Recomputed on the two runs:
 |---|---|---|---|
 | Test 1 | 483 days; daily max 0.000051; cumulative 30.70 % vs 30.60 % (0.09 point) | 25.16 % vs 23.94 % | **pass** (P1, P2, P3) |
 | Test 2 | 486 days; daily max 0.000047; cumulative 30.88 % vs 30.81 % (0.07 point) | 25.33 % vs 24.12 % | P2, P3 pass; P1's 3 records written `1000.0`: fixed, its parallel rerun to confirm |
+
+## Test 2 rerun in parallel (4 workers), 19 minutes (hour by hour: 67): `live_runs/test2p_v8_12coins_w27-w30/`
+- The 3 records written `1000.0` are now byte-identical to the engine's: **180 of 180 records byte-identical**.
+- Against the hour-by-hour run, file by file: 203 of 209 files identical; 6 differ: the 3 records (the `1000` writing)
+  and `scales.csv`, `coins.csv`, `account.csv`, whose values differ by at most 0.00000000001 USD. Cause: the
+  hour-by-hour run started before two fixes of the day (the account's position rounded after each fill, the record's
+  start written `1000`), the parallel run has both; so this comparison mixes two code versions. A clean comparison
+  (the hour-by-hour run again, with today's code) is running: `live_runs/test2s_v8_12coins_w27-w30/`.
