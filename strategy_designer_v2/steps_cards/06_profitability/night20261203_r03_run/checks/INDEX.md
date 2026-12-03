@@ -19,3 +19,4 @@
 100-01_scaled-fall-weeks-decline_1d: not profitable enough [Sharpe -1.429; Sharpe minus holding's Sharpe -2.347; Calmar -0.8241]
 100-02_recovered-fall-weeks-decline_1d: not profitable enough [Sharpe 0.7355; Sharpe minus holding's Sharpe -0.1823; Calmar 0.7764]
 100-03_post-rebound-weeks-slide_1d: not profitable enough [Sharpe -1.388; Sharpe minus holding's Sharpe -2.306; Calmar -0.7998]
+101-01_slip-from-high-weeks-decline_1d: not profitable enough [Sharpe -1.284; Sharpe minus holding's Sharpe -2.202; Calmar -0.7157]

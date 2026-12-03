@@ -1,0 +1,45 @@
+## rc slope: raw depth vs forecast, clustered
+                     n  days     slope  t_clustered      corr
+h10 raw depth     72.0  42.0 -0.025756    -3.457877 -0.333094
+h10 abs forecast  72.0  42.0 -0.004413    -2.075217 -0.265753
+h20 raw depth     33.0  20.0 -0.059689    -2.872404 -0.416514
+h20 abs forecast  33.0  20.0 -0.007045    -1.066080 -0.206501
+
+## rc h20 corr depth vs absfc
+0.865922255409362
+
+## rc by depth group
+    h      group   n  days  mean_adj         t  share_neg
+0  10   depth<=2  47    31  0.034387  2.143531   0.382979
+1  10  depth 2-3  13    12 -0.014028 -0.373837   0.615385
+2  10    depth>3  12    10 -0.074301 -2.753133   0.833333
+3  10    depth>2  25    19 -0.042959 -1.808704   0.720000
+4  20   depth<=2  20    14  0.071261  1.695868   0.450000
+5  20  depth 2-3   6     6  0.053445  0.346148   0.666667
+6  20    depth>3   7     5 -0.190141 -2.658675   0.857143
+7  20    depth>2  13     9 -0.077717 -0.916527   0.769231
+
+## rc h10 depth>2 by coin
+        size      mean
+coin                  
+ADAUSD     3  0.035182
+BTCUSD     8 -0.027267
+ETHUSD    10 -0.081009
+XMRUSD     2 -0.181567
+ZECUSD     2  0.105914
+
+## rc h20 depth>3 by coin
+        size      mean
+coin                  
+ADAUSD     1  0.074289
+BTCUSD     2 -0.167801
+ETHUSD     3 -0.219606
+XMRUSD     1 -0.410858
+
+## rc h20 by abs forecast bin
+                n  mean_adj  mean_depth
+fbin                                   
+(-0.01, 5.0]    7  0.091897    0.089871
+(5.0, 10.0]    10 -0.021772    1.297196
+(10.0, 15.0]    5  0.133494    1.805522
+(15.0, 20.01]  11 -0.061648    3.888472

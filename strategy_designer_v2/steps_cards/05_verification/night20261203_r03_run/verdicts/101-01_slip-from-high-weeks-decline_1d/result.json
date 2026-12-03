@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted 20-bar return on abs(forecast)",
+    "value": -0.011263507402079915,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": -1.3317623070020979
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 (and supporting mean < 0); reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 20-bar return of cases with forecast <= -10",
+    "value": -0.020710469607987284,
+    "passed": true
+  },
+  "counts": {
+    "cases": 124,
+    "distinct days": 56,
+    "supporting cases (forecast <= -10)": 74
+  },
+  "decided_by": "The slope's t lies between -2 and +2, which the plan rules inconclusive.",
+  "reading": "Cases are grid bars (positions 0, 20, 40, ... of each window) with forecast < 0 and a 20-bar forward return inside the window, with no extra regime filter; the drift is the coin's mean grid 20-bar return over all its windows; 'cases of one day pooled' is read as an OLS slope with standard errors clustered by UTC day; the plan's minimum counts unmet give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2498,
+    "in_regime": 2498,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.332 (not below 1), 74 cases (30 needed)",
+    "t_in_idea_direction": 1.3317623070020979,
+    "cases": 74
+  }
+}

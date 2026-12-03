@@ -19,3 +19,4 @@
 100-01_scaled-fall-weeks-decline_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 100-02_recovered-fall-weeks-decline_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 100-03_post-rebound-weeks-slide_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+101-01_slip-from-high-weeks-decline_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]

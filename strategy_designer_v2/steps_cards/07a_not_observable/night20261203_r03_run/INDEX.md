@@ -19,3 +19,4 @@
 100-01_scaled-fall-weeks-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 100-02_recovered-fall-weeks-decline_1d: no ideas: The plan needs 30 cases on 30 distinct days, but every available coin over folds A to D on any bar size would give only about 7 to 19, since a large fall in a rising calm market closes in the upper half of its range only about once per 5,000 coin-days (F1, F2, F6, F7).
 100-03_post-rebound-weeks-slide_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+101-01_slip-from-high-weeks-decline_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

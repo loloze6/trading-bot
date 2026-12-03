@@ -1,5 +1,6 @@
 058-02.g1.g1_rising-calm-dip-continues_1d: 1 ideas, 1 discoveries (3 explorations)
 096-02.c1_shock-decline-over-weeks_1d: 0 ideas, 2 discoveries (2 explorations)
+096-02.c2_calm-uptrend-ten-day-slide-continues_1d: 2 ideas, 1 discoveries (2 explorations)
 096-02_large-fall-against-swing-continues_1d: 0 ideas, 1 discoveries (2 explorations)
 097-01_return-swing-widening-precedes-decline_1d: 0 ideas, 1 discoveries (2 explorations)
 097-02_range-widening-precedes-decline_1d: no ideas: Across the 12 bar features, the weekday, the coin, the year and the stretch-by-widening split, no short-side pattern in rising calm markets stood out from chance. The best one, a large one-day fall continuing (t -1.91), is weaker than what 12 angles produce by luck.
@@ -17,3 +18,4 @@
 100-01_scaled-fall-weeks-decline_1d: 1 ideas (2 explorations)
 100-02_recovered-fall-weeks-decline_1d: 3 ideas (2 explorations)
 100-03_post-rebound-weeks-slide_1d: 0 ideas, 1 discoveries (2 explorations)
+101-01_slip-from-high-weeks-decline_1d: 1 ideas, 1 discoveries (2 explorations)

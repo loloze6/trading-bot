@@ -24,20 +24,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 100-01_scaled-fall-weeks-decline | - | plan | no effect (-0.55) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 100-01.c1_delayed-slide-after-large-fall; 7.g: 100-01.g1_calm-uptrend-swing-awakening-fade | 1.18 | 10.4 |
 | 100-02_recovered-fall-weeks-decline | - | plan | not observable (+2.53) | not profitable enough (failed: Sharpe minus holding's Sharpe, Trades per day) | - | 7.a: no ideas: The plan needs 30 cases on 30 distinct days, but every available coin over folds A to D on any bar size would give only about 7 to 19, since a large fall in a rising calm market closes in the upper half of its range only about once per 5,000 coin-days (F1, F2, F6, F7).; 7.g: 100-02.g1_calm-uptrend-fall-short-week, 100-02.g2_calm-uptrend-deep-pullback-continues, 100-02.g3_calm-uptrend-volatility-rise-fades | 0.98 | 10.7 |
 | 100-03_post-rebound-weeks-slide | - | plan | no effect (-0.31) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 100-03.c1_large-fall-month-long-slide; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.09 | 10.3 |
+| 096-02.c2_calm-uptrend-ten-day-slide-continues | 096-02_large-fall-against-swing-continues | plan | no effect (+0.92) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 096-02.c2.c1_calm-shock-delayed-decline; 7.g: 096-02.c2.g2_calm-uptrend-wide-day-decline, 096-02.c2.g3_calm-uptrend-swing-expansion-decline | 1.21 | 10.9 |
+| 101-01_slip-from-high-weeks-decline | - | plan | inconclusive (-1.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 101-01.b1_slip-from-high-more-coins, 101-01.b2_deep-slip-ten-day-decline; 7.g: 101-01.g2_peak-slip-shortfall-ten-days | 1.08 | 9.9 |
 
 ## Consumption
-20 ideas, 23.54 USD, 207.9 minutes in all.
+22 ideas, 25.83 USD, 228.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.05 | 11.3 |
-| step4_backtest | 0.00 | 136.3 |
-| step5_verdict | 3.83 | 12.9 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.22 | 12.2 |
+| step4_backtest | 0.00 | 149.7 |
+| step5_verdict | 4.22 | 14.3 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 8.17 | 22.1 |
+| step7_7.g | 9.05 | 24.7 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 1.44 | 4.3 |
+| step7_7.b | 1.84 | 5.4 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.a | 0.21 | 0.8 |
-| step7_7.c | 6.83 | 18.9 |
+| step7_7.c | 7.29 | 20.1 |

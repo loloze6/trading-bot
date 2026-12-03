@@ -19,3 +19,4 @@
 100-01_scaled-fall-weeks-decline_1d: no effect (fit: adapted) [main: -0.0166453; t of the mean, cases of one day summed -0.554279; separate days with cases 119, cases 171]
 100-02_recovered-fall-weeks-decline_1d: not observable (fit: adapted) [main: 0.0746752; t of the mean, cases clustered by day 2.52938; cases 5, distinct days 4]
 100-03_post-rebound-weeks-slide_1d: no effect (fit: adapted) [main: -0.00608062; t clustered by day -0.30953; cases 187, distinct case days 141]
+101-01_slip-from-high-weeks-decline_1d: inconclusive (fit: exact) [main: -0.0112635; OLS slope t, day-clustered -1.33176; cases 124, distinct days 56, supporting cases (forecast <= -10) 74]
