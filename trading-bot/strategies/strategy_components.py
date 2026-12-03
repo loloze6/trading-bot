@@ -2472,55 +2472,104 @@ class RangeCompressionRatioComponent(SubStrategyComponent):
 
 class LowerWickComponent(SubStrategyComponent):
     """
-    The current bar's lower wick (the part of the bar below its body), relative to a base, on every bar:
+    The bar's lower shadow, against a range base or the price:
 
-        wick[t] = min(open[t], close[t]) - low[t]
-        relative_to "range" (default): raw_value = wick[t] / (high[t] - low[t]); 0.0 when high[t] == low[t]
-        relative_to "close":           raw_value = wick[t] / close[t] x 100   (percent of price)
+        W = min(open[t], close[t]) - low[t]
+        relative_to = "range" (default):
+            B = mean(high[i] - low[i]) over i = t - exclude_current - base_period + 1 .. t - exclude_current
+                exclude_current 0 (default): bars t-base_period+1 .. t, bar t included
+                exclude_current 1:           bars t-base_period .. t-1, bar t excluded
+            raw_value = W / B, 0.0 when B = 0
+            base_period 1, exclude_current 0 (defaults): B = high[t] - low[t], the original output, unchanged
+            base_period 20, exclude_current 0: W / mean(high[i] - low[i], i = t-19 .. t)
+        relative_to = "close":
+            raw_value = W / close[t] x 100 (base_period and exclude_current are not read)
 
-    Graded and non-negative on real bars: 0 when the body's bottom is the bar's low (no lower wick), growing
-    continuously as the low sits further below the body ("range": up to 1, the whole range below the body). No
-    direction. One measure, the lower wick; the setting is its base (merged on 2026-11-17 from LowerWickShareComponent
-    and LowerWickPercentComponent, the operator's rule: one component per measure, its base a setting).
+    Range and sign: never negative on real bars; no direction. "range" at the defaults is 0 to 1; with
+    base_period above 1 it is 0 and up, at most base_period with exclude_current 0 (the mean includes bar t's
+    range), unbounded above with exclude_current 1. "close" is 0 and up. 0 when the bar has no lower shadow,
+    growing linearly as the shadow lengthens.
+    Warm-up: base_period + exclude_current rows with "range" (1 at the defaults), 1 row with "close".
+    NaN: a NaN open, high, low or close on bar t, or a NaN high or low in the base rows, gives NaN. With "close",
+    a close[t] not above 0 gives NaN (never on real bars). B = 0 reads 0.0.
 
-    Warm-up: 1 bar (bar t itself). NaN: a NaN open, high, low or close on bar t gives NaN, never a number. A missing
-    column raises. A `relative_to` other than "range" or "close" raises when the component is built.
+    WHY THIS CANNOT LEAK: it reads the open, high, low and close of bar t (the last row of data) and, with
+    "range", the high and low of the base rows t-exclude_current-base_period+1 .. t-exclude_current, all at or
+    before bar t; no later row exists in data.
 
-    WHY THIS CANNOT LEAK: it reads only the `open`, `high`, `low` and `close` of the last row of the data (bar t), all
-    known at bar t's close; no earlier or later row is used.
+    Building the component raises for a relative_to other than "range" or "close", a base_period that is not an
+    integer >= 1, or an exclude_current other than 0 or 1.
     """
 
     def __init__(self, name="LowerWick", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.relative_to = str(self.parameters.get("relative_to", "range"))
-        if self.relative_to not in ("range", "close"):
-            raise ValueError(f"LowerWickComponent: relative_to must be 'range' or 'close', got {self.relative_to!r}")
+        rt = self.parameters.get("relative_to", "range")
+        if rt not in ("range", "close"):
+            raise ValueError(f"LowerWickComponent: relative_to must be 'range' or 'close', got {rt!r}")
+        self.relative_to = rt
+        bp = self.parameters.get("base_period", 1)
+        if isinstance(bp, bool):
+            raise ValueError(f"LowerWickComponent: base_period must be an integer >= 1, got {bp!r}")
+        try:
+            bp_int = int(bp)
+        except (TypeError, ValueError):
+            raise ValueError(f"LowerWickComponent: base_period must be an integer >= 1, got {bp!r}")
+        if bp_int != bp or bp_int < 1:
+            raise ValueError(f"LowerWickComponent: base_period must be an integer >= 1, got {bp!r}")
+        self.base_period = bp_int
+        ex = self.parameters.get("exclude_current", 0)
+        if isinstance(ex, bool):
+            ex = int(ex)
+        if ex not in (0, 1):
+            raise ValueError(f"LowerWickComponent: exclude_current must be 0 or 1, got {ex!r}")
+        self.exclude_current = int(ex)
         self._raw_value = 0.0
 
-    def update(self, data: pd.DataFrame):
+    def update(self, data):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        row = data.iloc[-1]
-        o, h, l, c = (float(row[k]) for k in ("open", "high", "low", "close"))
-        if np.isnan(o) or np.isnan(h) or np.isnan(l) or np.isnan(c):
-            value = float("nan")
-        elif self.relative_to == "range":
-            rng = h - l
-            value = (min(o, c) - l) / rng if rng > 0 else 0.0
-        else:
-            value = (min(o, c) - l) / c * 100.0 if c != 0 else float("nan")
-        self._raw_value = float(value)
+        o = float(data["open"].iloc[-1])
+        h = float(data["high"].iloc[-1])
+        lo = float(data["low"].iloc[-1])
+        c = float(data["close"].iloc[-1])
+        if np.isnan(o) or np.isnan(h) or np.isnan(lo) or np.isnan(c):
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        w = min(o, c) - lo
+        if self.relative_to == "close":
+            if not c > 0:
+                self._raw_value = float("nan")
+            else:
+                self._raw_value = float(w / c * 100.0)
+            self.confidence = 1.0
+            self.debug_info = {"wick": w, "close": c}
+            return
+        n = len(data)
+        stop = n - self.exclude_current
+        start = stop - self.base_period
+        highs = data["high"].iloc[start:stop].astype(float).to_numpy()
+        lows = data["low"].iloc[start:stop].astype(float).to_numpy()
+        if np.isnan(highs).any() or np.isnan(lows).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        b = float(np.sum(highs - lows)) / self.base_period
+        self._raw_value = 0.0 if b == 0 else float(w / b)
         self.confidence = 1.0
-        self.debug_info = {'open': o, 'high': h, 'low': l, 'close': c, 'relative_to': self.relative_to}
+        self.debug_info = {"wick": w, "base_range": b, "base_period": self.base_period,
+                           "exclude_current": self.exclude_current}
 
-    def is_ready(self) -> bool:
+    def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self) -> int:
-        return 1
+    def get_required_periods(self):
+        if self.relative_to == "close":
+            return 1
+        return self.base_period + self.exclude_current
 
 
 class CloseLocationInRangeComponent(SubStrategyComponent):
@@ -5197,63 +5246,66 @@ class TouchWeightedSupportBreakDepthComponent(SubStrategyComponent):
 
 class VolatilityScaledDistanceFromHighComponent(SubStrategyComponent):
     """
-    Distance of the close from a window extreme, in usual one-bar moves, on every bar:
+    Distance of the close from a window extreme, in usual one-bar moves or in percent:
 
-        window = bars t-period .. t-1          (exclude_current 1, default: bar t excluded)
-                 bars t-period+1 .. t          (exclude_current 0: bar t included)
-        values = close                         (source "close", default)
-                 high column / low column      (source "high": the bar's extreme on the `extreme` side)
-        R = max(values over window)            (extreme "high", default)
-            min(values over window)            (extreme "low")
+        R = max (extreme "high") or min (extreme "low") of X over
+            bars t-period .. t-1     (exclude_current 1, default; bar t excluded)
+            bars t-period+1 .. t     (exclude_current 0; bar t included)
+        X = close (source "close", default), or the bar's extreme on the `extreme` side
+            (source "high": the high column for "high", the low column for "low")
         D = R (base "level", default) or close[t] (base "close")
-        s = std (ddof 1) of close[j] / close[j-1] - 1, j = t-vol_period+1 .. t (bar t's return included)
-        raw_value = (close[t] - R) / D / s,    0.0 when s = 0
+        s = std (ddof 1) of the vol_period one-bar returns close[j] / close[j-1] - 1, j = t-vol_period+1 .. t
+        scale "usual_moves" (default): raw_value = (close[t] - R) / D / s   (0 when s = 0)
+        scale "percent":               raw_value = (close[t] - R) / D x 100
 
-    With period 1, vol_period 30, source "high", exclude_current 0, base "close", extreme "low":
-    (close[t] - low[t]) / close[t] / s30, which is 0 with the close at the day's low and grows linearly as the
-    close stands above it.
-    Range and sign: unbounded, signed; 0 at R, positive above it, negative below it. With exclude_current 0 the
-    extreme "high" reading is never positive and the extreme "low" reading is never negative on real bars.
-    Graded. The defaults (extreme "high") are the original output, unchanged.
-    Warm-up: max(period + exclude_current, vol_period + 1) rows, bar t included.
-    NaN: a NaN in any value read gives NaN. An R, a return base close, or (base "close") a close[t] that is not
-    above 0 gives NaN. s = 0 gives 0.0.
-    Building raises for period < 1, vol_period < 2, source other than "close"/"high", exclude_current not 0/1,
-    base other than "level"/"close", and extreme other than "high"/"low".
+    With period 1, source "high", exclude_current 0, base "close", extreme "high", scale "percent":
+    (close[t] - high[t]) / close[t] x 100, from -100 to 0. It is 0 with the close at the day's high and grows
+    more negative as the close sits further below it. negate gives the positive reading.
+    Range: unbounded and signed. It is 0 at R, positive above it and negative below it.
+    Warm-up: max(period + exclude_current, vol_period + 1) with "usual_moves"; period + exclude_current with
+    "percent". Bar t is included.
+    NaN: a NaN in any value read gives NaN. An R, a return base close or (with base "close") a close[t] that is
+    not above 0 gives NaN. s = 0 gives 0.
+    The defaults (scale "usual_moves") give the original output, unchanged.
 
-    WHY THIS CANNOT LEAK: it reads only the rows up to and including bar t (the last row of data): the closes of
-    the last vol_period + 1 rows, and the close/high/low values of the window rows, which end at bar t at the latest.
+    WHY THIS CANNOT LEAK: it reads only the rows up to and including bar t (the last row of data): close, plus
+    high or low over at most the last period + exclude_current rows and closes over at most the last
+    vol_period + 1 rows.
     """
 
-    def __init__(self, name="VolScaledDistFromExtreme", weight=1.0, parameters=None):
+    def __init__(self, name="VolScaledDistFromHigh", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        p = self.parameters
-        self.period = int(p.get("period", 20))
+        self.period = int(self.parameters.get("period", 20))
         if self.period < 1:
             raise ValueError(f"VolatilityScaledDistanceFromHighComponent: period must be >= 1, got {self.period}")
-        self.vol_period = int(p.get("vol_period", 20))
+        self.vol_period = int(self.parameters.get("vol_period", 20))
         if self.vol_period < 2:
             raise ValueError(
                 f"VolatilityScaledDistanceFromHighComponent: vol_period must be >= 2, got {self.vol_period}")
-        self.source = p.get("source", "close")
+        self.source = self.parameters.get("source", "close")
         if self.source not in ("close", "high"):
             raise ValueError(
                 f"VolatilityScaledDistanceFromHighComponent: source must be 'close' or 'high', got {self.source!r}")
-        ex = p.get("exclude_current", 1)
+        ex = self.parameters.get("exclude_current", 1)
         if isinstance(ex, bool):
             ex = int(ex)
         if ex not in (0, 1):
             raise ValueError(
                 f"VolatilityScaledDistanceFromHighComponent: exclude_current must be 0 or 1, got {ex!r}")
         self.exclude_current = int(ex)
-        self.base = p.get("base", "level")
+        self.base = self.parameters.get("base", "level")
         if self.base not in ("level", "close"):
             raise ValueError(
                 f"VolatilityScaledDistanceFromHighComponent: base must be 'level' or 'close', got {self.base!r}")
-        self.extreme = p.get("extreme", "high")
+        self.extreme = self.parameters.get("extreme", "high")
         if self.extreme not in ("high", "low"):
             raise ValueError(
                 f"VolatilityScaledDistanceFromHighComponent: extreme must be 'high' or 'low', got {self.extreme!r}")
+        self.scale = self.parameters.get("scale", "usual_moves")
+        if self.scale not in ("usual_moves", "percent"):
+            raise ValueError(
+                "VolatilityScaledDistanceFromHighComponent: scale must be 'usual_moves' or 'percent', "
+                f"got {self.scale!r}")
         self._raw_value = 0.0
 
     def update(self, data):
@@ -5262,44 +5314,53 @@ class VolatilityScaledDistanceFromHighComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        close = data["close"].astype(float).to_numpy()
-        n = len(close)
-        t = n - 1
+        n = len(data)
+        close = data["close"].astype(float)
         if self.exclude_current == 1:
-            lo, hi = t - self.period, t
+            start, stop = n - 1 - self.period, n - 1
         else:
-            lo, hi = t - self.period + 1, t + 1
+            start, stop = n - self.period, n
         if self.source == "close":
-            col = close
+            col = "close"
         else:
-            col = data["high" if self.extreme == "high" else "low"].astype(float).to_numpy()
-        win = col[lo:hi]
-        rc = close[n - self.vol_period - 1:]
-        c = close[t]
-        if np.isnan(win).any() or np.isnan(rc).any():
+            col = "high" if self.extreme == "high" else "low"
+        win = data[col].astype(float).iloc[start:stop]
+        c_t = float(close.iloc[-1])
+        if win.isna().any() or np.isnan(c_t):
             self._raw_value = float("nan")
             self.confidence = 1.0
             return
         R = float(win.max()) if self.extreme == "high" else float(win.min())
-        bases = rc[:-1]
-        if not R > 0 or not (bases > 0).all() or (self.base == "close" and not c > 0):
+        D = R if self.base == "level" else c_t
+        if not R > 0 or not D > 0:
             self._raw_value = float("nan")
             self.confidence = 1.0
             return
-        D = R if self.base == "level" else float(c)
-        rets = rc[1:] / rc[:-1] - 1.0
+        if self.scale == "percent":
+            self._raw_value = float((c_t - R) / D * 100.0)
+            self.confidence = 1.0
+            self.debug_info = {"level": R, "divisor": D, "scale": self.scale}
+            return
+        cl = close.iloc[-(self.vol_period + 1):].to_numpy()
+        if np.isnan(cl).any() or not (cl[:-1] > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        rets = cl[1:] / cl[:-1] - 1.0
         s = float(np.std(rets, ddof=1))
-        if not s > 0:
+        if s == 0:
             self._raw_value = 0.0
         else:
-            self._raw_value = float((c - R) / D / s)
+            self._raw_value = float((c_t - R) / D / s)
         self.confidence = 1.0
-        self.debug_info = {"extreme_value": R, "divisor": D, "return_std": s, "extreme": self.extreme}
+        self.debug_info = {"level": R, "divisor": D, "std": s, "scale": self.scale}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
     def get_required_periods(self):
+        if self.scale == "percent":
+            return self.period + self.exclude_current
         return max(self.period + self.exclude_current, self.vol_period + 1)
 
 
@@ -9537,28 +9598,39 @@ class PriorBreakoutCloseCountComponent(SubStrategyComponent):
 
 class ReclaimedPriorLowPierceDepthComponent(SubStrategyComponent):
     """
-    Depth of bar t's pierce under the prior low, counted only when the close reclaims that low:
+    Depth of a reclaimed pierce of the prior low, on every bar:
 
-        L = min(low[t - period] .. low[t - 1])          (bar t excluded)
-        raw_value = max(0, L - low[t]) / L x 100   if close[t] >= L
-        raw_value = 0.0                             otherwise
+        L = min(low[t-period] .. low[t-1])                    (bar t excluded)
+        D = max(0, L - low[t]) when close[t] >= L, else 0
+        base = "percent" (default):    raw_value = D / L x 100
+        base = "mean_bar_range":       raw_value = D / B,
+                                       B = mean(high[i] - low[i]), i = t-period .. t-1 (bar t excluded);
+                                       0.0 when B = 0
 
-    Range: 0 to below 100, never negative, no direction. It is 0 when low[t] >= L (no pierce) or
-    when close[t] < L (not reclaimed). It grows linearly as the day's low sinks deeper under L.
+    With period 20 and base "mean_bar_range": max(0, L - low[t]) / mean(high[i] - low[i], i = t-20 .. t-1)
+    when close[t] >= L, L = min(low[t-20 .. t-1]); otherwise 0.
+    Range: "percent" 0 to below 100; "mean_bar_range" 0 and up, unbounded above. Never negative, no direction.
+    It is 0 when low[t] does not go under L or when the close stays under L, and it grows linearly with the
+    depth of the pierce. base "percent" is the original output, unchanged.
     Warm-up: period + 1 rows, bar t included.
-    NaN: a NaN low in bars t-period .. t, or a NaN close[t], gives NaN. An L not above 0 gives NaN
-    (never on real bars). Building raises for a period below 1.
+    NaN: a NaN in any value read (low over bars t-period .. t, close[t], and with "mean_bar_range" high over
+    bars t-period .. t-1) gives NaN, whatever the gate. An L not above 0 gives NaN (never on real bars).
+    B = 0 gives 0.0 (never on real bars).
 
-    WHY THIS CANNOT LEAK: it reads only the `low` column of bars t-period .. t and the `close` of
-    bar t (the last row of data); every one of those values is known at bar t's close.
+    WHY THIS CANNOT LEAK: it reads only the last period + 1 rows of data (bars t-period .. t, bar t being the
+    last row): low of those rows, close of bar t, and high of bars t-period .. t-1; each is known at its bar's
+    close.
     """
 
     def __init__(self, name="ReclaimedPriorLowPierceDepth", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
         self.period = int(self.parameters.get("period", 30))
         if self.period < 1:
+            raise ValueError(f"ReclaimedPriorLowPierceDepthComponent: period must be >= 1, got {self.period}")
+        self.base = self.parameters.get("base", "percent")
+        if self.base not in ("percent", "mean_bar_range"):
             raise ValueError(
-                f"ReclaimedPriorLowPierceDepthComponent: period must be >= 1, got {self.period}")
+                f"ReclaimedPriorLowPierceDepthComponent: base must be 'percent' or 'mean_bar_range', got {self.base!r}")
         self._raw_value = 0.0
 
     def update(self, data):
@@ -9567,22 +9639,38 @@ class ReclaimedPriorLowPierceDepthComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
+        p = self.period
+        n = len(data)
         low = data["low"].astype(float).to_numpy()
-        close_t = float(data["close"].astype(float).to_numpy()[-1])
-        prior = low[-(self.period + 1):-1]
+        close = data["close"].astype(float).to_numpy()
+        prior_low = low[n - 1 - p:n - 1]
         low_t = float(low[-1])
-        if np.isnan(prior).any() or np.isnan(low_t) or np.isnan(close_t):
+        close_t = float(close[-1])
+        if np.isnan(prior_low).any() or np.isnan(low_t) or np.isnan(close_t):
             self._raw_value = float("nan")
-        else:
-            L = float(np.min(prior))
-            if not L > 0:
+            self.confidence = 1.0
+            return
+        L = float(prior_low.min())
+        if not L > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        B = None
+        if self.base == "mean_bar_range":
+            prior_high = data["high"].astype(float).to_numpy()[n - 1 - p:n - 1]
+            if np.isnan(prior_high).any():
                 self._raw_value = float("nan")
-            elif close_t >= L:
-                self._raw_value = float(max(0.0, L - low_t) / L * 100.0)
-            else:
-                self._raw_value = 0.0
-            self.debug_info = {"prior_low": L, "low_t": low_t, "close_t": close_t}
+                self.confidence = 1.0
+                return
+            B = float(np.mean(prior_high - prior_low))
+        depth = max(0.0, L - low_t) if close_t >= L else 0.0
+        if self.base == "percent":
+            value = depth / L * 100.0
+        else:
+            value = depth / B if B > 0 else 0.0
+        self._raw_value = float(value)
         self.confidence = 1.0
+        self.debug_info = {"prior_low": L, "depth": depth, "base": self.base, "mean_bar_range": B}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
@@ -11090,28 +11178,26 @@ class UpperWickComponent(SubStrategyComponent):
 
 class OpenRiseGivebackShareComponent(SubStrategyComponent):
     """
-    Share of the bar's rise above its open that the close gave back, on every bar:
+    How much of the bar's excursion away from its open the close takes back, on bar t:
 
-        rise     = high[t] - open[t]
-        giveback = high[t] - close[t]
-        x = giveback / rise when rise > 0, else 0.0
-        cap None (default): raw_value = x
-        cap c > 0:          raw_value = min(x, c)
+        side = "rise" (default): x = (high[t] - close[t]) / (high[t] - open[t])  when high[t] > open[t], else 0
+        side = "fall":           x = (close[t] - low[t]) / (open[t] - low[t])    when open[t] > low[t], else 0
+        cap = None (default):    raw_value = x
+        cap = c > 0:             raw_value = min(x, c)
 
-    Range and sign: 0 and up, never negative on real bars (close <= high); no direction.
-    - 0 when the close is at the high, or when the bar never traded above its open.
-    - 1 when the close is back at the open.
-    - Above 1 when the close ends below the open, unbounded as the rise nears 0.
-    - With cap 1 the range is 0 to 1.
-    Graded: continuous in the close. It jumps to 0 at high = open.
+    side "rise" with cap None is the original output, unchanged. side "fall" is its mirror: the share of the
+    intrabar fall below the open that the close wins back.
+    Range: 0 and up, unbounded above, never negative on real bars; no direction.
+        "rise": 0 with the close at the high (or no rise above the open), 1 back at the open, above 1 below it.
+        "fall": 0 with the close at the low (or no fall below the open), 1 back at the open, above 1 above it.
+        With cap 1: 0 to 1.
+    Warm-up: 1 row (bar t only).
+    NaN: a NaN in any value read ("rise": open, high, close; "fall": open, low, close) gives NaN. A missing
+    column raises.
+    Building raises for a cap that is set and not a number above 0, or a side other than "rise" or "fall".
 
-    Warm-up: 1 row (bar t).
-
-    NaN: a NaN open, high or close on bar t gives NaN. A missing column raises.
-    Building the component raises for a cap that is set and not a number above 0.
-
-    WHY THIS CANNOT LEAK: it reads only the open, high and close of the last row of data (bar t). They are known at
-    bar t's close.
+    WHY THIS CANNOT LEAK: it reads only the open, high (or low) and close of the last row of data, bar t,
+    all known at that bar's close; no other row is read.
     """
 
     def __init__(self, name="OpenRiseGivebackShare", weight=1.0, parameters=None):
@@ -11121,41 +11207,52 @@ class OpenRiseGivebackShareComponent(SubStrategyComponent):
             if isinstance(cap, bool):
                 raise ValueError(f"OpenRiseGivebackShareComponent: cap must be a number above 0, got {cap!r}")
             try:
-                cap = float(cap)
+                cap_f = float(cap)
             except (TypeError, ValueError):
                 raise ValueError(f"OpenRiseGivebackShareComponent: cap must be a number above 0, got {cap!r}")
-            if not cap > 0 or np.isinf(cap):
+            if not cap_f > 0:
                 raise ValueError(f"OpenRiseGivebackShareComponent: cap must be a number above 0, got {cap!r}")
+            cap = cap_f
         self.cap = cap
+        self.side = self.parameters.get("side", "rise")
+        if self.side not in ("rise", "fall"):
+            raise ValueError(f"OpenRiseGivebackShareComponent: side must be 'rise' or 'fall', got {self.side!r}")
         self._raw_value = 0.0
 
-    def update(self, data: pd.DataFrame):
+    def update(self, data):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        o = float(data["open"].iloc[-1])
-        h = float(data["high"].iloc[-1])
-        c = float(data["close"].iloc[-1])
-        if np.isnan(o) or np.isnan(h) or np.isnan(c):
-            self._raw_value = float("nan")
-        else:
-            rise = h - o
-            if rise > 0:
-                x = (h - c) / rise
+        o = float(data['open'].iloc[-1])
+        c = float(data['close'].iloc[-1])
+        if self.side == "rise":
+            h = float(data['high'].iloc[-1])
+            if np.isnan(o) or np.isnan(h) or np.isnan(c):
+                value = float("nan")
+            elif h > o:
+                value = (h - c) / (h - o)
             else:
-                x = 0.0
-            if self.cap is not None:
-                x = min(x, self.cap)
-            self._raw_value = float(x)
+                value = 0.0
+        else:
+            lo = float(data['low'].iloc[-1])
+            if np.isnan(o) or np.isnan(lo) or np.isnan(c):
+                value = float("nan")
+            elif o > lo:
+                value = (c - lo) / (o - lo)
+            else:
+                value = 0.0
+        if self.cap is not None and not np.isnan(value):
+            value = min(value, self.cap)
+        self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = {"open": o, "high": h, "close": c, "cap": self.cap}
+        self.debug_info = {'side': self.side, 'cap': self.cap, 'value': self._raw_value}
 
-    def is_ready(self) -> bool:
+    def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self) -> int:
+    def get_required_periods(self):
         return 1
 
 
@@ -11610,3 +11707,70 @@ class HighAbovePriorHighComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.period + 1
+
+
+class ScaledFallTimesPriorDeclineComponent(SubStrategyComponent):
+    """
+    The day's fall in usual one-bar moves, amplified by the prior decline in usual multi-bar moves:
+
+        m = mean(abs(close[j] / close[j-1] - 1), j = t-window+1 .. t)                  (bar t's return included)
+        u = mean(abs(close[i] / close[i-decline_period] - 1), i = t-window .. t-1)      (ending at t-1)
+        F = max(0, -(close[t] / close[t-1] - 1)) / m      (0 when m = 0)
+        P = max(0, -(close[t-1] / close[t-1-decline_period] - 1)) / u   (0 when u = 0)
+        raw_value = F x (1 + P)
+
+    Range: 0 and up, never negative, no direction. It is 0 on up and flat bars. F is at most window, and
+    1 + P runs from 1 to 1 + window. The value grows with the day's fall in usual daily moves and with the
+    prior decline in usual decline_period-bar moves. Graded and continuous in the closes.
+    Warm-up: window + decline_period + 1 rows, bar t included.
+    NaN: a NaN close, or a close not above 0, among those rows gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last window + decline_period + 1 rows of
+    data, ending at bar t (the last row). The prior decline and u end at bar t-1.
+
+    Building the component raises for window < 1 or decline_period < 1.
+    """
+
+    def __init__(self, name="ScaledFallTimesPriorDecline", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.window = int(self.parameters.get("window", 20))
+        if self.window < 1:
+            raise ValueError(f"ScaledFallTimesPriorDeclineComponent: window must be >= 1, got {self.window}")
+        self.decline_period = int(self.parameters.get("decline_period", 5))
+        if self.decline_period < 1:
+            raise ValueError(
+                f"ScaledFallTimesPriorDeclineComponent: decline_period must be >= 1, got {self.decline_period}")
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.get_required_periods()
+        c = data["close"].astype(float).to_numpy()[-n:]
+        if np.isnan(c).any() or (c <= 0).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        w = self.window
+        d = self.decline_period
+        t = len(c) - 1
+        r1 = c[t - w + 1:t + 1] / c[t - w:t] - 1.0
+        m = float(np.mean(np.abs(r1)))
+        rd = c[t - w:t] / c[t - w - d:t - d] - 1.0
+        u = float(np.mean(np.abs(rd)))
+        ret = c[t] / c[t - 1] - 1.0
+        f = max(0.0, -ret) / m if m > 0 else 0.0
+        prior = max(0.0, -(c[t - 1] / c[t - 1 - d] - 1.0))
+        p = prior / u if u > 0 else 0.0
+        self._raw_value = float(f * (1.0 + p))
+        self.confidence = 1.0
+        self.debug_info = {"fall_in_usual_moves": f, "prior_decline_in_usual_moves": p, "m": m, "u": u}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.window + self.decline_period + 1
