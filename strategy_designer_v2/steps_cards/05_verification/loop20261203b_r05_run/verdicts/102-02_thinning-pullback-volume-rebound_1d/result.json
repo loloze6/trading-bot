@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 5-day excess return on the vol_fade forecast, clustered by day",
+    "value": 0.48441334560294336,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 0.48441334560294336
+    },
+    "threshold": "t >= 2 (with supporting check) confirms; t <= -2 rejects; else inconclusive; min 100 grid cases on 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean 5-day excess return on grid bars with forecast > 0",
+    "value": 0.004190918834950384,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 409,
+    "distinct days": 207
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.484 (below 1), 409 cases (30 needed).",
+  "reading": "The 10-day closing high is the maximum close of the last 10 bars including the bar, inside the window, with grid bars lacking 10 bars of window history left out; the coin's mean 5-day return is taken on the same non-overlapping grid of all its windows; 'the forecast' in both measures is vol_fade's post_pipeline_value; the day-clustered t uses the cluster-robust sandwich with the usual G/(G-1)*(N-1)/(N-K) correction.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1376,
+    "in_regime": 1376,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.484 (below 1), 409 cases (30 needed)",
+    "t_in_idea_direction": 0.48441334560294336,
+    "cases": 409
+  }
+}

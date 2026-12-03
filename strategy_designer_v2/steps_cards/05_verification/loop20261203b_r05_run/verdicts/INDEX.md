@@ -6,3 +6,4 @@
 063-01.d2.e1_calm-rise-strong-week-continues_1d: no effect (fit: exact) [main: 0.010871; t of the mean, cases of one day summed 0.836493; grid cases 287, distinct days 132]
 063-01.d2_rising-calm-big-day_1d: inconclusive (fit: exact) [main: 0.00165998; day-clustered t of slope 1.24923; cases 301, distinct days 166]
 102-01_light-volume-pullback-resumes_1d: inconclusive (fit: exact) [main: 0.000822178; OLS slope t, clustered by day 1.32297; grid cases with a positive forecast 303, distinct days 159]
+102-02_thinning-pullback-volume-rebound_1d: no effect (fit: exact) [main: 0.484413; day-clustered OLS slope t 0.484413; grid cases 409, distinct days 207]

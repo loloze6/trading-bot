@@ -1,19 +1,5 @@
 [
   {
-    "idea": "102-02_thinning-pullback-volume-rebound",
-    "backtest": "102-02_thinning-pullback-volume-rebound_1d",
-    "parent": null,
-    "cost": 0.0709,
-    "step3": "missing-components",
-    "finished_at": "2026-12-03T13:23:17Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0709,
-        "seconds": 20.7
-      }
-    }
-  },
-  {
     "idea": "092-01.e1.e1.e2_calm-long-run-pause-continuation",
     "backtest": "092-01.e1.e1.e2_calm-long-run-pause-continuation_4h",
     "parent": "092-01.e1.e1_calm-run-pause-ten-days",
@@ -594,6 +580,76 @@
       "step7_7.b": {
         "usd": 0.3971,
         "seconds": 70.8
+      }
+    }
+  },
+  {
+    "idea": "102-02_thinning-pullback-volume-rebound",
+    "backtest": "102-02_thinning-pullback-volume-rebound_1d",
+    "parent": null,
+    "cost": 1.2086,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.48)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "102-02.c1_light-pullback-volume-10-day-resumption, 102-02.c2_shallow-pullback-resumes-trend",
+      "7.g": "no ideas: Across the forecast, the brief's pullback-to-advance volume ratio, 16 bar features (on all cases and on pullbacks), weekdays, coins, windows and the book's best and worst days in rising calm, no pattern stands out beyond what about 32 tests on 188 cases would give by chance. The volume reading of pullbacks shows no graded resumption (F1, F2), so the theme's effect is not in this data."
+    },
+    "finished_at": "2026-12-03T15:42:23Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.15889999999999999,
+        "seconds": 48.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 621.3
+      },
+      "step5_verdict": {
+        "usd": 0.2039,
+        "seconds": 43.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.g": {
+        "usd": 0.4094,
+        "seconds": 70.9
+      },
+      "step7_7.c": {
+        "usd": 0.4364,
+        "seconds": 77.9
       }
     }
   }

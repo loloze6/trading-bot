@@ -6,5 +6,6 @@
 063-01.d2.e1_calm-rise-strong-week-continues_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2_rising-calm-big-day_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 092-01.e1.e1.e2_calm-long-run-pause-continuation_4h: untestable: The run length is nonzero only on the one bar that breaks the run, so its history is mostly zeros. [BCH, ETH, XMR, AAVE, GRT, DOGE, FIL, TRX, BTC, ADA, ZEC, INJ, 4h, folds A, B, C, D]
+102-01.b1_light-pullback-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 102-01_light-volume-pullback-resumes_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 102-02_thinning-pullback-volume-rebound_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]

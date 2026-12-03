@@ -6,3 +6,4 @@
 063-01.d2.e1_calm-rise-strong-week-continues_1d: 2 ideas (2 explorations)
 063-01.d2_rising-calm-big-day_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 102-01_light-volume-pullback-resumes_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+102-02_thinning-pullback-volume-rebound_1d: 2 ideas (2 explorations)
