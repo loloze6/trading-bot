@@ -42,6 +42,29 @@ weight does not change. That is why weights differ between strategies (v8, `port
 | 077-01 choppy-agitated-width-graded-rebound (1d) | choppy agitated, long | 3 | 1/3 = 0.333 |
 | 074-01 run-break-fade-steep-slide (1d) | falling calm, short | 5 | 1/5 = 0.2 |
 | 001-01 high-rsi-trend-continuation (1d) | falling calm, long | 10 | 1/10 = 0.1 |
+**Confirmed twice (2026-12-03), at the operator's request:**
+1. *The code:* `combine.py`, `choose` computes each weight once (`1 / max(crowd[b] for b in boxes[k])`); `per_coin`
+   multiplies each strategy's daily return by that one number on every day, with no regime read; `update.py`
+   (`measure`, which measured v8) and `final_test.py` call the same `portfolio`; `RULES` says "fixed".
+2. *The data:* v8 recomputed from its 15 strategies' records at its stored fixed weights gives exactly its recorded
+   result (3,864 days, Sharpe 2.161, yearly 21.6 %, worst fall 6.57 %, `measures.json`).
+
+**Worked example (the operator's, three regimes):** regimes "agitated rising", "agitated falling", "choppy": 3 × 2
+sides = **6 boxes**. Four strategies, each placed in the boxes where its backtest held positions on at least 10 % of
+its days in a position:
+| Strategy | Its boxes | Strategies in each of its boxes | Most crowded | Weight |
+|---|---|---|---|---|
+| S1, all regimes, both sides | all 6 | AR long 3, AR short 2, AF long 1, AF short 2, choppy long 1, choppy short 1 | 3 | 1/3 |
+| S2, agitated rising, long | AR long | 3 | 3 | 1/3 |
+| S3, agitated rising, long and short | AR long, AR short | 3, 2 | 3 | 1/3 |
+| S4, agitated falling, short | AF short | 2 | 2 | 1/2 |
+On a day the coin is agitated rising **and** on a day it is agitated falling: the same weights, 1/3, 1/3, 1/3, 1/2.
+What changes with the regime is not the weight but **what each strategy invests**: each strategy's own rules (its
+config's regime detector) put it in a position or out; S4 is mostly out on an agitated rising day, S2 and S3 mostly
+out on an agitated falling day, and an out strategy holds nothing whatever its weight. Two different "regimes" exist:
+the research's six regimes (used once, to place and weigh strategies) and each strategy's own filter (used every bar,
+inside the strategy, to decide when it invests).
+
 Moving the money each day to the strategies in position that day (weights changing at time t) was considered by the
 research and **parked** (combine card, "Parked", topic 53 option D).
 Since strategies of different regimes are rarely in a position at the same time, the weights of one coin add up to
