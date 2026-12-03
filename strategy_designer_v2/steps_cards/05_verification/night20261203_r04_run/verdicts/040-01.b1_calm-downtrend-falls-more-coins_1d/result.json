@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction excess 3-bar return (vs coin's mean 3-bar return) of in-regime forecast<0 cases",
+    "value": 0.0005468228179523242,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed together",
+      "value": 0.14504237859494004
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short-direction excess on abs(forecast)",
+    "value": 0.0004852222211249264,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days in the regime": 371,
+    "cases": 987
+  },
+  "decided_by": "t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.145 (below 1), 371 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window, with a full 3-bar forward return inside it) with forecast < 0 and regime_trend 'falling' and regime_agitation 'calm'; the coin's mean 3-bar return is over all its grid bars in all windows; the t uses deviations summed per UTC calendar day with a D/(D-1) correction; independent case-days are distinct UTC days holding at least one case.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3103,
+    "in_regime": 3103,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.145 (below 1), 371 cases (30 needed)",
+    "t_in_idea_direction": 0.14504237859494004,
+    "cases": 371
+  }
+}
