@@ -1,4 +1,5 @@
 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days_1d: not profitable enough [Sharpe -0.348; Sharpe minus holding's Sharpe -0.6342; Calmar -0.2818]
+064-01.g2.c1.c1.c2.c1_deep-dip-falls-further-shortly_1d: not profitable enough [Sharpe -0.1119; Sharpe minus holding's Sharpe -0.4221; Calmar -0.1125]
 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation_1d: not profitable enough [Sharpe -0.1233; Sharpe minus holding's Sharpe -0.4335; Calmar -0.1259]
 064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: not profitable enough [Sharpe -0.525; Sharpe minus holding's Sharpe -0.874; Calmar -0.3423]
 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins_1d: not profitable enough [Sharpe -0.2384; Sharpe minus holding's Sharpe -0.5487; Calmar -0.1204]

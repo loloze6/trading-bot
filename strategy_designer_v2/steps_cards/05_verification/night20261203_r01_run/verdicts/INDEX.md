@@ -1,4 +1,5 @@
 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days_1d: no effect (fit: adapted) [main: 8.43625e-05; day-clustered OLS slope t 0.117873; independent cases (days) 177, cases 337]
+064-01.g2.c1.c1.c2.c1_deep-dip-falls-further-shortly_1d: no effect (fit: exact) [main: 0.000472028; t of weighted mean, cases of one day summed 0.0587089; cases 572, distinct days 299]
 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation_1d: no effect (fit: exact) [main: 0.00264244; t of the weighted mean, cases on the same day summed 0.222826; independent case-days 169, cases 333]
 064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: no effect (fit: exact) [main: -0.00232088; t of the mean, cases of one day summed -0.117148; cases 173, distinct days 87]
 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins_1d: no effect (fit: exact) [main: -0.000509027; OLS slope t, standard errors clustered by day -0.0866402; grid cases in the regime 371, days 158]

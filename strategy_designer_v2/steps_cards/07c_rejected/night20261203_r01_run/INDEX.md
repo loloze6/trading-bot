@@ -1,4 +1,5 @@
 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days_1d: no ideas: The theme's effect is not in the data for the short side in rising agitated markets. Grown 30-day volume was followed by returns at or above the coin's drift (F1, F3, F4), and the only volume gradient is a long-side rise after the largest dry-ups (F2), which this research's short box excludes.
+064-01.g2.c1.c1.c2.c1_deep-dip-falls-further-shortly_1d: 2 ideas (3 explorations)
 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation_1d: 1 ideas (2 explorations)
 064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: 2 ideas (3 explorations)
 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins_1d: no ideas: The theme's effect on the short side is not in the data. In rising agitated markets, swollen monthly volume is followed by returns at or above holding (F2, F4, F6), and the only gain on the theme sits on the long, dry-up side (F2, F3), outside this research's short-only box.
