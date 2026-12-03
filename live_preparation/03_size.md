@@ -1,7 +1,8 @@
 # The size: one number that multiplies every position
 
 (Mechanism 1 of stage 3, `03_bot_parameters.md`. Words: `02_slice.md`, `02_target_per_coin.md`.)
-Status: **specified, to approve by the operator** (2026-12-03). Nothing built.
+Status: **built** (2026-12-04, the operator's go "Yes go, build the size"); its proof below. On the working branch;
+merging into master stays the operator's go.
 
 ## Business objective, one question
 **How does the operator trade the research's portfolio bigger or smaller than the research did, with every strategy
@@ -50,6 +51,19 @@ by multiplying all its positions by one number (v8: × 3.15). The size is that n
 | C. Refusal | `size: 0`, `size: -1`, `size: "x"` | refused at start, the cause named |
 | Suites | the bot's tests | all pass as before (1,723 passed, 8 skipped), plus the new tests |
 
+## The proof, run (2026-12-04; `size_proof/size_proof.py` runs, `size_proof/compare.py` compares, `size_proof/result.json`)
+One window (w30), 15 strategies × 12 coins = 180 instances, 10,000 USD, about 5 minutes per run.
+| Test | Result | Verdict |
+|---|---|---|
+| A. without `size` | 199 of 201 files identical; differ: `session.json` (start time, commit), `summary.md` (run's name, "size 1" added) | pass |
+| A. `size: 1` | 198 of 201 identical; the third: the run's copy of `portfolio.json` (it carries `"size": 1`) | pass |
+| B. `size: 0.5` | 180 of 180 records identical (the same decisions); every scale per USD of the account's total exactly half (0.5 to 0.5); every target per USD of total half (largest gap 6e-17); gain after costs 49.77 against 90.41 USD | pass |
+| C. refusals | `size` 0, −1, "x", true, null refused, the cause named (tests) | pass |
+Two expectations of the card were corrected after the first comparison, not the code: the scale and the targets are
+half **per USD of the account's total** (the total itself drifts: half the positions earn about half), and `size: 1`'s
+copy of `portfolio.json` differs from a copy without the field.
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-04 | The size as specified: a field `size` in `portfolio.json`, 1 when absent, multiplying every strategy's real money | the operator | "Yes go, build the size" |
