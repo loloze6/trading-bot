@@ -109,3 +109,12 @@ Run hour by hour (one process), 67 minutes: `trading-bot/live_runs/test2_v8_12co
 | P3, cumulative | the account +25.33 %, rule 6 +24.12 %: 1.21 points | at most 0.5 point | **fail**, as Test 1: the netting's saved fees |
 **Fixed:** a record now starts at the backtest's own number (`DEFAULT_INITIAL_BALANCE`, `1000`) instead of `1000.0`
 (`live/instance.py`). Test 2 rerun in parallel with the fix (4 workers), to be compared file by file with this run.
+
+## P3 redefined (the operator, 2026-12-03: "Recommended one"): before costs on both sides
+The account and rule 6 compared before costs (each side's own fees and slippage added back), so that the netting's
+saving no longer counts as a difference and only rounding remains; the comparison after costs is still shown. The same
+tolerance (0.0005 a day, 0.005 in total). Recomputed on the two runs:
+| Run | P3 before costs (the pass) | P3 after costs (shown) | Verdict |
+|---|---|---|---|
+| Test 1 | 483 days; daily max 0.000051; cumulative 30.70 % vs 30.60 % (0.09 point) | 25.16 % vs 23.94 % | **pass** (P1, P2, P3) |
+| Test 2 | 486 days; daily max 0.000047; cumulative 30.88 % vs 30.81 % (0.07 point) | 25.33 % vs 24.12 % | P2, P3 pass; P1's 3 records written `1000.0`: fixed, its parallel rerun to confirm |

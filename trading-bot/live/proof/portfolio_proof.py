@@ -11,7 +11,8 @@ position, value), compared line by line with the research's own common record of
 (portfolio_states.csv of core/launcher.py, run_backtest) run on the same coin, bar size, hourly file and span.
 P2, positions: after each hour's orders, every coin's position within one exchange step of its target.
 P3, return: the account's daily return against the research's rule 6 computed from the same records (each record's
-daily return x its weight, added per coin, the mean over the coins of that day).
+daily return x its weight, added per coin, the mean over the coins of that day), before costs on both sides (the
+pass, the operator 2026-12-03), and after costs (shown).
 Prints one line per check and a last line PASS or FAIL; writes proof.json in the run folder.
 """
 from __future__ import annotations
@@ -173,32 +174,70 @@ def p2(run_dir, portfolio_steps):
 
 
 def p3(run_dir, portfolio):
-    """Each day's account return against rule 6 on the same records; day d is decided at d+1 00:00."""
+    """The account's daily return against rule 6 on the same records (day d is decided at d+1 00:00), compared
+    BEFORE costs on both sides (the operator, 2026-12-03): the account nets the strategies' orders per coin and so
+    pays less than the records do (Tests 1 and 2: about 1.1 % over 16 months); taking each side's own costs out leaves
+    only rounding to the step. A record's cost per trade: quantity x filled price x the fee + quantity x |filled price
+    - the bar's close| (the slippage); the account's: its fee + quantity x |filled price - the hour's close|.
+    The comparison after costs is reported too."""
+    from config.cost_model import resolve_cost_model
+    fee = resolve_cost_model("kraken", "futures")[0] / 10000
     w = {Path(s["config"]).stem: s["weight"] for s in portfolio["strategies"]}
     out = []
     for s, info in sessions(run_dir):
-        parts = []
+        net, gross = [], []
         for rec in (s / "records").glob("*/*/record.csv"):
             name, coin = rec.parent.parent.name, rec.parent.name
-            d = pd.read_csv(rec, usecols=["timestamp", "postRebalance_total_value"])
+            cols = ["timestamp", "close", "postRebalance_total_value", "succcess_execute_portfolio_rebalance",
+                    "debug_execute_portfolio_rebalance.price", "debug_execute_portfolio_rebalance.quantity"]
+            d = pd.read_csv(rec, usecols=lambda c: c in cols).reindex(columns=cols)   # a record that never traded
+                                                                                       # has no trade columns
             d["day"] = pd.to_datetime(d["timestamp"]).dt.normalize()
+            traded = d["succcess_execute_portfolio_rebalance"] == True  # noqa: E712
+            q = d["debug_execute_portfolio_rebalance.quantity"].abs().where(traded, 0.0).fillna(0.0)
+            px = d["debug_execute_portfolio_rebalance.price"].fillna(d["close"])
+            d["cost"] = q * px * fee + q * (px - d["close"]).abs()
             v = d.groupby("day")["postRebalance_total_value"].last()
-            parts.append((v.pct_change() * w[name]).rename((name, coin)))
-        r = pd.concat(parts, axis=1)
-        per_coin = r.T.groupby(level=1).sum(min_count=1).T
-        rule6 = per_coin.mean(axis=1, skipna=True).dropna()
+            c = d.groupby("day")["cost"].sum()
+            r = v.pct_change()
+            net.append((r * w[name]).rename((name, coin)))
+            gross.append(((r + c / v.shift(1)) * w[name]).rename((name, coin)))
+        rule6 = {k: pd.concat(x, axis=1).T.groupby(level=1).sum(min_count=1).T.mean(axis=1, skipna=True).dropna()
+                 for k, x in (("net", net), ("gross", gross))}
         acc = pd.read_csv(s / "account.csv", parse_dates=["hour"]).drop_duplicates("hour", keep="last")
         acc = acc[acc["hour"].dt.hour == 0].set_index("hour")["total"]
+        coins = pd.read_csv(s / "coins.csv", parse_dates=["hour"])
+        coins = coins[coins["order"] != 0].copy()
+        slip = {c: resolve_cost_model("kraken", "futures", symbol=c)[1] / 10000 for c in coins["coin"].unique()}
+        coins["price"] = coins["price"].astype(float)
+        mark = [p / (1 + slip[c]) if o > 0 else p / (1 - slip[c]) for p, c, o in zip(coins["price"], coins["coin"], coins["order"])]
+        coins["cost"] = coins["fee"].astype(float) + coins["order"].abs() * (coins["price"] - mark).abs()
+        coins["day"] = (coins["hour"] - datetime.timedelta(hours=1)).dt.normalize()
+        acc_cost = coins.groupby("day")["cost"].sum()
         acc_ret = acc.pct_change()
         acc_ret.index = acc_ret.index - datetime.timedelta(days=1)   # the total at d+1 00:00 closes day d
-        j = pd.concat([acc_ret.rename("account"), rule6.rename("rule6")], axis=1, join="inner").dropna()
-        j["window"] = info["window"]
+        prev = acc.shift(1)
+        prev.index = prev.index - datetime.timedelta(days=1)
+        acc_gross = acc_ret + acc_cost.reindex(acc_ret.index).fillna(0.0) / prev
+        j = pd.concat([acc_ret.rename("account"), rule6["net"].rename("rule6"), acc_gross.rename("account_gross"),
+                       rule6["gross"].rename("rule6_gross")], axis=1, join="inner").dropna()
         out.append(j)
     j = pd.concat(out)
-    diff = (j["account"] - j["rule6"]).abs()
-    cum = {"account": float((1 + j["account"]).prod() - 1), "rule6": float((1 + j["rule6"]).prod() - 1)}
-    return {"days": len(j), "max_daily_difference": float(diff.max()), "mean_daily_difference": float(diff.mean()),
-            "cumulative": cum, "cumulative_difference": cum["account"] - cum["rule6"]}
+    res = {"days": len(j)}
+    for k, a, b in (("before_costs", "account_gross", "rule6_gross"), ("after_costs", "account", "rule6")):
+        diff = (j[a] - j[b]).abs()
+        cum = {"account": float((1 + j[a]).prod() - 1), "rule6": float((1 + j[b]).prod() - 1)}
+        res[k] = {"max_daily_difference": float(diff.max()), "mean_daily_difference": float(diff.mean()),
+                  "cumulative": cum, "cumulative_difference": cum["account"] - cum["rule6"]}
+    return res
+
+
+def show_p3(r3):
+    for k in ("before_costs", "after_costs"):
+        x = r3[k]
+        print(f"P3 return {k.replace('_', ' ')}: {r3['days']} days; daily difference max {x['max_daily_difference']:.6f}, "
+              f"mean {x['mean_daily_difference']:.6f}; cumulative account {x['cumulative']['account']:.4%} vs rule 6 "
+              f"{x['cumulative']['rule6']:.4%}{' (the pass)' if k == 'before_costs' else ' (shown)'}")
 
 
 def main(run_dir, kind, max_daily=None, max_cum=None):
@@ -213,11 +252,10 @@ def main(run_dir, kind, max_daily=None, max_cum=None):
     p2_ok = all(x <= 0.5 + 1e-9 for x in worst.values())
     print(f"P2 positions: the largest gap left is {max(worst.values()):.3f} of a step (pass: at most 0.5)")
     r3 = p3(run_dir, portfolio)
-    print(f"P3 return: {r3['days']} days; daily difference max {r3['max_daily_difference']:.6f}, mean "
-          f"{r3['mean_daily_difference']:.6f}; cumulative account {r3['cumulative']['account']:.4%} vs rule 6 "
-          f"{r3['cumulative']['rule6']:.4%}")
-    p3_ok = (max_daily is None or r3["max_daily_difference"] <= max_daily) and \
-            (max_cum is None or abs(r3["cumulative_difference"]) <= max_cum)
+    show_p3(r3)
+    b = r3["before_costs"]
+    p3_ok = (max_daily is None or b["max_daily_difference"] <= max_daily) and \
+            (max_cum is None or abs(b["cumulative_difference"]) <= max_cum)
     ok = n_ok == len(p1) and p2_ok and p3_ok
     (run_dir / "proof.json").write_text(json.dumps({"kind": kind, "p1": p1, "p2_worst_gap_in_steps": worst,
                                                      "p3": r3, "tolerance": {"max_daily": max_daily,
