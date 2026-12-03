@@ -1,0 +1,936 @@
+{
+  "core": {
+    "net_return_pct": 6.573,
+    "sharpe": 0.749,
+    "max_drawdown_pct": -11.342,
+    "trade_count": 96,
+    "win_rate": 57.29,
+    "avg_trade_net_pnl": 0.680035,
+    "fees_paid": 9.440328,
+    "gross_pnl": 74.723684,
+    "net_pnl": 65.283356,
+    "cost_drag_pct": 12.6336,
+    "forecast_return_corr": 0.014032,
+    "forecast_return_corr_pvalue": 0.626685,
+    "forecast_return_corr_pvalue_block_adjusted": 0.928409,
+    "forecast_return_corr_n_eff": 44,
+    "forecast_return_corr_all_bars": 0.016854,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.860957,
+    "forecast_return_corr_all_bars_n_eff": 111,
+    "gap_skipped_pairs": 23,
+    "gap_skipped_pct": 0.7861,
+    "avg_trade_duration_bars": 105.05,
+    "sigma_bar_bps": 102.6038,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 14.7564,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 0.7976,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=0.0140, p=0.9284 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 110.4236,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 110.4236,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 11.0424,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.0140, p=0.9284 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 2462,
+      "avg_forecast": 1.84666,
+      "trade_count": 96,
+      "total_net_pnl": 65.283356
+    },
+    "unknown": {
+      "bar_count": 465,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 19,
+      "profitable_trades": 16,
+      "success_rate_pct": 84.21,
+      "total_net_pnl_usd": 10.2787,
+      "avg_pnl_per_trade_usd": 0.541
+    },
+    "5_to_10": {
+      "total_forecasts": 28,
+      "profitable_trades": 12,
+      "success_rate_pct": 42.86,
+      "total_net_pnl_usd": 39.0765,
+      "avg_pnl_per_trade_usd": 1.3956
+    },
+    "10_to_15": {
+      "total_forecasts": 12,
+      "profitable_trades": 2,
+      "success_rate_pct": 16.67,
+      "total_net_pnl_usd": -88.0099,
+      "avg_pnl_per_trade_usd": -7.3342
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 37,
+      "profitable_trades": 25,
+      "success_rate_pct": 67.57,
+      "total_net_pnl_usd": 103.9379,
+      "avg_pnl_per_trade_usd": 2.8091
+    }
+  },
+  "dynamic": {
+    "debug_info.components.plunge.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.808885,
+        "std": 8.581143
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.plunge.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 3.747089,
+        "std": 15.301381
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.plunge.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.plunge.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 3.747089,
+        "std": 15.301381
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.last_history_value": {
+      "mean_reversion": {
+        "mean": 52.176816,
+        "std": 43.221385
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 9.179391,
+        "std": 7.17803
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.weight_normalized": {
+      "mean_reversion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": 1.254e-05,
+      "forward_return_std": 0.01063853,
+      "n_bars": 2462,
+      "informative": false
+    },
+    "unknown": {
+      "forward_return_mean": 0.00100917,
+      "forward_return_std": 0.00779109,
+      "n_bars": 464,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -16.8144,
+    "sharpe": 0.5153,
+    "sortino": 0.7649,
+    "exposure_pct": 79.5354,
+    "turnover": 18.011502,
+    "n_bars_total": 2927,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 47,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 81,
+    "events": [
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-01 07:00:00",
+        "previous_timestamp": "2020-01-01 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-01 13:00:00",
+        "previous_timestamp": "2020-01-01 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-01 16:00:00",
+        "previous_timestamp": "2020-01-01 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-01 18:00:00",
+        "previous_timestamp": "2020-01-01 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-01 20:00:00",
+        "previous_timestamp": "2020-01-01 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-02 02:00:00",
+        "previous_timestamp": "2020-01-01 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 21600.0,
+        "bars_missing": 5,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-02 07:00:00",
+        "previous_timestamp": "2020-01-02 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-02 11:00:00",
+        "previous_timestamp": "2020-01-02 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-02 13:00:00",
+        "previous_timestamp": "2020-01-02 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-03 03:00:00",
+        "previous_timestamp": "2020-01-03 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-03 07:00:00",
+        "previous_timestamp": "2020-01-03 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-03 11:00:00",
+        "previous_timestamp": "2020-01-03 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-04 03:00:00",
+        "previous_timestamp": "2020-01-04 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-04 05:00:00",
+        "previous_timestamp": "2020-01-04 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-04 13:00:00",
+        "previous_timestamp": "2020-01-04 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-04 16:00:00",
+        "previous_timestamp": "2020-01-04 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-04 18:00:00",
+        "previous_timestamp": "2020-01-04 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-05 08:00:00",
+        "previous_timestamp": "2020-01-05 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-05 13:00:00",
+        "previous_timestamp": "2020-01-05 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-06 06:00:00",
+        "previous_timestamp": "2020-01-06 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-09 11:00:00",
+        "previous_timestamp": "2020-01-09 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-11 07:00:00",
+        "previous_timestamp": "2020-01-11 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-11 11:00:00",
+        "previous_timestamp": "2020-01-11 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-12 20:00:00",
+        "previous_timestamp": "2020-01-12 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-25 08:00:00",
+        "previous_timestamp": "2020-01-25 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-26 00:00:00",
+        "previous_timestamp": "2020-01-25 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-01-26 02:00:00",
+        "previous_timestamp": "2020-01-26 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-02-01 20:00:00",
+        "previous_timestamp": "2020-02-01 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-02-03 22:00:00",
+        "previous_timestamp": "2020-02-03 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-02-23 19:00:00",
+        "previous_timestamp": "2020-02-23 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-04 00:00:00",
+        "previous_timestamp": "2020-03-03 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-06 13:00:00",
+        "previous_timestamp": "2020-03-06 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-10 02:00:00",
+        "previous_timestamp": "2020-03-10 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-15 17:00:00",
+        "previous_timestamp": "2020-03-15 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-17 12:00:00",
+        "previous_timestamp": "2020-03-17 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-22 15:00:00",
+        "previous_timestamp": "2020-03-22 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-27 18:00:00",
+        "previous_timestamp": "2020-03-27 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-29 16:00:00",
+        "previous_timestamp": "2020-03-29 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-31 07:00:00",
+        "previous_timestamp": "2020-03-31 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-31 11:00:00",
+        "previous_timestamp": "2020-03-31 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-03-31 16:00:00",
+        "previous_timestamp": "2020-03-31 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-03 05:00:00",
+        "previous_timestamp": "2020-04-03 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-03 10:00:00",
+        "previous_timestamp": "2020-04-03 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-04 05:00:00",
+        "previous_timestamp": "2020-04-04 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-04 15:00:00",
+        "previous_timestamp": "2020-04-04 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-04 19:00:00",
+        "previous_timestamp": "2020-04-04 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-05 09:00:00",
+        "previous_timestamp": "2020-04-05 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-11 06:00:00",
+        "previous_timestamp": "2020-04-11 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-11 13:00:00",
+        "previous_timestamp": "2020-04-11 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-12 05:00:00",
+        "previous_timestamp": "2020-04-12 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-15 04:00:00",
+        "previous_timestamp": "2020-04-15 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-15 07:00:00",
+        "previous_timestamp": "2020-04-15 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-17 20:00:00",
+        "previous_timestamp": "2020-04-17 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-17 23:00:00",
+        "previous_timestamp": "2020-04-17 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-18 06:00:00",
+        "previous_timestamp": "2020-04-18 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-18 10:00:00",
+        "previous_timestamp": "2020-04-18 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-20 15:00:00",
+        "previous_timestamp": "2020-04-20 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-04-25 05:00:00",
+        "previous_timestamp": "2020-04-25 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-05-07 10:00:00",
+        "previous_timestamp": "2020-05-07 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-05-25 06:00:00",
+        "previous_timestamp": "2020-05-25 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-05-30 03:00:00",
+        "previous_timestamp": "2020-05-30 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-11 12:00:00",
+        "previous_timestamp": "2020-06-11 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-12 11:00:00",
+        "previous_timestamp": "2020-06-12 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-13 19:00:00",
+        "previous_timestamp": "2020-06-13 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-14 03:00:00",
+        "previous_timestamp": "2020-06-14 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-14 11:00:00",
+        "previous_timestamp": "2020-06-14 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-16 02:00:00",
+        "previous_timestamp": "2020-06-16 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-18 04:00:00",
+        "previous_timestamp": "2020-06-18 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-18 08:00:00",
+        "previous_timestamp": "2020-06-18 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-20 04:00:00",
+        "previous_timestamp": "2020-06-20 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-21 01:00:00",
+        "previous_timestamp": "2020-06-20 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-21 05:00:00",
+        "previous_timestamp": "2020-06-21 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-25 22:00:00",
+        "previous_timestamp": "2020-06-25 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-27 09:00:00",
+        "previous_timestamp": "2020-06-27 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-06-27 14:00:00",
+        "previous_timestamp": "2020-06-27 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-07-01 03:00:00",
+        "previous_timestamp": "2020-07-01 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-07-01 08:00:00",
+        "previous_timestamp": "2020-07-01 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-07-01 13:00:00",
+        "previous_timestamp": "2020-07-01 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-07-04 23:00:00",
+        "previous_timestamp": "2020-07-04 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-07-05 04:00:00",
+        "previous_timestamp": "2020-07-05 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "XLMUSD",
+        "timestamp": "2020-07-06 03:00:00",
+        "previous_timestamp": "2020-07-06 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

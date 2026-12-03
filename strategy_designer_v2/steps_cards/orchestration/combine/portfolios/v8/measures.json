@@ -52,5 +52,42 @@
   }
  },
  "ready_rule": "ready when this version's Sharpe after costs is above holding the same coins, equal weight, the same days (common/data_use.md, step 11)",
- "ready": true
+ "ready": true,
+ "final_test": {
+  "record": "orchestration/combine/final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB.json",
+  "says": "result; the operator decides go or no-go",
+  "workflow_bar_met": true,
+  "this version": {
+   "days": 3258,
+   "sharpe": 1.479,
+   "yearly": 0.1817,
+   "worst_fall": 0.1385,
+   "calmar": 1.312,
+   "at_worst_fall_20pct": {
+    "scale": 1.488,
+    "yearly": 0.2758
+   },
+   "overlap_share": 0.0002,
+   "coins": [
+    "DASHUSD",
+    "FETUSD",
+    "LINKUSD",
+    "SHIBUSD",
+    "SOLUSD",
+    "UNIUSD",
+    "XLMUSD"
+   ],
+   "years": "2017-2026"
+  },
+  "holding the same coins, equal weight, the same days": {
+   "days": 3258,
+   "sharpe": 0.375,
+   "yearly": -0.0874,
+   "worst_fall": 0.9761,
+   "calmar": -0.09,
+   "read_from": "the coins' daily data files, on the version's coin-days",
+   "coin_days": 15096,
+   "coin_days_without_a_close_to_close": 1
+  }
+ }
 }
