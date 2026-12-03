@@ -1,3 +1,4 @@
+076-02.b1_wide-day-low-close-rebound_1d: confirmed (fit: adapted) [main: 0.0115861; t of the mean, cases of one day together 2.81212; cases 406, distinct days 301]
 076-02_choppy-agitated-low-close-rebound_1d: inconclusive (fit: adapted) [main: 0.00346482; t of the mean, cases pooled per day 1.55464; distinct days with a case 696, cases 1013, cases above median forecast 506, cases below median forecast 506]
 102-02_intraday-fall-recovery-share_1d: no effect (fit: adapted) [main: -0.00465532; slope t, day-clustered -1.24334; cases 189, cases on separate days 128]
 102-03_range-low-sweep-reclaim_1d: no effect (fit: exact) [main: -0.0184781; t of the mean over case-days -0.912465; case-days 53, cases 65]

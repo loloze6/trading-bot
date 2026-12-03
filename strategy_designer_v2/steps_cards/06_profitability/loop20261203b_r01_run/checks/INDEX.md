@@ -1,3 +1,4 @@
+076-02.b1_wide-day-low-close-rebound_1d: profitable enough [Sharpe 1.296; Sharpe minus holding's Sharpe 0.2063; Calmar 1.113]
 076-02_choppy-agitated-low-close-rebound_1d: not profitable enough [Sharpe 0.9703; Sharpe minus holding's Sharpe -0.1193; Calmar 0.6299]
 102-02_intraday-fall-recovery-share_1d: not profitable enough [Sharpe 0.4914; Sharpe minus holding's Sharpe -0.5981; Calmar 0.2667]
 102-03_range-low-sweep-reclaim_1d: not profitable enough [Sharpe -0.1655; Sharpe minus holding's Sharpe -1.255; Calmar -0.1548]
