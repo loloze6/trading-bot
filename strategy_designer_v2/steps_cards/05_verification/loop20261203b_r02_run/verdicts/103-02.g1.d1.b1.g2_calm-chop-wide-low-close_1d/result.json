@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of 2-bar excess return on forecast (choppy calm, forecast > 0)",
+    "value": 3.949227657466924,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.949227657466924
+    },
+    "threshold": "confirm if t >= 2 with the supporting check passing; reject if t <= -2; at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "book mean daily return minus holding on choppy calm coin-days",
+    "value": 0.0009283732631367763,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 641,
+    "choppy calm book days": 1309
+  },
+  "decided_by": "The slope's t is 2 or more and the book beats holding on its choppy calm days.",
+  "reading": "Wide day is recomputed from prices as the day's high-low range above the rolling 20-bar mean range including the day (short 1 within long 20), active bars in a window's first 19 rows (no 20-bar history in the record) are left out of the check; cases are grid bars (positions 0,2,4,... per window) with forecast > 0 and regime_trend 'choppy' and regime_agitation 'calm', the coin's mean 2-bar return is taken on the same grid over all its windows, the plan's 'fewer than 30 independent cases' is applied as the minimum count (status 'not observable'), and the book's daily return on a choppy calm coin-day is total_portfolio_value[t+1] / postRebalance_total_value[t] - 1 against close[t+1]/close[t] - 1 for holding.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1289,
+    "in_regime": 1289,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +3.054 on the check half (2022 onward) against +3.949 on every window",
+    "main": 3.0539087644061844,
+    "statistic": 3.0539087644061844,
+    "counts": {
+      "independent cases": 512,
+      "choppy calm book days": 937
+    }
+  }
+}
