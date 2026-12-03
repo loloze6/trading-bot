@@ -26,20 +26,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 041-01.b1_agitated-fall-swing-scaled-bounce | 041-01_agitated-fall-rise-vs-swing-giveback | plan | no effect (+0.88) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 041-01.b1.c1_swing-scaled-fall-two-day-bounce, 041-01.b1.c2_low-close-sharp-fall-bounce | 0.66 | 9.3 |
 | 047-01.b1_scaled-fall-rebound-more-coins | 047-01_falling-agitated-scaled-fall-rebound | plan | confirmed (+2.33) | profitable enough | - | - | 0.26 | 23.2 |
 | 047-02.b1_falling-agitated-daily-fall-rebound | 047-02_falling-agitated-daily-rise-giveback | plan | no effect (+0.77) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 047-02.b1.c1_sharp-fall-three-day-rebound, 047-02.b1.c2_two-day-fall-rebound | 0.68 | 9.3 |
+| 034-01.b2_falling-agitated-fall-rebound | 034-01_agitated-scaled-fall-next-day-rebound | plan | inconclusive (+1.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 034-01.b2.b1_falling-agitated-fall-three-day-rebound, 034-01.b2.b2_fall-rebound-more-coins | 0.64 | 9.2 |
 
 ## Consumption
-22 ideas, 14.73 USD, 212.1 minutes in all.
+23 ideas, 15.37 USD, 221.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.81 | 8.9 |
-| step4_backtest | 0.00 | 151.0 |
-| step5_verdict | 3.84 | 13.4 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 2.89 | 9.3 |
+| step4_backtest | 0.00 | 158.1 |
+| step5_verdict | 4.02 | 13.9 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 1.53 | 4.5 |
+| step7_7.b | 1.91 | 5.6 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.45 | 1.5 |
 | step7_7.c | 6.10 | 17.3 |

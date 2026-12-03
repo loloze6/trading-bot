@@ -1,0 +1,52 @@
+{
+  "line": "7.b",
+  "backtest": "034-01.b2_falling-agitated-fall-rebound_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3806556,
+  "findings": {
+    "F1": "In the explore half, the 1-day effect points the idea's way but is too weak to tell from zero. On falling-agitated fall days, the next-day excess return rises 140 bps per unit of scaled fall, with day-clustered t 0.94 (139 cases, 61 days). On the plan's own forecast the slope t is 0.93 (195 cases, 89 days). This matches step 5's slope t of 1.12 on all windows.",
+    "F2": "The test measured the idea at a horizon shorter than where it shows. With day-clustered t, the slope on the scaled fall grows with the horizon:",
+    "F3": "Over 3 days the regain is graded and carried by the deepest falls. The largest fall quintile gains +5.99 % excess over 3 days (+6.05 % over 5), against \u22120.49 % for the smallest. The middle quintiles are negative (\u22121.92 %, \u22120.31 %). The larger half of falls gains +3.44 % (by-day t 2.16) against \u22121.14 % for the smaller half.",
+    "F4": "The 3-day slope is positive in every coin and in both years with enough cases.",
+    "F5": "Over 1 day the move is too small to pay. The total move per case is +0.12 %, 0.4 times the 0.33 % cost of a trade, and the unusual move is +0.02 % (t 0.09). Over 3 days the deepest-fall quintile moves about 6 %, many times that cost.",
+    "F6": "The regime is rare in this data, so the 1-day test has few independent cases."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, agitated market, the larger a coin's one-day fall measured against its 30-day daily swing, the larger its rise over the next three days.",
+      "consequence": "A trader buying sharp falls in a falling, agitated coin should expect the regain to build over about three days, and size by the depth of the fall, rather than take a one-day trade whose move does not cover its cost.",
+      "name": "falling-agitated fall three-day rebound",
+      "from": "F2, F3, F4, F5",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "fall rebound more coins",
+      "from": "F1, F6",
+      "refs": [
+        "F1",
+        "F6"
+      ],
+      "idea": "In a falling, agitated market, the larger a coin's one-day fall measured against its 30-day daily swing, the larger its rise over the next day.",
+      "consequence": "When a coin has been falling over the past two months and swinging more than usual, a trader can buy its sharp one-day falls for a one-day regain, sized by the depth of the fall, and refuse the same trade in rising or calm markets.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "falling agitated",
+      "side": null
+    }
+  ],
+  "idea_ids": [
+    "034-01.b2.b1_falling-agitated-fall-three-day-rebound",
+    "034-01.b2.b2_fall-rebound-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
