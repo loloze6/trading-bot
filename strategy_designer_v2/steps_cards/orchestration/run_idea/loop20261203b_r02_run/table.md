@@ -13,23 +13,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02_wide-down-day-rise | - | plan | no effect (-0.02) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-02.c1_calm-chop-range-swing-rise, 103-02.c2_wide-day-next-day-lift; 7.g: 103-02.g1_calm-chop-width-graded-rise | 1.19 | 11.1 |
 | 103-03_range-burst-after-quiet-rise | - | plan | no effect (+0.97) | not profitable enough (failed: Calmar) | - | 7.c: 103-03.c1_range-ratio-full-gradient, 103-03.c2_range-against-month-gradient; 7.g: no ideas: Across 11 bar features, 3 horizons, 5 grid offsets, weekday, window, coin and the range-by-direction and range-by-close splits in choppy calm long, nothing stands out beyond chance; the one hint, the range ratio itself (F1), is the tested idea and fades on every other grid offset and horizon. | 1.27 | 10.3 |
 | 103-01.b1_wide-day-lift-more-coins | 103-01_wide-day-range-rise | plan | no effect (+0.69) | not profitable enough (failed: Calmar) | - | 7.c: 103-01.b1.c1_wide-down-day-lifts; 7.g: no ideas: The only graded pattern in choppy calm markets is that narrow days are followed by weakness (F2), and a long-only book cannot act on that. Wide days are not followed by a rise that can be told from the coin's drift (F2, F3), do not hold across coins or windows (F4), and no other bar reading, weekday or year stands out after the ten-odd angles examined (F5): the theme's long effect is not in the data. | 1.06 | 9.7 |
+| 058-02.b1.b2.b1.b1_choppy-calm-range-position | 058-02.b1.b2.b1_choppy-range-position-more-coins | plan | no effect (+0.27) | not profitable enough (failed: Calmar) | - | 7.c: 058-02.b1.b2.b1.b1.c1_calm-chop-short-range-bottom-rebound; 7.g: no ideas: Across the range position, recent returns, close location, volume, volatility ratio, regime age, weekday, coin, window, horizons of 2, 5 and 10 days, the book's sides and its extreme days, nothing in choppy calm markets for longs stands out from chance on these few independent days (best |t| 2.5 on 19 days, not graded). The tested idea's move per case (+0.25 % total) is below the 0.35 % cost of a trade, so no change of holding or sizing would make it pay. | 1.06 | 10.6 |
 
 ## Consumption
-9 ideas, 8.44 USD, 91.7 minutes in all.
+10 ideas, 9.50 USD, 102.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.88 | 4.5 |
-| step4_backtest | 0.00 | 52.2 |
-| step5_verdict | 1.49 | 4.8 |
+| step3_plan | 0.95 | 4.8 |
+| step4_backtest | 0.00 | 59.6 |
+| step5_verdict | 1.67 | 5.5 |
 | step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 3.13 | 7.9 |
+| step7_7.g | 3.53 | 9.0 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.b | 0.49 | 1.6 |
-| step7_7.c | 2.45 | 6.6 |
+| step7_7.c | 2.85 | 7.8 |
 | common_record | 0.00 | 10.8 |
 | similarity_check | 0.00 | 0.1 |
 | portfolio_update | 0.00 | 2.4 |
