@@ -11,5 +11,6 @@
 103-01.g1.b2_range-multiple-three-day-lift_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-01.g1_range-multiple-graded-lift_1d: 2 ideas (1 explorations)
 103-01_wide-day-range-rise_1d: 1 ideas (1 explorations)
+103-02.g1_calm-chop-width-graded-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 103-02_wide-down-day-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-03_range-burst-after-quiet-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

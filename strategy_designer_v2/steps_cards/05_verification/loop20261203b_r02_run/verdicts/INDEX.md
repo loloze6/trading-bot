@@ -11,5 +11,6 @@
 103-01.g1.b2_range-multiple-three-day-lift_1d: confirmed (fit: adapted) [main: 3.02306; slope t, day-clustered (same-day cases summed) 3.02306; grid cases 909, distinct days in the regime 431, grid cases with forecast above 0 422]
 103-01.g1_range-multiple-graded-lift_1d: inconclusive (fit: exact) [main: 0.0141666; Welch t 1.36362; grid cases in the regime 537, grid cases in the top third 179, grid cases in the bottom third 179]
 103-01_wide-day-range-rise_1d: inconclusive (fit: adapted) [main: 0.00115304; OLS slope t, day-clustered 1.61849; independent day-cases on the grid in the regime 257, cases with forecast > 0 (day-cases) 157, grid bars with forecast > 0 268]
+103-02.g1_calm-chop-width-graded-rise_1d: confirmed (fit: exact) [main: 0.0174796; slope t (day-clustered) 2.33725; non-overlapping cases 537, distinct days 257]
 103-02_wide-down-day-rise_1d: no effect (fit: adapted) [main: -0.000186044; t of the mean, cases of one day as one -0.0226738; cases 370, different days 232]
 103-03_range-burst-after-quiet-rise_1d: no effect (fit: exact) [main: 0.000661035; slope t, cases of one day summed (day-clustered) 0.96532; in-regime grid bars 537, grid bars with forecast > 0 243, days of in-regime grid bars 257]
