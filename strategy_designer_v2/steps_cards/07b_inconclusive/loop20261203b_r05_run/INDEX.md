@@ -5,3 +5,4 @@
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 063-01.d2.e1_calm-rise-strong-week-continues_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 063-01.d2_rising-calm-big-day_1d: 1 ideas (2 explorations)
+102-01_light-volume-pullback-resumes_1d: 1 ideas (2 explorations)
