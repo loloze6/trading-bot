@@ -140,3 +140,12 @@ def test_a_small_mock_run_replays_identically(tmp_path):
     candles = pd.read_csv(run / "session_01" / "candles" / "BTCUSD.csv", parse_dates=["timestamp"])
     assert candles["timestamp"].max() + pd.Timedelta(hours=1) <= pd.Timestamp("2025-06-10")   # nothing after the end
     assert proof(run, "replay", 0.0005, 0.005)
+
+
+def test_closing_leaves_no_remainder_and_the_account_is_valued_between_starts():
+    acc = SimulatedAccount(10_000, ["BTCUSD", "ETHUSD"])
+    for q in (0.0045, 0.0029, -0.0002, -0.0072):          # fills whose float sum is not exactly 0
+        acc.fill("BTCUSD", q, 100_000)
+    assert acc.position("BTCUSD") == 0.0
+    acc.fill("ETHUSD", 0.01, 3_000)
+    assert acc.total({}) == pytest.approx(acc.cash + 0.01 * 3_000)   # a new start, no price yet: the last one seen

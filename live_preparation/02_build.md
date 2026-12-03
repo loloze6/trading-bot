@@ -64,3 +64,10 @@ per-bar record against each instance's, byte for byte); `main.py run_portfolio -
 |---|---|
 | A real mock run: 2 strategies (074-01 daily, 018-05 hourly) on BTC and ETH, the last 10 days, Kraken Futures' candles (scratch run) | P1 4 of 4 records byte-identical on replay; P2 the largest gap left 0.474 of a step; P3 9 days, daily difference at most 0.000002, cumulative 0.0236 % against rule 6's 0.0234 %: PASS |
 | `tests/test_live_portfolio.py`: + a mock run offline (a fake Kraken serving the local hourly files; nothing served after the period's end; replay identical) | 12 passed |
+
+**Test 1, first attempt (2026-12-03): stopped at the second window's start** (`KeyError 'AAVEUSD'`). Window w27 had
+run: its P1 read 180 of 180 records identical to the research's. The defect: closing a window's positions could leave
+a float remainder (e.g. 1e-17 coins) in the simulated account, which the next start then valued before any price of
+that coin was known. Fixed in `live/sim_account.py` (a position is rounded to 12 decimals after each fill, as the
+exchange holds whole steps; the account keeps each coin's last price) with its test (13 passed). Test 1 rerun from
+the start; Test 2 (one start) was not affected and kept running.
