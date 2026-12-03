@@ -190,14 +190,18 @@ portfolios/<name>/                   (where the operator keeps a portfolio to tr
   "coins": ["BTCUSD", "ETHUSD", "XRPUSD"],
   "strategies": [
     {"config": "strategies/074-01.b1.d2_run-break-fade-steep-slide_1d.json", "bar": "1d", "weight": 0.2},
-    {"config": "strategies/092-01.e1.e1.e1_long-run-pause-continues_4h.json", "bar": "4h", "weight": 0.1,
-     "coins": ["BTCUSD", "ETHUSD"]}
+    {"config": "strategies/092-01.e1.e1.e1_long-run-pause-continues_4h.json", "bar": "4h", "weight": 0.1}
   ]
 }
 ```
 - `coins`: the portfolio's coins (any number).
-- per strategy: `config` (path from `portfolio.json`'s folder), `bar` (1h, 4h, 1d), `weight`; `coins` optional, a
-  subset of the portfolio's coins (absent: all of them).
+- per strategy: `config` (path from `portfolio.json`'s folder), `bar` (1h, 4h, 1d), `weight`. **Every strategy trades
+  every coin of the portfolio** (the operator, 2026-12-03: no per-strategy coins). Why: the research never chooses a
+  strategy's coins; its common records run each strategy on every portfolio coin, and a coin is missing only where
+  data is missing (the hourly and 4-hour strategies ran on the 16 coins with hourly files; two daily ones on 23, the
+  warm-up not covered). Kraken Futures has hourly candles for every coin, so live has no such gap; a coin whose
+  history does not cover a strategy's warm-up makes the run refuse to start (B.3), and stage 3 then leaves that coin
+  out of the portfolio.
 - Launch: `python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode mock|paper|live --run NAME`.
   At the first start, the run folder (`live_runs/<NAME>/`, as today) receives a copy of `portfolio.json` and the
   configs, so a later edit of the originals changes nothing in a running run (the live branch's rule for its one
@@ -353,6 +357,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | A.2: the slice (the coin's money, account ÷ N), the weight (a fixed part of the slice per strategy), each strategy deciding on its part as in its backtest, the account holding the sum per coin; its own card `02_slice.md` | the operator | "Clear"; "create a dedicated card for the slice" |
 | 2026-12-03 | The operator's remark on rule 5 (weight per box) sent to the research designer; not a stage 2 matter | the operator | "send it to the designer. Then we forget and continue" |
 | 2026-12-03 | B.1: no `run.json` (the exchange fixed in the code for now; the mode given at launch); strategy configs unchanged; one `portfolio.json` on top | the operator | "I don't think we need run.json ... the mod could be set at launch ... standard, simple" |
+| 2026-12-03 | B.1: no per-strategy coins; every strategy trades every coin of the portfolio | the operator | "If it's not used in research workflow, let's discard that. We do simple" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
