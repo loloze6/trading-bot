@@ -1,5 +1,8 @@
 087-02_agitated-push-off-low-continues_1d: inconclusive (fit: adapted) [main: 0.0135652; t of the mean, cases clustered by day 1.49731; cases 153, days 113]
 103-01_wide-range-day-rise_1d: inconclusive (fit: adapted) [main: 0.00182262; slope t, cases summed per day 1.28902; grid cases in the regime 559, down-close grid cases in the regime 253, days of the regime cases 213, days of the down-close cases 126]
+103-02.d1.e1_wide-day-three-day-rise_1d: confirmed (fit: exact) [main: 2.80451; OLS slope t 2.80451; grid cases in the regime 929, down-day grid cases 464]
 103-02.d1_wide-day-in-intact-uptrend_1d: inconclusive (fit: adapted) [main: 0.02252; Welch t 1.37895; independent cases (non-zero forecast, 5-bar grid) 306, cases in top third 102, cases in bottom third 102, top-third cases with a down signal day 44]
+103-02.d2_wide-day-near-recent-high_1d: inconclusive (fit: adapted) [main: 0.0216398; Welch t 1.75819; cases in top third 182, cases in bottom third 190, down-close top-third cases 58, regime cases 559]
+103-02.d3_wide-day-ten-day-hold_1d: no effect (fit: adapted) [main: -0.000862669; slope t (clustered by day) -0.293879; cases 156, down-day cases 52, days 76]
 103-02_range-over-return-swing-rise_1d: confirmed (fit: exact) [main: 0.0316906; Welch t 2.76191; top tercile grid cases 186, bottom tercile grid cases 186, regime grid cases with forecast > 0 559]
 104-01_wide-three-day-range-rise_1d: inconclusive (fit: adapted) [main: 0.0124417; Welch t 1.22923; grid cases in upper half 279, grid cases in lower half 280, regime grid cases 559]

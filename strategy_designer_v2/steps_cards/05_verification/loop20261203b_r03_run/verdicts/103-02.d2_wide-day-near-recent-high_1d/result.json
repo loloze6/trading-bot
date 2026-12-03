@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return, top third minus bottom third of forecast (per coin), regime bars",
+    "value": 0.021639750409594486,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.7581925545280017
+    },
+    "threshold": "confirm if Welch t >= 2 and supporting check passes; reject if t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of top-third cases whose day closed below the prior close",
+    "value": -0.012087574479418075,
+    "passed": false
+  },
+  "counts": {
+    "cases in top third": 182,
+    "cases in bottom third": 190,
+    "down-close top-third cases": 58,
+    "regime cases": 559
+  },
+  "decided_by": "Inconclusive: top-minus-bottom Welch t = 1.76 lies between -2 and 2.",
+  "reading": "Cases are rising-agitated bars at grid positions 0,5,10,... of each window with a full 5-bar return; thirds are split per coin by sorting on forecast (ties by time) into three near-equal groups; 'closed below the prior close' compares with the previous bar of the same window (first bar excluded); the plan's minimum counts, when unmet, give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.758 (not below 1), 58 cases (30 needed)",
+    "t_in_idea_direction": 1.7581925545280017,
+    "cases": 58
+  }
+}

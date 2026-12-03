@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on range_in_std forecast, day-clustered",
+    "value": -0.0008626685237847168,
+    "statistic": {
+      "name": "slope t (clustered by day)",
+      "value": -0.2938790684561921
+    },
+    "threshold": "confirm if t >= 2 (>= 60 cases, down-day slope > 0 with >= 20 down-day cases); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "down-day slope positive",
+    "value": 0.0009597786283654818,
+    "passed": true
+  },
+  "counts": {
+    "cases": 156,
+    "down-day cases": 52,
+    "days": 76
+  },
+  "decided_by": "Slope t between -2 and 2 with enough cases: inconclusive by the plan. No effect (common/verdicts.md): t in the idea's direction -0.294 (below 1), 52 cases (30 needed).",
+  "reading": "Situation checked as close above the close 20 days earlier (same window, by timestamp; bars without it left out) with a positive raw range_in_std and a positive forecast; the 10-bar grid starts at each window's first row; the coin's mean 10-bar return is taken on that grid over all its windows; the slope t is OLS with intercept and standard errors clustered by UTC day (CR1 correction); a down day is a close below the previous row's close in the same window; every stated minimum count (60 cases, 20 down-day cases) gates the status to 'not observable' when not reached.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1556,
+    "in_regime": 1556,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.294 (below 1), 52 cases (30 needed)",
+    "t_in_idea_direction": -0.2938790684561921,
+    "cases": 52
+  }
+}
