@@ -169,8 +169,8 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.2 | Market data and bars | **closed** (2026-12-03): `02_market_data.md` |
 | B.3 | Warm-up | **closed** (2026-12-03): `02_warm_up.md` |
 | B.4 | From the strategies' records to one target per coin | **closed** (2026-12-03): `02_target_per_coin.md` |
-| B.5 | Execution: orders | **in discussion** (market orders, exchange minimum agreed) |
-| B.6 | The clock: when each thing happens | **agreed**: the backtest's rule (2026-12-03) |
+| B.5 | Execution: orders | **closed** (2026-12-03): `02_execution.md` |
+| B.6 | The clock: one hourly cycle | **in discussion** (the backtest's rebalancing rule agreed) |
 | B.7 | State: stop and restart | to discuss |
 | B.8 | Records | to discuss |
 | B.9 | The mock exchange and the proof | to discuss |
@@ -197,65 +197,46 @@ One record per strategy and coin (the backtest's own account, unchanged), on whi
 backtest; at 00:00 UTC each record gets a scale = weight × (the account's total ÷ N) ÷ its value; the coin's target =
 the sum of scale × what each record holds. The full card: `02_target_per_coin.md`.
 
-### B.5 Execution: orders (in discussion; market orders and the exchange's minimum agreed)
-**What it is.** Bring the account's position on each coin to its target (B.4): one order per coin for the difference.
+### B.5 Execution: orders (closed 2026-12-03: `02_execution.md`)
+Every hour, every coin: target − the account's position, rounded to the nearest exchange step; one market order per
+coin when not zero (self-correcting at the next hour). `mock` and `paper` fill in a simulated exchange account
+(recorded prices / live prices); `live` sends to Kraken Futures. The full card: `02_execution.md`.
 
-**Today.** The backtest fills every trade of a record at the bar's close, with the Kraken futures fee (5 bps) and the
-coin's slippage (`config/cost_model.json`, `MockExecutionHandler`), any size. The live branch sends no order (its
-orders setting is off; its steps 4 "orders logged" and 5 "real orders" were not started). This branch's Binance order
-code goes with the merge.
+### B.6 The clock: one hourly cycle (in discussion; the backtest's rebalancing rule agreed 2026-12-03)
+**What it is.** The order in which B.2 to B.5 happen, so that every decision uses only what had ended before it and
+every order follows the decisions of the same hour.
 
-**Mechanism proposed.**
-1. **Every hour, after the bars of that hour are decided** (and at 00:00 after the scales are set), for **every coin**:
-   - the target, in coins (B.4);
-   - the account's position on the coin (in `live`: from the exchange's API, the open position on `PF_<COIN>USD`, as
-     the live branch reads it);
-   - the difference, rounded to the coin's step on the exchange (its smallest order size: e.g. 0.0001 BTC, 0.01 ZEC;
-     Kraken's instrument list, `contractValueTradePrecision`).
-2. **One market order per coin** when the rounded difference is not zero: buy if positive, sell if negative. Kraken
-   Futures holds one net position per perpetual, so a sell larger than the long turns it short in the same order.
-3. **Nothing else.** Since the target changes only when a record trades or at 00:00, and the position only when an
-   order fills, comparing every coin every hour sends an order only where something changed, **and** catches up any
-   order that failed or a position changed by hand, at the next hour, with no special case.
+**What was agreed.** Rebalance by the backtest's rule: a coin moves when one of its records trades, every coin is
+given its share back once a day (2026-12-03). B.4 and B.5 then made it fall out of the arithmetic: the targets change
+only at a record's trade or at 00:00, and every coin is compared every hour.
 
-**The three modes** (`02_portfolio_config.md`): the same steps 1 to 3; only who fills the order and where the total
-and the positions are read change:
-| Mode | Orders go to | Total and positions read from |
+**Mechanism proposed: one cycle per hour, in this order.**
+| # | Step | Card |
 |---|---|---|
-| `mock` | a simulated exchange account, filled at the bar's close with the backtest's costs | that simulated account |
-| `paper` | **proposed:** the same simulated exchange account, filled at the exchange's live price; nothing sent | that simulated account |
-| `live` | Kraken Futures, market orders | Kraken Futures' API |
-Why `paper` needs a simulated account: with no order sent, the real account would never hold the targets, so its
-positions and total could not be compared with them; the simulated account holds what `live` would hold.
+| 1 | a few seconds after the hour (UTC): for each coin, fetch the hourly candles completed since the last one fed (one retry if missing); record them | B.2 |
+| 2 | for each coin: hand its candles to every instance on it; each instance whose bar has closed (1h every hour; 4h at 00, 04 ... 20; 1d at 00:00) decides on its record | B.2, B.4 |
+| 3 | **at 00:00 only:** read the account's total; set every record's scale | B.4 |
+| 4 | for each coin: its target; the account's position; the rounded difference; a market order if not zero | B.5 |
+| 5 | write the hour's records (candles, decisions, targets, orders, total) | B.8 |
+Then wait for the next hour.
 
-**Example.** At 15:00, BTC's target is bought 0.00145 BTC, the account holds 0.00073: difference 0.00072, rounded to
-0.0001: **buy 0.0007 BTC at market**. At 16:00 nothing changed: difference 0.00002, rounded: 0: no order. If the 15:00
-order had been refused, at 16:00 the difference is still 0.00072: the order is sent again.
+**Example: the cycle at 00:00 UTC.** (1) 25 requests return the 23:00 candles. (2) On each coin, the 1h, 4h and 1d
+instances close their bars and decide on their records. (3) The total is read: 10,000 USD; every record gets its scale
+for the day. (4) Every coin's target is compared with its position: orders where the rounded difference is not zero.
+(5) Written. At 01:00 the same, without step 3, and only the 1h instances decide.
 
-**Questions to close B.5.**
-1. Every coin compared every hour (the self-correcting rule above): agreed?
-2. `paper` fills in a simulated exchange account at live prices: agreed?
-3. Rounding to the nearest step (0.00072 → 0.0007; 0.00076 → 0.0008): agreed?
+**Why this order.** Decisions (2) before the total (3): the scale uses the record's value after its decision, as the
+research's daily return uses each day's value after that day's trade. Orders (4) last: they follow the decisions of
+the same hour, never the reverse. A coin whose candle is still missing after the retry: its instances do not decide
+this hour; the next hour fetches everything since the last candle fed (B.2), so nothing is skipped.
 
-Parked: an order refused, partly filled, or the exchange down (beyond the next hour's catch-up); margin and leverage
-(stage 3); the real fees and fill prices against the records' (B.8); the order in which coins are sent; limit orders.
+**Per mode.** `paper` and `live`: the real clock. `mock`: a simulated clock that runs the same cycle over recorded
+hours as fast as the machine allows.
 
-### B.6 The clock: when each thing happens (the operator did not understand Q8; said simply here)
-**The question.** Prices move every hour, so even with no new decision, each coin's position slowly stops matching
-its target (its value moves, the account's value moves). When do we recompute the targets and send orders?
+**Question to close B.6:** this cycle and its order, agreed?
 
-**Example.** At 00:00 BTC's target is +44 USD and the position is +44. By 15:00 BTC rose 5 %: the position is worth
-+46.2, no strategy decided anything. Do we sell 2.2 USD of BTC at 15:00?
-| Option | Rule | For | Against |
-|---|---|---|---|
-| (a) every hour, every coin | recompute all targets each hour, order where the difference reaches the minimum | one rule, simplest | many tiny orders (costs) that the research never paid: within a day, its books just drift with the price |
-| (b) **a coin when one of its pairs decided, and every coin once a day at 00:00 UTC** | within a day positions drift, as the research's books do; once a day every coin is reset to its share, as the research's daily weighting does | matches the research's arithmetic (a daily return per pair, weighted each day) | two triggers instead of one |
-
-**Agreed (the operator, 2026-12-03): follow the backtest's rule, which is (b).** Why (b) is the backtest's rule: in
-the research, a pair's book changes its position only when the pair trades, and drifts with the price between trades;
-the portfolio weighs the pairs' returns **day by day** (rule 6), which is the same as giving every coin back its share
-once a day. So: a coin is rebalanced when one of its pairs trades, and every coin at 00:00 UTC (when the daily bars
-close). The mock measures the gap that remains (rounding, timing).
+Parked: a cycle that takes longer than an hour (to measure: 335 instances, the hourly ones about 48 in v8); the bot
+down for several hours (B.7).
 
 ### B.7 State: stop and restart (the operator's question: what is done now)
 **What is done now: close.** The backtest closes every position at the end of each 4-month window
@@ -321,6 +302,7 @@ each coin's position equal to its target within the exchange minimum. To discuss
 | 2026-12-03 | B.2 closed, its card `02_market_data.md`: one request per coin, on the clock | the operator | "Yes and yes" |
 | 2026-12-03 | B.3 closed, its card `02_warm_up.md`: exactly 2 × `required_bars` per instance from one hourly history per coin, readiness on a copy, refuse to start | the operator | "Yes, close B.3" |
 | 2026-12-03 | B.4 closed, its card `02_target_per_coin.md`: one record per strategy and coin, scaled once a day to its real money; the coin's target is their sum | the operator | "Yes, write B.4 considering our discussion" |
+| 2026-12-03 | B.5 closed, its card `02_execution.md`: every coin every hour, one market order for the difference rounded to the nearest step; `paper` in a simulated exchange account | the operator | "Yes to all three, close B.5" |
 | 2026-12-03 | The way of working: mechanism first, then feature by feature, sub-topics parked | the operator | "a slow deep thinking from high-level mechanism design reusing what we have, feature per feature discussion with a list of parked topics" |
 
 ## E. Annex: the current state, measured (2026-12-03)
