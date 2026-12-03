@@ -138,20 +138,6 @@
     }
   },
   {
-    "idea": "096-03_rejection-times-volume-decline",
-    "backtest": "096-03_rejection-times-volume-decline_1d",
-    "parent": null,
-    "cost": 0.0779,
-    "step3": "missing-components",
-    "finished_at": "2026-12-03T00:19:06Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0779,
-        "seconds": 23.3
-      }
-    }
-  },
-  {
     "idea": "094-01.g1_rising-agitated-quiet-bar-fade",
     "backtest": "094-01.g1_rising-agitated-quiet-bar-fade_4h",
     "parent": "094-01_rising-narrow-bar-fade",
@@ -571,6 +557,145 @@
       "step7_7.g": {
         "usd": 0.5007,
         "seconds": 76.1
+      }
+    }
+  },
+  {
+    "idea": "097-01_agitated-rise-sharp-fall-continues",
+    "backtest": "097-01_agitated-rise-sharp-fall-continues_1d",
+    "parent": null,
+    "cost": 0.6631,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 240,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.22)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "097-01.b1_sharp-fall-continues-more-coins"
+    },
+    "finished_at": "2026-12-03T01:41:39Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0787,
+        "seconds": 22.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 360.4
+      },
+      "step5_verdict": {
+        "usd": 0.2034,
+        "seconds": 42.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.381,
+        "seconds": 65.2
+      }
+    }
+  },
+  {
+    "idea": "096-03_rejection-times-volume-decline",
+    "backtest": "096-03_rejection-times-volume-decline_1d",
+    "parent": null,
+    "cost": 2.173,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "failed breakout",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (-1.52)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "no ideas: The theme's effect is not in the data: in rising agitated markets, new-high days, rejected ones included, are followed by rises on every coin and in every tercile of shadow times volume (F1\u2013F4). No condition, side or horizon on the theme's short side shows a fall, and the regime's full daily history on these coins was already used.",
+      "7.g": "no ideas: In rising agitated markets every pattern that stands out (new highs, wide days, big up days, closes near the high) is followed by continuation upward (F2, F4), which is the long side the regime map already holds six times. The rejected new-high situation removes the rise without producing a fall (F3), and the only short-side reading, Thursdays (F6), is not distinguishable from chance across the angles examined, so no short idea in this regime is supported."
+    },
+    "finished_at": "2026-12-03T01:53:49Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.1533,
+        "seconds": 62.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 373.0
+      },
+      "step5_verdict": {
+        "usd": 0.2156,
+        "seconds": 48.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.4085,
+        "seconds": 61.8
+      },
+      "step7_7.b": {
+        "usd": 0.3956,
+        "seconds": 67.8
       }
     }
   }

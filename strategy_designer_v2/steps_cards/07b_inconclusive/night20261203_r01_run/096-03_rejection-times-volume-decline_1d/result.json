@@ -1,0 +1,19 @@
+{
+  "line": "7.b",
+  "backtest": "096-03_rejection-times-volume-decline_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.39556359999999996,
+  "findings": {
+    "F1": "In rising agitated markets, the days that make a new 20-day high are followed by a rise, not a fall. Their unusual move is +2.53 % over 3 days (210 days, t 2.97), +3.12 % over 5 days (207, t 3.02) and +6.60 % over 10 days (202, t 3.61). The other days of the same regime show \u22120.35 % over 3 days (1,171, t \u22121.16). These t's are read on every new-high day, so they overlap and overstate certainty. Step 5's own grid cases agree in sign: their drift-adjusted fall is \u22121.02 % per case (t \u22121.15, 117 days), which is why its supporting check failed.",
+    "F2": "Step 5's slope of \u22120.0032 (t \u22121.52) does not come from cases that fall. The 3-day unusual move rises across the terciles of the shadow-times-volume product: low +0.75 %, mid +3.27 %, high +3.54 % (72 days each). The Spearman correlation between the product and the 3-day move is +0.04. A larger product goes with a larger rise, not a larger fall.",
+    "F3": "Neither the rejection nor the volume grades a decline. New-high days in the lowest third of close-in-range rise +2.48 % over 3 days, and those closing near their high rise +1.99 %. The highest third of volume rises +2.17 % over 3 days, against +1.73 % for the lowest third. The Spearman correlation of the 3-day move is \u22120.05 with close position, \u22120.05 with volume and +0.07 with shadow length.",
+    "F4": "No part of the data shows the fall. The mean 3-day unusual move after a new high in this regime is positive on every coin: BTC +2.31 % (99), ETH +0.30 % (44), XMR +2.16 % (33), XRP +12.5 % (12), ZEC +3.16 % (22). It is positive in 7 of 9 windows; the two negative windows, w13 (\u22128.7 %) and w17 (\u22122.8 %), hold 4 days each.",
+    "F5": "The short book loses on the days of its regime: Sharpe \u22120.49, 0.80 below holding, and a yearly return of \u22125.3 % over 4.4 years. The total move per case runs 1.46 % against the short, which is 5.1 times the 0.29 % cost of a trade."
+  },
+  "ideas": [],
+  "idea_ids": [],
+  "discovery_ids": [],
+  "no_ideas": "The theme's effect is not in the data: in rising agitated markets, new-high days, rejected ones included, are followed by rises on every coin and in every tercile of shadow times volume (F1\u2013F4). No condition, side or horizon on the theme's short side shows a fall, and the regime's full daily history on these coins was already used."
+}
