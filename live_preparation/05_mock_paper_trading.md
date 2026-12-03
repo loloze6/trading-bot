@@ -3,7 +3,7 @@
 Status: open, to be discussed after stage 2 (the bot runs a portfolio), the operator, 2026-12-02.  
 Where: `live_preparation/` (`00_plan.md`, stage 5).
 
-## Question
+## Business objective, one question
 **Does the bot, running its live code as it will trade, take the same decisions as the backtest on the same days, so
 that the backtest's results can be trusted for live trading, without waiting weeks?**
 

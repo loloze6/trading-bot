@@ -3,7 +3,7 @@
 Status: done (2026-12-02); the operator's reading to come. A picture, no backtest rerun. The scripts: `funding/`; the fetched data:
 `funding/data/`; the run's outputs: `funding/out/`.
 
-## Question, one line
+## Business objective, one question
 **If v8 traded perpetual futures instead of spot, how much would funding take from its return, year by year?**
 
 The operator: "funding normally are very small and not changing critically the result; do a quick assessment check to
@@ -121,3 +121,8 @@ For the final test: the final coins' report will be spot-based like v8's; subtra
 - Futures prices instead of spot (basis), futures' trading fees and margin: not reopened (plan, stage 1).
 - Funding was not fed into the engine: the strategies' decisions are unchanged; a strategy that would avoid paying
   funding is not considered.
+
+## Decisions
+| Date | Decision | By | Why |
+|---|---|---|---|
+| (none yet) | the operator's reading of this check | | |
