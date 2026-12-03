@@ -12,6 +12,7 @@
 059-02.b1.b2_falling-calm-declines-three-days_1d: no effect (fit: exact) [main: 0.00305859; t of the mean, cases of one day summed together 0.816286; cases 1695, distinct days 541]
 060-02_falling-calm-low-to-close-fade_1d: no effect (fit: adapted) [main: -0.000258086; day-clustered t of the mean -0.150533; distinct case days 774, cases 1653]
 064-01_falling-calm-stretch-keeps-falling_1d: no effect (fit: exact) [main: 0.79698; OLS slope t 0.79698; grid cases 722, distinct days 243]
+074-01.b1.g2.d1_calm-downtrend-relief-fade-week_1d: no effect (fit: adapted) [main: 0.000811602; t of the mean, cases of one day together 0.177802; cases 986, distinct days 479]
 075-02_falling-calm-down-stretch-falls_1d: no effect (fit: adapted) [main: 0.00136297; t of the mean, cases of one day summed 0.132681; independent cases 294, days with cases 188]
 081-01_falling-calm-high-close-fade_1d: no effect (fit: exact) [main: -0.000394204; day-clustered t of the mean -0.330955; distinct days with short cases 1147, short cases 2895]
 081-02_falling-calm-decline-depth-high-close-fade_1d: no effect (fit: exact) [main: -0.000124156; t (cases of one day summed) -0.095448; case-days 934, cases 2274, deeper half cases 1137, shallower half cases 1137]
