@@ -22,20 +22,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | 063-01.d2.e1.e1.e2_calm-rise-big-day-continues | plan | inconclusive (+1.72) | profitable enough | - | 7.b: 063-01.d2.e1.e1.e2.e2.b1_raw-swing-rise-more-coins, 063-01.d2.e1.e1.e2.e2.b2_swing-rise-continues-immediately; 7.e: 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days, 063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most | 1.16 | 13.5 |
 | 063-01.d2.e1.e1.e1.e1.e1_calm-rise-week-long-continuation | 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation | plan | no effect (+0.56) | profitable enough | - | 7.c: 063-01.d2.e1.e1.e1.e1.e1.c1_calm-strong-week-continues-5d, 063-01.d2.e1.e1.e1.e1.e1.c2_calm-strongest-weeks-continue-convexly; 7.e: 063-01.d2.e1.e1.e1.e1.e1.e1_calm-rise-slow-swing-week, 063-01.d2.e1.e1.e1.e1.e1.e2_calm-rise-big-day-continues | 1.09 | 12.6 |
 | 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues | 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues | plan | not observable | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.a: 063-01.d2.e1.e1.e1.e2.e1.a1_calm-burst-all-coins | 0.63 | 10.3 |
+| 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days | 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days | plan | inconclusive (+1.55) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.b: 063-01.d2.e1.e1.e2.e2.e1.b1_signed-swing-day-more-coins | 0.47 | 10.5 |
 
 ## Consumption
-18 ideas, 18.94 USD, 225.1 minutes in all.
+19 ideas, 19.41 USD, 235.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.74 | 9.2 |
-| step4_backtest | 0.00 | 153.6 |
-| step5_verdict | 3.17 | 10.6 |
-| step6_check | 0.00 | 0.7 |
-| chart_files | 0.00 | 0.3 |
+| step3_plan | 2.81 | 9.5 |
+| step4_backtest | 0.00 | 162.5 |
+| step5_verdict | 3.36 | 11.2 |
+| step6_check | 0.00 | 0.8 |
+| chart_files | 0.00 | 0.4 |
 | step7_7.g | 1.70 | 4.3 |
 | step7_7.a | 0.35 | 0.9 |
-| step7_7.b | 2.76 | 7.9 |
+| step7_7.b | 2.97 | 8.5 |
 | step7_7.e | 5.24 | 14.4 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.c | 2.98 | 8.1 |

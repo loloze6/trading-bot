@@ -7,6 +7,7 @@
 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 063-01.d2.e1.e1.e2_calm-rise-big-day-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess forward return (minus coin's normal drift) on forecast",
+    "value": 0.0008715008479231493,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.5456622303926772
+    },
+    "threshold": "confirm: slope t >= 2 with check passing; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 5-bar return (> 0)",
+    "value": 0.02104220172998727,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 583,
+    "distinct days": 272
+  },
+  "decided_by": "Inconclusive rule: the slope's t is between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with nonzero forecast and regime_trend == 'rising' and regime_agitation == 'calm'; the slope's t uses a day-clustered sandwich standard error (residual x centred-forecast products summed per UTC day, no small-sample factor); the thirds are the floor(n/3) cases with the lowest and highest forecast by rank; the situation check compares the sign of forecast with the sign of the raw component (recomputed from closes where not recorded).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3006,
+    "in_regime": 3006,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.546 (not below 1), 583 cases (30 needed)",
+    "t_in_idea_direction": 1.5456622303926772,
+    "cases": 583
+  }
+}
