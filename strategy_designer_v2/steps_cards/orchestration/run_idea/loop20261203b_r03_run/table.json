@@ -729,20 +729,6 @@
     }
   },
   {
-    "idea": "104-02_three-day-range-over-swing-rise",
-    "backtest": "104-02_three-day-range-over-swing-rise_1d",
-    "parent": null,
-    "cost": 0.0801,
-    "step3": "missing-components",
-    "finished_at": "2026-12-03T15:50:34Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0801,
-        "seconds": 24.7
-      }
-    }
-  },
-  {
     "idea": "103-03_wide-down-day-rebound",
     "backtest": "103-03_wide-down-day-rebound_1d",
     "parent": null,
@@ -1232,6 +1218,150 @@
       "step7_7.b": {
         "usd": 0.2124,
         "seconds": 38.7
+      }
+    }
+  },
+  {
+    "idea": "104-02_three-day-range-over-swing-rise",
+    "backtest": "104-02_three-day-range-over-swing-rise_1d",
+    "parent": null,
+    "cost": 1.3186,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.25)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.d": "104-02.d1_stretch-with-close-near-low, 104-02.d2_range-stretch-ten-day-rise",
+      "7.g": "no ideas: Across about nine variables, three horizons and every grid offset, on only 49 to 101 independent rising-agitated cases from three coins, no pattern stands out from chance. The few t near 2 (the 3-day return, nearness to the 20-day high) appear on one grid offset and vanish or turn negative on the others."
+    },
+    "finished_at": "2026-12-03T17:36:11Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1549,
+        "seconds": 45.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 602.7
+      },
+      "step5_verdict": {
+        "usd": 0.195,
+        "seconds": 45.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 6.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.3458,
+        "seconds": 51.2
+      },
+      "step7_7.d": {
+        "usd": 0.6229,
+        "seconds": 115.3
+      }
+    }
+  },
+  {
+    "idea": "104-02.d1_stretch-with-close-near-low",
+    "backtest": "104-02.d1_stretch-with-close-near-low_1d",
+    "parent": "104-02_three-day-range-over-swing-rise",
+    "cost": 0.9752,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.99)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "104-02.d1.b1_stretch-near-low-more-coins",
+      "7.g": "no ideas: Across range width, close location, recent returns, distance from highs, volatility ratio, weekday, coin, window and grid offset, no pattern in the rising agitated long cases (115 grid cases) stood out from chance or kept its sign across grid offsets, so none supports a new idea."
+    },
+    "finished_at": "2026-12-03T17:47:21Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0959,
+        "seconds": 29.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 541.4
+      },
+      "step5_verdict": {
+        "usd": 0.1653,
+        "seconds": 29.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.3462,
+        "seconds": 52.9
+      },
+      "step7_7.b": {
+        "usd": 0.3678,
+        "seconds": 64.6
       }
     }
   }

@@ -14,6 +14,8 @@
 103-03_wide-down-day-rebound_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-04_wide-day-low-close-rise_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-01_wide-three-day-range-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+104-02.d1_stretch-with-close-near-low_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+104-02.d2_range-stretch-ten-day-rise_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-02_three-day-range-over-swing-rise_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-03_wide-three-day-fall-rebound_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 104-04_wide-three-day-rise-continues_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]

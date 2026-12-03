@@ -13,5 +13,7 @@
 103-03_wide-down-day-rebound_1d: no effect (fit: adapted) [main: -0.00268524; t of the mean, cases grouped by day -0.277597; case-days 173, cases 278]
 103-04_wide-day-low-close-rise_1d: no effect (fit: exact) [main: -0.00770771; t of the mean, cases of one day taken together -0.808332; cases 258, distinct days 173]
 104-01_wide-three-day-range-rise_1d: inconclusive (fit: adapted) [main: 0.0124417; Welch t 1.22923; grid cases in upper half 279, grid cases in lower half 280, regime grid cases 559]
+104-02.d1_stretch-with-close-near-low_1d: inconclusive (fit: adapted) [main: 1.98729; OLS slope t 1.98729; grid cases with a forecast above 0 219]
+104-02_three-day-range-over-swing-rise_1d: confirmed (fit: exact) [main: 0.0280779; Welch t 2.25429; grid cases in regime 559, grid cases in top third 186, grid cases in bottom third 186]
 104-03_wide-three-day-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00393963; slope t, cases clustered by day 1.28196; cases 251, days 123]
 104-04_wide-three-day-rise-continues_1d: inconclusive (fit: adapted) [main: 0.00414197; OLS slope t 2.7005; grid cases with a positive forecast 308]

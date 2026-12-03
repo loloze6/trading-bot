@@ -15,7 +15,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d1.e1_wide-day-three-day-rise | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.80) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.d1.e1.d1_wide-day-with-strong-momentum, 103-02.d1.e1.d2_wide-day-scaled-by-trend | 0.69 | 10.6 |
 | 102-01_closeness-to-mean-in-swings | - | plan | no effect (+0.02) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 102-01.c1_shallow-pullbacks-rise-more, 102-01.c2_agitated-uptrend-momentum-continues; 7.g: no ideas: Across ten bar features, five grid offsets, coins, windows and weekdays in only 115 independent rising-agitated cases on three coins, nothing stood clearly apart from chance. The best candidate, a rising short-term volatility ratio (t 2.02), weakened at other grid offsets and failed on XMR and in w17. | 2.20 | 11.6 |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.32) | profitable enough | - | - | 0.25 | 28.4 |
-| 104-02_three-day-range-over-swing-rise | - | missing-components | - | - | - | - | 0.08 | 0.4 |
 | 103-03_wide-down-day-rebound | - | plan | no effect (-0.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-03.c1_wide-up-day-continues, 103-03.c2_wide-day-high-close; 7.g: no ideas: The tested width grade, the forecast, the prior returns, close location, volatility, weekday, year, coin and window show no pattern beyond chance; the one candidate, nearness to the 20-day high, fails across grid offsets, coins and windows and repeats ideas the regime map already holds in rising agitated long. | 1.16 | 11.3 |
 | 104-03_wide-three-day-fall-rebound | - | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-03.b1_wide-three-day-rise-continues; 7.g: 104-03.g1_wide-three-day-rise-continuation | 1.05 | 11.6 |
 | 103-04_wide-day-low-close-rise | - | plan | no effect (-0.81) | not profitable enough (failed: Calmar) | - | 7.c: 103-04.c1_wide-up-day-continues, 103-04.c2_wide-high-close-day-continues; 7.g: no ideas: Across range width, close location, 1-, 5- and 20-day returns, distance to the 20-day high and low, volatility, volume, weekday, year and coin, nothing stood out after counting how many angles I looked at. The only p < 0.05 pattern (nearness to the 20-day high, F3) disappears on the other grid offsets and is already held in this regime, so the brief's wide-day effect is not in this data. | 1.08 | 11.3 |
@@ -23,23 +22,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 087-01.b1_scaled-burst-continues-more-coins | 087-01_agitated-rise-scaled-burst-continues | plan | no effect (+0.61) | profitable enough | - | 7.c: 087-01.b1.c1_scaled-push-continues-five-days; 7.e: 087-01.b1.e1_scaled-burst-five-day-continuation; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.68 | 13.1 |
 | 103-02.d1.e1.d1_wide-day-with-strong-momentum | 103-02.d1.e1_wide-day-three-day-rise | plan | confirmed (+2.59) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.d1.e1.d1.d1_wide-day-near-20-day-high, 103-02.d1.e1.d1.d2_wide-day-only-after-rise | 1.78 | 12.7 |
 | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 103-02.d1.e1_wide-day-three-day-rise | plan | inconclusive (+1.34) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d1.e1.d2.b1_wide-day-trend-more-coins | 0.57 | 10.4 |
+| 104-02_three-day-range-over-swing-rise | - | plan | confirmed (+2.25) | not profitable enough (failed: Calmar) | - | 7.d: 104-02.d1_stretch-with-close-near-low, 104-02.d2_range-stretch-ten-day-rise; 7.g: no ideas: Across about nine variables, three horizons and every grid offset, on only 49 to 101 independent rising-agitated cases from three coins, no pattern stands out from chance. The few t near 2 (the 3-day return, nearness to the 20-day high) appear on one grid offset and vanish or turn negative on the others. | 1.32 | 14.6 |
+| 104-02.d1_stretch-with-close-near-low | 104-02_three-day-range-over-swing-rise | plan | inconclusive (+1.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-02.d1.b1_stretch-near-low-more-coins; 7.g: no ideas: Across range width, close location, recent returns, distance from highs, volatility ratio, weekday, coin, window and grid offset, no pattern in the rising agitated long cases (115 grid cases) stood out from chance or kept its sign across grid offsets, so none supports a new idea. | 0.98 | 12.1 |
 
 ## Consumption
-19 ideas, 18.52 USD, 214.7 minutes in all.
+20 ideas, 20.74 USD, 240.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.90 | 10.0 |
-| step4_backtest | 0.00 | 144.3 |
-| step5_verdict | 3.18 | 10.9 |
+| step3_plan | 4.07 | 10.9 |
+| step4_backtest | 0.00 | 163.3 |
+| step5_verdict | 3.54 | 12.1 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 1.01 | 2.8 |
-| step7_7.d | 1.45 | 4.3 |
+| step7_7.d | 2.08 | 6.2 |
 | step7_7.c | 1.92 | 5.3 |
-| step7_7.a | 0.00 | 0.2 |
-| step7_7.g | 4.11 | 9.4 |
-| step7_7.b | 2.95 | 8.2 |
-| similarity_check | 0.00 | 0.4 |
+| step7_7.a | 0.00 | 0.3 |
+| step7_7.g | 4.80 | 11.1 |
+| step7_7.b | 3.32 | 9.3 |
+| similarity_check | 0.00 | 0.5 |
 | common_record | 0.00 | 15.2 |
 | portfolio_update | 0.00 | 2.8 |

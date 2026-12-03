@@ -13,5 +13,7 @@
 103-03_wide-down-day-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-04_wide-day-low-close-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 104-01_wide-three-day-range-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+104-02.d1_stretch-with-close-near-low_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+104-02_three-day-range-over-swing-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 104-03_wide-three-day-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 104-04_wide-three-day-rise-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
