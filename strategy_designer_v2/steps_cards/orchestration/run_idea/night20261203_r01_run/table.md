@@ -22,21 +22,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 064-01.g2.c2.b1.b1_grown-volume-short-only | 064-01.g2.c2.b1_volume-growth-fades-more-coins | plan | no effect (-1.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c2.b1.b1.c1_grown-volume-after-pullback, 064-01.g2.c2.b1.b1.c2_crowded-coin-s-pullback-extends; 7.g: no ideas: Across 32 feature-by-horizon splits, the weekday returns and the regime-age buckets, no short-side pattern in rising agitated markets reached |t| 2 (the best being wide days at t -1.80 and high volatility at t -1.71). The only patterns that stand out are long-side and continuation, which the regime map already holds in rising agitated (034-01, 034-01.e1, 038-02). | 1.23 | 9.5 |
 | 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | 064-01.g2.c2.b1_volume-growth-fades-more-coins | plan | not observable (+3.57) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins; 7.g: no ideas: I looked at about 40 feature, horizon and regime combinations (the forecast's volume growth, recent return, nearness to the high, range and its widening, close position, volume spikes, upper wicks, weekdays, years, and the book's position size). No short-side pattern in rising agitated markets cleared t 2 apart from nearness to the high, which the map already holds and which is not specific to this regime. With that many angles, nothing stands out from chance. | 1.16 | 9.4 |
 | 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins | 064-01.g2.c2.b1.b2_grown-volume-forty-day-fade | plan | not observable | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: no ideas: The plan needs at least 30 cases on 30 distinct days, but the tested idea already ran on every available coin and fold and gave 31 cases on only 15 distinct days. No other bar size or coin set adds grid days, because the windows are about four months and the horizon is 40 days, so no available data could give the plan's minimum.; 7.g: no ideas: Nothing stands out in rising agitated markets for short positions. Across 33 feature-horizon tests (recent returns, volume growth and spikes, volatility level and ratio, distance from the high, close location, bar width, stretch, by year and coin), only one reached p = 0.02, about what chance alone would give, and the volume signal itself leans toward rises (F2). | 1.15 | 9.7 |
+| 064-01.g2.c1.c1_early-phase-volume-growth-falls | 064-01.g2.c1_early-phase-volume-growth-fades | plan | no effect (-0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days, 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation; 7.g: no ideas: In rising agitated markets on the short side, nothing new stands out after this many angles. The volume-growth lean is weak (t about 1.5) and changes sign between BTC and the other coins and between years. The phase-age split and the weekday and next-day patterns are within chance. The one clear pattern, distance below the 20-day high, is a nearness-to-high effect the map already holds for rising agitated shorts. | 1.54 | 11.2 |
+| 064-01.g2.c1.c2_volume-surge-fades-rising-market | 064-01.g2.c1_early-phase-volume-growth-fades | plan | no effect (+0.44) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c2.c1_volume-swell-fades-ten-days, 064-01.g2.c1.c2.c2_volume-surge-fades-weeks; 7.g: no ideas: I looked at about 25 angles in rising agitated markets on the short side: volume change, volatility and range expansion, returns, distance to highs, streaks, weekday, window and coin. No pattern stands out from chance once that many angles are counted (best |t| 2.22 on 54 cases, inconsistent across variants, windows and coins), and the market there kept rising against shorts (F1, F4). | 1.28 | 9.9 |
 
 ## Consumption
-18 ideas, 20.01 USD, 190.7 minutes in all.
+20 ideas, 22.82 USD, 211.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.76 | 9.9 |
-| step4_backtest | 0.00 | 134.0 |
-| step5_verdict | 3.53 | 12.1 |
+| step3_plan | 3.95 | 10.9 |
+| step4_backtest | 0.00 | 147.0 |
+| step5_verdict | 3.93 | 13.5 |
 | step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 5.66 | 15.0 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 6.69 | 17.5 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.97 | 2.6 |
 | step7_7.b | 3.93 | 10.5 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 2.16 | 5.5 |
+| step7_7.c | 3.34 | 8.4 |
 | similarity_check | 0.00 | 0.1 |

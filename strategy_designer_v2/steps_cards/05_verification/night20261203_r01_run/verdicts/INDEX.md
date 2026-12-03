@@ -1,3 +1,5 @@
+064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: no effect (fit: exact) [main: -0.00232088; t of the mean, cases of one day summed -0.117148; cases 173, distinct days 87]
+064-01.g2.c1.c2_volume-surge-fades-rising-market_1d: no effect (fit: exact) [main: 0.000250854; OLS t, day-clustered 0.435168; grid cases in the regime 740, distinct days 320]
 064-01.g2.c1_early-phase-volume-growth-fades_1d: no effect (fit: exact) [main: -0.0119803; t of the mean, cases summed per day -1.00335; independent days with a nonzero forecast on the grid 130, cases 208]
 064-01.g2.c2.b1.b1_grown-volume-short-only_1d: no effect (fit: exact) [main: -0.0541317; t of the mean, cases of one day summed -1.0309; cases 66, distinct days 37]
 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins_1d: not observable (fit: exact) [main: None; cases 31, distinct days 15]

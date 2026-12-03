@@ -1,3 +1,5 @@
+064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+064-01.g2.c1.c2_volume-surge-fades-rising-market_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 064-01.g2.c1_early-phase-volume-growth-fades_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 064-01.g2.c2.b1.b1_grown-volume-short-only_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 064-01.g2.c2.b1.b2.a1_volume-fade-all-coins_1d: no ideas: The plan needs at least 30 cases on 30 distinct days, but the tested idea already ran on every available coin and fold and gave 31 cases on only 15 distinct days. No other bar size or coin set adds grid days, because the windows are about four months and the horizon is 40 days, so no available data could give the plan's minimum.
