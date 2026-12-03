@@ -5,5 +5,6 @@
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 063-01.d2.e1_calm-rise-strong-week-continues_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 063-01.d2_rising-calm-big-day_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+102-01.b1_light-pullback-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 102-01_light-volume-pullback-resumes_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 102-02_thinning-pullback-volume-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)

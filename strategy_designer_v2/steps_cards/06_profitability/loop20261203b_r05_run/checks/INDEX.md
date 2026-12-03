@@ -5,5 +5,6 @@
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: profitable enough [Sharpe 1.411; Sharpe minus holding's Sharpe 0.3487; Calmar 1.52]
 063-01.d2.e1_calm-rise-strong-week-continues_1d: profitable enough [Sharpe 1.172; Sharpe minus holding's Sharpe 0.1095; Calmar 1.053]
 063-01.d2_rising-calm-big-day_1d: profitable enough [Sharpe 1.508; Sharpe minus holding's Sharpe 0.4453; Calmar 2.4]
+102-01.b1_light-pullback-more-coins_1d: not profitable enough [Sharpe 0.7647; Sharpe minus holding's Sharpe -0.298; Calmar 0.4413]
 102-01_light-volume-pullback-resumes_1d: not profitable enough [Sharpe 0.7647; Sharpe minus holding's Sharpe -0.298; Calmar 0.4413]
 102-02_thinning-pullback-volume-rebound_1d: not profitable enough [Sharpe 0.8189; Sharpe minus holding's Sharpe -0.2437; Calmar 0.4809]
