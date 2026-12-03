@@ -1,3 +1,4 @@
+087-01.b1_scaled-burst-continues-more-coins_1d: profitable enough [Sharpe 0.8874; Sharpe minus holding's Sharpe 0.815; Calmar 0.9014]
 087-02_agitated-push-off-low-continues_1d: not profitable enough [Sharpe 0.7178; Sharpe minus holding's Sharpe 0.6454; Calmar 0.5873]
 102-01_closeness-to-mean-in-swings_1d: not profitable enough [Sharpe 0.08746; Sharpe minus holding's Sharpe 0.01502; Calmar -0.03671]
 103-01_wide-range-day-rise_1d: not profitable enough [Sharpe 0.4904; Sharpe minus holding's Sharpe 0.418; Calmar 0.3104]

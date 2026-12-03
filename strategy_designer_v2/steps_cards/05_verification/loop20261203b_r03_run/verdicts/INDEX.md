@@ -1,3 +1,4 @@
+087-01.b1_scaled-burst-continues-more-coins_1d: no effect (fit: adapted) [main: 0.00676176; t of forecast-weighted mean, cases of one day clustered 0.609372; positive-forecast grid cases 464, days 235]
 087-02_agitated-push-off-low-continues_1d: inconclusive (fit: adapted) [main: 0.0135652; t of the mean, cases clustered by day 1.49731; cases 153, days 113]
 102-01_closeness-to-mean-in-swings_1d: no effect (fit: exact) [main: 2.86925e-05; slope t, day-clustered 0.0194475; independent 5-bar cases (days) in the regime 213, cases (coin-bars) 559]
 103-01_wide-range-day-rise_1d: inconclusive (fit: adapted) [main: 0.00182262; slope t, cases summed per day 1.28902; grid cases in the regime 559, down-close grid cases in the regime 253, days of the regime cases 213, days of the down-close cases 126]
