@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of excess 2-bar return on abs(forecast), deviations summed per day",
+    "value": 0.0007954969862774662,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.1407202652418038
+    },
+    "threshold": "confirm if t <= -2 (with mean excess <= 0); reject if t >= +2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return over all cases <= 0",
+    "value": -0.0012858246684964085,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 274,
+    "cases": 420
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -1.141 (below 1), 274 cases (30 needed).",
+  "reading": "Close location is (high - close) / (high - low) with a zero-range day not in the situation; the slope's t uses an OLS slope with a day-clustered standard error (each day's sum of (x - mean x) x residual, small-sample factor G/(G-1)); holding is each coin's mean 2-bar return over the non-overlapping grid of all its windows; a day is the UTC date of the case bar; and fewer than 40 case-days is reported as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 867,
+    "in_regime": 867,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.141 (below 1), 274 cases (30 needed)",
+    "t_in_idea_direction": -1.1407202652418038,
+    "cases": 274
+  }
+}

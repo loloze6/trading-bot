@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 2-day return after signal minus coin's normal 2-day drift, short-signed",
+    "value": -0.00021051493370616943,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": -0.05287472768450675
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and check < 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 2-day return of case cells minus other rising calm cells",
+    "value": 0.00652090293632919,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 226,
+    "cases": 316,
+    "other rising calm cells": 1144
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.053 (below 1), 226 cases (30 needed).",
+  "reading": "A case is the first short bet (forecast rise of >= 2 points on the short side) in each 2-bar grid cell, its return taken from that bet bar's close to 2 bars later, while the other rising calm cells are the non-case cells whose first bar is rising and calm with their return from the cell's first close; the day-clustered t uses a G/(G-1) correction and the minimum of 30 case-days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 356,
+    "in_regime": 356,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.053 (below 1), 226 cases (30 needed)",
+    "t_in_idea_direction": -0.05287472768450675,
+    "cases": 226
+  }
+}
