@@ -28,21 +28,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 064-01.g2.c1.c2.c1_volume-swell-fades-ten-days | 064-01.g2.c1.c2_volume-surge-fades-rising-market | plan | inconclusive (+1.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins; 7.g: no ideas: Across about thirty angles in rising agitated bars (past returns over 5 to 30 days, distance from the 20- and 50-day means, volatility level and change, range width, wicks, close position, up-day runs, volume growth and spikes, weekday), nothing graded a short with a t near 2 or held on all coins. The only pattern near significance is a long-side continuation (F4), which is off this research's short side and already resembles the rising-market continuation ideas the map holds. | 1.04 | 9.4 |
 | 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins | 064-01.g2.c1.c2.c1_volume-swell-fades-ten-days | plan | no effect (-0.09) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect on the short side is not in the data. In rising agitated markets, swollen monthly volume is followed by returns at or above holding (F2, F4, F6), and the only gain on the theme sits on the long, dry-up side (F2, F3), outside this research's short-only box.; 7.g: no ideas: In rising agitated markets, no short-side pattern stands out beyond what the many angles tested would give by chance. These angles were volume ratio, past returns, range, wicks, close position, volume spikes, distance to the 20-day high, up-day counts, weekdays and the book's own days. The patterns that do stand out are long-side continuations the map already holds. | 1.25 | 10.0 |
 | 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation | 064-01.g2.c1.c1_early-phase-volume-growth-falls | plan | no effect (+0.22) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c1.c2.c1_deep-dip-falls-further-shortly; 7.g: no ideas: Across returns over 1, 3, 10, 20 and 60 days, range position, distance from the high, volatility ratios, volume growth, close position, streaks, weekday, year and coin, no pattern in rising agitated markets gives a short-side fall that is graded, stable across grid offsets and coins, and distinguishable from chance after this many looks (F3–F6); the brief's short theme has no supported follow-up in these bars. | 1.09 | 9.5 |
+| 064-01.g2.c1.c2.c2_volume-surge-fades-weeks | 064-01.g2.c1.c2_volume-surge-fades-rising-market | plan | no effect (+0.87) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.g2.c1.c2.c2.c1_volume-growth-fades-ten-days, 064-01.g2.c1.c2.c2.c2_chased-rise-volume-surge-fades, 064-01.g2.c1.c2.c2.c3_weekly-volume-dry-up-lags; 7.g: no ideas: In rising agitated markets, no situation measured (returns over 5 to 60 days, distance from the high, the day's range and close, recent volume, volatility, weekday, the size of the day's move) was followed by a fall large enough to stand out from chance after about 40 looks. The few patterns near significance point to continuation, the long side outside this research's short box, so no short idea is supported. | 1.07 | 9.6 |
 
 ## Consumption
-24 ideas, 27.60 USD, 251.5 minutes in all.
+25 ideas, 28.67 USD, 261.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.29 | 12.7 |
-| step4_backtest | 0.00 | 172.6 |
-| step5_verdict | 4.73 | 16.2 |
+| step3_plan | 4.37 | 13.0 |
+| step4_backtest | 0.00 | 178.8 |
+| step5_verdict | 4.92 | 16.9 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 8.22 | 21.4 |
+| step7_7.g | 8.61 | 22.4 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.97 | 2.7 |
 | step7_7.b | 4.33 | 11.7 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.06 | 12.7 |
+| step7_7.c | 5.47 | 14.0 |
 | similarity_check | 0.00 | 0.1 |

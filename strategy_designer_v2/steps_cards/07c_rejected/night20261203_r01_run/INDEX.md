@@ -3,6 +3,7 @@
 064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: 2 ideas (3 explorations)
 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins_1d: no ideas: The theme's effect on the short side is not in the data. In rising agitated markets, swollen monthly volume is followed by returns at or above holding (F2, F4, F6), and the only gain on the theme sits on the long, dry-up side (F2, F3), outside this research's short-only box.
 064-01.g2.c1.c2.c1_volume-swell-fades-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+064-01.g2.c1.c2.c2_volume-surge-fades-weeks_1d: 3 ideas (2 explorations)
 064-01.g2.c1.c2_volume-surge-fades-rising-market_1d: 2 ideas (3 explorations)
 064-01.g2.c1_early-phase-volume-growth-fades_1d: 2 ideas (2 explorations)
 064-01.g2.c2.b1.b1_grown-volume-short-only_1d: 2 ideas (3 explorations)

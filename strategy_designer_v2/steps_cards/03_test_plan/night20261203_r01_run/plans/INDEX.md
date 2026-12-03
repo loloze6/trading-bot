@@ -1,4 +1,5 @@
 064-01.g2.c1.c1.c1_early-phase-volume-growth-5-days_1d: plan (fit: adapted) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
+064-01.g2.c1.c1.c2.c1_deep-dip-falls-further-shortly_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
 064-01.g2.c1.c1.c2_weakness-continues-in-rising-agitation_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
 064-01.g2.c1.c1_early-phase-volume-growth-falls_1d: plan (fit: exact) [XRP, ETH, ZEC, CRV, GRT, DOGE, TRX, XMR, INJ, BTC, ADA, ALGO, 1d, folds A, B, C, D]
 064-01.g2.c1.c2.c1.b1_volume-swell-fades-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
