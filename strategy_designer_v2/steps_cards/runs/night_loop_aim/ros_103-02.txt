@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/user/trading-bot/strategy_designer_v2/steps_cards/orchestration/regime_or_strategy/helper/regime_or_strategy.py", line 188, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/trading-bot/strategy_designer_v2/steps_cards/orchestration/regime_or_strategy/helper/regime_or_strategy.py", line 174, in main
+    c = record_result(args.record) if args.record else version_result(args.version)
+        ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/trading-bot/strategy_designer_v2/steps_cards/orchestration/regime_or_strategy/helper/regime_or_strategy.py", line 81, in record_result
+    c = A.weighted({"record": (1.0, A.record_coin_days(Path(record)))})
+  File "/home/user/trading-bot/strategy_designer_v2/steps_cards/orchestration/portfolio_analysis/helper/analyse_portfolio.py", line 135, in weighted
+    c = pd.concat(parts, ignore_index=True)
+  File "/home/user/venv/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 382, in concat
+    op = _Concatenator(
+        objs,
+    ...<8 lines>...
+        sort=sort,
+    )
+  File "/home/user/venv/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 445, in __init__
+    objs, keys = self._clean_keys_and_objs(objs, keys)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/venv/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 507, in _clean_keys_and_objs
+    raise ValueError("No objects to concatenate")
+ValueError: No objects to concatenate
