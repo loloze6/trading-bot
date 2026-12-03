@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 5-bar move (return minus coin's normal 5-bar drift)",
+    "value": -0.005033656371070131,
+    "statistic": {
+      "name": "t of the mean, days clustered",
+      "value": -0.4201029323494026
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on forecast size",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 54,
+    "distinct days": 43
+  },
+  "decided_by": "The day-clustered t is between -2 and 2 (or undefined), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.420 (below 1), 54 cases (30 needed).",
+  "reading": "Situation bars are bars with a close in the lowest quarter of the range and a fall of at least 2 30-day standard deviations, read from the recorded shock component divided by (high-close)/(high-low) or recomputed in-window from closes with or without the current bar; a case is the first short bet (forecast magnitude rising >= 2 points from its low since the last bet) in each 5-bar grid cell of a window with a full 5-bar forward return; the slope is OLS of the unusual move on |forecast| at the signal; the t uses a day-clustered standard error; below the plan's minimum counts the status is 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 57,
+    "in_regime": 57,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.420 (below 1), 54 cases (30 needed)",
+    "t_in_idea_direction": -0.4201029323494026,
+    "cases": 54
+  }
+}
