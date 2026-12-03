@@ -1,0 +1,2 @@
+102-01_closeness-to-mean-in-swings: In rising agitated markets, a smaller swing-scaled gap above the 200-day mean predicts a larger 5-day rise. [instruments: XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, regime: rising agitated, side: long]
+102-02_pullback-share-toward-mean: In rising agitated markets, a pullback covering more of the distance from 20-day high to 200-day mean predicts a larger 5-day rise. [instruments: XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, regime: rising agitated, side: long]
