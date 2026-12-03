@@ -1,0 +1,1 @@
+051-02_falling-agitated-range-scaled-next-day-rebound_1d: no effect (fit: adapted) [main: 0.00162288; t of weighted mean, cases of one day summed 0.702218; distinct days with cases 576, cases 1187, top half cases 593, bottom half cases 594]
