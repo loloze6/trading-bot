@@ -6,6 +6,8 @@
 050-01.b1.b1.b1_calm-downtrend-falls-more-coins_1d: no effect (fit: exact) [main: 0.00334839; t of the mean, same-day cases taken together 0.28577; grid cases 194, independent cases (same-day cases merged) 94]
 050-01.b1.b1_large-calm-downtrend-falls-continue_1d: inconclusive (fit: exact) [main: 0.0130864; t of the mean, cases of each day taken together 1.48585; independent case-days 187, cases 282]
 050-01.b1_calm-downtrend-fall-continuation-more-coins_1d: inconclusive (fit: exact) [main: 0.00553047; day-clustered t of the weighted mean 1.13805; grid cases with forecast below 0 1044, distinct days 395]
+059-01.b2.b1_falling-calm-decline-more-coins_1d: no effect (fit: adapted) [main: -0.000689521; OLS slope t -1.16669; non-overlapping grid cases with forecast < 0 697, active bars 3512]
+059-02.b1.b1_falling-calm-declines-more-coins_1d: no effect (fit: adapted) [main: -0.000301202; t of the mean, cases summed per day -0.0438647; distinct grid days with a case 317, cases 1002, deepest-third cases 334]
 060-02_falling-calm-low-to-close-fade_1d: no effect (fit: adapted) [main: -0.000258086; day-clustered t of the mean -0.150533; distinct case days 774, cases 1653]
 064-01_falling-calm-stretch-keeps-falling_1d: no effect (fit: exact) [main: 0.79698; OLS slope t 0.79698; grid cases 722, distinct days 243]
 075-02_falling-calm-down-stretch-falls_1d: no effect (fit: adapted) [main: 0.00136297; t of the mean, cases of one day summed 0.132681; independent cases 294, days with cases 188]

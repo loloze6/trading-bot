@@ -22,20 +22,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 081-02_falling-calm-decline-depth-high-close-fade | - | plan | no effect (-0.10) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-02.c1_calm-downtrend-10-day-fade, 081-02.c2_calm-downtrend-5-day-fade; 7.g: no ideas: In falling calm markets, neither the close's place in the day's range nor the depth of the decline grades the next days' fall (F1, F2). The only cells that stand out are isolated and non-monotonic, or repeat strategies already held in falling calm short (F3, F4, F6). They were found among about 80 cells read by close location, 1-, 5-, 20- and 60-day returns, volatility, relative range, body, volume, distance from the 20-day high, weekday, window and coin. | 1.28 | 10.6 |
 | 050-01.b1.b1.b1_calm-downtrend-falls-more-coins | 050-01.b1.b1_large-calm-downtrend-falls-continue | plan | no effect (+0.29) | not profitable enough (failed: Calmar) | - | 7.c: 050-01.b1.b1.b1.c1_calm-downtrend-sharp-fall-continuation, 050-01.b1.b1.b1.c2_calm-downtrend-weekly-fall-shorter; 7.g: 050-01.b1.b1.b1.g1_calm-downtrend-three-day-falls | 1.07 | 10.5 |
 | 081-03_falling-calm-depth-times-high-close-fade | - | plan | no effect (-0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 081-03.c1_calm-downtrend-strong-up-close-fade, 081-03.c2_calm-downtrend-high-close-fade; 7.g: no ideas: Over about sixty cells looked at in falling calm markets (forecast inputs, 1-, 5-, 20- and 60-day returns, range, volume, weekday, coin, year, 1- and 3-day horizons, and the book's best and worst days), no pattern stood out from chance: the best graded slope, a 5-day fall continuing over 3 days, has t -1.69 and flips sign across coins and years (F4, F5). | 2.17 | 10.9 |
+| 059-01.b2.b1_falling-calm-decline-more-coins | 059-01.b2_falling-calm-decline-continues | plan | no effect (-1.17) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 059-01.b2.b1.c1_falling-calm-5-day-slide-continues, 059-01.b2.b1.c2_falling-calm-3-day-drop-continues; 7.g: 059-01.b2.b1.g1_calm-downtrend-sharp-leg-continues | 1.21 | 11.2 |
+| 059-02.b1.b1_falling-calm-declines-more-coins | 059-02.b1_falling-calm-declines-extend | plan | no effect (-0.04) | not profitable enough (failed: Calmar) | - | 7.c: 059-02.b1.b1.c1_falling-calm-depth-3-day-horizon, 059-02.b1.b1.c2_falling-calm-recent-slide-continues; 7.g: 059-02.b1.b1.g1_aged-calm-decline-continues | 1.06 | 10.4 |
 
 ## Consumption
-18 ideas, 20.62 USD, 179.5 minutes in all.
+20 ideas, 22.89 USD, 201.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.69 | 8.9 |
-| step4_backtest | 0.00 | 121.9 |
-| step5_verdict | 3.24 | 10.3 |
-| step6_check | 0.00 | 0.6 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 5.62 | 14.5 |
+| step3_plan | 3.85 | 9.6 |
+| step4_backtest | 0.00 | 136.9 |
+| step5_verdict | 3.59 | 11.4 |
+| step6_check | 0.00 | 0.7 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 6.41 | 16.7 |
 | step7_7.b | 0.96 | 2.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 6.52 | 18.6 |
+| step7_7.c | 7.50 | 21.1 |
 | step7_7.a | 0.58 | 1.4 |

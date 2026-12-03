@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-day excess forward return on forecast (forecast < 0, non-overlapping 5-bar grid)",
+    "value": -0.0006895205830692863,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.1666925125509828
+    },
+    "threshold": "confirm: slope t >= 2 and mean short-direction unusual move > 0; reject: slope t <= -2; else inconclusive; at least 50 cases"
+  },
+  "supporting_check": {
+    "name": "mean unusual move in the short direction (minus excess 5-day return)",
+    "value": 0.00123188356257198,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping grid cases with forecast < 0": 697,
+    "active bars": 3512
+  },
+  "decided_by": "Slope t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -1.167 (below 1), 697 cases (30 needed).",
+  "reading": "Cases pooled over all coins and windows in the record (not the header's coin list), grid at rows 0,5,10,... of each window with forecast < 0 and a 5-bar forward close in the same window; normal drift = each coin's mean 5-bar return on its full non-overlapping grid over all its windows; slope t = OLS slope / its standard error.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3512,
+    "in_regime": 3512,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.167 (below 1), 697 cases (30 needed)",
+    "t_in_idea_direction": -1.1666925125509828,
+    "cases": 697
+  }
+}

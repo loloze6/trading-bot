@@ -1,0 +1,132 @@
+## age ols on rank: slope, t, n
+-0.0566, -2.43, 181
+
+## age by window, ex mean low/high half
+half    high     low   n
+win                     
+w10      NaN  0.0506   4
+w12  -0.0461 -0.0118  38
+w13   0.1055  0.0457  22
+w14   0.1369  0.0222  11
+w18      NaN  0.0273  14
+w3    0.0458 -0.0222  11
+w8   -0.0278 -0.0428  37
+w9   -0.0391 -0.0386  44
+
+## age by coin
+half      high     low
+coin                  
+ADAUSD     NaN  0.0622
+BTCUSD -0.0210 -0.0049
+LTCUSD -0.0313 -0.0088
+XMRUSD -0.0434  0.0407
+XRPUSD  0.0806  0.0219
+
+## age high half: days, day-t
+(47, np.float64(-1.899558032877417))
+
+## age low half: days, day-t
+(53, np.float64(0.46237550744484834))
+
+## fage ols on rank: slope, t, n
+-0.0304, -1.29, 181
+
+## fage by window, ex mean low/high half
+half    high     low   n
+win                     
+w10   0.0506     NaN   4
+w12  -0.0328 -0.0299  38
+w13      NaN  0.0565  22
+w14   0.0327     NaN  11
+w18      NaN  0.0273  14
+w3       NaN -0.0037  11
+w8   -0.0194 -0.0599  37
+w9   -0.0384 -0.0400  44
+
+## fage by coin
+half      high     low
+coin                  
+ADAUSD     NaN  0.0622
+BTCUSD -0.0145 -0.0145
+LTCUSD -0.0241 -0.0172
+XMRUSD -0.0392  0.0263
+XRPUSD  0.0237  0.0373
+
+## fage high half: days, day-t
+(55, np.float64(-1.4277641583822334))
+
+## fage low half: days, day-t
+(59, np.float64(-0.14795852207024932))
+
+## ret3 ols on rank: slope, t, n
+0.0701, 2.87, 156
+
+## ret3 by window, ex mean low/high half
+half    high     low   n
+win                     
+w10   0.0506     NaN   4
+w12  -0.0236 -0.0420  36
+w13   0.1055 -0.0391   7
+w14   0.0486 -0.0392  11
+w18   0.0389  0.0119  14
+w3   -0.0362  0.0149  11
+w8   -0.0114 -0.0527  37
+w9   -0.0596 -0.0288  36
+
+## ret3 by coin
+half      high     low
+coin                  
+ADAUSD  0.0825  0.0420
+BTCUSD -0.0091 -0.0286
+LTCUSD -0.0127 -0.0362
+XMRUSD  0.0014 -0.0297
+XRPUSD  0.0518 -0.0386
+
+## ret3 high half: days, day-t
+(50, np.float64(-0.23574931379751127))
+
+## ret3 low half: days, day-t
+(48, np.float64(-2.1373193037889036))
+
+## dist200 ols on rank: slope, t, n
+nan, nan, 0
+
+## dist200 by window, ex mean low/high half
+Empty DataFrame
+Columns: [n]
+Index: []
+
+## dist200 by coin
+Empty DataFrame
+Columns: []
+Index: []
+
+## dist200 high half: days, day-t
+(0, np.float64(nan))
+
+## dist200 low half: days, day-t
+(0, np.float64(nan))
+
+## age deciles ex%
+     age_min  age_max   n      ex
+age                              
+0          1        9  37  0.0029
+1         10       18  36  0.0039
+2         19       31  36  0.0095
+3         32       61  36 -0.0218
+4         62      106  36 -0.0483
+
+## corr age vs ret14
+           age  ret14  dist200
+age      1.000 -0.268      NaN
+ret14   -0.268  1.000      NaN
+dist200    NaN    NaN      NaN
+
+## daily next-day ret by age bucket (bps)
+           count    mean
+age                     
+(0, 20]      400   42.64
+(20, 40]     202   22.26
+(40, 60]     120   13.07
+(60, 80]     113 -139.75
+(80, 200]     93   32.13
