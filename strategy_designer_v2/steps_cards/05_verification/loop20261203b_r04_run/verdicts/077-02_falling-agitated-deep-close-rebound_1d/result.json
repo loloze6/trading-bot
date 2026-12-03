@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-day return on forecast (in-regime grid bars, forecast > 0)",
+    "value": 0.0007618578824945229,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.413274874947419
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and forecast-weighted mean excess > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-day return > 0",
+    "value": 0.005177745672658507,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 788,
+    "active bars": 2432
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (or cannot be computed), which is inconclusive.",
+  "reading": "Situation = raw depth (last_history_value, recomputed from the window's prices where not recorded; bars where neither exists are left out) below 0 with a positive forecast; in-regime = regime_trend 'falling' and regime_agitation 'agitated'; the coin's mean 3-day return is over its non-overlapping grid bars of all windows; the regression is OLS with intercept and slope t from its standard error; fewer than 50 in-regime grid cases is reported as not observable per the workflow.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2432,
+    "in_regime": 2432,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.413 (not below 1), 788 cases (30 needed)",
+    "t_in_idea_direction": 1.413274874947419,
+    "cases": 788
+  }
+}

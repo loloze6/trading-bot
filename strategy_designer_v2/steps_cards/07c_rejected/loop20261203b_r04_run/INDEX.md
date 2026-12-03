@@ -21,3 +21,4 @@
 048-06_falling-agitated-down-week-rebound_1d: 2 ideas (2 explorations)
 051-02_falling-agitated-range-scaled-next-day-rebound_1d: 2 ideas (2 explorations)
 052-01.d2_falling-agitated-low-close-rebound_1d: 1 ideas (2 explorations)
+077-02_falling-agitated-deep-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)

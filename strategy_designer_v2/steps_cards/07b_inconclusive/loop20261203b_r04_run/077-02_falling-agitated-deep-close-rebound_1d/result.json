@@ -1,0 +1,52 @@
+{
+  "line": "7.b",
+  "backtest": "077-02_falling-agitated-deep-close-rebound_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.39619610000000005,
+  "findings": {
+    "F1": "On the explore half (w1 to w18), the slope of the excess 3-day return on the forecast is negative: \u22120.00104, t \u22120.94, 150 grid cases. On all windows, the verdict reads +0.00076 with t 1.41. The grading changes sign between the halves, so the effect is mixed, not just small.",
+    "F2": "The rise itself is there; its grading is not. The excess 3-day return on in-regime grid bars averages +0.80 % (t 1.49, 150 cases), +0.99 % over 5 days (t 1.35) and +1.85 % over 10 days (t 1.85). By forecast quintile, the 3-day excess falls from +2.46 % at the shallowest quintile to +0.17 % at the deepest, the opposite of the idea's grading.",
+    "F3": "The deepest closes keep falling for a day before they rebound. The deepest forecast quintile's excess next-day return is \u22121.56 %, against \u22120.13 % to +0.37 % for the other quintiles, and the 1-day slope on the forecast is \u22120.00104 (t \u22121.63, 150 cases).",
+    "F4": "The grading shows at a longer horizon. The excess 10-day return on the raw depth (negated) has a slope of +0.0127 with t 1.87 (119 cases). The deepest depth quintile gains +9.36 % excess over 10 days, against \u22122.25 % to +5.17 % for the other four.",
+    "F5": "No coin or window carries the 3-day grading alone, which points to too few cases rather than one hidden pocket. Per coin, slope t values run from \u22121.04 to +0.19 (4 of 5 negative, 11 to 57 cases). Per window, they run from \u22121.04 to +1.94 (13 to 62 cases).",
+    "F6": "The regime is thin in this data. Only 152 grid cases fall in the falling agitated regime in the explore half (788 on all windows), and the regime covers 11 % of the coins' days. Yet the full test's slope sits on the idea's side, and its weighted mean excess is +0.52 %. More coins, from the 19 with data, would add cases without changing the idea."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "deep close rebound, more coins",
+      "from": "F1, F5, F6",
+      "refs": [
+        "F1",
+        "F5",
+        "F6"
+      ],
+      "idea": "In a falling, agitated market, the further a coin's close sits below its highest high of the past 20 days, measured in its standard deviation of daily returns over the past 20 days, the larger its rise over the next three days.",
+      "consequence": "In an agitated decline the same depth comes more often from forced selling that overshoots and is repaid.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "falling agitated",
+      "side": null
+    },
+    {
+      "idea": "In a falling, agitated market, the further a coin's close sits below its highest high of the past 20 days, measured in its standard deviation of daily returns over the past 20 days, the larger its rise over the next ten days.",
+      "consequence": "In an agitated decline, a long taken on a deep close is paid by a rebound that builds over about two weeks, after a first day that can still fall.",
+      "name": "deep close ten-day rebound",
+      "from": "F2, F3, F4",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "077-02.b1_deep-close-rebound-more-coins",
+    "077-02.b2_deep-close-ten-day-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

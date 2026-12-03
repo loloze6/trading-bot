@@ -21,3 +21,4 @@
 048-06_falling-agitated-down-week-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 051-02_falling-agitated-range-scaled-next-day-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 052-01.d2_falling-agitated-low-close-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+077-02_falling-agitated-deep-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
