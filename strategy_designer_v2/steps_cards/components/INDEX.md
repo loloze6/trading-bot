@@ -268,3 +268,5 @@ night20261203_r04_run | 081-03_falling-calm-depth-times-high-close-fade_1d | Clo
 night20261203_r01_run | 096-03_rejection-times-volume-decline_1d | NewHighGatedUpperWickVolumeComponent | built: NewHighGatedUpperWickVolumeComponent {"base_period": 20, "period": 20, "volume_period": 20}
 night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeComponent | built: HighAbovePriorHighComponent {"period": 30}
 night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
+loop20261203b_r01_run | 102-01_lower-shadow-length-rebound_1d | LowerWickComponent mean_range | built: LowerWickComponent {"base_period": 20, "exclude_current": 0, "relative_to": "range"}
+loop20261203b_r01_run | 102-02_intraday-fall-recovery-share_1d | OpenToLowRecoveryShare | built: OpenRiseGivebackShareComponent {"side": "fall"}

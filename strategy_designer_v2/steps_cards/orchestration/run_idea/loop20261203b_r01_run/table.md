@@ -12,21 +12,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02_down-day-low-close-rebound | - | plan | inconclusive (+1.16) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 103-02.b1_scaled-sharp-fall-rebound, 103-02.b2_low-close-rebound-more-coins; 7.g: 103-02.g1_deep-scaled-fall-three-day-rebound, 103-02.g2_scaled-fall-depth-next-day-rebound | 1.10 | 11.4 |
 | 103-01.d1_scaled-sharp-drop-three-day-rebound | 103-01_scaled-sharp-drop-rebound | plan | inconclusive (+1.32) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 103-01.d1.b1_scaled-sharp-drop-next-day-rebound, 103-01.d1.b2_three-day-rebound-more-coins; 7.g: 103-01.d1.g1_scaled-fall-next-day-rebound | 1.09 | 10.6 |
 | 076-02.b1_wide-day-low-close-rebound | 076-02_choppy-agitated-low-close-rebound | missing-components | - | - | - | - | 0.09 | 0.5 |
+| 103-02.b1_scaled-sharp-fall-rebound | 103-02_down-day-low-close-rebound | plan | confirmed (+2.04) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.d: 103-02.b1.d1_two-day-scaled-fall-rebound, 103-02.b1.d2_sharp-fall-after-slide-rebound, 103-02.b1.d3_convex-sharp-fall-rebound; 7.g: 103-02.b1.g1_wide-down-day-rebound | 1.17 | 11.4 |
+| 103-01.d2_sharp-drop-extending-decline-rebound | 103-01_scaled-sharp-drop-rebound | missing-components | - | - | - | - | 0.09 | 0.5 |
 
 ## Consumption
-8 ideas, 5.12 USD, 46.0 minutes in all.
+10 ideas, 6.37 USD, 57.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.65 | 3.3 |
-| step4_backtest | 0.00 | 30.5 |
-| step5_verdict | 0.76 | 2.5 |
-| step6_check | 0.00 | 0.1 |
+| step3_plan | 0.82 | 4.1 |
+| step4_backtest | 0.00 | 38.1 |
+| step5_verdict | 0.95 | 3.2 |
+| step6_check | 0.00 | 0.2 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.0 |
-| step7_7.d | 0.72 | 1.6 |
-| step7_7.e | 0.00 | 0.0 |
-| step7_7.c | 0.00 | 0.0 |
-| step7_7.g | 1.78 | 4.3 |
+| step7_7.a | 0.00 | 0.1 |
+| step7_7.d | 1.18 | 2.9 |
+| step7_7.e | 0.00 | 0.1 |
+| step7_7.c | 0.00 | 0.1 |
+| step7_7.g | 2.22 | 5.5 |
 | step7_7.b | 1.21 | 3.4 |
-| similarity_check | 0.00 | 0.1 |
+| similarity_check | 0.00 | 0.2 |

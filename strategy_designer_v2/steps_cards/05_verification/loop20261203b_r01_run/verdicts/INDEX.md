@@ -1,4 +1,5 @@
 076-02_choppy-agitated-low-close-rebound_1d: inconclusive (fit: adapted) [main: 0.00346482; t of the mean, cases pooled per day 1.55464; distinct days with a case 696, cases 1013, cases above median forecast 506, cases below median forecast 506]
 103-01.d1_scaled-sharp-drop-three-day-rebound_1d: inconclusive (fit: exact) [main: 1.32482; OLS slope t 1.32482; grid bars in the regime 707, grid bars in the regime with forecast above 0 321, top quarter 80]
 103-01_scaled-sharp-drop-rebound_1d: confirmed (fit: exact) [main: 3.25654; OLS slope t 3.25654; bars with forecast above 0 1064, distinct days 703]
+103-02.b1_scaled-sharp-fall-rebound_1d: confirmed (fit: exact) [main: 0.000918652; slope t, day-clustered (cases on the same day summed) 2.03568; cases 1064, days 703, active bars 1073]
 103-02_down-day-low-close-rebound_1d: inconclusive (fit: exact) [main: 0.000572484; slope t, cases summed per day 1.15608; down-day cases in the regime 1058, distinct days 698, forecast > 0 bars measured 1062, days in the regression 701]

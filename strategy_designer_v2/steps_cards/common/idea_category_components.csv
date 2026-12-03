@@ -48,12 +48,12 @@ EfficiencyRatioRegimeComponent,4,26,price,,trend_strength,none (no direction),0,
 BarBodySizeComponent,4,17,price,,agitation,none (no direction),0,,,,one rule,the size of the bar's body
 MeanBarRangeRatioComponent,4,12,price,,agitation,none (no direction),0,,,,one rule,average bar range long against short
 DownStreakVolumeFadeComponent,4,7,price + volume,,move,by sign,-1,side=down|below:-1; side=up|above:+1,,,several rules combined,a down streak's length times how its volume fades
-ReclaimedPriorLowPierceDepthComponent,4,7,price,,failed_break,reversal,0,,,failed breakout,one rule,how far the low pierced a prior low before the close came back above it
+ReclaimedPriorLowPierceDepthComponent,4,7,price,,failed_break,reversal,0,base=mean_bar_range:-1,,failed breakout,one rule,how far the low pierced a prior low before the close came back above it
 VolatilityWeightedFallComponent,4,0,price,,move,by sign,-1,,,,several rules combined,today's fall times the swing
 IchimokuCloudPositionComponent,3,15,price,,level,by sign,+1,,,,one rule,where the close stands against the Ichimoku cloud
 MovingAverageAgeComponent,3,8,price,,move,by sign,+1,,,,one rule,how many bars the close has stayed above (+) or below (-) its average
 RecentToPriorVolatilityRatioComponent,3,6,price,,agitation,none (no direction),0,,,,one rule,the recent swing against the earlier one
-LowerWickComponent,3,4,price,,move,by sign,-1,,,,one rule,the bar's lower wick: an intrabar fall that was bought back
+LowerWickComponent,3,4,price,,move,by sign,-1,base_period=20&exclude_current=0:0,,,one rule,the bar's lower wick: an intrabar fall that was bought back
 PriorLowReclaimInRangeComponent,3,2,price,,failed_break,reversal,0,,,failed breakout,one rule,"how far the close came back above a pierced prior low, in the bar's range"
 ClosingRangeInUsualMovesComponent,3,0,price,,agitation,none (no direction),0,,,,one rule,"width of the recent closes, in usual moves"
 FailedBreakoutVolumeRatioComponent,3,0,price + volume,source=high:+price,failed_break,reversal,0,,,failed breakout,several rules combined,the volume of a breakout that failed
@@ -132,7 +132,7 @@ MacdHistogramCrossoverComponent,0,0,price,,move,by sign,+1,,,,one rule,on/off: t
 MacroTrendFilterComponent,0,0,price,,move,by sign,+1,,,,one rule,percent distance of the close from a long average
 MeanAbsReturnComponent,0,0,price,,agitation,none (no direction),0,,,,one rule,mean absolute return: the usual move
 NetMoveRangeAgeComponent,0,0,price,,move,by sign,+1,,,,one rule,"how long the path has been straight, signed"
-OpenRiseGivebackShareComponent,0,0,price,,move,by sign,-1,,,,one rule,how much of the intrabar rise was given back
+OpenRiseGivebackShareComponent,0,0,price,,move,by sign,-1,side=fall:+1,,,one rule,how much of the intrabar rise was given back
 PriceOverextensionHedgeComponent,0,0,price,,move,by sign,-1,,,,one rule,minus the z-score of the close against its average: grows after falls
 PriorSlideDiscountedScaledFallRangeMultipleComponent,0,0,price,,move,by sign,-1,,,,several rules combined,"a fall times the range multiple, discounted by an earlier slide"
 RSquaredRegimeComponent,0,0,price,,trend_strength,none (no direction),0,,,,one rule,"R-squared of a straight line through the closes: how straight the path is, no direction"

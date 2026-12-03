@@ -4,6 +4,7 @@
 102-02_intraday-fall-recovery-share_1d: missing-components: The bars hold everything needed: the regime comes from the header, and the sharp open-to-low fall from `OpenToLowDropComponent`. But no [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 102-03_range-low-sweep-reclaim_1d: missing-components: The idea sizes the position by how deep the low pierced the prior 20-day low, counted in the coin's mean [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-01.d1_scaled-sharp-drop-three-day-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
+103-01.d2_sharp-drop-extending-decline-rebound_1d: missing-components: The idea needs the scaled one-day fall to grow with the prior 5-day fall, and to stay zero on days [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-01_scaled-sharp-drop-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-02.b1_scaled-sharp-fall-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-02_down-day-low-close-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]

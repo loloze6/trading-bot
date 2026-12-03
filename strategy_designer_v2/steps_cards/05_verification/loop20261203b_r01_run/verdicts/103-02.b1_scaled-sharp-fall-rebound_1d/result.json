@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast",
+    "value": 0.0009186520145603164,
+    "statistic": {
+      "name": "slope t, day-clustered (cases on the same day summed)",
+      "value": 2.0356818679517623
+    },
+    "threshold": "positive slope with t >= 2 to confirm (with mean excess > 0); negative slope with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean next-day return in excess of holding the coin",
+    "value": 0.0033256463135357653,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1064,
+    "days": 703,
+    "active bars": 1073
+  },
+  "decided_by": "Confirm: the slope is positive with t >= 2 and the mean excess next-day return is above 0, with at least 80 cases.",
+  "reading": "Cases are bars with regime_trend 'choppy' and regime_agitation 'agitated' and forecast > 0 that have a next close in the same window, each coin's mean daily return is over all its next-day returns in all windows, and 'cases on the same day summed' is read as an OLS slope with standard errors clustered by UTC day (score contributions summed per day, CR1 correction).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1073,
+    "in_regime": 1073,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0005706 on the check half (2022 onward) against +0.0009187 on every window",
+    "main": 0.0005706343700633448,
+    "statistic": 1.296498448982619,
+    "counts": {
+      "cases": 706,
+      "days": 458,
+      "active bars": 711
+    }
+  }
+}

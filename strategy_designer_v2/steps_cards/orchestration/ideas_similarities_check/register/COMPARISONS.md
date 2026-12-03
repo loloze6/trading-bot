@@ -312,6 +312,7 @@
 | 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.d1_volume-surge-after-falling-day.d2_absorption-rebound-after-declines_1d | brief_absorption_run | 1d | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.57 | same period | -0.0061 % (-0.38) | 0.31 |
 | 016-06_down-even-volume-continuation.g1_fresh-drop-rebound_1h | std_time_pilot_run | 1h | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.57 | same period | -0.0377 % (-1.15) | 0.75 |
 | 031-01.g1.g1.g2.g1_thursday-close-trend-into-weekend_1d | night6_yearlow_run | 1d | 031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d (1d) | 0.57 | same period | -0.0160 % (-1.34) | 0.00 |
+| 103-02.b1_scaled-sharp-fall-rebound_1d | loop20261203b_r01_run | 1d | 077-01.b1_choppy-agitated-width-graded-rebound_1d (1d) | 0.58 | same period | -0.0010 % (-0.32) | 0.10 |
 | 016-06_down-even-volume-continuation.g1_fresh-drop-rebound.d1_deep-decline-fresh-drop-rebound_1h | std_time_pilot_run | 1h | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.59 | same period | -0.0432 % (-1.50) | 0.72 |
 | 011-01_weekend-rise-reverses-monday.b1_weekend-fall-reverses-monday.g1_high-volatility-fall-reversal_1d | night_run | 1d | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d (1d) | 0.59 | same period | +0.0090 % (0.79) | 0.29 |
 | 103-01_scaled-sharp-drop-rebound_1d | loop20261203b_r01_run | 1d | 077-03.d1_choppy-agitated-low-close-rebound_1d (1d) | 0.59 | same period | +0.0016 % (0.49) | 0.09 |
