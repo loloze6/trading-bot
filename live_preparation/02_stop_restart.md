@@ -23,14 +23,14 @@ does the bot go on trading the portfolio the research tested?**
 | the candles fed | disk (`candles/<COIN>.csv`) |
 
 ## The rule (agreed)
-- **At a stop:** every coin's position is closed (one market order per coin; in `paper`, in the simulated account).
+- **At a stop:** every coin's position is closed (one market order per coin; in `backtest` and `mock`, in the simulated
+  account; in `paper`, recorded and not sent).
 - **At a restart:** a new start like the first: warm up again (`02_warm_up.md`), every record starts flat at 1,000 USD,
   the total is read and the scales set at once (not waiting for 00:00), then the hourly cycle (`02_clock.md`).
 - **A crash needs no special case:** after a crash the records restart flat, so at the first cycle every coin's target
   is 0 and the execution rule (`02_execution.md`) closes whatever the crash left open.
-- **`paper`:** its simulated exchange account (cash, positions per coin) plays the exchange's memory: saved to a file
-  every hour (`account.json`) and read at restart, so `paper` behaves as `live` across a restart. **`mock`** is not
-  restarted (it replays a fixed period).
+- **`paper`** reads the real account, like `live`, so nothing is saved for it (revised 2026-12-03, `02_modes.md`).
+  **`backtest`** uses the restart rule at each window (`02_backtest_mode.md`); **`mock`** replays a fixed period.
 
 **Cost of the rule:** one round trip of fees per restart; a strategy in a bet is out until its next bar re-enters it
 (a daily strategy: up to a day).
@@ -46,4 +46,4 @@ does the bot go on trading the portfolio the research tested?**
 | Date | Decision | By | Why |
 |---|---|---|---|
 | 2026-12-03 | Close every position at a stop; start flat at a restart; a crash handled by the same rule | the operator | "Ok" (today's rule; the research restarts flat every window) |
-| 2026-12-03 | `paper`'s simulated exchange account saved every hour and read at restart | the operator | "Ok" |
+| 2026-12-03 | `paper`'s simulated exchange account saved every hour and read at restart; **dropped the same day**: `paper` reads the real account (`02_modes.md`) | the operator | "Ok" |

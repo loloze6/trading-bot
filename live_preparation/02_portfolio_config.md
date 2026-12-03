@@ -14,10 +14,10 @@ PATH --symbol BTCUSD`; it copies the strategy config into `live_runs/<NAME>/` an
 ## What is given at launch
 Two things, and nothing else:
 1. **A portfolio folder**: one new file, `portfolio.json`, on top of the strategy configs.
-2. **The mode**, in the command: `mock`, `paper` or `live`.
+2. **The mode**, in the command: `backtest`, `mock`, `paper` or `live` (`02_modes.md`).
 
 ```
-python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode mock|paper|live --run NAME
+python main.py run_portfolio --portfolio portfolios/<name>/portfolio.json --mode backtest|mock|paper|live --run NAME
 ```
 
 ```
@@ -50,7 +50,7 @@ portfolios/<name>/
 | Command argument | For | Without it |
 |---|---|---|
 | `--portfolio` | which portfolio to trade | nothing to run |
-| `--mode` | `mock`: recorded prices, a past month played fast, orders filled by the mock with the backtest's costs; `paper`: the exchange's live prices, orders computed and recorded, **not sent**; `live`: orders sent | the same code could not be tested, then watched, then trusted |
+| `--mode` | `backtest`, `mock`, `paper`, `live`: one more real piece in each (`02_modes.md`); `backtest` has its own settings (`02_backtest_mode.md`) | the same code could not be tested, then watched, then trusted |
 | `--run` | the run's folder, `live_runs/<NAME>/` (as today) | no place for the run's records and copies |
 
 ## Rules
@@ -94,6 +94,6 @@ research's folders while running.
 | Date | Decision | By | Why |
 |---|---|---|---|
 | 2026-12-03 | One `portfolio.json` on top of unchanged strategy configs; no `run.json`; exchange fixed in the code; mode at launch | the operator | "standard, simple" |
-| 2026-12-03 | Three modes: mock, paper, live | the operator | "There should be 3 targets" |
+| 2026-12-03 | Three modes: mock, paper, live; **replaced the same day by four** (`02_modes.md`) | the operator | "There should be 3 targets" |
 | 2026-12-03 | No per-strategy coins; which pairs trade is controlled by data availability and warm-up, not by a parameter | the operator | "If it's not used in research workflow, let's discard that"; "it should not be a parameter" |
 | 2026-12-03 | Data missing during a run: parked | the operator | "Use case covering to be parked" |

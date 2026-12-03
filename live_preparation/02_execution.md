@@ -38,10 +38,12 @@ The same steps 1 to 3; only who fills the order and where the total and the posi
 | Mode | Orders go to | The total and the positions are read from |
 |---|---|---|
 | `mock` | a simulated exchange account, filled at the bar's close with the backtest's costs | that simulated account |
-| `paper` | the same simulated exchange account, filled at the exchange's live price; **nothing is sent** | that simulated account |
+| `backtest` | a simulated exchange account, filled at the hour's close with the backtest's costs | that simulated account |
+| `paper` | **nothing is sent**: the orders are computed and recorded | Kraken Futures' API (the real account) |
 | `live` | Kraken Futures, market orders | Kraken Futures' API (`portfolioValue`, open positions: `live/kraken.py`, `account_snapshot`) |
-Why `paper` needs the simulated account: with no order sent, the real account would never hold the targets; the
-simulated one holds what `live` would hold, so targets, positions and total can be compared.
+`paper` (revised 2026-12-03, `02_modes.md`): it reads the real account and sends nothing, so the real position stays as
+it is; its orders are what `live` would send from the account's actual position. That the account reaches its
+targets is proven in `backtest` and `mock`.
 
 ## Parked
 - An order refused, partly filled, or the exchange down (beyond the next hour's catch-up).
@@ -55,4 +57,4 @@ simulated one holds what `live` would hold, so targets, positions and total can 
 | 2026-12-03 | Market orders | the operator | "Market order" |
 | 2026-12-03 | The smallest order is the exchange's own step; rounded to the nearest step | the operator | "Exchange own minimum"; "Yes" |
 | 2026-12-03 | Every coin compared every hour, one order per coin for the rounded difference (self-correcting) | the operator | "Yes" |
-| 2026-12-03 | `paper` fills its orders in a simulated exchange account at live prices | the operator | "Yes" |
+| 2026-12-03 | `paper` fills its orders in a simulated exchange account at live prices; **replaced the same day**: `paper` reads the real account and sends nothing (`02_modes.md`) | the operator | "Yes"; then "test paper to test portfolio retrieval" |

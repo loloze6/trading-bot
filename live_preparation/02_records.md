@@ -27,7 +27,6 @@ live_runs/<NAME>/
     coins.csv                    per hour and coin: the target, the position before, the rounded difference, the
                                  order sent, its fill (quantity, price, fee), the rounding gap left
     account.csv                  per hour: the account's total
-    account.json                 paper only: the simulated exchange account (02_stop_restart.md)
 ```
 
 ## Each file: for, used by, without it
