@@ -2,4 +2,5 @@
 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 058-03.b1.d2_calm-rise-longer-hold_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 061-01.d1.d1_rising-calm-big-day-follow-through_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+063-01.d2.e1_calm-rise-strong-week-continues_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 063-01.d2_rising-calm-big-day_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
