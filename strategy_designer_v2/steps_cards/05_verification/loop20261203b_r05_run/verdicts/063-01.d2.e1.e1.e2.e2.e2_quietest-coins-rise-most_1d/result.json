@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of forward 10-bar return minus the coin's normal drift on the forecast",
+    "value": 0.0005667243256500836,
+    "statistic": {
+      "name": "slope t (day-clustered OLS)",
+      "value": 0.2971747788718842
+    },
+    "threshold": "confirm if slope > 0 with t >= 2; reject if slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent grid cases (days) inside the regime": 130,
+    "grid cases (coin-days) inside the regime": 284
+  },
+  "decided_by": "The slope has |t| < 2 (t = 0.30) over 130 days. No effect (common/verdicts.md): t in the idea's direction +0.297 (below 1), 130 cases (30 needed).",
+  "reading": "Regime bars are regime_trend == 'rising' and regime_agitation == 'calm' at the grid bar; the drift is the coin's mean 10-bar return on the grid of all its windows; the slope is a pooled OLS (with intercept) of excess return on forecast over all regime grid cases, its t uses day-clustered (CR1) standard errors so cases of the same day are taken together.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2984,
+    "in_regime": 2984,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.297 (below 1), 130 cases (30 needed)",
+    "t_in_idea_direction": 0.2971747788718842,
+    "cases": 130
+  }
+}

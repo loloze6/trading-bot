@@ -10,6 +10,7 @@
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+063-01.d2.e1.e1.e2.e2.e2_quietest-coins-rise-most_1d: 2 ideas (2 explorations)
 063-01.d2.e1.e1.e2.e2_raw-swing-rise-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 063-01.d2.e1.e1.e2_calm-rise-big-day-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 063-01.d2.e1.e1_calm-rise-strong-week-long_1d: 2 ideas (2 explorations)
