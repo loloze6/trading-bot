@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted 5-bar forward return on forecast",
+    "value": 0.003939633509682305,
+    "statistic": {
+      "name": "slope t, cases clustered by day",
+      "value": 1.2819595351628756
+    },
+    "threshold": "slope t >= 2 (with supporting check) confirms; t <= -2 rejects; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean drift-adjusted 5-bar return > 0",
+    "value": -0.0016156033930877283,
+    "passed": false
+  },
+  "counts": {
+    "cases": 251,
+    "days": 123
+  },
+  "decided_by": "The slope t lies between -2 and 2.",
+  "reading": "The situation is rebuilt from prices (close[t] / close[t-3] - 1 < 0 inside the window, the regime detector's fall3 is not recorded) with the long side expected; active bars in a window's first 3 rows, where it cannot be computed inside the window, are left out of the check; cases are the grid bars (positions 0, 5, 10, ... of each window) with forecast > 0 and a 5-bar forward close inside the window, the coin's mean 5-bar return is taken on the same grid over all its windows, the slope is OLS with an intercept, and its t uses standard errors clustered by UTC calendar day with the usual small-sample correction.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1414,
+    "in_regime": 1414,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.282 (not below 1), 251 cases (30 needed)",
+    "t_in_idea_direction": 1.2819595351628756,
+    "cases": 251
+  }
+}

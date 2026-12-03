@@ -18,23 +18,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d1.e1.d2_wide-day-scaled-by-trend | 103-02.d1.e1_wide-day-three-day-rise | missing-components | - | - | - | - | 0.08 | 0.5 |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength | 103-02.d1_wide-day-in-intact-uptrend | plan | confirmed (+2.32) | profitable enough | - | - | 0.25 | 28.4 |
 | 104-02_three-day-range-over-swing-rise | - | missing-components | - | - | - | - | 0.08 | 0.4 |
+| 103-03_wide-down-day-rebound | - | plan | no effect (-0.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-03.c1_wide-up-day-continues, 103-03.c2_wide-day-high-close; 7.g: no ideas: The tested width grade, the forecast, the prior returns, close location, volatility, weekday, year, coin and window show no pattern beyond chance; the one candidate, nearness to the 20-day high, fails across grid offsets, coins and windows and repeats ideas the regime map already holds in rising agitated long. | 1.16 | 11.3 |
+| 104-03_wide-three-day-fall-rebound | - | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-03.b1_wide-three-day-rise-continues; 7.g: 104-03.g1_wide-three-day-rise-continuation | 1.05 | 11.6 |
 
 ## Consumption
-14 ideas, 10.38 USD, 133.7 minutes in all.
+16 ideas, 12.59 USD, 156.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.21 | 6.3 |
-| step4_backtest | 0.00 | 85.2 |
-| step5_verdict | 1.89 | 6.6 |
+| step3_plan | 2.40 | 7.2 |
+| step4_backtest | 0.00 | 101.7 |
+| step5_verdict | 2.26 | 7.9 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.e | 0.42 | 1.4 |
 | step7_7.d | 1.01 | 3.0 |
-| step7_7.c | 0.79 | 2.3 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.g | 2.05 | 4.5 |
-| step7_7.b | 2.01 | 5.4 |
+| step7_7.c | 1.17 | 3.3 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.g | 2.96 | 6.5 |
+| step7_7.b | 2.38 | 6.5 |
 | similarity_check | 0.00 | 0.3 |
 | common_record | 0.00 | 15.2 |
 | portfolio_update | 0.00 | 2.8 |
