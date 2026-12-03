@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the mean daily sum of forecast x next-day excess return",
+    "value": 0.030562748967813344,
+    "statistic": {
+      "name": "t of the mean (per day)",
+      "value": 0.7714040485231239
+    },
+    "threshold": "confirm if t >= 2 (with top-minus-bottom > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean next-day excess return (Welch t 1.916)",
+    "value": 0.005912528766005882,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast bars": 1187,
+    "distinct days": 576
+  },
+  "decided_by": "The main t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.771 (below 1), 576 cases (30 needed).",
+  "reading": "The situation is a raw one-day return below 0 with a positive forecast (regime left to its own check); the main measure uses bars with regime_trend 'falling' and regime_agitation 'agitated', forecast > 0 and a next close in the same window, the coin's mean being its mean next-day return over all its windows; thirds are taken by rank of the pooled positive forecasts (ties broken by coin then time); the plan's minimum counts, counted on those bars, give 'not observable' when not reached.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.771 (below 1), 576 cases (30 needed)",
+    "t_in_idea_direction": 0.7714040485231239,
+    "cases": 576
+  }
+}
