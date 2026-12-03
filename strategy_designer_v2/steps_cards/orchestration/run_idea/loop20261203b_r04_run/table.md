@@ -35,22 +35,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01_aged-falling-agitated-stretch-rise | - | plan | inconclusive (+1.32) | profitable enough | - | 7.b: 103-01.b1_stretch-age-on-more-coins; 7.e: 103-01.e1_aged-agitated-decline-ten-day-rebound; 7.g: no ideas: The explore half holds one coin with 33 grid cases in its falling agitated regime. Age does not grade the rebound there (t 0.44), and none of the other angles stands out from chance, beyond a weak low-close tilt (p 0.08) that the regime map already holds as falling agitated rebound ideas. | 2.63 | 15.7 |
 | 103-01.e1_aged-agitated-decline-ten-day-rebound | 103-01_aged-falling-agitated-stretch-rise | missing-components | - | - | - | - | 0.11 | 0.7 |
 | 103-02_long-below-mean-decline-rise | - | plan | no effect (-0.77) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 103-02.c1_aged-agitated-stretch-rebound, 103-02.c2_old-falling-trend-rebounds, 103-02.c3_aged-stretch-next-day-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.03 | 10.0 |
+| 105-01_fresh-low-agitated-rebound | - | missing-components | - | - | - | - | 0.06 | 0.3 |
+| 105-02_fresh-lowest-close-rebound | - | missing-components | - | - | - | - | 0.06 | 0.2 |
+| 103-03_aged-agitation-decline-rise | - | plan | inconclusive (+1.45) | profitable enough | - | 7.b: 103-03.b1_aged-agitation-more-coins, 103-03.b2_stretch-age-ten-day-rebound; 7.e: 103-03.e1_falling-agitated-stretch-age-rebound, 103-03.e2_aged-decline-rebound-agitated; 7.g: no ideas: Across about 15 angles on one coin's 33 regime cases, the strongest pattern, the age of the combined falling-agitated stretch, has t near 1.65 (F3, F4), which does not stand out from chance after this many looks. The brief's own idea, the stretch's age rather than the agitation's age, is the follow-up worth testing on all twelve coins, but these bars do not support it as a finding. | 1.41 | 10.6 |
 
 ## Consumption
-31 ideas, 25.64 USD, 302.3 minutes in all.
+34 ideas, 27.18 USD, 313.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.66 | 13.4 |
-| step4_backtest | 0.00 | 211.5 |
-| step5_verdict | 5.33 | 18.4 |
+| step3_plan | 4.87 | 14.4 |
+| step4_backtest | 0.00 | 217.7 |
+| step5_verdict | 5.52 | 19.0 |
 | step6_check | 0.00 | 1.0 |
 | chart_files | 0.00 | 0.4 |
-| step7_7.g | 3.06 | 7.8 |
+| step7_7.g | 3.40 | 8.7 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.b | 3.34 | 9.5 |
+| step7_7.b | 3.73 | 10.7 |
 | step7_7.d | 0.00 | 0.3 |
-| step7_7.e | 1.54 | 4.2 |
+| step7_7.e | 1.94 | 5.2 |
 | step7_7.c | 7.71 | 21.6 |
 | common_record | 0.00 | 11.5 |
 | similarity_check | 0.00 | 0.1 |

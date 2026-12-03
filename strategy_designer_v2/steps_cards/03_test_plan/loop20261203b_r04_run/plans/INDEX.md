@@ -29,3 +29,6 @@
 103-01.e1_aged-agitated-decline-ten-day-rebound_1d: missing-components: `BelowAverageAgitatedAgeComponent` computes the joint age of the stretch, but it is a regime measure that reads 0 on every bar [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 103-01_aged-falling-agitated-stretch-rise_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 103-02_long-below-mean-decline-rise_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+103-03_aged-agitation-decline-rise_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+105-01_fresh-low-agitated-rebound_1d: missing-components: The idea is graded by the days since the lowest low of the past 30 bars, which is read from [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+105-02_fresh-lowest-close-rebound_1d: missing-components: The idea grades the position by how many bars have passed since the lowest close of the last 30 bars. [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]

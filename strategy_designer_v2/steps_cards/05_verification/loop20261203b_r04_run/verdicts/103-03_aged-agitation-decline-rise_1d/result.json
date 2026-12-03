@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar return on forecast",
+    "value": 0.0017101845059547562,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.4474638188278368
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check passes); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "regime-day Sharpe of book minus holding, before costs",
+    "value": 0.3536473028271254,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping cases": 276,
+    "separate falling agitated periods": 47
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation = bars with regime_trend 'falling' and regime_agitation 'agitated' and a raw agit_age above 0, side long; the slope is pooled OLS of the excess 5-bar return on the forecast with its t from a day-clustered standard error (scores summed per day, G/(G-1) correction); the coin's mean 5-bar return uses all bars of its non-overlapping grids; a falling agitated period is a contiguous run of regime bars within one coin's window; the supporting check uses position x next-close return on regime days.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1438,
+    "in_regime": 1438,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.447 (not below 1), 276 cases (30 needed)",
+    "t_in_idea_direction": 1.4474638188278368,
+    "cases": 276
+  }
+}

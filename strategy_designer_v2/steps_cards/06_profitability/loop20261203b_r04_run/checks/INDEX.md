@@ -26,3 +26,4 @@
 077-02_falling-agitated-deep-close-rebound_1d: profitable enough [Sharpe 0.869; Sharpe minus holding's Sharpe 0.1576; Calmar 1.213]
 103-01_aged-falling-agitated-stretch-rise_1d: profitable enough [Sharpe 1.002; Sharpe minus holding's Sharpe 0.2707; Calmar 1.456]
 103-02_long-below-mean-decline-rise_1d: not profitable enough [Sharpe 0.3205; Sharpe minus holding's Sharpe -0.2331; Calmar 0.1157]
+103-03_aged-agitation-decline-rise_1d: profitable enough [Sharpe 1.047; Sharpe minus holding's Sharpe 0.3155; Calmar 1.295]
