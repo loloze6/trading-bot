@@ -11,6 +11,8 @@
 103-01.g1.b2_range-multiple-three-day-lift_1d: not profitable enough [Sharpe 0.7793; Sharpe minus holding's Sharpe 0.4461; Calmar 0.644]
 103-01.g1_range-multiple-graded-lift_1d: not profitable enough [Sharpe 0.579; Sharpe minus holding's Sharpe 0.2458; Calmar 0.303]
 103-01_wide-day-range-rise_1d: not profitable enough [Sharpe 0.3374; Sharpe minus holding's Sharpe 0.00419; Calmar 0.03581]
+103-02.g1.d1_calm-chop-width-short-lift_1d: profitable enough [Sharpe 0.9932; Sharpe minus holding's Sharpe 0.66; Calmar 1.099]
+103-02.g1.d2_calm-chop-wide-down-day-lift_1d: not profitable enough [Sharpe 0.6604; Sharpe minus holding's Sharpe 0.3272; Calmar 0.5661]
 103-02.g1_calm-chop-width-graded-rise_1d: not profitable enough [Sharpe 0.3374; Sharpe minus holding's Sharpe 0.00419; Calmar 0.03581]
 103-02_wide-down-day-rise_1d: not profitable enough [Sharpe 0.1451; Sharpe minus holding's Sharpe -0.1881; Calmar -0.09477]
 103-03_range-burst-after-quiet-rise_1d: not profitable enough [Sharpe 0.4898; Sharpe minus holding's Sharpe 0.1566; Calmar 0.1835]

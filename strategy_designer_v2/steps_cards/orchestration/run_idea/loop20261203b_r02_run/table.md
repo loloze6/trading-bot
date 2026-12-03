@@ -20,23 +20,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01.g1.b2_range-multiple-three-day-lift | 103-01.g1_range-multiple-graded-lift | plan | confirmed (+3.02) | not profitable enough (failed: Calmar) | - | 7.d: 103-01.g1.b2.d1_wide-down-day-lifts, 103-01.g1.b2.d2_wide-day-five-day-lift; 7.g: 103-01.g1.b2.g1_range-multiple-five-day-lift | 1.32 | 10.6 |
 | 103-01.g1.b2.d1_wide-down-day-lifts | 103-01.g1.b2_range-multiple-three-day-lift | plan | inconclusive (+1.20) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 0.62 | 9.3 |
 | 103-01.g1.b2.d2_wide-day-five-day-lift | 103-01.g1.b2_range-multiple-three-day-lift | plan | inconclusive (+1.54) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.g1.b2.d2.b1_wide-day-lift-more-coins; 7.g: 103-01.g1.b2.d2.g1_wide-day-three-day-lift | 1.05 | 9.8 |
+| 103-02.g1_calm-chop-width-graded-rise | 103-02_wide-down-day-rise | plan | confirmed (+2.34) | not profitable enough (failed: Calmar) | - | 7.d: 103-02.g1.d1_calm-chop-width-short-lift, 103-02.g1.d2_calm-chop-wide-down-day-lift; 7.g: no ideas: Across the angles examined, nothing stands out beyond chance except the tested width effect. That effect sits in narrow days falling, not in wide days rising above drift (F1, F3). Its long-side move does not exceed drift or the 0.35 % trade cost at any horizon measured (F2, F5), so no long, choppy-calm idea with a larger move is supported. | 1.36 | 11.1 |
+| 103-02.g1.d1_calm-chop-width-short-lift | 103-02.g1_calm-chop-width-graded-rise | plan | inconclusive (+1.74) | profitable enough | - | 7.b: 103-02.g1.d1.b1_wide-day-lift-more-coins; 7.e: 103-02.g1.d1.e1_calm-chop-wide-down-day-lift, 103-02.g1.d1.e2_calm-chop-width-five-day-lift | 1.12 | 10.1 |
+| 103-02.g1.d2_calm-chop-wide-down-day-lift | 103-02.g1_calm-chop-width-graded-rise | plan | no effect (+0.99) | not profitable enough (failed: Calmar) | - | 7.c: 103-02.g1.d2.c1_wide-down-day-five-day-lift, 103-02.g1.d2.c2_outsized-fall-five-day-rebound | 0.68 | 9.4 |
 
 ## Consumption
-16 ideas, 17.24 USD, 163.4 minutes in all.
+19 ideas, 20.40 USD, 194.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.66 | 8.9 |
-| step4_backtest | 0.00 | 100.1 |
-| step5_verdict | 2.79 | 9.1 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 5.55 | 14.3 |
-| step7_7.d | 0.60 | 1.7 |
+| step3_plan | 2.93 | 10.3 |
+| step4_backtest | 0.00 | 120.7 |
+| step5_verdict | 3.34 | 10.9 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 6.17 | 15.8 |
+| step7_7.d | 1.08 | 3.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.e | 0.53 | 1.1 |
-| step7_7.b | 1.42 | 4.1 |
-| step7_7.c | 3.69 | 9.9 |
+| step7_7.e | 0.99 | 2.5 |
+| step7_7.b | 1.81 | 5.1 |
+| step7_7.c | 4.08 | 10.9 |
 | common_record | 0.00 | 10.8 |
 | similarity_check | 0.00 | 0.2 |
 | portfolio_update | 0.00 | 2.4 |

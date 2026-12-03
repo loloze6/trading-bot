@@ -9,5 +9,6 @@
 103-01.g1.b2_range-multiple-three-day-lift_1d: 1 ideas (2 explorations)
 103-01.g1_range-multiple-graded-lift_1d: 2 ideas (2 explorations)
 103-01_wide-day-range-rise_1d: 2 ideas (3 explorations)
+103-02.g1_calm-chop-width-graded-rise_1d: no ideas: Across the angles examined, nothing stands out beyond chance except the tested width effect. That effect sits in narrow days falling, not in wide days rising above drift (F1, F3). Its long-side move does not exceed drift or the 0.35 % trade cost at any horizon measured (F2, F5), so no long, choppy-calm idea with a larger move is supported.
 103-02_wide-down-day-rise_1d: 1 ideas (2 explorations)
 103-03_range-burst-after-quiet-rise_1d: no ideas: Across 11 bar features, 3 horizons, 5 grid offsets, weekday, window, coin and the range-by-direction and range-by-close splits in choppy calm long, nothing stands out beyond chance; the one hint, the range ratio itself (F1), is the tested idea and fades on every other grid offset and horizon.

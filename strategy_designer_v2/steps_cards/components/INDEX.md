@@ -269,3 +269,4 @@ night20261203_r01_run | 096-03_rejection-times-volume-decline_1d | NewHighGatedU
 night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeComponent | built: HighAbovePriorHighComponent {"period": 30}
 night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
 loop20261203b_r02_run | 102-01_long-lower-shadow-rise_1d | LowerWickMeanRange | built: LowerWickComponent {"base_period": 20, "relative_to": "range"}
+loop20261203b_r02_run | 103-01.g1.b1_range-multiple-lift-more-coins_1d | RangeMultiple | exists: RangeCompressionRatioComponent {"base": "mean_bar_range", "exclude_current": 0, "form": "width", "long_period": 20, "short_period": 1}
