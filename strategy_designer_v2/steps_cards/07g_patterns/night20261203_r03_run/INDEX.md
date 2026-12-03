@@ -15,3 +15,5 @@
 099-01.b1_high-close-fade-more-coins_1d: no ideas: The brief's close-location fade appears on one grid offset only and reverses on the other (F1, F2), and no short-side pattern in rising calm survives both grids (F5, F6). Rising calm's drift of about +0.6 % per 2 days means a short would need a robust total fall well beyond the 0.30 % trade cost, which none of the angles above provides (F3). The one robust pattern, heavy relative volume followed by rises (F4), is long and outside this research's side.
 099-01_close-location-two-day-fade_1d: 1 ideas (2 explorations)
 100-01_scaled-fall-weeks-decline_1d: 1 ideas (2 explorations)
+100-02_recovered-fall-weeks-decline_1d: 3 ideas (2 explorations)
+100-03_post-rebound-weeks-slide_1d: 0 ideas, 1 discoveries (2 explorations)

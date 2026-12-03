@@ -1,0 +1,34 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 20-bar move per case (return minus coin drift)",
+    "value": 0.07467517343853294,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 2.5293810277439035
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of short-direction unusual move on fall size (-shock), t",
+    "value": 0.9034215206599311,
+    "passed": false
+  },
+  "counts": {
+    "cases": 5,
+    "distinct days": 4
+  },
+  "decided_by": "Fewer than 30 cases or fewer than 30 distinct days (the plan's minimum counts).",
+  "reading": "Situation checked as fall component (recorded shock value, else recomputed) <= -2 and close location (close-low)/(high-low) >= 0.5 on short forecasts; a case is the first short bet (forecast rise of >= 2 points on the short side from its lowest level since the last bet) in each 20-bar grid cell of a window, and t-statistics cluster cases by UTC day with a G/(G-1) correction.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 5,
+    "in_regime": 5,
+    "share": 1.0,
+    "passed": true
+  }
+}

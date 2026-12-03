@@ -16,3 +16,5 @@
 099-01.b1_high-close-fade-more-coins_1d: inconclusive (fit: adapted) [main: -0.0058825; Welch t -1.81929; grid cases bottom tercile 482, grid cases middle tercile 460, grid cases top tercile 506, grid cases total 1448]
 099-01_close-location-two-day-fade_1d: inconclusive (fit: exact) [main: -0.00395198; Welch t -1.20162; upper third grid cases 486, lower third grid cases 486, in-regime grid cases 1457]
 100-01_scaled-fall-weeks-decline_1d: no effect (fit: adapted) [main: -0.0166453; t of the mean, cases of one day summed -0.554279; separate days with cases 119, cases 171]
+100-02_recovered-fall-weeks-decline_1d: not observable (fit: adapted) [main: 0.0746752; t of the mean, cases clustered by day 2.52938; cases 5, distinct days 4]
+100-03_post-rebound-weeks-slide_1d: no effect (fit: adapted) [main: -0.00608062; t clustered by day -0.30953; cases 187, distinct case days 141]

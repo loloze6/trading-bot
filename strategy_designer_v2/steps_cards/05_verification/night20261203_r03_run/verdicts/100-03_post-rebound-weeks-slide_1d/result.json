@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short 18-bar return over cases (vs coin's normal 18-bar drift), before costs",
+    "value": -0.006080618605865168,
+    "statistic": {
+      "name": "t clustered by day",
+      "value": -0.30952959792040197
+    },
+    "threshold": "confirm if t >= 2 with the supporting check passing; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess short return, larger |forecast| half minus smaller half",
+    "value": 0.0758128786168279,
+    "passed": true
+  },
+  "counts": {
+    "cases": 187,
+    "distinct case days": 141
+  },
+  "decided_by": "t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.310 (below 1), 141 cases (30 needed).",
+  "reading": "Cases are the first short bet (short forecast size rising >= 2 points from its lowest since the last bet) in each 18-bar grid cell of each window, needing a full 18-bar return in the window; drift is the coin's mean 18-bar return on the non-overlapping grid of all its windows; the day-clustered t uses a G/(G-1) correction; the larger half is |forecast| strictly above the median, the smaller half at or below it.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1409,
+    "in_regime": 1409,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.310 (below 1), 141 cases (30 needed)",
+    "t_in_idea_direction": -0.30952959792040197,
+    "cases": 141
+  }
+}
