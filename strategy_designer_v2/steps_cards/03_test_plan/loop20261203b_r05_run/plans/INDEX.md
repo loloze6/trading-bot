@@ -6,6 +6,7 @@
 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e1_calm-rise-week-ten-day-continuation_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e2.e1_calm-rise-exceptional-burst-continues_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
+063-01.d2.e1.e1.e1.e2.e2_calm-big-day-rise-continues_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1.e2_calm-two-week-rise-continues_1d: plan (fit: adapted) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e1_calm-rise-raw-week-strength_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
 063-01.d2.e1.e1.e2.e2.e1_signed-swing-day-five-days_1d: plan (fit: exact) [BTC, DOT, XMR, AAVE, GRT, DOGE, XRP, ATOM, ZEC, TRX, ALGO, ETH, 1d, folds A, B, C, D]
