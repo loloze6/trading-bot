@@ -1,4 +1,7 @@
-"""Leak check, part 2 (RULE5_BOX_OF_THE_DAY_RUN.md): for v8 books whose idea names a regime, the held coin-days outside it in the record's columns, and whether each such streak follows a held day inside it (an exit lag) or not (a position ahead of the regime). VENV_PYTHON runs/rule5_box_of_the_day/leak_check_exit_lag.py"""
+"""Leak check, part 2 (RULE5_BOX_OF_THE_DAY_RUN.md): for v8 books whose idea names a regime, the held coin-days outside it in the record's columns, and whether each such streak follows a held day inside it (an exit lag) or not (a position ahead of the regime). VENV_PYTHON runs/rule5_box_of_the_day/leak_check_exit_lag.py
+Ran on commit 069bc3188bc (branch rule5-box-of-the-day), which held the option `combine.RULE5_BOX_OF_THE_DAY`; the option
+was removed after the operator's decision (2026-12-03), so this script runs only from a checkout of that commit.
+"""
 import json, sys
 from pathlib import Path
 import pandas as pd

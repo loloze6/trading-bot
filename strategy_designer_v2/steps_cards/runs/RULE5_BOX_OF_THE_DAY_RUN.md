@@ -3,8 +3,9 @@
 Date: 2026-12-03. Asked by the operator (go given to measure it, not to adopt it), through the designer's session.
 Readings of finished records (v8's 122 candidates, their common records on the 25 portfolio coins); no backtest, no
 model call; the final coins are never read; nothing is written in `orchestration/combine/portfolios/`.
-Scripts and outputs: `rule5_box_of_the_day/` (`proof_v8.py`, `measure.py`), run with the pinned venv on branch
-`rule5-box-of-the-day`.
+Scripts and outputs: `rule5_box_of_the_day/` (`proof_v8.py`, `measure.py`, `leak_check_exit_lag.py`), run with the pinned venv on
+branch `rule5-box-of-the-day` at commit `069bc3188bc`, which held the option; the option was removed after the
+decision (below): the scripts run only from a checkout of that commit.
 
 ## Purpose
 The operator's remark: today rule 5 gives each strategy one weight, 1 / the number of strategies in its most crowded
@@ -157,3 +158,10 @@ coin-day (2.04 against 1.42) and three readers to change (final test, analysis, 
 does bring (better in falls, 4 weak windows against 6) is a choice of mix that is clearer as an explicit decision.
 Keep the option in `combine.py` (default off, proven not to change any version) so the operator can revisit it, or
 remove it if the operator prefers a clean code (git keeps it).
+
+## Decision (the operator, 2026-12-03)
+**Not adopted:** rule 5 stays fixed (1 ÷ the number of strategies in its most crowded box); "box of the day" rejected,
+for the reasons of the recommendation above. The option is removed from `combine.py` and `update.py` with its two tests
+(unused code is not kept; git keeps it at `069bc3188bc`); the definition and the decision are in the combine card's
+decisions. The finding kept: the long/short mix is the real question, a choice for the portfolio layer (topic 44; not
+built).

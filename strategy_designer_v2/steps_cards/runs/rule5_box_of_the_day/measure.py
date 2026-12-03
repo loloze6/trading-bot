@@ -11,6 +11,8 @@ reading quotes). Prints the same.
 Why this cannot leak: a coin-day's weight is read from its box at the previous close (the record's regime columns,
 each bar's states from closes up to that bar; the position decided at that close); the box counts are rule 1's, read
 on the whole record as v8's fixed weights are; the check below recomputes the regime on truncated histories.
+Ran on commit 069bc3188bc (branch rule5-box-of-the-day), which held the option `combine.RULE5_BOX_OF_THE_DAY`; the option
+was removed after the operator's decision (2026-12-03), so this script runs only from a checkout of that commit.
 """
 import json, sys
 from pathlib import Path

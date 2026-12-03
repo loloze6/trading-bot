@@ -449,27 +449,3 @@ def test_a_version_without_rules_was_built_by_the_rules_before(world):
     assert up.last_list() == ("v7", [k], up.RULES_BEFORE) and up.RULES_BEFORE != up.RULES
     name, _ = up.update(world["data"])
     assert name == "v8"
-
-
-def test_rule5_box_of_the_day_reads_the_box_at_the_previous_close_and_falls_back_to_the_fixed_weight():
-    """Rule 5's "box of the day" form (the card, open points): S1..S3 only in "rising agitated long", S4 in it and in
-    "falling calm short": S4 at 1/4 on its rising agitated long days, 1 on its falling calm short days, and its fixed
-    weight (1/4) with no position, an unknown regime or a box it is not placed in. The box is the previous close's."""
-    ra, fc = ("rising agitated", "long"), ("falling calm", "short")
-    boxes = {"S1": [ra], "S2": [ra], "S3": [ra], "S4": [ra, fc]}
-    crowd = {ra: 4, fc: 1}
-    dw = cb.box_weights(boxes, crowd)
-    assert dw["S4"] == {ra: 0.25, fc: 1.0} and dw["S1"] == {ra: 0.25}
-    d = pd.DataFrame({"prev_position": [1.0, -0.5, 0.0, 1.0, -1.0],
-                      "prev_regime": ["rising agitated", "falling calm", "falling calm", None, "rising calm"]})
-    assert cb.day_weight(d, 0.25, dw["S4"]).tolist() == [0.25, 1.0, 0.25, 0.25, 0.25]
-
-
-def test_rule5_default_records_the_rules_in_force_and_the_option_its_own():
-    assert up.rules() is up.RULES and up.rules(cb.RULE5_FIXED) == up.RULES
-    r = up.rules(cb.RULE5_BOX_OF_THE_DAY)
-    assert r["5 weights"] != up.RULES["5 weights"] and {k: v for k, v in r.items() if k != "5 weights"} == {
-        k: v for k, v in up.RULES.items() if k != "5 weights"}
-    p = {"rules": r, "books": [{"key": "S4", "box_weights": {"rising agitated long": 0.25, "falling calm short": 1.0}}]}
-    assert up.day_weights_of(p) == {"S4": {("rising agitated", "long"): 0.25, ("falling calm", "short"): 1.0}}
-    assert up.day_weights_of({"rules": up.RULES, "books": []}) is None

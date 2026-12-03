@@ -45,26 +45,6 @@ RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a
          "3 one per family": "dropped",
          "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
          "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
-# Rule 5's two forms (combine.RULE5_FIXED, in force; combine.RULE5_BOX_OF_THE_DAY, measured 2026-12-03, not adopted):
-# the text a version records in `rules`. The default builds every version as before (the same files).
-RULE5 = {cb.RULE5_FIXED: RULES["5 weights"],
-         cb.RULE5_BOX_OF_THE_DAY: "1 / the number of strategies placed in the box it trades that day (the coin's regime "
-                                  "and the position's side at the previous close); outside its boxes, its most crowded box's"}
-
-
-def rules(rule5=cb.RULE5_FIXED):
-    """The rules in force with rule 5 in the form `rule5` (RULES itself for the default)."""
-    return RULES if rule5 == cb.RULE5_FIXED else {**RULES, "5 weights": RULE5[rule5]}
-
-
-def day_weights_of(p):
-    """A version's rule 5 "box of the day" weights from its portfolio.json ({key: {(regime, side): weight}}), or None
-    when it was built with the fixed weights."""
-    if (p.get("rules") or {}).get("5 weights") != RULE5[cb.RULE5_BOX_OF_THE_DAY]:
-        return None
-    return {b["key"]: {tuple(x.rsplit(" ", 1)): w for x, w in b["box_weights"].items()} for b in p["books"]}
-
-
 # The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
 RULES_BEFORE = {**RULES, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
@@ -183,13 +163,12 @@ def at_fall(r, fall=FALL):
     return {"scale": round(hi, 3), "yearly": round(float((1 + hi * r).prod() ** (365 / len(r)) - 1), 4)}
 
 
-def measure(weights, rows, records=COMMON, data=None, day_weights=None):
+def measure(weights, rows, records=COMMON, data=None):
     """Step 11 (and step 12 on the final records): the version against holding the same coins; ready when its Sharpe
-    is above holding's. Also, informative, its scale and yearly return at a worst fall of 20 % (at_fall).
-    `day_weights`: rule 5 in its "box of the day" form (combine.box_weights); none: the fixed weights."""
+    is above holding's. Also, informative, its scale and yearly return at a worst fall of 20 % (at_fall)."""
     if not weights:
         return {"this version": None, HOLDING: None, "ready": False, "why": "no book admitted"}
-    day, over = cb.portfolio(weights, rows, records, day_weights)
+    day, over = cb.portfolio(weights, rows, records)
     by_coin = holding_coin_days(weights, rows, records, data)
     hold = by_coin.groupby(level="day").mean().dropna()
     same = day.index.intersection(hold.index)                 # the same days for both
@@ -235,22 +214,18 @@ def select(keys, rows, data=bx.DATA, c=None):
     return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data)))
 
 
-def build(name, keys, rows, data=bx.DATA, rule5=cb.RULE5_FIXED):
-    """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line.
-    `rule5`: rule 5's form (default: the fixed weights in force; "box of the day" also writes each book's
-    `box_weights` and measures with them)."""
+def build(name, keys, rows, data=bx.DATA):
+    """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line."""
     c, weights, boxes, crowd, log = select(keys, rows, data)
-    dw = cb.box_weights(boxes, crowd) if rule5 == cb.RULE5_BOX_OF_THE_DAY else None
-    extra = (lambda k: {"box_weights": {f"{p} {s}": round(w, 4) for (p, s), w in dw[k].items()}}) if dw else (lambda k: {})
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     c.to_csv(out / "boxes.csv", index=False)
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys), "rules": rules(rule5),
-        "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]], **extra(k)}
+        "records": "common", "candidates": list(keys), "rules": RULES,
+        "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
         "box_counts": {f"{p} {s}": n for (p, s), n in sorted(crowd.items())}, "left_out": log}, indent=1))
-    m = {"portfolio_coins": measure(weights, rows, data=data, day_weights=dw),
+    m = {"portfolio_coins": measure(weights, rows, data=data),
          "ready_rule": f"ready when this version's Sharpe after costs is above {HOLDING} (common/data_use.md, step 11)"}
     m["ready"] = m["portfolio_coins"].pop("ready")
     cb.write_atomic(out / "measures.json", json.dumps(m, indent=1))
@@ -281,7 +256,7 @@ def measure_again(name, data=None):
     p = json.loads((folder / "portfolio.json").read_text())
     rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
     weights = {b["key"]: b["weight"] for b in p["books"]}
-    pc = measure(weights, rows, data=data, day_weights=day_weights_of(p))
+    pc = measure(weights, rows, data=data)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     m = {"version": name, "measured_utc": cb.utc_now(), "commit": sha,
          "what": "the version's books and weights as stored in portfolio.json, measured by the measures of this commit",

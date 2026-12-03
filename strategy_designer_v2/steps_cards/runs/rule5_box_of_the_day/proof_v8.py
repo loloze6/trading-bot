@@ -1,7 +1,10 @@
 """Proof (RULE5_BOX_OF_THE_DAY_RUN.md): v8 rebuilt by update.build with rule 5's default form, from v8's own candidates,
 into a scratch folder, compared file by file with the committed v8. Allowed differences, named: portfolio.json's
 `made_utc` and `commit` (the time and commit of the rebuild); measures.json's `final_test` (added later by step 12).
-  VENV_PYTHON runs/rule5_box_of_the_day/proof_v8.py SCRATCH_DIR"""
+  VENV_PYTHON runs/rule5_box_of_the_day/proof_v8.py SCRATCH_DIR
+Ran on commit 069bc3188bc (branch rule5-box-of-the-day), which held the option `combine.RULE5_BOX_OF_THE_DAY`; the option
+was removed after the operator's decision (2026-12-03), so this script runs only from a checkout of that commit.
+"""
 import filecmp, json, sys
 from pathlib import Path
 STEPS = Path(__file__).resolve().parents[2]

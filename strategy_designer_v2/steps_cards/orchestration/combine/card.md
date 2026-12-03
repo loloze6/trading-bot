@@ -45,44 +45,6 @@ agitated").
 **Parked** (topic 53, option D): moving the money each day to the strategies that hold a position that day (more
 capital used, weights changing every day).
 
-## Open points
-**Rule 5 "box of the day"** (the operator's remark, 2026-12-03; measured, not adopted:
-`../../runs/RULE5_BOX_OF_THE_DAY_RUN.md`; built as an option, `combine.RULE5_BOX_OF_THE_DAY`, the default being the
-rule in force). **Measured on v8's 15 strategies:** Sharpe 2.22 against 2.16, but +77.4 % a year at a 20 % fall against
-+80.1 %, better in 17 of 32 windows (all 14 falling ones, 3 of the 18 others), the same from 2022; the builder
-recommends not adopting it (the run's reading); the operator decides.
-- **In plain words:** a strategy's share of a coin's money is set by the box it is trading in today, not by the most
-  crowded box it can ever trade in. Today, a strategy placed in "falling calm long" (10 strategies in v8) runs at 0.1
-  every day, even on a "rising agitated short" day where it may be one of two; with the proposed rule it runs at 1/2
-  that day, and 1/10 only on its "falling calm long" days.
-- **The rule:** on each coin-day, the strategy's weight is 1 ÷ the number of portfolio strategies placed (rule 1) in
-  the box it trades that day. Its counts are rule 1's and rule 4's, the same as today's: only the box read changes.
-- **Which regime:** the coin's own, at the previous day's close (the close the position earning that day was decided
-  on), read from the record's regime columns: the same states the strategy's own regime filter used to decide
-  (`../../common/regime.md`, the regime's contract), and the same box the box reader and the portfolio's analysis give
-  that day's return ("the position held at a day's close earns the next day's return").
-- **Which side:** the side of the position held at that close.
-- **A day with no position at that close:** its weight would multiply a return of 0 for a daily strategy; an hourly
-  strategy can open and close inside the day, so it still has a weight: its fixed one (below).
-- **A day outside its boxes** (an unknown regime, or a box rule 1 did not place it in, under 10 % of its days, where
-  it still trades): **its fixed weight, the weight of its most crowded box** (today's rule). The simplest standard:
-  one fallback for every day outside its boxes; it never gives a strategy more money in a box nobody counted it in
-  (1 ÷ the number placed there could be 1 ÷ 0).
-- **Why this cannot leak:** day d's weight reads the box at d-1's close: the coin's regime there is computed from
-  closes up to that bar (`regime.py`: rolling means and medians ending at the bar), the position is the one decided at
-  that close; the box counts are rule 1's, read on the whole record exactly as today's fixed weights are. Confirmed in
-  code by the run (the regime of a day recomputed from closes up to that day only: the same; `combine.day_boxes`).
-- **What it changes elsewhere if adopted:** the version records `box_weights` per strategy (`update.py` writes and
-  `measure_again` reads them); the final test (`final_test.py`), the portfolio's analysis (contributions) and A8's
-  additions read today only the fixed weights: they would read the day weights too before a version is built with it.
-- **Relation to topic 53, option D (parked):** related, not the same. Option D moves the money each day to the
-  strategies **that hold a position that day**, whoever they are (the weight depends on the other strategies'
-  positions, a quantity that changes daily and that no count on this card fixes). "Box of the day" keeps rule 5's
-  count (the strategies **placed** in a box, fixed when the version is built): the weight changes only when the
-  coin's regime or the position's side changes, not when another strategy enters or leaves. A box with ten strategies
-  placed and one in a position that day still gives it 1/10 (option D would give it all). It is option D's first,
-  smaller step: the money follows the box, not the positions.
-
 ## Versions by rule, on the common records (`../../common/data_use.md`, steps 10 to 12; built 2026-11-26)
 Once `data_use.md` runs (a run whose `orchestration/loop/<run>/data_use.json` says `"version": 2`), no person builds
 or judges a version: three rules do.
@@ -206,6 +168,7 @@ result beyond step 6's answer.
 | 2026-12-02 | **Rule 2 per box**: it must earn in every box it is placed in, not only on the pool of its boxes | the operator | placed in a box, a strategy is judged in that box, as step 6 judges a strategy in its regime; it trades on all its days, so a losing box costs the portfolio. Example in v7: night4_volumehour 028-04 earned on the pool (+0.01 % a day) and loses in 3 of its 5 boxes; it is one of the 4 that cost v7. With the common record's step 5: 15 strategies, Sharpe 2.16, worst fall 6.6 %, +80.1 % a year at a 20 % fall (v7: +60.8 %), better than v7 at equal risk in 29 of 32 windows | the pool of its boxes (the rule until then): a good box hides a losing one |
 | 2026-12-02 | **Rule 5's risk factor: built, measured, parked** (the operator, on the builder's recommendation). It was: each strategy's weight times a factor, a reference volatility over its own, its volatility the standard deviation of its daily returns (rule 6 on it alone) over the 365 days before each day, from 90 returns (else factor 1), the sum of the weights kept; fixed before measuring | the operator | **why parked: a volatility over every day measures how rarely a strategy trades, not its risk**; it gives the money to the rare traders (factors 0.001 to 23; 026-04, in a position on 7 % of its days, a mean weight 0.48; 001-01, 88 %, 0.02). Measured: with changes 1 and 2, +42.4 % a year at a 20 % fall against +80.1 % at fixed weights, 15 of 32 windows above v7; on v7 alone +27.6 % against +60.8 %; even with the whole backtest's volatility (lookahead) +61.1 % on the 15. The evidence asked for it (the picture of variants: lookahead risk weights beat v7 in 23 of 32 windows) did not carry to the admitted set. **A future risk weight** would read a strategy's risk on its days in a position, fixed before measuring, and be judged on data not used (next steps A22's frame) | the form as built (above); the whole backtest's volatility (lookahead: no rule can read it) |
 | 2026-12-02 | **Step 10 also builds when the rules change**; each version records its rules (`rules`) | the operator | a version is the product of its candidates and its rules; without it a change of rules would wait for a new candidate, or be published by hand | a version published by hand; a rebuild of v1 to v7 (they stay as built) |
+| 2026-12-03 | **Rule 5 kept** (fixed: 1 ÷ the number of strategies in its most crowded box); **"box of the day" rejected**: on each coin-day, 1 ÷ the number of strategies placed in the box it trades that day (the coin's regime at the previous close, the side of the position held then; outside its boxes, its fixed weight) | the operator (the builder's recommendation; `../../runs/RULE5_BOX_OF_THE_DAY_RUN.md`) | no gain at equal risk: on v8's 15 strategies +77.4 % a year at a 20 % fall against +80.1 % (Sharpe 2.22 against 2.16), better in all 14 falling windows and worse in 15 of the 18 others, the same from 2022 (+38.1 % against +38.3 %); the money moved mostly to the short boxes (money in a short position x 1.52, long x 1.12). **Finding:** the long/short mix is the real question, a choice for the portfolio layer (topic 44; not built) | the rule as measured (its option was built, measured on commit 069bc3188bc, then removed: unused code is not kept); topic 53's option D (money moved to the strategies in a position that day) stays parked: box of the day was its smaller first step |
 
 Built 2026-12-01 (`../../runs/COMBINE_RULES_BUILD_RUN.md`); versions v1 to v6 were built by the earlier rules and are
 not rebuilt. Rule 2's two additions and step 10's rules trigger built 2026-12-02
