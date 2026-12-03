@@ -15,23 +15,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 058-02.b1.b2.b1.b1_choppy-calm-range-position | 058-02.b1.b2.b1_choppy-range-position-more-coins | plan | no effect (+0.27) | not profitable enough (failed: Calmar) | - | 7.c: 058-02.b1.b2.b1.b1.c1_calm-chop-short-range-bottom-rebound; 7.g: no ideas: Across the range position, recent returns, close location, volume, volatility ratio, regime age, weekday, coin, window, horizons of 2, 5 and 10 days, the book's sides and its extreme days, nothing in choppy calm markets for longs stands out from chance on these few independent days (best |t| 2.5 on 19 days, not graded). The tested idea's move per case (+0.25 % total) is below the 0.35 % cost of a trade, so no change of holding or sizing would make it pay. | 1.06 | 10.6 |
 | 102-01_long-lower-shadow-rise | - | plan | no effect (+0.12) | not profitable enough (failed: Calmar) | - | 7.c: 102-01.c1_hammer-after-short-slide, 102-01.c2_lower-shadow-next-day-rise; 7.g: no ideas: Across the shadow at four horizons, eleven other bar features, weekdays, positions, trades and windows in choppy calm (F1 to F8), no pattern stands out from chance after this many looks. The few large t's are single non-graded fifths or rest on a handful of cases, so they support no graded long idea in choppy calm, and the reading is that the theme's effect is not in the data. | 2.18 | 10.6 |
 | 077-01.b1.b1.b2_largest-swing-scaled-rises-carry | 077-01.b1.b1_graded-swing-rise-carries-on | plan | no effect (+0.40) | profitable enough | - | 7.c: 077-01.b1.b1.b2.c1_choppy-calm-swing-scaled-dip-rebounds; 7.e: no ideas: The book earns from being long while XRP and ETH rose in 2020 (F1–F3), the coins' own drift in one period rather than any timing. None of the tested signals predicts a long-side move in choppy calm, at 7 or 14 days, by any look-back (F4–F6). The one graded effect found is a short-side continuation after falls (F7), which lies outside this research's long-only box and rests on only 6 to 13 cases.; 7.g: no ideas: Across the forecast, the trades, the book's days, coins, years, weekdays, volatility level, range position, close location and depth below the 60-day high, no choppy-calm pattern for longs stands out from chance. The only faint one, nearness to the recent high, is already held in this regime by 035-01.b1 and 067-02.b1.b1.d3. | 1.65 | 10.7 |
+| 103-01.g1_range-multiple-graded-lift | 103-01_wide-day-range-rise | plan | inconclusive (+1.36) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.g1.b1_range-multiple-lift-more-coins, 103-01.g1.b2_range-multiple-three-day-lift; 7.g: 103-01.g1.g1_prior-range-multiple-ten-day-lift, 103-01.g1.g2_wide-day-high-close-lift | 0.87 | 9.7 |
+| 103-01.g1.b1_range-multiple-lift-more-coins | 103-01.g1_range-multiple-graded-lift | missing-components | - | - | - | - | 0.12 | 0.8 |
+| 103-01.g1.b2_range-multiple-three-day-lift | 103-01.g1_range-multiple-graded-lift | plan | confirmed (+3.02) | not profitable enough (failed: Calmar) | - | 7.d: 103-01.g1.b2.d1_wide-down-day-lifts, 103-01.g1.b2.d2_wide-day-five-day-lift; 7.g: 103-01.g1.b2.g1_range-multiple-five-day-lift | 1.32 | 10.6 |
 
 ## Consumption
-11 ideas, 13.25 USD, 123.3 minutes in all.
+14 ideas, 15.57 USD, 144.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.13 | 5.8 |
-| step4_backtest | 0.00 | 73.0 |
-| step5_verdict | 2.06 | 6.8 |
+| step3_plan | 2.47 | 7.8 |
+| step4_backtest | 0.00 | 86.4 |
+| step5_verdict | 2.43 | 8.0 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.36 | 11.1 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.1 |
+| step7_7.g | 5.14 | 13.1 |
+| step7_7.d | 0.60 | 1.6 |
+| step7_7.a | 0.00 | 0.2 |
 | step7_7.e | 0.53 | 1.1 |
-| step7_7.b | 0.49 | 1.6 |
+| step7_7.b | 0.71 | 2.3 |
 | step7_7.c | 3.69 | 9.9 |
 | common_record | 0.00 | 10.8 |
-| similarity_check | 0.00 | 0.1 |
+| similarity_check | 0.00 | 0.2 |
 | portfolio_update | 0.00 | 2.4 |
