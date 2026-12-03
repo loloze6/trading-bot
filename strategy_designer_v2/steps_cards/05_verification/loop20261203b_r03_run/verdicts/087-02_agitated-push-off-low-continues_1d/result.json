@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of cases over the coin's normal 3-bar drift",
+    "value": 0.013565244671160083,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 1.4973135836592155
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and larger-forecast half beats smaller; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, larger-forecast half minus smaller half (> 0)",
+    "value": -0.013753629893342584,
+    "passed": false
+  },
+  "counts": {
+    "cases": 153,
+    "days": 113
+  },
+  "decided_by": "Inconclusive: the t of the mean excess 3-bar return lies between -2 and 2.",
+  "reading": "Situation checked as push_size (recorded last_history_value, recomputed from closes where missing) >= 2 with forecast > 0, regime left to the record; cases are long bets (forecast rise >= 2 from its low since the last bet, from 0 after flat), first per 3-bar cell of each window, not further filtered by regime columns; t clusters deviations by UTC day with a D/(D-1) correction; halves are forecast > median versus forecast <= median; the plan's 30-case/30-day minimum is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 235,
+    "in_regime": 235,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.497 (not below 1), 153 cases (30 needed)",
+    "t_in_idea_direction": 1.4973135836592155,
+    "cases": 153
+  }
+}

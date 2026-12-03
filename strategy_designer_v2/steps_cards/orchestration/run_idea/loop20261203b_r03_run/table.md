@@ -1,0 +1,26 @@
+# Run table (run_idea)
+
+One row per idea run; every status is read from the step's own result file. Each step call: `journal.jsonl`; each helper's output: `logs/`.
+
+| Idea | Parent | Step 3 | Step 5 | Step 6 | Unseen dates | Step 7: ideas proposed | USD | Minutes |
+|---|---|---|---|---|---|---|---|---|
+| 102-01_closeness-to-mean-in-swings | - | missing-components | - | - | - | - | 0.09 | 0.4 |
+| 102-02_pullback-share-toward-mean | - | missing-components | - | - | - | - | 0.06 | 0.3 |
+| 087-02_agitated-push-off-low-continues | - | plan | inconclusive (+1.50) | not profitable enough (failed: Calmar) | - | 7.b: 087-02.b1_scaled-three-day-rise-continues, 087-02.b2_scaled-rise-continues-five-days, 087-02.b3_push-off-low-more-coins; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.38 | 11.9 |
+
+## Consumption
+3 ideas, 1.53 USD, 12.6 minutes in all.
+
+| Step | USD | Minutes |
+|---|---|---|
+| step3_plan | 0.25 | 1.3 |
+| step4_backtest | 0.00 | 8.2 |
+| step5_verdict | 0.21 | 0.7 |
+| step6_check | 0.00 | 0.0 |
+| chart_files | 0.00 | 0.0 |
+| step7_7.e | 0.00 | 0.0 |
+| step7_7.d | 0.00 | 0.0 |
+| step7_7.c | 0.00 | 0.0 |
+| step7_7.a | 0.00 | 0.0 |
+| step7_7.g | 0.52 | 1.0 |
+| step7_7.b | 0.54 | 1.2 |
