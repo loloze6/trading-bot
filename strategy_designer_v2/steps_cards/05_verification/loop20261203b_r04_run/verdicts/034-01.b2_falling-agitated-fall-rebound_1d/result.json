@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess next-bar return on the forecast (forecast > 0 bars)",
+    "value": 0.0003197575012530446,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.1167105218251094
+    },
+    "threshold": "slope t >= 2 (with forecast-weighted mean excess > 0) confirms; t <= -2 rejects; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess next-bar return",
+    "value": 0.0022097021044794225,
+    "passed": true
+  },
+  "counts": {
+    "cases (bars with a forecast above 0)": 1187,
+    "days": 576
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation check: an active bar agrees when it is long (forecast > 0) and the component's raw value (the day's scaled return) is below 0, using the day's close-to-close return where the raw value is missing; the slope is an OLS of the excess return on the forecast with an intercept, its t from standard errors clustered by UTC day (scores summed per day, G/(G-1) correction); cases are bars with forecast > 0 and a next close in the same window.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.117 (not below 1), 1187 cases (30 needed)",
+    "t_in_idea_direction": 1.1167105218251094,
+    "cases": 1187
+  }
+}
