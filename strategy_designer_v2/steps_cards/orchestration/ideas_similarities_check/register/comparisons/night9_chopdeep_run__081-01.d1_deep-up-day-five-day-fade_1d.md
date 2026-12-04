@@ -115,6 +115,7 @@
 | 031-01.g1.d3_deeper-wide-day-fall-rebounds-more_1d | night6_indecision_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0170 % (0.50) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0258 % (0.76) |
 | 031-02.b1.b1.b1.d2_width-graded-flat-uprun-day_1d | night6_indecision_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0224 % (0.65) |
+| 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 2897 | 0.03 | same period | - | +0.0123 % (0.36) |
 | 031-03.b1.b1.e2.e2_raw-scaled-rise-continuation_1d | night6_streak_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0188 % (0.55) |
 | 031-01.g1.g1.g2.g1.d2_uptrend-thursday-weekend-momentum_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0216 % (0.63) |
 | 025-02_deeper-fall-bigger-giveback.b1_deeper-fall-bigger-giveback-more-coins.b1_bounce-fades-in-monthly-fall_1d | night4_fallingbounce_run | 1d | 1d | 2898 | 0.03 | same period | + | -0.0102 % (-0.30) |

@@ -136,6 +136,7 @@
 | 077-01_choppy-agitated-wide-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0818 % (2.35) |
 | 102-03_absorbed-probe-below-range_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.03 | same period | + | +0.0909 % (2.53) |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal_1d | night_005_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0884 % (2.54) |
+| 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0840 % (2.41) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d1_heavy-weekend-extends-week_1h | retest_weekend_run | 1h | 1h | 2918 | 0.02 | same period | + | +0.0035 % (2.42) |
 | 026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h | retest_weekend_run | 1h | 1h | 2918 | 0.02 | same period | + | +0.0036 % (2.45) |
 | 074-01.b1.d1.d2_depth-graded-run-break-fade_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.1054 % (3.01) |

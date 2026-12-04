@@ -116,6 +116,7 @@
 | 006-04_upside-squeeze-break-continuation.g1_volume-surge-precedes-rise_1d | night_006_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0054 % (1.37) |
 | 028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h | night4_volumehour_run | 1h | 1h | 2918 | 0.00 | same period | + | +0.0002 % (1.21) |
 | 018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h | paying_rerun_run | 1h | 1h | 2918 | 0.00 | same period | + | +0.0002 % (1.24) |
+| 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 2897 | 0.00 | new one period behind | - | +0.0065 % (1.62) |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 4h | 2916 | 0.00 | same period | + | +0.0008 % (1.19) |
 | 074-01.b1.d1.d1_run-break-fade-after-sharp-leg_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0054 % (1.35) |
 | 074-01.b1.d1.d2_depth-graded-run-break-fade_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0054 % (1.37) |

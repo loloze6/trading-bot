@@ -129,6 +129,7 @@
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal.g2_volatile-reversal-completes-quickly_1d | paying_rerun_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0089 % (0.73) |
 | 013-03_breakout-above-high-continues.g1_near-30-day-high-continuation_1d | night_013_run | 1d | 1d | 2779 | 0.01 | same period | - | +0.0129 % (1.06) |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 3020 | 0.01 | same period | + | +0.0096 % (0.85) |
+| 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 3020 | 0.01 | same period | + | +0.0100 % (0.89) |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 3020 | 0.00 | same period | + | +0.0105 % (0.93) |
 | 074-01.b1.d2_run-break-fade-steep-slide_1d | night9_fallcalmfade_run | 1d | 1d | 2779 | 0.00 | same period | - | +0.0139 % (1.14) |
 | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 1d | 3020 | 0.00 | same period | + | +0.0104 % (0.92) |

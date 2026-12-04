@@ -10,6 +10,7 @@
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d (1d) | 0.69 | same period | -0.0029 % (-0.47) | 0.12 |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d (1d) | 0.69 | same period | +0.0071 % (1.37) | 0.11 |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 032-02.b1.e1.e1.e1.e2.e1_tight-ranges-break-out-further_1d (1d) | 0.30 | same period | +0.0086 % (0.87) | 0.14 |
+| 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d (1d) | 0.24 | same period | +0.0087 % (1.10) | 0.05 |
 | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.79 | same period | +0.0147 % (1.70) | 0.05 |
 | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d (1d) | 0.87 | same period | -0.0011 % (-0.17) | 0.03 |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.87 | same period | +0.0059 % (0.87) | 0.07 |
