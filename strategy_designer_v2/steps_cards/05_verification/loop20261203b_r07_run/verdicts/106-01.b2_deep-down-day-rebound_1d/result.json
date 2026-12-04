@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-bar return on forecast",
+    "value": 0.0016500588696818218,
+    "statistic": {
+      "name": "OLS t of slope",
+      "value": 2.119862190468238
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and weighted mean excess > 0; reject: slope < 0 with t <= -2; at least 100 cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return",
+    "value": 0.0109796052325586,
+    "passed": true
+  },
+  "counts": {
+    "cases": 296
+  },
+  "decided_by": "The slope is positive with t >= 2 and the forecast-weighted mean excess return is above 0.",
+  "reading": "Cases are pooled over all coins and windows on each window's 3-bar grid from its first row, dropping grid bars without a full 3-bar forward return in the window; the coin's mean 3-bar return is taken over all its grid bars of all windows; the slope's t is the ordinary OLS t; 'fewer than 100 cases' is treated as the plan's minimum count, hence 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 970,
+    "in_regime": 970,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0009275 on the check half (2022 onward) against +0.00165 on every window",
+    "main": 0.0009275482896197399,
+    "statistic": 1.0316213601662703,
+    "counts": {
+      "cases": 206
+    }
+  }
+}

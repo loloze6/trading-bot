@@ -1,5 +1,7 @@
 102-01_lower-shadow-length-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-02.b2_low-close-rebound-more-coins_1d: plan (fit: exact) [XRP, ETH, XMR, ZEC, BTC, LTC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+106-01.b2.d1_unusual-fall-ten-day-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+106-01.b2_deep-down-day-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 107-01_light-retest-heavy-low-shrink_1d: missing-components: The idea needs the volume of the specific bar that made the 30-day low, judged as heavy and set against [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 107-02_retest-volume-below-average-rebound_1d: missing-components: The idea needs the past 30 days' low that was made on heavy volume, and how near today's close sits [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 107-03_heavy-flush-low-retest-rebound_1d: missing-components: The coin's own bars hold everything the idea needs, and the config could hold it. The retest would be a [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
