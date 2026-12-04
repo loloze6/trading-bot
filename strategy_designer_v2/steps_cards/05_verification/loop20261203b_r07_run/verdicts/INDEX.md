@@ -4,6 +4,8 @@
 106-01.b2.d3_recent-deep-fall-holding_1d: no effect (fit: exact) [main: 1.54987e-05; slope t, day-clustered 0.00550796; grid cases 185, days 118, bottom tercile cases 62, top tercile cases 61]
 106-01.b2.g1_down-day-ten-day-range-floor_1d: inconclusive (fit: exact) [main: 0.00130337; OLS slope t 1.17194; cases 190]
 106-01.b2.g2.d1_scaled-fall-extending-slide_1d: no effect (fit: exact) [main: 0.00063852; OLS slope t 0.796015; grid cases with a forecast above 0 245]
+106-01.b2.g2.d2.d1_outsized-fall-short-rebound_1d: inconclusive (fit: exact) [main: 0.00152844; slope t, clustered by day 1.95842; cases 515, distinct days 377]
+106-01.b2.g2.d2_day-and-slide-depth-rebound_1d: confirmed (fit: exact) [main: 0.00277439; day-clustered t 2.58029; cases 370, distinct days 276]
 106-01.b2.g2_scaled-fall-two-day-rebound_1d: confirmed (fit: exact) [main: 0.00127331; OLS slope t 2.38528; cases 468]
 106-01.b2_deep-down-day-rebound_1d: confirmed (fit: exact) [main: 0.00165006; OLS t of slope 2.11986; cases 296]
 107-01_light-retest-heavy-low-shrink_1d: not observable (fit: adapted) [main: 0.00957458; t of the mean, cases of one day summed 0.509359; cases 15, distinct days 15]

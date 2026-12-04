@@ -4,6 +4,8 @@
 106-01.b2.d3_recent-deep-fall-holding_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 106-01.b2.g1_down-day-ten-day-range-floor_1d: 1 ideas (1 explorations)
 106-01.b2.g2.d1_scaled-fall-extending-slide_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+106-01.b2.g2.d2.d1_outsized-fall-short-rebound_1d: 1 ideas (2 explorations)
+106-01.b2.g2.d2_day-and-slide-depth-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 106-01.b2.g2_scaled-fall-two-day-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 106-01.b2_deep-down-day-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 107-01_light-retest-heavy-low-shrink_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)

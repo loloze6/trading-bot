@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-removed 5-bar return on forecast size (day-clustered t)",
+    "value": 0.002774393790455265,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 2.580290147300455
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and mean excess > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 5-bar return of the cases",
+    "value": 0.0018077724136673226,
+    "passed": true
+  },
+  "counts": {
+    "cases": 370,
+    "distinct days": 276
+  },
+  "decided_by": "The slope is positive with t >= 2 and the mean drift-removed return of the cases is above 0.",
+  "reading": "Situation bars are down closes (close below the previous close in the window; on a window's first bar, a positive raw component) with a positive raw component where recorded and a positive forecast; a bet is a forecast rise of at least 2 points from its lowest positive level since the last bet (from 0 after a flat), the first bet of each 5-bar grid cell from each window's first row is the case, forecast size is the signal bar's forecast, drift is the coin's mean non-overlapping 5-bar return over all its windows, the slope is OLS with intercept and CR1 day-clustered errors, and the plan's minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 970,
+    "in_regime": 970,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002188 on the check half (2022 onward) against +0.002774 on every window",
+    "main": 0.002188047092191405,
+    "statistic": 1.990910458232308,
+    "counts": {
+      "cases": 243,
+      "distinct days": 187
+    }
+  }
+}
