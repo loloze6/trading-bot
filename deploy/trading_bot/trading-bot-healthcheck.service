@@ -1,0 +1,15 @@
+# The alert (live_preparation/04_hosting.md, D7): one request to healthchecks.io if the run's summary.md is fresh.
+# Started by trading-bot-healthcheck.timer.
+[Unit]
+Description=Trading bot: signal to healthchecks.io if the run is alive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bot
+Group=bot
+EnvironmentFile=/etc/trading-bot/run.env
+EnvironmentFile=/etc/trading-bot/healthcheck.env
+StateDirectory=trading-bot
+ExecStart=/opt/trading-bot/deploy/trading_bot/healthcheck.sh

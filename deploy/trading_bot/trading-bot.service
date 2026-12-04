@@ -1,0 +1,33 @@
+# The bot as a service (live_preparation/04_hosting.md, D4). Installed by install.sh; the run it trades is in
+# /etc/trading-bot/run.env, the Kraken key in /etc/trading-bot/kraken.env.
+#
+# Exit codes (trading-bot/main.py): 0 after a clean stop or the safety stop (the unit stays stopped), 1 after a refusal
+# or an error (restarted, within the limit below). SIGTERM is the bot's clean stop (live/safety.py).
+# This unit never passes `--orders on`: with MODE=live, main.py refuses to start (`mode live sends real orders: add
+# --orders on`), so a change of run.env alone can never send an order. Stage 6 writes its own unit.
+[Unit]
+Description=Trading bot (paper run)
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
+# At most 3 starts within an hour (the first start counts): the 3rd failure is not restarted, the unit stays "failed".
+# After that: sudo systemctl reset-failed trading-bot, then start it again.
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=bot
+Group=bot
+WorkingDirectory=/opt/trading-bot/trading-bot
+EnvironmentFile=/etc/trading-bot/run.env
+EnvironmentFile=/etc/trading-bot/kraken.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/trading-bot/venv/bin/python main.py run_portfolio --portfolio ${PORTFOLIO} --run ${RUN_NAME} --mode ${MODE}
+Restart=on-failure
+RestartSec=60
+# A clean stop closes the records and records the closing orders; 120 s before the system kills it.
+TimeoutStopSec=120
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target
