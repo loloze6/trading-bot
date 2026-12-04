@@ -412,16 +412,77 @@ def test_a_failed_approved_merge_stops_the_campaign_until_resume(repo):
         C.approve(repo, "t_campaign", T0, "fix_b", "")                    # the operator's go in words
 
 
-def test_a_loop_run_session_keeps_itself_alive_until_the_loop_stops():
-    """night20261203: the loop run's prompt lacked "keep the session alive". The loop runs in the background, the
-    session wakes itself every 20 minutes and restarts the loop when it died without a stop line."""
+def test_a_loop_run_session_runs_its_loop_as_a_tracked_task_and_restarts_it_until_the_stop_line():
+    """r09 (2026-12-04): a detached loop died with each restart of an idle container. The loop and the records' push are
+    tracked background tasks (2 hours at most), never detached; when the loop task ends with no stop line, the session
+    records a restart and starts loop.py again, and stops the run as stalled when the restart says so."""
     c = {"python": "/v/bin/python", "branch": "work", "campaign": "t_campaign"}
     p = C.session_prompt(c, "t_r01_run", "rising calm, short", 30.0)
-    assert "4. In the background (it must outlive this turn)" in p and "run_brief.py --run t_r01_run" in p
-    assert "wake yourself in 20 minutes (send_later)" in p and "wake yourself again in 20 minutes" in p
+    assert "TRACKED background task" in p and "run_in_background and timeout 7200000" in p
+    assert "Never detach (no nohup, setsid or &)" in p and "send_later" not in p
+    assert "3. The records task (tracked): while true; do sleep 1200;" in p
+    assert "4. The loop task (tracked)" in p and "run_brief.py --run t_r01_run" in p
     assert "orchestration/loop/t_r01_run/loop.jsonl has a line with \"stop\"" in p
+    assert "conductor.py restart --campaign t_campaign --run t_r01_run" in p
     assert "loop.py --run t_r01_run --python /v/bin/python --budget 30" in p
-    assert p.index("conductor.py done") > p.index("wake yourself again")
+    assert "done --campaign t_campaign --run t_r01_run --stalled" in p
+    assert p.index("restart --campaign") < p.index("loop.py --run") < p.index("--stalled") < p.index("Then stop.")
+
+
+# --- a run that stalls stops (the operator, 2026-12-04) -----------------------------------------------------------------
+
+def write_run(root, run, rows, journal_lines):
+    t = root / C.SC / "orchestration" / "run_idea" / run / "table.json"
+    t.parent.mkdir(parents=True, exist_ok=True)
+    t.write_text(json.dumps([{"idea": f"i{n}", "finished_at": f"2026-12-04T0{n}:00:00Z"} for n in range(rows)]))
+    j = root / C.SC / "orchestration" / "loop" / run / "loop.jsonl"
+    j.parent.mkdir(parents=True, exist_ok=True)
+    j.write_text("".join(json.dumps(l) + "\n" for l in journal_lines))
+
+
+def test_three_restarts_in_a_row_without_a_new_finished_idea_stall_the_run(repo):
+    run = "t_r01_run"
+    write_run(repo, run, 0, [])
+    out = [C.restart(repo, "t_campaign", run, T0 + timedelta(minutes=20 * i)) for i in range(1)]
+    assert out[-1] == {"run": run, "restarts": 1, "stall": True, "stalls_in_a_row": 1, "stalled": False}
+    write_run(repo, run, 1, [])                                 # an idea finished: the next restart is no stall
+    assert C.restart(repo, "t_campaign", run, T0 + timedelta(hours=1))["stall"] is False
+    got = [C.restart(repo, "t_campaign", run, T0 + timedelta(hours=2 + i)) for i in range(3)]
+    assert [g["stalls_in_a_row"] for g in got] == [1, 2, 3] and [g["stalled"] for g in got] == [False, False, True]
+    st = subprocess.run(["git", "-C", str(repo), "status", "--porcelain"], capture_output=True, text=True).stdout
+    assert "restarts" not in st                                 # each restart commits its record (rule 10)
+
+
+def test_done_stalled_marks_the_run_and_reads_the_spend_from_the_loop_s_journal(repo):
+    write_run(repo, "t_r01_run", 2, [{"turn": 1, "idea": "i0", "spent_before": 3.5},
+                                     {"idea": "i1", "resumed": "x", "spent_before": 14.41}])
+    m = C.done(repo, "t_campaign", "t_r01_run", T0, stalled=True)
+    assert m["stalled"] is True and m["stop"] is None and m["spent"] == 14.41
+    write_run(repo, "t_r02_run", 1, [{"turn": 1, "idea": "i0", "spent_before": 1.0}, {"stop": "budget", "spent": 30.2}])
+    m = C.done(repo, "t_campaign", "t_r02_run", T0)
+    assert "stalled" not in m and m["stop"] == "budget" and m["spent"] == 30.2
+
+
+def test_a_stalled_run_is_merged_like_a_finished_one_and_reported_once(repo):
+    pf = FakePortfolio()
+    started(repo, pf, slots=1)
+    t = tick(repo, T0, pf=pf)
+    run = t["actions"][0]["run"]
+    C.record(repo, "t_campaign", T0, "launched", run=run)
+    commit_work(repo)
+    sh(repo, "checkout", "-q", "-b", run)
+    C.done(repo, "t_campaign", run, T0 + timedelta(hours=3), stalled=True)
+    sh(repo, "checkout", "-q", "work")
+    t = tick(repo, T0 + timedelta(hours=4), pf=pf)
+    acts = [(a["action"], a.get("run")) for a in t["actions"]]
+    assert acts == [("report", run), ("merge", run)] and t["state"]["stalled"] == [run]
+    assert "stalled" in t["actions"][0]["why"]
+    C.record(repo, "t_campaign", T0 + timedelta(hours=4), "reported", run=run)
+    assert C.stopped(C.journal(repo, "t_campaign")) == (False, None, False)     # a run's report is not a stop's
+    assert [r for r in C.status(repo, "t_campaign", T0, portfolio=pf)["runs"] if r["run"] == run][0]["stalled"] is True
+    merge(repo, "t_campaign", run, T0 + timedelta(hours=5), pf)
+    t = tick(repo, T0 + timedelta(hours=6), pf=pf)
+    assert all(a.get("run") != run for a in t["actions"])       # merged and told: nothing more about it
 
 
 # --- rule 12: variety and normal runs in turn (topic 61; the operator, 2026-12-04) --------------------------------------

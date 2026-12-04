@@ -7,7 +7,8 @@ its files only. It starts no session and merges nothing: the conductor session e
   VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
   VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign [--run RUN | --branch B] (launched [--session ID] | merged | failed --why TEXT | reported)
   VENV_PYTHON orchestration/research_loop/helper/conductor.py approve --campaign NAME_campaign --branch B --why TEXT
-  VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN [--stalled]
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py restart --campaign NAME_campaign --run RUN
   VENV_PYTHON orchestration/research_loop/helper/conductor.py status --campaign NAME_campaign
   VENV_PYTHON orchestration/research_loop/helper/conductor.py stop   --campaign NAME_campaign [--why TEXT]
   VENV_PYTHON orchestration/research_loop/helper/conductor.py resume --campaign NAME_campaign
@@ -190,7 +191,7 @@ def stopped(lines):
             st, why, reported = True, l["why"], False
         elif l["kind"] == "resume":
             st, why, reported = False, None, False
-        elif l["kind"] == "reported":
+        elif l["kind"] == "reported" and not l.get("run"):     # a run's report (a stalled run) is not the stop's
             reported = True
     return st, why, reported
 
@@ -234,31 +235,40 @@ def venv_dir(python):
 
 
 def session_prompt(c, run, box, budget, kept=None):
-    """A loop run's session prompt. The session keeps itself alive until the loop has stopped (night20261203: a session
-    that ran the loop in the foreground and ended its turn left it to die): the loop runs in the background, the session
-    wakes itself every 20 minutes, and restarts the loop when its process is gone and it wrote no stop line. A variety
-    run's direction also names the kinds kept at its launch (common/direction.md, "A variety run")."""
-    py, vd, wb = c["python"], venv_dir(c["python"]), c["branch"]
+    """A loop run's session prompt (card, "A loop run's session prompt"). The loop runs as a tracked background task of
+    the session (the Bash tool's run_in_background, 2 hours at most), never detached: the session is notified when it
+    ends and is not idle while it runs (r09, 2026-12-04: an idle container restarted about every 20 minutes and killed a
+    detached loop). When the task ends without the loop's stop line, the session records a restart (`conductor.py
+    restart`, which counts the stalls) and starts `loop.py` again (it resumes from the run's files); after 3 stalls in a
+    row it stops the run (`done --stalled`). A variety run's direction also names the kinds kept at its launch
+    (common/direction.md, "A variety run")."""
+    py, vd, wb, cp = c["python"], venv_dir(c["python"]), c["branch"], c["campaign"]
     direction = box                               # --target-box's value; the theme names the box only, as before
     if kept and any(kept.values()):
         import target_box
         direction = f"{box}; {target_box.lacking_part(kept)}"
     log, stops = f"/tmp/{run}.log", f"{SC}/orchestration/loop/{run}/loop.jsonl"
     loop = f"python3 {SC}/orchestration/loop/helper/loop.py --run {run} --python {py} --budget {budget:g}"
+    cond = f"{py} {FUNC_REL}/helper/conductor.py"
+    push = f"git add -A strategy_designer_v2 && git commit -q -m \"{run}: records\" ; git push -q origin {run}"
     return "\n".join([
-        f"You run loop run {run} of the research loop's campaign {c['campaign']}. Read CLAUDE.md first and obey it.",
+        f"You run loop run {run} of the research loop's campaign {cp}. Read CLAUDE.md first and obey it.",
+        f"A task below is a TRACKED background task: the Bash tool with run_in_background and timeout 7200000 (2 hours). Never "
+        f"detach (no nohup, setsid or &): this session must be told when a task ends, and stays awake while it runs.",
         f"1. If {py} does not exist: python3 -m venv {vd} && {vd}/bin/pip install -q -r trading-bot/requirements.txt",
         f"2. git fetch origin {wb} && (git checkout {run} 2>/dev/null || git checkout -b {run} origin/{wb}); git push -u origin {run} at once.",
-        f"3. In the background, every 20 minutes: git add -A strategy_designer_v2 && git commit -q -m \"{run}: records\" ; git push -q origin {run}",
-        f"4. In the background (it must outlive this turn), output to {log}: python3 {SC}/orchestration/run_brief/helper/run_brief.py "
+        f"3. The records task (tracked): while true; do sleep 1200; {push}; done",
+        f"4. The loop task (tracked), output to {log}: python3 {SC}/orchestration/run_brief/helper/run_brief.py "
         f"--run {run} --python {py} --data-use 2 --target-box \"{direction}\" --theme \"The run's target box: {box}.\" --budget {budget:g}",
-        f"5. Keep this session alive until the loop has stopped: wake yourself in 20 minutes (send_later), and at each wake:",
-        f"   - if {stops} has a line with \"stop\": go to 6;",
-        f"   - else, if no run_brief.py or loop.py process of {run} is running (it died, or the session restarted): start in the",
-        f"     background, output to {log}: {loop}",
-        f"   - then wake yourself again in 20 minutes.",
-        f"6. When the loop has stopped: {py} {FUNC_REL}/helper/conductor.py done --campaign {c['campaign']} --run {run}",
-        f"7. Commit and push {run}. Never merge, never push another branch. Then stop."])
+        f"5. Wait for the tasks' notifications. When the loop task ends:",
+        f"   - if {stops} has a line with \"stop\": go to 7;",
+        f"   - else (its time limit, or it died): from strategy_designer_v2/steps_cards/: {cond} restart --campaign {cp} --run {run}",
+        f"     If it prints \"stalled\": true, go to 6. Else start the loop task again (tracked), output to {log}: {loop}",
+        f"   When the records task ends while the loop runs, start it again.",
+        f"6. A stalled run (3 restarts in a row with no new finished idea): stop the loop task and the records task; {push};",
+        f"   then {cond} done --campaign {cp} --run {run} --stalled ; go to 8.",
+        f"7. When the loop has stopped: stop the records task; {cond} done --campaign {cp} --run {run}",
+        f"8. Commit and push {run}. Never merge, never push another branch. Then stop."])
 
 
 def merge_command(c, branch):
@@ -320,7 +330,7 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True, lacking=
         if r["launched"]:
             m = done_mark(root, campaign, r["run"])
             if m:
-                finished.append({**r, "done_at": m.get("at", "")})
+                finished.append({**r, "done_at": m.get("at", ""), "stalled": bool(m.get("stalled"))})
     finished.sort(key=lambda r: (r["done_at"], r["run"]))
     lines = journal(root, campaign)
     st, why, reported = stopped(lines)
@@ -337,6 +347,12 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True, lacking=
         append(root, campaign, now, "stop", why=why); st, reported = True, False
     if st and not reported:
         actions.append({"action": "report", "why": why})
+    told = {l["run"] for l in lines if l["kind"] == "reported" and l.get("run")}
+    stalled = [r["run"] for r in finished if r["stalled"]]
+    for r in stalled:                             # a stalled run is merged like a finished one, and the operator told
+        if r not in told:
+            actions.append({"action": "report", "run": r,
+                            "why": f"{r} stalled: {STALLS} restarts in a row with no new finished idea; its work is merged"})
     # rule 2: merges first, one at a time: the runs in the order they finished, then the approved branches in the order
     # of their approval (rule 11); no launch in the same tick
     due = [] if failed else finished + approved
@@ -354,6 +370,7 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True, lacking=
              "spent_today": spent(runs_of(after), now), "stopped": st, "streak": streak(after)}
     pending = [a["branch"] for a in approved_of(after).values() if not a["merged"]]
     state.update({"approved": pending} if pending else {})
+    state.update({"stalled": stalled} if stalled else {})
     append(root, campaign, now, "tick", **state, actions=[f"{a['action']} {a.get('run', a.get('branch', ''))}".strip() for a in actions],
            **({"notes": notes} if notes else {}))
     commit(root, campaign, "tick")
@@ -437,7 +454,7 @@ def record_line(root, campaign, now, what, run=None, session=None, why=None, por
     lines = journal(root, campaign)
     runs = runs_of(lines)
     if what == "reported":
-        return append(root, campaign, now, "reported")
+        return append(root, campaign, now, "reported", **({"run": run} if run else {}))
     if run is None and branch is not None:        # an approved branch's merge (rule 11)
         if branch not in approved_of(lines) or approved_of(lines)[branch]["merged"]:
             sys.exit(f"{branch}: not a branch approved for {campaign} and not yet merged")
@@ -465,13 +482,57 @@ def record_line(root, campaign, now, what, run=None, session=None, why=None, por
     sys.exit(f"record: unknown result {what}")
 
 
-def done(root, campaign, run, now):
-    """A loop run's done mark, written in its session on its branch: the loop's stop line (orchestration/loop/<run>/
-    loop.jsonl), or none when the loop wrote none (a run marked done by hand)."""
+STALLS = 3     # restarts in a row with no new finished idea that stop a run (the operator, 2026-12-04)
+
+
+def loop_journal(root, run):
     f = Path(root) / SC / "orchestration" / "loop" / run / "loop.jsonl"
-    stops = [json.loads(l) for l in (f.read_text().splitlines() if f.exists() else []) if '"stop"' in l]
+    return [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+
+
+def finished_ideas(root, run):
+    """The run's finished ideas, as the loop counts them (loop.py, `unfinished`): the rows of run_idea's table, a row
+    being a turn's result. Returned as (rows, latest end time), so a re-run idea whose row is rewritten counts."""
+    f = Path(root) / SC / "orchestration" / "run_idea" / run / "table.json"
+    rows = json.loads(f.read_text()) if f.exists() else []
+    return [len(rows), max((r.get("finished_at", "") for r in rows), default="")]
+
+
+def restarts_file(root, campaign, run):
+    return campaign_dir(root, campaign) / "restarts" / f"{run}.jsonl"
+
+
+def restart(root, campaign, run, now):
+    """A loop run's session restarts its loop (the loop task ended with no stop line): recorded on the run's branch, with
+    the run's finished ideas. **A stall**: a restart with no new finished idea since the previous restart (since the
+    launch, for the first). `stalled` when the last STALLS restarts are all stalls: the session then stops the run."""
+    f = restarts_file(root, campaign, run)
+    lines = [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
+    fin = finished_ideas(root, run)
+    stall = fin == (lines[-1]["finished"] if lines else [0, ""])
+    lines.append({"run": run, "at": stamp(now), "finished": fin, "stall": stall})
+    f.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(f, "".join(json.dumps(l) + "\n" for l in lines))
+    n = 0
+    for l in reversed(lines):
+        if not l["stall"]:
+            break
+        n += 1
+    commit(root, campaign, f"{run} restart")
+    return {"run": run, "restarts": len(lines), "stall": stall, "stalls_in_a_row": n, "stalled": n >= STALLS}
+
+
+def done(root, campaign, run, now, stalled=False):
+    """A loop run's done mark, written in its session on its branch: the loop's stop line (orchestration/loop/<run>/
+    loop.jsonl), or none when the loop wrote none (a stalled run, a run marked done by hand). The spend is the stop
+    line's, else the journal's last one (the last turn's `spent_before`: a turn in progress is not counted)."""
+    lj = loop_journal(root, run)
+    stops = [l for l in lj if "stop" in l]
+    spends = [l.get("spent", l.get("spent_before")) for l in lj if "spent" in l or "spent_before" in l]
     mark = {"run": run, "at": stamp(now), "stop": stops[-1].get("stop") if stops else None,
-            "spent": stops[-1].get("spent") if stops else None}
+            "spent": stops[-1].get("spent") if stops else (spends[-1] if spends else None)}
+    if stalled:
+        mark["stalled"] = True
     d = campaign_dir(root, campaign) / "done"
     d.mkdir(parents=True, exist_ok=True)
     write_atomic(d / f"{run}.json", json.dumps(mark, indent=1) + "\n")
@@ -514,8 +575,10 @@ def status(root, campaign, now, portfolio=None):
         life = ("merged" if r["merged"] else "merge failed" if r["merge_failed"] else
                 "finished" if r["launched"] and done_mark(root, campaign, r["run"]) else
                 "running" if r["launched"] else "decided, not started")
+        mark = done_mark(root, campaign, r["run"]) if r["launched"] else None
         rows.append({"run": r["run"], "target": r["target"], "life": life,
-                     "last_commit": last_commit(root, ref) if ref else None})
+                     "last_commit": last_commit(root, ref) if ref else None,
+                     **({"stalled": True} if mark and mark.get("stalled") else {})})
     if c.get("variety", "off") != "off":
         for row, r in zip(rows, runs.values()):
             row["variant"] = r.get("variant")
@@ -528,7 +591,7 @@ def status(root, campaign, now, portfolio=None):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("command", choices=["start", "tick", "record", "done", "status", "stop", "resume", "approve"])
+    a.add_argument("command", choices=["start", "tick", "record", "done", "restart", "status", "stop", "resume", "approve"])
     a.add_argument("result", nargs="?", choices=["launched", "merged", "failed", "reported"])
     a.add_argument("--campaign", required=True)
     a.add_argument("--run")
@@ -541,6 +604,7 @@ def main():
     a.add_argument("--session")
     a.add_argument("--why")
     a.add_argument("--variety", choices=VARIETY, default=DEFAULTS["variety"])
+    a.add_argument("--stalled", action="store_true")
     args = a.parse_args()
     now = datetime.now(timezone.utc)
     if args.command == "start":
@@ -559,7 +623,11 @@ def main():
     elif args.command == "done":
         if not args.run:
             sys.exit("done: --run")
-        out = done(ROOT, args.campaign, args.run, now)
+        out = done(ROOT, args.campaign, args.run, now, stalled=args.stalled)
+    elif args.command == "restart":
+        if not args.run:
+            sys.exit("restart: --run")
+        out = restart(ROOT, args.campaign, args.run, now)
     elif args.command == "status":
         out = status(ROOT, args.campaign, now)
     elif args.command == "stop":
