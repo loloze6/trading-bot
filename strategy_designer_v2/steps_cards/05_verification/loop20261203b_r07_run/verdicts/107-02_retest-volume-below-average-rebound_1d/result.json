@@ -1,0 +1,34 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-day return of bets over coin's mean 5-day return",
+    "value": -0.028169972486493142,
+    "statistic": {
+      "name": "t of the mean, clustered by day",
+      "value": -1.2740726515955205
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess above-median forecast minus below-median",
+    "value": 0.007799545499027741,
+    "passed": true
+  },
+  "counts": {
+    "cases": 6,
+    "distinct days": 6
+  },
+  "decided_by": "The plan's minimum of 20 cases on at least 20 distinct days is not reached.",
+  "reading": "Situation recomputed per window from prices (close within -2%..+2% of the lowest low of the prior 30 bars, that low's bar's volume >= 1.5x the mean of the 20 bars before it, first occurrence on ties), active bars lacking that in-window history left out of the agreement; cases are long bets (forecast rise >= 2 from its lowest positive level since the last bet, reset at 0), the first per 5-bar grid cell of each window, with no extra regime filter; the t clusters deviations summed per UTC day with a D/(D-1) correction; cases at the median forecast are left out of the supporting check; the plan's 'fewer than 20 cases (on at least 20 distinct days)' is read as a minimum count, so below it the status is not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 9,
+    "in_regime": 9,
+    "share": 1.0,
+    "passed": true
+  }
+}

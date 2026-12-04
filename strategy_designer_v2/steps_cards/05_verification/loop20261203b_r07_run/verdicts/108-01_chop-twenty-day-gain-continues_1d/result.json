@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of drift-removed 5-bar forward return on forecast (in-regime grid, same-day cases pooled)",
+    "value": 0.9220649890202188,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 0.9220649890202188
+    },
+    "threshold": "t >= 2 (with supporting mean > 0) confirms; t <= -2 rejects; at least 30 grid cases with forecast > 0"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 5-bar return over in-regime grid cases with forecast > 0",
+    "value": 0.011300318455374448,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0 inside the regime": 157,
+    "days of those cases": 120,
+    "in-regime grid cases in the regression": 384,
+    "days in the regression": 240
+  },
+  "decided_by": "The slope's t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.922 (below 1), 120 cases (30 needed).",
+  "reading": "Situation = recorded raw 20-bar gain > 0 with forecast > 0 (prices used only where the raw value is missing); the coin's drift is the mean 5-bar return on the non-overlapping grid of all its windows (all bars); in-regime means regime_trend == 'choppy' and regime_agitation == 'agitated'; the regression uses all in-regime grid cases (forecast zero included) and 'same-day cases pooled' is read as a day-clustered standard error of the OLS slope.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 800,
+    "in_regime": 800,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.922 (below 1), 120 cases (30 needed)",
+    "t_in_idea_direction": 0.9220649890202188,
+    "cases": 120
+  }
+}

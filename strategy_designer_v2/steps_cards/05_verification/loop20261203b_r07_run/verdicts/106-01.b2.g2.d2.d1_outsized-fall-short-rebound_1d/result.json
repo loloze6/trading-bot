@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 3-bar unusual return on signal forecast",
+    "value": 0.0015284384435328075,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 1.9584214342026374
+    },
+    "threshold": "confirm: slope t >= 2 with mean unusual move > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of the cases (long side)",
+    "value": 0.0018088600022049288,
+    "passed": true
+  },
+  "counts": {
+    "cases": 515,
+    "distinct days": 377
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule).",
+  "reading": "Cases are bets (forecast rise of at least 2 from its lowest long level since the last bet, reset at 0) on bars with regime_trend 'choppy' and regime_agitation 'agitated', the first such bet in each 3-bar grid cell (positions 0,3,6,... per window), dropped when close[t+3] is outside the window; normal drift is the coin's mean non-overlapping 3-bar return over all its windows pooled; the slope is OLS with intercept and its t uses a day-clustered standard error (G/(G-1) correction); minimum counts are read as at least 100 cases and at least 60 distinct days.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 970,
+    "in_regime": 970,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.958 (not below 1), 515 cases (30 needed)",
+    "t_in_idea_direction": 1.9584214342026374,
+    "cases": 515
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return over the coin's holding baseline, forecast > 0 grid bars",
+    "value": -0.008885140554248858,
+    "statistic": {
+      "name": "t of the mean, cases grouped per day",
+      "value": -0.7761192125717212
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and correlation > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Pearson correlation forecast vs 5-bar excess return",
+    "value": -0.11007928833182515,
+    "passed": false
+  },
+  "counts": {
+    "non-overlapping cases": 59,
+    "distinct days": 49
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.776 (below 1), 59 cases (30 needed).",
+  "reading": "Situation recomputed from prices as the close's position in the 30-bar high-low range (current bar included) at or above 0.8 (2*pos-1 >= 0.6) with forecast > 0, on active bars where 30 bars of the window exist; cases are the window's 5-bar grid bars (positions 0,5,10,...) with forecast > 0 and a full 5-bar forward return inside the window, the baseline is the coin's mean 5-bar return on that grid over all its windows, the t is the mean over a day-clustered standard error (deviations summed per UTC day, G/(G-1) correction), and the plan's 'fewer than 30 cases on at least 20 days' is read as minimum counts of 30 cases and 20 distinct days.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 321,
+    "in_regime": 321,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.776 (below 1), 59 cases (30 needed)",
+    "t_in_idea_direction": -0.7761192125717212,
+    "cases": 59
+  }
+}

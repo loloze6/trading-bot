@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top-third mean excess next-day return (cases: forecast rises >= 2 in choppy agitated regime)",
+    "value": 0.010766040176395781,
+    "statistic": {
+      "name": "t of the mean, cases of one day as one",
+      "value": 1.9539537516731222
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and top minus bottom > 0; reject: mean < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess next-day return",
+    "value": 0.012140652053720533,
+    "passed": true
+  },
+  "counts": {
+    "cases in total": 588,
+    "cases in the top third": 196,
+    "days of the top-third cases": 167
+  },
+  "decided_by": "The top-third t lies between -2 and 2 (or its sign disagrees with its mean): any other result.",
+  "reading": "Situation = close below the previous close (and a non-zero raw scaled fall where recorded), long side; cases = bets per the holding-period rule with regime_trend choppy and regime_agitation agitated on the case bar; top/bottom thirds = the floor(n/3) largest/smallest forecasts at the case bar (stable sort); day-clustered t sums deviations per UTC day; fewer than the plan's minimum counts gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 970,
+    "in_regime": 970,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.954 (not below 1), 167 cases (30 needed)",
+    "t_in_idea_direction": 1.9539537516731222,
+    "cases": 167
+  }
+}

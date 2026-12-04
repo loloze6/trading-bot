@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return (minus coin's mean 5-bar return) on range_pos forecast, choppy agitated grid",
+    "value": 0.0007821643217367728,
+    "statistic": {
+      "name": "slope t, cases of one day summed",
+      "value": 0.7397622670542359
+    },
+    "threshold": "confirm: slope t >= 2 and supporting check passes; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of top third of positive forecasts > 0",
+    "value": 0.008488673201260719,
+    "passed": true
+  },
+  "counts": {
+    "regime grid cases": 384,
+    "distinct days": 240,
+    "cases at a positive forecast": 145
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.740 (below 1), 145 cases (30 needed).",
+  "reading": "Forecast is range_pos post_pipeline_value (recomputed from closes inside the window where not recorded); holding is each coin's mean 5-bar return on the non-overlapping grid of all its windows; the slope's t is OLS with deviations summed per UTC day (cluster-robust, G/(G-1) correction); the top third of positive forecasts is the ceil(n/3) highest positive grid forecasts; the plan's minimum counts not reached give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 760,
+    "in_regime": 760,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.740 (below 1), 145 cases (30 needed)",
+    "t_in_idea_direction": 0.7397622670542359,
+    "cases": 145
+  }
+}

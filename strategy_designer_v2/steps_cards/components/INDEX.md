@@ -292,3 +292,10 @@ loop20261203b_r10_run | 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d |
 loop20261203b_r08_run | 107-01_up-day-share-continuation_1d | UpCloseShare | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "period": 6}
 loop20261203b_r08_run | 107-03_unusual-up-day-share-rise_1d | UpCloseShareExcessComponent | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "long_period": 90, "period": 20}
 loop20261203b_r08_run | 107-02.e2_recent-up-close-share-continuation_1d | UpCloseShare | exists: UpBarShareOfRiseComponent {"form": "share", "gate": "none"}
+loop20261203b_r07_run | 107-01_light-retest-heavy-low-shrink_1d | LowRetestVolumeShrink | built: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
+loop20261203b_r07_run | 107-01_light-retest-heavy-low-shrink_1d | LowBarVolumeHeaviness | built: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 30}
+loop20261203b_r07_run | 107-02_retest-volume-below-average-rebound_1d | HeavyVolumeLowRetestProximity | built: PriorLowVolumeRatioRetestNearnessComponent {"band": 2.0, "period": 30, "volume_period": 20}
+loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowDayVolumeRatio | exists: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 20}
+loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowRetestLighterVolume | exists: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
+loop20261203b_r07_run | 106-01.b2.d3_recent-deep-fall-holding_1d | LargestFallInWindowComponent | built: LargestScaledRiseInWindowComponent {"base": "percent", "period": 10, "side": "down"}
+loop20261203b_r07_run | 109-02_chop-few-closes-above-rises_1d | CloseRankInWindowComponent | built: CloseRankInWindowComponent {"period": 30}

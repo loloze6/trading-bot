@@ -1,0 +1,58 @@
+## multiple regressions (regime, t per var)
+    h            vars    n        t1        t2
+0   1         rank+r5  509  2.256158 -2.372700
+1   1         dist+r5  509  1.735723 -1.969677
+2   1         rank+r3  509  2.433446 -3.068357
+3   1         dist+r1  509  1.851729 -3.581296
+4   1  forecast alone  659 -0.120621       NaN
+5   2         rank+r5  254  1.486556 -0.042820
+6   2         dist+r5  254  1.644832  0.133443
+7   2         rank+r3  254  2.533062 -2.276332
+8   2         dist+r1  254  2.083564 -1.601535
+9   2  forecast alone  328  0.211918       NaN
+10  3         rank+r5  170  2.364323 -1.479443
+11  3         dist+r5  170  2.349278 -1.167079
+12  3         rank+r3  170  2.272863 -1.355108
+13  3         dist+r1  170  2.232955 -1.959802
+14  3  forecast alone  221  0.320040       NaN
+15  5         rank+r5  102  1.492267 -0.275579
+16  5         dist+r5  102  1.675915 -0.082632
+17  5         rank+r3  102  1.342301  0.309957
+18  5         dist+r1  102  2.007107 -1.018824
+19  5  forecast alone  129  0.867931       NaN
+
+## 3d excess by rank x r5 sign
+                count      mean       std
+hi       pull                            
+rank<.6  r5<0      44 -0.033542  0.119563
+         r5>=0     36  0.002057  0.087028
+rank>=.6 r5<0      26  0.053693  0.077016
+         r5>=0     64  0.011117  0.125721
+
+## 5d excess by rank x r5 sign
+                count      mean       std
+hi       pull                            
+rank<.6  r5<0      32 -0.026075  0.170164
+         r5>=0     18 -0.037952  0.080629
+rank>=.6 r5<0      13  0.083976  0.082038
+         r5>=0     39  0.027597  0.172936
+
+## 1d excess by r5 quintile (regime, all bars)
+     n        r5        x1
+q                         
+0  128 -0.176610  0.008200
+1  127 -0.038960  0.002116
+2  127  0.014852  0.010343
+3  127  0.069763  0.014183
+4  128  0.238026 -0.009894
+
+## 3d dist slope: plain t, day-clustered t, days
+2.05, 1.43, 111
+
+## per coin 3d dist t
+     coin   n         t
+0  ETHUSD  24  0.841006
+1  LTCUSD  57  1.544228
+2  XMRUSD  28 -1.513864
+3  XRPUSD  18  1.530488
+4  ZECUSD  43  0.339726

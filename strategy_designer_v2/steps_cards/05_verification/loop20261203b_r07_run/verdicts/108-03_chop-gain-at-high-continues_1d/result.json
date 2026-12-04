@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar forward return minus the coin's normal 5-bar drift, on cases",
+    "value": 0.011300318455374448,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.9887506245769986
+    },
+    "threshold": "confirm: mean > 0 with t >= 2, Spearman > 0, >= 30 cases; reject: mean < 0 with t <= -2, >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, excess return) > 0",
+    "value": -0.022340397276039984,
+    "passed": false
+  },
+  "counts": {
+    "cases": 157,
+    "days": 120
+  },
+  "decided_by": "The t of the mean excess return lies between -2 and 2, so the plan's rule is inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.989 (below 1), 157 cases (30 needed).",
+  "reading": "Situation bars are those where the recorded raw component (or, where missing, the 20-day gain from closes) is > 0 on the long side; the drift is the coin's mean 5-bar return over the 5-bar grid of all its windows; cases are grid bars with forecast > 0, regime_trend 'choppy' and regime_agitation 'agitated' and a 5-bar return inside the window; the t sums the cases' deviations per UTC day (t = mean / (sqrt(sum of squared day sums) / n)).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 800,
+    "in_regime": 800,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.989 (below 1), 157 cases (30 needed)",
+    "t_in_idea_direction": 0.9887506245769986,
+    "cases": 157
+  }
+}

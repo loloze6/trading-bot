@@ -1,0 +1,34 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar unusual move of cases (return minus coin's mean 5-bar return)",
+    "value": 0.009574584301723794,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.5093591344017071
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and rank correlation > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman rank correlation of forecast at signal vs unusual move",
+    "value": 0.4044666790486472,
+    "passed": true
+  },
+  "counts": {
+    "cases": 15,
+    "distinct days": 15
+  },
+  "decided_by": "Minimum count not reached: 15 cases (30 needed) on 15 distinct days (20 needed).",
+  "reading": "The situation is checked on active bars with at least 50 prior bars in their window (30-day low plus the low day's 20-day volume mean), others are left out of the check; the 30-day low is the lowest low of bars t-30..t-1 (earliest bar on ties), 'near' is a close within +/-2 % of it, 'heavy' is the low day's volume at least 1.5x the mean of its 20 prior bars, 'lighter' is today's volume below the low day's; a case is the first bet (forecast rise of >=2 points from its lowest level since the last bet, from 0 after flat) in each 5-bar grid cell from each window's first row, cases whose 5-bar return leaves the window are dropped, and the t is the t of the mean of the per-day summed unusual moves.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 17,
+    "in_regime": 17,
+    "share": 1.0,
+    "passed": true
+  }
+}

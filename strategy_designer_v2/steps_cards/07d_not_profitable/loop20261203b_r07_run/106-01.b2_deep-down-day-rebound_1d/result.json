@@ -1,0 +1,64 @@
+{
+  "line": "7.d",
+  "backtest": "106-01.b2_deep-down-day-rebound_1d",
+  "step5": "confirmed",
+  "step6": "not profitable enough",
+  "explorations": 3,
+  "cost": 0.7625534999999999,
+  "findings": {
+    "F1": "The book fails only against holding (Sharpe minus holding's \u22120.20) because holding the coin in choppy agitated markets is very strong in this sample. On the explore half the coin's mean regime-day return is 77 bps, against a book mean allocation of only 0.25. On days with no position and no signal the coin earns \u22125.8 bps. On days the book holds a position without a fresh signal it earns 64 bps, and on signal days 129 bps. So the book is right to be in, but it is too small and stays in too briefly to keep up with holding's 2.28 Sharpe.",
+    "F2": "The tested grading holds only in the largest falls. By quartile of the day's fall (against the coin's usual 60-day daily move), the 3-day excess return is \u22121.23 %, \u22120.39 %, +0.94 % and +3.58 % (t 2.41, n 20 per quartile, 3-day grid). The 1-day excess is +2.71 % (t 2.70, n 67) after the largest quartile only, so most down days carry a forecast with no edge, and its cost is close to the 0.30 % round trip (unusual move per case +0.25 % = 0.9\u00d7 cost).",
+    "F3": "The move after a large fall is spread over several days rather than paid on the next day alone. The 1-day excess is +2.71 % (t 2.70) on day 1, +1.00 % (t 1.32) on day 2 and +2.91 % (t 2.30) on day 3 after a top-quartile fall. Over longer horizons the larger half of falls earns +2.19 % over 5 days (t 1.14, n 28) and +22.7 % over 10 days (t 2.12, n 10), while the smaller half earns \u22122.28 % and \u22123.60 %. The information lies in the large fall and lasts beyond 3 days.",
+    "F4": "A book graded on the largest fall of the past 10 days (square-root size) comes closest to holding on regime days at the same cost:",
+    "F5": "A large fall after a falling 5 days carries most of the effect, and the prior fall alone does not. On the 3-day grid the 3-day excess is +6.98 % after a large fall that followed a 5-day fall (n 13), against +0.70 % after a large fall that followed a 5-day rise (n 20). The same prior fall earns \u22120.23 % with a small down day (n 15) and \u22120.71 % with an up day (n 37). The condition is not an effect of its own, and it fits the theory: forced selling and deleveraging accumulate into the day that pushes the coin to its range floor."
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, agitated market, on a down day, the larger the day's fall measured against the coin's usual daily move over the past 60 days, the larger the rise over the next 10 days.",
+      "consequence": "A trader buys after an unusually hard down day in a sideways, volatile market in proportion to how far the fall exceeds the coin's normal daily swing. The trader keeps the position for about ten days rather than three, so the slow repayment of forced selling is captured with few trades.",
+      "name": "unusual fall ten-day rebound",
+      "from": "F2, F3, F4, F1",
+      "side": "long",
+      "regime": "choppy agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F1"
+      ]
+    },
+    {
+      "idea": "In a choppy, agitated market, on a down day that ends a fall over the previous 5 days, the larger the day's fall, the larger the rise over the next 3 days.",
+      "consequence": "A trader buys in a sideways, volatile market when a hard down day caps several days of decline, sizing with the day's fall, since that is when forced selling has piled up and its repayment is largest.",
+      "name": "capitulation down day rebound",
+      "from": "F5, F2, F1",
+      "side": "long",
+      "regime": "choppy agitated",
+      "refs": [
+        "F5",
+        "F2",
+        "F1"
+      ]
+    },
+    {
+      "idea": "In a choppy, agitated market, the larger the coin's largest one-day fall of the past 10 days, the larger the rise over the next 10 days.",
+      "consequence": "A trader stays long in a sideways, volatile market for as long as a recent hard fall is fresh, sized by that fall, instead of trading each day's change.",
+      "name": "recent deep fall holding",
+      "from": "F3, F4, F1",
+      "side": "long",
+      "regime": "choppy agitated",
+      "refs": [
+        "F3",
+        "F4",
+        "F1"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "106-01.b2.d1_unusual-fall-ten-day-rebound",
+    "106-01.b2.d2_capitulation-down-day-rebound",
+    "106-01.b2.d3_recent-deep-fall-holding"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
