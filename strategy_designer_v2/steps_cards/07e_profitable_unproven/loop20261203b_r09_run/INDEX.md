@@ -3,4 +3,5 @@
 103-03.e1_falling-agitated-stretch-age-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 103-03.e2_aged-decline-rebound-agitated_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 105-01_fresh-low-agitated-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+105-02_fresh-lowest-close-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 107-01_climax-volume-fade-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
