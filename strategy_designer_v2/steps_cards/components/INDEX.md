@@ -288,3 +288,4 @@ loop20261203b_r01_run | 076-02.b1_wide-day-low-close-rebound_1d | CloseBelowDayH
 loop20261203b_r01_run | 103-01.d2_sharp-drop-extending-decline-rebound_1d | ScaledFallTimesPriorDeclineComponent | built: ScaledFallTimesPriorDeclineComponent {"decline_period": 5, "window": 20}
 loop20261203b_r01_run | 106-02_down-day-range-push-rebound_1d | DownDayFallInRangeComponent | built: BarFallInWindowRangeComponent {"period": 20}
 loop20261203b_r06_run | 102-02_pullback-share-toward-mean_1d | PullbackShareOfHighToAverageGap | built: LowToAverageClosedShareComponent {"cap": "none", "extreme": "high", "low_period": 20, "ma_period": 200, "source": "close"}
+loop20261203b_r10_run | 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d | WideLowCloseExcessOverUsualComponent | built: CloseBelowHighExcessOverUsualComponent {"base_period": 20, "usual_period": 60}

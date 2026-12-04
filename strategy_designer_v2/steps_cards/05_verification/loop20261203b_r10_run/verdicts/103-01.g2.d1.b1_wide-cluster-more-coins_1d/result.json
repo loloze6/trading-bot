@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess return on raw range-expansion ratio",
+    "value": 0.01743432036974419,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.9227755040264463
+    },
+    "threshold": "slope t >= 2 confirms (with check); t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return of widest third minus narrowest third of ratios",
+    "value": 0.014355308302324055,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 379
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Bars in the first 20 of a window, whose 20-day return cannot be computed inside the window, are left out of the situation check; the in-situation sample is bars with regime_trend 'choppy' and regime_agitation 'calm' and a positive 20-day return and a recorded range_widening value, on the 0,3,6,... grid of each window; the coin's mean 3-day return is taken over that same grid on all its bars of all windows; thirds are formed by sorting the ratios and splitting the cases into three near-equal groups (np.array_split); fewer than 100 grid cases gives 'not observable' as a minimum count.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 833,
+    "in_regime": 833,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.923 (not below 1), 379 cases (30 needed)",
+    "t_in_idea_direction": 1.9227755040264463,
+    "cases": 379
+  }
+}

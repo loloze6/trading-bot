@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the pooled slope of excess 3-day forward return on forecast, situation grid bars",
+    "value": 0.00025249483692129103,
+    "statistic": {
+      "name": "t of OLS slope (pooled, n=379)",
+      "value": 0.1646089122832019
+    },
+    "threshold": "confirm if slope t >= 2 with positive supporting check; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-day return, grid bars with forecast > 0",
+    "value": 0.005456314270648291,
+    "passed": true
+  },
+  "counts": {
+    "situation grid bars": 379,
+    "situation grid bars with forecast > 0": 65,
+    "grid bars with forecast > 0 (supporting check)": 83
+  },
+  "decided_by": "Inconclusive rule: slope t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.165 (below 1), 65 cases (30 needed).",
+  "reading": "The situation check and the sample use close[t]/close[t-20]-1 > 0 computed inside each window, so a window's first 20 bars (no close 20 bars back in the window) are left out; the grid is positions 0,3,6,... of each window with the 3-bar return inside the window; the coin's mean 3-day return is over all its windows' grid bars; the supporting check is read on all grid bars with forecast > 0; the plan's minimum counts (60 situation grid bars, 30 with forecast > 0) are applied as minimum counts giving 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 270,
+    "in_regime": 270,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.165 (below 1), 65 cases (30 needed)",
+    "t_in_idea_direction": 0.1646089122832019,
+    "cases": 65
+  }
+}

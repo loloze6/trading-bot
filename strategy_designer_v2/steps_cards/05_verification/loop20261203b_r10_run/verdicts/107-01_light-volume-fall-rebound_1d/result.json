@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 5-bar excess return on forecast, mean_reversion cases, clustered by day",
+    "value": 0.0007734473753850581,
+    "statistic": {
+      "name": "OLS slope t, standard errors clustered by day",
+      "value": 0.8951092112837503
+    },
+    "threshold": "confirm if t >= 2 (with light-case mean excess > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of cases with forecast > 0 is above 0",
+    "value": 0.0046017596210002724,
+    "passed": true
+  },
+  "counts": {
+    "cases in all": 221,
+    "cases with forecast > 0": 117,
+    "days of cases": 148
+  },
+  "decided_by": "The slope's t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.895 (below 1), 117 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 5, 10, ... of each window) whose recorded `regime` is 'mean_reversion' and that have a 5-bar forward return inside the window; the coin's mean is over its non-overlapping 5-bar grid returns of all windows; 'the slope's t, by day' is read as the OLS slope's t with standard errors clustered by calendar day (CR1).",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 628,
+    "in_regime": 628,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.895 (below 1), 117 cases (30 needed)",
+    "t_in_idea_direction": 0.8951092112837503,
+    "cases": 117
+  }
+}

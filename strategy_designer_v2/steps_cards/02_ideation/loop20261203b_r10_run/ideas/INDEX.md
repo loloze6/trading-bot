@@ -1,0 +1,2 @@
+107-01_light-volume-fall-rebound: In choppy calm markets, the lighter a 3-day fall's volume against its 20-day average, the larger the 5-day rise after it. [instruments: BTC, TRX, ZEC, CRV, FIL, DOGE, INJ, LTC, ADA, GRT, AAVE, ATOM, regime: choppy calm, side: long]
+107-02_deep-thin-fall-rebound: In choppy calm markets, a 3-day fall's size per unit of relative volume grades the 5-day rise after it. [instruments: BTC, TRX, ZEC, CRV, FIL, DOGE, INJ, LTC, ADA, GRT, AAVE, ATOM, regime: choppy calm, side: long]
