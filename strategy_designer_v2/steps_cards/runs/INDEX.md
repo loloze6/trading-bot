@@ -103,3 +103,4 @@ question answered from records or by the backtest), **build record** (what a bui
 | measure | `SHORT_IDEAS_PICTURE_RUN.md` | Short ideas, a picture (2026-12-03): do ideas that trade short pay less often here, and where did the night's short ideas lose? (written before the measure) |
 | build record | `NIGHT_MERGE_FIXES_RUN.md` | Night merge fixes (2026-12-03): r03's two component extensions proven (defaults unchanged), the classing's one row per class, r04/r01/r02 merged (r02 and r03's same `side` setting combined, proven), the loop's two defects fixed (journal committed by the helper; sessions keep themselves alive) |
 | build record | `NIGHT_MERGE_R01_LOWERWICK_RUN.md` | Night merge r01 LowerWick (2026-12-04): r01 and r02 both extended LowerWickComponent; combined, proven, r01 merged |
+| build record | `MERGE_MECHANICS_BUILD_RUN.md` | Merge mechanics (2026-12-04): rule A built in night_merge (rule 8); approved branches merged by the conductor |
