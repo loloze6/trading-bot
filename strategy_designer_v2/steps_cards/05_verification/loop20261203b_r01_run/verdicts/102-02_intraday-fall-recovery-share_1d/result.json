@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "cluster-by-day t of the slope of excess 3-bar return on forecast",
+    "value": -0.004655316976331825,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": -1.2433417594573162
+    },
+    "threshold": "confirm if slope t >= 2 and mean excess > 0; reject if slope t <= -2; at least 30 cases on separate days"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return of the cases above 0",
+    "value": 0.009427464095789134,
+    "passed": true
+  },
+  "counts": {
+    "cases": 189,
+    "cases on separate days": 128
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.243 (below 1), 128 cases (30 needed).",
+  "reading": "Situation = bar with (open-low)/open >= 5 % from prices, side long (forecast > 0); cases are bars at grid positions 0,3,6,... of each window with forecast > 0 and a close 3 bars later in the same window; the coin's mean 3-bar return is over the same grid of all its windows; 'cases of one day summed into one' is read as an OLS slope with day-clustered standard errors (each day's score contributions summed); 'separate days' are distinct UTC dates of the cases; fewer than 30 such days gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 568,
+    "in_regime": 568,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.243 (below 1), 128 cases (30 needed)",
+    "t_in_idea_direction": -1.2433417594573162,
+    "cases": 128
+  }
+}

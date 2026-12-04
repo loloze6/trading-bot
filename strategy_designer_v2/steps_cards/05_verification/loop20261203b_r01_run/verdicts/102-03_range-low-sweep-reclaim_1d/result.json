@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return on case bars (vs coin's mean 3-bar return), before costs",
+    "value": -0.018478110420980527,
+    "statistic": {
+      "name": "t of the mean over case-days",
+      "value": -0.9124653405277224
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days and slope > 0; reject: mean < 0 with t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-bar return on post_pipeline_value > 0",
+    "value": 0.001025117900824424,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 53,
+    "cases": 65
+  },
+  "decided_by": "The t over case-days lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.912 (below 1), 53 cases (30 needed).",
+  "reading": "Cases are long forecast rises of at least 2 points from the lowest positive forecast since the last bet (reset at flat), the first such bet in each 3-bar cell of a window counted from its first row; the reported value is the mean excess over cases, the t is over per-day summed deviations; the slope is fitted on cases with a recorded sweep_depth post_pipeline_value.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 88,
+    "in_regime": 88,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.912 (below 1), 53 cases (30 needed)",
+    "t_in_idea_direction": -0.9124653405277224,
+    "cases": 53
+  }
+}

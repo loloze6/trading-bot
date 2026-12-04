@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 3-bar excess return on forecast (day-clustered)",
+    "value": 0.0014072583494500865,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.9980561064594002
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and top-third mean excess > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third mean excess 3-bar return",
+    "value": 0.01620172374583024,
+    "passed": true
+  },
+  "counts": {
+    "cases": 215,
+    "distinct days": 151
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.998 (below 1), 215 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window) with post_pipeline_value > 0 (forecast if missing) and a 3-bar return inside the window; the slope's t is an OLS slope with a day-clustered (CR1) standard error; the top third is the n//3 cases with the largest forecast; fewer than 100 cases or 60 days is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 703,
+    "in_regime": 703,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.998 (below 1), 215 cases (30 needed)",
+    "t_in_idea_direction": 0.9980561064594002,
+    "cases": 215
+  }
+}

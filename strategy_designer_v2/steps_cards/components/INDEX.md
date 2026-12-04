@@ -281,3 +281,9 @@ loop20261203b_r05_run | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues_
 loop20261203b_r04_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
 loop20261203b_r04_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowComponent | cannot build: no answer passed the checks after 3 attempts
 loop20261203b_r04_run | 103-01_aged-falling-agitated-stretch-rise_1d | FallingAgitatedStretchAgeComponent | built: BelowAverageAgitatedAgeComponent {"lookback_period": 365, "max_bars": 365, "offset": 19, "period": 200, "vol_period": 90}
+loop20261203b_r01_run | 102-01_lower-shadow-length-rebound_1d | LowerWickComponent mean_range | built: LowerWickComponent {"base_period": 20, "exclude_current": 0, "relative_to": "range"}
+loop20261203b_r01_run | 102-02_intraday-fall-recovery-share_1d | OpenToLowRecoveryShare | built: OpenRiseGivebackShareComponent {"side": "fall"}
+loop20261203b_r01_run | 102-03_range-low-sweep-reclaim_1d | ReclaimedPriorLowPierceDepthInMeanRanges | built: ReclaimedPriorLowPierceDepthComponent {"base": "mean_bar_range", "period": 20}
+loop20261203b_r01_run | 076-02.b1_wide-day-low-close-rebound_1d | CloseBelowDayHighPercent | built: VolatilityScaledDistanceFromHighComponent {"base": "close", "exclude_current": 0, "extreme": "high", "period": 1, "scale": "percent", "source": "high"}
+loop20261203b_r01_run | 103-01.d2_sharp-drop-extending-decline-rebound_1d | ScaledFallTimesPriorDeclineComponent | built: ScaledFallTimesPriorDeclineComponent {"decline_period": 5, "window": 20}
+loop20261203b_r01_run | 106-02_down-day-range-push-rebound_1d | DownDayFallInRangeComponent | built: BarFallInWindowRangeComponent {"period": 20}

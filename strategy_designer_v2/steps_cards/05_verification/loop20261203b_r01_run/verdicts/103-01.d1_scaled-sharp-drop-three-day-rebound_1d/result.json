@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of excess 3-day return on forecast, pooled, regime grid bars",
+    "value": 1.3248197226515521,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3248197226515521
+    },
+    "threshold": "t >= 2 confirms (with the check), t <= -2 rejects, otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-day return, top quarter minus other three quarters (forecast > 0)",
+    "value": 0.016535012876511032,
+    "passed": true
+  },
+  "counts": {
+    "grid bars in the regime": 707,
+    "grid bars in the regime with forecast above 0": 321,
+    "top quarter": 80
+  },
+  "decided_by": "The slope's t is between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The coin's mean 3-day return is taken over the full non-overlapping grid of all its windows; the regression is on every in-regime grid bar, zero forecasts included; the top quarter is the floor(n/4) highest-forecast bars among the in-regime grid bars with forecast above 0; and the plan's 'fewer cases' rule is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1073,
+    "in_regime": 1073,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.325 (not below 1), 80 cases (30 needed)",
+    "t_in_idea_direction": 1.3248197226515521,
+    "cases": 80
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return over holding, forecast > 0",
+    "value": 0.011586128017612269,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 2.81212360253491
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast > 0",
+    "value": 0.0013371812204053194,
+    "passed": true
+  },
+  "counts": {
+    "cases": 406,
+    "distinct days": 301
+  },
+  "decided_by": "The mean excess return is positive with a t of 2 or more and the slope on the forecast is above 0.",
+  "reading": "the situation is rebuilt from prices as close location (close-low)/(high-low) < 0.5 and (range/close) over its 20-bar in-window mean including the current bar minus 1 > 0, active bars in a window's first 19 rows (no 20-bar history in the record) are left out of the agreement share; the one-bar grid takes every bar, holding is each coin's mean one-bar return over all its windows, and the day-clustered t sums the cases' deviations per UTC day with a G/(G-1) correction (the ordinary t when each day has one case).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 411,
+    "in_regime": 411,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.003 on the check half (2022 onward) against +0.01159 on every window",
+    "main": 0.0030000955174246473,
+    "statistic": 0.7152135438579913,
+    "counts": {
+      "cases": 276,
+      "distinct days": 202
+    }
+  }
+}

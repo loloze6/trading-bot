@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 3-bar return over holding",
+    "value": 0.003264439068492177,
+    "statistic": {
+      "name": "t of weighted mean, same-day cases pooled",
+      "value": 0.4627371918877811
+    },
+    "threshold": "confirm: positive with t >= 2 (and upper-minus-lower > 0); reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return (median forecast split)",
+    "value": -0.009196969561635456,
+    "passed": false
+  },
+  "counts": {
+    "cases": 321,
+    "distinct days": 217
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.463 (below 1), 321 cases (30 needed).",
+  "reading": "Down day = recorded raw fall_in_range > 0 with close below the previous close in the same window (first row: raw value alone); cases = forecast > 0 with regime_trend 'choppy' and regime_agitation 'agitated' on grid rows 0,3,6,... with a full 3-bar forward return in the window; holding = the coin's mean 3-bar return on the same grid over all its windows; t = forecast-weighted mean over its day-clustered standard error (weighted deviations summed per UTC day, G/(G-1) correction); median split: upper = forecast strictly above the median, lower = at or below; fewer than 30 cases or 30 distinct days is reported as 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1073,
+    "in_regime": 1073,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.463 (below 1), 321 cases (30 needed)",
+    "t_in_idea_direction": 0.4627371918877811,
+    "cases": 321
+  }
+}

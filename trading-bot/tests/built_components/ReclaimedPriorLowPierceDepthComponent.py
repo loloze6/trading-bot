@@ -1,29 +1,41 @@
 """Spec of ReclaimedPriorLowPierceDepthComponent for the standard checks (component_harness.py), written by the components step: its settings (the defaults first) and a hand computation that uses only the rows up to bar t."""
 CLASS = 'ReclaimedPriorLowPierceDepthComponent'
-SETTINGS = [{}, {"period": 30}]
+SETTINGS = [{}, {"period": 30}, {"period": 20, "base": "mean_bar_range"}]
 
 
 def hand(df, params):
-    n = int(params.get("period", 30))
+    p = int(params.get("period", 30))
+    base = params.get("base", "percent")
     lows = [float(x) for x in list(df["low"])]
+    highs = [float(x) for x in list(df["high"])]
     closes = [float(x) for x in list(df["close"])]
-    t = len(lows) - 1
-    low_t = lows[t]
-    close_t = closes[t]
-    if low_t != low_t or close_t != close_t:
-        return float("nan")
-    L = None
-    for i in range(t - n, t):
-        x = lows[i]
+    t = len(closes) - 1
+    # prior bars t-p .. t-1
+    prior_idx = [t - k for k in range(1, p + 1)]
+    read = [lows[i] for i in prior_idx] + [lows[t], closes[t]]
+    if base == "mean_bar_range":
+        read = read + [highs[i] for i in prior_idx]
+    for x in read:
         if x != x:
             return float("nan")
-        if L is None or x < L:
-            L = x
+    L = lows[prior_idx[0]]
+    for i in prior_idx:
+        if lows[i] < L:
+            L = lows[i]
     if not L > 0:
         return float("nan")
-    if close_t < L:
-        return 0.0
-    depth = L - low_t
-    if depth < 0:
+    if closes[t] >= L:
+        depth = L - lows[t]
+        if depth < 0:
+            depth = 0.0
+    else:
         depth = 0.0
-    return depth / L * 100.0
+    if base == "percent":
+        return depth / L * 100.0
+    total = 0.0
+    for i in prior_idx:
+        total = total + (highs[i] - lows[i])
+    B = total / p
+    if not B > 0:
+        return 0.0
+    return depth / B
