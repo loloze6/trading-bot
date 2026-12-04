@@ -133,6 +133,50 @@ def lacking_kinds(v, steps=STEPS):
     return {q: [x for x in vals if x not in held[q]] for q, vals in standard.items()}
 
 
+DATA = STEPS.parents[1] / "trading-bot" / "local_data"
+
+
+def md_table(path, heading):
+    """The rows of the first table under `heading` in a card: [[cell, ...], ...], bold marks removed (the card is the
+    one place the rule's table lives; the code reads it, as category_words reads idea_category.md)."""
+    sec = path.read_text().split(heading, 1)[1]
+    start = next(i for i, l in enumerate(sec.splitlines()) if l.strip().startswith("|"))
+    block = []
+    for l in sec.splitlines()[start:]:
+        if not l.strip().startswith("|"):
+            break
+        block.append([c.strip().strip("*").strip() for c in l.strip().strip("|").split("|")])
+    return block[2:]                                      # without the header and its rule
+
+
+def available_information(data=DATA):
+    """The information the workflow's data provides (common/data_available.md, "The information the data provides"):
+    (the question 1 values, in the standard's order; the columns with values the table does not class)."""
+    import pandas as pd
+    import idea_category as IC
+    classed = {r[0]: r[1] for r in md_table(HERE / "data_available.md", "## The information the data provides")}
+    files = sorted(Path(data).glob("kraken_*.csv"))
+    have, unclassed, assets = set(), set(), set()
+    for f in files:
+        d = pd.read_csv(f)
+        assets.add(f.name.split("_")[1])
+        for c in d.columns:
+            if d[c].notna().any() and not (d[c] == 0).all():
+                (have.add(classed[c]) if c in classed else unclassed.add(c))
+    if len(assets) > 1:
+        have.add("macro and other markets")
+    return [x for x in IC.INFORMATION if x in have], sorted(unclassed)
+
+
+def kept_kinds(lacked, available):
+    """The kinds kept for a variety run (common/direction.md, "Only what the workflow's data can provide"): the lacked
+    information the data provides, and the lacked sources one of whose needed information it provides."""
+    needs = {r[0]: [x.strip() for x in r[1].split(",")] for r in
+             md_table(HERE / "direction.md", "- **Only what the workflow's data can provide**")}
+    return {"information": [x for x in lacked.get("information", []) if x in available],
+            "source_of_return": [x for x in lacked.get("source_of_return", []) if set(needs.get(x, [])) & set(available)]}
+
+
 def lacking_part(lacking):
     """The kinds lacked as `--target-box` parts ("lacking information: a, b; lacking source: c"); "" when none."""
     return "; ".join(f"lacking {LACKING_QUESTIONS[q][0]}: {', '.join(v)}" for q, v in (lacking or {}).items() if v)

@@ -139,26 +139,41 @@ note and the fields read the run's file, header lines and a plan's category.
   volume") is not a standard value: its list is open, and a combination can be absent while each of its values is
   held. A strategy's category is read as the portfolio's analysis reads it (`analyse_portfolio.category_of`); a
   combination holds each of its values; "none named by the config" is not a value of the list.
+- **Only what the workflow's data can provide** (the designer's amendment, 2026-12-04: a kind the data cannot provide
+  only produces "cannot build" and spends a run's budget). **The kinds kept** for a variety run are: the lacked
+  information values that the data provides (`data_available.md`, "The information the data provides"); the lacked
+  sources of return that a strategy reading the provided information can have, by the table below (a source is kept
+  when one of the information it needs is provided). Both the lacked and the kept kinds are recorded.
+
+  | Source | Needs | Why |
+  |---|---|---|
+  | **trend** | price | a move read from the price that goes on |
+  | **reversal** | price | a move read from the price that comes back |
+  | **carry** | derivatives | the payment for holding (a funding rate, a yield) is not in the price |
+  | **value** | on-chain | a fair value set by something other than the price (cost basis, fundamentals) |
+  | **volatility** | derivatives | a bet on the size of moves itself needs an instrument that pays on it (options); a spot position on a swing reading is a trend or reversal idea (`idea_category.md`) |
+  | **seasonality** | calendar | known times |
+  | **flow and liquidity** | trades and the order book | buying against selling volume, or the trades' imbalance; volume alone names no direction (`idea_category.md`) |
+  | **relative value between assets** | macro and other markets | another asset's price at the same time |
+  | **event** | sentiment and news | the dates of listings, unlocks and announcements are not in the bars |
 - **Computed at a run's launch, from the version in force** (`target_box.lacking_kinds`), and recorded in the
-  research loop's launch line (`lacking`, `lacking_from`: the version). On v14 (17 strategies, 2026-12-04): information
-  lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets; sources
-  lacked: carry, value, volatility, flow and liquidity, relative value between assets, event.
-- **A variety run** is a run given those kinds as part of its brief's theme (`--target-box "<box>; lacking information:
+  research loop's launch line (`lacked`, `kept`, `lacking_from`: the version). On v14 (17 strategies, 2026-12-04):
+  information lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets;
+  sources lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. **Kept: macro
+  and other markets; relative value between assets.**
+- **A variety run** is a run given the kept kinds as part of its brief's theme (`--target-box "<box>; lacking information:
   a, b; lacking source: c, d"`, written in `target_box.json` as `lacking`, `lacking_from`). Its theme note is the box's
   part, then one block: "this research looks for ideas of these kinds, which none of the portfolio's strategies has",
   each value with its definition read from `idea_category.md` (the definition column only, no example), then "every
   idea you write uses one of the information named here, or earns for one of the reasons named here". **A normal run**
   is given no such part: its note is today's, byte for byte.
-- **When none is lacking** (every value held by some strategy): the run is given no such part, so it gets today's note;
+- **When none is kept** (every value held by some strategy, or none the data provides): the run is given no such part, so it gets today's note;
   its launch line still says `variant: variety` with the empty lists (visible: the reading sees it was a variety run
   with nothing to ask).
 - **Not refused, not filtered:** an idea of a kind the portfolio holds is tested like any other. Its category is
   recorded as for every idea (`idea_category_record.md`), so the reading can count the ideas of a lacked kind.
-- **Known before the first run:** of the lacked information, the bars hold none (the briefs' and ideas' prompts say
-  the theory is tested on price and volume bars); the bot has one component each reading funding, the Fear and Greed
-  index and a trades feed (`idea_category_components.csv`). Whether the writer finds ideas the test can build, or the
-  components step answers "cannot build", is part of what the observation shows. Sources such as volatility, flow and
-  liquidity or relative value can be read from bars.
+- **Known before the first run:** no component of the bot reads another coin today (`idea_category_components.csv`):
+  a kept "other coins" idea needs the components step to build one. That is visible in the variety runs' files.
 
 ## What this definition does not do
 It does not write a brief, choose an idea (`select_next` is unchanged) or refuse an idea outside the direction.

@@ -99,11 +99,12 @@ and the operator is told when the portfolio stops changing?**
 12. **Variety and normal runs in turn, when the campaign asks** (topic 61; the operator, 2026-12-04: "try it and
    observe it, alternating"). A campaign started with `--variety alternate` gives each launch a variant by its launch
    count in the campaign: **odd (1st, 3rd, ...) = a variety run, even = a normal run**, recorded as `variant` in the
-   launch line. A variety run's launch line also records the kinds the version in force lacks (`lacking`,
-   `lacking_from`: `common/direction.md`, "A variety run"), and its session prompt gives them to `run_brief` beside the
+   launch line. A variety run's launch line also records the kinds the version in force lacks (`lacked`),
+   those kept because the workflow's data can provide them (`kept`) and the version (`lacking_from`):
+   `common/direction.md`, "A variety run"; its session prompt gives the kept kinds to `run_brief` beside the
    box (`--target-box "<box>; lacking information: ...; lacking source: ..."`); its theme (`--theme`) still names the
    box only. A normal run's prompt is today's. The box is chosen by rules 4 and 5 for both, unchanged.
-   `--variety off`, the default: no `variant`, no `lacking`, `campaign.json` and every line as before (the dry
+   `--variety off`, the default: no `variant`, no `lacked` or `kept`, `campaign.json` and every line as before (the dry
    campaign's journal unchanged).
    - Why by the launch count: one rule, read from the journal (rule 1), the same on a restart; the two variants are
      launched in the same period, on the boxes the ranking gives at the time, so a difference between them is not

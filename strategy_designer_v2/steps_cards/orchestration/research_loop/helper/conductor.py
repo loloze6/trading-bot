@@ -120,11 +120,12 @@ class Portfolio:
 
 
 def portfolio_lacking(root=ROOT):
-    """The kinds the version in force lacks (common/direction.md, "The kinds the portfolio lacks"): (its version, the
-    kinds lacked {question: [values]})."""
+    """The kinds the version in force lacks (common/direction.md, "A variety run"): (its version, the kinds lacked,
+    the kinds kept: those the workflow's data can provide), each {question: [values]}."""
     import target_box
     v = Portfolio(root).last()
-    return v, target_box.lacking_kinds(v)
+    lacked = target_box.lacking_kinds(v)
+    return v, lacked, target_box.kept_kinds(lacked, target_box.available_information()[0])
 
 
 def direction_ranking(root=ROOT):
@@ -144,7 +145,7 @@ def runs_of(lines):
         if k == "launch":
             runs[r] = {"run": r, "branch": l["branch"], "target": l["target"], "budget": l["budget"],
                        "day": l["at"][:10], "launched": False, "merge": False, "merged": False, "merge_failed": False,
-                       **{k: l[k] for k in ("variant", "lacking") if k in l}}
+                       **{k: l[k] for k in ("variant", "kept") if k in l}}
         elif r in runs and k == "launched":
             runs[r]["launched"] = True
         elif r in runs and k == "merge":
@@ -232,16 +233,16 @@ def venv_dir(python):
     return str(p.parent.parent) if p.parent.name == "bin" else str(p.parent)
 
 
-def session_prompt(c, run, box, budget, lacking=None):
+def session_prompt(c, run, box, budget, kept=None):
     """A loop run's session prompt. The session keeps itself alive until the loop has stopped (night20261203: a session
     that ran the loop in the foreground and ended its turn left it to die): the loop runs in the background, the session
     wakes itself every 20 minutes, and restarts the loop when its process is gone and it wrote no stop line. A variety
-    run's direction also names the kinds the portfolio lacked at its launch (common/direction.md, "A variety run")."""
+    run's direction also names the kinds kept at its launch (common/direction.md, "A variety run")."""
     py, vd, wb = c["python"], venv_dir(c["python"]), c["branch"]
     direction = box                               # --target-box's value; the theme names the box only, as before
-    if lacking and any(lacking.values()):
+    if kept and any(kept.values()):
         import target_box
-        direction = f"{box}; {target_box.lacking_part(lacking)}"
+        direction = f"{box}; {target_box.lacking_part(kept)}"
     log, stops = f"/tmp/{run}.log", f"{SC}/orchestration/loop/{run}/loop.jsonl"
     loop = f"python3 {SC}/orchestration/loop/helper/loop.py --run {run} --python {py} --budget {budget:g}"
     return "\n".join([
@@ -266,7 +267,7 @@ def merge_command(c, branch):
 
 def launch_action(c, r):
     return {"action": "launch", "run": r["run"], "branch": r["branch"], "target": r["target"], "budget": r["budget"],
-            "session_prompt": session_prompt(c, r["run"], r["target"], r["budget"], r.get("lacking"))}
+            "session_prompt": session_prompt(c, r["run"], r["target"], r["budget"], r.get("kept"))}
 
 
 def merge_action(c, r):
@@ -401,8 +402,8 @@ def launches(root, campaign, now, c, runs, held, ranking, notes, lacking=None):
         if variant:
             extra["variant"] = variant
         if variant == "variety":                  # the kinds the version in force lacks, read now (direction.md)
-            v, lk = (lacking or portfolio_lacking)()
-            extra.update(lacking=lk, lacking_from=v)
+            v, lacked, kept = (lacking or portfolio_lacking)()
+            extra.update(lacked=lacked, kept=kept, lacking_from=v)
         append(root, campaign, now, "launch", run=run, branch=run, target=box, budget=c["run_budget"],
                why=f"the direction's ranking's first box above 0 not searched by a held slot ({', '.join(sorted(searched)) or 'none held'})",
                **extra)

@@ -281,3 +281,19 @@ def test_a_variety_run_is_given_the_kinds_lacked_and_its_note_names_them_beside_
     tb.start("n_run", "falling calm, long", tmp_path)                                    # a normal run: as before
     assert tb.theme_note("n_run", tmp_path) == tb.box_note(tb.run_box("n_run", tmp_path))
     assert tb.lacking_note({"information": [], "source_of_return": []}) == ""
+
+
+def test_the_kinds_kept_are_those_the_data_provides(tmp_path):
+    (tmp_path / "kraken_AAAUSD_1d.csv").write_text("timestamp,open,high,low,close,volume,taker_buy_base_asset_volume,ignore\n"
+                                                   "2020-01-01,1,1,1,1,5,,0\n")
+    avail, unclassed = tb.available_information(tmp_path)
+    assert avail == ["price", "volume", "calendar"] and unclassed == []            # one asset: no other markets
+    (tmp_path / "kraken_BBBUSD_1d.csv").write_text("timestamp,close,odd\n2020-01-01,1,7\n")
+    avail, unclassed = tb.available_information(tmp_path)
+    assert "macro and other markets" in avail and unclassed == ["odd"]             # reported, not guessed
+    lacked = {"information": ["derivatives", "macro and other markets"],
+              "source_of_return": ["carry", "value", "volatility", "flow and liquidity", "relative value between assets",
+                                   "event", "reversal"]}
+    assert tb.kept_kinds(lacked, avail) == {"information": ["macro and other markets"],
+                                            "source_of_return": ["relative value between assets", "reversal"]}
+    assert tb.kept_kinds(lacked, ["price"])["information"] == []

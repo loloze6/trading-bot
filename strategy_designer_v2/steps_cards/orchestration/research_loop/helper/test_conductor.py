@@ -14,7 +14,8 @@ import conductor as C  # noqa: E402
 T0 = datetime(2026, 12, 3, 8, 0, tzinfo=timezone.utc)
 EXPECTED = C.STEPS / "runs" / "research_loop_build" / "dry_campaign_expected.jsonl"
 EXPECTED_ALTERNATE = C.STEPS / "runs" / "loop_alternating_variety_build" / "dry_campaign_alternate_expected.jsonl"
-LACKING = {"information": ["derivatives", "on-chain"], "source_of_return": ["carry", "event"]}
+LACKED = {"information": ["derivatives", "macro and other markets"], "source_of_return": ["carry", "relative value between assets"]}
+KEPT = {"information": ["macro and other markets"], "source_of_return": ["relative value between assets"]}
 
 
 def box(regime, side, ranked):
@@ -103,7 +104,7 @@ def started(repo, pf, **kw):
 
 def tick(repo, at, ranking=RANKING, pf=None):
     return C.tick(repo, "t_campaign", at, ranking=lambda: ranking, portfolio=pf, fetch=False,
-                  lacking=lambda: ((pf.last() if pf else "v8"), LACKING))
+                  lacking=lambda: ((pf.last() if pf else "v8"), LACKED, KEPT))
 
 
 def kinds(repo):
@@ -435,7 +436,7 @@ def test_variety_off_is_the_default_and_leaves_the_parameters_and_launch_lines_a
     assert "variety" not in c
     tick(repo, T0, pf=pf)
     launches = [l for l in C.journal(repo, "t_campaign") if l["kind"] == "launch"]
-    assert launches and all("variant" not in l and "lacking" not in l for l in launches)
+    assert launches and all(not {"variant", "lacked", "kept", "lacking_from"} & set(l) for l in launches)
     with pytest.raises(SystemExit):
         C.start(repo, "u_campaign", T0, 100, "/v/bin/python", branch="work", portfolio=pf, variety="sometimes")
 
@@ -447,23 +448,24 @@ def test_alternate_launches_variety_on_odd_launches_with_the_kinds_lacked_in_its
     out = tick(repo, T0, pf=pf)
     launches = [l for l in C.journal(repo, "t_campaign") if l["kind"] == "launch"]
     assert [l["variant"] for l in launches] == ["variety", "normal", "variety", "normal"]
-    assert [l.get("lacking") for l in launches] == [LACKING, None, LACKING, None]
+    assert [l.get("kept") for l in launches] == [KEPT, None, KEPT, None]
+    assert [l.get("lacked") for l in launches] == [LACKED, None, LACKED, None]
     assert launches[0]["lacking_from"] == "v8"
     p = [a["session_prompt"] for a in out["actions"]]
-    part = "lacking information: derivatives, on-chain; lacking source: carry, event"
+    part = "lacking information: macro and other markets; lacking source: relative value between assets"
     assert f'--target-box "rising agitated, short; {part}" --theme "The run\'s target box: rising agitated, short."' in p[0]
     assert "lacking" not in p[1] and part in p[2] and "lacking" not in p[3]
     again = tick(repo, T0 + timedelta(minutes=5), pf=pf)          # rule 8: printed again, with the same kinds
     assert [a["session_prompt"] for a in again["actions"]] == p
 
 
-def test_a_variety_run_with_nothing_lacking_gets_the_normal_prompt(repo):
+def test_a_variety_run_with_nothing_kept_gets_the_normal_prompt(repo):
     pf = FakePortfolio()
     started(repo, pf, slots=1, variety="alternate")
     none = {"information": [], "source_of_return": []}
-    out = C.tick(repo, "t_campaign", T0, ranking=lambda: RANKING, portfolio=pf, fetch=False, lacking=lambda: ("v8", none))
+    out = C.tick(repo, "t_campaign", T0, ranking=lambda: RANKING, portfolio=pf, fetch=False, lacking=lambda: ("v8", LACKED, none))
     line = [l for l in C.journal(repo, "t_campaign") if l["kind"] == "launch"][0]
-    assert line["variant"] == "variety" and line["lacking"] == none
+    assert line["variant"] == "variety" and line["kept"] == none and line["lacked"] == LACKED
     assert out["actions"][0]["session_prompt"] == C.session_prompt(C.params(repo, "t_campaign"), "t_r01_run",
                                                                     "rising agitated, short", 30.0)
 

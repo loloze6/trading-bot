@@ -38,8 +38,11 @@ calendar strategies came from briefs whose theme named the calendar.
 - **Built** (`runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`): "the kinds the portfolio lacks" and "a variety run"
   (`common/direction.md`, "A variety run"; `target_box.lacking_kinds`, `lacking_note`); the research loop's rule 12
   (`orchestration/research_loop/card.md`): `--variety alternate` launches variety runs on odd launches, normal runs on
-  even ones, recorded as `variant` and `lacking` in the launch line; `status` shows per variant runs, candidates,
+  even ones, recorded as `variant`, `lacked` and `kept` in the launch line; `status` shows per variant runs, candidates,
   admitted, merges that changed. Default `off`: every existing campaign unchanged.
+- **Amended the same day (the designer):** only the lacked kinds the workflow's data can provide are given (`kept`);
+  on v14: macro and other markets (other coins), relative value between assets. The rest would only give "cannot
+  build" (`common/data_available.md`, "The information the data provides").
 - **Read after about 12 merged runs per side** (the card, "Reading a variety campaign"), comparing only runs of the
   same period.
 

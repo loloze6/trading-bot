@@ -65,5 +65,28 @@ kinds lacked.
 - The observation (`status`, `variants`) is read after about 12 merged runs per side, comparing only runs of the same
   period (the card, "Reading a variety campaign").
 
+## Amendment (the designer, 2026-12-04, before any merge): only what the data can provide
+**Why:** every lacked information value on v14 was absent from the data the backtest reads, so half a variety run's
+theme could only give "cannot build" and spend budget. **One rule:** the kinds kept = the lacked information the data
+provides, and the lacked sources one of whose needed information it provides.
+- **The information the data provides** (`common/data_available.md`, new section): derived by code from the Kraken
+  bar files (`target_box.available_information`): each column with a value on at least one bar, classed by the card's
+  table (columns to information, `idea_category.md`'s classing rule), plus other markets when the files hold more than
+  one asset; an unclassed column is reported, not guessed. Measured on 85 files, 19 coins: **price, volume, calendar,
+  macro and other markets (other coins)**; the taker-buy columns are empty, so no order-book information.
+- **The sources' needs** (`common/direction.md`, a table with one reason each, read by `target_box.kept_kinds`):
+  carry needs derivatives, value on-chain, volatility derivatives (an instrument paying on the size of moves), flow
+  and liquidity the trades and the order book, event the news; relative value between assets needs other markets.
+- **The launch line records both:** `lacked` and `kept` (and `lacking_from`); the prompt gives the kept only.
+- **Proof, rerun:** `--variety off`: the dry campaign's journal unchanged (the existing test passes). `alternate`: the
+  dry campaign's expected journal regenerated (the 4 launch lines with `lacked`, `kept`), and **one real tick on v14
+  and the real data** (`loop_alternating_variety_build/v14_launch_lines.jsonl`): lacked as above; **kept: macro and
+  other markets; relative value between assets**; the variety run's command: `--target-box "rising agitated, short;
+  lacking information: macro and other markets; lacking source: relative value between assets"`, the `--theme`
+  unchanged. No component reads another coin today: such an idea needs the components step.
+- **The night_merge replay** now skips with its reason when the clone holds no merge base of the two commits (as it
+  already skipped when they are missing). Tests: research_loop + target_box 42 passed; night_merge 4 passed, 2
+  skipped (that reason here).
+
 ## Not done
 No campaign started (the operator's act: `conductor.py start ... --variety alternate`). Nothing merged.
