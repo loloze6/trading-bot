@@ -44,8 +44,8 @@ change proposed now.
 | # | Decision | Status |
 |---|---|---|
 | D1 | Where | **decided**: Hetzner Cloud, Germany |
-| D2 | The host's size | in discussion |
-| D3 | The system and the install | to discuss |
+| D2 | The host's size | **decided**: 2 vCPU, 4 GB, 40 GB |
+| D3 | The system and the install | in discussion |
 | D4 | Restart after a crash or a reboot | to discuss |
 | D5 | The key | to discuss |
 | D6 | Access to the host | to discuss |
@@ -72,7 +72,25 @@ Germany is in the EU. Not certain of Kraken's rules on server addresses: the fir
 read-only check (`python main.py live_check`), without then with the key; a refusal would cost a few cents (delete the
 server).
 
+### D2. The host's size: 2 vCPU, 4 GB of memory, 40 GB of disk (decided)
+Hetzner's shared-vCPU plan CX22 or CX23, about 5 to 7 EUR a month.
+
+| Need (measured above) | Given | Margin |
+|---|---|---|
+| Memory: 1.1 GB for the bot, about 0.3 GB for Debian | 4 GB | about 2.5 GB |
+| Processor: one core at 100 % for the 17 min warm-up, then about 2 s an hour | 2 cores | the second core keeps the host usable during a warm-up |
+| Disk: Debian about 3 GB, the venv 0.55 GB, the code 21 MB, 31 MB per start, under 1 MB a day | 40 GB | over 30 GB |
+
+| Option | Why not |
+|---|---|
+| 2 GB of memory | 1.1 GB plus Debian leaves too little; out of memory, the system kills the bot (a hard stop) |
+| 4 vCPU, 8 GB | the warm-up uses one core: more cores do not shorten it; the host can be enlarged in minutes if a run shows the need |
+| Dedicated vCPU | a little shorter warm-up for twice the price or more; an hourly cycle takes seconds |
+
+Measured again on the host in the connectivity run: the warm-up time, the memory at its peak, the disk per day.
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
 | 2026-12-04 | D1: Hetzner Cloud, Germany | the operator | "Yes, Hetzner Germany, go to D2" (OVHcloud's European stock out; a known but 4 to 5 times dearer name not needed) |
+| 2026-12-04 | D2: 2 vCPU, 4 GB, 40 GB | the operator | "Ok." |
