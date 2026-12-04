@@ -1,33 +1,5 @@
 [
   {
-    "idea": "107-01_light-retest-heavy-low-shrink",
-    "backtest": "107-01_light-retest-heavy-low-shrink_1d",
-    "parent": null,
-    "cost": 0.0733,
-    "step3": "missing-components",
-    "finished_at": "2026-12-04T07:35:29Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0733,
-        "seconds": 17.3
-      }
-    }
-  },
-  {
-    "idea": "107-02_retest-volume-below-average-rebound",
-    "backtest": "107-02_retest-volume-below-average-rebound_1d",
-    "parent": null,
-    "cost": 0.0763,
-    "step3": "missing-components",
-    "finished_at": "2026-12-04T07:35:48Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0763,
-        "seconds": 18.3
-      }
-    }
-  },
-  {
     "idea": "107-03_heavy-flush-low-retest-rebound",
     "backtest": "107-03_heavy-flush-low-retest-rebound_1d",
     "parent": null,
@@ -404,6 +376,144 @@
       "step7_7.g": {
         "usd": 0.4104,
         "seconds": 57.0
+      }
+    }
+  },
+  {
+    "idea": "107-01_light-retest-heavy-low-shrink",
+    "backtest": "107-01_light-retest-heavy-low-shrink_1d",
+    "parent": null,
+    "cost": 1.6843,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "support and resistance",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable (+0.51)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.a": "107-01.a1_light-retest-hourly-all-coins, 107-01.a2_light-retest-daily-all-coins"
+    },
+    "finished_at": "2026-12-04T09:06:30Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.2316,
+        "seconds": 50.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 458.3
+      },
+      "step5_verdict": {
+        "usd": 0.2132,
+        "seconds": 44.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.2395,
+        "seconds": 39.6
+      }
+    }
+  },
+  {
+    "idea": "107-02_retest-volume-below-average-rebound",
+    "backtest": "107-02_retest-volume-below-average-rebound_1d",
+    "parent": null,
+    "cost": 0.7681,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "support and resistance",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable (-1.27)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day)",
+    "step7": {
+      "7.a": "107-02.a1_light-retest-hourly-all-coins"
+    },
+    "finished_at": "2026-12-04T09:15:57Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1816,
+        "seconds": 48.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 428.4
+      },
+      "step5_verdict": {
+        "usd": 0.2128,
+        "seconds": 43.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.3737,
+        "seconds": 60.8
       }
     }
   }

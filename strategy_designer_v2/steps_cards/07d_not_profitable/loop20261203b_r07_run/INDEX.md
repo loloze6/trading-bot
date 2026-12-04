@@ -3,3 +3,5 @@
 106-01.b2.d2_capitulation-down-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 106-01.b2.g1_down-day-ten-day-range-floor_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 106-01.b2_deep-down-day-rebound_1d: 3 ideas (3 explorations)
+107-01_light-retest-heavy-low-shrink_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
+107-02_retest-volume-below-average-rebound_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
