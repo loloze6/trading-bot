@@ -1,3 +1,4 @@
+107-02.b1_steady-rise-more-coins_1d: 1 ideas, 1 discoveries (2 explorations)
 107-02.e1.e1.e1.e1_calm-swing-scaled-week-full-range_1d: 0 ideas, 1 discoveries (2 explorations)
 107-02.e1.e1.e1_calm-swing-scaled-week-continues_1d: 1 ideas (2 explorations)
 107-02.e1.e1_calm-rise-five-day-twenty_1d: 1 ideas (2 explorations)
