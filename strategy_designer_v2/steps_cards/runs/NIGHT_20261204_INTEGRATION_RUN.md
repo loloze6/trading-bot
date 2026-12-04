@@ -75,4 +75,5 @@ written for a regime holds no position in either), and the table's "Both" row is
 | `contribution.md`, "no box" | no regime that day | wording: "regime not ready or regime unknown" |
 | `backtest_record.md` (the columns' values) | the column value `unknown` | no (the value's name) |
 | `target_box.md`, `earlier_idea_sides.py`, `ideas_similarities_check.py` | an idea's **side** unknown: another notion | no |
-**Proof:** v8 and v13 rebuilt again with the names: against the earlier rebuild, RENAME_LINE
+**Proof:** v8 and v13 rebuilt again with the names: against the earlier rebuild, `boxes.csv`, `portfolio.json`, `measures.json`, `periods.csv`, `supply.csv`, `direction.json` identical byte for byte; `analysis.md` differs only by the two names; `contributions.csv.gz` holds the same rows with the two names (its rows sorted by group name, so their order moves). Cards' tests after the rename: **350 passed** (7 min 42 s).
+
