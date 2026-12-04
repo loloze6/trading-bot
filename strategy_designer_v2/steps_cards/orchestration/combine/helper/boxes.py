@@ -43,16 +43,25 @@ def day_regimes(b, record, data=DATA):
     return out
 
 
-def read_book(record, data=DATA):
-    """The book's presence, market share, times the market and return per box, and its boxes."""
+def read_book(record, data=DATA, entry_day=False):
+    """The book's presence, market share, times the market and return per box, and its boxes.
+    `entry_day` (an option under test, NIGHT_TEST_ENTRY_DAY_BOX_RUN.md; off: today's convention): a close with no
+    position followed by a close with one (the next day is an entry day: it pays the entry's cost) is read in the box of
+    the position opened, its side and the coin's regime at the next close (the decision's close)."""
     b = coin_days(record)
     if b is None or b.empty:
         return None
     b["regime"] = day_regimes(b, record, data)
     g = b.groupby(["coin", "window"])
     b["next_return"] = g.value.shift(-1) / b.value - 1            # what the position held at this close earned
-    known = b[b.regime.notna()]
-    held = known[known.position.abs() > 1e-9].copy()
+    known = b[b.regime.notna()]                                  # the market's share of each regime: every coin-day
+    if entry_day:
+        nxt_pos, nxt_reg = g.position.shift(-1), g.regime.shift(-1)
+        entry = (b.position.abs() <= 1e-9) & (nxt_pos.abs() > 1e-9)
+        b = b.copy()
+        b.loc[entry, "position"] = nxt_pos[entry]
+        b.loc[entry, "regime"] = nxt_reg[entry]
+    held = b[b.regime.notna() & (b.position.abs() > 1e-9)].copy()
     held["side"] = held.position.gt(0).map({True: "long", False: "short"})
     out = {}
     for p, s in BOXES:

@@ -42,3 +42,19 @@ def test_a_book_always_in_has_its_boxes_wherever_the_market_is(tmp_path):
         if s == "long" and v["market"] > 0:
             assert abs(v["times_market"] - 1) < 1e-9                 # present exactly as often as the market
     assert abs(sum(v["presence"] for v in res["cells"].values()) - 1.0) < 1e-9
+
+
+def test_entry_day_option_puts_the_entry_cost_in_the_box_opened(tmp_path):
+    """Option under test (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md): off, the day a position is opened (its cost) is in no box;
+    on, it is in the box of the position opened. Default unchanged."""
+    days = make_data(tmp_path)
+    rec = tmp_path / "e_1d"; rec.mkdir()
+    n = len(days)
+    pos = np.where(np.arange(n) >= 1200, 0.5, 0.0)                  # opened at the close of day 1200
+    value = np.where(np.arange(n) >= 1200, 999.0, 1000.0)            # the entry's cost charged that day, nothing after
+    pd.DataFrame({"coin": "XUSD", "window": "w1", "timestamp": days.strftime("%Y-%m-%d"), "position": pos,
+                  "value": value}).to_csv(rec / "chart_bars.csv.gz", index=False)
+    off, on = bx.read_book(rec, data=tmp_path), bx.read_book(rec, data=tmp_path, entry_day=True)
+    assert off["return_in_boxes"] == 0.0                              # the cost is outside every box
+    assert on["days_held"] == off["days_held"] + 1 and on["return_in_boxes"] < 0
+    assert {k: v["market"] for k, v in on["cells"].items()} == {k: v["market"] for k, v in off["cells"].items()}

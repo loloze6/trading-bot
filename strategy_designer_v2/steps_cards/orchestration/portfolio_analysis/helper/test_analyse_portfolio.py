@@ -187,3 +187,19 @@ def test_every_window_the_ties_and_the_all_negative_case_as_before():
     d, _ = A.directions(hcd, c, [], "vX", [])
     assert [(r["regime"], r["side"], r["need"], r["score"]) for r in d["table"][:2]] == [
         ("choppy calm", "long", 6.0, 5.0), ("rising calm", "long", 5.0, 5.0)]
+
+
+def test_the_options_under_test_leave_the_default_and_move_only_their_coin_days(world, monkeypatch):
+    """NIGHT_TEST_ENTRY_DAY_BOX_RUN.md: (c) an entry day goes to the box of the position it opens; (a) "no box" is split
+    into warm-up and unsettled; the sums are kept; the default groups are today's."""
+    a = add_book(world, 1)
+    rows = {r["key"]: r for r in A.json.loads((world["reg"] / "books.json").read_text())}
+    monkeypatch.setattr(A.bx, "DATA", world["data"])
+    base = A.contributions({a: 1.0}, rows, world["root"])
+    both = A.contributions({a: 1.0}, rows, world["root"], entry_day=True, split_no_box=True)
+    assert abs(base.contribution.sum() - both.contribution.sum()) < 1e-12
+    assert set(base.group) <= set(A.GROUPS) and set(both.group) <= set(A.GROUPS_SPLIT)
+    moved = base.group != both.group
+    assert (base.group[moved] .isin([A.NO_BOX, A.NO_POSITION])).all()       # only no box / no position move
+    assert (both.group[base.group == A.NO_BOX].isin([A.WARM_UP, A.UNSETTLED]) | ~both.group[base.group == A.NO_BOX].str.startswith("no box")).all()
+    assert A.WARM_UP in set(both.group)                                     # the coin's first 475 days

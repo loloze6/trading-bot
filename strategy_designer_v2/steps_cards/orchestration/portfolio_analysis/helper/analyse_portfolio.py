@@ -30,6 +30,7 @@ sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
 sys.path.insert(0, str(STEPS / "06_profitability" / "helper"))
 from lib import write_atomic, coin_days, header_fields  # noqa: E402
 from regime import REGIMES, regime_name  # noqa: E402
+import regime as R  # noqa: E402  (a record's bar size)
 import idea_category as IC  # noqa: E402  (the idea's category, common/idea_category_record.md)
 import target_box as TB  # noqa: E402  (the one rule of the direction, common/target_box.md and direction.md)
 import boxes as bx  # noqa: E402  (the coin's regime per day, as the box reader reads it)
@@ -42,6 +43,11 @@ RULE = STEPS / "06_profitability" / "helper" / "rule.yaml"
 SIDES = ("long", "short")
 NO_BOX, NO_POSITION = "no box", "no position at the close"
 GROUPS = [f"{p} {s}" for p in REGIMES for s in SIDES] + [NO_BOX, NO_POSITION]
+# Option under test (a) (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md; off by default): "no box" split by its cause, reporting only
+WARM_UP, UNSETTLED = "no box, warm-up", "no box, unsettled"
+GROUPS_DEFAULT = GROUPS
+GROUPS_SPLIT = [f"{p} {s}" for p in REGIMES for s in SIDES] + [WARM_UP, UNSETTLED, NO_POSITION]
+FULL_HISTORY_DAYS = 475          # the regime's full history in days (regime.history_bars of "calm": 90 + 1 + 365 + 20 - 1)
 QUESTIONS = ["source_of_return", "horizon", "information", "compared_with", "method", "signal_form"]
 FIRST = ["source_of_return", "horizon"]               # the two questions that went with results in B21, read first
 def year_of(w):
@@ -95,7 +101,8 @@ def record_coin_days(rec):
     b = coin_days(rec)
     if b is None:
         return None
-    b["regime"] = prev_regime(b, rec)
+    b["regime"], b["close_regime"] = prev_regime(b, rec, both=True)
+    b["bar"] = R.record_bar(rec)
     g = b.groupby(["coin", "window"])
     b["ret"] = g.value.pct_change()
     b["prev_position"] = g.position.shift(1)
@@ -104,32 +111,60 @@ def record_coin_days(rec):
     return b[~b.set_index(["day", "coin"]).index.duplicated()]
 
 
-def prev_regime(b, record):
+def prev_regime(b, record, both=False):
     """A book's coin-days (`b`, lib.coin_days of its record) with the coin's regime at the previous day's close (None
     when unknown or when the record holds no previous day): THE ONE PLACE this analysis reads a coin-day's regime, from
     the record's columns (`boxes.day_regimes`; common/regime.md, the regime's contract, rule 3)."""
     at_close = pd.Series(bx.day_regimes(b, record, bx.DATA).to_numpy(), index=pd.MultiIndex.from_arrays([b.coin, b.day]))
     at_close = at_close[~at_close.index.duplicated()]
     prev = pd.MultiIndex.from_arrays([b.coin, b.day - pd.Timedelta(days=1)])
-    return pd.Series(at_close.reindex(prev).to_numpy(), index=b.index)
+    p = pd.Series(at_close.reindex(prev).to_numpy(), index=b.index)
+    if not both:
+        return p
+    return p, pd.Series(at_close.reindex(pd.MultiIndex.from_arrays([b.coin, b.day])).to_numpy(), index=b.index)
 
 
-def contributions(weights, rows, steps=STEPS, records=up.COMMON):
+def contributions(weights, rows, steps=STEPS, records=up.COMMON, entry_day=False, split_no_box=False):
     """One row per (book, coin, day): its contribution w x r / N_d, its box group, its window. N_d: the coins with a
-    portfolio return that day (combine's per_coin)."""
-    return weighted({k: (w, book_coin_days(rows[k], steps, records)) for k, w in weights.items()})
+    portfolio return that day (combine's per_coin). Options under test (off: today's convention): `weighted`'s."""
+    return weighted({k: (w, book_coin_days(rows[k], steps, records)) for k, w in weights.items()},
+                    entry_day=entry_day, split_no_box=split_no_box)
 
 
-def weighted(books):
+def first_day(coin, bar, cache={}):
+    """The coin's first day in the price file its record's regime is computed on (regime.bar_closes' source)."""
+    if (coin, bar) not in cache:
+        own = Path(bx.DATA) / f"kraken_{coin}_{bar}.csv"
+        src = own if own.exists() else Path(bx.DATA) / f"kraken_{coin}_1h.csv"
+        t = pd.to_datetime(pd.read_csv(src, usecols=["timestamp"]).timestamp, format="ISO8601", utc=True)
+        cache[(coin, bar)] = t.min().tz_localize(None).normalize()
+    return cache[(coin, bar)]
+
+
+def weighted(books, entry_day=False, split_no_box=False):
     """The contributions of books given as {key: (weight, record_coin_days)}: a portfolio version's, or one record
-    alone (weight 1: a portfolio of that strategy alone, its N_d the coins it has a return on that day)."""
+    alone (weight 1: a portfolio of that strategy alone, its N_d the coins it has a return on that day).
+    Options under test (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md; off: today's convention, the files unchanged):
+    `entry_day` (c): a coin-day with no position at the previous close and one at the day's close (an entry day) is in
+    the box of the position it opens: its side and the coin's regime at the day's close (the decision's close);
+    `split_no_box` (a): "no box" split into "warm-up" (the coin's price history at the close the box is read at, in the
+    price file of the record's bar size, shorter than the regime's full history, 475 days) and "unsettled" (otherwise)."""
     parts = []
     for k, (w, b) in books.items():
         if b is None:
             continue
         b = b.assign(key=k, weight=w)
-        side = np.where(b.prev_position > 1e-9, "long", np.where(b.prev_position < -1e-9, "short", ""))
-        b["group"] = np.where(b.regime.isna(), NO_BOX, np.where(side == "", NO_POSITION, b.regime.astype(str) + " " + side))
+        pos, reg, at = b.prev_position, b.regime, b.day - pd.Timedelta(days=1)
+        if entry_day:
+            entry = (b.prev_position.abs() <= 1e-9) & (b.position.abs() > 1e-9)
+            pos, reg = pos.where(~entry, b.position), reg.where(~entry, b.close_regime)
+            at = at.where(~entry, b.day)
+        side = np.where(pos > 1e-9, "long", np.where(pos < -1e-9, "short", ""))
+        nobox = NO_BOX
+        if split_no_box:
+            first = pd.Series([first_day(c, x) for c, x in zip(b.coin, b.bar)], index=b.index)
+            nobox = np.where((at - first).dt.days + 1 < FULL_HISTORY_DAYS, WARM_UP, UNSETTLED)
+        b["group"] = np.where(reg.isna(), nobox, np.where(side == "", NO_POSITION, reg.astype(str) + " " + side))
         b["wr"] = w * b.ret
         parts.append(b[["key", "coin", "day", "w", "group", "wr", "regime"]])
     c = pd.concat(parts, ignore_index=True)
@@ -315,14 +350,14 @@ def holding_by_coin_day(weights, rows, c, wday, weak, records=up.COMMON):
     return hcd
 
 
-def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
+def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON, entry_day=False, split_no_box=False):
     """The analysis of version `v` on its common records; with `records` a final group's name (step 12, the final
     test's report), on its final records, parts 1 to 4 only: the supply and the direction steer the next run, and the
     final coins never steer the research (the card, "Output"; combine/card.md, "The final test")."""
     research = records == up.COMMON
     p, rows, weights = version(v, steps)
     cat = {k: category_of(rows[k], steps) for k in weights}
-    c = contributions(weights, rows, steps, records)
+    c = contributions(weights, rows, steps, records, entry_day=entry_day, split_no_box=split_no_box)
     port_cd, _ = cb.per_coin(weights, rows, records)
     port = port_cd.groupby(level="day").mean().dropna()
     hold = up.holding(weights, rows, records)
@@ -349,7 +384,8 @@ def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
     res = {"version": v, "records": records, "periods": per, "check": check, "contributions": contrib, "c": c,
            "categories": cat, "weights": weights, "bars": bars, "hold": hold, "port_cd": port_cd,
            "holding_coin_days": holding_by_coin_day(weights, rows, c, wday, weak, records),
-           "supply": None, "direction": None, "on_weak_windows": None}
+           "supply": None, "direction": None, "on_weak_windows": None,
+           "groups": GROUPS_SPLIT if split_no_box else GROUPS}
     if not research:
         if out_dir is None:     # never portfolio_analysis/<v>/: it keeps the version's analysis on the portfolio coins
             raise ValueError("an analysis of final records is written in the final test's own folder (out_dir)")
@@ -484,6 +520,7 @@ def crossing(c, rowkey, colkey, rows_order, cols_order, n_coin_days):
 
 def text(res):
     per, c, check, d = res["periods"], res["c"], res["check"], res["direction"]
+    GROUPS = res.get("groups", GROUPS_DEFAULT)                  # the groups of the boxes (option (a) splits "no box")
     n = check["coin_days"]
     weak = [p for p in per if p["weak"]]
     on = "" if res["records"] == up.COMMON else f", on the final records `{res['records']}` (step 12; parts 1 to 4)"
@@ -562,7 +599,7 @@ def text(res):
         out += [f"**Box x {q.replace('_', ' ')}: tried / confirmed / paying / in the portfolio**", ""]
         out += table(["Box"] + vals, [[b] + [next(f"{r['tried']}/{r['confirmed']}/{r['paying']}/{r['in_portfolio']}"
                                                   for r in sup if r["box"] == b and r["question"] == q and r["value"] == v)
-                                             for v in vals] for b in GROUPS[:-2]]) + [""]
+                                             for v in vals] for b in GROUPS[:12]]) + [""]
 
     out += ["## 6. The direction (`common/direction.md`)", ""] + direction_text(d, res["on_weak_windows"])
     return "\n".join(out) + "\n"
@@ -573,8 +610,12 @@ def main():
     a.add_argument("version")
     a.add_argument("--out", help="write the analysis there instead of portfolio_analysis/<version>/ (a proof); "
                                  "INDEX.md is then left alone")
+    a.add_argument("--entry-day", action="store_true", help="option under test (c): an entry day in the box of the "
+                   "position it opens (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md); off: today's convention")
+    a.add_argument("--split-no-box", action="store_true", help="option under test (a): \"no box\" split into warm-up "
+                   "and unsettled (reporting only); off: today's convention")
     args = a.parse_args()
-    res = analyse(args.version, out_dir=args.out)
+    res = analyse(args.version, out_dir=args.out, entry_day=args.entry_day, split_no_box=args.split_no_box)
     print(f"{args.version}: weak windows {[p['window'] for p in res['periods'] if p['weak']]}; direction "
           f"{box_or_none(res['direction'])}; sums {res['check']}")
 

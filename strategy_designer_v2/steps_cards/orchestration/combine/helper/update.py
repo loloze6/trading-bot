@@ -86,12 +86,13 @@ def next_name():
     return f"v{max([int(m.group(1)) for v in versions() if (m := re.match(r'v(\d+)', v))] or [0]) + 1}"
 
 
-def cells(rows, keys, data=bx.DATA):
-    """Rule 1 on each candidate's common record: the rows of boxes.csv (boxes.py's reader)."""
+def cells(rows, keys, data=bx.DATA, entry_day=False):
+    """Rule 1 on each candidate's common record: the rows of boxes.csv (boxes.py's reader; `entry_day`: its option
+    under test, off by default)."""
     out = []
     for k in keys:
         r = rows[k]
-        res = bx.read_book(record_dir(r), data=data)
+        res = bx.read_book(record_dir(r), data=data, **({"entry_day": True} if entry_day else {}))
         if res is None:
             out.append({"key": k, "status": "no record on this machine"}); continue
         for (p, s), v in res["cells"].items():
@@ -204,10 +205,10 @@ def write_index_line(name, line):
     cb.write_atomic(idx, "\n".join(lines) + "\n")
 
 
-def select(keys, rows, data=bx.DATA, c=None):
+def select(keys, rows, data=bx.DATA, c=None, entry_day=False):
     """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
     boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
-    c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
+    c = cells(rows, keys, data, entry_day) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
         return c, {}, {}, {}, [f"not admitted (no record on this machine): {k}" for k in keys]
