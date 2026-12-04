@@ -87,19 +87,9 @@ def next_name():
 
 
 def cells(rows, keys, data=bx.DATA):
-    """Rule 1 on each candidate's common record: the rows of boxes.csv (boxes.py's reader)."""
-    out = []
-    for k in keys:
-        r = rows[k]
-        res = bx.read_book(record_dir(r), data=data)
-        if res is None:
-            out.append({"key": k, "status": "no record on this machine"}); continue
-        for (p, s), v in res["cells"].items():
-            out.append({"key": k, "run": r["run"], "id": r["id"], "side": r.get("side"), "regime": p, "box_side": s,
-                        **{n: (round(x, 5) if isinstance(x, float) else x) for n, x in v.items()},
-                        "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"],
-                        "days_held": res["days_held"]})
-    return pd.DataFrame(out)
+    """Rule 1 on each candidate's common record: the rows of boxes.csv, unrounded (boxes.table: what rules 1 and 2
+    read). Written rounded (boxes.for_file)."""
+    return bx.table([rows[k] for k in keys], record_dir, data)
 
 
 def coin_days(weights, rows, records=COMMON):
@@ -165,9 +155,10 @@ def at_fall(r, fall=FALL):
 
 def measure(weights, rows, records=COMMON, data=None):
     """Step 11 (and step 12 on the final records): the version against holding the same coins; ready when its Sharpe
-    is above holding's. Also, informative, its scale and yearly return at a worst fall of 20 % (at_fall)."""
+    is above holding's (`ready`, and `above_0`: its Sharpe above 0, read by step 12's bar; both on the unrounded
+    Sharpes, and taken out by the caller before the file is written, as `ready` always was). Also, informative, its scale and yearly return at a worst fall of 20 % (at_fall)."""
     if not weights:
-        return {"this version": None, HOLDING: None, "ready": False, "why": "no book admitted"}
+        return {"this version": None, HOLDING: None, "ready": False, "above_0": False, "why": "no book admitted"}
     day, over = cb.portfolio(weights, rows, records)
     by_coin = holding_coin_days(weights, rows, records, data)
     hold = by_coin.groupby(level="day").mean().dropna()
@@ -175,12 +166,13 @@ def measure(weights, rows, records=COMMON, data=None):
     day, hold = day.loc[same], hold.loc[same]
     coins = sorted({c for k in weights if (cr := cb.coin_returns(rows[k], records)) is not None
                     for c in cr.index.get_level_values("coin")})
-    v, h = cb.stats(day), cb.stats(hold)
+    sv, sh = cb.sharpe(day), cb.sharpe(hold)                  # what the verdicts read: unrounded
+    v, h = cb.stats(day), cb.stats(hold)                       # what the file shows: rounded
     return {"this version": {**v, AT_FALL: at_fall(day), "overlap_share": round(over, 4), "coins": coins,
                              "years": f"{day.index.min():%Y}-{day.index.max():%Y}"},
             HOLDING: {**h, "read_from": "the coins' daily data files, on the version's coin-days",
                       "coin_days": len(by_coin), "coin_days_without_a_close_to_close": int(by_coin.isna().sum())},
-            "ready": bool(v["sharpe"] > h["sharpe"])}
+            "ready": bool(sv > sh), "above_0": bool(sv > 0)}
 
 
 def index_line(name, sha, n_cand, n_books, m, final="not made"):
@@ -219,7 +211,7 @@ def build(name, keys, rows, data=bx.DATA):
     c, weights, boxes, crowd, log = select(keys, rows, data)
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
-    c.to_csv(out / "boxes.csv", index=False)
+    bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
         "records": "common", "candidates": list(keys), "rules": RULES,
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
@@ -228,6 +220,7 @@ def build(name, keys, rows, data=bx.DATA):
     m = {"portfolio_coins": measure(weights, rows, data=data),
          "ready_rule": f"ready when this version's Sharpe after costs is above {HOLDING} (common/data_use.md, step 11)"}
     m["ready"] = m["portfolio_coins"].pop("ready")
+    m["portfolio_coins"].pop("above_0")
     cb.write_atomic(out / "measures.json", json.dumps(m, indent=1))
     write_index_line(name, index_line(name, sha, len(keys), len(weights), {**m["portfolio_coins"], "ready": m["ready"]}))
     return weights, m
@@ -257,6 +250,7 @@ def measure_again(name, data=None):
     rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
     weights = {b["key"]: b["weight"] for b in p["books"]}
     pc = measure(weights, rows, data=data)
+    pc.pop("above_0")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     m = {"version": name, "measured_utc": cb.utc_now(), "commit": sha,
          "what": "the version's books and weights as stored in portfolio.json, measured by the measures of this commit",

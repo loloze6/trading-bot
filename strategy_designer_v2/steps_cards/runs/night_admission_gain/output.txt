@@ -1,0 +1,387 @@
+{
+ "version": "v8",
+ "candidates": 122,
+ "books": 15,
+ "as built (measures.json)": {
+  "sharpe": 2.161,
+  "at_20pct": 0.8007
+ },
+ "rebuilt here": {
+  "whole": {
+   "days": 3864,
+   "sharpe": 2.161,
+   "yearly": 0.216,
+   "worst_fall": 0.0657,
+   "calmar": 3.288,
+   "at_20pct": 0.8007,
+   "scale": 3.154
+  },
+  "first": {
+   "days": 2174,
+   "sharpe": 2.596,
+   "yearly": 0.305,
+   "worst_fall": 0.0657,
+   "calmar": 4.641,
+   "at_20pct": 1.2313,
+   "scale": 3.154
+  },
+  "second": {
+   "days": 1690,
+   "sharpe": 1.458,
+   "yearly": 0.1105,
+   "worst_fall": 0.0635,
+   "calmar": 1.741,
+   "at_20pct": 0.3832,
+   "scale": 3.288
+  }
+ },
+ "loo": {
+  "whole": {
+   "cost the portfolio": 2,
+   "of": 15
+  },
+  "first": {
+   "cost the portfolio": 4,
+   "of": 15
+  },
+  "second": {
+   "cost the portfolio": 8,
+   "of": 15
+  },
+  "first vs second half, rank correlation of the gains": {
+   "rho": -0.071,
+   "p": 0.8
+  },
+  "costing on the first half: still costing on the second": "1 of 4"
+ },
+ "greedy_whole": {
+  "removed": [
+   "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+   "001-01_rsi-high-extreme-reversal.a1_rsi-high-rev",
+   "026-03_weekend-reversal-exceeds-weekday.d3_satur"
+  ],
+  "path": [
+   {
+    "removed": "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+    "portfolio_at_20pct_before": 0.8007,
+    "removal_gains": 0.03520000000000001,
+    "books_after": 15,
+    "entered": [
+     "031-01.g1.d1_rebound-grows-with-volatility_1d"
+    ]
+   },
+   {
+    "removed": "001-01_rsi-high-extreme-reversal.a1_rsi-high-rev",
+    "portfolio_at_20pct_before": 0.8359,
+    "removal_gains": 0.023500000000000076,
+    "books_after": 15,
+    "entered": [
+     "001-01_rsi-high-extreme-reversal.a1_rsi-high-rev"
+    ]
+   },
+   {
+    "removed": "026-03_weekend-reversal-exceeds-weekday.d3_satur",
+    "portfolio_at_20pct_before": 0.8594,
+    "removal_gains": 0.020999999999999908,
+    "books_after": 15,
+    "entered": [
+     "026-04_thinner-weekend-larger-reversal.b2_heavy-"
+    ]
+   }
+  ],
+  "books": 15,
+  "at_20pct_on_whole": 0.8804
+ },
+ "greedy_first": {
+  "removed": [
+   "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+   "092-01.e1.e1.e1_long-run-pause-continues_4h",
+   "031-01.g1.g1.g1.g3_volatile-down-day-next-day-re",
+   "074-01.b1.d2_run-break-fade-steep-slide_1d",
+   "018-05_hourly-plunge-loss-before-close.b1_plunge",
+   "011-01_weekend-rise-reverses-monday.b2_weekend-r",
+   "026-03_weekend-reversal-exceeds-weekday.d3_satur"
+  ],
+  "path": [
+   {
+    "removed": "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+    "portfolio_at_20pct_before": 1.2313,
+    "removal_gains": 0.1016999999999999,
+    "books_after": 15,
+    "entered": [
+     "031-01.g1.d1_rebound-grows-with-volatility_1d"
+    ]
+   },
+   {
+    "removed": "011-01_weekend-rise-reverses-monday.b2_weekend-r",
+    "portfolio_at_20pct_before": 1.333,
+    "removal_gains": 0.02279999999999993,
+    "books_after": 14,
+    "entered": []
+   },
+   {
+    "removed": "026-03_weekend-reversal-exceeds-weekday.d3_satur",
+    "portfolio_at_20pct_before": 1.3558,
+    "removal_gains": 0.04300000000000015,
+    "books_after": 14,
+    "entered": [
+     "026-04_thinner-weekend-larger-reversal.b2_heavy-"
+    ]
+   },
+   {
+    "removed": "092-01.e1.e1.e1_long-run-pause-continues_4h",
+    "portfolio_at_20pct_before": 1.3988,
+    "removal_gains": 0.00529999999999986,
+    "books_after": 13,
+    "entered": []
+   },
+   {
+    "removed": "018-05_hourly-plunge-loss-before-close.b1_plunge",
+    "portfolio_at_20pct_before": 1.4041,
+    "removal_gains": 0.07380000000000009,
+    "books_after": 12,
+    "entered": []
+   },
+   {
+    "removed": "031-01.g1.g1.g1.g3_volatile-down-day-next-day-re",
+    "portfolio_at_20pct_before": 1.4779,
+    "removal_gains": 0.07879999999999998,
+    "books_after": 11,
+    "entered": []
+   },
+   {
+    "removed": "074-01.b1.d2_run-break-fade-steep-slide_1d",
+    "portfolio_at_20pct_before": 1.5567,
+    "removal_gains": 0.12990000000000013,
+    "books_after": 10,
+    "entered": []
+   }
+  ],
+  "books": 10,
+  "at_20pct_on_first": 1.6866
+ },
+ "seconds": 171
+}
+v8 | leave-one-out on the first half (remove every strategy whose removal gains there): removed ['030-03_heavy-flat-high-close-reverses.b1_heavy-v', '011-01_weekend-rise-reverses-monday.b2_weekend-r', '026-03_weekend-reversal-exceeds-weekday.d3_satur', '026-04_thinner-weekend-larger-reversal.b2_heavy-']; 2nd half at 20 %: rule set +38.3% (Sharpe 1.458), chosen +31.5% (Sharpe 1.316); beats in 3 of 14 (luck 0.994)
+v8 | greedy on the first half: removed ['030-03_heavy-flat-high-close-reverses.b1_heavy-v', '092-01.e1.e1.e1_long-run-pause-continues_4h', '031-01.g1.g1.g1.g3_volatile-down-day-next-day-re', '074-01.b1.d2_run-break-fade-steep-slide_1d', '018-05_hourly-plunge-loss-before-close.b1_plunge', '011-01_weekend-rise-reverses-monday.b2_weekend-r', '026-03_weekend-reversal-exceeds-weekday.d3_satur']; 2nd half at 20 %: rule set +38.3% (Sharpe 1.458), chosen +38.7% (Sharpe 1.412); beats in 6 of 14 (luck 0.788)
+v8 | greedy on the whole period (saw the second half: not a fair test): removed ['030-03_heavy-flat-high-close-reverses.b1_heavy-v', '001-01_rsi-high-extreme-reversal.a1_rsi-high-rev', '026-03_weekend-reversal-exceeds-weekday.d3_satur']; 2nd half at 20 %: rule set +38.3% (Sharpe 1.458), chosen +40.9% (Sharpe 1.509); beats in 8 of 14 (luck 0.395)
+                                             key  weight  gain_whole  gain_first  gain_second
+030-03_heavy-flat-high-close-reverses.b1_heavy-v  0.1000     -0.0352     -0.1017      -0.0086
+026-03_weekend-reversal-exceeds-weekday.d3_satur  0.1000     -0.0159     -0.0351       0.0055
+011-01_weekend-rise-reverses-monday.b2_weekend-r  0.1000      0.0041     -0.0180       0.0231
+001-01_rsi-high-extreme-reversal.a1_rsi-high-rev  0.1000      0.0090      0.0125      -0.0200
+026-04_thinner-weekend-larger-reversal.b2_heavy-  0.2000      0.0135     -0.0093       0.0393
+031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend  0.1000      0.0135      0.0179      -0.0126
+      074-01.b1.d2_run-break-fade-steep-slide_1d  0.2000      0.0261      0.0729      -0.0641
+077-01.b1_choppy-agitated-width-graded-rebound_1  0.3333      0.0263      0.0488       0.0212
+067-02.b1.b1.d3_calm-choppy-month-rise-continues  0.1111      0.0265      0.0183      -0.0008
+031-01.g1.g1.g1.g3_volatile-down-day-next-day-re  0.1250      0.0273      0.0354       0.0133
+   031-01.g1_weekly-gains-carry-into-saturday_1d  0.1000      0.0297      0.0453       0.0252
+011-01_weekend-rise-reverses-monday.b2_weekend-r  0.1000      0.0505      0.0841      -0.0074
+032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-  0.1000      0.0777      0.1678      -0.0002
+018-05_hourly-plunge-loss-before-close.b1_plunge  0.1000      0.0894      0.1697      -0.0163
+     092-01.e1.e1.e1_long-run-pause-continues_4h  0.1000      0.0947      0.1576       0.0435
+{
+ "version": "v10",
+ "candidates": 126,
+ "books": 16,
+ "as built (measures.json)": {
+  "sharpe": 2.154,
+  "at_20pct": 0.787
+ },
+ "rebuilt here": {
+  "whole": {
+   "days": 3864,
+   "sharpe": 2.154,
+   "yearly": 0.2194,
+   "worst_fall": 0.0671,
+   "calmar": 3.269,
+   "at_20pct": 0.787,
+   "scale": 3.067
+  },
+  "first": {
+   "days": 2174,
+   "sharpe": 2.582,
+   "yearly": 0.3062,
+   "worst_fall": 0.0671,
+   "calmar": 4.562,
+   "at_20pct": 1.1901,
+   "scale": 3.067
+  },
+  "second": {
+   "days": 1690,
+   "sharpe": 1.473,
+   "yearly": 0.1162,
+   "worst_fall": 0.0648,
+   "calmar": 1.793,
+   "at_20pct": 0.3947,
+   "scale": 3.213
+  }
+ },
+ "loo": {
+  "whole": {
+   "cost the portfolio": 6,
+   "of": 16
+  },
+  "first": {
+   "cost the portfolio": 7,
+   "of": 16
+  },
+  "second": {
+   "cost the portfolio": 7,
+   "of": 16
+  },
+  "first vs second half, rank correlation of the gains": {
+   "rho": 0.012,
+   "p": 0.965
+  },
+  "costing on the first half: still costing on the second": "4 of 7"
+ },
+ "greedy_whole": {
+  "removed": [
+   "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+   "031-01.g1.d1_rebound-grows-with-volatility_1d",
+   "001-01_rsi-high-extreme-reversal.a1_rsi-high-rev",
+   "026-03_weekend-reversal-exceeds-weekday.d3_satur"
+  ],
+  "path": [
+   {
+    "removed": "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+    "portfolio_at_20pct_before": 0.787,
+    "removal_gains": 0.040099999999999913,
+    "books_after": 16,
+    "entered": [
+     "031-01.g1.d1_rebound-grows-with-volatility_1d"
+    ]
+   },
+   {
+    "removed": "001-01_rsi-high-extreme-reversal.a1_rsi-high-rev",
+    "portfolio_at_20pct_before": 0.8271,
+    "removal_gains": 0.0475000000000001,
+    "books_after": 16,
+    "entered": [
+     "001-01_rsi-high-extreme-reversal.a1_rsi-high-rev"
+    ]
+   },
+   {
+    "removed": "026-03_weekend-reversal-exceeds-weekday.d3_satur",
+    "portfolio_at_20pct_before": 0.8746,
+    "removal_gains": 0.0018999999999999018,
+    "books_after": 16,
+    "entered": [
+     "026-04_thinner-weekend-larger-reversal.b2_heavy-"
+    ]
+   },
+   {
+    "removed": "031-01.g1.d1_rebound-grows-with-volatility_1d",
+    "portfolio_at_20pct_before": 0.8765,
+    "removal_gains": 0.008100000000000107,
+    "books_after": 16,
+    "entered": [
+     "031-01.g1.d3_deeper-wide-day-fall-rebounds-more_"
+    ]
+   }
+  ],
+  "books": 16,
+  "at_20pct_on_whole": 0.8846
+ },
+ "greedy_first": {
+  "removed": [
+   "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+   "103-02.g1.d1.b1_wide-day-lift-more-coins_1d",
+   "092-01.e1.e1.e1_long-run-pause-continues_4h",
+   "031-01.g1.g1.g1.g3_volatile-down-day-next-day-re",
+   "074-01.b1.d2_run-break-fade-steep-slide_1d",
+   "018-05_hourly-plunge-loss-before-close.b1_plunge",
+   "011-01_weekend-rise-reverses-monday.b2_weekend-r",
+   "026-03_weekend-reversal-exceeds-weekday.d3_satur"
+  ],
+  "path": [
+   {
+    "removed": "030-03_heavy-flat-high-close-reverses.b1_heavy-v",
+    "portfolio_at_20pct_before": 1.1901,
+    "removal_gains": 0.11680000000000001,
+    "books_after": 16,
+    "entered": [
+     "031-01.g1.d1_rebound-grows-with-volatility_1d"
+    ]
+   },
+   {
+    "removed": "011-01_weekend-rise-reverses-monday.b2_weekend-r",
+    "portfolio_at_20pct_before": 1.3069,
+    "removal_gains": 0.045600000000000085,
+    "books_after": 15,
+    "entered": []
+   },
+   {
+    "removed": "026-03_weekend-reversal-exceeds-weekday.d3_satur",
+    "portfolio_at_20pct_before": 1.3525,
+    "removal_gains": 0.045299999999999896,
+    "books_after": 15,
+    "entered": [
+     "026-04_thinner-weekend-larger-reversal.b2_heavy-"
+    ]
+   },
+   {
+    "removed": "092-01.e1.e1.e1_long-run-pause-continues_4h",
+    "portfolio_at_20pct_before": 1.3978,
+    "removal_gains": 0.0026000000000001577,
+    "books_after": 14,
+    "entered": []
+   },
+   {
+    "removed": "018-05_hourly-plunge-loss-before-close.b1_plunge",
+    "portfolio_at_20pct_before": 1.4004,
+    "removal_gains": 0.06409999999999982,
+    "books_after": 13,
+    "entered": []
+   },
+   {
+    "removed": "031-01.g1.g1.g1.g3_volatile-down-day-next-day-re",
+    "portfolio_at_20pct_before": 1.4645,
+    "removal_gains": 0.11870000000000003,
+    "books_after": 12,
+    "entered": []
+   },
+   {
+    "removed": "074-01.b1.d2_run-break-fade-steep-slide_1d",
+    "portfolio_at_20pct_before": 1.5832,
+    "removal_gains": 0.14959999999999996,
+    "books_after": 11,
+    "entered": []
+   },
+   {
+    "removed": "103-02.g1.d1.b1_wide-day-lift-more-coins_1d",
+    "portfolio_at_20pct_before": 1.7328,
+    "removal_gains": 0.006800000000000139,
+    "books_after": 11,
+    "entered": [
+     "103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d"
+    ]
+   }
+  ],
+  "books": 11,
+  "at_20pct_on_first": 1.7396
+ },
+ "seconds": 112
+}
+v10 | leave-one-out on the first half (remove every strategy whose removal gains there): removed ['030-03_heavy-flat-high-close-reverses.b1_heavy-v', '031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend', '001-01_rsi-high-extreme-reversal.a1_rsi-high-rev', '067-02.b1.b1.d3_calm-choppy-month-rise-continues', '011-01_weekend-rise-reverses-monday.b2_weekend-r', '026-03_weekend-reversal-exceeds-weekday.d3_satur', '026-04_thinner-weekend-larger-reversal.b2_heavy-']; 2nd half at 20 %: rule set +39.5% (Sharpe 1.473), chosen +35.3% (Sharpe 1.331); beats in 4 of 14 (luck 0.971)
+v10 | greedy on the first half: removed ['030-03_heavy-flat-high-close-reverses.b1_heavy-v', '103-02.g1.d1.b1_wide-day-lift-more-coins_1d', '092-01.e1.e1.e1_long-run-pause-continues_4h', '031-01.g1.g1.g1.g3_volatile-down-day-next-day-re', '074-01.b1.d2_run-break-fade-steep-slide_1d', '018-05_hourly-plunge-loss-before-close.b1_plunge', '011-01_weekend-rise-reverses-monday.b2_weekend-r', '026-03_weekend-reversal-exceeds-weekday.d3_satur']; 2nd half at 20 %: rule set +39.5% (Sharpe 1.473), chosen +34.6% (Sharpe 1.379); beats in 5 of 14 (luck 0.91)
+v10 | greedy on the whole period (saw the second half: not a fair test): removed ['030-03_heavy-flat-high-close-reverses.b1_heavy-v', '031-01.g1.d1_rebound-grows-with-volatility_1d', '001-01_rsi-high-extreme-reversal.a1_rsi-high-rev', '026-03_weekend-reversal-exceeds-weekday.d3_satur']; 2nd half at 20 %: rule set +39.5% (Sharpe 1.473), chosen +42.2% (Sharpe 1.51); beats in 8 of 14 (luck 0.395)
+                                             key  weight  gain_whole  gain_first  gain_second
+030-03_heavy-flat-high-close-reverses.b1_heavy-v  0.1000     -0.0401     -0.1168      -0.0083
+011-01_weekend-rise-reverses-monday.b2_weekend-r  0.1000     -0.0158     -0.0544       0.0341
+001-01_rsi-high-extreme-reversal.a1_rsi-high-rev  0.1000     -0.0131     -0.0243      -0.0232
+026-03_weekend-reversal-exceeds-weekday.d3_satur  0.1000     -0.0101     -0.0243       0.0054
+067-02.b1.b1.d3_calm-choppy-month-rise-continues  0.1000     -0.0058     -0.0307      -0.0029
+031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend  0.1000     -0.0026     -0.0091      -0.0130
+026-04_thinner-weekend-larger-reversal.b2_heavy-  0.2000      0.0074     -0.0090       0.0391
+      074-01.b1.d2_run-break-fade-steep-slide_1d  0.2000      0.0254      0.0696      -0.0379
+     103-02.g1.d1.b1_wide-day-lift-more-coins_1d  0.1000      0.0278      0.0369       0.0320
+031-01.g1.g1.g1.g3_volatile-down-day-next-day-re  0.1250      0.0279      0.0362       0.0007
+011-01_weekend-rise-reverses-monday.b2_weekend-r  0.1000      0.0299      0.0483      -0.0101
+077-01.b1_choppy-agitated-width-graded-rebound_1  0.3333      0.0302      0.0546       0.0212
+   031-01.g1_weekly-gains-carry-into-saturday_1d  0.1000      0.0333      0.0507       0.0250
+032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-  0.1000      0.0845      0.1791       0.0074
+018-05_hourly-plunge-loss-before-close.b1_plunge  0.1000      0.0906      0.1700      -0.0269
+     092-01.e1.e1.e1_long-run-pause-continues_4h  0.1000      0.0931      0.1529       0.0430

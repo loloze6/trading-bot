@@ -109,9 +109,9 @@ def run_book(r, plan, python, coin_list=None, data=coins.DATA):
 
 
 def bar_met(m):
-    """The workflow's bar (information, not a decision): Sharpe above 0 and above holding's."""
-    v, h = m["this version"], m[up.HOLDING]
-    return bool(v and h and v["sharpe"] > 0 and v["sharpe"] > h["sharpe"])
+    """The workflow's bar (information, not a decision): Sharpe above 0 and above holding's, read on the unrounded
+    Sharpes (step 11's measure: `above_0`, `ready`), never on the rounded ones the file shows."""
+    return bool(m.get("this version") and m.get(up.HOLDING) and m.get("above_0") and m.get("ready"))
 
 
 # --- the report (the card, "The final test") ---------------------------------------------------------------------
@@ -234,11 +234,12 @@ def final_test(version, python, run_book=run_book, coin_list=None, data=None):
     ran = {k: run_book(rows[k], found[k][0], python, coin_list) for k in weights}
     bars = any(ran.values())
     m = up.measure(weights, rows, g, data) if bars else {"this version": None, up.HOLDING: None}
-    m.pop("ready", None)
+    met = bar_met(m)
+    m.pop("ready", None); m.pop("above_0", None)
     out = MARKS / g
     an = ap.analyse(version, steps=cb.STEPS, out_dir=out / "analysis", records=g) if bars else None
     rec.update({"status": "done", "finished_utc": cb.utc_now(), "coins_with_bars": ran, "result": m,
-                "workflow_bar": {"rule": BAR, "met": bar_met(m), "decides": "nothing: information"},
+                "workflow_bar": {"rule": BAR, "met": met, "decides": "nothing: information"},
                 "says": DECIDES,
                 "report": {"final_coins": portfolio_checks(weights, rows, g, data) if bars else None,
                            "portfolio_coins": portfolio_checks(weights, rows, up.COMMON, data),
