@@ -2,7 +2,7 @@
 
 (`00_plan.md`, stage 4. Words: `03_operations.md` (a run, a start, a clean stop, a hard stop), `02_paper_mode.md`,
 `02_records.md`.)
-Status: **specification approved by the operator, decision by decision** (2026-12-04: D1 to D11). Build: to do.
+Status: **specification approved by the operator, decision by decision** (2026-12-04: D1 to D11). Build: **done 2026-12-04, not yet installed on a host** (section "Build" below).
 
 ## Business objective, one question
 **Where does the bot run so that it is always on, restarts by itself after a crash or a reboot, tells the operator
@@ -280,6 +280,29 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 
 **The daily check (the operator, about 2 minutes):** `status`, its output sent to the designer's session for reading.
 **The end:** `systemctl stop` (a clean stop), then the proof and the report (a section of this card).
+
+## Build (2026-12-04, branch `live-prep-hosting`; new files only, nothing existing changed)
+| File | What | Proof | Not proven |
+|---|---|---|---|
+| `deploy/trading_bot/install.sh` | D3 to D9: packages, UTC and network time, user `bot`, sparse code at `/opt/trading-bot`, venv, `/etc/trading-bot/` templates (`kraken.env` and `healthcheck.env` 0640 root:bot), units, `ufw`, automatic security updates without reboot, the `status` command | run twice in a **Debian 13 container** (fresh, real `apt`, real `pip` on Python 3.13, real sparse clone from git): all 9 steps; a filled `kraken.env` and an edited `run.env` kept on the second run; owners and modes as specified; `shellcheck` clean; `bash -n` | `timedatectl`, `systemctl`, `ufw` were stubs (a container has no systemd): their effect (UTC, firewall rules, timer enabled, `Automatic-Reboot` read by apt) is untested; the real install on netcup is untested; the clone from GitHub with the deploy key is untested (the test cloned a local path) |
+| `trading-bot.service` | D4 | `systemd-analyze verify` on the installed units in the container: no message. `StartLimitBurst=3` within `StartLimitIntervalSec=3600`: the first start counts, so the 3rd failure is not restarted (systemd.unit semantics, read, not run). The bot refused without a key as user `bot` with exit 1; SIGTERM during the warm-up (real `main.py`, fake Kraken): exit 0, `run.lock` removed | the restart limit, `kill -9`, reboot and `SIGTERM` by systemd: to be seen on the host (D11, check 8) |
+| `healthcheck.sh`, `trading-bot-healthcheck.service`, `.timer` | D7 | against a local HTTP server: summary 0 min old: 1 request; 89 min: 1 request; 100 min: none; missing file, empty `HC_URL`: none; server down: exit 7 (the unit shows failed). `last_signal` written only after a success | the timer's firing and healthchecks.io itself |
+| `status.sh` | D8, read only | run on the simulated run (below): service line skipped (no systemd); last cycle, seconds after the hour, hours missing (one hour removed from a copy: "1 missing"), cycles, account, errors from the log, alert time, disk, memory, reboot flag, then `summary.md` | the systemd lines (`Active since`, `Restarts`) |
+| `RUNBOOK.md` | the guided session, tests by day, daily check, phone, update, new run | not run by an operator | every Windows, netcup, Kraken, GitHub, healthchecks.io and Termius screen is described from knowledge, not seen |
+| `portfolios/v8_21coins/` | D10, written by `portfolio_from_research.py v8` with the 21 coins | its 15 strategy configs are **byte-identical** to `v8_12coins/strategies/` (15 of 15 `cmp`); `portfolio.json` differs by the 9 added coins only | |
+| `04_hosting/status_proof_run.py` | the simulated run used above | `portfolios/v8_21coins`, 315 of 315 instances warmed, 4 cycles on a simulated clock (local hourly files), account 100 | |
+
+**Proofs with counts.** Bot suite `tests/test_live_portfolio.py`, unchanged code: 36 passed here (full repository). In the host-shaped clone (container): 35 passed, 1 deselected (`test_a_small_run_reproduces_the_research` needs the research's files, 12 GB, not on the host). Proof `portfolio_proof.py RUN paper` run **in that clone, as user `bot`**, on the simulated run: 84 of 84 records identical, latest decision 3 s after its hour, 0 hours missing: PASS (12 min for 4 cycles).
+
+**Findings that changed the build (what the host really needs):**
+- The bot imports `strategy-research/tools/recorder` (`data/fetchers/whale_footprint_fetcher.py`): without it `main.py` fails at start (`No module named 'recorder'`). The code on the host is therefore `trading-bot/`, `deploy/`, `strategy-research/tools/recorder/` and `/config/`, the research windows file, and from `local_data/` only the BTC and ETH hourly and daily files and `coverage.yaml` (about 45 MB with the code; the spec said 25 MB).
+- The bot's log is not `live_runs/<run>/run.log` (no such file exists in `paper`): it is `trading-bot/logs/portfolio_paper.log` (warnings and errors, UTC lines); `status` reads that one.
+- `git` refuses the root-owned `/opt/trading-bot` for user `bot`, so the session's commit record would have been empty: `install.sh` sets `safe.directory` (checked: after, `git rev-parse` works as `bot`).
+- The alert's timer is `OnCalendar=*:00/15` (every quarter hour), simpler than boot-relative timers.
+
+**Departures from the specification:** the log file above (not `run.log`); the code set above (more than "only `trading-bot/` and `deploy/`", so that the bot starts and its tests run); the host runs 35 of the file's 36 tests (one deselected); `systemctl enable --now trading-bot` is a runbook step, not done by `install.sh` (the bot is not started before the key). Added without being in the spec: `MPLCONFIGDIR` in the unit (matplotlib warns about the missing home folder of `bot`).
+
+**Not tested end to end:** the whole chain on a real netcup Debian 13 (systemd, firewall, timer, reboot); GitHub access with the deploy key; Kraken from the host (`live_check` there is check 1); the alert email. All are D11 checks on the host.
 
 ## Decisions
 | Date | Decision | By | Why |

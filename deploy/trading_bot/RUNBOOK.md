@@ -319,7 +319,7 @@ Then the proof for the first session (the clean stop is recorded in its summary)
 ```
 cd /opt/trading-bot/trading-bot && sudo -u bot ../venv/bin/python live/proof/portfolio_proof.py live_runs/connectivity_v8_21coins paper
 ```
-You should see: lines for each check and a last line `PASS`. 📤
+It takes about 12 minutes (it replays every decision). You should see: lines for each check and a last line `PASS`. 📤
 
 **T-d. A crash (`kill -9`: the bot is killed without a chance to stop):**
 ```
