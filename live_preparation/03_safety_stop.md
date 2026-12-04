@@ -64,6 +64,16 @@ same either way.
 | D. Refusal | `stop_fall` 0, 1, −0.1, "x" | refused at start, the cause named |
 | E. `SIGTERM` and the lock | a `paper` run on the simulated clock (the stage 2 test) sent `SIGTERM`; a second start of the same run while the first holds the lock | a clean stop; the second refused |
 
+## The proof, run (2026-12-04; `safety_stop_proof/safety_stop_proof.py` runs, `compare.py` compares, `result.json`)
+The size's proof run (v8, 12 coins, window w30, 180 instances, 10,000 USD); its worst fall in the window: 3.9 %.
+| Test | Result | Verdict |
+|---|---|---|
+| A. without `stop_fall`, against the same run before this change | 199 of 201 files identical; differ: `session.json` (start time, commit), `summary.md` (run's name) | pass |
+| B. `stop_fall` 0.01 | tripped at 2025-09-22 01:00, the first hour the account's fall reached 1 % (1.04 % below its highest, 10,140.37); every hour before identical to A; at that hour every coin's target 0 and every position 0 after the closing orders; `stopped.json` written; `summary.md` says so | pass |
+| C. `stop_fall` 0.05 (above the worst fall) | 198 of 201 files identical to A; differ: the run's copy of `portfolio.json` (it carries `stop_fall`), `session.json`, `summary.md`; added: `highest.json` | pass |
+| D. refusals | `stop_fall` 0, 1, −0.1, "x", true, null refused, the cause named (tests) | pass |
+| E. `SIGTERM`, the lock, `paper` | a `paper` run sent `SIGTERM` stops cleanly and removes its lock; a lock held by a live process refuses a second one, a dead one's is taken over; a `paper` run trips at the expected cycle and its restart is refused (tests) | pass |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
