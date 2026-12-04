@@ -1,6 +1,7 @@
 103-01.g1.b1_range-multiple-lift-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 103-01.g2.d1.b1.e1_calm-chop-pullback-after-gain_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 103-01.g2.d1.b1_wide-cluster-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d: 2 ideas (2 explorations)
 103-01.g2.d1.e1.e1.d2_wide-low-close-after-slide_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d: 2 ideas (2 explorations)
 103-01.g2.d1.e1_calm-chop-widening-two-day-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)

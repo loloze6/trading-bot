@@ -1,6 +1,7 @@
 103-01.g1.b1_range-multiple-lift-more-coins_1d: not profitable enough [Sharpe 0.5195; Sharpe minus holding's Sharpe 0.341; Calmar 0.2539]
 103-01.g2.d1.b1.e1_calm-chop-pullback-after-gain_1d: not profitable enough [Sharpe -0.2923; Sharpe minus holding's Sharpe -0.4708; Calmar -0.2357]
 103-01.g2.d1.b1_wide-cluster-more-coins_1d: profitable enough [Sharpe 1.137; Sharpe minus holding's Sharpe 0.9582; Calmar 1.473]
+103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d: not profitable enough [Sharpe 0.6049; Sharpe minus holding's Sharpe 0.4265; Calmar 0.4534]
 103-01.g2.d1.e1.e1.d2_wide-low-close-after-slide_1d: not profitable enough [Sharpe -0.049; Sharpe minus holding's Sharpe -0.2275; Calmar -0.1629]
 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d: not profitable enough [Sharpe 0.4921; Sharpe minus holding's Sharpe 0.3136; Calmar 0.2253]
 103-01.g2.d1.e1_calm-chop-widening-two-day-lift_1d: profitable enough [Sharpe 0.975; Sharpe minus holding's Sharpe 0.7965; Calmar 0.9345]
