@@ -22,6 +22,7 @@ WorkingDirectory=/opt/trading-bot/trading-bot
 EnvironmentFile=/etc/trading-bot/run.env
 EnvironmentFile=/etc/trading-bot/kraken.env
 Environment=PYTHONUNBUFFERED=1
+Environment=MPLCONFIGDIR=/tmp/matplotlib-bot
 ExecStart=/opt/trading-bot/venv/bin/python main.py run_portfolio --portfolio ${PORTFOLIO} --run ${RUN_NAME} --mode ${MODE}
 Restart=on-failure
 RestartSec=60
