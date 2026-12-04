@@ -192,4 +192,4 @@ every book's box in the portfolio. If (a) is adopted: the options' code is on th
 `common/contribution.md` first, and rerunning the analyses (the operator's go; shared code under `steps_cards/`, not
 `trading-bot/`).
 
-**Cards' tests:** see the last line.
+**Cards' tests:** `VENV_PYTHON -m pytest -q strategy_designer_v2/steps_cards` on this branch: **345 passed** (7 min 39 s; 343 before, plus the two hand-made tests of the options: `test_boxes.py`, `test_analyse_portfolio.py`). Venv `/home/user/venv` created from `trading-bot/requirements.txt`. Nothing refused by a permission check; nothing in `trading-bot/`, `combine/portfolios/` or `portfolio_analysis/<v>/` written; no final coin, no holdout file read.
