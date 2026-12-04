@@ -47,8 +47,8 @@ change proposed now.
 | D2 | The host's size | **decided**: netcup VPS 500 G12.5, 4 GB, 9.58 EUR a month |
 | D3 | The system and the install | **decided**: Debian 13, one install command, a read-only GitHub key, the phone as backup |
 | D4 | Restart after a crash or a reboot | **decided**: systemd; restarted after a crash, at most 3 times an hour |
-| D5 | The key | in discussion |
-| D6 | Access to the host | to discuss |
+| D5 | The key | **decided**: read-only, in a protected file on the host |
+| D6 | Access to the host | in discussion |
 | D7 | Alerts | to discuss |
 | D8 | Seeing the state | to discuss |
 | D9 | Updates | to discuss |
@@ -144,6 +144,23 @@ change.
 | Restart at boot only | a crash between reboots leaves the bot down until seen |
 | Restart without limit | a bot failing at each start would loop unseen |
 
+### D5. The Kraken key (decided)
+| Point | Choice |
+|---|---|
+| The key for `paper` | a Kraken Futures API key, **read only**, withdrawal: no access; made by the operator on Kraken Futures' website |
+| Restricted to the host | if Kraken's form offers to limit the key to an IP address: the host's address (not known whether Kraken Futures offers it) |
+| Where | `/etc/trading-bot/kraken.env` (owner root, group `bot`, mode 0640), two lines `KRAKEN_FUTURES_API_KEY=` and `KRAKEN_FUTURES_API_SECRET=`, the variables `live/kraken.py` reads; loaded by the service (`EnvironmentFile=`) |
+| How it gets there | pasted by the operator in a text editor on the host during the guided session; never on a command line (the shell keeps its history) |
+| Never | in git, in a chat, in an email, in a log (the bot never writes it) |
+| If it leaks | deleted on Kraken's website (it stops at once), a new one pasted, the bot restarted |
+| Stage 6 | a trading key, never withdrawal, replaces it; the read-only key deleted |
+
+| Option | Why not |
+|---|---|
+| In `run.env` or the service file | easier to print by mistake (`systemctl show` prints a service's settings) |
+| A full-access key now | `paper` only reads |
+| A password manager on the host | heavy for two lines; the protected file is enough |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -153,3 +170,4 @@ change.
 | 2026-12-04 | D1 and D2 changed: netcup, Europe, VPS 500 G12.5 (4 GB), 9.58 EUR a month; ordered | the operator | the reviews and terms read; Hetzner's price (21.59 EUR) "4 times what we planned"; the order placed |
 | 2026-12-04 | D3: Debian 13, one install command in a guided session, a read-only GitHub key, the phone as backup | the operator | "Yes" |
 | 2026-12-04 | D4: systemd service, restarted after a crash at most 3 times an hour, then an alert | the operator | "Yes" |
+| 2026-12-04 | D5: a read-only Kraken Futures key in a protected file on the host | the operator | "Yes" |
