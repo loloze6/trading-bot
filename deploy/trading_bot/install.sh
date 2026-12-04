@@ -44,11 +44,18 @@ else
 fi
 
 say "4/9 The code's folders"
-# Only trading-bot/ and deploy/ are checked out, without the research data (local_data/), except the two hourly
-# files the bot's own tests read (BTC and ETH, 22 MB): the stage 3 tests are rerun on the host (D11, check 8).
+# Only trading-bot/ and deploy/ are checked out, plus two small folders the bot imports (strategy-research/tools/recorder,
+# 0.5 MB, read by data/fetchers/whale_footprint_fetcher.py; strategy-research/config). The research data (local_data/,
+# 180 MB) stays out, except the two hourly files the bot's own tests read (BTC and ETH, 22 MB): the stage 3 tests are
+# rerun on the host (D11, check 8).
 git -C "$CODE" sparse-checkout set --no-cone \
     '/trading-bot/' '!/trading-bot/local_data/' \
-    '/trading-bot/local_data/kraken_BTCUSD_1h.csv' '/trading-bot/local_data/kraken_ETHUSD_1h.csv' '/deploy/'
+    '/trading-bot/local_data/kraken_BTCUSD_1h.csv' '/trading-bot/local_data/kraken_ETHUSD_1h.csv' \
+    '/strategy-research/tools/recorder/' '/strategy-research/config/' '/deploy/'
+# Updates by `git pull` as root use the read-only deploy key made in the bootstrap.
+if [ -f "$ETC/deploy_key" ]; then
+    git -C "$CODE" config core.sshCommand "ssh -i $ETC/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+fi
 # The code belongs to root (an update is done by the administrator); the bot writes only its run folders and its log.
 install -d -o "$BOT_USER" -g "$BOT_USER" -m 0755 "$BOT_DIR/live_runs" "$BOT_DIR/logs"
 
