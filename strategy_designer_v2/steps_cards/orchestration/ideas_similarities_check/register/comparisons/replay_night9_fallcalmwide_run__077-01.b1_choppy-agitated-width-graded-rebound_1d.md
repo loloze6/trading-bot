@@ -1,11 +1,12 @@
 # 077-01.b1_choppy-agitated-width-graded-rebound_1d (replay_night9_fallcalmwide_run, 1d, paying): what it shares with the paying books
 
-- Nearest relative: 077-03.d1_choppy-agitated-low-close-rebound_1d (replay_night9_fallcalmwide_run, 1d): share explained 0.59, same period, direction +, what is left +0.0024 % per period (t 1.24), on 1d, 2898 days in common
-- Nearest held book (paying, or in the portfolio): 077-03.d1_choppy-agitated-low-close-rebound_1d (replay_night9_fallcalmwide_run, 1d): share explained 0.59, same period, direction +, what is left +0.0024 % per period (t 1.24), on 1d, 2898 days in common
+- Nearest relative: 076-02.b1_wide-day-low-close-rebound_1d (loop20261203b_r01_run, 1d): share explained 0.77, same period, direction +, what is left +0.0022 % per period (t 1.49), on 1d, 2898 days in common
+- Nearest held book (paying, or in the portfolio): 076-02.b1_wide-day-low-close-rebound_1d (loop20261203b_r01_run, 1d): share explained 0.77, same period, direction +, what is left +0.0022 % per period (t 1.49), on 1d, 2898 days in common
 - Against holding its coins: share explained 0.07, same period, direction +, what is left +0.0085 % per period (t 2.94), on 1d, 2898 days in common
 
 | Other held book | Run | Bar | Timeframe | Days in common | Share explained | Who leads | Direction | What is left per period (t) |
 |---|---|---|---|---|---|---|---|---|
+| 076-02.b1_wide-day-low-close-rebound_1d | loop20261203b_r01_run | 1d | 1d | 2898 | 0.77 | same period | + | +0.0022 % (1.49) |
 | 077-03.d1_choppy-agitated-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.59 | same period | + | +0.0024 % (1.24) |
 | 077-01_choppy-agitated-wide-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.56 | same period | + | +0.0048 % (2.38) |
 | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.20 | same period | + | +0.0063 % (2.33) |
