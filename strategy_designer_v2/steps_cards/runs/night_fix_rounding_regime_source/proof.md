@@ -34,3 +34,10 @@ Against the stored versions (AFTER; `portfolio.json` and `measures.json` by thei
 | v11 | analysis/supply.csv | yes |  |
 | v11 | analysis/direction.json | yes |  |
 | v11 | analysis/analysis.md | yes |  |
+
+The differences against the stored versions, named: v8's `measures.json` lacks only the `final_test` block step 12
+added later; v8's and v10's `supply.csv`, `analysis.md` and `direction.json` (`kinds` only: their cells' counts) count
+the ideas tried since they were analysed (1,548 and 1,688 then, 1,715 tonight: columns `tried`, `confirmed`, `paying`
+only); the twelve boxes' need, supply and score, the box and the ranking: identical. v11: every file identical.
+BEFORE: the code at the branch's start (`night-test-entry-day-box`, 48b066d7436), by `runs/night_test_entry_day_box/
+rebuild.py`; AFTER: this branch's code with both fixes, by `runs/night_fix_rounding_regime_source/rebuild.py`.
