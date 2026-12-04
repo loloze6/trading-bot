@@ -150,10 +150,17 @@ def portfolio(weights, rows, records=""):
     return coin_day.groupby(level="day").mean().dropna(), over
 
 
+def sharpe(r):
+    """The yearly Sharpe of daily returns, unrounded: what a rule compares (stats shows it rounded)."""
+    r = r.fillna(0.0)
+    return r.mean() / r.std() * np.sqrt(365)
+
+
 def stats(r):
+    """The measures as a file shows them (rounded for a reader; a rule reads `sharpe`, unrounded)."""
     r = r.fillna(0.0)
     c = (1 + r).cumprod(); fall = float((1 - c / c.cummax()).max()); yearly = c.iloc[-1] ** (365 / len(r)) - 1
-    return {"days": len(r), "sharpe": round(r.mean() / r.std() * np.sqrt(365), 3), "yearly": round(yearly, 4),
+    return {"days": len(r), "sharpe": round(sharpe(r), 3), "yearly": round(yearly, 4),
             "worst_fall": round(fall, 4), "calmar": round(yearly / fall, 3) if fall else None}
 
 

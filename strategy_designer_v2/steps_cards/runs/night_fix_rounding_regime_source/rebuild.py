@@ -38,6 +38,7 @@ for v in args.versions:
     m = {"portfolio_coins": up.measure(weights, rows),
          "ready_rule": f"ready when this version's Sharpe after costs is above {up.HOLDING} (common/data_use.md, step 11)"}
     m["ready"] = m["portfolio_coins"].pop("ready")
+    m["portfolio_coins"].pop("above_0", None)              # since fix (1): step 12's verdict, not in the file
     (out / "measures.json").write_text(json.dumps(m, indent=1))
     pv = {**p, "books": [{"key": b["key"], "weight": b["weight"]} for b in p["books"]]}
     A.version = lambda _v, steps=STEPS, pv=pv: (pv, rows, {b["key"]: b["weight"] for b in pv["books"]})

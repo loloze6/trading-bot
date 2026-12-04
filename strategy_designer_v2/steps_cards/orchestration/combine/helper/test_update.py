@@ -315,7 +315,10 @@ def test_the_final_test_finds_each_plan_as_step_9_and_reports_and_leaves_the_dec
     saved = json.loads(ft.mark(COINS).read_text())
     assert saved["says"] == "result; the operator decides go or no-go" and "go" not in saved
     assert saved["decision"] == {"go_or_no_go": None, "by": None, "date": None, "why": None}
-    assert saved["workflow_bar"]["met"] == ft.bar_met(saved["result"]) and saved["workflow_bar"]["decides"].startswith("nothing")
+    v, h = saved["result"]["this version"], saved["result"][up.HOLDING]                   # far from the edge: the
+    assert saved["workflow_bar"]["met"] == (v["sharpe"] > 0 and v["sharpe"] > h["sharpe"])   # shown values agree
+    assert "ready" not in saved["result"] and "above_0" not in saved["result"]                # the verdicts: not stored
+    assert saved["workflow_bar"]["decides"].startswith("nothing")
     keys = [k for k, _, _ in ft.cp.MEASURES]
     for part in ("final_coins", "portfolio_coins"):                                 # (a) and (c)
         r = saved["report"][part]
@@ -470,3 +473,21 @@ def test_rule_2_reads_the_unrounded_return_and_the_file_shows_it_rounded(world, 
     assert any(l.startswith("not admitted (does not earn in its box") and l.endswith(b) for l in p["left_out"])
     shown = pd.read_csv(folder / "boxes.csv")
     assert set(shown[shown.in_boxes]["return"].abs()) == {0.0}                     # the file: rounded, for a reader
+
+
+def test_ready_reads_the_unrounded_sharpes(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (1), one rule: step 11's ready compares the Sharpes themselves; a
+    version above holding by less than the file's 0.001 is ready though both show the same number."""
+    a = add_book(world, 1)
+    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
+    real = cb.sharpe
+    calls = []
+
+    def near(r):                                       # the version's Sharpe 1.0004, holding's 1.0001: both show 1.0
+        calls.append(1)
+        return 1.0004 if len(calls) % 2 == 1 else 1.0001
+    monkeypatch.setattr(cb, "sharpe", near)
+    m = up.measure({a: 1.0}, rows)
+    monkeypatch.setattr(cb, "sharpe", real)
+    assert m["this version"]["sharpe"] == m[up.HOLDING]["sharpe"] == 1.0 and m["ready"] is True and m["above_0"] is True
+    assert ft.bar_met(m) is True
