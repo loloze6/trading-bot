@@ -43,8 +43,8 @@ change proposed now.
 ## The decisions
 | # | Decision | Status |
 |---|---|---|
-| D1 | Where | **decided**: Hetzner Cloud, Germany |
-| D2 | The host's size | **decided**: 2 vCPU, 4 GB, 40 GB |
+| D1 | Where | **decided**: Hetzner Cloud, Germany (Nuremberg) |
+| D2 | The host's size | **decided**: CPX22, 4 GB, about 21.59 EUR a month |
 | D3 | The system and the install | in discussion |
 | D4 | Restart after a crash or a reboot | to discuss |
 | D5 | The key | to discuss |
@@ -56,8 +56,8 @@ change proposed now.
 | D11 | The connectivity run's checks and pass condition | to discuss |
 
 ### D1. Where: Hetzner Cloud, Germany (decided)
-A rented virtual server (VPS) at Hetzner, Falkenstein or Nuremberg, billed by the hour (about 5 to 7 EUR a month at
-the size of D2), no commitment.
+A rented virtual server (VPS) at Hetzner, Nuremberg, billed by the hour, no commitment; the price: D2. Helsinki
+(Finland, EU, 1.20 EUR a month cheaper) would do as well.
 
 | Option | Why not |
 |---|---|
@@ -72,20 +72,23 @@ Germany is in the EU. Not certain of Kraken's rules on server addresses: the fir
 read-only check (`python main.py live_check`), without then with the key; a refusal would cost a few cents (delete the
 server).
 
-### D2. The host's size: 2 vCPU, 4 GB of memory, 40 GB of disk (decided)
-Hetzner's shared-vCPU plan CX22 or CX23, about 5 to 7 EUR a month.
+### D2. The host's size: Hetzner CPX22, 4 GB of memory (decided)
+**Price, read on the order form (2026-12-04, VAT 20 % included):** CPX22 19.79 EUR + IPv4 0.60 EUR + Germany 1.20
+EUR = **21.59 EUR a month**. The memory checked by the operator (the form's server name: "…-4gb-…" for CPX22).
+The plan first recommended (Cost-Optimized CX22/CX23, about 5 to 7 EUR a month) was "temporarily unavailable"; the
+first price announced (5 to 7 EUR) was wrong for the plan available.
 
 | Need (measured above) | Given | Margin |
 |---|---|---|
-| Memory: 1.1 GB for the bot, about 0.3 GB for Debian | 4 GB | about 2.5 GB |
-| Processor: one core at 100 % for the 17 min warm-up, then about 2 s an hour | 2 cores | the second core keeps the host usable during a warm-up |
-| Disk: Debian about 3 GB, the venv 0.55 GB, the code 21 MB, 31 MB per start, under 1 MB a day | 40 GB | over 30 GB |
+| Memory: 1.1 GB for the bot, about 0.3 GB for Debian | 4 GB | about 2.5 GB, and room for more coins |
+| Processor: one core at 100 % for the 17 min warm-up, then about 2 s an hour | at least 2 cores, newer hardware | the warm-up shortened; the host usable during it |
+| Disk: Debian about 3 GB, the venv 0.55 GB, the code 21 MB, 31 MB per start, under 1 MB a day | 40 GB or more | over 30 GB |
 
-| Option | Why not |
-|---|---|
-| 2 GB of memory | 1.1 GB plus Debian leaves too little; out of memory, the system kills the bot (a hard stop) |
-| 4 vCPU, 8 GB | the warm-up uses one core: more cores do not shorten it; the host can be enlarged in minutes if a run shows the need |
-| Dedicated vCPU | a little shorter warm-up for twice the price or more; an hourly cycle takes seconds |
+| Option | Per month | Why not |
+|---|---|---|
+| CPX12, 2 GB, with swap | 13.19 EUR | 1.1 GB plus Debian in 2 GB: out of memory, the system kills the bot (a hard stop; in `live` the positions stay open) |
+| Wait for Cost-Optimized (4 GB, about 5 to 7 EUR) | | no date; it holds stage 4. Hetzner bills by the hour: moving later costs an evening |
+| CPX32 and above | 35.99 EUR and more | the warm-up uses one core; nothing else uses more |
 
 Measured again on the host in the connectivity run: the warm-up time, the memory at its peak, the disk per day.
 
@@ -94,3 +97,4 @@ Measured again on the host in the connectivity run: the warm-up time, the memory
 |---|---|---|---|
 | 2026-12-04 | D1: Hetzner Cloud, Germany | the operator | "Yes, Hetzner Germany, go to D2" (OVHcloud's European stock out; a known but 4 to 5 times dearer name not needed) |
 | 2026-12-04 | D2: 2 vCPU, 4 GB, 40 GB | the operator | "Ok." |
+| 2026-12-04 | D2 reopened on the real prices: CPX22, 4 GB, Nuremberg, 21.59 EUR a month (Cost-Optimized unavailable) | the operator | "Yes ubuntu-4gb-hel1-1 with 22" (CPX22's memory checked on the form) |
