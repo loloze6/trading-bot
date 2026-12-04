@@ -106,6 +106,7 @@
 | 031-03.g1.b1.d2.e2.g1.g1.d1_xmr-rebound-after-volatility-scaled-falls_1d | night6_longreversal_run | 1d | 1d | 2897 | 0.14 | same period | + | +0.0807 % (1.98) |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.13 | same period | + | +0.1019 % (2.41) |
 | 032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-lean_1d | night7c_chopreversal_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0874 % (2.13) |
+| 107-02.b1.e1_steady-rise-five-day-continuation_1d | loop20261203b_r08_run | 1d | 1d | 2897 | 0.13 | same period | + | +0.0981 % (2.39) |
 | 067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d | replay_night9_chopmonth_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0913 % (2.22) |
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.12 | same period | + | +0.1105 % (2.60) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0637 % (1.55) |

@@ -142,6 +142,7 @@
 | 070-01.g1.d1.b1_deep-slide-run-break-fade-more-coins_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2779 | 0.00 | same period | - | +0.0009 % (1.55) |
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2779 | 0.00 | new one period behind | + | +0.0009 % (1.47) |
 | 035-01.b1_calm-market-nearness-to-high_1d | replay_night7_rangefail_run | 1d | 1d | 2779 | 0.00 | new one period behind | + | +0.0008 % (1.43) |
+| 107-02.b1.e1_steady-rise-five-day-continuation_1d | loop20261203b_r08_run | 1d | 1d | 3020 | 0.00 | same period | + | +0.0008 % (1.58) |
 | 077-01.b1_choppy-agitated-width-graded-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2779 | 0.00 | same period | + | +0.0008 % (1.43) |
 | 034-01.b1_nearness-to-high-10-days_1d | replay_night7_rangefail_run | 1d | 1d | 2779 | 0.00 | new one period behind | + | +0.0008 % (1.44) |
 | 076-02.b1_wide-day-low-close-rebound_1d | loop20261203b_r01_run | 1d | 1d | 3020 | 0.00 | same period | + | +0.0008 % (1.58) |
