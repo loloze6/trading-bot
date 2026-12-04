@@ -107,6 +107,7 @@ raise the Sharpe on 19-32; of 67 failing, 10), and **R2** (8 boxes, and money le
   the code before the options (the branch's base, copied for the time of the proof then removed), the five files of
   both versions are identical to the code with the options. The proof's analysis copies (`proof/`) are not committed
   (1.3 MB; the comparison is in the json).
+- The cards' tests on the pinned venv: **345 passed** (343 before, plus the two options' tests; 7 min 38 s; `night_test_admission_sharpe_direction/tests.log`).
 - Nothing refused by a permission check. No model call. The scripts: `a1_admission.py`, `a2_direction.py`,
   `a2c_first_box.py` (`a1_v8.json`, `a1_v11.json`, `a2_direction.json`, `a2_rolling.csv`, `a2c_first_box.json`, the logs).
 
