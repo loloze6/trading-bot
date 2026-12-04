@@ -45,8 +45,8 @@ change proposed now.
 |---|---|---|
 | D1 | Where | **decided**: netcup, Europe (Germany or Austria) |
 | D2 | The host's size | **decided**: netcup VPS 500 G12.5, 4 GB, 9.58 EUR a month |
-| D3 | The system and the install | in discussion |
-| D4 | Restart after a crash or a reboot | to discuss |
+| D3 | The system and the install | **decided**: Debian 13, one install command, a read-only GitHub key, the phone as backup |
+| D4 | Restart after a crash or a reboot | in discussion |
 | D5 | The key | to discuss |
 | D6 | Access to the host | to discuss |
 | D7 | Alerts | to discuss |
@@ -97,6 +97,30 @@ no set-up fee; the first month 3.58 EUR (a one-off discount).
 
 Measured again on the host in the connectivity run: the warm-up time, the memory at its peak, the disk per day.
 
+### D3. The system and the install (decided)
+| What | Choice | Why |
+|---|---|---|
+| System | Debian 13, chosen in netcup's server panel (SCP, "reinstall") | its Python is 3.13, the venv's (`requirements.txt` installs on 3.13, checked here) |
+| Clock | UTC, synced by `systemd-timesyncd`; `timedatectl` shows "synchronized: yes" | the bot decides 3 s after each hour |
+| Who runs the bot | a user `bot`, no administrator rights | a fault in the bot cannot change the system |
+| The code | `/opt/trading-bot`: `master`, only `trading-bot/` and `deploy/` (about 25 MB; the full history is 3.3 GB) | |
+| Access to GitHub | a read-only deploy key made on the host, added by the operator in the repository's settings | the repository is private; the host can read, never write |
+| The packages | a venv at `/opt/trading-bot/venv` from the pinned `requirements.txt` | the backtests' versions |
+| The run folder | where the bot writes it: `trading-bot/live_runs/<NAME>/` | git ignores the session files: an update never touches them |
+| The install | one script in git, `deploy/trading_bot/install.sh`, run once as administrator by one pasted command; safe to run twice | the recorder's pattern (`deploy/kraken_recorder/`) |
+| Updating the code (`03_operations.md`, case 8) | one command: `git pull`, then a restart of the same run | |
+| Acting when away | the phone: an SSH app (Termius) set up in the guided session; netcup's panel in the browser (web console, restart and stop buttons); at stage 6, Kraken's app (close the positions, delete the key) | the operator's PC is not on all the time |
+
+The install files reach the host through `master`: merged on the operator's go before the install.
+
+| Option | Why not |
+|---|---|
+| Ubuntu | another Python version to install |
+| Docker | another layer to learn and keep up to date, for one process |
+| Copying files by hand | no record of the code version; an update means doing it again |
+| Running as root | one fault with full power over the host |
+| This cloud session doing the install | it cannot reach the host (its outbound SSH is refused), and the host will hold the keys: only the operator holds its access |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -104,3 +128,4 @@ Measured again on the host in the connectivity run: the warm-up time, the memory
 | 2026-12-04 | D2: 2 vCPU, 4 GB, 40 GB | the operator | "Ok." |
 | 2026-12-04 | D2 reopened on the real prices: CPX22, 4 GB, Nuremberg, 21.59 EUR a month (Cost-Optimized unavailable) | the operator | "Yes ubuntu-4gb-hel1-1 with 22" (CPX22's memory checked on the form) |
 | 2026-12-04 | D1 and D2 changed: netcup, Europe, VPS 500 G12.5 (4 GB), 9.58 EUR a month; ordered | the operator | the reviews and terms read; Hetzner's price (21.59 EUR) "4 times what we planned"; the order placed |
+| 2026-12-04 | D3: Debian 13, one install command in a guided session, a read-only GitHub key, the phone as backup | the operator | "Yes" |
