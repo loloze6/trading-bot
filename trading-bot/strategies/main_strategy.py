@@ -92,6 +92,15 @@ class AdvancedStrategy(MainStrategy):
         # own documented "~120 bars"). Reconciled here rather than leaving
         # strategy_engine's constructor guess in place.
         self.strategy_engine.set_warmup(self.required_bars)
+        # Topic 62 (2026-12-04): stable_bars, the bars after which every value is
+        # final (the one the coin's whole history gives); required_bars is when the
+        # strategy is READY. They differ where a standardise op is ready at its
+        # min_periods but reads its full window (topic 62 step 1: 0.4 % and 7.8 % of
+        # a book's forecasts changed with required_bars loaded). = max(required_bars,
+        # the strategy engine's stable periods); the regime detector's periods are
+        # in required_bars. The backtest loads this many bars before each window
+        # (core/launcher.py, warmup_prefetch); readiness and the live bot are unchanged.
+        self.stable_bars = max(self.required_bars, self.strategy_engine.get_stable_periods())
 
         self.data_buffer = RollingBuffer(
             self.required_bars + 100,

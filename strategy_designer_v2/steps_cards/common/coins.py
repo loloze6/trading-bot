@@ -3,7 +3,7 @@
 Why this cannot leak: it reads each coin's daily file only for its dates (its first day, its holes); no price enters a
 decision here, and a window is left out or kept before the engine reads any of its bars.
 """
-import csv, datetime as dt, json, math, random, subprocess, sys, tempfile
+import bisect, csv, datetime as dt, json, math, random, subprocess, sys, tempfile
 from pathlib import Path
 
 STEPS = Path(__file__).resolve().parents[1]
@@ -113,9 +113,9 @@ FIRST_DAYS = "the coin's first 90 days"
 
 
 def warmup_start(start, warmup_seconds):
-    """The first day the wrapper loads for a window starting on `start`: its start minus the warm-up, as the bot
-    computes it (trading-bot/core/launcher.py, run_backtest with warmup_prefetch: the start's midnight minus the
-    warm-up's seconds, read as a day)."""
+    """The first day the wrapper loads for a window starting on `start` when the coin has no hole before it: its start
+    minus the warm-up, as the bot computes it (trading-bot/core/launcher.py, _warmup_fetch_start: the start's midnight
+    minus the warm-up's seconds, read as a day; a hole moves it back by the bars it leaves missing)."""
     start = dt.date.fromisoformat(start) if isinstance(start, str) else start
     return (dt.datetime.combine(start, dt.time()) - dt.timedelta(seconds=warmup_seconds)).date()
 
@@ -123,32 +123,32 @@ def warmup_start(start, warmup_seconds):
 def left_out(coin, start, end, data=DATA, days=None, warmup_seconds=None):
     """data_use.md, section 3: why the coin is left out of the window [start, end], or None when it is used. In order:
     the coin's first 90 days (the window starts before its 91st day); a history shorter than the plan's warm-up (the
-    coin's first day is after the first day the wrapper loads for the window; `warmup_seconds`: what the wrapper loads
-    for this plan, `plan_warmup`); a hole of more than one day in the window."""
+    coin's file holds fewer days before the window than the warm-up's bars, in days: the wrapper loads that many bars,
+    reaching back past a hole, trading-bot/core/launcher.py _warmup_fetch_start; `warmup_seconds`: what the wrapper
+    loads for this plan, `plan_warmup`); a hole of more than one day in the window."""
     days = dates(coin, data) if days is None else days
     first = dt.date.fromisoformat(start) if isinstance(start, str) else start
     if first < days[0] + dt.timedelta(days=LISTING_DAYS):
         return FIRST_DAYS
-    if warmup_seconds and days[0] > warmup_start(start, warmup_seconds):
+    if warmup_seconds and bisect.bisect_left(days, first) < warmup_days(warmup_seconds):
         return f"the coin's history is shorter than the plan's warm-up: {warmup_days(warmup_seconds)} days asked"
     hole = longest_hole(days, start, end)
     return f"a hole of {hole} days" if hole > HOLE_DAYS else None
 
 
 # The warm-up a plan asks (data_use.md, section 3): what the wrapper loads before each window. The bot's own rule
-# (trading-bot/core/launcher.py, run_backtest with warmup_prefetch, which run_protocol.py always sets): twice the
-# strategy's required bars. The required bars are asked from the bot's own classes, in the venv; the factor 2 is the
-# launcher's, written inline there (no function to call), so it is repeated here and proven on real records
-# (runs/BUILD_A12.md).
-PREFETCH_FACTOR = 2
+# (trading-bot/core/launcher.py, run_backtest with warmup_prefetch, which run_protocol.py always sets): the strategy's
+# stable bars (AdvancedStrategy.stable_bars: the bars after which every value is final; topic 62, 2026-12-04), asked
+# from the bot's own classes in the venv; for the regime detector alone, its required periods (the detector's values
+# are final at them: runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md).
 _ASK = ("import json, sys; sys.path.insert(0, '..'); sys.path.insert(0, '.');"
         "import timeframe;"
         "from strategies.main_strategy import AdvancedStrategy;"
         "from strategies.regime_engine import ConfigDrivenRegimeEngine;"
         "path, bar, what = sys.argv[1:4]; i = timeframe.timeframe_seconds(bar);"
-        "n = (AdvancedStrategy(config_path=path, candle_interval_seconds=i).required_bars if what == 'plan' else "
+        "n = (AdvancedStrategy(config_path=path, candle_interval_seconds=i).stable_bars if what == 'plan' else "
         "ConfigDrivenRegimeEngine(json.load(open(path))['regime_detector']).get_required_periods());"
-        "print('WARMUP ' + json.dumps({'required_bars': n, 'bar_seconds': i}))")
+        "print('WARMUP ' + json.dumps({'bars': n, 'bar_seconds': i}))")
 
 
 def _ask(python, config_path, bar, what):
@@ -158,12 +158,12 @@ def _ask(python, config_path, bar, what):
     if r.returncode or line is None:
         sys.exit(f"could not read the warm-up of {Path(config_path).name}: {(r.stderr or r.stdout)[-500:]}")
     a = json.loads(line[len("WARMUP "):])
-    return PREFETCH_FACTOR * a["required_bars"] * a["bar_seconds"]
+    return a["bars"] * a["bar_seconds"]
 
 
 def plan_warmup(python, config_path, bar):
-    """The seconds of data the wrapper loads before each window of this plan: twice its strategy's required bars
-    (the bot's AdvancedStrategy on the plan's config, asked in the venv)."""
+    """The seconds of data the wrapper loads before each window of this plan: its strategy's stable bars (the bot's
+    AdvancedStrategy on the plan's config, asked in the venv)."""
     return _ask(python, config_path, bar, "plan")
 
 

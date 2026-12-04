@@ -367,7 +367,8 @@ class TradingBot:
                 if not copy.deepcopy(self.strategy).is_ready():
                     self.warmup_not_ready = (
                         f"warmup_prefetch: strategy not ready after {self.strategy.data_buffer.size} warm-up bars "
-                        f"-- required_bars={self.strategy.required_bars}. 2x-required_bars was insufficient for this "
+                        f"-- required_bars={self.strategy.required_bars}, stable_bars={self.strategy.stable_bars} loaded "
+                        f"(a hole in the loaded history?); the prefetch was insufficient for this "
                         f"config; investigate before proceeding.")
                     return
 

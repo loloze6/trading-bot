@@ -435,6 +435,20 @@ def history_op_min_periods(c_spec: Dict[str, Any]) -> int:
                 for s in steps if s["op"] in HISTORY_OPS), default=1)
 
 
+def history_op_values_read(c_spec: Dict[str, Any], maxlen: int) -> int:
+    """Topic 62 (2026-12-04): the history values a component's history ops READ once
+    its history is full (its values are final from then on; history_op_min_periods is
+    when they START): a standardise op its window + 1 (the current value and `window`
+    past ones), the other history ops but identity the whole deque (`maxlen`), identity 1;
+    never more than the deque holds. 1 when it has no history op."""
+    def read(step):
+        if step["op"] == "standardise" and not standardise_param_errors(step.get("params", {})):
+            return step["params"]["window"] + 1
+        return 1 if step["op"] == "identity" else maxlen
+    steps = c_spec.get("transforms", []) + c_spec.get("history_transforms", [])
+    return min(maxlen, max((read(s) for s in steps if s["op"] in HISTORY_OPS), default=1))
+
+
 def transform_data_periods(op: str, params: dict[str, Any]) -> int:
     """Bars of OHLCV data `op` reads at each bar (0 for every op but vol_target).
     ConfigDrivenStrategyEngine.get_required_periods() includes it, so the
