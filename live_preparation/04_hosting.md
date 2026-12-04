@@ -46,8 +46,8 @@ change proposed now.
 | D1 | Where | **decided**: netcup, Europe (Germany or Austria) |
 | D2 | The host's size | **decided**: netcup VPS 500 G12.5, 4 GB, 9.58 EUR a month |
 | D3 | The system and the install | **decided**: Debian 13, one install command, a read-only GitHub key, the phone as backup |
-| D4 | Restart after a crash or a reboot | in discussion |
-| D5 | The key | to discuss |
+| D4 | Restart after a crash or a reboot | **decided**: systemd; restarted after a crash, at most 3 times an hour |
+| D5 | The key | in discussion |
 | D6 | Access to the host | to discuss |
 | D7 | Alerts | to discuss |
 | D8 | Seeing the state | to discuss |
@@ -121,6 +121,29 @@ The install files reach the host through `master`: merged on the operator's go b
 | Running as root | one fault with full power over the host |
 | This cloud session doing the install | it cannot reach the host (its outbound SSH is refused), and the host will hold the keys: only the operator holds its access |
 
+### D4. Restart after a crash or a reboot (decided)
+The bot is a systemd service (`deploy/trading_bot/`, installed by `install.sh`), started at boot. It uses the bot's
+exit codes as they are (`main.py`: 0 after a clean stop or the safety stop, 1 after a refusal or an error); no code
+change.
+
+| Event (`03_operations.md`) | The host | Then |
+|---|---|---|
+| The operator stops the service (case 1) | `SIGTERM`: a clean stop, exit 0 | stays stopped |
+| A planned reboot (case 2) | `SIGTERM` before switching off; started again at boot | a new start from flat |
+| A power cut, the host crashing (case 3) | a hard stop | started at boot, from flat; what was open is closed at the first cycle |
+| The bot crashing (case 3: an error, out of memory) | restarted after 60 s | 3 failures within an hour: no more restarts, the service "failed", an alert (D7) |
+| The safety stop (case 5) | exit 0 | stays stopped; the run refuses to start again |
+| A refusal (no key, the run marked stopped, the lock: case 14) | exit 1, tried again | within the same limit of 3 an hour, then "failed" and an alert |
+
+**The run it runs:** `/etc/trading-bot/run.env` (not in git): the run's name, the portfolio file, the mode. A new run
+(cases 6 and 7): edit the file, restart. The bot is given 120 s to stop cleanly before it is killed.
+
+| Option | Why not |
+|---|---|
+| The recorder's `supervise.sh` | a second layer doing systemd's job |
+| Restart at boot only | a crash between reboots leaves the bot down until seen |
+| Restart without limit | a bot failing at each start would loop unseen |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -129,3 +152,4 @@ The install files reach the host through `master`: merged on the operator's go b
 | 2026-12-04 | D2 reopened on the real prices: CPX22, 4 GB, Nuremberg, 21.59 EUR a month (Cost-Optimized unavailable) | the operator | "Yes ubuntu-4gb-hel1-1 with 22" (CPX22's memory checked on the form) |
 | 2026-12-04 | D1 and D2 changed: netcup, Europe, VPS 500 G12.5 (4 GB), 9.58 EUR a month; ordered | the operator | the reviews and terms read; Hetzner's price (21.59 EUR) "4 times what we planned"; the order placed |
 | 2026-12-04 | D3: Debian 13, one install command in a guided session, a read-only GitHub key, the phone as backup | the operator | "Yes" |
+| 2026-12-04 | D4: systemd service, restarted after a crash at most 3 times an hour, then an alert | the operator | "Yes" |
