@@ -43,8 +43,8 @@ change proposed now.
 ## The decisions
 | # | Decision | Status |
 |---|---|---|
-| D1 | Where | **decided**: Hetzner Cloud, Germany (Nuremberg) |
-| D2 | The host's size | **decided**: CPX22, 4 GB, about 21.59 EUR a month |
+| D1 | Where | **decided**: netcup, Europe (Germany or Austria) |
+| D2 | The host's size | **decided**: netcup VPS 500 G12.5, 4 GB, 9.58 EUR a month |
 | D3 | The system and the install | in discussion |
 | D4 | Restart after a crash or a reboot | to discuss |
 | D5 | The key | to discuss |
@@ -55,40 +55,45 @@ change proposed now.
 | D10 | The connectivity run's portfolio | to discuss |
 | D11 | The connectivity run's checks and pass condition | to discuss |
 
-### D1. Where: Hetzner Cloud, Germany (decided)
-A rented virtual server (VPS) at Hetzner, Nuremberg, billed by the hour, no commitment; the price: D2. Helsinki
-(Finland, EU, 1.20 EUR a month cheaper) would do as well.
+### D1. Where: netcup, Europe (decided, ordered 2026-12-04)
+A rented virtual server (VPS) at netcup GmbH (Karlsruhe, since 2008), location "No preference Europe" (netcup's data
+centres in Germany or Austria, both in the EU), monthly, no commitment beyond a month.
 
-| Option | Why not |
-|---|---|
-| OVHcloud, France (the first recommendation) | the small plan sold out and no European location available on 2026-12-04 (the operator's screenshots); the plan offered was a year paid in advance |
-| AWS Lightsail Paris, DigitalOcean | better known, 4 to 5 times the price (about 24 USD a month) for the same size; nothing the bot needs |
-| A home machine | power, network and sleep are the operator's; the recorder once lost 4 h to a silent suspend |
-| A managed container service | a long process with files on disk: more set-up, about 10 to 20 EUR a month |
+Chosen after four hosts were checked on their own order pages by the operator (2026-12-04), and their customer reviews
+and independent tests read:
+
+| Host | 4 GB, VAT included | Why not |
+|---|---|---|
+| OVHcloud, France | about 4.60 to 8.65 EUR | the small plan sold out; no European location available |
+| Hetzner, Germany | 21.59 EUR (CPX22; the cheap Cost-Optimized plans "temporarily unavailable": Hetzner limits new servers for new customers, a hardware shortage) | 2.3 times netcup for the same size |
+| IONOS, France | 14.40 EUR + 10 EUR set-up | 1.5 times netcup |
+| Contabo, Germany | 6.60 EUR + 2.40 EUR set-up (4 vCPU, 8 GB) | the cheapest, but independent tests rate its processor and memory weak (2.3/10, Experte 2026) and one measured 99.91 % uptime; the bot's outages are restarts from flat |
+| Small hosts found on a comparison site (3.50 to 12 EUR) | | little known; the host will hold a trading key at stage 6 (two of them, AlexHost and Aeza, to avoid) |
+
+**netcup's terms (read 2026-12-04, `https://www.netcup.com/en/terms-and-conditions`):** a contract with no end date,
+cancelled with one month's notice to the end of a month (so up to about two months paid after a decision to stop);
+no automatic renewal for a consumer; price changes with six weeks' notice and the right to cancel; crypto **mining**
+forbidden, trading bots not mentioned; an availability of 99.6 % a year promised (about 35 h); **no backups by
+netcup** (the host holds nothing that is not in git or rebuilt by the install); paid monthly in advance.
 
 **Distance to Kraken does not matter:** the bot decides 3 s after each hour; Kraken publishes the hour's candle within
-2 s; Paris to Frankfurt is about 10 ms. **The country:** Kraken ties the account to where the operator lives (France);
-Germany is in the EU. Not certain of Kraken's rules on server addresses: the first command on the host is the
-read-only check (`python main.py live_check`), without then with the key; a refusal would cost a few cents (delete the
-server).
+2 s. **The country:** Kraken ties the account to where the operator lives (France); the host is in the EU. The first
+command on the host is the read-only check (`python main.py live_check`), without then with the key.
 
-### D2. The host's size: Hetzner CPX22, 4 GB of memory (decided)
-**Price, read on the order form (2026-12-04, VAT 20 % included):** CPX22 19.79 EUR + IPv4 0.60 EUR + Germany 1.20
-EUR = **21.59 EUR a month**. The memory checked by the operator (the form's server name: "…-4gb-…" for CPX22).
-The plan first recommended (Cost-Optimized CX22/CX23, about 5 to 7 EUR a month) was "temporarily unavailable"; the
-first price announced (5 to 7 EUR) was wrong for the plan available.
+### D2. The host's size: netcup VPS 500 G12.5 (decided, ordered 2026-12-04)
+2 vCore, 4 GB of memory, 64 GB disk; **9.58 EUR a month** VAT included (the server 8.98 + its IPv4 address 0.60),
+no set-up fee; the first month 3.58 EUR (a one-off discount).
 
 | Need (measured above) | Given | Margin |
 |---|---|---|
 | Memory: 1.1 GB for the bot, about 0.3 GB for Debian | 4 GB | about 2.5 GB, and room for more coins |
-| Processor: one core at 100 % for the 17 min warm-up, then about 2 s an hour | at least 2 cores, newer hardware | the warm-up shortened; the host usable during it |
-| Disk: Debian about 3 GB, the venv 0.55 GB, the code 21 MB, 31 MB per start, under 1 MB a day | 40 GB or more | over 30 GB |
+| Processor: one core at 100 % for the 17 min warm-up, then about 2 s an hour | 2 cores | the second keeps the host usable during a warm-up |
+| Disk: Debian about 3 GB, the venv 0.55 GB, the code 21 MB, 31 MB per start, under 1 MB a day | 64 GB | about 60 GB |
 
-| Option | Per month | Why not |
-|---|---|---|
-| CPX12, 2 GB, with swap | 13.19 EUR | 1.1 GB plus Debian in 2 GB: out of memory, the system kills the bot (a hard stop; in `live` the positions stay open) |
-| Wait for Cost-Optimized (4 GB, about 5 to 7 EUR) | | no date; it holds stage 4. Hetzner bills by the hour: moving later costs an evening |
-| CPX32 and above | 35.99 EUR and more | the warm-up uses one core; nothing else uses more |
+| Option | Why not |
+|---|---|
+| 2 GB of memory | 1.1 GB plus Debian leaves too little; out of memory, the system kills the bot (a hard stop; in `live` the positions stay open) |
+| More cores or memory | the warm-up uses one core; nothing else uses more |
 
 Measured again on the host in the connectivity run: the warm-up time, the memory at its peak, the disk per day.
 
@@ -98,3 +103,4 @@ Measured again on the host in the connectivity run: the warm-up time, the memory
 | 2026-12-04 | D1: Hetzner Cloud, Germany | the operator | "Yes, Hetzner Germany, go to D2" (OVHcloud's European stock out; a known but 4 to 5 times dearer name not needed) |
 | 2026-12-04 | D2: 2 vCPU, 4 GB, 40 GB | the operator | "Ok." |
 | 2026-12-04 | D2 reopened on the real prices: CPX22, 4 GB, Nuremberg, 21.59 EUR a month (Cost-Optimized unavailable) | the operator | "Yes ubuntu-4gb-hel1-1 with 22" (CPX22's memory checked on the form) |
+| 2026-12-04 | D1 and D2 changed: netcup, Europe, VPS 500 G12.5 (4 GB), 9.58 EUR a month; ordered | the operator | the reviews and terms read; Hetzner's price (21.59 EUR) "4 times what we planned"; the order placed |
