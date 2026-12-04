@@ -52,8 +52,8 @@ change proposed now.
 | D7 | Alerts | **decided**: a dead man's switch at healthchecks.io, by email |
 | D8 | Seeing the state | **decided**: one command, `status` |
 | D9 | Updates | **decided**: security fixes automatic, reboots by hand, packages and code never automatic |
-| D10 | The connectivity run's portfolio | in discussion |
-| D11 | The connectivity run's checks and pass condition | to discuss |
+| D10 | The connectivity run's portfolio | **decided**: v8 on 21 coins, size 1, no stop; 100 USD on the account |
+| D11 | The connectivity run's checks and pass condition | in discussion |
 
 ### D1. Where: netcup, Europe (decided, ordered 2026-12-04)
 A rented virtual server (VPS) at netcup GmbH (Karlsruhe, since 2008), location "No preference Europe" (netcup's data
@@ -226,6 +226,37 @@ During the connectivity run: no reboot but the one tested (D11).
 | No automatic security fixes | the host exposed until someone thinks of it |
 | Everything updated automatically | the bot changed without a decision |
 
+### D10. The connectivity run's portfolio (decided)
+| Point | Choice |
+|---|---|
+| Portfolio | v8 on the 21 coins where all 15 strategies were tested (`03_bot_parameters.md`, "Values, for later": the 14 fully tested and the 7 final coins), 315 instances; size 1; no `stop_fall`. May change later (the operator) |
+| Its folder | `trading-bot/portfolios/v8_21coins/`, written by `live/tools/portfolio_from_research.py` (a new folder; nothing existing changes) |
+| The account read | the operator's Kraken Futures account, **100 USD** on it (already there); read only (D5) |
+
+**Why money on the account:** `paper` sizes each target from the account's total (`live/portfolio.py`, `scale`): with
+0, every order is 0. The read-only key cannot move it.
+
+**What 100 USD gives (measured, `04_hosting/rounding_small_accounts.py`, stage 3's rounding measure at small sizes;
+v8's daily positions on the 21 coins, Kraken's steps of 2026-12-03):**
+
+| Account | Each coin's slice | Rounding error / target | Targets rounded to 0 |
+|---|---|---|---|
+| 100 USD | 5 USD | 46 % | 52 % |
+| 250 USD | 12 USD | 27 % | 33 % |
+| 500 USD | 24 USD | 16 % | 21 % |
+| 1,000 USD | 48 USD | 8 % | 12 % |
+| 2,000 USD | 95 USD | 4 % | 6 % |
+
+For the connectivity run this is enough: orders are computed, about half of them not zero. **For stage 6** at
+100 USD, half of v8's targets could not be traded (the largest steps: ZEC 9.67 USD, BTC 5.39 USD): the amount, or the
+number of coins, is stage 6's decision; this table is its input.
+
+| Option | Why not |
+|---|---|
+| The 12-coin portfolio of stage 2's tests | less than what will trade |
+| An empty account | every order 0 |
+| `paper` pretending to hold money | a change to shared code for a test; the real account is simpler and more faithful |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -240,3 +271,4 @@ During the connectivity run: no reboot but the one tested (D11).
 | 2026-12-04 | D7: a dead man's switch at healthchecks.io, by email; other channels later | the operator | "Yes, focus email, we will see after for other" |
 | 2026-12-04 | D8: one command, `status`, read only | the operator | "Yes" |
 | 2026-12-04 | D9: security fixes automatic, reboots by hand, packages and code never automatic | the operator | "Yes" |
+| 2026-12-04 | D10: v8 on 21 coins, size 1, no stop; the Kraken Futures account with 100 USD | the operator | "Yes 21 coins for now. We would possibly change after. 100usd at start. It is already ther" |
