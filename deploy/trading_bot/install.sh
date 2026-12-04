@@ -59,6 +59,8 @@ git -C "$CODE" sparse-checkout set --no-cone \
 if [ -f "$ETC/deploy_key" ]; then
     git -C "$CODE" config core.sshCommand "ssh -i $ETC/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 fi
+# The bot (user `bot`) records the code's commit at each start; git refuses a folder owned by another user unless told.
+git config --system --get-all safe.directory | grep -qxF "$CODE" || git config --system --add safe.directory "$CODE"
 # The code belongs to root (an update is done by the administrator); the bot writes only its run folders and its log.
 install -d -o "$BOT_USER" -g "$BOT_USER" -m 0755 "$BOT_DIR/live_runs" "$BOT_DIR/logs"
 
