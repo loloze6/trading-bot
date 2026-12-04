@@ -13,6 +13,10 @@ chosen by the money, no longer by the market's days and the strategies named** (
 `runs/RESEARCH_LOOP_BUILD_RUN.md`).
 **Changed 2026-12-03 (the operator's decision; `runs/DIRECTION_EVERY_WINDOW_BUILD_RUN.md`): the money is read on every
 window, the days step 6 judges a book on, no longer on the weak windows only** (below, "The days read").
+**Proposed 2026-12-04, not adopted (`runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md`; the operator decides): a box's need
+reads each coin-day in the coin's daily regime, whatever books the version holds** (below, "A coin-day's box"). Before,
+the need took the regime of the first book holding the coin-day, so it moved when books came and went (a 4-hour or
+hourly book reads the regime at its own bar size).
 
 ## Business objective, one question
 **Where should the next run search, and with what kind of idea, so that what it finds fills what the portfolio lacks
@@ -31,7 +35,7 @@ earned there is set against it; the difference is **the money left**.
 | Word | What it is, in plain words |
 |---|---|
 | **A box's need** | the money a full position on the box's side would have made **over every window** on the portfolio's coin-days in the box: on each such coin-day, the coin's return (holding's, close to close) signed by the side (long: as is; short: its opposite), divided by the day's number of coins, as a contribution is counted (`contribution.md`); summed, in points |
-| **A coin-day's box** | the coin's regime at the previous close (`regime.md`), as the contributions read it: need and supply are read on the same coin-days, in the same box |
+| **A coin-day's box** | **for the need: the coin's daily regime at the previous close** (`regime.md`'s rule computed on the coin's daily closes, as the contract computes a daily record's columns; `boxes.daily_regimes`): a fact of the coin, the same whatever books the version holds, the same for a coin-day traded by a daily, a 4-hour or an hourly book. **For the supply: each book's contribution in the box its record reads** (`contribution.md`: its regime at the previous close, at its bar size, and the side held then). On a daily book's coin-day the two are the same box; on a 4-hour or hourly book's coin-day they can differ (the contract computes a record's regime at its bar size): on v11, 3,027 of 89,203 contributions in a box, 4.4 points of 154.6 (`runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md`) |
 | **A box's supply** | what the portfolio already takes there: the version's contributions in the box (`contribution.md`: the coin's regime at the previous close, the side of the position held then), **every strategy, whatever regime its idea names** |
 | **A box's score** | **need minus supply: the money left**, in points |
 | **The days read** | **every window** of the last portfolio version: the days step 6 judges a book on (each book on the days of its regime, A18), so the direction and the judge speak of the same money |

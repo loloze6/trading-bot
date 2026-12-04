@@ -6,8 +6,7 @@ out), and v11 minus each of its books in turn. For each set: the need per box (e
 need regime. Then: the coin-days held by two sets whose need regime differs (by pair, against v11), and the need of
 v11 recomputed on each set's coin-days (if the need depends only on the coin-days, it equals the set's own need).
 
-  VENV_PYTHON runs/night_fix_rounding_regime_source/stability.py LABEL     writes stability_<LABEL>.json and
-                                                                             need_regimes_<LABEL>.csv.gz
+  VENV_PYTHON runs/night_fix_rounding_regime_source/stability.py LABEL     writes stability_<LABEL>.json
 Why this cannot leak: finished records read after the fact; no decision reads what it writes.
 """
 import json, sys
@@ -79,6 +78,4 @@ for name, r in regs.items():
     diff = ~((j.v11 == j.other) | (j.v11.isna() & j.other.isna()))
     out["sets"][name]["coin_days_shared_with_v11"] = len(j)
     out["sets"][name]["shared_coin_days_whose_need_regime_differs_from_v11"] = int(diff.sum())
-pd.concat(regs, names=["set"]).rename("regime").reset_index().query("set in ['v8', 'v10', 'v11', 'v8 with (c), 13 books']") \
-    .to_csv(HERE / f"need_regimes_{label}.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
 (HERE / f"stability_{label}.json").write_text(json.dumps(out, indent=1))

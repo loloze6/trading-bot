@@ -33,7 +33,9 @@ target_box.md`); the category is in a census, not in any result. Three readings 
 - **The supply's counts (visibility):** every tested idea (a backtest record, a step 5 verdict, a config: as the census B21 reads them), the register
   (`../ideas_similarities_check/register/books.json`), the regime map's placement rule (`../../common/regime.md`).
 - **Holding per coin-day** (the direction's need): each coin's close-to-close return on the portfolio's coin-days
-  (`../combine/helper/update.py`, `holding_coin_days`).
+  (`../combine/helper/update.py`, `holding_coin_days`), in the coin's **daily** regime at the previous close
+  (`../combine/helper/boxes.py`, `daily_regimes`; proposed 2026-12-04, not adopted: `common/direction.md`, "A coin-day's
+  box"; before, the regime of the first book holding the coin-day).
 
 ## Output
 One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with six parts:

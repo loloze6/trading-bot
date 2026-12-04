@@ -22,6 +22,9 @@ map portfolio earned on 2026 (Sharpe 0.29 against -0.73), but its choice saw 202
   chooses that market (night 7's 038-01: 81 % of its days in "falling agitated", against 16 % for the market).
 - **Its return in a box:** the mean return of its positions on its days in a position in that box (the position held
   at a day's close earns the next day's return).
+  **A rule reads it unrounded** (proposed 2026-12-04, not adopted: `../../runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md`):
+  `boxes.csv` shows it rounded to 5 decimals for a reader; rule 2 reads the value itself (`boxes.table`), never the
+  file's (a box earning +0.037 bps a day read 0.0 and failed).
 
 ## The rules
 | # | Rule | Why | Number, and what it means |
