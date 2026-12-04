@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return on forecast, in-regime grid cases",
+    "value": 0.0025640279380474114,
+    "statistic": {
+      "name": "slope t, cases of one day summed",
+      "value": 1.4531059257912178
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 100 independent cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 654,
+    "independent cases (days)": 286
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Cases of the same day are summed through a day-clustered standard error of the OLS slope (per-day sums of x-deviation times residual, with a G/(G-1) correction), and the 100 minimum is read on the independent cases, i.e. the distinct days the cases fall on.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3359,
+    "in_regime": 3359,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.453 (not below 1), 286 cases (30 needed)",
+    "t_in_idea_direction": 1.4531059257912178,
+    "cases": 286
+  }
+}
