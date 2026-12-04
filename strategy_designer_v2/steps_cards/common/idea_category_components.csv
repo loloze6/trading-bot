@@ -145,7 +145,7 @@ VarianceRatioComponent,0,0,price,,trend_strength,none (no direction),0,,,,one ru
 VolatilityRankedFallComponent,0,0,price,,move,by sign,-1,,,,several rules combined,today's fall in usual moves times the rank of today's swing
 VolumeExpansionHedgeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,on/off: up bars on below-average volume
 WhaleLargeTradeImbalanceComponent,0,0,trades and the order book,,flow,flow and liquidity,+1,,,,one rule,signed share of large trades' notional held for several bars (a trades feed)
-LowToAverageClosedShareComponent,0,0,price,,level,by sign,+1,,,,one rule,"where the close sits between its 10-day low and its 200-day SMA, as the share of that gap closed, clipped to 0..1"
+LowToAverageClosedShareComponent,0,0,price,,level,by sign,+1,cap=none&extreme=high&source=close:-1,,,one rule,"where the close sits between its 10-day low and its 200-day SMA, as the share of that gap closed, clipped to 0..1"
 VwapBelowProximityComponent,0,0,price + volume,,level,by sign,+1,,,,one rule,"the nearness, 0 to 1, of a close below its period-bar volume-weighted average close; 0 at or above it"
 CloseLocationTimesPriorDeclineComponent,0,0,price,,move,by sign,+1,,,,several rules combined,"the close's location from the bar's low times the 60-bar percent decline, 0 unless the window fell"
 NewHighGatedUpperWickVolumeComponent,0,0,price + volume,,failed_break,reversal,0,,,failed breakout,several rules combined,"the upper shadow of a new 20-bar-high bar in prior mean bar ranges, times its volume over the prior mean volume"

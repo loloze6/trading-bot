@@ -1,3 +1,4 @@
+102-02_pullback-share-toward-mean_1d: not profitable enough [Sharpe -0.2769; Sharpe minus holding's Sharpe -0.7094; Calmar -0.2228]
 103-01.b1_wide-range-day-more-coins_1d: not profitable enough [Sharpe 0.6636; Sharpe minus holding's Sharpe 0.2311; Calmar 0.4968]
 104-01.b1_wide-three-day-range-more-coins_1d: not profitable enough [Sharpe 0.4899; Sharpe minus holding's Sharpe 0.05743; Calmar 0.3149]
 104-03.b1_wide-three-day-rise-continues_1d: not profitable enough [Sharpe 0.5649; Sharpe minus holding's Sharpe 0.1324; Calmar 0.3762]

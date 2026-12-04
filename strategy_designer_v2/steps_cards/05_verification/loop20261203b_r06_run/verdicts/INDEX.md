@@ -1,3 +1,4 @@
+102-02_pullback-share-toward-mean_1d: no effect (fit: exact) [main: -0.00120536; OLS slope t -1.58719; grid cases 654, cases with positive forecast 571]
 103-01.b1_wide-range-day-more-coins_1d: no effect (fit: adapted) [main: 0.000700605; OLS slope t 0.799803; grid cases with forecast > 0 246, in-regime grid bars 654, wide down-day grid cases (forecast > 0, close < prior close) 109]
 104-01.b1_wide-three-day-range-more-coins_1d: inconclusive (fit: exact) [main: 0.00256403; slope t, cases of one day summed 1.45311; cases 654, independent cases (days) 286]
 104-03.b1_wide-three-day-rise-continues_1d: inconclusive (fit: exact) [main: 1.32834; OLS slope t 1.32834; cases 344, cases per third 114]
