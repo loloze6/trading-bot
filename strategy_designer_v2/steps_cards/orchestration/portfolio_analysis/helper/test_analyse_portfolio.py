@@ -24,11 +24,11 @@ def test_contributions_add_up_to_the_portfolio_and_fall_in_a_box(world, monkeypa
     assert abs(c.contribution.sum() - port.sum()) < 1e-12
     by_day = c.groupby("day").contribution.sum()
     assert np.allclose(by_day.reindex(port.index).to_numpy(), port.to_numpy())
-    assert set(c.group) <= set(A.GROUPS) and A.NO_BOX in set(c.group)              # the first 475 days: no regime
-    assert all(g.endswith(" long") for g in set(c.group) - {A.NO_BOX})              # every position is long
+    assert set(c.group) <= set(A.GROUPS) and A.WARM_UP in set(c.group)             # the first 475 days: no regime
+    assert all(g.endswith(" long") for g in set(c.group) - set(A.NO_BOX))           # every position is long
     d = pd.read_csv(world["data"] / "kraken_AUSD_1d.csv")                          # the rule, on the coin's own file
     reg = A.bx.R.coin_regime(pd.Series(d.close.to_numpy(), index=pd.to_datetime(d.timestamp))).regime
-    row = c[(c.coin == "AUSD") & (c.group != A.NO_BOX)].iloc[0]
+    row = c[(c.coin == "AUSD") & ~c.group.isin(A.NO_BOX)].iloc[0]
     assert row.group == f"{reg[row.day - pd.Timedelta(days=1)]} long"              # the regime at the previous close
 
 
@@ -87,7 +87,7 @@ def hand_portfolio(rows):
         day = DAY + pd.Timedelta(days=k)
         hcd.append({"coin": coin, "day": day, "hold": hold, "regime": regime, "w": w})
         for key, wr, side, src, hor in books:
-            g = A.NO_BOX if regime is None else (A.NO_POSITION if side is None else f"{regime} {side}")
+            g = A.UNSETTLED if regime is None else (A.NO_POSITION if side is None else f"{regime} {side}")
             c.append({"key": key, "coin": coin, "day": day, "w": w, "group": g, "wr": wr, "regime": regime,
                       "source_of_return": src, "horizon": hor})
     c = pd.DataFrame(c)
@@ -187,3 +187,44 @@ def test_every_window_the_ties_and_the_all_negative_case_as_before():
     d, _ = A.directions(hcd, c, [], "vX", [])
     assert [(r["regime"], r["side"], r["need"], r["score"]) for r in d["table"][:2]] == [
         ("choppy calm", "long", 6.0, 5.0), ("rising calm", "long", 5.0, 5.0)]
+
+
+def test_no_box_is_warm_up_while_the_coin_lacks_the_regimes_full_history_and_unsettled_after(world, monkeypatch):
+    """common/contribution.md, "No box: warm-up or unsettled" (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md, (a); the operator,
+    2026-12-04): a coin-day in no box is warm-up while the coin's history at the previous close is shorter than the
+    regime's full history (475 days), unsettled after; the sums are unchanged."""
+    a = add_book(world, 1)
+    rows = {r["key"]: r for r in A.json.loads((world["reg"] / "books.json").read_text())}
+    monkeypatch.setattr(A.bx, "DATA", world["data"])
+    c = A.contributions({a: 1.0}, rows, world["root"])
+    assert A.FULL_HISTORY_DAYS == 475
+    first = pd.to_datetime(pd.read_csv(world["data"] / "kraken_AUSD_1d.csv").timestamp).min().normalize()
+    nb = c[(c.coin == "AUSD") & c.group.isin(A.NO_BOX)]
+    age = (nb.day - pd.Timedelta(days=1) - first).dt.days + 1
+    assert ((age < 475) == (nb.group == A.WARM_UP)).all() and (nb.group == A.WARM_UP).any()
+
+
+def test_the_need_reads_the_coins_daily_regime_whatever_the_books(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (2): a book that reads another regime (here its chart carries its
+    own columns: falling agitated every day, as an hourly book reads its own) does not move the need: each coin-day's
+    regime for the need is the coin's daily regime at the previous close, with or without that book, first or not."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    f = world["root"] / "04_backtest" / "x_run" / "common" / "backtests" / b.split("__")[1] / "chart_bars.csv.gz"
+    pd.read_csv(f).assign(regime_trend="falling", regime_agitation="agitated").to_csv(f, index=False)
+    rows = {r["key"]: r for r in A.json.loads((world["reg"] / "books.json").read_text())}
+    monkeypatch.setattr(A.bx, "DATA", world["data"])
+
+    def need(weights):
+        c = A.contributions(weights, rows, world["root"])
+        for q in A.FIRST:
+            c[q] = "none"
+        hcd = A.holding_by_coin_day(weights, rows, c, c.groupby("day").w.first(), [])
+        return hcd.set_index(["coin", "day"]).regime, A.money(hcd, c, sorted(c.w.unique()))[0], c
+    r_a, n_a, _ = need({a: 1.0})
+    r_ba, n_ba, c_ba = need({b: 0.5, a: 0.25})                                    # b first
+    assert r_a.equals(r_ba) and n_a == n_ba
+    assert "falling agitated long" in set(c_ba[c_ba.key == b].group)               # b's supply: its own reading
+    d = pd.read_csv(world["data"] / "kraken_AUSD_1d.csv")
+    reg = A.bx.R.coin_regime(pd.Series(d.close.to_numpy(), index=pd.to_datetime(d.timestamp))).regime
+    day = r_a.loc["AUSD"].dropna().index[0]
+    assert r_a.loc[("AUSD", day)] == reg[day - pd.Timedelta(days=1)]               # the daily regime, previous close

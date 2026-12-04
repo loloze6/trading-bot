@@ -73,6 +73,21 @@ steadydecline merged (1 paying book each, now read by the card: v2b, all 3 left 
 them, are kept out by rule 2 anyway; its records stay on branch `night7c-panic`); P1-P4's books (each one read by the
 card; one now only confirmed, 006-04.g1, is out by rule 2).
 
+### The night of 2026-12-03/04: the operator's decisions (2026-12-04, "go for 2"; brought in by `runs/NIGHT_20261204_INTEGRATION_RUN.md`)
+| Subject | Status | The operator's decision (2026-12-04) | Run file |
+|---|---|---|---|
+| Fix 1: a decision reads the unrounded number; rounding only in a file (5 places in combine: rule 2, step 11's `ready`, step 12's bar) | **DONE** (on the working branch by its merge) | adopted | `runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md` |
+| Fix 2: a box's need reads the coin's daily regime, whatever books the version holds (`common/direction.md`) | **DONE** (idem) | adopted | `runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md` |
+| A25 (a): "no box" split into warm-up and unsettled in the analysis (reporting; `common/contribution.md`) | **DONE** (idem; the standard, not an option) | adopted | `runs/NIGHT_TEST_ENTRY_DAY_BOX_RUN.md`, `runs/NIGHT_READINGS_A25_B28_RUN.md` |
+| A25 (c): an entry day in the box of the position it opens | closed | rejected (no gain; 5 of 14 windows out of sample; its code not brought) | `runs/NIGHT_TEST_ENTRY_DAY_BOX_RUN.md` |
+| Rule 5 "box of the day" | closed | rejected (the operator, 2026-12-03; option removed, record kept) | `runs/RULE5_BOX_OF_THE_DAY_RUN.md` |
+| Admission gain test ("does the portfolio do better without it?") | closed | rejected: no rule (worse out of sample: 3 to 6 of 14 windows) | `runs/NIGHT_ADMISSION_GAIN_RUN.md` |
+| Admission by the Sharpe condition (the loop-aim night's proposal) | closed | rejected (worse out of sample: 5 and 3 of 14 windows; code not brought) | `runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md`, `runs/NIGHT_LOOP_AIM_RUN.md` |
+| The direction read on the recent half of the windows | closed | rejected (predicts no better; code not brought) | `runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md` |
+| v8's long/short mix (A: keep v8's mix; B: one sentence in `common/direction.md` on why no short box comes back) | **DECIDE** (B only) | record brought; A changes nothing; B not decided | `runs/NIGHT_LONG_SHORT_MIX_RUN.md` |
+| B28: how a regime's name is read (the regime card's paragraph, the box note, the forward table) | **DECIDE** | record brought; the wording not decided | `runs/NIGHT_READINGS_A25_B28_RUN.md` |
+| X1 / item 8: should the supply and rules 1, 2 and 4 read the daily regime for 4-hour and hourly books? | **DECIDE** | open (4.4 of 154.6 points of supply sit in a box whose need is counted elsewhere, v11) | `runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md`, X1 |
+
 ## B. The search: find proven strategies in the boxes the portfolio lacks
 | # | Business objective | What to do | Evidence | Status | Next action |
 |---|---|---|---|---|---|

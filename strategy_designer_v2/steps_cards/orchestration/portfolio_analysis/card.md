@@ -33,15 +33,17 @@ target_box.md`); the category is in a census, not in any result. Three readings 
 - **The supply's counts (visibility):** every tested idea (a backtest record, a step 5 verdict, a config: as the census B21 reads them), the register
   (`../ideas_similarities_check/register/books.json`), the regime map's placement rule (`../../common/regime.md`).
 - **Holding per coin-day** (the direction's need): each coin's close-to-close return on the portfolio's coin-days
-  (`../combine/helper/update.py`, `holding_coin_days`).
+  (`../combine/helper/update.py`, `holding_coin_days`), in the coin's **daily** regime at the previous close
+  (`../combine/helper/boxes.py`, `daily_regimes`; adopted by the operator 2026-12-04: `common/direction.md`, "A coin-day's
+  box"; before, the regime of the first book holding the coin-day).
 
 ## Output
 One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with six parts:
 1. **By period:** each window's Sharpe and Calmar against step 6's bars (read from its rule), return, sum of daily
    returns, compounding gap, holding's return, Sharpe minus holding's, deepest fall, days; the weak windows and weak
    stretches by the rule (`../../common/period.md`); every window ranked from the weakest; the years as names.
-2. **By box:** the contribution (`../../common/contribution.md`) of each of the 12 boxes, plus "no box" and "no
-   position at the close", over all windows and over the weak windows; holding's mean daily return by regime beside.
+2. **By box:** the contribution (`../../common/contribution.md`) of each of the 12 boxes, plus "no box, warm-up",
+   "no box, unsettled" (`contribution.md`, "No box: warm-up or unsettled"; since 2026-12-04) and "no position at the close", over all windows and over the weak windows; holding's mean daily return by regime beside.
 3. **By category:** the contribution by source of return and by horizon (the two questions that went with results in
    B21, `../../runs/B21_RUN.md`), first; information, compared with, method, and the signal's form shown after.
 4. **The crossings:** period x box, period x category, box x category. Each cell: the contribution, the number of

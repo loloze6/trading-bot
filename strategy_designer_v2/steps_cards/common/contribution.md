@@ -27,10 +27,16 @@ portfolio return that day (a **coin-day of the portfolio**: at least one strateg
   float.
 - **Its box** (`regime.md`, a box): the coin's regime **at the previous day's close** and the **side of the strategy's
   position held at that close**: the position that earned the day's return, in the market it was taken in (the same
-  pairing as the box reader, `combine/helper/boxes.py`, and the regime's measures). Two more groups keep the sum exact:
+  pairing as the box reader, `combine/helper/boxes.py`, and the regime's measures). More groups keep the sum exact:
   **no box** (the regime unknown that day) and **no position at the close** (a book on 4-hour or hourly bars that
   entered during the day; a side changed during the day is counted under the side held at the previous close: a
   stated limit).
+- **No box: warm-up or unsettled** (the operator, 2026-12-04; `runs/NIGHT_TEST_ENTRY_DAY_BOX_RUN.md`, (a)): a coin-day
+  in no box is **warm-up** when the coin's price history at the previous close, in the price file of the record's bar
+  size, is shorter than the regime's full history (475 days: the agitation's 90 + 1 + 365 + 20 - 1, `regime.md`; it
+  covers the trend's 220): it does not recur live once the coin has its history; **unsettled** otherwise (the coin
+  has the history and the regime is still unknown: an element has not yet held its 20 days). Reporting only: two
+  groups in place of one, the sums unchanged, no rule reads them (v8: 32.9 and 34.4 points of 67.3).
 - **Its category:** the strategy's idea's category (`idea_category.md`; recorded as `idea_category_record.md`
   holds it). For questions 1 and 2 the value is the idea's **exclusive combination** ("trend + seasonality" is one
   value), so every coin-day is in one group and the sum is exact. Questions 3 to 5 have one value per idea.
