@@ -1,0 +1,3 @@
+107-01_up-day-share-continuation: In rising calm markets, a higher share of up closes over 20 days precedes a larger 10-day rise. [instruments: XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, regime: rising calm, side: long]
+107-02_spread-out-rise-continuation: In rising calm markets, the less a 20-day rise comes from its three biggest up days, the larger the 10-day rise after. [instruments: XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, regime: rising calm, side: long]
+107-03_unusual-up-day-share-rise: In rising calm markets, a 20-day up-close share above the coin's 90-day share precedes a larger 10-day rise. [instruments: XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, regime: rising calm, side: long]
