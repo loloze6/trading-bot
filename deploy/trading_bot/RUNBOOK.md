@@ -304,9 +304,10 @@ You should see (after a few seconds): `FATAL ERROR: run 'connectivity_v8_21coins
 
 **T-b. The safety-stop and `SIGTERM` tests, on the host** (about 3 minutes; the bot keeps running; they use their own copies in `/tmp`):
 ```
-cd /opt/trading-bot/trading-bot && ../venv/bin/python -m pytest -q -p no:cacheprovider tests/test_live_portfolio.py
+cd /opt/trading-bot/trading-bot && ../venv/bin/python -m pytest -q -p no:cacheprovider tests/test_live_portfolio.py --deselect tests/test_live_portfolio.py::test_a_small_run_reproduces_the_research
 ```
-You should see: `36 passed` (a number with `failed` or `skipped` is not a pass). 📤
+(One test is left out on purpose: it compares with the research's own files, which are not on the host. It is not a safety-stop or `SIGTERM` test.)
+You should see: `35 passed` (a number with `failed` or `skipped` is not a pass). 📤
 
 ### Day 2: the tests that stop the bot (about 6 hours, spread out)
 **T-c. A restart (clean stop, new start from flat):**
