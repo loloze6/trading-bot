@@ -49,8 +49,8 @@ change proposed now.
 | D4 | Restart after a crash or a reboot | **decided**: systemd; restarted after a crash, at most 3 times an hour |
 | D5 | The key | **decided**: read-only, in a protected file on the host |
 | D6 | Access to the host | **decided**: SSH keys only, firewall in |
-| D7 | Alerts | in discussion |
-| D8 | Seeing the state | to discuss |
+| D7 | Alerts | **decided**: a dead man's switch at healthchecks.io, by email |
+| D8 | Seeing the state | in discussion |
 | D9 | Updates | to discuss |
 | D10 | The connectivity run's portfolio | to discuss |
 | D11 | The connectivity run's checks and pass condition | to discuss |
@@ -175,6 +175,28 @@ change.
 | fail2ban | with passwords off there is nothing to guess |
 | Password login kept | the commonest way small servers are broken into |
 
+### D7. Alerts (decided)
+**A dead man's switch** (an alarm that rings when an expected signal stops) at healthchecks.io (free plan; a small
+company in Latvia, since 2015, open source).
+
+| Part | What |
+|---|---|
+| On the host | a systemd timer, every 15 min: if the run's `summary.md` was rewritten less than 90 min ago (the bot rewrites it at every cycle), one HTTPS request to the check's address |
+| At healthchecks.io | period 15 min, grace 45 min: no signal for 45 min, an **email** to the operator; another when signals return |
+| Caught | the bot crashed or stuck, the service given up (D4), the host or its network down |
+| Delay | at most about 2 h 15 min after the last good cycle (90 + 45 min: a normal restart's 17 to 30 min warm-up does not alert) |
+| Sent | the request only; nothing about the account, the positions or the keys |
+| The check's address | in a file on the host (`/etc/trading-bot/healthcheck.env`), pasted in the guided session; not in git |
+
+Other channels (WhatsApp, Telegram) later, if email is not seen in time (the operator, 2026-12-04: "focus email, we
+will see after").
+
+| Option | Why not |
+|---|---|
+| The host emails the operator itself | a host that is down sends nothing: the worst case would be silent |
+| An alert at every restart | a planned reboot would alert for nothing |
+| A paid monitoring service | the free plan does this |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -186,3 +208,4 @@ change.
 | 2026-12-04 | D4: systemd service, restarted after a crash at most 3 times an hour, then an alert | the operator | "Yes" |
 | 2026-12-04 | D5: a read-only Kraken Futures key in a protected file on the host | the operator | "Yes" |
 | 2026-12-04 | D6: SSH keys only, passwords off after the key is checked, firewall closed to everything in but SSH | the operator | "Yes, you will help me right to do all after ?" |
+| 2026-12-04 | D7: a dead man's switch at healthchecks.io, by email; other channels later | the operator | "Yes, focus email, we will see after for other" |
