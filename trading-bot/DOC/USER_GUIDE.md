@@ -173,12 +173,13 @@ new block after the current V8). See §8 for what it does.
 aggregation engine, used identically by both paths — it "knows nothing about
 auxiliary feeds" (`data_manager.py`). It is fed differently per mode:
 
-- **Live:** `live/runner.py` polls Kraken Futures for completed candles at
-  `fetch_interval_seconds` (`live/kraken.py`) and passes them to
-  `DataManager.ingest_completed_rows()`, which feeds them through the same
-  `CandleBuilder.add_row()` and closes a bar as soon as its last candle is in.
-  `tests/test_live_session_parity.py` proves a live session's record is
-  byte-identical to the backtest engine's on the same candles.
+- **Live:** the portfolio bot (`live/`, its card `live/card.md`) fetches
+  Kraken Futures' completed hourly candles (`live/kraken.py`); each instance
+  (`live/instance.py`) passes them to `DataManager.ingest_completed_rows()`,
+  which feeds them through the same `CandleBuilder.add_row()` and closes a bar
+  as soon as its last candle is in. `tests/test_live_portfolio.py` and
+  `live/proof/portfolio_proof.py` prove a run's records byte-identical to the
+  backtest engine's on the same candles.
 - **Backtest:** `DataManager._process_backtest_tick()` feeds the historical
   DataFrame row at the current cursor into `CandleBuilder.add_row()`
   (`data_manager.py`) — it uses `close` as the ingested

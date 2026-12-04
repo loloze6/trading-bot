@@ -121,14 +121,14 @@ def p1_engine(run_dir, portfolio, workers=None):
 
 
 def p1_replay(run_dir, portfolio):
-    """The backtest engine on the session's recorded candles (as live/proof/replay_session.py does for one pair):
+    """The backtest engine on the session's recorded candles (as the removed one-strategy path's replay did for one pair):
     the same warm-up start (the backtest's day), cut-off and costs; its per-bar record against record.csv, byte for
     byte."""
     import logging
     from core.backtester import BacktestEngine
     from live.portfolio_run import warmup_start
     from live.instance import RECORD_START
-    from live.runner import build_book
+    from live.instance import build_book
     cfg = {Path(s["config"]).stem: (Path(run_dir) / s["config"], s["bar"]) for s in portfolio["strategies"]}
     iv = {"1h": 3600, "4h": 14400, "1d": 86400}
     rows = []

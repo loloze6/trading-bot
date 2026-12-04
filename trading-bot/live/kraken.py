@@ -83,20 +83,6 @@ def fetch_completed_candles(ex, symbol: str, interval_seconds: int, since: pd.Ti
     return df.sort_values("timestamp").reset_index(drop=True)
 
 
-def account_snapshot(ex, symbol: str) -> dict:
-    """The real account: its value in USD (Kraken's 'portfolioValue' of the multi-collateral account: collateral
-    plus unrealised profit and funding) and the signed position in coins on this symbol's perpetual."""
-    accounts = ex.privateGetAccounts()["accounts"]
-    value = float(accounts["flex"]["portfolioValue"])
-    pid = instrument_id(ex, symbol).lower()
-    position = 0.0
-    for p in ex.privateGetOpenpositions().get("openPositions", []):
-        if str(p.get("symbol", "")).lower() == pid:
-            size = float(p["size"])
-            position += size if p.get("side") == "long" else -size
-    return {"value": value, "position": position}
-
-
 def account(ex, coins) -> dict:
     """The real account, read only: its total in USD (Kraken's 'portfolioValue' of the multi-collateral account:
     collateral plus open profit or loss and funding, as account_snapshot reads it) and the signed position in coins
@@ -124,6 +110,30 @@ def instrument_steps(coins, ex=None) -> dict:
             raise ValueError(f"{c}: no linear perpetual on Kraken Futures")
         steps[c] = float(market["precision"]["amount"])
     return steps
+
+
+def send_market_order(ex, coin: str, qty: float) -> dict:
+    """`live` (03_live_mode.md): one market order on the coin's linear perpetual, `qty` coins (+ buy, - sell); returns
+    what Kraken reports: the quantity filled, its average price, the fee, the order's id. A refusal raises (the
+    caller records it). Kraken fills a market order at once; what it reports is recorded as given."""
+    order = ex.create_order(ccxt_symbol(coin), "market", "buy" if qty > 0 else "sell", abs(qty))
+    fee = order.get("fee") or {}
+    return {"filled": order.get("filled"), "price": order.get("average") or order.get("price"),
+            "fee": fee.get("cost") if isinstance(fee, dict) else fee, "order_id": order.get("id"), "error": ""}
+
+
+def check(symbol="BTCUSD"):
+    """Read-only (`python main.py live_check`): Kraken Futures reachable, the coin's perpetual, the last completed
+    hourly candles, and with a key in the environment the account's total and the coin's position."""
+    ex = make_exchange("real")
+    print(f"instrument: {symbol} -> {instrument_id(ex, symbol)}")
+    now = utc_now()
+    rows = fetch_completed_candles(ex, symbol, 3600, now - pd.Timedelta(hours=4), now)
+    print(f"now (UTC): {now}\nlast complete hourly candles:\n{rows.to_string(index=False)}")
+    print(f"key found: {'yes' if keys_present() else 'no'}")
+    if keys_present():
+        snap = account(ex, [symbol])
+        print(f"account total (USD): {snap['total']:.2f}; position {symbol}: {snap['positions'][symbol]}")
 
 
 def _ms(ts) -> int:

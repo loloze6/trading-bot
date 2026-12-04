@@ -71,8 +71,8 @@ class FakeAccount:
 def test_account_value_and_signed_position():
     ex = FakeAccount([{"side": "short", "symbol": "PF_XBTUSD", "size": "0.0123"},
                       {"side": "long", "symbol": "PF_ETHUSD", "size": "2"}])
-    assert kraken.account_snapshot(ex, "BTCUSD") == {"value": 1234.5, "position": -0.0123}
-    assert kraken.account_snapshot(FakeAccount([]), "BTCUSD") == {"value": 1234.5, "position": 0.0}
+    assert kraken.account(ex, ["BTCUSD"]) == {"total": 1234.5, "positions": {"BTCUSD": -0.0123}}
+    assert kraken.account(FakeAccount([]), ["BTCUSD"]) == {"total": 1234.5, "positions": {"BTCUSD": 0.0}}
 
 
 def test_target_switch():

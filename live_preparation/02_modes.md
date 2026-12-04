@@ -16,7 +16,7 @@ The same code in every mode; each mode makes **one** more piece real.
 | 3 | `paper` | the exchange's API, live | real | **real, read** from the API | computed and recorded, **not sent** | the real clock; reading the real account | 4 |
 | 4 | `live` | the exchange's API, live | real | real | sent | orders | 6 |
 
-**Built and proven in this order:** `backtest` first (`02_backtest_mode.md`), then `mock`, then `paper`, then `live` (stage 3: `03_bot_parameters.md`).
+**Built and proven in this order:** `backtest` first (`02_backtest_mode.md`), then `mock`, then `paper`, then `live` (stage 3: `03_live_mode.md`, built 2026-12-04).
 
 ## What changed in earlier decisions (2026-12-03)
 - `paper` reads the real account (its total and positions) and sends nothing; it no longer fills in a simulated

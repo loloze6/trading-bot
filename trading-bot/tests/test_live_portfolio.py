@@ -371,3 +371,100 @@ def test_the_safety_stop_stops_a_paper_run_and_its_restart_is_refused(tmp_path):
     with pytest.raises(safety.RunStopped):
         PaperRun(_small_paper(tmp_path, 0.2), "paper", ClockedKraken(clock), lambda: {}, {"BTCUSD": 0.0001},
                  clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+
+
+# ---- live mode against a fake Kraken (live_preparation/03_live_mode.md, "How it is tested") ------------------------
+class TradingKraken(ClockedKraken):
+    """As Kraken for orders: market orders fill at once and move the positions; `policy(coin, hour)` may refuse
+    (raise) or fill a part (returns the share filled)."""
+
+    def __init__(self, clock, policy=None):
+        super().__init__(clock)
+        self.positions = {"BTCUSD": 0.0, "ETHUSD": 0.0}
+        self.policy = policy or (lambda coin, hour: 1.0)
+        self.sent = []
+
+    def account(self):
+        return {"total": 10_000.0, "positions": dict(self.positions)}
+
+    def create_order(self, symbol, type, side, amount):
+        coin = symbol.split("/")[0] + "USD"
+        share = self.policy(coin, self.clock().floor("h"))         # may raise: a refusal
+        filled = round(amount * share, 12)
+        self.positions[coin] = round(self.positions[coin] + (filled if side == "buy" else -filled), 12)
+        self.sent.append((coin, side, amount, filled))
+        return {"id": f"o{len(self.sent)}", "filled": filled, "average": 100.0, "fee": {"cost": 0.01}}
+
+
+def _three_strategies(tmp_path):
+    folder = tmp_path / "pf"
+    (folder / "strategies").mkdir(parents=True, exist_ok=True)
+    doc = json.loads((V8 / "portfolio.json").read_text())
+    keep = [s for s in doc["strategies"] if Path(s["config"]).name.startswith(("074-01", "018-05", "092-01"))]
+    for s in keep:
+        shutil.copyfile(V8 / s["config"], folder / s["config"])
+    (folder / "portfolio.json").write_text(json.dumps(dict(doc, coins=["BTCUSD", "ETHUSD"], strategies=keep)))
+    return folder / "portfolio.json"
+
+
+def _live(tmp_path, policy=None, cycles=24 * 5):
+    from live import kraken
+    from live.portfolio_paper import PaperRun
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock, policy)
+    run = PaperRun(_three_strategies(tmp_path), "live", ex, ex.account, {"BTCUSD": 0.0001, "ETHUSD": 0.001},
+                   clock=clock, sleep=clock.sleep, root=tmp_path / "runs",
+                   send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
+    run.run(max_cycles=cycles)
+    return run, ex
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_live_sends_the_orders_and_the_account_follows_the_targets(tmp_path):
+    import pandas as pd
+    run, ex = _live(tmp_path)
+    coins = pd.read_csv(run.dir / "coins.csv")
+    fills = pd.read_csv(run.dir / "fills.csv")
+    sent = coins[coins["sent"]]
+    assert len(sent) > 0, "no order sent: the test proves little"
+    assert len(fills) == len(sent) and (fills["order"].values == sent["order"].values).all()
+    assert (fills["filled"].abs().values == sent["order"].abs().values).all() and fills["error"].isna().all()
+    steps = {"BTCUSD": 0.0001, "ETHUSD": 0.001}
+    for c, g in coins.groupby("coin"):                # after each hour's order, the position is within half a step
+        after = g["position"] + g["order"]
+        assert ((g["target"] - after).abs() <= steps[c] / 2 + 1e-12).all()
+    assert ex.positions == {"BTCUSD": 0.0, "ETHUSD": 0.0}          # the stop's closing orders were sent
+    assert json.loads((run.dir / "session.json").read_text())["mode"] == "live"
+    assert "Live run" in (run.run_dir / "summary.md").read_text()
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_live_records_refused_and_partly_filled_orders_and_catches_up(tmp_path):
+    import pandas as pd
+    calls = {"n": 0}
+
+    def policy(coin, hour):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("insufficient margin")                  # the first order refused
+        return 0.5 if calls["n"] == 2 else 1.0                          # the second half filled; then whole
+    run, ex = _live(tmp_path, policy)
+    fills = pd.read_csv(run.dir / "fills.csv")
+    assert "insufficient margin" in fills["error"].iloc[0] and fills["filled"].iloc[0] == 0
+    assert fills["filled"].iloc[1] == pytest.approx(abs(fills["order"].iloc[1]) * 0.5)
+    coins = pd.read_csv(run.dir / "coins.csv")
+    refused = fills.iloc[0]
+    later = coins[(coins.coin == refused.coin) & (coins.hour > refused.hour)].iloc[0]
+    assert later["order"] != 0                                         # the next hour orders the difference again
+    assert ex.positions == {"BTCUSD": 0.0, "ETHUSD": 0.0}
+
+
+def test_live_without_orders_on_is_refused():
+    import subprocess
+    r = subprocess.run([sys.executable, str(BOT / "main.py"), "run_portfolio", "--portfolio", "x.json", "--run", "y",
+                        "--mode", "live"], capture_output=True, text=True, cwd=BOT)
+    assert r.returncode == 2 and "--orders on" in r.stderr

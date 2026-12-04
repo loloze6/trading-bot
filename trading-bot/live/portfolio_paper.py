@@ -1,7 +1,9 @@
-"""Mode `paper` (live_preparation/02_paper_mode.md): the portfolio on the real clock, the exchange's candles fetched
-every hour, the real account read; the orders computed and recorded, NOT sent.
+"""Modes `paper` (live_preparation/02_paper_mode.md) and `live` (03_live_mode.md): the portfolio on the real clock, the
+exchange's candles fetched every hour, the real account read; in `paper` the orders are computed and recorded, NOT
+sent; `live` is the same code plus one step: each order is sent to Kraken and its fill recorded (`fills.csv`).
 
     python main.py run_portfolio --portfolio PORTFOLIO_JSON --run NAME --mode paper
+    python main.py run_portfolio --portfolio PORTFOLIO_JSON --run NAME --mode live --orders on
 
 At launch: the run folder (its copies of the portfolio, a new session per start: 02_stop_restart.md); each coin's
 hourly history fetched once from the exchange; every instance warmed with exactly its warm-up and starting at the bar
@@ -64,9 +66,13 @@ def prepare_run(portfolio_json, name, root=LIVE_RUNS):
 
 class PaperRun:
     def __init__(self, portfolio_json, name, exchange, read_account, steps, clock=kraken.utc_now,
-                 sleep=None, root=LIVE_RUNS):
+                 sleep=None, root=LIVE_RUNS, send=None):
+        """`send(coin, qty)`: None in `paper` (nothing sent); in `live`, sends a market order and returns its fill
+        (kraken.send_market_order: filled quantity, average price, fee, order id, or the refusal's reason)."""
         import time
-        self.ex, self.read_account, self.steps = exchange, read_account, steps
+        self.ex, self.read_account, self.steps, self.send = exchange, read_account, steps, send
+        self.mode = "live" if send is not None else "paper"
+        self.unfilled = {}                    # live: per coin, the hours in a row with an order not fully filled
         self.clock, self.sleep = clock, sleep or time.sleep
         self.run_dir, self.p = prepare_run(portfolio_json, name, root)
         missing = [c for c in self.p.coins if c not in steps]
@@ -104,7 +110,7 @@ class PaperRun:
         refusals = [w for w in (u.not_ready() for u in self.instances) if w]
         if refusals:
             raise RunRefused("not warmed:\n  " + "\n  ".join(refusals))
-        info = {"mode": "paper", "launched_utc": str(now), "commit": _commit(),
+        info = {"mode": self.mode, "launched_utc": str(now), "commit": _commit(),
                 "cutoffs": {s.bar: str(self.cutoffs[s.name]) for s in self.p.strategies},
                 "instances": len(self.instances), "steps": {c: self.steps[c] for c in self.p.coins},
                 "warm_up_bars": {f"{s.name}/{c}": 2 * required[s.name] for s in self.p.strategies for c in self.p.coins}}
@@ -167,9 +173,25 @@ class PaperRun:
             pos = account["positions"].get(c, 0.0)
             qty = pf.order(tgt, pos, self.steps[c])
             self.last_orders[c] = (tgt, pos, qty)
+            sent = self.send is not None and qty != 0
             self._write("coins.csv", ["hour", "decided_utc", "coin", "target", "position", "order", "mark", "sent"],
-                        [h, decided, c, tgt, pos, qty, self.marks.get(c, ""), False])
+                        [h, decided, c, tgt, pos, qty, self.marks.get(c, ""), sent])
+            if sent:
+                self._fill(h, c, qty)
         self._write("account.csv", ["hour", "decided_utc", "total"], [h, decided, account["total"]])
+
+    def _fill(self, h, coin, qty):
+        """`live`: send the order, record what Kraken did; an order refused or partly filled needs no special case
+        (the next hour orders the rest), it is counted (`summary.md`) so a coin that keeps failing is seen."""
+        try:
+            fill = self.send(coin, qty)
+        except Exception as e:                    # a refusal: recorded; the next hour orders the difference again
+            fill = {"filled": 0.0, "price": "", "fee": "", "order_id": "", "error": f"{type(e).__name__}: {e}"}
+        whole = abs(float(fill.get("filled") or 0.0) - abs(qty)) < 1e-12 and not fill.get("error")
+        self.unfilled[coin] = 0 if whole else self.unfilled.get(coin, 0) + 1
+        self._write("fills.csv", ["hour", "sent_utc", "coin", "order", "filled", "price", "fee", "order_id", "error"],
+                    [h, pd.Timestamp(self.clock()), coin, qty, fill.get("filled"), fill.get("price"), fill.get("fee"),
+                     fill.get("order_id"), fill.get("error", "")])
 
     def run(self, max_cycles=None):
         """Launch, then a cycle a few seconds after each hour until Ctrl+C or SIGTERM, the safety stop (or max_cycles,
@@ -196,7 +218,8 @@ class PaperRun:
             self.stop()
 
     def stop(self):
-        """Every record closes; the closing orders are computed and recorded, not sent (02_stop_restart.md)."""
+        """Every record closes; the closing orders are computed and recorded (`paper`) or sent (`live`)
+        (02_stop_restart.md)."""
         for u in self.instances:
             u.stop()
         account = self.read_account()
@@ -215,20 +238,27 @@ class PaperRun:
             w.writerow(row)
 
     def _summary(self, account, h=None):
-        lines = [f"# Paper run {self.run_dir.name} (orders computed, not sent)", "",
+        sent = "sent" if self.mode == "live" else "not sent"
+        title = "Live run" if self.mode == "live" else "Paper run"
+        lines = [f"# {title} {self.run_dir.name} (orders computed, {sent})", "",
                  f"- Portfolio: {len(self.p.strategies)} strategies on {self.p.n_coins} coins; size {self.p.size:g}; "
                  f"{len(self.instances)} instances",
                  f"- Session: {self.dir.name}, launched {self.launched} UTC",
                  f"- Cycles: {self.cycles}; last hour: {h}",
                  f"- Account total (read from the exchange): {account['total']:.2f}"]
         if getattr(self, "last_orders", None):
-            lines += ["", "| Coin | Target | Position | Order (not sent) |", "|---|---|---|---|"]
+            lines += ["", f"| Coin | Target | Position | Order ({sent}) |", "|---|---|---|---|"]
             lines += [f"| {c} | {t:.6g} | {p:.6g} | {q:.6g} |" for c, (t, p, q) in self.last_orders.items()]
+        failing = {c: n for c, n in self.unfilled.items() if n}
+        if failing:
+            lines.append("\n- **Orders not fully filled, hours in a row:** "
+                         + ", ".join(f"{c} {n}" for c, n in sorted(failing.items())) + " (`fills.csv`)")
+        closing = "sent" if self.mode == "live" else "recorded, not sent"
         if self.tripped is not None:
             lines.append(f"\n- **Stopped by the safety stop** at {self.tripped} (`stopped.json`): the records closed, the "
-                         "closing orders recorded, not sent; the run cannot be restarted")
+                         f"closing orders {closing}; the run cannot be restarted")
         elif self.stopped:
-            lines.append("\n- Stopped: the records closed; the closing orders recorded, not sent")
+            lines.append(f"\n- Stopped: the records closed; the closing orders {closing}")
         (self.run_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -240,5 +270,20 @@ def start(portfolio_json, name):
     p = pf.load(portfolio_json)
     steps = kraken.instrument_steps(p.coins, ex)
     run = PaperRun(portfolio_json, name, ex, lambda: kraken.account(ex, p.coins), steps)
+    run.run()
+    return run.run_dir
+
+
+def start_live(portfolio_json, name):
+    """The live run (03_live_mode.md): the same as `paper`, each order sent to Kraken Futures with the trading key in
+    the environment (never in git). The command's `--orders on` is checked by main.py before this is called."""
+    if not kraken.keys_present():
+        raise RunRefused(f"live trades the real account: set {kraken.KEY_VAR} and {kraken.SECRET_VAR} (a trading key, "
+                         "no withdrawal)")
+    ex = kraken.make_exchange("real")
+    p = pf.load(portfolio_json)
+    steps = kraken.instrument_steps(p.coins, ex)
+    run = PaperRun(portfolio_json, name, ex, lambda: kraken.account(ex, p.coins), steps,
+                   send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
     run.run()
     return run.run_dir

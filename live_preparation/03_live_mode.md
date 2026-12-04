@@ -2,8 +2,9 @@
 
 (Mechanism 3 of stage 3, `03_bot_parameters.md`; the fourth rung of `02_modes.md`. Words: `02_execution.md`,
 `03_operations.md`.)
-Status: **specified, to approve by the operator** (2026-12-04). Nothing built. First real orders: stage 6 only
-(`00_plan.md`).
+Status: **built** (2026-12-04, the operator's go "Go for all"): `live/portfolio_paper.py` (`send`, `_fill`,
+`start_live`), `live/kraken.py` (`send_market_order`), `main.py` (`--orders on`); tested against a fake Kraken (below).
+**No real order has been sent**: the first one is stage 6's (`00_plan.md`).
 
 ## Business objective, one question
 **Does the bot send to Kraken exactly the orders `paper` computes, record what Kraken did with each, and never send
@@ -26,7 +27,7 @@ the order is sent. Everything else (clock, candles, warm-up, records, size, safe
    difference between `paper` and `live` is real money; one word typed on purpose separates them.
 2. **Each hour, each coin with an order not zero:** a market order is sent (buy if positive, sell if negative), then
    its fill is read back and recorded in `coins.csv`: `sent = True`, the order's id, the quantity filled, the average
-   price, the fee, or the refusal's reason.
+   price, the fee, or the refusal's reason; in a file of their own, `fills.csv`, so `paper`'s files stay as they were.
 3. **An order refused or partly filled needs no special case:** the next hour reads the real position again and the
    difference is ordered again (`02_execution.md`'s self-correcting rule). It is **counted**: `summary.md` shows, per
    coin, the hours in a row with an order not fully filled, so a coin that keeps failing is seen at once.
@@ -46,6 +47,19 @@ the order is sent. Everything else (clock, candles, warm-up, records, size, safe
 Kraken's public test environment was retired on 2026-07-14 (`live/kraken.py`); the first real order is therefore
 stage 6's, at the smallest size, watched.
 
+## The tests, run (2026-12-04; `trading-bot/tests/test_live_portfolio.py`)
+A fake Kraken that keeps positions, fills market orders at once and can refuse or fill a part; v8's 074-01, 018-05 and
+092-01 on BTC and ETH, 5 simulated days.
+| Test | Result | Verdict |
+|---|---|---|
+| A. `paper` unchanged | the stage 2 paper test (10 simulated days, replay identical) passes; `paper`'s files keep their columns (`sent` False) | pass |
+| B. Orders sent as computed | every order not zero sent once (`fills.csv` = `coins.csv`'s orders), each fully filled; after each hour every coin within half a step of its target; the stop's closing orders sent, the fake account flat | pass |
+| C. Refused and partly filled | the first order refused ("insufficient margin": recorded, filled 0), the second half filled (recorded); the next hour orders the difference again; the account flat at the stop | pass |
+| D. The switch | `--mode live` without `--orders on`: refused by the command (exit 2), before anything is fetched | pass |
+| E. The stop | Ctrl+C / `SIGTERM` / the safety stop take the same `stop()` (tests of `03_safety_stop.md`); in `live` it sends the closing orders (test B) | pass |
+Untested until stage 6: Kraken's real replies to an order (what `create_order` reports for a market order is recorded
+as given; the next hour reads the real position whatever it says).
+
 ## Open, for the operator
 | Point | Recommendation |
 |---|---|
@@ -59,3 +73,4 @@ Limit orders, the order in which coins are sent, a retry within the hour: parked
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-04 | Built as specified | the operator | "Go for all" |

@@ -1,7 +1,7 @@
 """One instance: one strategy on one coin, deciding on its own record exactly as its backtest does
 (live_preparation/02_warm_up.md, 02_target_per_coin.md).
 
-An instance is the backtest's own pieces, built by live/runner.py's build_book (the strategy on its config, the
+An instance is the backtest's own pieces, built by build_book below (the strategy on its config, the
 decision code TradingBot, the simulated account MockPortfolioInfo with Kraken futures costs, the band, the gap rule,
 the bar builder): nothing is rewritten. Its record is that simulated account. It is fed completed candles of its
 coin (at its own bar size, or hourly candles it builds its bar from) through the same path as the live mode
@@ -19,12 +19,48 @@ from pathlib import Path
 
 import pandas as pd
 
-from core.launcher import DEFAULT_INITIAL_BALANCE
+from config.cost_model import resolve_cost_model
+from config.settings import ConfigManager
+from core.launcher import DEFAULT_INITIAL_BALANCE, build_risk_and_forecast_managers, default_gap_policy
 from core.trading_bot import TradingBot
-from live.runner import build_book
+from data.data_manager import DataManager
+from execution.execution_handler import MockExecutionHandler
+from execution.portfolio_info import MockPortfolioInfo, PortfolioStateTracker
+from performance.metrics import EnhancedPerformanceTracker
+from strategies.main_strategy import AdvancedStrategy
 
 RECORD_START = DEFAULT_INITIAL_BALANCE   # 1000, as every research backtest starts (the same number, written the same way)
+# The step-4 backtest's venue (Kraken, perpetual): its fee and slippage price each record.
+VENUE = ("kraken", "futures")
 logger = logging.getLogger("trading_bot")
+
+
+def build_book(strategy_path, symbol, interval, fetch_interval, start_value, out_dir, mode):
+    """The strategy and the local book, exactly as run_backtest builds them for the step-4 backtest: the same
+    classes, costs, risk controls and gap rule. Used by every instance (mode 'live': candles fed
+    as they complete)."""
+    strategy = AdvancedStrategy(config_path=str(strategy_path), candle_interval_seconds=interval,
+                                ignore_max_bars=None)
+    risk_manager, forecast_manager, risk_gate = build_risk_and_forecast_managers(
+        ConfigManager("config.json"), strategy.min_allocation_change_override, strategy.sizing)
+    fee_bps, _ = resolve_cost_model(*VENUE)
+    commission_rate = fee_bps / 10000
+    performance_tracker = EnhancedPerformanceTracker(commission_rate, initial_capital=start_value,
+                                                     log_file=str(Path(out_dir) / "local_trades.json"))
+    portfolio_info = MockPortfolioInfo(initial_balance={"USDT": {"free": start_value, "locked": 0}},
+                                       commission_rate=commission_rate)
+    return dict(
+        strategy=strategy,
+        data_manager=DataManager(symbols=[symbol], interval_seconds=interval, mode=mode,
+                                 fetch_interval_seconds=fetch_interval),
+        execution_handler=MockExecutionHandler(performance_tracker=performance_tracker,
+                                               portfolio_info=portfolio_info, exchange=VENUE[0],
+                                               market_type=VENUE[1]),
+        portfolio_info=portfolio_info,
+        portfolio_state_tracker=PortfolioStateTracker(output_dir=str(out_dir)),
+        forecast_manager=forecast_manager, risk_manager=risk_manager, performance_tracker=performance_tracker,
+        risk_gate=risk_gate, gap_detection=True, gap_policy=default_gap_policy(interval),
+    )
 
 
 class NotReady(RuntimeError):

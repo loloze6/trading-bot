@@ -694,7 +694,7 @@ class DataManager:
 
     Live mode
     ─────────
-    The live runner (live/runner.py) fetches completed candles and passes them
+    The live instances (live/instance.py) are fed completed candles and pass them
     to ingest_completed_rows(). Aux feeds are not supported live yet.
     """
 
@@ -847,7 +847,7 @@ class DataManager:
                             fear & greed (day D's value visible from D+1).
 
         Must be called before initialize() (backtest). Live runs do not
-        support aux feeds yet (live/runner.py refuses a strategy needing one).
+        support aux feeds yet (live/portfolio.py refuses a strategy needing one).
         """
         if agg not in ("last", "mean", "sum"):
             raise ValueError(f"agg must be 'last', 'mean', or 'sum' — got '{agg}'")
@@ -1363,7 +1363,7 @@ class DataManager:
     def _aux_feed_poll_loop(self, name: str, feed: AuxFeedConfig):
         """
         Refresh one aux feed's live_value, once per candle interval, while
-        self.running. Kept for live aux feeds (not wired yet: live/runner.py
+        self.running. Kept for live aux feeds (not wired yet: live/portfolio.py
         refuses a strategy needing one); its delay rule is tested in
         tests/test_aux_feed_delay.py.
 
