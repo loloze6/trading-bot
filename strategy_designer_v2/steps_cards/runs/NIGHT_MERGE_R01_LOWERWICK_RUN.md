@@ -46,6 +46,7 @@ class refuses it the same way ("refused by both" in `proof.txt`). Its record sta
 
 r01's two other extensions (`VolatilityScaledDistanceFromHighComponent`, `ReclaimedPriorLowPierceDepthComponent`,
 not changed by any other run): merged by rule 1; every existing config's parameters compared, old against merged:
+**0 of 1,532,877 bars differ** over 19 parameter sets (16 and 3, defaults included):
 `proof_r01_other_extensions.txt`.
 
 ## 3. The merge (`night_merge_r01_lowerwick/merge_r01.py`, commit `ff3e5ec4abe`)
@@ -78,7 +79,8 @@ spec hand computation (replaced by r01's, combined), and the catalogue's class c
   `105_falling-agitated-fresh-low-rebound`.
 
 ## 5. Tests (pinned venv `/home/user/venv`)
-TESTS
+- Cards: **344 passed** (`pytest -q strategy_designer_v2/steps_cards`, 7 min), with the new night_merge test.
+- Bot: **1704 passed**, 16 skipped, 75 deselected (`cd trading-bot && pytest -q`, 3.5 min).
 
 ## 6. For the morning (the operator's)
 1. On the working branch, clean tree, no loop running on it:
