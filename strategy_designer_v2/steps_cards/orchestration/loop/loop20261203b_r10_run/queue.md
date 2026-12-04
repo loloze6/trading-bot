@@ -1,15 +1,15 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 2.18 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 3.83 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 103-01.g2.d1.e1_calm-chop-widening-two-day-lift | 7.e | 4 | 0.7534 | 0.1507 | candidate |
-| 2 | 103-01.g2.d1.e2_widened-down-day-lift | 7.e | 4 | 0.7534 | 0.1507 | candidate |
-| 3 | 103-01.g1.b1_range-multiple-lift-more-coins | 7.b | 3 | 0.2348 | 0.0587 | candidate |
-| 4 | 103-01.g2.d1.b1_wide-cluster-more-coins | 7.b | 4 | 0.2348 | 0.047 | candidate |
-| 5 | 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
-| 6 | 103-01.g1.b2.d2.b1_wide-day-lift-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
+| 1 | 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift | 7.e | 5 | 0.7568 | 0.1261 | candidate |
+| 2 | 103-01.g1.b1_range-multiple-lift-more-coins | 7.b | 3 | 0.2348 | 0.0587 | candidate |
+| 3 | 103-01.g2.d1.b1_wide-cluster-more-coins | 7.b | 4 | 0.2348 | 0.047 | candidate |
+| 4 | 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
+| 5 | 103-01.g1.b2.d2.b1_wide-day-lift-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
+| 6 | 103-01.g2.d1.e1.b1_calm-chop-widening-all-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
 | 7 | 103-02.g1.d1.e2.b1_calm-chop-width-lift-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
 | 8 | 077-01.b1.g1_calm-chop-month-rise-carries | 7.g | 3 | 0.1436 | 0.0359 | candidate |
 | 9 | 103-01.g1.g1_prior-range-multiple-ten-day-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
@@ -53,7 +53,11 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 47 | 103-02.g1.d2.c2_outsized-fall-five-day-rebound | 7.c | 4 | 0.0714 | 0.0143 | candidate |
 | 48 | 058-02.b1.b2.b1.b1.c1_calm-chop-short-range-bottom-rebound | 7.c | 5 | 0.0714 | 0.0119 | candidate |
 | 49 | 077-01.b1.b1.b2.c1_choppy-calm-swing-scaled-dip-rebounds | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 50 | 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 51 | 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 50 | 103-01.g2.d1.e2.c1_calm-chop-deep-drop-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 51 | 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 52 | 103-01.g2.d1.e2.c2_wide-single-down-day-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 53 | 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 7.c | 5 | 0.0714 | 0.0119 | candidate |
 | - | 107-01_light-volume-fall-rebound | step 2 | 0 | 0.2364 | 0.2364 | tested: step 5 no effect (+0.90); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 107-02_deep-thin-fall-rebound | step 2 | 0 | 0.2364 | 0.2364 | tested: step 5 no effect (+0.70); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 103-01.g2.d1.e1_calm-chop-widening-two-day-lift | 7.e | 4 | 0.7568 | 0.1514 | tested: step 5 inconclusive (+1.53); step 6 profitable enough |
+| - | 103-01.g2.d1.e2_widened-down-day-lift | 7.e | 4 | 0.7568 | 0.1514 | tested: step 5 no effect (+0.79); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |

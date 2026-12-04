@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 2-bar excess return (vs coin's mean 2-bar return) on forecast, in-regime grid cells",
+    "value": 0.00040464309093760754,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.528987253182355
+    },
+    "threshold": "confirm if slope t >= 2 and supporting difference > 0; reject if slope t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return of cells with forecast > 0 minus cells with forecast 0",
+    "value": 0.004806253452299116,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cells": 1159,
+    "in-regime grid cells with forecast > 0": 603,
+    "in-regime grid cells with forecast 0": 556
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "All coins in the record are used (not only the plan's instrument list), the grid is positions 0,2,4,... of each window with 'holding' the coin's mean 2-bar return on that grid over all its windows (all regimes), and the plan's minimum-count shortfalls are reported as 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1208,
+    "in_regime": 1208,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.529 (not below 1), 556 cases (30 needed)",
+    "t_in_idea_direction": 1.528987253182355,
+    "cases": 556
+  }
+}
