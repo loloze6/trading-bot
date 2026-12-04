@@ -14,20 +14,6 @@
     }
   },
   {
-    "idea": "107-01_climax-volume-fade-rebound",
-    "backtest": "107-01_climax-volume-fade-rebound_1d",
-    "parent": null,
-    "cost": 0.1573,
-    "step3": "missing-components",
-    "finished_at": "2026-12-04T07:35:46Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.1573,
-        "seconds": 39.9
-      }
-    }
-  },
-  {
     "idea": "102-02_days-since-lowest-close-rise",
     "backtest": "102-02_days-since-lowest-close-rise_1d",
     "parent": null,
@@ -38,20 +24,6 @@
       "step3_plan": {
         "usd": 0.0602,
         "seconds": 11.7
-      }
-    }
-  },
-  {
-    "idea": "107-02_climax-volume-quick-normalisation",
-    "backtest": "107-02_climax-volume-quick-normalisation_1d",
-    "parent": null,
-    "cost": 0.0755,
-    "step3": "missing-components",
-    "finished_at": "2026-12-04T07:36:19Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0755,
-        "seconds": 19.1
       }
     }
   },
@@ -370,6 +342,89 @@
       "portfolio_update": {
         "usd": 0.0,
         "seconds": 158.3
+      }
+    }
+  },
+  {
+    "idea": "107-01_climax-volume-fade-rebound",
+    "backtest": "107-01_climax-volume-fade-rebound_1d",
+    "parent": null,
+    "cost": 1.9139,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.35)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "107-01.c1_climax-fade-ten-day-rebound"
+    },
+    "finished_at": "2026-12-04T10:12:06Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.2973,
+        "seconds": 62.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 473.5
+      },
+      "step5_verdict": {
+        "usd": 0.1998,
+        "seconds": 40.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.4168,
+        "seconds": 62.1
+      }
+    }
+  },
+  {
+    "idea": "107-02_climax-volume-quick-normalisation",
+    "backtest": "107-02_climax-volume-quick-normalisation_1d",
+    "parent": null,
+    "cost": 0.1954,
+    "step3": "missing-components",
+    "finished_at": "2026-12-04T10:12:49Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.19540000000000002,
+        "seconds": 60.6
       }
     }
   }
