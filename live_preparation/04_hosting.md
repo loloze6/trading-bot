@@ -103,7 +103,7 @@ Measured again on the host in the connectivity run: the warm-up time, the memory
 | System | Debian 13, chosen in netcup's server panel (SCP, "reinstall") | its Python is 3.13, the venv's (`requirements.txt` installs on 3.13, checked here) |
 | Clock | UTC, synced by `systemd-timesyncd`; `timedatectl` shows "synchronized: yes" | the bot decides 3 s after each hour |
 | Who runs the bot | a user `bot`, no administrator rights | a fault in the bot cannot change the system |
-| The code | `/opt/trading-bot`: `master`, only `trading-bot/` and `deploy/` (about 25 MB; the full history is 3.3 GB) | |
+| The code | `/opt/trading-bot`: `master`, by one rule: what the bot needs to run, nothing of the research: `trading-bot/` without `local_data/`, `strategy-research/tools/recorder/` (imported by the bot) and `deploy/`: 22 MB of files, 0.41 GB of git's records (a shallow clone, file contents fetched only for these folders; the full history is 3.3 GB) | |
 | Access to GitHub | a read-only deploy key made on the host, added by the operator in the repository's settings | the repository is private; the host can read, never write |
 | The packages | a venv at `/opt/trading-bot/venv` from the pinned `requirements.txt` | the backtests' versions |
 | The run folder | where the bot writes it: `trading-bot/live_runs/<NAME>/` | git ignores the session files: an update never touches them |
@@ -198,7 +198,7 @@ will see after").
 | A paid monitoring service | the free plan does this |
 
 ### D8. Seeing the state (decided)
-One command, `status` (`deploy/trading_bot/status.sh`), typed over SSH from the PC or the phone; it only reads, and
+One command, `status` (`deploy/trading_bot/status.py`, Python's standard library only), typed over SSH from the PC or the phone; it only reads, and
 prints: the service (running since, restarts today), the run and its mode, the last cycle (hour, seconds after the
 hour, age), cycles and hours missing since the start, the account's total, today's errors in `run.log`, the last
 signal sent to healthchecks.io, disk and memory used; then the run's `summary.md`. Used by the daily check (D11) and
@@ -272,7 +272,7 @@ day only", against the plan's 2 to 3 days, `00_plan.md`).
 | 5 | The account read | one total per cycle (about 100 USD) | `account.csv` |
 | 6 | The orders | 21 rows per cycle, `sent` false on every row; some orders not zero | `coins.csv` |
 | 7 | Same decisions as the backtest | `live/proof/portfolio_proof.py RUN paper`: PASS for every session | its output |
-| 8 | The planned tests, once each | **restart** (`systemctl restart`): a clean stop recorded, a new session from flat, its proof PASS; **reboot**: the bot back by itself; **crash** (`kill -9`): restarted within about 1 min; **a second process** by hand: refused by the lock; **the alert**: the service stopped about 2.5 h, the email received, then the "back up" email; **the safety stop and `SIGTERM`**: their stage 3 tests rerun on the host (`pytest tests/test_live_portfolio.py`) | the outputs, the emails |
+| 8 | The planned tests, once each | **restart** (`systemctl restart`): a clean stop recorded, a new session from flat, its proof PASS; **reboot**: the bot back by itself; **crash** (`kill -9`): restarted within about 1 min; **a second process** by hand: refused by the lock; **the alert**: the service stopped about 2.5 h, the email received, then the "back up" email; **the bot's tests on the host** (`pytest tests/test_live_portfolio.py`): 28 passed, 8 skipped by their own rule (they need the research's price files, not on the host); **the safety stop and `SIGTERM`**: their tests rerun here on the exact version merged into `master` (36 of 36), and `SIGTERM` for real on the host by the restart and the reboot | the outputs, the emails |
 
 **Pass:** 1 to 8 all pass. **A failure:** which check, why, the fix, that part run again.
 **Measured and reported, not judged:** the warm-up time on the host, the cycle's duration, the memory at its peak, the
@@ -287,22 +287,28 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | `deploy/trading_bot/install.sh` | D3 to D9: packages, UTC and network time, user `bot`, sparse code at `/opt/trading-bot`, venv, `/etc/trading-bot/` templates (`kraken.env` and `healthcheck.env` 0640 root:bot), units, `ufw`, automatic security updates without reboot, the `status` command | run twice in a **Debian 13 container** (fresh, real `apt`, real `pip` on Python 3.13, real sparse clone from git): all 9 steps; a filled `kraken.env` and an edited `run.env` kept on the second run; owners and modes as specified; `shellcheck` clean; `bash -n` | `timedatectl`, `systemctl`, `ufw` were stubs (a container has no systemd): their effect (UTC, firewall rules, timer enabled, `Automatic-Reboot` read by apt) is untested; the real install on netcup is untested; the clone from GitHub with the deploy key is untested (the test cloned a local path) |
 | `trading-bot.service` | D4 | `systemd-analyze verify` on the installed units in the container: no message. `StartLimitBurst=3` within `StartLimitIntervalSec=3600`: the first start counts, so the 3rd failure is not restarted (systemd.unit semantics, read, not run). The bot refused without a key as user `bot` with exit 1; SIGTERM during the warm-up (real `main.py`, fake Kraken): exit 0, `run.lock` removed | the restart limit, `kill -9`, reboot and `SIGTERM` by systemd: to be seen on the host (D11, check 8) |
 | `healthcheck.sh`, `trading-bot-healthcheck.service`, `.timer` | D7 | against a local HTTP server: summary 0 min old: 1 request; 89 min: 1 request; 100 min: none; missing file, empty `HC_URL`: none; server down: exit 7 (the unit shows failed). `last_signal` written only after a success | the timer's firing and healthchecks.io itself |
-| `status.sh` | D8, read only | run on the simulated run (below): service line skipped (no systemd); last cycle, seconds after the hour, hours missing (one hour removed from a copy: "1 missing"), cycles, account, errors from the log, alert time, disk, memory, reboot flag, then `summary.md` | the systemd lines (`Active since`, `Restarts`) |
+| `status.py` | D8, read only | run on the simulated run (below): service line skipped (no systemd); last cycle, seconds after the hour, hours missing (one hour removed from a copy: "1 missing"), cycles, account, errors from the log, alert time, disk, memory, reboot flag, then `summary.md` | the systemd lines (`Active since`, `Restarts`) |
 | `RUNBOOK.md` | the guided session, tests by day, daily check, phone, update, new run | not run by an operator | every Windows, netcup, Kraken, GitHub, healthchecks.io and Termius screen is described from knowledge, not seen |
 | `portfolios/v8_21coins/` | D10, written by `portfolio_from_research.py v8` with the 21 coins | its 15 strategy configs are **byte-identical** to `v8_12coins/strategies/` (15 of 15 `cmp`); `portfolio.json` differs by the 9 added coins only | |
 | `04_hosting/status_proof_run.py` | the simulated run used above | `portfolios/v8_21coins`, 315 of 315 instances warmed, 4 cycles on a simulated clock (local hourly files), account 100 | |
 
-**Proofs with counts.** Bot suite `tests/test_live_portfolio.py`, unchanged code: 36 passed here (full repository). In the host-shaped clone (container): 35 passed, 1 deselected (`test_a_small_run_reproduces_the_research` needs the research's files, 12 GB, not on the host). Proof `portfolio_proof.py RUN paper` run **in that clone, as user `bot`**, on the simulated run: 84 of 84 records identical, latest decision 3 s after its hour, 0 hours missing: PASS (12 min for 4 cycles).
+**Proofs with counts.** Bot suite `tests/test_live_portfolio.py`, unchanged code: 36 passed (full repository). On the host's code set: 28 passed, 8 skipped (their own skipif: research price files absent).
+
+**The review (2026-12-04, the operator's go "Yes, go for both clean-ups"), against the standards (simple, reusable, structured, clean, standard):**
+| # | Built | Changed to | Proof |
+|---|---|---|---|
+| 1 | the host's code: a list of 11 paths grown test by test (the bot, the recorder, a research config folder, the research windows file, four price files, `coverage.yaml`); one test deselected by name in the runbook | **one rule**: what the bot needs to run (`trading-bot/` without `local_data/`, `strategy-research/tools/recorder/`, `deploy/`): 22 MB; no test named | on exactly that set (a sparse worktree): a 21-coin paper launch on a simulated clock, 315 of 315 instances warmed, 2 cycles decided 3 s after the hour, 1.0 GB peak; `portfolio_proof.py RUN paper`: 84 of 84 records identical, 0 hours missing, PASS; the suite 28 passed, 8 skipped; a shallow sparse clone of this branch from GitHub with that rule: 22 MB of files, 0.41 GB of git records |
+| 2 | `status.sh`: a shell script with a Python program inside it | **`status.py`**, one language, the standard library only | its output compared with `status.sh`'s on the same runs: identical lines (a missing hour, a late cycle, an error line, the alert time) except the disk line's units (GB instead of df's G) |
 
 **Findings that changed the build (what the host really needs):**
-- The bot imports `strategy-research/tools/recorder` (`data/fetchers/whale_footprint_fetcher.py`): without it `main.py` fails at start (`No module named 'recorder'`). The code on the host is therefore `trading-bot/`, `deploy/`, `strategy-research/tools/recorder/` and `/config/`, the research windows file, and from `local_data/` only the BTC and ETH hourly and daily files and `coverage.yaml` (about 45 MB with the code; the spec said 25 MB).
+- The bot imports `strategy-research/tools/recorder` (`data/fetchers/whale_footprint_fetcher.py`): without it `main.py` fails at start (`No module named 'recorder'`); it is in the host's code set.
 - The bot's log is not `live_runs/<run>/run.log` (no such file exists in `paper`): it is `trading-bot/logs/portfolio_paper.log` (warnings and errors, UTC lines); `status` reads that one.
 - `git` refuses the root-owned `/opt/trading-bot` for user `bot`, so the session's commit record would have been empty: `install.sh` sets `safe.directory` (checked: after, `git rev-parse` works as `bot`).
-- The alert's timer is `OnCalendar=*:00/15` (every quarter hour), simpler than boot-relative timers.
+- The alert's timer is `OnCalendar=*:00/15` (every quarter hour).
 
-**Departures from the specification:** the log file above (not `run.log`); the code set above (more than "only `trading-bot/` and `deploy/`", so that the bot starts and its tests run); the host runs 35 of the file's 36 tests (one deselected); `systemctl enable --now trading-bot` is a runbook step, not done by `install.sh` (the bot is not started before the key). Added without being in the spec: `MPLCONFIGDIR` in the unit (matplotlib warns about the missing home folder of `bot`).
+**Departures from the specification:** the log file above (not `run.log`); the code set (the recorder added: the bot imports it); `systemctl enable --now trading-bot` is a runbook step, not done by `install.sh` (the bot is not started before the key); `MPLCONFIGDIR` added to the unit (matplotlib warns about the missing home folder of `bot`).
 
-**Not tested end to end:** the whole chain on a real netcup Debian 13 (systemd, firewall, timer, reboot); GitHub access with the deploy key; Kraken from the host (`live_check` there is check 1); the alert email. All are D11 checks on the host.
+**Not tested end to end:** `install.sh` after the review's change of its code-set line (the set itself proven by a clone from GitHub, above; the container run was before the change); the whole chain on a real netcup Debian 13 (systemd, firewall, timer, reboot); GitHub access with the deploy key; Kraken from the host (`live_check` there is check 1); the alert email. All are D11 checks on the host.
 
 ## Decisions
 | Date | Decision | By | Why |
@@ -320,3 +326,4 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 2026-12-04 | D9: security fixes automatic, reboots by hand, packages and code never automatic | the operator | "Yes" |
 | 2026-12-04 | D10: v8 on 21 coins, size 1, no stop; the Kraken Futures account with 100 USD | the operator | "Yes 21 coins for now. We would possibly change after. 100usd at start. It is already ther" |
 | 2026-12-04 | D11: the 8 checks and the pass condition; the tests, then 24 h without a fault (one day, not 2 to 3) | the operator | "Ok D11, but possibly one day only" |
+| 2026-12-04 | The review's two clean-ups: the host's code by one rule (what the bot runs, 22 MB); `status` in one language; D11 check 8: the safety stop's and `SIGTERM`'s tests rerun here on the merged version, `SIGTERM` for real on the host by the restart and the reboot | the operator | "Yes, go for both clean-ups" |
