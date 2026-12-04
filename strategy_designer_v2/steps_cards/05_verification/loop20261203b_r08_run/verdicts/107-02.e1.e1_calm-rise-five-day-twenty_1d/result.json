@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 20-bar excess return on forecast, rising-calm grid bars",
+    "value": -3.1630025748655765e-05,
+    "statistic": {
+      "name": "day-clustered t of slope",
+      "value": -0.00603660754886906
+    },
+    "threshold": "confirm: slope > 0 with t >= 2.0; reject: slope < 0 with t <= -2.0 (day-clustered t), on >= 30 cases over >= 20 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases": 124,
+    "distinct days": 58
+  },
+  "decided_by": "The slope's t = -0.01 lies between -2.0 and 2.0 (the inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.006 (below 1), 124 cases (30 needed).",
+  "reading": "Grid = rows 0, 20, 40, ... of each window with t+20 inside the window; the coin's mean 20-bar return is the mean over that grid in all its windows and all regimes; the slope is OLS with intercept, t from day-clustered (CR1) errors; minimum counts not reached give 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1369,
+    "in_regime": 1369,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.006 (below 1), 124 cases (30 needed)",
+    "t_in_idea_direction": -0.00603660754886906,
+    "cases": 124
+  }
+}
