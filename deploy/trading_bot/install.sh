@@ -44,14 +44,15 @@ else
 fi
 
 say "4/9 The code's folders"
-# Only trading-bot/ and deploy/ are checked out, plus two small folders the bot imports (strategy-research/tools/recorder,
-# 0.5 MB, read by data/fetchers/whale_footprint_fetcher.py; strategy-research/config). The research data (local_data/,
+# Only trading-bot/ and deploy/ are checked out, plus small folders the bot reads (strategy-research/tools/recorder,
+# 0.5 MB, imported by data/fetchers/whale_footprint_fetcher.py; strategy-research/config; the research windows file). The research data (local_data/,
 # 180 MB) stays out, except the two hourly files the bot's own tests read (BTC and ETH, 22 MB): the stage 3 tests are
 # rerun on the host (D11, check 8).
 git -C "$CODE" sparse-checkout set --no-cone \
     '/trading-bot/' '!/trading-bot/local_data/' \
     '/trading-bot/local_data/kraken_BTCUSD_1h.csv' '/trading-bot/local_data/kraken_ETHUSD_1h.csv' \
-    '/strategy-research/tools/recorder/' '/strategy-research/config/' '/deploy/'
+    '/strategy-research/tools/recorder/' '/strategy-research/config/' \
+    '/strategy_designer_v2/steps_cards/04_backtest/windows/' '/deploy/'
 # Updates by `git pull` as root use the read-only deploy key made in the bootstrap.
 if [ -f "$ETC/deploy_key" ]; then
     git -C "$CODE" config core.sshCommand "ssh -i $ETC/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
