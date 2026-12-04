@@ -25,7 +25,9 @@ is pushed.
 ## What a merged night is
 **Every session's work kept as that session wrote it, in one branch: each file a session changed carries that change;
 a file two sessions changed carries both changes, or the merge stops and says where.** The procedure never chooses
-between two sessions' versions of the same thing.
+between two sessions' versions of the same thing, with one exception decided by the operator (rule 8, 2026-12-04):
+an existing component class both sessions changed, when one version reads every setting of the other and is proven to
+give the other's values on every config that uses it; that version then carries both changes.
 
 ## The rules, by file
 Git merges every file it can. A conflict is resolved by the rule of its file; any other conflict stops the merge
@@ -70,6 +72,44 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
    - Without it: a run's version, built on its own candidates only, enters the working branch, and every later run's
      merge stops on the same version name.
 
+8. **An existing class both sides changed differently** (the components file, its catalogue row, its spec
+   `trading-bot/tests/built_components/<Class>.py` and its build record `components/builds/<Class>/answer.md`; decided
+   by the operator 2026-12-04, `../../components/card.md`, "Two runs in parallel changing the same existing class").
+   The words:
+   - *the settings a class reads*: the names its block reads (`parameters.get("...")`; the components step's
+     `component_harness.old_params`);
+   - *the configs that use the class*: every parameter set a `*_config.json` gives it (strategy and regime components),
+     on this side and on the branch, and the class's defaults `{}`. *From before*: those the two sides' common
+     ancestor already had, and `{}`; *a side's own*: those only that side added (each run's own configs);
+   - *the values a config's results were computed with*: the class before both changes for a config from before; that
+     side's class for a side's own config;
+   - *the same values*: on the daily bars of every non-final coin (`common/coins.md`; the final coins never), the value
+     each bar gets from the rows up to it, exactly equal (or both empty), or the parameters refused by both.
+
+   The rule: the version already merged (this side's) stands, unless one side's class reads every setting of the
+   other side's: that class is the candidate (this side's when both read the same settings). The candidate is kept if,
+   for every config that uses the class, it gives the values that config's results were computed with (nothing a
+   session found is lost). Then the other side's block and catalogue row are read as the
+   kept one's before rules 1 to 4 run (rule 4 still joins the classing rows' per-setting rules); the spec is the kept
+   side's (its hand computation), its `SETTINGS` the union of both sides' (the kept side's first); the build record
+   keeps both builds' records (this side's, then the branch's under a heading). Any difference, or neither side reads
+   every setting of the other: the merge stops and reports the class (as before) and why. What the merge prints and its
+   commit message name the class and the side kept.
+   - For: night20261203, r02 and r03 both added `side` to `FallCloseLocationComponent` (same settings, same values:
+     r03's, already merged, kept); loop20261203b, r02 added `base_period` to `LowerWickComponent` and r01 `base_period`
+     and `exclude_current` (r01's reads both: kept). Both merges stopped and were solved by hand, each with a one-off
+     script and proof (`../../runs/NIGHT_MERGE_FIXES_RUN.md`, `../../runs/NIGHT_MERGE_R01_LOWERWICK_RUN.md`); this rule
+     replays both to the same class (`../../runs/MERGE_MECHANICS_BUILD_RUN.md`).
+   - Without it: every time two runs in parallel extend the same class the campaign stops until a hand merge (twice
+     in two nights); taking the earlier version alone would drop the later run's setting.
+   - Why "the values its results were computed with" and not "each side's class on every config" (the wording of the
+     go): r02's `FallCloseLocationComponent` computes the same quantity in another order and differs from the class
+     before both, and from r03's, in the last digits (at most 1.6e-11 relative, about half the bars) on the configs from
+     before, the defaults included; no result was ever computed with r02's class on those configs (r02's results are
+     its own configs', on which r03's class gives exactly r02's values). Read literally, the rule stops that case; read
+     so, it merges it with the class the hand resolution kept, as the hand proof did. The operator's to confirm
+     (`../../runs/MERGE_MECHANICS_BUILD_RUN.md`).
+
 **Checked on every file a rule resolved:** every line of each side kept as often as that side has it (unless the other
 side removed it); no line more often than the two sides' additions allow; the components file parses and defines each
 class once.
@@ -107,7 +147,7 @@ Two defects of the script found by the replay and fixed before it passed: the re
 first stopped the merge) and the catalogue's count placeholder.
 
 ## Done when
-Its tests pass (`helper/test_night_merge.py`, 11) and the night 6 replay gives the hand-repaired files apart from the
+Its tests pass (`helper/test_night_merge.py`, 15 with rule 8's, 2026-12-04) and the night 6 replay gives the hand-repaired files apart from the
 differences named above. Status: met 2026-11-25.
 
 ## What this function does not do

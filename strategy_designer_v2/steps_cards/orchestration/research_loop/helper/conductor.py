@@ -4,7 +4,8 @@ its files only. It starts no session and merges nothing: the conductor session e
   VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NAME_campaign --daily-budget USD --python VENV_PYTHON
                                                               [--slots 4] [--run-budget 30] [--stop-count N] [--branch BRANCH]
   VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
-  VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign [--run RUN] (launched [--session ID] | merged | failed --why TEXT | reported)
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign [--run RUN | --branch B] (launched [--session ID] | merged | failed --why TEXT | reported)
+  VENV_PYTHON orchestration/research_loop/helper/conductor.py approve --campaign NAME_campaign --branch B --why TEXT
   VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN
   VENV_PYTHON orchestration/research_loop/helper/conductor.py status --campaign NAME_campaign
   VENV_PYTHON orchestration/research_loop/helper/conductor.py stop   --campaign NAME_campaign [--why TEXT]
@@ -143,6 +144,28 @@ def runs_of(lines):
     return runs
 
 
+def approved_of(lines):
+    """{branch: its life in the journal}, in approval order: the branches the operator approved (an `approve` line) for
+    the conductor to merge between two run merges (card, "An approved branch"). An approval is pending until a
+    `merged` line of that branch follows it."""
+    out = {}
+    for l in lines:
+        b, k = l.get("branch"), l["kind"]
+        if k == "approve" and (b not in out or out[b]["merged"]):
+            out.pop(b, None)
+            out[b] = {"branch": b, "at": l["at"], "merge": False, "merged": False, "merge_failed": False}
+        elif b in out and l.get("approved") and k == "merge":
+            out[b]["merge"] = True
+        elif b in out and l.get("approved") and k == "merged":
+            out[b]["merged"], out[b]["merge_failed"] = True, False
+        elif b in out and l.get("approved") and k == "failed":
+            out[b]["merge_failed"] = True
+        elif k == "resume":                       # the operator fixed the cause: the failed merge is due again
+            for x in out.values():
+                x["merge_failed"] = False
+    return out
+
+
 def stopped(lines):
     """(whether the campaign is stopped, why, whether that stop is reported): the last stop not followed by a resume."""
     st, why, reported = False, None, False
@@ -162,7 +185,7 @@ def streak(lines):
     for l in lines:
         if l["kind"] in ("start", "resume"):
             n = 0
-        elif l["kind"] == "merged":
+        elif l["kind"] == "merged" and not l.get("approved"):     # an approved branch is not a run: never counted
             n = 0 if l["changed"] else n + 1
     return n
 
@@ -227,6 +250,8 @@ def launch_action(c, r):
 
 
 def merge_action(c, r):
+    if "run" not in r:                            # an approved branch
+        return {"action": "merge", "branch": r["branch"], "approved": True, "command": merge_command(c, r["branch"])}
     return {"action": "merge", "run": r["run"], "branch": r["branch"], "command": merge_command(c, r["branch"])}
 
 
@@ -276,10 +301,11 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True):
     lines = journal(root, campaign)
     st, why, reported = stopped(lines)
     actions, notes = [], []
+    approved = [a for a in approved_of(lines).values() if not a["merged"]]
     # rule 3 and rule 6: a failed merge, or the stop count reached, stops the campaign
-    failed = [r for r in held if r["merge_failed"]]
+    failed = [r for r in held if r["merge_failed"]] + [a for a in approved if a["merge_failed"]]
     if not st and failed:
-        why = f"the merge of {failed[0]['run']} failed (the shared files may be half-changed: the operator looks)"
+        why = f"the merge of {failed[0].get('run', failed[0]['branch'])} failed (the shared files may be half-changed: the operator looks)"
         append(root, campaign, now, "stop", why=why); st, reported = True, False
     if not st and streak(lines) >= c["stop_count"]:
         why = (f"{streak(lines)} merges in a row without the portfolio's strategies changing (stop count "
@@ -287,12 +313,14 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True):
         append(root, campaign, now, "stop", why=why); st, reported = True, False
     if st and not reported:
         actions.append({"action": "report", "why": why})
-    # rule 2: merges first, one at a time, in the order they finished; no launch in the same tick
-    due = [] if failed else finished
+    # rule 2: merges first, one at a time: the runs in the order they finished, then the approved branches in the order
+    # of their approval (rule 11); no launch in the same tick
+    due = [] if failed else finished + approved
     if due:
         r = due[0]
         if not r["merge"]:
-            append(root, campaign, now, "merge", run=r["run"], branch=r["branch"])
+            append(root, campaign, now, "merge", **({"run": r["run"], "branch": r["branch"]} if "run" in r else
+                                                    {"branch": r["branch"], "approved": True}))
         actions.append(merge_action(c, r))
     elif not st:
         actions += launches(root, campaign, now, c, runs, held, ranking, notes)
@@ -300,7 +328,9 @@ def tick(root, campaign, now, ranking=None, portfolio=None, fetch=True):
     held_after = [r["run"] for r in runs_of(after).values() if not r["merged"]]
     state = {"held": held_after, "finished": [r["run"] for r in finished], "free": c["slots"] - len(held_after),
              "spent_today": spent(runs_of(after), now), "stopped": st, "streak": streak(after)}
-    append(root, campaign, now, "tick", **state, actions=[f"{a['action']} {a.get('run', '')}".strip() for a in actions],
+    pending = [a["branch"] for a in approved_of(after).values() if not a["merged"]]
+    state.update({"approved": pending} if pending else {})
+    append(root, campaign, now, "tick", **state, actions=[f"{a['action']} {a.get('run', a.get('branch', ''))}".strip() for a in actions],
            **({"notes": notes} if notes else {}))
     commit(root, campaign, "tick")
     return {"campaign": campaign, "at": stamp(now), "state": state, "actions": actions}
@@ -347,18 +377,42 @@ def launches(root, campaign, now, c, runs, held, ranking, notes):
     return out
 
 
-def record(root, campaign, now, what, run=None, session=None, why=None, portfolio=None):
+def record(root, campaign, now, what, run=None, session=None, why=None, portfolio=None, branch=None):
     """The result of an action, recorded by the conductor session (card, "The actions tick prints"), and committed."""
-    line = record_line(root, campaign, now, what, run, session, why, portfolio)
-    commit(root, campaign, f"{run + ' ' if run else ''}{what}")
+    line = record_line(root, campaign, now, what, run, session, why, portfolio, branch)
+    who = run or (f"approved branch {branch}" if branch else None)
+    commit(root, campaign, f"{who + ' ' if who else ''}{what}")
     return line
 
 
-def record_line(root, campaign, now, what, run=None, session=None, why=None, portfolio=None):
+def approve(root, campaign, now, branch, why):
+    """The operator's approval of a branch for the conductor to merge (card, rule 11), written by the designer on the
+    operator's go: `approve <branch> by the operator <date> <why>`; committed."""
+    params(root, campaign)
+    if not branch or not why:
+        sys.exit("approve: --branch and --why (the operator's go, in words)")
+    line = append(root, campaign, now, "approve", branch=branch, by="the operator", why=why)
+    commit(root, campaign, f"{branch} approved")
+    return line
+
+
+def record_line(root, campaign, now, what, run=None, session=None, why=None, portfolio=None, branch=None):
     lines = journal(root, campaign)
     runs = runs_of(lines)
     if what == "reported":
         return append(root, campaign, now, "reported")
+    if run is None and branch is not None:        # an approved branch's merge (rule 11)
+        if branch not in approved_of(lines) or approved_of(lines)[branch]["merged"]:
+            sys.exit(f"{branch}: not a branch approved for {campaign} and not yet merged")
+        if what == "failed":
+            return append(root, campaign, now, "failed", branch=branch, approved=True, of="merge", why=why or "")
+        if what == "merged":
+            portfolio = portfolio or Portfolio(root)
+            before, v = last_strategies_version(lines), portfolio.last()
+            a, b = portfolio.keys(before), portfolio.keys(v)
+            return append(root, campaign, now, "merged", branch=branch, approved=True, version=v, strategies=len(b),
+                          changed=a != b, added=sorted(set(b) - set(a)), removed=sorted(set(a) - set(b)))
+        sys.exit(f"record: an approved branch's result is merged or failed, not {what}")
     if run not in runs:
         sys.exit(f"{run}: not a loop run of {campaign} (a run started by hand is not the conductor's)")
     if what == "launched":
@@ -401,12 +455,14 @@ def status(root, campaign, now):
         rows.append({"run": r["run"], "target": r["target"], "life": life,
                      "last_commit": last_commit(root, ref) if ref else None})
     return {"campaign": campaign, "parameters": c, "stopped": st, "why": why, "streak": streak(lines),
-            "spent_today": spent(runs, now), "runs": rows}
+            "spent_today": spent(runs, now), "runs": rows,
+            "approved": [{"branch": b, "life": "merged" if x["merged"] else "merge failed" if x["merge_failed"] else
+                          "to merge"} for b, x in approved_of(lines).items()]}
 
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("command", choices=["start", "tick", "record", "done", "status", "stop", "resume"])
+    a.add_argument("command", choices=["start", "tick", "record", "done", "status", "stop", "resume", "approve"])
     a.add_argument("result", nargs="?", choices=["launched", "merged", "failed", "reported"])
     a.add_argument("--campaign", required=True)
     a.add_argument("--run")
@@ -430,7 +486,9 @@ def main():
     elif args.command == "record":
         if not args.result:
             sys.exit("record: launched, merged, failed or reported")
-        out = record(ROOT, args.campaign, now, args.result, args.run, args.session, args.why)
+        out = record(ROOT, args.campaign, now, args.result, args.run, args.session, args.why, branch=args.branch)
+    elif args.command == "approve":
+        out = approve(ROOT, args.campaign, now, args.branch, args.why)
     elif args.command == "done":
         if not args.run:
             sys.exit("done: --run")
