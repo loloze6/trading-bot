@@ -25,21 +25,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 109-02_chop-few-closes-above-rises | - | plan | no effect (+0.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 109-02.c1_chop-dip-near-month-high, 109-02.c2_chop-one-day-dip-below-high; 7.g: no ideas: In choppy agitated long, the only grader near t 2 is the 30-day return (F2). It is one of many features read and flips sign in three of six readable windows (F3); the month-high nearness theme shows no graded effect (F1, F4); and the remaining patterns are already held (F5, F6) or are noise (F7). | 2.33 | 10.5 |
 | 109-03_chop-thin-volume-overhead-rises | - | missing-components | - | - | - | - | 0.06 | 0.2 |
 | 109-04_chop-sustained-top-hold-rises | - | missing-components | - | - | - | - | 0.07 | 0.3 |
+| 103-02.b1.d1_two-day-scaled-fall-rebound | 103-02.b1_scaled-sharp-fall-rebound | plan | inconclusive (+1.74) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 103-02.b1.d1.b1_two-day-scaled-fall-more-coins | 0.84 | 9.9 |
 
 ## Consumption
-21 ideas, 20.94 USD, 193.1 minutes in all.
+22 ideas, 21.78 USD, 203.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.33 | 9.6 |
-| step4_backtest | 0.00 | 139.4 |
-| step5_verdict | 3.67 | 11.7 |
+| step3_plan | 4.41 | 10.0 |
+| step4_backtest | 0.00 | 147.1 |
+| step5_verdict | 3.89 | 12.5 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 3.59 | 8.8 |
 | step7_7.a | 1.44 | 3.7 |
 | step7_7.d | 1.81 | 4.9 |
-| step7_7.b | 1.38 | 3.2 |
+| step7_7.b | 1.92 | 4.2 |
 | step7_7.g | 4.71 | 10.5 |
 | similarity_check | 0.00 | 0.4 |

@@ -1,3 +1,5 @@
+103-02.b1.d1_two-day-scaled-fall-rebound_1d: not profitable enough [Sharpe 0.4488; Sharpe minus holding's Sharpe -0.6791; Calmar 0.2158]
+103-02.b1.d2_sharp-fall-after-slide-rebound_1d: not profitable enough [Sharpe 0.2593; Sharpe minus holding's Sharpe -0.8686; Calmar 0.08286]
 103-02.b2_low-close-rebound-more-coins_1d: not profitable enough [Sharpe 0.6106; Sharpe minus holding's Sharpe -0.5173; Calmar 0.3163]
 106-01.b2.d1_unusual-fall-ten-day-rebound_1d: not profitable enough [Sharpe 0.9139; Sharpe minus holding's Sharpe -0.214; Calmar 0.841]
 106-01.b2.d2_capitulation-down-day-rebound_1d: not profitable enough [Sharpe 0.5411; Sharpe minus holding's Sharpe -0.5868; Calmar 0.2935]

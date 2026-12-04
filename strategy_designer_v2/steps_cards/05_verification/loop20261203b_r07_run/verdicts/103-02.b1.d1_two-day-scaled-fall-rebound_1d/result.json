@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on the forecast (regime bars, forecast > 0, pooled)",
+    "value": 0.0006405478857200794,
+    "statistic": {
+      "name": "OLS t, day-clustered",
+      "value": 1.7385667912119653
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and top-quintile check passing; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return in the top quintile of positive forecasts, > 0 with t >= 1",
+    "value": 0.008643580839617372,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast bars": 953,
+    "distinct days": 650,
+    "top-quintile bars": 191
+  },
+  "decided_by": "The slope's |t| is below 2 (inconclusive rule).",
+  "reading": "Situation = raw 2-day scaled return below 0 (recomputed from closes inside the window where the raw value is not recorded) with forecast > 0; the slope's t is OLS with standard errors clustered by UTC day (CR1), the top quintile is forecast >= the 80th percentile of the measured positive forecasts in the regime, its t is the ordinary t of the mean (the workflow default, the plan not naming one), and the plan's minimum counts are read on the regime's positive-forecast bars with a next-day return.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 962,
+    "in_regime": 962,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.739 (not below 1), 191 cases (30 needed)",
+    "t_in_idea_direction": 1.7385667912119653,
+    "cases": 191
+  }
+}
