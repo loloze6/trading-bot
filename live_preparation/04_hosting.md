@@ -50,8 +50,8 @@ change proposed now.
 | D5 | The key | **decided**: read-only, in a protected file on the host |
 | D6 | Access to the host | **decided**: SSH keys only, firewall in |
 | D7 | Alerts | **decided**: a dead man's switch at healthchecks.io, by email |
-| D8 | Seeing the state | in discussion |
-| D9 | Updates | to discuss |
+| D8 | Seeing the state | **decided**: one command, `status` |
+| D9 | Updates | in discussion |
 | D10 | The connectivity run's portfolio | to discuss |
 | D11 | The connectivity run's checks and pass condition | to discuss |
 
@@ -197,6 +197,19 @@ will see after").
 | An alert at every restart | a planned reboot would alert for nothing |
 | A paid monitoring service | the free plan does this |
 
+### D8. Seeing the state (decided)
+One command, `status` (`deploy/trading_bot/status.sh`), typed over SSH from the PC or the phone; it only reads, and
+prints: the service (running since, restarts today), the run and its mode, the last cycle (hour, seconds after the
+hour, age), cycles and hours missing since the start, the account's total, today's errors in `run.log`, the last
+signal sent to healthchecks.io, disk and memory used; then the run's `summary.md`. Used by the daily check (D11) and
+after an alert.
+
+| Option | Why not |
+|---|---|
+| A web page | open to the internet: one more thing to protect (D6 closes everything but SSH) |
+| Reading the files by hand | several files; easy to miss one |
+| The state sent hourly to an outside service | the account's information outside the host |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -209,3 +222,4 @@ will see after").
 | 2026-12-04 | D5: a read-only Kraken Futures key in a protected file on the host | the operator | "Yes" |
 | 2026-12-04 | D6: SSH keys only, passwords off after the key is checked, firewall closed to everything in but SSH | the operator | "Yes, you will help me right to do all after ?" |
 | 2026-12-04 | D7: a dead man's switch at healthchecks.io, by email; other channels later | the operator | "Yes, focus email, we will see after for other" |
+| 2026-12-04 | D8: one command, `status`, read only | the operator | "Yes" |
