@@ -155,3 +155,5 @@ LargestScaledRiseInWindowComponent,0,0,price,,move,by sign,+1,,,,one rule,"the l
 BelowAverageAgitatedAgeComponent,0,0,price,,level,by sign,-1,,,,several rules combined,"the number of bars the close has stayed below its SMA while the return swing stayed above its past median, minus an offset"
 ScaledFallTimesPriorDeclineComponent,0,0,price,,move,by sign,-1,,,,several rules combined,the day's fall in usual one-bar moves times (1 + the prior decline_period-bar fall into t-1 in usual decline_period-bar moves)
 BarFallInWindowRangeComponent,0,0,price,,move,by sign,-1,,,,one rule,"bar t's closing fall divided by the high-low range of the last period bars, bar t included"
+ClimaxVolumeFadeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,"log fade of volume since the largest prior-mean volume climax of the last few bars, gated by its climax multiple and by the closes holding the climax bar's low"
+LargestVolumeRatioInWindowComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"the largest volume of the last window bars, each in multiples of the mean volume of the base_period bars before it"

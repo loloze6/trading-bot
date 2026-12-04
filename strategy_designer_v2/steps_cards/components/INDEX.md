@@ -288,3 +288,5 @@ loop20261203b_r01_run | 076-02.b1_wide-day-low-close-rebound_1d | CloseBelowDayH
 loop20261203b_r01_run | 103-01.d2_sharp-drop-extending-decline-rebound_1d | ScaledFallTimesPriorDeclineComponent | built: ScaledFallTimesPriorDeclineComponent {"decline_period": 5, "window": 20}
 loop20261203b_r01_run | 106-02_down-day-range-push-rebound_1d | DownDayFallInRangeComponent | built: BarFallInWindowRangeComponent {"period": 20}
 loop20261203b_r09_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeFadeComponent | built: ClimaxVolumeFadeComponent {"base_period": 20, "multiple": 2.0, "window": 4}
+loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeMultiple | built: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 5}
