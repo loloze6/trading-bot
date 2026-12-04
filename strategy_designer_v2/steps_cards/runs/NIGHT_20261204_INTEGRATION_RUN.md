@@ -46,7 +46,7 @@ nothing (`boxes.csv`, `portfolio.json`, `measures.json` identical).
 `/home/user/venv/bin/python -m pytest -q strategy_designer_v2/steps_cards` on this branch: **350 passed** (8 min 0 s; venv `/home/user/venv` made from `trading-bot/requirements.txt`). **Outcome P3.** The bot's own tests were not run: nothing in `trading-bot/` changed.
 
 ## The diff against the working branch (`git diff ccr-6624e33e-aakrpv...HEAD --stat`, summarised)
-- Code and tests (13 files): `combine/helper/` `boxes.py`, `combine.py`, `final_test.py`, `update.py`, `test_boxes.py`,
+- Code and tests (9 files): `combine/helper/` `boxes.py`, `combine.py`, `final_test.py`, `update.py`, `test_boxes.py`,
   `test_update.py`; `portfolio_analysis/helper/` `analyse_portfolio.py`, `test_analyse_portfolio.py`;
   `regime_or_strategy/helper/regime_or_strategy.py` (one line).
 - Cards: `common/contribution.md`, `common/direction.md`, `combine/card.md`, `portfolio_analysis/card.md`,
