@@ -80,7 +80,10 @@ journal is unchanged** (no approval in it; the tick line gets an `approved` fiel
 run, or a branch the operator approved (`conductor.py approve`, `orchestration/research_loop/card.md`, rule 11)."
 
 ## 5. Tests (pinned venv `/home/user/venv`, built in this container from `trading-bot/requirements.txt`)
-TESTS_PLACEHOLDER
+- Cards: **352 passed** (`pytest -q strategy_designer_v2/steps_cards`, 26 min, the two real replays included; 344
+  before: + 6 night_merge, + 2 conductor).
+- Bot: **1712 passed**, 8 skipped, 75 deselected (`cd trading-bot && pytest -q`, 3 min). No file of `trading-bot/`
+  changed.
 
 ## Not done / for the operator
 - Confirm the reading of rule 8 (section 1): "the values a config's results were computed with" (built), or "each
