@@ -1,3 +1,6 @@
+103-01.g1.b1_range-multiple-lift-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d: missing-components: The idea holds a position only on days whose product sits above its own 60-day mean. That needs a value, [BTC, TRX, ZEC, CRV, FIL, DOGE, INJ, LTC, ADA, GRT, AAVE, ATOM, 1d, folds A, B, C, D]
+103-01.g2.d1.e1.e1.d2_wide-low-close-after-slide_1d: plan (fit: exact) [BTC, TRX, ZEC, CRV, FIL, DOGE, INJ, LTC, ADA, GRT, AAVE, ATOM, 1d, folds A, B, C, D]
 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d: plan (fit: exact) [BTC, TRX, ZEC, CRV, FIL, DOGE, INJ, LTC, ADA, GRT, AAVE, ATOM, 1d, folds A, B, C, D]
 103-01.g2.d1.e1_calm-chop-widening-two-day-lift_1d: plan (fit: adapted) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]
 103-01.g2.d1.e2_widened-down-day-lift_1d: plan (fit: adapted) [BCH, ATOM, ZEC, INJ, GRT, DOGE, ETH, DOT, XRP, XMR, ALGO, CRV, 1d, folds A, B, C, D]

@@ -1,0 +1,52 @@
+## ret2 by rank-in-60 group
+      n      ret2         t       pos
+pq                                   
+low  79 -0.012257 -1.598843  0.306884
+mid  41  0.006575  0.607336  0.549052
+top  23  0.008460  0.687463  0.865352
+
+## ret2 by rank group x past10<0
+           mean            size      
+neg10     False     True  False True 
+pq                                   
+low   -0.006222 -0.019844    44    35
+mid   -0.003234  0.017934    22    19
+top    0.009488  0.006862    14     9
+
+## ret2 by rank group x window half
+          mean            size      
+late     False     True  False True 
+pq                                  
+low  -0.012464 -0.012216    13    66
+mid   0.014933  0.003511    11    30
+top  -0.008457  0.014431     6    17
+
+## ret4 by rank group (4-grid)
+      n      ret4         t
+pq                         
+low  43 -0.009631 -0.710384
+mid  19 -0.016821 -0.761113
+top  10  0.013825  0.696191
+
+## simulated books
+                                    mean_bps    sharpe    yearly     maxdd    calmar  exposure
+actual-like (pos)                 -10.319117 -0.620351 -0.439173 -0.526141 -0.834705  0.569551
+unit always                       -18.341765 -0.758105 -0.665047 -0.740044 -0.898658  1.000000
+graded rank above half             -4.331792 -0.410552 -0.209184 -0.304872 -0.686137  0.225141
+graded rank above half & past10<0  -0.134158 -0.018768 -0.038180 -0.189415 -0.201569  0.104196
+graded rank>half & past20<0        -9.151304 -1.036587 -0.321987 -0.350750 -0.917994  0.108616
+
+## ret2 past10<0 with/without rank>0.5
+           mean            size      
+sig       False     True  False True 
+neg10                                
+False -0.006222  0.001714    44    36
+True  -0.019844  0.014375    35    28
+
+## w18 by coin
+         n      hold       pos    rawpct
+coin                                    
+ADAUSD  22 -0.361558  0.660763  0.587827
+BTCUSD  59  0.410050  0.534234  0.439055
+LTCUSD  70  0.114997  0.359212  0.402014
+ZECUSD  46 -0.097920  0.419871  0.464267

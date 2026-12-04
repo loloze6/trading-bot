@@ -1,3 +1,5 @@
+103-01.g2.d1.e1.e1.d2_wide-low-close-after-slide_1d: not profitable enough [Sharpe -0.049; Sharpe minus holding's Sharpe -0.2275; Calmar -0.1629]
+103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d: not profitable enough [Sharpe 0.4921; Sharpe minus holding's Sharpe 0.3136; Calmar 0.2253]
 103-01.g2.d1.e1_calm-chop-widening-two-day-lift_1d: profitable enough [Sharpe 0.975; Sharpe minus holding's Sharpe 0.7965; Calmar 0.9345]
 103-01.g2.d1.e2_widened-down-day-lift_1d: not profitable enough [Sharpe -0.3413; Sharpe minus holding's Sharpe -0.5198; Calmar -0.2835]
 107-01_light-volume-fall-rebound_1d: not profitable enough [Sharpe -0.1728; Sharpe minus holding's Sharpe -0.3513; Calmar -0.2107]
