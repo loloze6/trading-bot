@@ -12153,3 +12153,78 @@ class BarFallInWindowRangeComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.period
+
+
+class CloseBelowHighExcessOverUsualComponent(SubStrategyComponent):
+    """
+    The day's distance from high to close, in mean bar ranges, against its own usual level:
+
+        B(i) = mean(high[j] - low[j], j = i-base_period+1 .. i)      (bar i included)
+        P(i) = (high[i] - close[i]) / B(i)                            (0.0 when B(i) = 0)
+        raw_value = P(t) / mean(P(t-usual_period) .. P(t-1)) - 1      (bar t excluded from the usual level)
+
+    Range: -1 and up, unbounded above, signed. 0 when P(t) equals its prior mean. Positive and growing as the
+    close sits further under a wide high. -1 with the close at the high.
+    Warm-up: usual_period + base_period rows, bar t included.
+
+    NaN: a NaN high, low or close among the rows read gives NaN. A prior mean of P not above 0 gives NaN (never on
+    real bars). A zero mean range gives P = 0.0 (never on real bars).
+    Building raises for base_period or usual_period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the high and low of the last usual_period + base_period rows and the close
+    of the last usual_period + 1 rows, all up to and including bar t (the last row of data).
+    """
+
+    def __init__(self, name="CloseBelowHighExcess", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int_ge1(key, default):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"CloseBelowHighExcessOverUsualComponent: {key} must be an integer >= 1, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"CloseBelowHighExcessOverUsualComponent: {key} must be an integer >= 1, got {v!r}")
+            if iv != v or iv < 1:
+                raise ValueError(f"CloseBelowHighExcessOverUsualComponent: {key} must be an integer >= 1, got {v!r}")
+            return iv
+
+        self.base_period = _int_ge1("base_period", 20)
+        self.usual_period = _int_ge1("usual_period", 60)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.get_required_periods()
+        bp = self.base_period
+        up = self.usual_period
+        h = data['high'].astype(float).to_numpy()[-n:]
+        l = data['low'].astype(float).to_numpy()[-n:]
+        c = data['close'].astype(float).to_numpy()[-n:]
+        if np.isnan(h).any() or np.isnan(l).any() or np.isnan(c[bp - 1:]).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = h - l
+        p = np.empty(up + 1)
+        for m, k in enumerate(range(bp - 1, n)):
+            b = float(np.mean(r[k - bp + 1:k + 1]))
+            p[m] = (h[k] - c[k]) / b if b != 0 else 0.0
+        usual = float(np.mean(p[:up]))
+        if not usual > 0:
+            self._raw_value = float("nan")
+        else:
+            self._raw_value = float(p[up] / usual - 1.0)
+        self.confidence = 1.0
+        self.debug_info = {'p_today': float(p[up]), 'p_usual': usual}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.usual_period + self.base_period
