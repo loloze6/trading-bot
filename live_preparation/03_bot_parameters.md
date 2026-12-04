@@ -54,6 +54,10 @@ The safety stop's proof run without `stop_fall` (v8, 12 coins, window w30, 180 i
 (`build_book` moved, `runner.py` removed) against the same run before it: **199 of 201 files identical**; differ only
 `session.json` (start time, commit) and `summary.md` (the run's name). The suites: below, "Suites after stage 3".
 
+### Suites after stage 3 (2026-12-04, before the merge into master)
+Bot: **1,735 passed, 16 skipped, 0 failed** (+3 `live` tests; the old path's parity test removed; the 16 skips are
+this container's: local data files and old commits it lacks, none in `live/`). The cards' suite: **338 passed**.
+
 ## Values, for later (measured 2026-12-03, not decided)
 Kept so they are not measured again; the operator chooses them when the mechanisms are built. The measurement
 scripts: `parameters/`.
