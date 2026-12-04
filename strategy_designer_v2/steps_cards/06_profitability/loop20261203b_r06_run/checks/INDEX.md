@@ -1,5 +1,7 @@
 103-01.b1_wide-range-day-more-coins_1d: not profitable enough [Sharpe 0.6636; Sharpe minus holding's Sharpe 0.2311; Calmar 0.4968]
 104-01.b1_wide-three-day-range-more-coins_1d: not profitable enough [Sharpe 0.4899; Sharpe minus holding's Sharpe 0.05743; Calmar 0.3149]
+104-03.b1_wide-three-day-rise-continues_1d: not profitable enough [Sharpe 0.5649; Sharpe minus holding's Sharpe 0.1324; Calmar 0.3762]
+104-04.b1_wide-three-day-rise-more-coins_1d: not profitable enough [Sharpe 0.5649; Sharpe minus holding's Sharpe 0.1324; Calmar 0.3762]
 107-01.b1_lower-shadow-rebound-more-coins_1d: not profitable enough [Sharpe 0.6233; Sharpe minus holding's Sharpe 0.1908; Calmar 0.4357]
 107-01_long-lower-shadow-rebound_1d: not profitable enough [Sharpe 0.6233; Sharpe minus holding's Sharpe 0.1908; Calmar 0.4357]
 107-02.b1_shadow-share-more-coins_1d: not profitable enough [Sharpe 0.3903; Sharpe minus holding's Sharpe -0.0422; Calmar 0.1436]
