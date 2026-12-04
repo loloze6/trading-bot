@@ -48,8 +48,8 @@ change proposed now.
 | D3 | The system and the install | **decided**: Debian 13, one install command, a read-only GitHub key, the phone as backup |
 | D4 | Restart after a crash or a reboot | **decided**: systemd; restarted after a crash, at most 3 times an hour |
 | D5 | The key | **decided**: read-only, in a protected file on the host |
-| D6 | Access to the host | in discussion |
-| D7 | Alerts | to discuss |
+| D6 | Access to the host | **decided**: SSH keys only, firewall in |
+| D7 | Alerts | in discussion |
 | D8 | Seeing the state | to discuss |
 | D9 | Updates | to discuss |
 | D10 | The connectivity run's portfolio | to discuss |
@@ -161,6 +161,20 @@ change.
 | A full-access key now | `paper` only reads |
 | A password manager on the host | heavy for two lines; the protected file is enough |
 
+### D6. Access to the host (decided)
+| Point | Choice |
+|---|---|
+| Logging in | SSH keys only: one made on the operator's PC, one in the phone's SSH app (Termius); the private halves never leave those devices |
+| Passwords | password login and direct root login switched off (`sshd`), **only after** the key is checked to work in a second window |
+| The root password from netcup's email | changed in the guided session, kept in the operator's password manager; used only by netcup's web console (the backup) |
+| Firewall | `ufw`, set by `install.sh`: everything in refused except SSH; everything out allowed |
+
+| Option | Why not |
+|---|---|
+| Out allowed to Kraken only | Kraken is behind Cloudflare, whose addresses change; the host also needs GitHub and Debian's updates |
+| fail2ban | with passwords off there is nothing to guess |
+| Password login kept | the commonest way small servers are broken into |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -171,3 +185,4 @@ change.
 | 2026-12-04 | D3: Debian 13, one install command in a guided session, a read-only GitHub key, the phone as backup | the operator | "Yes" |
 | 2026-12-04 | D4: systemd service, restarted after a crash at most 3 times an hour, then an alert | the operator | "Yes" |
 | 2026-12-04 | D5: a read-only Kraken Futures key in a protected file on the host | the operator | "Yes" |
+| 2026-12-04 | D6: SSH keys only, passwords off after the key is checked, firewall closed to everything in but SSH | the operator | "Yes, you will help me right to do all after ?" |
