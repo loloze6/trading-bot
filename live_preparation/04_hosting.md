@@ -2,7 +2,7 @@
 
 (`00_plan.md`, stage 4. Words: `03_operations.md` (a run, a start, a clean stop, a hard stop), `02_paper_mode.md`,
 `02_records.md`.)
-Status: **specification in discussion with the operator, decision by decision** (started 2026-12-04). Nothing built.
+Status: **specification approved by the operator, decision by decision** (2026-12-04: D1 to D11). Build: to do.
 
 ## Business objective, one question
 **Where does the bot run so that it is always on, restarts by itself after a crash or a reboot, tells the operator
@@ -53,7 +53,7 @@ change proposed now.
 | D8 | Seeing the state | **decided**: one command, `status` |
 | D9 | Updates | **decided**: security fixes automatic, reboots by hand, packages and code never automatic |
 | D10 | The connectivity run's portfolio | **decided**: v8 on 21 coins, size 1, no stop; 100 USD on the account |
-| D11 | The connectivity run's checks and pass condition | in discussion |
+| D11 | The connectivity run's checks and pass condition | **decided**: 8 checks; the tests, then 24 h without a fault |
 
 ### D1. Where: netcup, Europe (decided, ordered 2026-12-04)
 A rented virtual server (VPS) at netcup GmbH (Karlsruhe, since 2008), location "No preference Europe" (netcup's data
@@ -257,6 +257,30 @@ number of coins, is stage 6's decision; this table is its input.
 | An empty account | every order 0 |
 | `paper` pretending to hold money | a change to shared code for a test; the real account is simpler and more faithful |
 
+### D11. The connectivity run: its checks and its pass condition (decided before it runs)
+`paper` on the host, the portfolio and account of D10. Judged on connection, timing, records and restarts; never on
+profit. **Duration:** the planned tests (check 8), then **24 consecutive hours without a fault**, covering one 00:00 UTC
+(the daily scales and the daily strategies' decisions); one more day only if a check fails (the operator: "possibly one
+day only", against the plan's 2 to 3 days, `00_plan.md`).
+
+| # | Check | Passes if | Read from |
+|---|---|---|---|
+| 1 | Kraken reachable from the host | `python main.py live_check` answers, without then with the key | its output |
+| 2 | The start | 315 of 315 instances warmed; no refusal | `session.json`, `run.log` |
+| 3 | Every hour | 0 hours missing in the 24 h, outside the planned tests | `account.csv` |
+| 4 | On time | every cycle decided within 60 s of its hour, the first after each start excepted (the warm-up; measured, reported) | `coins.csv`, `account.csv` (`decided_utc`) |
+| 5 | The account read | one total per cycle (about 100 USD) | `account.csv` |
+| 6 | The orders | 21 rows per cycle, `sent` false on every row; some orders not zero | `coins.csv` |
+| 7 | Same decisions as the backtest | `live/proof/portfolio_proof.py RUN paper`: PASS for every session | its output |
+| 8 | The planned tests, once each | **restart** (`systemctl restart`): a clean stop recorded, a new session from flat, its proof PASS; **reboot**: the bot back by itself; **crash** (`kill -9`): restarted within about 1 min; **a second process** by hand: refused by the lock; **the alert**: the service stopped about 2.5 h, the email received, then the "back up" email; **the safety stop and `SIGTERM`**: their stage 3 tests rerun on the host (`pytest tests/test_live_portfolio.py`) | the outputs, the emails |
+
+**Pass:** 1 to 8 all pass. **A failure:** which check, why, the fix, that part run again.
+**Measured and reported, not judged:** the warm-up time on the host, the cycle's duration, the memory at its peak, the
+disk per day, the restarts, the decision delay of each first cycle after a start (the finding above).
+
+**The daily check (the operator, about 2 minutes):** `status`, its output sent to the designer's session for reading.
+**The end:** `systemctl stop` (a clean stop), then the proof and the report (a section of this card).
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -272,3 +296,4 @@ number of coins, is stage 6's decision; this table is its input.
 | 2026-12-04 | D8: one command, `status`, read only | the operator | "Yes" |
 | 2026-12-04 | D9: security fixes automatic, reboots by hand, packages and code never automatic | the operator | "Yes" |
 | 2026-12-04 | D10: v8 on 21 coins, size 1, no stop; the Kraken Futures account with 100 USD | the operator | "Yes 21 coins for now. We would possibly change after. 100usd at start. It is already ther" |
+| 2026-12-04 | D11: the 8 checks and the pass condition; the tests, then 24 h without a fault (one day, not 2 to 3) | the operator | "Ok D11, but possibly one day only" |
