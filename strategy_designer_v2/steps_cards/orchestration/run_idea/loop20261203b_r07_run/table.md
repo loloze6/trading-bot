@@ -26,21 +26,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 109-03_chop-thin-volume-overhead-rises | - | missing-components | - | - | - | - | 0.06 | 0.2 |
 | 109-04_chop-sustained-top-hold-rises | - | missing-components | - | - | - | - | 0.07 | 0.3 |
 | 103-02.b1.d1_two-day-scaled-fall-rebound | 103-02.b1_scaled-sharp-fall-rebound | plan | inconclusive (+1.74) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 103-02.b1.d1.b1_two-day-scaled-fall-more-coins | 0.84 | 9.9 |
+| 103-02.b1.d2_sharp-fall-after-slide-rebound | 103-02.b1_scaled-sharp-fall-rebound | plan | inconclusive (+1.09) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 103-02.b1.d2.b1_sharp-fall-rebound-all-coins | 0.53 | 9.5 |
 
 ## Consumption
-22 ideas, 21.78 USD, 203.0 minutes in all.
+23 ideas, 22.30 USD, 212.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.41 | 10.0 |
-| step4_backtest | 0.00 | 147.1 |
-| step5_verdict | 3.89 | 12.5 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 4.51 | 10.4 |
+| step4_backtest | 0.00 | 154.8 |
+| step5_verdict | 4.08 | 13.1 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 3.59 | 8.8 |
 | step7_7.a | 1.44 | 3.7 |
 | step7_7.d | 1.81 | 4.9 |
-| step7_7.b | 1.92 | 4.2 |
+| step7_7.b | 2.16 | 4.8 |
 | step7_7.g | 4.71 | 10.5 |
 | similarity_check | 0.00 | 0.4 |
