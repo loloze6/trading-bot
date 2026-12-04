@@ -1,6 +1,6 @@
 # Topic 62: a strategy's warm-up includes its regime's
 
-Status: **open, to discuss** (2026-12-04)  
+Status: **answered: already so** (2026-12-04, `runs/TOPIC62_WARMUP_REGIME_RUN.md`): 0 not-ready coin-days in the regime strategies' records. **Step 1** (2026-12-04, `runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md`): the doubling is not needed as "twice": every plan is ready at `required_bars` (475 for a regime, not 950; Parked B removed the doubling's reason); values are stable once each standardised component's full window is loaded ("stable bars"; 2 × only covers it by chance). Proposed, not built (shared code): load stable bars instead of 2 × `required_bars`; the operator's go awaited  
 Where: the backtest's windows (`trading-bot/backtest/`, shared code), step 6's counted days, the portfolio's measures,
 the live bot (stage 2: an instance refuses to start when it is not warmed)  
 Opened: 2026-12-04, by the operator: "each strategy has its own warm-up; could the warm-up of a strategy be the max
@@ -30,3 +30,11 @@ portfolio's measures; whether any verdict or admission changes. Shared code: a p
 
 ## Links
 `common/regime.md`, `common/contribution.md`, `live_preparation/02_bot_portfolio.md` (warm-up), next steps A25.
+
+## Step 1: is the doubling needed? (2026-12-04, `runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md`)
+- Ready at exactly `required_bars` on 6 plans × 4 coins (475 for the 3 regime plans, not 950).
+- With `required_bars` loaded, 2 of 3 books naming no regime give other forecasts (0.4 % and 7.8 % of bars): their
+  `standardise` op is ready at `min_periods` but stable only at its full `window`. With "stable bars" (periods + window
+  − 1; the regime's 475 for a regime book) loaded: identical on every bar.
+- Decision pending (operator): replace the wrapper's 2 × `required_bars` by stable bars; plan, proof and reruns in
+  the run card.
