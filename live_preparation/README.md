@@ -36,6 +36,7 @@ report (`02_report.md`) closes a session.
 | `03_operations.md` | what the bot does in every operational case | agreed, built 2026-12-04 (except `live` and hosting) |
 | `03_safety_stop.md` | close everything at a fall from the highest value; `SIGTERM`; one process per run | built 2026-12-04, proof in the card |
 | `03_live_mode.md` | orders sent to Kraken | built 2026-12-04, tested on a fake Kraken |
+| `04_hosting.md` | stage 4: where the bot runs (netcup, systemd, alert, `status`), then a connectivity run; the files: `deploy/trading_bot/` | specified 2026-12-04 (D1 to D11); built 2026-12-04, not yet installed on the host |
 | `05_mock_paper_trading.md` | stage 5: the mocked fast-forward month | open |
 
 ## Folders
