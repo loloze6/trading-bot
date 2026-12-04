@@ -1,4 +1,6 @@
 102-02_pullback-share-toward-mean_1d: missing-components: The idea needs (H20 − close) / (H20 − SMA200), the close's retreat from its 20-day high divided by the [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
+103-01.b1_wide-range-day-more-coins_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, DOGE, ADA, AAVE, ETH, BTC, LTC, ZEC, LINK, UNI, SOL, AVAX, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+104-01.b1_wide-three-day-range-more-coins_1d: plan (fit: exact) [XRP, TRX, XMR, INJ, DOGE, ADA, AAVE, ETH, BTC, LTC, ZEC, LINK, UNI, AVAX, SOL, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 107-01.b1_lower-shadow-rebound-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, TRX, LINK, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 107-01_long-lower-shadow-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, TRX, ADA, XRP, ZEC, INJ, AAVE, 1d, folds A, B, C, D]
 107-02.b1_shadow-share-more-coins_1d: plan (fit: exact) [LTC, XMR, DOGE, TRX, ADA, XRP, ZEC, INJ, AAVE, BTC, ETH, LINK, UNI, SOL, AVAX, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return (over coin's holding mean) on forecast, in-regime grid bars",
+    "value": 0.0007006050636983553,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.7998029003754326
+    },
+    "threshold": "confirm if slope t >= 2 (with >= 30 grid cases forecast > 0 and check passing); reject if t <= -2 (with >= 30 cases)"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on in-regime grid bars with forecast > 0 and close below prior close",
+    "value": -0.024899614564240922,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with forecast > 0": 246,
+    "in-regime grid bars": 654,
+    "wide down-day grid cases (forecast > 0, close < prior close)": 109
+  },
+  "decided_by": "Slope t = 0.80 lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.800 (below 1), 109 cases (30 needed).",
+  "reading": "Grid = rows 0,5,10,... of each window with a full 5-bar forward return in the window; holding mean = coin's mean 5-bar return on that grid over all its windows and all regimes; regression pooled over all coins with an intercept on in-regime (rising & agitated) grid bars including forecast 0; a grid bar at a window's first row has no prior close and is not a down day.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1274,
+    "in_regime": 1274,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.800 (below 1), 109 cases (30 needed)",
+    "t_in_idea_direction": 0.7998029003754326,
+    "cases": 109
+  }
+}
