@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 10-bar excess return on lower_wick post_pipeline_value (pooled OLS)",
+    "value": -1.611319007632766,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.611319007632766
+    },
+    "threshold": "slope t >= 2 with positive supporting check confirms; t <= -2 rejects; at least 100 in-regime grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of top third by lower_wick minus mean of all in-regime cases",
+    "value": -0.01679579631304649,
+    "passed": false
+  },
+  "counts": {
+    "in-regime grid cases": 327
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.611 (below 1), 327 cases (30 needed).",
+  "reading": "Situation bars are bars whose recorded raw lower_wick (recomputed from prices where not recorded) is above 0, on the long side; in-regime means regime_trend 'rising' and regime_agitation 'agitated'; grid cases need a 10-bar return inside the window and a lower_wick post_pipeline_value (rebuilt from the raw values where not recorded); the coin's mean 10-bar return is the mean over its non-overlapping grid of all windows; the top third is the floor(n/3) cases with the largest lower_wick values.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3266,
+    "in_regime": 3266,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.611 (below 1), 327 cases (30 needed)",
+    "t_in_idea_direction": -1.611319007632766,
+    "cases": 327
+  }
+}
