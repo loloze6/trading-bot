@@ -91,7 +91,112 @@ What we expect most: **S2** (the loop-aim's out-of-sample read of the condition 
 raise the Sharpe on 19-32; of 67 failing, 10), and **R2** (8 boxes, and money left flips sign within halves too).
 
 ## During the run
-(filled while it runs)
+- **The two options, defaults today's rules** (shared code of the cards, not `trading-bot/`): `combine.choose(..., fit=None)`,
+  `combine.fit_filter`, `combine.rule5`, `update.select(..., fit=False)`; `analyse_portfolio.analyse(..., recent=False)`,
+  `directions(..., recent=False)`, `recent_half`. No CLI flag: nothing can build a version with them by accident.
+  Tests added (`test_update.py`: the condition refuses a weaker copy, the same set whatever the order, off by default;
+  `test_analyse_portfolio.py`: the recent half, off by default). Writing that test revealed a defect of my first
+  `recent_half`: one window gave no window (half of 1 rounded down is 0); fixed to "at least one" before any measure
+  used fewer than 12 windows.
+- **The proof that the defaults are today's rules** (`proof_default.json`, `proof_base.json`): v8 and v11 rebuilt by
+  `update.select` from their stored candidates give **the same books, weights, box counts, left-out list and
+  `boxes.csv`** (byte for byte), and the same measures (v8: Sharpe 2.161, +80.07 % at a 20 % fall; v11: 2.154,
+  +78.70 %). Their analyses rerun with the default: v11's five files identical to the stored ones; v8's `direction.json`,
+  `supply.csv`, `analysis.md` differ from the stored ones **only in the visibility counts** (ideas tried, confirmed,
+  paying per box and kind: runs were merged after v8's analysis was written; the money columns are the same); rerun by
+  the code before the options (the branch's base, copied for the time of the proof then removed), the five files of
+  both versions are identical to the code with the options. The proof's analysis copies (`proof/`) are not committed
+  (1.3 MB; the comparison is in the json).
+- Nothing refused by a permission check. No model call. The scripts: `a1_admission.py`, `a2_direction.py`,
+  `a2c_first_box.py` (`a1_v8.json`, `a1_v11.json`, `a2_direction.json`, `a2_rolling.csv`, `a2c_first_box.json`, the logs).
 
 ## Reading
-(filled after the measure)
+(2026-12-04, about 02:30 Paris)
+
+**Outcomes: S3 for the admission, R2 for the direction.** Neither amendment carries out of sample.
+
+### 1. Admission by the Sharpe condition
+**(a) The whole period (in sample, `a1_v8.json`, `a1_v11.json`)**
+| Set | Books | Refused (margin) | Sharpe | Yearly | Worst fall | Yearly at a 20 % fall | Weak windows |
+|---|---|---|---|---|---|---|---|
+| v8, rules (as built) | 15 | - | 2.161 | +21.6 % | 6.57 % | +80.1 % | 6 (w12, 18, 21, 28, 30, 31) |
+| v8 with the condition | 14 | 067-02.b1.b1.d3 (-0.10) | **2.171** | +21.0 % | 6.57 % | **+77.4 %** | 6 (the same) |
+| v11, rules (as built) | 16 | - | 2.154 | +21.9 % | 6.71 % | +78.7 % | 7 (also w19) |
+| v11 with the condition | 14 | 103-02.g1.d1.b1 (-0.22), then 067-02.b1.b1.d3 (-0.10) | **2.171** | +21.0 % | 6.57 % | **+77.4 %** | 6 |
+On both versions the condition keeps the same 14 (v8 less 067-02). It raises the Sharpe (what it is built to do) and
+lowers the yearly return at a 20 % fall by 2.7 points against v8 (1.3 against v11): a higher Sharpe is not a better
+return at equal risk when the worst fall does not move (6.57 % both). It refuses 103-02, as the loop-aim night said.
+
+**(b) Out of sample: the condition read on windows 1-18, the sets judged on windows 19-32** (14 windows, 1,690 days;
+each set at its own scale read on 19-32)
+| Candidates | Refused on 1-18 (margin) | Books | At a 20 % fall: rules / condition | Sharpe: rules / condition | Condition beats the rules in | Luck |
+|---|---|---|---|---|---|---|
+| v8's | 067-02.b1.b1.d3 (-0.23), 031-01.g1 (-0.08) | 13 | +38.3 % / **+35.7 %** | 1.458 / 1.424 | **5 of 14** | 91 % |
+| v11's | 103-02.g1.d1.b1 (-0.52), 067-02.b1.b1.d3 (-0.23), 031-01.g1 (-0.08) | 13 | +39.5 % / **+35.7 %** | 1.473 / 1.424 | **3 of 14** | 99 % |
+| (not fair: read on the whole period, saw 19-32) v8's / v11's | as (a) | 14 | +38.3 / +38.4; +39.5 / +38.4 | 1.458 / 1.447; 1.473 / 1.447 | 9 / 6 of 14 | 21 % / 79 % |
+On 1-18 the chosen set is better (Sharpe 2.62 against 2.60 and 2.58: chosen on it); on 19-32 it is worse on every
+headline measure and beaten in most windows. Even the condition that saw 19-32 does not beat the rules there.
+
+**(c) Beside the admission-gain night** (`NIGHT_ADMISSION_GAIN_RUN.md`, same split, same judge)
+| Test chosen on 1-18, judged on 19-32 | v8: at a 20 % fall (rules +38.3 %) | v8: windows | v10/v11: at a 20 % fall (rules +39.5 %) | v10/v11: windows |
+|---|---|---|---|---|
+| Gain, leave-one-out | +31.5 % | 3 of 14 | +35.3 % | 4 of 14 |
+| Gain, greedy | +38.7 % | 6 of 14 | +34.6 % | 5 of 14 |
+| **Sharpe condition (tonight)** | **+35.7 %** | **5 of 14** | **+35.7 %** | **3 of 14** |
+**Not different.** The condition is one formula with no free number, but it reads the same thing the gain test reads:
+how a strategy and the portfolio did together on the period chosen on. A strategy's Sharpe over 6 years at 1/10 of
+the money is too uncertain (the loop-aim night: about +-0.3) for the sign of a margin of -0.08 to -0.23 to persist.
+And it refuses 103-02 again, which on 19-32 helped (v10 against v8 there: +39.5 % against +38.3 %, 9 of 14).
+
+### 2. The direction read on the recent windows
+**(a) At the cut (window 18; v9's money left; the 114 candidates' gains on 19-32; `a2_direction.json`)**
+| Reading | Windows read | First box | Box level (8 boxes): rho with the mean Sharpe gain / with the gain at a 20 % fall | Candidate level (114): Sharpe / at a 20 % fall |
+|---|---|---|---|---|
+| Today (every window) | w1-w18 | rising agitated long | -0.10 (luck 60 %) / +0.12 (40 %) | +0.35 / +0.37 |
+| **The rule (recent half)** | w10-w18 | rising agitated long | **-0.21 (71 %) / -0.21 (72 %)** | +0.20 / +0.26 |
+| The example (last 14) | w5-w18 | rising agitated long | -0.10 (61 %) / +0.07 (43 %) | +0.33 / +0.38 |
+All three send the loop to rising agitated long, whose 42 candidates lowered v9's Sharpe on 19-32 on average
+(-0.025; 11 of 42 raised it). The candidate-level figures are the contrast of the two big boxes (42 and 39
+candidates; one score per box), the same for every reading; by box, none predicts.
+
+**(b) Rolling cuts t = 12 to 28 (17 cuts, overlapping; `a2_rolling.csv`)**
+| Reading | Mean rho, box level (8 boxes) | Cuts with rho above 0 | Its first box was the best box after | Mean Sharpe gain of the first box's candidates after | Premise: money left at t against money left on the next 4 windows (12 boxes), mean rho; cuts above 0 |
+|---|---|---|---|---|---|
+| Today | +0.12 | 12 of 17 | 3 of 17 | -0.010 | +0.01; 6 of 17 |
+| **The rule (recent half)** | +0.16 | 13 of 17 | 3 of 17 | -0.008 | **-0.09; 6 of 17** |
+| The example (last 14) | +0.09 | 10 of 17 | 2 of 17 | -0.021 | +0.10; 8 of 17 |
+A box-level rho of +0.16 over 8 boxes is far from luck (one cut's luck at +0.2 is about 30 %); the three readings
+choose the same first box (rising agitated long) at 13 of 17 cuts for the rule; and none of them forecasts even a
+box's own money left a year later (the premise: rho about 0). The money left does not persist, whichever days it is
+read on.
+
+**(c) Which box first on v11** (`a2c_first_box.json`; with the failed tries, as the loop ranks)
+| Reading | Windows | Box by money | First in the loop's ranking (divided by 1 + failed tries) |
+|---|---|---|---|
+| Today | w1-w32 | rising agitated long (+166.6) | **choppy agitated long** (+57.1, no failed try) |
+| The rule (recent half) | w17-w32 | **rising agitated short** (+41.9) | **falling agitated long** (+34.1 / 3 = 11.4) |
+| The example (last 14) | w19-w32 | falling agitated long (+21.8) | falling agitated long (7.3) |
+The recent reading would move the loop from long boxes in the bull drift to falling agitated long (and by money alone
+to a short box, rising agitated short, where 26 ideas tried have not become candidates). It changes the box; nothing above says the
+new box is better.
+
+### Step back: what do they show?
+1. **The admission:** two forms of "does it help the portfolio?" (a gain test, the textbook Sharpe condition) chosen on
+   2016-2021 both do worse on 2022-2026 than the rules. The help of one strategy at 1/10 of the money is noise at this
+   sample length, whatever formula reads it. Rules 1 to 4 (real, earns in its boxes, not a duplicate) are what carries.
+2. **The direction:** the fault is not the days read. Money left, on any span, does not predict where candidates will
+   help, nor even itself a year later. The loop-aim night's finding stands: what predicts a candidate's help is its own
+   correlation with the portfolio, a property of the strategy, and tonight shows that even that, turned into an
+   admission bar, does not carry out of sample.
+3. **Aspects not measured** (the operator's rule: a dead end means step back): (i) the direction without a box (runs
+   by kind of idea only, or "low correlation with the portfolio" as the brief's theme rather than a box); (ii) a test
+   on more candidates than v9's 114 (r01, r04 not merged); (iii) the condition on the unseen or final coins (never read
+   by rule); (iv) the judge: every comparison here rests on a 14-window half, whose luck figure cannot separate a few
+   points a year.
+
+## Recommendations
+| Amendment | Recommendation | Why |
+|---|---|---|
+| 1. Admission by the Sharpe condition | **Do not adopt.** Remove the option and its test on the operator's go (obsolete; this run is the record) | out of sample it is worse than the rules in both versions (5 and 3 of 14 windows, -2.6 and -3.8 points a year at a 20 % fall), as the gain test was; in sample it trades return at equal risk for Sharpe; it would have refused 103-02, which helped on 2022-2026 |
+| 2. The direction on the recent half | **Do not adopt.** Same: remove the option on the operator's go | by box it predicts no better than today's (at the cut worse: -0.21 against -0.10; rolling +0.16 against +0.12, both noise); the money left does not persist on any span; it would move the loop to other boxes with no evidence they help |
+| Next (proposal, not built) | a topic card: a run's direction by **the candidate's fit, not the box**: the brief asks for ideas whose returns are unlike the portfolio's (low correlation), judged as tonight before any adoption | the only measured predictor of help (correlation with the portfolio, loop-aim night) is a property of the strategy; the direction is where it can steer the search without becoming an admission bar fitted on the past |
