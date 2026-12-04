@@ -84,9 +84,9 @@ spec hand computation (replaced by r01's, combined), and the catalogue's class c
 
 ## 6. For the morning (the operator's)
 1. On the working branch, clean tree, no loop running on it:
-   `git checkout ccr-6624e33e-aakrpv && git pull && git merge --ff-only origin/night-merge-r01-lowerwick`
-   (fast-forward: this branch starts at the working branch's head `2f9eae86540`; if the working branch moved since,
-   `git merge --no-edit origin/night-merge-r01-lowerwick` instead), then push.
+   `git checkout ccr-6624e33e-aakrpv && git pull && git merge --no-edit origin/night-merge-r01-lowerwick`, then push.
+   Not a fast-forward: the working branch moved after this branch started (`e2f439b155f` tick, `de3a2564830`
+   reported: 3 lines of the campaign's journal only). Checked at 01:45 UTC: the merge is clean (no conflict).
 2. `VENV_PYTHON strategy_designer_v2/steps_cards/orchestration/research_loop/helper/conductor.py record --campaign loop20261203b_campaign --run loop20261203b_r01_run merged`
    (it reads v13: strategies unchanged, so the stop rule's count of unchanged merges goes up by one).
 3. `VENV_PYTHON strategy_designer_v2/steps_cards/orchestration/research_loop/helper/conductor.py resume --campaign loop20261203b_campaign`
