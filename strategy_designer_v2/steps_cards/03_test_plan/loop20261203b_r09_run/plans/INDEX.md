@@ -2,5 +2,6 @@
 102-02_days-since-lowest-close-rise_1d: missing-components: The idea's grading quantity, the number of daily bars since the close was last the lowest of its past 30 [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 103-01.e1_aged-agitated-decline-ten-day-rebound_1d: plan (fit: adapted) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 103-03.e1_falling-agitated-stretch-age-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+103-03.e2_aged-decline-rebound-agitated_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 107-01_climax-volume-fade-rebound_1d: missing-components: The idea needs only the coin's own volume, closes and lows, and the config could hold it: a graded component [BTC, TRX, XMR, AAVE, FIL, DOGE, GRT, ATOM, LTC, DOT, BCH, ALGO, 1d, folds A, B, C, D]
 107-02_climax-volume-quick-normalisation_1d: missing-components: The idea needs only one coin's own volume, lows and closes. The config could hold it as a regime condition [BTC, TRX, XMR, AAVE, FIL, DOGE, GRT, ATOM, LTC, DOT, BCH, ALGO, 1d, folds A, B, C, D]
