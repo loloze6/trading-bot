@@ -20,7 +20,10 @@ and the operator is told when the portfolio stops changing?**
 | **A target** | the box (`../../common/regime.md`: a regime and a side) a loop run searches, given to `run_brief --target-box` in words. Chosen by the direction's ranking (below) |
 | **The direction's ranking** | the twelve boxes of the last portfolio version's analysis (`portfolio_analysis/<v>/direction.json`, the money left: need minus supply), each score divided by (1 + the box's failed tries), highest first (`../../common/direction.md`, "The failed tries"; `target_box.ranking`) |
 | **A box's failed tries** | the ideas tried in the box (a step 5 verdict and a config, placed in the box as the direction's visibility table places them: the plan names the box's regime exactly, the idea's side is the box's or both) whose book is not a candidate of the last version |
-| **Finished** | a loop run whose session wrote its done mark on its branch (`done/<run>.json`, by `conductor.py done`) at the end of its loop |
+| **Finished** | a loop run whose session wrote its done mark on its branch (`done/<run>.json`, by `conductor.py done`) at the end of its loop, or when it stalled |
+| **A finished idea** | an idea of the run with its row in `run_idea`'s table (the turn's result: the loop's own reading of "finished", `loop`'s `unfinished`). The loop's journal (`loop.jsonl`) has the turn lines but not their result, so the row is read |
+| **A restart** | the run's session starts `loop.py` again because its loop task ended with no stop line in the loop's journal (its 2-hour time limit, or it died); recorded by `conductor.py restart` on the run's branch (`restarts/<run>.jsonl`) |
+| **A stall** | a restart with no new finished idea since the previous restart (since the launch, for the first one). **A stalled run**: 3 stalls in a row; its session stops it (`done --stalled`). The operator, 2026-12-04 |
 | **A merge** | a finished loop run's branch brought into the working branch by `night_merge` (the register rebuilt, then `update.py`: a new version when the candidates or the rules change, and its analysis); recorded `merged` only when `night_merge` ended without fault |
 | **An approved branch** | a branch the operator approved for the conductor to merge into the working branch (a fix, a build, a hand merge prepared on its own branch), between two run merges: a line `approve <branch> by the operator <date> <why>` in the campaign's journal (`{"kind": "approve", "branch", "by": "the operator", "at", "why"}`), written by `conductor.py approve`, run by the designer on the operator's go (the operator, 2026-12-04: rule 3 of the morning report). Not a loop run: it holds no slot and has no target or budget. Approved until its `merged` line; approved again by a new `approve` line after that |
 | **The portfolio's strategies** | the keys of the books in the last version's `portfolio.json` (`books`). **Changed** by a merge: the list after it differs from the list before it |
@@ -75,7 +78,8 @@ and the operator is told when the portfolio stops changing?**
    whose branch already exists is recorded as launched (found), not launched again; a merge already in the working
    branch makes `night_merge` change nothing and `update.py` write nothing new. A launch keeps its run name and target
    until it is done.
-9. **No gate the operator did not ask for.** No timeout on a run, no retry limit: a run whose session died holds its
+9. **No gate the operator did not ask for.** No timeout on a run; one retry limit, the operator's (2026-12-04): a run
+   that stalls 3 times in a row is stopped by its own session (rule 13). A run whose session died holds its
    slot until the operator resumes it or marks it done by hand (`conductor.py done`); `status` shows, for each held
    slot, the time of its branch's last commit (visibility).
 10. **Whoever writes the journal commits it, at once** (2026-12-03). Every subcommand that writes the campaign's folder
@@ -110,14 +114,26 @@ and the operator is told when the portfolio stops changing?**
      launched in the same period, on the boxes the ranking gives at the time, so a difference between them is not
      the market's or the direction's.
 
+13. **A stalled run is merged like a finished one, and reported** (the operator, 2026-12-04). Its done mark says
+   `stalled: true` (`done --stalled`); `tick` merges it in its turn (rule 2: its work is kept) and prints a `report`
+   action naming the run, once (until a `reported` line with `run`); `tick`'s state lists it in `stalled`, `status`'s
+   row says `stalled: true`. A run's report is not the stop's: it neither reports nor replaces a stop.
+   - Why: r09 (2026-12-04) restarted its loop every 20 minutes for about 4.5 hours with no idea finished after its last
+     one, at about 95 USD of session for 14.41 USD of research. On its files, the rule would have stopped it at its
+     third stall (restarts after its last finished idea at 14:44 UTC: 15:03, 15:25, 15:48 UTC), not at the designer's
+     hand stop near 20:20 UTC.
+   - The done mark's spend: the loop's stop line's, else the loop's journal's last `spent_before` (a turn in progress
+     is not counted). This also gives a run stopped by hand a spend (before: none).
+
 ## The split of work
 A Python helper cannot start a cloud session; a Claude session can. So:
 - **`helper/conductor.py`** (deterministic, tested) decides and records; it starts nothing and merges nothing.
 - **The conductor session** (a short Claude session started every hour by a scheduled task, created by the operator)
   runs `tick`, executes exactly the actions it prints, records each result with the helper, commits and pushes the
   journal, and stops.
-- **A loop run's session** runs `run_brief` then its loop on its own branch, pushes every 20 minutes, writes its done
-  mark at the end, and stops.
+- **A loop run's session** runs `run_brief` then its loop on its own branch, as tracked background tasks, pushes every
+  20 minutes, restarts its loop when it ends with no stop line, writes its done mark at the end (or when it stalled), and
+  stops.
 
 ## Storage and naming
 ```
@@ -128,6 +144,7 @@ orchestration/research_loop/
     campaign.json                the launch parameters, the start's version and strategies (written once)
     journal.jsonl                one line per action: start, tick, launch, launched, approve, merge, merged, failed, pause, stop, report, resume
     done/<run>.json              a loop run's done mark (written on the run's branch; arrives with its merge)
+    restarts/<run>.jsonl         a loop run's restarts, one line each: its finished ideas, a stall or not (the run's branch)
 ```
 - A loop run: `<name>_r<NN>_run` (`NN`: 01, 02, ... in the order of the launches), on the branch of the same name, from
   the working branch's head at launch. Its records are the workflow's usual ones (`orchestration/loop/<run>/`, ...).
@@ -139,9 +156,10 @@ VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NA
 VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
 VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --run RUN (launched [--session ID] | merged | failed --why TEXT)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --branch B (merged | failed --why TEXT)   (an approved branch)
-VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign reported
+VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign [--run R] reported   (--run: a stalled run's report)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py approve --campaign NAME_campaign --branch B --why TEXT   (the designer, on the operator's go)
-VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN      (in the run's session, on its branch)
+VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN [--stalled]   (in the run's session, on its branch)
+VENV_PYTHON orchestration/research_loop/helper/conductor.py restart --campaign NAME_campaign --run RUN   (in the run's session: prints stalled true or false)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py status --campaign NAME_campaign
 VENV_PYTHON orchestration/research_loop/helper/conductor.py stop   --campaign NAME_campaign [--why TEXT]   (the operator)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py resume --campaign NAME_campaign               (the operator, after a stop)
@@ -155,6 +173,7 @@ VENV_PYTHON orchestration/research_loop/helper/conductor.py resume --campaign NA
 | `merge` of an approved branch | `branch`, `approved: true`, `command` (no `run`) | the same, recorded with `--branch B` in place of `--run R` |
 | `launch` | `run`, `branch`, `target`, `budget`, `session_prompt` | starts one cloud session (`create_session`, the same repository, `outcome_branch` = `branch`, the prompt = `session_prompt`); then `record --run R launched --session <id>`; on a failure, `record --run R failed --why ...` |
 | `report` | `why` | tells the operator (`send_message` to the operator's session, or the scheduled task's notification), then `record reported` |
+| `report` of a stalled run | `run`, `why` | the same, then `record --run R reported` |
 
 ### The conductor session's prompt (the scheduled task's, ready to paste; the operator creates the task)
 ```
@@ -174,23 +193,32 @@ Never merge anything but what tick prints; never start a run tick did not print;
 ### A loop run's session prompt (`session_prompt`, filled by `tick`)
 ```
 You run loop run <RUN> of the research loop's campaign <NAME>_campaign. Read CLAUDE.md first and obey it.
+A task below is a TRACKED background task: the Bash tool with run_in_background and timeout 7200000 (2 hours). Never detach (no nohup, setsid or &): this session must be told when a task ends, and stays awake while it runs.
 1. If <VENV_PYTHON> does not exist: python3 -m venv <VENV_DIR> && <VENV_DIR>/bin/pip install -q -r trading-bot/requirements.txt
-2. git checkout -b <RUN> origin/<WORKING_BRANCH> (or git checkout <RUN> if it exists); git push -u origin <RUN> at once.
-3. In the background, every 20 minutes: git add -A strategy_designer_v2 && git commit -q -m "<RUN>: records" ; git push -q origin <RUN>
-4. In the background (it must outlive this turn), output to /tmp/<RUN>.log:
-   python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run <RUN> --python <VENV_PYTHON>
+2. git fetch origin <WORKING_BRANCH> && (git checkout <RUN> 2>/dev/null || git checkout -b <RUN> origin/<WORKING_BRANCH>); git push -u origin <RUN> at once.
+3. The records task (tracked): while true; do sleep 1200; git add -A strategy_designer_v2 && git commit -q -m "<RUN>: records" ; git push -q origin <RUN>; done
+4. The loop task (tracked), output to /tmp/<RUN>.log: python3 .../run_brief/helper/run_brief.py --run <RUN> --python <VENV_PYTHON>
    --data-use 2 --target-box "<BOX>" --theme "The run's target box: <BOX>." --budget <BUDGET>
-5. Keep this session alive until the loop has stopped: wake yourself in 20 minutes (send_later), and at each wake:
-   - if orchestration/loop/<RUN>/loop.jsonl has a line with "stop": go to 6;
-   - else, if no run_brief.py or loop.py process of <RUN> is running (it died, or the session restarted): start in the
-     background, output to /tmp/<RUN>.log: python3 .../loop/helper/loop.py --run <RUN> --python <VENV_PYTHON> --budget <BUDGET>
-   - then wake yourself again in 20 minutes.
-6. When the loop has stopped: <VENV_PYTHON> strategy_designer_v2/steps_cards/orchestration/research_loop/helper/conductor.py done --campaign <NAME>_campaign --run <RUN>
-7. Commit and push <RUN>. Never merge, never push another branch. Then stop.
+5. Wait for the tasks' notifications. When the loop task ends:
+   - if orchestration/loop/<RUN>/loop.jsonl has a line with "stop": go to 7;
+   - else (its time limit, or it died): from strategy_designer_v2/steps_cards/: <VENV_PYTHON> .../conductor.py restart --campaign <NAME>_campaign --run <RUN>
+     If it prints "stalled": true, go to 6. Else start the loop task again (tracked), output to /tmp/<RUN>.log: python3 .../loop/helper/loop.py --run <RUN> --python <VENV_PYTHON> --budget <BUDGET>
+   When the records task ends while the loop runs, start it again.
+6. A stalled run (3 restarts in a row with no new finished idea): stop the loop task and the records task; <the records' commit and push>;
+   then <VENV_PYTHON> .../conductor.py done --campaign <NAME>_campaign --run <RUN> --stalled ; go to 8.
+7. When the loop has stopped: stop the records task; <VENV_PYTHON> .../conductor.py done --campaign <NAME>_campaign --run <RUN>
+8. Commit and push <RUN>. Never merge, never push another branch. Then stop.
 ```
-Why steps 4 and 5 (2026-12-03): a session ends its turn when it has nothing left to do; a loop started in the
-foreground, or in the background with no wake, dies with the session (night20261203). The wake is the session's own,
-and a restart resumes the run from its files (`loop`, "resume").
+Why tracked tasks (the operator, 2026-12-04; before: a detached loop and a `send_later` wake every 20 minutes, from
+2026-12-03): a session ends its turn when it has nothing left to do, and a loop started in the foreground dies with it
+(night20261203). The detached loop with a wake kept the run going but not the machine: r09's container restarted about
+every 20 minutes while the session was idle between wakes, killing the loop each time; each wake reread the whole
+conversation (about 95 USD of session for 14.41 USD of research). A tracked task keeps the session busy (not idle)
+while it runs and notifies it when it ends, so no wake is needed and a time limit or a death is seen at once. A
+restart resumes the run from its files (`loop`, "resume"); 3 stalls in a row stop it (rule 13).
+**The limit:** that a session with a running tracked task is not restarted as idle was observed in the designer's
+session, not guaranteed by the platform. If a container restarts all the same and the session is not notified, the run
+holds its slot (rule 9) and `status` shows its last commit.
 
 ## Preconditions (the operator's, before the first launch; none is built here)
 1. **The price files a run needs are in git** (`trading-bot/local_data/`, `coverage.yaml`: 85 files on 2026-12-02); a
@@ -245,6 +273,10 @@ same dry campaign with `--variety alternate`, its journal compared with
 `../../runs/loop_alternating_variety_build/dry_campaign_alternate_expected.jsonl`, and the one with `--variety off`
 unchanged (`../../runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`).
 
+2026-12-04, the keep-alive and the stall (`../../runs/LOOP_RUN_KEEPALIVE_STALL_BUILD_RUN.md`): the prompt's text, the
+restarts and the stall count, `done --stalled` and its spend, a stalled run's merge and report; both dry campaigns'
+journals unchanged (the prompt is not recorded in the journal).
+
 ## Who judges
 The operator: the campaign's reading after a first round; the stop's report. The designer: the build's proof.
 
@@ -266,7 +298,8 @@ The operator: the campaign's reading after a first round; the stop's report. The
 - **Kinds for every slot.** The analysis names kinds of idea for its own top box only; the conductor gives each slot a
   box only, no kinds. Giving kinds to every slot needs the analysis to write them for each box (a change to
   `portfolio_analysis`).
-- **A run whose session died** holds its slot (rule 9): an automatic rule (a time without a commit) is not built.
+- **A run whose session died** holds its slot (rule 9): an automatic rule (a time without a commit) is not built. A
+  run whose session lives but whose loop makes no progress stops itself (rule 13, 2026-12-04).
 
 ## Done when
 The cards' tests pass on the pinned venv; the dry campaign's journal equals the expected one; `--target-box auto` on
