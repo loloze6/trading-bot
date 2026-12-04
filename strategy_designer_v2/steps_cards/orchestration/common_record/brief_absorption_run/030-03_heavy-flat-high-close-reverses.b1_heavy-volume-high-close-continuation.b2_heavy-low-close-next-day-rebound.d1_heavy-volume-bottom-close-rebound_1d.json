@@ -1,5 +1,6 @@
 {
   "plan": "03_test_plan/brief_absorption_run/plans/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d.md",
+  "measure": "05_verification/brief_absorption_run/verdicts/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d/measure.py",
   "run": "brief_absorption_run",
   "id": "030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d",
   "record": "04_backtest/brief_absorption_run/common/backtests/030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d",
@@ -61,35 +62,45 @@
   "coin_windows": {
     "AAVEUSD": 16,
     "ADAUSD": 23,
-    "ALGOUSD": 18,
+    "ALGOUSD": 19,
     "ATOMUSD": 21,
     "AVAXUSD": 13,
     "BCHUSD": 26,
     "BTCUSD": 32,
-    "CRVUSD": 16,
+    "CRVUSD": 17,
     "DOGEUSD": 19,
     "DOTUSD": 17,
     "ETHUSD": 32,
     "FILUSD": 16,
     "GRTUSD": 16,
     "INJUSD": 14,
-    "LDOUSD": 11,
+    "LDOUSD": 12,
     "LTCUSD": 32,
     "NEARUSD": 11,
     "ONDOUSD": 6,
-    "PEPEUSD": 8,
+    "PEPEUSD": 9,
     "SUIUSD": 9,
     "TAOUSD": 5,
     "TRXUSD": 18,
     "XMRUSD": 28,
-    "XRPUSD": 27,
+    "XRPUSD": 26,
     "ZECUSD": 28
   },
-  "windows_run": 462,
+  "windows_run": 465,
+  "category": {
+    "information": "price + volume",
+    "source_of_return": "reversal",
+    "compared_with": "the asset's own past",
+    "horizon": "days",
+    "method": "several rules combined",
+    "signal_form": "",
+    "hold_hours": 24,
+    "classing": "idea_category_components.csv"
+  },
   "step5": {
     "status": "confirmed",
-    "main": 0.0007990802219830491,
-    "statistic": 4.6226262146862
+    "main": 0.000875427187269536,
+    "statistic": 4.925915080865949
   },
   "step6": {
     "status": "not profitable enough",
@@ -97,7 +108,7 @@
       {
         "measure": "sharpe_min",
         "label": "Sharpe",
-        "value": 0.850212586860328,
+        "value": 0.8481042567274111,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -105,23 +116,15 @@
       {
         "measure": "sharpe_vs_hold_min",
         "label": "Sharpe minus holding's Sharpe",
-        "value": -0.22499029316372943,
+        "value": -0.23707361774636193,
         "threshold": 0.0,
         "comparison": "above",
         "passed": false
       },
       {
-        "measure": "avg_daily_return_min",
-        "label": "Mean daily return, on days in a position",
-        "value": 0.0017810742391889231,
-        "threshold": 0.0005,
-        "comparison": "at least",
-        "passed": true
-      },
-      {
         "measure": "leave_one_window_out_sharpe_min",
         "label": "Lowest Sharpe, one window left out",
-        "value": 0.7793863174820103,
+        "value": 0.7773990960283849,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -129,7 +132,7 @@
       {
         "measure": "calmar_min",
         "label": "Calmar",
-        "value": 0.7912517075606443,
+        "value": 0.7911678598868416,
         "threshold": 0.75,
         "comparison": "above",
         "passed": true
@@ -137,20 +140,24 @@
       {
         "measure": "trade_frequency_min",
         "label": "Trades per day",
-        "value": 0.0572693490745515,
+        "value": 0.0574290307194969,
         "threshold": 0.01,
         "comparison": "at least",
         "passed": true
       }
     ],
     "informative": {
-      "daily_standard_deviation": 0.004127958399090343,
-      "yearly_return": 0.0660709669209616,
+      "daily_standard_deviation": 0.004138866124387553,
+      "yearly_return": 0.06606396548661486,
       "years": 10.59,
-      "share_of_days_in_a_position": 0.10314172430346888
+      "share_of_days_in_a_position": 0.10344644844459362,
+      "mean_daily_return_on_days_in_a_position": 0.0017761048687596438,
+      "regime": "none named: every day",
+      "share_of_days_of_the_regime": 1.0,
+      "regime_periods": 465
     }
   },
-  "seconds": 551.8,
-  "made_utc": "2026-11-26T23:42:41Z",
-  "commit": "1522e63a5f304297ca16c99213aefbf238daac16"
+  "seconds": 795.7,
+  "made_utc": "2026-12-04T22:46:47Z",
+  "commit": "6c2e25bcd0ec569c957f02fc957f0e32ea6a21e5-dirty"
 }
