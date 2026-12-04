@@ -631,15 +631,16 @@ _USE_DEFAULT_GAP_POLICY = object()
 def _warmup_fetch_start(data_manager, symbol: str, exchange: str, start: str, bars: int, interval: int) -> str:
     """Topic 62 (2026-12-04): the first day to load so that `bars` bars of `interval` seconds lie before `start`.
     First start - bars x interval; a hole in the coin's history leaves fewer bars than that span holds, so the day is
-    moved back by the bars still missing until they are there, or the local file has no earlier day (its coverage
-    ends: data.coverage.DataNotFetched) or adds none. Counted in bars of `interval` (a file of a smaller bar is read
+    moved back by the bars still missing (at least twice the last step when a step lands inside a longer hole) until
+    they are there, the local file's coverage ends (data.coverage.DataNotFetched), or a stretch as long as the
+    warm-up before the earliest bar holds none (the file starts there). Counted in bars of `interval` (a file of a smaller bar is read
     in the periods it fills). Reads the local file only, as the backtest's own load (DataManager.fetch_historical_data:
     no exchange call, no write). Why this cannot leak: only days before `start` are read."""
     from data.coverage import DataNotFetched
     start_dt = datetime.datetime.strptime(start, "%Y-%m-%d")
     end = (start_dt - datetime.timedelta(days=1)).strftime("%Y-%m-%d")   # through the day before start
     lo = start_dt - datetime.timedelta(seconds=bars * interval)
-    day, have = lo.strftime("%Y-%m-%d"), -1
+    day, have, step = lo.strftime("%Y-%m-%d"), -1, 0
     while True:
         try:
             df = data_manager.fetch_historical_data(symbol, lo.strftime("%Y-%m-%d"), end, exchange=exchange)
@@ -647,12 +648,16 @@ def _warmup_fetch_start(data_manager, symbol: str, exchange: str, start: str, ba
             return day
         ts = pd.to_datetime(df["timestamp"]) if len(df) else pd.Series([], dtype="datetime64[ns]")
         n = int(ts[ts < start_dt].dt.floor(f"{int(interval)}s").nunique())
-        if n <= have:
-            return day
-        day, have = lo.strftime("%Y-%m-%d"), n
+        progress = n > have
+        if progress:
+            day, have = lo.strftime("%Y-%m-%d"), n
         if n >= bars:
             return day
-        lo -= datetime.timedelta(seconds=(bars - n) * interval)
+        if not progress and (not len(ts) or lo < ts.min() - datetime.timedelta(seconds=bars * interval)):
+            return day   # no bar in a stretch as long as the warm-up: the file starts there (and a hole that long
+                         # is a large gap, which restarts the warm-up: the bars before it would not count)
+        step = bars - n if progress else max(bars - n, 2 * step)
+        lo -= datetime.timedelta(seconds=step * interval)
 
 
 def run_backtest(config_path: str, symbol: str, start: str, end: str, results_root: str,

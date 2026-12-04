@@ -90,3 +90,12 @@ def test_the_warm_up_is_loaded_in_bars_past_a_hole():
     assert _warmup_fetch_start(f, "X", "kraken", "2020-10-01", 30, 86400) == "2020-09-01"      # no hole: 30 days
     assert _warmup_fetch_start(f, "X", "kraken", "2020-12-01", 30, 86400) == "2020-10-27"      # 5 days missing: 5 more
     assert _warmup_fetch_start(f, "X", "kraken", "2020-01-20", 30, 86400) == "2019-12-21"      # no earlier day: unchanged
+
+
+def test_the_reach_back_crosses_a_hole_longer_than_the_bars_missing():
+    days = [d for d in pd.date_range("2020-01-01", "2020-12-31") if not pd.Timestamp("2020-06-01") <= d <= pd.Timestamp("2020-06-30")]
+    f = Files(days)
+    # 2 bars short at 2020-07-01 - 2 days, which lies inside the 30-day hole: the step doubles until it crosses it
+    got = _warmup_fetch_start(f, "X", "kraken", "2020-08-01", 33, 86400)
+    n = len([d for d in days if pd.Timestamp(got) <= d < pd.Timestamp("2020-08-01")])
+    assert n >= 33 and pd.Timestamp(got) < pd.Timestamp("2020-06-01")
