@@ -13,6 +13,8 @@ chosen by the money, no longer by the market's days and the strategies named** (
 `runs/RESEARCH_LOOP_BUILD_RUN.md`).
 **Changed 2026-12-03 (the operator's decision; `runs/DIRECTION_EVERY_WINDOW_BUILD_RUN.md`): the money is read on every
 window, the days step 6 judges a book on, no longer on the weak windows only** (below, "The days read").
+**Added 2026-12-04 (topic 61; the operator: "try it and observe it, alternating"; `runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`):
+a third optional part, the kinds the portfolio lacks, given to a variety run** (below, "A variety run").
 
 ## Business objective, one question
 **Where should the next run search, and with what kind of idea, so that what it finds fills what the portfolio lacks
@@ -127,6 +129,36 @@ definition column only; no example, no label in an idea's text). A run given nei
 
 **Why this cannot leak:** it reads finished records (the last version's analysis, the map) before the run starts; the
 note and the fields read the run's file, header lines and a plan's category.
+
+## A variety run: the kinds the portfolio lacks (topic 61; the operator, 2026-12-04)
+**The kinds the portfolio lacks are the values of `idea_category.md`'s questions 1 (what information an idea uses) and
+2 (why it should earn, its source of return) that none of the strategies of the portfolio version in force has.**
+- **The level: each question's single values, not their combinations.** The two questions are the category's fields
+  that say what an idea watches and its mechanism; their single values are the standard's fixed, complete lists (8
+  and 9), defined before any idea was looked at, so a value no strategy has shows as absent. A combination ("price +
+  volume") is not a standard value: its list is open, and a combination can be absent while each of its values is
+  held. A strategy's category is read as the portfolio's analysis reads it (`analyse_portfolio.category_of`); a
+  combination holds each of its values; "none named by the config" is not a value of the list.
+- **Computed at a run's launch, from the version in force** (`target_box.lacking_kinds`), and recorded in the
+  research loop's launch line (`lacking`, `lacking_from`: the version). On v14 (17 strategies, 2026-12-04): information
+  lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets; sources
+  lacked: carry, value, volatility, flow and liquidity, relative value between assets, event.
+- **A variety run** is a run given those kinds as part of its brief's theme (`--target-box "<box>; lacking information:
+  a, b; lacking source: c, d"`, written in `target_box.json` as `lacking`, `lacking_from`). Its theme note is the box's
+  part, then one block: "this research looks for ideas of these kinds, which none of the portfolio's strategies has",
+  each value with its definition read from `idea_category.md` (the definition column only, no example), then "every
+  idea you write uses one of the information named here, or earns for one of the reasons named here". **A normal run**
+  is given no such part: its note is today's, byte for byte.
+- **When none is lacking** (every value held by some strategy): the run is given no such part, so it gets today's note;
+  its launch line still says `variant: variety` with the empty lists (visible: the reading sees it was a variety run
+  with nothing to ask).
+- **Not refused, not filtered:** an idea of a kind the portfolio holds is tested like any other. Its category is
+  recorded as for every idea (`idea_category_record.md`), so the reading can count the ideas of a lacked kind.
+- **Known before the first run:** of the lacked information, the bars hold none (the briefs' and ideas' prompts say
+  the theory is tested on price and volume bars); the bot has one component each reading funding, the Fear and Greed
+  index and a trades feed (`idea_category_components.csv`). Whether the writer finds ideas the test can build, or the
+  components step answers "cannot build", is part of what the observation shows. Sources such as volatility, flow and
+  liquidity or relative value can be read from bars.
 
 ## What this definition does not do
 It does not write a brief, choose an idea (`select_next` is unchanged) or refuse an idea outside the direction.

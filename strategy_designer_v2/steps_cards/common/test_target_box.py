@@ -243,3 +243,41 @@ def test_auto_gives_no_box_when_no_divided_score_is_above_zero(tmp_path, monkeyp
                   failed={("falling calm", "long"): 3})
     assert tb.start("z_run", "auto box", tmp_path) is None
     assert tb.run_direction("z_run", tmp_path)["box_from"].startswith("none")
+
+
+# --- a variety run: the kinds the portfolio lacks (common/direction.md; topic 61, the operator 2026-12-04) ------------
+
+def test_the_kinds_lacked_are_the_standard_values_no_strategy_holds(monkeypatch):
+    import types
+    cats = {"k1": {"information": "price + calendar", "source_of_return": "trend + seasonality"},
+            "k2": {"information": "price + volume", "source_of_return": "none named by the config"}}
+    ap = types.SimpleNamespace(version=lambda v, steps: (None, {k: k for k in cats}, {k: 1 for k in cats}),
+                               category_of=lambda r, steps: cats[r],
+                               values=lambda c, q: [x for x in c.get(q, "").split(" + ") if x])
+    monkeypatch.setitem(sys.modules, "analyse_portfolio", ap)
+    lk = tb.lacking_kinds("v1")
+    assert lk["information"] == ["trades and the order book", "derivatives", "on-chain", "sentiment and news",
+                                 "macro and other markets"]
+    assert lk["source_of_return"] == ["reversal", "carry", "value", "volatility", "flow and liquidity",
+                                      "relative value between assets", "event"]
+
+
+def test_a_variety_run_is_given_the_kinds_lacked_and_its_note_names_them_beside_the_box(tmp_path):
+    lk = {"information": ["derivatives", "macro and other markets"], "source_of_return": ["carry"]}
+    part = tb.lacking_part(lk)
+    assert part == "lacking information: derivatives, macro and other markets; lacking source: carry"
+    assert tb.parse_direction("falling calm, long; " + part) == {"box": ("falling calm", "long"), "kinds": None,
+                                                                "lacking": lk}
+    assert tb.parse_direction("lacking source: rumours") is None and tb.parse_direction("lacking colour: red") is None
+    assert tb.lacking_part({"information": [], "source_of_return": []}) == ""
+    tb.start("v_run", "falling calm, long; " + part, tmp_path)
+    d = tb.run_direction("v_run", tmp_path)
+    assert d["lacking"] == lk and d["lacking_from"].startswith("given at the run's launch")
+    n = tb.theme_note("v_run", tmp_path)
+    assert n == tb.box_note(d) + tb.lacking_note(lk)
+    assert "This research looks for ideas of these kinds, which none of the portfolio's strategies has:" in n
+    assert "derivatives (what futures and options say: funding rate" in n and "carry (a position is paid to be held" in n
+    assert "Example" not in n and "the perpetual's funding rate" not in n               # definitions only, no example
+    tb.start("n_run", "falling calm, long", tmp_path)                                    # a normal run: as before
+    assert tb.theme_note("n_run", tmp_path) == tb.box_note(tb.run_box("n_run", tmp_path))
+    assert tb.lacking_note({"information": [], "source_of_return": []}) == ""

@@ -39,6 +39,7 @@ and the operator is told when the portfolio stops changing?**
   | `--stop-count N` | the number of slots | the stop rule's count (topic 60: one round of slots) |
   | `--python PATH` | required | the pinned venv's interpreter in the sessions (`../../common/pinned_environment.md`) |
   | `--branch NAME` | the branch checked out | the working branch: where runs start from and are merged into |
+  | `--variety off\|alternate` | off | rule 12: `alternate` launches variety and normal runs in turn (topic 61); off: as before, nothing recorded |
 - The state, read from git only: the journal on the working branch; each loop run's branch and its done mark; the last
   portfolio version and its analysis (`combine/portfolios/`, `portfolio_analysis/`); the tried ideas (the direction's
   visibility table's own reading).
@@ -95,6 +96,19 @@ and the operator is told when the portfolio stops changing?**
      no loop running; with the loop always on, there is no such moment.
    - Without it: an approved fix waits until the campaign stops, or is merged by hand under a running loop.
 
+12. **Variety and normal runs in turn, when the campaign asks** (topic 61; the operator, 2026-12-04: "try it and
+   observe it, alternating"). A campaign started with `--variety alternate` gives each launch a variant by its launch
+   count in the campaign: **odd (1st, 3rd, ...) = a variety run, even = a normal run**, recorded as `variant` in the
+   launch line. A variety run's launch line also records the kinds the version in force lacks (`lacking`,
+   `lacking_from`: `common/direction.md`, "A variety run"), and its session prompt gives them to `run_brief` beside the
+   box (`--target-box "<box>; lacking information: ...; lacking source: ..."`); its theme (`--theme`) still names the
+   box only. A normal run's prompt is today's. The box is chosen by rules 4 and 5 for both, unchanged.
+   `--variety off`, the default: no `variant`, no `lacking`, `campaign.json` and every line as before (the dry
+   campaign's journal unchanged).
+   - Why by the launch count: one rule, read from the journal (rule 1), the same on a restart; the two variants are
+     launched in the same period, on the boxes the ranking gives at the time, so a difference between them is not
+     the market's or the direction's.
+
 ## The split of work
 A Python helper cannot start a cloud session; a Claude session can. So:
 - **`helper/conductor.py`** (deterministic, tested) decides and records; it starts nothing and merges nothing.
@@ -120,7 +134,7 @@ orchestration/research_loop/
 
 ## How to call it (`VENV_PYTHON`, the pinned venv; `pinned.ensure()` first, as every helper)
 ```
-VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NAME_campaign --daily-budget USD --python VENV_PYTHON [--slots 4] [--run-budget 30] [--stop-count N] [--branch BRANCH]
+VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NAME_campaign --daily-budget USD --python VENV_PYTHON [--slots 4] [--run-budget 30] [--stop-count N] [--branch BRANCH] [--variety off|alternate]
 VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
 VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --run RUN (launched [--session ID] | merged | failed --why TEXT)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --branch B (merged | failed --why TEXT)   (an approved branch)
@@ -192,6 +206,28 @@ and a restart resumes the run from its files (`loop`, "resume").
    the operator's go.
 5. The scheduled task (hourly, a fresh session each time, the prompt above), created by the operator after review.
 
+## Reading a variety campaign (rule 12)
+`status` adds, for a campaign with variety, `variants`: for each variant (variety, normal) its runs launched, its runs
+merged, **candidates** (keys `<run>__<idea>` of its runs among the version in force's candidates), **admitted** (those
+among the version's strategies, `admitted_keys`), **merges that changed** the portfolio's strategies and the
+**strategies added** by its merges (from the `merged` lines), and the first and last day its runs were launched; each
+run's row says its variant.
+- **When to read it:** after **about 12 merged runs per side** (24 runs, about 720 USD at 30 USD a run; about three
+  days at 250 USD a day). Why 12: a third of loop runs give a candidate (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`), so 12
+  runs give about 4 candidates a side, the fewest on which a difference of a few admissions can be seen at all. Read
+  before that, a side's count is mostly luck.
+- **How to read it:** per side, candidates per merged run, admitted per merged run, merges that changed. The variety
+  side is better when it gives more admitted strategies per run, not more candidates only. 12 per side sees only a
+  large difference (2 admissions against 0, not 3 against 2); anything closer is "not yet known", and a second
+  round of 12 per side is the next step, not a conclusion (CLAUDE.md, a dead end means step back).
+- **Compare only within the same period:** runs of one variant are compared only with runs of the other launched in
+  the same period (`launched_from`, `launched_to`), never with runs of an earlier campaign: the portfolio, the boxes
+  ranked and the rules change between periods. Alternation gives this by construction; a campaign stopped and resumed
+  much later is read in two periods.
+- **What else to look at in the variety runs' files** (not counted by `status`): how many of their ideas are of a
+  lacked kind (`run_idea`'s `table.json`, field `category`), and how many were blocked at step 3 for a component that
+  cannot be built (the components step's answers).
+
 ## Quality criteria
 - Every action has its line in the journal; a run's whole life (launch, launched, merge, merged) can be read there.
 - Two held slots never search the same box; a box's failed tries lower its rank.
@@ -203,7 +239,10 @@ and a restart resumes the run from its files (`loop`, "resume").
 Hand-made campaigns in temporary git repositories (`helper/test_conductor.py`; 2026-12-04, the approved branches:
 two tests, and the dry campaign's expected journal unchanged, as it has no approval): a scripted history of fake runs
 (branches with done marks, versions with given strategies, a given ranking), its journal compared with the expected
-one; and `--target-box auto`'s ranking on today's v8 (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`).
+one; and `--target-box auto`'s ranking on today's v8 (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`). 2026-12-04, rule 12: the
+same dry campaign with `--variety alternate`, its journal compared with
+`../../runs/loop_alternating_variety_build/dry_campaign_alternate_expected.jsonl`, and the one with `--variety off`
+unchanged (`../../runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`).
 
 ## Who judges
 The operator: the campaign's reading after a first round; the stop's report. The designer: the build's proof.
@@ -220,6 +259,7 @@ The operator: the campaign's reading after a first round; the stop's report. The
 | The manual way stays | rule 7 |
 | The daily budget is the operator's | `--daily-budget`, required, no default |
 | Data in git, not by a setup script (the designer's correction, 2026-12-02) | precondition 1 |
+| Variety runs, to try and observe, alternating (the operator, 2026-12-04, topic 61) | rule 12, `--variety alternate` (default off) |
 
 ## Open (for the operator)
 - **Kinds for every slot.** The analysis names kinds of idea for its own top box only; the conductor gives each slot a

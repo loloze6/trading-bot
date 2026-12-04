@@ -1,6 +1,6 @@
 # Topic 61: our ideas are almost all alike (price, trend)
 
-Status: **open, to discuss** (2026-12-04)  
+Status: **decided 2026-12-04: try and observe, alternating; built** (`runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`), not yet launched  
 Where: step 1 (briefs), step 2 (ideas), the step 7 lines, the components available to step 3  
 Opened: 2026-12-04, by the designer, on `runs/MEASURE_HELP_BOX_KIND_FIT_RUN.md`; the operator: "go" (a topic card)
 
@@ -25,6 +25,23 @@ already held). A different kind of idea is the most direct way to a low correlat
 | B. A run whose brief asks another kind explicitly (volume first; between coins, B16; the whole market's state, B20) | tests whether other kinds pay and help | a run's budget on a kind that may not pay |
 | C. The kind as a target, like the box: the direction names the kind the portfolio lacks | standard, by rule | the kind's share is not yet known to predict help |
 Recommended first: A (cheap), then B once.
+
+## Measured (2026-12-04, `runs/MEASURE_IDEA_KIND_HELP_RUN.md`, branch `measure-idea-kind-help`)
+The variety the runs already make (price, reversal) helps v9 **less** than price-trend ideas (-0.072 against -0.036),
+beyond doubt in size. Kinds v9 lacks leaned better at 14 of 17 cuts but were 4 candidates: too few to conclude. v9's
+calendar strategies came from briefs whose theme named the calendar.
+
+## Decision (the operator, 2026-12-04): try it and observe it, alternating
+- **Why:** the measure could not answer for the kinds the portfolio lacks, and the briefs that named a kind got it.
+  The cheapest test is in the running loop itself, at no extra cost per run: half its runs given the kinds the
+  portfolio lacks, half as today, in the same period.
+- **Built** (`runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`): "the kinds the portfolio lacks" and "a variety run"
+  (`common/direction.md`, "A variety run"; `target_box.lacking_kinds`, `lacking_note`); the research loop's rule 12
+  (`orchestration/research_loop/card.md`): `--variety alternate` launches variety runs on odd launches, normal runs on
+  even ones, recorded as `variant` and `lacking` in the launch line; `status` shows per variant runs, candidates,
+  admitted, merges that changed. Default `off`: every existing campaign unchanged.
+- **Read after about 12 merged runs per side** (the card, "Reading a variety campaign"), comparing only runs of the
+  same period.
 
 ## Links
 `common/idea_category.md`, `runs/MEASURE_HELP_BOX_KIND_FIT_RUN.md`, `runs/NIGHT_LOOP_AIM_RUN.md`, next steps B16, B20,
