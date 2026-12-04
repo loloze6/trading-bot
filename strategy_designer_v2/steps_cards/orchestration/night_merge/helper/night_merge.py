@@ -402,19 +402,20 @@ def without(text, classes):
     return "".join(v for k, v in units(text) if k not in classes)
 
 
-def kept_row(merged, cls, kept, other, key="component"):
+def kept_row(merged, cls, kept, ours, theirs, key="component"):
     """A rule 8 class's classing row: the kept side's, its per-setting columns (`*_by_setting`) the union of both
-    sides' rules (rule 4's join)."""
+    sides' rules, this side's first (rule 4's join)."""
     import csv, io
     rows = list(csv.DictReader(io.StringIO(merged)))
     k = next((r for r in csv.DictReader(io.StringIO(kept)) if r[key] == cls), None)
-    o = next((r for r in csv.DictReader(io.StringIO(other)) if r[key] == cls), {})
+    side = lambda t: next((r for r in csv.DictReader(io.StringIO(t)) if r[key] == cls), {})
+    o, t = side(ours), side(theirs)
     if not rows or k is None:
         return merged
     for c in k:
         if c.endswith("_by_setting"):
             rules = []
-            for v in (k.get(c, ""), o.get(c, "")):
+            for v in (o.get(c, ""), t.get(c, "")):
                 rules += [x.strip() for x in (v or "").split(";") if x.strip() and x.strip() not in rules]
             k[c] = ";".join(rules)
     f = io.StringIO()
@@ -484,7 +485,7 @@ def merge_branch(branch, root):
         elif path == CLASSING:
             merged, f = merge_rows(base, ours, theirs)
             for cls, side in kept.items():                    # rule 8: the kept side's row, the rules joined
-                merged = kept_row(merged, cls, *((ours, theirs) if side == "ours" else (theirs, ours)))
+                merged = kept_row(merged, cls, ours if side == "ours" else theirs, ours, theirs)
             faults += [f"{path}: {x}" for x in f]
         elif path == BOOKS:
             merged, f = merge_books(base, ours, theirs)
