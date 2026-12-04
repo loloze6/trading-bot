@@ -2,7 +2,7 @@
 
   VENV_PYTHON orchestration/combine/helper/combine.py --version NAME
 
-Reads `../boxes.csv` (boxes.py), the register (books.json, the books' daily returns) and each book's record. Writes
+Reads each paying book's boxes by the box reader (boxes.table, unrounded; `../boxes.csv` is its rounded view), the register (books.json, the books' daily returns) and each book's record. Writes
 `../portfolios/<version>/`: portfolio.json (the books, their boxes and weights), measures.json (in-sample, against
 alternative (a) and P4's 20 strategies), and a line in `../portfolios/INDEX.md`. The unseen coins are judged later
 (next steps 1u), on the same version.
@@ -89,7 +89,7 @@ def choose(books, cells, related=None, step5=None):
     inbox = cells[cells.in_boxes]
     boxes = inbox.groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
     losing = inbox[~(inbox["return"] > 0)].groupby("key").apply(
-        lambda g: [f"{p} {s} {x}" for p, s, x in zip(g.regime, g.box_side, g["return"])], include_groups=False).to_dict()
+        lambda g: [f"{p} {s} {bx.shown(x)}" for p, s, x in zip(g.regime, g.box_side, g["return"])], include_groups=False).to_dict()
     log, adm = [], []
     for k in rows:
         if rows[k]["kind"] != "paying":
@@ -160,7 +160,7 @@ def stats(r):
 def main():
     a = argparse.ArgumentParser(); a.add_argument("--version", required=True); args = a.parse_args()
     books = json.loads((REG / "books.json").read_text()); rows = {r["key"]: r for r in books}
-    cells = pd.read_csv(FUNC / "boxes.csv")
+    cells = bx.table([r for r in books if r.get("kind", "paying") == "paying"])   # unrounded (boxes.csv is the rounded view)
     cells = cells[cells.regime.notna()]
     weights, boxes, crowd, log = choose(books, cells)
     port, over = portfolio(weights, rows)

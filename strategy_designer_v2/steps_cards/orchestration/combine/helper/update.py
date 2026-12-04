@@ -87,20 +87,9 @@ def next_name():
 
 
 def cells(rows, keys, data=bx.DATA, entry_day=False):
-    """Rule 1 on each candidate's common record: the rows of boxes.csv (boxes.py's reader; `entry_day`: its option
-    under test, off by default)."""
-    out = []
-    for k in keys:
-        r = rows[k]
-        res = bx.read_book(record_dir(r), data=data, **({"entry_day": True} if entry_day else {}))
-        if res is None:
-            out.append({"key": k, "status": "no record on this machine"}); continue
-        for (p, s), v in res["cells"].items():
-            out.append({"key": k, "run": r["run"], "id": r["id"], "side": r.get("side"), "regime": p, "box_side": s,
-                        **{n: (round(x, 5) if isinstance(x, float) else x) for n, x in v.items()},
-                        "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"],
-                        "days_held": res["days_held"]})
-    return pd.DataFrame(out)
+    """Rule 1 on each candidate's common record: the rows of boxes.csv, unrounded (boxes.table: what rules 1 and 2
+    read; `entry_day`: the box reader's option under test, off by default). Written rounded (boxes.for_file)."""
+    return bx.table([rows[k] for k in keys], record_dir, data, **({"entry_day": True} if entry_day else {}))
 
 
 def coin_days(weights, rows, records=COMMON):
@@ -220,7 +209,7 @@ def build(name, keys, rows, data=bx.DATA):
     c, weights, boxes, crowd, log = select(keys, rows, data)
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
-    c.to_csv(out / "boxes.csv", index=False)
+    bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
         "records": "common", "candidates": list(keys), "rules": RULES,
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}

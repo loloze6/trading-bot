@@ -449,3 +449,24 @@ def test_a_version_without_rules_was_built_by_the_rules_before(world):
     assert up.last_list() == ("v7", [k], up.RULES_BEFORE) and up.RULES_BEFORE != up.RULES
     name, _ = up.update(world["data"])
     assert name == "v8"
+
+
+def test_rule_2_reads_the_unrounded_return_and_the_file_shows_it_rounded(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (1): a box earning +0.037 bps a day is above 0 and admitted, though
+    boxes.csv shows its return rounded to 0.0; a box below 0 by less than the rounding stays out."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    real = up.bx.read_book
+
+    def tiny(record, data=None, **o):
+        res = real(record, data=data, **o)
+        for k in res["boxes"]:
+            res["cells"][k] = {**res["cells"][k], "return": 3.7e-6 if "001-01" in str(record) else -3.7e-6}
+        return res
+    monkeypatch.setattr(up.bx, "read_book", tiny)
+    name, _ = up.update(world["data"])
+    folder = world["func"] / "portfolios" / name
+    p = json.loads((folder / "portfolio.json").read_text())
+    assert [x["key"] for x in p["books"]] == [a]
+    assert any(l.startswith("not admitted (does not earn in its box") and l.endswith(b) for l in p["left_out"])
+    shown = pd.read_csv(folder / "boxes.csv")
+    assert set(shown[shown.in_boxes]["return"].abs()) == {0.0}                     # the file: rounded, for a reader

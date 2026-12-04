@@ -203,3 +203,29 @@ def test_the_options_under_test_leave_the_default_and_move_only_their_coin_days(
     assert (base.group[moved] .isin([A.NO_BOX, A.NO_POSITION])).all()       # only no box / no position move
     assert (both.group[base.group == A.NO_BOX].isin([A.WARM_UP, A.UNSETTLED]) | ~both.group[base.group == A.NO_BOX].str.startswith("no box")).all()
     assert A.WARM_UP in set(both.group)                                     # the coin's first 475 days
+
+
+def test_the_need_reads_the_coins_daily_regime_whatever_the_books(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (2): a book that reads another regime (here its chart carries its
+    own columns: falling agitated every day, as an hourly book reads its own) does not move the need: each coin-day's
+    regime for the need is the coin's daily regime at the previous close, with or without that book, first or not."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    f = world["root"] / "04_backtest" / "x_run" / "common" / "backtests" / b.split("__")[1] / "chart_bars.csv.gz"
+    pd.read_csv(f).assign(regime_trend="falling", regime_agitation="agitated").to_csv(f, index=False)
+    rows = {r["key"]: r for r in A.json.loads((world["reg"] / "books.json").read_text())}
+    monkeypatch.setattr(A.bx, "DATA", world["data"])
+
+    def need(weights):
+        c = A.contributions(weights, rows, world["root"])
+        for q in A.FIRST:
+            c[q] = "none"
+        hcd = A.holding_by_coin_day(weights, rows, c, c.groupby("day").w.first(), [])
+        return hcd.set_index(["coin", "day"]).regime, A.money(hcd, c, sorted(c.w.unique()))[0], c
+    r_a, n_a, _ = need({a: 1.0})
+    r_ba, n_ba, c_ba = need({b: 0.5, a: 0.25})                                    # b first
+    assert r_a.equals(r_ba) and n_a == n_ba
+    assert "falling agitated long" in set(c_ba[c_ba.key == b].group)               # b's supply: its own reading
+    d = pd.read_csv(world["data"] / "kraken_AUSD_1d.csv")
+    reg = A.bx.R.coin_regime(pd.Series(d.close.to_numpy(), index=pd.to_datetime(d.timestamp))).regime
+    day = r_a.loc["AUSD"].dropna().index[0]
+    assert r_a.loc[("AUSD", day)] == reg[day - pd.Timedelta(days=1)]               # the daily regime, previous close

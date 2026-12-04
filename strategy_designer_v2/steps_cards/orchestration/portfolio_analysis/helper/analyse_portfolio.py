@@ -340,11 +340,13 @@ def directions(hcd, c, sup, v, weak):
 # --- the analysis ------------------------------------------------------------------------------------------------
 
 def holding_by_coin_day(weights, rows, c, wday, weak, records=up.COMMON):
-    """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, its regime at the previous close
-    (the contributions' own, so need and supply are read on the same box), its window, weak or not."""
+    """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, the coin's DAILY regime at the
+    previous close (common/direction.md, "A coin-day's box" for the need: the coin's, whatever books the version holds;
+    boxes.daily_regimes), its window, weak or not."""
     hcd = up.holding_coin_days(weights, rows, records).rename("hold").reset_index()
-    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
-    hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
+    hcd["regime"] = None
+    for coin, g in hcd.groupby("coin"):
+        hcd.loc[g.index, "regime"] = bx.daily_regimes(coin, g.day - pd.Timedelta(days=1))
     hcd["w"] = hcd.day.map(wday)
     hcd["weak"] = hcd.w.isin(weak)
     return hcd
