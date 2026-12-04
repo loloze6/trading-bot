@@ -140,7 +140,7 @@ record on other coins is not the plan's own). Used to test an idea on coins its 
 windows file (`windows/research_2016.json`, 32 windows, `w1` to `w32` in the file's order), one call per coin. Before the
 engine runs, a coin is left out of a window by `data_use.md`'s section 3 (`common/coins.py`, `left_out`: one count,
 the same in steps 9 and 12): the window starts before the coin's 91st day; or the coin's history is shorter than the
-warm-up the wrapper will load for this plan before the window (twice the bars the plan's strategy needs, asked from
+warm-up the wrapper will load for this plan before the window (the plan's strategy's stable bars, counted in bars of its file; topic 62, 2026-12-04; asked from
 the bot's own strategy class on the plan's config, `coins.plan_warmup`; next steps A12, 2026-11-27, after pilot A4's 28
 windows refused by the engine for a short history); or the coin's daily file misses more than one day in a row inside
 the window (its edges included); a window left out keeps its number (the halves and step 6's "one window left out" read the same number
