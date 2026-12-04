@@ -179,3 +179,14 @@ file of these versions: only where the rounding happens, and where the need's re
 For the operator (not built): X1 / item 8, whether the supply and rules 1, 2 and 4 should also read the daily regime
 for 4-hour and hourly books (a topic card if wanted). Merging is the operator's go (shared code under `steps_cards/`,
 nothing in `trading-bot/`).
+
+**Tests** (hand-made, beside each helper): `test_boxes.py` (the rows unrounded, only the file rounded, a +0.037 bps
+box shown 0.0; the daily regime is the contract's daily calculation), `test_update.py` (rule 2 admits a +0.037 bps box
+and refuses a -0.037 bps one while `boxes.csv` shows both 0.0; step 11's `ready` on Sharpes 1.0004 against 1.0001,
+both shown 1.0), `test_analyse_portfolio.py` (a book reading another regime, first or absent, does not move the need;
+its supply stays in its own box). **Cards' tests:** `VENV_PYTHON -m pytest -q strategy_designer_v2/steps_cards` on this
+branch: **350 passed** (6 min 18 s; 345 before, plus these 5). Venv `/home/user/venv` created from
+`trading-bot/requirements.txt`. Nothing refused by a permission check; nothing in `trading-bot/`, `combine/portfolios/`
+or `portfolio_analysis/<v>/` written; no final coin, no holdout file read. Two large tables of the stability check
+(the coin-days' regimes, 0.65 MB each) were committed once by mistake and removed in the next commit (they stay in
+this branch's history; a squash on merge drops them).
