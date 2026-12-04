@@ -294,7 +294,11 @@ def test_rule8_replays_the_two_real_cases_to_the_class_the_hand_resolution_kept(
     wt = tmp_path / "wt"
     subprocess.run(["git", "worktree", "add", "-q", "--detach", str(wt), before], cwd=root, check=True)
     try:
-        g(wt, "config", "user.email", "t@t"); g(wt, "config", "user.name", "t")
+        # The identity through the environment only: `git config` in a worktree writes the real repository's shared
+        # config (it once left the working branch committing as t@t, 2026-12-04).
+        for k, v in (("GIT_AUTHOR_NAME", "t"), ("GIT_AUTHOR_EMAIL", "t@t"), ("GIT_COMMITTER_NAME", "t"),
+                     ("GIT_COMMITTER_EMAIL", "t@t")):
+            monkeypatch.setenv(k, v)
         monkeypatch.setattr(nm, "DATA", data)
         faults, _ = nm.merge_branch(branch, str(wt))
         assert faults == [], faults
