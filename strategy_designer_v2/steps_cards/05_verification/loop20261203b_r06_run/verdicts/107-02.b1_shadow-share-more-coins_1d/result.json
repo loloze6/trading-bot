@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day OLS slope of 3-bar excess return on lower_wick_share post_pipeline_value",
+    "value": 0.001003120537117807,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.322997681205857
+    },
+    "threshold": "confirm: slope t >= 2 with top-third mean excess > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third forecast mean 3-bar excess return > 0",
+    "value": 7.116693949219437e-05,
+    "passed": true
+  },
+  "counts": {
+    "independent days of cases in the regime": 480,
+    "cases": 1095
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = bars whose raw lower-shadow share (last_history_value, else from prices) is > 0, side long; slope t uses day-clustered (cases of a day summed) standard errors with G/(G-1) correction; the coin's mean 3-bar return is over all its grid cases in all windows; the top third is the round(n/3) cases with the largest forecast; the plan's 'fewer than 100 independent days' is treated as a minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3266,
+    "in_regime": 3266,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.323 (not below 1), 480 cases (30 needed)",
+    "t_in_idea_direction": 1.322997681205857,
+    "cases": 480
+  }
+}

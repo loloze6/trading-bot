@@ -287,3 +287,4 @@ loop20261203b_r01_run | 102-03_range-low-sweep-reclaim_1d | ReclaimedPriorLowPie
 loop20261203b_r01_run | 076-02.b1_wide-day-low-close-rebound_1d | CloseBelowDayHighPercent | built: VolatilityScaledDistanceFromHighComponent {"base": "close", "exclude_current": 0, "extreme": "high", "period": 1, "scale": "percent", "source": "high"}
 loop20261203b_r01_run | 103-01.d2_sharp-drop-extending-decline-rebound_1d | ScaledFallTimesPriorDeclineComponent | built: ScaledFallTimesPriorDeclineComponent {"decline_period": 5, "window": 20}
 loop20261203b_r01_run | 106-02_down-day-range-push-rebound_1d | DownDayFallInRangeComponent | built: BarFallInWindowRangeComponent {"period": 20}
+loop20261203b_r06_run | 102-02_pullback-share-toward-mean_1d | PullbackShareOfHighToAverageGap | built: LowToAverageClosedShareComponent {"cap": "none", "extreme": "high", "low_period": 20, "ma_period": 200, "source": "close"}

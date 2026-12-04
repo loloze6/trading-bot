@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of excess 5-bar forward return, top half minus bottom half of positive forecast",
+    "value": -0.0044627361551292715,
+    "statistic": {
+      "name": "Welch t",
+      "value": -0.293309623006117
+    },
+    "threshold": "confirm if t >= 2 and top-half mean excess > 0; reject if t <= -2; else inconclusive; at least 40 cases per half"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of top-half cases above 0",
+    "value": -0.00035472312014063446,
+    "passed": false
+  },
+  "counts": {
+    "cases": 344,
+    "top-half cases": 172,
+    "bottom-half cases": 172
+  },
+  "decided_by": "Welch t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.293 (below 1), 172 cases (30 needed).",
+  "reading": "Situation checked as the 3-bar close return above 0 inside each window (first 3 rows of a window left out); cases are pooled over all coins and split into halves by rank of the forecast (ties broken by coin, window and bar order, the middle case dropped when the count is odd); each coin's mean 5-bar return is taken on the same non-overlapping grid over all its windows.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1657,
+    "in_regime": 1657,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.293 (below 1), 172 cases (30 needed)",
+    "t_in_idea_direction": -0.293309623006117,
+    "cases": 172
+  }
+}

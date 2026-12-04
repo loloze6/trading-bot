@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of coin-demeaned 5-day return on forecast, pooled, in-regime grid cases",
+    "value": -0.0012053601293263976,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.5871855373012413
+    },
+    "threshold": "slope t >= 2 confirms (with supporting check), t <= -2 rejects, at least 30 grid cases"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third mean excess return, positive-forecast cases",
+    "value": -0.004622846078239843,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 654,
+    "cases with positive forecast": 571
+  },
+  "decided_by": "The slope t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -1.587 (below 1), 571 cases (30 needed).",
+  "reading": "The coin's mean 5-day return is taken over all its non-overlapping grid cases in all windows (every regime), the regressor is the recorded forecast including zeros, thirds are floor(n/3) cases at each end of the positive-forecast cases sorted by forecast, and fewer than 30 grid cases is reported as not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2975,
+    "in_regime": 2975,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.587 (below 1), 571 cases (30 needed)",
+    "t_in_idea_direction": -1.5871855373012413,
+    "cases": 571
+  }
+}
