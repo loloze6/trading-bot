@@ -158,3 +158,5 @@ BarFallInWindowRangeComponent,0,0,price,,move,by sign,-1,,,,one rule,"bar t's cl
 ClimaxVolumeFadeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,"log fade of volume since the largest prior-mean volume climax of the last few bars, gated by its climax multiple and by the closes holding the climax bar's low"
 LargestVolumeRatioInWindowComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"the largest volume of the last window bars, each in multiples of the mean volume of the base_period bars before it"
 ClimaxLowHoldMarginComponent,0,0,price + volume,,level,by sign,+1,,,support and resistance,several rules combined,"how far the lowest low since the window's heaviest-volume bar holds above that bar's low, 0 once broken"
+ClimaxVolumeNormalisationSpeedComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"1 / (1 + bars from the recent volume climax until a bar's volume is at or under its prior 20-bar mean), 0 while not yet back"
+BarsSinceLowComponent,0,0,price,,break,by sign,-1,,,breakout,one rule,"bars since the lowest low of the last period bars, counted down from max_bars: largest on a fresh period-bar low"

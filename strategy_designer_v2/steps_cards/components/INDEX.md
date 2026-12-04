@@ -292,3 +292,6 @@ loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeFadeC
 loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeMultiple | built: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 5}
 loop20261203b_r09_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowestCloseComponent | cannot build: no answer passed the checks after 3 attempts
 loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeMultiple | exists: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 10}
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxLowHoldMargin | built: ClimaxLowHoldMarginComponent {"base": "percent", "base_period": 20, "window": 4}
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeFadeSpeed | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "multiple": 2.0, "window": 4}
+loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30}
