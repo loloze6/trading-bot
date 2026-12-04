@@ -1,6 +1,6 @@
 # Topic 62: a strategy's warm-up includes its regime's
 
-Status: **answered: already so** (2026-12-04, `runs/TOPIC62_WARMUP_REGIME_RUN.md`): 0 not-ready coin-days in the regime strategies' records. **Step 1** (2026-12-04, `runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md`): the doubling is not needed as "twice": every plan is ready at `required_bars` (475 for a regime, not 950; Parked B removed the doubling's reason); values are stable once each standardised component's full window is loaded ("stable bars"; 2 × only covers it by chance). Proposed, not built (shared code): load stable bars instead of 2 × `required_bars`; the operator's go awaited  
+Status: **answered: already so** (2026-12-04, `runs/TOPIC62_WARMUP_REGIME_RUN.md`): 0 not-ready coin-days in the regime strategies' records. **Step 1** (2026-12-04, `runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md`): the doubling is not needed as "twice": every plan is ready at `required_bars` (475 for a regime, not 950; Parked B removed the doubling's reason); values are stable once each standardised component's full window is loaded ("stable bars"; 2 × only covers it by chance). **Built** (2026-12-04, the operator's go; `runs/TOPIC62_STABLE_BARS_BUILD_RUN.md`, branch `topic62-stable-bars`, not merged): the backtest loads `stable_bars` bars instead of 2 × `required_bars`; proof passed on 3 plans; the merge and the reruns await the operator's go  
 Where: the backtest's windows (`trading-bot/backtest/`, shared code), step 6's counted days, the portfolio's measures,
 the live bot (stage 2: an instance refuses to start when it is not warmed)  
 Opened: 2026-12-04, by the operator: "each strategy has its own warm-up; could the warm-up of a strategy be the max
@@ -38,3 +38,11 @@ portfolio's measures; whether any verdict or admission changes. Shared code: a p
   − 1; the regime's 475 for a regime book) loaded: identical on every bar.
 - Decision pending (operator): replace the wrapper's 2 × `required_bars` by stable bars; plan, proof and reruns in
   the run card.
+
+## Build (2026-12-04, `runs/TOPIC62_STABLE_BARS_BUILD_RUN.md`)
+- `AdvancedStrategy.stable_bars` beside `required_bars`; the wrapper loads that many **bars** before each window
+  (reaching back past a hole); step 4's coin-window check asks the same and counts bars (`PREFETCH_FACTOR` removed).
+- Proof (3 plans, 25 coins, old code against new): byte-identical on every shared coin-window; +8, +89, +73
+  coin-windows; 0 stopped. The 1h and 4h books checked: the rule holds (0 bars differ), except a component that reads
+  its whole buffer (`RSIPullbackComponent`, the same with 2 ×).
+- Next (operator's go): merge, then rerun the 311 common records (v14's 17 first), the register and the portfolio.
