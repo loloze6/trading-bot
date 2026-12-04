@@ -51,8 +51,8 @@ change proposed now.
 | D6 | Access to the host | **decided**: SSH keys only, firewall in |
 | D7 | Alerts | **decided**: a dead man's switch at healthchecks.io, by email |
 | D8 | Seeing the state | **decided**: one command, `status` |
-| D9 | Updates | in discussion |
-| D10 | The connectivity run's portfolio | to discuss |
+| D9 | Updates | **decided**: security fixes automatic, reboots by hand, packages and code never automatic |
+| D10 | The connectivity run's portfolio | in discussion |
 | D11 | The connectivity run's checks and pass condition | to discuss |
 
 ### D1. Where: netcup, Europe (decided, ordered 2026-12-04)
@@ -210,6 +210,22 @@ after an alert.
 | Reading the files by hand | several files; easy to miss one |
 | The state sent hourly to an outside service | the account's information outside the host |
 
+### D9. Updates (decided)
+| What | Rule | Why |
+|---|---|---|
+| Debian's security fixes | installed automatically every day (`unattended-upgrades`, set by `install.sh`) | holes fixed without the operator |
+| Rebooting after a fix that needs it | never automatic (`Automatic-Reboot "false"`); by the operator at a chosen time; `status` shows "reboot needed" | a reboot is a start from flat: 17 to 30 min blind, in `live` a round trip of fees |
+| The bot's Python packages | never updated automatically: the pinned `requirements.txt` | another version could change decisions against the research |
+| The bot's code | by the operator only (`03_operations.md`, case 8) | the operator decides what trades |
+
+During the connectivity run: no reboot but the one tested (D11).
+
+| Option | Why not |
+|---|---|
+| Automatic reboots | a start from flat at a time nobody chose |
+| No automatic security fixes | the host exposed until someone thinks of it |
+| Everything updated automatically | the bot changed without a decision |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -223,3 +239,4 @@ after an alert.
 | 2026-12-04 | D6: SSH keys only, passwords off after the key is checked, firewall closed to everything in but SSH | the operator | "Yes, you will help me right to do all after ?" |
 | 2026-12-04 | D7: a dead man's switch at healthchecks.io, by email; other channels later | the operator | "Yes, focus email, we will see after for other" |
 | 2026-12-04 | D8: one command, `status`, read only | the operator | "Yes" |
+| 2026-12-04 | D9: security fixes automatic, reboots by hand, packages and code never automatic | the operator | "Yes" |
