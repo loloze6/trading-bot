@@ -1,19 +1,5 @@
 [
   {
-    "idea": "107-03_heavy-flush-low-retest-rebound",
-    "backtest": "107-03_heavy-flush-low-retest-rebound_1d",
-    "parent": null,
-    "cost": 0.0769,
-    "step3": "missing-components",
-    "finished_at": "2026-12-04T07:36:08Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0769,
-        "seconds": 19.0
-      }
-    }
-  },
-  {
     "idea": "103-02.b2_low-close-rebound-more-coins",
     "backtest": "103-02.b2_low-close-rebound-more-coins_1d",
     "parent": "103-02_down-day-low-close-rebound",
@@ -296,20 +282,6 @@
     }
   },
   {
-    "idea": "106-01.b2.d3_recent-deep-fall-holding",
-    "backtest": "106-01.b2.d3_recent-deep-fall-holding_1d",
-    "parent": "106-01.b2_deep-down-day-rebound",
-    "cost": 0.0631,
-    "step3": "missing-components",
-    "finished_at": "2026-12-04T08:32:37Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0631,
-        "seconds": 11.9
-      }
-    }
-  },
-  {
     "idea": "106-01.b2.g1_down-day-ten-day-range-floor",
     "backtest": "106-01.b2.g1_down-day-ten-day-range-floor_1d",
     "parent": "106-01.b2_deep-down-day-rebound",
@@ -514,6 +486,146 @@
       "step7_7.a": {
         "usd": 0.3737,
         "seconds": 60.8
+      }
+    }
+  },
+  {
+    "idea": "107-03_heavy-flush-low-retest-rebound",
+    "backtest": "107-03_heavy-flush-low-retest-rebound_1d",
+    "parent": null,
+    "cost": 1.1374,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "support and resistance",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable (-0.53)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.a": "107-03.a1_heavy-flush-retest-all-coins",
+      "7.g": "0 ideas, 1 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-04T09:25:37Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1848,
+        "seconds": 52.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 444.9
+      },
+      "step5_verdict": {
+        "usd": 0.2015,
+        "seconds": 39.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.394,
+        "seconds": 52.5
+      },
+      "step7_7.a": {
+        "usd": 0.3571,
+        "seconds": 58.1
+      }
+    }
+  },
+  {
+    "idea": "106-01.b2.d3_recent-deep-fall-holding",
+    "backtest": "106-01.b2.d3_recent-deep-fall-holding_1d",
+    "parent": "106-01.b2_deep-down-day-rebound",
+    "cost": 1.1432,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 240,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.01)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe)",
+    "step7": {
+      "7.c": "106-01.b2.d3.c1_down-day-size-three-day-rebound, 106-01.b2.d3.c2_range-floor-down-day-three-day-rebound",
+      "7.g": "106-01.b2.d3.g1_down-day-depth-short-rebound"
+    },
+    "finished_at": "2026-12-04T09:34:52Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1403,
+        "seconds": 29.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 405.7
+      },
+      "step5_verdict": {
+        "usd": 0.1979,
+        "seconds": 38.9
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3754,
+        "seconds": 49.6
+      },
+      "step7_7.g": {
+        "usd": 0.4296,
+        "seconds": 61.6
       }
     }
   }

@@ -4,30 +4,30 @@ One row per idea run; every status is read from the step's own result file. Each
 
 | Idea | Parent | Step 3 | Step 5 | Step 6 | Unseen dates | Step 7: ideas proposed | USD | Minutes |
 |---|---|---|---|---|---|---|---|---|
-| 107-03_heavy-flush-low-retest-rebound | - | missing-components | - | - | - | - | 0.08 | 0.3 |
 | 103-02.b2_low-close-rebound-more-coins | 103-02_down-day-low-close-rebound | plan | inconclusive (+1.33) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 103-02.b2.b1_scaled-fall-next-day-rebound; 7.g: 103-02.b2.g2_scaled-fall-pinned-low-rebound | 1.41 | 10.8 |
 | 106-01.b2_deep-down-day-rebound | 106-01_down-day-range-bottom-rebound | plan | confirmed (+2.12) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.d: 106-01.b2.d1_unusual-fall-ten-day-rebound, 106-01.b2.d2_capitulation-down-day-rebound, 106-01.b2.d3_recent-deep-fall-holding; 7.g: 106-01.b2.g1_down-day-ten-day-range-floor, 106-01.b2.g2_scaled-fall-two-day-rebound | 1.62 | 11.1 |
 | 106-01.b2.d1_unusual-fall-ten-day-rebound | 106-01.b2_deep-down-day-rebound | plan | not observable (+2.50) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.a: 106-01.b2.d1.a1_unusual-fall-rebound-all-coins | 0.74 | 8.6 |
 | 106-01.b2.d2_capitulation-down-day-rebound | 106-01.b2_deep-down-day-rebound | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 106-01.b2.d2.b1_capitulation-rebound-more-coins | 0.54 | 8.7 |
-| 106-01.b2.d3_recent-deep-fall-holding | 106-01.b2_deep-down-day-rebound | missing-components | - | - | - | - | 0.06 | 0.2 |
 | 106-01.b2.g1_down-day-ten-day-range-floor | 106-01.b2_deep-down-day-rebound | plan | inconclusive (+1.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 106-01.b2.g1.b1_range-floor-all-coins; 7.g: no ideas: Across the range lengths (5 to 30 days), the horizons (1 to 5 days), the down-versus-up split, years, coins, weekdays, volatility, range width and day-close position, no pattern beyond the tested one's weak grading clears chance (the best is t 1.98 for a 5-day range at 1 day, falling under 2 at other horizons), and the one strong bucket (a low close in the day's range) is ungraded and is already held on the regime map. | 0.91 | 10.2 |
 | 107-01_light-retest-heavy-low-shrink | - | plan | not observable (+0.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: 107-01.a1_light-retest-hourly-all-coins, 107-01.a2_light-retest-daily-all-coins | 1.68 | 10.0 |
 | 107-02_retest-volume-below-average-rebound | - | plan | not observable (-1.27) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day) | - | 7.a: 107-02.a1_light-retest-hourly-all-coins | 0.77 | 9.8 |
+| 107-03_heavy-flush-low-retest-rebound | - | plan | not observable (-0.53) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: 107-03.a1_heavy-flush-retest-all-coins; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.14 | 10.9 |
+| 106-01.b2.d3_recent-deep-fall-holding | 106-01.b2_deep-down-day-rebound | plan | no effect (+0.01) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 106-01.b2.d3.c1_down-day-size-three-day-rebound, 106-01.b2.d3.c2_range-floor-down-day-three-day-rebound; 7.g: 106-01.b2.d3.g1_down-day-depth-short-rebound | 1.14 | 9.8 |
 
 ## Consumption
-9 ideas, 7.82 USD, 69.5 minutes in all.
+9 ideas, 9.96 USD, 89.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.00 | 4.2 |
-| step4_backtest | 0.00 | 50.4 |
-| step5_verdict | 1.34 | 4.1 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 2.19 | 5.0 |
+| step4_backtest | 0.00 | 64.6 |
+| step5_verdict | 1.73 | 5.4 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 0.00 | 0.1 |
-| step7_7.a | 1.08 | 2.6 |
+| step7_7.c | 0.38 | 0.9 |
+| step7_7.a | 1.44 | 3.6 |
 | step7_7.d | 0.76 | 1.9 |
 | step7_7.b | 1.00 | 2.2 |
-| step7_7.g | 1.64 | 3.5 |
+| step7_7.g | 2.46 | 5.5 |
 | similarity_check | 0.00 | 0.1 |
