@@ -1,18 +1,18 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 12.11 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 13.29 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 105-01_fresh-low-agitated-rebound | 7.g discovery | 1 | 0.1721 | 0.0861 | candidate |
-| 2 | 105-02_fresh-lowest-close-rebound | 7.g discovery | 1 | 0.1721 | 0.0861 | candidate |
-| 3 | 037-02.d2.b1_sweep-rebound-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
-| 4 | 042-01.d2.b1_graded-fall-low-close-rebound | 7.b | 2 | 0.237 | 0.079 | candidate |
-| 5 | 054-01.b1.b1_weak-close-reclaim-rebounds | 7.b | 2 | 0.237 | 0.079 | candidate |
-| 6 | 054-02.b1.b1_reclaim-rebound-after-deep-fall | 7.b | 2 | 0.237 | 0.079 | candidate |
-| 7 | 054-02.b2.b1_low-close-reclaim-all-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
-| 8 | 103-01.b1_stretch-age-on-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
-| 9 | 103-03.b1_aged-agitation-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 1 | 105-02_fresh-lowest-close-rebound | 7.g discovery | 1 | 0.1707 | 0.0854 | candidate |
+| 2 | 037-02.d2.b1_sweep-rebound-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 3 | 042-01.d2.b1_graded-fall-low-close-rebound | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 4 | 054-01.b1.b1_weak-close-reclaim-rebounds | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 5 | 054-02.b1.b1_reclaim-rebound-after-deep-fall | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 6 | 054-02.b2.b1_low-close-reclaim-all-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 7 | 103-01.b1_stretch-age-on-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 8 | 103-03.b1_aged-agitation-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
+| 9 | 105-01.b1_fresh-low-rebound-more-coins | 7.b | 2 | 0.237 | 0.079 | candidate |
 | 10 | 033-01.d2.b2_outsized-fall-three-day-rebound | 7.b | 2 | 0.237 | 0.079 | candidate |
 | 11 | 037-02.d2.b2_wide-day-fall-rebound | 7.b | 2 | 0.237 | 0.079 | candidate |
 | 12 | 077-02.b2_deep-close-ten-day-rebound | 7.b | 2 | 0.237 | 0.079 | candidate |
@@ -38,13 +38,13 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 32 | 041-01.g2_agitated-fall-scaled-bounce | 7.g | 1 | 0.1436 | 0.0718 | candidate |
 | 33 | 047-01.g2_agitated-wide-down-day-rebound | 7.g | 1 | 0.1436 | 0.0718 | candidate |
 | 34 | 077-02.e1.b1_deep-down-close-rebound-more-coins | 7.b | 3 | 0.237 | 0.0592 | candidate |
-| 35 | 066-01_falling-agitated-fortnight-fall-recovers | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
-| 36 | 104-01_deep-below-mean-premium-rise | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
-| 37 | 104-02_wide-swing-premium-rise | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
-| 38 | 066-03_falling-agitated-below-fortnight-high-recovers | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
-| 39 | 104-03_steep-month-fall-premium-rise | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
-| 40 | 104-04_lull-between-bursts-rise | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
-| 41 | 104-05_heavy-volume-decline-rise | 7.g discovery | 2 | 0.1721 | 0.0574 | candidate |
+| 35 | 066-01_falling-agitated-fortnight-fall-recovers | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
+| 36 | 104-01_deep-below-mean-premium-rise | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
+| 37 | 104-02_wide-swing-premium-rise | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
+| 38 | 066-03_falling-agitated-below-fortnight-high-recovers | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
+| 39 | 104-03_steep-month-fall-premium-rise | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
+| 40 | 104-04_lull-between-bursts-rise | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
+| 41 | 104-05_heavy-volume-decline-rise | 7.g discovery | 2 | 0.1707 | 0.0569 | candidate |
 | 42 | 058-02.b1.g1.b2.b1.d1_second-day-selloff-rebound | 7.d | 5 | 0.2896 | 0.0483 | candidate |
 | 43 | 058-02.b1.g1.b2.b1.d2_low-close-selloff-rebound | 7.d | 5 | 0.2896 | 0.0483 | candidate |
 | 44 | 058-02.b1.g1.b2.b1.d3_capitulation-after-slide-rebounds | 7.d | 5 | 0.2896 | 0.0483 | candidate |
@@ -65,9 +65,9 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 59 | 065-01.b1_slide-ending-sharp-day-rebound | 7.b | 7 | 0.237 | 0.0296 | candidate |
 | 60 | 065-02.b1_five-day-slide-three-day-rebound | 7.b | 7 | 0.237 | 0.0296 | candidate |
 | 61 | 065-03.b1_slide-depth-sets-rebound | 7.b | 7 | 0.237 | 0.0296 | candidate |
-| 62 | 063-01_falling-agitated-fall-rebounds | 7.g discovery | 5 | 0.1721 | 0.0287 | candidate |
-| 63 | 063-02_falling-agitated-below-high-rebounds | 7.g discovery | 5 | 0.1721 | 0.0287 | candidate |
-| 64 | 075-01_falling-agitated-month-fall-reverses | 7.g discovery | 6 | 0.1721 | 0.0246 | candidate |
+| 62 | 063-01_falling-agitated-fall-rebounds | 7.g discovery | 5 | 0.1707 | 0.0285 | candidate |
+| 63 | 063-02_falling-agitated-below-high-rebounds | 7.g discovery | 5 | 0.1707 | 0.0285 | candidate |
+| 64 | 075-01_falling-agitated-month-fall-reverses | 7.g discovery | 6 | 0.1707 | 0.0244 | candidate |
 | 65 | 032-02.b1.c1_monthly-low-ten-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
 | 66 | 036-02.g1.c1_falling-agitated-rallies-continue-weekly | 7.c | 2 | 0.0714 | 0.0238 | candidate |
 | 67 | 039-01.d1.c1_forced-selling-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
@@ -94,8 +94,8 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 88 | 047-03.e1.c2_volatility-scaled-fall-two-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
 | 89 | 103-02.c2_old-falling-trend-rebounds | 7.c | 2 | 0.0714 | 0.0238 | candidate |
 | 90 | 103-02.c3_aged-stretch-next-day-rebound | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 91 | 078-02_spent-fade-rebound-after-bounce | 7.g discovery | 8 | 0.1721 | 0.0191 | candidate |
-| 92 | 078-03_bounce-close-net-week-rise | 7.g discovery | 8 | 0.1721 | 0.0191 | candidate |
+| 91 | 078-02_spent-fade-rebound-after-bounce | 7.g discovery | 8 | 0.1707 | 0.019 | candidate |
+| 92 | 078-03_bounce-close-net-week-rise | 7.g discovery | 8 | 0.1707 | 0.019 | candidate |
 | 93 | 065-03.g1_down-close-count-rebound | 7.g | 7 | 0.1436 | 0.018 | candidate |
 | 94 | 033-01.d2.d3.c1_deep-fall-low-close-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
 | 95 | 077-02.e2.c1_sharp-fall-two-day-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
@@ -112,6 +112,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 106 | 034-01.b2.b1.g1_wide-down-day-rebound | 7.g | 3 | 0.1436 | 0.0359 | candidate |
 | - | 102-01_days-since-new-low-rise | step 2 | 0 | 0.2364 | 0.2364 | tested: step 5 -; step 6 - |
 | - | 102-02_days-since-lowest-close-rise | step 2 | 0 | 0.2364 | 0.2364 | tested: step 5 -; step 6 - |
+| - | 105-01_fresh-low-agitated-rebound | 7.g discovery | 1 | 0.1707 | 0.0854 | tested: step 5 inconclusive (+1.54); step 6 not profitable enough (failed: Calmar) |
 | - | 107-01_climax-volume-fade-rebound | step 2 | 0 | 0.2364 | 0.2364 | tested: step 5 no effect (-0.35); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 107-02_climax-volume-quick-normalisation | step 2 | 0 | 0.2364 | 0.2364 | tested: step 5 -; step 6 - |
 | - | 103-01.e1_aged-agitated-decline-ten-day-rebound | 7.e | 2 | 0.7333 | 0.2444 | tested: step 5 no effect (+0.29); step 6 not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) |

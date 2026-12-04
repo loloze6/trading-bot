@@ -5,6 +5,6 @@
 103-03.e1_falling-agitated-stretch-age-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 103-03.e2_aged-decline-rebound-agitated_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 105-01_fresh-low-agitated-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
-105-02_fresh-lowest-close-rebound_1d: missing-components: The idea grades the position by the number of days since the lowest close of the past 30 days. No [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+105-02_fresh-lowest-close-rebound_1d: plan (fit: adapted) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 107-01_climax-volume-fade-rebound_1d: plan (fit: exact) [BTC, TRX, XMR, AAVE, FIL, DOGE, GRT, ATOM, LTC, DOT, BCH, ALGO, 1d, folds A, B, C, D]
 107-02_climax-volume-quick-normalisation_1d: missing-components: The days volume took to return to its 20-day mean after a climax exist only as `ClimaxVolumeNormalisationSpeedComponent`, a regime measure [BTC, TRX, XMR, AAVE, FIL, DOGE, GRT, ATOM, LTC, DOT, BCH, ALGO, 1d, folds A, B, C, D]

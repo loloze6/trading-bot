@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of excess 5-bar return on forecast (day-pooled)",
+    "value": 0.001650653057076692,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.5373300824179728
+    },
+    "threshold": "t >= 2 (with top-minus-bottom third > 0) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 5-bar return",
+    "value": 0.018542556645000024,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 465,
+    "distinct days": 198
+  },
+  "decided_by": "The slope t is between -2 and 2.",
+  "reading": "Situation = a recorded (or price-recomputed) 30-day-low freshness value between 1 and 30 with a long forecast; the slope t pools one day's cases by clustering the OLS standard error on the UTC day (per-day sums of score terms, G/(G-1) correction); regime cases are bars with regime_trend 'falling' and regime_agitation 'agitated'; thirds are split by forecast rank with ties broken by record order; the plan's minimum counts, when not reached, give 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2420,
+    "in_regime": 2420,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.537 (not below 1), 465 cases (30 needed)",
+    "t_in_idea_direction": 1.5373300824179728,
+    "cases": 465
+  }
+}
