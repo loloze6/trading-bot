@@ -128,6 +128,7 @@
 | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0241 % (3.87) |
 | 077-01.b1_choppy-agitated-width-graded-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0238 % (3.81) |
 | 021-02_below-falling-cloud-continues-down.b1_slow-cloud-fall-continues.b1_slow-cloud-fall-more-coins_1d | night3_ichimoku_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0261 % (4.19) |
+| 076-02.b1_wide-day-low-close-rebound_1d | loop20261203b_r01_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0241 % (3.86) |
 | 026-03_weekend-reversal-exceeds-weekday.b1_midweek-moves-continue-into-weekend_1h | night4_weekend_run | 1h | 1d | 2898 | 0.01 | same period | + | +0.0254 % (4.07) |
 | 026-02_weekend-drop-reverses-early-week.d2_weekend-break-of-rising-week_1h | night4_weekend_run | 1h | 1d | 2898 | 0.01 | same period | - | +0.0261 % (4.19) |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal_1d | night_005_run | 1d | 1d | 2898 | 0.01 | new one period ahead | - | +0.0266 % (4.23) |

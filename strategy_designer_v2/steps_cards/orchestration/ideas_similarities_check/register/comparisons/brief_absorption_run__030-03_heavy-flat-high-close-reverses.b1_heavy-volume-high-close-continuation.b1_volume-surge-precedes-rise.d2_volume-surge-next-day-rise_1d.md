@@ -105,6 +105,7 @@
 | 031-01.g1.g1.g2.g1.d2_uptrend-thursday-weekend-momentum_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.09 | same period | + | +0.0248 % (0.99) |
 | 031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.09 | same period | + | +0.0250 % (1.00) |
 | 034-01.b1_nearness-to-high-10-days_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0292 % (1.16) |
+| 076-02.b1_wide-day-low-close-rebound_1d | loop20261203b_r01_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0328 % (1.30) |
 | 077-01.b1_choppy-agitated-width-graded-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0302 % (1.20) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0258 % (1.02) |
 | 035-01.b1_calm-market-nearness-to-high_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0339 % (1.34) |

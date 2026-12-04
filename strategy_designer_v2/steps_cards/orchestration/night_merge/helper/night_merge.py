@@ -6,7 +6,8 @@ Run from anywhere inside the repository, on the branch that receives the merges,
 branch, in the order given: git's merge; then every conflict is resolved by the rule of its file, or the merge is
 stopped and the conflict reported (no guess):
 - the components file: three-way, class by class (a class both sides changed differently stops the merge);
-- the files the sessions append to (the catalogue, the component index and journal, the brief index): three-way, line
+- the files the sessions append to (the catalogue, the component index and journal, the brief index, the common
+  records' index): three-way, line
   by line; lines both sides inserted at the same place are all kept; lines both sides changed differently stop the merge;
 - the catalogue's class count: derived, recomputed from the components file;
 - every merged file checked: nothing lost, nothing invented, every Python class defined once;
@@ -29,6 +30,7 @@ LINES = (                                   # appended to by every session: merg
     f"{SC}/components/INDEX.md",
     f"{SC}/components/journal.jsonl",
     f"{SC}/01_brief/briefs/INDEX.md",
+    f"{SC}/orchestration/common_record/INDEX.md",     # one line per common record (2026-12-04, loop20261203b_r01_run)
 )
 CLASSING = f"{SC}/common/idea_category_components.csv"   # the components' classing: rows keyed by class
 REGISTER = f"{SC}/orchestration/ideas_similarities_check"

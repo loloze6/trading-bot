@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return (vs coin's mean daily return) on choppy-agitated bars with forecast > 0",
+    "value": 0.003464815252476539,
+    "statistic": {
+      "name": "t of the mean, cases pooled per day",
+      "value": 1.5546418378394953
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "grading: excess return above-median forecast minus below-median, Welch t",
+    "value": 1.4599590971552583,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with a case": 696,
+    "cases": 1013,
+    "cases above median forecast": 506,
+    "cases below median forecast": 506
+  },
+  "decided_by": "The main measure has |t| < 2, which the plan calls inconclusive.",
+  "reading": "Cases are every choppy-agitated bar with forecast > 0 (the plan's words, not only forecast rises); the main t pools cases per UTC day (deviations summed per day, cluster SE with D/(D-1) correction); the grading split uses cases strictly above vs strictly below the median forecast; the plan's 100-day minimum, if unmet, gives 'not observable'; the situation uses the recorded raw value < 0 (close below the range's middle), else the prices.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1022,
+    "in_regime": 1022,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.555 (not below 1), 506 cases (30 needed)",
+    "t_in_idea_direction": 1.5546418378394953,
+    "cases": 506
+  }
+}

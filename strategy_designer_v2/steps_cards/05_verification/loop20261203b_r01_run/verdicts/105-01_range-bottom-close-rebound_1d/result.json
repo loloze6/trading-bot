@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 3-bar return on negated raw range position (in-regime grid)",
+    "value": 0.00037647841846252534,
+    "statistic": {
+      "name": "slope t, SE clustered by day",
+      "value": 0.9611745993371309
+    },
+    "threshold": "slope t >= 2 (with supporting mean > 0) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return of grid cases with forecast > 0 above 0",
+    "value": 0.0008970887779263684,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 707,
+    "grid cases with forecast > 0": 396
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.961 (below 1), 396 cases (30 needed).",
+  "reading": "Situation = recorded raw range_pos < 0 (recomputed from prices where not recorded) with forecast > 0; in-regime = regime_trend 'choppy' and regime_agitation 'agitated' on the grid bar; coin mean 3-bar return taken over the same non-overlapping grid of all its bars in all windows; clustered SE by UTC day with the usual G/(G-1)*(N-1)/(N-K) small-sample factor; plan's minimum counts treated as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1210,
+    "in_regime": 1210,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.961 (below 1), 396 cases (30 needed)",
+    "t_in_idea_direction": 0.9611745993371309,
+    "cases": 396
+  }
+}

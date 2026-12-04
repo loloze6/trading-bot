@@ -37,7 +37,9 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
    - For: two sessions building components the same night (night 6: three sessions, four builds, one an existing
      class's new setting).
    - Without it: a line merge interleaves two new classes that share lines (`pass`, docstring lines).
-2. **The files sessions append to** (the component catalogue, the component index and journal, step 1's brief index):
+2. **The files sessions append to** (the component catalogue, the component index and journal, step 1's brief index,
+   the common records' index `orchestration/common_record/INDEX.md`, added 2026-12-04: loop20261203b_r01_run's merge
+   stopped on it, `../../runs/NIGHT_MERGE_R01_LOWERWICK_RUN.md`):
    three-way, line by line. Lines both sessions inserted at the same place are all kept, this session's first; the
    same change made by both is kept once (night 8: two sessions took the same catalogue fix); lines both changed
    differently stop the merge.
@@ -105,7 +107,7 @@ Two defects of the script found by the replay and fixed before it passed: the re
 first stopped the merge) and the catalogue's count placeholder.
 
 ## Done when
-Its tests pass (`helper/test_night_merge.py`, 9) and the night 6 replay gives the hand-repaired files apart from the
+Its tests pass (`helper/test_night_merge.py`, 11) and the night 6 replay gives the hand-repaired files apart from the
 differences named above. Status: met 2026-11-25.
 
 ## What this function does not do

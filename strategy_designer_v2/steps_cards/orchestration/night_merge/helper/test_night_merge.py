@@ -152,3 +152,20 @@ def test_a_branch_s_portfolio_versions_are_not_taken(tmp_path):
     assert nm.merge_branch("s2", str(r))[0] == []             # no conflict on v9
     assert (r / v).read_text() == "built by the merge\n"
     assert gz.read_bytes() == b"\x1f\x8b\x08merge"
+
+
+def test_the_common_records_index_is_merged_line_by_line(tmp_path):
+    """Two runs each add a common record's line at the same place of its index (loop20261203b_r01_run's merge
+    stopped there): both kept, this side's first."""
+    r = repo(tmp_path)
+    rec = f"{nm.SC}/orchestration/common_record/INDEX.md"
+    (r / rec).parent.mkdir(parents=True, exist_ok=True)
+    (r / rec).write_text("a_run/x_1d: done\nz_run/y_1d: done\n"); g(r, "add", "-A"); g(r, "commit", "-qm", "records")
+    for b, line in (("s1", "m_run/p_1d: done"), ("s2", "n_run/q_1d: done")):
+        g(r, "checkout", "-q", b); g(r, "merge", "-q", "work")
+        (r / rec).write_text(f"a_run/x_1d: done\n{line}\nz_run/y_1d: done\n"); g(r, "commit", "-qam", b + " record")
+    g(r, "checkout", "-q", "work")
+    for b in ("s1", "s2"):
+        assert nm.merge_branch(b, str(r))[0] == []
+    assert (r / rec).read_text().splitlines() == ["a_run/x_1d: done", "m_run/p_1d: done", "n_run/q_1d: done",
+                                                  "z_run/y_1d: done"]

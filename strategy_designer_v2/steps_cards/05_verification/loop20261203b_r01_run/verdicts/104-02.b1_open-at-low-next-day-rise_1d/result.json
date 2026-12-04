@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day t of the slope of next-day excess return on the open's share of the range",
+    "value": -0.020143085285986524,
+    "statistic": {
+      "name": "t of slope, SE clustered by day",
+      "value": -2.183526836909057
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and supporting check positive; reject: slope > 0 with t >= 2"
+  },
+  "supporting_check": {
+    "name": "allocation-weighted next-day return minus coin's mean daily return",
+    "value": -0.0006044476639248955,
+    "passed": false
+  },
+  "counts": {
+    "in-regime up-day cases": 1052,
+    "distinct days": 710
+  },
+  "decided_by": "The slope is negative with t <= -2 but the supporting check fails, which the plan calls inconclusive.",
+  "reading": "Bars whose up-day test needs the prior close (first bar of a window) are left out of the situation check; 'in-regime up-day bars' are read literally as rows whose detector `regime` is 'trending' with a recorded wick value and a next close in the same window; the supporting check pools coins as the allocation-weighted mean of (next-day return minus the coin's all-window mean daily return) and passes when above 0.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1058,
+    "in_regime": 1058,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.184 (not below 1), 1052 cases (30 needed)",
+    "t_in_idea_direction": 2.183526836909057,
+    "cases": 1052
+  }
+}

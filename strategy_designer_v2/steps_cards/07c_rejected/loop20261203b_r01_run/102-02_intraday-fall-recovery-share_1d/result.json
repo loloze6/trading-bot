@@ -1,0 +1,52 @@
+{
+  "line": "7.c",
+  "backtest": "102-02_intraday-fall-recovery-share_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.42496160000000005,
+  "findings": {
+    "F1": "After a sharp intraday fall (open-to-low at least 5 %) in choppy agitated markets, the move runs against the idea. The more of the fall the close won back, the smaller the next day's excess return (slope \u22120.0209, day-clustered t \u22123.71, 243 cases on 166 days). The tested 3-day slope also leans negative (step 5: t \u22121.24, 128 cases on separate days; mine: \u22120.0225, t \u22121.33, 88 cases).",
+    "F2": "Splitting the same sharp-fall days by how much was won back gives the same picture. Days that closed in the lower half of the fall gained +2.06 % excess the next day (t 2.62, 135 cases, 94 days). Days that closed in the upper half lost \u22120.78 % (t \u22120.71, 108 cases, 84 days).",
+    "F3": "On those sharp-fall days, the next-day rise grows with the open-to-close fall measured against the coin's 20-day daily swing (slope +0.027, t 2.94, 231 cases, 159 days). By quartile of that fall, the mean excess return goes \u22120.95 %, \u22120.42 %, +0.84 %, +4.09 %.",
+    "F4": "The test measured where the effect has already faded. The recovery-share slope weakens from t \u22123.71 at 1 day to \u22120.43 at 2 days and \u22121.33 at 3 days. At 3 days, low-close days (+1.71 %, t 0.95) and high-close days (+1.34 %, t 0.77) cannot be told apart.",
+    "F5": "The same pull-back shows on every choppy agitated day, not only sharp-fall days, but only over one day. The next day's excess return rises with the size of the day's fall against its usual swing (slope +0.0096, t 2.37, 720 cases, 459 days at 1 day; t 1.35 at 2 days; t 0.44 at 3 days).",
+    "F6": "Where it holds (next-day mean, low close against high close):",
+    "F7": "The brief's own grading (lower-shadow length against the usual swing) is absent:"
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, agitated market, after a day that fell sharply from its open to its low, the closer the close sits to that low (the smaller the share of the intraday fall it won back), the larger the rise over the next day.",
+      "consequence": "A trader buys the sharp-fall days that closed weak, more the weaker the close, and holds one day, rather than buying the days that already recovered.",
+      "name": "unrecovered sharp fall rebounds",
+      "from": "F1, F2, F4, F6",
+      "side": "long",
+      "regime": "choppy agitated",
+      "refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a choppy, agitated market, after a day that fell sharply from its open to its low, the larger the day's fall from open to close against the coin's usual daily swing over the past 20 days, the larger the rise over the next day.",
+      "consequence": "In a range market with wide swings, a trader sizes a one-day long by how far the sharp-fall day closed below its open, measured in usual swings.",
+      "name": "open-to-close fall next-day rebound",
+      "from": "F3, F4, F5",
+      "side": "long",
+      "regime": "choppy agitated",
+      "refs": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "102-02.c1_unrecovered-sharp-fall-rebounds",
+    "102-02.c2_open-to-close-fall-next-day-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
