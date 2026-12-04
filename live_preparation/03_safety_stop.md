@@ -73,6 +73,7 @@ The size's proof run (v8, 12 coins, window w30, 180 instances, 10,000 USD); its 
 | C. `stop_fall` 0.05 (above the worst fall) | 198 of 201 files identical to A; differ: the run's copy of `portfolio.json` (it carries `stop_fall`), `session.json`, `summary.md`; added: `highest.json` | pass |
 | D. refusals | `stop_fall` 0, 1, −0.1, "x", true, null refused, the cause named (tests) | pass |
 | E. `SIGTERM`, the lock, `paper` | a `paper` run sent `SIGTERM` stops cleanly and removes its lock; a lock held by a live process refuses a second one, a dead one's is taken over; a `paper` run trips at the expected cycle and its restart is refused (tests) | pass |
+| Suites (2026-12-04, after the size and the safety stop) | bot: **1,733 passed, 16 skipped, 0 failed** (stage 2: 1,723 and 8; +18 new tests on the size, the safety stop, the lock and `SIGTERM`; 8 more skipped in this container: local data files absent here (Binance and Kraken caches, funding fixtures) and old commits beyond the shallow clone; none touches `live/`; the three live test files: 39 of 39 passed); the cards' suite: 338 passed | pass |
 
 ## Decisions
 | Date | Decision | By | Why |

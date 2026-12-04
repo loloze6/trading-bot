@@ -59,6 +59,7 @@ One window (w30), 15 strategies × 12 coins = 180 instances, 10,000 USD, about 5
 | A. `size: 1` | 198 of 201 identical; the third: the run's copy of `portfolio.json` (it carries `"size": 1`) | pass |
 | B. `size: 0.5` | 180 of 180 records identical (the same decisions); every scale per USD of the account's total exactly half (0.5 to 0.5); every target per USD of total half (largest gap 6e-17); gain after costs 49.77 against 90.41 USD | pass |
 | C. refusals | `size` 0, −1, "x", true, null refused, the cause named (tests) | pass |
+| Suites (2026-12-04, after the size and the safety stop) | bot: **1,733 passed, 16 skipped, 0 failed** (stage 2: 1,723 and 8; +18 new tests on the size, the safety stop, the lock and `SIGTERM`; 8 more skipped in this container: local data files absent here (Binance and Kraken caches, funding fixtures) and old commits beyond the shallow clone; none touches `live/`; the three live test files: 39 of 39 passed); the cards' suite: 338 passed | pass |
 Two expectations of the card were corrected after the first comparison, not the code: the scale and the targets are
 half **per USD of the account's total** (the total itself drifts: half the positions earn about half), and `size: 1`'s
 copy of `portfolio.json` differs from a copy without the field.
