@@ -1,0 +1,74 @@
+## slope t by horizon (day clustered)
+     H     feat    n   days  t_dayclust
+0    1  age_low  348  167.0       -1.90
+1    1      r1z  384  185.0       -1.43
+2    1      clv  455  223.0       -1.29
+3    1    vol20  384  185.0       -0.16
+4    1   vratio  143   78.0        0.48
+5    1    dlowz  348  167.0       -0.29
+6    2  age_low  170   81.0       -1.85
+7    2      r1z  190   91.0       -0.65
+8    2      clv  225  110.0       -0.11
+9    2    vol20  190   91.0       -0.17
+10   2   vratio   71   38.0        1.26
+11   2    dlowz  170   81.0       -0.32
+12   3  age_low  115   55.0       -1.24
+13   3      r1z  127   61.0       -0.34
+14   3      clv  151   74.0       -0.48
+15   3    vol20  127   61.0       -0.07
+16   3   vratio   48   25.0        1.03
+17   3    dlowz  115   55.0       -0.10
+18   5  age_low   68   31.0       -2.11
+19   5      r1z   76   35.0        0.84
+20   5      clv   89   42.0        0.88
+21   5    vol20   76   35.0       -0.67
+22   5   vratio   29   14.0       -0.05
+23   5    dlowz   68   31.0       -0.76
+24  10  age_low   33   15.0       -1.75
+25  10      r1z   37   17.0       -0.87
+26  10      clv   44   21.0       -0.59
+27  10    vol20   37   17.0       -1.03
+28  10   vratio   14    NaN         NaN
+29  10    dlowz   33   15.0       -1.04
+
+## age bins H5
+          count      mean       std
+agebin                             
+(-1, 0]       3  0.152581  0.021342
+(0, 3]        3  0.073356  0.074092
+(3, 8]        9  0.062247  0.099963
+(8, 15]      18  0.045484  0.113287
+(15, 29]     35  0.002185  0.091064
+
+## age bins x up day
+                count      mean
+agebin   up                    
+(-1, 0]  False      3  0.152581
+         True       0       NaN
+(0, 3]   False      3  0.073356
+         True       0       NaN
+(3, 8]   False      3  0.061080
+         True       6  0.062831
+(8, 15]  False      5  0.015170
+         True      13  0.057144
+(15, 29] False     25 -0.021358
+         True      10  0.061044
+
+## age slope by coin
+           0     1         2
+BCHUSD  10.0   NaN       NaN
+BTCUSD  27.0  27.0 -0.195100
+LTCUSD  23.0  23.0 -2.328236
+XMRUSD   8.0   NaN       NaN
+
+## vratio thirds
+     count      mean
+vq                  
+0.0     10  0.052336
+1.0      9  0.031801
+2.0     10  0.038905
+
+## book tails: prior day coin return
+                      worst5%     best5%         all
+mean prev coin ret   0.015103  -0.006395    0.005281
+n                   24.000000  24.000000  464.000000

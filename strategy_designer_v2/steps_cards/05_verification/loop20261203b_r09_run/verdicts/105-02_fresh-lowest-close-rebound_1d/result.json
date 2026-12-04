@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of mean 5-day excess return, freshest-low third minus oldest-low third",
+    "value": 0.021538391299788476,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.8487412513337464
+    },
+    "threshold": "confirm t >= 2 with fresh-third mean excess > 0; reject t <= -2; at least 40 grid cases per third"
+  },
+  "supporting_check": {
+    "name": "fresh-low third mean 5-day excess return > 0",
+    "value": 0.016620084445363496,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 465,
+    "fresh-low third cases": 155,
+    "old-low third cases": 155
+  },
+  "decided_by": "Inconclusive: the fresh-minus-old t lies between -2 and 2.",
+  "reading": "Thirds are equal-count thirds (n//3 each) of the regime grid cases sorted by raw low_recency (ties broken by coin then timestamp), raw taken from the record or recomputed from closes where not recorded (latest occurrence of the 30-day low), the coin's mean over all its non-overlapping 5-bar grid returns of all windows is removed, and regime bars are those with regime_trend 'falling' and regime_agitation 'agitated'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2420,
+    "in_regime": 2420,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.849 (not below 1), 155 cases (30 needed)",
+    "t_in_idea_direction": 1.8487412513337464,
+    "cases": 155
+  }
+}

@@ -299,3 +299,12 @@ loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowDayVolumeR
 loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowRetestLighterVolume | exists: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
 loop20261203b_r07_run | 106-01.b2.d3_recent-deep-fall-holding_1d | LargestFallInWindowComponent | built: LargestScaledRiseInWindowComponent {"base": "percent", "period": 10, "side": "down"}
 loop20261203b_r07_run | 109-02_chop-few-closes-above-rises_1d | CloseRankInWindowComponent | built: CloseRankInWindowComponent {"period": 30}
+loop20261203b_r09_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeFadeComponent | built: ClimaxVolumeFadeComponent {"base_period": 20, "multiple": 2.0, "window": 4}
+loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeMultiple | built: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 5}
+loop20261203b_r09_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowestCloseComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeMultiple | exists: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 10}
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxLowHoldMargin | built: ClimaxLowHoldMarginComponent {"base": "percent", "base_period": 20, "window": 4}
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeFadeSpeed | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "multiple": 2.0, "window": 4}
+loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30}
+loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30, "source": "close"}

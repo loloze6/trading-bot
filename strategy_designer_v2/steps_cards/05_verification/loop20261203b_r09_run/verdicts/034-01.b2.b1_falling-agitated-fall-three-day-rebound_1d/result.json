@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar forward return minus coin mean 3-bar return on forecast",
+    "value": 0.0016687487606633891,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 2.555616207130403
+    },
+    "threshold": "slope t >= 2 (with supporting check) confirms; t <= -2 rejects; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean of 3-bar return minus coin mean 3-bar return > 0",
+    "value": 0.010048482027627486,
+    "passed": true
+  },
+  "counts": {
+    "cases": 356,
+    "days": 192,
+    "active bars": 1192
+  },
+  "decided_by": "The slope's t is 2 or more, the forecast-weighted mean excess return is above 0, with at least 30 cases.",
+  "reading": "Each case is a falling-and-agitated grid bar (positions 0, 3, 6, ... of each window) with a positive forecast and a full 3-bar forward return inside its window. The coin's mean is taken over all its full 3-bar grid returns in all windows. The slope is a one-variable least-squares fit with an intercept. 'Cases on the same day summed as one piece of evidence' is read as a day-clustered standard error, with the G/(G-1) correction.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1192,
+    "in_regime": 1192,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001049 on the check half (2022 onward) against +0.001669 on every window",
+    "main": 0.0010492835765943456,
+    "statistic": 1.5110600623894548,
+    "counts": {
+      "cases": 294,
+      "days": 152,
+      "active bars": 988
+    }
+  }
+}
