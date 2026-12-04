@@ -1,4 +1,4 @@
-107-01_up-day-share-continuation_1d: missing-components: The idea needs the plain share of up closes over 20 bars, which comes from a coin's own closes. The [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]
+107-01_up-day-share-continuation_1d: plan (fit: exact) [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]
 107-02.b1.e1_steady-rise-five-day-continuation_1d: plan (fit: exact) [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]
 107-02.b1_steady-rise-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 107-02.e1.e1.e1.e1_calm-swing-scaled-week-full-range_1d: plan (fit: exact) [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]

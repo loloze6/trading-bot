@@ -15,6 +15,7 @@
 | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.79 | same period | +0.0147 % (1.70) | 0.05 |
 | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d (1d) | 0.87 | same period | -0.0011 % (-0.17) | 0.03 |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.87 | same period | +0.0059 % (0.87) | 0.07 |
+| 107-02.b1.e1_steady-rise-five-day-continuation_1d | loop20261203b_r08_run | 1d | 058-03.b1_calm-rise-continuation-all-coins_1d (1d) | 0.45 | same period | -0.0011 % (-0.17) | 0.03 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h | night4_exhaustion_run | 4h | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.b1_break-size-in-ranges_4h (4h) | 0.79 | same period | -0.0003 % (-0.13) | 0.58 |

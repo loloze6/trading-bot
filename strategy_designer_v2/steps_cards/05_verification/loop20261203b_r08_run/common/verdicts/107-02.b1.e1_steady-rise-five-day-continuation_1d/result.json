@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar forward return minus coin's mean 5-bar return on the forecast",
+    "value": 0.0008528208086257263,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.5861514728468404
+    },
+    "threshold": "confirm if t >= 2 and supporting forecast slope > 0; reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast slope with the past 20-bar return added as regressor",
+    "value": 0.0003488564175826941,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 762,
+    "coins": 21
+  },
+  "decided_by": "Inconclusive rule: slope t lies between -2 and 2.",
+  "reading": "Cases are bars at grid positions 0,5,10,... of each window with a full 5-bar forward return in the window and regime_trend 'rising' and regime_agitation 'calm'; the coin's mean 5-bar return is over all its grid bars of all windows; one pooled OLS with intercept over all coins; the supporting regression drops cases without 20 prior bars in the window; the plan's minimum-count clause is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 715,
+    "in_regime": 715,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.586 (not below 1), 762 cases (30 needed)",
+    "t_in_idea_direction": 1.5861514728468404,
+    "cases": 762
+  }
+}
