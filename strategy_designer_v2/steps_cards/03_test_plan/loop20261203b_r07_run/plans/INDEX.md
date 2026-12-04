@@ -4,6 +4,8 @@
 106-01.b2.d2_capitulation-down-day-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 106-01.b2.d3_recent-deep-fall-holding_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 106-01.b2.g1_down-day-ten-day-range-floor_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+106-01.b2.g2.d1_scaled-fall-extending-slide_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+106-01.b2.g2.d2_day-and-slide-depth-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 106-01.b2.g2_scaled-fall-two-day-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 106-01.b2_deep-down-day-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 107-01_light-retest-heavy-low-shrink_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]

@@ -13,21 +13,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-02_retest-volume-below-average-rebound | - | plan | not observable (-1.27) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day) | - | 7.a: 107-02.a1_light-retest-hourly-all-coins | 0.77 | 9.8 |
 | 107-03_heavy-flush-low-retest-rebound | - | plan | not observable (-0.53) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.a: 107-03.a1_heavy-flush-retest-all-coins; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.14 | 10.9 |
 | 106-01.b2.d3_recent-deep-fall-holding | 106-01.b2_deep-down-day-rebound | plan | no effect (+0.01) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 106-01.b2.d3.c1_down-day-size-three-day-rebound, 106-01.b2.d3.c2_range-floor-down-day-three-day-rebound; 7.g: 106-01.b2.d3.g1_down-day-depth-short-rebound | 1.14 | 9.8 |
+| 106-01.b2.g2_scaled-fall-two-day-rebound | 106-01.b2_deep-down-day-rebound | plan | confirmed (+2.39) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.d: 106-01.b2.g2.d1_scaled-fall-extending-slide, 106-01.b2.g2.d2_day-and-slide-depth-rebound | 0.87 | 9.8 |
+| 106-01.b2.g2.d1_scaled-fall-extending-slide | 106-01.b2.g2_scaled-fall-two-day-rebound | plan | no effect (+0.80) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 106-01.b2.g2.d1.c1_scaled-down-day-two-day-rebound, 106-01.b2.g2.d1.c2_scaled-down-day-next-day-rebound, 106-01.b2.g2.d1.c3_down-day-range-floor-rebound | 0.71 | 9.2 |
 
 ## Consumption
-9 ideas, 9.96 USD, 89.7 minutes in all.
+11 ideas, 11.53 USD, 108.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.19 | 5.0 |
-| step4_backtest | 0.00 | 64.6 |
-| step5_verdict | 1.73 | 5.4 |
+| step3_plan | 2.38 | 5.8 |
+| step4_backtest | 0.00 | 78.8 |
+| step5_verdict | 2.10 | 6.5 |
 | step6_check | 0.00 | 0.3 |
-| chart_files | 0.00 | 0.1 |
+| chart_files | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 0.38 | 0.9 |
+| step7_7.c | 0.79 | 1.9 |
 | step7_7.a | 1.44 | 3.6 |
-| step7_7.d | 0.76 | 1.9 |
+| step7_7.d | 1.37 | 3.5 |
 | step7_7.b | 1.00 | 2.2 |
 | step7_7.g | 2.46 | 5.5 |
-| similarity_check | 0.00 | 0.1 |
+| similarity_check | 0.00 | 0.2 |

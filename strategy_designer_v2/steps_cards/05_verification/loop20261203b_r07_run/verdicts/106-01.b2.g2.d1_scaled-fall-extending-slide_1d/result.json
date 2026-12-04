@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 2-bar forward return on the forecast",
+    "value": 0.0006385203660897646,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.7960146692258628
+    },
+    "threshold": "confirm if t >= 2 (with weighted mean excess > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 2-bar return > 0",
+    "value": 0.0036736886762521923,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 245
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.796 (below 1), 245 cases (30 needed).",
+  "reading": "Bars where the situation cannot be determined inside a window (no close 11 bars back) are left out of the agreement share; the coin's mean 2-bar return is taken on the same non-overlapping grid (positions 0, 2, 4, ... of each window) over all its windows; the t is the ordinary OLS slope t; the plan's 'fewer than 50 cases' is reported as 'not observable' per the workflow rule.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 499,
+    "in_regime": 499,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.796 (below 1), 245 cases (30 needed)",
+    "t_in_idea_direction": 0.7960146692258628,
+    "cases": 245
+  }
+}
