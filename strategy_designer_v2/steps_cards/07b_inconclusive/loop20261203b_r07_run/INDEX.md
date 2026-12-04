@@ -1,5 +1,6 @@
 103-02.b1.d1_two-day-scaled-fall-rebound_1d: 1 ideas (2 explorations)
 103-02.b1.d2_sharp-fall-after-slide-rebound_1d: 1 ideas (1 explorations)
+103-02.b1.d3_convex-sharp-fall-rebound_1d: 2 ideas (1 explorations)
 103-02.b2_low-close-rebound-more-coins_1d: 1 ideas (2 explorations)
 106-01.b2.d1_unusual-fall-ten-day-rebound_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
 106-01.b2.d2_capitulation-down-day-rebound_1d: 1 ideas (1 explorations)

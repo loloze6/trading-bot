@@ -1,5 +1,6 @@
 103-02.b1.d1_two-day-scaled-fall-rebound_1d: inconclusive (fit: exact) [main: 0.000640548; OLS t, day-clustered 1.73857; positive-forecast bars 953, distinct days 650, top-quintile bars 191]
 103-02.b1.d2_sharp-fall-after-slide-rebound_1d: inconclusive (fit: exact) [main: 0.00544409; t, cases of a day summed 1.08572; distinct case days 353, cases 499]
+103-02.b1.d3_convex-sharp-fall-rebound_1d: inconclusive (fit: exact) [main: 0.010766; t of the mean, cases of one day as one 1.95395; cases in total 588, cases in the top third 196, days of the top-third cases 167]
 103-02.b2_low-close-rebound-more-coins_1d: inconclusive (fit: exact) [main: 0.000670159; day-clustered OLS slope t 1.32509; cases (bars with a forecast above 0) 962, distinct days 661]
 106-01.b2.d1_unusual-fall-ten-day-rebound_1d: not observable (fit: exact) [main: 0.0113758; slope t, day-clustered standard errors 2.5031; cases 70, distinct days 56]
 106-01.b2.d2_capitulation-down-day-rebound_1d: inconclusive (fit: exact) [main: 0.00190165; slope t, day-clustered 1.27854; grid cases with forecast > 0 141, days of cases 106]
