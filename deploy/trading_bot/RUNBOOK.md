@@ -149,7 +149,7 @@ sudo git -C /opt/trading-bot sparse-checkout set --no-cone /deploy/
 ```
 ls /opt/trading-bot/deploy/trading_bot
 ```
-You should see: `RUNBOOK.md  healthcheck.sh  install.sh  status.sh  trading-bot-healthcheck.service  trading-bot-healthcheck.timer  trading-bot.service`.
+You should see: `RUNBOOK.md  healthcheck.sh  install.sh  status.py  trading-bot-healthcheck.service  trading-bot-healthcheck.timer  trading-bot.service`.
 (If `git clone` says "Permission denied (publickey)": the key was not added in GitHub yet, or write access was ticked. If
 `ls` shows nothing: `master` does not yet hold the install files: tell Claude, who must get them merged first.) 📤
 
@@ -302,12 +302,13 @@ sudo -u bot bash -c 'set -a; . /etc/trading-bot/run.env; . /etc/trading-bot/krak
 ```
 You should see (after a few seconds): `FATAL ERROR: run 'connectivity_v8_21coins' is already running (process NNNN); one process per run`. The real bot is not disturbed: `status` still says active. 📤
 
-**T-b. The safety-stop and `SIGTERM` tests, on the host** (about 3 minutes; the bot keeps running; they use their own copies in `/tmp`):
+**T-b. The bot's tests, on the host** (about 1 minute; the bot keeps running; they use their own copies in `/tmp`):
 ```
-cd /opt/trading-bot/trading-bot && ../venv/bin/python -m pytest -q -p no:cacheprovider tests/test_live_portfolio.py --deselect tests/test_live_portfolio.py::test_a_small_run_reproduces_the_research
+cd /opt/trading-bot/trading-bot && ../venv/bin/python -m pytest -q -p no:cacheprovider tests/test_live_portfolio.py
 ```
-(One test is left out on purpose: it compares with the research's own files, which are not on the host. It is not a safety-stop or `SIGTERM` test.)
-You should see: `35 passed` (a number with `failed` or `skipped` is not a pass). 📤
+You should see: `28 passed, 8 skipped` (any `failed` is not a pass). The 8 skipped need the research's price files,
+which are not on the host; among them the safety stop's and `SIGTERM`'s tests, which Claude ran on the exact version
+the host runs, before the install. `SIGTERM` is also tested for real below (T-c, the restart; T-e, the reboot). 📤
 
 ### Day 2: the tests that stop the bot (about 6 hours, spread out)
 **T-c. A restart (clean stop, new start from flat):**

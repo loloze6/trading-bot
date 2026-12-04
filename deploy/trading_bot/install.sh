@@ -44,17 +44,12 @@ else
 fi
 
 say "4/9 The code's folders"
-# Only trading-bot/ and deploy/ are checked out, plus small folders the bot reads (strategy-research/tools/recorder,
-# 0.5 MB, imported by data/fetchers/whale_footprint_fetcher.py; strategy-research/config; the research windows file). The research data (local_data/,
-# 180 MB) stays out, except the two hourly files the bot's own tests read (BTC and ETH, 22 MB): the stage 3 tests are
-# rerun on the host (D11, check 8).
+# One rule: the host holds what the bot needs to run, nothing of the research. That is the bot without its research
+# data (trading-bot/local_data/), the recorder module it imports (strategy-research/tools/recorder/, imported by
+# data/fetchers/whale_footprint_fetcher.py) and this folder: about 22 MB. The bot's tests that need research data skip
+# by themselves on the host (their own skipif).
 git -C "$CODE" sparse-checkout set --no-cone \
-    '/trading-bot/' '!/trading-bot/local_data/' \
-    '/trading-bot/local_data/kraken_BTCUSD_1h.csv' '/trading-bot/local_data/kraken_ETHUSD_1h.csv' \
-    '/trading-bot/local_data/kraken_BTCUSD_1d.csv' '/trading-bot/local_data/kraken_ETHUSD_1d.csv' \
-    '/trading-bot/local_data/coverage.yaml' \
-    '/strategy-research/tools/recorder/' '/strategy-research/config/' \
-    '/strategy_designer_v2/steps_cards/04_backtest/windows/' '/deploy/'
+    '/trading-bot/' '!/trading-bot/local_data/' '/strategy-research/tools/recorder/' '/deploy/'
 # Updates by `git pull` as root use the read-only deploy key made in the bootstrap.
 if [ -f "$ETC/deploy_key" ]; then
     git -C "$CODE" config core.sshCommand "ssh -i $ETC/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
@@ -128,7 +123,7 @@ cat > /etc/apt/apt.conf.d/52trading-bot-unattended <<'EOT'
 // live_preparation/04_hosting.md, D9: a reboot is a start from flat; the operator chooses when.
 Unattended-Upgrade::Automatic-Reboot "false";
 EOT
-ln -sf "$SRC/status.sh" /usr/local/bin/status
+ln -sf "$SRC/status.py" /usr/local/bin/status
 
 echo
 echo "Installed. The bot is NOT started. Next: RUNBOOK.md (the Kraken key, live_check, the alert's address, start)."

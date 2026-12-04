@@ -1,5 +1,5 @@
 """Stage 4 build proof (04_hosting.md, "Build"): a short paper run of portfolios/v8_21coins (315 instances) on a
-simulated clock with the local hourly files, written where `status.sh` reads (OUT/live_runs/NAME/), so `status.sh` and
+simulated clock with the local hourly files, written where `status.py` reads (OUT/live_runs/NAME/), so `status.py` and
 `healthcheck.sh` can be tried off the host. Adapted from measure_paper.py; the portfolio is the real folder, unchanged.
 
     VENV/bin/python live_preparation/04_hosting/status_proof_run.py OUT NAME CYCLES ["2025-10-01 14:20:07"]
