@@ -12,8 +12,8 @@ after the fact only, by the readers its section names, never by steps 3 to 6 or 
 ## Business objective, one question
 **What kind of period is this coin in, so that a strategy acts only in the kind of period its idea was written for?**
 
-Why: a trading idea is true in some periods and false in others (buying a dip works while a coin is rising, and loses
-while it is falling). A strategy that cannot tell them apart is judged on both together, and a real idea reads "no
+Why: a trading idea is true in some periods and false in others (an idea can work in one kind of period and fail in
+another). A strategy that cannot tell them apart is judged on both together, and a real idea reads "no
 effect" (`runs/WEAK_YEARS_RUN.md`, `runs/B22_RUN.md`).
 
 ## What a regime is
@@ -32,6 +32,25 @@ agitation that has not settled). In an unknown regime a strategy written for a r
 How long "lasting" is depends on the trading timeframe: a regime is long against the trades made in it (weeks or
 months when trading daily bars; it could be a day when trading hourly bars). The definition gives no duration; the
 rule does, for the bar size it is written for. We start with daily bars.
+
+**A regime's name says where the coin has been, never where it goes** (the operator, 2026-12-04; next steps B28).
+"Falling" means the coin has been under its long mean for weeks (the rule below); it does not mean the coin will keep
+falling. On the 25 portfolio coins, the 20 days after a "falling" day rose as often as after a "rising" day (47.4 %
+against 46.5 %; mean +1.9 % against +5.0 %; median -1.1 % against -1.5 %). An idea that bets the move goes on needs a
+reason of its own beyond the name, and its test says whether it holds. The fixed table below is a fact about the
+research period, measured once (`runs/NIGHT_READINGS_A25_B28_RUN.md`, 2026-12-04): it is in no rule, no score and no
+gate, and it is not computed for any bar (it reads closes after the bar).
+
+| Regime at the close | Coin-days | Next 20 days: mean | Median | Share above 0 |
+|---|---|---|---|---|
+| rising calm | 5,142 | +3.5 % | -1.4 % | 45.7 % |
+| rising agitated | 7,235 | +4.1 % | -1.3 % | 47.3 % |
+| choppy calm | 5,729 | +1.9 % | -1.7 % | 45.4 % |
+| choppy agitated | 3,240 | +2.5 % | -0.1 % | 49.8 % |
+| falling calm | 12,435 | +1.7 % | -1.3 % | 46.8 % |
+| falling agitated | 5,381 | +4.3 % | +2.2 % | 55.6 % |
+(25 portfolio coins, every research day with a known regime; 20-day spans overlap, so the coin-days are not
+independent cases.)
 
 ## What a regime must be (the requirements a rule is chosen by)
 1. **Known at the bar's close:** read from that bar and the bars before it, never later. It is reassessed at every bar.

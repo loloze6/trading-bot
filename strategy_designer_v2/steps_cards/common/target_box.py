@@ -100,7 +100,10 @@ def box_note(box):
         return ""
     p, s = box["regime"], box["side"]
     return (f"\n[THE MARKET AND SIDE OF THIS RESEARCH: PART OF THE BRIEF'S THEME]\n"
-            f"This research is about one regime and one side: {p} markets, {s} positions. They are part of the "
+            f"This research is about one regime and one side: {p} markets, {s} positions. The regime is where the "
+            f"coin has been (its trend and swing over past months), not a forecast: a {s} position in a {p} market "
+            f"earns only when the idea's own signal says the next move goes its way; the regime's name does not say "
+            f"it. The regime and the side are part of the "
             f"brief's theme. Every idea you write keeps to them: its situation is in a {p} market, and it says so in a "
             f"`regime: {p}` line; its position is {s} only, and it says so in a `side: {s}` line. A pattern off the "
             f"brief's theme is looked for in {p} markets, "
