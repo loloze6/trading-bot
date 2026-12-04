@@ -287,3 +287,9 @@ loop20261203b_r01_run | 102-03_range-low-sweep-reclaim_1d | ReclaimedPriorLowPie
 loop20261203b_r01_run | 076-02.b1_wide-day-low-close-rebound_1d | CloseBelowDayHighPercent | built: VolatilityScaledDistanceFromHighComponent {"base": "close", "exclude_current": 0, "extreme": "high", "period": 1, "scale": "percent", "source": "high"}
 loop20261203b_r01_run | 103-01.d2_sharp-drop-extending-decline-rebound_1d | ScaledFallTimesPriorDeclineComponent | built: ScaledFallTimesPriorDeclineComponent {"decline_period": 5, "window": 20}
 loop20261203b_r01_run | 106-02_down-day-range-push-rebound_1d | DownDayFallInRangeComponent | built: BarFallInWindowRangeComponent {"period": 20}
+loop20261203b_r07_run | 107-01_light-retest-heavy-low-shrink_1d | LowRetestVolumeShrink | built: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
+loop20261203b_r07_run | 107-01_light-retest-heavy-low-shrink_1d | LowBarVolumeHeaviness | built: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 30}
+loop20261203b_r07_run | 107-02_retest-volume-below-average-rebound_1d | HeavyVolumeLowRetestProximity | built: PriorLowVolumeRatioRetestNearnessComponent {"band": 2.0, "period": 30, "volume_period": 20}
+loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowDayVolumeRatio | exists: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 20}
+loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowRetestLighterVolume | exists: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
+loop20261203b_r07_run | 106-01.b2.d3_recent-deep-fall-holding_1d | LargestFallInWindowComponent | built: LargestScaledRiseInWindowComponent {"base": "percent", "period": 10, "side": "down"}
