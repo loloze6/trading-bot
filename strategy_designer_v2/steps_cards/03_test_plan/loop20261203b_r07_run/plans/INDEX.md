@@ -1,4 +1,5 @@
 102-01_lower-shadow-length-rebound_1d: plan (fit: adapted) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
+103-02.b1.d1_two-day-scaled-fall-rebound_1d: plan (fit: exact) [XRP, ETH, XMR, INJ, GRT, DOGE, ADA, ZEC, BTC, AAVE, ATOM, LTC, 1d, folds A, B, C, D]
 103-02.b2_low-close-rebound-more-coins_1d: plan (fit: exact) [XRP, ETH, XMR, ZEC, BTC, LTC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 106-01.b2.d1_unusual-fall-ten-day-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 106-01.b2.d2_capitulation-down-day-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
@@ -18,3 +19,5 @@
 108-03_chop-gain-at-high-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 109-01_chop-closing-range-position-rises_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 109-02_chop-few-closes-above-rises_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+109-03_chop-thin-volume-overhead-rises_1d: missing-components: The idea needs, for each bar, the share of the last 30 days' volume traded on days whose close was [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+109-04_chop-sustained-top-hold-rises_1d: missing-components: The idea's situation is the mean over the last 5 bars of where each close sat in its own 30-day [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]

@@ -22,22 +22,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 108-02_chop-range-top-close-continues | - | plan | no effect (-0.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 108-02.c1_agitated-chop-strength-dip-continues, 108-02.c2_range-top-pullback-resumes-rising; 7.g: 108-02.g1_agitated-chop-monthly-return-carries | 1.40 | 11.7 |
 | 108-03_chop-gain-at-high-continues | - | plan | no effect (+0.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 108-03.c1_chop-gain-above-usual-carries, 108-03.c2_chop-gain-pullback-carries; 7.g: 108-03.g1_agitated-chop-sharp-fall-rebound | 1.10 | 10.4 |
 | 109-01_chop-closing-range-position-rises | - | plan | no effect (+0.74) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 109-01.c1_chop-swing-scaled-month-gain, 109-01.c2_chop-swing-scaled-month-high-distance, 109-01.c3_chop-range-position-three-days; 7.g: no ideas: The one pattern that stands out (F3, a weak or low-closing day rebounding in choppy agitated markets on the long side) only reaches t of about 2.5 to 2.8 after some 60 angles. The regime map already holds it as 077-03.d1 "choppy agitated low close rebound", 077-01 and 076-02.b1. Nothing else I looked at (range position, 5- and 20-day returns, volatility, range width, weekday, year, window, position vs no position) stands apart from chance. | 1.08 | 11.3 |
-| 109-02_chop-few-closes-above-rises | - | missing-components | - | - | - | - | 0.06 | 0.2 |
+| 109-02_chop-few-closes-above-rises | - | plan | no effect (+0.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 109-02.c1_chop-dip-near-month-high, 109-02.c2_chop-one-day-dip-below-high; 7.g: no ideas: In choppy agitated long, the only grader near t 2 is the 30-day return (F2). It is one of many features read and flips sign in three of six readable windows (F3); the month-high nearness theme shows no graded effect (F1, F4); and the remaining patterns are already held (F5, F6) or are noise (F7). | 2.33 | 10.5 |
+| 109-03_chop-thin-volume-overhead-rises | - | missing-components | - | - | - | - | 0.06 | 0.2 |
+| 109-04_chop-sustained-top-hold-rises | - | missing-components | - | - | - | - | 0.07 | 0.3 |
 
 ## Consumption
-19 ideas, 18.54 USD, 182.3 minutes in all.
+21 ideas, 20.94 USD, 193.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.07 | 8.8 |
-| step4_backtest | 0.00 | 132.3 |
-| step5_verdict | 3.50 | 11.2 |
+| step3_plan | 4.33 | 9.6 |
+| step4_backtest | 0.00 | 139.4 |
+| step5_verdict | 3.67 | 11.7 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 3.02 | 7.4 |
+| step7_7.c | 3.59 | 8.8 |
 | step7_7.a | 1.44 | 3.7 |
 | step7_7.d | 1.81 | 4.9 |
 | step7_7.b | 1.38 | 3.2 |
-| step7_7.g | 4.32 | 9.5 |
+| step7_7.g | 4.71 | 10.5 |
 | similarity_check | 0.00 | 0.4 |

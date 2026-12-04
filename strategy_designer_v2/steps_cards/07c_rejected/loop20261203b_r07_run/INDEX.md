@@ -16,3 +16,4 @@
 108-02_chop-range-top-close-continues_1d: 2 ideas (3 explorations)
 108-03_chop-gain-at-high-continues_1d: 2 ideas (2 explorations)
 109-01_chop-closing-range-position-rises_1d: 3 ideas (2 explorations)
+109-02_chop-few-closes-above-rises_1d: 2 ideas (3 explorations)
