@@ -89,8 +89,9 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
    The rule: the version already merged (this side's) stands, unless one side's class reads every setting of the
    other side's: that class is the candidate (this side's when both read the same settings). The candidate is kept if,
    for every config that uses the class, it gives the values that config's results were computed with (nothing a
-   session found is lost). Then the other side's block and catalogue row are read as the
-   kept one's before rules 1 to 4 run (rule 4 still joins the classing rows' per-setting rules); the spec is the kept
+   session found is lost). Then the other side's version of the class is read as the kept one's: its block and its catalogue row before
+   rules 1 and 2 run, its classing row after rule 4 (the kept side's row, its per-setting rules joined with the
+   other's: r02's build had rewritten the row, a defect of the components step fixed 2026-12-03); the spec is the kept
    side's (its hand computation), its `SETTINGS` the union of both sides' (the kept side's first); the build record
    keeps both builds' records (this side's, then the branch's under a heading). Any difference, or neither side reads
    every setting of the other: the merge stops and reports the class (as before) and why. What the merge prints and its

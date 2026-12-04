@@ -283,7 +283,8 @@ REAL = (   # (the working branch before the hand merge, the run's branch head, t
 def test_rule8_replays_the_two_real_cases_to_the_class_the_hand_resolution_kept(tmp_path, monkeypatch, before, branch,
                                                                                  cls, hand):
     """Both real merges replayed from their commits (`runs/MERGE_MECHANICS_BUILD_RUN.md`) on the daily bars of every
-    non-final coin: merged by rule, the class, its spec's SETTINGS and its catalogue row those of the hand merge."""
+    non-final coin: merged by rule, the class, its spec's SETTINGS, its catalogue row and its classing row those of the
+    hand merge."""
     root = Path(__file__).resolve().parents[5]
     have = all(subprocess.run(["git", "cat-file", "-e", f"{c}^{{commit}}"], cwd=root).returncode == 0
                for c in (before, branch, hand))
@@ -305,5 +306,7 @@ def test_rule8_replays_the_two_real_cases_to_the_class_the_hand_resolution_kept(
         assert json.loads(settings((wt / spec).read_text())) == json.loads(settings(show(hand, spec)))
         row = lambda t: nm.row_of(t, f"| `{cls}` |")
         assert row((wt / nm.CATALOGUE).read_text()) == row(show(hand, nm.CATALOGUE))
+        classing = lambda t: nm.row_of(t, f"{cls},")
+        assert classing((wt / nm.CLASSING).read_text()) == classing(show(hand, nm.CLASSING))
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=root)

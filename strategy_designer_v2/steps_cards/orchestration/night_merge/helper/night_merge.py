@@ -402,6 +402,28 @@ def without(text, classes):
     return "".join(v for k, v in units(text) if k not in classes)
 
 
+def kept_row(merged, cls, kept, other, key="component"):
+    """A rule 8 class's classing row: the kept side's, its per-setting columns (`*_by_setting`) the union of both
+    sides' rules (rule 4's join)."""
+    import csv, io
+    rows = list(csv.DictReader(io.StringIO(merged)))
+    k = next((r for r in csv.DictReader(io.StringIO(kept)) if r[key] == cls), None)
+    o = next((r for r in csv.DictReader(io.StringIO(other)) if r[key] == cls), {})
+    if not rows or k is None:
+        return merged
+    for c in k:
+        if c.endswith("_by_setting"):
+            rules = []
+            for v in (k.get(c, ""), o.get(c, "")):
+                rules += [x.strip() for x in (v or "").split(";") if x.strip() and x.strip() not in rules]
+            k[c] = ";".join(rules)
+    f = io.StringIO()
+    w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows([{c: (k if r[key] == cls else r).get(c, "") for c in rows[0]} for r in rows])
+    return f.getvalue()
+
+
 def merged_spec(kept, other):
     """A rule 8 class's spec: the kept side's (its hand computation), its SETTINGS joined with the other side's."""
     get = lambda t: ast.literal_eval(re.search(r"^SETTINGS = (.*)$", t, re.M).group(1))
@@ -461,6 +483,8 @@ def merge_branch(branch, root):
             faults += [f"{path}: {x}" for x in f]
         elif path == CLASSING:
             merged, f = merge_rows(base, ours, theirs)
+            for cls, side in kept.items():                    # rule 8: the kept side's row, the rules joined
+                merged = kept_row(merged, cls, *((ours, theirs) if side == "ours" else (theirs, ours)))
             faults += [f"{path}: {x}" for x in f]
         elif path == BOOKS:
             merged, f = merge_books(base, ours, theirs)
