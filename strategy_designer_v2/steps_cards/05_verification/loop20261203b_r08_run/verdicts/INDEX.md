@@ -1,0 +1,2 @@
+107-02.e1_calm-rise-five-day-continuation_1d: no effect (fit: exact) [main: 0.000982576; OLS slope t 0.73977; grid cases in rising calm 248, grid cases in rising calm with forecast > 0 131]
+107-02_spread-out-rise-continuation_1d: inconclusive (fit: exact) [main: 0.00348394; slope t, day-clustered 1.80004; independent grid cells in the regime with a forecast above 0 40, days of those cells 33, grid cells in the regime 248, days of grid cells in the regime 115]
