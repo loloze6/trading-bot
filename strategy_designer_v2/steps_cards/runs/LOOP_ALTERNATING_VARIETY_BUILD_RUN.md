@@ -49,7 +49,10 @@ Expected: B1.
   seasonality; lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. The note a
   variety run would get on v14 was printed and read: the standard's definitions only, no idea named.
 - **Tests (pinned venv):** research_loop and target_box 41 passed (34 before, 7 new); every test file that uses the
-  changed code (`common`, `research_loop`, `run_brief`, `portfolio_analysis`, `loop`, `01_brief`): 131 passed.
+  changed code (`common`, `research_loop`, `run_brief`, `portfolio_analysis`, `loop`, `01_brief`): 131 passed. The full cards' suite: 357 passed, 1 skipped, **1 failed**:
+  `night_merge`'s replay of two real commits (`2f9eae86540`, `88aaca714fb`), "refusing to merge unrelated histories":
+  this clone is shallow and has no common ancestor of the two (`git merge-base` finds none). `night_merge` is not
+  touched by this build; the test needs a full clone (not rerun here).
 
 ## Reading: which expected outcome
 **B1.** With off, nothing changes; with alternate, only the launch lines gain the variant and, on variety runs, the
