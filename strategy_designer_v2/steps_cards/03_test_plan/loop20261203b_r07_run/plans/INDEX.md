@@ -13,3 +13,5 @@
 107-01_light-retest-heavy-low-shrink_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 107-02_retest-volume-below-average-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 107-03_heavy-flush-low-retest-rebound_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+108-01_chop-twenty-day-gain-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+108-02_chop-range-top-close-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]

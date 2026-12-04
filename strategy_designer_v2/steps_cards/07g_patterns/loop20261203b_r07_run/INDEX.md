@@ -3,3 +3,4 @@
 106-01.b2.g1_down-day-ten-day-range-floor_1d: no ideas: Across the range lengths (5 to 30 days), the horizons (1 to 5 days), the down-versus-up split, years, coins, weekdays, volatility, range width and day-close position, no pattern beyond the tested one's weak grading clears chance (the best is t 1.98 for a 5-day range at 1 day, falling under 2 at other horizons), and the one strong bucket (a low close in the day's range) is ungraded and is already held on the regime map.
 106-01.b2_deep-down-day-rebound_1d: 2 ideas (3 explorations)
 107-03_heavy-flush-low-retest-rebound_1d: 0 ideas, 1 discoveries (2 explorations)
+108-01_chop-twenty-day-gain-continues_1d: 1 ideas (2 explorations)
