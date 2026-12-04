@@ -21,21 +21,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 108-01_chop-twenty-day-gain-continues | - | plan | no effect (+0.92) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 108-01.c1_chop-forty-day-strength-carries, 108-01.c2_chop-strength-pullback-rebounds; 7.g: 108-01.g1_chop-strength-ten-day-carry | 1.20 | 10.5 |
 | 108-02_chop-range-top-close-continues | - | plan | no effect (-0.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 108-02.c1_agitated-chop-strength-dip-continues, 108-02.c2_range-top-pullback-resumes-rising; 7.g: 108-02.g1_agitated-chop-monthly-return-carries | 1.40 | 11.7 |
 | 108-03_chop-gain-at-high-continues | - | plan | no effect (+0.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 108-03.c1_chop-gain-above-usual-carries, 108-03.c2_chop-gain-pullback-carries; 7.g: 108-03.g1_agitated-chop-sharp-fall-rebound | 1.10 | 10.4 |
+| 109-01_chop-closing-range-position-rises | - | plan | no effect (+0.74) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 109-01.c1_chop-swing-scaled-month-gain, 109-01.c2_chop-swing-scaled-month-high-distance, 109-01.c3_chop-range-position-three-days; 7.g: no ideas: The one pattern that stands out (F3, a weak or low-closing day rebounding in choppy agitated markets on the long side) only reaches t of about 2.5 to 2.8 after some 60 angles. The regime map already holds it as 077-03.d1 "choppy agitated low close rebound", 077-01 and 076-02.b1. Nothing else I looked at (range position, 5- and 20-day returns, volatility, range width, weekday, year, window, position vs no position) stands apart from chance. | 1.08 | 11.3 |
+| 109-02_chop-few-closes-above-rises | - | missing-components | - | - | - | - | 0.06 | 0.2 |
 
 ## Consumption
-17 ideas, 17.40 USD, 170.8 minutes in all.
+19 ideas, 18.54 USD, 182.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.92 | 8.2 |
-| step4_backtest | 0.00 | 124.2 |
-| step5_verdict | 3.28 | 10.4 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
+| step3_plan | 3.07 | 8.8 |
+| step4_backtest | 0.00 | 132.3 |
+| step5_verdict | 3.50 | 11.2 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 2.61 | 6.3 |
+| step7_7.c | 3.02 | 7.4 |
 | step7_7.a | 1.44 | 3.7 |
 | step7_7.d | 1.81 | 4.9 |
 | step7_7.b | 1.38 | 3.2 |
-| step7_7.g | 3.95 | 8.7 |
+| step7_7.g | 4.32 | 9.5 |
 | similarity_check | 0.00 | 0.4 |

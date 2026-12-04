@@ -15,3 +15,5 @@
 108-01_chop-twenty-day-gain-continues_1d: no effect (fit: adapted) [main: 0.922065; OLS slope t, day-clustered 0.922065; grid cases with forecast > 0 inside the regime 157, days of those cases 120, in-regime grid cases in the regression 384, days in the regression 240]
 108-02_chop-range-top-close-continues_1d: no effect (fit: adapted) [main: -0.00888514; t of the mean, cases grouped per day -0.776119; non-overlapping cases 59, distinct days 49]
 108-03_chop-gain-at-high-continues_1d: no effect (fit: adapted) [main: 0.0113003; t of the mean, cases of one day taken together 0.988751; cases 157, days 120]
+109-01_chop-closing-range-position-rises_1d: no effect (fit: exact) [main: 0.000782164; slope t, cases of one day summed 0.739762; regime grid cases 384, distinct days 240, cases at a positive forecast 145]
+109-02_chop-few-closes-above-rises_1d: no effect (fit: exact) [main: 0.278183; OLS slope t 0.278183; independent 5-bar cases inside the regime, all coins 384]

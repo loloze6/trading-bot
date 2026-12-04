@@ -293,3 +293,4 @@ loop20261203b_r07_run | 107-02_retest-volume-below-average-rebound_1d | HeavyVol
 loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowDayVolumeRatio | exists: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 20}
 loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowRetestLighterVolume | exists: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
 loop20261203b_r07_run | 106-01.b2.d3_recent-deep-fall-holding_1d | LargestFallInWindowComponent | built: LargestScaledRiseInWindowComponent {"base": "percent", "period": 10, "side": "down"}
+loop20261203b_r07_run | 109-02_chop-few-closes-above-rises_1d | CloseRankInWindowComponent | built: CloseRankInWindowComponent {"period": 30}

@@ -17,3 +17,4 @@
 108-02_chop-range-top-close-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 108-03_chop-gain-at-high-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
 109-01_chop-closing-range-position-rises_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]
+109-02_chop-few-closes-above-rises_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, GRT, DOGE, XRP, ATOM, TRX, INJ, ETH, XMR, 1d, folds A, B, C, D]

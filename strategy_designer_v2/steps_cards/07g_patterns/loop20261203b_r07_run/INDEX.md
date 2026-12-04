@@ -6,3 +6,4 @@
 108-01_chop-twenty-day-gain-continues_1d: 1 ideas (2 explorations)
 108-02_chop-range-top-close-continues_1d: 1 ideas (3 explorations)
 108-03_chop-gain-at-high-continues_1d: 1 ideas, 1 discoveries (2 explorations)
+109-01_chop-closing-range-position-rises_1d: no ideas: The one pattern that stands out (F3, a weak or low-closing day rebounding in choppy agitated markets on the long side) only reaches t of about 2.5 to 2.8 after some 60 angles. The regime map already holds it as 077-03.d1 "choppy agitated low close rebound", 077-01 and 076-02.b1. Nothing else I looked at (range position, 5- and 20-day returns, volatility, range width, weekday, year, window, position vs no position) stands apart from chance.
