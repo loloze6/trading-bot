@@ -229,7 +229,7 @@ second night.
   and its spec left in the shared files with the note; the step's next start: files identical to git, the note
   removed, one journal line.
 
-## Open (for the operator): two runs in parallel changing the same existing class (proposed 2026-12-03, not built)
+## Two runs in parallel changing the same existing class (proposed 2026-12-03; **decided 2026-12-04 by the operator: rule A, extended; built in `night_merge`, its rule 8**)
 What happened: night20261203's r02 and r03, in parallel, each added a setting to `FallCloseLocationComponent`. By luck
 it was the same setting (`side`, "down" default, "up" its mirror) with the same formula, so the two versions were
 combined by hand into the one already merged and proven (every config's output unchanged, each run's own configs
@@ -242,6 +242,18 @@ giving the outputs its run recorded: `../runs/NIGHT_MERGE_FIXES_RUN.md`). Next t
 | C. A change to an existing class goes to a new class | the step builds `<Class>V2`-like classes instead of settings | no conflict ever | breaks rule 1 (one component per measure), duplicates the catalogue, rewritten later by hand |
 
 Recommended: A: it keeps rule 1 and adds no gate; it makes today's hand resolution the rule.
+
+**Decided (the operator, 2026-12-04, "go for 1 and 3"): A, with the extension the second case showed**
+(`../runs/NIGHT_MERGE_R01_LOWERWICK_RUN.md`, "Step back": taking the earlier version alone would have dropped r01's
+`exclude_current`). The version already merged stands, unless one side's class reads every setting of the other: then
+that class is kept, if on real bars (the daily files of every non-final coin) it gives, for every config of both
+branches that uses the class, the values that config's results were computed with (the class before both for the
+configs from before, each run's class for its own configs: the hand proofs' comparison; the literal "each side's class
+on every config" would stop the FallCloseLocation case on last-digit differences, for the operator to confirm); the two
+specs' `SETTINGS` are joined. Any difference, or neither side reads all the settings: the merge stops
+for the operator, as before. Built as `../orchestration/night_merge/card.md` rule 8; proof
+`../runs/MERGE_MECHANICS_BUILD_RUN.md` (both real cases replayed by rule to the class the hand resolution kept). No
+open wish is re-asked: the kept class already reads both runs' settings.
 
 ## What this step does not do
 It does not test an idea, choose which ideas to run, change a component's output at its defaults, or change how the

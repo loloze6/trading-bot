@@ -22,6 +22,7 @@ and the operator is told when the portfolio stops changing?**
 | **A box's failed tries** | the ideas tried in the box (a step 5 verdict and a config, placed in the box as the direction's visibility table places them: the plan names the box's regime exactly, the idea's side is the box's or both) whose book is not a candidate of the last version |
 | **Finished** | a loop run whose session wrote its done mark on its branch (`done/<run>.json`, by `conductor.py done`) at the end of its loop |
 | **A merge** | a finished loop run's branch brought into the working branch by `night_merge` (the register rebuilt, then `update.py`: a new version when the candidates or the rules change, and its analysis); recorded `merged` only when `night_merge` ended without fault |
+| **An approved branch** | a branch the operator approved for the conductor to merge into the working branch (a fix, a build, a hand merge prepared on its own branch), between two run merges: a line `approve <branch> by the operator <date> <why>` in the campaign's journal (`{"kind": "approve", "branch", "by": "the operator", "at", "why"}`), written by `conductor.py approve`, run by the designer on the operator's go (the operator, 2026-12-04: rule 3 of the morning report). Not a loop run: it holds no slot and has no target or budget. Approved until its `merged` line; approved again by a new `approve` line after that |
 | **The portfolio's strategies** | the keys of the books in the last version's `portfolio.json` (`books`). **Changed** by a merge: the list after it differs from the list before it |
 | **A tick** | one turn of the conductor: read the state from files, decide what is due now, record it, print it. Started by the hourly conductor session, and again after each action it executes |
 | **The day's budget** | the operator's amount in USD per UTC day. **Spent on a day**: the budgets of the loop runs launched that day (a run's budget counts in full when it is launched: its real spend is known only at its end, on its branch; counted so, the runs launched on a day can never be allowed more than the day's budget) |
@@ -51,7 +52,8 @@ and the operator is told when the portfolio stops changing?**
 1. **State from files only.** A tick reads the journal, the branches and the portfolio's files; the conductor session
    keeps no memory. A dead session loses nothing: the next tick reads the same files.
 2. **Merges first, one at a time, in order.** The finished loop runs not yet merged are merged in the order they
-   finished (the time in their done mark; a tie by name). A tick that finds one due prints that merge only, and no
+   finished (the time in their done mark; a tie by name); then the approved branches not yet merged, in the order of
+   their approval (rule 11). A tick that finds one due prints that merge only, and no
    launch: a free slot's target waits for the direction the merge renews. The conductor session runs `tick` again
    after each action.
 3. **A failed merge stops the campaign, merges included** (the shared files may be half-changed: the operator looks).
@@ -82,6 +84,17 @@ and the operator is told when the portfolio stops changing?**
      skipped (night20261203: `tick` wrote its line, the session acted at once, `night_merge` refused the dirty tree
      and the merge was recorded failed).
 
+11. **An approved branch is merged by the conductor, like a finished run** (the operator, 2026-12-04). CLAUDE.md: never
+   merge into the working branch while a loop runs on it; the loop now runs all the time, so the only way in is the
+   conductor's. `tick` prints a `merge` action for the first approved branch not yet merged when no finished run is due
+   first (rule 2), through the same `night_merge` and its rules; the session records it `merged` or `failed` with
+   `--branch`. A failed one stops the campaign as a run's does (rule 3); after `resume` it is printed again. Its
+   `merged` line records the version, as a run's, and never counts in the stop rule's streak, neither adding to it nor
+   restarting it (rule 6: it is not a run); the next run's merge is compared with the version it left.
+   - For: a fix or a hand merge (night20261203's, loop20261203b_r01's) waited for the operator to merge by hand with
+     no loop running; with the loop always on, there is no such moment.
+   - Without it: an approved fix waits until the campaign stops, or is merged by hand under a running loop.
+
 ## The split of work
 A Python helper cannot start a cloud session; a Claude session can. So:
 - **`helper/conductor.py`** (deterministic, tested) decides and records; it starts nothing and merges nothing.
@@ -98,7 +111,7 @@ orchestration/research_loop/
   helper/conductor.py, test_conductor.py
   <name>_campaign/
     campaign.json                the launch parameters, the start's version and strategies (written once)
-    journal.jsonl                one line per action: start, tick, launch, launched, merge, merged, failed, pause, stop, report, resume
+    journal.jsonl                one line per action: start, tick, launch, launched, approve, merge, merged, failed, pause, stop, report, resume
     done/<run>.json              a loop run's done mark (written on the run's branch; arrives with its merge)
 ```
 - A loop run: `<name>_r<NN>_run` (`NN`: 01, 02, ... in the order of the launches), on the branch of the same name, from
@@ -110,7 +123,9 @@ orchestration/research_loop/
 VENV_PYTHON orchestration/research_loop/helper/conductor.py start  --campaign NAME_campaign --daily-budget USD --python VENV_PYTHON [--slots 4] [--run-budget 30] [--stop-count N] [--branch BRANCH]
 VENV_PYTHON orchestration/research_loop/helper/conductor.py tick   --campaign NAME_campaign
 VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --run RUN (launched [--session ID] | merged | failed --why TEXT)
+VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign --branch B (merged | failed --why TEXT)   (an approved branch)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py record --campaign NAME_campaign reported
+VENV_PYTHON orchestration/research_loop/helper/conductor.py approve --campaign NAME_campaign --branch B --why TEXT   (the designer, on the operator's go)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py done   --campaign NAME_campaign --run RUN      (in the run's session, on its branch)
 VENV_PYTHON orchestration/research_loop/helper/conductor.py status --campaign NAME_campaign
 VENV_PYTHON orchestration/research_loop/helper/conductor.py stop   --campaign NAME_campaign [--why TEXT]   (the operator)
@@ -122,6 +137,7 @@ VENV_PYTHON orchestration/research_loop/helper/conductor.py resume --campaign NA
 | Action | Fields | The conductor session does |
 |---|---|---|
 | `merge` | `run`, `branch`, `command` | runs `command` (`night_merge.py <branch> --python VENV_PYTHON`, from the repository root, on the working branch); exit 0: `record --run R merged`; else `record --run R failed --why "<last lines>"`; pushes the working branch |
+| `merge` of an approved branch | `branch`, `approved: true`, `command` (no `run`) | the same, recorded with `--branch B` in place of `--run R` |
 | `launch` | `run`, `branch`, `target`, `budget`, `session_prompt` | starts one cloud session (`create_session`, the same repository, `outcome_branch` = `branch`, the prompt = `session_prompt`); then `record --run R launched --session <id>`; on a failure, `record --run R failed --why ...` |
 | `report` | `why` | tells the operator (`send_message` to the operator's session, or the scheduled task's notification), then `record reported` |
 
@@ -133,7 +149,8 @@ Read CLAUDE.md, then strategy_designer_v2/steps_cards/orchestration/research_loo
 2. git checkout <WORKING_BRANCH> && git pull --ff-only origin <WORKING_BRANCH>
 3. From strategy_designer_v2/steps_cards/: <VENV_PYTHON> orchestration/research_loop/helper/conductor.py tick --campaign <NAME>_campaign
 4. Execute exactly the actions it prints, one at a time, as the card's table "The actions tick prints" says, recording
-   each result with conductor.py record. Change nothing else; decide nothing yourself.
+   each result with conductor.py record (--run R for a run, --branch B for an approved branch). Change nothing else;
+   decide nothing yourself.
 5. Push <WORKING_BRANCH> (conductor.py commits its own journal lines; night_merge commits its merges).
 6. Go back to 3 until tick prints no action, or an action failed. Then stop.
 Never merge anything but what tick prints; never start a run tick did not print; never change the cloud environment.
@@ -170,8 +187,9 @@ and a restart resumes the run from its files (`loop`, "resume").
    `register-returns-in-git`, `--all` runs to the end (417 books, 30 min) and `night_merge` runs
    (`../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). Met once that branch is merged.
 3. The pinned venv: each session builds it from `trading-bot/requirements.txt` (the prompts' first line; a few minutes).
-4. The working branch is the conductor's: no loop runs on it by hand while the campaign runs (CLAUDE.md: never merge
-   into the working branch while a loop runs on it), and merging it into master stays the operator's go.
+4. The working branch is the conductor's: no loop runs on it by hand while the campaign runs, and nothing is merged into
+   it but by the conductor: a finished run, or a branch the operator approved (rule 11). Merging it into master stays
+   the operator's go.
 5. The scheduled task (hourly, a fresh session each time, the prompt above), created by the operator after review.
 
 ## Quality criteria
@@ -182,7 +200,8 @@ and a restart resumes the run from its files (`loop`, "resume").
 - A run started by hand is never touched.
 
 ## Fixed inputs (the proof)
-Hand-made campaigns in temporary git repositories (`helper/test_conductor.py`): a scripted history of fake runs
+Hand-made campaigns in temporary git repositories (`helper/test_conductor.py`; 2026-12-04, the approved branches:
+two tests, and the dry campaign's expected journal unchanged, as it has no approval): a scripted history of fake runs
 (branches with done marks, versions with given strategies, a given ranking), its journal compared with the expected
 one; and `--target-box auto`'s ranking on today's v8 (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`).
 

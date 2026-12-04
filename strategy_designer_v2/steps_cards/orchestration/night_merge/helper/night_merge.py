@@ -15,7 +15,10 @@ stopped and the conflict reported (no guess):
 - the similarity register's list of books: merged by key;
 - the register's derived files (pages, matrix, comparisons): rebuilt once at the end (`ideas_similarities_check.py --all`);
 - the portfolio's versions and their analysis: the merge's, never a branch's (the branch's changes there are not taken;
-  `update.py` builds the version after the register's rebuild).
+  `update.py` builds the version after the register's rebuild);
+- an existing class both sides changed differently (rule 8): kept when one side's class reads every setting of the
+  other and gives, on the daily bars of every non-final coin, the other side's values for every config of both sides
+  that uses the class; its spec's SETTINGS joined, its build record keeping both records; otherwise the merge stops.
 Then both test suites. It reports brief numbers used by more than one brief (next steps 3e). It never pushes.
 Card: ../card.md.
 """
@@ -39,6 +42,10 @@ INPUTS = (BOOKS, f"{REGISTER}/register/held.json", f"{REGISTER}/register/returns
 
 
 VERSIONS = (f"{SC}/orchestration/combine/portfolios/", f"{SC}/orchestration/portfolio_analysis/")   # the merge's only
+SPECS = "trading-bot/tests/built_components/"         # a class's spec: SETTINGS (the defaults first) and its hand computation
+BUILDS = f"{SC}/components/builds/"                   # a class's build record: <Class>/answer.md
+FINAL = ("XLM", "SOL", "DASH", "UNI", "LINK", "FET", "SHIB")   # common/coins.md, the final coins: never read
+DATA = None                                           # rule 8's daily bars; None: <the repository>/trading-bot/local_data
 
 
 def derived(path):
@@ -262,25 +269,223 @@ def brief_number_clashes(root):
     return {n: v for n, v in by.items() if len(v) > 1}
 
 
+def reads(source, cls):
+    """The settings a version of a class reads (each `parameters.get("...")` in its block; the components step's
+    `component_harness.old_params`)."""
+    block = dict(units(source)).get(cls) or ""
+    return set(re.findall(r"parameters\.get\(\s*[\"'](\w+)[\"']", block))
+
+
+def configs_of(cls, ref, root):
+    """Every parameter set a config of this ref gives the class (strategy and regime components of every
+    `*_config.json`), as sorted JSON."""
+    found = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            if str(x.get("class", "")).endswith("." + cls):
+                found.add(json.dumps(x.get("params") or {}, sort_keys=True))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for line in git("grep", "-l", cls, ref, "--", "*_config.json", check=False, root=root).splitlines():
+        try:
+            walk(json.loads(git("show", line, root=root)))
+        except ValueError:
+            continue
+    return found
+
+
+def daily_bars(root):
+    """Every non-final coin's daily Kraken bars (common/coins.md: the final coins never)."""
+    import pandas as pd
+    out = {}
+    for f in sorted(Path(DATA or Path(root) / "trading-bot" / "local_data").glob("kraken_*USD_1d.csv")):
+        coin = f.stem.split("_")[1][:-3]
+        if coin not in FINAL:
+            d = pd.read_csv(f)
+            d["timestamp"] = pd.to_datetime(d["timestamp"])
+            out[coin] = d.reset_index(drop=True)
+    return out
+
+
+def values(cls, params, d):
+    """The class's value on every bar of d once warm, each from the rows up to that bar (`component_harness.values_on`);
+    "refused" when the class refuses the parameters."""
+    try:
+        c = cls(parameters=dict(params))
+        out = []
+        for t in range(max(c.get_required_periods(), 1) - 1, len(d)):
+            c.update(d.iloc[: t + 1])
+            out.append(float(c.raw_value()) if c.is_ready() else float("nan"))
+        return out
+    except Exception:
+        return "refused"
+
+
+def load_class(source, cls, root):
+    """A class from one side's version of the components file."""
+    sys.path.insert(0, str(Path(root) / "trading-bot"))
+    try:
+        ns = {"__name__": "side_strategy_components"}
+        exec(compile(source, "side_strategy_components.py", "exec"), ns)
+        return ns[cls]
+    finally:
+        sys.path.remove(str(Path(root) / "trading-bot"))
+
+
+def same_values(a, b):
+    if isinstance(a, str) or isinstance(b, str):
+        return a == b
+    return len(a) == len(b) and all(x == y or (x != x and y != y) for x, y in zip(a, b))
+
+
+def class_kept(cls, base, ours, theirs, root, refs=("HEAD", "MERGE_HEAD"), bars=None):
+    """Rule 8: an existing class both sides changed differently. The side whose class reads every setting of the other
+    (this side's when both read the same) is kept if, on real bars, it gives for every config that uses the class the
+    values its results were computed with: a config both sides had before (and the defaults {}) the class before both
+    changes; a side's own new config that side's class. Returns (side or None, lines)."""
+    ro, rt = reads(ours, cls), reads(theirs, cls)
+    side = "ours" if ro >= rt else "theirs" if rt >= ro else None
+    if side is None:
+        return None, [f"{cls}: changed on both sides; neither side's class reads every setting of the other "
+                      f"(this side {sorted(ro)}, the branch {sorted(rt)})"]
+    mb = git("merge-base", *refs, root=root).strip()
+    before = configs_of(cls, mb, root) | {"{}"}
+    own = {"ours": configs_of(cls, refs[0], root) - before, "theirs": configs_of(cls, refs[1], root) - before}
+    src = {"before": base, "ours": ours, "theirs": theirs}
+    kept = load_class(src[side], cls, root)
+    checks = [(p, "before") for p in sorted(before)] + [(p, s) for s in ("ours", "theirs") for p in sorted(own[s])]
+    bars = daily_bars(root) if bars is None else bars
+    n, diffs, made = 0, [], {}
+    for p, who in checks:
+        if who == side:
+            continue                                       # the kept class against itself
+        made.setdefault(who, load_class(src[who], cls, root))
+        differ = 0
+        for d in bars.values():
+            a, b = values(kept, json.loads(p), d), values(made[who], json.loads(p), d)
+            n += len(a) if not isinstance(a, str) else 1
+            if not same_values(a, b):
+                differ += 1 if isinstance(a, str) or isinstance(b, str) else \
+                    max(len(a) != len(b), sum(not (x == y or (x != x and y != y)) for x, y in zip(a, b)))
+        if differ:
+            diffs.append(f"{p} against {dict(before='the class before both', ours='this side', theirs='the branch')[who]}"
+                         f"{'' if who == 'before' else chr(39) + 's class'}: {differ}")
+    whose = "this side's" if side == "ours" else "the branch's"
+    if diffs or not bars:
+        return None, [f"{cls}: changed on both sides; {whose} class reads every setting of the other but "
+                      + (f"gives other values (bars differing, by config: {'; '.join(diffs)})" if diffs
+                         else "no daily bars to compare on")]
+    return side, [f"{cls}: changed on both sides; {whose} class kept (rule 8: it reads every setting of the other, and "
+                  f"gives the same values on {n} bars of {len(bars)} coins: {len(before)} configs' parameters from "
+                  f"before both, {len(own['ours'])} this side's own, {len(own['theirs'])} the branch's own)"]
+
+
+def row_of(text, start):
+    return next((l for l in text.splitlines(keepends=True) if l.startswith(start)), None)
+
+
+def as_kept(path, cls, other, kept):
+    """The other side's version of a class kept by rule 8 read as the kept side's: its block, its catalogue row."""
+    if path == COMPONENTS:
+        o, k = dict(units(other)).get(cls), dict(units(kept)).get(cls)
+        return other.replace(o, k) if o and k else other
+    o, k = row_of(other, f"| `{cls}` |"), row_of(kept, f"| `{cls}` |")
+    return other.replace(o, k) if o and k else other
+
+
+def without(text, classes):
+    """A components file without these classes' blocks (rule 8's classes, checked on their own)."""
+    return "".join(v for k, v in units(text) if k not in classes)
+
+
+def kept_row(merged, cls, kept, ours, theirs, key="component"):
+    """A rule 8 class's classing row: the kept side's, its per-setting columns (`*_by_setting`) the union of both
+    sides' rules, this side's first (rule 4's join)."""
+    import csv, io
+    rows = list(csv.DictReader(io.StringIO(merged)))
+    k = next((r for r in csv.DictReader(io.StringIO(kept)) if r[key] == cls), None)
+    side = lambda t: next((r for r in csv.DictReader(io.StringIO(t)) if r[key] == cls), {})
+    o, t = side(ours), side(theirs)
+    if not rows or k is None:
+        return merged
+    for c in k:
+        if c.endswith("_by_setting"):
+            rules = []
+            for v in (o.get(c, ""), t.get(c, "")):
+                rules += [x.strip() for x in (v or "").split(";") if x.strip() and x.strip() not in rules]
+            k[c] = ";".join(rules)
+    f = io.StringIO()
+    w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows([{c: (k if r[key] == cls else r).get(c, "") for c in rows[0]} for r in rows])
+    return f.getvalue()
+
+
+def merged_spec(kept, other):
+    """A rule 8 class's spec: the kept side's (its hand computation), its SETTINGS joined with the other side's."""
+    get = lambda t: ast.literal_eval(re.search(r"^SETTINGS = (.*)$", t, re.M).group(1))
+    sk, so = get(kept), get(other)
+    return re.sub(r"^SETTINGS = .*$", lambda m: "SETTINGS = " + json.dumps(sk + [x for x in so if x not in sk]), kept,
+                  count=1, flags=re.M)
+
+
 def merge_branch(branch, root):
     """One branch merged and committed; the faults that stopped it (the merge aborted), or []."""
     fetched = subprocess.run(["git", "fetch", "-q", "origin", branch], capture_output=True, cwd=root).returncode == 0
     p = subprocess.run(["git", "merge", "--no-ff", "--no-commit", "FETCH_HEAD" if fetched else branch],
                        capture_output=True, text=True, cwd=root)
     conflicted = [l for l in git("diff", "--name-only", "--diff-filter=U", root=root).splitlines() if l]
-    faults = []
+    faults, kept = [], {}                                     # kept: rule 8's classes, by name: "ours" or "theirs"
+    if COMPONENTS in conflicted:
+        base, ours, theirs = (stage(n, COMPONENTS, root) for n in (1, 2, 3))
+        existing = set(re.findall(r"^class (\w+)", base, re.M))     # rule 8: an existing class, never a function
+        for f in merge_python(base, ours, theirs)[1]:
+            cls = f.split(": ", 1)[1]
+            if cls in existing:
+                side, lines = class_kept(cls, base, ours, theirs, root)
+                print("".join(f"  rule 8: {x}\n" for x in lines), end="")
+                if side:
+                    kept[cls] = side
+                else:
+                    faults += [f"{COMPONENTS}: {x}" for x in lines]
     for path in conflicted:
         if path.startswith(VERSIONS):
             continue                                          # the branch's versions are not taken (below); not read:
                                                               # some are compressed (contributions.csv.gz)
         base, ours, theirs = stage(1, path, root), stage(2, path, root), stage(3, path, root)
-        if path == COMPONENTS or path in LINES:
+        real = (base, ours, theirs)
+        if path in (COMPONENTS, CATALOGUE):
+            for cls, side in kept.items():
+                if side == "ours":
+                    theirs = as_kept(path, cls, theirs, ours)
+                else:
+                    ours = as_kept(path, cls, ours, theirs)
+        cls = Path(path).stem if path.startswith(SPECS) else Path(path).parent.name if path.startswith(BUILDS) else None
+        if cls in kept and path.startswith(SPECS):
+            merged = merged_spec(*((ours, theirs) if kept[cls] == "ours" else (theirs, ours)))
+        elif cls in kept and path == f"{BUILDS}{cls}/answer.md":
+            merged = ours.rstrip("\n") + f"\n\n---\n\n# The same class built by {branch} (both builds kept; the class " \
+                     f"kept is {'this side' if kept[cls] == 'ours' else branch}'s: night_merge rule 8)\n\n" + theirs
+        elif path == COMPONENTS or path in LINES:
             if path == CATALOGUE:                             # the count is derived: set after the merge
                 base, ours, theirs = (COUNT.sub("There are N classes", x) for x in (base, ours, theirs))
             merged, f = (merge_python if path == COMPONENTS else merge_lines)(base, ours, theirs)
-            faults += [f"{path}: {x}" for x in f + union_faults(path, base, ours, theirs, merged)]
+            if path == COMPONENTS and kept:                   # rule 8: the checks on the three real sides, its classes
+                f += union_faults(path, *(without(x, kept) for x in real + (merged,)))      # set apart; each of them
+                f += [x for x in union_faults(path, merged, merged, merged, merged)]        # the kept side's exactly
+                f += [f"{c}: not the kept side's" for c, sd in kept.items()
+                      if dict(units(merged)).get(c) != dict(units(real[1 if sd == "ours" else 2])).get(c)]
+            else:
+                f += union_faults(path, base, ours, theirs, merged)
+            faults += [f"{path}: {x}" for x in f]
         elif path == CLASSING:
             merged, f = merge_rows(base, ours, theirs)
+            for cls, side in kept.items():                    # rule 8: the kept side's row, the rules joined
+                merged = kept_row(merged, cls, ours if side == "ours" else theirs, ours, theirs)
             faults += [f"{path}: {x}" for x in f]
         elif path == BOOKS:
             merged, f = merge_books(base, ours, theirs)
@@ -306,7 +511,8 @@ def merge_branch(branch, root):
     if faults:
         git("merge", "--abort", check=False, root=root)
         return faults, conflicted
-    git("commit", "-q", "-m", f"Merge night branch {branch} (night_merge: {len(conflicted)} conflicts resolved by rule)", root=root)
+    rule8 = "".join(f"; rule 8: {c}, {'the branch' if s == 'theirs' else 'this side'}'s kept" for c, s in kept.items())
+    git("commit", "-q", "-m", f"Merge night branch {branch} (night_merge: {len(conflicted)} conflicts resolved by rule{rule8})", root=root)
     return [], conflicted
 
 

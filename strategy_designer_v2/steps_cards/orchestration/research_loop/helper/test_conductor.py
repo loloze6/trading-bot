@@ -335,6 +335,75 @@ def test_every_subcommand_commits_what_it_wrote_so_the_merge_finds_a_clean_tree(
     assert clean(repo)                                               # the merge it prints can run
 
 
+def merge_approved(root, campaign, branch, at, pf, version=None, keys=None):
+    """The conductor session's merge of an approved branch (night_merge stands in as git merge), then its record."""
+    assert clean(root)
+    sh(root, "merge", "-q", "--no-edit", branch)
+    if version:
+        pf.new(version, keys)
+    return C.record(root, campaign, at, "merged", branch=branch, portfolio=pf)
+
+
+def test_an_approved_branch_is_merged_after_the_finished_runs_and_never_counts_in_the_stop_rule(repo):
+    """The operator approved (2026-12-04): a branch the operator approved is merged by the conductor between two run
+    merges, through night_merge, like a finished run; runs first, then approved branches in approval order."""
+    pf = FakePortfolio()
+    started(repo, pf, slots=2, stop_count=2)
+    tick(repo, T0)
+    for r in ("t_r01_run", "t_r02_run"):
+        C.record(repo, "t_campaign", T0, "launched", run=r)
+    commit_work(repo)
+    for b in ("fix_b", "fix_a"):                                           # two fixes, approved in this order
+        sh(repo, "checkout", "-q", "-b", b); (repo / f"{b}.txt").write_text("x\n"); sh(repo, "add", "-A")
+        sh(repo, "commit", "-q", "-m", b); sh(repo, "checkout", "-q", "work")
+        line = C.approve(repo, "t_campaign", T0 + timedelta(minutes=5), b, "the operator's go on the fix")
+        assert line["kind"] == "approve" and line["by"] == "the operator" and line["branch"] == b
+    finish(repo, "t_campaign", "t_r01_run", T0 + timedelta(hours=1))
+    out = tick(repo, T0 + timedelta(hours=2))
+    assert [(a["action"], a.get("run")) for a in out["actions"]] == [("merge", "t_r01_run")]       # the run first
+    assert out["state"]["approved"] == ["fix_b", "fix_a"]
+    merge(repo, "t_campaign", "t_r01_run", T0 + timedelta(hours=2), pf)                            # unchanged: streak 1
+    out = tick(repo, T0 + timedelta(hours=3))
+    assert out["actions"] == [{"action": "merge", "branch": "fix_b", "approved": True,
+                               "command": C.merge_command(C.params(repo, "t_campaign"), "fix_b")}]   # no launch with it
+    assert tick(repo, T0 + timedelta(hours=3, minutes=1))["actions"] == out["actions"]             # printed again, once
+    assert sum(1 for l in C.journal(repo, "t_campaign") if l["kind"] == "merge" and l.get("approved")) == 1
+    m = merge_approved(repo, "t_campaign", "fix_b", T0 + timedelta(hours=3), pf, "v9", ["a", "b", "z"])
+    assert m["approved"] and m["changed"]
+    out = tick(repo, T0 + timedelta(hours=4))
+    assert out["state"]["streak"] == 1                                     # neither counted nor reset: not a run
+    assert [(a["action"], a["branch"]) for a in out["actions"]] == [("merge", "fix_a")]
+    merge_approved(repo, "t_campaign", "fix_a", T0 + timedelta(hours=4), pf)
+    finish(repo, "t_campaign", "t_r02_run", T0 + timedelta(hours=5))
+    tick(repo, T0 + timedelta(hours=5))
+    m = merge(repo, "t_campaign", "t_r02_run", T0 + timedelta(hours=6), pf)
+    assert m["changed"] is False and m["version"] == "v9"                  # compared with the approved merge's version
+    out = tick(repo, T0 + timedelta(hours=6))
+    assert out["state"]["stopped"] and "2 merges in a row" in out["actions"][0]["why"]
+    assert C.status(repo, "t_campaign", T0)["approved"] == [{"branch": "fix_b", "life": "merged"},
+                                                           {"branch": "fix_a", "life": "merged"}]
+
+
+def test_a_failed_approved_merge_stops_the_campaign_until_resume(repo):
+    pf = FakePortfolio()
+    started(repo, pf, slots=1)
+    C.approve(repo, "t_campaign", T0, "fix_a", "the operator's go")
+    out = tick(repo, T0)
+    assert [a["action"] for a in out["actions"]] == ["merge"]              # no launch beside a due merge
+    C.record(repo, "t_campaign", T0, "failed", branch="fix_a", why="night_merge: a conflict no rule covers")
+    out = tick(repo, T0 + timedelta(hours=1))
+    assert out["state"]["stopped"] and [a["action"] for a in out["actions"]] == ["report"]
+    assert "the merge of fix_a failed" in out["actions"][0]["why"]
+    C.record(repo, "t_campaign", T0, "reported")
+    C.append(repo, "t_campaign", T0 + timedelta(hours=2), "resume"); C.commit(repo, "t_campaign", "resume")
+    out = tick(repo, T0 + timedelta(hours=2))
+    assert [(a["action"], a["branch"]) for a in out["actions"]] == [("merge", "fix_a")]
+    with pytest.raises(SystemExit):
+        C.record(repo, "t_campaign", T0, "merged", branch="not_approved", portfolio=pf)
+    with pytest.raises(SystemExit):
+        C.approve(repo, "t_campaign", T0, "fix_b", "")                    # the operator's go in words
+
+
 def test_a_loop_run_session_keeps_itself_alive_until_the_loop_stops():
     """night20261203: the loop run's prompt lacked "keep the session alive". The loop runs in the background, the
     session wakes itself every 20 minutes and restarts the loop when it died without a stop line."""
