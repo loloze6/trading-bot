@@ -155,5 +155,6 @@
 | 029-03_close-below-breakout-bar-low.d1_failed-breakout-after-small-run-up_1d | short_1d_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0097 % (0.92) |
 | 025-03_bounce-falling-versus-rising-regime.b1_falling-regime-bounce-all-coins_1d | night4_fallingbounce_run | 1d | 1d | 2898 | 0.00 | new one period behind | - | +0.0098 % (0.93) |
 | 067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d | replay_night9_chopmonth_run | 1d | 1d | 2898 | 0.00 | new one period ahead | + | +0.0075 % (0.71) |
+| 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0078 % (0.74) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2898 | 0.00 | new one period behind | - | +0.0088 % (0.83) |
 | 021-02_below-falling-cloud-continues-down.b1_slow-cloud-fall-continues.b1_slow-cloud-fall-more-coins_1d | night3_ichimoku_run | 1d | 1d | 2898 | 0.00 | new one period behind | + | +0.0087 % (0.82) |

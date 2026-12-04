@@ -115,6 +115,7 @@
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0546 % (1.47) |
 | 031-01.g1.g1.g2.g1.d2_uptrend-thursday-weekend-momentum_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0420 % (1.12) |
 | 034-01.b1_nearness-to-high-10-days_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0461 % (1.23) |
+| 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0557 % (1.49) |
 | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0539 % (1.43) |
 | 045-01_rising-market-late-week-gain_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0555 % (1.47) |
 | 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 2897 | 0.04 | same period | + | +0.0613 % (1.62) |

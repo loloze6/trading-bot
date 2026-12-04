@@ -136,6 +136,7 @@
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2898 | 0.02 | same period | - | +0.0946 % (2.97) |
 | 102-03_absorbed-probe-below-range_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.02 | same period | + | +0.0912 % (2.77) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0804 % (2.52) |
+| 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0809 % (2.53) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0821 % (2.57) |
 | 077-01_choppy-agitated-wide-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0822 % (2.57) |
 | 026-01_weekend-rise-reverses-early-week.d1_calm-regime-weekend-move-continues_1h | night4_weekend_run | 1h | 1d | 2898 | 0.02 | same period | + | +0.0863 % (2.70) |
