@@ -16,3 +16,9 @@ One block per idea that needs components the catalogue does not have.
 - Component: ClimaxVolumeMultiple: the largest volume[i] / mean(volume over the 20 bars before i) among the last K bars (for example 10), from volume; it grows as the recent climax gets heavier against its own 20-day average. | measures: situation
 - Component: ClimaxLowHoldMargin: the climax bar j is the most recent of the last K bars with the largest volume multiple. The output is max(0, min(low[j+1..t]) − low[j]) / low[j] x 100 (or in usual moves), and 0 once any later low breaks low[j]; from volume, low and close. It grows as the price holds further above the climax low. | measures: situation
 - Component: ClimaxVolumeFadeSpeed: for that climax bar j, d = the number of bars after j until volume first closes at or below its 20-day mean. The output is 1 / (1 + d), or 0 while volume has not yet returned. It is read from volume and grows as the fade is faster (fewer days back to the average). | measures: comparison
+
+## 105-01_fresh-low-agitated-rebound_1d
+- Component: BarsSinceLowComponent: max(0, `max_bars` − k), where k is the number of bars since the bar holding the lowest `low` of the last `period` bars (bar t included; k = 0 when bar t sets it). It reads `low` only, defaults `period` 30 and `max_bars` 30. It is largest on the day of a fresh 30-day low, falls by one each day after it, and is 0 once the low is `max_bars` days old | measures: situation
+
+## 105-02_fresh-lowest-close-rebound_1d
+- Component: BarsSinceLowestCloseComponent: from closes only, finds k, the bars since the most recent lowest close among the last `period` (30) closes with bar t included, and outputs `period` − k (or 1 / (1 + k)); the value is largest (30) on the bar that sets the low and falls by one each day the low ages | measures: situation

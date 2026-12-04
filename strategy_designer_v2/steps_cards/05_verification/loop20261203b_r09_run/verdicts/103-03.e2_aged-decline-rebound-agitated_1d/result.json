@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar forward excess return (minus holding) on forecast, in-regime bars, non-overlapping grid",
+    "value": -0.0002403519313869266,
+    "statistic": {
+      "name": "OLS t, errors clustered by day",
+      "value": -0.24430992393991105
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 on >= 60 cases; reject: slope < 0 with t <= -2 on >= 60 cases"
+  },
+  "supporting_check": {
+    "name": "forecast coefficient with 90-day depth control (positive, t >= 2)",
+    "value": -1.0220945882425432,
+    "passed": false
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 410,
+    "in-regime days": 184,
+    "supporting-check cases (depth available)": 144
+  },
+  "decided_by": "The main t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.244 (below 1), 144 cases (30 needed).",
+  "reading": "Situation = raw below_age value < 0 (close below its 200-day SMA) with forecast > 0, and missing raw values count as disagreement; in-regime = regime_trend 'falling' and regime_agitation 'agitated' on grid bars 0,5,10,... of each window, with all coins pooled and in-regime bars with forecast 0 kept; the regression has an intercept, and the clustered-by-day t uses the Stata G/(G-1)*(N-1)/(N-K) correction; holding is each coin's mean non-overlapping 5-bar return over all its windows; depth is 100*(max of the last 90 closes inside the window, including the bar, minus close)/that max, left missing (so the row is dropped from the supporting regression) when fewer than 90 closes exist in the window.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.244 (below 1), 144 cases (30 needed)",
+    "t_in_idea_direction": -0.24430992393991105,
+    "cases": 144
+  }
+}
