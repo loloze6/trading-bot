@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar forward return on forecast",
+    "value": 0.0007157423565682873,
+    "statistic": {
+      "name": "regression slope t",
+      "value": 0.7017706299457119
+    },
+    "threshold": "confirm if t >= 2 (with mean excess > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return over cases with forecast > 0 is above 0",
+    "value": -0.003367996025274927,
+    "passed": false
+  },
+  "counts": {
+    "cases": 221
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.702 (below 1), 221 cases (30 needed).",
+  "reading": "Cases are grid bars at positions 0, 5, 10, ... of each window with a forward close 5 bars later in the same window, choppy calm and forecast > 0. The coin's mean 5-bar return is taken on the same grid over all bars of all its windows. The slope is the OLS slope of excess return on forecast, and its t is slope/stderr. The supporting check uses the same cases. The situation check takes a negative raw thin_fall value as the 3-day fall, or the 3-day close return where the raw value is missing.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1116,
+    "in_regime": 1116,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.702 (below 1), 221 cases (30 needed)",
+    "t_in_idea_direction": 0.7017706299457119,
+    "cases": 221
+  }
+}
