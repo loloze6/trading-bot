@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast (rising calm grid cells)",
+    "value": 0.003483939079834101,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.8000422485193341
+    },
+    "threshold": "confirm if t >= 2 with the supporting check passing; reject if t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 10-bar return above 0",
+    "value": 0.041555595882897305,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cells in the regime with a forecast above 0": 40,
+    "days of those cells": 33,
+    "grid cells in the regime": 248,
+    "days of grid cells in the regime": 115
+  },
+  "decided_by": "The slope's t is between -2 and 2, the plan's inconclusive rule.",
+  "reading": "Situation bars are those with a raw steady_rise value above 0 and a positive forecast; grid cells are rows 0, 10, 20, ... of each window with a full 10-bar forward return, the coin's mean 10-bar return is taken over all its grid cells in all windows, the regression is OLS with an intercept on all rising-calm cells (forecast 0 included) with day-clustered standard errors (cases on the same UTC day as one cluster), and the minimum of 30 counts (coin, window, grid) cells in the regime with forecast above 0.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 436,
+    "in_regime": 436,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.800 (not below 1), 33 cases (30 needed)",
+    "t_in_idea_direction": 1.8000422485193341,
+    "cases": 33
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return (over holding) on forecast, rising calm grid cases",
+    "value": 0.0013578128170236331,
+    "statistic": {
+      "name": "date-clustered t of slope",
+      "value": 0.5521365168260828
+    },
+    "threshold": "confirm: t >= 2 with mean excess of forecast > 0 cases above 0 and >= 30 such cases; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of forecast > 0 grid cases above 0",
+    "value": -0.015393822838468494,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with forecast > 0": 131,
+    "regime grid cases in total": 248
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.552 (below 1), 131 cases (30 needed).",
+  "reading": "Situation = raw scaled 5-day rise > 0 on the long side (raw from last_history_value, recomputed from closes where missing, unrecoverable counted as disagreement); holding = coin's mean 10-bar return over all grid bars of all its windows; slope by OLS with intercept and CR1 date-clustered standard errors (clusters = UTC dates); cases need non-missing forecast and forward return.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1369,
+    "in_regime": 1369,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.552 (below 1), 131 cases (30 needed)",
+    "t_in_idea_direction": 0.5521365168260828,
+    "cases": 131
+  }
+}

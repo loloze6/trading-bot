@@ -1,0 +1,38 @@
+{
+  "line": "7.e",
+  "backtest": "107-02.e1.e1.e1.e1_calm-swing-scaled-week-full-range_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.45571090000000003,
+  "findings": {
+    "F1": "The tested forecast does not measure the idea as written. The forecast rescales the 5-day move against its own past 61 values, which is exactly \"judging each week against the coin's own recent weeks\" that the idea rejects. Its slope t was 1.03 (step 5). On the explore grid in rising calm, the unstandardised move (5-day return over the 60-day daily swing \u00d7 \u221a5) predicts the coin's excess forward return with slope t 3.95 at 5 days (116 cases), 5.83 at 10 days (60 cases) and 3.70 at 20 days (31 cases).",
+    "F2": "The relation sits mostly in the strongest scaled weeks.",
+    "F3": "Mostly timing in the top forecast bucket carries the book, not the market's rise.",
+    "F4": "The gain is concentrated in a few days, trades, coins and periods.",
+    "F5": "The brief's own footprint barely predicts.",
+    "F6": "The idea's measured size is negative, smaller than a trade costs, and the book only beats holding through its largest-signal days."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, the larger a coin's rise over the last 5 days measured in units of its own usual daily swing over the past two months (not against its own recent weeks), the more it rises over the next 10 days. The follow-through grows fastest among the largest rises, those well above one usual swing.",
+      "consequence": "In calm uptrends a trader holds the most of a coin after a week that rose by well over its usual swing, keeps it about two weeks, and holds little after ordinary or falling weeks, whatever the coin's recent weeks looked like. The trader should note that the held strategy 063-01 (calm swing-scaled rise continues) may already capture much of this.",
+      "name": "calm large scaled week continues",
+      "from": "F1, F2, F3, F5",
+      "side": "long",
+      "regime": "rising calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "107-02.e1.e1.e1.e1.e1_calm-large-scaled-week-continues"
+  ],
+  "no_ideas": null
+}

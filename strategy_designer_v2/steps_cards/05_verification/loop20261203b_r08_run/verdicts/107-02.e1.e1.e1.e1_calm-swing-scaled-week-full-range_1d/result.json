@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-bar forward return on forecast, rising calm grid bars",
+    "value": 0.0013578128170236327,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.0317809428988476
+    },
+    "threshold": "slope t >= 2 confirms (with check); slope t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "Welch t of excess 10-bar return, forecast > 0 minus forecast == 0, > 0",
+    "value": -0.05368922571709759,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 248,
+    "grid cases at a forecast above 0": 131,
+    "grid cases at a forecast of 0": 117
+  },
+  "decided_by": "Slope t is between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Coin mean 10-bar return taken over the same non-overlapping grid of all its windows (all regimes); grid cases in the regime are grid bars whose regime_trend is 'rising' and regime_agitation 'calm' with a full 10-bar forward return in the window; the plan's minimum counts, which it calls inconclusive when unmet, are reported as 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1369,
+    "in_regime": 1369,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.032 (not below 1), 117 cases (30 needed)",
+    "t_in_idea_direction": 1.0317809428988476,
+    "cases": 117
+  }
+}

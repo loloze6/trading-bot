@@ -1,0 +1,70 @@
+## n_rc_by_h
+h
+5     116
+10     60
+20     31
+
+## slopes_rc_by_h
+     h     var    slope     t    n
+0    5      fc  0.00473  2.82  116
+1    5  steady  0.20475  2.47   93
+2    5    up20  0.09380  0.72   93
+3    5   ret20  0.08646  1.33   93
+4   10      fc  0.01117  3.44   60
+5   10  steady  0.42214  2.43   47
+6   10    up20  0.32694  1.22   47
+7   10   ret20  0.20008  1.51   47
+8   20      fc  0.01513  2.19   31
+9   20  steady  0.32655  0.91   23
+10  20    up20  0.56563  1.05   23
+11  20   ret20  0.12673  0.49   23
+
+## slopes_all_regimes_h10
+           set     var    slope     t    n
+0  all_regimes  steady  0.12580  1.67  441
+1  all_regimes    up20  0.17926  2.06  441
+2  all_regimes   ret20  0.06017  2.00  441
+
+## by_coin_steady
+     coin    slope    t   n  mean_ex
+0  BCHUSD      NaN  NaN   1  -0.1791
+1  ETHUSD  0.04786  0.3  26   0.0148
+2  LTCUSD      NaN  NaN   4  -0.2015
+3  XMRUSD      NaN  NaN   9  -0.0070
+4  XRPUSD      NaN  NaN   7   0.0244
+
+## by_year_steady
+      y    slope     t   n  mean_ex
+0  2019      NaN   NaN   9   0.0097
+1  2020  0.41670  1.63  24  -0.0081
+2  2021  0.36663  0.75  14  -0.0317
+
+## steady_terciles_h10
+           ex       fwd     ret20      up20   n
+q                                              
+lo  -0.001901  0.020194  0.002008  0.500000  16
+mid -0.085467 -0.058635 -0.007370  0.506667  15
+hi   0.086389  0.116159  0.234916  0.618750  16
+
+## up20_terciles_h10
+           ex       fwd     ret20   n
+q                                    
+lo  -0.008319  0.016329 -0.059903  16
+mid -0.040870 -0.010991  0.030930  15
+hi   0.050997  0.075358  0.260922  16
+
+## ctrl_steady_ret20
+c        -0.028499
+steady    0.494182
+ret20    -0.071247
+
+## ctrl_up20_ret20
+c       -0.047152
+up20     0.064234
+ret20    0.176064
+
+## rc_mean_ex_h10
+mean_ex     -0.011917
+mean_fwd     0.014989
+n           60.000000
+t_ex        -0.451250

@@ -1,0 +1,7 @@
+107-02.b1.e1_steady-rise-five-day-continuation_1d: confirmed (fit: exact) [main: 0.00157922; OLS slope t 2.64753; non-overlapping in-regime cases 499, coins 12]
+107-02.b1_steady-rise-more-coins_1d: inconclusive (fit: adapted) [main: 0.00348394; t of slope, day-clustered 1.8037; grid cases 248, distinct days 115]
+107-02.e1.e1.e1.e1_calm-swing-scaled-week-full-range_1d: inconclusive (fit: exact) [main: 0.00135781; OLS slope t 1.03178; grid cases in the regime 248, grid cases at a forecast above 0 131, grid cases at a forecast of 0 117]
+107-02.e1.e1.e1_calm-swing-scaled-week-continues_1d: no effect (fit: adapted) [main: 0.00135781; date-clustered t of slope 0.552137; grid cases with forecast > 0 131, regime grid cases in total 248]
+107-02.e1.e1_calm-rise-five-day-twenty_1d: no effect (fit: exact) [main: -3.163e-05; day-clustered t of slope -0.00603661; grid cases 124, distinct days 58]
+107-02.e1_calm-rise-five-day-continuation_1d: no effect (fit: exact) [main: 0.000982576; OLS slope t 0.73977; grid cases in rising calm 248, grid cases in rising calm with forecast > 0 131]
+107-02_spread-out-rise-continuation_1d: inconclusive (fit: exact) [main: 0.00348394; slope t, day-clustered 1.80004; independent grid cells in the regime with a forecast above 0 40, days of those cells 33, grid cells in the regime 248, days of grid cells in the regime 115]
