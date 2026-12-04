@@ -13,3 +13,5 @@
 107-02_retest-volume-below-average-rebound_1d: not profitable enough [Sharpe -0.6921; Sharpe minus holding's Sharpe -1.82; Calmar -0.2876]
 107-03_heavy-flush-low-retest-rebound_1d: not profitable enough [Sharpe 0.0991; Sharpe minus holding's Sharpe -1.029; Calmar 0.03949]
 108-01_chop-twenty-day-gain-continues_1d: not profitable enough [Sharpe 0.8986; Sharpe minus holding's Sharpe -0.2294; Calmar 1.584]
+108-02_chop-range-top-close-continues_1d: not profitable enough [Sharpe 0.1167; Sharpe minus holding's Sharpe -1.011; Calmar -0.1143]
+108-03_chop-gain-at-high-continues_1d: not profitable enough [Sharpe 0.6416; Sharpe minus holding's Sharpe -0.4863; Calmar 0.5429]

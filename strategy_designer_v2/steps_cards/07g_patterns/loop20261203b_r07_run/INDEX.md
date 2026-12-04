@@ -4,3 +4,5 @@
 106-01.b2_deep-down-day-rebound_1d: 2 ideas (3 explorations)
 107-03_heavy-flush-low-retest-rebound_1d: 0 ideas, 1 discoveries (2 explorations)
 108-01_chop-twenty-day-gain-continues_1d: 1 ideas (2 explorations)
+108-02_chop-range-top-close-continues_1d: 1 ideas (3 explorations)
+108-03_chop-gain-at-high-continues_1d: 1 ideas, 1 discoveries (2 explorations)

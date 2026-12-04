@@ -13,3 +13,5 @@
 107-02_retest-volume-below-average-rebound_1d: 1 ideas (2 explorations)
 107-03_heavy-flush-low-retest-rebound_1d: 1 ideas (2 explorations)
 108-01_chop-twenty-day-gain-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+108-02_chop-range-top-close-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+108-03_chop-gain-at-high-continues_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
