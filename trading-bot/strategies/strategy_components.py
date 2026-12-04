@@ -11420,21 +11420,24 @@ class VolatilityMedianAgeComponent(SubStrategyComponent):
 
 class LowToAverageClosedShareComponent(SubStrategyComponent):
     """
-    Share of the gap between the recent low and the long simple average that the close has closed:
+    Share of the gap between a recent extreme and the average that the close has travelled:
 
-        L = min(low[t - low_period + 1 .. t])      (bar t included)
-        M = mean(close[t - ma_period + 1 .. t])    (bar t included)
-        raw_value = min(1, max(0, (close[t] - L) / (M - L)))  when M > L
-        raw_value = 0.0                                       when M <= L
+        M = mean(close[t-ma_period+1 .. t])                     (bar t included)
+        X = low (extreme "low") or high (extreme "high") column with source "extreme"; close with source "close"
+        extreme "low":  E = min(X[t-low_period+1 .. t]), G = M - E, x = (close[t] - E) / G
+        extreme "high": E = max(X[t-low_period+1 .. t]), G = E - M, x = (E - close[t]) / G
+        value = max(0, x); cap "one": min(1, value); cap "none": uncapped
+        0.0 when G is not above 0.
 
-    Range and sign: 0 to 1, never negative. It is 0 with the close at the low_period-bar low, rises linearly to 1 as
-    the close reaches the ma_period SMA, and stays at 1 above it. It grows with a rise of the close.
+    Defaults (extreme "low", source "extreme", cap "one") give the original output, unchanged:
+    min(1, max(0, (close[t] - L) / (M - L))) when M > L, else 0.
+    Range: cap "one" 0 to 1; cap "none" 0 and up, unbounded above (above 1 past the average). Never negative.
+    "low" grows with a rise, "high" grows with a fall. Graded and continuous in the prices while G > 0.
     Warm-up: max(low_period, ma_period) rows, bar t included.
-    NaN: a NaN low in the last low_period rows or a NaN close in the last ma_period rows gives NaN.
-    Building the component raises for a low_period below 1 or an ma_period below 2.
+    NaN: a NaN among the X values or the closes read gives NaN.
 
-    WHY THIS CANNOT LEAK: it reads only the `low` column of the last low_period rows and the `close` column of the
-    last ma_period rows of data, all at or before bar t (the last row); each is known at its bar's close.
+    WHY THIS CANNOT LEAK: it reads only the last low_period rows of X (low, high or close) and the last
+    ma_period closes, all at or before bar t, the last row of data.
     """
 
     def __init__(self, name="LowToAverageClosedShare", weight=1.0, parameters=None):
@@ -11445,6 +11448,15 @@ class LowToAverageClosedShareComponent(SubStrategyComponent):
         self.ma_period = int(self.parameters.get("ma_period", 200))
         if self.ma_period < 2:
             raise ValueError(f"LowToAverageClosedShareComponent: ma_period must be >= 2, got {self.ma_period}")
+        self.extreme = self.parameters.get("extreme", "low")
+        if self.extreme not in ("low", "high"):
+            raise ValueError(f"LowToAverageClosedShareComponent: extreme must be 'low' or 'high', got {self.extreme!r}")
+        self.source = self.parameters.get("source", "extreme")
+        if self.source not in ("extreme", "close"):
+            raise ValueError(f"LowToAverageClosedShareComponent: source must be 'extreme' or 'close', got {self.source!r}")
+        self.cap = self.parameters.get("cap", "one")
+        if self.cap not in ("one", "none"):
+            raise ValueError(f"LowToAverageClosedShareComponent: cap must be 'one' or 'none', got {self.cap!r}")
         self._raw_value = 0.0
 
     def update(self, data):
@@ -11453,23 +11465,37 @@ class LowToAverageClosedShareComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        closes = data["close"].astype(float).to_numpy()[-self.ma_period:]
-        lows = data["low"].astype(float).to_numpy()[-self.low_period:]
-        if np.isnan(closes).any() or np.isnan(lows).any():
+        close = data["close"].astype(float)
+        if self.source == "close":
+            col = close
+        else:
+            col = data["low" if self.extreme == "low" else "high"].astype(float)
+        win = col.iloc[-self.low_period:].to_numpy(dtype=float)
+        cwin = close.iloc[-self.ma_period:].to_numpy(dtype=float)
+        if np.isnan(win).any() or np.isnan(cwin).any():
             self._raw_value = float("nan")
             self.confidence = 1.0
             return
-        m = float(closes.mean())
-        lo = float(lows.min())
-        c = float(closes[-1])
-        if m > lo:
-            x = (c - lo) / (m - lo)
-            x = min(1.0, max(0.0, x))
+        c = float(cwin[-1])
+        m = float(cwin.mean())
+        if self.extreme == "low":
+            e = float(win.min())
+            gap = m - e
+            num = c - e
         else:
-            x = 0.0
-        self._raw_value = float(x)
+            e = float(win.max())
+            gap = e - m
+            num = e - c
+        if not gap > 0:
+            value = 0.0
+        else:
+            value = max(0.0, num / gap)
+            if self.cap == "one":
+                value = min(1.0, value)
+        self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = {"low": lo, "sma": m, "close": c}
+        self.debug_info = {"extreme_level": e, "average": m, "gap": gap, "extreme": self.extreme,
+                           "source": self.source, "cap": self.cap}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
