@@ -1,0 +1,57 @@
+# Queue (loop)
+
+Every idea written in the run; candidates first, in select_next's order. Spent: 0.46 USD.
+
+| Rank | Idea | Line | Generation | Record | Score | Status |
+|---|---|---|---|---|---|---|
+| 1 | 107-01_light-volume-fall-rebound | step 2 | 0 | 0.2385 | 0.2385 | candidate |
+| 2 | 107-02_deep-thin-fall-rebound | step 2 | 0 | 0.2385 | 0.2385 | candidate |
+| 3 | 103-01.g2.d1.e1_calm-chop-widening-two-day-lift | 7.e | 4 | 0.7534 | 0.1507 | candidate |
+| 4 | 103-01.g2.d1.e2_widened-down-day-lift | 7.e | 4 | 0.7534 | 0.1507 | candidate |
+| 5 | 103-01.g1.b1_range-multiple-lift-more-coins | 7.b | 3 | 0.2348 | 0.0587 | candidate |
+| 6 | 103-01.g2.d1.b1_wide-cluster-more-coins | 7.b | 4 | 0.2348 | 0.047 | candidate |
+| 7 | 103-01.g1.b2.d1.b1_wide-down-day-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
+| 8 | 103-01.g1.b2.d2.b1_wide-day-lift-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
+| 9 | 103-02.g1.d1.e2.b1_calm-chop-width-lift-more-coins | 7.b | 5 | 0.2348 | 0.0391 | candidate |
+| 10 | 077-01.b1.g1_calm-chop-month-rise-carries | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 11 | 103-01.g1.g1_prior-range-multiple-ten-day-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 12 | 103-01.g2.g1_wide-cluster-next-day-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 13 | 061-01.d2.g2_choppy-calm-up-day-continuation | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 14 | 103-01.g1.g2_wide-day-high-close-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 15 | 103-01.g2.g2_calm-chop-volume-surge-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 16 | 103-01.g2.g3_wide-heavy-cluster-lift | 7.g | 3 | 0.1436 | 0.0359 | candidate |
+| 17 | 102-01.c1_hammer-after-short-slide | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 18 | 102-02.c1_long-shadow-five-day-rise | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 19 | 102-01.c2_lower-shadow-next-day-rise | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 20 | 102-02.c2_shadow-after-up-move-rises | 7.c | 1 | 0.0714 | 0.0357 | candidate |
+| 21 | 060-01_calm-chop-rise-continues | 7.g discovery | 4 | 0.1721 | 0.0344 | candidate |
+| 22 | 060-02_calm-chop-rise-late-buildup | 7.g discovery | 4 | 0.1721 | 0.0344 | candidate |
+| 23 | 061-01.g1.d1.d2.d2.b1_calm-breakout-all-coins | 7.b | 6 | 0.2348 | 0.0335 | candidate |
+| 24 | 061-01.g1.d1.d2.d3.b1_calm-big-rise-nearness-graded | 7.b | 6 | 0.2348 | 0.0335 | candidate |
+| 25 | 103-02.g1.d1.b1.g1.b1_calm-chop-wide-day-more-coins | 7.b | 6 | 0.2348 | 0.0335 | candidate |
+| 26 | 059-01.b1.b1.d1.b1.b1.d1.d3_rise-continues-in-upper-chop | 7.d | 8 | 0.2896 | 0.0322 | candidate |
+| 27 | 078-01_choppy-calm-high-close-week-rise | 7.g discovery | 5 | 0.1721 | 0.0287 | candidate |
+| 28 | 103-01.g1.b2.g1_range-multiple-five-day-lift | 7.g | 4 | 0.1436 | 0.0287 | candidate |
+| 29 | 061-01.g1.g2.g2_choppy-calm-day-follow-through | 7.g | 4 | 0.1436 | 0.0287 | candidate |
+| 30 | 078-03_choppy-calm-high-close-later-rise | 7.g discovery | 5 | 0.1721 | 0.0287 | candidate |
+| 31 | 078-06_choppy-calm-low-close-next-bounce | 7.g discovery | 5 | 0.1721 | 0.0287 | candidate |
+| 32 | 059-01.b1.b1.d1.b1.b1.d2.b1_choppy-calm-rise-two-weeks | 7.b | 8 | 0.2348 | 0.0261 | candidate |
+| 33 | 059-01.b1.b1.d1.b1.b1.d3.b1_scaled-rise-second-week | 7.b | 8 | 0.2348 | 0.0261 | candidate |
+| 34 | 103-01.g1.b2.d2.g1_wide-day-three-day-lift | 7.g | 5 | 0.1436 | 0.0239 | candidate |
+| 35 | 067-02.b1.b1.b1.b1.g2_choppy-calm-upside-stretch-continuation | 7.g | 5 | 0.1436 | 0.0239 | candidate |
+| 36 | 103-02.c1_calm-chop-range-swing-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 37 | 103-03.c1_range-ratio-full-gradient | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 38 | 103-02.c2_wide-day-next-day-lift | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 39 | 103-03.c2_range-against-month-gradient | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 40 | 059-01.b1.b1.d1.b1.b1.d1.d2.b1_range-break-rise-one-week | 7.b | 9 | 0.2348 | 0.0235 | candidate |
+| 41 | 058-02.b1.b2.b1.b2.e2.g1_choppy-calm-high-continuation | 7.g | 6 | 0.1436 | 0.0205 | candidate |
+| 42 | 063-01.c1_choppy-calm-deep-dip-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 43 | 077-02.g2.c1_choppy-calm-swing-dip-rebounds | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 44 | 103-01.b1.c1_wide-down-day-lifts | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 45 | 059-01.b1.b1.d1.b1.b1.d3.g1_choppy-calm-immediate-rise-continues | 7.g | 8 | 0.1436 | 0.016 | candidate |
+| 46 | 103-02.g1.d2.c1_wide-down-day-five-day-lift | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 47 | 103-02.g1.d2.c2_outsized-fall-five-day-rebound | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 48 | 058-02.b1.b2.b1.b1.c1_calm-chop-short-range-bottom-rebound | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 49 | 077-01.b1.b1.b2.c1_choppy-calm-swing-scaled-dip-rebounds | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 50 | 103-02.g1.d1.e1.c1_calm-chop-wide-day-two-day-lift | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 51 | 103-02.g1.d1.e1.c2_calm-chop-range-width-five-day-rise | 7.c | 5 | 0.0714 | 0.0119 | candidate |
