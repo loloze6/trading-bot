@@ -141,6 +141,7 @@
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2898 | 0.00 | same period | + | -0.0834 % (-8.03) |
 | 025-02_deeper-fall-bigger-giveback.b1_deeper-fall-bigger-giveback-more-coins.b1_bounce-fades-in-monthly-fall_1d | night4_fallingbounce_run | 1d | 1d | 2898 | 0.00 | new one period ahead | + | -0.0834 % (-7.98) |
 | 058-02.b1.b2.b1.b2.b1.b1_convex-range-edge-continuation_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.00 | same period | + | -0.0841 % (-8.09) |
+| 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.00 | same period | + | -0.0837 % (-8.05) |
 | 034-01.b1_nearness-to-high-10-days_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.00 | new one period ahead | + | -0.0839 % (-8.01) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h | retest_weekend_run | 1h | 1h | 2918 | 0.00 | same period | - | -0.0034 % (-7.51) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.00 | new one period ahead | + | -0.0841 % (-8.02) |

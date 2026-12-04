@@ -136,6 +136,7 @@
 | 011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways.d1_weekend-reversal-in-rising-volatility_1d | retest_monday_run | 1d | 1d | 2898 | 0.00 | new one period behind | - | +0.0151 % (2.01) |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 1d | 2898 | 0.00 | new one period behind | - | +0.0154 % (2.05) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.00 | new one period behind | + | +0.0133 % (1.76) |
+| 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0138 % (1.85) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.00 | new one period behind | - | +0.0153 % (2.03) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.00 | new one period behind | - | +0.0152 % (2.02) |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.00 | new one period behind | - | +0.0148 % (1.97) |

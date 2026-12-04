@@ -291,6 +291,9 @@ def test_rule8_replays_the_two_real_cases_to_the_class_the_hand_resolution_kept(
     data = root / "trading-bot" / "local_data"
     if not have or not list(data.glob("kraken_*USD_1d.csv")):
         pytest.skip("the real cases' commits (a full clone) and the daily bars are needed")
+    if subprocess.run(["git", "merge-base", before, branch], cwd=root, capture_output=True).returncode != 0:
+        pytest.skip(f"no merge base of {before} and {branch} in this clone (a shallow clone): the replay needs their "
+                    f"common history")
     wt = tmp_path / "wt"
     subprocess.run(["git", "worktree", "add", "-q", "--detach", str(wt), before], cwd=root, check=True)
     try:
@@ -314,3 +317,20 @@ def test_rule8_replays_the_two_real_cases_to_the_class_the_hand_resolution_kept(
         assert classing((wt / nm.CLASSING).read_text()) == classing(show(hand, nm.CLASSING))
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=root)
+
+
+def test_the_code_beside_the_versions_is_merged_as_any_file(tmp_path):
+    r = repo(tmp_path)
+    code = f"{nm.VERSIONS[1]}helper/analyse_portfolio.py"
+    g(r, "checkout", "-q", "s1")
+    (r / code).parent.mkdir(parents=True, exist_ok=True)
+    (r / code).write_text("NO_BOX = ('regime not ready', 'regime unknown')\n")
+    (r / f"{nm.VERSIONS[1]}v9").mkdir(parents=True, exist_ok=True)
+    (r / f"{nm.VERSIONS[1]}v9/analysis.md").write_text("the branch's analysis\n")
+    g(r, "add", "-A"); g(r, "commit", "-qm", "code and a version")
+    g(r, "checkout", "-q", "work")
+    assert nm.merge_branch("s1", str(r))[0] == []
+    assert (r / code).read_text() == "NO_BOX = ('regime not ready', 'regime unknown')\n"   # the code is taken
+    assert not (r / f"{nm.VERSIONS[1]}v9/analysis.md").exists()                            # the version is not
+    assert nm.is_version(f"{nm.VERSIONS[0]}v12/portfolio.json") and nm.is_version(f"{nm.VERSIONS[1]}INDEX.md")
+    assert not nm.is_version(f"{nm.VERSIONS[1]}card.md") and not nm.is_version(code)

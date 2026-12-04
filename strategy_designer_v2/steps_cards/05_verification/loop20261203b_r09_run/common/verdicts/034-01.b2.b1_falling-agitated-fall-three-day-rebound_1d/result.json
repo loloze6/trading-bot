@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar forward return minus coin mean 3-bar return on forecast",
+    "value": 0.0012308064063840953,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 2.039352137847848
+    },
+    "threshold": "slope t >= 2 (with supporting check) confirms; t <= -2 rejects; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean of 3-bar return minus coin mean 3-bar return > 0",
+    "value": 0.011624018300690035,
+    "passed": true
+  },
+  "counts": {
+    "cases": 634,
+    "days": 233,
+    "active bars": 2109
+  },
+  "decided_by": "The slope's t is 2 or more, the forecast-weighted mean excess return is above 0, with at least 30 cases.",
+  "reading": "Each case is a falling-and-agitated grid bar (positions 0, 3, 6, ... of each window) with a positive forecast and a full 3-bar forward return inside its window. The coin's mean is taken over all its full 3-bar grid returns in all windows. The slope is a one-variable least-squares fit with an intercept. 'Cases on the same day summed as one piece of evidence' is read as a day-clustered standard error, with the G/(G-1) correction.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2109,
+    "in_regime": 2109,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -41,7 +41,15 @@ BOOKS = f"{REGISTER}/register/books.json"
 INPUTS = (BOOKS, f"{REGISTER}/register/held.json", f"{REGISTER}/register/returns/")   # what the register is built from
 
 
-VERSIONS = (f"{SC}/orchestration/combine/portfolios/", f"{SC}/orchestration/portfolio_analysis/")   # the merge's only
+VERSIONS = (f"{SC}/orchestration/combine/portfolios/", f"{SC}/orchestration/portfolio_analysis/")   # their version folders and INDEX.md:
+# the merge's only (rule 7); the code and cards beside them (portfolio_analysis/helper/, card.md) merge as any file.
+VERSION_SPECS = [x for v in VERSIONS for x in (f":(glob){v}v[0-9]*/**", f"{v}INDEX.md")]
+
+
+def is_version(path):
+    """A file of a portfolio version or of its analysis (rule 7), or their INDEX.md; never the code beside them."""
+    v = next((v for v in VERSIONS if path.startswith(v)), None)
+    return v is not None and bool(re.match(r"(INDEX\.md$|v\d+[a-z]*/)", path[len(v):]))
 SPECS = "trading-bot/tests/built_components/"         # a class's spec: SETTINGS (the defaults first) and its hand computation
 BUILDS = f"{SC}/components/builds/"                   # a class's build record: <Class>/answer.md
 FINAL = ("XLM", "SOL", "DASH", "UNI", "LINK", "FET", "SHIB")   # common/coins.md, the final coins: never read
@@ -453,7 +461,7 @@ def merge_branch(branch, root):
                 else:
                     faults += [f"{COMPONENTS}: {x}" for x in lines]
     for path in conflicted:
-        if path.startswith(VERSIONS):
+        if is_version(path):
             continue                                          # the branch's versions are not taken (below); not read:
                                                               # some are compressed (contributions.csv.gz)
         base, ours, theirs = stage(1, path, root), stage(2, path, root), stage(3, path, root)
@@ -497,9 +505,9 @@ def merge_branch(branch, root):
             continue
         (Path(root) / path).write_text(merged)
         git("add", path, root=root)
-    for prefix in VERSIONS:                                   # this side's versions kept; the branch's added files leave
-        if git("ls-files", "--", prefix, root=root).strip():
-            git("restore", "--source=HEAD", "--staged", "--worktree", "--", prefix, root=root)
+    for spec in VERSION_SPECS:                                # this side's versions kept; the branch's added files leave
+        if git("ls-files", "--", spec, root=root).strip():
+            git("restore", "--source=HEAD", "--staged", "--worktree", "--", spec, root=root)
     if p.returncode and not conflicted:
         faults.append(f"git merge failed: {p.stderr.strip()[:300]}")
     cat = Path(root) / CATALOGUE

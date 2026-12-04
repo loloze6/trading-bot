@@ -118,6 +118,7 @@
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0107 % (0.88) |
 | 031-01.g1.d2_wide-low-close-in-volatile-coins_1d | night6_indecision_run | 1d | 1d | 2779 | 0.01 | new one period ahead | - | +0.0158 % (1.29) |
 | 022-04_signal-weights-carry-forward.b2_volatility-power-turns-around_1d | night3_learned_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0102 % (0.84) |
+| 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 3020 | 0.01 | same period | + | +0.0093 % (0.83) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0099 % (0.81) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0099 % (0.81) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2779 | 0.01 | same period | - | +0.0129 % (1.05) |

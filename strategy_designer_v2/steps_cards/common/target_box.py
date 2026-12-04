@@ -59,10 +59,11 @@ def holds(regime, box_regime):
 
 def theme_note(run, steps=STEPS):
     """The run's direction as part of the brief's theme (common/theme.md, common/direction.md), pasted after the brief
-    wherever a prompt is given one (step 1 for a run, step 2, every step 7 line): the box, then the kinds of idea, each
-    when the run was given it. Empty for a run given neither: the prompt as before."""
+    wherever a prompt is given one (step 1 for a run, step 2, every step 7 line): the box, then the kinds the portfolio
+    lacks (a variety run), then the kinds of idea, each when the run was given it. Empty for a run given none: the
+    prompt as before."""
     d = run_direction(run, steps) or {}
-    return box_note(d) + kinds_note(d.get("kinds"))
+    return box_note(d) + lacking_note(d.get("lacking")) + kinds_note(d.get("kinds"))
 
 
 # The questions a direction may name, in the order of common/idea_category.md, and the section that defines each.
@@ -70,11 +71,17 @@ KIND_QUESTIONS = {"source_of_return": ("source", "Question 2.", "why the idea sh
                   "horizon": ("horizon", "Question 4.", "how long a position is held (its horizon)")}
 
 
+# The questions the kinds the portfolio lacks are read on (common/direction.md, "The kinds the portfolio lacks"): what
+# an idea watches and why it should earn, each value of the standard's fixed list.
+LACKING_QUESTIONS = {"information": ("information", "Question 1.", "what information the idea uses"),
+                     "source_of_return": ("source", "Question 2.", "why the idea should earn (its source of return)")}
+
+
 def category_words(question, steps=STEPS):
     """{value: its business definition}, read from the question's table in common/idea_category.md (the definition
     column only: the prompts get the standard's words, no example)."""
     text = (HERE / "idea_category.md").read_text()          # the definition in force, beside this file
-    sec = text.split("## " + KIND_QUESTIONS[question][1], 1)[1].split("\n## ", 1)[0]
+    sec = text.split("## " + {**KIND_QUESTIONS, **LACKING_QUESTIONS}[question][1], 1)[1].split("\n## ", 1)[0]
     rows = re.findall(r"^\| \*\*(.+?)\*\* \| (.+?) \|", sec, re.M)
     return {v: d.strip() for v, d in rows}
 
@@ -92,6 +99,87 @@ def kinds_note(kinds, steps=STEPS):
             "The ideas tested so far leave these kinds of idea empty where this research looks. They are part of the "
             "brief's theme: every idea you write is of these kinds, for each question named here:\n"
             + "\n".join(lines) + "\n")
+
+
+def lacking_note(lacking, steps=STEPS):
+    """A variety run's part of the theme note (common/direction.md, "A variety run"): the kinds the portfolio lacks,
+    each with its standard definition; empty when the run was given none (a normal run: the note as before)."""
+    lacking = {q: v for q, v in (lacking or {}).items() if v}
+    if not lacking:
+        return ""
+    lines = []
+    for q, vals in lacking.items():
+        words = category_words(q, steps)
+        lines.append(f"- {LACKING_QUESTIONS[q][2]}: " + "; ".join(f"{v} ({words.get(v, '')})" for v in vals))
+    return ("\n[THE KINDS OF IDEA THIS RESEARCH LOOKS FOR: PART OF THE BRIEF'S THEME]\n"
+            "This research looks for ideas of these kinds, which none of the portfolio's strategies has:\n"
+            + "\n".join(lines) + "\n"
+            "They are part of the brief's theme: every idea you write uses one of the information named here, or earns "
+            "for one of the reasons named here.\n")
+
+
+def lacking_kinds(v, steps=STEPS):
+    """The kinds portfolio version `v` lacks (common/direction.md): for questions 1 and 2 of common/idea_category.md,
+    the values of the standard's list that none of its strategies has (a strategy's category, as the portfolio's
+    analysis reads it; a combination such as "price + volume" holds each of its values). {question: [values]}, in the
+    standard's order; a question with none lacking has an empty list."""
+    sys.path.insert(0, str(STEPS / "orchestration" / "portfolio_analysis" / "helper"))
+    import analyse_portfolio as ap
+    import idea_category as IC
+    _, rows, weights = ap.version(str(v), steps)
+    cats = [ap.category_of(rows[k], steps) for k in weights]
+    standard = {"information": IC.INFORMATION, "source_of_return": IC.SOURCES}
+    held = {q: {x for c in cats for x in ap.values(c, q)} for q in standard}
+    return {q: [x for x in vals if x not in held[q]] for q, vals in standard.items()}
+
+
+DATA = STEPS.parents[1] / "trading-bot" / "local_data"
+
+
+def md_table(path, heading):
+    """The rows of the first table under `heading` in a card: [[cell, ...], ...], bold marks removed (the card is the
+    one place the rule's table lives; the code reads it, as category_words reads idea_category.md)."""
+    sec = path.read_text().split(heading, 1)[1]
+    start = next(i for i, l in enumerate(sec.splitlines()) if l.strip().startswith("|"))
+    block = []
+    for l in sec.splitlines()[start:]:
+        if not l.strip().startswith("|"):
+            break
+        block.append([c.strip().strip("*").strip() for c in l.strip().strip("|").split("|")])
+    return block[2:]                                      # without the header and its rule
+
+
+def available_information(data=DATA):
+    """The information the workflow's data provides (common/data_available.md, "The information the data provides"):
+    (the question 1 values, in the standard's order; the columns with values the table does not class)."""
+    import pandas as pd
+    import idea_category as IC
+    classed = {r[0]: r[1] for r in md_table(HERE / "data_available.md", "## The information the data provides")}
+    files = sorted(Path(data).glob("kraken_*.csv"))
+    have, unclassed, assets = set(), set(), set()
+    for f in files:
+        d = pd.read_csv(f)
+        assets.add(f.name.split("_")[1])
+        for c in d.columns:
+            if d[c].notna().any() and not (d[c] == 0).all():
+                (have.add(classed[c]) if c in classed else unclassed.add(c))
+    if len(assets) > 1:
+        have.add("macro and other markets")
+    return [x for x in IC.INFORMATION if x in have], sorted(unclassed)
+
+
+def kept_kinds(lacked, available):
+    """The kinds kept for a variety run (common/direction.md, "Only what the workflow's data can provide"): the lacked
+    information the data provides, and the lacked sources one of whose needed information it provides."""
+    needs = {r[0]: [x.strip() for x in r[1].split(",")] for r in
+             md_table(HERE / "direction.md", "- **Only what the workflow's data can provide**")}
+    return {"information": [x for x in lacked.get("information", []) if x in available],
+            "source_of_return": [x for x in lacked.get("source_of_return", []) if set(needs.get(x, [])) & set(available)]}
+
+
+def lacking_part(lacking):
+    """The kinds lacked as `--target-box` parts ("lacking information: a, b; lacking source: c"); "" when none."""
+    return "; ".join(f"lacking {LACKING_QUESTIONS[q][0]}: {', '.join(v)}" for q, v in (lacking or {}).items() if v)
 
 
 def box_note(box):
@@ -338,8 +426,17 @@ def parse_direction(value):
     sys.path.insert(0, str(HERE))
     import idea_category as IC
     allowed = {"source_of_return": IC.SOURCES, "horizon": IC.HORIZONS}
+    lacked = {"information": IC.INFORMATION, "source_of_return": IC.SOURCES}
     out = {"box": None, "kinds": None}
     for part in filter(None, (x.strip().lower() for x in (value or "").split(";"))):
+        if part.startswith("lacking ") and ":" in part:       # a variety run's kinds (direction.md, "A variety run")
+            head = part.split(":", 1)[0][len("lacking "):].strip()
+            q = next((k for k, (word, _, _) in LACKING_QUESTIONS.items() if head == word), None)
+            vals = [v.strip() for v in part.split(":", 1)[1].split(",") if v.strip()]
+            if not q or not vals or set(vals) - set(lacked[q]):
+                return None
+            out["lacking"] = {**out.get("lacking", {}), q: vals}
+            continue
         if part in ("auto", "auto box", "auto kinds"):
             if part != "auto kinds":
                 out["box"] = "auto"
@@ -371,7 +468,8 @@ def start(run, value, steps=STEPS):
     if want is None:
         sys.exit(f"--target-box: '{value}' is not a direction: 'auto', 'auto box', 'auto kinds', one of the twelve "
                  f"boxes (a regime then a side: 'rising agitated, long'), 'source: <values>', 'horizon: <values>', "
-                 f"parts separated by ';' (common/direction.md)")
+                 f"'lacking information: <values>', 'lacking source: <values>', parts separated by ';' "
+                 f"(common/direction.md)")
     if have is not None:
         box = want["box"] if isinstance(want["box"], tuple) else None
         if box and box != (have.get("regime"), have.get("side")):
@@ -409,6 +507,9 @@ def start(run, value, steps=STEPS):
             out["kinds_from"] = f"none: portfolio {v} has no analysis (orchestration/portfolio_analysis)"
     elif want["kinds"]:
         out["kinds"], out["kinds_from"] = want["kinds"], "the operator"
+    if want.get("lacking"):
+        out["lacking"] = want["lacking"]
+        out["lacking_from"] = "given at the run's launch (the kinds the portfolio lacks, common/direction.md)"
     out = {**out, "at": utc_now()}
     f = box_file(run, steps)
     f.parent.mkdir(parents=True, exist_ok=True)

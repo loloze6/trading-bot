@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move per case (return minus coin's normal 5-bar drift)",
+    "value": -0.0043127804492192005,
+    "statistic": {
+      "name": "t of the mean, cases of a day taken together",
+      "value": -0.3519084796162562
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on forecast at signal bar",
+    "value": -0.002092099435123452,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 87,
+    "cases": 105,
+    "active bars": 353
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.352 (below 1), 87 cases (30 needed).",
+  "reading": "A case is the first bet bar (long forecast rise >= 2 points from its lowest level since the last bet) in each 5-bar grid cell counted from each window's first row, drift is the coin's mean non-overlapping 5-bar return over all its windows, the day-clustered t uses a G/(G-1) correction, and the plan's 'fewer than 30 independent case-days' minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 353,
+    "in_regime": 353,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.352 (below 1), 87 cases (30 needed)",
+    "t_in_idea_direction": -0.3519084796162562,
+    "cases": 87
+  }
+}

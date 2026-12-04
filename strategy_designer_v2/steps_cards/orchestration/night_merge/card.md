@@ -63,8 +63,10 @@ Git merges every file it can. A conflict is resolved by the rule of its file; an
    which first makes a book that is no longer a book of the register leave: `common/regime.md`, "A result of the regime
    in force").
    `held.json` is a decision (the held books): a conflict on it stops the merge.
-7. **The portfolio's versions and their analysis** (`combine/portfolios/`, `portfolio_analysis/`, 2026-12-03): the
-   merge's, never a branch's. A branch's changes there are not taken (this side's files kept, the branch's added files
+7. **The portfolio's versions and their analysis** (the version folders `combine/portfolios/v<N>/`,
+   `portfolio_analysis/v<N>/`, and their `INDEX.md`; 2026-12-03, narrowed 2026-12-04): the merge's, never a branch's.
+   The code and cards beside them (`portfolio_analysis/helper/`, `card.md`) merge as any file: on 2026-12-04 the
+   first, wider rule dropped the integration branch's analysis code (a test then failed) and was narrowed. A branch's changes there are not taken (this side's files kept, the branch's added files
    removed); `update.py`, called after the register's rebuild, builds the version from every candidate merged.
    - For: loop20261203b, every run built its own "v9" on its branch (`run_idea` calls `update.py` after a common
      record), four different v9s; r03's was merged first and the next would conflict on it. A version must be built

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "older-half minus younger-half mean 10-day excess return (split at median stretch age)",
+    "value": 0.005223512915222318,
+    "statistic": {
+      "name": "Welch t",
+      "value": 0.29236154416879606
+    },
+    "threshold": "difference > 0 with Welch t >= 2 to confirm; difference < 0 with Welch t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "older half's mean 10-day excess return above 0",
+    "value": 0.014304450729845928,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 147,
+    "older-half grid cases": 73,
+    "younger-half grid cases": 74
+  },
+  "decided_by": "Inconclusive: the Welch t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.292 (below 1), 73 cases (30 needed).",
+  "reading": "The situation is taken as a recorded stretch_age raw value >= 1 with a positive forecast; cases are regime bars (regime_trend 'falling' and regime_agitation 'agitated') with forecast > 0 at grid positions 0, 10, 20, ... of each window with a 10-bar return inside the window; the coin's mean 10-day return is the mean over all grid points of all its windows; the older half is age strictly above the median of the cases' ages, the younger half age at or below it.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1592,
+    "in_regime": 1592,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.292 (below 1), 73 cases (30 needed)",
+    "t_in_idea_direction": 0.29236154416879606,
+    "cases": 73
+  }
+}

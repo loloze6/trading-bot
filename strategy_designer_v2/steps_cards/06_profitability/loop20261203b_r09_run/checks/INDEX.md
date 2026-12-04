@@ -1,0 +1,7 @@
+034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d: profitable enough [Sharpe 0.9735; Sharpe minus holding's Sharpe 0.5696; Calmar 0.9551]
+103-01.e1_aged-agitated-decline-ten-day-rebound_1d: not profitable enough [Sharpe 0.2278; Sharpe minus holding's Sharpe 0.2765; Calmar -0.05424]
+103-03.e1_falling-agitated-stretch-age-rebound_1d: not profitable enough [Sharpe 0.2278; Sharpe minus holding's Sharpe 0.2765; Calmar -0.05424]
+103-03.e2_aged-decline-rebound-agitated_1d: not profitable enough [Sharpe 0.3303; Sharpe minus holding's Sharpe -0.04764; Calmar 0.1124]
+105-01_fresh-low-agitated-rebound_1d: not profitable enough [Sharpe 0.4649; Sharpe minus holding's Sharpe 0.06101; Calmar 0.2188]
+105-02_fresh-lowest-close-rebound_1d: not profitable enough [Sharpe 0.5051; Sharpe minus holding's Sharpe 0.1012; Calmar 0.2999]
+107-01_climax-volume-fade-rebound_1d: not profitable enough [Sharpe -1.115; Sharpe minus holding's Sharpe -1.518; Calmar -0.4132]
