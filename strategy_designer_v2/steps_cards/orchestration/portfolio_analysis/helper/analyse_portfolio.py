@@ -291,12 +291,25 @@ def direction(need, sup, take, need_from, sup_counts):
     return out
 
 
-def directions(hcd, c, sup, v, weak):
+def recent_half(windows):
+    """The option `recent` (TESTED, not adopted; runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md): the most recent
+    half of the windows, rounded down, at least one (16 of 32: w17-w32)."""
+    w = sorted(windows)
+    return w[len(w) - max(1, len(w) // 2):]
+
+
+def directions(hcd, c, sup, v, weak, recent=False):
     """The direction (common/direction.md, since 2026-12-03): the rule read on every window, the days step 6 judges a
     book on; and beside it, for reading only (never in the score), the same rule read on the weak windows alone (None
-    when no window is weak)."""
+    when no window is weak). `recent`: the option, default False (every window, today's rule): the rule read on the
+    most recent half of the windows (recent_half)."""
     every = sorted(int(w) for w in c.w.unique())
-    d = direction(*money(hcd, c, every), {"version": v, "read_on": "every window", "weak_windows": weak}, sup)
+    if recent:
+        read = recent_half(every)
+        d = direction(*money(hcd, c, read), {"version": v, "read_on": f"the most recent half of the windows (w{read[0]}-w{read[-1]})",
+                                             "weak_windows": weak}, sup)
+    else:
+        d = direction(*money(hcd, c, every), {"version": v, "read_on": "every window", "weak_windows": weak}, sup)
     on_weak = (direction(*money(hcd, c, weak), {"version": v, "read_on": "the weak windows", "weak_windows": weak}, sup)
                if weak else None)
     return d, on_weak
@@ -315,7 +328,7 @@ def holding_by_coin_day(weights, rows, c, wday, weak, records=up.COMMON):
     return hcd
 
 
-def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
+def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON, recent=False):
     """The analysis of version `v` on its common records; with `records` a final group's name (step 12, the final
     test's report), on its final records, parts 1 to 4 only: the supply and the direction steer the next run, and the
     final coins never steer the research (the card, "Output"; combine/card.md, "The final test")."""
@@ -362,7 +375,7 @@ def analyse(v, steps=STEPS, out_dir=None, records=up.COMMON):
         s["category"] = category_of(s, steps)
     tried = tried_ideas(steps)
     sup = supply(tried, strategies, set(weights))
-    d, on_weak = directions(res["holding_coin_days"], c, sup, v, weak)
+    d, on_weak = directions(res["holding_coin_days"], c, sup, v, weak, recent)
     res.update({"supply": sup, "direction": d, "on_weak_windows": on_weak, "tried": len(tried),
                 "tried_no_regime": sum(1 for x in tried if not x["regime"]),
                 "tried_no_side": sum(1 for x in tried if x["regime"] and not x["side"])})

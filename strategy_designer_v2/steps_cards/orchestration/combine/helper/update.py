@@ -204,14 +204,17 @@ def write_index_line(name, line):
     cb.write_atomic(idx, "\n".join(lines) + "\n")
 
 
-def select(keys, rows, data=bx.DATA, c=None):
+def select(keys, rows, data=bx.DATA, c=None, fit=False):
     """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
-    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
+    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more.
+    `fit`: the option "it raises the portfolio's Sharpe" (combine.fit_filter on the common records), default False:
+    today's rules (TESTED, not adopted: runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md)."""
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
         return c, {}, {}, {}, [f"not admitted (no record on this machine): {k}" for k in keys]
-    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data)))
+    f = (lambda chosen, boxes: cb.fit_filter(chosen, boxes, rows, COMMON)) if fit else None
+    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data), fit=f))
 
 
 def build(name, keys, rows, data=bx.DATA):

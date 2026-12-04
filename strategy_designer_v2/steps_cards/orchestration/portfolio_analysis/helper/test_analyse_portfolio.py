@@ -187,3 +187,17 @@ def test_every_window_the_ties_and_the_all_negative_case_as_before():
     d, _ = A.directions(hcd, c, [], "vX", [])
     assert [(r["regime"], r["side"], r["need"], r["score"]) for r in d["table"][:2]] == [
         ("choppy calm", "long", 6.0, 5.0), ("rising calm", "long", 5.0, 5.0)]
+
+
+# --- the option `recent` (TESTED on a night branch, not adopted: runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md) ---
+
+def test_the_option_recent_reads_the_most_recent_half_of_the_windows_and_is_off_by_default():
+    assert A.recent_half(range(1, 33)) == list(range(17, 33)) and A.recent_half(range(1, 19)) == list(range(10, 19))
+    assert A.recent_half([3]) == [3] and A.recent_half([1, 2, 3]) == [3]
+    hcd, c = drift_portfolio()                                            # windows 1, 2, 3: the recent half is w3
+    d, _ = A.directions(hcd, c, [], "vX", [2])
+    assert d == A.directions(hcd, c, [], "vX", [2], recent=False)[0]      # the default is today's rule
+    r, _ = A.directions(hcd, c, [], "vX", [2], recent=True)
+    top = r["table"][0]                                                   # w3 alone: rising agitated long +10, took 0
+    assert (r["regime"], r["side"], top["need"], top["supply"]) == ("rising agitated", "long", 10.0, 0.0)
+    assert r["need_from"]["read_on"] == "the most recent half of the windows (w3-w3)"

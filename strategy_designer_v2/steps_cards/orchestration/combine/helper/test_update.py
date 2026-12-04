@@ -449,3 +449,33 @@ def test_a_version_without_rules_was_built_by_the_rules_before(world):
     assert up.last_list() == ("v7", [k], up.RULES_BEFORE) and up.RULES_BEFORE != up.RULES
     name, _ = up.update(world["data"])
     assert name == "v8"
+
+
+# --- the option `fit` (TESTED on a night branch, not adopted: runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md) ---
+
+def test_the_option_fit_refuses_a_strategy_that_cannot_raise_the_sharpe_whatever_the_order(monkeypatch):
+    """The textbook condition: a strategy enters only if its Sharpe is above its correlation with the portfolio of the
+    others times that portfolio's Sharpe. c is a weaker copy of a (high correlation, lower Sharpe): refused; a and b,
+    independent and earning, kept; the same set whatever the order; off by default."""
+    rng = np.random.default_rng(3)
+    days = pd.date_range("2020-01-01", periods=1000, freq="D")
+    a = 0.002 + 0.01 * rng.standard_normal(1000)
+    b = 0.002 + 0.01 * rng.standard_normal(1000)
+    c = a - 0.0015 + 0.003 * rng.standard_normal(1000)
+    series = {"a": a, "b": b, "c": c}
+    idx = pd.MultiIndex.from_product([days, ["X"]], names=["day", "coin"])
+    monkeypatch.setattr(cb, "coin_returns", lambda r, records="": pd.DataFrame({"ret": series[r["key"]], "position": 1.0}, index=idx))
+    rows = {k: {"key": k} for k in series}
+    boxes = {k: [("rising calm", "long")] for k in series}
+    kept, log = cb.fit_filter(["a", "b", "c"], boxes, rows)
+    assert kept == ["a", "b"] and len(log) == 1 and log[0].endswith(": c") and "raise the Sharpe" in log[0]
+    assert cb.fit_filter(["c", "b", "a"], boxes, rows)[0] == ["b", "a"]                # the same set, its order kept
+    assert cb.rule5({"a": [1, 2], "b": [2], "c": [3]}) == {"a": 0.5, "b": 0.5, "c": 1.0}
+    books = [{"key": k, "run": "r", "id": k, "kind": "paying", "made_utc": f"2026-11-0{i}"} for i, k in enumerate("abc", 1)]
+    cells = pd.DataFrame([{"key": k, "regime": "rising calm", "box_side": "long", "in_boxes": True, "return": 0.001,
+                           "return_in_boxes": 0.001} for k in "abc"])
+    w, *_ = cb.choose(books, cells, related=lambda *x: False, step5=lambda r: "confirmed")
+    assert w == {k: 1 / 3 for k in "abc"}                                           # off by default: today's rules
+    w, _, crowd, log = cb.choose(books, cells, related=lambda *x: False, step5=lambda r: "confirmed",
+                                 fit=lambda ch, bxs: cb.fit_filter(ch, bxs, rows))
+    assert w == {"a": 0.5, "b": 0.5} and crowd == {("rising calm", "long"): 2}     # rule 5 on the set left

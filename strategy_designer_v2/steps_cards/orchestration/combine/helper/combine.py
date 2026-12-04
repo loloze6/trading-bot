@@ -77,12 +77,14 @@ def common_step5(r):
     return (json.loads(f.read_text()).get("step5") or {}).get("status") if f.exists() else None
 
 
-def choose(books, cells, related=None, step5=None):
+def choose(books, cells, related=None, step5=None, fit=None):
     """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, earning in every box it is placed
     in), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
     tells whether two books are the same bet on the days of `regimes` (default: on their research records; update.py
     passes their common records'). `step5(row)`: step 5's answer on the common record (default: common_step5). Rule 3
-    (one per family) was dropped (the operator, 2026-12-01; the card's decisions)."""
+    (one per family) was dropped (the operator, 2026-12-01; the card's decisions). `fit(chosen, boxes)`: an option,
+    default None (today's rules): after rule 4, (the strategies kept, lines for the log), e.g. fit_filter (TESTED on a
+    night branch, not adopted: runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md)."""
     rows = {r["key"]: r for r in books}
     related = related_on(rows) if related is None else related
     step5 = common_step5 if step5 is None else step5
@@ -110,12 +112,59 @@ def choose(books, cells, related=None, step5=None):
             log.append(f"related to {clash} in a shared box: {k}")
         else:
             chosen.append(k)
+    if fit is not None:
+        chosen, more = fit(chosen, {k: boxes[k] for k in chosen})
+        log += more
     crowd = {}
     for k in chosen:
         for b in boxes[k]:
             crowd[b] = crowd.get(b, 0) + 1
     weights = {k: 1 / max(crowd[b] for b in boxes[k]) for k in chosen}
     return weights, {k: boxes[k] for k in chosen}, crowd, log
+
+
+def rule5(boxes):
+    """Rule 5's weights on a set of strategies {key: its boxes}: 1 / the count of its most crowded box."""
+    crowd = {}
+    for bs in boxes.values():
+        for b in bs:
+            crowd[b] = crowd.get(b, 0) + 1
+    return {k: 1 / max(crowd[b] for b in bs) for k, bs in boxes.items()}
+
+
+def fit_filter(chosen, boxes, rows, records="", days=None):
+    """The option `fit` (TESTED, not adopted; runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md): a strategy enters
+    only if it raises the portfolio's Sharpe, the textbook condition: its Sharpe above its correlation with the
+    portfolio of the others times that portfolio's Sharpe. The others: the rest of the set at rule 5's weights
+    recomputed on it, rule 6's daily return; the strategy alone: the mean over its coins of the day, weight 1; both on
+    the days both have a return (and, with `days`, a function of a DatetimeIndex giving a mask, only those read).
+    No order effect: every member's margin (Sharpe - correlation x the others' Sharpe) is read against the others; the
+    one with the lowest margin at or under 0 is refused (a tie by key), the margins read again on the set left, until
+    every member passes. (the strategies kept, in their order; lines for the log)."""
+    R = {}
+    for k in chosen:
+        cr = coin_returns(rows[k], records)
+        if cr is not None:
+            R[k] = cr[~cr.index.duplicated()].ret
+    R = pd.DataFrame(R)
+    alone = {k: R[k].dropna().groupby(level="day").mean() for k in R}
+    sr = lambda x: x.mean() / x.std() * np.sqrt(365)
+    kept, log = [k for k in chosen if k in R], []
+    while len(kept) > 1:
+        margin = {}
+        for k in kept:
+            w = rule5({o: boxes[o] for o in kept if o != k})
+            others = (R[list(w)] * pd.Series(w)).sum(axis=1, min_count=1).dropna().groupby(level="day").mean()
+            j = pd.concat([alone[k], others], axis=1, join="inner").dropna()
+            if days is not None:
+                j = j[days(j.index)]
+            margin[k] = (sr(j.iloc[:, 0]) - j.corr().iloc[0, 1] * sr(j.iloc[:, 1])) if len(j) > 2 else np.nan
+        worst = min(kept, key=lambda k: (np.nan_to_num(margin[k], nan=-np.inf), k))
+        if margin[worst] > 0:
+            break
+        kept.remove(worst)
+        log.append(f"not admitted (does not raise the Sharpe of the others: margin {margin[worst]:.3f}): {worst}")
+    return [k for k in chosen if k in kept], log
 
 
 def coin_returns(r, records=""):
