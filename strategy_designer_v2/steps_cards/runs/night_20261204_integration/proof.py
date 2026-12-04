@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 HERE = Path(__file__).resolve().parent
 before, after = Path(sys.argv[1]), Path(sys.argv[2])
-NO_BOX = ("no box, warm-up", "no box, unsettled")
+NO_BOX = ("regime not ready", "regime unknown")
 L = ["# The proof: v8 and v13 rebuilt before and after the integration", "",
      "| Version | Files | Identical, byte for byte | Differing |", "|---|---|---|---|"]
 detail = []

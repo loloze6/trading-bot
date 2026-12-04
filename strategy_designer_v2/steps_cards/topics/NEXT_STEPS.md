@@ -78,7 +78,7 @@ card; one now only confirmed, 006-04.g1, is out by rule 2).
 |---|---|---|---|
 | Fix 1: a decision reads the unrounded number; rounding only in a file (5 places in combine: rule 2, step 11's `ready`, step 12's bar) | **DONE** (on the working branch by its merge) | adopted | `runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md` |
 | Fix 2: a box's need reads the coin's daily regime, whatever books the version holds (`common/direction.md`) | **DONE** (idem) | adopted | `runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md` |
-| A25 (a): "no box" split into warm-up and unsettled in the analysis (reporting; `common/contribution.md`) | **DONE** (idem; the standard, not an option) | adopted | `runs/NIGHT_TEST_ENTRY_DAY_BOX_RUN.md`, `runs/NIGHT_READINGS_A25_B28_RUN.md` |
+| A25 (a): "no box" split into "regime not ready" and "regime unknown" in the analysis (reporting; `common/contribution.md`) | **DONE** (idem; the standard, not an option) | adopted | `runs/NIGHT_TEST_ENTRY_DAY_BOX_RUN.md`, `runs/NIGHT_READINGS_A25_B28_RUN.md` |
 | A25 (c): an entry day in the box of the position it opens | closed | rejected (no gain; 5 of 14 windows out of sample; its code not brought) | `runs/NIGHT_TEST_ENTRY_DAY_BOX_RUN.md` |
 | Rule 5 "box of the day" | closed | rejected (the operator, 2026-12-03; option removed, record kept) | `runs/RULE5_BOX_OF_THE_DAY_RUN.md` |
 | Admission gain test ("does the portfolio do better without it?") | closed | rejected: no rule (worse out of sample: 3 to 6 of 14 windows) | `runs/NIGHT_ADMISSION_GAIN_RUN.md` |

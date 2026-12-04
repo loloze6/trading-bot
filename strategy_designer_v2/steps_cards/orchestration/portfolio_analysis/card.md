@@ -42,8 +42,8 @@ One analysis per portfolio version, `portfolio_analysis/<v>/` (Storage), with si
 1. **By period:** each window's Sharpe and Calmar against step 6's bars (read from its rule), return, sum of daily
    returns, compounding gap, holding's return, Sharpe minus holding's, deepest fall, days; the weak windows and weak
    stretches by the rule (`../../common/period.md`); every window ranked from the weakest; the years as names.
-2. **By box:** the contribution (`../../common/contribution.md`) of each of the 12 boxes, plus "no box, warm-up",
-   "no box, unsettled" (`contribution.md`, "No box: warm-up or unsettled"; since 2026-12-04) and "no position at the close", over all windows and over the weak windows; holding's mean daily return by regime beside.
+2. **By box:** the contribution (`../../common/contribution.md`) of each of the 12 boxes, plus "regime not ready",
+   "regime unknown" (`contribution.md`, "No box: regime not ready or regime unknown"; since 2026-12-04) and "no position at the close", over all windows and over the weak windows; holding's mean daily return by regime beside.
 3. **By category:** the contribution by source of return and by horizon (the two questions that went with results in
    B21, `../../runs/B21_RUN.md`), first; information, compared with, method, and the signal's form shown after.
 4. **The crossings:** period x box, period x category, box x category. Each cell: the contribution, the number of

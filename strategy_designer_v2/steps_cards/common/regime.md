@@ -27,8 +27,14 @@ A regime has two elements, each read from the coin's own bars:
 |---|---|---|
 | **The trend** | the trend regime | **rising** (a bull market), **falling** (a bear market), **choppy** (a sideways market: no direction) |
 | **The agitation** | the volatility regime | **calm** (low volatility), **agitated** (high volatility) |
-And one state for both: **unknown**, when the bars cannot say which state the coin is in (not enough history, or an
-agitation that has not settled). In an unknown regime a strategy written for a regime holds no position.
+And two states for both, when the bars cannot say which state the coin is in (named by the operator, 2026-12-04):
+- **regime not ready**: the coin has fewer bars of history than the rule needs (the trend's 220 days, the agitation's
+  475: `regime.history_bars`).
+- **regime unknown**: the history is enough but the rule cannot say: the agitation has not settled (its 90-day swing
+  has crossed its past year's median within the last 20 days).
+In either, a strategy written for a regime holds no position. The records' columns and the code write both as one
+value, `unknown` (`regime.UNKNOWN`: "no regime at this bar"); the analysis tells them apart by the coin's history
+(`contribution.md`, "No box: regime not ready or regime unknown").
 How long "lasting" is depends on the trading timeframe: a regime is long against the trades made in it (weeks or
 months when trading daily bars; it could be a day when trading hourly bars). The definition gives no duration; the
 rule does, for the bar size it is written for. We start with daily bars.
@@ -57,7 +63,8 @@ One mechanism for both elements: **a state counts once it has held 20 days in a 
 | | choppy | otherwise: the close has crossed its 200-day mean within the last 20 days |
 | The agitation | agitated | the 90-day swing above its past year's median for the last 20 days in a row |
 | | calm | the 90-day swing under its past year's median for the last 20 days in a row |
-| Both | unknown | not enough history (220 days for the trend, 475 for the agitation); or the swing has crossed its median within the last 20 days |
+| Both | regime not ready | not enough history (220 days for the trend, 475 for the agitation) |
+| | regime unknown | the history is enough, and the swing has crossed its median within the last 20 days |
 Why this rule (`runs/REGIME_PICTURE_RUN.md`, two rounds, no return read; 25 coins, 2016 on):
 | | A period lasts (median) | Changes per coin and year | Periods for a ten-year coin |
 |---|---|---|---|
@@ -85,7 +92,7 @@ writes the idea's forecast as if the regime were not there; the code keeps the b
 An element the idea does not name is not built. Each condition the bar does not meet is a veto of the regime detector
 that sends the bar to a regime slot with no position (the bot's four regime slots are not changed); inside the regime
 the config's own slots and forecast apply unchanged. Before the detector has its history (220 days for the trend, 475
-for the agitation) it is not ready and no position is held: the unknown regime.
+for the agitation) it is not ready and no position is held: regime not ready.
 
 ## The regime's contract: how a regime travels through the steps
 (Asked by the operator on 2026-11-30, from `runs/REGIME_RETEST_RUN.md`, "Found during the run": step 5's programs each
@@ -160,7 +167,7 @@ from its settings), the label in force judged by itself. "Really in the regime" 
 label known at the close cannot judge itself.
 | Word | What it is |
 |---|---|
-| **The later verdict of a bar's label**, per element | **held**: the state the rule gives at the bar 19 bars later (its 20 closes from the bar on; 19 days on daily bars, the lengths multiplied by the bars per day otherwise) is the label's; **late**: another state (an agitation still unsettled then, "unknown", is another state); **undetermined**: the label is unknown, or no bar that far is read (the last 19 days of a record) |
+| **The later verdict of a bar's label**, per element | **held**: the state the rule gives at the bar 19 bars later (its 20 closes from the bar on; 19 days on daily bars, the lengths multiplied by the bars per day otherwise) is the label's; **late**: another state (an agitation still unsettled then, regime unknown, is another state); **undetermined**: the label is `unknown` (regime not ready or regime unknown), or no bar that far is read (the last 19 days of a record) |
 | **The elements** | the trend and the agitation, each judged the same way; **the box's label** (both elements, the combined regime): late when either element is late, else undetermined when either is, else held |
 | **A coin-day's label** | the coin's regime at the previous close, as a contribution's box reads it (`contribution.md`): the label the position that earned the day was held under |
 | **The regime's part / the strategy's part** of a result | its net (points, a sum of contributions) on the coin-days whose label was late / held, each with one standard error read by day (the day's contributions summed; positions held several days make it too small: a floor) |
@@ -236,7 +243,7 @@ written by step 4 at the end of the backtest's `run.md` and in `regime_measures.
 boxes read them) and each coin's daily regime that day; per element (the trend, the agitation, the combined regime):
 | Measure | What it says |
 |---|---|
-| Time in each regime | the share of the record's coin-days in each state, unknown included |
+| Time in each regime | the share of the record's coin-days in each state, `unknown` (regime not ready or regime unknown) included |
 | How long a regime lasts | the median and the mean length of a state's periods, in days, cut at the windows' edges; the number of periods |
 | False changes | the share of changes followed by a change back within the rule's holding length (20 days) |
 | The strategy in each regime | its days in a position and its mean return a day there (the next day's return of the position held at the close) |
@@ -262,7 +269,7 @@ gate, no verdict. On bars other than daily, the measures read the record's colum
   (`books.json`, field `side`; 2026-11-25, next steps 1t).
 - **A box:** a combined regime and a side (long or short): twelve boxes. **A strategy's presence in a box:** the share
   of its coin-days in a position that fall in that box (the coin's own regime that day, the position's sign; a day
-  whose regime is unknown is in no box). **Its times the market:** that presence divided by the market's own share of
+  with no regime, not ready or unknown, is in no box). **Its times the market:** that presence divided by the market's own share of
   the regime over the same coins and dates (about 1: it does not choose that market; well above 1: it does). Used by
   the combination step (`orchestration/combine/card.md`).
 - **The days of a shared box** (operator, 2026-12-01; the combination's rule 4): two strategies placed in the same box

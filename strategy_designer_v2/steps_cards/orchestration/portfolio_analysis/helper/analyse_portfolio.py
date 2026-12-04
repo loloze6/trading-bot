@@ -41,10 +41,11 @@ import addition as ad  # noqa: E402  (the windows, as `addition` reads them)
 
 RULE = STEPS / "06_profitability" / "helper" / "rule.yaml"
 SIDES = ("long", "short")
-# "no box" by its cause (common/contribution.md, "No box: warm-up or unsettled"; reporting only, no rule reads it)
-WARM_UP, UNSETTLED, NO_POSITION = "no box, warm-up", "no box, unsettled", "no position at the close"
-NO_BOX = (WARM_UP, UNSETTLED)
-GROUPS = [f"{p} {s}" for p in REGIMES for s in SIDES] + [WARM_UP, UNSETTLED, NO_POSITION]
+# "no box" by its cause (common/contribution.md, "No box: regime not ready or regime unknown"; common/regime.md's
+# words; reporting only, no rule reads it)
+NOT_READY, UNKNOWN, NO_POSITION = "regime not ready", "regime unknown", "no position at the close"
+NO_BOX = (NOT_READY, UNKNOWN)
+GROUPS = [f"{p} {s}" for p in REGIMES for s in SIDES] + [NOT_READY, UNKNOWN, NO_POSITION]
 FULL_HISTORY_DAYS = R.history_bars("rising calm")   # the regime's full history, in days (475: the agitation's 90 + 1 + 365 + 20 - 1)
 QUESTIONS = ["source_of_return", "horizon", "information", "compared_with", "method", "signal_form"]
 FIRST = ["source_of_return", "horizon"]               # the two questions that went with results in B21, read first
@@ -138,8 +139,8 @@ def first_day(coin, bar, cache={}):
 def weighted(books):
     """The contributions of books given as {key: (weight, record_coin_days)}: a portfolio version's, or one record
     alone (weight 1: a portfolio of that strategy alone, its N_d the coins it has a return on that day).
-    A coin-day in no box is "warm-up" when the coin's price history at the previous close, in the price file of the
-    record's bar size, is shorter than the regime's full history (FULL_HISTORY_DAYS), "unsettled" otherwise
+    A coin-day in no box is "regime not ready" when the coin's price history at the previous close, in the price file of the
+    record's bar size, is shorter than the regime's full history (FULL_HISTORY_DAYS), "regime unknown" otherwise
     (common/contribution.md)."""
     parts = []
     for k, (w, b) in books.items():
@@ -149,7 +150,7 @@ def weighted(books):
         side = np.where(b.prev_position > 1e-9, "long", np.where(b.prev_position < -1e-9, "short", ""))
         first = pd.Series([first_day(c, x) for c, x in zip(b.coin, b.bar)], index=b.index)
         at = b.day - pd.Timedelta(days=1)                        # the close the box is read at
-        nobox = np.where((at - first).dt.days + 1 < FULL_HISTORY_DAYS, WARM_UP, UNSETTLED)
+        nobox = np.where((at - first).dt.days + 1 < FULL_HISTORY_DAYS, NOT_READY, UNKNOWN)
         b["group"] = np.where(b.regime.isna(), nobox, np.where(side == "", NO_POSITION, b.regime.astype(str) + " " + side))
         b["wr"] = w * b.ret
         parts.append(b[["key", "coin", "day", "w", "group", "wr", "regime"]])

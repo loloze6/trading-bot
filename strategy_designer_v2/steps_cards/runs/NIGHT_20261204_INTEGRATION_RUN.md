@@ -10,14 +10,14 @@ merged into the working branch (a campaign runs on it): the designer merges thro
 | # | Outcome | Shown by |
 |---|---|---|
 | P1 | v8 and v13 (the latest) rebuilt with the branch: `boxes.csv`, `portfolio.json`, `measures.json` and the analysis's `periods.csv`, `supply.csv`, `direction.json` identical byte for byte (fix 1 flips nothing; fix 2 moves no need on v8 to v13: their first book on each coin-day is a daily one) | `night_20261204_integration/proof.md` |
-| P2 | Only the analysis's `contributions.csv.gz` and `analysis.md` differ, by (a) alone: "no box" becomes "no box, warm-up" and "no box, unsettled", the same coin-days and money, every other row the same | the same |
+| P2 | Only the analysis's `contributions.csv.gz` and `analysis.md` differ, by (a) alone: "no box" becomes "regime not ready" and "regime unknown", the same coin-days and money, every other row the same | the same |
 | P3 | The cards' tests pass | pytest, pinned venv |
 
 ## What was brought, from where
 | Branch (its top) | Brought | Not brought |
 |---|---|---|
 | `night-fix-rounding-regime-source` (c0d75cde256) | **fix 1** (a decision reads the unrounded number; rounding only in a file: `boxes.table` / `for_file` / `shown`, `combine.sharpe`; 5 places), **fix 2** (the need reads the coin's daily regime, `boxes.daily_regimes`); their tests; wording in `common/direction.md`, the combine and analysis cards, now "adopted 2026-12-04"; the run file and folder (final state: the two 0.65 MB tables it committed then removed are not in this branch's history) | its branch history (files taken at the final state, one commit) |
-| `night-test-entry-day-box` (48b066d7436) | **(a) as the standard**, not an option: one rule in `common/contribution.md` ("No box: warm-up or unsettled"), two groups in place of "no box" in `analyse_portfolio.py` (one more column in the analysis's window table); `regime_or_strategy.py` reads both as no box; the full history from `regime.history_bars` (475 days) rather than a number written in; the run file and folder | **(c)** (an entry day in the box it opens): rejected, its code (`read_book(entry_day)`, `cells`/`select`'s pass-through, `weighted`'s branch, `close_regime`, the CLI flags) and its test not brought |
+| `night-test-entry-day-box` (48b066d7436) | **(a) as the standard**, not an option: one rule in `common/contribution.md` ("No box: regime not ready or regime unknown"), two groups in place of "no box" in `analyse_portfolio.py` (one more column in the analysis's window table); `regime_or_strategy.py` reads both as no box; the full history from `regime.history_bars` (475 days) rather than a number written in; the run file and folder | **(c)** (an entry day in the box it opens): rejected, its code (`read_book(entry_day)`, `cells`/`select`'s pass-through, `weighted`'s branch, `close_regime`, the CLI flags) and its test not brought |
 | `rule5-box-of-the-day` (e4b0d384930) | the combine card's decision row, the run file and folder, the INDEX line | (the option was already removed there) |
 | `night-measure-admission-gain`, `night-measure-long-short-mix`, `night-reading-loop-aim`, `night-readings-a25-b28`, `night-test-admission-sharpe-direction` | run files, run folders, INDEX lines | every code change of `night-test-admission-sharpe-direction` (options `fit` / `fit_filter` and `recent` / `recent_half`, their tests): both rejected |
 Scripts in a run folder that need a removed option say on which commit they ran (6: `night_fix_rounding_regime_source/
@@ -35,8 +35,8 @@ working branch's code (7f105b2602e: the five helpers put back, then restored) an
 | v13 (17 books, Sharpe 2.173 both) | 8 | 6 | the same two |
 The differences, all from (a):
 - `contributions.csv.gz`: every row outside "no box" identical; "no box" split, the same coin-days and money by
-  window, book and category (to the file's rounding, 1e-8): v8 67.30 points over 180,253 coin-days = warm-up 32.91 +
-  unsettled 34.38; v13 67.29 over 193,715 = 32.91 + 34.37 (the night test's v8: 32.9 / 34.4).
+  window, book and category (to the file's rounding, 1e-8): v8 67.30 points over 180,253 coin-days = regime not ready 32.91 +
+  regime unknown 34.38; v13 67.29 over 193,715 = 32.91 + 34.37 (the night test's v8: 32.9 / 34.4).
 - `analysis.md`: the "no box" line becomes two in each box table (6 lines more), and the table by window and group gets
   one column more (its 33 rows rewritten, values unchanged).
 **Outcomes: P1 and P2.** Fix 2 moves nothing on v8 and v13 (`direction.json`, `supply.csv` identical); fix 1 flips
@@ -58,3 +58,21 @@ nothing (`boxes.csv`, `portfolio.json`, `measures.json` identical).
 Not done: v8 to v13's stored analyses in `portfolio_analysis/<v>/` are not rewritten here (they still say "no box");
 the next analysis written by `combine/update.py` after the merge carries the split. Rewriting them is one command per
 version, the designer's or the operator's call.
+
+## The names (the operator, 2026-12-04, relayed by the designer)
+The two groups were first written "no box, warm-up" and "no box, unsettled"; the operator named them **"regime not
+ready"** (fewer bars of history than the regime's rule needs) and **"regime unknown"** (the history is enough, the
+agitation has not settled). Renamed in `common/contribution.md`, `analyse_portfolio.py` (`NOT_READY`, `UNKNOWN`,
+`NO_BOX`; `regime_or_strategy.py` reads the tuple `NO_BOX`, no change there), its test, the analysis card,
+`NEXT_STEPS.md` and this file. **No rule changed**: the split is still at the regime's full history, 475 days.
+`common/regime.md`, "What a regime is": the single "unknown" state is now the two words, one sentence each (a strategy
+written for a regime holds no position in either), and the table's "Both" row is two rows.
+**Every place that reads "unknown", checked** (names only changed):
+| Place | What "unknown" means there | Changed |
+|---|---|---|
+| `regime.py` (`UNKNOWN`, the states, `bar_states`, the later verdict), `combine/helper/boxes.py` (`day_regimes`, `daily_regimes`), `analyse_portfolio.py` (no regime: "no box") | the one value the records' columns and the code write for "no regime at this bar", either cause | no: a stored value of every record; `regime.md` now says the value covers both words |
+| `regime.md`: the later verdict ("an agitation still unsettled then"), time in each regime, a box's presence | the value `unknown` / no regime | wording: "regime unknown" where only an unsettled agitation is meant; "`unknown` (regime not ready or regime unknown)" where both are |
+| `contribution.md`, "no box" | no regime that day | wording: "regime not ready or regime unknown" |
+| `backtest_record.md` (the columns' values) | the column value `unknown` | no (the value's name) |
+| `target_box.md`, `earlier_idea_sides.py`, `ideas_similarities_check.py` | an idea's **side** unknown: another notion | no |
+**Proof:** v8 and v13 rebuilt again with the names: against the earlier rebuild, RENAME_LINE

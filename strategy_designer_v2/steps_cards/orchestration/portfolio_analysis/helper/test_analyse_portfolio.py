@@ -24,7 +24,7 @@ def test_contributions_add_up_to_the_portfolio_and_fall_in_a_box(world, monkeypa
     assert abs(c.contribution.sum() - port.sum()) < 1e-12
     by_day = c.groupby("day").contribution.sum()
     assert np.allclose(by_day.reindex(port.index).to_numpy(), port.to_numpy())
-    assert set(c.group) <= set(A.GROUPS) and A.WARM_UP in set(c.group)             # the first 475 days: no regime
+    assert set(c.group) <= set(A.GROUPS) and A.NOT_READY in set(c.group)             # the first 475 days: no regime
     assert all(g.endswith(" long") for g in set(c.group) - set(A.NO_BOX))           # every position is long
     d = pd.read_csv(world["data"] / "kraken_AUSD_1d.csv")                          # the rule, on the coin's own file
     reg = A.bx.R.coin_regime(pd.Series(d.close.to_numpy(), index=pd.to_datetime(d.timestamp))).regime
@@ -87,7 +87,7 @@ def hand_portfolio(rows):
         day = DAY + pd.Timedelta(days=k)
         hcd.append({"coin": coin, "day": day, "hold": hold, "regime": regime, "w": w})
         for key, wr, side, src, hor in books:
-            g = A.UNSETTLED if regime is None else (A.NO_POSITION if side is None else f"{regime} {side}")
+            g = A.UNKNOWN if regime is None else (A.NO_POSITION if side is None else f"{regime} {side}")
             c.append({"key": key, "coin": coin, "day": day, "w": w, "group": g, "wr": wr, "regime": regime,
                       "source_of_return": src, "horizon": hor})
     c = pd.DataFrame(c)
@@ -189,10 +189,10 @@ def test_every_window_the_ties_and_the_all_negative_case_as_before():
         ("choppy calm", "long", 6.0, 5.0), ("rising calm", "long", 5.0, 5.0)]
 
 
-def test_no_box_is_warm_up_while_the_coin_lacks_the_regimes_full_history_and_unsettled_after(world, monkeypatch):
-    """common/contribution.md, "No box: warm-up or unsettled" (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md, (a); the operator,
-    2026-12-04): a coin-day in no box is warm-up while the coin's history at the previous close is shorter than the
-    regime's full history (475 days), unsettled after; the sums are unchanged."""
+def test_no_box_is_regime_not_ready_while_the_coin_lacks_the_regimes_full_history_and_regime_unknown_after(world, monkeypatch):
+    """common/contribution.md, "No box: regime not ready or regime unknown" (NIGHT_TEST_ENTRY_DAY_BOX_RUN.md, (a); the operator,
+    2026-12-04): a coin-day in no box is regime not ready while the coin's history at the previous close is shorter than the
+    regime's full history (475 days), regime unknown after; the sums are unchanged."""
     a = add_book(world, 1)
     rows = {r["key"]: r for r in A.json.loads((world["reg"] / "books.json").read_text())}
     monkeypatch.setattr(A.bx, "DATA", world["data"])
@@ -201,7 +201,7 @@ def test_no_box_is_warm_up_while_the_coin_lacks_the_regimes_full_history_and_uns
     first = pd.to_datetime(pd.read_csv(world["data"] / "kraken_AUSD_1d.csv").timestamp).min().normalize()
     nb = c[(c.coin == "AUSD") & c.group.isin(A.NO_BOX)]
     age = (nb.day - pd.Timedelta(days=1) - first).dt.days + 1
-    assert ((age < 475) == (nb.group == A.WARM_UP)).all() and (nb.group == A.WARM_UP).any()
+    assert ((age < 475) == (nb.group == A.NOT_READY)).all() and (nb.group == A.NOT_READY).any()
 
 
 def test_the_need_reads_the_coins_daily_regime_whatever_the_books(world, monkeypatch):
