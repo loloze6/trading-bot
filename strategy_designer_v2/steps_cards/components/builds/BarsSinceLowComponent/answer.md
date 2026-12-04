@@ -1,77 +1,85 @@
-# BarsSinceLowComponent: loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowComponent
+# BarsSinceLowComponent: loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent
 
 ## attempt 1
 
 answer: built
 class: BarsSinceLowComponent
-settings: {"period": 30, "max_bars": 30}
-reason: No component measures the age of the lowest low in a window. `BarsSinceHighComponent` counts the bars since the last close that topped every one of its own prior closes. That is a record event on closes, high side, which can lie outside the window. The wished measure is the position of the window's lowest `low`, so it is a different measure and gets a new class.
+settings: {"period": 30, "max_bars": 30, "source": "close"}
+reason: `BarsSinceLowComponent` already measures how recent the window's lowest value is. It reads only the `low` column, and the bar of the lowest close often differs from the bar of the lowest low on real bars. The base is therefore a new setting `source` on the same class, with default "low" keeping today's output. At `period` 30 and `max_bars` 30 it gives 30 − k, which is 30 on the bar that sets the lowest close.
 
 table: Regime measures
-row: | `BarsSinceLowComponent` | `period` (30), `max_bars` (30) | max(0, `max_bars` − k). k = t − j, where j is the bar of the lowest low among low[t-`period`+1 .. t], bar t included. On a tie, j is the most recent such bar. k = 0 when bar t holds the low | min(`max_bars`, max(0, `max_bars` − `period` + 1)) to `max_bars`, integers, never negative, no direction. At the defaults it runs 1 to 30, because a low inside a 30-bar window is at most 29 bars old. It is `max_bars` on the bar of a fresh `period`-bar low and falls by one each bar after it. It reaches 0 only when `max_bars` < `period` | regime measure | bars | `period` (30) | low only (last `period` rows). A NaN low among them gives NaN. These settings raise when the component is built: `period` not an integer >= 1, `max_bars` not an integer >= 1 | Stateless. It is how recent the window's lowest low is, and the low-side counterpart in spirit of `BarsSinceHighComponent`. It is not that component: it does not read closes and does not need the low to beat bars before the window. It jumps up to `max_bars` when a new low is set, and it jumps down when the old low leaves the window and an older-in-window low takes over. It is for regime rules. No `scaling_factor` |
+row: | `BarsSinceLowComponent` | `period` (30), `max_bars` (30), `source` ("low") | max(0, `max_bars` − k). k = t − j, where j is the bar of the lowest X among X[t-`period`+1 .. t], bar t included. X is low[i] with `source` "low" and close[i] with `source` "close". On a tie, j is the most recent such bar. k = 0 when bar t holds the low. With `period` 30, `max_bars` 30, `source` "close": 30 − k, k = the bars since the most recent lowest of the last 30 closes | min(`max_bars`, max(0, `max_bars` − `period` + 1)) to `max_bars`, integers, never negative, no direction. At the defaults it runs 1 to 30, because a low inside a 30-bar window is at most 29 bars old. It is `max_bars` on the bar of a fresh `period`-bar low and falls by one each bar after it. It reaches 0 only when `max_bars` < `period` | regime measure | bars | `period` (30) | low (`source` "low") or close (`source` "close") only, over the last `period` rows. A NaN among them gives NaN. These settings raise when the component is built: `period` not an integer >= 1, `max_bars` not an integer >= 1, `source` other than "low" or "close" | Stateless. `source` "low" (default) is the original output, unchanged. "close" dates the window's lowest close instead of its lowest intraday low; no config step gives it, hence the setting. It is the low-side counterpart in spirit of `BarsSinceHighComponent`, but it does not need the low to beat bars before the window. It jumps up to `max_bars` when a new low is set, and it jumps down when the old low leaves the window and an older-in-window low takes over. It is for regime rules. On 1d bars the wished settings give 30 on the day of a fresh 30-day closing low, one less each day after it. No `scaling_factor` |
 
 ```python class
 class BarsSinceLowComponent(SubStrategyComponent):
     """
-    How recent the lowest low of the last `period` bars is, on every bar:
+    How recent the window's lowest value is, on every bar:
 
-        W = low[t - period + 1 .. t]                   (bar t included)
-        j = the bar of min(W), the most recent one on a tie
-        k = t - j                                      (0 when bar t holds the low)
+        X = low  (source "low", default)  or  close  (source "close")
+        j = the bar of the lowest X among X[t-period+1 .. t] (bar t included); on a tie, the most recent such bar
+        k = t - j                   (0 when bar t holds the low)
         raw_value = max(0, max_bars - k)
 
-    Range: integers from min(max_bars, max(0, max_bars - period + 1)) to max_bars. The value is never negative and
-    has no direction. At the defaults (period 30, max_bars 30) it runs 1 to 30. It is max_bars on the bar of a fresh
-    period-bar low and one less for each bar after it.
+    With period 30, max_bars 30, source "close": 30 - k, k being the bars since the most recent lowest of the
+    last 30 closes (30 on the day of a fresh 30-day closing low, one less each day after it).
+    Range: integers from min(max_bars, max(0, max_bars - period + 1)) to max_bars, never negative, no direction;
+    1 to 30 at the defaults (a low inside a 30-bar window is at most 29 bars old). It reaches 0 only when
+    max_bars < period.
+    source "low" (default) is the original output, unchanged.
     Warm-up: period rows, bar t included.
+    NaN: a NaN in the X values of the last period rows gives NaN. A missing column raises.
+    Building the component raises for a period or max_bars that is not an integer >= 1, or a source other than
+    "low" or "close".
 
-    WHY THIS CANNOT LEAK: it reads only the `low` column of the last `period` rows of data, up to and including bar
-    t (the last row). A bar's low is known at that bar's close.
-
-    NaN: a NaN low among the last `period` rows gives NaN. A missing `low` column raises.
-    Building the component raises for a period or a max_bars that is not an integer >= 1.
+    WHY THIS CANNOT LEAK: it reads only the `low` (or `close`) column of the last `period` rows of data, the last
+    one being bar t; each bar's low and close are known at that bar's close.
     """
 
-    def __init__(self, name="BarsSinceLow", weight=1.0, parameters=None):
+    def __init__(self, name="Bars since low", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        p = self.parameters.get("period", 30)
-        mb = self.parameters.get("max_bars", 30)
-        for label, v in (("period", p), ("max_bars", mb)):
+
+        def _int_ge1(key, default):
+            v = self.parameters.get(key, default)
             if isinstance(v, bool):
-                raise ValueError(f"BarsSinceLowComponent: {label} must be an integer >= 1, got {v!r}")
+                raise ValueError(f"BarsSinceLowComponent: {key} must be an integer >= 1, got {v!r}")
             try:
                 iv = int(v)
             except (TypeError, ValueError):
-                raise ValueError(f"BarsSinceLowComponent: {label} must be an integer >= 1, got {v!r}")
+                raise ValueError(f"BarsSinceLowComponent: {key} must be an integer >= 1, got {v!r}")
             if iv != v or iv < 1:
-                raise ValueError(f"BarsSinceLowComponent: {label} must be an integer >= 1, got {v!r}")
-        self.period = int(p)
-        self.max_bars = int(mb)
+                raise ValueError(f"BarsSinceLowComponent: {key} must be an integer >= 1, got {v!r}")
+            return iv
+
+        self.period = _int_ge1("period", 30)
+        self.max_bars = _int_ge1("max_bars", 30)
+        self.source = self.parameters.get("source", "low")
+        if self.source not in ("low", "close"):
+            raise ValueError(f"BarsSinceLowComponent: source must be 'low' or 'close', got {self.source!r}")
         self._raw_value = 0.0
 
-    def update(self, data: pd.DataFrame):
+    def update(self, data):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        lows = data['low'].astype(float).iloc[-self.period:].to_numpy()
-        if np.isnan(lows).any():
+        x = data[self.source].astype(float).iloc[-self.period:].to_numpy()
+        if np.isnan(x).any():
             self._raw_value = float("nan")
             self.confidence = 1.0
-            self.debug_info = {'bars_since_low': float("nan")}
+            self.debug_info = {'source': self.source, 'bars_since_low': None}
             return
-        m = lows.min()
-        j = int(np.flatnonzero(lows == m)[-1])
-        k = (self.period - 1) - j
+        m = x.min()
+        idx = int(np.flatnonzero(x == m)[-1])
+        k = self.period - 1 - idx
         self._raw_value = float(max(0, self.max_bars - k))
         self.confidence = 1.0
-        self.debug_info = {'bars_since_low': k, 'window_low': float(m)}
+        self.debug_info = {'source': self.source, 'bars_since_low': k, 'lowest': float(m)}
 
-    def is_ready(self) -> bool:
+    def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self) -> int:
+    def get_required_periods(self):
         return self.period
 ```
 
@@ -79,26 +87,30 @@ class BarsSinceLowComponent(SubStrategyComponent):
 def hand(df, params):
     period = int(params.get("period", 30))
     max_bars = int(params.get("max_bars", 30))
-    lows = [float(x) for x in list(df["low"])]
-    t = len(lows) - 1
-    # walk back from bar t; keep the first bar met with the lowest low (most recent on a tie)
-    best = None
-    best_k = None
-    for k in range(period):
-        x = lows[t - k]
-        if x != x:
+    source = params.get("source", "low")
+    values = [float(v) for v in list(df[source])]
+    t = len(values) - 1
+    window = []
+    for i in range(t - period + 1, t + 1):
+        window.append((i, values[i]))
+    for _, v in window:
+        if v != v:
             return float("nan")
-        if best is None or x < best:
-            best = x
-            best_k = k
-    v = max_bars - best_k
-    if v < 0:
-        v = 0
-    return float(v)
+    best_i = None
+    best_v = None
+    for i, v in window:
+        if best_v is None or v <= best_v:
+            best_v = v
+            best_i = i
+    k = t - best_i
+    out = max_bars - k
+    if out < 0:
+        out = 0
+    return float(out)
 ```
 
-classing: {"information": "price", "reading": "break", "source_of_return": "by sign", "direction": -1, "signal_form": "breakout", "method": "one rule", "why": "bars since the lowest low of the last period bars, counted down from max_bars: largest on a fresh period-bar low"}
+classing: {"information": "price", "reading": "break", "source_of_return": "by sign", "direction": -1, "signal_form": "breakout", "method": "one rule", "why": "bars since the window's lowest low (or lowest close with source=close), as max_bars minus that age: largest on the bar of a fresh period low"}
 
 checks:
 BarsSinceLowComponent: every check passed
-the bot's suite: = 1709 passed, 16 skipped, 75 deselected, 95636 warnings in 192.83s (0:03:12) ==
+the bot's suite: = 1709 passed, 16 skipped, 75 deselected, 95636 warnings in 183.83s (0:03:03) ==
