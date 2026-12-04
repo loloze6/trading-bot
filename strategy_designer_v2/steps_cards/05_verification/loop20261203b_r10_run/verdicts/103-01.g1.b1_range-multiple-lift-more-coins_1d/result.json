@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the 5-bar forward excess return on the forecast, choppy calm cases on the non-overlapping 5-bar grid, standard errors clustered by date",
+    "value": 0.0017978093212356538,
+    "statistic": {
+      "name": "OLS slope t, date-clustered standard errors",
+      "value": 0.7737847354330806
+    },
+    "threshold": "confirm: slope t >= 2 with top-minus-bottom third > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, top third of forecasts minus bottom third",
+    "value": 0.011746550479946117,
+    "passed": true
+  },
+  "counts": {
+    "grid cases across the coins in the regime": 454,
+    "dates of the cases": 246
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.774 (below 1), 246 cases (30 needed).",
+  "reading": "Cases are bars at positions 0, 5, 10, ... of each window whose regime_trend is 'choppy' and regime_agitation 'calm' with a 5-bar return inside the window; the coin's mean 5-bar return uses all its grid bars in all windows; the slope's t uses date-clustered standard errors with the G/(G-1)*(N-1)/(N-2) correction; the top and bottom thirds are the floor(n/3) highest and lowest forecasts after sorting by forecast, then date, then coin; fewer than 100 grid cases is read as the plan's minimum count, so 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2336,
+    "in_regime": 2336,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.774 (below 1), 246 cases (30 needed)",
+    "t_in_idea_direction": 0.7737847354330806,
+    "cases": 246
+  }
+}

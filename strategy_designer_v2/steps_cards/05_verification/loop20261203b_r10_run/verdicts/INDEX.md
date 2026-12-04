@@ -1,3 +1,5 @@
+103-01.g1.b1_range-multiple-lift-more-coins_1d: no effect (fit: exact) [main: 0.00179781; OLS slope t, date-clustered standard errors 0.773785; grid cases across the coins in the regime 454, dates of the cases 246]
+103-01.g2.d1.b1_wide-cluster-more-coins_1d: inconclusive (fit: exact) [main: 0.0174343; OLS slope t 1.92278; grid cases 379]
 103-01.g2.d1.e1.e1.d2_wide-low-close-after-slide_1d: inconclusive (fit: exact) [main: 0.000736219; slope t, day-clustered 1.4964; cases 501, distinct days 330]
 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d: confirmed (fit: exact) [main: 3.64535; OLS slope t 3.64535; grid cases in the regime 1159]
 103-01.g2.d1.e1_calm-chop-widening-two-day-lift_1d: inconclusive (fit: adapted) [main: 0.000404643; OLS slope t 1.52899; in-regime grid cells 1159, in-regime grid cells with forecast > 0 603, in-regime grid cells with forecast 0 556]
