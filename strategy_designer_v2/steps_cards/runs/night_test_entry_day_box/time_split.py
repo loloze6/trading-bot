@@ -18,7 +18,7 @@ for p in ("orchestration/combine/helper", "orchestration/portfolio_analysis/help
 import update as up, combine as cb, boxes as bx, analyse_portfolio as A  # noqa: E402
 EXPLORE = 18
 rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
-C = {False: pd.read_csv(HERE / "cells_today.csv"), True: pd.read_csv(HERE / "cells_entry_day.csv")}
+C = {False: pd.read_csv(HERE / "cells_today.csv.gz"), True: pd.read_csv(HERE / "cells_entry_day.csv.gz")}
 
 
 def early_box_returns(k, entry_day):

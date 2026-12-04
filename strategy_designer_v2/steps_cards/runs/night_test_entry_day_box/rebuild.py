@@ -28,7 +28,7 @@ for v in args.versions:
     stored = json.loads((up.PORTFOLIOS / v / "portfolio.json").read_text())
     keys = stored["candidates"]
     c, weights, boxes, crowd, log = up.select(keys, rows, **sel_kw)
-    c.to_csv(out / "boxes.csv", index=False)
+    c.to_csv(out / "boxes.csv", index=False)          # large: not committed (rebuilt by this script)
     p = {"version": v, "records": "common", "candidates": list(keys), "rules": up.RULES,
          "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{q} {s}" for q, s in boxes[k]]}
                    for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],

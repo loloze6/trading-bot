@@ -17,11 +17,11 @@ cand = {v: json.loads((up.PORTFOLIOS / v / "portfolio.json").read_text())["candi
 keys = sorted(set(cand["v8"]) | set(cand["v11"]))
 C = {}
 for name, on in (("today", False), ("entry_day", True)):
-    f = HERE / f"cells_{name}.csv"
+    f = HERE / f"cells_{name}.csv.gz"
     if f.exists():
         C[name] = pd.read_csv(f)
     else:
-        C[name] = up.cells(rows, keys, entry_day=on); C[name].to_csv(f, index=False)
+        C[name] = up.cells(rows, keys, entry_day=on); C[name].to_csv(f, index=False, compression={"method": "gzip", "mtime": 0})
     print(name, "cells", len(C[name]), flush=True)
 
 
