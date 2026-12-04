@@ -3,3 +3,18 @@ R02 vs BEFORE | 1d | {"relative_to": "close"} | 32 coins | 81503 bars | 0 differ
 R02 vs BEFORE | 1d | {"relative_to": "range"} | 32 coins | 81503 bars | 0 differ
 R02 vs BEFORE | 1d | {} | 32 coins | 81503 bars | 0 differ
 R01 vs BEFORE | 1d | {"relative_to": "close"} | 32 coins | 81503 bars | 0 differ
+R01 vs BEFORE | 1d | {"relative_to": "range"} | 32 coins | 81503 bars | 0 differ
+R01 vs BEFORE | 1d | {} | 32 coins | 81503 bars | 0 differ
+# 2. the combined class against the class before both, every existing config
+COMBINED vs BEFORE | 1d | {"relative_to": "close"} | 32 coins | 81503 bars | 0 differ
+COMBINED vs BEFORE | 1d | {"relative_to": "range"} | 32 coins | 81503 bars | 0 differ
+COMBINED vs BEFORE | 1d | {} | 32 coins | 81503 bars | 0 differ
+# 3. the combined class against r02's class, r02's own configs
+COMBINED vs R02 | 1d | {"base_period": 20, "relative_to": "range"} | 32 coins | 80895 bars | 0 differ
+# 4. the combined class against r01's class, r01's own configs
+COMBINED vs R01 | 1d | {"base_period": 1, "exclude_current": 0, "relative_to": "range"} | 32 coins | 81503 bars | 0 differ
+COMBINED vs R01 | 1d | {"base_period": 20, "exclude_current": 0, "relative_to": "mean_range"} | refused by both: LowerWickComponent: relative_to must be 'range' or 'close', got 'mean_range'
+COMBINED vs R01 | 1d | {"base_period": 20, "exclude_current": 0, "relative_to": "range"} | 32 coins | 80895 bars | 0 differ
+# 5. r02's and r01's classes on the same setting (base_period 20, range): the same formula
+R01 vs R02 | 1d | {"base_period": 20, "relative_to": "range"} | 32 coins | 80895 bars | 0 differ
+TOTAL differ: 0
