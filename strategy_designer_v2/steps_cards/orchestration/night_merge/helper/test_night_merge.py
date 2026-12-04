@@ -291,6 +291,9 @@ def test_rule8_replays_the_two_real_cases_to_the_class_the_hand_resolution_kept(
     data = root / "trading-bot" / "local_data"
     if not have or not list(data.glob("kraken_*USD_1d.csv")):
         pytest.skip("the real cases' commits (a full clone) and the daily bars are needed")
+    if subprocess.run(["git", "merge-base", before, branch], cwd=root, capture_output=True).returncode != 0:
+        pytest.skip(f"no merge base of {before} and {branch} in this clone (a shallow clone): the replay needs their "
+                    f"common history")
     wt = tmp_path / "wt"
     subprocess.run(["git", "worktree", "add", "-q", "--detach", str(wt), before], cwd=root, check=True)
     try:
