@@ -51,6 +51,8 @@ say "4/9 The code's folders"
 git -C "$CODE" sparse-checkout set --no-cone \
     '/trading-bot/' '!/trading-bot/local_data/' \
     '/trading-bot/local_data/kraken_BTCUSD_1h.csv' '/trading-bot/local_data/kraken_ETHUSD_1h.csv' \
+    '/trading-bot/local_data/kraken_BTCUSD_1d.csv' '/trading-bot/local_data/kraken_ETHUSD_1d.csv' \
+    '/trading-bot/local_data/coverage.yaml' \
     '/strategy-research/tools/recorder/' '/strategy-research/config/' \
     '/strategy_designer_v2/steps_cards/04_backtest/windows/' '/deploy/'
 # Updates by `git pull` as root use the read-only deploy key made in the bootstrap.
