@@ -6,28 +6,28 @@
   },
   "main_measure": {
     "name": "mean excess next-day return (return minus coin's mean daily return) on forecast > 0 bars",
-    "value": 0.009650797268537419,
+    "value": 0.009342554381724507,
     "statistic": {
       "name": "t with same-day cases summed",
-      "value": 2.2628307939807852
+      "value": 2.417189361502363
     },
     "threshold": "confirm: mean > 0 with t >= 2 and upper-minus-lower half > 0; reject: mean < 0 with t <= -2"
   },
   "supporting_check": {
     "name": "upper-half minus lower-half mean excess return (split at median forecast)",
-    "value": 0.019810657627358345,
+    "value": 0.018360518838925546,
     "passed": true
   },
   "counts": {
-    "cases": 451,
-    "distinct days": 301
+    "cases": 518,
+    "distinct days": 334
   },
   "decided_by": "The mean excess return is positive with t >= 2 and the upper half beats the lower half.",
-  "reading": "Situation recomputed from prices as (high-low) / mean of the last 30 bars' (high-low) including the current bar >= 1 and (close-low)/(high-low) < 0.5, long side, over active bars where these can be computed inside the window (84 active bars in the first 29 bars of a window left out); cases are all bars with forecast > 0 and a next close in the same window, the coin's mean daily return is over all its next-day returns in all windows, the day-clustered t sums per-day deviations from the mean with a D/(D-1) correction, the upper half is forecast > median and the lower half forecast <= median, and too few cases give 'not observable' as the workflow requires.",
+  "reading": "Situation recomputed from prices as (high-low) / mean of the last 30 bars' (high-low) including the current bar >= 1 and (close-low)/(high-low) < 0.5, long side, over active bars where these can be computed inside the window (98 active bars in the first 29 bars of a window left out); cases are all bars with forecast > 0 and a next close in the same window, the coin's mean daily return is over all its next-day returns in all windows, the day-clustered t sums per-day deviations from the mean with a D/(D-1) correction, the upper half is forecast > median and the lower half forecast <= median, and too few cases give 'not observable' as the workflow requires.",
   "regime_check": {
     "regime": "choppy agitated",
-    "active_bars": 458,
-    "in_regime": 458,
+    "active_bars": 526,
+    "in_regime": 526,
     "share": 1.0,
     "passed": true
   },

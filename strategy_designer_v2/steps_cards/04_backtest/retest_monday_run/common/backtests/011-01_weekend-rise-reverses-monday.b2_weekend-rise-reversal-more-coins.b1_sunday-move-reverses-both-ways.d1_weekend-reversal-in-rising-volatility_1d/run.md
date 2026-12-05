@@ -2,7 +2,7 @@
 
 - Plan: `../../../../../03_test_plan/retest_monday_run/plans/011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways.d1_weekend-reversal-in-rising-volatility_1d.md`
 - Config: `config.json` (a copy of the plan's config)
-- Data: BTC, LTC, XRP, BCH, ETH, ADA, ATOM, ALGO, TRX, DOT, AVAX, NEAR, SUI, ZEC, XMR, CRV, AAVE, INJ, LDO, ONDO, FIL, GRT, TAO, DOGE, PEPE as BTCUSD, LTCUSD, XRPUSD, BCHUSD, ETHUSD, ADAUSD, ATOMUSD, ALGOUSD, TRXUSD, DOTUSD, AVAXUSD, NEARUSD, SUIUSD, ZECUSD, XMRUSD, CRVUSD, AAVEUSD, INJUSD, LDOUSD, ONDOUSD, FILUSD, GRTUSD, TAOUSD, DOGEUSD, PEPEUSD; 1d bars; windows research_2016 (the common record: every portfolio coin, each window after the coin's first 90 days)
+- Data: BTC, LTC, XRP, BCH, ETH, ADA, ATOM, ALGO, TRX, DOT, AVAX, NEAR, SUI, ZEC, XMR, CRV, AAVE, INJ, LDO, ONDO, FIL, GRT, TAO, DOGE, PEPE as BTCUSD, LTCUSD, XRPUSD, BCHUSD, ETHUSD, ADAUSD, ATOMUSD, ALGOUSD, TRXUSD, DOTUSD, AVAXUSD, NEARUSD, SUIUSD, ZECUSD, XMRUSD, CRVUSD, AAVEUSD, INJUSD, LDOUSD, ONDOUSD, FILUSD, GRTUSD, TAOUSD, DOGEUSD, PEPEUSD; 1d bars; windows research_2016 (the common record: every coin asked, each window the coin is used in by common/data_use.md, section 3)
 - Venue: Kraken spot prices as a proxy for Kraken futures; funding not modelled
 - Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, unchanged; warm-up loaded before each window
 
@@ -80,7 +80,7 @@
 | w31 | 6 | -0.031144 | -4.167 |
 | w32 | 10 | -0.016064 | -4.998 |
 
-- XRPUSD: 27 of 27 windows run. w1 to w5 not used: they start before the coin's 91st day (common/data_use.md).
+- XRPUSD: 26 of 32 windows run. 6 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5 (the coin's first 90 days); w20 (a hole of 2 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -98,7 +98,6 @@
 | w17 | 4 | 0.025631 | -0.737 |
 | w18 | 6 | 0.059752 | 0.201 |
 | w19 | 9 | -0.202944 | -11.846 |
-| w20 | 2 | 0.077816 | 0.345 |
 | w21 | 8 | 0.236043 | 41.623 |
 | w22 | 6 | 0.0113 | 0.099 |
 | w23 | 8 | 0.014736 | -1.411 |
@@ -112,7 +111,7 @@
 | w31 | 5 | -0.028478 | -4.873 |
 | w32 | 11 | -0.020171 | 1.156 |
 
-- BCHUSD: 26 of 26 windows run. w1 to w6 not used: they start before the coin's 91st day (common/data_use.md).
+- BCHUSD: 26 of 32 windows run. 6 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -180,7 +179,7 @@
 | w31 | 6 | 0.134351 | 9.854 |
 | w32 | 10 | -0.034604 | -1.371 |
 
-- ADAUSD: 23 of 23 windows run. w1 to w9 not used: they start before the coin's 91st day (common/data_use.md).
+- ADAUSD: 23 of 32 windows run. 9 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -208,7 +207,7 @@
 | w31 | 10 | -0.024775 | -8.505 |
 | w32 | 9 | 0.010934 | 2.396 |
 
-- ATOMUSD: 21 of 21 windows run. w1 to w11 not used: they start before the coin's 91st day (common/data_use.md).
+- ATOMUSD: 21 of 32 windows run. 11 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -234,10 +233,11 @@
 | w31 | 10 | 0.013544 | -12.49 |
 | w32 | 12 | 0.034294 | -6.082 |
 
-- ALGOUSD: 18 of 19 windows run. w1 to w13 not used: they start before the coin's 91st day (common/data_use.md).
+- ALGOUSD: 19 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w14 | 12 | 0.126298 | 18.857 |
 | w15 | 9 | 0.099144 | 13.526 |
 | w16 | 11 | -0.169849 | -15.826 |
 | w17 | 8 | 0.235995 | 12.397 |
@@ -257,16 +257,7 @@
 | w31 | 13 | 0.078558 | -2.418 |
 | w32 | 10 | 0.019596 | -1.239 |
 
-- w14 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- TRXUSD: 18 of 18 windows run. w1 to w14 not used: they start before the coin's 91st day (common/data_use.md).
+- TRXUSD: 18 of 32 windows run. 14 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -289,7 +280,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 4 | 0.067677 | -1.025 |
 | w32 | 8 | 0.052928 | 11.723 |
 
-- DOTUSD: 17 of 17 windows run. w1 to w15 not used: they start before the coin's 91st day (common/data_use.md).
+- DOTUSD: 17 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -311,7 +302,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 12 | -0.059701 | -11.288 |
 | w32 | 14 | 0.053552 | 0.681 |
 
-- AVAXUSD: 13 of 13 windows run. w1 to w19 not used: they start before the coin's 91st day (common/data_use.md).
+- AVAXUSD: 13 of 32 windows run. 19 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -329,7 +320,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 8 | -0.060089 | -11.253 |
 | w32 | 11 | 0.061978 | 7.145 |
 
-- NEARUSD: 11 of 11 windows run. w1 to w21 not used: they start before the coin's 91st day (common/data_use.md).
+- NEARUSD: 11 of 32 windows run. 21 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -345,7 +336,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 10 | 0.037166 | -2.847 |
 | w32 | 14 | -0.032171 | 0.266 |
 
-- SUIUSD: 9 of 9 windows run. w1 to w23 not used: they start before the coin's 91st day (common/data_use.md).
+- SUIUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -359,7 +350,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 7 | 0.024899 | -2.013 |
 | w32 | 7 | 0.152527 | 22.011 |
 
-- ZECUSD: 28 of 28 windows run. w1 to w4 not used: they start before the coin's 91st day (common/data_use.md).
+- ZECUSD: 28 of 32 windows run. 4 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -392,7 +383,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 9 | 0.025444 | 1.53 |
 | w32 | 11 | -0.034287 | 0.657 |
 
-- XMRUSD: 28 of 28 windows run. w1 to w4 not used: they start before the coin's 91st day (common/data_use.md).
+- XMRUSD: 28 of 32 windows run. 4 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -425,10 +416,11 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 11 | -0.064859 | -17.421 |
 | w32 | 13 | -0.128793 | -13.447 |
 
-- CRVUSD: 16 of 17 windows run. w1 to w15 not used: they start before the coin's 91st day (common/data_use.md).
+- CRVUSD: 17 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w16 | 9 | 0.069024 | 7.683 |
 | w17 | 8 | 0.19527 | 16.866 |
 | w18 | 15 | 0.1125 | 17.078 |
 | w19 | 4 | -0.065226 | 0.496 |
@@ -446,16 +438,7 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1d.csv: <date> to <date> not fetche
 | w31 | 10 | -0.006949 | -8.709 |
 | w32 | 14 | 0.156435 | 2.24 |
 
-- w16 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1d.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- AAVEUSD: 16 of 16 windows run. w1 to w16 not used: they start before the coin's 91st day (common/data_use.md).
+- AAVEUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -476,7 +459,7 @@ data.coverage.DataNotFetched: kraken_CRVUSD_1d.csv: <date> to <date> not fetched
 | w31 | 11 | 0.018986 | 0.026 |
 | w32 | 10 | 0.056403 | -0.487 |
 
-- INJUSD: 14 of 14 windows run. w1 to w18 not used: they start before the coin's 91st day (common/data_use.md).
+- INJUSD: 14 of 32 windows run. 18 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -495,10 +478,11 @@ data.coverage.DataNotFetched: kraken_CRVUSD_1d.csv: <date> to <date> not fetched
 | w31 | 8 | -0.006466 | -11.727 |
 | w32 | 16 | 0.028519 | -2.993 |
 
-- LDOUSD: 11 of 12 windows run. w1 to w20 not used: they start before the coin's 91st day (common/data_use.md).
+- LDOUSD: 12 of 32 windows run. 20 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w21 | 4 | 0.028463 | 0.481 |
 | w22 | 8 | 0.148835 | 11.792 |
 | w23 | 11 | -0.097078 | -6.085 |
 | w24 | 11 | 0.010691 | 5.408 |
@@ -511,16 +495,7 @@ data.coverage.DataNotFetched: kraken_CRVUSD_1d.csv: <date> to <date> not fetched
 | w31 | 11 | 0.204497 | 24.532 |
 | w32 | 14 | 0.196237 | 17.653 |
 
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- ONDOUSD: 6 of 6 windows run. w1 to w26 not used: they start before the coin's 91st day (common/data_use.md).
+- ONDOUSD: 6 of 32 windows run. 26 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -531,7 +506,7 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched
 | w31 | 10 | 0.013919 | -7.133 |
 | w32 | 10 | -0.021024 | 2.633 |
 
-- FILUSD: 16 of 16 windows run. w1 to w16 not used: they start before the coin's 91st day (common/data_use.md).
+- FILUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -552,7 +527,7 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched
 | w31 | 15 | -0.062896 | -13.793 |
 | w32 | 16 | 0.058766 | 2.968 |
 
-- GRTUSD: 16 of 16 windows run. w1 to w16 not used: they start before the coin's 91st day (common/data_use.md).
+- GRTUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -573,7 +548,7 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched
 | w31 | 8 | -0.052398 | -12.607 |
 | w32 | 13 | 0.106147 | 2.565 |
 
-- TAOUSD: 5 of 5 windows run. w1 to w27 not used: they start before the coin's 91st day (common/data_use.md).
+- TAOUSD: 5 of 32 windows run. 27 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -583,7 +558,7 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched
 | w31 | 15 | 0.086376 | -6.601 |
 | w32 | 10 | -0.000452 | 9.346 |
 
-- DOGEUSD: 19 of 19 windows run. w1 to w13 not used: they start before the coin's 91st day (common/data_use.md).
+- DOGEUSD: 19 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -607,10 +582,11 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched
 | w31 | 9 | -0.074392 | -9.504 |
 | w32 | 11 | 0.051193 | 8.446 |
 
-- PEPEUSD: 8 of 9 windows run. w1 to w23 not used: they start before the coin's 91st day (common/data_use.md).
+- PEPEUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w24 | 13 | -0.033171 | -3.594 |
 | w25 | 7 | -0.066493 | -0.438 |
 | w26 | 10 | 0.062288 | 2.242 |
 | w27 | 8 | 0.091692 | -0.799 |
@@ -619,13 +595,4 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1d.csv: <date> to <date> not fetched
 | w30 | 7 | -0.094194 | -1.026 |
 | w31 | 10 | 0.017005 | 3.145 |
 | w32 | 13 | 0.038835 | -0.822 |
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1d.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
 
