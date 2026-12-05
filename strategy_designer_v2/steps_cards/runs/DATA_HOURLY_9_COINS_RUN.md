@@ -143,3 +143,17 @@ Odd, worth knowing:
   | measured again after (the 4 records on 25 coins) | 2.079 | 1.064 | +22.3 % | 7.8 % | 2.88 | x 2.69, +68.2 % |
   Still ready (Sharpe above holding's); 3,864 days, 2016-2026, either way. The return rose a little, the worst fall more:
   the 9 coins add trades with deeper drops.
+
+### Step 5, the tests (each suite alone)
+- The cards: 369 passed, 2 skipped, 0 failed (9 min 34 s).
+- The bot (from `trading-bot/`): 1,721 passed, 16 skipped, 75 deselected (by its own configuration), 0 failed (4 min 28 s).
+
+### Which expected outcomes happened
+| # | Happened? |
+|---|---|
+| 1 | Yes: 18 files, each to 2026-11-17 (4h: 20:00), 234 coverage lines added |
+| 2 | Yes: 92/92 present files identical, 0 coverage lines changed |
+| 3 | Yes, exactly: 0 days differ on every coin (no edition difference here: both files from the same archive) |
+| 4 | Yes: 36 of 36 pairs now run; +127 to +153 coin-windows a book |
+| 5 | Yes: no verdict moved; v8 Sharpe 2.126 → 2.079, still ready |
+| 6 | Not met: no host refused |
