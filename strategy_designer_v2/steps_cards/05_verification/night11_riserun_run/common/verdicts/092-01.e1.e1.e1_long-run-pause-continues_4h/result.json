@@ -1,28 +1,28 @@
 {
   "status": "confirmed",
   "situation_check": {
-    "agreement": 1.0,
+    "agreement": 0.9833376724811247,
     "passed": true
   },
   "main_measure": {
     "name": "mean 18-bar unusual move after a long-run break",
-    "value": 0.007890788138998493,
+    "value": 0.007791608569396768,
     "statistic": {
       "name": "t of the mean, cases of one day pooled",
-      "value": 2.916912451763273
+      "value": 3.044185650701967
     },
     "threshold": "positive with t >= 2 over at least 100 cases to confirm; negative with t <= -2 to reject"
   },
   "supporting_check": {
     "name": "mean unusual move, runs >= 7 minus runs 5-6",
-    "value": 0.005791180512679273,
+    "value": 0.007906031789509094,
     "passed": true
   },
   "counts": {
-    "cases": 2406,
-    "days": 1246,
-    "cases with run >= 7": 534,
-    "cases with run 5-6": 1872
+    "cases": 3585,
+    "days": 1502,
+    "cases with run >= 7": 745,
+    "cases with run 5-6": 2840
   },
   "decided_by": "Mean unusual move positive with t >= 2 over at least 100 cases, and runs of 7+ beat runs of 5-6.",
   "reading": "A case is the first bar per 18-bar grid cell (from each window's first row) where the forecast rises from 0 to at least the 2-point band, with its 18-bar return inside the window; the situation's run length is last_history_value where recorded, else recomputed from closes; the supporting check fails if either run group has no case.",
