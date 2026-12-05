@@ -91,3 +91,41 @@ Raw price files only: each row a finished UTC hour (a 4h row: a block of finishe
 last day written, 2026-11-17, is 18 days before today; the engine hands each bar's decision the rows up to that bar.
 The ingest's holdout guard checked the archive rows against the policy; the extended rows were counted against the
 same bounds (0 inside). `local_data/holdout_sealed/` was not opened.
+
+### Step 3, the 4 records: rerun on 25 coins
+The earlier records were moved aside outside git (`<key>/result`, backtests, verdicts, checks), then
+`common_record.py --register --keys-file runs/data_hourly_9_coins/keys.json --only <key>`, one book at a time (the 4
+at once overloaded the machine and would have passed the 2-hour limit of a task: stopped after 10 minutes, the
+partial backtests removed, restarted one by one). Each exit 0.
+
+| Book | Coin-windows | Step 5 | Step 5 statistic | Step 6 | Sharpe | Sharpe minus holding | Calmar | time |
+|---|---|---|---|---|---|---|---|---|
+| 026-04 heavy-weekend falls continue (1h) | 291 → 444 | confirmed → confirmed | 5.09 → 5.63 | not paying → not paying | 0.49 → 0.44 | −0.61 → −0.54 | 0.43 → 0.37 | 1,726 → 3,033 s |
+| 092-01 long-run pause continues (4h) | 280 → 433 | confirmed → confirmed | 2.92 → 3.04 | paying → paying | 1.46 → 1.31 | 0.21 → 0.25 | 1.22 → 1.03 | 1,515 → 2,166 s |
+| 018-05 plunge in uptrend rebounds (1h) | 291 → 444 | confirmed → confirmed | 5.02 → 6.23 | paying → paying | 1.31 → 1.24 | 0.21 → 0.26 | 1.13 → 1.04 | 1,666 → 2,756 s |
+| 026-03 Saturday continuation with weekly trend (1h) | 244 → 371 | confirmed → confirmed | 5.92 → 5.92 | not paying → not paying | 1.00 → 0.89 | 0.02 → 0.05 | 0.66 → 0.52 | 2,546 → 4,458 s |
+
+(`runs/data_hourly_9_coins/books_before_after.py`, `books_before_after.json`.) On the 16 present coins every book ran
+the same windows as before (0 changed); all the added coin-windows are on the 9 coins (36 of 36 pairs now run).
+
+### Per coin, the 9 new coins (windows run, trades, net return: the windows' net returns summed, %)
+| coin | 026-04 | 092-01 (4h) | 018-05 | 026-03 |
+|---|---|---|---|---|
+| ALGO | 19 w, 44 tr, +4.0 | 19 w, 273 tr, +44.7 | 19 w, 767 tr, +250.8 | 16 w, 180 tr, −34.6 |
+| ATOM | 21 w, 72 tr, +19.0 | 21 w, 324 tr, +75.6 | 21 w, 984 tr, +180.8 | 18 w, 203 tr, −11.5 |
+| BCH | 26 w, 64 tr, +27.4 | 26 w, 366 tr, +9.5 | 26 w, 1,261 tr, +96.0 | 23 w, 224 tr, +53.4 |
+| CRV | 17 w, 50 tr, +20.9 | 17 w, 194 tr, +60.0 | 17 w, 695 tr, +152.3 | 14 w, 154 tr, −0.0 |
+| DOT | 17 w, 37 tr, +16.9 | 17 w, 266 tr, +59.5 | 17 w, 693 tr, +126.1 | 14 w, 162 tr, −5.1 |
+| FIL | 16 w, 39 tr, +15.9 | 16 w, 233 tr, +9.1 | 16 w, 602 tr, +37.1 | 14 w, 138 tr, +20.7 |
+| GRT | 16 w, 52 tr, +4.1 | 16 w, 246 tr, −6.3 | 16 w, 594 tr, +126.4 | 13 w, 154 tr, +16.5 |
+| LDO | 12 w, 25 tr, +9.6 | 12 w, 140 tr, +60.3 | 12 w, 482 tr, +55.6 | 9 w, 93 tr, +8.9 |
+| PEPE | 9 w, 15 tr, +12.5 | 9 w, 136 tr, +118.7 | 9 w, 378 tr, +238.0 | 6 w, 98 tr, −2.5 |
+(`runs/data_hourly_9_coins/per_coin.py`, `per_coin.json`; the compounded returns are in the json.)
+
+Odd, worth knowing:
+- The book-level measures fell a little for every book (Sharpe −0.05 to −0.15, Calmar −0.06 to −0.19) while the
+  step 5 statistics rose or held: more cases, a portfolio diluted by coins that pay less evenly. No verdict moved.
+- The 9 new coins have 2026 hours (to 2026-11-17); of the 16 present coins only BTC, ETH, LTC, XMR, XRP and ZEC do in
+  their hourly files, and **no** present 4-hour file goes past 2025-12-31 (BTC's included: derived before BTC's hourly
+  file was extended). So the 4h book 092-01 still has "2 not run: the dates were not fetched" on BTC and the other 15
+  present coins, while the 9 new coins run those windows. Unchanged files, by the brief; noted for the operator.
