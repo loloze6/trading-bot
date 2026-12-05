@@ -12,4 +12,5 @@
 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.g2_heavy-volume-low-close-reversal_1d: not profitable enough [Sharpe 0.817; Sharpe minus holding's Sharpe -0.2145; Calmar 0.5191]
 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise_1d: not profitable enough [Sharpe 0.9893; Sharpe minus holding's Sharpe -0.0423; Calmar 0.6861]
 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise_1d: profitable enough [Sharpe 1.089; Sharpe minus holding's Sharpe 0.05711; Calmar 0.828]
+030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d: not profitable enough [Sharpe 0.8481; Sharpe minus holding's Sharpe -0.2371; Calmar 0.7912]
 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound_1d: not profitable enough [Sharpe 0.854; Sharpe minus holding's Sharpe -0.1775; Calmar 0.6691]
