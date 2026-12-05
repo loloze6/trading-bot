@@ -1,4 +1,4 @@
-031-01.g1.g1.d2_midweek-fall-near-yearly-low_1d: confirmed (fit: exact) [main: 0.00415394; t of the mean, cases grouped by day 2.52888; days 541, short-side cases 2285, cases 5092]
+031-01.g1.g1.d2_midweek-fall-near-yearly-low_1d: confirmed (fit: exact) [main: 0.00430209; t of the mean, cases grouped by day 2.62583; days 542, short-side cases 2771, cases 6142]
 031-01.g1.g1.g1.g1_two-week-run-carries-saturday_1d: confirmed (fit: exact) [main: 0.000357087; slope t (clustered by Saturday) 3.03613; Friday cases 7906, distinct Saturdays 555]
 031-01.g1.g1.g1.g2_thursday-run-carries-two-days_1d: confirmed (fit: adapted) [main: 0.00611231; t of the mean, cases of one day summed 2.09604; Thursday cases with a nonzero forecast 7831, distinct days 548]
 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d: confirmed (fit: adapted) [main: 0.00113835; OLS slope t, residuals summed per day 2.54715; bars with forecast > 0 4570, days 1302, top third bars 1524]

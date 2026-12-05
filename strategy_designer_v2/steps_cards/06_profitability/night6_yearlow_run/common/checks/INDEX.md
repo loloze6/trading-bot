@@ -1,4 +1,4 @@
-031-01.g1.g1.d2_midweek-fall-near-yearly-low_1d: not profitable enough [Sharpe 0.6624; Sharpe minus holding's Sharpe -0.1927; Calmar 0.3781]
+031-01.g1.g1.d2_midweek-fall-near-yearly-low_1d: not profitable enough [Sharpe 0.5105; Sharpe minus holding's Sharpe -0.4443; Calmar 0.2656]
 031-01.g1.g1.g1.g1_two-week-run-carries-saturday_1d: not profitable enough [Sharpe 0.5182; Sharpe minus holding's Sharpe -0.5134; Calmar 0.3249]
 031-01.g1.g1.g1.g2_thursday-run-carries-two-days_1d: not profitable enough [Sharpe 0.5543; Sharpe minus holding's Sharpe -0.4773; Calmar 0.2032]
 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d: not profitable enough [Sharpe 0.7611; Sharpe minus holding's Sharpe -0.1306; Calmar 0.5595]

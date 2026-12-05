@@ -20,4 +20,19 @@ changes.
 no full rerun is proposed; more: rerun only the books near the portfolio's choice.
 
 ## Result
-(after the run)
+12 of 12 records rerun (2 shards, then the last 2 records one each after the 2-hour limit stopped a shard); table in
+`stable_bars_sample/books_before_after.json`.
+
+| | Count |
+|---|---|
+| step 5 or step 6 changed | **1 of 12**: 034-01.b2.b1 (confirmed → inconclusive, profitable enough → not; Sharpe 1.02 → 0.84; coin-windows 302 → 391) |
+| unchanged | 11 (Sharpe within ±0.07, except 031-01.g1.g1.d2: 0.66 → 0.51, still not profitable) |
+| more coin-windows | 11 of 12 (+2 to +89; the largest on the books whose regime names the agitation, as expected) |
+
+**Which outcome happened:** "0 or 1 change": the stored records are kept and no full rerun is proposed. The one change
+is on one of the two books the rules would let in (`v15_select_now.json`): under stable bars it no longer passes step 5
+or step 6, so a re-selection on the new records would not take it. The other one (026-04 …extends-week, 1h) keeps its
+verdicts.
+
+**Next:** the version rule (step 10, 2026-12-05) builds the next version from these records when `update.py` runs; no
+full rerun of the 294.
