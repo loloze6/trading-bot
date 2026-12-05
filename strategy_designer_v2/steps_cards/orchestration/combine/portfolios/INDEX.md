@@ -24,11 +24,12 @@ the figures measured again are in its `measured_again.json`.
 | v5 | 67b76b9d74 | 132 | 11 | 1.914 (1.058) | +47.9% (x 2.12) | ready | not made |
 | v6 | 67b76b9d74 | 133 | 11 | 1.914 (1.058) | +47.9% (x 2.12) | ready | not made |
 | v7 | 4b3651dc5a | 122 | 19 | 2.068 (1.058) | +60.8% (x 2.933) | ready | not made |
-| v8 | 9a7343d93d | 122 | 15 | 2.161 (1.058) | +80.1% (x 3.154) | ready | final_XLM-SOL-DASH-UNI-LINK-FET-SHIB: Sharpe 1.479 (holding 0.375); the workflow's bar met; the operator decides |
+| v8 | 9a7343d93d | 122 | 15 | 2.079 (1.064) | +68.2% (x 2.691) | ready | final_XLM-SOL-DASH-UNI-LINK-FET-SHIB: Sharpe 1.479 (holding 0.375); the workflow's bar met; the operator decides |
 | v9 | f384a5fc87 | 123 | 15 | 2.161 (1.058) | +80.1% (x 3.154) | ready | not made |
 | v10 | ee2dfda328 | 126 | 16 | 2.154 (1.058) | +78.7% (x 3.067) | ready | not made |
 | v11 | 5a1a74c9f4 | 129 | 16 | 2.154 (1.058) | +78.7% (x 3.067) | ready | not made |
 | v12 | 2f21d12f31 | 130 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
 | v13 | 375283bd6a | 131 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
 | v14 | 1565e20eb7 | 132 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
-| v15 | 59bc3fb7ad | 133 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
+| v15 | 59bc3fb7ad | 133 | 17 | 2.073 (1.064) | +66.6% (x 2.562) | ready | not made |
+| v16 | ca26bc3b90 | 133 | 14 | 2.006 (1.064) | +65.6% (x 2.427) | ready | not made |
