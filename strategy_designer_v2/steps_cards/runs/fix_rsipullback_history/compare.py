@@ -35,7 +35,7 @@ def metrics(rec):
 
 
 res = []
-for rec in sorted((fix / "backtests").iterdir()):
+for rec in sorted(p for p in (fix / "backtests").iterdir() if p.is_dir()):
     rid = rec.name
     run = RUN[rid[-3:]]
     row = {"book": rid, "run": run,

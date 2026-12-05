@@ -1,4 +1,4 @@
-# Fix RSIPullback history (2026-12-04): does RSIPullbackComponent's value depend only on a stated window of bars? (written before the reruns)
+# Fix RSIPullback history (2026-12-04): does RSIPullbackComponent's value depend only on a stated window of bars? (written before the reruns; read 2026-12-05)
 
 **The operator (2026-12-04):** "fix or delete" `RSIPullbackComponent`, by one rule: fix it if a portfolio candidate or a
 register book uses it, delete it otherwise. Shared code (`trading-bot/`): proof by rerun on fixed inputs. No model call
@@ -69,4 +69,48 @@ The cost: a 1h book with `period` 336 waits 3,361 bars (140 days) before its fir
 | F4 | a 1h book loses coin-windows (140 days of warm-up the file lacks) | `coin_windows` base vs fix | stated, not hidden: those windows are not measurable with this indicator |
 
 ## Reading
-(to come)
+(2026-12-05; `fix_rsipullback_history/check_load.json`, `check_load_base.json`, `compare.json`)
+
+**Outcome: F1, then F2 on the daily books and a large change on the 1h books (none of F2 to F4 alone).**
+
+**1. Its value against the load** (2,000 bars per book and coin, 2 load sizes):
+| Book | Base: differing bars BTC / ETH | Fix: differing bars BTC / ETH | Fix: required / stable bars |
+|---|---|---|---|
+| 001-01.a1.c1 trend 1d | 161 / 220 | 0 / 0 | 161 / 201 |
+| 001-01.a1.c1 uptrend 1d | 66 / 162 | 0 / 0 | 161 / 201 |
+| 010-03.e1 1d | 533 / 531 | 0 / 0 | 161 / 201 |
+| 001-01.a1.c1 uptrend 1h | 1,019 / 513 | 0 / 0 | 3,445 / 3,697 |
+| 010-03.e1 1h | 1,570 / 1,547 | 0 / 0 | 3,445 / 3,698 |
+| 001-02 1h | 129 / 198 | 0 / 0 | 161 / 201 |
+The daily books too depended on the load (3 % to 27 % of bars), not only the 1h one of the finding.
+
+**2. The books, rerun** (step 5 with the recorded measure; step 6 by today's rule file, which no longer holds the mean
+daily return measure, so the recorded column is read for its status only). Coin-windows: the same count base and fix
+(144, 144, 48, 144, 144, 48): F4 did not happen.
+| Book | Step 5 recorded / base / fix | Step 6 (Sharpe) recorded / base / fix | Trades base → fix |
+|---|---|---|---|
+| 001-01.a1.c1 trend 1d (portfolio, paying) | confirmed t 3.48 / 3.49 / 3.47 | profitable 1.04 / 1.06 / 1.05 | 4,423 → 4,404 |
+| 001-01.a1.c1 uptrend 1d (portfolio, paying) | confirmed t 3.17 / 3.21 / 3.16 | profitable 1.06 / 1.08 / 1.07 | 3,143 → 3,133 |
+| 010-03.e1 1d (portfolio, paying) | confirmed t 2.93 / 2.86 / 2.92 | profitable 0.99 / 0.98 / 0.99 | 2,527 → 2,534 |
+| 001-01.a1.c1 uptrend 1h (register, confirmed) | confirmed t 3.40 / 3.46 / 3.62 | not profitable −2.05 / −1.66 / **0.50** (still not) | 96,328 → **28,548** |
+| 010-03.e1 1h (register, confirmed) | confirmed t 2.28 / 2.06 / 2.45 | not profitable −1.50 / −0.53 / **profitable 1.21** | 69,042 → **14,637** |
+| 001-01.a1.c1 trend 1h (no result) | inconclusive t 4.74 / 4.83 / 4.74 | not profitable −2.07 / −1.70 / 0.77 (still not) | 93,707 → 25,087 |
+
+- **Base against the record:** not identical (t 3.49 vs 3.48, etc.): the records were made before topic 62's load
+  rule, and the old class's values depend on the load, so no rerun can give them back. Same verdicts and checks.
+- **The daily books (the 3 portfolio candidates):** the same verdict and check; t moves by 0.05 at most, Sharpe by
+  0.01; their trade counts change by 0.3 % to 0.4 %. They stand.
+- **The 1h books:** the verdicts stand (t up), but the fix cuts their trades by 70 % to 79 %: the old average restarted
+  from a shorter buffer as rows dropped out, so its value jittered from bar to bar (51 % to 78 % of 1h forecasts
+  differed between loads) and the strategy traded on that noise. Without it, 010-03.e1 1h becomes **profitable enough
+  (Sharpe 1.21)**; the two 001-01 1h books move from about −1.7 to +0.5 and +0.8, still not. The cause of the trade
+  drop is read from the counts, not measured bar by bar.
+
+**3. Tests.** See the next section.
+
+**Step back: what does it show, and what one change would a practitioner make?** A component whose value depends on
+how much history it is given is not one indicator but many: on 1h it made three books trade four times too often and
+hid that one of them pays. One change: the register's and the portfolio's next rerun (topic 62's rerun plan) takes
+these 6 records from this code; 010-03.e1 1h is then a paying book to consider. A check over every class (feed 2 load
+sizes, count differing values) would tell whether another component reads more than its periods; proposed as a topic,
+not built.
