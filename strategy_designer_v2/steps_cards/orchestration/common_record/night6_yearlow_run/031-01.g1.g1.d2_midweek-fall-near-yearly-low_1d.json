@@ -53,42 +53,54 @@
     "ONDOUSD",
     "PEPEUSD",
     "SUIUSD",
+    "TAOUSD",
     "TRXUSD",
     "XMRUSD",
     "XRPUSD",
     "ZECUSD"
   ],
   "coin_windows": {
-    "AAVEUSD": 11,
-    "ADAUSD": 17,
-    "ALGOUSD": 13,
-    "ATOMUSD": 16,
-    "AVAXUSD": 8,
-    "BCHUSD": 21,
+    "AAVEUSD": 14,
+    "ADAUSD": 20,
+    "ALGOUSD": 16,
+    "ATOMUSD": 19,
+    "AVAXUSD": 11,
+    "BCHUSD": 24,
     "BTCUSD": 32,
-    "CRVUSD": 11,
-    "DOGEUSD": 14,
-    "DOTUSD": 12,
-    "ETHUSD": 27,
-    "FILUSD": 11,
-    "GRTUSD": 11,
-    "INJUSD": 9,
-    "LDOUSD": 6,
+    "CRVUSD": 14,
+    "DOGEUSD": 17,
+    "DOTUSD": 15,
+    "ETHUSD": 30,
+    "FILUSD": 14,
+    "GRTUSD": 14,
+    "INJUSD": 12,
+    "LDOUSD": 9,
     "LTCUSD": 32,
-    "NEARUSD": 6,
-    "ONDOUSD": 1,
-    "PEPEUSD": 3,
-    "SUIUSD": 3,
-    "TRXUSD": 13,
-    "XMRUSD": 22,
-    "XRPUSD": 20,
-    "ZECUSD": 23
+    "NEARUSD": 9,
+    "ONDOUSD": 4,
+    "PEPEUSD": 6,
+    "SUIUSD": 6,
+    "TAOUSD": 3,
+    "TRXUSD": 16,
+    "XMRUSD": 25,
+    "XRPUSD": 23,
+    "ZECUSD": 26
   },
-  "windows_run": 342,
+  "windows_run": 411,
+  "category": {
+    "information": "price + calendar",
+    "source_of_return": "trend + seasonality",
+    "compared_with": "the asset's own past",
+    "horizon": "days",
+    "method": "several rules combined",
+    "signal_form": "",
+    "hold_hours": 24,
+    "classing": "idea_category_components.csv"
+  },
   "step5": {
     "status": "confirmed",
-    "main": 0.004153935148823487,
-    "statistic": 2.52887999433525
+    "main": 0.00430208958482449,
+    "statistic": 2.6258300342308125
   },
   "step6": {
     "status": "not profitable enough",
@@ -96,7 +108,7 @@
       {
         "measure": "sharpe_min",
         "label": "Sharpe",
-        "value": 0.6624447861989947,
+        "value": 0.5104966388730415,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -104,23 +116,15 @@
       {
         "measure": "sharpe_vs_hold_min",
         "label": "Sharpe minus holding's Sharpe",
-        "value": -0.19266958299634662,
+        "value": -0.44433380786063137,
         "threshold": 0.0,
         "comparison": "above",
         "passed": false
       },
       {
-        "measure": "avg_daily_return_min",
-        "label": "Mean daily return, on days in a position",
-        "value": 0.0008907860357094321,
-        "threshold": 0.0005,
-        "comparison": "at least",
-        "passed": true
-      },
-      {
         "measure": "leave_one_window_out_sharpe_min",
         "label": "Lowest Sharpe, one window left out",
-        "value": 0.4970755220208919,
+        "value": 0.3311487360161129,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -128,7 +132,7 @@
       {
         "measure": "calmar_min",
         "label": "Calmar",
-        "value": 0.3780687078409614,
+        "value": 0.26563661085078516,
         "threshold": 0.75,
         "comparison": "above",
         "passed": false
@@ -136,20 +140,24 @@
       {
         "measure": "trade_frequency_min",
         "label": "Trades per day",
-        "value": 0.10394850610048996,
+        "value": 0.10417124697699519,
         "threshold": 0.01,
         "comparison": "at least",
         "passed": true
       }
     ],
     "informative": {
-      "daily_standard_deviation": 0.005392778453567098,
-      "yearly_return": 0.06506079122249298,
+      "daily_standard_deviation": 0.005070036562867533,
+      "yearly_return": 0.045839430398518566,
       "years": 10.59,
-      "share_of_days_in_a_position": 0.20991449706984341
+      "share_of_days_in_a_position": 0.2105810165290908,
+      "mean_daily_return_on_days_in_a_position": 0.0006433367018624066,
+      "regime": "none named: every day",
+      "share_of_days_of_the_regime": 1.0,
+      "regime_periods": 411
     }
   },
-  "seconds": 575.5,
-  "made_utc": "2026-11-29T10:57:38Z",
-  "commit": "4fc14645474313f45d50656a7612f657cb086742-dirty"
+  "seconds": 1518.7,
+  "made_utc": "2026-12-05T09:24:00Z",
+  "commit": "e95d5791a059cfb4259e75207d43cb82b0aaa19a-dirty"
 }

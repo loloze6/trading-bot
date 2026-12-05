@@ -80,10 +80,11 @@
 | w31 | 92 | 0.022772 | -21.066 |
 | w32 | 95 | 0.120287 | -3.661 |
 
-- XRPUSD: 25 of 32 windows run. 7 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5 (the coin's first 90 days); w6 (the coin's history is shorter than the plan's warm-up: 122 days asked); w20 (a hole of 2 days).
+- XRPUSD: 26 of 32 windows run. 6 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5 (the coin's first 90 days); w20 (a hole of 2 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w6 | 89 | 0.007735 | 75.815 |
 | w7 | 93 | 0.052604 | -2.204 |
 | w8 | 92 | 0.088822 | -23.394 |
 | w9 | 92 | 0.145249 | 24.557 |
@@ -178,10 +179,11 @@
 | w31 | 92 | -0.107651 | -34.845 |
 | w32 | 92 | -0.073294 | -15.139 |
 
-- ADAUSD: 22 of 32 windows run. 10 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days); w10 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- ADAUSD: 23 of 32 windows run. 9 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w10 | 89 | 0.140549 | 40.868 |
 | w11 | 93 | 0.115851 | 3.111 |
 | w12 | 94 | 0.020133 | -17.588 |
 | w13 | 97 | 0.05835 | 16.999 |
@@ -231,10 +233,11 @@
 | w31 | 84 | -0.014769 | -13.628 |
 | w32 | 103 | 0.132883 | -1.524 |
 
-- ALGOUSD: 18 of 32 windows run. 14 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days); w14 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- ALGOUSD: 19 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w14 | 91 | -0.027649 | 21.541 |
 | w15 | 98 | 0.105987 | 3.53 |
 | w16 | 95 | -0.00018 | 37.782 |
 | w17 | 95 | 0.331925 | 69.373 |
@@ -333,10 +336,11 @@
 | w31 | 82 | 0.121168 | -3.951 |
 | w32 | 87 | 0.048039 | 58.999 |
 
-- SUIUSD: 8 of 32 windows run. 24 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days); w24 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- SUIUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w24 | 92 | 0.144538 | 54.235 |
 | w25 | 89 | 0.032882 | 8.578 |
 | w26 | 91 | 0.090125 | 4.968 |
 | w27 | 87 | 0.039487 | 61.621 |
@@ -379,10 +383,11 @@
 | w31 | 80 | -0.017931 | -12.151 |
 | w32 | 91 | 0.095682 | 66.527 |
 
-- XMRUSD: 27 of 32 windows run. 5 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4 (the coin's first 90 days); w5 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- XMRUSD: 28 of 32 windows run. 4 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w5 | 92 | 0.100399 | 121.267 |
 | w6 | 97 | 0.108426 | 59.844 |
 | w7 | 98 | 0.094131 | 10.274 |
 | w8 | 96 | 0.108234 | -8.917 |
@@ -411,10 +416,11 @@
 | w31 | 84 | 0.026308 | 6.885 |
 | w32 | 102 | 0.106386 | 46.062 |
 
-- CRVUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days); w16 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- CRVUSD: 17 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w16 | 87 | -0.004012 | 35.086 |
 | w17 | 89 | 0.121971 | 21.217 |
 | w18 | 91 | -0.058982 | 6.301 |
 | w19 | 90 | 0.00034 | -22.046 |
@@ -472,10 +478,11 @@
 | w31 | 86 | -0.039906 | -15.702 |
 | w32 | 98 | -0.011996 | 14.826 |
 
-- LDOUSD: 11 of 32 windows run. 21 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20 (the coin's first 90 days); w21 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- LDOUSD: 12 of 32 windows run. 20 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w21 | 82 | 0.001289 | -22.219 |
 | w22 | 87 | 0.057534 | 20.447 |
 | w23 | 86 | -0.041508 | -17.808 |
 | w24 | 86 | 0.127359 | 44.22 |
@@ -575,10 +582,11 @@
 | w31 | 99 | -0.036935 | -13.26 |
 | w32 | 91 | 0.150698 | 1.883 |
 
-- PEPEUSD: 8 of 32 windows run. 24 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days); w24 (the coin's history is shorter than the plan's warm-up: 122 days asked).
+- PEPEUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
+| w24 | 94 | 0.149929 | 48.023 |
 | w25 | 85 | 0.132498 | 95.115 |
 | w26 | 94 | -0.034478 | -5.464 |
 | w27 | 90 | 0.190495 | 76.233 |
