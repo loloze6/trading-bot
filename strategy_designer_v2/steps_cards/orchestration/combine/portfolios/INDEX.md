@@ -30,5 +30,5 @@ the figures measured again are in its `measured_again.json`.
 | v11 | 5a1a74c9f4 | 129 | 16 | 2.154 (1.058) | +78.7% (x 3.067) | ready | not made |
 | v12 | 2f21d12f31 | 130 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
 | v13 | 375283bd6a | 131 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
-| v14 | 1565e20eb7 | 132 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
-| v15 | 59bc3fb7ad | 133 | 17 | 2.173 (1.058) | +80.4% (x 3.067) | ready | not made |
+| v14 | 1565e20eb7 | 132 | 17 | 2.122 (1.064) | +72.6% (x 2.862) | ready | not made |
+| v15 | 59bc3fb7ad | 133 | 17 | 2.122 (1.064) | +72.6% (x 2.862) | ready | not made |
