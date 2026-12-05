@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Optional, Tuple
 
 import ccxt
+import pandas as pd
 
 from config.settings import ConfigManager
 from config.cost_model import resolve_cost_model
@@ -627,6 +628,38 @@ def default_gap_policy(interval_seconds: int) -> dict:
 _USE_DEFAULT_GAP_POLICY = object()
 
 
+def _warmup_fetch_start(data_manager, symbol: str, exchange: str, start: str, bars: int, interval: int) -> str:
+    """Topic 62 (2026-12-04): the first day to load so that `bars` bars of `interval` seconds lie before `start`.
+    First start - bars x interval; a hole in the coin's history leaves fewer bars than that span holds, so the day is
+    moved back by the bars still missing (at least twice the last step when a step lands inside a longer hole) until
+    they are there, the local file's coverage ends (data.coverage.DataNotFetched), or a stretch as long as the
+    warm-up before the earliest bar holds none (the file starts there). Counted in bars of `interval` (a file of a smaller bar is read
+    in the periods it fills). Reads the local file only, as the backtest's own load (DataManager.fetch_historical_data:
+    no exchange call, no write). Why this cannot leak: only days before `start` are read."""
+    from data.coverage import DataNotFetched
+    start_dt = datetime.datetime.strptime(start, "%Y-%m-%d")
+    end = (start_dt - datetime.timedelta(days=1)).strftime("%Y-%m-%d")   # through the day before start
+    lo = start_dt - datetime.timedelta(seconds=bars * interval)
+    day, have, step = lo.strftime("%Y-%m-%d"), -1, 0
+    while True:
+        try:
+            df = data_manager.fetch_historical_data(symbol, lo.strftime("%Y-%m-%d"), end, exchange=exchange)
+        except DataNotFetched:
+            return day
+        ts = pd.to_datetime(df["timestamp"]) if len(df) else pd.Series([], dtype="datetime64[ns]")
+        n = int(ts[ts < start_dt].dt.floor(f"{int(interval)}s").nunique())
+        progress = n > have
+        if progress:
+            day, have = lo.strftime("%Y-%m-%d"), n
+        if n >= bars:
+            return day
+        if not progress and (not len(ts) or lo < ts.min() - datetime.timedelta(seconds=bars * interval)):
+            return day   # no bar in a stretch as long as the warm-up: the file starts there (and a hole that long
+                         # is a large gap, which restarts the warm-up: the bars before it would not count)
+        step = bars - n if progress else max(bars - n, 2 * step)
+        lo -= datetime.timedelta(seconds=step * interval)
+
+
 def run_backtest(config_path: str, symbol: str, start: str, end: str, results_root: str,
                  runs_root: str = None, interval_seconds: int = None,
                  warmup_prefetch: bool = False, holdout_start: str = None,
@@ -652,23 +685,23 @@ def run_backtest(config_path: str, symbol: str, start: str, end: str, results_ro
         protocol that doesn't pass this must produce bit-identical results to
         before this parameter existed. Never mutates config.json itself, so a
         daily-bar research run can never affect the live trading interval.
-    warmup_prefetch: when True, fetches 2 * strategy.required_bars of EXTRA
-        history before `start` and feeds it through the strategy silently (no
-        trading, see BacktestEngine.warmup_cutoff_timestamp) so indicators are
-        already warmed up by `start` itself, instead of degrading the first
-        ~required_bars of every window. 2x is a proven-sufficient upper bound:
-        strategy_engine.is_ready() needs the per-component history deque to
-        reach length strategy_engine._warmup AFTER the component itself becomes
-        ready at required_bars, and _warmup <= required_bars always (it's
-        min(config_warmup, min_buf) where min_buf <= required_bars) -- so the
-        exact bar of first readiness (required_bars + _warmup - 2) is always
-        < 2*required_bars (D-147: a component's history-op minimum is inside
-        required_bars, its periods + minimum - 1, so the bound holds). This ~2x-required_bars warmup applies to every
-        strategy config, including 1h production ones -- not something specific
-        to daily bars, so this flag is not restricted to any one timeframe.
-        Verified empirically against the P4_ts_trend SmaTrendLongOnlyComponent
-        shakedown (required_bars=101: naive assumption would use 101 bars, but
-        is_ready() actually first returns True at bar 201).
+    warmup_prefetch: when True, fetches strategy.stable_bars of EXTRA history
+        before `start` and feeds it through the strategy silently (no trading, see
+        BacktestEngine.warmup_cutoff_timestamp), so that at `start` itself the
+        strategy is ready and every value is final: the one the coin's whole
+        history gives (topic 62, 2026-12-04). stable_bars = max(required_bars,
+        for each component its periods + the history values its ops read - 1: a
+        standardise op its window + 1, not min_periods + 1); the regime detector's
+        periods are in required_bars (AdvancedStrategy.stable_bars). Measured
+        (strategy_designer_v2/steps_cards/runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md):
+        every plan is ready at required_bars (Parked B removed the old
+        required_bars + _warmup - 2 readiness that the former 2 * required_bars
+        bound covered); with stable_bars loaded the forecasts are identical to the
+        coin's whole history on every bar, with required_bars alone they are not
+        where a standardise window exceeds its min_periods. Loaded in BARS, not
+        days (_warmup_fetch_start): a hole in the coin's history moves the first
+        day back by the bars it leaves missing. Why this cannot leak: only bars
+        before `start` are added, none after; the holdout guard below is unchanged.
         Default False preserves the exact prior behavior (fetch exactly
         [start, end), every bar trades) -- bit-identical, see
         tests/test_warmup_prefetch_bit_identical.py.
@@ -981,7 +1014,7 @@ def run_backtest(config_path: str, symbol: str, start: str, end: str, results_ro
     warmup_cutoff_timestamp = None
     fetch_start = start
     if warmup_prefetch:
-        prefetch_bars = 2 * strategy.required_bars
+        prefetch_bars = strategy.stable_bars
         fetch_start_dt = datetime.datetime.strptime(start, "%Y-%m-%d") - datetime.timedelta(
             seconds=prefetch_bars * interval
         )
@@ -1024,6 +1057,12 @@ def run_backtest(config_path: str, symbol: str, start: str, end: str, results_ro
         gap_policy=gap_policy,
         cost_model_provenance=_cost_model_provenance,
     )
+
+    if warmup_prefetch:
+        # Topic 62: stable_bars BARS before start, not days (a hole leaves fewer bars than days); only earlier days
+        # are added, so the holdout guard above still holds.
+        fetch_start = _warmup_fetch_start(engine.data_manager, symbol, engine.exchange, start, prefetch_bars,
+                                          interval)
 
     engine.load_data(start_date=fetch_start, end_date=end, extra_feeds=effective_feed_registry,
                      feed_local_storage=feed_local_storage)

@@ -52,7 +52,7 @@ and step 9 then measures every candidate on all the portfolio coins.
 **can be tested on at least half of the check half's windows** (section 2: the windows from 2022 on in
 `04_backtest/windows/research_2016.json`; today 7 of 14). "Can be tested" is section 3's one count, made with the
 warm-up of the regime detector alone (`regime.md`: the agitation reads a year of 90-day swings held 20 days, 475
-daily bars; the wrapper loads twice the bars a strategy needs before each window, so 950 days; 790 before B23): the least any plan that
+daily bars; the wrapper loads the strategy's stable bars before each window, so 475 days (950 before topic 62's build, 2026-12-04, when it loaded twice the bars; 790 before B23)): the least any plan that
 names a full regime asks. Code: `common/coins.py` (`detector_warmup`, asked from the bot's own classes, never written
 as a number; `testable_counts`, `drawable`, `research_draw`).
 - **Why:** a run is given data that exists. Pilot A4 (`runs/PILOT_A4_RUN.md`) drew TAO (3 windows run of 32), INJ and
@@ -96,10 +96,12 @@ that has ended joins the check half at the next run. The explore half never grow
 is used when all of these hold; otherwise it is **left out**, with its reason, before any engine call:
 1. it starts after the coin's first 90 days;
 2. **the coin's data covers the warm-up the wrapper will load for this plan before the window's start**: the coin's
-   first day is on or before the window's start minus the warm-up. The warm-up is the bot's own: twice the bars the
-   plan's strategy needs (`trading-bot/core/launcher.py`, `run_backtest` with `warmup_prefetch`, which the wrapper
-   always sets), the needed bars asked from the bot's strategy class on the plan's config (`common/coins.py`,
-   `plan_warmup`); no number is written in the cards' code;
+   file holds at least the warm-up's bars before the window's start. The warm-up is the bot's own: the plan's
+   strategy's stable bars, after which every value is final (`AdvancedStrategy.stable_bars`;
+   `trading-bot/core/launcher.py`, `run_backtest` with `warmup_prefetch`, which the wrapper always sets, loads that
+   many bars, reaching back past a hole; topic 62, 2026-12-04: it was twice the required bars, counted in days),
+   asked from the bot's strategy class on the plan's config (`common/coins.py`, `plan_warmup`); no number is written
+   in the cards' code;
 3. it has no hole of more than one day (the rule above).
 - **One rule in step 4 (`--data-use`), step 9 (`common_record`) and step 12 (through `common_record.backtest`)**: the
   same function (`coins.left_out`), the same words in `run.md` ("N left out by the data use ...: w1, w2 (reason)") and

@@ -1,3 +1,3 @@
 102-03_absorbed-probe-below-range_1d: no effect (fit: adapted) [main: 0.00997996; t of the mean, cases of one day summed 0.940744; cases (signal days) 64, distinct days of the cases 52]
 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d: confirmed (fit: adapted) [main: 3.89933; OLS slope t 3.89933; independent cases 976, choppy calm book days 1571]
-103-02.g1.d1.b1_wide-day-lift-more-coins_1d: confirmed (fit: exact) [main: 0.000882084; slope t, day-clustered 2.82618; in-regime grid cases 2098, cases with forecast above 0 988, distinct days of cases with forecast above 0 453, distinct days of all in-regime grid cases 784, cases with forecast 0 1110]
+103-02.g1.d1.b1_wide-day-lift-more-coins_1d: confirmed (fit: exact) [main: 0.000814834; slope t, day-clustered 2.78171; in-regime grid cases 2780, cases with forecast above 0 1268, distinct days of cases with forecast above 0 534, distinct days of all in-regime grid cases 917, cases with forecast 0 1512]

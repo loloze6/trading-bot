@@ -1,5 +1,6 @@
 {
   "plan": "03_test_plan/night6_yearlow_run/plans/031-01.g1_weekly-gains-carry-into-saturday_1d.md",
+  "measure": "05_verification/night6_yearlow_run/verdicts/031-01.g1_weekly-gains-carry-into-saturday_1d/measure.py",
   "run": "night6_yearlow_run",
   "id": "031-01.g1_weekly-gains-carry-into-saturday_1d",
   "record": "04_backtest/night6_yearlow_run/common/backtests/031-01.g1_weekly-gains-carry-into-saturday_1d",
@@ -61,35 +62,45 @@
   "coin_windows": {
     "AAVEUSD": 16,
     "ADAUSD": 23,
-    "ALGOUSD": 18,
+    "ALGOUSD": 19,
     "ATOMUSD": 21,
     "AVAXUSD": 13,
     "BCHUSD": 26,
     "BTCUSD": 32,
-    "CRVUSD": 16,
+    "CRVUSD": 17,
     "DOGEUSD": 19,
     "DOTUSD": 17,
     "ETHUSD": 32,
     "FILUSD": 16,
     "GRTUSD": 16,
     "INJUSD": 14,
-    "LDOUSD": 11,
+    "LDOUSD": 12,
     "LTCUSD": 32,
     "NEARUSD": 11,
     "ONDOUSD": 6,
-    "PEPEUSD": 8,
+    "PEPEUSD": 9,
     "SUIUSD": 9,
     "TAOUSD": 5,
     "TRXUSD": 18,
     "XMRUSD": 28,
-    "XRPUSD": 27,
+    "XRPUSD": 26,
     "ZECUSD": 28
   },
-  "windows_run": 462,
+  "windows_run": 465,
+  "category": {
+    "information": "price + calendar",
+    "source_of_return": "trend + seasonality",
+    "compared_with": "the asset's own past",
+    "horizon": "days",
+    "method": "several rules combined",
+    "signal_form": "",
+    "hold_hours": 24,
+    "classing": "idea_category_components.csv"
+  },
   "step5": {
     "status": "confirmed",
-    "main": 0.006743200463429515,
-    "statistic": 2.8777060689306255
+    "main": 0.006503273068340654,
+    "statistic": 2.7897597211879397
   },
   "step6": {
     "status": "not profitable enough",
@@ -97,7 +108,7 @@
       {
         "measure": "sharpe_min",
         "label": "Sharpe",
-        "value": 0.741692005432165,
+        "value": 0.7397179779482702,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -105,23 +116,15 @@
       {
         "measure": "sharpe_vs_hold_min",
         "label": "Sharpe minus holding's Sharpe",
-        "value": -0.33351087459189244,
+        "value": -0.3454598965255028,
         "threshold": 0.0,
         "comparison": "above",
         "passed": false
       },
       {
-        "measure": "avg_daily_return_min",
-        "label": "Mean daily return, on days in a position",
-        "value": 0.001601099410330248,
-        "threshold": 0.0005,
-        "comparison": "at least",
-        "passed": true
-      },
-      {
         "measure": "leave_one_window_out_sharpe_min",
         "label": "Lowest Sharpe, one window left out",
-        "value": 0.6189742680081912,
+        "value": 0.5961887416678849,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -129,7 +132,7 @@
       {
         "measure": "calmar_min",
         "label": "Calmar",
-        "value": 0.5452791875289958,
+        "value": 0.5387739975821062,
         "threshold": 0.75,
         "comparison": "above",
         "passed": false
@@ -137,20 +140,24 @@
       {
         "measure": "trade_frequency_min",
         "label": "Trades per day",
-        "value": 0.05963408779759259,
+        "value": 0.05972548534685297,
         "threshold": 0.01,
         "comparison": "at least",
         "passed": true
       }
     ],
     "informative": {
-      "daily_standard_deviation": 0.004930606669525637,
-      "yearly_return": 0.06776254884839705,
+      "daily_standard_deviation": 0.004884769712241466,
+      "yearly_return": 0.06695414049241011,
       "years": 10.59,
-      "share_of_days_in_a_position": 0.11955265544156606
+      "share_of_days_in_a_position": 0.1197336112632267,
+      "mean_daily_return_on_days_in_a_position": 0.0015796022888844078,
+      "regime": "none named: every day",
+      "share_of_days_of_the_regime": 1.0,
+      "regime_periods": 465
     }
   },
-  "seconds": 443.7,
-  "made_utc": "2026-11-27T00:44:32Z",
-  "commit": "86835d6e9b52a724401ad9e94644ef3b407df6c3-dirty"
+  "seconds": 831.9,
+  "made_utc": "2026-12-05T00:16:31Z",
+  "commit": "9a7e943a30f34d7ed5692195d8519bd6b5764847-dirty"
 }

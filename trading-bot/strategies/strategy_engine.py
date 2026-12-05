@@ -7,7 +7,7 @@ import logging
 
 from strategies.registry import (
     apply_transform_pipeline, _load_class, component_effective_lookback, standardise_block_forecast,
-    transform_data_periods, history_op_min_periods,
+    transform_data_periods, history_op_min_periods, history_op_values_read,
 )
 from strategies.strategy_base import MarketRegime, SubStrategyComponent
 
@@ -383,6 +383,7 @@ class ConfigDrivenStrategyEngine:
                 "blocks": [_Block(b, specs, st["window"]) for b in rcfg["blocks"]],
                 "target": float(st["target"]),
                 "min_periods": st["min_periods"],
+                "window": st["window"],
                 # E-060 S3b: [(from date, {block_id: weight})], [] when absent
                 "schedule": [(pd.Timestamp(e["from"]).date(), dict(e["weights"]))
                              for e in rcfg.get(WEIGHT_SCHEDULE_KEY) or []],
@@ -596,6 +597,30 @@ class ConfigDrivenStrategyEngine:
         # E-060 S3a: a block is ready at its source's required_bars + warmup at
         # the latest, and standardised after min_periods more active values.
         chained = max(b.required_bars + b.warmup + reg["min_periods"]
+                      for reg in self._block_regimes.values() for b in reg["blocks"])
+        return max(base, chained)
+
+    def get_stable_periods(self) -> int:
+        """Topic 62 (2026-12-04): the bars after which every value this engine gives
+        is final, i.e. the one the coin's whole history would give (get_required_periods
+        is when the values START). A component's first history value comes at its own
+        required periods; its value is final once its history holds both the values
+        its forecast waits for (max(2, its ops' minimum), as is_ready) and the values
+        its ops read (registry.history_op_values_read: a standardise op its window + 1,
+        not min_periods + 1); a block regime's standardisation its window,
+        not min_periods (a block active on fewer than every bar needs more: no bar count
+        bounds it; no research plan uses blocks on 2026-12-04)."""
+        specs = {rname: {c["id"]: c for c in rcfg["components"]}
+                 for rname, rcfg in self._regime_cfgs.items() if rcfg is not None}
+        base = max((c.get_required_periods() - 1
+                    + max(2, history_op_min_periods(specs[rname][cid]),
+                          history_op_values_read(specs[rname][cid], self._history[rname][cid].maxlen))
+                    for rname, rc in self._components.items() for cid, c in rc.items()),
+                   default=0)
+        base = max(base, self._data_periods)
+        if not self._block_regimes:
+            return base
+        chained = max(b.required_bars + b.warmup + reg["window"]
                       for reg in self._block_regimes.values() for b in reg["blocks"])
         return max(base, chained)
 
