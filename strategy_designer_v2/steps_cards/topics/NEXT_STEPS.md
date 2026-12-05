@@ -192,6 +192,8 @@ overlap), 10 (backfilling informative measures), topic 45 and topic 08 closed be
 | T39 | [The idea's size against the cost, coin by coin](39_size-against-cost-per-coin.md) | steps 5, 7 |
 | T48 | the trade analysis (topic 48) | trades inside a strategy |
 | T56 | [Choppy markets, why no strategy pays](56_choppy-markets-why-no-strategy-pays.md) | the search (line C3) |
+| T63 | [A book admitted or dropped by the sign of a tiny return](63_admitted-by-the-sign-of-a-tiny-return.md) | the portfolio's rule 2 |
+| T64 | [Merging the index files record by record](64_merging-index-files-record-by-record.md) | night_merge |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
 | # | Topic | Status |
