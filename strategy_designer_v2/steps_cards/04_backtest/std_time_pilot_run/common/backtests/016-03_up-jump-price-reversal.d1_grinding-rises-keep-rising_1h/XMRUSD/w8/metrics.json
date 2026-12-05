@@ -116,36 +116,8 @@
     "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
   },
   "data_quality": {
-    "gaps_detected": 44,
+    "gaps_detected": 41,
     "events": [
-      {
-        "symbol": "XMRUSD",
-        "timestamp": "2018-01-11 12:00:00",
-        "previous_timestamp": "2018-01-11 06:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 21600.0,
-        "bars_missing": 5,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "XMRUSD",
-        "timestamp": "2018-01-13 11:00:00",
-        "previous_timestamp": "2018-01-11 12:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 169200.0,
-        "bars_missing": 46,
-        "tier": "middle",
-        "active_tier": "middle"
-      },
-      {
-        "symbol": "XMRUSD",
-        "timestamp": "2018-01-13 15:00:00",
-        "previous_timestamp": "2018-01-13 11:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 14400.0,
-        "bars_missing": 3,
-        "tier": "ignore"
-      },
       {
         "symbol": "XMRUSD",
         "timestamp": "2018-04-10 04:00:00",

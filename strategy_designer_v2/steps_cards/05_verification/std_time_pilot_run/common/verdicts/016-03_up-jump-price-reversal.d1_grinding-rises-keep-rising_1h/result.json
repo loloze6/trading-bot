@@ -6,23 +6,23 @@
   },
   "main_measure": {
     "name": "t of forecast coefficient in pooled regression of next-72-bar excess return on forecast and past 72-bar return (rising grid bars)",
-    "value": 1.4368490883418534,
+    "value": 1.3255617075257995,
     "statistic": {
       "name": "OLS t of forecast coefficient",
-      "value": 1.4368490883418534
+      "value": 1.3255617075257995
     },
     "threshold": "confirm if coefficient > 0 with t >= 2; reject if coefficient < 0 with t <= -2; else inconclusive; fewer than 300 rising grid cases is not enough"
   },
   "supporting_check": null,
   "counts": {
-    "rising grid cases pooled over the coins": 5624
+    "rising grid cases pooled over the coins": 5721
   },
   "decided_by": "The forecast coefficient's t lies between -2 and +2 (inconclusive rule).",
   "reading": "Grid at positions 0,72,144,... of each window; rising cases need a past 72-bar close and a next-72-bar close inside the window; the coin's mean 72-bar return is the mean of the forward returns of all its grid bars over all windows; OLS with an intercept and the ordinary coefficient t.",
   "effect_check": {
     "no_effect": false,
-    "why": "t in the idea's direction +1.437 (not below 1), 5624 cases (30 needed)",
-    "t_in_idea_direction": 1.4368490883418534,
-    "cases": 5624
+    "why": "t in the idea's direction +1.326 (not below 1), 5721 cases (30 needed)",
+    "t_in_idea_direction": 1.3255617075257995,
+    "cases": 5721
   }
 }
