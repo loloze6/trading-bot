@@ -256,18 +256,30 @@ class RSIPullbackComponent(SubStrategyComponent):
     HEDGE FOR TRENDING REGIME.
     Acts as a micro mean-reversion filter. When the market is overextended in the
     direction of the trend, this outputs a contrarian forecast to dampen the primary signal.
+
+    Its RSI is Wilder's (EWM alpha 1/period, adjust=False, of gains and losses) over the
+    last WINDOW_PERIODS x period closes + 1, never over more (fix 2026-12-04, the operator's
+    go): it averaged over the whole row buffer, whose length depends on the history loaded
+    and on the other components' periods, so 8 % of a 1h book's values changed with the
+    load (TOPIC62_STABLE_BARS_BUILD_RUN). The weight left outside the window is
+    (1 - 1/period)^(10 x period), below 5e-5. Ready and required at that window, so
+    stable_bars covers it.
+    Why this can't leak: it reads only closes at or before the bar, fewer than before.
     """
+
+    WINDOW_PERIODS = 10
     def __init__(self, name: str = "RSIPullback", weight: float = 1.0, parameters: Optional[Dict[str, Any]] = None):
         super().__init__(name, weight, parameters or {})
         self.period = self.parameters.get('period', 14)
         self.scaling_factor = self.parameters.get('scaling_factor', 0.4)
         self.long_only = self.parameters.get('long_only', False)
         self.entry_threshold = self.parameters.get('entry_threshold', 0.0)
+        self.window = self.WINDOW_PERIODS * self.period
 
     def update(self, data: pd.DataFrame):
         self.data = data
         if self.is_ready():
-            close = data['close']
+            close = data['close'].iloc[-(self.window + 1):]
             delta = close.diff()
             gain = delta.clip(lower=0).ewm(alpha=1/self.period, adjust=False).mean()
             loss = -delta.clip(upper=0).ewm(alpha=1/self.period, adjust=False).mean()
@@ -302,10 +314,10 @@ class RSIPullbackComponent(SubStrategyComponent):
         return output
 
     def is_ready(self) -> bool:
-        return self.data is not None and len(self.data) >= self.period + 1
+        return self.data is not None and len(self.data) >= self.window + 1
 
     def get_required_periods(self) -> int:
-        return self.period + 1
+        return self.window + 1
 
 class EMASpreadComponent(SubStrategyComponent):
     """

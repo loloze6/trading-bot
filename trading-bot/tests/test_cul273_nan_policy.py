@@ -58,7 +58,7 @@ def test_rsi_propagates_nan_on_zero_loss_instead_of_coercing_to_neutral():
     was indistinguishable from a real, measured neutral reading -- propagate
     NaN instead."""
     comp = RSIPullbackComponent(parameters={"period": 5})
-    df = _bars(20, close_flat=True)
+    df = _bars(60, close_flat=True)   # period 5: ready at 10 x 5 + 1 closes
     for i in range(2, len(df) + 1):
         comp.update(df.iloc[:i])
     assert comp.is_ready()
@@ -73,7 +73,7 @@ def test_rsi_still_computes_a_real_value_on_varying_prices():
     non-degenerate data must still produce a real (non-NaN) value, exactly as
     before this ticket."""
     comp = RSIPullbackComponent(parameters={"period": 5})
-    df = _bars(20, close_flat=False)
+    df = _bars(60, close_flat=False)   # period 5: ready at 10 x 5 + 1 closes
     for i in range(2, len(df) + 1):
         comp.update(df.iloc[:i])
     assert comp.is_ready()
@@ -154,7 +154,7 @@ def test_engine_forecast_propagates_a_nan_component_value_as_a_nan_forecast():
         },
     }
     eng = ConfigDrivenStrategyEngine(cfg)
-    df = _bars(20, close_flat=True)   # flat -> RSI's own NaN branch fires every bar
+    df = _bars(60, close_flat=True)   # period 5: ready at 10 x 5 + 1 closes   # flat -> RSI's own NaN branch fires every bar
     for i in range(2, len(df) + 1):
         eng.update(df.iloc[:i])
     # Force is_ready regardless of warmup bar count -- this test is about NaN
