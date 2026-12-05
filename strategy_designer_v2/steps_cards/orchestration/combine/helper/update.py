@@ -2,16 +2,19 @@
 the list of candidates or the rules in force change (RULES), built by the card's rules 1 to 5 (rule 3 dropped,
 2026-12-01; rule 2 on the common record's step 5 and per box, 2026-12-02) on each candidate's common record, then measured on
 the portfolio coins against holding the same coins (equal weight, the same days); ready for the final test when its
-Sharpe is above holding's.
+Sharpe is above holding's. Since 2026-12-05 (the operator's go) also when a candidate's common record changed: what
+the rules and the measures read from it (its daily chart file and step 5's answer), one sha256 per candidate kept in
+each version's `portfolio.json` (`records_sha256`); a version without them counts as changed.
 
   VENV_PYTHON orchestration/combine/helper/update.py
   VENV_PYTHON orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]
 
 A candidate: a register book of kind `paying` (books.json) with a common record (data_use.md, step 9): its chart file
 `04_backtest/<run>/common/backtests/<plan id>/chart_bars.csv.gz` and its result
-`orchestration/common_record/<run>/<plan id>.json`. The list and the rules in force (RULES) are compared with the last
-version built by this helper (`../portfolios/INDEX.md`, each version's `portfolio.json`, its `candidates` and `rules`;
-a version without `rules` was built by RULES_BEFORE); when either differs (and the list is not empty), the next
+`orchestration/common_record/<run>/<plan id>.json`. The list, the rules in force (RULES) and the candidates' records
+are compared with the last version built by this helper (`../portfolios/INDEX.md`, each version's `portfolio.json`, its
+`candidates`, `rules` and `records_sha256`; a version without `rules` was built by RULES_BEFORE); when any differs (and
+the list is not empty), the next
 version `v<n+1>` is written: `boxes.csv`, `portfolio.json`, `measures.json`, its INDEX line. Otherwise nothing is
 written. Prints one line: what it did.
 `--measure-again`: a version already built, its strategies and weights as stored, measured by the current measures;
@@ -22,7 +25,7 @@ Why this cannot leak: it reads finished records after the fact; each day's regim
 rule reads a result beyond step 6's answer (the book's kind), step 5's answer on the common record and the sign of a
 book's return in each of its boxes.
 """
-import argparse, json, re, subprocess, sys
+import argparse, gzip, hashlib, json, re, subprocess, sys
 from pathlib import Path
 import pandas as pd
 
@@ -58,6 +61,16 @@ def record_dir(r, records=COMMON):
 def has_common_record(r):
     return ((record_dir(r) / "chart_bars.csv.gz").exists()
             and (cb.STEPS / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json").exists())
+
+
+def record_sha256(r):
+    """What the rules and the measures read from a candidate's common record, as one sha256: its daily chart file
+    (uncompressed: gzip's header holds a time) and step 5's answer on it. A rerun that gives the same days and the same
+    answer gives the same sha256."""
+    h = hashlib.sha256(gzip.decompress((record_dir(r) / "chart_bars.csv.gz").read_bytes()))
+    res = json.loads((cb.STEPS / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json").read_text())
+    h.update(json.dumps((res.get("step5") or {}).get("status")).encode())
+    return h.hexdigest()
 
 
 def candidates(books):
@@ -206,14 +219,16 @@ def select(keys, rows, data=bx.DATA, c=None):
     return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data)))
 
 
-def build(name, keys, rows, data=bx.DATA):
-    """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line."""
+def build(name, keys, rows, data=bx.DATA, sha256=None, why=None):
+    """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line.
+    `sha256`: each candidate's record_sha256; `why`: what changed since the last version."""
     c, weights, boxes, crowd, log = select(keys, rows, data)
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
         "records": "common", "candidates": list(keys), "rules": RULES,
+        "records_sha256": sha256 if sha256 is not None else {k: record_sha256(rows[k]) for k in keys}, "built_because": why or [],
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
         "box_counts": {f"{p} {s}": n for (p, s), n in sorted(crowd.items())}, "left_out": log}, indent=1))
@@ -227,18 +242,27 @@ def build(name, keys, rows, data=bx.DATA):
 
 
 def update(data=bx.DATA):
-    """Step 10: the next version when the list of candidates or the rules changed; (its name, its measures) or
-    (None, why)."""
+    """Step 10: the next version when the list of candidates, the rules or a candidate's record changed; (its name, its
+    measures) or (None, why)."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
     keys = candidates(books)
     if not keys:
         return None, "no candidate has a common record: no version"
     last, before, rules = last_list()
-    if before == keys and rules == RULES:
-        return None, f"the list of candidates ({len(keys)}) and the rules are those of {last}: no new version"
+    sha256 = {k: record_sha256(rows[k]) for k in keys}
+    old = json.loads((PORTFOLIOS / last / "portfolio.json").read_text()).get("records_sha256") if last else None
+    why = ([] if before == keys else ["the list of candidates"]) + ([] if rules == RULES else ["the rules"])
+    if old is None:
+        why.append("the records (the last version kept none)")
+    else:
+        changed = [k for k in keys if k in old and old[k] != sha256[k]]
+        if changed:
+            why.append(f"the records of {len(changed)} candidates: " + ", ".join(changed))
+    if not why:
+        return None, f"the list of candidates ({len(keys)}), the rules and the records are those of {last}: no new version"
     name = next_name()
-    _, m = build(name, keys, rows, data)
+    _, m = build(name, keys, rows, data, sha256, why)
     return name, m
 
 
@@ -278,8 +302,10 @@ def main():
         print(f"update: {m}")
     else:
         v = m["portfolio_coins"]["this version"]
+        why = json.loads((PORTFOLIOS / name / "portfolio.json").read_text())["built_because"]
         print(f"update: {name} built; {'ready' if m['ready'] else 'not ready'} for the final test"
-              + (f" (Sharpe {v['sharpe']}, holding {m['portfolio_coins'][HOLDING]['sharpe']})" if v else ""))
+              + (f" (Sharpe {v['sharpe']}, holding {m['portfolio_coins'][HOLDING]['sharpe']})" if v else "")
+              + f"; changed: {'; '.join(w.split(':')[0] for w in why)}")
         # the version's analysis (orchestration/portfolio_analysis/card.md): by period, box and category, and the
         # next run's direction; it decides nothing for step 11
         r = subprocess.run([sys.executable, str(cb.STEPS / "orchestration" / "portfolio_analysis" / "helper" / "analyse_portfolio.py"),

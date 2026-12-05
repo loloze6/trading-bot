@@ -491,3 +491,44 @@ def test_ready_reads_the_unrounded_sharpes(world, monkeypatch):
     monkeypatch.setattr(cb, "sharpe", real)
     assert m["this version"]["sharpe"] == m[up.HOLDING]["sharpe"] == 1.0 and m["ready"] is True and m["above_0"] is True
     assert ft.bar_met(m) is True
+
+
+def test_a_changed_record_builds_the_next_version_and_a_rerun_with_the_same_content_does_not(world):
+    """Step 10 (2026-12-05, the operator's go): the same candidates and rules, but a candidate's common record changed
+    (its daily chart file, or step 5's answer on it): a new version, which says why. A rerun writing the same days and
+    the same answer (a new gzip file, a new time in the result) builds nothing."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    first, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / first / "portfolio.json").read_text())
+    assert set(p["records_sha256"]) == {a, b} and p["built_because"][0] == "the list of candidates"
+    rid = a.split("__")[1]
+    res = world["root"] / "orchestration" / "common_record" / "x_run" / f"{rid}.json"
+    f = world["root"] / "04_backtest" / "x_run" / "common" / "backtests" / rid / "chart_bars.csv.gz"
+    import gzip
+    raw = gzip.decompress(f.read_bytes())
+    f.write_bytes(gzip.compress(raw, mtime=12345))                     # the same content, another gzip header
+    res.write_text(json.dumps({"step5": {"status": "confirmed"}, "made_utc": "later"}))
+    assert up.update(world["data"])[0] is None                         # the same content: nothing written
+    rows = pd.read_csv(f)
+    rows.loc[rows.index[-1], "value"] *= 1.01                          # one day's value changed
+    rows.to_csv(f, index=False)
+    second, _ = up.update(world["data"])
+    assert second == "v4"
+    why = json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"]
+    assert why == [f"the records of 1 candidates: {a}"]
+    res.write_text(json.dumps({"step5": {"status": "inconclusive"}}))  # step 5's answer changed
+    third, _ = up.update(world["data"])
+    assert third == "v5"
+
+
+def test_a_version_without_record_sha256_counts_as_changed(world):
+    """A version built before 2026-12-05 kept no sha256 of its records: the next update builds a version, once."""
+    k = add_book(world, 1)
+    first, _ = up.update(world["data"])
+    f = world["func"] / "portfolios" / first / "portfolio.json"
+    p = json.loads(f.read_text()); del p["records_sha256"]; f.write_text(json.dumps(p))
+    second, _ = up.update(world["data"])
+    assert second == "v4"
+    assert json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"] == \
+        ["the records (the last version kept none)"]
+    assert up.update(world["data"])[0] is None

@@ -129,7 +129,7 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
 | 7 | Similarity check | the same | the nearest held strategy (information) | step 6 |
 | 8 | Analysts | the run's 12 coins, **explore half only** | new ideas, back to 2 | step 6 |
 | 9 | The candidate's common record | **all portfolio coins**, the 32 windows | — | the strategy becomes a candidate |
-| 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates changed** |
+| 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates, the rules or a candidate's common record changed** (the rules since 2026-12-02, the records since 2026-12-05) |
 | 10b | The portfolio's analysis (topic 59, 2026-11-30; `orchestration/portfolio_analysis/`) | the version on its common records | nothing: the weak windows, the contributions by window, box and kind of idea, and the next run's direction (read by `run_brief --target-box auto`) | each new version |
 | 11 | Ready for the final test? | the version on the portfolio coins | it earns more than holding those coins (equal weight, the same days) | each new version |
 | 12 | Final test, once | **the final coins**, the 32 windows | nothing by itself: a report (step 6's checks on the portfolio, the portfolio's analysis without its direction, both beside holding and beside the version on the portfolio coins; the workflow's bar, Sharpe above 0 and above holding, shown as information); **the operator decides go or no-go** and writes it in the record (2026-12-02; `orchestration/combine/card.md`, "The final test") | the operator, once step 11 says ready |
@@ -140,7 +140,7 @@ the portfolio, in addition, earns more than holding the same coins (the operator
 No per-strategy test on new data: new data judges the portfolio (the operator, 2026-11-26).
 
 ## 5. Where steps 9 to 11 run
-One rule: **when the list of candidates changes, a new portfolio version is built**; it runs where the register of
+One rule: **when the list of candidates, the rules or a candidate's record changes, a new portfolio version is built**; it runs where the register of
 candidates is complete. A run alone: right after a strategy becomes a candidate. A batch: at the morning merge (before
 it, each branch holds only its own candidates). No person builds a version; every version is listed
 (`orchestration/combine/portfolios/INDEX.md`).
