@@ -129,3 +129,17 @@ Odd, worth knowing:
   their hourly files, and **no** present 4-hour file goes past 2025-12-31 (BTC's included: derived before BTC's hourly
   file was extended). So the 4h book 092-01 still has "2 not run: the dates were not fetched" on BTC and the other 15
   present coins, while the 9 new coins run those windows. Unchanged files, by the brief; noted for the operator.
+
+### Step 4, the register, the boxes, v8
+- `ideas_similarities_check.py --all`: 443 books compared (49 min), exit 0. The 443 comparison files changed only in
+  their `made_utc` line: no content changed (the register compares each book on its own run's returns, not its common
+  record's), so the timestamps were not committed. `boxes.py`: 133 books, `boxes.csv` unchanged.
+- `update.py --measure-again v8` (the version's 15 strategies and weights as stored, the current code and the new
+  records). The version folder is not committed (`measured_again.json` and the INDEX line removed after reading):
+  | v8 | Sharpe | holding's Sharpe | yearly | worst fall | Calmar | at a 20 % worst fall |
+  |---|---|---|---|---|---|---|
+  | stored (`measures.json`) | 2.161 | 1.058 | +21.6 % | 6.6 % | 3.29 | — |
+  | measured again before this run (same commit's code, the old records) | 2.126 | 1.064 | +21.3 % | 6.8 % | 3.14 | x 3.04, +75.2 % |
+  | measured again after (the 4 records on 25 coins) | 2.079 | 1.064 | +22.3 % | 7.8 % | 2.88 | x 2.69, +68.2 % |
+  Still ready (Sharpe above holding's); 3,864 days, 2016-2026, either way. The return rose a little, the worst fall more:
+  the 9 coins add trades with deeper drops.
