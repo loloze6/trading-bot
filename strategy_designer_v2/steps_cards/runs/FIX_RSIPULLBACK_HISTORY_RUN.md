@@ -106,11 +106,14 @@ daily return measure, so the recorded column is read for its status only). Coin-
   (Sharpe 1.21)**; the two 001-01 1h books move from about −1.7 to +0.5 and +0.8, still not. The cause of the trade
   drop is read from the counts, not measured bar by bar.
 
-**3. Tests.** See the next section.
+**3. Tests.** The bot's: 1,708 passed, 16 skipped, 0 failed (8 tests that need pytest's log capture, run without it
+by mistake, passed when run with it: 69 of 69 in their 4 files). The cards': 354 passed, 2 failed, and the same 2 fail
+on the base commit (`night_merge` rule 8's replay: "refusing to merge unrelated histories" in this clone;
+`regime_or_strategy` split by box and window): not this fix's.
 
 **Step back: what does it show, and what one change would a practitioner make?** A component whose value depends on
 how much history it is given is not one indicator but many: on 1h it made three books trade four times too often and
 hid that one of them pays. One change: the register's and the portfolio's next rerun (topic 62's rerun plan) takes
 these 6 records from this code; 010-03.e1 1h is then a paying book to consider. A check over every class (feed 2 load
-sizes, count differing values) would tell whether another component reads more than its periods; proposed as a topic,
-not built.
+sizes, count differing values) would tell whether another component reads more than its periods: for the operator, as
+a topic; not built.
