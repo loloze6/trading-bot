@@ -6,20 +6,20 @@ status: profitable enough
 ---
 | Measure | Value | Rule | Passed |
 |---|---|---|---|
-| Sharpe | 1.306 | above 0 | yes |
-| Sharpe minus holding's Sharpe | 0.2059 | above 0 | yes |
-| Lowest Sharpe, one window left out | 1.136 | above 0 | yes |
-| Calmar | 1.127 | above 0.75 | yes |
-| Trades per day | 0.3862 | at least 0.01 | yes |
+| Sharpe | 1.243 | above 0 | yes |
+| Sharpe minus holding's Sharpe | 0.2594 | above 0 | yes |
+| Lowest Sharpe, one window left out | 1.097 | above 0 | yes |
+| Calmar | 1.039 | above 0.75 | yes |
+| Trades per day | 0.3696 | at least 0.01 | yes |
 
 | Informative measure | Value |
 |---|---|
-| Daily standard deviation | 1.428 % |
-| Yearly return | +37.6 % (over 10.59 years) |
-| Days in a position | 48 % of the days of the regime |
-| Mean daily return, on days in a position | 20.51 bps |
+| Daily standard deviation | 1.397 % |
+| Yearly return | +34.4 % (over 10.59 years) |
+| Days in a position | 46 % of the days of the regime |
+| Mean daily return, on days in a position | 19.76 bps |
 | Days of the regime | 100 % of the coins' days |
-| Periods of the regime | 291 |
+| Periods of the regime | 444 |
 
 - Decided by: every measure passed
 Record: `steps_cards/04_backtest/paying_rerun_run/common/backtests/018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h`
