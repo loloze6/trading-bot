@@ -1,6 +1,6 @@
 # Topic 63: a book admitted or dropped by the sign of a tiny return
 
-Status: open  
+Status: decided 2026-12-06 (option A, the operator: "Go for 1"); built: `combine.LOSING_T`, rule 2 in `orchestration/combine/card.md`  
 Where: the portfolio's rules (`orchestration/combine/card.md`, rule 2 "admit")  
 Opened: 2026-12-05, by the designer, from v16 (`combine/portfolios/v16/portfolio.json`)
 
@@ -86,6 +86,7 @@ Recommended: A, by the reasoning above.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-12-06 | A: a box fails only when its return is shown negative (t ≤ -2, step 5's level) | the operator ("Go for 1") | the reasoning above; the measure neutral | B, C, D, E, for the reasons above |
 
 ## Status and next
 Measured (the operator, 2026-12-06: "measure topic 63, but decision should be based on rationale and logic, not overfitting"): neutral. The operator decides A on its reasoning; on a go, rule 2 changed in `combine.py` and its card, then the next version built by `update.py`.
