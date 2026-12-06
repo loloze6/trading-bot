@@ -1,0 +1,53 @@
+{
+  "line": "7.e",
+  "backtest": "110-02_retested-peak-breakout-rise_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.4942052,
+  "findings": {
+    "F1": "On the 842 days of its rising calm regime the book earns 63.0 bps a day (Sharpe 2.60, t 3.95). Of that, 33.6 bps is the market's own rise (the position held times the coin's mean daily return), so about 53 % is drift and about 29 bps a day is timing.",
+    "F2": "Nearly all of the in-position gain is taken right after a new closing high.",
+    "F3": "The book's money comes from two coins, BTC and ETH.",
+    "F4": "Across periods the gain is uneven. By year, 2020 sums +2.54 and 2016 +1.70, while 2021 loses \u22120.20. By window, w18 sums \u22120.44 and w13 \u22120.20.",
+    "F5": "The plan's signal is not the situation the book earns on.",
+    "F6": "The brief's grading by the age of the cleared peak is positive but unproven.",
+    "F7": "The size of the clearance grades the move only weakly: the Spearman correlation between the margin of the close above the old 90-day high and the 20-day unusual move is 0.17 (p 0.28, 44 cases).",
+    "F8": "Graded nearness to the 90-day high in rising calm also separates the 20-day unusual move. The closest fifth averages +14.9 % and the two farthest fifths \u22129.9 % and \u221211.0 %, with 10 to 11 grid cases per fifth. This is the \"nearness to high\" family the regime map already holds (034-01, 035-01.b1, 058-02), so it is not a discovery."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, a daily close above the highest close of the past 90 days rises over the next 20 days. The longer that earlier highest close had stood before being cleared, the larger the rise.",
+      "consequence": "A trader in a calm uptrend buys a close that clears the 90-day closing high, and leans in harder the older the cleared peak is.",
+      "name": "aged ninety day high clearance",
+      "from": "F2, F5, F6",
+      "side": "long",
+      "regime": "rising calm",
+      "refs": [
+        "F2",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, a daily close above the highest close of the past 90 days rises over the next 10 days. The rise is larger the further the close sits above that earlier high.",
+      "consequence": "In a calm uptrend, the move after a new closing high is taken within days, so the position is short-lived and sized by how decisively the high was cleared.",
+      "name": "decisive new high short follow",
+      "from": "F1, F2, F5, F7",
+      "side": "long",
+      "regime": "rising calm",
+      "refs": [
+        "F1",
+        "F2",
+        "F5",
+        "F7"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "110-02.e1_aged-ninety-day-high-clearance",
+    "110-02.e2_decisive-new-high-short-follow"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

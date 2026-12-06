@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar forward return minus coin's mean 10-bar return on forecast, rising calm grid cases",
+    "value": 0.0019013237674191978,
+    "statistic": {
+      "name": "OLS t of slope",
+      "value": 1.4711685444253442
+    },
+    "threshold": "confirm: t >= 2 on >= 100 cases (and supporting coefficient > 0); reject: t <= -2 on >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "forecast coefficient with 20-bar past return as second regressor",
+    "value": 0.0002866710493794843,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in rising calm": 299,
+    "grid cases in rising calm with forecast above 0": 185,
+    "cases in supporting regression": 240
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation bars are those whose raw 20-day minus 90-day up-close share (recorded, else recomputed from closes within the window) is above 0, on the long side; the coin's mean 10-bar return is the mean of its forward returns at grid positions 0, 10, 20, ... over all its windows regardless of regime; cases are rising-calm grid bars with a full 10-bar forward return inside the window and a recorded forecast; the plan's minimum counts lead to 'not observable' as the workflow requires; the supporting regression uses the cases that also have 20 past bars in the window.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.471 (not below 1), 185 cases (30 needed)",
+    "t_in_idea_direction": 1.4711685444253442,
+    "cases": 185
+  }
+}
