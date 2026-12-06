@@ -415,17 +415,21 @@ def test_a_candidate_not_confirmed_on_its_common_record_is_not_admitted(world):
     assert p["left_out"] == [f"not admitted (step 5 on its common record: inconclusive): {b}"]
 
 
-def test_a_candidate_must_earn_in_every_box_it_is_placed_in():
-    """Rule 2 per box (the operator, 2026-12-02): earning on the pool of its boxes is not enough; one losing box keeps
-    it out, with the box named."""
-    def cell(k, p, s, ret, inb=True):
-        return {"key": k, "regime": p, "box_side": s, "in_boxes": inb, "return": ret, "return_in_boxes": 0.001}
-    books = [{"key": k, "run": "r", "id": k, "kind": "paying", "made_utc": f"2026-11-0{i}"} for i, k in enumerate("ab", 1)]
-    cells = pd.DataFrame([cell("a", "rising calm", "long", 0.002), cell("a", "choppy calm", "long", 0.0005),
-                          cell("b", "rising calm", "long", 0.004), cell("b", "falling calm", "long", -0.001),
-                          cell("b", "falling calm", "short", -0.5, inb=False)])       # not placed there: not read
+def test_a_candidate_shown_to_lose_in_a_box_it_is_placed_in_is_not_admitted():
+    """Rule 2 per box (the operator, 2026-12-02), read on evidence (topic 63, the operator 2026-12-06): one box where its
+    return is shown negative (t at or below -2, step 5's level) keeps it out, with the box named; a box whose mean is
+    below 0 within its noise does not."""
+    def cell(k, p, s, ret, t, inb=True):
+        return {"key": k, "regime": p, "box_side": s, "in_boxes": inb, "return": ret, "t": t, "return_in_boxes": 0.001}
+    books = [{"key": k, "run": "r", "id": k, "kind": "paying", "made_utc": f"2026-11-0{i}"} for i, k in enumerate("abc", 1)]
+    cells = pd.DataFrame([cell("a", "rising calm", "long", 0.002, 1.5), cell("a", "choppy calm", "long", 0.0005, 0.3),
+                          cell("b", "rising calm", "long", 0.004, 2.5), cell("b", "falling calm", "long", -0.001, -2.4),
+                          cell("b", "falling calm", "short", -0.5, -9.0, inb=False),        # not placed there: not read
+                          cell("c", "falling agitated", "long", -0.00001, -0.01)])           # below 0 within its noise
     w, boxes, crowd, log = cb.choose(books, cells, related=lambda *x: False, step5=lambda r: "confirmed")
-    assert w == {"a": 1.0} and log == ["not admitted (does not earn in its box falling calm long -0.001): b"]
+    assert set(w) == {"a", "c"}
+    assert log == ["not admitted (shown to lose in its box falling calm long -0.001 (t -2.4)): b"]
+    assert cb.LOSING_T == -2.0
 
 
 def test_a_change_of_the_rules_builds_the_next_version(world, monkeypatch):
@@ -454,25 +458,27 @@ def test_a_version_without_rules_was_built_by_the_rules_before(world):
     assert name == "v8"
 
 
-def test_rule_2_reads_the_unrounded_return_and_the_file_shows_it_rounded(world, monkeypatch):
-    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (1): a box earning +0.037 bps a day is above 0 and admitted, though
-    boxes.csv shows its return rounded to 0.0; a box below 0 by less than the rounding stays out."""
+def test_rule_2_reads_the_unrounded_evidence_and_the_file_shows_it_rounded(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (1), with rule 2 on evidence (topic 63): a decision reads the box's
+    numbers unrounded (a t of -2.000004 is at or below -2 though the file shows -2.0 for both); boxes.csv shows them
+    rounded."""
     a, b = add_book(world, 1), add_book(world, 2)
     real = up.bx.read_book
 
     def tiny(record, data=None, **o):
         res = real(record, data=data, **o)
         for k in res["boxes"]:
-            res["cells"][k] = {**res["cells"][k], "return": 3.7e-6 if "001-01" in str(record) else -3.7e-6}
+            res["cells"][k] = {**res["cells"][k], "return": -3.7e-6,
+                               "t": -1.999996 if "001-01" in str(record) else -2.000004}
         return res
     monkeypatch.setattr(up.bx, "read_book", tiny)
     name, _ = up.update(world["data"])
     folder = world["func"] / "portfolios" / name
     p = json.loads((folder / "portfolio.json").read_text())
     assert [x["key"] for x in p["books"]] == [a]
-    assert any(l.startswith("not admitted (does not earn in its box") and l.endswith(b) for l in p["left_out"])
+    assert any(l.startswith("not admitted (shown to lose in its box") and l.endswith(b) for l in p["left_out"])
     shown = pd.read_csv(folder / "boxes.csv")
-    assert set(shown[shown.in_boxes]["return"].abs()) == {0.0}                     # the file: rounded, for a reader
+    assert set(shown[shown.in_boxes]["return"].abs()) == {0.0} and set(shown[shown.in_boxes]["t"]) == {-2.0}
 
 
 def test_ready_reads_the_unrounded_sharpes(world, monkeypatch):

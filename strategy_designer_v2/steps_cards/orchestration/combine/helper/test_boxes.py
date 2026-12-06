@@ -61,6 +61,14 @@ def test_the_rows_are_unrounded_and_only_the_file_is_rounded(tmp_path):
     assert bx.shown(3.7e-6) == 0.0 and bx.shown(None) is None
 
 
+def test_t_of_a_box():
+    """Rule 2's evidence (topic 63): mean / sd x sqrt(n) on the box's returns; None under 2 returns or with no spread."""
+    r = pd.Series([0.01, -0.02, 0.03, np.nan])
+    x = r.dropna()
+    assert abs(bx.t_of(r) - x.mean() / x.std() * len(x) ** 0.5) < 1e-12
+    assert bx.t_of(pd.Series([0.01])) is None and bx.t_of(pd.Series([0.01, 0.01])) is None
+
+
 def test_the_daily_regime_is_the_contracts_daily_calculation_at_each_close(tmp_path):
     """Fix (2): a coin's regime for the coin itself, at a day's close, is regime.bar_states at 1d on its daily file."""
     days = make_data(tmp_path)
