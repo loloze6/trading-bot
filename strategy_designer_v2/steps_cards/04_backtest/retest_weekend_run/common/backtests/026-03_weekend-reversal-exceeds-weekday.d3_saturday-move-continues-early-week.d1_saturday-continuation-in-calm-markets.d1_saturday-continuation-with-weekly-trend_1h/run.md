@@ -235,7 +235,7 @@ AssertionError: warmup_prefetch: strategy not ready after 9422 warm-up bars -- r
 AssertionError: warmup_prefetch: strategy not ready after 8940 warm-up bars -- required_bars=9480, stable_bars=9480 loaded (a hole in the loaded history?); the prefetch was insufficient for this config; investigate before proceeding.
 ```
 
-- ADAUSD: 18 of 32 windows run. 12 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days); w10, w11, w12 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- ADAUSD: 20 of 32 windows run. 12 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days); w10, w11, w12 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -257,24 +257,8 @@ AssertionError: warmup_prefetch: strategy not ready after 8940 warm-up bars -- r
 | w28 | 0 | None | 0.0 |
 | w29 | 22 | 0.013961 | 0.677 |
 | w30 | 12 | 0.015008 | -3.466 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| w31 | 22 | -0.035837 | -10.704 |
+| w32 | 10 | -0.010815 | 2.726 |
 
 - ATOMUSD: 18 of 32 windows run. 14 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11 (the coin's first 90 days); w12, w13, w14 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
@@ -320,7 +304,7 @@ data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched
 | w31 | 16 | -0.013299 | -10.126 |
 | w32 | 12 | 0.008447 | -5.224 |
 
-- TRXUSD: 13 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14 (the coin's first 90 days); w15, w16 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- TRXUSD: 15 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14 (the coin's first 90 days); w15, w16 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -337,6 +321,8 @@ data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched
 | w28 | 2 | -0.012674 | -0.728 |
 | w29 | 12 | 0.016942 | 3.465 |
 | w30 | 20 | -0.009482 | -5.335 |
+| w31 | 26 | -0.040333 | -18.952 |
+| w32 | 18 | -0.0168 | 3.68 |
 
 - w17 not run: the engine stopped.
 
@@ -345,24 +331,6 @@ data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched
   File "/home/user/trading-bot/trading-bot/core/backtester.py", line 368, in simulate_on_loaded_data
     raise AssertionError(bot.warmup_not_ready)
 AssertionError: warmup_prefetch: strategy not ready after 9418 warm-up bars -- required_bars=9480, stable_bars=9480 loaded (a hole in the loaded history?); the prefetch was insufficient for this config; investigate before proceeding.
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TRXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TRXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
 ```
 
 - DOTUSD: 14 of 32 windows run. 18 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days); w16, w17, w18 (the coin's history is shorter than the plan's warm-up: 395 days asked).
@@ -384,7 +352,7 @@ data.coverage.DataNotFetched: kraken_TRXUSD_1h.csv: <date> to <date> not fetched
 | w31 | 6 | -0.042606 | 0.827 |
 | w32 | 15 | -0.004321 | -1.558 |
 
-- AVAXUSD: 8 of 32 windows run. 22 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19 (the coin's first 90 days); w20, w21, w22 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- AVAXUSD: 10 of 32 windows run. 22 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19 (the coin's first 90 days); w20, w21, w22 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -396,26 +364,10 @@ data.coverage.DataNotFetched: kraken_TRXUSD_1h.csv: <date> to <date> not fetched
 | w28 | 0 | None | 0.0 |
 | w29 | 23 | -0.011485 | -11.399 |
 | w30 | 10 | 0.009041 | -0.8 |
+| w31 | 27 | 0.00434 | -7.517 |
+| w32 | 16 | -0.014074 | -9.789 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AVAXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AVAXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- NEARUSD: 7 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21 (the coin's first 90 days); w22, w23 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- NEARUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21 (the coin's first 90 days); w22, w23 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -426,26 +378,10 @@ data.coverage.DataNotFetched: kraken_AVAXUSD_1h.csv: <date> to <date> not fetche
 | w28 | 11 | 0.078969 | 16.972 |
 | w29 | 20 | -0.007709 | -11.444 |
 | w30 | 11 | -0.012193 | -2.282 |
+| w31 | 20 | -0.012712 | -0.047 |
+| w32 | 6 | -0.003561 | -0.463 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_NEARUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_NEARUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- SUIUSD: 4 of 32 windows run. 26 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days); w24, w25, w26 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- SUIUSD: 6 of 32 windows run. 26 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days); w24, w25, w26 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -453,24 +389,8 @@ data.coverage.DataNotFetched: kraken_NEARUSD_1h.csv: <date> to <date> not fetche
 | w28 | 14 | 0.0203 | -8.692 |
 | w29 | 22 | 0.035772 | -11.628 |
 | w30 | 16 | 0.013623 | -7.901 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_SUIUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_SUIUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| w31 | 20 | 0.025854 | 8.289 |
+| w32 | 12 | 0.010305 | -7.256 |
 
 - ZECUSD: 25 of 32 windows run. 6 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4 (the coin's first 90 days); w5, w6 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
@@ -560,7 +480,7 @@ AssertionError: warmup_prefetch: strategy not ready after 9318 warm-up bars -- r
 | w31 | 21 | -0.004193 | -1.564 |
 | w32 | 10 | 0.018223 | 11.135 |
 
-- AAVEUSD: 11 of 32 windows run. 19 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days); w17, w18, w19 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- AAVEUSD: 13 of 32 windows run. 19 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days); w17, w18, w19 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -575,26 +495,10 @@ AssertionError: warmup_prefetch: strategy not ready after 9318 warm-up bars -- r
 | w28 | 6 | 0.017124 | -0.143 |
 | w29 | 25 | -0.000182 | 3.628 |
 | w30 | 10 | 0.054127 | 9.693 |
+| w31 | 14 | -0.041146 | -10.963 |
+| w32 | 12 | -0.005553 | 0.049 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AAVEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AAVEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- INJUSD: 9 of 32 windows run. 21 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18 (the coin's first 90 days); w19, w20, w21 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- INJUSD: 11 of 32 windows run. 21 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18 (the coin's first 90 days); w19, w20, w21 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -607,24 +511,8 @@ data.coverage.DataNotFetched: kraken_AAVEUSD_1h.csv: <date> to <date> not fetche
 | w28 | 17 | 0.065655 | 6.682 |
 | w29 | 32 | 0.003979 | -13.289 |
 | w30 | 11 | 0.028304 | -0.865 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_INJUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_INJUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| w31 | 16 | -0.02094 | -6.321 |
+| w32 | 9 | -0.005444 | -4.08 |
 
 - LDOUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20 (the coin's first 90 days); w21, w22, w23 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
@@ -640,29 +528,13 @@ data.coverage.DataNotFetched: kraken_INJUSD_1h.csv: <date> to <date> not fetched
 | w31 | 18 | -0.032054 | -0.348 |
 | w32 | 12 | -0.018813 | 17.286 |
 
-- ONDOUSD: 1 of 32 windows run. 29 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26 (the coin's first 90 days); w27, w28, w29 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- ONDOUSD: 3 of 32 windows run. 29 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26 (the coin's first 90 days); w27, w28, w29 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
 | w30 | 7 | 0.030321 | 2.305 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ONDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ONDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| w31 | 14 | -0.027647 | -8.38 |
+| w32 | 9 | -0.001155 | 14.525 |
 
 - FILUSD: 14 of 32 windows run. 18 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days); w17, w18 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
@@ -701,31 +573,15 @@ data.coverage.DataNotFetched: kraken_ONDOUSD_1h.csv: <date> to <date> not fetche
 | w31 | 18 | -0.034434 | -2.838 |
 | w32 | 14 | -0.003096 | 1.364 |
 
-- TAOUSD: 1 of 32 windows run. 29 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27 (the coin's first 90 days); w28, w29 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- TAOUSD: 3 of 32 windows run. 29 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27 (the coin's first 90 days); w28, w29 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
 | w30 | 9 | 0.01625 | 3.923 |
+| w31 | 7 | 0.010429 | 9.921 |
+| w32 | 14 | 0.006353 | 4.658 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- DOGEUSD: 13 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days); w14, w15, w16 (the coin's history is shorter than the plan's warm-up: 395 days asked).
+- DOGEUSD: 15 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days); w14, w15, w16 (the coin's history is shorter than the plan's warm-up: 395 days asked).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -742,6 +598,8 @@ data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched
 | w28 | 12 | -0.002114 | -4.833 |
 | w29 | 20 | 0.013995 | -6.311 |
 | w30 | 6 | 0.002612 | -2.359 |
+| w31 | 27 | 0.010314 | -6.476 |
+| w32 | 12 | 0.007184 | -7.322 |
 
 - w17 not run: the engine stopped.
 
@@ -750,24 +608,6 @@ data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched
   File "/home/user/trading-bot/trading-bot/core/backtester.py", line 368, in simulate_on_loaded_data
     raise AssertionError(bot.warmup_not_ready)
 AssertionError: warmup_prefetch: strategy not ready after 9315 warm-up bars -- required_bars=9480, stable_bars=9480 loaded (a hole in the loaded history?); the prefetch was insufficient for this config; investigate before proceeding.
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOGEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOGEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
 ```
 
 - PEPEUSD: 6 of 32 windows run. 26 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days); w24, w25, w26 (the coin's history is shorter than the plan's warm-up: 395 days asked).
