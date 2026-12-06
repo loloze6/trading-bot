@@ -31,7 +31,7 @@ new version is then a coin toss on those books, not a better choice.
 
 ## Measured (2026-12-06): what the box condition reads
 Each candidate's mean in each of its boxes, against its noise (t = mean ÷ its standard error, daily next-day returns on
-the box's days of its common record; `scratchpad` script, same days as rule 2):
+the box's days of its common record; `runs/topic63_rule2_evidence/box_t.py`, the same days as rule 2):
 - of the v16 candidates' boxes, **none** shows evidence of earning (the highest t of a kept book's box: +1.4);
 - 2 show evidence of losing (t ≤ -2: 005-02 in falling calm short, t -3.2; 023-03 in falling calm short, t -2.4);
 - the 3 dropped ones: 011-01 t -0.00 (241 days), 026-03 t -0.02 (361 days), 026-04 …falls-continue t -0.62 (65 days).
@@ -57,6 +57,23 @@ the box's days of its common record; `scratchpad` script, same days as rule 2):
   fault. It does not choose: the rule stands or falls on the reasoning. Expected: about 13 of the 15 books failing the
   sign today become eligible, minus those rule 4 finds related; the measures move a little either way.
 
+## The measure's result (2026-12-06, `runs/topic63_rule2_evidence/`: `rule2_evidence.py`, `rule2_evidence.json`)
+v16's 133 candidates and its records, the rules unchanged but rule 2's box condition. Today's rule, recomputed, gives
+v16 exactly (14 books, Sharpe 2.006): the script reads what `update.py` reads.
+
+| Rule 2's box condition | Books | Sharpe | Yearly | Worst fall | Calmar | At a 20 % worst fall |
+|---|---|---|---|---|---|---|
+| today: mean above 0 (v16) | 14 | 2.006 | +24.2 % | 8.6 % | 2.83 | ×2.43, +65.6 % |
+| evidence: refused only at t ≤ -2 | 17 | 1.996 | +21.4 % | 8.3 % | 2.57 | ×2.51, +59.5 % |
+
+- Enter: 011-01 (weekend rise reverses Monday), 026-03 (Saturday continuation with weekly trend), 026-04 …falls-continue,
+  028-04 (quiet dip in uptrend recovers, 1h). Leaves: 026-04 …extends-week (rule 4: related to …falls-continue, made
+  earlier). Of the 15 failing the sign today, the others stay out by rules 2 (step 5 on the common record) or 4.
+- Expected "about 13 eligible": only 4 enter, because most of the 15 fail another rule; the measures move little, as
+  expected. No fault seen.
+- **Reading:** the consequence is neutral (Sharpe 2.006 → 1.996, within noise; a lower yearly return, a lower worst
+  fall). It neither argues for nor against A; the decision rests on the reasoning above.
+
 ## Options
 | Option | Gain | Risk |
 |---|---|---|
@@ -71,4 +88,4 @@ Recommended: A, by the reasoning above.
 |---|---|---|---|---|
 
 ## Status and next
-Measuring A's consequence (the operator, 2026-12-06: "measure topic 63, but decision should be based on rationale and logic, not overfitting"); then the operator decides.
+Measured (the operator, 2026-12-06: "measure topic 63, but decision should be based on rationale and logic, not overfitting"): neutral. The operator decides A on its reasoning; on a go, rule 2 changed in `combine.py` and its card, then the next version built by `update.py`.
