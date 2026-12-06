@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return (vs holding) on forecast, in-regime grid bars",
+    "value": 0.0006610353728462513,
+    "statistic": {
+      "name": "slope t, cases of one day summed (day-clustered)",
+      "value": 0.9653204635763944
+    },
+    "threshold": "t >= 2 with supporting check passing confirms; t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 5-bar excess return on grid bars with forecast > 0",
+    "value": -0.0016516652926897282,
+    "passed": false
+  },
+  "counts": {
+    "in-regime grid bars": 537,
+    "grid bars with forecast > 0": 243,
+    "days of in-regime grid bars": 257
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.965 (below 1), 243 cases (30 needed).",
+  "reading": "In-regime means regime_trend 'choppy' and regime_agitation 'calm' on the grid bar; grid bars without a 5-bar forward return inside their window are left out of the measure and the counts; holding is the coin's mean 5-bar return on the non-overlapping grid of all its windows; the slope's t uses a day-clustered standard error (score deviations summed per calendar day, G/(G-1) correction); the plan's minimum counts (100 grid bars, 30 with forecast > 0) are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1186,
+    "in_regime": 1186,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.965 (below 1), 243 cases (30 needed)",
+    "t_in_idea_direction": 0.9653204635763944,
+    "cases": 243
+  }
+}

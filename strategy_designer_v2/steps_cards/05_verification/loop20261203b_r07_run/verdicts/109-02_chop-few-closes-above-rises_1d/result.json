@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of OLS slope of excess 5-bar forward return on forecast (regime bars, non-overlapping grid)",
+    "value": 0.27818282662985155,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.27818282662985155
+    },
+    "threshold": "confirm t >= 2; reject t <= -2; otherwise inconclusive; at least 100 independent 5-bar cases in regime"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent 5-bar cases inside the regime, all coins": 384
+  },
+  "decided_by": "Slope t = 0.28 lies between -2 and 2, the plan's inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.278 (below 1), 384 cases (30 needed).",
+  "reading": "Situation taken as a positive share of prior 30 closes at or below the close with a long forecast; cases are grid bars (positions 0,5,10,... per window) with regime_trend choppy and regime_agitation agitated and a non-missing forecast (zeros included), pooled over coins in one OLS with the coin's mean grid 5-bar return removed; the plan's 'fewer than 100 cases' rule is applied as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1769,
+    "in_regime": 1769,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.278 (below 1), 384 cases (30 needed)",
+    "t_in_idea_direction": 0.27818282662985155,
+    "cases": 384
+  }
+}

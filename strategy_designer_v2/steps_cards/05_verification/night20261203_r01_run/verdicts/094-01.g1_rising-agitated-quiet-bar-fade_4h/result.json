@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 6-bar move, short direction (day-pooled t)",
+    "value": 0.0016013455166441987,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.255073231516514
+    },
+    "threshold": "confirm: t >= 2 with slope on |forecast| > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on |forecast|",
+    "value": -0.00012800408125051213,
+    "passed": false
+  },
+  "counts": {
+    "cases": 2776,
+    "distinct days": 1376
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are the holding-period bets (|forecast| on the short side rising >= 2 points from its lowest level since the last bet, from 0 after flat), the first in each 6-bar grid cell from each window's first row, with the drift as the mean of the coin's non-overlapping 6-bar grid returns over all its windows and the situation taken as raw compression > 0 with a negative forecast.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 11724,
+    "in_regime": 11724,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.255 (not below 1), 2776 cases (30 needed)",
+    "t_in_idea_direction": 1.255073231516514,
+    "cases": 2776
+  }
+}

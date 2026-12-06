@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "2-bar forward return after forecast<0 minus after rising-calm forecast-0 bars (non-overlapping grid)",
+    "value": -0.007083816125301012,
+    "statistic": {
+      "name": "Welch t",
+      "value": -2.163115825288282
+    },
+    "threshold": "confirm: difference <= 0 with Welch t <= -2 (and slope > 0); reject: difference >= 0 with Welch t >= +2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of 2-bar return on forecast among situation cases, > 0",
+    "value": -0.00038804501711415894,
+    "passed": false
+  },
+  "counts": {
+    "situation cases on the grid": 238,
+    "distinct days of situation cases": 172,
+    "comparison cases (rising calm, forecast 0) on the grid": 1219,
+    "active bars": 510
+  },
+  "decided_by": "A confirming Welch t <= -2 but the supporting slope is not above 0.",
+  "reading": "Situation = close location (close-low)/(high-low) >= 0.75 from prices and volume ratio < 1 from the recorded light_vol log ratio (rebuilt from prices where not recorded), expected short; the situation group is every grid bar with forecast < 0 (not further filtered by regime), the comparison is grid bars with regime_trend 'rising', regime_agitation 'calm' and forecast 0, and the plan's 'fewer than 30' minimums are applied as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 510,
+    "in_regime": 510,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.163 (not below 1), 172 cases (30 needed)",
+    "t_in_idea_direction": 2.163115825288282,
+    "cases": 172
+  }
+}

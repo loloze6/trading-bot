@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar excess return on forecast, grid bars in choppy calm",
+    "value": 0.001153044613533798,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 1.6184932668198642
+    },
+    "threshold": "confirm if t >= 2 and check passes; reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on grid bars with forecast > 0 above 0",
+    "value": 0.004360105714166202,
+    "passed": true
+  },
+  "counts": {
+    "independent day-cases on the grid in the regime": 257,
+    "cases with forecast > 0 (day-cases)": 157,
+    "grid bars with forecast > 0": 268
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Summing one day's bars into one case is read as a day-clustered standard error for the slope (residual x regressor summed per day, G/(G-1) correction), the coin mean 5-bar return is taken on the same non-overlapping grid over all its windows and regimes, and the minimum of 30 cases with forecast > 0 is counted in distinct days like the 100 independent day-cases.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.618 (not below 1), 157 cases (30 needed)",
+    "t_in_idea_direction": 1.6184932668198642,
+    "cases": 157
+  }
+}

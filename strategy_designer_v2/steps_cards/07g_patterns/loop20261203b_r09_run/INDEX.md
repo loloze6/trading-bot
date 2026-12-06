@@ -1,0 +1,4 @@
+034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d: 1 ideas (2 explorations)
+103-03.e2_aged-decline-rebound-agitated_1d: no ideas: Across eleven gradings of the in-regime bars and the weekday splits, the best was the stretch's age itself (p 0.076 on 71 cases over 42 days, which is the brief's tested effect again). Nothing passes the bar that this many angles demands, and no move per case approaches the 0.34 % cost per trade with a usable t, so no finding supports a new idea.
+105-01_fresh-low-agitated-rebound_1d: no ideas: The only pattern that stands out is the tested idea's own grading by the low's freshness (F1, F2), already under test and too small against the cost per trade (F4). Every other angle (past returns, range position, width, volume, volatility ratio, weekday, book tails, the up/down split among old lows) stays within what chance gives across this many looks (F5, F6).
+105-02_fresh-lowest-close-rebound_1d: 2 ideas (2 explorations)

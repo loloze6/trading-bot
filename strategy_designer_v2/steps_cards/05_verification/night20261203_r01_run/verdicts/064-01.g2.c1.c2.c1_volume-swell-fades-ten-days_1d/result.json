@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of mean of forecast/10 x (10-bar return minus coin's mean 10-bar return)",
+    "value": 0.011307705903627887,
+    "statistic": {
+      "name": "t of the mean",
+      "value": 1.0345269472571061
+    },
+    "threshold": "confirm if t >= 2 with positive mean (and supporting difference > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return, positive-forecast cases minus negative-forecast cases (Welch t) (Welch t = 1.352)",
+    "value": 0.025163407332887577,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a nonzero forecast": 371,
+    "cases with a positive forecast": 231,
+    "cases with a negative forecast": 140
+  },
+  "decided_by": "The main measure's t lies between -2 and 2.",
+  "reading": "Situation = bars where the raw volume ratio (recorded last_history_value, recomputed from volume inside the window when not recorded) differs from 1, side short when above 1 and long when below; active bars without a computable ratio are left out of the agreement; the coin's mean 10-bar return is taken on the same 0,10,20,... grid over all its windows; the supporting check passes when the difference (and so its Welch t) is above 0; the minimum counts (30 cases, 10 per side) are treated as observability minimums.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3795,
+    "in_regime": 3795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.035 (not below 1), 140 cases (30 needed)",
+    "t_in_idea_direction": 1.0345269472571061,
+    "cases": 140
+  }
+}

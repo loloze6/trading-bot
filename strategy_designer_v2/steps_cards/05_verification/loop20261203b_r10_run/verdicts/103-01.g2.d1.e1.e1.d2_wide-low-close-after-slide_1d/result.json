@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 2-day excess return on forecast (day-clustered)",
+    "value": 0.0007362190952227665,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.4963956595451908
+    },
+    "threshold": "confirm if t >= 2 with forecast-weighted mean excess > 0; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean 2-day excess return > 0",
+    "value": 0.005615652445621211,
+    "passed": true
+  },
+  "counts": {
+    "cases": 501,
+    "distinct days": 330
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation bars are those with a 10-day close return below 0 (bars whose t-10 lies outside the window are left out) and a positive recorded wide_low_day raw value (recomputed from prices where not recorded), on the long side; the coin's mean 2-day return is taken over all its non-overlapping grid bars of all windows; the slope's t uses OLS with an intercept and day-clustered (cases of one day summed, CR1) standard errors; and the plan's 'fewer than 30 cases / 20 days' rule is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1009,
+    "in_regime": 1009,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.496 (not below 1), 501 cases (30 needed)",
+    "t_in_idea_direction": 1.4963956595451908,
+    "cases": 501
+  }
+}

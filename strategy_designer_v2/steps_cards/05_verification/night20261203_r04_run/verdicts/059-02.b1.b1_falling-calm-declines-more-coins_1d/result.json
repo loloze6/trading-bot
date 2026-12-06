@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "size-weighted short excess gain over 5 bars, -forecast/10 x (5-bar return - coin mean 5-bar return)",
+    "value": -0.00030120170676925057,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -0.043864720726576656
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deepest third: mean 5-bar return minus coin mean < 0",
+    "value": -0.003506401314752526,
+    "passed": true
+  },
+  "counts": {
+    "distinct grid days with a case": 317,
+    "cases": 1002,
+    "deepest-third cases": 334
+  },
+  "decided_by": "The t lies between -2 and 2 (or does not match the mean's sign), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.044 (below 1), 317 cases (30 needed).",
+  "reading": "Situation check uses raw depth < 0 with forecast < 0 on active bars (regime excluded); the t is the mean of per-day summed deviations over their standard error (days as units) while the reported mean is over cases; the deepest third is the ceil(n/3) most negative forecasts with an unweighted mean excess return; the coin mean is over its 5-bar grid returns of all windows; fewer than 30 grid days is reported as not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 5204,
+    "in_regime": 5204,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.044 (below 1), 317 cases (30 needed)",
+    "t_in_idea_direction": -0.043864720726576656,
+    "cases": 317
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top-third minus bottom-third mean 5-bar forward return (forecast terciles, regime grid bars)",
+    "value": 0.02807789665116944,
+    "statistic": {
+      "name": "Welch t",
+      "value": 2.2542884106636425
+    },
+    "threshold": "Welch t >= 2 confirms (with supporting check passing); Welch t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third mean 5-bar return minus coin's normal 5-bar drift > 0",
+    "value": 0.012596678416367685,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 559,
+    "grid cases in top third": 186,
+    "grid cases in bottom third": 186
+  },
+  "decided_by": "Welch t 2.25 >= 2 and the top third beats the coin's normal drift: confirm rule met.",
+  "reading": "Regime bars are those with regime_trend 'rising' and regime_agitation 'agitated'; thirds are the n//3 grid cases with the highest and lowest forecast, pooled over all coins and windows, ties broken by a stable sort in coin, window and time order; the normal drift is each coin's mean non-overlapping 5-bar return over all its windows, subtracted per case.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0338 on the check half (2022 onward) against +0.02808 on every window",
+    "main": 0.03380020344955577,
+    "statistic": 2.7007117887235865,
+    "counts": {
+      "grid cases in regime": 444,
+      "grid cases in top third": 148,
+      "grid cases in bottom third": 148
+    }
+  }
+}

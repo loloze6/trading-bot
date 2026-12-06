@@ -1,0 +1,52 @@
+{
+  "line": "7.g",
+  "backtest": "098-02_up-day-high-close-giveback_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4209214,
+  "findings": {
+    "F1": "In rising calm markets, the raw place of the close in the day's own range, read on every day and not only up days, grades the next two days. On the 2-day grid (458 cases), the drift-adjusted return falls from +1.32 % in the lowest quintile to +1.19 %, +0.41 %, \u22120.76 % and \u22121.09 % in the highest quintile. The raw return of the highest quintile is \u22120.63 %. The slope is \u22120.038 per unit of close location (t \u22123.47), and the Spearman rho is \u22120.166 (p 0.0003).",
+    "F2": "The gradient points the same way everywhere I could split it.",
+    "F3": "The tested idea found no effect (t \u22120.67, top third \u22120.12 %), yet the raw close location on up days in the same regime gives t \u22123.01. The test standardised the close location against its own past 60 bars; the gradient lives in the day's raw place in its range, not in how unusual that place is for the coin.",
+    "F4": "The effect peaks at two to three days. The close-location slope has t \u22120.99 over 1 day (924 cases), \u22123.47 over 2 days (458) and \u22122.68 over 3 days (304). Over 5 days it is gone: the top-minus-bottom quintile t is +1.01 (181 cases).",
+    "F5": "The brief's claim that the rise's size compounds with the close is not in the bars.",
+    "F6": "Relative volume (the day's volume against its 20-day mean) runs the other way, but the evidence is weak.",
+    "F7": "A short-only book fights the regime's drift. The 2-day raw return in rising calm averages +0.62 % (+0.21 % after the coin's drift, 458 cases). The tested book loses \u221221.6 bps a day in a position (Sharpe \u22121.42)."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, the nearer a day's close sits to the top of that day's own high-low range, whether the day rose or fell, the larger the coin's fall over the next two days.",
+      "consequence": "A trader in a calm uptrend should treat a close pinned at the day's high as a short-lived stretch to fade over two days, and size the fade by how near the high the close is.",
+      "name": "calm uptrend high close fade",
+      "from": "F1, F2, F3, F4, F7",
+      "side": "short",
+      "regime": "rising calm",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F7"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, a day closing near the top of its own range on volume light against its recent days is followed by a larger fall over the next two days. The nearer the high and the lighter the volume, the larger the fall.",
+      "consequence": "A trader should fade a strong close more when few traders took part in it, because buying without volume behind it is the most easily spent.",
+      "name": "light volume high close fade",
+      "from": "F1, F6",
+      "side": "short",
+      "regime": "rising calm",
+      "refs": [
+        "F1",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "098-02.g1_calm-uptrend-high-close-fade",
+    "098-02.g2_light-volume-high-close-fade"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

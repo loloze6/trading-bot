@@ -1,5 +1,6 @@
 {
   "plan": "03_test_plan/night4_volumehour_run/plans/028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h.md",
+  "measure": "05_verification/night4_volumehour_run/verdicts/028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h/measure.py",
   "run": "night4_volumehour_run",
   "id": "028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h",
   "record": "04_backtest/night4_volumehour_run/common/backtests/028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h",
@@ -57,21 +58,31 @@
     "DOGEUSD": 17,
     "ETHUSD": 31,
     "INJUSD": 12,
-    "LTCUSD": 29,
+    "LTCUSD": 32,
     "NEARUSD": 9,
     "ONDOUSD": 4,
     "SUIUSD": 7,
     "TAOUSD": 3,
     "TRXUSD": 16,
     "XMRUSD": 28,
-    "XRPUSD": 27,
+    "XRPUSD": 26,
     "ZECUSD": 28
   },
-  "windows_run": 289,
+  "windows_run": 291,
+  "category": {
+    "information": "price + volume",
+    "source_of_return": "reversal",
+    "compared_with": "the asset's own past",
+    "horizon": "within a day",
+    "method": "several rules combined",
+    "signal_form": "",
+    "hold_hours": 6,
+    "classing": "idea_category_components.csv"
+  },
   "step5": {
     "status": "confirmed",
-    "main": 0.001118978136072881,
-    "statistic": 6.578972356037142
+    "main": 0.0010969316883913216,
+    "statistic": 6.448181719290545
   },
   "step6": {
     "status": "not profitable enough",
@@ -79,7 +90,7 @@
       {
         "measure": "sharpe_min",
         "label": "Sharpe",
-        "value": 0.48637558886809246,
+        "value": 0.4204940551683932,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -87,23 +98,15 @@
       {
         "measure": "sharpe_vs_hold_min",
         "label": "Sharpe minus holding's Sharpe",
-        "value": -0.6132618749054466,
+        "value": -0.6797980668367468,
         "threshold": 0.0,
         "comparison": "above",
         "passed": false
       },
       {
-        "measure": "avg_daily_return_min",
-        "label": "Mean daily return, on days in a position",
-        "value": 0.0005517261336616073,
-        "threshold": 0.0005,
-        "comparison": "at least",
-        "passed": true
-      },
-      {
         "measure": "leave_one_window_out_sharpe_min",
         "label": "Lowest Sharpe, one window left out",
-        "value": 0.2807351636248984,
+        "value": 0.29257699641006135,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -111,7 +114,7 @@
       {
         "measure": "calmar_min",
         "label": "Calmar",
-        "value": 0.12075456031318303,
+        "value": 0.09633259599536323,
         "threshold": 0.75,
         "comparison": "above",
         "passed": false
@@ -119,20 +122,24 @@
       {
         "measure": "trade_frequency_min",
         "label": "Trades per day",
-        "value": 1.2706681444851793,
+        "value": 1.2643240191927745,
         "threshold": 0.01,
         "comparison": "at least",
         "passed": true
       }
     ],
     "informative": {
-      "daily_standard_deviation": 0.009298365905433714,
-      "yearly_return": 0.07319682765104796,
+      "daily_standard_deviation": 0.008809248973878267,
+      "yearly_return": 0.058267861959618195,
       "years": 10.59,
-      "share_of_days_in_a_position": 0.4290505016057067
+      "share_of_days_in_a_position": 0.42723680496754163,
+      "mean_daily_return_on_days_in_a_position": 0.0004538200234822623,
+      "regime": "none named: every day",
+      "share_of_days_of_the_regime": 1.0,
+      "regime_periods": 291
     }
   },
-  "seconds": 1949.4,
-  "made_utc": "2026-11-27T00:36:21Z",
-  "commit": "1522e63a5f304297ca16c99213aefbf238daac16-dirty"
+  "seconds": 3767.0,
+  "made_utc": "2026-12-05T11:02:13Z",
+  "commit": "bc2e49021112b1db26f9912936e48f55171b907e-dirty"
 }

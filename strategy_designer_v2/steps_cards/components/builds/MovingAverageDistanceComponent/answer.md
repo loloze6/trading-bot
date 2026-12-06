@@ -1,63 +1,61 @@
-# MovingAverageDistanceComponent: night8_risingagitated_run | 058-02_agitated-rise-swing-scaled-giveback_1d | MovingAverageDistanceInUsualMovesComponent
+# MovingAverageDistanceComponent: loop20261203b_r03_run | 102-01_closeness-to-mean-in-swings_1d | SmaProximityInUsualMoves
 
 ## attempt 1
 
 answer: built
 class: MovingAverageDistanceComponent
-settings: {"period": 20, "average": "sma", "base": "return_std", "vol_period": 20}
-reason: `MovingAverageDistanceComponent` already computes this distance of the close from its SMA, but only in percent of the average. Dividing it by the standard deviation of the last 20 one-bar returns is the same measure against another base, and no config step divides by a window's return std. So the class is written again with a `base` setting ("percent" by default, which keeps today's output) and a `vol_period` read only by "return_std".
+settings: {"period": 200, "average": "sma", "base": "usual_moves", "vol_period": 30, "form": "above_proximity"}
+reason: `MovingAverageDistanceComponent` (`period` 200, `average` "sma", `base` "usual_moves", `vol_period` 30) already computes the distance from the 200-day SMA in usual 30-day moves. No config step gives 1 / (1 + max(0, x)), so the class gains a `form` setting: "above_proximity" gives the wished bounded nearness. The default "distance" keeps today's output exactly.
 
 table: Directional components
-row: | `MovingAverageDistanceComponent` | `period` (50), `average` ("sma"), `base` ("percent"), `vol_period` (20) | d = (close[t] − MA) / MA, MA being the simple mean of the last `period` closes including bar t (`average` "sma") or their EMA with `span` = `period`, adjust=False (`average` "ema"). `base` "percent": d x 100. `base` "return_std": d / s, s = std (ddof 1) of the `vol_period` one-bar returns close[j] / close[j-1] − 1, j = t-`vol_period`+1 .. t, bar t's included; 0 when s = 0. With `period` 20, "sma", "return_std", `vol_period` 20: (close[t] − SMA20) / SMA20 / s20 | unbounded, signed; positive when the close is above its average, 0 at it, negative below. With "return_std" its size is the distance from the average in usual one-bar moves | graded | "percent": percent. "return_std": usual one-bar moves (fraction of the average over the std of simple returns) | `period` with "percent" (50); max(`period`, `vol_period` + 1) with "return_std" (21 at the wished settings) | closes only. An SMA window holding a NaN close, or a NaN latest close, gives NaN; with "return_std" a NaN close among the last `vol_period` + 1 rows gives NaN, and so does a close not above 0 there or an MA not above 0 (never on real bars). s = 0 (flat return window, never on real bars) gives 0. These settings raise when the component is built: `period` below 2, `average` other than "sma" or "ema", `base` other than "percent" or "return_std", `vol_period` below 2 | stateless; no lag: the average includes the current close. `base` "percent" (default) is the original output, unchanged; `vol_period` is read only by "return_std". "return_std" counts the distance in usual one-bar moves; no config step divides by a window's std, hence the setting. With `average` "ema" and "percent" it equals `MacroTrendFilterComponent` at `scaling_factor` 1. On 1d bars the wished settings give the close's distance above its 20-day SMA in usual 20-day daily moves. No `scaling_factor`: scale it with transforms. Long-only: add a `clip` with `min` 0 |
+row: | `MovingAverageDistanceComponent` | `period` (50), `average` ("sma"), `base` ("percent"), `vol_period` (20), `form` ("distance") | MA is the simple mean of the last `period` closes, bar t included (`average` "sma"), or their EMA with `span` = `period`, adjust=False (`average` "ema"). `base` "percent": x = (close[t] − MA) / MA x 100. `base` "usual_moves": x = (close[t] − MA) / MA / s, where s = std (ddof 1) of the `vol_period` one-bar returns close[j] / close[j-1] − 1, j = t-`vol_period`+1 .. t, bar t's included; x = 0 when s = 0. `form` "distance": x. `form` "above_proximity": 1 / (1 + max(0, x)). With `period` 200, "sma", "usual_moves", `vol_period` 30, "above_proximity": 1 / (1 + max(0, (close[t] − SMA200) / SMA200 / s30)) | "distance": unbounded, signed; positive above the average, negative below, 0 at it; with "usual_moves" its size is the distance in usual one-bar moves. "above_proximity": above 0, up to 1, never negative, no direction; 1 at or below the average, shrinking toward 0 as the close rises further above it, growing smoothly as it nears the average from above | graded | "distance": percent, or usual one-bar moves with "usual_moves". "above_proximity": dimensionless (proximity, 0 to 1) | `period` with "percent" (50); max(`period`, `vol_period` + 1) with "usual_moves" (200 at the wished settings) | closes only. An SMA window holding a NaN close, or a NaN latest close, gives NaN. With "usual_moves", a NaN close among the last `vol_period` + 1 rows also gives NaN, and so does a close not above 0 there (never on real bars). s = 0 (a flat return window, never on real bars) gives x = 0, so "above_proximity" reads 1. These settings raise when the component is built: `period` below 2, an unknown `average`, `base` other than "percent" or "usual_moves", `vol_period` below 2, `form` other than "distance" or "above_proximity" | stateless. `form` "distance" (default) is the original output, unchanged, with every `base` and `average`. "above_proximity" is 1 / (1 + the distance above the average), which no config step gives, hence the setting. It is continuous in the closes, and flat at 1 below the average. No lag: the average includes the current close. With `average` "ema", "percent" and "distance" it equals `MacroTrendFilterComponent` at `scaling_factor` 1. On 1d bars the wished settings give how near a close above its 200-day SMA is to it, in usual 30-day daily moves. No `scaling_factor`: scale it with transforms |
 
 ```python class
 class MovingAverageDistanceComponent(SubStrategyComponent):
     """
     Distance of the close from its moving average, on every bar:
 
-        MA = mean(close[t-period+1 .. t])                       (average "sma", default; bar t included)
-        MA = EMA of the closes, span = period, adjust=False      (average "ema", over the bar window)
-        d  = (close[t] - MA) / MA
-        base = "percent" (default):  raw_value = d x 100
-        base = "return_std":         raw_value = d / s
-            s = std (ddof 1) of the vol_period one-bar returns close[j] / close[j-1] - 1,
-                j = t-vol_period+1 .. t (bar t's return included); raw_value = 0 when s = 0
+        MA = mean(close[t-period+1 .. t])                     (average "sma", bar t included)
+           = EMA(close, span=period, adjust=False) at bar t   (average "ema")
+        base "percent":     x = (close[t] - MA) / MA x 100
+        base "usual_moves": x = (close[t] - MA) / MA / s,
+                            s = std (ddof 1) of close[j] / close[j-1] - 1, j = t-vol_period+1 .. t;
+                            x = 0 when s = 0
+        form "distance" (default):  raw_value = x
+        form "above_proximity":     raw_value = 1 / (1 + max(0, x))
 
-    base "percent" is the original output, unchanged. With period 20, average "sma", base "return_std" and
-    vol_period 20 the output is (close[t] - SMA20) / SMA20 / s20: the close's distance from its 20-bar average in
-    usual one-bar moves.
-    Range and sign: unbounded, signed; positive when the close is above its average, 0 at it, negative below it.
-    Graded and continuous in the closes.
-    Warm-up: period rows ("percent"); max(period, vol_period + 1) rows ("return_std"), bar t included.
-
-    NaN: an SMA window holding a NaN close, or a NaN latest close, gives NaN (interior NaN closes are skipped by
-    the EWM with "ema"). With "return_std", a NaN close among the last vol_period + 1 rows gives NaN, and so does
-    a close not above 0 there or an MA not above 0 (never on real bars). s = 0 (a flat return window, never on
-    real bars) gives 0.
-    Building the component raises for a period below 2, an average other than "sma" or "ema", a base other than
-    "percent" or "return_std", or a vol_period below 2.
+    Range and sign: "distance" is unbounded and signed: positive above the average, negative below it, 0 at it.
+    "above_proximity" is above 0 and up to 1, never negative, with no direction. It is 1 at or below the average
+    and shrinks toward 0 as the close rises above it.
+    Warm-up: period rows ("percent"); max(period, vol_period + 1) rows ("usual_moves"), bar t included.
+    NaN: an SMA window holding a NaN close, or a NaN latest close, gives NaN. With "usual_moves", a NaN close or
+    a close not above 0 among the last vol_period + 1 rows gives NaN. Interior NaN closes are skipped by the
+    EWM ("ema").
+    The defaults (form "distance") are the original output, unchanged.
 
     WHY THIS CANNOT LEAK: it reads only the `close` column of the rows up to and including bar t (the last row of
-    data): the last period closes (or the window's EMA up to bar t) and, with "return_std", the last
-    vol_period + 1 closes; a bar's close is known at that bar's close.
+    data): the last `period` closes (or the EWM over the window up to bar t) and the last vol_period + 1 closes.
     """
 
-    def __init__(self, name="MA Distance", weight=1.0, parameters=None):
+    def __init__(self, name="MovingAverageDistance", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
         self.period = int(self.parameters.get("period", 50))
         if self.period < 2:
             raise ValueError(f"MovingAverageDistanceComponent: period must be >= 2, got {self.period}")
         self.average = self.parameters.get("average", "sma")
         if self.average not in ("sma", "ema"):
-            raise ValueError(
-                f"MovingAverageDistanceComponent: average must be 'sma' or 'ema', got {self.average!r}")
+            raise ValueError(f"MovingAverageDistanceComponent: average must be 'sma' or 'ema', got {self.average!r}")
         self.base = self.parameters.get("base", "percent")
-        if self.base not in ("percent", "return_std"):
+        if self.base not in ("percent", "usual_moves"):
             raise ValueError(
-                f"MovingAverageDistanceComponent: base must be 'percent' or 'return_std', got {self.base!r}")
+                f"MovingAverageDistanceComponent: base must be 'percent' or 'usual_moves', got {self.base!r}")
         self.vol_period = int(self.parameters.get("vol_period", 20))
         if self.vol_period < 2:
             raise ValueError(f"MovingAverageDistanceComponent: vol_period must be >= 2, got {self.vol_period}")
+        self.form = self.parameters.get("form", "distance")
+        if self.form not in ("distance", "above_proximity"):
+            raise ValueError(
+                f"MovingAverageDistanceComponent: form must be 'distance' or 'above_proximity', got {self.form!r}")
         self._raw_value = 0.0
 
     def update(self, data):
@@ -66,41 +64,45 @@ class MovingAverageDistanceComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        close = data["close"].astype(float)
-        last = float(close.iloc[-1])
-        if self.average == "sma":
-            window = close.iloc[-self.period:]
-            ma = float("nan") if window.isna().any() else float(window.mean())
-        else:
-            ma = float(close.ewm(span=self.period, adjust=False).mean().iloc[-1])
-        if np.isnan(last) or np.isnan(ma):
+        closes = data["close"].astype(float)
+        c = float(closes.iloc[-1])
+        self.confidence = 1.0
+        if np.isnan(c):
             self._raw_value = float("nan")
-            self.confidence = 1.0
+            return
+        if self.average == "sma":
+            win = closes.iloc[-self.period:]
+            if win.isna().any():
+                self._raw_value = float("nan")
+                return
+            ma = float(win.mean())
+        else:
+            ma = float(closes.ewm(span=self.period, adjust=False).mean().iloc[-1])
+        if np.isnan(ma):
+            self._raw_value = float("nan")
             return
         if self.base == "percent":
-            self._raw_value = float((last - ma) / ma * 100.0)
-            self.confidence = 1.0
-            self.debug_info = {"ma": ma, "base": self.base}
-            return
-        closes = close.iloc[-(self.vol_period + 1):].to_numpy()
-        if np.isnan(closes).any() or not (closes[:-1] > 0).all() or not ma > 0:
-            self._raw_value = float("nan")
-            self.confidence = 1.0
-            return
-        rets = closes[1:] / closes[:-1] - 1.0
-        s = float(np.std(rets, ddof=1))
-        if s == 0:
-            self._raw_value = 0.0
+            x = (c - ma) / ma * 100.0
+            s = None
         else:
-            self._raw_value = float((last - ma) / ma / s)
-        self.confidence = 1.0
-        self.debug_info = {"ma": ma, "s": s, "base": self.base}
+            tail = closes.iloc[-(self.vol_period + 1):].to_numpy(dtype=float)
+            if np.isnan(tail).any() or (tail <= 0).any():
+                self._raw_value = float("nan")
+                return
+            r = tail[1:] / tail[:-1] - 1.0
+            s = float(np.std(r, ddof=1))
+            x = 0.0 if s == 0 else (c - ma) / ma / s
+        if self.form == "above_proximity":
+            self._raw_value = float(1.0 / (1.0 + max(0.0, x)))
+        else:
+            self._raw_value = float(x)
+        self.debug_info = {"ma": ma, "std": s, "distance": x, "form": self.form}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
     def get_required_periods(self):
-        if self.base == "return_std":
+        if self.base == "usual_moves":
             return max(self.period, self.vol_period + 1)
         return self.period
 ```
@@ -112,65 +114,64 @@ def hand(df, params):
     avg = params.get("average", "sma")
     base = params.get("base", "percent")
     vp = int(params.get("vol_period", 20))
+    form = params.get("form", "distance")
     c = [float(x) for x in list(df["close"])]
     t = len(c) - 1
-
-    def isnan(x):
-        return x != x
-
     last = c[t]
+    if last != last:
+        return float("nan")
     if avg == "sma":
-        win = [c[t - k] for k in range(n)]
-        if any(isnan(x) for x in win):
-            return float("nan")
         total = 0.0
-        for x in win:
-            total += x
+        for k in range(n):
+            v = c[t - k]
+            if v != v:
+                return float("nan")
+            total = total + v
         ma = total / n
     else:
-        alpha = 2.0 / (n + 1.0)
-        ma = float("nan")
-        old_wt = 1.0
-        started = False
-        for x in c:
-            if not started:
-                if not isnan(x):
-                    ma = x
-                    started = True
+        a = 2.0 / (n + 1.0)
+        e = None
+        gap = 0
+        for v in c:
+            if v != v:
+                if e is not None:
+                    gap = gap + 1
                 continue
-            old_wt *= (1.0 - alpha)
-            if not isnan(x):
-                ma = (old_wt * ma + alpha * x) / (old_wt + alpha)
-                old_wt = 1.0
-    if isnan(last) or isnan(ma):
-        return float("nan")
-    d = (last - ma) / ma
+            if e is None:
+                e = v
+                gap = 0
+                continue
+            w_old = (1.0 - a) ** (gap + 1)
+            e = (w_old * e + a * v) / (w_old + a)
+            gap = 0
+        ma = e
     if base == "percent":
-        return d * 100.0
-    seg = [c[t - vp + k] for k in range(vp + 1)]
-    if any(isnan(x) for x in seg):
-        return float("nan")
-    if not ma > 0:
-        return float("nan")
-    for x in seg[:-1]:
-        if not x > 0:
-            return float("nan")
-    rets = []
-    for k in range(1, vp + 1):
-        rets.append(seg[k] / seg[k - 1] - 1.0)
-    m = sum(rets) / len(rets)
-    var = 0.0
-    for r in rets:
-        var += (r - m) ** 2
-    s = math.sqrt(var / (len(rets) - 1))
-    if s == 0:
-        return 0.0
-    return d / s
+        x = (last - ma) / ma * 100.0
+    else:
+        rets = []
+        for j in range(t - vp + 1, t + 1):
+            p0 = c[j - 1]
+            p1 = c[j]
+            if p0 != p0 or p1 != p1 or not p0 > 0 or not p1 > 0:
+                return float("nan")
+            rets.append(p1 / p0 - 1.0)
+        m = sum(rets) / len(rets)
+        var = 0.0
+        for r in rets:
+            var = var + (r - m) ** 2
+        s = math.sqrt(var / (len(rets) - 1))
+        x = 0.0 if s == 0 else (last - ma) / ma / s
+    if form == "above_proximity":
+        d = x if x > 0 else 0.0
+        return 1.0 / (1.0 + d)
+    return x
 ```
+
+classing: {"information": "price", "reading": "level_nodir", "source_of_return": "none (no direction)", "direction": 0, "signal_form": "", "method": "one rule", "why": "nearness of a close above its 200-day SMA to it, 1/(1+distance in usual 30-day moves), 1 at or below the mean; form=distance:level,+1"}
 
 checks:
 the bot's suite fails:
-ersion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+rsion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
     return str(pd.Timestamp("2024-04-01") + pd.Timedelta(hours=int(i)))
 
 tests/test_gap_detection_bit_identical.py::test_middle_tier_recovery_after_required_bars
@@ -186,45 +187,42 @@ tests/test_gap_detection_bit_identical.py::test_middle_tier_recovery_after_requi
 =========================== short test summary info ============================
 FAILED tests/test_ma_distance_and_macd_histogram.py::test_distance_bad_params_raise[params0-average must be one of]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-= 1 failed, 977 passed, 8 skipped, 75 deselected, 2124 warnings in 105.25s (0:01:45) =
+= 1 failed, 1004 passed, 8 skipped, 75 deselected, 2124 warnings in 157.70s (0:02:37) =
 
 
 ## attempt 2
 
 answer: built
 class: MovingAverageDistanceComponent
-settings: {"period": 20, "average": "sma", "base": "usual_moves", "vol_period": 20}
-reason: The wished measure is the close's distance from its moving average. `MovingAverageDistanceComponent` computes that distance, but only in percent of the average. Counting it in standard deviations of recent one-bar returns is another base for the same measure, and no config step divides by a current return std. This rewrite adds `base` and `vol_period`; the default keeps today's output, and the original error messages ("period must be >= 2", "average must be one of") are kept word for word.
-
+settings: {"period": 200, "average": "sma", "base": "usual_moves", "vol_period": 30, "form": "proximity"}
+reason: `MovingAverageDistanceComponent` (`period` 200, "sma", "usual_moves", `vol_period` 30) already computes D before the clip at 0. No config step gives 1 / (1 + max(0, D)), so the class is written again with a `form` setting. Its default "distance" keeps today's output, and every original error message is kept word for word.
 table: Directional components
-row: | `MovingAverageDistanceComponent` | `period` (50), `average` ("sma"), `base` ("percent"), `vol_period` (20) | MA is the simple mean of the last `period` closes, bar t included (`average` "sma"), or their EMA with `span` = `period`, adjust=False (`average` "ema"). `base` "percent": (close[t] − MA) / MA x 100. `base` "usual_moves": (close[t] − MA) / MA / s, where s = std (ddof 1) of the `vol_period` one-bar returns close[j] / close[j-1] − 1, j = t-`vol_period`+1 .. t, bar t's included; 0 when s = 0. With `period` 20, "sma", "usual_moves" and `vol_period` 20: (close[t] − SMA20) / SMA20 / s20 | unbounded, signed; positive when the close is above its average, negative below, 0 at it; with "usual_moves" its size is the distance in usual one-bar moves | graded | "percent": percent. "usual_moves": usual one-bar moves | `period` with "percent" (50); max(`period`, `vol_period` + 1) with "usual_moves" (21 at the wished settings) | closes only. An SMA window holding a NaN close, or a NaN latest close, gives NaN; with "usual_moves" a NaN close among the last `vol_period` + 1 rows also gives NaN, and so does a close not above 0 there (never on real bars). s = 0 (flat return window, never on real bars) gives 0. These settings raise when the component is built: `period` below 2, an unknown `average`, `base` other than "percent" or "usual_moves", `vol_period` below 2 | stateless. `base` "percent" (default) is the original output, unchanged. "usual_moves" counts the distance in standard deviations of the recent one-bar returns; no config step divides by a window's std, hence the setting. No lag: the average includes the current close. With `average` "ema" and "percent" it equals `MacroTrendFilterComponent` at `scaling_factor` 1. On 1d bars the wished settings give the distance from the 20-day SMA in usual 20-day daily moves. No `scaling_factor`: scale it with transforms |
+row: | `MovingAverageDistanceComponent` | `period` (50), `average` ("sma"), `base` ("percent"), `vol_period` (20), `form` ("distance") | MA is the simple mean of the last `period` closes, bar t included (`average` "sma"), or their EMA with `span` = `period`, adjust=False (`average` "ema"). `base` "percent": d = (close[t] − MA) / MA x 100. `base` "usual_moves": d = (close[t] − MA) / MA / s, where s = std (ddof 1) of the `vol_period` one-bar returns close[j] / close[j-1] − 1, j = t-`vol_period`+1 .. t, bar t's included; d = 0 when s = 0. `form` "distance": d. `form` "proximity": 1 / (1 + max(0, d)). With `period` 200, "sma", "usual_moves", `vol_period` 30, "proximity": 1 / (1 + max(0, (close[t] − SMA200) / SMA200 / s30)) | "distance": unbounded, signed; positive above the average, negative below, 0 at it. "proximity": above 0, up to 1, never negative. It is 1 at or below the average and shrinks toward 0 as the close rises above it, so it grows as a close above the average nears it | graded | "distance": percent, or usual one-bar moves. "proximity": dimensionless (0 to 1) | `period` with "percent" (50); max(`period`, `vol_period` + 1) with "usual_moves" (200 at the wished settings) | closes only. An SMA window holding a NaN close, or a NaN latest close, gives NaN. With "usual_moves", a NaN close among the last `vol_period` + 1 rows also gives NaN, and so does a close not above 0 there (never on real bars). s = 0 (a flat return window, never on real bars) gives d = 0, so "proximity" reads 1. These settings raise when the component is built: `period` below 2, an unknown `average`, `base` other than "percent" or "usual_moves", `vol_period` below 2, `form` other than "distance" or "proximity" | stateless. `form` "distance" (default) is the original output, unchanged. "proximity" is 1 / (1 + the distance above the average); no config step gives 1 / (1 + x) or the clip inside it, hence the setting. It is continuous in the closes and flat at 1 below the average. On 1d bars the wished settings give the nearness of a close above its 200-day SMA, in usual 30-day daily moves. No `scaling_factor`: scale it with transforms |
 
 ```python class
 class MovingAverageDistanceComponent(SubStrategyComponent):
     """
     Distance of the close from its moving average, on every bar:
 
-        MA = mean(close[t-period+1 .. t])                     (average "sma", default; bar t included)
-        MA = EMA(close, span=period, adjust=False) at bar t   (average "ema")
-        base = "percent" (default):  raw_value = (close[t] - MA) / MA x 100
-        base = "usual_moves":        raw_value = (close[t] - MA) / MA / s
-            s = std (ddof 1) of the vol_period one-bar returns close[j] / close[j-1] - 1,
-                j = t-vol_period+1 .. t (bar t's return included); raw_value = 0 when s = 0
+        MA = mean(close[t-period+1 .. t])                 (average "sma", bar t included)
+        MA = EMA(close, span=period, adjust=False)[t]     (average "ema")
+        base "percent":      d = (close[t] - MA) / MA x 100
+        base "usual_moves":  d = (close[t] - MA) / MA / s,
+                             s = std (ddof 1) of close[j] / close[j-1] - 1, j = t-vol_period+1 .. t; d = 0 when s = 0
+        form "distance" (default): raw_value = d
+        form "proximity":          raw_value = 1 / (1 + max(0, d))
 
-    base "percent" is the original output, unchanged.
-    Range & sign: unbounded, signed; positive when the close is above its average, negative below, 0 at it.
-    With "usual_moves" the size is the distance counted in usual one-bar moves.
-    Warm-up: period rows ("percent"); max(period, vol_period + 1) rows ("usual_moves").
+    With period 200, "sma", "usual_moves", vol_period 30 and "proximity", the output is
+    1 / (1 + max(0, (close[t] - SMA200) / SMA200 / s30)).
+    Range: "distance" is unbounded and signed (positive above the average). "proximity" is above 0 and up to 1:
+    1 at or below the average, shrinking toward 0 as the close rises above it.
+    Warm-up: period ("percent"), max(period, vol_period + 1) ("usual_moves").
+    NaN: an SMA window holding a NaN close, or a NaN latest close, gives NaN. With "usual_moves", a NaN close or a
+    close not above 0 among the last vol_period + 1 rows gives NaN. An MA of 0 gives NaN (never on real bars).
+    The defaults (form "distance") give the original output, unchanged.
 
-    NaN: an SMA window holding a NaN close, or a NaN latest close, gives NaN (interior NaN closes are skipped
-    by the EWM with "ema"). With "usual_moves", a NaN close among the last vol_period + 1 rows, or a close not
-    above 0 there, gives NaN; s = 0 (never on real bars) gives 0.
-    Building the component raises for a period below 2, an average other than "sma" or "ema", a base other
-    than "percent" or "usual_moves", or a vol_period below 2.
-
-    WHY THIS CANNOT LEAK: it reads only the `close` column of the rows up to and including bar t (the last row
-    of data): the last period closes for the SMA (the window's closes up to bar t for the EMA) and the last
-    vol_period + 1 closes for s; a bar's close is known at that bar's close.
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the rows up to and including bar t (the last row of
+    data): the last period closes (or the EMA over the rows given) and the last vol_period + 1 closes.
     """
 
     def __init__(self, name="MovingAverageDistance", weight=1.0, parameters=None):
@@ -243,6 +241,10 @@ class MovingAverageDistanceComponent(SubStrategyComponent):
         self.vol_period = int(self.parameters.get("vol_period", 20))
         if self.vol_period < 2:
             raise ValueError(f"MovingAverageDistanceComponent: vol_period must be >= 2, got {self.vol_period}")
+        self.form = self.parameters.get("form", "distance")
+        if self.form not in ("distance", "proximity"):
+            raise ValueError(
+                f"MovingAverageDistanceComponent: form must be one of ('distance', 'proximity'), got {self.form!r}")
         self._raw_value = 0.0
 
     def update(self, data):
@@ -254,28 +256,32 @@ class MovingAverageDistanceComponent(SubStrategyComponent):
         close = data['close'].astype(float)
         c = float(close.iloc[-1])
         if self.average == "sma":
-            ma = float(close.iloc[-self.period:].mean(skipna=False))
+            w = close.iloc[-self.period:]
+            ma = float("nan") if w.isna().any() else float(w.mean())
         else:
             ma = float(close.ewm(span=self.period, adjust=False).mean().iloc[-1])
         if np.isnan(c) or np.isnan(ma) or ma == 0:
             self._raw_value = float("nan")
             self.confidence = 1.0
             return
-        rel = (c - ma) / ma
+        frac = (c - ma) / ma
         if self.base == "percent":
-            self._raw_value = float(rel * 100.0)
-            s = None
+            d = frac * 100.0
         else:
-            w = close.iloc[-(self.vol_period + 1):].to_numpy(dtype=float)
-            if np.isnan(w).any() or not (w[:-1] > 0).all():
+            cl = close.iloc[-(self.vol_period + 1):].to_numpy(dtype=float)
+            if np.isnan(cl).any() or (cl <= 0).any():
                 self._raw_value = float("nan")
                 self.confidence = 1.0
                 return
-            rets = w[1:] / w[:-1] - 1.0
-            s = float(np.std(rets, ddof=1))
-            self._raw_value = 0.0 if s == 0 else float(rel / s)
+            r = cl[1:] / cl[:-1] - 1.0
+            s = float(np.std(r, ddof=1))
+            d = 0.0 if s == 0 else frac / s
+        if self.form == "proximity":
+            self._raw_value = float(1.0 / (1.0 + max(0.0, d)))
+        else:
+            self._raw_value = float(d)
         self.confidence = 1.0
-        self.debug_info = {'close': c, 'ma': ma, 'average': self.average, 'base': self.base, 'std': s}
+        self.debug_info = {'ma': ma, 'distance': d, 'form': self.form}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
@@ -293,10 +299,10 @@ def hand(df, params):
     avg = params.get("average", "sma")
     base = params.get("base", "percent")
     vp = int(params.get("vol_period", 20))
+    form = params.get("form", "distance")
     c = [float(x) for x in list(df["close"])]
     t = len(c) - 1
-    last = c[t]
-    if last != last:
+    if c[t] != c[t]:
         return float("nan")
     if avg == "sma":
         total = 0.0
@@ -304,41 +310,38 @@ def hand(df, params):
             x = c[t - k]
             if x != x:
                 return float("nan")
-            total = total + x
+            total += x
         ma = total / n
     else:
         alpha = 2.0 / (n + 1.0)
-        e = None
-        for x in c:
-            if x != x:
-                continue
-            if e is None:
-                e = x
-            else:
-                e = (1.0 - alpha) * e + alpha * x
-        ma = e
-    if ma is None or ma == 0:
+        ma = c[0]
+        for i in range(1, len(c)):
+            ma = alpha * c[i] + (1.0 - alpha) * ma
+    if ma != ma or ma == 0:
         return float("nan")
-    rel = (last - ma) / ma
+    frac = (c[t] - ma) / ma
     if base == "percent":
-        return rel * 100.0
-    rets = []
-    for j in range(t - vp + 1, t + 1):
-        a = c[j - 1]
-        b = c[j]
-        if a != a or b != b or not a > 0:
-            return float("nan")
-        rets.append(b / a - 1.0)
-    m = sum(rets) / len(rets)
-    var = 0.0
-    for r in rets:
-        var = var + (r - m) * (r - m)
-    s = math.sqrt(var / (len(rets) - 1))
-    if s == 0:
-        return 0.0
-    return rel / s
+        d = frac * 100.0
+    else:
+        rets = []
+        for j in range(t - vp + 1, t + 1):
+            a, b = c[j - 1], c[j]
+            if a != a or b != b or a <= 0 or b <= 0:
+                return float("nan")
+            rets.append(b / a - 1.0)
+        m = sum(rets) / len(rets)
+        var = 0.0
+        for r in rets:
+            var += (r - m) ** 2
+        s = math.sqrt(var / (len(rets) - 1))
+        d = 0.0 if s == 0 else frac / s
+    if form == "proximity":
+        return 1.0 / (1.0 + max(0.0, d))
+    return d
 ```
+
+classing: {"information": "price", "reading": "level", "source_of_return": "by sign", "direction": -1, "signal_form": "", "method": "one rule", "why": "nearness of a close above its 200-day SMA, the distance counted in usual 30-day one-bar moves, as 1 / (1 + distance); form=distance:+1"}
 
 checks:
 MovingAverageDistanceComponent: every check passed
-the bot's suite: == 1669 passed, 16 skipped, 75 deselected, 2244 warnings in 120.09s (0:02:00) ==
+the bot's suite: = 1699 passed, 16 skipped, 75 deselected, 95636 warnings in 191.72s (0:03:11) ==

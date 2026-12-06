@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar return on forecast (rising calm grid cases, forecast > 0)",
+    "value": 0.0008221776072008497,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.3229733607784624
+    },
+    "threshold": "slope t >= 2 (with forecast-weighted mean excess > 0) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 5-bar return > 0",
+    "value": 0.00868601150794814,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a positive forecast": 303,
+    "distinct days": 159
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = bars whose raw component is recorded and nonzero and whose high is below the prior 9 bars' max (price check only where 9 prior in-window bars exist), side long = forecast > 0; grid = rows 0,5,10,... of each window with close 5 rows later in the same window; coin mean = mean of all its grid 5-bar returns over all windows; slope by OLS with intercept, t with standard errors clustered by UTC calendar day (CR1 correction); minimum read as not observable when cases < 40 or distinct days < 30.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1525,
+    "in_regime": 1525,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.323 (not below 1), 303 cases (30 needed)",
+    "t_in_idea_direction": 1.3229733607784624,
+    "cases": 303
+  }
+}

@@ -1,0 +1,114 @@
+## book days, mean, sd, maxdd
+n        285.000000
+mean       0.001197
+sd         0.022680
+maxdd     -0.242286
+
+## deepest fall: days, windows
+     count       sum
+win                 
+w15     22 -0.220463
+w16      1 -0.023834
+
+## in fall vs other: feature means
+inep           False      True 
+pos         0.349928   0.399732
+forecast    9.764940  10.569259
+past5       0.026254  -0.015039
+past20      0.152574   0.019447
+ma20        0.047529  -0.026067
+dd60       -0.165937  -0.164994
+stretch     2.870671   3.512489
+regage     32.661922  21.391304
+vol20       0.059738   0.068257
+coin_next   0.004607  -0.034017
+book_next   0.001735  -0.010622
+
+## fall by coin
+         n      book      coin
+coin                          
+XMRUSD  10 -0.049619 -0.157547
+XRPUSD  13 -0.194678 -0.624844
+
+## fwd5 by past20 x forecast tercile
+              mean                     count        
+fc_t            lo       mid        hi    lo mid  hi
+past20_t                                            
+lo       -0.014860 -0.021593 -0.001661    18   8   8
+mid       0.049686  0.038581  0.041744     5  16  12
+hi        0.078426 -0.010501  0.071632    11   9  14
+
+## fwd5 by ma20 x forecast tercile
+            mean                     count        
+fc_t          lo       mid        hi    lo mid  hi
+ma20_t                                            
+lo      0.000611  0.035056 -0.001661    14  12   8
+mid    -0.007295  0.008250  0.014426     9  12  12
+hi      0.081886 -0.018847  0.095047    11   9  14
+
+## fwd5 by dd60 x forecast tercile
+            mean                     count        
+fc_t          lo       mid        hi    lo mid  hi
+dd60_t                                            
+lo      0.002287 -0.001774  0.016514    15  11   8
+mid     0.031806 -0.001609  0.012654    12   8  13
+hi      0.061094  0.027317  0.091837     7  14  13
+
+## fwd5 by regage x forecast tercile
+              mean                     count        
+fc_t            lo       mid        hi    lo mid  hi
+regage_t                                            
+lo        0.009719  0.010565  0.005884    11  13  10
+mid      -0.026669 -0.008290  0.079362    13   9  11
+hi        0.108343  0.026118  0.042973    10  11  13
+
+## fwd5 by vol20 x forecast tercile
+             mean                     count        
+fc_t           lo       mid        hi    lo mid  hi
+vol20_t                                            
+lo       0.040485  0.040495  0.047209     7  10  17
+mid      0.097865 -0.004902  0.024870    10  12  11
+hi      -0.024612  0.000356  0.069060    17  11   6
+
+## fwd5 by past5 x forecast tercile
+             mean                     count        
+fc_t           lo       mid        hi    lo mid  hi
+past5_t                                            
+lo       0.041637  0.004433 -0.021558    12  11  11
+mid      0.068809  0.048931  0.072602    13  13   7
+hi      -0.061169 -0.037203  0.076213     9   9  16
+
+## fwd5 by year x fc
+fc_t        lo       mid        hi
+year                              
+2020 -0.017956  0.036967  0.013934
+2021  0.045267  0.000723  0.060149
+
+## fwd5 by coin x fc
+fc_t          lo       mid        hi
+coin                                
+ETHUSD  0.021711  0.015897  0.033373
+XMRUSD  0.012295  0.012208  0.070539
+XRPUSD  0.039790 -0.010160  0.012808
+
+## coin-day book_next by past20 tercile
+          mean        sd    n       pos
+p20t                                   
+lo   -0.000167  0.022801  172  0.264588
+mid   0.003735  0.019351  172  0.414162
+hi    0.002978  0.028218  172  0.379821
+
+## coin-day book_next by dd60 tercile
+           mean        sd    n       min
+dd60t                                   
+lo    -0.000684  0.025753  186 -0.152524
+mid    0.002771  0.024902  186 -0.162218
+hi     0.001300  0.027795  186 -0.064043
+
+## coin-day by regage bucket
+                 mean        sd    n
+regage                              
+(-1, 20]    -0.001955  0.026350  234
+(20, 60]     0.002225  0.024931  265
+(60, 120]    0.006963  0.026927   86
+(120, 1000]       NaN       NaN    0

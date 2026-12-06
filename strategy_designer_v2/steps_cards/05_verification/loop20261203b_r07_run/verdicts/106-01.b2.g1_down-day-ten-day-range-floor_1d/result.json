@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "least-squares slope of cases' excess 3-bar return on forecast",
+    "value": 0.0013033674410835232,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.1719351947112078
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and mean excess > 0; reject: slope < 0 with t <= -2; fewer than 30 cases: not observable"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return of the cases > 0",
+    "value": 0.008660277976987518,
+    "passed": true
+  },
+  "counts": {
+    "cases": 190
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation = down day (close below previous close in the record, first bar of each window left out of the check) with the raw 10-day range position below 0 (lower half), long side; the coin's mean 3-bar return is the mean over the non-overlapping grid (positions 0,3,6,... with t+3 inside the window) of all its windows, and the slope's t is the ordinary least-squares t on the cases.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 635,
+    "in_regime": 635,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.172 (not below 1), 190 cases (30 needed)",
+    "t_in_idea_direction": 1.1719351947112078,
+    "cases": 190
+  }
+}

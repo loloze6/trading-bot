@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean 2-bar excess return of in-regime positive-forecast grid cells",
+    "value": 0.008843102207464613,
+    "statistic": {
+      "name": "t of the forecast-weighted mean, cases of one day taken together",
+      "value": 1.7395758439624063
+    },
+    "threshold": "t >= 2 confirms (with supporting check > 0); t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third positive-forecast minus zero-forecast mean excess return (in regime)",
+    "value": 0.013707758831312315,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast grid cells in the regime": 651,
+    "distinct days of those cells": 360
+  },
+  "decided_by": "The main measure's t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Active bars are those with forecast != 0 and the situation is a recorded raw range excess > 0 (recomputed from high-low over a 20-bar mean including the bar only where not recorded); grid cells start at positions 0,2,4,... of each window and need a close 2 bars later in the same window; the coin's mean 2-bar return is over all its grid cells in all windows; the t of the forecast-weighted mean sums the weighted deviations f*(x-mean) per UTC day of the cell's bar (clustered SE with D/(D-1)); the top third is the ceil(n/3) in-regime positive-forecast cells with the largest forecast, compared with the in-regime cells whose forecast is exactly 0; a missing minimum count gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.740 (not below 1), 360 cases (30 needed)",
+    "t_in_idea_direction": 1.7395758439624063,
+    "cases": 360
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-day forward return minus normal drift on forecast, rising-calm grid bars",
+    "value": 0.0013252578813331797,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.00351165111303
+    },
+    "threshold": "confirm if slope t >= 2 and supporting check passes; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 10-day return minus drift on grid bars with forecast > 0",
+    "value": 0.008501134533873158,
+    "passed": true
+  },
+  "counts": {
+    "grid bars in the regime": 287,
+    "grid bars in the regime with a forecast above 0": 142
+  },
+  "reading": "The normal drift is each coin's mean 10-bar return on the non-overlapping grid of all its windows (all regimes); the slope is a pooled OLS with intercept over all coins' rising-calm grid bars with a full 10-bar forward return; the supporting check uses those same regime grid bars with forecast above 0; the plan's 'too few cases' rule is reported as 'not observable' per the workflow.",
+  "status": "inconclusive",
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.004 (not below 1), 142 cases (30 needed)",
+    "t_in_idea_direction": 1.00351165111303,
+    "cases": 142
+  }
+}

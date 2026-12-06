@@ -92,7 +92,7 @@ def version_result(v, steps=A.STEPS, data=None):
 def boxed(c):
     """The coin-days in a box: a position held at the previous close, in a known regime (the result a label can
     explain)."""
-    return c[~c.group.isin([A.NO_BOX, A.NO_POSITION])]
+    return c[~c.group.isin([*A.NO_BOX, A.NO_POSITION])]
 
 
 # --- the split ---------------------------------------------------------------------------------------------------

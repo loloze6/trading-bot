@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side 5-bar excess return (forward return minus coin's normal 5-bar drift, sign flipped)",
+    "value": 0.00264243926266775,
+    "statistic": {
+      "name": "t of the weighted mean, cases on the same day summed",
+      "value": 0.22282557561469166
+    },
+    "threshold": "confirm: weighted mean > 0 with t >= 2 and supporting check passes; reject: weighted mean < 0 with t <= -2; else inconclusive; at least 30 independent case-days"
+  },
+  "supporting_check": {
+    "name": "mean excess, larger-|forecast| half minus smaller half",
+    "value": -0.03875467350445643,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 169,
+    "cases": 333
+  },
+  "decided_by": "t between -2 and 2: inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.223 (below 1), 169 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with forecast < 0 and a 5-bar forward close in the same window; the weighted mean's t uses per-day sums of weighted deviations (clustered by calendar day); the median split puts |forecast| > median in the larger half and <= median in the smaller, with unweighted half means; fewer than 30 case-days is reported as 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1751,
+    "in_regime": 1751,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.223 (below 1), 169 cases (30 needed)",
+    "t_in_idea_direction": 0.22282557561469166,
+    "cases": 169
+  }
+}

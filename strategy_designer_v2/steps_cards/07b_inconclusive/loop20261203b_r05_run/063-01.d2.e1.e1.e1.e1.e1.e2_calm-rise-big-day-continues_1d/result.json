@@ -1,0 +1,39 @@
+{
+  "line": "7.b",
+  "backtest": "063-01.d2.e1.e1.e1.e1.e1.e2_calm-rise-big-day-continues_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.3592896,
+  "findings": {
+    "F1": "The test's result is on the side the idea predicts but short of the bar: the slope of the 5-day excess return on the forecast is +0.00118 with t 1.84 (301 rising-calm grid cases with a positive forecast), and the top third minus the bottom third is +1.90 %. Only 5 of the 12 planned coins actually ran (BTC, ETH, XMR, XRP, ZEC), so the explore half holds just 157 rising-calm 5-day grid cases.",
+    "F2": "The effect is concentrated in the largest rises.",
+    "F3": "Much of the slope's strength comes from a few outliers.",
+    "F4": "The effect is mixed across coins. The slope's t by coin is 0.13 for BTC (61 cases), 1.57 for ETH (52), 1.48 for XMR (18), 2.50 for XRP (14) and 2.47 for ZEC (12). The four non-BTC coins carry it, each on few cases.",
+    "F5": "The effect lives in rising calm, at about 5 days.",
+    "F6": "The idea's size is small and unsure: an unusual move of +0.41 % per case (t 0.73 over 370 days, strength 0.014) against a trade cost of 0.29 %. More independent cases are needed to tell it from noise, not a different horizon or side."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "calm rise continues, more coins",
+      "from": "F1, F4, F5, F6",
+      "refs": [
+        "F1",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "idea": "In a rising, calm market, the larger a coin's one-day rise measured in its usual daily swing of the past 20 days, the more the coin rises over the next 5 days beyond its normal drift.",
+      "consequence": "In a calm uptrend a trader buys after a day that rose strongly against the coin's recent daily swing and holds about a week, sized by how large the day was.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "rising calm",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "063-01.d2.e1.e1.e1.e1.e1.e2.b1_calm-rise-continues-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

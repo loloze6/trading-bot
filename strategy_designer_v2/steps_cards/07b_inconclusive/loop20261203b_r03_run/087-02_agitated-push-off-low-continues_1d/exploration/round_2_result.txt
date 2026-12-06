@@ -1,0 +1,100 @@
+## RA h3 push>=1
+n       50.000000
+days    36.000000
+mean     0.029777
+t        2.000048
+
+## RA h3 push in (1,2.5]
+n       39.000000
+days    31.000000
+mean     0.035965
+t        2.564688
+
+## RA h3 push<=1
+n       120.000000
+days     67.000000
+mean      0.000323
+t         0.024006
+
+## RA h3 by scaled 3d return
+                   n  days      mean         t
+rbin                                          
+(-100.0, -1.0]   7.0   6.0  0.036303  1.279790
+(-1.0, 0.0]     68.0  48.0 -0.002238 -0.125752
+(0.0, 0.5]      42.0  33.0 -0.004620 -0.355338
+(0.5, 1.0]      23.0  19.0 -0.003605 -0.268175
+(1.0, 1.5]      20.0  16.0  0.039508  1.664588
+(1.5, 100.0]    10.0   9.0  0.091236  1.722311
+
+## RA h3 spearman r3s vs ex
+SignificanceResult(statistic=np.float64(0.04312992714993192), pvalue=np.float64(0.5765327249215791))
+
+## RA h3 spearman r3s vs ex (r3s>0)
+SignificanceResult(statistic=np.float64(0.16951287793952968), pvalue=np.float64(0.10053965519698556))
+
+## RA h5 push>=1
+n       21.000000
+days    17.000000
+mean     0.050797
+t        2.440982
+
+## RA h5 push in (1,2.5]
+n       16.000000
+days    13.000000
+mean     0.039760
+t        1.599154
+
+## RA h5 push<=1
+n       80.000000
+days    47.000000
+mean    -0.000973
+t       -0.046407
+
+## RA h5 by scaled 3d return
+                   n  days      mean         t
+rbin                                          
+(-100.0, -1.0]   5.0   4.0  0.041607  1.934692
+(-1.0, 0.0]     40.0  29.0 -0.026403 -1.000277
+(0.0, 0.5]      20.0  16.0  0.030203  0.605530
+(0.5, 1.0]      16.0  13.0  0.002461  0.139660
+(1.0, 1.5]      13.0  12.0  0.053398  2.898635
+(1.5, 100.0]     7.0   7.0  0.071334  1.594101
+
+## RA h5 spearman r3s vs ex
+SignificanceResult(statistic=np.float64(0.12622015142690737), pvalue=np.float64(0.2084841788280151))
+
+## RA h5 spearman r3s vs ex (r3s>0)
+SignificanceResult(statistic=np.float64(0.21490088858509912), pvalue=np.float64(0.1117119649773453))
+
+## forecast cases all
+n       39.000000
+days    33.000000
+mean     0.021535
+t        1.396901
+
+## forecast cases by half
+          n  days      mean         t
+f                                    
+False  20.0  17.0  0.007862  0.417492
+True   19.0  19.0  0.035927  1.658875
+
+## forecast cases by push
+                 n  days      mean         t
+pb                                          
+(-0.01, 2.0]   0.0   0.0       NaN       NaN
+(2.0, 2.5]    17.0  15.0  0.033478  1.819815
+(2.5, 3.0]    12.0  11.0  0.027195  0.719784
+(3.0, 100.0]   7.0   7.0 -0.009997 -0.301654
+
+## forecast cases by coin
+           n  days      mean         t
+coin                                  
+ETHUSD  18.0  18.0  0.028342  2.012230
+XMRUSD  13.0  13.0  0.005863  0.207693
+XRPUSD   8.0   8.0  0.031686  0.719733
+
+## forecast cases by year
+         n  days      mean         t
+year                                
+2020  10.0   9.0 -0.001188 -0.060037
+2021  29.0  24.0  0.029370  1.528679

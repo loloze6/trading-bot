@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 10-day excess return (minus coin drift) on forecast, cells of a day clustered",
+    "value": 0.5067833273592589,
+    "statistic": {
+      "name": "day-clustered OLS t of slope",
+      "value": 0.5067833273592589
+    },
+    "threshold": "confirm: t >= 2 with supporting check passing; reject: t <= -2; between: inconclusive; at least 100 cells"
+  },
+  "supporting_check": {
+    "name": "t of 3-day range (forecast) slope with 1-day range added; passes if slope > 0 and t >= 1",
+    "value": 1.5029096737461418,
+    "passed": true
+  },
+  "counts": {
+    "grid cells in the regime": 282,
+    "days": 106,
+    "cells in supporting regression": 226
+  },
+  "decided_by": "The slope's t lies between -2 and 2, the plan's inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.507 (below 1), 106 cases (30 needed).",
+  "reading": "The regression has an intercept and day-clustered (sandwich) standard errors; the 3-day range term is the forecast itself; the drift is the coin's mean 10-day return over the 0,10,20,... grid of all its windows; the 1-day range uses std (ddof 1) of the last 20 close-to-close returns within the window; the plan's 'fewer than 100 cells' rule is reported as not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2844,
+    "in_regime": 2844,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.507 (below 1), 106 cases (30 needed)",
+    "t_in_idea_direction": 0.5067833273592589,
+    "cases": 106
+  }
+}

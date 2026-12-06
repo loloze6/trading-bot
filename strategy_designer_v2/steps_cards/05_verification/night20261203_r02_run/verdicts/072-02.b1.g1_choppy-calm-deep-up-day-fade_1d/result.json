@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "short-side mean excess next-day return (cases: forecast <= -2)",
+    "value": 0.00043208474373535044,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 0.24377956439830215
+    },
+    "threshold": "t >= 2 confirms (with deeper half falling more); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "deeper-half minus shallower-half mean excess next-day return (must be < 0)",
+    "value": -0.001871551268888758,
+    "passed": true
+  },
+  "counts": {
+    "distinct case-days": 674,
+    "cases": 1090
+  },
+  "decided_by": "The t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.244 (below 1), 674 cases (30 needed).",
+  "reading": "Up day = close[t] > close[t-1] inside the window (a window's first bar has no prior close and is left out of the situation check); 'below the 20-day high' = recorded raw depth < 0; the coin's mean daily return is the mean of all its in-window 1-bar returns over all windows; the t clusters cases by UTC calendar day (deviations summed per day); the median split puts |forecast| > median in the deeper half and <= median in the shallower half, comparing raw (unsigned) mean excess next-day returns.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1307,
+    "in_regime": 1307,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.244 (below 1), 674 cases (30 needed)",
+    "t_in_idea_direction": 0.24377956439830215,
+    "cases": 674
+  }
+}

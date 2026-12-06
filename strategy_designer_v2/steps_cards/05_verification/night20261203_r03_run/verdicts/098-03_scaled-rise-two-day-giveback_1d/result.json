@@ -1,0 +1,38 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 2-day forward excess return (over normal 2-day drift) on post_pipeline_value, rising calm bars, non-overlapping 2-bar grid",
+    "value": -0.00014740374299241767,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": -0.4638598803196187
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive; minimum 100 grid bars of nonzero forecast on at least 30 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid bars of nonzero forecast": 733,
+    "distinct days of those bars": 425,
+    "rising calm grid bars in the regression": 1457,
+    "distinct days in the regression": 682
+  },
+  "decided_by": "Inconclusive rule met: the slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.464 (below 1), 425 cases (30 needed).",
+  "reading": "Normal 2-day drift = the coin's mean non-overlapping 2-bar return over all its windows and regimes; grid bars missing post_pipeline_value are left out; the slope's t uses day-clustered standard errors (CR1, G/(G-1)); 'nonzero forecast' means nonzero post_pipeline_value on the regression's grid bars.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1540,
+    "in_regime": 1540,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.464 (below 1), 425 cases (30 needed)",
+    "t_in_idea_direction": -0.4638598803196187,
+    "cases": 425
+  }
+}

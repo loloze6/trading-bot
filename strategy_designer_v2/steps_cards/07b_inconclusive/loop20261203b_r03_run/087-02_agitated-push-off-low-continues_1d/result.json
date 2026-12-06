@@ -1,0 +1,65 @@
+{
+  "line": "7.b",
+  "backtest": "087-02_agitated-push-off-low-continues_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.5408533,
+  "findings": {
+    "F1": "In rising agitated markets, moderate pushes off the 3-day closing low carry the further rise: on the 3-day non-overlapping grid, pushes of 1 to 2.5 swings are followed by +3.6 % above the coin's 3-day drift (t 2.56, 39 cases on 31 days), and pushes of 1 to 2 swings by +3.8 % (t 2.46, 32 cases); bars at or below 1 swing show +0.03 % (t 0.02, 120 cases).",
+    "F2": "The plan's 2-swing threshold cuts the effect in two: it drops the strongest band (1 to 2 swings) and keeps a part where the largest pushes give back. Above 2 swings the grid shows +1.4 % (t 0.50, 18 cases). Among step-5-like forecast cases, pushes of 2 to 2.5 swings give +3.3 % (t 1.82, 17 cases), 2.5 to 3 give +2.7 % (12 cases), and above 3 give \u22121.0 % (7 cases). This is why the larger-forecast half failed the test (\u22121.37 % against the smaller half) even though the overall mean is positive (+1.36 %, t 1.50, 153 cases).",
+    "F3": "Measured as the brief states it, the 3-day return in units of the 30-day swing, the further 3-day rise is graded at the top. The excess return is \u22120.5 % for a scaled 3-day return of 0 to 0.5, \u22120.4 % for 0.5 to 1, +4.0 % for 1 to 1.5 (t 1.66, 20 cases) and +9.1 % above 1.5 (t 1.72, 10 cases); Spearman 0.17 (p 0.10) on rising cases.",
+    "F4": "The same pattern holds over 5 days. A scaled 3-day return of 1 to 1.5 gives +5.3 % (t 2.90, 13 cases) and above 1.5 gives +7.1 % (7 cases), against \u22122.6 % for 3-day falls of 0 to \u22121 swing; pushes of 1 swing or more give +5.1 % (t 2.44, 21 cases).",
+    "F5": "The effect belongs to this regime. On the 3-day grid, pushes of 2 swings or more give +1.4 % in rising agitated markets but \u22124.4 % in choppy agitated, \u22120.8 % in rising calm and \u22122.8 % in falling calm markets.",
+    "F6": "The effect is uneven across coins and years in the explore half. On forecast cases ETH gives +2.8 % (t 2.01, 18 cases), XRP +3.2 % (8 cases) and XMR +0.6 % (13 cases); by year, 2021 gives +2.9 % (t 1.53, 29 cases) and 2020 gives \u22120.1 % (10 cases). The test's 153 cases on 113 days are too few for a mean of +1.36 % with this dispersion (a usual 3-day move of 8.25 %)."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, agitated market, a coin whose 3-day return is large against its 30-day daily swing keeps rising over the next 3 days, and the larger that scaled 3-day rise, the larger the further rise.",
+      "consequence": "In rising agitated markets a trader should size a long by how large the last 3 days' rise is in the coin's own swing units, rather than wait for a pullback.",
+      "name": "scaled three-day rise continues",
+      "from": "F3, F4, F5",
+      "side": "long",
+      "regime": "rising agitated",
+      "refs": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a rising, agitated market, a coin whose 3-day return is large against its 30-day daily swing keeps rising over the next 5 days, and the larger that scaled 3-day rise, the larger the further rise.",
+      "consequence": "A strong 3-day push in a rising agitated market is worth holding for about a week, sized by the push in swing units.",
+      "name": "scaled rise continues five days",
+      "from": "F4, F3, F5",
+      "side": "long",
+      "regime": "rising agitated",
+      "refs": [
+        "F4",
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "push off low, more coins",
+      "from": "F6, F2",
+      "refs": [
+        "F6",
+        "F2"
+      ],
+      "idea": "In a rising, agitated market, a coin whose close stands far above its lowest close of the last 3 days, measured in units of its 30-day daily swing, keeps rising over the next 3 days, and the farther above that low it stands, the larger the further rise.",
+      "consequence": "A short push off a recent low that is large in the coin's own swing units draws delayed, step-by-step buying from squeezed sellers and swing-sized traders, so the rise continues in proportion to the push.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "rising agitated",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "087-02.b1_scaled-three-day-rise-continues",
+    "087-02.b2_scaled-rise-continues-five-days",
+    "087-02.b3_push-off-low-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

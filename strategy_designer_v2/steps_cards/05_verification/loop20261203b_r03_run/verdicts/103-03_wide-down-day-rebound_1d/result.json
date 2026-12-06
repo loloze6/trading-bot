@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return of cases over the coin's normal drift",
+    "value": -0.0026852416066019684,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": -0.27759661828837423
+    },
+    "threshold": "confirm: mean > 0 with day-grouped t >= 2 and supporting check passing; reject: mean < 0 with t <= -2; at least 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean excess of cases above median forecast minus below median",
+    "value": -0.0015154923405190117,
+    "passed": false
+  },
+  "counts": {
+    "case-days": 173,
+    "cases": 278
+  },
+  "decided_by": "The t lies between -2 and 2 (or the sign and t disagree): the plan's inconclusive rule. No effect (common/verdicts.md): t in the idea's direction -0.278 (below 1), 173 cases (30 needed).",
+  "reading": "Situation is read as the Fidelity's down day (close below open, recomputed from prices because the detector component is not recorded) on the long side, without the width grade or the regime; a case is a bet as in forecast.md 7 (a positive forecast rise of at least 2 points from its lowest positive level since the last bet, from 0 after a flat bar), the first such bet in each 5-bar grid cell counted from each window's first row, with a full 5-bar return inside the window; the normal drift is the coin's mean non-overlapping 5-bar return over all its windows; the day-clustered t uses per-day summed deviations with a D/(D-1) correction; the supporting check compares cases strictly above against strictly below the cases' median forecast; and the plan's 'fewer than 30 case-days' minimum is applied as 'not observable', per the workflow's rule on minimum counts.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 517,
+    "in_regime": 517,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.278 (below 1), 173 cases (30 needed)",
+    "t_in_idea_direction": -0.27759661828837423,
+    "cases": 173
+  }
+}

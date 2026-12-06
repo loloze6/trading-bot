@@ -1,0 +1,43 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "size-weighted short excess next-day gain on regime bars",
+    "value": 5.105562390720443e-05,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.03350067945329176
+    },
+    "threshold": "t >= 2 (day-clustered) with supporting check > 0 confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "short excess gain, top third minus bottom third by short size",
+    "value": 0.0036171501600909864,
+    "passed": true
+  },
+  "counts": {
+    "regime bars": 2512,
+    "distinct days": 1249,
+    "bars in bottom third": 838,
+    "bars in middle third": 837,
+    "bars in top third": 837
+  },
+  "decided_by": "The main measure's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.034 (below 1), 837 cases (30 needed).",
+  "reading": "Regime bars are bars with regime_trend 'choppy' and regime_agitation 'calm' where close_loc is recorded and the next close in the same window exists; short size is -forecast; the day-clustered t sums each day's deviations from the mean (with D/(D-1) correction); thirds are equal-count rank splits by short size (stable sort), and the supporting check uses the unweighted short excess gain -(r - coin mean).",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2512,
+    "in_regime": 2512,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.034 (below 1), 837 cases (30 needed)",
+    "t_in_idea_direction": 0.03350067945329176,
+    "cases": 837
+  }
+}

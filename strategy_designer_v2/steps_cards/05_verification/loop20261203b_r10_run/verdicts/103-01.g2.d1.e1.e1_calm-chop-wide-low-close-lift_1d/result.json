@@ -1,0 +1,39 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of 2-bar excess return on the forecast, pooled, on the 2-bar grid in choppy calm",
+    "value": 3.645349425819457,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.645349425819457
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; on at least 100 grid cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 1159
+  },
+  "decided_by": "The slope is positive with t = 3.65 >= 2 on 1159 grid cases (confirm rule).",
+  "reading": "Regime bars are regime_trend 'choppy' and regime_agitation 'calm'; 'forecast recorded' means a non-missing forecast (zeros included); grid cells are positions 0, 2, 4, ... of each window with a full 2-bar return inside it; the coin's mean is that of its grid 2-bar returns over all its windows; t is the ordinary OLS slope t.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2310,
+    "in_regime": 2310,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +2.543 on the check half (2022 onward) against +3.645 on every window",
+    "main": 2.543347733770991,
+    "statistic": 2.543347733770991,
+    "counts": {
+      "grid cases in the regime": 940
+    }
+  }
+}

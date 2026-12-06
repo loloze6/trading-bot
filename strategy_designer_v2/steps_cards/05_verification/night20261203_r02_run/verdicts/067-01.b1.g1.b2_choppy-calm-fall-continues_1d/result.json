@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day OLS slope of 10-bar forward excess return on forecast (short grid bars)",
+    "value": -0.0028580531916768638,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": -1.7885055766521785
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean short-side excess return (-fwd + coin mean 10-bar return) > 0",
+    "value": 0.023829176090775284,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 104,
+    "distinct days": 61
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.789 (below 1), 104 cases (30 needed).",
+  "reading": "Coin mean 10-bar return is taken on the 0,10,20,... grid of all its windows pooled; the slope's t uses an OLS with intercept and a CR1 cluster-robust standard error clustered on the UTC day of the bar; independent cases are grid bars with forecast < 0 and a 10-bar forward return inside the window; the plan's minimum case counts are treated as 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1053,
+    "in_regime": 1053,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.789 (below 1), 104 cases (30 needed)",
+    "t_in_idea_direction": -1.7885055766521785,
+    "cases": 104
+  }
+}

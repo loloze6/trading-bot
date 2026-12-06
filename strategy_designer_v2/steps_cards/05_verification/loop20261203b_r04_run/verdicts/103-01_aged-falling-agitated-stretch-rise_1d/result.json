@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "day-clustered t of slope of 5-bar excess return (vs holding) on post_pipeline_value",
+    "value": 0.001991032161364319,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.3178152766265705
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; min 40 grid cases on 20 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases": 276,
+    "distinct days": 161
+  },
+  "decided_by": "Inconclusive rule met: the slope's t lies between -2 and 2.",
+  "reading": "Grid = positions 0,5,10,... of each window with a full 5-bar forward return inside the window; holding = coin's mean 5-bar return over all grid bars of all its windows; regime = regime_trend 'falling' and regime_agitation 'agitated'; slope from OLS with intercept, t with standard errors clustered by UTC day (small-sample corrected).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1438,
+    "in_regime": 1438,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.318 (not below 1), 276 cases (30 needed)",
+    "t_in_idea_direction": 1.3178152766265705,
+    "cases": 276
+  }
+}

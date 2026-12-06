@@ -116,26 +116,8 @@
     "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
   },
   "data_quality": {
-    "gaps_detected": 4,
+    "gaps_detected": 2,
     "events": [
-      {
-        "symbol": "BTCUSD",
-        "timestamp": "2024-01-08 11:00:00",
-        "previous_timestamp": "2024-01-08 08:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 10800.0,
-        "bars_missing": 2,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "BTCUSD",
-        "timestamp": "2024-01-20 21:00:00",
-        "previous_timestamp": "2024-01-20 16:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 18000.0,
-        "bars_missing": 4,
-        "tier": "ignore"
-      },
       {
         "symbol": "BTCUSD",
         "timestamp": "2024-04-01 00:00:00",

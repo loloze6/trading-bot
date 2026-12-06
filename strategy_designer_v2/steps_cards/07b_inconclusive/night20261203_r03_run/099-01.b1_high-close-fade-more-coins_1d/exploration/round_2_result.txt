@@ -1,0 +1,56 @@
+## coin 2d drift and usual move
+           drift     usual
+coin                      
+ADAUSD -0.010367  0.063610
+BTCUSD  0.005815  0.057035
+ETHUSD  0.004578  0.070884
+XMRUSD  0.004936  0.064453
+ZECUSD  0.006553  0.088079
+
+## corr raw cl vs |forecast|
+0.9862678798904235
+
+## terciles: raw within coin-window / |forecast| / global
+             low       mid      high  unus_low  unus_mid  unus_high  n_high         t
+t_cl    0.019849  0.001030 -0.003723  0.015810 -0.002974  -0.007747   160.0 -3.331641
+t_fc    0.018330  0.001790 -0.002993  0.014292 -0.002214  -0.007017   160.0 -3.116796
+t_glob  0.018442  0.005178 -0.005155  0.014756  0.001467  -0.009832   153.0 -3.154325
+
+## top tercile unusual move (short side = -unusual)
+mean                  0.009832
+t_byday               1.721031
+days                112.000000
+mean_total_short      0.005155
+
+## up days terciles
+          f2   unusual   n
+cl                        
+0   0.016441  0.013837  86
+1   0.000275 -0.004679  85
+2  -0.007756 -0.012307  86
+
+## down days terciles
+          f2   unusual   n
+cl                        
+0   0.020437  0.016964  67
+1   0.010501  0.006090  67
+2  -0.000347 -0.004508  67
+
+## quintiles raw cl unusual
+     unusual   n   cl_mean
+cl                        
+0   0.013152  92  0.198344
+1   0.011892  91  0.433992
+2   0.004111  92  0.611844
+3  -0.007556  91  0.773877
+4  -0.010939  92  0.931241
+
+## by half, global terciles
+                   mean  count
+half   t_glob                 
+w1-9   0      -0.000958     16
+       1       0.000526     17
+       2      -0.004590     19
+w10-18 0       0.016591    137
+       1       0.001586    135
+       2      -0.010575    134

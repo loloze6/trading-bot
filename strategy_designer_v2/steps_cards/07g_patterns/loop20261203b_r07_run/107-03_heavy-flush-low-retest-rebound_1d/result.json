@@ -1,0 +1,39 @@
+{
+  "line": "7.g",
+  "backtest": "107-03_heavy-flush-low-retest-rebound_1d",
+  "step5": "not observable",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3940602,
+  "findings": {
+    "F1": "In choppy agitated coin-days, read on the 5-day grid (129 cases), the coin's 20-day return predicts its excess 5-day return: Spearman rho 0.196 (p 0.036, 115 cases). The upper half beats the lower half by 7.7 points (Welch t 2.57). The upper half alone earns +5.3 % over the coin's drift per 5 days (day-clustered t 2.17, 46 days) against a usual 5-day move of about 11 %, which is far above the 0.30 % cost of a trade.",
+    "F2": "How close the close sits to its prior 30-day high gives the same reading: rho 0.219 (p 0.027, 102 cases), upper half minus lower half +7.6 points (Welch t 2.57), upper half +4.5 % excess (clustered t 1.98, 39 days).",
+    "F3": "The pattern holds on every other placement of the 5-day grid. Upper minus lower stays positive at all five offsets: +3.6 to +7.7 points for the 20-day return (Welch t 1.37 to 2.57) and +4.9 to +7.7 points for nearness to the high (t 1.58 to 2.57).",
+    "F4": "The pattern holds in both halves of the period. For the 20-day return the upper half beats the lower half early (w \u2264 14: +6.4 % vs \u22123.7 %) and late (+4.1 % vs \u22121.8 %). It also holds in 4 of 5 coins: LTC +5.9 vs \u22123.2, XRP +13.0 vs \u221214.9, ZEC +3.0 vs \u22122.3, XMR +2.1 vs +1.4. ETH is flat (+5.3 vs +4.6).",
+    "F5": "The tested situation barely occurs. Of 102 choppy agitated grid cases, only 6 sit within \u22122 % to +5 % of the prior 30-day low, and only 1 is a lighter-volume retest within \u00b12 %. The 5 near-low cases without lighter volume average \u22129.3 % excess. The verdict's size is \u22121.21 % per case (t \u22120.54, 21 days), 1.7 times the cost on the wrong side.",
+    "F6": "Several other angles stand out at single cells only and do not follow a grade, so I count them as chance given how many angles I examined: today's volume ratio (rho \u22120.07), today's range (rho \u22120.07), the close's place in the day's range (lowest fifth +5.3 %, t 2.5, but rho \u22120.13, p 0.14), distance from the 30-day low (rho \u22120.06), the 1-day and 5-day returns (rho \u22120.04, \u22120.10), and weekday (Sunday \u22127.8 %, t \u22122.0, 9 cases)."
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, agitated market, the larger a coin's 20-day return and the nearer its close to its highest high of the past 30 days, the more the coin rises over the next 5 days.",
+      "consequence": "In agitated chop a trader buys coins that are already strong within their month's range and avoids buying retests of the lows, since strength carries over the next week there while the low area gives no rebound.",
+      "name": "agitated chop strength continues",
+      "from": "F1, F2, F3, F4, F5",
+      "side": "long",
+      "regime": "choppy agitated",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "107-03.g1_agitated-chop-strength-continues"
+  ],
+  "no_ideas": null
+}

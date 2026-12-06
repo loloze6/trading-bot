@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (over coin's mean daily return)",
+    "value": 0.001622884831707533,
+    "statistic": {
+      "name": "t of weighted mean, cases of one day summed",
+      "value": 0.7022175037060511
+    },
+    "threshold": "confirm: > 0 with t >= 2 and supporting check passed; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half mean excess return, Welch t >= 1",
+    "value": 1.0498311139585565,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with cases": 576,
+    "cases": 1187,
+    "top half cases": 593,
+    "bottom half cases": 594
+  },
+  "decided_by": "Main t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.702 (below 1), 576 cases (30 needed).",
+  "reading": "Situation = raw scaled_fall > 0 (prices when unrecorded) with forecast > 0; the t clusters forecast-weighted deviations summed per UTC day (Sum_d(Sum w(r-m))^2/(Sum w)^2 with D/(D-1)); top half = cases with forecast above the cases' median, bottom half = the rest, unweighted means; the plan's 'fewer than 30 distinct days' minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.702 (below 1), 576 cases (30 needed)",
+    "t_in_idea_direction": 0.7022175037060511,
+    "cases": 576
+  }
+}

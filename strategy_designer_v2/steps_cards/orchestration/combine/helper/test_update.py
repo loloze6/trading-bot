@@ -315,7 +315,10 @@ def test_the_final_test_finds_each_plan_as_step_9_and_reports_and_leaves_the_dec
     saved = json.loads(ft.mark(COINS).read_text())
     assert saved["says"] == "result; the operator decides go or no-go" and "go" not in saved
     assert saved["decision"] == {"go_or_no_go": None, "by": None, "date": None, "why": None}
-    assert saved["workflow_bar"]["met"] == ft.bar_met(saved["result"]) and saved["workflow_bar"]["decides"].startswith("nothing")
+    v, h = saved["result"]["this version"], saved["result"][up.HOLDING]                   # far from the edge: the
+    assert saved["workflow_bar"]["met"] == (v["sharpe"] > 0 and v["sharpe"] > h["sharpe"])   # shown values agree
+    assert "ready" not in saved["result"] and "above_0" not in saved["result"]                # the verdicts: not stored
+    assert saved["workflow_bar"]["decides"].startswith("nothing")
     keys = [k for k, _, _ in ft.cp.MEASURES]
     for part in ("final_coins", "portfolio_coins"):                                 # (a) and (c)
         r = saved["report"][part]
@@ -449,3 +452,83 @@ def test_a_version_without_rules_was_built_by_the_rules_before(world):
     assert up.last_list() == ("v7", [k], up.RULES_BEFORE) and up.RULES_BEFORE != up.RULES
     name, _ = up.update(world["data"])
     assert name == "v8"
+
+
+def test_rule_2_reads_the_unrounded_return_and_the_file_shows_it_rounded(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (1): a box earning +0.037 bps a day is above 0 and admitted, though
+    boxes.csv shows its return rounded to 0.0; a box below 0 by less than the rounding stays out."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    real = up.bx.read_book
+
+    def tiny(record, data=None, **o):
+        res = real(record, data=data, **o)
+        for k in res["boxes"]:
+            res["cells"][k] = {**res["cells"][k], "return": 3.7e-6 if "001-01" in str(record) else -3.7e-6}
+        return res
+    monkeypatch.setattr(up.bx, "read_book", tiny)
+    name, _ = up.update(world["data"])
+    folder = world["func"] / "portfolios" / name
+    p = json.loads((folder / "portfolio.json").read_text())
+    assert [x["key"] for x in p["books"]] == [a]
+    assert any(l.startswith("not admitted (does not earn in its box") and l.endswith(b) for l in p["left_out"])
+    shown = pd.read_csv(folder / "boxes.csv")
+    assert set(shown[shown.in_boxes]["return"].abs()) == {0.0}                     # the file: rounded, for a reader
+
+
+def test_ready_reads_the_unrounded_sharpes(world, monkeypatch):
+    """NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md, fix (1), one rule: step 11's ready compares the Sharpes themselves; a
+    version above holding by less than the file's 0.001 is ready though both show the same number."""
+    a = add_book(world, 1)
+    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
+    real = cb.sharpe
+    calls = []
+
+    def near(r):                                       # the version's Sharpe 1.0004, holding's 1.0001: both show 1.0
+        calls.append(1)
+        return 1.0004 if len(calls) % 2 == 1 else 1.0001
+    monkeypatch.setattr(cb, "sharpe", near)
+    m = up.measure({a: 1.0}, rows)
+    monkeypatch.setattr(cb, "sharpe", real)
+    assert m["this version"]["sharpe"] == m[up.HOLDING]["sharpe"] == 1.0 and m["ready"] is True and m["above_0"] is True
+    assert ft.bar_met(m) is True
+
+
+def test_a_changed_record_builds_the_next_version_and_a_rerun_with_the_same_content_does_not(world):
+    """Step 10 (2026-12-05, the operator's go): the same candidates and rules, but a candidate's common record changed
+    (its daily chart file, or step 5's answer on it): a new version, which says why. A rerun writing the same days and
+    the same answer (a new gzip file, a new time in the result) builds nothing."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    first, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / first / "portfolio.json").read_text())
+    assert set(p["records_sha256"]) == {a, b} and p["built_because"][0] == "the list of candidates"
+    rid = a.split("__")[1]
+    res = world["root"] / "orchestration" / "common_record" / "x_run" / f"{rid}.json"
+    f = world["root"] / "04_backtest" / "x_run" / "common" / "backtests" / rid / "chart_bars.csv.gz"
+    import gzip
+    raw = gzip.decompress(f.read_bytes())
+    f.write_bytes(gzip.compress(raw, mtime=12345))                     # the same content, another gzip header
+    res.write_text(json.dumps({"step5": {"status": "confirmed"}, "made_utc": "later"}))
+    assert up.update(world["data"])[0] is None                         # the same content: nothing written
+    rows = pd.read_csv(f)
+    rows.loc[rows.index[-1], "value"] *= 1.01                          # one day's value changed
+    rows.to_csv(f, index=False)
+    second, _ = up.update(world["data"])
+    assert second == "v4"
+    why = json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"]
+    assert why == [f"the records of 1 candidates: {a}"]
+    res.write_text(json.dumps({"step5": {"status": "inconclusive"}}))  # step 5's answer changed
+    third, _ = up.update(world["data"])
+    assert third == "v5"
+
+
+def test_a_version_without_record_sha256_counts_as_changed(world):
+    """A version built before 2026-12-05 kept no sha256 of its records: the next update builds a version, once."""
+    k = add_book(world, 1)
+    first, _ = up.update(world["data"])
+    f = world["func"] / "portfolios" / first / "portfolio.json"
+    p = json.loads(f.read_text()); del p["records_sha256"]; f.write_text(json.dumps(p))
+    second, _ = up.update(world["data"])
+    assert second == "v4"
+    assert json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"] == \
+        ["the records (the last version kept none)"]
+    assert up.update(world["data"])[0] is None

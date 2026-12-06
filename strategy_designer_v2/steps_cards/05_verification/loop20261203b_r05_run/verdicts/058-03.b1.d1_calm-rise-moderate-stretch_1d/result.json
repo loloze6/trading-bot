@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed 5-day excess return (sign of forecast x (return - coin's normal 5-day drift)), regime bars with nonzero forecast",
+    "value": -0.007582269799609977,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -1.0198297228422744
+    },
+    "threshold": "confirm: t >= 2 with at least 100 cases and the giveback check passing; reject: t <= -2 with at least 100 cases"
+  },
+  "supporting_check": {
+    "name": "mean 5-day excess return of negative-forecast (extreme) cases below 0, with at least 20 such cases",
+    "value": 0.027671995482185307,
+    "passed": false
+  },
+  "counts": {
+    "cases": 352,
+    "extreme cases": 96,
+    "days of cases": 200
+  },
+  "decided_by": "-2 < t < 2 with at least 100 cases: neither the confirm nor the reject rule is met. No effect (common/verdicts.md): t in the idea's direction -1.020 (below 1), 96 cases (30 needed).",
+  "reading": "Expected side from the Fidelity: long where the close is above its 20-day SMA and the standardised distance x is below 1.5 times usual (x<15), short above it (x read from the stretch component's post-pipeline value, rebuilt from prices where not recorded); the normal drift is the coin's mean 5-day return on the non-overlapping grid of all its windows; the day-pooled t sums the deviations per UTC day with a D/(D-1) correction; the 100-case minimum applies always, the 20-extreme-case minimum only where the plan's rule uses it (main t >= 2).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1759,
+    "in_regime": 1759,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.020 (below 1), 96 cases (30 needed)",
+    "t_in_idea_direction": -1.0198297228422744,
+    "cases": 96
+  }
+}

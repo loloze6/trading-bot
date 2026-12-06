@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-5-bar excess return on forecast",
+    "value": 0.001958467583488626,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.8483539038695573
+    },
+    "threshold": "t >= 2 with check passing confirms; t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third mean excess return (>0 and > bottom third)",
+    "value": 0.016324190429383344,
+    "passed": true
+  },
+  "counts": {
+    "grid cells": 333,
+    "distinct days": 187
+  },
+  "decided_by": "The slope's t is strictly between -2 and 2.",
+  "reading": "Normal drift is the coin's mean 5-bar return on the same non-overlapping grid over all its windows; the slope's t uses day-clustered standard errors (x-deviation times residual summed per UTC day, no small-sample factor); thirds are split by sorted forecast with near-equal sizes (numpy array_split).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1649,
+    "in_regime": 1649,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.848 (not below 1), 187 cases (30 needed)",
+    "t_in_idea_direction": 1.8483539038695573,
+    "cases": 187
+  }
+}

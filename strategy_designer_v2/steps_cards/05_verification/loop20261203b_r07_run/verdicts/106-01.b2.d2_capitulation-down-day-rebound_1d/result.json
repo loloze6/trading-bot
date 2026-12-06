@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess forward return on forecast, grid bars with forecast > 0",
+    "value": 0.0019016492085402582,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.2785400487861776
+    },
+    "threshold": "confirm: t >= 2 with forecast-weighted mean excess > 0; reject: t <= -2; fewer than 100 cases: inconclusive (not observable)"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return > 0",
+    "value": 0.02288163967477275,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 141,
+    "days of cases": 106
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = 1-bar return < 0 (recorded day_fall raw value, else prices) and close[t-1] < close[t-6] inside the window, long side; active bars whose 6 prior in-window bars are missing are left out of the agreement share; the drift is the coin's mean 3-bar return over all grid bars of all its windows, and 'cases on the same day summed together' is read as a day-clustered standard error of the OLS slope (slope x residual contributions summed per UTC day, with a G/(G-1) correction).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 478,
+    "in_regime": 478,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.279 (not below 1), 106 cases (30 needed)",
+    "t_in_idea_direction": 1.2785400487861776,
+    "cases": 106
+  }
+}

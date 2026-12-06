@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return, top third minus bottom third of forecast (choppy calm, grid)",
+    "value": 0.014166642404087377,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.3636203474558617
+    },
+    "threshold": "difference > 0 with Welch t >= 2 to confirm; difference < 0 with Welch t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "Spearman correlation of forecast with 5-bar excess return, all regime grid cases",
+    "value": 0.06335006180427423,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 537,
+    "grid cases in the top third": 179,
+    "grid cases in the bottom third": 179
+  },
+  "decided_by": "Welch t between -2 and 2 (or undefined), meeting neither confirm nor reject (inconclusive rule).",
+  "reading": "Terciles are taken by rank over the pooled regime grid cases with a forward return (sorted by forecast, ties broken by coin, window and time; bottom and top floor(n/3) cases), and the coin's mean 5-bar return is taken on the non-overlapping grid of all its windows' bars.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2783,
+    "in_regime": 2783,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.364 (not below 1), 179 cases (30 needed)",
+    "t_in_idea_direction": 1.3636203474558617,
+    "cases": 179
+  }
+}

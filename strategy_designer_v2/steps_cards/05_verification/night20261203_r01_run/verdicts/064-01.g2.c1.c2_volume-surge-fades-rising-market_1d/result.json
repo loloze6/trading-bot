@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return on forecast, rising agitated grid bars",
+    "value": 0.0002508542882503763,
+    "statistic": {
+      "name": "OLS t, day-clustered",
+      "value": 0.4351683421468224
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and timing > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book's mean daily gain minus market-rise part, regime days",
+    "value": -0.00035693448651216936,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 740,
+    "distinct days": 320
+  },
+  "decided_by": "The slope has |t| < 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.435 (below 1), 740 cases (30 needed).",
+  "reading": "Excess return uses the coin's mean 5-bar return on the non-overlapping grid of all its windows; slope is OLS with intercept of excess on the forecast column with CR1 day-clustered t; timing uses postRebalance_current_allocation times next close-to-close return on rising-agitated coin-days, averaged per day across coins; the plan's minimum counts are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3795,
+    "in_regime": 3795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.435 (below 1), 740 cases (30 needed)",
+    "t_in_idea_direction": 0.4351683421468224,
+    "cases": 740
+  }
+}

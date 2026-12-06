@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of the 3-bar excess return over holding on the day's range multiple, choppy calm grid bars, same-day cases summed",
+    "value": 3.0230598851531516,
+    "statistic": {
+      "name": "slope t, day-clustered (same-day cases summed)",
+      "value": 3.0230598851531516
+    },
+    "threshold": "confirm if slope t >= 2 with the supporting check passing; reject if slope t <= -2; inconclusive otherwise or with fewer than 100 grid cases or 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean 3-bar excess return over holding on grid cases with forecast > 0",
+    "value": 0.007180191662757532,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 909,
+    "distinct days in the regime": 431,
+    "grid cases with forecast above 0": 422
+  },
+  "decided_by": "Slope t >= 2 and the mean excess return where the book is long is above 0: the confirm rule.",
+  "reading": "Same-day cases are summed by a day-clustered standard error of the OLS slope (per-day sums of x-deviation times residual, G/(G-1) correction); the regime is read on the grid bar itself, holding is each coin's mean 3-bar grid return over all its windows, distinct days count the UTC dates of the regime grid cases, missing raw values are recomputed from high-low, and the plan's 'too few cases' inconclusive is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +2.75 on the check half (2022 onward) against +3.023 on every window",
+    "main": 2.7499503025772927,
+    "statistic": 2.7499503025772927,
+    "counts": {
+      "grid cases": 726,
+      "distinct days in the regime": 309,
+      "grid cases with forecast above 0": 338
+    }
+  }
+}

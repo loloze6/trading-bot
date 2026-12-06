@@ -1,0 +1,37 @@
+{
+  "line": "7.c",
+  "backtest": "077-02.g2_choppy-calm-swing-rise-carries_1d",
+  "step5": "no effect",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.40306200000000003,
+  "findings": {
+    "F1": "The tested carry is absent in choppy calm. On the 7-day grid of choppy calm bars (54 cases in the explore windows), the 14-day swing-scaled move does not rank the next 7 days at all (Spearman \u22120.013). Its top quintile (mean z +2.42) is followed by an unusual move of \u22121.82 % (t \u22120.42) over 7 days and \u22129.43 % (t \u22121.38) over 14 days, against \u22121.00 % and \u22125.97 % for the bottom quintile.",
+    "F2": "Step 5 agrees with F1. Over 182 cases on 146 days the unusual 7-bar move after a bet is +0.53 % (t 0.40), only 0.012 of the coin's usual 13.11 % move. Of the +1.27 % total move per case, +0.74 % is the coin's normal drift. The book's step-6 profit (Sharpe 1.29) therefore rests mostly on being long in a rising stretch, not on the swing-scaled rise.",
+    "F3": "What the market did instead, over the week, is reverse the most recent move. The 5-day swing-scaled move ranks the next 7 days negatively (Spearman \u22120.330, p 0.018, 51 cases). Its bottom quintile (mean z \u22121.14) is followed by +10.63 % unusual (t 2.23, 11 cases) and +3.14 % over 3 days (t 2.16). Cases after a 5-day rise lose \u22124.74 % (t \u22121.64, 33 cases).",
+    "F4": "The rebound after a 5-day swing-scaled fall is graded but thin. Over 7 days the deeper half of the falls (mean z \u22121.12) gains +10.63 % (t 2.23, 9 cases) against +1.00 % (t 0.22, 9 cases) for the shallower half. It is positive in 2019 (+1.70 %), 2020 (+4.32 %) and 2021 (+7.54 %), and on 4 of 5 coins (XMR \u22122.15 %).",
+    "F5": "The rebound is not stable across horizons. On a 5-day grid the lowest quartile of the 5-day move gives \u22122.88 % (t \u22120.91), and the top quartile gives +3.94 % (t 2.43). So F3 and F4 are a weak, sample-sized reading, not an established effect.",
+    "F6": "The longer stretch points to continuation on the short side, not on the long side. After the two lowest quintiles of the 30-day swing-scaled move, the next 14 days fall \u221211.97 % (t \u22123.05) and \u221212.48 % (t \u22123.83). The three upper quintiles give +3.38 %, \u22125.90 % and \u22122.34 % over 14 days, with no graded carry on the long side."
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, calm market, a coin whose 5-day return is large and negative against its own daily swing over the past 30 days rises over the next 7 days, and the larger that swing-scaled fall, the larger the rise.",
+      "consequence": "In choppy calm markets a trader should buy a short fall that is large against a small swing for a week, rather than chase a swing-scaled rise.",
+      "name": "choppy calm swing-dip rebounds",
+      "from": "F1, F3, F4, F5",
+      "side": "long",
+      "regime": "choppy calm",
+      "refs": [
+        "F1",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "077-02.g2.c1_choppy-calm-swing-dip-rebounds"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

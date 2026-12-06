@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of next-10-bar return minus coin drift on the forecast",
+    "value": 0.0014638905193393224,
+    "statistic": {
+      "name": "OLS t of the slope",
+      "value": 1.9232654455463725
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive; at least 100 grid cases with a non-zero forecast"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases with a non-zero forecast": 375
+  },
+  "decided_by": "The t of the slope (1.92) lies between -2 and 2 on 375 grid cases: the plan's inconclusive rule.",
+  "reading": "The side is checked as the forecast's sign matching the sign of the raw scaled 10-day move (long after a rise, short after a fall, as the kept graded relation reads); a coin's normal drift is the mean of its 10-bar returns on every point of the non-overlapping grid of all its windows; the slope is an ordinary least-squares fit with an intercept on the pooled grid cases with a non-zero forecast, with its ordinary OLS t; the plan's 'fewer than 100 grid cases' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3953,
+    "in_regime": 3953,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.923 (not below 1), 375 cases (30 needed)",
+    "t_in_idea_direction": 1.9232654455463725,
+    "cases": 375
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "upper-third minus lower-third mean 2-bar excess return (by close location)",
+    "value": -0.003951975276478709,
+    "statistic": {
+      "name": "Welch t",
+      "value": -1.2016152174436212
+    },
+    "threshold": "confirm: negative with Welch t <= -2 (and supporting check passes); reject: positive with Welch t >= +2"
+  },
+  "supporting_check": {
+    "name": "book timing gain on rising-calm days (mean daily gain before costs minus market part)",
+    "value": -3.748197813293858e-05,
+    "passed": false
+  },
+  "counts": {
+    "upper third grid cases": 486,
+    "lower third grid cases": 486,
+    "in-regime grid cases": 1457
+  },
+  "decided_by": "Welch t lies between -2 and +2, which the plan calls inconclusive.",
+  "reading": "Thirds are pooled over all coins' in-regime grid cases (upper: close_loc >= its 2/3 quantile, lower: <= its 1/3 quantile, ties kept), drift is each coin's mean non-overlapping 2-bar return over all its windows, the regime-day timing uses each bar's held position times the next close-to-close return minus the position times the coin's mean daily return, and the plan's 'fewer cases -> inconclusive' is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2952,
+    "in_regime": 2952,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.202 (not below 1), 486 cases (30 needed)",
+    "t_in_idea_direction": 1.2016152174436212,
+    "cases": 486
+  }
+}

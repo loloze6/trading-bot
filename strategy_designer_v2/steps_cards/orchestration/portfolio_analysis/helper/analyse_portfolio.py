@@ -30,6 +30,7 @@ sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
 sys.path.insert(0, str(STEPS / "06_profitability" / "helper"))
 from lib import write_atomic, coin_days, header_fields  # noqa: E402
 from regime import REGIMES, regime_name  # noqa: E402
+import regime as R  # noqa: E402  (a record's bar size; the regime's full history)
 import idea_category as IC  # noqa: E402  (the idea's category, common/idea_category_record.md)
 import target_box as TB  # noqa: E402  (the one rule of the direction, common/target_box.md and direction.md)
 import boxes as bx  # noqa: E402  (the coin's regime per day, as the box reader reads it)
@@ -40,8 +41,12 @@ import addition as ad  # noqa: E402  (the windows, as `addition` reads them)
 
 RULE = STEPS / "06_profitability" / "helper" / "rule.yaml"
 SIDES = ("long", "short")
-NO_BOX, NO_POSITION = "no box", "no position at the close"
-GROUPS = [f"{p} {s}" for p in REGIMES for s in SIDES] + [NO_BOX, NO_POSITION]
+# "no box" by its cause (common/contribution.md, "No box: regime not ready or regime unknown"; common/regime.md's
+# words; reporting only, no rule reads it)
+NOT_READY, UNKNOWN, NO_POSITION = "regime not ready", "regime unknown", "no position at the close"
+NO_BOX = (NOT_READY, UNKNOWN)
+GROUPS = [f"{p} {s}" for p in REGIMES for s in SIDES] + [NOT_READY, UNKNOWN, NO_POSITION]
+FULL_HISTORY_DAYS = R.history_bars("rising calm")   # the regime's full history, in days (475: the agitation's 90 + 1 + 365 + 20 - 1)
 QUESTIONS = ["source_of_return", "horizon", "information", "compared_with", "method", "signal_form"]
 FIRST = ["source_of_return", "horizon"]               # the two questions that went with results in B21, read first
 def year_of(w):
@@ -96,6 +101,7 @@ def record_coin_days(rec):
     if b is None:
         return None
     b["regime"] = prev_regime(b, rec)
+    b["bar"] = R.record_bar(rec)
     g = b.groupby(["coin", "window"])
     b["ret"] = g.value.pct_change()
     b["prev_position"] = g.position.shift(1)
@@ -120,16 +126,32 @@ def contributions(weights, rows, steps=STEPS, records=up.COMMON):
     return weighted({k: (w, book_coin_days(rows[k], steps, records)) for k, w in weights.items()})
 
 
+def first_day(coin, bar, cache={}):
+    """The coin's first day in the price file its record's regime is computed on (regime.bar_closes' source)."""
+    if (coin, bar) not in cache:
+        own = Path(bx.DATA) / f"kraken_{coin}_{bar}.csv"
+        src = own if own.exists() else Path(bx.DATA) / f"kraken_{coin}_1h.csv"
+        t = pd.to_datetime(pd.read_csv(src, usecols=["timestamp"]).timestamp, format="ISO8601", utc=True)
+        cache[(coin, bar)] = t.min().tz_localize(None).normalize()
+    return cache[(coin, bar)]
+
+
 def weighted(books):
     """The contributions of books given as {key: (weight, record_coin_days)}: a portfolio version's, or one record
-    alone (weight 1: a portfolio of that strategy alone, its N_d the coins it has a return on that day)."""
+    alone (weight 1: a portfolio of that strategy alone, its N_d the coins it has a return on that day).
+    A coin-day in no box is "regime not ready" when the coin's price history at the previous close, in the price file of the
+    record's bar size, is shorter than the regime's full history (FULL_HISTORY_DAYS), "regime unknown" otherwise
+    (common/contribution.md)."""
     parts = []
     for k, (w, b) in books.items():
         if b is None:
             continue
         b = b.assign(key=k, weight=w)
         side = np.where(b.prev_position > 1e-9, "long", np.where(b.prev_position < -1e-9, "short", ""))
-        b["group"] = np.where(b.regime.isna(), NO_BOX, np.where(side == "", NO_POSITION, b.regime.astype(str) + " " + side))
+        first = pd.Series([first_day(c, x) for c, x in zip(b.coin, b.bar)], index=b.index)
+        at = b.day - pd.Timedelta(days=1)                        # the close the box is read at
+        nobox = np.where((at - first).dt.days + 1 < FULL_HISTORY_DAYS, NOT_READY, UNKNOWN)
+        b["group"] = np.where(b.regime.isna(), nobox, np.where(side == "", NO_POSITION, b.regime.astype(str) + " " + side))
         b["wr"] = w * b.ret
         parts.append(b[["key", "coin", "day", "w", "group", "wr", "regime"]])
     c = pd.concat(parts, ignore_index=True)
@@ -305,11 +327,13 @@ def directions(hcd, c, sup, v, weak):
 # --- the analysis ------------------------------------------------------------------------------------------------
 
 def holding_by_coin_day(weights, rows, c, wday, weak, records=up.COMMON):
-    """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, its regime at the previous close
-    (the contributions' own, so need and supply are read on the same box), its window, weak or not."""
+    """Holding, coin-day by coin-day, on the portfolio's coin-days: the coin's return, the coin's DAILY regime at the
+    previous close (common/direction.md, "A coin-day's box" for the need: the coin's, whatever books the version holds;
+    boxes.daily_regimes), its window, weak or not."""
     hcd = up.holding_coin_days(weights, rows, records).rename("hold").reset_index()
-    at = c.drop_duplicates(["coin", "day"]).set_index(["coin", "day"]).regime        # every portfolio coin-day has a book
-    hcd["regime"] = at.reindex(pd.MultiIndex.from_arrays([hcd.coin, hcd.day])).to_numpy()
+    hcd["regime"] = None
+    for coin, g in hcd.groupby("coin"):
+        hcd.loc[g.index, "regime"] = bx.daily_regimes(coin, g.day - pd.Timedelta(days=1))
     hcd["w"] = hcd.day.map(wday)
     hcd["weak"] = hcd.w.isin(weak)
     return hcd
@@ -562,7 +586,7 @@ def text(res):
         out += [f"**Box x {q.replace('_', ' ')}: tried / confirmed / paying / in the portfolio**", ""]
         out += table(["Box"] + vals, [[b] + [next(f"{r['tried']}/{r['confirmed']}/{r['paying']}/{r['in_portfolio']}"
                                                   for r in sup if r["box"] == b and r["question"] == q and r["value"] == v)
-                                             for v in vals] for b in GROUPS[:-2]]) + [""]
+                                             for v in vals] for b in GROUPS[:12]]) + [""]
 
     out += ["## 6. The direction (`common/direction.md`)", ""] + direction_text(d, res["on_weak_windows"])
     return "\n".join(out) + "\n"

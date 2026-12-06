@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess next-day return on forecast (forecast > 0), day-clustered t",
+    "value": 0.0006701590345758634,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.3250925564415497
+    },
+    "threshold": "confirm: t >= 2 with supporting check passing; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return on the top third of forecasts > 0",
+    "value": 0.008283829488859959,
+    "passed": true
+  },
+  "counts": {
+    "cases (bars with a forecast above 0)": 962,
+    "distinct days": 661
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Down day = close below the previous close of the same window (the detector's ret1 is not recorded, so it is recomputed from prices; a window's first bar, without a previous close in the record, is left out of the situation check); the slope is a pooled OLS of excess next-day return on forecast over all coins, with CR1 day-clustered standard errors; 'the third with the largest forecasts' is the top floor(n/3) cases by forecast; the plan's 'fewer than 100 cases or 50 days' rule is applied as the minimum count, giving 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 968,
+    "in_regime": 968,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.325 (not below 1), 962 cases (30 needed)",
+    "t_in_idea_direction": 1.3250925564415497,
+    "cases": 962
+  }
+}

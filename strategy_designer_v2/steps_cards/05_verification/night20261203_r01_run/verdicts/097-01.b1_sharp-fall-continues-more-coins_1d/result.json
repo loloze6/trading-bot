@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 10-bar move per short bet",
+    "value": 0.013215582031270214,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": 1.2166984071557982
+    },
+    "threshold": "confirm: mean > 0 with day-grouped t >= 2 and slope check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on |forecast| (OLS t >= 1)",
+    "value": -0.0018288561471916116,
+    "slope_t": -1.0486430049695186,
+    "passed": false
+  },
+  "counts": {
+    "cases": 360,
+    "distinct days": 251
+  },
+  "decided_by": "Main t is between -2 and 2, which the plan calls inconclusive.",
+  "reading": "A case is the first short bet (forecast size rising >= 2 points from its lowest short level since the last bet) in each 10-bar grid cell of a window, with no extra regime filter since the forecast is already flat outside it; the main t uses day-clustered deviations, the slope t is the ordinary OLS t, and too few cases give 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1834,
+    "in_regime": 1834,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.217 (not below 1), 360 cases (30 needed)",
+    "t_in_idea_direction": 1.2166984071557982,
+    "cases": 360
+  }
+}

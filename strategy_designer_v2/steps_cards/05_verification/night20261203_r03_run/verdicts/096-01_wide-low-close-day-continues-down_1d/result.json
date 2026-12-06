@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move of the cases, short direction",
+    "value": 0.0017673595426425548,
+    "statistic": {
+      "name": "t of the mean, cases pooled by day",
+      "value": 0.32860789136335283
+    },
+    "threshold": "confirm: mean > 0 and t >= 2 with supporting difference > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, top half minus bottom half of |forecast|",
+    "value": 0.014111335579175693,
+    "passed": true
+  },
+  "counts": {
+    "cases": 494,
+    "distinct days": 325
+  },
+  "decided_by": "Inconclusive: t lies between -2 and 2 (neither confirm nor reject rule met). No effect (common/verdicts.md): t in the idea's direction +0.329 (below 1), 494 cases (30 needed).",
+  "reading": "Cases are the first forecast fall of >= 2 points (from the lowest short level since the last bet, reset at flat) in each 5-bar grid cell of a window with a full 5-bar return; the day-pooled t uses a cluster-robust standard error with G/(G-1) correction; top/bottom halves are the upper and lower n//2 cases ranked by |forecast| (the middle case dropped when n is odd); bars whose prior close lies outside the window are left out of the situation check.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1421,
+    "in_regime": 1421,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.329 (below 1), 494 cases (30 needed)",
+    "t_in_idea_direction": 0.32860789136335283,
+    "cases": 494
+  }
+}

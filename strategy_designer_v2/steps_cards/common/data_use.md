@@ -52,7 +52,7 @@ and step 9 then measures every candidate on all the portfolio coins.
 **can be tested on at least half of the check half's windows** (section 2: the windows from 2022 on in
 `04_backtest/windows/research_2016.json`; today 7 of 14). "Can be tested" is section 3's one count, made with the
 warm-up of the regime detector alone (`regime.md`: the agitation reads a year of 90-day swings held 20 days, 475
-daily bars; the wrapper loads twice the bars a strategy needs before each window, so 950 days; 790 before B23): the least any plan that
+daily bars; the wrapper loads the strategy's stable bars before each window, so 475 days (950 before topic 62's build, 2026-12-04, when it loaded twice the bars; 790 before B23)): the least any plan that
 names a full regime asks. Code: `common/coins.py` (`detector_warmup`, asked from the bot's own classes, never written
 as a number; `testable_counts`, `drawable`, `research_draw`).
 - **Why:** a run is given data that exists. Pilot A4 (`runs/PILOT_A4_RUN.md`) drew TAO (3 windows run of 32), INJ and
@@ -96,10 +96,12 @@ that has ended joins the check half at the next run. The explore half never grow
 is used when all of these hold; otherwise it is **left out**, with its reason, before any engine call:
 1. it starts after the coin's first 90 days;
 2. **the coin's data covers the warm-up the wrapper will load for this plan before the window's start**: the coin's
-   first day is on or before the window's start minus the warm-up. The warm-up is the bot's own: twice the bars the
-   plan's strategy needs (`trading-bot/core/launcher.py`, `run_backtest` with `warmup_prefetch`, which the wrapper
-   always sets), the needed bars asked from the bot's strategy class on the plan's config (`common/coins.py`,
-   `plan_warmup`); no number is written in the cards' code;
+   file holds at least the warm-up's bars before the window's start. The warm-up is the bot's own: the plan's
+   strategy's stable bars, after which every value is final (`AdvancedStrategy.stable_bars`;
+   `trading-bot/core/launcher.py`, `run_backtest` with `warmup_prefetch`, which the wrapper always sets, loads that
+   many bars, reaching back past a hole; topic 62, 2026-12-04: it was twice the required bars, counted in days),
+   asked from the bot's strategy class on the plan's config (`common/coins.py`, `plan_warmup`); no number is written
+   in the cards' code;
 3. it has no hole of more than one day (the rule above).
 - **One rule in step 4 (`--data-use`), step 9 (`common_record`) and step 12 (through `common_record.backtest`)**: the
   same function (`coins.left_out`), the same words in `run.md` ("N left out by the data use ...: w1, w2 (reason)") and
@@ -127,7 +129,7 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
 | 7 | Similarity check | the same | the nearest held strategy (information) | step 6 |
 | 8 | Analysts | the run's 12 coins, **explore half only** | new ideas, back to 2 | step 6 |
 | 9 | The candidate's common record | **all portfolio coins**, the 32 windows | — | the strategy becomes a candidate |
-| 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates changed** |
+| 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates, the rules or a candidate's common record changed** (the rules since 2026-12-02, the records since 2026-12-05) |
 | 10b | The portfolio's analysis (topic 59, 2026-11-30; `orchestration/portfolio_analysis/`) | the version on its common records | nothing: the weak windows, the contributions by window, box and kind of idea, and the next run's direction (read by `run_brief --target-box auto`) | each new version |
 | 11 | Ready for the final test? | the version on the portfolio coins | it earns more than holding those coins (equal weight, the same days) | each new version |
 | 12 | Final test, once | **the final coins**, the 32 windows | nothing by itself: a report (step 6's checks on the portfolio, the portfolio's analysis without its direction, both beside holding and beside the version on the portfolio coins; the workflow's bar, Sharpe above 0 and above holding, shown as information); **the operator decides go or no-go** and writes it in the record (2026-12-02; `orchestration/combine/card.md`, "The final test") | the operator, once step 11 says ready |
@@ -138,7 +140,7 @@ the portfolio, in addition, earns more than holding the same coins (the operator
 No per-strategy test on new data: new data judges the portfolio (the operator, 2026-11-26).
 
 ## 5. Where steps 9 to 11 run
-One rule: **when the list of candidates changes, a new portfolio version is built**; it runs where the register of
+One rule: **when the list of candidates, the rules or a candidate's record changes, a new portfolio version is built**; it runs where the register of
 candidates is complete. A run alone: right after a strategy becomes a candidate. A batch: at the morning merge (before
 it, each branch holds only its own candidates). No person builds a version; every version is listed
 (`orchestration/combine/portfolios/INDEX.md`).

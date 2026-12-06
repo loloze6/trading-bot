@@ -67,7 +67,9 @@ def test_the_drawable_coins_on_the_real_files():
     ok = coins.drawable(counts, coins.draw_need(wins))
     assert sorted(set(counts) - set(ok)) == ["LDO", "NEAR", "ONDO", "PEPE", "SUI", "TAO"]
     assert counts["TAO"] == 0 and counts["AVAX"] == 7 and counts["BTC"] == 14
-    assert sum(len(coins.testable(c, YEAR2, wins)) for c in coins.portfolio_group()) == 331
+    # 331 counted in calendar days; 329 in bars (topic 62, 2026-12-04): LTC's file holds 614 and 735 days before
+    # w1 and w2 (holes in its early years), fewer than the 790 bars the wrapper loads
+    assert sum(len(coins.testable(c, YEAR2, wins)) for c in coins.portfolio_group()) == 329
 
 
 def test_a_run_s_data_use(monkeypatch):
@@ -79,3 +81,13 @@ def test_a_run_s_data_use(monkeypatch):
     assert len(ok) == 19 and du["research_coins"] == coins.research_draw("night10_example_run", ok)
     assert coins.data_use_file("x_run") == coins.STEPS / "orchestration" / "loop" / "x_run" / "data_use.json"
     assert coins.data_use("no_such_test_run") is None
+
+
+def test_the_warm_up_is_counted_in_bars_past_a_hole():
+    """Topic 62: the wrapper loads the warm-up's bars, reaching back past a hole; a coin whose file holds fewer days
+    before the window than those bars is left out, even when its first day is early enough in calendar days."""
+    import datetime as dt
+    days = [dt.date(2020, 1, 1) + dt.timedelta(days=i) for i in range(400) if not 100 <= i < 110]
+    start = dt.date(2020, 1, 1) + dt.timedelta(days=300)
+    assert coins.left_out("X", start, start, days=days, warmup_seconds=290 * 86400) is None
+    assert "warm-up: 295 days" in coins.left_out("X", start, start, days=days, warmup_seconds=295 * 86400)

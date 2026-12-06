@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 2-bar return (in-regime, forecast > 0)",
+    "value": 0.014506595472875382,
+    "statistic": {
+      "name": "t of the weighted mean, one deviation per day",
+      "value": 2.5808099680452017
+    },
+    "threshold": "confirm: > 0 with t >= 2 and Spearman > 0; reject: < 0 with t <= -2; fewer than 30 distinct days: not observable"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, excess 2-bar return) > 0",
+    "value": 0.07593047923981015,
+    "passed": true
+  },
+  "counts": {
+    "distinct days carrying cases": 309,
+    "cases": 482
+  },
+  "decided_by": "The forecast-weighted mean excess 2-bar return is above 0 with t >= 2 and the rank correlation is above 0.",
+  "reading": "Situation = raw component (P over its prior-60 mean, minus 1) > 0 with forecast > 0, raw recomputed from prices only where unrecorded; in-regime = regime_trend 'choppy' and regime_agitation 'calm'; the coin's mean 2-bar return is taken over the same non-overlapping grid of all its windows; the t is the weighted mean over a day-clustered standard error (per-case deviations w*(x - mean) summed per UTC day).",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 941,
+    "in_regime": 941,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.01502 on the check half (2022 onward) against +0.01451 on every window",
+    "main": 0.015018037124132928,
+    "statistic": 2.254694684780553,
+    "counts": {
+      "distinct days carrying cases": 235,
+      "cases": 394
+    }
+  }
+}

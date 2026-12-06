@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-bar forward return on forecast (regime grid bars, zeros included)",
+    "value": 0.0032622055332245698,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.324411277066083
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check, >= 30 forecast>0 cases); reject: slope < 0 with t <= -2 (>= 30 forecast>0 cases)"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of forecast>0 grid cases > 0",
+    "value": 0.0031142718336960007,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 282,
+    "grid cases with forecast > 0": 156
+  },
+  "decided_by": "Positive slope with t >= 2, mean excess return of forecast>0 cases above 0, and at least 30 such cases.",
+  "reading": "Situation = raw scaled 20-day return > 0 (long side), falling back to the in-window 20-bar return sign where the raw value is unrecorded; grid = rows 0,10,20,... of each window with a full 10-bar forward return; regime = regime_trend 'rising' and regime_agitation 'agitated'; normal drift = mean of the coin's non-overlapping 10-bar grid returns over all its windows; slope t = ordinary OLS t; fewer than 30 forecast>0 cases is reported as 'not observable' per the minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1556,
+    "in_regime": 1556,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001999 on the check half (2022 onward) against +0.003262 on every window",
+    "main": 0.001998560631292351,
+    "statistic": 1.5238279924397296,
+    "counts": {
+      "grid cases in regime": 225,
+      "grid cases with forecast > 0": 121
+    }
+  }
+}

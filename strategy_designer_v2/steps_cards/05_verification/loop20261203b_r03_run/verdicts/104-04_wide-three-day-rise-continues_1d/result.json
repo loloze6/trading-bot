@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-bar return on forecast (forecast > 0 grid cases)",
+    "value": 0.004141972441166234,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.700495273047081
+    },
+    "threshold": "confirm if slope t >= 2 (with supporting check); reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of the cases, t >= 2",
+    "value": -0.0022756164971588578,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with a positive forecast": 308
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and 2, or a positive slope's mean-excess check fails, and no reject rule is met.",
+  "reading": "Situation computed as close[t] > close[t-3] inside each window (the first 3 bars of a window, where it cannot be computed, are left out of the check) with the long side; the coin's mean 5-bar return is taken over all non-overlapping grid bars of all its windows; the plan's 'fewer than 30 cases' rule is reported as not observable, per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1430,
+    "in_regime": 1430,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.700 (not below 1), 308 cases (30 needed)",
+    "t_in_idea_direction": 2.700495273047081,
+    "cases": 308
+  }
+}

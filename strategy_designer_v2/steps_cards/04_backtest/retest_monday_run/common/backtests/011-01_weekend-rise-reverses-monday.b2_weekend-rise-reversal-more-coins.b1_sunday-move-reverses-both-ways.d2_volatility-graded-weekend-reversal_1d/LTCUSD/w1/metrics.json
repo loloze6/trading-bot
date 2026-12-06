@@ -170,36 +170,8 @@
     "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
   },
   "data_quality": {
-    "gaps_detected": 7,
+    "gaps_detected": 4,
     "events": [
-      {
-        "symbol": "LTCUSD",
-        "timestamp": "2015-07-28 00:00:00",
-        "previous_timestamp": "2015-07-26 00:00:00",
-        "expected_step_seconds": 86400,
-        "actual_delta_seconds": 172800.0,
-        "bars_missing": 1,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "LTCUSD",
-        "timestamp": "2015-07-31 00:00:00",
-        "previous_timestamp": "2015-07-29 00:00:00",
-        "expected_step_seconds": 86400,
-        "actual_delta_seconds": 172800.0,
-        "bars_missing": 1,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "LTCUSD",
-        "timestamp": "2015-08-06 00:00:00",
-        "previous_timestamp": "2015-08-02 00:00:00",
-        "expected_step_seconds": 86400,
-        "actual_delta_seconds": 345600.0,
-        "bars_missing": 3,
-        "tier": "middle",
-        "active_tier": "middle"
-      },
       {
         "symbol": "LTCUSD",
         "timestamp": "2015-09-09 00:00:00",

@@ -1,0 +1,44 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess next-day return on close location (low_close)",
+    "value": -0.00839149980284018,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": -0.9006102720210648
+    },
+    "threshold": "confirm if slope t >= 2 (with bottom-quarter mean > 0); reject if slope t <= -2 or bottom-quarter mean t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, close location >= 0.75",
+    "value": 0.0004936680068710639,
+    "passed": true,
+    "t": 0.26465102083055847
+  },
+  "counts": {
+    "in-regime down-day cases": 1187,
+    "bottom-quarter cases (in regime)": 551,
+    "forecast > 0 cases measured": 1187,
+    "days of the cases": 576,
+    "bottom-quarter cases measured": 551
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.901 (below 1), 551 cases (30 needed).",
+  "reading": "Situation check: a bar agrees when close < the prior close in the same window and forecast > 0 (active bars on a window's first row, with no prior close, are left out); main measure on all forecast > 0 bars with a next close in the window, low_close from last_history_value (recomputed from prices where missing), slope t from OLS with day-clustered (CR1) errors; the minimum counts count those cases whose record regime is falling and agitated (and, for the bottom quarter, low_close >= 0.75); the bottom-quarter t is the ordinary t of the mean (the workflow's default).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1206,
+    "in_regime": 1206,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.901 (below 1), 551 cases (30 needed)",
+    "t_in_idea_direction": -0.9006102720210648,
+    "cases": 551
+  }
+}

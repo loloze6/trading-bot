@@ -1,0 +1,44 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the mean over calendar days of the summed timing gain forecast/10 x (next-day return - coin mean daily return)",
+    "value": -0.0005977126051875887,
+    "statistic": {
+      "name": "t of the mean over days",
+      "value": -0.15897540034711707
+    },
+    "threshold": "confirm if t >= 2 (with supporting check passed); reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean next-day excess return (Welch t >= 1, positive)",
+    "value": -0.0013695768293773688,
+    "passed": false,
+    "welch_t": -0.6481726998673337
+  },
+  "counts": {
+    "distinct in-regime days with a nonzero forecast": 982,
+    "days in the main measure": 972,
+    "in-regime bars in the main measure": 2407,
+    "top third bars": 802,
+    "bottom third bars": 803
+  },
+  "decided_by": "The main measure's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.159 (below 1), 802 cases (30 needed).",
+  "reading": "Timing-gain days are the calendar days holding at least one falling-agitated bar with a recorded forecast and a next-day return (zero forecasts add 0); the coin's mean daily return is the mean of all its 1-bar returns inside windows across all windows; thirds of the forecast are equal-size rank thirds of the in-regime bars sorted by forecast (stable order); the minimum count is the distinct UTC days with an in-regime bar whose forecast is nonzero; the situation check expects the forecast sign opposite to the sign of close_loc's raw range position (recomputed from prices where not recorded).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2432,
+    "in_regime": 2432,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.159 (below 1), 802 cases (30 needed)",
+    "t_in_idea_direction": -0.15897540034711707,
+    "cases": 802
+  }
+}

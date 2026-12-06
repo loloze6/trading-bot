@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (10-bar return minus coin's mean 10-bar return)",
+    "value": -0.002320877485492865,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.11714831681349988
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 173,
+    "distinct days": 87
+  },
+  "decided_by": "Inconclusive rule met: t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.117 (below 1), 173 cases (30 needed).",
+  "reading": "The situation is the rising-agitated state (read from regime_trend/regime_agitation) on its first 42 bars counted inside each window (a run already present at a window's first row counts as early while its counted length is at most 42), the expected side is opposite to the sign of the raw volume log ratio (recomputed from volume where not recorded); the coin's mean 10-bar return is over the same non-overlapping grid of all its windows; the day-clustered t uses per-day summed deviations with a D/(D-1) correction; the plan's minimum counts (30 cases, 20 days) give 'not observable' when not reached.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1714,
+    "in_regime": 1714,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.117 (below 1), 173 cases (30 needed)",
+    "t_in_idea_direction": -0.11714831681349988,
+    "cases": 173
+  }
+}

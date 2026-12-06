@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return, top third minus bottom third of forecast",
+    "value": 0.0225200090965202,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.3789539360986192
+    },
+    "threshold": "Welch t >= 2 confirms (with supporting check), t <= -2 rejects, otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of top-third cases whose signal day closed below the prior close > 0",
+    "value": -0.02201423885949033,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (non-zero forecast, 5-bar grid)": 306,
+    "cases in top third": 102,
+    "cases in bottom third": 102,
+    "top-third cases with a down signal day": 44
+  },
+  "decided_by": "Welch t = 1.38 lies between -2 and 2: inconclusive by the plan's rule.",
+  "reading": "Situation computed from closes inside each window (close[t]/close[t-20]-1 > 0, long side), active bars within the first 20 rows of a window (where it cannot be computed without crossing windows) left out of the agreement; cases pooled over all coins and windows, thirds formed by rank of the forecast (stable order, n//3 cases in the top and bottom thirds); the coin's mean 5-bar return taken on the same non-overlapping grid over all its windows; 'closed below the prior close' compares close[t] with close[t-1] in the same window; the plan's minimum of 30 cases per third is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1556,
+    "in_regime": 1556,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.379 (not below 1), 44 cases (30 needed)",
+    "t_in_idea_direction": 1.3789539360986192,
+    "cases": 44
+  }
+}

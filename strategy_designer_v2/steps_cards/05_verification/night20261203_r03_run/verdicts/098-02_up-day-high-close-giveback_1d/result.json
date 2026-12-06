@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted 2-bar return on abs(forecast), short cases on the 2-bar grid",
+    "value": -0.0003922809527599377,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.6686577699540603
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and top-third mean < 0; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 2-bar return of top third by abs(forecast)",
+    "value": -0.0012119031365316584,
+    "passed": true
+  },
+  "counts": {
+    "cases": 733,
+    "distinct days": 425
+  },
+  "decided_by": "The slope's |t| is below 2. No effect (common/verdicts.md): t in the idea's direction +0.669 (below 1), 733 cases (30 needed).",
+  "reading": "The first bar of each window is left out of the situation check; the top third is the ceil(n/3) cases with the largest abs(forecast) (stable sort), the drift is the coin's mean 2-bar return on the same non-overlapping grid over all its windows, distinct days are UTC calendar dates of the case bars, and the plan's minimum counts lead to 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1540,
+    "in_regime": 1540,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.669 (below 1), 733 cases (30 needed)",
+    "t_in_idea_direction": 0.6686577699540603,
+    "cases": 733
+  }
+}

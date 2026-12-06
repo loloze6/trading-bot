@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 5-bar return on in-regime grid bars with forecast > 0",
+    "value": 0.0068368705748762465,
+    "statistic": {
+      "name": "t of the weighted mean, clustered by day",
+      "value": 0.6941425941233943
+    },
+    "threshold": "confirm if t >= 2 (with positive Spearman); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, excess 5-bar return) over all in-regime grid bars > 0",
+    "value": 0.08269513023980138,
+    "passed": true
+  },
+  "counts": {
+    "forecast-positive grid cases": 268,
+    "distinct days": 157,
+    "in-regime grid bars": 537
+  },
+  "decided_by": "The t of the forecast-weighted mean excess 5-bar return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.694 (below 1), 268 cases (30 needed).",
+  "reading": "The coin's mean 5-bar return is taken over all its grid bars in all windows (in and out of regime), the t uses the forecast-weighted deviations summed per UTC day with a D/(D-1) correction, and the minimum 'fewer than 30 cases on fewer than 20 days' is read as requiring both at least 30 cases and at least 20 distinct days, a shortfall giving 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.694 (below 1), 268 cases (30 needed)",
+    "t_in_idea_direction": 0.6941425941233943,
+    "cases": 268
+  }
+}

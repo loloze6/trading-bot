@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 20-bar move after short cases, short direction",
+    "value": -0.008227015821169182,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": -0.2964552927198142
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and supporting difference > 0; reject: mean < 0 with t <= -2, or mean > 0 with supporting Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "unusual move, |forecast| above median minus below median",
+    "value": 0.03235754541697006,
+    "passed": true,
+    "welch_t": 0.6020106621871503
+  },
+  "counts": {
+    "cases": 39,
+    "distinct days": 32
+  },
+  "decided_by": "Inconclusive: the main t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.296 (below 1), 39 cases (30 needed).",
+  "reading": "A case is a forecast fall of at least 2 points from its least-short level since the last bet (from 0 after flat), the first such case in each 20-bar grid cell (counted from each window's first row) is kept and measured from its own close to 20 bars later within the window, drift is each coin's mean non-overlapping 20-bar return pooled over its windows, the day-clustered t uses a G/(G-1) correction, cases exactly at the median |forecast| are left out of the supporting split, and the plan's 'fewer than 30 cases or fewer than 25 days' is treated as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 57,
+    "in_regime": 57,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.296 (below 1), 39 cases (30 needed)",
+    "t_in_idea_direction": -0.2964552927198142,
+    "cases": 39
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of in-regime 5-bar excess return on forecast",
+    "value": 0.0012187674340192556,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.8814136637763317
+    },
+    "threshold": "slope t >= 2 (with supporting mean > 0) to confirm; slope t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on grid bars with forecast > 0",
+    "value": 0.007545772878530055,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 301,
+    "in-regime grid cases": 583
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The coin's mean 5-bar return is taken over all its non-overlapping grid cells in all windows (any regime), and both the 100 forecast>0 cases and the parenthetical 300 in-regime cases are applied as minimum counts.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1585,
+    "in_regime": 1585,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.881 (not below 1), 301 cases (30 needed)",
+    "t_in_idea_direction": 1.8814136637763317,
+    "cases": 301
+  }
+}

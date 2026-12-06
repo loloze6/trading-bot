@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on the stretch (in-regime coin-days)",
+    "value": -0.00010079170882028299,
+    "statistic": {
+      "name": "day-clustered OLS t",
+      "value": -0.4647053034674689
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 (and mean timing gain > 0); reject: slope > 0 with t >= +2; |t| < 2 inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean timing gain (position x next-day excess return)",
+    "value": -0.00048478069727320654,
+    "passed": false
+  },
+  "counts": {
+    "in-regime coin-days": 2512,
+    "distinct days": 1249
+  },
+  "decided_by": "Inconclusive rule: |t| < 2, the slope cannot be told from zero. No effect (common/verdicts.md): t in the idea's direction +0.465 (below 1), 1249 cases (30 needed).",
+  "reading": "Situation taken as raw stretch > 0 (close above the low; prices used where the raw value is unrecorded) with a short forecast; in-regime means regime_trend 'choppy' and regime_agitation 'calm'; the slope's t is clustered by UTC day (day-summed score contributions, G/(G-1) correction); the timing gain is averaged over the same in-regime coin-days; the plan's minimum counts, if missed, give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2511,
+    "in_regime": 2511,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.465 (below 1), 1249 cases (30 needed)",
+    "t_in_idea_direction": 0.4647053034674689,
+    "cases": 1249
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of coin-demeaned 10-bar forward return on forecast (rising calm, 10-bar grid)",
+    "value": 0.0034839390798341013,
+    "statistic": {
+      "name": "t of slope, day-clustered",
+      "value": 1.803697160401415
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (day-clustered); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast slope with past 20-day return as control",
+    "value": 0.0019163651787722498,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 248,
+    "distinct days": 115
+  },
+  "decided_by": "The main t is between -2 and 2.",
+  "reading": "Grid cases are all rising-calm grid bars with a non-missing forecast (zeros included); the coin's mean 10-bar return is taken over all grid bars of all its windows; the t sums each day's regression contributions into one cluster (cluster-robust OLS, G/(G-1) correction); the control is close[t]/close[t-20]-1 inside the window, rows without it dropped from the controlled regression; the situation is the recorded raw steadiness value > 0 with a positive forecast (long side).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 436,
+    "in_regime": 436,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.804 (not below 1), 248 cases (30 needed)",
+    "t_in_idea_direction": 1.803697160401415,
+    "cases": 248
+  }
+}

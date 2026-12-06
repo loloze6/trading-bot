@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of the cases (return minus coin's normal 3-bar drift)",
+    "value": 0.0006168222479190494,
+    "statistic": {
+      "name": "t of the mean, cases on the same day summed",
+      "value": 0.11866064282417785
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of excess 3-bar return on signal-bar forecast",
+    "value": 0.005459360966625941,
+    "passed": true
+  },
+  "counts": {
+    "cases": 353,
+    "distinct days": 241
+  },
+  "decided_by": "The t of the mean excess 3-bar return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.119 (below 1), 353 cases (30 needed).",
+  "reading": "Cases are the long-side bets (forecast rising >= 2 points from its lowest level since the last bet, from 0 after a flat), the first per 3-bar grid cell counted from each window's first row, dropped when the window lacks 3 later bars; the drift is the coin's mean non-overlapping 3-bar return over all its windows; the day-clustered t uses a D/(D-1) correction; an unmet minimum count gives 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 475,
+    "in_regime": 475,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.119 (below 1), 353 cases (30 needed)",
+    "t_in_idea_direction": 0.11866064282417785,
+    "cases": 353
+  }
+}

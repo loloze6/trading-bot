@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of the excess 5-bar return on the forecast",
+    "value": 1.3283438569728159,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3283438569728159
+    },
+    "threshold": "t >= 2 confirms (with a positive top-minus-bottom-third difference); t <= -2 rejects",
+    "slope": 0.0022047636924254974
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, top third minus bottom third of the forecast",
+    "value": 0.008767463773579544,
+    "passed": true
+  },
+  "counts": {
+    "cases": 344,
+    "cases per third": 114
+  },
+  "decided_by": "the slope's t is between -2 and 2, which the plan calls inconclusive",
+  "reading": "the situation is close[t] > close[t-3] inside the same window (PriceEvolutionOnPeriod(3) > 0, recomputed from prices because the detector's components are not recorded); active bars without 3 earlier bars in their window are left out of the agreement; the cases are pooled over all coins on each window's own 5-bar grid from its first row; a grid bar whose bar 5 bars later is outside the window is dropped; the coin's mean 5-bar return is taken over all its grid bars of all windows; the slope's t is the OLS slope over its standard error; the thirds are the floor(n/3) cases with the highest and lowest forecast after a stable sort, so ties are broken by record order; fewer than 30 cases is reported as not observable, as the workflow requires",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1657,
+    "in_regime": 1657,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.328 (not below 1), 114 cases (30 needed)",
+    "t_in_idea_direction": 1.3283438569728159,
+    "cases": 114
+  }
+}

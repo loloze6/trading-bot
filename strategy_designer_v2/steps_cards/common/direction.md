@@ -13,6 +13,12 @@ chosen by the money, no longer by the market's days and the strategies named** (
 `runs/RESEARCH_LOOP_BUILD_RUN.md`).
 **Changed 2026-12-03 (the operator's decision; `runs/DIRECTION_EVERY_WINDOW_BUILD_RUN.md`): the money is read on every
 window, the days step 6 judges a book on, no longer on the weak windows only** (below, "The days read").
+**Changed 2026-12-04 (the operator's decision; `runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md`): a box's need
+reads each coin-day in the coin's daily regime, whatever books the version holds** (below, "A coin-day's box"). Before,
+the need took the regime of the first book holding the coin-day, so it moved when books came and went (a 4-hour or
+hourly book reads the regime at its own bar size).
+**Added 2026-12-04 (topic 61; the operator: "try it and observe it, alternating"; `runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`):
+a third optional part, the kinds the portfolio lacks, given to a variety run** (below, "A variety run").
 
 ## Business objective, one question
 **Where should the next run search, and with what kind of idea, so that what it finds fills what the portfolio lacks
@@ -31,7 +37,7 @@ earned there is set against it; the difference is **the money left**.
 | Word | What it is, in plain words |
 |---|---|
 | **A box's need** | the money a full position on the box's side would have made **over every window** on the portfolio's coin-days in the box: on each such coin-day, the coin's return (holding's, close to close) signed by the side (long: as is; short: its opposite), divided by the day's number of coins, as a contribution is counted (`contribution.md`); summed, in points |
-| **A coin-day's box** | the coin's regime at the previous close (`regime.md`), as the contributions read it: need and supply are read on the same coin-days, in the same box |
+| **A coin-day's box** | **for the need: the coin's daily regime at the previous close** (`regime.md`'s rule computed on the coin's daily closes, as the contract computes a daily record's columns; `boxes.daily_regimes`): a fact of the coin, the same whatever books the version holds, the same for a coin-day traded by a daily, a 4-hour or an hourly book. **For the supply: each book's contribution in the box its record reads** (`contribution.md`: its regime at the previous close, at its bar size, and the side held then). On a daily book's coin-day the two are the same box; on a 4-hour or hourly book's coin-day they can differ (the contract computes a record's regime at its bar size): on v11, 3,027 of 89,203 contributions in a box, 4.4 points of 154.6 (`runs/NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md`) |
 | **A box's supply** | what the portfolio already takes there: the version's contributions in the box (`contribution.md`: the coin's regime at the previous close, the side of the position held then), **every strategy, whatever regime its idea names** |
 | **A box's score** | **need minus supply: the money left**, in points |
 | **The days read** | **every window** of the last portfolio version: the days step 6 judges a book on (each book on the days of its regime, A18), so the direction and the judge speak of the same money |
@@ -127,6 +133,51 @@ definition column only; no example, no label in an idea's text). A run given nei
 
 **Why this cannot leak:** it reads finished records (the last version's analysis, the map) before the run starts; the
 note and the fields read the run's file, header lines and a plan's category.
+
+## A variety run: the kinds the portfolio lacks (topic 61; the operator, 2026-12-04)
+**The kinds the portfolio lacks are the values of `idea_category.md`'s questions 1 (what information an idea uses) and
+2 (why it should earn, its source of return) that none of the strategies of the portfolio version in force has.**
+- **The level: each question's single values, not their combinations.** The two questions are the category's fields
+  that say what an idea watches and its mechanism; their single values are the standard's fixed, complete lists (8
+  and 9), defined before any idea was looked at, so a value no strategy has shows as absent. A combination ("price +
+  volume") is not a standard value: its list is open, and a combination can be absent while each of its values is
+  held. A strategy's category is read as the portfolio's analysis reads it (`analyse_portfolio.category_of`); a
+  combination holds each of its values; "none named by the config" is not a value of the list.
+- **Only what the workflow's data can provide** (the designer's amendment, 2026-12-04: a kind the data cannot provide
+  only produces "cannot build" and spends a run's budget). **The kinds kept** for a variety run are: the lacked
+  information values that the data provides (`data_available.md`, "The information the data provides"); the lacked
+  sources of return that a strategy reading the provided information can have, by the table below (a source is kept
+  when one of the information it needs is provided). Both the lacked and the kept kinds are recorded.
+
+  | Source | Needs | Why |
+  |---|---|---|
+  | **trend** | price | a move read from the price that goes on |
+  | **reversal** | price | a move read from the price that comes back |
+  | **carry** | derivatives | the payment for holding (a funding rate, a yield) is not in the price |
+  | **value** | on-chain | a fair value set by something other than the price (cost basis, fundamentals) |
+  | **volatility** | derivatives | a bet on the size of moves itself needs an instrument that pays on it (options); a spot position on a swing reading is a trend or reversal idea (`idea_category.md`) |
+  | **seasonality** | calendar | known times |
+  | **flow and liquidity** | trades and the order book | buying against selling volume, or the trades' imbalance; volume alone names no direction (`idea_category.md`) |
+  | **relative value between assets** | macro and other markets | another asset's price at the same time |
+  | **event** | sentiment and news | the dates of listings, unlocks and announcements are not in the bars |
+- **Computed at a run's launch, from the version in force** (`target_box.lacking_kinds`), and recorded in the
+  research loop's launch line (`lacked`, `kept`, `lacking_from`: the version). On v14 (17 strategies, 2026-12-04):
+  information lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets;
+  sources lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. **Kept: macro
+  and other markets; relative value between assets.**
+- **A variety run** is a run given the kept kinds as part of its brief's theme (`--target-box "<box>; lacking information:
+  a, b; lacking source: c, d"`, written in `target_box.json` as `lacking`, `lacking_from`). Its theme note is the box's
+  part, then one block: "this research looks for ideas of these kinds, which none of the portfolio's strategies has",
+  each value with its definition read from `idea_category.md` (the definition column only, no example), then "every
+  idea you write uses one of the information named here, or earns for one of the reasons named here". **A normal run**
+  is given no such part: its note is today's, byte for byte.
+- **When none is kept** (every value held by some strategy, or none the data provides): the run is given no such part, so it gets today's note;
+  its launch line still says `variant: variety` with the empty lists (visible: the reading sees it was a variety run
+  with nothing to ask).
+- **Not refused, not filtered:** an idea of a kind the portfolio holds is tested like any other. Its category is
+  recorded as for every idea (`idea_category_record.md`), so the reading can count the ideas of a lacked kind.
+- **Known before the first run:** no component of the bot reads another coin today (`idea_category_components.csv`):
+  a kept "other coins" idea needs the components step to build one. That is visible in the variety runs' files.
 
 ## What this definition does not do
 It does not write a brief, choose an idea (`select_next` is unchanged) or refuse an idea outside the direction.

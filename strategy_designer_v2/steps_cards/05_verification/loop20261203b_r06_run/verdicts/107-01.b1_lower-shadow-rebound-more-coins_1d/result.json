@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of 3-day excess return on forecast (regime bars, 3-bar grid, day-clustered)",
+    "value": 1.992881145276249,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.992881145276249
+    },
+    "threshold": "t >= 2 confirms (with positive top-third excess); t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-day return of top-third forecast cases",
+    "value": 0.005101085531648961,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 1095,
+    "distinct days": 480
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and 2.",
+  "reading": "Situation = bars whose raw lower-wick value (recorded, else recomputed from prices) is above 0, expected side long (forecast > 0); cases = grid bars (positions 0,3,6,... per window) where regime_trend is rising and regime_agitation agitated with a recorded post_pipeline_value and a full 3-bar return in the window; coin mean = mean 3-day grid return over all its windows; slope t = OLS with intercept and day-clustered standard errors (CR1 small-sample correction); top third = the ceil(n/3) cases with the largest forecast (stable order on ties); minimum counts below 100 cases or 50 days give 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3266,
+    "in_regime": 3266,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.993 (not below 1), 1095 cases (30 needed)",
+    "t_in_idea_direction": 1.992881145276249,
+    "cases": 1095
+  }
+}

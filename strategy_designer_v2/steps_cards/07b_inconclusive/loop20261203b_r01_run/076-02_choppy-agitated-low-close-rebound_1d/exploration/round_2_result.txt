@@ -1,0 +1,63 @@
+## CA: forecast>0 vs loc<0.5 crosstab
+loc    False  True 
+fc                 
+False    428      0
+True       0    340
+
+## CA case definitions
+              set    n     mean%         t
+0            fc>0  340  1.196073  2.525384
+1  fc>0 & loc>=.5    0       NaN       NaN
+2          loc<.5  340  1.196073  2.525384
+
+## CA fromhigh quintile -> ex1, ex2
+   q  fromhigh%    n    mean1%        t1    mean2%        t2
+0  0   0.475506  154 -0.923934 -1.937242 -0.531972 -0.786894
+1  1   1.538351  153  0.648121  0.998409  0.680516  0.740865
+2  2   2.797310  154 -0.238645 -0.466649  0.708732  0.887242
+3  3   4.985914  153  0.272211  0.517415 -0.505677 -0.722502
+4  4  13.811843  154  2.316339  2.373209  3.225712  2.905824
+
+## CA spearman fromhigh vs ex1
+SignificanceResult(statistic=np.float64(0.1257485721572602), pvalue=np.float64(0.00047754636281792785))
+
+## top-quintile fromhigh by regime
+                reg    n     mean%         t  spearman
+0   choppy_agitated  154  2.316339  2.373209  0.125749
+1       choppy_calm  160 -0.231530 -0.411886  0.071914
+2    choppy_unknown   61  2.608765  1.695644  0.089047
+3  falling_agitated  127  1.250643  2.439829  0.095673
+4      falling_calm  254  0.303627  0.723362  0.067716
+5   falling_unknown   69  1.158413  1.303218  0.134922
+6   rising_agitated  386  0.081634  0.138593  0.016327
+7       rising_calm  217 -0.023526 -0.042484  0.040038
+8    rising_unknown  122  0.714279  0.868009  0.078244
+
+## CA low half range x depth
+    range    depth   n     mean%         t
+0  narrow     deep  75  0.388900  0.487226
+1  narrow  shallow  95  0.554365  1.156169
+2    wide     deep  78  2.793108  2.892743
+3    wide  shallow  92  1.162718  0.949713
+
+## CA top-third fromhigh by coin
+     coin   n     mean%         t
+0  BTCUSD  37  1.468748  1.582108
+1  ETHUSD  26  1.352483  1.644025
+2  LTCUSD  50  1.710096  1.287200
+3  XMRUSD  36  2.983943  2.042600
+4  XRPUSD  51  1.657156  0.958431
+5  ZECUSD  56  0.466594  0.421780
+
+## CA top-third fromhigh by window
+   win   n     mean%         t
+0  w10   4       NaN       NaN
+1  w11   1       NaN       NaN
+2  w12   1       NaN       NaN
+3  w13  33  0.044907  0.024931
+4  w14  16  1.257237  0.930767
+5  w15  31  0.270016  0.187811
+6  w16  33  2.304657  1.011230
+7  w17  96  1.720592  1.432974
+8   w4  20  2.209486  0.851856
+9   w7  21  2.572904  2.044506

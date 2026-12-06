@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 5-bar excess return on the forecast, choppy calm grid bars",
+    "value": 0.00012156065562430786,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.2700817114227783
+    },
+    "threshold": "slope t >= +2 (with supporting check) confirms; t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, forecast > +5 minus forecast < -5",
+    "value": 0.0058921597645702735,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 537,
+    "days": 257
+  },
+  "decided_by": "The slope's t lies between -2 and +2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.270 (below 1), 537 cases (30 needed).",
+  "reading": "Grid cases in the regime are counted as the choppy-calm grid bars with a forecast and a full 5-bar forward return inside the window, the coin's mean 5-bar return is taken over all its grid bars in all windows, the slope is OLS with intercept and its t uses a day-clustered (CR1) standard error, the supporting check fails when either group is empty, and the plan's minimum of 100 cases over 30 days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2783,
+    "in_regime": 2783,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.270 (below 1), 537 cases (30 needed)",
+    "t_in_idea_direction": 0.2700817114227783,
+    "cases": 537
+  }
+}

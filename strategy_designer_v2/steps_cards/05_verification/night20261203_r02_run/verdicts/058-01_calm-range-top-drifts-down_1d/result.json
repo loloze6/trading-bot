@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (5-bar return - coin's mean 5-bar return) on short grid cases",
+    "value": -0.0016278651942302448,
+    "statistic": {
+      "name": "ordinary t of the mean",
+      "value": -0.2191709162850646
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting difference < 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, strongest third minus weakest third by forecast size (Welch) (Welch t 0.955)",
+    "value": 0.014387432057602557,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 255,
+    "strongest third cases": 85,
+    "weakest third cases": 85
+  },
+  "decided_by": "Inconclusive rule: the main measure's t lies between -2 and 2 (or could not be computed). No effect (common/verdicts.md): t in the idea's direction -0.219 (below 1), 85 cases (30 needed).",
+  "reading": "Per case the value is (forecast/10) x (5-bar return minus the coin's mean 5-bar return over the non-overlapping grids of all its windows); cases are grid bars with forecast < 0 (the record's forecast is already flat outside choppy calm); thirds are cut by |forecast| after a stable ascending sort with numpy array_split; the supporting check passes when the strongest-minus-weakest difference of mean excess returns is below 0, its Welch t reported; fewer than 30 grid cases is read as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1288,
+    "in_regime": 1288,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.219 (below 1), 85 cases (30 needed)",
+    "t_in_idea_direction": -0.2191709162850646,
+    "cases": 85
+  }
+}

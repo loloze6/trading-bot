@@ -1,0 +1,68 @@
+## dedup short-direction unusual move
+                                                       h5                     h10                    h20
+rc_all                            -1.32% t-1.36 n195 d119  -1.08% t-0.57 n106 d67  -1.42% t-0.31 n59 d41
+rc_down_lowclose(z<=-1,loc>=.75)      0.67% t0.45 n35 d27     1.13% t0.58 n30 d23    7.52% t1.72 n21 d18
+rc_z<=-1                            -1.45% t-1.26 n69 d48     0.64% t0.42 n51 d37    2.67% t0.76 n35 d26
+rc_z<=-1.5_lowclose                   1.53% t0.81 n20 d17     2.94% t1.38 n18 d15     8.57% t1.45 n10 d9
+rc_z(-1..0)_lowclose                  0.45% t0.43 n44 d39     0.41% t0.23 n33 d31    3.49% t0.74 n23 d21
+rc_up_z>=1                          -2.25% t-1.52 n83 d62   -0.17% t-0.06 n57 d45    2.11% t0.37 n34 d25
+
+## rc z<=-1 lowclose dedup20 by coin
+        n   short20
+coin               
+ADAUSD  1 -0.076955
+BTCUSD  7  0.096258
+ETHUSD  8  0.076879
+XMRUSD  3  0.009179
+ZECUSD  2  0.170124
+
+## ... by year
+      n   short20
+yr               
+2016  2 -0.051288
+2019  3  0.075772
+2020  7  0.101435
+2021  9  0.082764
+
+## ... by window
+     n   short20
+w               
+w11  3  0.075772
+w13  3  0.355883
+w14  3 -0.049698
+w15  1 -0.208515
+w18  9  0.082764
+w3   2 -0.051288
+
+## ... path short-dir mean by h
+h1    -0.011870
+h3    -0.035099
+h5    -0.005692
+h10    0.003266
+h15    0.027635
+h20    0.075222
+
+## ... share falling more than drift h20
+0.6190476190476191
+
+## ... median short20
+0.03506965597636453
+
+## rc down closes lowhalf dedup20: spearman size vs short20
+rho 0.323 p 0.035 n 43
+
+## ... by fall tercile
+        n   short20    short5
+q                            
+small  15 -0.035217 -0.028179
+mid    13 -0.087372 -0.030892
+large  15  0.101175  0.007644
+
+## rc all dedup20 by coin
+         n   short20
+coin                
+ADAUSD   4 -0.038001
+BTCUSD  22 -0.020966
+ETHUSD  20  0.000130
+XMRUSD   8  0.017094
+ZECUSD   5 -0.072204

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on the forecast, regime grid cases pooled",
+    "value": 0.001177208759058439,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.44746715163692447
+    },
+    "threshold": "slope t >= 2 (with top third above bottom third) confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 10-bar return (Welch t > 0)",
+    "value": 1.1193938570034958,
+    "passed": true
+  },
+  "counts": {
+    "regime grid cases": 147,
+    "cases in the top third": 49,
+    "cases in the bottom third": 49
+  },
+  "decided_by": "The slope's t is 0.45, between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.447 (below 1), 49 cases (30 needed).",
+  "reading": "A regime bar is a grid bar with regime_trend 'falling' and regime_agitation 'agitated' whose 10-bar forward close lies in the same window. Holding is each coin's mean 10-bar return over all its grid cells in all windows. The thirds are the floor(n/3) lowest and highest cases after a stable sort by forecast, so tied forecasts are split by time order.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1592,
+    "in_regime": 1592,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.447 (below 1), 49 cases (30 needed)",
+    "t_in_idea_direction": 0.44746715163692447,
+    "cases": 49
+  }
+}

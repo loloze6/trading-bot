@@ -1,0 +1,88 @@
+## rc bars per coin
+coin
+ADAUSD     74
+BTCUSD    368
+ETHUSD    321
+XMRUSD    113
+ZECUSD     57
+
+## h1 slope on cl, t
+-0.00536 t=-0.99 n=924
+
+## h2 slope on cl, t
+-0.03780 t=-3.47 n=458
+
+## h3 slope on cl, t
+-0.04055 t=-2.68 n=304
+
+## h5 slope on cl, t
+0.01509 t=0.48 n=181
+
+## excess by cl quintile per horizon
+    h1 mean  h1 n   h2 mean  h2 n   h3 mean  h3 n   h5 mean  h5 n
+q                                                                
+0  0.002000   185  0.013152    92  0.009450    61 -0.021035    37
+1  0.006014   185  0.011892    91  0.031678    61  0.046335    36
+2 -0.000690   184  0.004111    92 -0.003633    60  0.004839    36
+3 -0.000434   185 -0.007556    91 -0.006473    61  0.029400    36
+4  0.000278   185 -0.010939    92 -0.013749    61 -0.003773    36
+
+## x2 cl x zr tercile mean
+qz        lowZ      midZ       hiZ
+qc                                
+lowC  0.011187  0.018168  0.094008
+midC  0.000444 -0.001020  0.006574
+hiC   0.051340  0.005542 -0.012852
+
+## x2 cl x zr tercile n
+qz    lowZ  midZ  hiZ
+qc                   
+lowC   106    32    2
+midC    33    70   37
+hiC      1    38  101
+
+## h2 slope on zr
+-0.00479 t=-2.07
+
+## h2 slope on cl*max(zr,0)
+-0.00635 t=-1.60
+
+## x2 by up/down and cl tercile
+          mean           count     
+up        down        up  down   up
+qc                                 
+lowC  0.010510  0.035971   121   19
+midC -0.002899  0.004695    62   78
+hiC   0.006307 -0.007908     5  135
+
+## x2 hiC by coin
+            mean  count
+coin                   
+ADAUSD  0.002595      6
+BTCUSD -0.004416     59
+ETHUSD -0.008877     51
+XMRUSD -0.002943     17
+ZECUSD -0.041192      7
+
+## x2 by year and cl tercile
+qc        lowC      midC       hiC
+yr                                
+2016  0.010386  0.007033 -0.002424
+2018 -0.057516       NaN       NaN
+2019  0.014112 -0.012902 -0.014345
+2020  0.013911  0.008356 -0.004206
+2021  0.016680 -0.007477 -0.011704
+
+## x2 by cl tercile raw f2
+          mean  count
+qc                   
+lowC  0.017526    140
+midC  0.005349    140
+hiC  -0.002800    140
+
+## all bars x2 by rc and cl tercile
+rc       False     True 
+qc                      
+lowC -0.002458  0.014691
+midC  0.003433  0.004271
+hiC  -0.002285 -0.008680

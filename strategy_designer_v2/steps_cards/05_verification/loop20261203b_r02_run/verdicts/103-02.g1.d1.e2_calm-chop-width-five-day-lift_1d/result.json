@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-day return on forecast (choppy-calm grid bars, coins pooled)",
+    "value": 0.001153044613533798,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.940751990110539
+    },
+    "threshold": "t >= 2 (with positive top-third-minus-flat) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-day return, top third of positive forecasts minus forecast 0",
+    "value": 0.021452338545208574,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 537,
+    "grid cases with a positive forecast": 268
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The coin's mean 5-day return is taken on the non-overlapping grid of all its windows and all bars; the top third is positive-forecast grid cases at or above their 2/3 quantile; the plan's minimum counts, when unmet, give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1305,
+    "in_regime": 1305,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.941 (not below 1), 268 cases (30 needed)",
+    "t_in_idea_direction": 1.940751990110539,
+    "cases": 268
+  }
+}

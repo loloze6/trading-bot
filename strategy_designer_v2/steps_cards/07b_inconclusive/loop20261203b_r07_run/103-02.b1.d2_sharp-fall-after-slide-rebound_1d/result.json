@@ -1,0 +1,38 @@
+{
+  "line": "7.b",
+  "backtest": "103-02.b1.d2_sharp-fall-after-slide-rebound_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 1,
+  "cost": 0.2384757,
+  "findings": {
+    "F1": "The test's result points the way the idea predicts but is too weak for this data to show: the forecast-weighted mean excess next-day return is +0.544 % with t 1.09 over 353 case days. The size is +0.44 % unusual move per case (t 0.96, 254 days, strength 0.103), and only 5 of the 12 named coins have explore-half bars in the record (ETH, LTC, XMR, XRP, ZEC).",
+    "F2": "The rebound is concentrated in the deepest scaled falls. On regime down days, the next-day excess return by scaled-fall quintile runs +2.78 % (t 1.83, mean z -2.01), +1.54 % (t 2.10), +0.37 %, -0.00 %, +0.16 % from the deepest to the shallowest. The correlation of scaled fall with next-day excess return is -0.33, and the top forecast third earns +3.54 % against +1.68 % for the bottom third.",
+    "F3": "The effect is mixed across coins and periods, which drowns the t.",
+    "F4": "The move keeps building past the plan's one-day horizon. For the explore-half cases, the excess return over 1, 2, 3 and 5 days is +1.77 % (t 1.56), +2.39 % (t 1.94), +2.98 % (t 1.90) and +4.92 % (t 2.41), with 87 to 91 case days.",
+    "F5": "The 10-day prior-fall gate adds little. Regime down days with a negative prior 10-day return earn +1.72 % next day (t 1.41, 109 cases) against +0.53 % (t 1.27, 195 cases) without it, and all regime down days together earn +0.96 % (t 1.83, 304 cases).",
+    "F6": "The move covers a trade's cost but thinly: the total move per case (+0.60 %) is 2.0 times the 0.30 % cost of a trade, and the unusual move is 1.5 times it. A test that only adds cases leaves the move per case as thin as it is now."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "sharp fall rebound, all coins",
+      "from": "F1, F2, F3",
+      "refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "idea": "In a choppy, agitated market, on a day a coin falls after its 10-day return has already fallen, the larger that day's fall measured against the coin's own usual daily swing over the past 90 days, the larger its rise over the next day.",
+      "consequence": "A trader in a choppy, agitated market buys the sharpest scaled down days of coins already down over ten days, where the forced selling is deepest, for a one-day rebound.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "choppy agitated",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "103-02.b1.d2.b1_sharp-fall-rebound-all-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

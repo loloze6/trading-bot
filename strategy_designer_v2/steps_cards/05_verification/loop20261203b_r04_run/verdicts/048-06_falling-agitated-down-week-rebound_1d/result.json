@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 3-bar return (grid, forecast > 0)",
+    "value": 0.00519554114099476,
+    "statistic": {
+      "name": "t of weighted mean, same-day deviations summed",
+      "value": 0.8728491045371974
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and top-minus-bottom > 0); reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top half minus bottom half of forecast",
+    "value": -0.0008352061245740254,
+    "passed": false
+  },
+  "counts": {
+    "cases": 387,
+    "distinct days": 193
+  },
+  "decided_by": "Inconclusive: the t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.873 (below 1), 387 cases (30 needed).",
+  "reading": "Situation = raw scaled 7-day return below 0 (from last_history_value, else recomputed from closes inside the window) with forecast > 0, active bars whose sign cannot be computed left out; the weighted t sums each case's weighted deviation from the weighted mean per UTC day (clustered standard error with n/(n-1) correction); the top half is the floor(n/2) cases with the largest forecast (ties by time), the bottom half the rest; the coin's mean 3-bar return is taken on the same non-overlapping grid over all its windows.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1213,
+    "in_regime": 1213,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.873 (below 1), 387 cases (30 needed)",
+    "t_in_idea_direction": 0.8728491045371974,
+    "cases": 387
+  }
+}

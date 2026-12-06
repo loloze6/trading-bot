@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (over coin's all-window mean daily return)",
+    "value": 0.0001822697320624228,
+    "statistic": {
+      "name": "t of weighted mean (deviations summed per day)",
+      "value": 0.07524098185712445
+    },
+    "threshold": "confirm: > 0 with t >= 2 and check > 0; reject: < 0 with t <= -2; else inconclusive; < 30 active bars not observable"
+  },
+  "supporting_check": {
+    "name": "mean excess return, upper half of forecasts minus lower half",
+    "value": 0.00021250844564288038,
+    "passed": true
+  },
+  "counts": {
+    "active bars": 1194,
+    "days": 574
+  },
+  "decided_by": "The t of the forecast-weighted mean excess return lies between -2 and 2 (or is undefined). No effect (common/verdicts.md): t in the idea's direction +0.075 (below 1), 574 cases (30 needed).",
+  "reading": "Situation = raw low_close position < 0 (lower half) with forecast > 0, raw from last_history_value or from prices where unrecorded; active bars for the minimum = falling+agitated bars with forecast > 0 and a next-day return in the same window; t = weighted mean / clustered SE where per-day sums of w*(excess - mean) form the variance (D/(D-1) correction); halves split by forecast rank (stable sort, lower = first floor(n/2)); the plan's '<30 active bars' minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1214,
+    "in_regime": 1214,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.075 (below 1), 574 cases (30 needed)",
+    "t_in_idea_direction": 0.07524098185712445,
+    "cases": 574
+  }
+}

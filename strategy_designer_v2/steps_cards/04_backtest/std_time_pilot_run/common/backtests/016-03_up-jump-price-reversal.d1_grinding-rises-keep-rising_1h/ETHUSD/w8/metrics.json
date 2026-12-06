@@ -130,45 +130,8 @@
     "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
   },
   "data_quality": {
-    "gaps_detected": 5,
+    "gaps_detected": 1,
     "events": [
-      {
-        "symbol": "ETHUSD",
-        "timestamp": "2018-01-11 12:00:00",
-        "previous_timestamp": "2018-01-11 06:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 21600.0,
-        "bars_missing": 5,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "ETHUSD",
-        "timestamp": "2018-01-11 15:00:00",
-        "previous_timestamp": "2018-01-11 12:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 10800.0,
-        "bars_missing": 2,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "ETHUSD",
-        "timestamp": "2018-01-13 11:00:00",
-        "previous_timestamp": "2018-01-11 18:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 147600.0,
-        "bars_missing": 40,
-        "tier": "middle",
-        "active_tier": "middle"
-      },
-      {
-        "symbol": "ETHUSD",
-        "timestamp": "2018-01-13 14:00:00",
-        "previous_timestamp": "2018-01-13 11:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 10800.0,
-        "bars_missing": 2,
-        "tier": "ignore"
-      },
       {
         "symbol": "ETHUSD",
         "timestamp": "2018-04-21 18:00:00",

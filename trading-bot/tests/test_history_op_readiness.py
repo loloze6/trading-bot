@@ -211,12 +211,15 @@ def test_advanced_strategy_required_bars_follows(tmp_path):
     assert s2.required_bars == 24                                        # the floor
 
 
-def test_shipped_strategy_config_required_bars_stays_120():
-    # the engine's own number moves (15 -> 44), required_bars does not: a larger
-    # requirement elsewhere sets it
+def test_shipped_strategy_config_required_bars_is_the_engines_170():
+    # the engine's own number moved 15 -> 44 (history ops), then 44 -> 170 when
+    # RSIPullbackComponent read its stated window (10 x 14 + 1 closes, 2026-12-04):
+    # it is now above the 120 required elsewhere, so it sets required_bars
     from pathlib import Path
     path = Path(__file__).resolve().parents[1] / "strategy_config.json"
-    assert AdvancedStrategy(config_path=str(path)).required_bars == 120
+    s = AdvancedStrategy(config_path=str(path))
+    assert s.strategy_engine.get_required_periods() == 170
+    assert s.required_bars == 170
 
 
 # --- 5. identity-only config is unchanged ----------------------------------------

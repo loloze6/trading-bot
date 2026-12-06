@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return on forecast (post_pipeline_value), day-clustered",
+    "value": 0.0019463412968745808,
+    "statistic": {
+      "name": "t (day-clustered)",
+      "value": 1.8737751197166161
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; min 100 cases on 60 distinct days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 333,
+    "distinct days": 187
+  },
+  "decided_by": "Inconclusive rule met: the slope's t lies between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with forecast > 0, regime_trend 'rising' and regime_agitation 'calm' and a full 5-bar forward return in the window; the coin's drift is the mean 5-bar grid return over all its windows; 'cases on the same day combined' is read as an OLS slope with a day-clustered (CR1) standard error; the plan's 'fewer than 100 cases / 60 days' is reported as not observable per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1649,
+    "in_regime": 1649,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.874 (not below 1), 333 cases (30 needed)",
+    "t_in_idea_direction": 1.8737751197166161,
+    "cases": 333
+  }
+}

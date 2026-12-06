@@ -1,0 +1,52 @@
+{
+  "line": "7.c",
+  "backtest": "103-02.d3_wide-day-ten-day-hold_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.41397170000000005,
+  "findings": {
+    "F1": "At the plan's own 10-day horizon, wider days are not followed by more rise in rising agitated bars. The slope of the 10-day excess return on width has t \u22120.13 (50 grid cases), and wide days gain +4.05 % against +4.53 % for narrow days. This matches step 5's t \u22120.29 on 156 cases. The effect is absent where it was measured.",
+    "F2": "At a 3-day horizon the effect appears, graded, on the grid at positions 0, 3, 6, \u2026 (170 independent cases):",
+    "F3": "The 3-day effect is fragile to where the grid starts. With grid offsets 1 and 2, the width slope t is \u22120.61 and \u22120.66. The wide-minus-narrow gap is +3.97 points at offset 1 and \u22121.58 points at offset 2. On all bars (overlapping, information only), the width quintiles still rise in order:",
+    "F4": "The grading holds coin by coin at 3 days, with wide minus narrow in each coin:",
+    "F5": "Down days carry the width effect at least as much as up days. The 3-day slope on width has t 1.68 on down days (78 cases) and t 1.05 on up days (92 cases). The brief's \"either way\" claim is not contradicted.",
+    "F6": "The plan's extra condition (close above its close 20 days earlier) did not help the 10-day effect."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, agitated market, while the coin's close stands above its close of 20 days earlier, the wider a day's high-to-low range is against the standard deviation of its daily returns over the past 20 days, the larger the coin's rise over the next 3 days.",
+      "consequence": "A trader buys a wide day in an agitated uptrend for a short three-day hold, not two weeks; the move fades before ten days.",
+      "name": "wide day three-day rise",
+      "from": "F1, F2, F4, F5",
+      "side": "long",
+      "regime": "rising agitated",
+      "refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a rising, agitated market, the higher a day's high-to-low range ranks among the coin's own recent days, measured against the standard deviation of its daily returns over the past 20 days, the larger the coin's rise over the next 3 days, whether the day closed up or down.",
+      "consequence": "A trader scales a short long position by how unusually wide today's range is for this coin, buying wide down days as readily as wide up days.",
+      "name": "ranked wide day rebound",
+      "from": "F2, F3, F5, F6",
+      "side": "long",
+      "regime": "rising agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "103-02.d3.c1_wide-day-three-day-rise",
+    "103-02.d3.c2_ranked-wide-day-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

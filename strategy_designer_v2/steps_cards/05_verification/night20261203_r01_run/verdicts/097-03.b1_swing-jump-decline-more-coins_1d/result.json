@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual short-side 10-bar move per case (vs coin's mean 10-bar return)",
+    "value": 0.02176337172717018,
+    "statistic": {
+      "name": "t of the mean, day-clustered SE",
+      "value": 1.7442578008465301
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper minus lower |forecast| half mean unusual move",
+    "value": -0.007307555359988664,
+    "passed": false
+  },
+  "counts": {
+    "independent days carrying cases": 178,
+    "cases": 227
+  },
+  "decided_by": "The t of the mean unusual short-side move lies between -2 and 2.",
+  "reading": "Situation check uses the 3-day close-to-close return recomputed from prices inside each window (active bars in a window's first 3 bars, where it cannot be computed, are left out); cases are short bets (forecast more negative by >= 2 points from its lowest short level since the last bet, reset at flat) on bars whose recorded regime is rising and agitated, the first such bet in each 10-bar grid cell from each window's first row, unusual move = -(r10 - coin mean grid 10-bar return over all windows), t with day-clustered standard error (G/(G-1) correction), and the median split puts |forecast| above the median in the upper half and at or below it in the lower half.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 691,
+    "in_regime": 691,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.744 (not below 1), 178 cases (30 needed)",
+    "t_in_idea_direction": 1.7442578008465301,
+    "cases": 178
+  }
+}

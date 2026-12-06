@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 2-bar return on forecast (cases in choppy agitated, non-overlapping grid)",
+    "value": 0.0012733106708369129,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.385278280701976
+    },
+    "threshold": "confirm: slope t >= 2 and forecast-weighted mean excess > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 2-bar return > 0",
+    "value": 0.007667383812296949,
+    "passed": true
+  },
+  "counts": {
+    "cases": 468
+  },
+  "decided_by": "The slope's t is 2 or more and the forecast-weighted mean excess return is above 0 (confirm rule).",
+  "reading": "The plan's 'fewer than 30 cases' is applied as its minimum count (status not observable); cases are grid bars (positions 0, 2, 4, ... of each window) with forecast > 0, regime_trend 'choppy' and regime_agitation 'agitated', and a close 2 bars later in the same window; the coin's mean 2-bar return is taken over every grid bar of all its windows; the slope's t is the OLS slope over its standard error.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 970,
+    "in_regime": 970,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0008456 on the check half (2022 onward) against +0.001273 on every window",
+    "main": 0.0008456100429245141,
+    "statistic": 1.5737797096232633,
+    "counts": {
+      "cases": 323
+    }
+  }
+}

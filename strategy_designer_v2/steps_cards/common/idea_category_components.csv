@@ -9,7 +9,7 @@ VolatilityScaledDistanceFromHighComponent,54,5,price,source=high:+price,level,by
 RangeCompressionRatioComponent,53,47,price,,agitation,none (no direction),0,,,,one rule,width of a short stretch of bars against a longer base: narrow or wide
 DonchianBreakoutComponent,47,5,price,source=high_low:+price,level,by sign,+1,,,,one rule,where the close sits in its recent channel (not a breakout event)
 CloseLocationInRangeComponent,45,69,price,,level,by sign,+1,reference=high:-1,,,one rule,where the close sits in the bar's range (1 at the high)
-MovingAverageDistanceComponent,38,24,price,,move,by sign,+1,,,,one rule,distance of the close from its moving average
+MovingAverageDistanceComponent,38,24,price,,move,by sign,+1,form=proximity:-1,,,one rule,distance of the close from its moving average
 PriceEvolutionOnPeriodComponent,32,97,price,,move,by sign,+1,,,,one rule,percent change of the close over a window
 BreakoutInMeanRangesComponent,27,3,price,,break,by sign,+1,side=down|below:-1; side=up|above:+1,,breakout,one rule,"how far the close went beyond a recent high (or low), in average bar ranges"
 VolumeWeightedScaledReturnComponent,22,0,price + volume,,move,by sign,+1,,,,several rules combined,the bar's return in usual moves times its volume against average
@@ -37,7 +37,7 @@ IchimokuCloudSlopeComponent,7,10,price,,move,by sign,+1,,,,one rule,how the Ichi
 RsiMidlineAgeComponent,7,0,price,,move,by sign,+1,,,,one rule,"how long the RSI has stayed on its side of 50, signed"
 FailedBreakoutDepthComponent,6,1,price,source=high:+price,failed_break,reversal,0,,,failed breakout,one rule,how far the close fell back after breaking a recent high
 CloseOffMidRangeInUsualMovesComponent,6,0,price,,level,by sign,+1,,,,one rule,"the close against the bar's middle, in usual moves"
-FallCloseLocationComponent,6,0,price,,move,by sign,-1,,,,several rules combined,today's fall times how low the close sits in the bar
+FallCloseLocationComponent,6,0,price,,move,by sign,-1,side=up:+1,,,several rules combined,today's fall times how low the close sits in the bar
 IchimokuCloudWidthComponent,6,0,price,,agitation,none (no direction),0,,,,one rule,the thickness of the Ichimoku cloud
 RiseTimesRangeMultipleComponent,6,0,price,,move,by sign,+1,side=down|below:-1; side=up|above:+1,,,several rules combined,a rise times today's range against its average
 VolatilityRatioToAverageComponent,5,21,price,,agitation,none (no direction),0,,,,one rule,the swing now against its recent average
@@ -48,12 +48,12 @@ EfficiencyRatioRegimeComponent,4,26,price,,trend_strength,none (no direction),0,
 BarBodySizeComponent,4,17,price,,agitation,none (no direction),0,,,,one rule,the size of the bar's body
 MeanBarRangeRatioComponent,4,12,price,,agitation,none (no direction),0,,,,one rule,average bar range long against short
 DownStreakVolumeFadeComponent,4,7,price + volume,,move,by sign,-1,side=down|below:-1; side=up|above:+1,,,several rules combined,a down streak's length times how its volume fades
-ReclaimedPriorLowPierceDepthComponent,4,7,price,,failed_break,reversal,0,,,failed breakout,one rule,how far the low pierced a prior low before the close came back above it
+ReclaimedPriorLowPierceDepthComponent,4,7,price,,failed_break,reversal,0,base=mean_bar_range:-1,,failed breakout,one rule,how far the low pierced a prior low before the close came back above it
 VolatilityWeightedFallComponent,4,0,price,,move,by sign,-1,,,,several rules combined,today's fall times the swing
 IchimokuCloudPositionComponent,3,15,price,,level,by sign,+1,,,,one rule,where the close stands against the Ichimoku cloud
 MovingAverageAgeComponent,3,8,price,,move,by sign,+1,,,,one rule,how many bars the close has stayed above (+) or below (-) its average
 RecentToPriorVolatilityRatioComponent,3,6,price,,agitation,none (no direction),0,,,,one rule,the recent swing against the earlier one
-LowerWickComponent,3,4,price,,move,by sign,-1,,,,one rule,the bar's lower wick: an intrabar fall that was bought back
+LowerWickComponent,3,4,price,,move,by sign,-1,base_period=20:0;base_period=20&exclude_current=0:0,,,one rule,the bar's lower wick: an intrabar fall that was bought back
 PriorLowReclaimInRangeComponent,3,2,price,,failed_break,reversal,0,,,failed breakout,one rule,"how far the close came back above a pierced prior low, in the bar's range"
 ClosingRangeInUsualMovesComponent,3,0,price,,agitation,none (no direction),0,,,,one rule,"width of the recent closes, in usual moves"
 FailedBreakoutVolumeRatioComponent,3,0,price + volume,source=high:+price,failed_break,reversal,0,,,failed breakout,several rules combined,the volume of a breakout that failed
@@ -132,7 +132,7 @@ MacdHistogramCrossoverComponent,0,0,price,,move,by sign,+1,,,,one rule,on/off: t
 MacroTrendFilterComponent,0,0,price,,move,by sign,+1,,,,one rule,percent distance of the close from a long average
 MeanAbsReturnComponent,0,0,price,,agitation,none (no direction),0,,,,one rule,mean absolute return: the usual move
 NetMoveRangeAgeComponent,0,0,price,,move,by sign,+1,,,,one rule,"how long the path has been straight, signed"
-OpenRiseGivebackShareComponent,0,0,price,,move,by sign,-1,,,,one rule,how much of the intrabar rise was given back
+OpenRiseGivebackShareComponent,0,0,price,,move,by sign,-1,side=fall:+1,,,one rule,how much of the intrabar rise was given back
 PriceOverextensionHedgeComponent,0,0,price,,move,by sign,-1,,,,one rule,minus the z-score of the close against its average: grows after falls
 PriorSlideDiscountedScaledFallRangeMultipleComponent,0,0,price,,move,by sign,-1,,,,several rules combined,"a fall times the range multiple, discounted by an earlier slide"
 RSquaredRegimeComponent,0,0,price,,trend_strength,none (no direction),0,,,,one rule,"R-squared of a straight line through the closes: how straight the path is, no direction"
@@ -145,3 +145,23 @@ VarianceRatioComponent,0,0,price,,trend_strength,none (no direction),0,,,,one ru
 VolatilityRankedFallComponent,0,0,price,,move,by sign,-1,,,,several rules combined,today's fall in usual moves times the rank of today's swing
 VolumeExpansionHedgeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,on/off: up bars on below-average volume
 WhaleLargeTradeImbalanceComponent,0,0,trades and the order book,,flow,flow and liquidity,+1,,,,one rule,signed share of large trades' notional held for several bars (a trades feed)
+LowToAverageClosedShareComponent,0,0,price,,level,by sign,+1,cap=none&extreme=high&source=close:-1,,,one rule,"where the close sits between its 10-day low and its 200-day SMA, as the share of that gap closed, clipped to 0..1"
+VwapBelowProximityComponent,0,0,price + volume,,level,by sign,+1,,,,one rule,"the nearness, 0 to 1, of a close below its period-bar volume-weighted average close; 0 at or above it"
+CloseLocationTimesPriorDeclineComponent,0,0,price,,move,by sign,+1,,,,several rules combined,"the close's location from the bar's low times the 60-bar percent decline, 0 unless the window fell"
+NewHighGatedUpperWickVolumeComponent,0,0,price + volume,,failed_break,reversal,0,,,failed breakout,several rules combined,"the upper shadow of a new 20-bar-high bar in prior mean bar ranges, times its volume over the prior mean volume"
+HighAbovePriorHighComponent,0,0,price,,break,by sign,+1,,,breakout,one rule,the percent distance of bar t's high above (or below) the highest high of the prior period bars
+PullbackToAdvanceVolumeFadeComponent,0,0,price + volume,,volume,none (no direction),0,,,,one rule,log of the mean volume of the advance into the recent 10-bar high over the mean volume of the pullback bars since it
+LargestScaledRiseInWindowComponent,0,0,price,,move,by sign,+1,base=percent&side=down:-1,,,one rule,"the largest one-bar rise of the last period bars, divided by the std of the last vol_period one-bar returns"
+BelowAverageAgitatedAgeComponent,0,0,price,,level,by sign,-1,,,,several rules combined,"the number of bars the close has stayed below its SMA while the return swing stayed above its past median, minus an offset"
+ScaledFallTimesPriorDeclineComponent,0,0,price,,move,by sign,-1,,,,several rules combined,the day's fall in usual one-bar moves times (1 + the prior decline_period-bar fall into t-1 in usual decline_period-bar moves)
+BarFallInWindowRangeComponent,0,0,price,,move,by sign,-1,,,,one rule,"bar t's closing fall divided by the high-low range of the last period bars, bar t included"
+CloseBelowHighExcessOverUsualComponent,0,0,price,,level,by sign,-1,,,,one rule,"the day's high-to-close distance in 20-bar mean ranges, divided by its mean over the prior 60 bars, minus 1"
+PriorLowRetestVolumeShrinkComponent,0,0,price + volume,,level_nodir,none (no direction),0,,,support and resistance,several rules combined,"the log shrink of bar t's volume against the volume of the prior 30-bar low's bar, times the close's nearness to that low, gated off more than band percent below it"
+PriorLowBarVolumeRatioComponent,0,0,price + volume,,volume,none (no direction),0,,,support and resistance,one rule,"the volume of the bar that made the prior period-bar low, in multiples of that bar's prior mean volume"
+PriorLowVolumeRatioRetestNearnessComponent,0,0,price + volume,,level_nodir,none (no direction),0,,,support and resistance,several rules combined,"the prior 30-bar low's bar volume over its 20-bar mean (low bar included), times the close's nearness to that low, 0 beyond a band below it"
+CloseRankInWindowComponent,0,0,price,,level,by sign,+1,,,,one rule,1 minus the share of the prior period closes lying strictly above today's close: the close's rank in its recent past
+ClimaxVolumeFadeComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,"log fade of volume since the largest prior-mean volume climax of the last few bars, gated by its climax multiple and by the closes holding the climax bar's low"
+LargestVolumeRatioInWindowComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"the largest volume of the last window bars, each in multiples of the mean volume of the base_period bars before it"
+ClimaxLowHoldMarginComponent,0,0,price + volume,,level,by sign,+1,,,support and resistance,several rules combined,"how far the lowest low since the window's heaviest-volume bar holds above that bar's low, 0 once broken"
+ClimaxVolumeNormalisationSpeedComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"1 / (1 + bars from the recent volume climax until a bar's volume is at or under its prior 20-bar mean), 0 while not yet back"
+BarsSinceLowComponent,0,0,price,,break,by sign,-1,,,breakout,one rule,"bars since the lowest low of the last period bars, counted down from max_bars: largest on a fresh period-bar low"

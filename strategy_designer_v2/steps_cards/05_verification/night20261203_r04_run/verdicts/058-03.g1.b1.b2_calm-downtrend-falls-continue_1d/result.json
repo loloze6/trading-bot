@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess return on forecast (cases: forecast<0, falling calm, 3-bar grid)",
+    "value": 0.0003929733925162339,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.176122100510681
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passing; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean short-side excess return, -(excess), above 0",
+    "value": 0.0028388805977192914,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 1027,
+    "distinct days": 375
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "The situation is a negative raw 5-day return (fall5 last_history_value, recomputed from closes where missing) with a short forecast; cases are grid bars (positions 0,3,6,... of each window) with forecast<0 and regime_trend=='falling' and regime_agitation=='calm' and a 3-bar forward return inside the window; the coin's mean 3-bar return is taken over all grid bars of all its windows; distinct days are UTC calendar dates of the case bars; the slope t is the ordinary OLS slope t of excess on forecast; the plan's 'fewer than the minimum counts' is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3224,
+    "in_regime": 3224,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.176 (not below 1), 1027 cases (30 needed)",
+    "t_in_idea_direction": 1.176122100510681,
+    "cases": 1027
+  }
+}

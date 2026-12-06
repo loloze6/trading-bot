@@ -6,20 +6,20 @@ status: profitable enough
 ---
 | Measure | Value | Rule | Passed |
 |---|---|---|---|
-| Sharpe | 1.05 | above 0 | yes |
-| Sharpe minus holding's Sharpe | 0.8715 | above 0 | yes |
-| Lowest Sharpe, one window left out | 0.8492 | above 0 | yes |
-| Calmar | 1.634 | above 0.75 | yes |
-| Trades per day | 0.3671 | at least 0.01 | yes |
+| Sharpe | 0.8882 | above 0 | yes |
+| Sharpe minus holding's Sharpe | 0.5985 | above 0 | yes |
+| Lowest Sharpe, one window left out | 0.6957 | above 0 | yes |
+| Calmar | 1.147 | above 0.75 | yes |
+| Trades per day | 0.3531 | at least 0.01 | yes |
 
 | Informative measure | Value |
 |---|---|
-| Daily standard deviation | 2.949 % |
-| Yearly return | +54.7 % (over 4.3 years) |
-| Days in a position | 96 % of the days of the regime |
-| Mean daily return, on days in a position | 16.95 bps |
+| Daily standard deviation | 2.798 % |
+| Yearly return | +39.8 % (over 5.04 years) |
+| Days in a position | 94 % of the days of the regime |
+| Mean daily return, on days in a position | 13.80 bps |
 | Days of the regime | 12 % of the coins' days |
-| Periods of the regime | 194 |
+| Periods of the regime | 263 |
 
 - Decided by: every measure passed
 Record: `steps_cards/04_backtest/replay_night9_chopmonth_run/common/backtests/067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d`

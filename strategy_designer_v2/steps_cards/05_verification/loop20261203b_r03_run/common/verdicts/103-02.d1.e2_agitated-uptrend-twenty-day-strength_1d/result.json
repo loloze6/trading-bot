@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-bar forward return on forecast (regime grid bars, zeros included)",
+    "value": 0.00223358938864648,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.0743013175282394
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check, >= 30 forecast>0 cases); reject: slope < 0 with t <= -2 (>= 30 forecast>0 cases)"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of forecast>0 grid cases > 0",
+    "value": 0.011138818672556908,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 552,
+    "grid cases with forecast > 0": 317
+  },
+  "decided_by": "Positive slope with t >= 2, mean excess return of forecast>0 cases above 0, and at least 30 such cases.",
+  "reading": "Situation = raw scaled 20-day return > 0 (long side), falling back to the in-window 20-bar return sign where the raw value is unrecorded; grid = rows 0,10,20,... of each window with a full 10-bar forward return; regime = regime_trend 'rising' and regime_agitation 'agitated'; normal drift = mean of the coin's non-overlapping 10-bar grid returns over all its windows; slope t = ordinary OLS t; fewer than 30 forecast>0 cases is reported as 'not observable' per the minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 3229,
+    "in_regime": 3229,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

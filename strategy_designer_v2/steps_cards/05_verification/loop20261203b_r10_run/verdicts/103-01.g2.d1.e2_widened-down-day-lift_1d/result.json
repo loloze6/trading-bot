@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x 2-bar excess return over holding, on cases (forecast > 0) of the 2-bar grid",
+    "value": 0.005929954387027422,
+    "statistic": {
+      "name": "t of the mean, cases summed per day (day-clustered)",
+      "value": 0.7912502741025049
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and upper-minus-lower > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return (split at median forecast)",
+    "value": -0.006153225147245703,
+    "passed": false
+  },
+  "counts": {
+    "cases": 273,
+    "distinct days carrying cases": 184
+  },
+  "decided_by": "The main t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.791 (below 1), 184 cases (30 needed).",
+  "reading": "Holding is each coin's mean 2-bar return on the same non-overlapping grid over all its windows; the split puts cases strictly above the median forecast in the upper half and strictly below in the lower half (ties excluded); a day is the UTC date of the case bar.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 559,
+    "in_regime": 559,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.791 (below 1), 184 cases (30 needed)",
+    "t_in_idea_direction": 0.7912502741025049,
+    "cases": 184
+  }
+}

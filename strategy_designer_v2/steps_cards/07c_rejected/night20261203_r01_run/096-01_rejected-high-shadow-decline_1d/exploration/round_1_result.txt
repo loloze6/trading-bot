@@ -1,0 +1,70 @@
+## by group and horizon (u = return minus drift, + = rises)
+                            n    mean_u%         t   days
+all_RA_h1              1399.0  -0.001227 -0.004755  818.0
+rejected_h1              58.0   1.163613  1.824448   53.0
+newhigh_closehigh_h1    156.0   0.389803  0.781538  125.0
+allnewhigh_h1           214.0   0.599527  1.409865  161.0
+all_RA_h3               475.0   0.036523  0.050576  283.0
+rejected_h3              52.0   3.983844  1.791584   48.0
+newhigh_closehigh_h3    103.0   2.209369  1.844180   88.0
+allnewhigh_h3           120.0   1.952408  1.887404  101.0
+all_RA_h5               291.0   0.035241  0.030875  178.0
+rejected_h5              52.0   4.237017  1.605963   47.0
+newhigh_closehigh_h5     76.0   3.495175  1.785955   65.0
+allnewhigh_h5            95.0   3.415318  1.893115   79.0
+all_RA_h10              153.0   0.577893  0.225698   98.0
+rejected_h10             41.0  10.590478  1.811100   36.0
+newhigh_closehigh_h10    55.0   8.258934  2.002913   48.0
+allnewhigh_h10           65.0   7.665170  2.174464   55.0
+
+## rejected by shadow / volume tercile
+                   n   mean_u%         t  days
+shadow_low_h3   17.0 -0.167225 -0.075214  17.0
+vol_low_h3      17.0  2.540795  0.900187  17.0
+shadow_low_h5   18.0 -0.285914 -0.092199  18.0
+vol_low_h5      17.0  1.289876  0.330908  17.0
+shadow_mid_h3   18.0  5.646343  1.072772  17.0
+vol_mid_h3      18.0  7.477838  1.405011  17.0
+shadow_mid_h5   17.0  4.166117  0.747284  16.0
+vol_mid_h5      19.0  5.949769  1.084697  17.0
+shadow_high_h3  20.0  5.266148  2.080419  19.0
+vol_high_h3     19.0  0.639705  0.395106  19.0
+shadow_high_h5  19.0  8.443569  2.488804  18.0
+vol_high_h5     18.0  4.350646  1.515015  18.0
+
+## all new highs in RA by close location / volume
+                      n   mean_u%         t  days
+loc_q1low_h3       49.0  4.194724  1.830296  45.0
+loc_q2_h3          46.0  1.456978  0.810614  43.0
+loc_q3_h3          46.0  1.007519  0.850462  41.0
+loc_q4high_h3      45.0  3.094770  1.740393  41.0
+allNH_vol_low_h3   51.0  1.783193  1.487554  50.0
+allNH_vol_mid_h3   54.0  3.334105  1.968487  47.0
+allNH_vol_high_h3  54.0  1.334758  0.898966  52.0
+
+## by coin / year
+                     n    mean_u%         t   days
+rej_BTCUSD_h3     20.0   3.366266  1.490900   20.0
+rej_ETHUSD_h3     11.0  -0.286728 -0.098981   11.0
+rej_XMRUSD_h3     11.0   3.247243  1.777769   11.0
+rej_XRPUSD_h3      4.0  29.102021  1.549851    4.0
+rej_ZECUSD_h3      6.0  -1.523194 -0.306750    6.0
+rej_2017_h3       14.0   2.323963  0.842245   14.0
+rej_2019_h3        2.0        NaN       NaN    0.0
+rej_2020_h3        7.0  -0.013195 -0.004660    7.0
+rej_2021_h3       29.0   5.288975  1.482205   25.0
+allRA_BTCUSD_h3  213.0   0.095652  0.168749  213.0
+allRA_ETHUSD_h3   88.0   1.048548  1.153300   88.0
+allRA_XMRUSD_h3   67.0  -0.230164 -0.187970   67.0
+allRA_XRPUSD_h3   45.0  -1.077752 -0.431588   45.0
+allRA_ZECUSD_h3   62.0  -0.506097 -0.326668   62.0
+
+## spearman rejected: shadow vs u3, volr vs u3, n
+shadow_u3         0.269445
+volr_u3           0.001426
+n_overlapping    57.000000
+
+## spearman all RA new highs: shadow, loc vs u3
+shadow_u3      0.059291
+loc_u3        -0.045531
+n            209.000000

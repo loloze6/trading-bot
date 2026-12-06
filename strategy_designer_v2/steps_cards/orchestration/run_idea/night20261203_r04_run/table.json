@@ -1,0 +1,1608 @@
+[
+  {
+    "idea": "096-01_close-near-mean-from-below",
+    "backtest": "096-01_close-near-mean-from-below_1d",
+    "parent": null,
+    "cost": 0.8755,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.a": "no ideas: The idea could not be observed because the config's short-only cap zeroes its graded component, which leaves 0 stronger-half cases; the data is not the cause. The plan needs 30 cases per half (60 in total) and the data already gave 1,146 grid cases on 12 coins. More coins, folds or another bar size (of the brief's coins only BTC, ADA, XMR, AAVE, DOGE, XRP, INJ and LTC are available) would still give 0 stronger-half cases until step 3 rebuilds the forecast so that closeness to the mean grades the short."
+    },
+    "finished_at": "2026-12-03T00:09:07Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1217,
+        "seconds": 47.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 357.3
+      },
+      "step5_verdict": {
+        "usd": 0.1781,
+        "seconds": 33.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.5757,
+        "seconds": 73.0
+      }
+    }
+  },
+  {
+    "idea": "060-02_falling-calm-low-to-close-fade",
+    "backtest": "060-02_falling-calm-low-to-close-fade_1d",
+    "parent": null,
+    "cost": 0.6741,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.15)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "060-02.c1_close-location-next-day-fade"
+    },
+    "finished_at": "2026-12-03T00:17:42Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0975,
+        "seconds": 30.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 383.5
+      },
+      "step5_verdict": {
+        "usd": 0.174,
+        "seconds": 31.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.4026,
+        "seconds": 66.3
+      }
+    }
+  },
+  {
+    "idea": "086-02_down-up-volume-ratio-drift",
+    "backtest": "086-02_down-up-volume-ratio-drift_1d",
+    "parent": null,
+    "cost": 0.6366,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "flow and liquidity",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+1.11)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "086-02.c1_heavy-up-day-volume-fails, 086-02.c2_up-volume-skew-ten-day-fall"
+    },
+    "finished_at": "2026-12-03T00:26:31Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0745,
+        "seconds": 21.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 402.3
+      },
+      "step5_verdict": {
+        "usd": 0.189,
+        "seconds": 37.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.3731,
+        "seconds": 63.8
+      }
+    }
+  },
+  {
+    "idea": "032-02.b1_calm-fall-depth-more-coins",
+    "backtest": "032-02.b1_calm-fall-depth-more-coins_1d",
+    "parent": "032-02_calm-fall-below-high-continues",
+    "cost": 1.0624,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (-1.80)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "no ideas: The theme's effect is not in the data. With all available coins and folds already used, the depth effect disappears within each coin (F3), is not graded across quintiles (F2), changes sign between coins (F4), and is no stronger in falling calm than in other calm regimes (F5). No narrower case or horizon shows it clearly (F6).",
+      "7.g": "032-02.b1.g1_aged-calm-decline-continues"
+    },
+    "finished_at": "2026-12-03T00:35:38Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0741,
+        "seconds": 21.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 383.4
+      },
+      "step5_verdict": {
+        "usd": 0.1909,
+        "seconds": 39.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.3737,
+        "seconds": 60.4
+      },
+      "step7_7.g": {
+        "usd": 0.4237,
+        "seconds": 70.7
+      }
+    }
+  },
+  {
+    "idea": "040-01.b1_calm-downtrend-falls-more-coins",
+    "backtest": "040-01.b1_calm-downtrend-falls-more-coins_1d",
+    "parent": "040-01_falling-calm-scaled-fall-continuation",
+    "cost": 1.0188,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.15)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "040-01.b1.c1_calm-downtrend-falls-five-days",
+      "7.g": "no ideas: In falling calm markets, every angle I examined was flat or failed once the cases of one day were taken together and the years were split. That covers the scaled fall, the day's shape, width, volume, swing, drawdown, regime age, weekday, year and coin, so no pattern stands out enough to propose; the best candidate, regime age, has a day-clustered t of 1.62 and reverses in three of eight windows."
+    },
+    "finished_at": "2026-12-03T00:44:30Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0789,
+        "seconds": 21.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 411.5
+      },
+      "step5_verdict": {
+        "usd": 0.1692,
+        "seconds": 30.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3929,
+        "seconds": 57.4
+      },
+      "step7_7.c": {
+        "usd": 0.3778,
+        "seconds": 64.2
+      }
+    }
+  },
+  {
+    "idea": "040-02.b1_calm-downtrend-falls-continue-all-coins",
+    "backtest": "040-02.b1_calm-downtrend-falls-continue-all-coins_1d",
+    "parent": "040-02_falling-calm-range-scaled-continuation",
+    "cost": 1.177,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.15)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.c": "040-02.b1.c1_calm-downtrend-falls-five-days",
+      "7.g": "no ideas: Across about fifteen bar measures, four horizons, the regime's age, weekdays, years, coins and the book's extreme days, no pattern in falling calm short cases reaches a t that stands out from the many angles tried: the best are t 2.17 for regime age, which falls to 1.51 once spells cut by their window's start are removed, and t 1.88 for drawdown depth. Each case's move is also small against the 0.32 % cost of a trade."
+    },
+    "finished_at": "2026-12-03T00:53:13Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0786,
+        "seconds": 22.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 387.5
+      },
+      "step5_verdict": {
+        "usd": 0.1855,
+        "seconds": 36.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3929,
+        "seconds": 64.6
+      },
+      "step7_7.g": {
+        "usd": 0.52,
+        "seconds": 73.5
+      }
+    }
+  },
+  {
+    "idea": "050-01.b1_calm-downtrend-fall-continuation-more-coins",
+    "backtest": "050-01.b1_calm-downtrend-fall-continuation-more-coins_1d",
+    "parent": "050-01_falling-calm-scaled-week-fall-continuation",
+    "cost": 1.0747,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.14)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.b": "050-01.b1.b1_large-calm-downtrend-falls-continue",
+      "7.g": "no ideas: I examined 10 bar features in quintiles at 3 and 7 days, weekday, coin, window, and graded slopes split by period and by coin, which is about 35 angles. No pattern in falling calm shorts reaches a t that stands out at that number of looks. The best one, the regime's age (F3), is t 1.62 overall and holds in only one half of the windows. It would also largely repeat the calm-decline-depth and long-run-break shorts the map already holds in falling calm."
+    },
+    "finished_at": "2026-12-03T01:01:55Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0836,
+        "seconds": 24.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 391.4
+      },
+      "step5_verdict": {
+        "usd": 0.1727,
+        "seconds": 29.9
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.3613,
+        "seconds": 54.6
+      },
+      "step7_7.g": {
+        "usd": 0.4571,
+        "seconds": 71.8
+      }
+    }
+  },
+  {
+    "idea": "050-01.b1.b1_large-calm-downtrend-falls-continue",
+    "backtest": "050-01.b1.b1_large-calm-downtrend-falls-continue_1d",
+    "parent": "050-01.b1_calm-downtrend-fall-continuation-more-coins",
+    "cost": 0.9058,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.49)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.b": "050-01.b1.b1.b1_calm-downtrend-falls-more-coins",
+      "7.g": "050-01.b1.b1.g1_calm-downtrend-sharp-fall-continuation"
+    },
+    "finished_at": "2026-12-03T01:11:01Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1005,
+        "seconds": 34.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 403.6
+      },
+      "step5_verdict": {
+        "usd": 0.2004,
+        "seconds": 42.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.2275,
+        "seconds": 36.7
+      },
+      "step7_7.g": {
+        "usd": 0.3774,
+        "seconds": 61.3
+      }
+    }
+  },
+  {
+    "idea": "096-02_rally-share-of-gap-fades",
+    "backtest": "096-02_rally-share-of-gap-fades_1d",
+    "parent": null,
+    "cost": 1.8232,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+1.35)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "096-02.c1_weak-rally-keeps-falling, 096-02.c2_calm-decline-momentum-continues"
+    },
+    "finished_at": "2026-12-03T01:26:59Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.0945,
+        "seconds": 34.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 438.1
+      },
+      "step5_verdict": {
+        "usd": 0.1686,
+        "seconds": 31.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.5601,
+        "seconds": 96.7
+      }
+    }
+  },
+  {
+    "idea": "096-03_close-near-holders-cost",
+    "backtest": "096-03_close-near-holders-cost_1d",
+    "parent": null,
+    "cost": 1.0777,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.72)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "096-03.c1_deep-below-cost-keeps-falling, 096-03.c2_deep-below-rally-fades",
+      "7.g": "no ideas: Nothing stood out from chance in falling calm markets for shorts. The tested VWAP closeness has no grading (F1), the one candidate pattern vanishes on other grid offsets and horizons and sits in a single stretch of years (F2, F3), and no other angle passes the bar that this many looks require (F5)."
+    },
+    "finished_at": "2026-12-03T01:35:41Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1351,
+        "seconds": 34.099999999999994
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 402.1
+      },
+      "step5_verdict": {
+        "usd": 0.1677,
+        "seconds": 29.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.3795,
+        "seconds": 61.1
+      },
+      "step7_7.c": {
+        "usd": 0.3954,
+        "seconds": 64.1
+      }
+    }
+  },
+  {
+    "idea": "032-02.g1_calm-decline-fourteen-day-continuation",
+    "backtest": "032-02.g1_calm-decline-fourteen-day-continuation_1d",
+    "parent": "032-02_calm-fall-below-high-continues",
+    "cost": 1.028,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.79)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "032-02.g1.c1_calm-decline-three-day-continuation, 032-02.g1.c2_aged-calm-decline-keeps-falling",
+      "7.g": "032-02.g1.g1_calm-decline-down-day-persistence"
+    },
+    "finished_at": "2026-12-03T01:45:01Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.072,
+        "seconds": 21.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 436.9
+      },
+      "step5_verdict": {
+        "usd": 0.1805,
+        "seconds": 34.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3959,
+        "seconds": 62.8
+      },
+      "step7_7.g": {
+        "usd": 0.3796,
+        "seconds": 63.0
+      }
+    }
+  },
+  {
+    "idea": "040-02.g1_calm-downtrend-falls-persist",
+    "backtest": "040-02.g1_calm-downtrend-falls-persist_1d",
+    "parent": "040-02_falling-calm-range-scaled-continuation",
+    "cost": 1.0406,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.15)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "040-02.g1.c1_swing-scaled-falls-continue-five-days",
+      "7.g": "no ideas: In falling calm markets, neither the scaled fall (F2) nor any of the 12 other angles grades what follows (F4, F5). The best candidate, the count of down days (F3), reaches a Welch t of 2.47 among 13 angles, under a multiple-testing bar near 2.9, and the book's gain sits in two windows (F1), so no pattern stands out enough to support an idea."
+    },
+    "finished_at": "2026-12-03T01:53:55Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.088,
+        "seconds": 26.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 400.1
+      },
+      "step5_verdict": {
+        "usd": 0.1775,
+        "seconds": 36.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3632,
+        "seconds": 59.1
+      },
+      "step7_7.c": {
+        "usd": 0.4119,
+        "seconds": 66.6
+      }
+    }
+  },
+  {
+    "idea": "064-01_falling-calm-stretch-keeps-falling",
+    "backtest": "064-01_falling-calm-stretch-keeps-falling_1d",
+    "parent": null,
+    "cost": 1.0185,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.80)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "064-01.c1_calm-stretch-falls-ten-days, 064-01.c2_calm-swing-scaled-fall-continues",
+      "7.g": "no ideas: I looked at 12 features of the bars, 2 horizons, weekdays, coins, windows and the period's age. None stood out once the cases of one day were taken together: the best was a 5-day fall continuing, at t -1.86, which disappears over 10 days. So no pattern here is strong enough to support an idea in falling calm markets on the short side."
+    },
+    "finished_at": "2026-12-03T02:03:05Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0831,
+        "seconds": 25.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 417.2
+      },
+      "step5_verdict": {
+        "usd": 0.1812,
+        "seconds": 35.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3532,
+        "seconds": 55.3
+      },
+      "step7_7.c": {
+        "usd": 0.401,
+        "seconds": 67.7
+      }
+    }
+  },
+  {
+    "idea": "081-01_falling-calm-high-close-fade",
+    "backtest": "081-01_falling-calm-high-close-fade_1d",
+    "parent": null,
+    "cost": 1.2999,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.33)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "081-01.c1_calm-downtrend-week-drop-high-close-fade, 081-01.c2_calm-downtrend-two-week-drop-fade",
+      "7.g": "no ideas: No pattern stands out from chance: the brief's close-location and decline-depth gradients do not hold, the one graded pattern (5-day fall continuation, p 0.04 after about 40 angles) repeats an idea the map already holds in falling calm short, and the regime's next-day move changes sign from year to year."
+    },
+    "finished_at": "2026-12-03T02:12:49Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.084,
+        "seconds": 25.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 415.0
+      },
+      "step5_verdict": {
+        "usd": 0.1781,
+        "seconds": 34.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3913,
+        "seconds": 60.9
+      },
+      "step7_7.c": {
+        "usd": 0.6465,
+        "seconds": 105.3
+      }
+    }
+  },
+  {
+    "idea": "075-02_falling-calm-down-stretch-falls",
+    "backtest": "075-02_falling-calm-down-stretch-falls_1d",
+    "parent": null,
+    "cost": 1.3909,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 240,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.13)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "075-02.c1_falling-calm-stretch-twenty-day-fall, 075-02.c2_falling-calm-five-day-fall-continues",
+      "7.g": "no ideas: Across about 35 angles on falling calm bars, nothing stands out from chance. The stretch does not grade the 10-day move, the only strong short-horizon pattern (the scaled 2-day fall) does not survive a shift of the grid's starting bar, and the remaining differences change sign across windows and years."
+    },
+    "finished_at": "2026-12-03T02:23:20Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0977,
+        "seconds": 31.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 434.5
+      },
+      "step5_verdict": {
+        "usd": 0.1875,
+        "seconds": 36.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.4565,
+        "seconds": 65.2
+      },
+      "step7_7.c": {
+        "usd": 0.6492,
+        "seconds": 124.3
+      }
+    }
+  },
+  {
+    "idea": "081-02_falling-calm-decline-depth-high-close-fade",
+    "backtest": "081-02_falling-calm-decline-depth-high-close-fade_1d",
+    "parent": null,
+    "cost": 1.276,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.10)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "081-02.c1_calm-downtrend-10-day-fade, 081-02.c2_calm-downtrend-5-day-fade",
+      "7.g": "no ideas: In falling calm markets, neither the close's place in the day's range nor the depth of the decline grades the next days' fall (F1, F2). The only cells that stand out are isolated and non-monotonic, or repeat strategies already held in falling calm short (F3, F4, F6). They were found among about 80 cells read by close location, 1-, 5-, 20- and 60-day returns, volatility, relative range, body, volume, distance from the 20-day high, weekday, window and coin."
+    },
+    "finished_at": "2026-12-03T02:33:04Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0926,
+        "seconds": 29.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 408.4
+      },
+      "step5_verdict": {
+        "usd": 0.1788,
+        "seconds": 34.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.3574,
+        "seconds": 51.5
+      },
+      "step7_7.c": {
+        "usd": 0.6472,
+        "seconds": 107.5
+      }
+    }
+  },
+  {
+    "idea": "050-01.b1.b1.b1_calm-downtrend-falls-more-coins",
+    "backtest": "050-01.b1.b1.b1_calm-downtrend-falls-more-coins_1d",
+    "parent": "050-01.b1.b1_large-calm-downtrend-falls-continue",
+    "cost": 1.0667,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.29)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.c": "050-01.b1.b1.b1.c1_calm-downtrend-sharp-fall-continuation, 050-01.b1.b1.b1.c2_calm-downtrend-weekly-fall-shorter",
+      "7.g": "050-01.b1.b1.b1.g1_calm-downtrend-three-day-falls"
+    },
+    "finished_at": "2026-12-03T02:42:58Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0911,
+        "seconds": 28.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 430.1
+      },
+      "step5_verdict": {
+        "usd": 0.1828,
+        "seconds": 34.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.374,
+        "seconds": 59.1
+      },
+      "step7_7.c": {
+        "usd": 0.4188,
+        "seconds": 71.6
+      }
+    }
+  },
+  {
+    "idea": "081-03_falling-calm-depth-times-high-close-fade",
+    "backtest": "081-03_falling-calm-depth-times-high-close-fade_1d",
+    "parent": null,
+    "cost": 2.1709,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.12)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "081-03.c1_calm-downtrend-strong-up-close-fade, 081-03.c2_calm-downtrend-high-close-fade",
+      "7.g": "no ideas: Over about sixty cells looked at in falling calm markets (forecast inputs, 1-, 5-, 20- and 60-day returns, range, volume, weekday, coin, year, 1- and 3-day horizons, and the book's best and worst days), no pattern stood out from chance: the best graded slope, a 5-day fall continuing over 3 days, has t -1.69 and flips sign across coins and years (F4, F5)."
+    },
+    "finished_at": "2026-12-03T02:55:39Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.1440000000000001,
+        "seconds": 52.900000000000006
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 413.5
+      },
+      "step5_verdict": {
+        "usd": 0.1821,
+        "seconds": 34.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3947,
+        "seconds": 61.4
+      },
+      "step7_7.c": {
+        "usd": 0.4501,
+        "seconds": 85.7
+      }
+    }
+  },
+  {
+    "idea": "059-01.b2.b1_falling-calm-decline-more-coins",
+    "backtest": "059-01.b2.b1_falling-calm-decline-more-coins_1d",
+    "parent": "059-01.b2_falling-calm-decline-continues",
+    "cost": 1.2146,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.17)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "059-01.b2.b1.c1_falling-calm-5-day-slide-continues, 059-01.b2.b1.c2_falling-calm-3-day-drop-continues",
+      "7.g": "059-01.b2.b1.g1_calm-downtrend-sharp-leg-continues"
+    },
+    "finished_at": "2026-12-03T03:05:42Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0782,
+        "seconds": 21.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 462.8
+      },
+      "step5_verdict": {
+        "usd": 0.1703,
+        "seconds": 29.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.3917,
+        "seconds": 66.8
+      },
+      "step7_7.c": {
+        "usd": 0.5744,
+        "seconds": 84.1
+      }
+    }
+  },
+  {
+    "idea": "059-02.b1.b1_falling-calm-declines-more-coins",
+    "backtest": "059-02.b1.b1_falling-calm-declines-more-coins_1d",
+    "parent": "059-02.b1_falling-calm-declines-extend",
+    "cost": 1.0617,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.04)",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.c": "059-02.b1.b1.c1_falling-calm-depth-3-day-horizon, 059-02.b1.b1.c2_falling-calm-recent-slide-continues",
+      "7.g": "059-02.b1.b1.g1_aged-calm-decline-continues"
+    },
+    "finished_at": "2026-12-03T03:15:06Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0781,
+        "seconds": 22.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 432.4
+      },
+      "step5_verdict": {
+        "usd": 0.1794,
+        "seconds": 34.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.398,
+        "seconds": 61.4
+      },
+      "step7_7.c": {
+        "usd": 0.4062,
+        "seconds": 70.5
+      }
+    }
+  },
+  {
+    "idea": "058-03.g1.b1.b2_calm-downtrend-falls-continue",
+    "backtest": "058-03.g1.b1.b2_calm-downtrend-falls-continue_1d",
+    "parent": "058-03.g1.b1_calm-downtrend-weekly-continuation-more-coins",
+    "cost": 1.2241,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.18)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "no ideas: The theme's effect is not in the data. The continuation of calm-downtrend falls rests on a single year (F3), shows on no stable horizon or lookback (F4), runs against the brief's volume claim (F5), and is too small to cover a trade's cost (F1). No amended idea on the theme has a part of the data where it clearly shows, and no further data is available for the idea as tested (F2).",
+      "7.g": "no ideas: Every pattern I tested in falling calm markets on the short side (13 bar features at 3 horizons, volume against fall depth, weekdays, windows and years) stays within what chance gives over that many looks: the largest t is -1.99 (F1, F2). The tested continuation is about a third of one trade's cost (F3). The book's gain is one 2018 bear stretch, not a repeating pattern (F5)."
+    },
+    "finished_at": "2026-12-03T03:24:32Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0753,
+        "seconds": 21.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 423.5
+      },
+      "step5_verdict": {
+        "usd": 0.1731,
+        "seconds": 31.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3988,
+        "seconds": 69.4
+      },
+      "step7_7.b": {
+        "usd": 0.5769,
+        "seconds": 84.4
+      }
+    }
+  },
+  {
+    "idea": "059-02.b1.b2_falling-calm-declines-three-days",
+    "backtest": "059-02.b1.b2_falling-calm-declines-three-days_1d",
+    "parent": "059-02.b1_falling-calm-declines-extend",
+    "cost": 1.2409,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 72,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.82)",
+    "step6": "not profitable enough (failed: Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "059-02.b1.b2.c1_falling-calm-depth-ten-days, 059-02.b1.b2.c2_two-week-decline-ten-days",
+      "7.g": "059-02.b1.b2.g1_aged-calm-decline-continues"
+    },
+    "finished_at": "2026-12-03T03:34:10Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0769,
+        "seconds": 21.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 412.8
+      },
+      "step5_verdict": {
+        "usd": 0.1864,
+        "seconds": 37.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.3708,
+        "seconds": 58.2
+      },
+      "step7_7.c": {
+        "usd": 0.6068,
+        "seconds": 101.5
+      }
+    }
+  },
+  {
+    "idea": "074-01.b1.g2.d1_calm-downtrend-relief-fade-week",
+    "backtest": "074-01.b1.g2.d1_calm-downtrend-relief-fade-week_1d",
+    "parent": "074-01.b1.g2_calm-downtrend-relief-fade",
+    "cost": 1.3474,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.18)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "074-01.b1.g2.d1.c1_deep-slide-relief-fade-three-days, 074-01.b1.g2.d1.c2_steep-slide-relief-fade",
+      "7.g": "0 ideas, 1 discoveries (3 explorations)"
+    },
+    "finished_at": "2026-12-03T03:44:22Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1219,
+        "seconds": 45.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 433.3
+      },
+      "step5_verdict": {
+        "usd": 0.2059,
+        "seconds": 43.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.4223,
+        "seconds": 68.0
+      },
+      "step7_7.g": {
+        "usd": 0.5973,
+        "seconds": 86.3
+      }
+    }
+  }
+]

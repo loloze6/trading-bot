@@ -50,7 +50,9 @@ venv; a helper with no `--python` (`select_next`, `combine`, a step by hand) is 
   compared file by file, the allowed differences named), and what it changes elsewhere. Standing go (operator,
   2026-11-17): a component the `components` step builds, its standard checks and its proof passed, may be added on the
   working branch; merging it into master stays the operator's go, with its build record (`components/builds/`).
-- **Never merge into the working branch while a loop runs on it.**
+- **Never merge into the working branch while a loop runs on it, except through the loop's conductor:** a finished
+  run, or a branch the operator approved (`conductor.py approve`, `orchestration/research_loop/card.md` rule 11;
+  the operator, 2026-12-04).
 
 ## How we work (the operator's rules)
 **Business first, then simple**

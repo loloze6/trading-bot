@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess return on fall depth (-post_pipeline_value of fall14)",
+    "value": 0.000436914147848806,
+    "statistic": {
+      "name": "OLS t, clustered by day",
+      "value": 0.7903012269839422
+    },
+    "threshold": "confirm: slope < 0 with day-clustered t <= -2 and supporting check passes; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean short-signed excess 3-bar return > 0",
+    "value": 0.002790767967818866,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 1161,
+    "distinct days": 400
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -0.790 (below 1), 1161 cases (30 needed).",
+  "reading": "Situation check uses only the 14-bar fall (raw fall14 < 0) on the short side, the regime being checked by code; cases are grid bars (positions 0,3,6,... of each window) with forecast < 0 and regime_trend == 'falling' and regime_agitation == 'calm' and a close 3 bars later in the same window; the coin's mean 3-bar return is the mean over its grid returns of all windows; the t uses CR1 day-clustered standard errors (days = UTC dates); the plan's 'fewer than 30 cases or days' rule is applied as the minimum counts, giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 3512,
+    "in_regime": 3512,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.790 (below 1), 1161 cases (30 needed)",
+    "t_in_idea_direction": -0.7903012269839422,
+    "cases": 1161
+  }
+}

@@ -130,44 +130,8 @@
     "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
   },
   "data_quality": {
-    "gaps_detected": 20,
+    "gaps_detected": 16,
     "events": [
-      {
-        "symbol": "ZECUSD",
-        "timestamp": "2021-06-07 12:00:00",
-        "previous_timestamp": "2021-06-07 10:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 7200.0,
-        "bars_missing": 1,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "ZECUSD",
-        "timestamp": "2021-06-13 06:00:00",
-        "previous_timestamp": "2021-06-13 04:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 7200.0,
-        "bars_missing": 1,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "ZECUSD",
-        "timestamp": "2021-06-17 22:00:00",
-        "previous_timestamp": "2021-06-17 20:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 7200.0,
-        "bars_missing": 1,
-        "tier": "ignore"
-      },
-      {
-        "symbol": "ZECUSD",
-        "timestamp": "2021-06-18 07:00:00",
-        "previous_timestamp": "2021-06-18 05:00:00",
-        "expected_step_seconds": 3600,
-        "actual_delta_seconds": 7200.0,
-        "bars_missing": 1,
-        "tier": "ignore"
-      },
       {
         "symbol": "ZECUSD",
         "timestamp": "2021-07-03 14:00:00",

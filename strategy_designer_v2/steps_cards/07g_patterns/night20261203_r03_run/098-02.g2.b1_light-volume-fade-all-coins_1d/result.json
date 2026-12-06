@@ -1,0 +1,51 @@
+{
+  "line": "7.g",
+  "backtest": "098-02.g2.b1_light-volume-fade-all-coins_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4131539,
+  "findings": {
+    "F1": "In rising calm bars (933 bars, 458 cases on the 2-day grid over 268 days), the day's close location in its range predicts the next 2 days' return: slope \u22123.6 % per unit of location (t \u22123.31, t \u22122.60 with cases of one day taken together). Closes in the top quarter averaged \u22120.34 % over 2 days (146 cases), against +1.06 % for the rest (Welch t \u22122.43), with the regime's mean at +0.62 %.",
+    "F2": "The location effect lasts about 2 to 3 days and is gone within a week. At 1 day the slope is t \u22120.79. At 3 days it is \u22123.7 % (t \u22122.41, top quarter \u22120.63 % against +1.64 %, Welch t \u22122.74). At 5 days it is +2.2 % (t +0.71).",
+    "F3": "Most of the gradient comes from the low end. Two-day returns by close location were:",
+    "F4": "The effect holds broadly across coins and years. The slope is negative on all 5 coins (BTC t \u22121.85, ETH \u22121.42, ZEC \u22123.32), in all 4 years (2020 t \u22122.63, 2021 t \u22122.18), and in 6 of 7 windows with enough cases.",
+    "F5": "Light volume does not add the give-back the tested idea claimed. In a joint regression on location, range, volume and 1-day move, only location counts (t \u22122.75) and volume does not (t +1.26). Among closes above mid-range, light-volume days averaged \u22120.00 % against +0.68 % for heavy-volume days. That matches the book's failure: Sharpe \u22120.13, mean \u22122.41 bps a day in a position.",
+    "F6": "Among closes above mid-range, narrow days and days whose gain from open to close fills most of their range gave back; wide days and small-body days did not. By tertile:"
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, the higher a day closes in its own range, the lower the coin's return over the next three days, with the give-back largest for closes in the upper part of the range short of the very high.",
+      "consequence": "A trader in a calm uptrend should fade a strong close for about three days, not one or five, and needs no volume condition to do so.",
+      "name": "calm uptrend high close fade",
+      "from": "F1, F2, F4, F5",
+      "side": "short",
+      "regime": "rising calm",
+      "refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, a narrow day that closes near its high after rising from its open across most of its range is followed by a fall over the next two days, larger the narrower the day against its recent days and the more of its range its open-to-close gain covers.",
+      "consequence": "A trader should fade a quiet, steady push to the close in a calm uptrend, because a one-way day without range has no buyers left behind it.",
+      "name": "narrow full-body close giveback",
+      "from": "F1, F3, F6",
+      "side": "short",
+      "regime": "rising calm",
+      "refs": [
+        "F1",
+        "F3",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "098-02.g2.b1.g1_calm-uptrend-high-close-fade",
+    "098-02.g2.b1.g2_narrow-full-body-close-giveback"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

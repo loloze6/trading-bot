@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 3-bar forward return of positive-forecast grid cases",
+    "value": 0.006761763786899083,
+    "statistic": {
+      "name": "t of forecast-weighted mean, cases of one day clustered",
+      "value": 0.6093718680091614
+    },
+    "threshold": "confirm: > 0 with day-clustered t >= 2; reject: < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return, upper half minus lower half of positive forecasts (median split)",
+    "value": 0.014592033684893322,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast grid cases": 464,
+    "days": 235
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.609 (below 1), 464 cases (30 needed).",
+  "reading": "Situation checked as a positive raw 3-day scaled return (recomputed from closes where the component is not recorded) with a positive forecast, regime left to code; cases are forecast>0 bars on each window's grid at rows 0,3,6,... with a full 3-bar forward return, the coin mean is over all its grid returns in all windows, 'independent cases' is the count of such grid cases, the t clusters weighted deviations by UTC day, and the median split puts forecast > median in the upper half and forecast <= median in the lower half.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1427,
+    "in_regime": 1427,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.609 (below 1), 464 cases (30 needed)",
+    "t_in_idea_direction": 0.6093718680091614,
+    "cases": 464
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move per long bet case",
+    "value": 0.001416887235079661,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 0.2462635709902494
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 (and top-minus-bottom difference > 0); reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half mean unusual move (Welch t)",
+    "value": 2.0691616432422677,
+    "passed": true
+  },
+  "counts": {
+    "cases": 360,
+    "distinct days": 270,
+    "top half cases": 180,
+    "bottom half cases": 180
+  },
+  "decided_by": "Neither confirm nor reject rule met (main t between -2 and 2 or mean not > 0), so inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.246 (below 1), 180 cases (30 needed).",
+  "reading": "Situation read from raw fall_usual (sign of the day's return) and depth_below_ma (<0 = close below SMA200) on bars with forecast != 0, expected long; a case is the first long bet (forecast rise >= 2 from its lowest positive level since the last bet, from 0 after flat, reset at each window start) in each 3-bar grid cell of its window, its return taken from that bet's close over 3 bars inside the window, minus the coin's mean non-overlapping 3-bar grid return over all its windows; the t clusters deviations by UTC day with a G/(G-1) correction; halves split by forecast at the signal ranked descending, n//2 each with the median case dropped when n is odd; the plan's day and half minimums are treated as minimum counts giving 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 637,
+    "in_regime": 637,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.246 (below 1), 180 cases (30 needed)",
+    "t_in_idea_direction": 0.2462635709902494,
+    "cases": 180
+  }
+}

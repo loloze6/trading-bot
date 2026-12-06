@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of 10-bar excess return on the recorded forecast, rising-calm grid cases",
+    "value": 0.0009825757276777619,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.7397699589744947
+    },
+    "threshold": "confirm if t >= 2 and forecast-weighted excess > 0; reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 10-bar return of cases with forecast > 0",
+    "value": -0.006664712561898841,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in rising calm": 248,
+    "grid cases in rising calm with forecast > 0": 131
+  },
+  "reading": "Cases are the bars at positions 0, 10, 20, ... of each window with regime_trend 'rising' and regime_agitation 'calm' and a full 10-bar forward return inside the window; the coin's mean 10-bar return is taken on the same non-overlapping grid over all its windows and all regimes; the t is the ordinary OLS slope over its standard error; the plan's 'fewer cases -> inconclusive' minimum is reported as 'not observable' as the workflow requires.",
+  "status": "no effect",
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.740 (below 1), 131 cases (30 needed).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1369,
+    "in_regime": 1369,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.740 (below 1), 131 cases (30 needed)",
+    "t_in_idea_direction": 0.7397699589744947,
+    "cases": 131
+  }
+}

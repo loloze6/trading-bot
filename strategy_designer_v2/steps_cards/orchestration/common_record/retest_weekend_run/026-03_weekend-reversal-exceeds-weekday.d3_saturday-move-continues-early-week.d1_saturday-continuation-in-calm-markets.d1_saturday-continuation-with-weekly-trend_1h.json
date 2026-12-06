@@ -35,14 +35,23 @@
   "coins_run": [
     "AAVEUSD",
     "ADAUSD",
+    "ALGOUSD",
+    "ATOMUSD",
     "AVAXUSD",
+    "BCHUSD",
     "BTCUSD",
+    "CRVUSD",
     "DOGEUSD",
+    "DOTUSD",
     "ETHUSD",
+    "FILUSD",
+    "GRTUSD",
     "INJUSD",
+    "LDOUSD",
     "LTCUSD",
     "NEARUSD",
     "ONDOUSD",
+    "PEPEUSD",
     "SUIUSD",
     "TAOUSD",
     "TRXUSD",
@@ -51,28 +60,47 @@
     "ZECUSD"
   ],
   "coin_windows": {
-    "AAVEUSD": 11,
-    "ADAUSD": 18,
-    "AVAXUSD": 8,
-    "BTCUSD": 30,
-    "DOGEUSD": 13,
+    "AAVEUSD": 13,
+    "ADAUSD": 20,
+    "ALGOUSD": 16,
+    "ATOMUSD": 18,
+    "AVAXUSD": 10,
+    "BCHUSD": 23,
+    "BTCUSD": 31,
+    "CRVUSD": 14,
+    "DOGEUSD": 15,
+    "DOTUSD": 14,
     "ETHUSD": 28,
-    "INJUSD": 9,
-    "LTCUSD": 26,
-    "NEARUSD": 7,
-    "ONDOUSD": 1,
-    "SUIUSD": 4,
-    "TAOUSD": 1,
-    "TRXUSD": 13,
+    "FILUSD": 14,
+    "GRTUSD": 13,
+    "INJUSD": 11,
+    "LDOUSD": 9,
+    "LTCUSD": 27,
+    "NEARUSD": 9,
+    "ONDOUSD": 3,
+    "PEPEUSD": 6,
+    "SUIUSD": 6,
+    "TAOUSD": 3,
+    "TRXUSD": 15,
     "XMRUSD": 25,
-    "XRPUSD": 24,
+    "XRPUSD": 23,
     "ZECUSD": 25
   },
-  "windows_run": 243,
+  "windows_run": 391,
+  "category": {
+    "information": "price + calendar",
+    "source_of_return": "trend + seasonality",
+    "compared_with": "the asset's own past",
+    "horizon": "days",
+    "method": "several rules combined",
+    "signal_form": "",
+    "hold_hours": 48,
+    "classing": "idea_category_components.csv"
+  },
   "step5": {
     "status": "confirmed",
-    "main": 0.0009127733735130317,
-    "statistic": 5.859361807692017
+    "main": 0.0007074625818850034,
+    "statistic": 5.703194607692295
   },
   "step6": {
     "status": "not profitable enough",
@@ -80,7 +108,7 @@
       {
         "measure": "sharpe_min",
         "label": "Sharpe",
-        "value": 1.0303933954012727,
+        "value": 0.852717425335467,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -88,23 +116,15 @@
       {
         "measure": "sharpe_vs_hold_min",
         "label": "Sharpe minus holding's Sharpe",
-        "value": 0.07070358327903692,
+        "value": 0.012161251045771149,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
       },
       {
-        "measure": "avg_daily_return_min",
-        "label": "Mean daily return, on days in a position",
-        "value": 0.0020371926173999807,
-        "threshold": 0.0005,
-        "comparison": "at least",
-        "passed": true
-      },
-      {
         "measure": "leave_one_window_out_sharpe_min",
         "label": "Lowest Sharpe, one window left out",
-        "value": 0.9434134204968884,
+        "value": 0.7643203945113393,
         "threshold": 0.0,
         "comparison": "above",
         "passed": true
@@ -112,7 +132,7 @@
       {
         "measure": "calmar_min",
         "label": "Calmar",
-        "value": 0.7034009155726322,
+        "value": 0.49587689891316367,
         "threshold": 0.75,
         "comparison": "above",
         "passed": false
@@ -120,20 +140,24 @@
       {
         "measure": "trade_frequency_min",
         "label": "Trades per day",
-        "value": 0.08252788104089219,
+        "value": 0.0870688568667815,
         "threshold": 0.01,
         "comparison": "at least",
         "passed": true
       }
     ],
     "informative": {
-      "daily_standard_deviation": 0.005042287331839719,
-      "yearly_return": 0.09936161161557422,
-      "years": 9.92,
-      "share_of_days_in_a_position": 0.1334910442717134
+      "daily_standard_deviation": 0.004709278256145001,
+      "yearly_return": 0.07547652002937277,
+      "years": 10.26,
+      "share_of_days_in_a_position": 0.14000336092089233,
+      "mean_daily_return_on_days_in_a_position": 0.0015013245850306943,
+      "regime": "none named: every day",
+      "share_of_days_of_the_regime": 1.0,
+      "regime_periods": 391
     }
   },
-  "seconds": 4087.7,
-  "made_utc": "2026-11-27T07:22:58Z",
-  "commit": "305ea6f3c186b678a6fa581c4b51cff446c043bd-dirty"
+  "seconds": 3964.6,
+  "made_utc": "2026-12-06T19:45:36Z",
+  "commit": "287655d7fa6a9fdbf02536622c25692df7b1113d-dirty"
 }

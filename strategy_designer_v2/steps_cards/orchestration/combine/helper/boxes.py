@@ -26,6 +26,8 @@ from regime import REGIMES  # noqa: E402
 from lib import coin_days  # noqa: E402
 
 PLACE = 0.10                           # the card's rule 1: a box holding at least 10 % of its days in a position
+DIGITS = 5                             # a box's numbers in a file (boxes.csv), rounded for a reader: display only
+SHOWN = ("presence", "market", "times_market", "return")   # the numbers rounded there
 BOXES = [(p, s) for p in REGIMES for s in ("long", "short")]
 
 
@@ -41,6 +43,19 @@ def day_regimes(b, record, data=DATA):
         known = (t != R.UNKNOWN) & (a != R.UNKNOWN)
         out.loc[g.index] = [f"{x} {y}" if k else None for x, y, k in zip(t, a, known)]
     return out
+
+
+def daily_regimes(coin, days, data=None):
+    """The coin's regime at the close of each of `days` by the regime contract's DAILY calculation (common/regime.md:
+    `regime.bar_states` at 1d, the standard method, the coin's daily price file with all its history), whatever record
+    or book reads it (the combined regime, None when unknown or when the file has no such day). The one place a
+    coin-day's regime is read for the coin itself rather than for a book (the direction's need, common/direction.md).
+    Why this cannot leak: a day's state uses closes up to that day's close."""
+    s = R.bar_states(coin, "1d", None, DATA if data is None else data)
+    at = s.reindex(pd.DatetimeIndex(pd.to_datetime(pd.Series(days)).to_numpy()))
+    t, a = at[R.COLUMNS["trend"]].to_numpy(), at[R.COLUMNS["agitation"]].to_numpy()
+    return [f"{x} {y}" if isinstance(x, str) and isinstance(y, str) and R.UNKNOWN not in (x, y) else None
+            for x, y in zip(t, a)]
 
 
 def read_book(record, data=DATA):
@@ -66,24 +81,51 @@ def read_book(record, data=DATA):
     return {"boxes": boxes, "cells": out, "days_held": len(held), "return_in_boxes": inside.next_return.mean() if len(inside) else None}
 
 
+def research_record(r):
+    """A register book's research record."""
+    return STEPS / "04_backtest" / r["run"] / "backtests" / r["id"]
+
+
+def table(books, record_of=research_record, data=DATA):
+    """The rows of boxes.csv for these register books (one per book and box; a book with no record: one row with its
+    status), UNROUNDED: what every decision reads (rule 1's placement, rule 2's return in each box). Rounding is for a
+    file only (`for_file`)."""
+    rows = []
+    for r in books:
+        res = read_book(record_of(r), data=data)
+        if res is None:
+            rows.append({"key": r["key"], "status": "no record on this machine"}); continue
+        for (p, s), v in res["cells"].items():
+            rows.append({"key": r["key"], "run": r["run"], "id": r["id"], "side": r.get("side"), "regime": p, "box_side": s,
+                         **v, "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"],
+                         "days_held": res["days_held"]})
+    return pd.DataFrame(rows)
+
+
+def shown(x):
+    """A box's number as a reader sees it (a file, a log): rounded to DIGITS decimals. Display only."""
+    return round(x, DIGITS) if isinstance(x, float) else x
+
+
+def for_file(t):
+    """The rows as a file shows them (boxes.csv): a box's numbers rounded to DIGITS decimals, for a reader. No decision
+    reads this (2026-12-04, NIGHT_FIX_ROUNDING_REGIME_SOURCE_RUN.md: a rounded 0.0 failed a box earning +0.037 bps)."""
+    t = t.copy()
+    for n in SHOWN:
+        if n in t:
+            t[n] = t[n].map(shown)
+    return t
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--kind", default="paying")
     a.add_argument("--out", type=Path, default=HERE.parent / "boxes.csv")
     args = a.parse_args()
-    rows = []
-    for r in json.loads((REGISTER / "books.json").read_text()):
-        if r.get("kind", "paying") != args.kind:
-            continue
-        res = read_book(STEPS / "04_backtest" / r["run"] / "backtests" / r["id"])
-        if res is None:
-            rows.append({"key": r["key"], "status": "no record on this machine"}); continue
-        for (p, s), v in res["cells"].items():
-            rows.append({"key": r["key"], "run": r["run"], "id": r["id"], "side": r.get("side"), "regime": p, "box_side": s,
-                         **{k: (round(x, 5) if isinstance(x, float) else x) for k, x in v.items()},
-                         "in_boxes": (p, s) in res["boxes"], "return_in_boxes": res["return_in_boxes"], "days_held": res["days_held"]})
-    pd.DataFrame(rows).to_csv(args.out, index=False)
-    print(f"boxes: {len({x['key'] for x in rows})} books -> {args.out}")
+    books = [r for r in json.loads((REGISTER / "books.json").read_text()) if r.get("kind", "paying") == args.kind]
+    t = table(books)
+    for_file(t).to_csv(args.out, index=False)
+    print(f"boxes: {t.key.nunique() if len(t) else 0} books -> {args.out}")
 
 
 if __name__ == "__main__":

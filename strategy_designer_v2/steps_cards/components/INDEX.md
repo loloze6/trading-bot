@@ -260,3 +260,51 @@ night10_fallagishort_run | 048-01_falling-agitated-wide-rise-giveback_1d | Scale
 night10_fallagishort_run | 086-01_upper-shadow-further-fall_1d | UpperWickInMeanRangesComponent | built: UpperWickComponent {"base_period": 30, "exclude_current": 0, "relative_to": "mean_range"}
 night10_fallagishort_run | 086-02_rejected-rise-share-fall_1d | OpenRiseGivebackShare | built: OpenRiseGivebackShareComponent {}
 night11_riserun_run | 091-03_one-sided-rise-share-reverses_4h | UpBarShareOfRiseComponent | built: UpBarShareOfRiseComponent {"period": 6}
+night20261203_r03_run | 098-01_big-rise-high-close-giveback_1d | RiseCloseLocationComponent | built: FallCloseLocationComponent {"base": "std", "exclude_current": 0, "side": "up", "vol_period": 30}
+night20261203_r03_run | 097-02_range-widening-precedes-decline_1d | MeanRelativeRangeRatio | built: MeanBarRangeRatioComponent {"form": "expansion", "long_period": 90, "range": "relative", "short_period": 10}
+night20261203_r04_run | 096-02_rally-share-of-gap-fades_1d | GapToAverageClosedShare | built: LowToAverageClosedShareComponent {"low_period": 10, "ma_period": 200}
+night20261203_r04_run | 096-03_close-near-holders-cost_1d | VwapBelowProximityComponent | built: VwapBelowProximityComponent {"period": 200}
+night20261203_r04_run | 081-03_falling-calm-depth-times-high-close-fade_1d | CloseLocationTimesPriorDecline | built: CloseLocationTimesPriorDeclineComponent {"decline_period": 60}
+night20261203_r01_run | 096-03_rejection-times-volume-decline_1d | NewHighGatedUpperWickVolumeComponent | built: NewHighGatedUpperWickVolumeComponent {"base_period": 20, "period": 20, "volume_period": 20}
+night20261203_r02_run | 096-03_range-top-rejection-decline_1d | PriorHighProbeComponent | built: HighAbovePriorHighComponent {"period": 30}
+night20261203_r02_run | 097-03_rise-times-close-height-fade_1d | RiseCloseLocationInMeanRanges | built: FallCloseLocationComponent {"base": "mean_bar_range", "exclude_current": 1, "side": "up", "vol_period": 30}
+loop20261203b_r03_run | 102-01_closeness-to-mean-in-swings_1d | SmaProximityInUsualMoves | built: MovingAverageDistanceComponent {"average": "sma", "base": "usual_moves", "form": "proximity", "period": 200, "vol_period": 30}
+loop20261203b_r03_run | 102-02_pullback-share-toward-mean_1d | GapToAverageGivenBackShareComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r03_run | 103-02.d1.e1.d1_wide-day-with-strong-momentum_1d | RangeInReturnStdTimesRiseComponent | built: RiseTimesRangeMultipleComponent {"base": "return_std", "exclude_current": 0, "range_period": 20, "rise_period": 20, "side": "up"}
+loop20261203b_r03_run | 103-02.d1.e1.d2_wide-day-scaled-by-trend_1d | RangeTimesExcessTrendReturn | built: RiseTimesRangeMultipleComponent {"base": "return_std", "exclude_current": 0, "range_period": 20, "rise_base": "excess_usual_moves", "rise_period": 20, "rise_window": 365, "side": "up"}
+loop20261203b_r03_run | 104-02_three-day-range-over-swing-rise_1d | MultiDayRangeInReturnStd | built: RangeInReturnStdComponent {"period": 3, "vol_period": 20}
+loop20261203b_r02_run | 102-01_long-lower-shadow-rise_1d | LowerWickMeanRange | built: LowerWickComponent {"base_period": 20, "relative_to": "range"}
+loop20261203b_r02_run | 103-01.g1.b1_range-multiple-lift-more-coins_1d | RangeMultiple | exists: RangeCompressionRatioComponent {"base": "mean_bar_range", "exclude_current": 0, "form": "width", "long_period": 20, "short_period": 1}
+loop20261203b_r05_run | 102-01_light-volume-pullback-resumes_1d | PullbackToAdvanceVolumeFade | built: PullbackToAdvanceVolumeFadeComponent {"advance_period": 10, "period": 10}
+loop20261203b_r05_run | 102-02_thinning-pullback-volume-rebound_1d | VolumeFadeSinceHighComponent | built: PullbackToAdvanceVolumeFadeComponent {"period": 10, "source": "close", "statistic": "log_slope"}
+loop20261203b_r05_run | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues_1d | LargestScaledRiseInWindowComponent | built: LargestScaledRiseInWindowComponent {"period": 5, "vol_period": 20}
+loop20261203b_r04_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r04_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r04_run | 103-01_aged-falling-agitated-stretch-rise_1d | FallingAgitatedStretchAgeComponent | built: BelowAverageAgitatedAgeComponent {"lookback_period": 365, "max_bars": 365, "offset": 19, "period": 200, "vol_period": 90}
+loop20261203b_r01_run | 102-01_lower-shadow-length-rebound_1d | LowerWickComponent mean_range | built: LowerWickComponent {"base_period": 20, "exclude_current": 0, "relative_to": "range"}
+loop20261203b_r01_run | 102-02_intraday-fall-recovery-share_1d | OpenToLowRecoveryShare | built: OpenRiseGivebackShareComponent {"side": "fall"}
+loop20261203b_r01_run | 102-03_range-low-sweep-reclaim_1d | ReclaimedPriorLowPierceDepthInMeanRanges | built: ReclaimedPriorLowPierceDepthComponent {"base": "mean_bar_range", "period": 20}
+loop20261203b_r01_run | 076-02.b1_wide-day-low-close-rebound_1d | CloseBelowDayHighPercent | built: VolatilityScaledDistanceFromHighComponent {"base": "close", "exclude_current": 0, "extreme": "high", "period": 1, "scale": "percent", "source": "high"}
+loop20261203b_r01_run | 103-01.d2_sharp-drop-extending-decline-rebound_1d | ScaledFallTimesPriorDeclineComponent | built: ScaledFallTimesPriorDeclineComponent {"decline_period": 5, "window": 20}
+loop20261203b_r01_run | 106-02_down-day-range-push-rebound_1d | DownDayFallInRangeComponent | built: BarFallInWindowRangeComponent {"period": 20}
+loop20261203b_r06_run | 102-02_pullback-share-toward-mean_1d | PullbackShareOfHighToAverageGap | built: LowToAverageClosedShareComponent {"cap": "none", "extreme": "high", "low_period": 20, "ma_period": 200, "source": "close"}
+loop20261203b_r10_run | 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d | WideLowCloseExcessOverUsualComponent | built: CloseBelowHighExcessOverUsualComponent {"base_period": 20, "usual_period": 60}
+loop20261203b_r08_run | 107-01_up-day-share-continuation_1d | UpCloseShare | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "period": 6}
+loop20261203b_r08_run | 107-03_unusual-up-day-share-rise_1d | UpCloseShareExcessComponent | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "long_period": 90, "period": 20}
+loop20261203b_r08_run | 107-02.e2_recent-up-close-share-continuation_1d | UpCloseShare | exists: UpBarShareOfRiseComponent {"form": "share", "gate": "none"}
+loop20261203b_r07_run | 107-01_light-retest-heavy-low-shrink_1d | LowRetestVolumeShrink | built: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
+loop20261203b_r07_run | 107-01_light-retest-heavy-low-shrink_1d | LowBarVolumeHeaviness | built: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 30}
+loop20261203b_r07_run | 107-02_retest-volume-below-average-rebound_1d | HeavyVolumeLowRetestProximity | built: PriorLowVolumeRatioRetestNearnessComponent {"band": 2.0, "period": 30, "volume_period": 20}
+loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowDayVolumeRatio | exists: PriorLowBarVolumeRatioComponent {"period": 30, "volume_period": 20}
+loop20261203b_r07_run | 107-03_heavy-flush-low-retest-rebound_1d | LowRetestLighterVolume | exists: PriorLowRetestVolumeShrinkComponent {"band": 2.0, "period": 30}
+loop20261203b_r07_run | 106-01.b2.d3_recent-deep-fall-holding_1d | LargestFallInWindowComponent | built: LargestScaledRiseInWindowComponent {"base": "percent", "period": 10, "side": "down"}
+loop20261203b_r07_run | 109-02_chop-few-closes-above-rises_1d | CloseRankInWindowComponent | built: CloseRankInWindowComponent {"period": 30}
+loop20261203b_r09_run | 102-01_days-since-new-low-rise_1d | BarsSinceNewLowComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeFadeComponent | built: ClimaxVolumeFadeComponent {"base_period": 20, "multiple": 2.0, "window": 4}
+loop20261203b_r09_run | 107-01_climax-volume-fade-rebound_1d | ClimaxVolumeMultiple | built: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 5}
+loop20261203b_r09_run | 102-02_days-since-lowest-close-rise_1d | BarsSinceLowestCloseComponent | cannot build: no answer passed the checks after 3 attempts
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeMultiple | exists: LargestVolumeRatioInWindowComponent {"base_period": 20, "window": 10}
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxLowHoldMargin | built: ClimaxLowHoldMarginComponent {"base": "percent", "base_period": 20, "window": 4}
+loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeFadeSpeed | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "multiple": 2.0, "window": 4}
+loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30}
+loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30, "source": "close"}

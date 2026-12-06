@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar forward return minus coin's mean 5-bar return on the forecast",
+    "value": 0.0015792199677424365,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.647530491076105
+    },
+    "threshold": "confirm if t >= 2 and supporting forecast slope > 0; reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast slope with the past 20-bar return added as regressor",
+    "value": 0.0011139778915551215,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 499,
+    "coins": 12
+  },
+  "decided_by": "Confirm rule: slope t is 2 or more and the forecast's slope stays above 0 with the past 20-bar return added.",
+  "reading": "Cases are bars at grid positions 0,5,10,... of each window with a full 5-bar forward return in the window and regime_trend 'rising' and regime_agitation 'calm'; the coin's mean 5-bar return is over all its grid bars of all windows; one pooled OLS with intercept over all coins; the supporting regression drops cases without 20 prior bars in the window; the plan's minimum-count clause is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 436,
+    "in_regime": 436,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0001925 on the check half (2022 onward) against +0.001579 on every window",
+    "main": 0.00019253401999829085,
+    "statistic": 0.35382647261836364,
+    "counts": {
+      "non-overlapping in-regime cases": 383,
+      "coins": 12
+    }
+  }
+}

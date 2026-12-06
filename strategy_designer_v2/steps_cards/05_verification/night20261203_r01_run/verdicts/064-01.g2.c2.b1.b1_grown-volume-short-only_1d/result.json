@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of -forecast/10 x drift-adjusted 20-bar return, grid cases with forecast < 0",
+    "value": -0.05413166991948437,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -1.0309029325678052
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "drift-adjusted 20-bar return, |forecast| above median minus at/below median",
+    "value": 0.025956683468562156,
+    "passed": false
+  },
+  "counts": {
+    "cases": 66,
+    "distinct days": 37
+  },
+  "reading": "Cases are grid bars (0, 20, 40, ... of each window) with forecast < 0 and a close 20 bars later in the same window; the drift is the coin's mean 20-bar return on that grid over all its windows; the t uses deviations summed per UTC day; the supporting check splits cases at the median |forecast| (above vs at-or-below); the plan's minimum of 30 cases on 30 distinct days is applied as 'not observable' per the workflow.",
+  "status": "no effect",
+  "decided_by": "The main measure's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -1.031 (below 1), 66 cases (30 needed).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1480,
+    "in_regime": 1480,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.031 (below 1), 66 cases (30 needed)",
+    "t_in_idea_direction": -1.0309029325678052,
+    "cases": 66
+  }
+}

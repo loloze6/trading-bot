@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short gain vs holding: (-forecast/10) x -(5-bar return - coin mean 5-bar return)",
+    "value": -0.000358026005441267,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.046355232698317136
+    },
+    "threshold": "mean gain > 0 with t >= 2 (confirm, with the deeper half lower); mean gain < 0 with t <= -2 (reject)"
+  },
+  "supporting_check": {
+    "name": "deeper-half minus shallower-half mean excess 5-bar return (must be < 0)",
+    "value": -0.013931811006195616,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (days)": 206,
+    "cases (coin-bars)": 397
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.046 (below 1), 206 cases (30 needed).",
+  "reading": "Cases are the grid bars (positions 0,5,10,... of each window, with t+5 inside the window) in rising calm with forecast < 0, the coin mean is its mean non-overlapping 5-bar return over all its windows, the reported mean is over cases with a t whose deviations are summed per UTC day (the workflow's 'how sure' t), the deeper half is forecast <= the median and the shallower half forecast > it (supporting value = deeper minus shallower mean excess return), and fewer than 30 days is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2130,
+    "in_regime": 2130,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.046 (below 1), 206 cases (30 needed)",
+    "t_in_idea_direction": -0.046355232698317136,
+    "cases": 206
+  }
+}

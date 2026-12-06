@@ -523,48 +523,54 @@ history, and the memoized `_regime_classification`. It does **not** touch
 attributes are unreachable dead-code state on the real call path, not a gap
 in the reset.
 
-### 5.1 Effective warmup is ~2x `required_bars`, not `required_bars`
+### 5.1 Effective warmup: `stable_bars` before each window, not `required_bars`
 
-A gap this guide's first draft missed, since re-added from
-`TIMEFRAME_CHANGE_PLAYBOOK.md` §1 and re-verified directly against
-`core/launcher.py` on this checkout. `AdvancedStrategy.required_bars` (§5
-above) tells you when a component's OWN `is_ready()` first goes true — but
-`strategy_engine.is_ready()` additionally requires each component's history
-DEQUE to reach length `strategy_engine._warmup`, and that deque only starts
-accepting entries once the component is already ready. So the total bars
-needed before the STRATEGY itself is ready is `required_bars + _warmup - 2`,
-not `required_bars` alone. Since `_warmup <= required_bars` always, `2 x
-required_bars` is a safe, easy-to-verify upper bound without needing the
-exact formula. (D-147: a component's history-op minimum is part of
-`required_bars` -- its periods + that minimum - 1 -- so the bound still holds.)
+`AdvancedStrategy.required_bars` (§5 above) tells you when the strategy is
+first READY (Parked B, 2026-11-16: a component is ready once it holds the
+history values its own ops ask for; the former `required_bars + _warmup - 2`
+no longer applies). A value can still change after that: a `standardise` op
+forecasts from `min_periods` past values but keeps moving until it holds its
+full `window`. `AdvancedStrategy.stable_bars` is when every value is final
+(rule below); the backtest loads that many bars before each window.
 
-At 1h this is invisible (`required_bars` is small, ~24-50 bars, absorbed into
-any reasonably-sized backtest window). At 1d, with `required_bars` around
-100 (e.g. a 100-day SMA), the gap between "component ready" and "strategy
-ready" is ~100 EXTRA days — large enough that a walk-forward window shorter
-than ~200 days never trades at all, for every window, regardless of true
-signal quality.
+Without a warm-up loaded before the window, its first `stable_bars` bars
+are not ready or not final: at 1d with a 475-day regime, a window shorter
+than that never trades at all.
 
 **The fix, verified present:** `core/launcher.py::run_backtest`'s
 `warmup_prefetch` parameter (`launcher.py`, `bool = False` — off by
 default, byte-identical when omitted, per
-`tests/test_warmup_prefetch_bit_identical.py`). When `True`: fetches `2 *
-strategy.required_bars` of EXTRA history before the window's `start`
-(`launcher.py`), feeds it through `strategy.update()` silently via
-`BacktestEngine.warmup_cutoff_timestamp` (bars before this timestamp update
-indicators but never trade or touch portfolio state —
-`core/backtester.py`, `core/trading_bot.py`), then asserts
+`tests/test_warmup_prefetch_bit_identical.py`). When `True`: fetches
+`strategy.stable_bars` BARS of extra history before the window's `start`
+(`launcher.py`, `_warmup_fetch_start`: a hole in the coin's history moves the
+first day back by the bars it leaves missing), feeds it through
+`strategy.update()` silently via `BacktestEngine.warmup_cutoff_timestamp`
+(bars before this timestamp update indicators but never trade or touch
+portfolio state — `core/backtester.py`, `core/trading_bot.py`), then asserts
 `is_ready()` is actually true by `start` — failing loudly, not silently, if
-the 2x margin is ever insufficient for some future config
-(`launcher.py`).
+the warm-up is ever insufficient (`launcher.py`).
 
-**Do not "optimize" the 2x multiplier down to 1x.** It looks wasteful, but
-`_warmup` is not `0` for any component using `strategy_config.json`'s
-`strategies.warmup` field — every production config sets one. 1x silently
-reintroduces the exact under-warmed-strategy bug this fixes.
+**The rule: stable bars, not twice the required bars (topic 62, 2026-12-04).**
+`required_bars` is when the strategy is READY; `stable_bars`
+(`AdvancedStrategy`, beside it) is when every value is FINAL, i.e. the one
+the coin's whole history gives: max(`required_bars`, for each component its
+periods − 1 + the history values it needs before its value is final, the
+larger of its readiness guard (2, or its ops' minimum) and the values its
+ops read: a `standardise` op its `window` + 1, not `min_periods` + 1; an op
+over the whole history the deque's length). The regime detector's periods
+are inside `required_bars`. Measured
+(`strategy_designer_v2/steps_cards/runs/TOPIC62_STEP1_FIRST_READY_BAR_RUN.md`):
+every plan is ready at `required_bars`; with `required_bars` loaded, a
+standardised component whose `window` exceeds its `min_periods` gives other
+values (0.4 % and 7.8 % of two books' bars), with `stable_bars` loaded none
+does. The former factor 2 was a bound for an older readiness rule
+(`required_bars + _warmup − 2`) that Parked B removed; it covered stable
+values only by chance (11 of 1,855 research configs need more than 2x). A
+component that reads more rows than its own `get_required_periods()` is
+outside the rule: its periods must say what it reads.
 
 **Left-edge / exchange-history constraint.** The prefetch has to come from
-somewhere. If `window_start - 2*required_bars` predates the exchange's
+somewhere. If the `stable_bars` bars before `window_start` predate the exchange's
 actual listing date (e.g. BTCUSDT/ETHUSDT: 2017-08-17 on Binance — a locally
 cached `_1d.csv`/`_1h.csv` may start later than that for unrelated
 historical reasons), the first scored window(s) silently underrun their
