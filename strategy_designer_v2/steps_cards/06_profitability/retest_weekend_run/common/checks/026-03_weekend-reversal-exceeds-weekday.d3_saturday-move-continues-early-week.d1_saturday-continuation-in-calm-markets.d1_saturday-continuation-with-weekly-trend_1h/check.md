@@ -6,20 +6,20 @@ status: not profitable enough
 ---
 | Measure | Value | Rule | Passed |
 |---|---|---|---|
-| Sharpe | 0.8909 | above 0 | yes |
-| Sharpe minus holding's Sharpe | 0.0542 | above 0 | yes |
-| Lowest Sharpe, one window left out | 0.8049 | above 0 | yes |
-| Calmar | 0.52 | above 0.75 | no |
-| Trades per day | 0.08491 | at least 0.01 | yes |
+| Sharpe | 0.8527 | above 0 | yes |
+| Sharpe minus holding's Sharpe | 0.01216 | above 0 | yes |
+| Lowest Sharpe, one window left out | 0.7643 | above 0 | yes |
+| Calmar | 0.4959 | above 0.75 | no |
+| Trades per day | 0.08707 | at least 0.01 | yes |
 
 | Informative measure | Value |
 |---|---|
 | Daily standard deviation | 0.471 % |
-| Yearly return | +7.9 % (over 10.26 years) |
+| Yearly return | +7.5 % (over 10.26 years) |
 | Days in a position | 14 % of the days of the regime |
-| Mean daily return, on days in a position | 16.04 bps |
+| Mean daily return, on days in a position | 15.01 bps |
 | Days of the regime | 100 % of the coins' days |
-| Periods of the regime | 371 |
+| Periods of the regime | 391 |
 
 - Decided by: failed: Calmar
 Record: `steps_cards/04_backtest/retest_weekend_run/common/backtests/026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h`
