@@ -114,8 +114,8 @@ What the 001-01 differences are:
   "Updating the bot's code": stop, `git pull`, `install.sh`, start; the run restarts from flat). After the update, 001-01's
   instances warm on 322 days instead of 122 (other v8 strategies already need up to 950), and its sizes move as in 3.
   The pinned packages do not change (`requirements.txt` identical).
-- The backtest (shared with the research): the warm-up loads `stable_bars` (topic 62); the research's records were
-  rerun with it on the research branch.
+- The backtest (shared with the research): the warm-up loads `stable_bars` (topic 62); v14's 17 books were rerun
+  with it (topic 62); the other 294 common records are not yet (topic 62, "Next").
 
 ## Reading: p1 (as expected), one size effect bigger than written, explained
 Every expected outcome held: 0 conflicts; both suites pass; every component value identical but
