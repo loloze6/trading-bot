@@ -360,6 +360,29 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
 - The web console shows lines `systemd-ssh-generator: Failed to query local AF_VSOCK CID`: Debian looking for a link some
   virtual machines have; none on netcup; harmless.
 
+## Report (draft, 2026-12-06; completed after the 24 clean hours)
+**The question:** does a `paper` run on the host connect, read prices on time, record its orders and survive a restart?
+**So far: yes, every check met; the 24 clean hours and the alert email remain.**
+
+| Check (D11) | Pass if | Result |
+|---|---|---|
+| 1 Kraken from the host | `live_check` without, then with the key | **met**: candles read; with the read-only key (restricted to the host's IPv4) the account 104.63 USD |
+| 2 The start | all instances warmed, no refusal | **met** on 20 coins (300 of 300); on 21 coins the run refused (FET's hole, as specified) |
+| 3 Every hour | 0 hours missing in the 24 h | so far 0 missing within every session; the 24 h: to come |
+| 4 On time | within 60 s, the first after a start excepted | **16 to 20 s** after the hour (to measure over the 24 h) |
+| 5 The account | one total per cycle | **met**: 104.64 to 104.70 USD |
+| 6 The orders | 20 rows a cycle, none sent, some not zero | **met**: BTC −0.0001 (the operator's position), SUI 1, UNI 0.1; 0 sent |
+| 7 Same decisions | the replay proof PASS | **met** on Kraken's real candles: 80 of 80 records identical (sessions 01, 02) |
+| 8 Tests | each once | lock, the bot's tests (28 passed, 8 skipped), crash (back in 60 s), reboot (clean stop, back at boot): **met**; the alert email and the restart: tonight |
+
+**Measured on the host (not judged):** warm-up about 20 min (17 here); memory about 1.3 GB used on the host with the bot
+warmed (1.0 to 1.1 GB for the bot); disk 2.6 GB of 66 GB; cost 9.58 EUR a month.
+
+**Faults found and fixed on the branch (the operator's go to merge):** `install.sh`'s deploy key set after its first
+fetch; the runbook's hand-run commands; the proof script on a session stopped in its warm-up and on the real clock's
+fractions of a second. **Findings for later:** FET's 139-day hole on Kraken Futures (stage 6's coins; topic 65 for the
+download); at 100 USD half of v8's targets round to zero (D10's table, stage 6's amount).
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
