@@ -53,3 +53,41 @@ are not touched.
 | 7 | No record runs longer than about 75 minutes (each split into its own task) |
 
 ## Reading (after the run)
+
+### Step 1, the files: 10 hourly files extended, 16 four-hour files derived again
+| Step | What was done | Result |
+|---|---|---|
+| Extend | `tools/extend_kraken_hourly.py --coins AAVE,ADA,AVAX,DOGE,INJ,NEAR,ONDO,SUI,TAO,TRX --until 2026-11-17` (15:36 to 17:36 UTC) | 9 coins done; the task reached the 2-hour limit during TRX, which had written nothing (its file's sha256 unchanged); TRX then run alone (17:37 to 17:45 UTC). For all 10: archives 2026Q1-Q3 (6,552 hours), then public trades 2026-10-01 to 2026-11-17 (1,152 hours; 238 to 1,164 calls a coin); the check day 2026-09-30 rebuilt from trades equals the archive (24 of 24 hours) |
+| 4-hour | `tools/derive_kraken_bars.py --hours 4 --pairs <the 16>` | 16/16 to 2026-11-17 20:00 (1,926 bars of 2026 each) |
+| Present files | sha256 of every file in `local_data/` before and after (`holdout_sealed/` not opened) | **84/84 other data files identical** (the 6 hourly files already extended included) |
+| Changed files | the 26 changed files' rows before 2026 (sha256 of those rows) | **26/26 equal**; only 2026 rows added (7,704 hourly, 1,926 four-hour) |
+| Coverage | `coverage.yaml` | 224 lines added, 0 changed or removed |
+| Seal | rows of the 26 files inside the holdout, counted with the ingest's own bounds (no date printed) | 0 |
+| Code | none changed | the `--coins` option takes a comma-separated list (a first call with spaces stopped at once, nothing written) |
+
+No host refused (assets.kraken.com, api.kraken.com).
+
+### The 10 extended coins, 2026 only
+| coin | 2026 hours | missing hours | wild prints (high > 3x close or low < close/3) | close moves > 50 % | 2026 days vs daily file: common / OHLC differ / volume and trade count differ |
+|---|---|---|---|---|---|
+| AAVE | 7,704 | 0 | 0 | 0 | 321 / 0 / 1 (2026-06-23: 2 trades) |
+| ADA | 7,704 | 0 | 0 | 0 | 321 / 0 / 2 (2026-06-23: 29 trades; 2026-09-10: 1) |
+| AVAX | 7,704 | 0 | 0 | 0 | 321 / 0 / 0 |
+| DOGE | 7,704 | 0 | 0 | 0 | 321 / 0 / 0 |
+| INJ | 7,704 | 0 | 0 | 0 | 321 / 0 / 1 (2026-06-23: 1 trade) |
+| NEAR | 7,704 | 0 | 0 | 0 | 321 / 0 / 1 (2026-09-10: 3 trades) |
+| ONDO | 7,704 | 0 | 0 | 0 | 321 / 0 / 1 (2026-06-23: 2 trades) |
+| SUI | 7,704 | 0 | 0 | 0 | 321 / 0 / 0 |
+| TAO | 7,704 | 0 | 0 | 0 | 321 / 0 / 0 |
+| TRX | 7,704 | 0 | 0 | 0 | 321 / 0 / 0 |
+Every hour of 2026 to 2026-11-17 is there. Prices agree with the daily files on every day. On 2 days of the archive
+part (2026-06-23 and 2026-09-10), 5 coins' daily files count 1 to 29 trades more than the quarterly archive's hours (the
+two come from different archive editions, the difference `DATA_COINS_RUN.md` noted; volume only, never a price). The
+engine reads prices; volume is not used by the 5 books.
+(`runs/data_2026_16_coins/check.py`, `checks.json`, `extend.log`.)
+
+### Why this can't leak
+Raw price files only: each row a finished UTC hour (a 4h row: a block of finished hours, stamped at its opening); the
+last day written, 2026-11-17, is 19 days before today; the engine hands each bar's decision the rows up to that bar.
+The rows before 2026 are unchanged; the 2026 rows were counted against the holdout's bounds (0 inside).
+`local_data/holdout_sealed/` was not opened.
