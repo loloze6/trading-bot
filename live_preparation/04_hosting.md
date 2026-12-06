@@ -324,6 +324,11 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | evening | netcup's web console opened from the phone: the login prompt (the backup way in works) | screenshot |
 | evening | **T-a** a second process by hand: `FATAL ERROR: run 'connectivity_v8_20coins' is already running (process 22198); one process per run` (check 8, the lock). **T-b** the bot's tests on the host: **28 passed, 8 skipped** in 2.1 s (check 8) | their outputs |
 
+| 17:00 to 19:00 Paris | cycles 2 and 3 of session_01: decided 16 to 20 s after the hour (check 4), 0 missing, account 104.68 | `status` |
+| 18:39:50 | **T-d, the crash** (`systemctl kill -s KILL`): the service restarted the bot by itself at **18:40:50** (60 s, D4), `Restarts 1`, session_02. Its warm-up ended just after 19:00 UTC, so its first cycle was 20:00 UTC (the 19:00 hour: a planned gap) | `status` |
+| 20:00 | session_02's first cycle; **the first targets not zero**: SUI 0.67 → order 1 (step 1), UNI 0.077 → order 0.1 (step 0.1); 0 sent | `status` |
+| 20:01 | **T-e, the reboot** (`sudo reboot`): the bot stopped cleanly on the host's `SIGTERM` (its summary: "Stopped: the records closed; the closing orders recorded, not sent"), and came back by itself at boot at **20:02:51**, `Restarts 0`, session_03: the clean stop and `SIGTERM` seen for real (check 8) | `status` |
+
 **The cause (measured from here on Kraken's public candles, 2026-12-06):** Kraken Futures' FET perpetual (`PF_FETUSD`) has
 **a hole of several months in 2024** (19,710 hourly candles since 2024-04-17, against 23,112 for every other coin of the
 21; the research's own FET file has none). The bot's download (`live/kraken.py`, `fetch_completed_candles`) stops at the
