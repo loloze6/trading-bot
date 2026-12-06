@@ -329,6 +329,9 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 20:00 | session_02's first cycle; **the first targets not zero**: SUI 0.67 → order 1 (step 1), UNI 0.077 → order 0.1 (step 0.1); 0 sent | `status` |
 | 20:01 | **T-e, the reboot** (`sudo reboot`): the bot stopped cleanly on the host's `SIGTERM` (its summary: "Stopped: the records closed; the closing orders recorded, not sent"), and came back by itself at boot at **20:02:51**, `Restarts 0`, session_03: the clean stop and `SIGTERM` seen for real (check 8) | `status` |
 
+| 20:06 | **T-f started**: the service stopped (session_03 was still warming up: nothing to close; `inactive`, result success); a one-off timer starts it again at **22:35 UTC** (`systemd-run --on-calendar`), after the alert should have fired (~22:30 UTC); the daily cycle at 00:00 UTC kept | `status`, `systemctl list-timers` |
+| evening | **check 7 on Kraken's real candles**: `portfolio_proof.py` on a copy of the run without session_03 (stopped in its warm-up): **P1 decisions (paper): 80 of 80 records identical** (sessions 01 and 02). Its timing part stopped on two faults of the proof script found here (below); timing and completeness read from `status`: every cycle 16 to 20 s after its hour, 0 hours missing within a session | its output |
+
 **The cause (measured from here on Kraken's public candles, 2026-12-06):** Kraken Futures' FET perpetual (`PF_FETUSD`) has
 **a hole of several months in 2024** (19,710 hourly candles since 2024-04-17, against 23,112 for every other coin of the
 21; the research's own FET file has none). The bot's download (`live/kraken.py`, `fetch_completed_candles`) stops at the
@@ -349,6 +352,11 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
   around on the host by setting `core.sshCommand` first. To fix in `install.sh` and `RUNBOOK.md`.
 - The runbook's commands that start Python by hand (T-a) print a matplotlib warning about `/nonexistent` (the unit sets
   `MPLCONFIGDIR`; a hand-run command does not): harmless; to fold into the same runbook fix.
+- **The proof script** (`live/proof/portfolio_proof.py`, shared code) had two faults the simulated clock never showed:
+  a session stopped during its warm-up (no `session.json`) stopped the proof; the real clock's fractions of a second
+  on a stop's row left the time columns unread (`TypeError` in the timing check). Both fixed on the branch
+  (`cf2f315f9e0`: proven, PASS 84 of 84 on a run with such a session, the old script stopping on it; `c4a80947ec8`:
+  checked on a file shaped as the host's, the suite not yet rerun); merging is the operator's go.
 - The web console shows lines `systemd-ssh-generator: Failed to query local AF_VSOCK CID`: Debian looking for a link some
   virtual machines have; none on netcup; harmless.
 
