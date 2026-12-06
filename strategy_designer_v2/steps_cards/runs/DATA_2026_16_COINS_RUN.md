@@ -1,4 +1,4 @@
-# Data 2026, 16 coins: the 2026 hours of the 16 present portfolio coins completed, and the 5 hour-level records of v8 and v16 rerun (2026-12-06, branch `data-2026-16-coins`)
+# Data 2026, 16 coins: the 2026 hours of the 16 present portfolio coins completed, and the 5 hour-level records of v8 and v16 rerun (2026-12-06; the work data-2026-16-coins, pushed on branch `data-hourly-9-coins`, the session's branch, by the designer's note)
 
 (Written before the run, from the designer's brief of 2026-12-06, the operator's "Go for ... 3", which follows "ODD 1"
 of `DATA_HOURLY_9_COINS_RUN.md`. The reading is added below after the run.)
