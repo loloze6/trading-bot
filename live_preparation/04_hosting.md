@@ -52,7 +52,7 @@ change proposed now.
 | D7 | Alerts | **decided**: a dead man's switch at healthchecks.io, by email |
 | D8 | Seeing the state | **decided**: one command, `status` |
 | D9 | Updates | **decided**: security fixes automatic, reboots by hand, packages and code never automatic |
-| D10 | The connectivity run's portfolio | **decided**: v8 on 21 coins, size 1, no stop; 100 USD on the account |
+| D10 | The connectivity run's portfolio | **decided**: v8 on 20 coins (FET out, 2026-12-06), size 1, no stop; about 100 USD on the account |
 | D11 | The connectivity run's checks and pass condition | **decided**: 8 checks; the tests, then 24 h without a fault |
 
 ### D1. Where: netcup, Europe (decided, ordered 2026-12-04)
@@ -310,6 +310,33 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 
 **Not tested end to end:** `install.sh` after the review's change of its code-set line (the set itself proven by a clone from GitHub, above; the container run was before the change); the whole chain on a real netcup Debian 13 (systemd, firewall, timer, reboot); GitHub access with the deploy key; Kraken from the host (`live_check` there is check 1); the alert email. All are D11 checks on the host.
 
+## The connectivity run (log)
+| When (UTC) | What | Read |
+|---|---|---|
+| 2026-12-06 | the guided install on the netcup host (Debian 13.8): `ops` with SSH keys (PC, phone), the deploy key, `install.sh` 9/9, the clock UTC and synchronised, password and root logins off (checked: `Permission denied (publickey)`) | the operator's outputs |
+| 14:20, 14:22 | **check 1 passed**: `live_check` from the host, without then with the read-only key (restricted to the host's IPv4 address): BTC's completed hourly candles, the account read, **104.63 USD**, an open BTC position of **0.0001** (the operator's, left on purpose: `paper` computes its orders against it) | its output |
+| 14:24:42 | the service started, run `connectivity_v8_21coins` | `status` |
+| 14:27 to 14:35 | **the run refused to start, 3 times, then the service stopped** ("Start request repeated too quickly"): `data missing`, the 12 strategies on **FETUSD**, "no candles from the exchange from" their warm-up's start. D4's limit seen for real: 3 starts in the hour, then `failed` | `journalctl -u trading-bot` |
+
+**The cause (measured from here on Kraken's public candles, 2026-12-06):** Kraken Futures' FET perpetual (`PF_FETUSD`) has
+**a hole of several months in 2024** (19,710 hourly candles since 2024-04-17, against 23,112 for every other coin of the
+21; the research's own FET file has none). The bot's download (`live/kraken.py`, `fetch_completed_candles`) stops at the
+first empty page of 2,000 hours, so the history ends at the hole and the warm-up is not covered: the refusal of
+`02_warm_up.md`, as specified. The other 20 coins: no hole over the 2.6 years of warm-up.
+
+**Decided (the operator, "go"):** the connectivity run on v8 without FET, **20 coins, 300 instances**
+(`trading-bot/portfolios/v8_20coins/`, written by `portfolio_from_research.py v8`; its 15 configs byte-identical to
+`v8_21coins`'; the 15 strategies built on it), run `connectivity_v8_20coins`.
+
+**Findings for later:**
+- **FET** cannot be traded on Kraken Futures as the research tested it while that hole is inside its warm-up: an input
+  of stage 6's choice of coins.
+- **The download stops at a hole longer than 2,000 hours** instead of going past it: here it led to the right refusal;
+  the general fix is in shared code (`live/kraken.py`), to propose as its own change.
+- **`install.sh` sets the deploy key (`core.sshCommand`) after its first fetch** (`sparse-checkout set`), and the
+  runbook's clone passes the key for the clone only: the first fetch failed (`Permission denied (publickey)`); worked
+  around on the host by setting `core.sshCommand` first. To fix in `install.sh` and `RUNBOOK.md`.
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
@@ -327,3 +354,4 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 2026-12-04 | D10: v8 on 21 coins, size 1, no stop; the Kraken Futures account with 100 USD | the operator | "Yes 21 coins for now. We would possibly change after. 100usd at start. It is already ther" |
 | 2026-12-04 | D11: the 8 checks and the pass condition; the tests, then 24 h without a fault (one day, not 2 to 3) | the operator | "Ok D11, but possibly one day only" |
 | 2026-12-04 | The review's two clean-ups: the host's code by one rule (what the bot runs, 22 MB); `status` in one language; D11 check 8: the safety stop's and `SIGTERM`'s tests rerun here on the merged version, `SIGTERM` for real on the host by the restart and the reboot | the operator | "Yes, go for both clean-ups" |
+| 2026-12-06 | D10 changed: the connectivity run on 20 coins (FET out: Kraken Futures' FET history has a hole of several months in 2024) | the operator | "go" |
