@@ -7,19 +7,19 @@ status: not profitable enough
 | Measure | Value | Rule | Passed |
 |---|---|---|---|
 | Sharpe | 0.4392 | above 0 | yes |
-| Sharpe minus holding's Sharpe | -0.544 | above 0 | no |
-| Lowest Sharpe, one window left out | 0.3091 | above 0 | yes |
-| Calmar | 0.3681 | above 0.75 | no |
-| Trades per day | 0.01754 | at least 0.01 | yes |
+| Sharpe minus holding's Sharpe | -0.5477 | above 0 | no |
+| Lowest Sharpe, one window left out | 0.3087 | above 0 | yes |
+| Calmar | 0.367 | above 0.75 | no |
+| Trades per day | 0.01768 | at least 0.01 | yes |
 
 | Informative measure | Value |
 |---|---|
-| Daily standard deviation | 0.221 % |
+| Daily standard deviation | 0.220 % |
 | Yearly return | +1.8 % (over 10.59 years) |
 | Days in a position | 2 % of the days of the regime |
-| Mean daily return, on days in a position | 25.49 bps |
+| Mean daily return, on days in a position | 25.24 bps |
 | Days of the regime | 100 % of the coins' days |
-| Periods of the regime | 444 |
+| Periods of the regime | 464 |
 
 - Decided by: failed: Sharpe minus holding's Sharpe; Calmar
 Record: `steps_cards/04_backtest/retest_weekend_run/common/backtests/026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h`
