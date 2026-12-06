@@ -1,0 +1,51 @@
+{
+  "line": "7.e",
+  "backtest": "107-01_up-day-share-continuation_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.5976095,
+  "findings": {
+    "F1": "On the 842 days of the regime, the book earned 49.91 bps a day. 24.66 bps of that came from the market's own rise (position \u00d7 the coin's mean daily return) and 25.24 bps from timing, with a timing t of 2.18. About half the gain is simply being long a rising coin.",
+    "F2": "The gain sits in two coins and a few days. BTC and ETH carry 2.556 + 2.291 = 4.85 of the 5.14 summed coin-day gain (94 %). LTC, BCH, DOGE and ALGO each lost (-0.389, -0.243, -0.179, -0.068). The top 20 coin-days carry 66 % of the total gain.",
+    "F3": "The tested idea's own variable adds nothing once the size of the past rise is known. On the in-regime 10-day grid (114 cases), the up-close share's t is 1.68 alone but 0.35 with the 20-day return beside it, which keeps a t of 1.70. At 5 days (231 cases) the same partial t is 0.18. This is the brief's own third reason for rejection.",
+    "F4": "What the book earns from is the 20-day rise measured in the coin's own 60-day daily swing, not in percent. The 10-day excess return rises across its terciles: -5.96 %, then +3.87 %, then +8.52 % (74 cases). Its t is 3.33 at 10 days (74 cases) and 3.22 at 5 days (149 cases). Without BTC and ETH it is still 2.82 (26 cases) and 2.73 (50 cases), against 1.44 and 0.84 for the up-close share.",
+    "F5": "The book's timing gain is held almost entirely in the top tercile of that swing-scaled 20-day rise. Timing there sums to 2.611, against -0.197 and -0.137 in the two lower terciles. The next-day coin return there is 138 bps, against -11 and 16 bps. The book's position correlates 0.470 with that scaled rise and 0.424 with the up-close share.",
+    "F6": "The scaled-rise effect holds across years. Cases above the median of the swing-scaled rise beat those below it in 2016 (+2.30 % vs -3.92 %), 2017 (+26.8 % vs +18.3 %), 2019 (-5.5 % vs -10.6 %) and 2021 (-4.7 % vs -8.8 %), and tie in 2020 (+7.85 % vs +7.87 %).",
+    "F7": "The up-close share helps only when read against the coin's own recent past. Its z-score over the last 60 days has a 10-day t of 2.46 (98 cases), or 1.87 without BTC and ETH (37 cases), against 1.68 for the raw share."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, the larger a coin's 20-day rise measured in units of its own daily swing over the last 60 days, the more the coin rises over the next 10 days.",
+      "consequence": "A trader long in a calm uptrend should weight coins by how far they rose relative to their own day-to-day noise, the trend's steadiness, rather than by the raw share of up days or the raw percentage rise. This is close to the held \"steady rise five day continuation\" (107-02.b1.e1) and \"calm rise stretch continuation\" (058-03), so it likely re-finds an effect the register already holds.",
+      "name": "calm swing scaled rise continues",
+      "from": "F3, F4, F5, F6",
+      "side": "long",
+      "regime": "rising calm",
+      "refs": [
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, the higher a coin's share of up closes over the last 20 days compared with its usual share over the last 60 days, the more the coin rises over the next 10 days.",
+      "consequence": "Steadiness of up closes may still be worth a long tilt in a calm uptrend, but only when it is unusual for that coin, not as an absolute share.",
+      "name": "unusual up close share",
+      "from": "F3, F7",
+      "side": "long",
+      "regime": "rising calm",
+      "refs": [
+        "F3",
+        "F7"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "107-01.e1_calm-swing-scaled-rise-continues",
+    "107-01.e2_unusual-up-close-share"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -1,0 +1,1 @@
+107-01_up-day-share-continuation_1d: no ideas: The theme's effect is not in the data, because what predicts the next days in rising calm markets is how far the coin has risen, not how steadily (F1, F2, F3). That is the brief's own third falsifier. The surviving effect, the size of the 20-day rise, is a different situation from the brief's theme.

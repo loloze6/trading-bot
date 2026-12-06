@@ -1,0 +1,3 @@
+110-01_old-peak-breakout-age-graded: Rising calm market: a close above a prior peak rises over 20 days, more the longer that peak had stood. [instruments: BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, regime: rising calm, side: long]
+110-02_retested-peak-breakout-rise: Rising calm market: a close above a peak rises over 20 days, more the more prior failed approaches to it. [instruments: BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, regime: rising calm, side: long]
+110-03_steady-climb-peak-breakout: Rising calm market: a close above a weeks-old peak rises over 20 days, more the steadier the 20-day climb into it. [instruments: BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, regime: rising calm, side: long]
