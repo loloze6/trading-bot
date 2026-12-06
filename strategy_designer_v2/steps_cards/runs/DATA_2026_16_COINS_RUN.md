@@ -91,3 +91,55 @@ Raw price files only: each row a finished UTC hour (a 4h row: a block of finishe
 last day written, 2026-11-17, is 19 days before today; the engine hands each bar's decision the rows up to that bar.
 The rows before 2026 are unchanged; the 2026 rows were counted against the holdout's bounds (0 inside).
 `local_data/holdout_sealed/` was not opened.
+
+### Step 2, the 5 records, before and after
+One record at a time, each its own task; 11,655 s in all (3 h 14 min), the longest 66 min.
+| Book | Coin-windows | Step 5 | Step 5 statistic | Step 6 | Sharpe | minus holding | Calmar | Time |
+|---|---|---|---|---|---|---|---|---|
+| 018-05 plunge-in-uptrend-rebounds_1h | 444 → 464 | confirmed → confirmed | 6.23 → 6.09 | pays → pays | 1.243 → 1.255 | 0.259 → 0.268 | 1.04 → 1.06 | 1,967 s |
+| 092-01.e1.e1.e1 long-run-pause-continues_4h | 433 → 465 | confirmed → confirmed | 3.04 → 3.25 | pays → pays | 1.310 → 1.351 | 0.249 → 0.266 | 1.03 → 1.05 | 1,234 s |
+| 026-03 saturday-continuation-with-weekly-trend_1h | 371 → 391 | confirmed → confirmed | 5.92 → 5.70 | not enough → not enough (Calmar) | 0.891 → 0.853 | 0.054 → 0.012 | 0.52 → 0.50 | 3,965 s |
+| 026-04 d2 heavy-weekend-falls-continue_1h | 444 → 464 | confirmed → confirmed | 5.63 → 5.52 | not enough → not enough (minus holding, Calmar) | 0.439 → 0.439 | -0.544 → -0.548 | 0.37 → 0.37 | 2,158 s |
+| 026-04 d1 heavy-weekend-extends-week_1h | **291** → 464 | confirmed → confirmed | 2.94 → 2.25 | not enough → not enough (minus holding; now Calmar too) | 0.941 → 0.771 | -0.159 → -0.215 | 0.91 → 0.65 | 2,331 s |
+
+**No verdict moved.** The two paying books pay a little more; the three weekend books stay below the bar.
+The last book's earlier record (2026-12-05 13:06 UTC) predates the 9 coins' hourly files (`DATA_HOURLY_9_COINS_RUN.md`
+reran only v8's 4 books; this one is in v16 only), so its change mixes two things: 9 coins added (153 windows, 621
+trades, net -48.1 % summed) and the 2026 hours (20 windows). Its Calmar falling below the bar comes from both.
+In all 5 books, **0 windows that existed before changed** (same trades, same net return): only windows were added.
+BTC, ETH, LTC, XMR, XRP and ZEC gain windows only in 092-01: their hourly files already held 2026, their 4h files did not.
+
+### The added 2026 windows per coin (windows / trades / net return %, windows summed)
+| coin | 018-05 | 092-01 | 026-03 | 026-04 falls | 026-04 extends |
+|---|---|---|---|---|---|
+| AAVE | 2 / 62 / -28.2 | 2 / 29 / +16.2 | 2 / 26 / -10.9 | 2 / 7 / -2.5 | 2 / 12 / -11.6 |
+| ADA | 2 / 67 / -38.3 | 2 / 26 / +7.0 | 2 / 32 / -8.0 | 2 / 2 / -2.6 | 2 / 10 / -7.8 |
+| AVAX | 2 / 85 / -24.5 | 2 / 13 / -3.9 | 2 / 43 / -17.3 | 2 / 6 / +0.3 | 2 / 7 / -1.9 |
+| BTC | - | 2 / 35 / +30.3 | - | - | - |
+| DOGE | 2 / 71 / -32.8 | 2 / 28 / +1.9 | 2 / 39 / -13.8 | 2 / 4 / -0.8 | 2 / 9 / -7.5 |
+| ETH | - | 2 / 33 / +28.8 | - | - | - |
+| INJ | 2 / 76 / +11.7 | 2 / 29 / +20.8 | 2 / 25 / -10.4 | 2 / 8 / -3.6 | 2 / 14 / -5.5 |
+| LTC | - | 2 / 37 / -2.0 | - | - | - |
+| NEAR | 2 / 99 / +32.6 | 2 / 26 / -0.1 | 2 / 26 / -0.5 | 2 / 4 / -0.2 | 2 / 10 / +5.5 |
+| ONDO | 2 / 99 / +10.6 | 2 / 22 / -11.1 | 2 / 23 / +6.1 | 2 / 6 / +2.5 | 2 / 7 / +10.3 |
+| SUI | 2 / 76 / -49.1 | 2 / 22 / +3.8 | 2 / 32 / +1.0 | 2 / 8 / -2.9 | 2 / 11 / -7.4 |
+| TAO | 2 / 69 / -23.3 | 2 / 35 / +18.9 | 2 / 21 / +14.6 | 2 / 2 / -2.2 | 2 / 14 / -1.9 |
+| TRX | 2 / 143 / -0.7 | 2 / 45 / -16.1 | 2 / 44 / -15.3 | 2 / 4 / -0.1 | 2 / 14 / -15.5 |
+| XMR | - | 2 / 30 / +21.4 | - | - | - |
+| XRP | - | 2 / 25 / +3.7 | - | - | - |
+| ZEC | - | 2 / 31 / +39.8 | - | - | - |
+| all | **20 / 847 / -141.9** | **32 / 466 / +159.4** | **20 / 311 / -54.4** | **20 / 51 / -12.2** | **20 / 108 / -43.3** |
+
+018-05's 2026 windows lose in sum (-141.9 % over 20 coin-windows), yet its Sharpe rises a little (1.243 → 1.255): the
+Sharpe is read on the book's daily returns across all coins, not on the windows' summed returns. 092-01's 2026
+windows gain in sum (+159.4 %). (`books_before_after.py`, `per_coin.py` and their json in `runs/data_2026_16_coins/`.)
+
+### Step 3, v8 and v16 measured again (portfolio coins, 3,864 days, 2016-2026)
+| | Sharpe | Holding's Sharpe | Yearly | Worst fall | Calmar | At a 20 % worst fall: scale, yearly |
+|---|---|---|---|---|---|---|
+| v8 before | 2.079 | 1.064 | +22.33 % | 7.75 % | 2.882 | 2.691, +68.2 % |
+| v8 after | 2.068 | 1.064 | +22.29 % | 7.96 % | 2.800 | 2.616, +65.8 % |
+| v16 before | 2.006 | 1.064 | +24.19 % | 8.55 % | 2.830 | 2.427, +65.6 % |
+| v16 after | 1.989 | 1.064 | +24.16 % | 8.52 % | 2.834 | 2.431, +65.6 % |
+Both stay ready. The days measured do not change (the daily books already reached 2026); only the hour-level books'
+2026 returns enter. The version folders were restored after the measure (not committed).
