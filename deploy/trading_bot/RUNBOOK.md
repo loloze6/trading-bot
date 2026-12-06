@@ -141,7 +141,7 @@ In your browser: GitHub → repository `loloze6/trading-bot` → **Settings** �
 
 Then fetch the code (a light copy: only what the host needs):
 ```
-sudo git -c core.sshCommand="ssh -i /etc/trading-bot/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" clone --depth 1 --filter=blob:none --sparse --branch master git@github.com:loloze6/trading-bot.git /opt/trading-bot
+sudo git clone --config core.sshCommand="ssh -i /etc/trading-bot/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" --depth 1 --filter=blob:none --sparse --branch master git@github.com:loloze6/trading-bot.git /opt/trading-bot
 ```
 ```
 sudo git -C /opt/trading-bot sparse-checkout set --no-cone /deploy/
@@ -188,13 +188,13 @@ You should see: `-rw-r----- 1 root bot ... kraken.env`. 📤 (send this line onl
 ### 1.8 Can the host reach Kraken? (check 1 of the test plan) [host]
 Without the key first (the file's values are not read by this command):
 ```
-cd /opt/trading-bot/trading-bot && ../venv/bin/python main.py live_check --symbol BTCUSD
+sudo -u bot bash -c 'export MPLCONFIGDIR=/tmp/matplotlib-bot; cd /opt/trading-bot/trading-bot && ../venv/bin/python main.py live_check --symbol BTCUSD'
 ```
 You should see: `instrument: BTCUSD -> PF_XBTUSD`, four hourly candles, and `key found: no`. 📤
 
 Then with the key (it reads the key from the protected file; nothing is typed on the line):
 ```
-sudo -u bot bash -c 'set -a; . /etc/trading-bot/kraken.env; set +a; cd /opt/trading-bot/trading-bot && ../venv/bin/python main.py live_check --symbol BTCUSD'
+sudo -u bot bash -c 'set -a; . /etc/trading-bot/kraken.env; set +a; export MPLCONFIGDIR=/tmp/matplotlib-bot; cd /opt/trading-bot/trading-bot && ../venv/bin/python main.py live_check --symbol BTCUSD'
 ```
 You should see: the same, then `key found: yes` and `account total (USD): about 100.00; position BTCUSD: 0.0`. 📤
 (If it says an authentication error: the key or secret was pasted wrongly; do 1.7 again. If it says the country or the
@@ -210,14 +210,14 @@ Make the line read `HC_URL=` followed by the ping URL from 0.2 (no quotes). Save
 ```
 cat /etc/trading-bot/run.env
 ```
-You should see: `RUN_NAME=connectivity_v8_21coins`, `PORTFOLIO=portfolios/v8_21coins/portfolio.json`, `MODE=paper`. Leave them.
+You should see: `RUN_NAME=connectivity_v8_20coins`, `PORTFOLIO=portfolios/v8_20coins/portfolio.json`, `MODE=paper`. Leave them.
 (`MODE=live` cannot be started by this service: the bot refuses `live` without a flag the service never passes.)
 
 Start it, and make it start by itself at every boot:
 ```
 sudo systemctl enable --now trading-bot
 ```
-Now the bot **warms up for about 17 minutes** (it feeds its 315 instances their history; no decision before). To watch:
+Now the bot **warms up for about 17 minutes** (it feeds its 300 instances their history; no decision before). To watch:
 ```
 status
 ```
@@ -230,7 +230,7 @@ Wait for the next full hour plus a minute (the first cycle is decided a few seco
 status
 ```
 You should see: `Last cycle  hour ...:00, decided 3 s after the hour`, `Cycles 1`, `Account total` about 100, `Errors today 0`, and the
-run's summary table below (21 coins). 📤
+run's summary table below (20 coins). 📤
 
 Send the alert signal by hand to test it:
 ```
@@ -287,7 +287,7 @@ The bot runs by itself. From here: the planned tests (Part 2), the daily check (
 
 ## Part 2. The tests, day by day (D11, check 8)
 
-The run must also pass: 0 hours missing, 315 of 315 instances warmed, each cycle decided within 60 s of its hour, 21 rows a
+The run must also pass: 0 hours missing, 300 of 300 instances warmed, each cycle decided within 60 s of its hour, 20 rows a
 cycle with nothing sent, the proof PASS. Claude reads `status` for that. Do the tests **one by one, at least 1 hour apart** (the
 service allows 3 starts an hour; each test below is a start). If you ever see `start-limit-hit`:
 `sudo systemctl reset-failed trading-bot && sudo systemctl start trading-bot`.
@@ -298,9 +298,9 @@ A start is blind for 17 minutes, so one hour is missing after each: normal and c
 ### Day 1 (the evening of the session): tests that do not stop the bot
 **T-a. A second process by hand is refused (the lock):**
 ```
-sudo -u bot bash -c 'set -a; . /etc/trading-bot/run.env; . /etc/trading-bot/kraken.env; set +a; cd /opt/trading-bot/trading-bot && ../venv/bin/python main.py run_portfolio --portfolio $PORTFOLIO --run $RUN_NAME --mode paper'
+sudo -u bot bash -c 'set -a; . /etc/trading-bot/run.env; . /etc/trading-bot/kraken.env; set +a; export MPLCONFIGDIR=/tmp/matplotlib-bot; cd /opt/trading-bot/trading-bot && ../venv/bin/python main.py run_portfolio --portfolio $PORTFOLIO --run $RUN_NAME --mode paper'
 ```
-You should see (after a few seconds): `FATAL ERROR: run 'connectivity_v8_21coins' is already running (process NNNN); one process per run`. The real bot is not disturbed: `status` still says active. 📤
+You should see (after a few seconds): `FATAL ERROR: run 'connectivity_v8_20coins' is already running (process NNNN); one process per run`. The real bot is not disturbed: `status` still says active. 📤
 
 **T-b. The bot's tests, on the host** (about 1 minute; the bot keeps running; they use their own copies in `/tmp`):
 ```
@@ -318,7 +318,7 @@ sudo systemctl restart trading-bot
 Wait 20 minutes, then `status`. You should see: `Active since` a few minutes ago, a new session (`session_02`). 📤
 Then the proof for the first session (the clean stop is recorded in its summary):
 ```
-cd /opt/trading-bot/trading-bot && sudo -u bot ../venv/bin/python live/proof/portfolio_proof.py live_runs/connectivity_v8_21coins paper
+sudo -u bot bash -c 'set -a; . /etc/trading-bot/run.env; set +a; export MPLCONFIGDIR=/tmp/matplotlib-bot; cd /opt/trading-bot/trading-bot && ../venv/bin/python live/proof/portfolio_proof.py live_runs/$RUN_NAME paper'
 ```
 It takes about 12 minutes (it replays every decision). You should see: lines for each check and a last line `PASS`. 📤
 
@@ -362,11 +362,11 @@ sudo systemctl stop trading-bot
 ```
 Wait for `status` to say `inactive` (up to a minute: the clean stop closes the records). Then the proof of every session:
 ```
-cd /opt/trading-bot/trading-bot && sudo -u bot ../venv/bin/python live/proof/portfolio_proof.py live_runs/connectivity_v8_21coins paper
+sudo -u bot bash -c 'set -a; . /etc/trading-bot/run.env; set +a; export MPLCONFIGDIR=/tmp/matplotlib-bot; cd /opt/trading-bot/trading-bot && ../venv/bin/python live/proof/portfolio_proof.py live_runs/$RUN_NAME paper'
 ```
 You should see: `PASS` as the last line. 📤 Also send: `status`, and
 ```
-cat /opt/trading-bot/trading-bot/live_runs/connectivity_v8_21coins/session_*/session.json | grep -E "launched_utc|instances|commit"
+cat /opt/trading-bot/trading-bot/live_runs/connectivity_v8_20coins/session_*/session.json | grep -E "launched_utc|instances|commit"
 ```
 Then leave the service **stopped** unless Claude says otherwise. (Do not delete the host yet: stage 5 and 6 come after the report.)
 

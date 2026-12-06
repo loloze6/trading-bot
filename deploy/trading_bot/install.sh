@@ -44,16 +44,16 @@ else
 fi
 
 say "4/9 The code's folders"
+# Every fetch from GitHub (the files below, and each update by `git pull`) uses the read-only deploy key made in the bootstrap.
+if [ -f "$ETC/deploy_key" ]; then
+    git -C "$CODE" config core.sshCommand "ssh -i $ETC/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+fi
 # One rule: the host holds what the bot needs to run, nothing of the research. That is the bot without its research
 # data (trading-bot/local_data/), the recorder module it imports (strategy-research/tools/recorder/, imported by
 # data/fetchers/whale_footprint_fetcher.py) and this folder: about 22 MB. The bot's tests that need research data skip
 # by themselves on the host (their own skipif).
 git -C "$CODE" sparse-checkout set --no-cone \
     '/trading-bot/' '!/trading-bot/local_data/' '/strategy-research/tools/recorder/' '/deploy/'
-# Updates by `git pull` as root use the read-only deploy key made in the bootstrap.
-if [ -f "$ETC/deploy_key" ]; then
-    git -C "$CODE" config core.sshCommand "ssh -i $ETC/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-fi
 # The bot (user `bot`) records the code's commit at each start; git refuses a folder owned by another user unless told.
 git config --system --get-all safe.directory | grep -qxF "$CODE" || git config --system --add safe.directory "$CODE"
 # The code belongs to root (an update is done by the administrator); the bot writes only its run folders and its log.
@@ -81,8 +81,8 @@ make_file run.env 0644 root <<'EOT'
 # The run the service trades (live_preparation/04_hosting.md, D4). A new run: change RUN_NAME (and PORTFOLIO), then
 #   sudo systemctl restart trading-bot
 # No quotes, no spaces around the = sign.
-RUN_NAME=connectivity_v8_21coins
-PORTFOLIO=portfolios/v8_21coins/portfolio.json
+RUN_NAME=connectivity_v8_20coins
+PORTFOLIO=portfolios/v8_20coins/portfolio.json
 MODE=paper
 EOT
 make_file kraken.env 0640 "$BOT_USER" <<'EOT'
