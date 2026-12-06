@@ -345,8 +345,10 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
 **Findings for later:**
 - **FET** cannot be traded on Kraken Futures as the research tested it while that hole is inside its warm-up: an input
   of stage 6's choice of coins.
-- **The download stops at a hole longer than 2,000 hours** instead of going past it: here it led to the right refusal;
-  the general fix is in shared code (`live/kraken.py`), to propose as its own change.
+- **The download stops at a hole longer than 2,000 hours** instead of going past it: here all 12 FET strategies were
+  refused, even those whose warm-up starts after the hole. Going past it would not let FET run (its 962-day strategy
+  cannot warm; the run refuses on any instance not warmed), so it is not a fix of its own: the question is which coins
+  can trade (topic 65, `strategy_designer_v2/steps_cards/topics/65_coin-eligibility-live-history.md`, part of F4).
 - **`install.sh` sets the deploy key (`core.sshCommand`) after its first fetch** (`sparse-checkout set`), and the
   runbook's clone passes the key for the clone only: the first fetch failed (`Permission denied (publickey)`); worked
   around on the host by setting `core.sshCommand` first. To fix in `install.sh` and `RUNBOOK.md`.
@@ -380,8 +382,8 @@ warmed (1.0 to 1.1 GB for the bot); disk 2.6 GB of 66 GB; cost 9.58 EUR a month.
 
 **Faults found and fixed on the branch (the operator's go to merge):** `install.sh`'s deploy key set after its first
 fetch; the runbook's hand-run commands; the proof script on a session stopped in its warm-up and on the real clock's
-fractions of a second. **Findings for later:** FET's 139-day hole on Kraken Futures (stage 6's coins; topic 65 for the
-download); at 100 USD half of v8's targets round to zero (D10's table, stage 6's amount).
+fractions of a second. **Findings for later:** FET's 139-day hole on Kraken Futures (stage 6's coins: topic 65, a coin eligible only if its
+live history covers the longest warm-up); at 100 USD half of v8's targets round to zero (D10's table, stage 6's amount).
 
 ## Decisions
 | Date | Decision | By | Why |
