@@ -358,7 +358,8 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
   a session stopped during its warm-up (no `session.json`) stopped the proof; the real clock's fractions of a second
   on a stop's row left the time columns unread (`TypeError` in the timing check). Both fixed on the branch
   (`cf2f315f9e0`: proven, PASS 84 of 84 on a run with such a session, the old script stopping on it; `c4a80947ec8`:
-  checked on a file shaped as the host's, the suite not yet rerun); merging is the operator's go.
+  checked on a file shaped as the host's); with both, `tests/test_live_portfolio.py` 36 passed and the whole bot suite
+  **1,735 passed, 16 skipped, 0 failed**, the same counts as after stage 3; merging is the operator's go.
 - The web console shows lines `systemd-ssh-generator: Failed to query local AF_VSOCK CID`: Debian looking for a link some
   virtual machines have; none on netcup; harmless.
 
