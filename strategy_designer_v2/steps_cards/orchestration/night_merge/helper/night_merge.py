@@ -3,8 +3,9 @@
   python3 orchestration/night_merge/helper/night_merge.py BRANCH [BRANCH ...] --python VENV_PYTHON [--no-tests]
 
 Run from anywhere inside the repository, on the branch that receives the merges, with a clean working tree. For each
-branch, in the order given: git's merge; then every conflict is resolved by the rule of its file, or the merge is
-stopped and the conflict reported (no guess):
+branch, in the order given: git's merge; then every index of records (`key: text`, one line per record) both sides
+changed is merged record by record, conflict or not (rule 9: git can keep a record's old and new lines); then every
+conflict is resolved by the rule of its file, or the merge is stopped and the conflict reported (no guess):
 - the components file: three-way, class by class (a class both sides changed differently stops the merge);
 - the files the sessions append to (the catalogue, the component index and journal, the brief index, the common
   records' index): three-way, line
@@ -72,6 +73,51 @@ def git(*args, check=True, root=None):
 def stage(n, path, root=None):
     """A conflicted file's version: 1 the common ancestor, 2 ours, 3 theirs ('' when that side has none)."""
     p = subprocess.run(["git", "show", f":{n}:{path}"], capture_output=True, text=True, cwd=root)
+    return p.stdout if p.returncode == 0 else ""
+
+
+def keyed(text):
+    """An index of one line per record, `key: text` (rule 9): (its header, its lines by key), or None when a line is
+    not `key: text` or a key is listed twice. The header is the `#` and blank lines before the first record."""
+    head, lines = [], {}
+    for line in text.splitlines():
+        if not lines and (not line.strip() or line.startswith("#")):
+            head.append(line)
+        elif ": " not in line or line.split(": ", 1)[0] in lines:
+            return None
+        else:
+            lines[line.split(": ", 1)[0]] = line
+    return head, lines
+
+
+def merge_keyed(base, ours, theirs):
+    """Rule 9: an index of one line per record merged record by record. From the base, each side's records added,
+    changed or removed; a record both sides changed differently is a fault (no guess). Records in key order when this
+    side's are, else this side's order then the other side's new ones. Returns (text, faults), or None when a side is
+    not such an index."""
+    sides = [keyed(x) for x in (base, ours, theirs)]
+    if None in sides:
+        return None
+    (_, b), (head, o), (_, t) = sides
+    faults = [f"record {k}: both sides changed it differently" for k in sorted(set(b) | set(o) | set(t))
+              if o.get(k) != b.get(k) and t.get(k) != b.get(k) and o.get(k) != t.get(k)]
+    merged = {k: (t if o.get(k) == b.get(k) else o).get(k) for k in [*o, *[k for k in t if k not in o], *b]}
+    merged = {k: v for k, v in merged.items() if v is not None}
+    order = sorted(merged) if list(o) == sorted(o) else [*[k for k in o if k in merged], *[k for k in merged if k not in o]]
+    return "".join(x + "\n" for x in head + [merged[k] for k in order]), faults
+
+
+def keyed_indexes(root):
+    """Rule 9's files in a merge under way: every INDEX.md both sides changed since their common ancestor, a
+    version's (rule 7) excepted. Git can merge such a file without a conflict and keep a record's old and new lines."""
+    base = git("merge-base", "HEAD", "MERGE_HEAD", root=root).strip()
+    changed = [set(git("diff", "--name-only", base, side, root=root).splitlines()) for side in ("HEAD", "MERGE_HEAD")]
+    return sorted(p for p in changed[0] & changed[1] if p.endswith("/INDEX.md") and not is_version(p))
+
+
+def at(rev, path, root):
+    """A file's text at a revision ('' when it has none there)."""
+    p = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True, text=True, cwd=root)
     return p.stdout if p.returncode == 0 else ""
 
 
@@ -448,6 +494,18 @@ def merge_branch(branch, root):
                        capture_output=True, text=True, cwd=root)
     conflicted = [l for l in git("diff", "--name-only", "--diff-filter=U", root=root).splitlines() if l]
     faults, kept = [], {}                                     # kept: rule 8's classes, by name: "ours" or "theirs"
+    ruled = set()                                             # rule 9's files: merged record by record
+    if subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], capture_output=True, cwd=root).returncode == 0:
+        base = git("merge-base", "HEAD", "MERGE_HEAD", root=root).strip()
+        for path in keyed_indexes(root):                     # conflicted or not: git can keep a record twice
+            r = merge_keyed(*(at(rev, path, root) for rev in (base, "HEAD", "MERGE_HEAD")))
+            if r is None:
+                continue                                      # not one line per record: the rules below
+            merged, f = r
+            faults += [f"{path}: {x}" for x in f]
+            (Path(root) / path).write_text(merged)
+            git("add", path, root=root)
+            ruled.add(path)
     if COMPONENTS in conflicted:
         base, ours, theirs = (stage(n, COMPONENTS, root) for n in (1, 2, 3))
         existing = set(re.findall(r"^class (\w+)", base, re.M))     # rule 8: an existing class, never a function
@@ -461,6 +519,8 @@ def merge_branch(branch, root):
                 else:
                     faults += [f"{COMPONENTS}: {x}" for x in lines]
     for path in conflicted:
+        if path in ruled:
+            continue                                          # merged by rule 9 above
         if is_version(path):
             continue                                          # the branch's versions are not taken (below); not read:
                                                               # some are compressed (contributions.csv.gz)

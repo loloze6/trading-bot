@@ -31,7 +31,18 @@ give the other's values on every config that uses it; that version then carries 
 
 ## The rules, by file
 Git merges every file it can. A conflict is resolved by the rule of its file; any other conflict stops the merge
-(`git merge --abort`) and is reported.
+(`git merge --abort`) and is reported. One rule applies before git's result is kept, conflict or not: rule 9.
+
+9. **An index of records** (every `INDEX.md` whose lines are `key: text`, one per record, after a `#` header; both
+   sides changed it since their common ancestor; a version's index excepted, rule 7; 2026-12-06, topic 64): merged
+   record by record. From the common ancestor, each side's records added, changed or removed; a record both sides
+   changed differently stops the merge (no guess); records in key order when this side's are, else this side's order
+   then the other side's new records. An `INDEX.md` that is not one line per record (a line without `key: `, a key
+   listed twice) follows the rules below.
+   - For: `data-hourly-9-coins` (2026-12-05, `../../runs/DATA_HOURLY_9_COINS_RUN.md`): it and the stable-bars sample
+     both rewrote records of 7 indexes (`common/backtests`, `verdicts`, `checks` of two runs, and
+     `common_record/INDEX.md`); git merged them without a conflict and kept the old and the new line of 5 records.
+   - Without it: an index gives two different answers for one book, silently.
 
 1. **The components file** (`trading-bot/strategies/strategy_components.py`): three-way, class by class (each top-level
    class or function a block). A block one session changed takes that version; a block both changed differently stops

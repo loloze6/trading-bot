@@ -173,6 +173,48 @@ def test_the_common_records_index_is_merged_line_by_line(tmp_path):
                                                   "z_run/y_1d: done"]
 
 
+def test_rule9_an_index_both_sides_changed_keeps_one_line_per_record(tmp_path):
+    """data-hourly-9-coins (2026-12-05): both sides rewrote records of the same step folder's index; git kept a record's
+    old and new lines. Merged record by record: each record once, from the side that changed it; a new record kept."""
+    r = repo(tmp_path)
+    idx = f"{nm.SC}/04_backtest/x_run/common/backtests/INDEX.md"
+    (r / idx).parent.mkdir(parents=True, exist_ok=True)
+    (r / idx).write_text("a_1h: ran 289\nb_1h: ran 289\nc_1h: ran 285\n"); g(r, "add", "-A"); g(r, "commit", "-qm", "index")
+    for b, text in (("s1", "a_1h: ran 291\nb_1h: ran 289\nc_1h: ran 285\n"),
+                    ("s2", "a_1h: ran 289\nb_1h: ran 444\nc_1h: ran 285\nd_1h: ran 433\n")):
+        g(r, "checkout", "-q", b); g(r, "merge", "-q", "work")
+        (r / idx).write_text(text); g(r, "commit", "-qam", b + " index")
+    g(r, "checkout", "-q", "work")
+    for b in ("s1", "s2"):
+        assert nm.merge_branch(b, str(r))[0] == []
+    assert (r / idx).read_text().splitlines() == ["a_1h: ran 291", "b_1h: ran 444", "c_1h: ran 285", "d_1h: ran 433"]
+
+
+def test_rule9_a_record_both_sides_changed_differently_stops_the_merge(tmp_path):
+    r = repo(tmp_path)
+    idx = f"{nm.SC}/orchestration/common_record/INDEX.md"
+    (r / idx).parent.mkdir(parents=True, exist_ok=True)
+    (r / idx).write_text("# Common records\n\na_run/x_1d: 16 coins\n"); g(r, "add", "-A"); g(r, "commit", "-qm", "records")
+    for b, text in (("s1", "a_run/x_1d: 25 coins, 391\n"), ("s2", "a_run/x_1d: 25 coins, 444\n")):
+        g(r, "checkout", "-q", b); g(r, "merge", "-q", "work")
+        (r / idx).write_text("# Common records\n\n" + text); g(r, "commit", "-qam", b)
+    g(r, "checkout", "-q", "work")
+    assert nm.merge_branch("s1", str(r))[0] == []
+    faults = nm.merge_branch("s2", str(r))[0]
+    assert faults and "record a_run/x_1d: both sides changed it differently" in faults[0]
+    assert (r / idx).read_text() == "# Common records\n\na_run/x_1d: 25 coins, 391\n"     # the merge aborted
+
+
+def test_rule9_merge_keyed():
+    base, ours, theirs = "# h\n\nb: 1\nc: 1\n", "# h\n\nb: 2\nc: 1\n", "# h\n\na: 1\nb: 1\nc: 1\n"
+    assert nm.merge_keyed(base, ours, theirs) == ("# h\n\na: 1\nb: 2\nc: 1\n", [])     # ours' change, theirs' new record
+    assert nm.merge_keyed("b: 1\n", "b: 2\n", "")[1] == ["record b: both sides changed it differently"]  # changed, removed
+    assert nm.merge_keyed("b: 1\nc: 1\n", "b: 1\nc: 1\n", "c: 1\n") == ("c: 1\n", [])   # a record one side removed goes
+    assert nm.merge_keyed("z: 1\na: 1\n", "z: 2\na: 1\n", "z: 1\na: 1\nm: 1\n")[0] == "z: 2\na: 1\nm: 1\n"   # order kept
+    assert nm.merge_keyed("a: 1\n", "a: 1\nprose without a key\n", "a: 1\n") is None    # not an index of records
+    assert nm.keyed("a: 1\na: 2\n") is None                                                # a record listed twice
+
+
 # --- rule 8: an existing class both sides changed differently (the operator, 2026-12-04) ----------------------------------
 
 def klass(body):
