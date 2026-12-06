@@ -143,3 +143,20 @@ windows gain in sum (+159.4 %). (`books_before_after.py`, `per_coin.py` and thei
 | v16 after | 1.989 | 1.064 | +24.16 % | 8.52 % | 2.834 | 2.431, +65.6 % |
 Both stay ready. The days measured do not change (the daily books already reached 2026); only the hour-level books'
 2026 returns enter. The version folders were restored after the measure (not committed).
+
+### Step 4, the tests, each alone
+| Suite | Result |
+|---|---|
+| Cards (`pytest -q strategy_designer_v2/steps_cards`) | 371 passed, 2 skipped (8 min 12 s) |
+| Bot (`cd trading-bot && pytest -q`) | 1,721 passed, 16 skipped, 75 deselected (3 min 51 s) |
+
+### Outcomes
+| # | Expected | Happened |
+|---|---|---|
+| 1 | 10 hourly files to 2026-11-17 23:00; 16 four-hour files to 2026-11-17 20:00 | yes |
+| 2 | Other files and pre-2026 rows unchanged; coverage lines only added | yes: 84/84 files, 26/26 pre-2026 parts, +224/-0 lines |
+| 3 | 0 days differ against the daily files | prices: yes, 0 days of 321 per coin; volume and trade count: 6 coin-days on 2 days differ (1 to 29 trades), from the two archive editions |
+| 4 | The 5 records gain 2026 windows | yes: +20, +32, +20, +20, +20; the last book also gains the 9 coins of the earlier work (+153) |
+| 5 | No verdict moves; measures move a little | yes; the last book moves more (Sharpe 0.941 → 0.771, Calmar now below the bar), the 9 coins included |
+| 6 | A blocked host stops that part | no host blocked |
+| 7 | No record longer than about 75 minutes | yes, the longest 66 min; the file extension itself reached the 2-hour task limit on its 10th coin, which was then run alone |
