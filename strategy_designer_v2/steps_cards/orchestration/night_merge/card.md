@@ -144,6 +144,12 @@ A clean working tree before it starts; each rule's faults (above); a merge with 
 merged before it stay merged.
 
 ## Proof (2026-11-25)
+**Rule 9 (2026-12-06, topic 64):** the merge of `data-hourly-9-coins` replayed with `merge_branch`: from the commit
+before it (`ca26bc3b90d^1`), the branch's head `bd873905b36`, against the hand merge `ca26bc3b90d` (whose 7 indexes git
+had merged with a record's old and new lines, then repaired record by record by hand). 0 faults, 0 conflicts; the 10
+indexes both sides changed equal the hand merge's, and the whole tree equals it (`git diff` empty). Tests: 21 of 21
+(`test_night_merge.py`, of which 3 for rule 9).
+
 Night 6 replayed (`../../runs/NIGHT6_RUN.md`): from the commit before its morning merge (`36d54fd8e6`), the four
 branches in the same order, against what was committed after the hand repair (`9aac1cb3e5`). The four branches merged
 by rule (0, 8, 10 and 6 conflicts); register rebuilt over 336 books; brief 031 reported used by 4 briefs; cards 141

@@ -1,6 +1,6 @@
 # Topic 64: merging the index files record by record
 
-Status: open  
+Status: built 2026-12-06 (night_merge rule 9; proof in `orchestration/night_merge/card.md`)  
 Where: `orchestration/night_merge/` (its merge of the step folders' INDEX.md and `common_record/INDEX.md`)  
 Opened: 2026-12-05, by the designer, from the merge of `data-hourly-9-coins` (commit `ca26bc3b90d`)
 
@@ -35,4 +35,4 @@ Recommended: A, the rule already applied by hand on this merge, with a test on t
 |---|---|---|---|---|
 
 ## Status and next
-Waiting for the operator's go.
+Built on the operator's go (2026-12-06, "Go for 2"): rule 9 of `night_merge`, replayed on this merge (identical tree), 3 tests.
