@@ -58,6 +58,15 @@ def research_lines(key, coin, window, cache={}):
     return [",".join(x.split(",")[:7]) for x in lines[1:] if x.startswith(pre)]
 
 
+def read_hours(path, columns):
+    """A run's csv with its time columns as times. The real clock writes fractions of a second (a stop's own row, every
+    decision time) and whole hours elsewhere: read as ISO 8601, which takes both."""
+    d = pd.read_csv(path)
+    for c in columns:
+        d[c] = pd.to_datetime(d[c], format="ISO8601")
+    return d
+
+
 def sessions(run_dir):
     """Each start that reached its first decision: a start stopped during its warm-up wrote no session.json and decided
     nothing (03_operations.md, cases 1 to 3), so there is nothing of it to prove."""
@@ -175,7 +184,7 @@ def timing(run_dir):
     """Paper and live: every cycle's decision time after its hour, and the hours missing between two cycles."""
     worst, missing = 0.0, 0
     for s, info in sessions(run_dir):
-        a = pd.read_csv(s / "account.csv", parse_dates=["hour", "decided_utc"])
+        a = read_hours(s / "account.csv", ["hour", "decided_utc"])
         cyc = a.iloc[:-1] if len(a) > 1 else a          # the last row is the stop's
         worst = max(worst, float((cyc["decided_utc"] - cyc["hour"]).dt.total_seconds().max()))
         missing += int(((cyc["hour"].diff().dt.total_seconds() / 3600).fillna(1) - 1).clip(lower=0).sum())
@@ -223,9 +232,9 @@ def p3(run_dir, portfolio):
             gross.append(((r + c / v.shift(1)) * w[name]).rename((name, coin)))
         rule6 = {k: pd.concat(x, axis=1).T.groupby(level=1).sum(min_count=1).T.mean(axis=1, skipna=True).dropna()
                  for k, x in (("net", net), ("gross", gross))}
-        acc = pd.read_csv(s / "account.csv", parse_dates=["hour"]).drop_duplicates("hour", keep="last")
+        acc = read_hours(s / "account.csv", ["hour"]).drop_duplicates("hour", keep="last")
         acc = acc[acc["hour"].dt.hour == 0].set_index("hour")["total"]
-        coins = pd.read_csv(s / "coins.csv", parse_dates=["hour"])
+        coins = read_hours(s / "coins.csv", ["hour"])
         coins = coins[coins["order"] != 0].copy()
         slip = {c: resolve_cost_model("kraken", "futures", symbol=c)[1] / 10000 for c in coins["coin"].unique()}
         coins["price"] = coins["price"].astype(float)
