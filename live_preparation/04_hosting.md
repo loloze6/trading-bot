@@ -318,6 +318,12 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 14:24:42 | the service started, run `connectivity_v8_21coins` | `status` |
 | 14:27 to 14:35 | **the run refused to start, 3 times, then the service stopped** ("Start request repeated too quickly"): `data missing`, the 12 strategies on **FETUSD**, "no candles from the exchange from" their warm-up's start. D4's limit seen for real: 3 starts in the hour, then `failed` | `journalctl -u trading-bot` |
 
+| 15:19:43 | after `git pull` of `master` (`4f47eb71fa5`) and `run.env` changed: the service restarted, run `connectivity_v8_20coins` | `status` |
+| 16:00 | **first cycle**: 300 of 300 instances warmed, no refusal (check 2); decided 20 s after the hour (the first after a start: not judged, check 4); account read **104.67 USD** (check 5); 20 coins, 1 order not zero (BTC `-0.0001`, against the operator's position), 0 sent (check 6); memory 1.3 GB of 3.9 GB used on the host | `status` |
+| 16:30 | the alert's first signal, sent by the timer | `status` |
+| evening | netcup's web console opened from the phone: the login prompt (the backup way in works) | screenshot |
+| evening | **T-a** a second process by hand: `FATAL ERROR: run 'connectivity_v8_20coins' is already running (process 22198); one process per run` (check 8, the lock). **T-b** the bot's tests on the host: **28 passed, 8 skipped** in 2.1 s (check 8) | their outputs |
+
 **The cause (measured from here on Kraken's public candles, 2026-12-06):** Kraken Futures' FET perpetual (`PF_FETUSD`) has
 **a hole of several months in 2024** (19,710 hourly candles since 2024-04-17, against 23,112 for every other coin of the
 21; the research's own FET file has none). The bot's download (`live/kraken.py`, `fetch_completed_candles`) stops at the
@@ -336,6 +342,10 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
 - **`install.sh` sets the deploy key (`core.sshCommand`) after its first fetch** (`sparse-checkout set`), and the
   runbook's clone passes the key for the clone only: the first fetch failed (`Permission denied (publickey)`); worked
   around on the host by setting `core.sshCommand` first. To fix in `install.sh` and `RUNBOOK.md`.
+- The runbook's commands that start Python by hand (T-a) print a matplotlib warning about `/nonexistent` (the unit sets
+  `MPLCONFIGDIR`; a hand-run command does not): harmless; to fold into the same runbook fix.
+- The web console shows lines `systemd-ssh-generator: Failed to query local AF_VSOCK CID`: Debian looking for a link some
+  virtual machines have; none on netcup; harmless.
 
 ## Decisions
 | Date | Decision | By | Why |
