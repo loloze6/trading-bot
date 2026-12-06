@@ -83,7 +83,7 @@ No host refused (assets.kraken.com, api.kraken.com).
 Every hour of 2026 to 2026-11-17 is there. Prices agree with the daily files on every day. On 2 days of the archive
 part (2026-06-23 and 2026-09-10), 5 coins' daily files count 1 to 29 trades more than the quarterly archive's hours (the
 two come from different archive editions, the difference `DATA_COINS_RUN.md` noted; volume only, never a price). The
-engine reads prices; volume is not used by the 5 books.
+hourly books read the hourly files; the daily files were not changed.
 (`runs/data_2026_16_coins/check.py`, `checks.json`, `extend.log`.)
 
 ### Why this can't leak
