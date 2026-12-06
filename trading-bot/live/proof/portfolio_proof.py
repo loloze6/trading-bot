@@ -59,8 +59,11 @@ def research_lines(key, coin, window, cache={}):
 
 
 def sessions(run_dir):
+    """Each start that reached its first decision: a start stopped during its warm-up wrote no session.json and decided
+    nothing (03_operations.md, cases 1 to 3), so there is nothing of it to prove."""
     for s in sorted(Path(run_dir).glob("session_*")):
-        yield s, json.loads((s / "session.json").read_text(encoding="utf-8"))
+        if (s / "session.json").is_file():
+            yield s, json.loads((s / "session.json").read_text(encoding="utf-8"))
 
 
 def p1_research(run_dir, portfolio):
