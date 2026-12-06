@@ -290,10 +290,12 @@ def test_the_kinds_kept_are_those_the_data_provides(tmp_path):
     assert avail == ["price", "volume", "calendar"] and unclassed == []            # one asset: no other markets
     (tmp_path / "kraken_BBBUSD_1d.csv").write_text("timestamp,close,odd\n2020-01-01,1,7\n")
     avail, unclassed = tb.available_information(tmp_path)
-    assert "macro and other markets" in avail and unclassed == ["odd"]             # reported, not guessed
+    assert "macro and other markets" not in avail and unclassed == ["odd"]         # two assets' files: no strategy
+    #                                                                              reads another asset (2026-12-06)
     lacked = {"information": ["derivatives", "macro and other markets"],
               "source_of_return": ["carry", "value", "volatility", "flow and liquidity", "relative value between assets",
                                    "event", "reversal"]}
-    assert tb.kept_kinds(lacked, avail) == {"information": ["macro and other markets"],
-                                            "source_of_return": ["relative value between assets", "reversal"]}
+    assert tb.kept_kinds(lacked, avail) == {"information": [], "source_of_return": ["reversal"]}
+    assert tb.kept_kinds(lacked, avail + ["macro and other markets"]) == {
+        "information": ["macro and other markets"], "source_of_return": ["relative value between assets", "reversal"]}
     assert tb.kept_kinds(lacked, ["price"])["information"] == []

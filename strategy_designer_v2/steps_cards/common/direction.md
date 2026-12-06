@@ -163,8 +163,9 @@ note and the fields read the run's file, header lines and a plan's category.
 - **Computed at a run's launch, from the version in force** (`target_box.lacking_kinds`), and recorded in the
   research loop's launch line (`lacked`, `kept`, `lacking_from`: the version). On v14 (17 strategies, 2026-12-04):
   information lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets;
-  sources lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. **Kept: macro
-  and other markets; relative value between assets.**
+  sources lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. **Kept (2026-12-04):
+  macro and other markets; relative value between assets. Since 2026-12-06 none of these two: no strategy reads another
+  asset's bars (`data_available.md`).**
 - **A variety run** is a run given the kept kinds as part of its brief's theme (`--target-box "<box>; lacking information:
   a, b; lacking source: c, d"`, written in `target_box.json` as `lacking`, `lacking_from`). Its theme note is the box's
   part, then one block: "this research looks for ideas of these kinds, which none of the portfolio's strategies has",
