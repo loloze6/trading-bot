@@ -29,19 +29,46 @@ from zero?**
 A record that shifts by noise (more coins, stable bars) moves books in and out, and the portfolio pays for it. Each
 new version is then a coin toss on those books, not a better choice.
 
+## Measured (2026-12-06): what the box condition reads
+Each candidate's mean in each of its boxes, against its noise (t = mean ÷ its standard error, daily next-day returns on
+the box's days of its common record; `scratchpad` script, same days as rule 2):
+- of the v16 candidates' boxes, **none** shows evidence of earning (the highest t of a kept book's box: +1.4);
+- 2 show evidence of losing (t ≤ -2: 005-02 in falling calm short, t -3.2; 023-03 in falling calm short, t -2.4);
+- the 3 dropped ones: 011-01 t -0.00 (241 days), 026-03 t -0.02 (361 days), 026-04 …falls-continue t -0.62 (65 days).
+  For 026-03, the mean is -0.16 bp a day with a standard error of about 8 bp: its sign is unknown.
+
+## The reasoning (written before the measure below; the decision rests on it, not on the measure)
+- **The operator's intent, rule 2 per box (2026-12-02):** "placed in a box, it is judged in that box, as step 6 judges
+  a strategy in its regime; it trades on all that box's days, so a losing box costs the portfolio." Kept.
+- **"Losing" is a claim about the book's true return in that box, which a record only estimates.** The workflow makes
+  such claims on evidence only: step 5 says "real" when t passes ±2, never on the sign of a mean. Today's rule says
+  "losing" on the sign alone: with these sample sizes it is a coin toss (the measure above), and the more boxes a book
+  is placed in, the likelier one shows a negative sign by chance: the rule punishes a broad book for noise.
+- **So the same rule, read with the workflow's one standard of evidence:** a book is not admitted when, in a box it is
+  placed in, its return is **shown** to be negative: t ≤ -2, step 5's level. No new number: the threshold is the one
+  every plan's confirm rule already uses.
+- **Rejected, by reasoning:**
+  - (B) a tolerance band in bp: a number picked by hand.
+  - (C) keep the sign: a decision on noise.
+  - (D) admit on "it improves the portfolio's Sharpe": it chooses books by their effect on the same records the
+    portfolio is judged on, which is overfitting.
+  - (E) drop the box condition entirely: loses the operator's intent; a book shown to lose in a box would enter.
+- **What the measure is for:** to see the consequence (which books enter or leave, the measures), and to catch a
+  fault. It does not choose: the rule stands or falls on the reasoning. Expected: about 13 of the 15 books failing the
+  sign today become eligible, minus those rule 4 finds related; the measures move a little either way.
+
 ## Options
 | Option | Gain | Risk |
 |---|---|---|
-| A. "Does not lose in its box": dropped only when the box's return is clearly below 0 (its t-statistic below a set value, as step 5 reads a mean) | the cliff goes; one standard measure | a book that truly loses a little in a box stays in |
-| B. A band: dropped below -x bps a day | simple | x is a number picked by hand |
-| C. Keep as is | none | versions keep swinging on noise |
+| A. A box fails only when its return is shown negative (t ≤ -2, step 5's level) | the operator's intent kept; one standard of evidence; no new number | the simple t treats coin-days as independent; same-day moves across coins make it overstate evidence, so it errs toward dropping a book |
+| B. A tolerance band in bp | simple | a number picked by hand |
+| C. Keep as is | none | versions swing on noise |
 
-Recommended: A, because it uses the same kind of test step 5 already uses, applies one rule to every box, and does not
-need a hand-picked number. To measure first: v16 rebuilt under A, on the same records as v8 and v15.
+Recommended: A, by the reasoning above.
 
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
 
 ## Status and next
-Waiting for the operator's go to measure option A (one rebuild, no shared code).
+Measuring A's consequence (the operator, 2026-12-06: "measure topic 63, but decision should be based on rationale and logic, not overfitting"); then the operator decides.
