@@ -127,3 +127,37 @@ component cannot average 10 on the bars it speaks.
 **Untested:** whether the scale changes step 5's verdicts (its supporting check splits cases by forecast size: an
 on/off forecast has no halves); a 4h engine rerun of 092-01 (emulated; the emulation checked against the engine on 074-01); the rule's warm-up in the
 engine.
+
+---
+
+# Part 2: the clean rule, from strategy to portfolio (2026-12-07, evening)
+
+Asked by the designer, for the operator ("Why not now? ... we need to see impact of clean solution and from strategy to
+portfolio"; also: did the hand-set targets help these strategies win their place in the portfolio?).
+
+## Purpose (written before the measures)
+Put every v8 strategy on the same forecast scale by one rule set by code, rerun their common records, and see what
+changes from the strategy (its forecast, steps 5 and 6) to the portfolio (v8's weights, and what today's rules would
+choose).
+
+## The rule, and the rule tried first
+- **Tried first, built, not used: `standardise` over the bars the strategy speaks** (`over: "speaking"`, on this
+  branch only, not merged: `trading-bot/strategies/registry.py`, `strategy_engine.py`, `main_strategy.py`, tests in
+  `trading-bot/tests/test_standardise_over_speaking.py`). Speaking = the strategy's regime is on at the bar and the
+  value is not 0 (the designer, 2026-12-07). Off, nothing changes (the proof below). Why it was not used: each window of
+  the backtest restarts the strategy with the warm-up it declares (92 days for a daily strategy), and the mean needs 20
+  speaking values. 074-01 speaks about once every 17 days: about 12 per window; on BTC it never traded. The history
+  each v8 strategy needs for 20 speaking values: 4 days (018-05) and about 44 days (001-01, 032-01); 170 to 400 days
+  for 10 of them; 722 days (011-01.b2); 5 years (077-01) and 4.6 years (026-04). The live bot would wait as long.
+- **Used: the measured forecast scalar** (the designer's decision): every standardise's target = its target x k, k
+  set by code so that the strategy's average absolute forecast on the bars it speaks, in its own research record,
+  capped at 20, is 10 (`scalar.py`, `scalar.json`). A fixed number per strategy, as a forecast scalar is in practice;
+  it reads forecast sizes, never returns.
+
+## Expected outcomes (written before the measures)
+- A. **The scale was cosmetic**: verdicts unchanged, portfolio within noise (part 1 found 0.02 of Sharpe for 074-01
+  and 092-01). The hand-set targets did not decide anything.
+- B. **The scale decides some verdicts**: step 5's supporting check (cases split by forecast size) or step 6 changes
+  for some strategies; then the hand-set targets (or the default 10) helped or hurt them.
+- C. **The scale moves the portfolio**: a strategy whose average is far from 10 today (018-05 at 4.4, 030-03 at 5.0,
+  077-01 at 15) takes a very different share of the risk at the same weight, and the portfolio's Sharpe moves.

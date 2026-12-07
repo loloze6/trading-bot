@@ -46,8 +46,8 @@ def coin_returns(rec):
     return r[~r.index.duplicated()]
 
 
-def portfolio(recs):
-    R = pd.concat({k: coin_returns(recs[k]) * w for k, w in BOOKS.items()}, axis=1)
+def portfolio(recs, weights=None):
+    R = pd.concat({k: coin_returns(recs[k]) * w for k, w in (weights or BOOKS).items()}, axis=1)
     R = R[R.notna().any(axis=1)].fillna(0.0)
     n = R.groupby(level="day").size()
     contrib = R.groupby(level="day").sum().div(n, axis=0)        # each book's part of the day's portfolio return
