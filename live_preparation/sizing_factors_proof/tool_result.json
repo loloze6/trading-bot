@@ -1,0 +1,41 @@
+/home/user/sz/tool/nocs
+/home/user/sz/tool/sized
+{
+ "1. no-coin-scaling: portfolio.json byte-identical": true,
+ "1. no-coin-scaling: configs identical": true,
+ "2. coin_scalar == coin_factor": true,
+ "2. default_scalar == default_coin_factor": true,
+ "2. correlation_factor equal": true,
+ "2. daily_target == reference_daily_vol": true,
+ "2. measured_on equal": true,
+ "2. on": true,
+ "2. size == max_drawdown_factor": true,
+ "2. size, 0.40 / (2 x the printed worst fall)": [
+  1.4664,
+  1.466276
+ ],
+ "2. sizing_source": {
+  "version": "v8",
+  "commit": "5cd9c0d73e9eb560a43c0edc6b9690e49d9d5eeb",
+  "accepted_fall": 0.4,
+  "worst_fall_at_the_factors": 0.1364
+ },
+ "2. the rest of the file == v8_20coins": true,
+ "2. configs identical to v8_20coins": true,
+ "2. portfolios/v8_20coins_sized == this output, but the helper's commit": true,
+ "coins_without_record": [
+  "XLMUSD",
+  "SOLUSD",
+  "DASHUSD",
+  "UNIUSD",
+  "LINKUSD",
+  "SHIBUSD"
+ ],
+ "the bot loads it: size, on, multiplier min/max/mean": [
+  1.4664,
+  true,
+  1.7791,
+  3.3802,
+  2.8757
+ ]
+}
