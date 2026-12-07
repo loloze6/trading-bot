@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 5-day return on day count (pooled, day-clustered)",
+    "value": 4.0730958304658356e-05,
+    "statistic": {
+      "name": "slope t, day-clustered SE",
+      "value": 0.2295378744414279
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passed; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "Welch t of mean excess return, day count > 30 minus day count <= 10",
+    "value": 1.0802110932114943,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 365,
+    "cases with a day count above 30": 142,
+    "cases with a day count of 10 or less": 90,
+    "days the cases fall on": 156
+  },
+  "decided_by": "Inconclusive rule met: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.230 (below 1), 90 cases (30 needed).",
+  "reading": "The day count is the stretch_age last_history_value as the plan names it. The coin's mean 5-day return is taken over all its windows' 5-bar grid cells. 'Cases of one day summed as one piece of evidence' is read as a slope standard error clustered by UTC day (CR1). The 'independent cases' are the non-overlapping grid cases. Per the workflow, the plan's minimum counts lead to 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1902,
+    "in_regime": 1902,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.230 (below 1), 90 cases (30 needed)",
+    "t_in_idea_direction": 0.2295378744414279,
+    "cases": 90
+  }
+}

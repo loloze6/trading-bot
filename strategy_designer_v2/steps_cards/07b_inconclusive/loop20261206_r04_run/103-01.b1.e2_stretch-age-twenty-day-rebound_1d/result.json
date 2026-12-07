@@ -1,0 +1,51 @@
+{
+  "line": "7.b",
+  "backtest": "103-01.b1.e2_stretch-age-twenty-day-rebound_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.37378350000000005,
+  "findings": {
+    "F1": "Step 5's regressor barely grades the stretch's age, because the standardised, clipped forecast sits at its cap. On the 79 five-day grid cases in the regime, its median and 25th percentile are both 20, its mean is 18.67 and its standard deviation 3.94. So the step-5 slope (-0.00025, t -0.05, 76 cases on 37 days) is close to a slope on a constant.",
+    "F2": "Counted directly as days in the current falling, agitated stretch, the age does grade the move.",
+    "F3": "The age slope is clearest at the shorter horizons and weakest at the plan's 20 days.",
+    "F4": "The age effect is not depth or recent fall in disguise.",
+    "F5": "The evidence is thin and concentrated."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, agitated market, the more days a coin has spent in its current falling, agitated stretch, the larger its rise over the next 10 days.",
+      "consequence": "A long taken late in an agitated decline is a bet on a rebound over about ten days, not a month, and a young stretch's continued fall is the part to avoid.",
+      "name": "stretch age ten-day rebound",
+      "from": "F1, F2, F3, F4",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "idea": "In a falling, agitated market, the more days a coin has spent in its current falling, agitated stretch, the larger its rise over the next 5 days.",
+      "consequence": "The age of an agitated decline would time a short rebound trade, with many more independent cases than the month-long bet offers.",
+      "name": "stretch age five-day rebound",
+      "from": "F2, F3, F4, F5",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "103-01.b1.e2.b1_stretch-age-ten-day-rebound",
+    "103-01.b1.e2.b2_stretch-age-five-day-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

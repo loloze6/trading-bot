@@ -1,0 +1,76 @@
+## sage vs my age
+   corr  sage_mean  sage_max   age_mean  age_max  sage_na_share  win_len_median
+0   NaN        NaN       NaN  22.286765       61            1.0           122.0
+
+## slopes h
+     h                           var     slope         t    n   days
+0    1                           age  0.008103  2.451090  406  223.0
+1    1                          dd60  0.363075  1.457501  358  187.0
+2    1                    shadow_atr -0.141041 -0.558727  395  212.0
+3    1     age(0,10] mean raw excess -0.004881 -1.134862  105    NaN
+4    1    age(10,20] mean raw excess -0.001205 -0.321075   99    NaN
+5    1    age(20,40] mean raw excess  0.005645  1.677553  151    NaN
+6    1  age(40,1000] mean raw excess  0.018412  3.206279   51    NaN
+7    3                           age  0.010246  2.098045  135   74.0
+8    3                          dd60  0.600603  1.579823  118   61.0
+9    3                    shadow_atr -0.011406 -0.021270  131   70.0
+10   3     age(0,10] mean raw excess -0.008443 -0.722864   35    NaN
+11   3    age(10,20] mean raw excess -0.003067 -0.291993   33    NaN
+12   3    age(20,40] mean raw excess  0.019303  2.011393   49    NaN
+13   3  age(40,1000] mean raw excess  0.034184  2.209651   18    NaN
+14   5                           age  0.014955  2.098709   79   42.0
+15   5                          dd60  0.833033  1.348562   70   35.0
+16   5                    shadow_atr -0.898290 -2.412904   76   39.0
+17   5     age(0,10] mean raw excess -0.014311 -0.791760   21    NaN
+18   5    age(10,20] mean raw excess -0.004523 -0.221732   20    NaN
+19   5    age(20,40] mean raw excess  0.046851  2.328297   28    NaN
+20   5  age(40,1000] mean raw excess  0.067139  2.109592   10    NaN
+21  10                           age  0.024451  2.694724   39   21.0
+22  10                          dd60  1.069421  1.153181   34   17.0
+23  10                    shadow_atr -0.019846 -0.031898   37   19.0
+24  10     age(0,10] mean raw excess -0.049853 -1.234959   11    NaN
+25  10    age(10,20] mean raw excess -0.033388 -0.571042    9    NaN
+26  10    age(20,40] mean raw excess  0.122072  2.847733   14    NaN
+27  10  age(40,1000] mean raw excess  0.104053  1.370623    5    NaN
+
+## h5 age>20 vs <=20 by coin
+            mean           count      
+old        False     True  False True 
+coin                                  
+BTCUSD  0.089785  0.322399  17.0  15.0
+LTCUSD -0.091176  0.438723  16.0  17.0
+XRPUSD  0.168306       NaN   4.0   NaN
+ZECUSD -0.822201  0.522933   4.0   6.0
+
+## h5 age>20 vs <=20 by year
+          mean           count      
+old      False     True  False True 
+year                                
+2018  0.692462       NaN   5.0   NaN
+2019 -0.196660  0.481787   8.0   9.0
+2020 -0.074250  0.437485  12.0   8.0
+2021 -0.221629  0.361709  16.0  21.0
+
+## h5 by dd60 tercile
+                      mean  count
+dd60                             
+(-0.678, -0.417]  0.029746     24
+(-0.417, -0.203]  0.231869     22
+(-0.203, 0.0]     0.351999     24
+
+## h5 sage bins
+             mean  count
+sage                    
+(-1000, 0]    NaN      0
+(0, 10]       NaN      0
+(10, 30]      NaN      0
+(30, 60]      NaN      0
+(60, 120]     NaN      0
+(120, 1000]   NaN      0
+
+## all fa days shadow tercile h1/h5 excess
+                      ex1       ex5
+shadow_atr                         
+(-0.001, 0.157]  0.002930  0.017542
+(0.157, 0.288]   0.003328  0.016405
+(0.288, 1.429]   0.002244  0.012779

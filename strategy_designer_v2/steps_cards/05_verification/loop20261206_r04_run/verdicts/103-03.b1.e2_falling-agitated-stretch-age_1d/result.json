@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-day excess return (return minus coin's normal 10-day drift) on forecast, pooled",
+    "value": 0.0009215433532735947,
+    "statistic": {
+      "name": "OLS t of slope",
+      "value": 0.40580386615084924
+    },
+    "threshold": "confirm: t >= 2 with positive forecast-weighted excess; reject: t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 10-day return > 0",
+    "value": 0.01350069958085484,
+    "passed": true
+  },
+  "counts": {
+    "grid cases inside the regime": 178,
+    "coins with cases": 12
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and 2.",
+  "reading": "Grid cases are the regime bars (regime_trend falling, regime_agitation agitated) with forecast > 0 at positions 0, 10, 20, ... of each window with a full 10-bar return inside the window, and the minimum of 40 cases and 4 coins is read on that sample; the normal drift is each coin's mean 10-day return on the same grid over all its windows; the slope's t is the ordinary least-squares t of excess on forecast.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1902,
+    "in_regime": 1902,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +0.406 (below 1), 12 cases (30 needed)",
+    "t_in_idea_direction": 0.40580386615084924,
+    "cases": 12
+  }
+}

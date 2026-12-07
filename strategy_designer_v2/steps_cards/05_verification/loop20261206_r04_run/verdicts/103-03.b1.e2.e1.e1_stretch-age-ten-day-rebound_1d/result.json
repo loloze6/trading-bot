@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of old-stretch (age>=21) minus young-stretch (age<=10) mean 10-bar return above drift",
+    "value": 0.04947613835798876,
+    "statistic": {
+      "name": "Welch t",
+      "value": 2.1389219635291385
+    },
+    "threshold": "confirm if t >= 2 with old mean above drift; reject if t <= -2; at least 30 old and 30 young cases"
+  },
+  "supporting_check": {
+    "name": "old cases' mean 10-bar return minus drift above 0",
+    "value": 0.03421562968492509,
+    "passed": true
+  },
+  "counts": {
+    "old cases": 88,
+    "young cases": 37
+  },
+  "decided_by": "Welch t of old minus young is 2.14 (>= 2) and the old cases' mean is above drift.",
+  "reading": "Cases are grid bars (0, 10, 20, ... of each window, with the bar 10 ahead in the same window) where regime_trend is 'falling' and regime_agitation is 'agitated' and the age is recorded; young means a raw age of 10 or less as written; drift is the coin's mean 10-bar return on the same grid over all its windows; the plan's 30-case minimum, when unmet, gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1709,
+    "in_regime": 1709,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (28 cases, None days)",
+    "main": 0.02530961633600507,
+    "statistic": null,
+    "counts": {
+      "old cases": 66,
+      "young cases": 28
+    }
+  }
+}

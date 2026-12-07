@@ -1,0 +1,53 @@
+## truncated share
+0.114 of 79
+
+## clustered OLS
+          spec   N  days    b_run    t_run   b_runf   t_runf   b_runa   t_runa   b_aage   t_aage  b_vol20  t_vol20  b_vratio  t_vratio     b_dd     t_dd
+0          run  79    42  0.00196  2.32770      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN       NaN       NaN      NaN      NaN
+1         runf  79    42      NaN      NaN  0.00196  2.25681      NaN      NaN      NaN      NaN      NaN      NaN       NaN       NaN      NaN      NaN
+2         runa  79    42      NaN      NaN      NaN      NaN  0.00045  1.08303      NaN      NaN      NaN      NaN       NaN       NaN      NaN      NaN
+3         aage  79    42      NaN      NaN      NaN      NaN      NaN      NaN  0.00008  0.67437      NaN      NaN       NaN       NaN      NaN      NaN
+4        vol20  70    35      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN -1.20564 -1.41610       NaN       NaN      NaN      NaN
+5       vratio  58    27      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN  -0.00542  -0.06164      NaN      NaN
+6           dd  79    42      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN       NaN       NaN -0.02973 -0.38822
+7    run+vol20  70    35  0.00139  1.14719      NaN      NaN      NaN      NaN      NaN      NaN -0.65261 -0.66197       NaN       NaN      NaN      NaN
+8       run+dd  79    42  0.00197  2.30994      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN       NaN       NaN -0.03097 -0.42595
+9     aage+run  79    42  0.00190  2.17081      NaN      NaN      NaN      NaN  0.00004  0.34172      NaN      NaN       NaN       NaN      NaN      NaN
+10  run+vratio  58    27  0.00176  1.74107      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN   0.00481   0.05408      NaN      NaN
+
+## run, untruncated only
+b 0.00199 t 2.18 N 70 days 33
+
+## run quartiles
+      n  run_mean      ex  share_pos
+run                                 
+q1   20    4.8500 -0.0141     0.4000
+q2   20   14.8000 -0.0007     0.4500
+q3   19   25.6316  0.0578     0.6842
+q4   20   41.7000  0.0523     0.5500
+
+## run quartiles by coin
+run         q1      q2      q3      q4
+coin                                  
+BTCUSD  0.0213  0.0024  0.0207  0.0485
+LTCUSD -0.0060 -0.0144  0.0724  0.0529
+XRPUSD -0.1073  0.1664     NaN     NaN
+ZECUSD -0.1080 -0.1259  0.1142  0.0586
+
+## vol20 terciles by coin
+vol20       lo     mid      hi
+coin                          
+BTCUSD  0.0362  0.0418 -0.0018
+LTCUSD  0.0881  0.0310  0.0154
+XRPUSD  0.1664 -0.1441 -0.0704
+ZECUSD     NaN  0.0771 -0.1169
+
+## corr run-vol20-dd-aage
+         run  runf  runa  aage  vol20  vratio    dd
+run     1.00  0.98  0.50  0.25  -0.59   -0.03  0.02
+runf    0.98  1.00  0.40  0.13  -0.62   -0.01  0.12
+runa    0.50  0.40  1.00  0.85  -0.13   -0.01 -0.64
+aage    0.25  0.13  0.85  1.00  -0.07   -0.03 -0.57
+vol20  -0.59 -0.62 -0.13 -0.07   1.00    0.42 -0.26
+vratio -0.03 -0.01 -0.01 -0.03   0.42    1.00  0.47
+dd      0.02  0.12 -0.64 -0.57  -0.26    0.47  1.00

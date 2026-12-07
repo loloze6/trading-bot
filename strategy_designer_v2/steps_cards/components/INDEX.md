@@ -310,3 +310,4 @@ loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowCompo
 loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30, "source": "close"}
 loop20261206_r03_run | 110-01_fast-recovery-speed-rise_1d | RecoverySpeedAfterSharpFall | built: RecoverySpeedAfterSharpFallComponent {"k": 2.0, "period": 10, "vol_period": 20}
 loop20261206_r03_run | 103-02.d2.b1_wide-day-near-high-more-coins_1d | RangeInUsualMovesNearHighComponent | built: RangeInUsualMovesTimesHighProximityComponent {"period": 20, "vol_period": 20}
+loop20261206_r04_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxNormalisationSpeedGraded | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "form": "log_slope", "hold": 1, "multiple": 2.0, "window": 4}

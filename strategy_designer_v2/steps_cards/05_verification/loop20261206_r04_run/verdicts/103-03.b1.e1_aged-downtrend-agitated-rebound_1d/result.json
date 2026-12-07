@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast slope of 5-day return minus coin drift, regime bars with forecast > 0, t clustered by day",
+    "value": -0.0010245422802122642,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": -1.1707001488880933
+    },
+    "threshold": "confirm t >= 2 (with supporting check), reject t <= -2, else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast slope with % depth below 200-day SMA as second regressor",
+    "value": -0.001601958757945589,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 397,
+    "distinct days": 165
+  },
+  "decided_by": "Inconclusive rule: the forecast slope t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.171 (below 1), 397 cases (30 needed).",
+  "reading": "Situation bars are those with below_age raw value < 0 and forecast > 0; the regime filter uses regime_trend == 'falling' and regime_agitation == 'agitated'; the 200-day SMA for depth is computed on each coin's closes joined only across time-contiguous windows (no hole over one missing day), rows without 200 closes left out; OLS with intercept, CR1 day-clustered t.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2061,
+    "in_regime": 2061,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.171 (below 1), 397 cases (30 needed)",
+    "t_in_idea_direction": -1.1707001488880933,
+    "cases": 397
+  }
+}

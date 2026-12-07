@@ -1,0 +1,80 @@
+## n fa days, pierces, breakdowns
+fa_days      413
+pierce         4
+brk_close      0
+
+## by horizon
+                   n   days    mean_u  mean_tot     t_day       hit
+pierce h1        4.0    3.0  0.057144  0.059676  1.124400  0.750000
+breakdown h1     0.0    0.0       NaN       NaN       NaN       NaN
+all FA h1      410.0  191.0  0.004979  0.007614  1.592188  0.582927
+pierce h2        4.0    3.0  0.093067  0.097948  1.438840  1.000000
+breakdown h2     0.0    0.0       NaN       NaN       NaN       NaN
+all FA h2      205.0   95.0  0.009512  0.014531  1.528725  0.600000
+pierce h3        4.0    3.0  0.079271  0.086480  1.071332  0.750000
+breakdown h3     0.0    0.0       NaN       NaN       NaN       NaN
+all FA h3      138.0   64.0  0.013165  0.020421  1.509233  0.565217
+pierce h5        4.0    3.0  0.111517  0.123897  1.277475  1.000000
+breakdown h5     0.0    0.0       NaN       NaN       NaN       NaN
+all FA h5       82.0   38.0  0.024799  0.037193  1.409760  0.609756
+pierce h10       4.0    3.0  0.161292  0.185646  1.076580  1.000000
+breakdown h10    0.0    0.0       NaN       NaN       NaN       NaN
+all FA h10      41.0   19.0  0.047270  0.072089  1.028389  0.609756
+
+## pierce 5d by close location tercile
+                 u5             u10              u2             loc      
+               mean count      mean count      mean count      mean count
+loc_q                                                                    
+closeHigh  0.052321     1  0.011728     1  0.060614     1  0.172978     1
+mid        0.170609     2  0.299059     2  0.120782     2  0.697603     2
+closeLow   0.052529     1  0.035321     1  0.070089     1  0.718519     1
+
+## pierce by depth tercile
+               u2        u5       u10     depth
+depth_q                                        
+shallow  0.070089  0.052529  0.035321  0.001884
+mid      0.115217  0.175735  0.329106  0.010948
+deep     0.093481  0.108902  0.140371  0.045196
+
+## pierce by 20d return tercile
+                  u2        u5       u10       r20
+r20_q                                             
+fell most   0.120782  0.170609  0.299059 -0.300615
+mid              NaN       NaN       NaN       NaN
+fell least  0.065351  0.052425  0.023525 -0.105157
+
+## pierce by day return tercile
+                u2        u5       u10      ret1
+ret1_q                                          
+down day  0.115217  0.175735  0.329106 -0.051906
+mid       0.126348  0.165482  0.269013 -0.035839
+up day    0.065351  0.052425  0.023525  0.004546
+
+## pierce by coin
+              u5             u10      
+            mean count      mean count
+coin                                  
+BTCUSD  0.052425     2  0.023525     2
+LTCUSD  0.175735     1  0.329106     1
+ZECUSD  0.165482     1  0.269013     1
+
+## pierce by year
+            u5             u10      
+          mean count      mean count
+year                                
+2019  0.052529     1  0.035321     1
+2021  0.131179     3  0.203282     3
+
+## spearman u5 vs loc, depth, r20, ret1, reclaim
+loc        0.4
+depth     -0.4
+r20       -0.6
+ret1      -1.0
+reclaim   -0.2
+
+## spearman u10 vs loc, depth, r20, ret1, reclaim
+loc        0.4
+depth     -0.4
+r20       -0.6
+ret1      -1.0
+reclaim   -0.2

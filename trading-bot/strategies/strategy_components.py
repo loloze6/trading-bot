@@ -12873,26 +12873,27 @@ class ClimaxLowHoldMarginComponent(SubStrategyComponent):
 
 class ClimaxVolumeNormalisationSpeedComponent(SubStrategyComponent):
     """
-    How fast volume came back to its usual level after a recent volume climax, on bar t:
+    How fast volume returns to its usual level after a recent climax bar:
 
-        r(c) = volume[c] / mean(volume[c-base_period] .. volume[c-1])        (each base excludes bar c)
-        j    = argmax r(c) over c in t-window .. t-1                           (most recent on a tie; never bar t)
-        if r(j) < multiple: raw_value = 0
-        else:
-            d = smallest k - j over k in j+1 .. t with
-                volume[k] <= mean(volume[k-base_period] .. volume[k-1])
-            raw_value = 1 / (1 + d), or 0 when no such k exists yet
+        r(i) = volume[i] / mean(volume[i-base_period] .. volume[i-1])   (each base excludes bar i), i = t-window .. t
+        j = the bar c in t-window .. t-1 with the largest r(c) (the most recent one on a tie; never bar t)
+        r(j) < multiple                                     -> 0
+        hold = 1 and min(close[j+1 .. t]) < low[j]          -> 0
+        k = the first bar in j+1 .. t with volume[k] <= mean(volume[k-base_period] .. volume[k-1]); none -> 0
+        d = k - j
+        form = "inverse_bars" (default): raw_value = 1 / (1 + d)
+        form = "log_slope":              raw_value = (ln r(j) - ln r(k)) / d
 
-    Range: 0, or one of 1/(1+window) .. 1/2; never negative; no direction. It is 1/2 when volume is back
-    under its prior mean on the bar right after the climax. It is smaller the longer volume took to come
-    back, and 0 while it has not come back or when no climax reached `multiple`.
+    The defaults (form "inverse_bars", hold 0) are the original output, unchanged.
+    Range: "inverse_bars" is 0 or 1/(1+window) .. 1/2. "log_slope" is 0, or above 0 when multiple >= 1,
+    unbounded above. Neither form has a direction or a negative value (with multiple >= 1).
     Warm-up: window + base_period + 1 rows, bar t included.
-    NaN: a NaN volume in bars t-window-base_period .. t gives NaN, whatever the gates. A base mean not
-    above 0 gives NaN (never on real bars).
-    Building raises for window < 1, base_period < 1, multiple not a finite number above 0.
+    NaN: a NaN volume in bars t-window-base_period .. t gives NaN. With hold 1, a NaN close in bars
+    t-window+1 .. t or a NaN low in bars t-window .. t-1 also gives NaN, whatever the gates. A base mean not
+    above 0 gives NaN, and with "log_slope" so does a volume[j] or volume[k] not above 0 (never on real bars).
 
-    WHY THIS CANNOT LEAK: it reads only the `volume` column of rows t-window-base_period .. t (the last
-    row of data is bar t). Each bar's base uses only the bars before it.
+    WHY THIS CANNOT LEAK: it reads only volume[t-window-base_period .. t], close[t-window+1 .. t] and
+    low[t-window .. t-1], all rows up to and including bar t (the last row of data).
     """
 
     def __init__(self, name="ClimaxVolumeNormalisationSpeed", weight=1.0, parameters=None):
@@ -12908,10 +12909,22 @@ class ClimaxVolumeNormalisationSpeedComponent(SubStrategyComponent):
         try:
             mult = float(mult)
         except (TypeError, ValueError):
-            raise ValueError(f"ClimaxVolumeNormalisationSpeedComponent: multiple must be a number > 0, got {mult!r}")
+            raise ValueError(f"ClimaxVolumeNormalisationSpeedComponent: multiple must be a number, got {mult!r}")
         if not np.isfinite(mult) or not mult > 0:
-            raise ValueError(f"ClimaxVolumeNormalisationSpeedComponent: multiple must be a number > 0, got {mult!r}")
+            raise ValueError(
+                f"ClimaxVolumeNormalisationSpeedComponent: multiple must be finite and above 0, got {mult!r}")
         self.multiple = mult
+        self.form = self.parameters.get("form", "inverse_bars")
+        if self.form not in ("inverse_bars", "log_slope"):
+            raise ValueError(
+                f"ClimaxVolumeNormalisationSpeedComponent: form must be 'inverse_bars' or 'log_slope', "
+                f"got {self.form!r}")
+        hold = self.parameters.get("hold", 0)
+        if isinstance(hold, bool):
+            hold = int(hold)
+        if hold not in (0, 1):
+            raise ValueError(f"ClimaxVolumeNormalisationSpeedComponent: hold must be 0 or 1, got {hold!r}")
+        self.hold = int(hold)
         self._raw_value = 0.0
 
     def update(self, data):
@@ -12920,45 +12933,60 @@ class ClimaxVolumeNormalisationSpeedComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        vol = data['volume'].astype(float).to_numpy()
+        w = self.window
+        b = self.base_period
+        vol = data["volume"].astype(float).to_numpy()
         n = len(vol)
         t = n - 1
-        rows = vol[n - self.get_required_periods():]
-        if np.isnan(rows).any():
+        self.confidence = 1.0
+        if np.isnan(vol[n - (w + b + 1):]).any():
             self._raw_value = float("nan")
-            self.confidence = 1.0
             return
-        bp = self.base_period
-        best_r = -np.inf
-        j = None
-        for c in range(t - self.window, t):
-            m = float(np.mean(vol[c - bp:c]))
+        means = {}
+        ratios = {}
+        for i in range(t - w, t + 1):
+            m = float(np.mean(vol[i - b:i]))
             if not m > 0:
                 self._raw_value = float("nan")
-                self.confidence = 1.0
                 return
-            r = vol[c] / m
-            if r >= best_r:
-                best_r = r
+            means[i] = m
+            ratios[i] = vol[i] / m
+        if self.hold == 1:
+            close = data["close"].astype(float).to_numpy()
+            low = data["low"].astype(float).to_numpy()
+            if np.isnan(close[t - w + 1:t + 1]).any() or np.isnan(low[t - w:t]).any():
+                self._raw_value = float("nan")
+                return
+        j = None
+        best = -np.inf
+        for c in range(t - w, t):
+            if ratios[c] >= best:
+                best = ratios[c]
                 j = c
-        value = 0.0
-        d = None
-        if best_r >= self.multiple:
-            for k in range(j + 1, t + 1):
-                m = float(np.mean(vol[k - bp:k]))
-                if not m > 0:
-                    self._raw_value = float("nan")
-                    self.confidence = 1.0
-                    return
-                if vol[k] <= m:
-                    d = k - j
-                    break
-            if d is not None:
-                value = 1.0 / (1.0 + d)
-        self._raw_value = float(value)
-        self.confidence = 1.0
-        self.debug_info = {'climax_bars_ago': None if j is None else t - j, 'climax_ratio': float(best_r),
-                           'bars_to_normal': d}
+        if ratios[j] < self.multiple:
+            self.debug_info = {"climax_bar_ago": t - j, "climax_ratio": float(ratios[j]), "gate": "multiple"}
+            return
+        if self.hold == 1 and float(np.min(close[j + 1:t + 1])) < low[j]:
+            self.debug_info = {"climax_bar_ago": t - j, "climax_ratio": float(ratios[j]), "gate": "hold"}
+            return
+        k = None
+        for kk in range(j + 1, t + 1):
+            if vol[kk] <= means[kk]:
+                k = kk
+                break
+        if k is None:
+            self.debug_info = {"climax_bar_ago": t - j, "climax_ratio": float(ratios[j]), "gate": "not_returned"}
+            return
+        d = k - j
+        if self.form == "log_slope":
+            if not vol[j] > 0 or not vol[k] > 0:
+                self._raw_value = float("nan")
+                return
+            self._raw_value = float((np.log(ratios[j]) - np.log(ratios[k])) / d)
+        else:
+            self._raw_value = float(1.0 / (1.0 + d))
+        self.debug_info = {"climax_bar_ago": t - j, "climax_ratio": float(ratios[j]),
+                           "return_ratio": float(ratios[k]), "bars_to_normalise": d}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()

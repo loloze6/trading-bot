@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "10-day return of cases minus falling-agitated baseline days",
+    "value": 0.018934229865281337,
+    "statistic": {
+      "name": "Welch t",
+      "value": 0.7449976074053407
+    },
+    "threshold": "cases minus baseline above 0 with Welch t >= 2 to confirm (with the supporting check); below 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean 10-day return (split at median forecast)",
+    "value": -0.04759809238355843,
+    "passed": false
+  },
+  "counts": {
+    "cases": 39,
+    "distinct days": 30,
+    "baseline days": 259
+  },
+  "decided_by": "Welch t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.745 (below 1), 39 cases (30 needed).",
+  "reading": "the situation is the day's low strictly below the lowest low of the 30 prior bars of the same window with the close at or above it, active bars with under 30 prior bars in the window are left out of the agreement; a case is a bet (forecast rising by at least 2 above its lowest positive level since the last bet, from 0 after a flat), counted once per non-overlapping 10-bar grid cell of its window (the first one), with its 10-bar return inside the window; the baseline is every grid bar (positions 0, 10, 20, ... of each window) of every coin of the record whose regime_trend is falling and regime_agitation agitated; the supporting split puts cases with forecast above the median in the upper half and the rest in the lower half; a minimum count not reached gives not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 72,
+    "in_regime": 72,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.745 (below 1), 39 cases (30 needed)",
+    "t_in_idea_direction": 0.7449976074053407,
+    "cases": 39
+  }
+}
