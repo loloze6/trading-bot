@@ -5,6 +5,7 @@
 107-01_up-day-share-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-02.e2.e1_steady-up-closes-twenty-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-02.e2_recent-up-close-share-continuation_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+107-03.e1.e1_smooth-rise-above-own-past_1d: not run: entry condition not met (step 5: mismatch; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-03.e1_smooth-rise-beats-noise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-03.e2_straight-climb-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-03_unusual-up-day-share-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)

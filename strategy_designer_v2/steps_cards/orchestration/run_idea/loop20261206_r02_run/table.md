@@ -21,23 +21,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-01.e1.e1_calm-rise-near-recent-high | 107-01.e1_calm-swing-scaled-rise-continues | plan | confirmed (+2.35) | profitable enough | - | - | 0.27 | 24.5 |
 | 107-01.e2.e1_swing-scaled-calm-rise-continues | 107-01.e2_unusual-up-close-share | plan | confirmed (+2.13) | profitable enough | - | - | 0.27 | 26.2 |
 | 107-02.e2.e1_steady-up-closes-twenty-days | 107-02.e2_recent-up-close-share-continuation | plan | inconclusive (+1.02) | profitable enough | - | 7.b: no ideas: The theme's effect is not in the data. The brief itself says the theory fails if steadiness adds nothing once the size of the past rise is matched, and that is what happens: given the rise, the share of up closes has t near 0 in rising calm (F1) and -2.42 across all regimes (F3). Running the same idea on more coins would test the rise under another name (F2, F4), not how steadily the coin went up.; 7.e: 107-02.e2.e1.e1_calm-rise-path-efficiency | 1.41 | 11.8 |
+| 107-03.e1.e1_smooth-rise-above-own-past | 107-03.e1_smooth-rise-beats-noise | plan | mismatch | profitable enough | - | 7.e: 107-03.e1.e1.e1_swing-scaled-climb-above-own-range | 0.77 | 11.3 |
 
 ## Consumption
-17 ideas, 18.72 USD, 268.1 minutes in all.
+18 ideas, 19.49 USD, 279.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.06 | 9.1 |
-| step4_backtest | 0.00 | 152.5 |
-| step5_verdict | 3.43 | 11.6 |
-| step6_check | 0.00 | 0.7 |
-| chart_files | 0.00 | 0.3 |
+| step3_plan | 4.16 | 9.7 |
+| step4_backtest | 0.00 | 161.3 |
+| step5_verdict | 3.66 | 12.5 |
+| step6_check | 0.00 | 0.8 |
+| chart_files | 0.00 | 0.4 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.a | 0.49 | 1.1 |
 | step7_7.c | 1.19 | 3.0 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.b | 4.26 | 9.2 |
-| step7_7.e | 5.29 | 12.9 |
+| step7_7.e | 5.72 | 14.0 |
 | common_record | 0.00 | 57.3 |
 | similarity_check | 0.00 | 0.5 |
 | portfolio_update | 0.00 | 9.6 |
