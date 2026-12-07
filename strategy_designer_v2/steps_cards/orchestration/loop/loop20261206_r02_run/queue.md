@@ -1,6 +1,6 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 27.76 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 29.02 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
@@ -138,6 +138,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 110-03.e2.e1_calm-rise-nearness-to-high | 7.e | 2 | 0.7684 | 0.2561 | tested: step 5 confirmed (+2.10); step 6 profitable enough  GOAL REACHED |
 | - | 107-02.e2.e1.e1_calm-rise-path-efficiency | 7.e | 3 | 0.7684 | 0.1921 | tested: step 5 not observable (-1.23); step 6 profitable enough |
 | - | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | 7.e | 3 | 0.7684 | 0.1921 | tested: step 5 no effect (+0.36); step 6 profitable enough |
+| - | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range | 7.e | 3 | 0.7684 | 0.1921 | duplicate of 107-03.e1.e1.e1_swing-scaled-climb-above-own-range |
 | - | 074-01.b1.d1.b1.b1_wide-low-close-three-day-rebound | 7.b | 6 | 0.2353 | 0.0336 | duplicate of 074-01.b1.d1.b2_low-close-three-day-rebound |
 | - | 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days | 7.e | 7 | 0.7684 | 0.0961 | duplicate of 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days |
 | - | 063-01.d2.e1.e1.e1.e2.e2.e1.c1_calm-uptrend-dip-rebounds | 7.c | 10 | 0.0714 | 0.0065 | duplicate of 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound |

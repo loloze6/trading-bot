@@ -166,3 +166,4 @@ ClimaxLowHoldMarginComponent,0,0,price + volume,,level,by sign,+1,,,support and 
 ClimaxVolumeNormalisationSpeedComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"1 / (1 + bars from the recent volume climax until a bar's volume is at or under its prior 20-bar mean), 0 while not yet back"
 BarsSinceLowComponent,0,0,price,,break,by sign,-1,,,breakout,one rule,"bars since the lowest low of the last period bars, counted down from max_bars: largest on a fresh period-bar low"
 ClearedPeakAgeComponent,0,0,price,,break,by sign,+1,,,breakout,several rules combined,"on a close above the prior period's closing high, the number of bars that high had stood unbroken; 0 otherwise"
+VolatilityScaledReturnZScoreComponent,0,0,price,,move,by sign,+1,,,,one rule,"the z-score over 60 bars of the 20-bar return in usual 20-bar swings, positive as the scaled climb rises above its recent mean"

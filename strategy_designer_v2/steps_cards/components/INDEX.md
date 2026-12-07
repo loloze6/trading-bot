@@ -310,3 +310,4 @@ loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowCompo
 loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30, "source": "close"}
 loop20261206_r02_run | 110-01_old-peak-breakout-age-graded_1d | ClearedPeakAgeComponent | built: ClearedPeakAgeComponent {"period": 60}
 loop20261206_r02_run | 110-02.e1_aged-ninety-day-high-clearance_1d | ClearedHighAgeComponent | built: ClearedPeakAgeComponent {"age": "since", "period": 90}
+loop20261206_r02_run | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | SwingScaledReturnZScore | built: VolatilityScaledReturnZScoreComponent {"period": 20, "vol_period": 20, "z_window": 60}
