@@ -10,4 +10,5 @@
 110-02.e2_decisive-new-high-short-follow_1d: inconclusive (fit: exact) [main: 0.0845633; t of the mean, cases of one day taken together 2.58939; cases 78, distinct days 69]
 110-02_retested-peak-breakout-rise_1d: inconclusive (fit: adapted) [main: 0.0512766; t of the mean, cases of one day taken together 1.29629; cases 160, distinct days 134]
 110-03.e1_shallow-climb-new-high_1d: no effect (fit: adapted) [main: 0.0243915; t of the mean, cases summed per day 0.59936; cases 38, distinct days 33]
+110-03.e2_clustered-new-highs-continue_1d: inconclusive (fit: exact) [main: 0.00150224; OLS slope t 1.26735; grid cases in the regime 299, grid cases with forecast > 0 176]
 110-03_steady-climb-peak-breakout_1d: not observable (fit: adapted) [main: 0.135957; t of the mean, cases of one day taken together 2.3652; cases 22, cases on distinct days 22]

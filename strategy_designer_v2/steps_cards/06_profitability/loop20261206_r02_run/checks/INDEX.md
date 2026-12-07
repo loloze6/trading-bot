@@ -10,4 +10,5 @@
 110-02.e2_decisive-new-high-short-follow_1d: not profitable enough [Sharpe 0.4917; Sharpe minus holding's Sharpe -1.131; Calmar 0.202]
 110-02_retested-peak-breakout-rise_1d: profitable enough [Sharpe 2.006; Sharpe minus holding's Sharpe 0.3828; Calmar 4.946]
 110-03.e1_shallow-climb-new-high_1d: not profitable enough [Sharpe 1.061; Sharpe minus holding's Sharpe -0.5622; Calmar 0.9714]
+110-03.e2_clustered-new-highs-continue_1d: profitable enough [Sharpe 1.698; Sharpe minus holding's Sharpe 0.07489; Calmar 2.8]
 110-03_steady-climb-peak-breakout_1d: profitable enough [Sharpe 2.026; Sharpe minus holding's Sharpe 0.4345; Calmar 4.721]

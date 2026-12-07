@@ -16,23 +16,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 110-02.e1_aged-ninety-day-high-clearance | 110-02_retested-peak-breakout-rise | plan | confirmed (+2.29) | profitable enough | - | - | 0.48 | 29.9 |
 | 107-02.e2_recent-up-close-share-continuation | 107-02_spread-out-rise-continuation | plan | no effect (+0.53) | profitable enough | - | 7.c: 107-02.e2.c1_swing-scaled-rise-continues, 107-02.e2.c2_efficient-20-day-path-continues; 7.e: 107-02.e2.e1_steady-up-closes-twenty-days, 107-02.e2.e2_quietest-calm-uptrend-rises | 1.31 | 12.7 |
 | 107-03.e2_straight-climb-continues | 107-03_unusual-up-day-share-rise | plan | confirmed (+2.96) | profitable enough | - | - | 0.31 | 30.2 |
+| 110-02.e2_decisive-new-high-short-follow | 110-02_retested-peak-breakout-rise | plan | inconclusive (+2.59) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 110-02.e2.b1_decisive-new-high-more-coins | 0.87 | 12.1 |
+| 110-03.e2_clustered-new-highs-continue | 110-03_steady-climb-peak-breakout | plan | inconclusive (+1.27) | profitable enough | - | 7.b: 110-03.e2.b1_clustered-highs-more-coins; 7.e: 110-03.e2.e1_calm-rise-nearness-to-high | 1.34 | 12.2 |
 
 ## Consumption
-12 ideas, 14.56 USD, 181.3 minutes in all.
+14 ideas, 16.77 USD, 205.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.61 | 7.1 |
-| step4_backtest | 0.00 | 107.6 |
-| step5_verdict | 2.44 | 8.4 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
+| step3_plan | 3.81 | 8.1 |
+| step4_backtest | 0.00 | 126.3 |
+| step5_verdict | 2.83 | 9.6 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.a | 0.49 | 1.0 |
 | step7_7.c | 1.19 | 2.9 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 2.73 | 6.2 |
-| step7_7.e | 4.10 | 10.5 |
+| step7_7.b | 3.76 | 8.4 |
+| step7_7.e | 4.68 | 11.6 |
 | common_record | 0.00 | 29.9 |
 | similarity_check | 0.00 | 0.2 |
 | portfolio_update | 0.00 | 6.5 |
