@@ -30,7 +30,7 @@ their risk than any one alone.
 | 2 | F10 on the host: the replay proof of the connectivity run, the update, the new run with `v8_20coins_sized` (the hosting session) | the server takes the stop, the cap and the alerts |
 | 3 | F5: the money given to the bot | after the coins |
 | 4 | E29 / topic 68: the research's step back, before the loop is restarted (v8 is weak in 2025-26 in the final test and in the coin backtest) | the research feeds the next version |
-| 5 | The backtest's per-run cost override (the operator: "Yes now", 2026-12-07; a session builds it, master on the operator's go) | the coin-choice tool and the research on measured costs |
+| 5 | The coin-choice tool on the backtest's cost override (`run_protocol.py --cost-model-override`, merged into master `ba14d934645`, the operator, 2026-12-07): switched the next time the tool runs, its proof a rerun of one list (2.5 to 5 h) | today's results stand: the tool's own charge matched the engine's within 1.3 % |
 
 ## A, B, C. The portfolio, the search, trust
 No open line (cleaned 2026-12-07, the operator: "Go for cleaning"). The finished ones are in git; the research-direction
