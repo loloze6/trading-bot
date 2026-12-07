@@ -1,1 +1,2 @@
+107-03.e2_straight-climb-continues_1d: confirmed (fit: adapted) [main: 0.0236723; Welch t 2.72665; cases (rising-calm, non-overlapping 5-bar grid) 979, cases in top third 326, cases in bottom third 326, separate days in top third 186, separate days in bottom third 156, cases in supporting regression 805]
 110-02.e1_aged-ninety-day-high-clearance_1d: confirmed (fit: exact) [main: 0.118719; t of the mean, cases of one day pooled 2.67593; cases 116, distinct days 102]

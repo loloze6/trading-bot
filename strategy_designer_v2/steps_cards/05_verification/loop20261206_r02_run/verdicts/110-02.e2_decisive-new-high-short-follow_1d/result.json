@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 10-bar return of the bets over the coin's mean 10-bar return",
+    "value": 0.08456332447814005,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.5893854659761693
+    },
+    "threshold": "confirm t >= 2 (cases of one day together) with upper-minus-lower forecast half > 0; reject t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return (median forecast split)",
+    "value": -0.061698625856022406,
+    "passed": false
+  },
+  "counts": {
+    "cases": 78,
+    "distinct days": 69
+  },
+  "decided_by": "t >= 2 but the upper-half minus lower-half difference is at or below 0, which the plan calls inconclusive.",
+  "reading": "A case is the first bet (a rise of the long forecast of at least 2 points from its lowest level since the last bet, from 0 after a flat) in each non-overlapping 10-bar grid cell of a window, with its 10-bar return taken inside the window; the coin's mean is over its grid bars 0,10,20,... of all windows; the day t clusters case deviations summed per UTC day; the median split puts forecasts above the median in the upper half and the rest in the lower half; the situation is a recorded (or, if missing, recomputed) margin above 0 with a positive forecast.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 358,
+    "in_regime": 358,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.589 (not below 1), 78 cases (30 needed)",
+    "t_in_idea_direction": 2.5893854659761693,
+    "cases": 78
+  }
+}

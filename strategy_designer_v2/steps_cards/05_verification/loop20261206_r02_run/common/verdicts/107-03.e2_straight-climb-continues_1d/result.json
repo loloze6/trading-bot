@@ -1,0 +1,46 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return, top third minus bottom third by er20 forecast",
+    "value": 0.02367230237639598,
+    "statistic": {
+      "name": "Welch t",
+      "value": 2.726646115725603
+    },
+    "threshold": "confirm: difference > 0 with t >= 2 (and positive ratio coefficient); reject: difference < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "coefficient of raw ER20 in regression of excess 5-bar return on raw ER20 and 20-day return",
+    "value": 0.05586811563698643,
+    "passed": true
+  },
+  "counts": {
+    "cases (rising-calm, non-overlapping 5-bar grid)": 979,
+    "cases in top third": 326,
+    "cases in bottom third": 326,
+    "separate days in top third": 186,
+    "separate days in bottom third": 156,
+    "cases in supporting regression": 805
+  },
+  "decided_by": "The top-minus-bottom difference is positive with t >= 2 and the ratio's supporting coefficient is positive.",
+  "reading": "Cases are rising-calm bars at positions 0, 5, 10, ... of each window with a 5-bar return inside it, the coin's mean 5-bar return is taken on that grid over all its bars and windows, the thirds are the lowest and highest floor(n/3) cases by post_pipeline_value (ties ordered by time, then coin), the minimum of 30 cases and 20 separate days applies to each third, and the 20-day return is close[t]/close[t-20]-1 inside the window (cases without it are left out of the regression only).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 5067,
+    "in_regime": 5067,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
