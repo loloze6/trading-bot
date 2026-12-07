@@ -37,3 +37,4 @@ the figures measured again are in its `measured_again.json`.
 | v18 | f3f0cb91a5 | 133 | 17 | 1.986 (1.064) | +57.3% (x 2.429) | ready | not made |
 | v19 | 7c9eaa0dfd | 134 | 17 | 1.986 (1.064) | +57.3% (x 2.429) | ready | not made |
 | v20 | a089bfd655 | 135 | 17 | 1.986 (1.064) | +57.3% (x 2.429) | ready | not made |
+| v21 | b831f276ce | 136 | 17 | 1.986 (1.064) | +57.3% (x 2.429) | ready | not made |

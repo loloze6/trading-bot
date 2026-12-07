@@ -1,3 +1,4 @@
+107-01.e1.e1_calm-rise-near-recent-high_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-01.e1_calm-swing-scaled-rise-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-01.e2_unusual-up-close-share_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-01_up-day-share-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)

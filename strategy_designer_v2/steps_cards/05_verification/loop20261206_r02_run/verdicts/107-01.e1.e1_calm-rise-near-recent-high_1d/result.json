@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess forward return on forecast (rising calm, forecast > 0, non-overlapping grid)",
+    "value": 0.0036755238380084166,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.3519964789425263
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and top-minus-bottom third > 0); reject: slope < 0 with t <= -2; at least 60 grid cases"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 10-bar return (Welch t 1.576)",
+    "value": 0.04215410842137793,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 299,
+    "top third cases": 99,
+    "bottom third cases": 99
+  },
+  "decided_by": "The slope is above 0 with t >= 2 and the top-third minus bottom-third difference is above 0.",
+  "reading": "Situation taken as every bar with a defined 20-day closing-high proximity on the long side; regime = regime_trend 'rising' and regime_agitation 'calm'; grid = positions 0,10,20,... of each window with the forward close inside the window; thirds = floor(n/3) lowest and highest forecasts after a stable sort; the plan's 60-case minimum, when not reached, gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3175,
+    "in_regime": 3175,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (53 cases, None days)",
+    "main": 0.0008845707635171296,
+    "statistic": 0.46621261719405444,
+    "counts": {
+      "grid cases in the regime": 160,
+      "top third cases": 53,
+      "bottom third cases": 53
+    }
+  }
+}

@@ -1,3 +1,4 @@
+107-01.e1.e1_calm-rise-near-recent-high_1d: confirmed (fit: exact) [main: 0.00367552; OLS slope t 2.352; grid cases in the regime 299, top third cases 99, bottom third cases 99]
 107-01.e1_calm-swing-scaled-rise-continues_1d: inconclusive (fit: exact) [main: 0.00484839; OLS slope t, date-clustered 1.97388; grid cases with forecast > 0 185, distinct dates 97, regime days 1382]
 107-01.e2_unusual-up-close-share_1d: inconclusive (fit: exact) [main: 0.00327131; OLS slope t (date-pooled) 1.52483; cases 299, distinct dates 133]
 107-01_up-day-share-continuation_1d: inconclusive (fit: adapted) [main: 0.00203909; OLS slope t 1.52849; grid cases in the regime 299, grid cases with a forecast above 0 185]

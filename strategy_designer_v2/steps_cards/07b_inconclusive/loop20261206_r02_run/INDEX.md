@@ -1,3 +1,4 @@
+107-01.e1.e1_calm-rise-near-recent-high_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 107-01.e1_calm-swing-scaled-rise-continues_1d: 1 ideas (1 explorations)
 107-01.e2_unusual-up-close-share_1d: 1 ideas (3 explorations)
 107-01_up-day-share-continuation_1d: no ideas: The theme's effect is not in the data, because what predicts the next days in rising calm markets is how far the coin has risen, not how steadily (F1, F2, F3). That is the brief's own third falsifier. The surviving effect, the size of the 20-day rise, is a different situation from the brief's theme.
