@@ -1,0 +1,53 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return, top third minus bottom third by er20 forecast",
+    "value": 0.03445545023790204,
+    "statistic": {
+      "name": "Welch t",
+      "value": 2.9598988065284084
+    },
+    "threshold": "confirm: difference > 0 with t >= 2 (and positive ratio coefficient); reject: difference < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "coefficient of raw ER20 in regression of excess 5-bar return on raw ER20 and 20-day return",
+    "value": 0.04980129539751601,
+    "passed": true
+  },
+  "counts": {
+    "cases (rising-calm, non-overlapping 5-bar grid)": 610,
+    "cases in top third": 203,
+    "cases in bottom third": 203,
+    "separate days in top third": 134,
+    "separate days in bottom third": 121,
+    "cases in supporting regression": 501
+  },
+  "decided_by": "The top-minus-bottom difference is positive with t >= 2 and the ratio's supporting coefficient is positive.",
+  "reading": "Cases are rising-calm bars at positions 0, 5, 10, ... of each window with a 5-bar return inside it, the coin's mean 5-bar return is taken on that grid over all its bars and windows, the thirds are the lowest and highest floor(n/3) cases by post_pipeline_value (ties ordered by time, then coin), the minimum of 30 cases and 20 separate days applies to each third, and the 20-day return is close[t]/close[t-20]-1 inside the window (cases without it are left out of the regression only).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3174,
+    "in_regime": 3174,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.01169 on the check half (2022 onward) against +0.03446 on every window",
+    "main": 0.011687880623286007,
+    "statistic": 1.0422700398728735,
+    "counts": {
+      "cases (rising-calm, non-overlapping 5-bar grid)": 333,
+      "cases in top third": 111,
+      "cases in bottom third": 111,
+      "separate days in top third": 61,
+      "separate days in bottom third": 56,
+      "cases in supporting regression": 270
+    }
+  }
+}

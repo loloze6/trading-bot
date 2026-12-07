@@ -1,0 +1,24 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.2831496062992126,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "slope of excess 3-bar return on forecast, rising calm grid",
+    "value": null,
+    "statistic": null,
+    "threshold": "slope t >= 2 confirms (with check), <= -2 rejects"
+  },
+  "supporting_check": null,
+  "counts": {},
+  "decided_by": "Only 28.3% of the 3175 bars with a non-zero forecast are long bars where the measure stands above its two-month usual level (s > 10); the config's forecast is positive where the Fidelity's situation does not hold (e.g. the -10 offset is clipped to 0).",
+  "reading": "Situation = steady_climb's standardised value s > 10 (above its 60-bar mean size), long side, read from its post_pipeline_value (= max(s,10)) and rebuilt from last_history_value where that is missing.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3175,
+    "in_regime": 3175,
+    "share": 1.0,
+    "passed": true
+  }
+}

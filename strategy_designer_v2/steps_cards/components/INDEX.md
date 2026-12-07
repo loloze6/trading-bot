@@ -311,3 +311,6 @@ loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCl
 loop20261206_r03_run | 110-01_fast-recovery-speed-rise_1d | RecoverySpeedAfterSharpFall | built: RecoverySpeedAfterSharpFallComponent {"k": 2.0, "period": 10, "vol_period": 20}
 loop20261206_r03_run | 103-02.d2.b1_wide-day-near-high-more-coins_1d | RangeInUsualMovesNearHighComponent | built: RangeInUsualMovesTimesHighProximityComponent {"period": 20, "vol_period": 20}
 loop20261206_r04_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxNormalisationSpeedGraded | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "form": "log_slope", "hold": 1, "multiple": 2.0, "window": 4}
+loop20261206_r02_run | 110-01_old-peak-breakout-age-graded_1d | ClearedPeakAgeComponent | built: ClearedPeakAgeComponent {"period": 60}
+loop20261206_r02_run | 110-02.e1_aged-ninety-day-high-clearance_1d | ClearedHighAgeComponent | built: ClearedPeakAgeComponent {"age": "since", "period": 90}
+loop20261206_r02_run | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | SwingScaledReturnZScore | built: VolatilityScaledReturnZScoreComponent {"period": 20, "vol_period": 20, "z_window": 60}

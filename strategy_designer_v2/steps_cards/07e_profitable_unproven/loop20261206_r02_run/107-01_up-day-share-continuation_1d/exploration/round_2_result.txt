@@ -1,0 +1,62 @@
+## single-variable t on excess (in-regime grid)
+     h       var    n     t  t_exBTCETH  n_ex
+0    5        fc  277  2.27        1.34   103
+1    5   share20  231  1.40        0.84    84
+2    5   share_z  198  1.94        1.45    72
+3    5     ret20  231  2.26        1.66    84
+4    5    sret20  149  3.22        2.73    50
+5    5     ret60  149  1.55        0.92    50
+6    5    sret60  149  2.25        1.42    50
+7    5     vol20  231 -0.71       -0.21    84
+8    5  volratio  149  0.90        0.79    50
+9   10        fc  139  2.06        1.43    53
+10  10   share20  114  1.68        1.44    42
+11  10   share_z   98  2.46        1.87    37
+12  10     ret20  114  2.38        1.33    42
+13  10    sret20   74  3.33        2.82    26
+14  10     ret60   74  1.37        0.47    26
+15  10    sret60   74  1.86        1.30    26
+16  10     vol20  114 -1.56       -0.98    42
+17  10  volratio   74  0.18        0.15    26
+
+## 10d excess by vol-scaled 20d rise tercile
+                                size    mean
+b                                           
+(-1.5879999999999999, -0.0119]    25 -0.0596
+(-0.0119, 0.899]                  24  0.0387
+(0.899, 3.424]                    25  0.0852
+
+## 10d excess by vol-scaled 60d rise tercile
+                 size    mean
+b60                          
+(-0.918, 0.692]    25 -0.0250
+(0.692, 1.262]     24  0.0194
+(1.262, 3.082]     25  0.0691
+
+## 10d excess high minus low sret20, by year
+hi     False   True 
+year                
+2016 -0.0392  0.0230
+2017  0.1832  0.2683
+2019 -0.1061 -0.0549
+2020  0.0787  0.0785
+2021 -0.0882 -0.0474
+
+## corr of position with
+pos         1.000
+share20     0.424
+share_z     0.524
+sret20      0.470
+ret20       0.207
+vol20      -0.541
+volratio   -0.060
+
+## book timing by sret20 tercile (daily coin-days)
+                     n  timing_sum  meanpos   r1_bps
+b                                                   
+(-2.296, -0.0191]  264      -0.197    0.329  -11.241
+(-0.0191, 0.861]   265      -0.137    0.934   15.977
+(0.861, 4.474]     264       2.611    1.010  138.213
+
+## coin-day 1d excess on sret20 t (overlapping, info)
+3.245243001652244

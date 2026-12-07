@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-day forward return (minus coin mean) on forecast, in-regime 10-bar grid, pooled",
+    "value": 0.0020390916405173057,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.5284874041374774
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passing; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "book Sharpe minus holding Sharpe on regime days, before costs",
+    "value": 0.23746457902866847,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 299,
+    "grid cases with a forecast above 0": 185
+  },
+  "decided_by": "The slope's t lies between -2 and 2: inconclusive by the plan's rule.",
+  "reading": "The regime is bars with regime_trend 'rising' and regime_agitation 'calm'. The grid is positions 0, 10, 20 of each window with a full 10-bar forward return, kept when in regime. The coin's mean 10-day return is taken on the same grid over all its windows and all its bars. The slope's t is the ordinary least-squares t of the pooled regression with an intercept. The supporting check compares Sharpes of daily means over in-regime coin-days of position x next-close return against the coin's next-close return.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.528 (not below 1), 185 cases (30 needed)",
+    "t_in_idea_direction": 1.5284874041374774,
+    "cases": 185
+  }
+}

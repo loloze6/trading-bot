@@ -1,0 +1,42 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-day excess return on forecast, rising-calm regime cases",
+    "value": 0.002930168316118292,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.9766357024318317
+    },
+    "threshold": "slope t >= 2 confirms (with top third's mean excess > 0); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "top third of positive forecasts: mean 10-day excess return over holding",
+    "value": 0.04783796509344105,
+    "passed": true
+  },
+  "counts": {
+    "regime cases": 482,
+    "regime cases with a positive forecast": 292,
+    "distinct days of the positive-forecast cases": 123,
+    "distinct days of the regime cases": 167
+  },
+  "reading": "Cases are grid bars (0,10,20,...) in rising-calm regime including zero forecasts; the coin's mean 10-day return is taken over all its non-overlapping grid returns; the slope's t uses a day-clustered standard error (cases of one day summed); the top third is the ceil(n/3) largest positive forecasts; the 30 distinct days are counted on the positive-forecast cases; missing minimum counts give 'not observable'.",
+  "status": "inconclusive",
+  "decided_by": "The slope's t is between -2 and 2.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3092,
+    "in_regime": 3092,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.977 (not below 1), 123 cases (30 needed)",
+    "t_in_idea_direction": 1.9766357024318317,
+    "cases": 123
+  }
+}

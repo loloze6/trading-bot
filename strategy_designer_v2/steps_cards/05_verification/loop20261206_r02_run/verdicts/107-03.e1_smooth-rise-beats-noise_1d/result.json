@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next 5-day return minus coin's mean 5-day return on the forecast (rising-calm grid bars)",
+    "value": 0.0015721677256954033,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 1.7849381902080272
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book Sharpe minus holding Sharpe on rising-calm days",
+    "value": 0.3586164714855242,
+    "passed": true
+  },
+  "counts": {
+    "grid cases on rising-calm bars with a forecast above 0": 375,
+    "grid cases on rising-calm bars": 610,
+    "days of the grid cases": 269
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The regression uses every rising-calm grid bar (forecast 0 included) with the coin's mean taken over all its grid returns, the t sums the score terms per UTC day (cluster-robust with a G/(G-1) factor), the book's regime-day return is postRebalance_total_value from that close to the next, and a missing minimum count gives 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.785 (not below 1), 269 cases (30 needed)",
+    "t_in_idea_direction": 1.7849381902080272,
+    "cases": 269
+  }
+}

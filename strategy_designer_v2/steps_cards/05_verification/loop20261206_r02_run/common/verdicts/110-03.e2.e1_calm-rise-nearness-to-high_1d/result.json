@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast (day-clustered)",
+    "value": 0.003903597479639897,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.3831103412214714
+    },
+    "threshold": "confirm: t >= 2 with top-minus-bottom third > 0; reject: t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "top minus bottom third mean excess 10-bar return",
+    "value": 0.05048775915878701,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 482,
+    "days": 167,
+    "active bars": 5068
+  },
+  "decided_by": "The slope's t is 2 or more and the top-minus-bottom-third difference is above 0.",
+  "reading": "Regime bars are grid bars with regime_trend 'rising' and regime_agitation 'calm'; the coin's mean 10-bar return is over its non-overlapping grid in all windows; grid cases without a recorded post_pipeline_value are left out; the slope's t uses day-clustered standard errors with the usual G/(G-1)*(N-1)/(N-2) correction; thirds are cut by the forecast-sorted order with numpy array_split.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 5068,
+    "in_regime": 5068,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

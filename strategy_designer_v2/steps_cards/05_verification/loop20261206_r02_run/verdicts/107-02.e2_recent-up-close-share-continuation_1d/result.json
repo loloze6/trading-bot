@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-10-bar return minus coin's mean 10-bar return on forecast, grid bars in rising calm regime",
+    "value": 0.0007872737508505817,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.5327584218742752
+    },
+    "threshold": "confirm t >= 2 (with supporting slope > 0), reject t <= -2, on at least 100 grid cases"
+  },
+  "supporting_check": {
+    "name": "forecast slope with past 10-bar return added (must be > 0)",
+    "value": -0.00048383389359977683,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 299,
+    "days of the grid cases": 133,
+    "grid cases with past 10-bar return": 264
+  },
+  "decided_by": "Main slope t lies between -2 and 2 on at least 100 grid cases. No effect (common/verdicts.md): t in the idea's direction +0.533 (below 1), 133 cases (30 needed).",
+  "reading": "Bars of the situation are bars whose raw 10-bar up-close share (recorded, else recomputed from closes inside the window) is above 0 with a positive forecast; grid cases are rising-calm grid bars with a non-missing forecast (zero forecasts included) and a 10-bar forward return inside the window; holding is the coin's mean return over every window's non-overlapping 10-bar grid; the t uses standard errors clustered by UTC day (each day's cases summed into one); the supporting regression uses grid cases with a full 10-bar past return inside the window.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1795,
+    "in_regime": 1795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.533 (below 1), 133 cases (30 needed)",
+    "t_in_idea_direction": 0.5327584218742752,
+    "cases": 133
+  }
+}

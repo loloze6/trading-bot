@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 20-bar unusual move (return minus coin's normal 20-bar drift) per case",
+    "value": 0.05127663116190233,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.2962907363361167
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on entry post_pipeline_value of peak_clear",
+    "value": 0.00815523703791877,
+    "passed": true
+  },
+  "counts": {
+    "cases": 160,
+    "distinct days": 134
+  },
+  "decided_by": "|t| < 2: neither the confirm nor the reject rule is met.",
+  "reading": "Cases are bets (a long forecast rise of at least 2 points from its low since the last bet) computed on the forecast set to 0 outside rising-calm bars (from regime_trend/regime_agitation), the first per 20-bar grid cell of each window, dropping cases whose 20-bar return would leave the window; drift is the mean of the coin's non-overlapping 20-bar grid returns over all its windows; t clusters deviations by UTC day; fewer than 30 cases or 30 days is reported as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 642,
+    "in_regime": 642,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.296 (not below 1), 160 cases (30 needed)",
+    "t_in_idea_direction": 1.2962907363361167,
+    "cases": 160
+  }
+}

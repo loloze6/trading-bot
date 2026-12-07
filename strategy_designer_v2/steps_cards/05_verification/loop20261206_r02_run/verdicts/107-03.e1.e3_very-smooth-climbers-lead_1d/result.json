@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of excess 5-day return (vs holding) on forecast, rising calm grid cases with forecast > 0",
+    "value": 0.0016982953174123692,
+    "statistic": {
+      "name": "t of slope, clustered by day",
+      "value": 1.7586091367916832
+    },
+    "threshold": "confirm: t >= 2 with top-fifth check passing; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-fifth forecast mean excess minus other positive-forecast cases",
+    "value": 0.0258924615114947,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast above 0": 375,
+    "distinct days": 207
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive).",
+  "reading": "Slope is OLS of excess on forecast with intercept, its t from standard errors clustered by day (each day's score contributions summed into one); the top fifth is the cases with forecast at or above the 80th percentile of the cases' forecasts; holding is the coin's mean 5-day return over its whole non-overlapping grid in all windows.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.759 (not below 1), 375 cases (30 needed)",
+    "t_in_idea_direction": 1.7586091367916832,
+    "cases": 375
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast, rising calm grid cases, date-pooled",
+    "value": 0.0032713058962247476,
+    "statistic": {
+      "name": "OLS slope t (date-pooled)",
+      "value": 1.524827696738442
+    },
+    "threshold": "t >= 2 confirms (with supporting check), t <= -2 rejects, over >= 40 cases on >= 30 distinct dates"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of cases with forecast > 0",
+    "value": 0.0199942415256387,
+    "passed": true
+  },
+  "counts": {
+    "cases": 299,
+    "distinct dates": 133
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Cases on the same date are pooled by averaging their excess returns and forecasts into one observation before the OLS regression, the holding drift is the mean of the coin's 10-bar returns on the non-overlapping grid of all its windows, the situation is a raw 20-minus-60-day share above 0 (recomputed from closes when not recorded), and a case's date is its bar's UTC day.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.525 (not below 1), 299 cases (30 needed)",
+    "t_in_idea_direction": 1.524827696738442,
+    "cases": 299
+  }
+}

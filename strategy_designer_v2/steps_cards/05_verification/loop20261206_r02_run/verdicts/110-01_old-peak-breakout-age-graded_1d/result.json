@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 20-bar excess return over holding on clearing-bar cases",
+    "value": 0.06424777489984212,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 1.471020777696308
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and older-minus-younger > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "older-half minus younger-half mean excess (median peak age)",
+    "value": 0.0799111316332631,
+    "passed": true
+  },
+  "counts": {
+    "cases": 31,
+    "distinct days": 31
+  },
+  "decided_by": "The t lies between -2 and 2 (or the sign and t do not meet a rule), which is inconclusive.",
+  "reading": "Cases are bars where the forecast rises from <=0 to >0 (first window row counts from flat) with regime_trend 'rising' and regime_agitation 'calm', first case per 20-bar grid cell of each window, baseline from the non-overlapping grid of all the coin's windows, t with same-day deviations summed (cluster factor G/(G-1)), and the age split puts ages above the median in the older half and the rest in the younger.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 147,
+    "in_regime": 147,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.471 (not below 1), 31 cases (30 needed)",
+    "t_in_idea_direction": 1.471020777696308,
+    "cases": 31
+  }
+}

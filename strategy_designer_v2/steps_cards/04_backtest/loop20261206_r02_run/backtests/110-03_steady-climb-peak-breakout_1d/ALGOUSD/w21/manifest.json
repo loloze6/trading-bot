@@ -1,0 +1,197 @@
+{
+  "run_id": "20261206T233321Z_9f3e99d9",
+  "created_utc": "2026-12-06T23:33:25.995205+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "new_high",
+          "class": "strategies.strategy_components.BarsSinceHighComponent",
+          "params": {
+            "lookback": 60,
+            "max_bars": 1
+          }
+        },
+        {
+          "id": "prior_breaks",
+          "class": "strategies.strategy_components.PriorBreakoutCloseCountComponent",
+          "params": {
+            "window": 20,
+            "period": 60
+          }
+        },
+        {
+          "id": "regime_trend",
+          "class": "strategies.strategy_components.MovingAverageAgeComponent",
+          "params": {
+            "period": 200,
+            "max_bars": 20
+          }
+        },
+        {
+          "id": "regime_agitation",
+          "class": "strategies.strategy_components.VolatilityMedianAgeComponent",
+          "params": {
+            "vol_period": 90,
+            "lookback_period": 365,
+            "max_bars": 20
+          }
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "regime_trend",
+          "transforms": [
+            {
+              "op": "identity"
+            }
+          ],
+          "rules": [
+            {
+              "op": "lt",
+              "value": 20
+            }
+          ],
+          "result": "chop"
+        },
+        {
+          "id": "regime_agitation",
+          "transforms": [
+            {
+              "op": "identity"
+            }
+          ],
+          "rules": [
+            {
+              "op": "gt",
+              "value": -20
+            }
+          ],
+          "result": "chop"
+        }
+      ],
+      "rules": [
+        {
+          "regime": "trending",
+          "any_of": [
+            [
+              {
+                "id": "new_high",
+                "op": "gte",
+                "value": 1
+              },
+              {
+                "id": "prior_breaks",
+                "op": "lte",
+                "value": 0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "trending": {
+          "components": [
+            {
+              "id": "calm_climb",
+              "class": "strategies.strategy_components.HighProximityVolatilityRatioComponent",
+              "params": {
+                "period": 2,
+                "vol_period": 20,
+                "vol_lookback": 365
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 365,
+                    "min_periods": 91
+                  }
+                },
+                {
+                  "op": "clip",
+                  "params": {
+                    "min": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "mean_reversion": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 20
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "9f3e99d90ce7d60533049e43ecb15cd71eb3ae4a36f4e7e77c20e48ea37417f8",
+  "data": {
+    "symbols": [
+      "ALGOUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2020-08-12 00:00:00",
+    "end": "2022-12-31 00:00:00",
+    "bar_count": 872,
+    "data_sha256": "5aeae0982907cf3a065d5857ebbc61db57bbbb39495da76d774c332fd3b77155"
+  },
+  "git_sha": "ab153e5230cb0e039f3d156ea842ba3b78ba3c16-dirty",
+  "engine": {
+    "lookback": 385,
+    "warmup": 385
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": []
+  }
+}

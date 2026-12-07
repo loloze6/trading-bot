@@ -1,0 +1,49 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-day excess return on forecast, rising-calm regime cases",
+    "value": 0.003953707065002314,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 2.129102205341448
+    },
+    "threshold": "slope t >= 2 confirms (with top third's mean excess > 0); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "top third of positive forecasts: mean 10-day excess return over holding",
+    "value": 0.07202882502293212,
+    "passed": true
+  },
+  "counts": {
+    "regime cases": 299,
+    "regime cases with a positive forecast": 185,
+    "distinct days of the positive-forecast cases": 97,
+    "distinct days of the regime cases": 133
+  },
+  "reading": "Cases are grid bars (0,10,20,...) in rising-calm regime including zero forecasts; the coin's mean 10-day return is taken over all its non-overlapping grid returns; the slope's t uses a day-clustered standard error (cases of one day summed); the top third is the ceil(n/3) largest positive forecasts; the 30 distinct days are counted on the positive-forecast cases; missing minimum counts give 'not observable'.",
+  "status": "confirmed",
+  "decided_by": "The slope's t is 2 or more and the top third's mean excess return is above 0.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (34 cases, 34 days)",
+    "main": 0.0018120656321497597,
+    "statistic": 0.6499179479953696,
+    "counts": {
+      "regime cases": 160,
+      "regime cases with a positive forecast": 86,
+      "distinct days of the positive-forecast cases": 34,
+      "distinct days of the regime cases": 52
+    }
+  }
+}

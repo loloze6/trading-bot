@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-day excess return (over holding) on forecast, regime bars with forecast > 0, 10-bar grid",
+    "value": 0.00484838713847617,
+    "statistic": {
+      "name": "OLS slope t, date-clustered",
+      "value": 1.9738783851870088
+    },
+    "threshold": "t >= 2 confirms (with supporting check), t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "book minus holding mean daily return on rising-calm days",
+    "value": -0.0005599704760412385,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with forecast > 0": 185,
+    "distinct dates": 97,
+    "regime days": 1382
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Regime = regime_trend 'rising' and regime_agitation 'calm' on the grid bar; holding = the coin's mean non-overlapping 10-bar grid return over all its windows; the t uses date-clustered (summed per date) residual scores with a G/(G-1) correction; the minimum is read as at least 40 cases and at least 20 dates, either shortfall making it not observable; book daily return = postRebalance_total_value close-to-close per coin-day, averaged over coins in the regime that day.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1914,
+    "in_regime": 1914,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.974 (not below 1), 185 cases (30 needed)",
+    "t_in_idea_direction": 1.9738783851870088,
+    "cases": 185
+  }
+}

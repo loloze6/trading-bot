@@ -13224,3 +13224,148 @@ class RangeInUsualMovesTimesHighProximityComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return max(self.vol_period + 1, self.period)
+
+
+class ClearedPeakAgeComponent(SubStrategyComponent):
+    """
+    The age of a prior closing peak, read on the bar whose close clears it:
+
+        H = max(close[t-period] .. close[t-1])      (bar t excluded)
+        j = the bar of H (the most recent one on a tie)
+        age = "between" (default): raw_value = t - 1 - j   when close[t] > H, else 0
+        age = "since":             raw_value = t - j       when close[t] > H, else 0
+
+    With period 90 and age "since": t - j when close[t] > max(close[t-90 .. t-1]), else 0.
+    Range: "between" 0 .. period - 1, "since" 0 or 1 .. period; integers, never negative, no direction.
+    "between" (the default) is the original output, unchanged. "since" counts from the peak's own bar,
+    so a clear of a peak set on bar t-1 reads 1 instead of 0.
+    A clear needs a strictly higher close; a tie is not one. The value jumps from 0 to the age where
+    close[t] crosses H, so it belongs in regime rules.
+    Warm-up: period + 1 rows, bar t included.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows of data, bar t
+    (the last row) included; no row after t exists in what it is given.
+
+    NaN: a NaN close among the last period + 1 rows gives NaN, whatever the gate.
+    Building the component raises for a period that is not an integer >= 1, or an age other than
+    "between" or "since".
+    """
+
+    def __init__(self, name="Cleared peak age", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 60)
+        if isinstance(p, bool):
+            raise ValueError(f"ClearedPeakAgeComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"ClearedPeakAgeComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"ClearedPeakAgeComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self.age = self.parameters.get("age", "between")
+        if self.age not in ("between", "since"):
+            raise ValueError(f"ClearedPeakAgeComponent: age must be 'between' or 'since', got {self.age!r}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        closes = data["close"].astype(float).to_numpy()[-(self.period + 1):]
+        if np.isnan(closes).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        window = closes[:-1]
+        c = float(closes[-1])
+        h = float(np.max(window))
+        idx = int(np.flatnonzero(window == h)[-1])
+        # window[0] is bar t-period, window[idx] is bar j = t-period+idx
+        bars_between = (self.period - 1) - idx      # t - 1 - j
+        if c > h:
+            value = bars_between + (1 if self.age == "since" else 0)
+        else:
+            value = 0
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {"prior_high": h, "peak_bars_ago": bars_between + 1, "cleared": bool(c > h),
+                           "age": self.age}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+
+class VolatilityScaledReturnZScoreComponent(SubStrategyComponent):
+    """
+    z-score of the volatility-scaled return against its own recent values, on every bar:
+
+        r[j] = close[j] / close[j-1] - 1
+        s(i) = std (ddof 1) of r[j], j = i-vol_period+1 .. i
+        x(i) = (close[i] / close[i-period] - 1) / (s(i) x sqrt(period)); x(i) = 0 when s(i) = 0
+        X    = x(t-z_window+1) .. x(t)
+        raw_value = (x(t) - mean(X)) / std(X, ddof 1); 0 when std(X) = 0
+
+    x(i) is VolatilityScaledReturnComponent (period, vol_period) on bar i.
+    At the defaults (20, 20, 60): the swing-scaled 20-bar return against its mean over bars t-59 .. t.
+    Range and sign: signed, abs at most (z_window - 1) / sqrt(z_window) (7.62 at the defaults), because
+    x(t) lies in its own window. Positive as the scaled return rises above its window mean.
+    Warm-up: z_window + max(period, vol_period) rows (80), bar t included.
+    NaN: a NaN close, or a close not above 0, among the rows read gives NaN.
+    Building the component raises for period < 1, vol_period < 2 or z_window < 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last z_window + max(period, vol_period)
+    rows of data, which end at bar t (the last row); no later row exists in the data it is given.
+    """
+
+    def __init__(self, name="VolScaledReturnZ", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 20))
+        self.vol_period = int(self.parameters.get("vol_period", 20))
+        self.z_window = int(self.parameters.get("z_window", 60))
+        if self.period < 1:
+            raise ValueError(f"VolatilityScaledReturnZScoreComponent: period must be >= 1, got {self.period}")
+        if self.vol_period < 2:
+            raise ValueError(f"VolatilityScaledReturnZScoreComponent: vol_period must be >= 2, got {self.vol_period}")
+        if self.z_window < 2:
+            raise ValueError(f"VolatilityScaledReturnZScoreComponent: z_window must be >= 2, got {self.z_window}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.get_required_periods()
+        w = data["close"].astype(float).to_numpy()[-n:]
+        if np.isnan(w).any() or not (w > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        t = len(w) - 1
+        root = float(np.sqrt(self.period))
+        xs = []
+        for k in range(self.z_window):
+            i = t - self.z_window + 1 + k
+            ret = w[i] / w[i - self.period] - 1.0
+            r = w[i - self.vol_period + 1:i + 1] / w[i - self.vol_period:i] - 1.0
+            s = float(np.std(r, ddof=1))
+            xs.append(0.0 if s == 0 else float(ret / (s * root)))
+        xs = np.array(xs, dtype=float)
+        m = float(np.mean(xs))
+        sd = float(np.std(xs, ddof=1))
+        self._raw_value = 0.0 if sd == 0 else float((xs[-1] - m) / sd)
+        self.confidence = 1.0
+        self.debug_info = {"x_t": float(xs[-1]), "x_mean": m, "x_std": sd}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.z_window + max(self.period, self.vol_period)
