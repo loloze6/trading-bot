@@ -4,8 +4,10 @@
 107-01.e2_unusual-up-close-share_1d: inconclusive (fit: exact) [main: 0.00327131; OLS slope t (date-pooled) 1.52483; cases 299, distinct dates 133]
 107-01_up-day-share-continuation_1d: inconclusive (fit: adapted) [main: 0.00203909; OLS slope t 1.52849; grid cases in the regime 299, grid cases with a forecast above 0 185]
 107-02.e2.e1_steady-up-closes-twenty-days_1d: inconclusive (fit: exact) [main: 0.12545; slope t, standard errors clustered by date 1.0243; grid cases in the regime 148, distinct dates 66, supporting grid bars with forecast above 0 73]
+107-02.e2.e2_quietest-calm-uptrend-rises_1d: no effect (fit: exact) [main: 0.00342497; OLS slope t 0.217124; cases 129]
 107-02.e2_recent-up-close-share-continuation_1d: no effect (fit: exact) [main: 0.000787274; slope t, day-clustered 0.532758; grid cases in the regime 299, days of the grid cases 133, grid cases with past 10-bar return 264]
 107-03.e1.e1_smooth-rise-above-own-past_1d: mismatch: the test does not match its plan (agreement 0.28315, regime 1) (fit: exact)
+107-03.e1.e2_smooth-rise-ten-day-continuation_1d: confirmed (fit: adapted) [main: 0.00395371; slope t (day-clustered) 2.1291; regime cases 299, regime cases with a positive forecast 185, distinct days of the positive-forecast cases 97, distinct days of the regime cases 133]
 107-03.e1_smooth-rise-beats-noise_1d: inconclusive (fit: adapted) [main: 0.00157217; OLS slope t, day-clustered 1.78494; grid cases on rising-calm bars with a forecast above 0 375, grid cases on rising-calm bars 610, days of the grid cases 269]
 107-03.e2_straight-climb-continues_1d: confirmed (fit: adapted) [main: 0.0344555; Welch t 2.9599; cases (rising-calm, non-overlapping 5-bar grid) 610, cases in top third 203, cases in bottom third 203, separate days in top third 134, separate days in bottom third 121, cases in supporting regression 501]
 107-03_unusual-up-day-share-rise_1d: inconclusive (fit: exact) [main: 0.00190132; OLS t of slope 1.47117; grid cases in rising calm 299, grid cases in rising calm with forecast above 0 185, cases in supporting regression 240]

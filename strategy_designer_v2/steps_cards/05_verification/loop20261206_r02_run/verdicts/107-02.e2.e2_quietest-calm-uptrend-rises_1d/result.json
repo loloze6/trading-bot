@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 20-bar forward return minus drift on forecast",
+    "value": 0.0034249708535457617,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.2171243104209143
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 30 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 129
+  },
+  "decided_by": "The t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.217 (below 1), 129 cases (30 needed).",
+  "reading": "Cases are the grid bars (positions 0, 20, 40, ... of each window) with regime_trend 'rising', regime_agitation 'calm', a nonzero forecast and a close 20 bars later in the same window; the drift is the coin's mean non-overlapping 20-bar grid return over all its windows; the slope and its t come from an ordinary least-squares fit with an intercept; the plan's 30-case minimum is treated as a minimum count.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2719,
+    "in_regime": 2719,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.217 (below 1), 129 cases (30 needed)",
+    "t_in_idea_direction": 0.2171243104209143,
+    "cases": 129
+  }
+}

@@ -4,6 +4,7 @@
 107-01.e2_unusual-up-close-share_1d: 1 ideas (2 explorations)
 107-01_up-day-share-continuation_1d: 2 ideas (2 explorations)
 107-02.e2.e1_steady-up-closes-twenty-days_1d: 1 ideas (2 explorations)
+107-02.e2.e2_quietest-calm-uptrend-rises_1d: 1 ideas (2 explorations)
 107-02.e2_recent-up-close-share-continuation_1d: 2 ideas (2 explorations)
 107-03.e1.e1_smooth-rise-above-own-past_1d: 1 ideas (2 explorations)
 107-03.e1_smooth-rise-beats-noise_1d: 3 ideas (2 explorations)
