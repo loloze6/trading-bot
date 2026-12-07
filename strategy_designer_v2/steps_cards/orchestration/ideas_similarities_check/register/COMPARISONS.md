@@ -19,6 +19,7 @@
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 047-01.b1_scaled-fall-rebound-more-coins_1d (1d) | 0.81 | same period | +0.0035 % (1.18) | 0.08 |
 | 107-01.e1.e1_calm-rise-near-recent-high_1d | loop20261206_r02_run | 1d | 058-03.e1_calm-rise-stretch-ten-days_1d (1d) | 0.79 | same period | +0.0015 % (0.26) | 0.15 |
 | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 107-01.e1.e1_calm-rise-near-recent-high_1d (1d) | 0.87 | same period | -0.0002 % (-0.05) | 0.13 |
+| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | loop20261206_r02_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 0.90 | same period | +0.0014 % (0.40) | 0.10 |
 | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 1.00 | same period | -0.0000 % (-35.22) | 0.13 |
 | 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 058-03_calm-rise-stretch-continuation_1d (1d) | 0.76 | same period | -0.0038 % (-0.80) | 0.14 |
 | 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 058-03.e1_calm-rise-stretch-ten-days_1d (1d) | 0.55 | same period | +0.0097 % (1.19) | 0.14 |

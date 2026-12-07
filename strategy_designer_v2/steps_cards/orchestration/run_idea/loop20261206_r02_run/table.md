@@ -28,24 +28,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-03.e1.e3_very-smooth-climbers-lead | 107-03.e1_smooth-rise-beats-noise | plan | inconclusive (+1.76) | profitable enough | - | 7.b: 107-03.e1.e3.b1_smooth-climbers-more-coins; 7.e: 107-03.e1.e3.e1_swing-counted-calm-climb, 107-03.e1.e3.e2_smooth-climb-ten-day | 1.30 | 12.3 |
 | 107-02.e2.e1.e1_calm-rise-path-efficiency | 107-02.e2.e1_steady-up-closes-twenty-days | plan | not observable (-1.23) | profitable enough | - | 7.a: 107-02.e2.e1.e1.a1_path-efficiency-all-coins; 7.e: 107-02.e2.e1.e1.e1_calm-twenty-day-straightness, 107-02.e2.e1.e1.e2_straight-climb-week-continuation | 1.24 | 12.3 |
 | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | 107-02.e2.e2_quietest-calm-uptrend-rises | plan | no effect (+0.36) | profitable enough | - | 7.c: 107-02.e2.e2.e1.c1_small-up-days-continue, 107-02.e2.e2.e1.c2_quiet-swing-established-coins; 7.e: 107-02.e2.e2.e1.e1_quiet-swing-month-rise, 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise | 1.10 | 11.9 |
-| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range | 107-03.e1.e1_smooth-rise-above-own-past | missing-components | - | - | - | - | 0.07 | 0.3 |
+| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range | 107-03.e1.e1_smooth-rise-above-own-past | plan | confirmed (+3.32) | profitable enough | - | - | 1.42 | 31.0 |
 
 ## Consumption
-25 ideas, 25.20 USD, 382.8 minutes in all.
+25 ideas, 26.55 USD, 413.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.82 | 12.9 |
-| step4_backtest | 0.00 | 213.9 |
-| step5_verdict | 4.79 | 16.0 |
-| step6_check | 0.00 | 1.0 |
+| step3_plan | 6.01 | 13.2 |
+| step4_backtest | 0.00 | 224.7 |
+| step5_verdict | 4.96 | 16.5 |
+| step6_check | 0.00 | 1.1 |
 | chart_files | 0.00 | 0.5 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.a | 0.97 | 2.0 |
 | step7_7.c | 2.16 | 5.5 |
-| step7_7.d | 0.00 | 0.2 |
+| step7_7.d | 0.00 | 0.3 |
 | step7_7.b | 4.66 | 9.9 |
 | step7_7.e | 7.79 | 18.8 |
-| common_record | 0.00 | 85.9 |
-| similarity_check | 0.00 | 0.6 |
-| portfolio_update | 0.00 | 15.6 |
+| common_record | 0.00 | 101.6 |
+| similarity_check | 0.00 | 0.7 |
+| portfolio_update | 0.00 | 18.8 |

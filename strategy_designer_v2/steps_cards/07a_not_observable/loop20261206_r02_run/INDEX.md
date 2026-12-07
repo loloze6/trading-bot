@@ -8,6 +8,7 @@
 107-02.e2.e2.e1_quiet-recent-swing-short-rise_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 107-02.e2.e2_quietest-calm-uptrend-rises_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 107-02.e2_recent-up-close-share-continuation_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
+107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 107-03.e1.e1_smooth-rise-above-own-past_1d: not run: entry condition not met (step 5: mismatch; step 6: profitable enough)
 107-03.e1.e2_smooth-rise-ten-day-continuation_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 107-03.e1.e3_very-smooth-climbers-lead_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
