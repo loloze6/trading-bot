@@ -155,6 +155,12 @@ here at both accounts.)
 | 4 Usable windows from the bar file | 7 windows refused by the engine (026-03 on ALICE, QNT) | 0 refused on the 4 new coins; the proof above (70 left out, none run by a record) |
 | 5 Final test as reference | v8 on its 25 coins only (in-sample) | both, same pipeline: final 7 coins 1.47 (100 USD) / 1.57 (500 USD) after measured costs, beside the final test's own 1.48 |
 
+### Tests
+The cards' suite and the helper's: **388 passed, 2 skipped** (`pytest -n 4 strategy_designer_v2/steps_cards
+live_preparation/coin_choice`). A first run stopped on `test_ideas_similarities_check.py::test_noise_explains_about_nothing_and_what_is_left_is_the_mean`;
+it fails the same way on the branch before these changes (commit `d35da807a4f`) and passed on the rerun: a random-noise
+test that fails at times, not touched here.
+
 ### Not run, skipped, limits
 - **v8's own 25 coins: 21 run.** ONDO, PEPE, SUI, TAO have no order-book measure in the ranking's inputs (no book
   snapshot was stored for them), so no measured cost: left out of that reference row (not of any chosen list).
