@@ -64,6 +64,22 @@ def book_stats(bids, asks, size):
     return out
 
 
+def corwin_schultz(g):
+    """Corwin-Schultz (2012) spread from consecutive hourly high/low pairs: mean over the pairs of the estimate, negatives at 0."""
+    g = g.sort_values("time")
+    h, l, t = g.high.to_numpy(float), g.low.to_numpy(float), g.time.to_numpy()
+    ok = (np.diff(t) == 3600) & (h[:-1] > 0) & (l[:-1] > 0) & (h[1:] > 0) & (l[1:] > 0)
+    h0, h1, l0, l1 = h[:-1][ok], h[1:][ok], l[:-1][ok], l[1:][ok]
+    if len(h0) < 100:
+        return None, int(len(h0))
+    beta = np.log(h0 / l0) ** 2 + np.log(h1 / l1) ** 2
+    gamma = np.log(np.maximum(h0, h1) / np.minimum(l0, l1)) ** 2
+    k = 3 - 2 * math.sqrt(2)
+    alpha = (np.sqrt(2 * beta) - np.sqrt(beta)) / k - np.sqrt(gamma / k)
+    sp = 2 * (np.exp(alpha) - 1) / (1 + np.exp(alpha))
+    return float(np.clip(sp, 0, None).mean()), int(len(sp))
+
+
 def main():
     uni = pd.DataFrame(json.loads((HERE / "universe.json").read_text())["instruments"]).set_index("symbol")
     hs = json.loads((HERE / "hourly_summary.json").read_text())["coins"]
@@ -113,6 +129,8 @@ def main():
     fd["timestamp"] = fd.timestamp.dt.tz_localize(None) if fd.timestamp.dt.tz is None else fd.timestamp.dt.tz_convert(None)
     end = fd.timestamp.max()
 
+    hl = pd.read_csv(HERE / "hourly_hl.csv.gz")
+    cs = {sym: corwin_schultz(g) for sym, g in hl.groupby("symbol")}
     rows = []
     for sym, u in uni.iterrows():
         row = {"symbol": sym, "coin": u.coin, "listed": True, "tradeable": bool(u.tradeable)}
@@ -152,6 +170,13 @@ def main():
             sl = [max(0.0, (x["buy"] + x["sell"]) / 2) for x in st if x["buy"] is not None and x["sell"] is not None]   # float noise below 0 is 0
             row[f"slip{size}"] = float(np.median(sl)) if len(sl) * 2 > len(st) and sl else None
             row[f"slip{size}_unfilled"] = len(st) - len(sl)
+        row["spread_snapshot"] = row["spread"]
+        c = cs.get(sym, (None, 0))
+        row["spread_cs"], row["cs_pairs"] = c
+        row["spread"] = c[0] if c[0] is not None else row["spread_snapshot"]            # the ranking uses the historical estimate
+        row["spread_source"] = "CS" if c[0] is not None else "snapshot (no 365-day hourly history)"
+        a_, b_ = row["spread_cs"], row["spread_snapshot"]
+        row["spread_disagree_x2"] = bool(a_ and b_ and (max(a_, b_) / max(min(a_, b_), 1e-9) > 2))
         # funding
         g = fd[(fd.symbol == sym) & (fd.timestamp > end - pd.Timedelta(days=365))]
         row["funding_hours"] = len(g)
@@ -167,12 +192,15 @@ def main():
 
     # ---- step A
     df["funding_use"] = df.funding_year * NETLONG
-    for size in SIZES:
-        df[f"trade_cost{size}"] = 0.5 * df.spread + df[f"slip{size}"] + df.fee
-        df[f"cost{size}_trade_part"] = T * df[f"trade_cost{size}"] / df.sigma
-        df[f"cost{size}_funding_part"] = df.funding_use / df.sigma
-        df[f"cost{size}"] = df[f"cost{size}_trade_part"] + df[f"cost{size}_funding_part"]
-        df[f"net{size}"] = S - df[f"cost{size}"]
+    # variants: (key, spread column, slippage column). The first two follow the brief (Corwin-Schultz spread; 250 USD
+    # slippage, then 25 USD); the third is added by us: the order-book spread (the check) instead of the estimate.
+    VARIANTS = [("slip250", "spread", "slip250"), ("slip25", "spread", "slip25"), ("book250", "spread_snapshot", "slip250")]
+    for key, sp, sl in VARIANTS:
+        df[f"trade_cost{key}"] = 0.5 * df[sp] + df[sl] + df.fee
+        df[f"cost{key}_trade_part"] = T * df[f"trade_cost{key}"] / df.sigma
+        df[f"cost{key}_funding_part"] = df.funding_use / df.sigma
+        df[f"cost{key}"] = df[f"cost{key}_trade_part"] + df[f"cost{key}_funding_part"]
+        df[f"net{key}"] = S - df[f"cost{key}"]
     df["ranked_input_ok"] = df.f2_pass & df[["slip250", "slip25", "spread", "sigma", "funding_year", "fee"]].notna().all(axis=1)
     df.to_csv(HERE / "inputs.csv")
 
@@ -200,7 +228,7 @@ def main():
     out = {"measured_utc": datetime.now(timezone.utc).isoformat(), "S": S, "T": T, "net_long_share": NETLONG, "universe": int(len(df)),
            "last_day": YEST.isoformat(), "first_needed_day": FIRST_NEEDED.isoformat(), "missing_correlation_pairs_filled_with_median": missing_pairs}
     tables = {}
-    for size in SIZES:
+    for size, sp_name, _ in VARIANTS:
         order, scores = greedy(df.loc[cand, f"net{size}"].to_numpy())
         rk = df.loc[[cand[i] for i in order]].copy()
         rk.insert(0, "rank", range(1, len(rk) + 1)); rk["score"] = scores
@@ -211,10 +239,10 @@ def main():
         below = {A: (int(rk[rk[f"units_{A}"] < 3]["rank"].min()) if (rk[f"units_{A}"] < 3).any() else None) for A in ACCOUNTS}
         # the largest k such that the k-th coin still has >= 3 units, and the count of coins below 3 among the first `peak`
         below_in_peak = {A: int((rk.head(peak)[f"units_{A}"] < 3).sum()) for A in ACCOUNTS}
-        out[f"slip{size}"] = {"candidates": len(cand), "peak_rank": peak, "peak_score": round(scores[peak - 1], 4), "score_at_end": round(scores[-1], 4),
+        out[size] = {"spread_used": sp_name, "candidates": len(cand), "peak_rank": peak, "peak_score": round(scores[peak - 1], 4), "score_at_end": round(scores[-1], 4),
                               "first_rank_units_below_3": below, "coins_below_3_units_within_peak": below_in_peak,
                               "first30": [(r.coin, round(r[f"net{size}"], 3)) for _, r in rk.head(30).iterrows()]}
-        rk.to_csv(HERE / f"ranking_slip{size}.csv")
+        rk.to_csv(HERE / f"ranking_{size}.csv")
         tables[size] = (rk, peak, below)
     # ---- counts per filter
     out["filters"] = {"1_listed_tradeable": int(df.tradeable.sum()),
@@ -228,21 +256,22 @@ def main():
                       "4_risk_flagged_among_ranked": int((df.loc[cand].risk != "").sum()),
                       "4_risk_flagged_all": int((df.risk != "").sum())}
     out["input_quality"] = {"snapshots_min_max": [int(df.snapshots.min()), int(df.snapshots.max())], "span_h_min": float(df.span_h.min()) if "span_h" in df else None,
-                            "coins_without_book": int((df.snapshots == 0).sum()),
-                            "slip250_unfilled_coins": int((df.slip250.isna() & (df.snapshots > 0)).sum()), "fee_values": sorted(set(df.fee.dropna().round(6))),
+                            "spread_disagree_over_2x_among_ranked": int(df.loc[cand].spread_disagree_x2.sum()), "spread_from_snapshot_only": int((df.loc[cand].spread_source != "CS").sum()), "snapshot_rounds": "1", "coins_without_book": int((df.snapshots == 0).sum()),
+                            "snapshot_spread_median_over_cs_median": float(df.loc[cand].spread_snapshot.median() / df.loc[cand].spread_cs.median()), "slip250_unfilled_coins": int((df.slip250.isna() & (df.snapshots > 0)).sum()), "fee_values": sorted(set(df.fee.dropna().round(6))),
                             "spread_median_of_medians": float(df.loc[cand].spread.median()), "sigma_median": float(df.loc[cand].sigma.median())}
     (HERE / "analysis.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     print(json.dumps(out, indent=1, default=str))
     # ---- tables.md
     with open(HERE / "tables.md", "w") as f:
-        for size in SIZES:
+        titles = {"slip250": "MAIN: Corwin-Schultz spread, 250 USD order's slippage", "slip25": "Corwin-Schultz spread, 25 USD order's slippage", "book250": "EXTRA (ours): order-book spread, 250 USD order's slippage"}
+        for size, _, _ in VARIANTS:
             rk, peak, below = tables[size]
-            f.write(f"\n### Ranking with the {size} USD order's slippage ({len(rk)} coins; score peaks at rank {peak})\n\n")
-            f.write("| rank | coin | category | net | trade cost | funding | cost | score | u250 | u500 | u1000 | u2000 | source | warm-up d | risk | v8 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+            f.write(f"\n### {titles[size]} ({len(rk)} coins; score peaks at rank {peak})\n\n")
+            f.write("| rank | coin | category | spread CS bp | spread book bp | net | trade cost | funding | cost | score | u250 | u500 | u1000 | u2000 | source | warm-up d | risk | v8 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
             for _, r in rk.iterrows():
                 mark = " **peak**" if r["rank"] == peak else ""
                 us = " | ".join((f"{r[f'units_{A}']:.1f}" + ("*" if r[f"units_{A}"] < 3 else "")) for A in ACCOUNTS)
-                f.write(f"| {r['rank']}{mark} | {r.coin} | {r.category} | {r[f'net{size}']:.2f} | {r[f'cost{size}_trade_part']:.2f} | {r[f'cost{size}_funding_part']:+.2f} | {r[f'cost{size}']:.2f} | {r.score:.2f} | {us} | {r.f2_source} | {r.f3_warmup_d:.0f} | {r.risk} | {r.v8_group} |\n")
+                f.write(f"| {r['rank']}{mark} | {r.coin} | {r.category} | {r.spread_cs*1e4 if r.spread_cs==r.spread_cs else float('nan'):.1f}{' !' if r.spread_disagree_x2 else ''} | {r.spread_snapshot*1e4:.1f} | {r[f'net{size}']:.2f} | {r[f'cost{size}_trade_part']:.2f} | {r[f'cost{size}_funding_part']:+.2f} | {r[f'cost{size}']:.2f} | {r.score:.2f} | {us} | {r.f2_source} | {r.f3_warmup_d:.0f} | {r.risk if isinstance(r.risk, str) else ''} | {r.v8_group if isinstance(r.v8_group, str) else ''} |\n")
 
 
 if __name__ == "__main__":
