@@ -6,13 +6,17 @@ plans folder, writes its line in the folder's INDEX.md, and, for missing-compone
 
   VENV_PYTHON make_test_plan.py path/to/NNN-KK_idea.md --briefs-dir path/to/briefs
 Options: --plans-dir (default: ../plans next to this folder), --model (default: the strongest),
---bar (a bar size, such as 1h, overriding the idea's header and the default).
+--bar (a bar size, such as 1h, overriding the idea's header and the default),
+--scale standard|measured (default standard: the plan's config as the model and the code write it today; measured:
+the forecast's scale measured by code on the plan's research data, the card's "The forecast's scale",
+forecast_scale.py; writes <plan id>_scale.json beside the config).
 
 The data (coins, bar size, period) is taken from the idea's header when it sets them; otherwise the default
 below. The model is told the coins and bar size; it does not choose them.
 
 The model sees only the system prompt and the request: no tools, no files, no web, no repository, an empty
-working folder. This script reads no market data and runs no backtest.
+working folder. This script runs no backtest; it reads market data only with --scale measured (the indicators' values
+on the plan's coins and folds, through the strategy's own components: never a return; forecast_scale.py).
 """
 import argparse, datetime, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -236,6 +240,8 @@ def main():
     a.add_argument("--plans-dir", type=Path, default=HERE.parent / "plans")
     a.add_argument("--model", default="claude-opus-5-5")
     a.add_argument("--bar", default=None, help="bar size to test on (e.g. 1h), overriding the header and the default")
+    a.add_argument("--scale", choices=("standard", "measured"), default="standard",
+                   help="measured: every forecast component's target set by code from the plan's research data")
     args = a.parse_args()
 
     idea_text, idea_id = args.idea.read_text(), args.idea.stem
@@ -293,11 +299,22 @@ def main():
         side, regime = brief_side(brief_text), R.regime_name(fields.get("regime"))
         config = add_regime(add_side(add_holding(add_sizing(result["config"], data["bar"]), result["horizon"]), side), regime,
                             data["bar"], METHOD)
+        scale_file = args.plans_dir / f"{plan_id}_scale.json"
+        scale = None
+        if args.scale == "measured":                 # the forecast's scale, measured (the card; forecast_scale.py)
+            import forecast_scale
+            scale, config = forecast_scale.measure(config, data["instruments"], data["bar"], data["period"])
+            write_atomic(scale_file, json.dumps(scale, indent=1) + "\n")
+        elif scale_file.exists():
+            scale_file.unlink()                      # a rerun with the standard scale leaves no measure behind
         write_atomic(stale, json.dumps(config, indent=2) + "\n")
         IC.write_category(stale)                     # the idea's category beside its config (idea_category_record.md)
         body += (f"Forecast: {result['forecast']}\nConfig: {plan_id}_config.json\n"
                  + (f"Side: {side} (the brief): each component's forecast capped at 0 by step 3's code\n" if side in SIDE_CLIP else "")
                  + (f"Regime: {regime} (the idea): no position outside it, by step 3's code (common/regime.md)\n" if regime else "")
+                 + (f"Scale: measured by step 3's code on the plan's coins and folds: k {scale['k']} on {scale['speaking_bars']} "
+                    f"bars that speak; targets {scale['targets']} ({plan_id}_scale.json)\n" if scale and scale.get("k")
+                    else "Scale: not measured: no bar speaks in the plan's data; every target 10\n" if scale else "")
                  + "Criterion:\n"
                  + "".join(f"- {k.replace('-', ' ').capitalize()}: {result[k]}\n" for k in PLAN_FIELDS[1:]))
         line = f"{plan_id}: plan (fit: {fit}) {bracket}"
@@ -307,6 +324,8 @@ def main():
             stale.unlink()   # a rerun that refuses leaves no config behind
         if IC.category_file(stale).exists():
             IC.category_file(stale).unlink()          # nor its category record
+        if (args.plans_dir / f"{plan_id}_scale.json").exists():
+            (args.plans_dir / f"{plan_id}_scale.json").unlink()   # nor its measured scale
         body += f"Reason: {result['reason']}\n"
         line = f"{plan_id}: {out}: {' '.join(result['reason'].split()[:20])} {bracket}"
         print(f"{out}: {result['reason']}")

@@ -252,3 +252,26 @@ gave v8 its better Sharpe.
 
 **Untested:** the measured scalar on the unseen dates (the unseen test) and on the 107 other candidates; a scalar
 re-estimated as records grow (it is fixed here, from the research's own records).
+
+---
+
+# Part 3: the measured scale built in step 3, for new plans (2026-12-07, night)
+The operator's go (relayed by the designer): step 3 sets each forecast component's target by measuring it, for new
+plans only; v8 and the existing records unchanged; on this branch, not merged.
+- **The card first:** `03_test_plan/card.md`, "The forecast's scale" (the business definition, the rule, what the
+  measure reads and why it cannot leak), field 9 (the `Scale:` line and `<plan id>_scale.json`), the storage, what the
+  step does not do; `common/forecast.md`, point 3.
+- **The code:** `03_test_plan/helper/forecast_scale.py` (the measure: the bot's own AdvancedStrategy, bar by bar, on the
+  plan's coins, bar size and folds, every target at 10 and the cap lifted; k; targets 10 x k^(1/p)) and
+  `make_test_plan.py --scale standard|measured` (default `standard`: today's behaviour). `run_idea` does not pass it yet:
+  switching it on for runs is the operator's go.
+- **The tests:** `03_test_plan/helper/test_forecast_scale.py` (6): the power of a component, the targets (a cube moves
+  by k^(1/3), the plan's cap kept), the measuring config, k, on real data the measured forecast is k times the one at
+  target 10 and averages 10 capped, and no bar after the plan's last window is fed to the strategy.
+- **The proof** (`f9_forecast_scale/prove_step3.py`, `proof_step3.json`): two saved plans' model answers replayed in place
+  of the model call, on the code before and after. Option off: 8 of 8 files identical. Option on: only the targets,
+  one `Scale:` line per plan and the new `_scale.json` change. The measure's forecasts equal step 4's record on BTC (119
+  of 119 bars).
+- **Measured on the plans' own research data** (not the 25 portfolio coins): 074-01 k 0.33 (targets 3.30 and 3.30, where
+  the model had 2.5 and 10: the guessed balance between its two components is dropped), 092-01 k 0.078 (target 0.78
+  for the model's 1), 030-03 target 15.3, 018-05 k 11.3 (on 6 coins, 7.0 on the 25).
