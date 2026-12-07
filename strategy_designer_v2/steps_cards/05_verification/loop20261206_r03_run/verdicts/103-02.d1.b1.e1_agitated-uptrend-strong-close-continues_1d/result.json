@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 3-day forward return minus coin's normal 3-day drift on forecast, rising agitated grid bars",
+    "value": 0.0008942025935972456,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 1.6065320560731344
+    },
+    "threshold": "t >= 2 confirms (with mean excess of forecast>0 grid bars above 0); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean 3-day return minus normal drift on grid bars with forecast > 0",
+    "value": 0.0007487051616643888,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast above 0": 684,
+    "distinct days": 359,
+    "regime grid bars": 1373
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Grid is positions 0,3,6,... of each window kept when regime_trend is rising and regime_agitation is agitated, all such bars (forecast 0 included) enter the OLS slope, the normal drift is the coin's mean non-overlapping 3-bar return over all its windows, and the t uses day-clustered standard errors (residual-weighted deviations summed per UTC day, G/(G-1) correction).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2078,
+    "in_regime": 2078,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.607 (not below 1), 359 cases (30 needed)",
+    "t_in_idea_direction": 1.6065320560731344,
+    "cases": 359
+  }
+}

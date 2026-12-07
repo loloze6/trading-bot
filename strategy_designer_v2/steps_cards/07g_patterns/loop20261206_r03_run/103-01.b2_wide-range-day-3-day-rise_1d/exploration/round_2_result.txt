@@ -1,0 +1,84 @@
+## day-clustered rank-t (t,days)
+                              1                         3                         5                         10
+dhi      (np.float64(1.82), 864)   (np.float64(0.86), 283)   (np.float64(1.19), 170)     (np.float64(1.2), 84)
+dhi60    (np.float64(0.92), 479)    (np.float64(0.6), 157)    (np.float64(0.94), 94)    (np.float64(1.23), 46)
+lw     (np.float64(-0.33), 1024)  (np.float64(-2.48), 341)  (np.float64(-2.57), 204)  (np.float64(-1.33), 100)
+r10      (np.float64(1.26), 945)   (np.float64(1.14), 310)   (np.float64(1.16), 188)    (np.float64(0.69), 93)
+r5       (np.float64(0.81), 988)   (np.float64(0.88), 326)   (np.float64(1.56), 197)    (np.float64(1.68), 93)
+rm       (np.float64(0.42), 864)   (np.float64(0.77), 283)  (np.float64(-0.72), 170)   (np.float64(-0.26), 84)
+ups5     (np.float64(0.37), 996)   (np.float64(0.79), 326)   (np.float64(1.53), 197)    (np.float64(0.67), 93)
+
+## q dhi60 h5
+     mean  count  med_feat
+q                         
+0 -0.0062     40   -0.3421
+1 -0.0075     39   -0.2235
+2  0.0203     39   -0.1333
+3  0.0151     40   -0.0360
+
+## q r10 h10
+     mean  count  med_feat
+q                         
+0 -0.0185     41   -0.1366
+1 -0.0131     40   -0.0113
+2 -0.0253     40    0.0885
+3  0.0390     40    0.2491
+
+## q lw h3
+     mean  count  med_feat
+q                         
+0  0.0181    151    0.0728
+1  0.0052    151    0.2158
+2 -0.0044    150    0.3714
+3 -0.0102    151    0.5770
+
+## dhi h5 top-bottom by year
+top    False    True    n
+yr                       
+2016 -0.0173 -0.0251   18
+2017  0.0396  0.0321   86
+2018 -0.1392 -0.0369    7
+2019 -0.0263 -0.0137   15
+2020 -0.0166 -0.0065   49
+2021 -0.0051  0.0244  122
+
+## r5 h5 top-bottom by year
+top    False    True    n
+yr                       
+2016 -0.0128 -0.0367   22
+2017  0.0106  0.0492   98
+2018 -0.1270 -0.1262   10
+2019 -0.0276 -0.0163   18
+2020 -0.0031 -0.0304   54
+2021 -0.0315  0.0043  142
+
+## dhi60 h5 top-bottom by year
+top    False    True   n
+yr                      
+2016 -0.0142 -0.0488  10
+2017  0.0130  0.0367  51
+2018 -0.1137     NaN   3
+2019  0.0042 -0.1436  12
+2020 -0.0119  0.0131  13
+2021 -0.0090  0.0213  69
+
+## h3 rm in out-of-regime: spearman
+SignificanceResult(statistic=np.float64(0.021529022916972267), pvalue=np.float64(0.4147851110657739))
+
+## trades by entry forecast quartile
+   net_profit_loss_percent  dur_d entry_forecast    n
+                      mean   mean           mean     
+fq                                                   
+0                    2.633  4.158          5.065  165
+1                    6.204  4.788         10.890  165
+2                    2.248  3.213         17.587  164
+3                    1.893  3.388         20.000  165
+
+## trades dur buckets
+              mean  count
+dur_d                    
+(0, 3]       1.835    423
+(3, 5]       2.062    106
+(5, 10]      6.909     94
+(10, 30]    14.564     34
+(30, 1000]     NaN      0

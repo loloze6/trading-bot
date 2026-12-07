@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "cluster-by-day t of the slope of 3-day excess return on forecast, in-regime grid bars",
+    "value": 0.0006292161775088425,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.0441122469690953
+    },
+    "threshold": "confirm: t >= 2 with down-close check mean > 0; reject: t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 3-day excess return, forecast > 0 and down-close grid bars",
+    "value": -0.0005772830239854213,
+    "passed": false
+  },
+  "counts": {
+    "in-regime grid cases": 1373,
+    "cases with forecast above 0": 509,
+    "forecast above 0 on down-close days": 247,
+    "days the in-regime cases fall on": 591
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "The situation is a recorded (or, where missing, price-recomputed) raw range expansion above 0 with a positive forecast; the grid is positions 0,3,6,... of each window keeping bars with a full 3-bar forward return, the coin's mean 3-day return is taken over all its grid bars in all windows, 'cases of the same day summed into one' is read as OLS with day-clustered standard errors (G/(G-1) correction), the supporting check uses the in-regime grid sample with the prior close inside the window, and unmet minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1568,
+    "in_regime": 1568,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.044 (not below 1), 509 cases (30 needed)",
+    "t_in_idea_direction": 1.0441122469690953,
+    "cases": 509
+  }
+}

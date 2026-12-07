@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-day excess return of bets over coin's normal 10-day drift",
+    "value": 0.031860736874813646,
+    "statistic": {
+      "name": "t of mean, cases of one day taken together",
+      "value": 0.9509946193226876
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope > 0); reject: mean < 0 with t <= -2, or main confirms with slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of 10-day excess return on raw run20_scaled",
+    "value": -0.043797179188258935,
+    "passed": false
+  },
+  "counts": {
+    "cases": 36,
+    "distinct days": 34
+  },
+  "decided_by": "Inconclusive: the main t is between -2 and 2 (neither the confirm nor the reject rule holds). No effect (common/verdicts.md): t in the idea's direction +0.951 (below 1), 36 cases (30 needed).",
+  "reading": "Situation recomputed as push3>=2 and run20>=2 (30-day std of daily returns incl. the bar, ddof 1, times sqrt(period)), run20 taken from the recorded run20_scaled when present, active bars whose push3 cannot be computed inside the window (first ~33 rows) left out of the agreement (17 such bars); cases are the first long bet per 10-bar grid cell with its 10-bar return inside the window, the minimum counts (30 cases, 20 days) give 'not observable' when missed, the day-clustered t uses a G/(G-1) correction, the slope and its t are ordinary least squares on cases with a recorded run20_scaled, and no regime filter is added to the cases.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 80,
+    "in_regime": 80,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.951 (below 1), 36 cases (30 needed)",
+    "t_in_idea_direction": 0.9509946193226876,
+    "cases": 36
+  }
+}

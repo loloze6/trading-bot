@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 5-day excess return (vs coin's normal 5-day drift) on forecast",
+    "value": 0.001722228906194737,
+    "statistic": {
+      "name": "OLS slope t, standard errors clustered by day",
+      "value": 1.8910437021858912
+    },
+    "threshold": "confirm if slope t >= 2 and top-third mean excess > 0; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 5-day excess return of top-third-forecast grid cases > 0",
+    "value": 0.011503395123177423,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 817,
+    "coins": 12,
+    "days": 349,
+    "top-third grid cases": 273
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Grid = bars at positions 0,5,10,... of each window with a 5-bar return inside the window; normal drift = the coin's mean non-overlapping 5-bar return over all its windows; slope from pooled OLS with an intercept and day-clustered errors; top third = cases with forecast at or above the pooled 2/3 quantile; the plan's 'fewer than 100 cases or 5 coins' is reported as not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 4189,
+    "in_regime": 4189,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.891 (not below 1), 273 cases (30 needed)",
+    "t_in_idea_direction": 1.8910437021858912,
+    "cases": 273
+  }
+}

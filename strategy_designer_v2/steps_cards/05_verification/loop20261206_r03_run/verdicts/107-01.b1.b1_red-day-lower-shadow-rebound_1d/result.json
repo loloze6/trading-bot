@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 3-bar excess return of the cases over the coin's mean 3-bar return",
+    "value": 0.000823857062521472,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.1822395184389051
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and forecast-weighted mean above the unweighted mean; reject: mean < 0 with t <= -2; at least 30 cases on at least 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean minus unweighted mean of excess returns",
+    "value": 0.0008188953493221301,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1080,
+    "distinct days": 631
+  },
+  "decided_by": "The t lies between -2 and +2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.182 (below 1), 1080 cases (30 needed).",
+  "reading": "A case is a holding-period bet (forecast rise of at least 2 points from its lowest positive level since the last bet, from 0 after a flat), the first such bet in each 3-bar grid cell (positions 0, 3, 6, ... of each window) whose 3-bar forward return lies inside the window; the drift is the coin's mean 3-bar return on the same grid over all its windows pooled; the measure is the plain mean over cases and its t uses a standard error from the cases' deviations summed per UTC day; the weight is the signal bar's forecast; the plan's 'fewer than 30 cases or days' is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2073,
+    "in_regime": 2073,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.182 (below 1), 1080 cases (30 needed)",
+    "t_in_idea_direction": 0.1822395184389051,
+    "cases": 1080
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of excess 3-bar forward return on raw 3-day range position (in-regime, non-overlapping, day-clustered)",
+    "value": 0.00026054382034619377,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.6926157543874578
+    },
+    "threshold": "t >= 2 (with top-third minus bottom-third > 0) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess return top third minus bottom third",
+    "value": 0.00880201941500432,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 1373,
+    "distinct days": 591
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.693 (below 1), 1373 cases (30 needed).",
+  "reading": "Raw position is the recorded last_history_value (recomputed from the window's prices as sf*(2*(close-low3)/(high3-low3)-1) where not recorded), sf is taken as the largest |raw| in the record, the slope's t uses day-clustered standard errors (each day's score summed), and the top-minus-bottom check is a plain difference of case means.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2263,
+    "in_regime": 2263,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.693 (below 1), 1373 cases (30 needed)",
+    "t_in_idea_direction": 0.6926157543874578,
+    "cases": 1373
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "regime_trend",
+        "class": "strategies.strategy_components.MovingAverageAgeComponent",
+        "params": {
+          "period": 200,
+          "max_bars": 20
+        }
+      },
+      {
+        "id": "regime_agitation",
+        "class": "strategies.strategy_components.VolatilityMedianAgeComponent",
+        "params": {
+          "vol_period": 90,
+          "lookback_period": 365,
+          "max_bars": 20
+        }
+      }
+    ],
+    "rules": [],
+    "default_regime": "unknown",
+    "vetoes": [
+      {
+        "id": "regime_trend",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "lt",
+            "value": 20
+          }
+        ],
+        "result": "chop"
+      },
+      {
+        "id": "regime_agitation",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "lt",
+            "value": 20
+          }
+        ],
+        "result": "chop"
+      }
+    ]
+  },
+  "strategies": {
+    "regimes": {
+      "unknown": {
+        "components": [
+          {
+            "id": "vol_shrink",
+            "class": "strategies.strategy_components.VolumeRatioComponent",
+            "params": {
+              "period": 30,
+              "exclude_current": 30,
+              "short_period": 30,
+              "form": "log"
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "mean_reversion": null,
+      "chop": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 5
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move after a forecast rise of >= 2 points (long side)",
+    "value": 0.008384118457336066,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 0.88009262144679
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and check passing; reject: mean < 0 with t <= -2; at least 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, cases above minus below median forecast",
+    "value": 0.004904085268592537,
+    "passed": true
+  },
+  "counts": {
+    "cases": 206,
+    "distinct days": 147
+  },
+  "decided_by": "The t lies between -2 and 2 (or does not match the mean's sign): inconclusive by the plan. No effect (common/verdicts.md): t in the idea's direction +0.880 (below 1), 206 cases (30 needed).",
+  "reading": "A case is the first bet (forecast rise of >= 2 points from its lowest level since the last bet, from 0 after a flat) in each 3-bar grid cell counted from each window's first row, with its 3-bar return from that bar's close inside the window; the t clusters the deviations by UTC day with a D/(D-1) correction; the median split puts cases strictly above versus strictly below the median forecast, ties left out.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 235,
+    "in_regime": 235,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.880 (below 1), 206 cases (30 needed)",
+    "t_in_idea_direction": 0.88009262144679,
+    "cases": 206
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (regime, forecast > 0)",
+    "value": 0.004113613160156847,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": 1.9031619591805393
+    },
+    "threshold": "confirm: > 0 with day-clustered t >= 2 and slope > 0; reject: < 0 with t <= -2, or slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast > 0",
+    "value": 0.0002455183711508312,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2132,
+    "distinct days": 1055
+  },
+  "reading": "Situation = raw push (3-day return / 30-day std) > 0 with a long forecast, recomputed from prices where unrecorded; regime = regime_trend 'rising' and regime_agitation 'agitated'; excess = next close-to-close return minus the coin's mean daily return over all its windows; t of the weighted mean and of the slope are day-clustered (each day's cases summed into one); counts below the minimum give 'not observable'.",
+  "status": "inconclusive",
+  "decided_by": "Inconclusive rule: neither the confirm rule (mean > 0, t >= 2, slope > 0) nor the reject rule is met (mean 0.00411, t 1.9, slope 0.0002455183711508312).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.903 (not below 1), 2132 cases (30 needed)",
+    "t_in_idea_direction": 1.9031619591805393,
+    "cases": 2132
+  }
+}

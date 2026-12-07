@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return (vs coin holding) on forecast",
+    "value": 0.002449707961664456,
+    "statistic": {
+      "name": "OLS t of slope",
+      "value": 1.7250347968959778
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and forecast-weighted mean excess > 0; reject: slope < 0 with t <= -2; otherwise inconclusive; at least 100 grid cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean 5-bar excess return > 0",
+    "value": 0.01288771178474423,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 444
+  },
+  "decided_by": "The slope's |t| is below 2.",
+  "reading": "Grid at positions 0,5,10,... of each window with the 5-bar return inside the window; the coin's holding mean is the mean of its grid 5-bar returns over all its windows; all grid bars with forecast > 0 are used, without a further regime filter; first 3 rows of a window are left out of the agreement share.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.725 (not below 1), 444 cases (30 needed)",
+    "t_in_idea_direction": 1.7250347968959778,
+    "cases": 444
+  }
+}

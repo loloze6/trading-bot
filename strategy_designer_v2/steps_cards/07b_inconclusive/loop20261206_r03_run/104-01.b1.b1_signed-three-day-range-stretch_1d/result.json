@@ -1,0 +1,37 @@
+{
+  "line": "7.b",
+  "backtest": "104-01.b1.b1_signed-three-day-range-stretch_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 1,
+  "cost": 0.24676450000000003,
+  "findings": {
+    "F1": "Step 5's result points the way the idea predicts but falls short of the bar: the slope of the 5-day excess return on the forecast is +0.0020 with day-clustered t 1.84, on 444 cases with forecast > 0 spread over 210 days. The idea's size is +0.98 % per case (t 1.38, 404 days, 0.095 of the usual move), so the effect is of the usual size for a real idea but too uncertain for this sample.",
+    "F2": "On the explore half (in-regime, 5-day grid), the gain comes mostly from the sign of the 3-day return and hardly from the width of the stretch. Up-closed cases have a mean excess of +1.51 % (t 1.56, 161 cases) against \u22120.55 % for down-closed ones (t \u22120.53, 136). Within up-closed cases the stretch's slope is \u22120.0054 (t \u22120.51), and the four stretch quartiles give +0.98 %, +1.53 %, +3.12 % and +0.72 %, which do not rise steadily.",
+    "F3": "The up-closed gain is uneven across periods and coins. Window w16 alone has +5.02 % on 53 of the 161 up-closed cases, while most other windows are negative (w15 \u22123.76 %, w17 \u22123.41 %, w11 \u22121.48 %). By coin, ZEC has +5.05 % (19 cases) and BTC +1.68 % (74), against ATOM \u22124.69 % (17) and ETH \u22120.57 % (37).",
+    "F4": "The three-day stretch carries information beyond the latest day's range. Regressing the 5-day excess return on both, the stretch's coefficient is +0.028 (t 2.09) and the single-day range's is \u22120.045 (t \u22122.47), on 297 cases. Taken alone, neither is significant (stretch t 0.19, one-day range t \u22121.33).",
+    "F5": "The width effect within up-closed stretches shows more at 10 days than at 5: the stretch's slope is +0.049 (t 2.11, 77 cases) against \u22120.0054 (t \u22120.51) at 5 days. The signed forecast's slope is positive at every horizon (t 2.51 at 1 day on 1,530 cases, 1.57 at 3, 1.07 at 5, 1.71 at 10)."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "signed stretch, more coins",
+      "from": "F1, F3, F5",
+      "refs": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "idea": "In a rising, agitated market, the wider a coin's high-to-low range over the last 3 days, measured against its average daily range over the past 20 days and taken with the sign of its 3-day return (a wide stretch that closed up counting high, a wide stretch that closed down counting low), the larger its rise over the next 5 days.",
+      "consequence": "A long buyer in an agitated uptrend should weigh a wide multi-day stretch by which way it closed: buy more after a wide stretch that ended up, and stay out after a wide stretch that ended down.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "rising agitated",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "104-01.b1.b1.b1_signed-stretch-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
