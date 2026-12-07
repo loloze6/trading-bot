@@ -1,6 +1,8 @@
 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound_1d: plan (fit: exact) [LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, 1d, folds A, B, C, D]
 037-02.d2.b1_sweep-rebound-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 042-01.d2.b1_graded-fall-low-close-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+054-01.b1.b1_weak-close-reclaim-rebounds_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+054-02.b1.b1_reclaim-rebound-after-deep-fall_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 102-01_days-since-new-low-rise_1d: plan (fit: adapted) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 102-02_days-since-lowest-close-rise_1d: plan (fit: adapted) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 107-02_climax-volume-quick-normalisation_1d: plan (fit: adapted) [BTC, TRX, XMR, AAVE, FIL, DOGE, GRT, ATOM, LTC, DOT, BCH, ALGO, 1d, folds A, B, C, D]

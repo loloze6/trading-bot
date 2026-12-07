@@ -14,20 +14,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 037-02.d2.b1_sweep-rebound-more-coins | 037-02.d2_falling-agitated-sweep-rebound | plan | inconclusive (+1.48) | profitable enough | - | 7.b: 037-02.d2.b1.b1_sweep-rebound-over-three-days; 7.e: 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound; 7.g: 037-02.d2.b1.g1_sweep-rebound-three-days | 4.71 | 28.0 |
 | 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound | 037-02.d2.b1_sweep-rebound-more-coins | plan | no effect (+0.11) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 037-02.d2.b1.e1.c1_wide-deep-fall-three-day-rebound, 037-02.d2.b1.e1.c2_wide-down-day-three-day-rebound | 0.70 | 13.1 |
 | 107-02_climax-volume-quick-normalisation | - | plan | no effect (+0.39) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 107-02.c1_held-climax-heavy-volume, 107-02.c2_up-close-climax-absorption; 7.g: 107-02.g1_climax-size-graded-rebound, 107-02.g2_climax-size-ten-day-rebound | 2.46 | 15.2 |
+| 042-01.d2.b1_graded-fall-low-close-rebound | 042-01.d2_down-day-low-close-rebound | plan | inconclusive (+1.03) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 042-01.d2.b1.b1_graded-fall-three-day-rebound, 042-01.d2.b1.b2_graded-fall-rebound-more-coins; 7.g: 042-01.d2.b1.g1_deep-fall-two-day-rebound, 042-01.d2.b1.g2_fall-depth-low-close-rebound | 1.15 | 14.0 |
+| 054-01.b1.b1_weak-close-reclaim-rebounds | 054-01.b1_reclaimed-low-all-coins | plan | no effect (+0.74) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 054-01.b1.b1.c1_strong-close-reclaim-rebounds; 7.g: no ideas: Inside falling agitated long, the explore half shows only 4 reclaimed pierces and no pattern that stands out once the many angles tried are counted. The angles were close location, depth under the low, 1/5/20-day returns, range, volatility and its ratio, volume surges, distance to the 30-day high and low, weekday, coin and year. The best candidate (5-day volume surge, t about 1.2) is not distinguishable from chance, and the regime's own drift is already held by the map's falling agitated long books. | 1.09 | 13.9 |
 
 ## Consumption
-10 ideas, 15.09 USD, 150.9 minutes in all.
+12 ideas, 17.32 USD, 178.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.29 | 5.9 |
-| step4_backtest | 0.00 | 105.5 |
-| step5_verdict | 1.90 | 6.1 |
-| step6_check | 0.00 | 0.3 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.63 | 4.0 |
+| step3_plan | 2.48 | 6.8 |
+| step4_backtest | 0.00 | 127.1 |
+| step5_verdict | 2.28 | 7.3 |
+| step6_check | 0.00 | 0.4 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 2.48 | 6.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 3.65 | 14.3 |
-| step7_7.e | 1.82 | 4.8 |
+| step7_7.b | 4.07 | 15.4 |
+| step7_7.e | 1.82 | 4.9 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 3.80 | 9.6 |
+| step7_7.c | 4.19 | 10.6 |
