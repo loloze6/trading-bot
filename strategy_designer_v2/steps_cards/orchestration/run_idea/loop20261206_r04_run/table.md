@@ -13,15 +13,16 @@ One row per idea run; every status is read from the step's own result file. Each
 | 110-01.e1.e1_raw-stretch-age-rebound | 110-01.e1_aged-falling-agitated-rebound | plan | no effect (+0.23) | profitable enough | - | 7.c: 110-01.e1.e1.c1_stretch-age-ten-day-rebound, 110-01.e1.e1.c2_stretch-age-next-day-rise, 110-01.e1.e1.c3_short-shadow-beats-long; 7.e: 0 ideas, 2 discoveries (2 explorations) | 1.16 | 13.7 |
 | 110-01.e1.e2_wide-range-day-rebound | 110-01.e1_aged-falling-agitated-rebound | plan | no effect (+0.75) | not profitable enough (failed: Calmar) | - | 7.c: 110-01.e1.e2.c1_close-at-low-next-day-rebound; 7.g: no ideas: Across about 50 angles in falling agitated markets (shadow, range, close location, recent returns, distance to the 20-day extremes, volume, volatility, weekday, coin), no pattern stands out from chance beyond the regime's own upward drift, and that drift is already held by the four falling agitated long strategies on the map. | 1.10 | 14.1 |
 | 037-02.d2.b1_sweep-rebound-more-coins | 037-02.d2_falling-agitated-sweep-rebound | plan | inconclusive (+1.48) | profitable enough | - | 7.b: 037-02.d2.b1.b1_sweep-rebound-over-three-days; 7.e: 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound; 7.g: 037-02.d2.b1.g1_sweep-rebound-three-days | 4.71 | 28.0 |
+| 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound | 037-02.d2.b1_sweep-rebound-more-coins | plan | no effect (+0.11) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 037-02.d2.b1.e1.c1_wide-deep-fall-three-day-rebound, 037-02.d2.b1.e1.c2_wide-down-day-three-day-rebound | 0.70 | 13.1 |
 
 ## Consumption
-9 ideas, 12.04 USD, 123.1 minutes in all.
+10 ideas, 12.73 USD, 136.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.98 | 4.8 |
-| step4_backtest | 0.00 | 83.7 |
-| step5_verdict | 1.50 | 4.8 |
+| step3_plan | 1.07 | 5.2 |
+| step4_backtest | 0.00 | 94.7 |
+| step5_verdict | 1.69 | 5.4 |
 | step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
 | step7_7.g | 1.20 | 2.9 |
@@ -29,4 +30,4 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.b | 3.65 | 14.3 |
 | step7_7.e | 1.82 | 4.8 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 2.89 | 7.3 |
+| step7_7.c | 3.31 | 8.2 |

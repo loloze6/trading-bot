@@ -308,3 +308,4 @@ loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxLowH
 loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeFadeSpeed | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "multiple": 2.0, "window": 4}
 loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30}
 loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30, "source": "close"}
+loop20261206_r04_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxNormalisationSpeedGraded | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "form": "log_slope", "hold": 1, "multiple": 2.0, "window": 4}

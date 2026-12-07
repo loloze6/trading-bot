@@ -1,3 +1,4 @@
+037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound_1d: no effect (fit: exact) [main: 0.108664; slope t (day-clustered OLS) 0.108664; cases with forecast > 0 1324, distinct days 555]
 037-02.d2.b1_sweep-rebound-more-coins_1d: inconclusive (fit: exact) [main: 0.00459604; t of the weighted mean, cases of one day summed 1.48301; cases 1316, distinct days 555]
 102-01_days-since-new-low-rise_1d: no effect (fit: adapted) [main: -0.00156387; OLS slope t -1.92758; grid cases in the regime 526, distinct days 179]
 102-02_days-since-lowest-close-rise_1d: no effect (fit: adapted) [main: -0.000646916; OLS slope t -3.81823e-16; grid cases inside the regime 526]

@@ -1,3 +1,4 @@
+037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound_1d: not profitable enough [Sharpe 0.4285; Sharpe minus holding's Sharpe -0.1225; Calmar 0.2643]
 037-02.d2.b1_sweep-rebound-more-coins_1d: profitable enough [Sharpe 0.7268; Sharpe minus holding's Sharpe 0.1757; Calmar 0.7858]
 102-01_days-since-new-low-rise_1d: not profitable enough [Sharpe 0.2817; Sharpe minus holding's Sharpe -0.2694; Calmar 0.09047]
 102-02_days-since-lowest-close-rise_1d: not profitable enough [Sharpe 0.3987; Sharpe minus holding's Sharpe -0.1524; Calmar 0.2761]

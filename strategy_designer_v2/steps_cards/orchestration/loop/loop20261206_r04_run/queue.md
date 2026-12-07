@@ -1,10 +1,10 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 13.69 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 14.58 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound | 7.e | 3 | 0.7412 | 0.1853 | candidate |
+| 1 | 107-02_climax-volume-quick-normalisation | step 2 | 0 | 0.2393 | 0.2393 | candidate |
 | 2 | 042-01.d2.b1_graded-fall-low-close-rebound | 7.b | 2 | 0.2374 | 0.0791 | candidate |
 | 3 | 054-01.b1.b1_weak-close-reclaim-rebounds | 7.b | 2 | 0.2374 | 0.0791 | candidate |
 | 4 | 054-02.b1.b1_reclaim-rebound-after-deep-fall | 7.b | 2 | 0.2374 | 0.0791 | candidate |
@@ -132,15 +132,17 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 126 | 033-01.d2.d3.c3_wide-day-low-close-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
 | 127 | 077-02.e2.c3_sharp-fall-three-day-rebound | 7.c | 3 | 0.0714 | 0.0179 | candidate |
 | 128 | 110-01.e1.e1.c3_short-shadow-beats-long | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 129 | 037-02.d2.b1.e1.c1_wide-deep-fall-three-day-rebound | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 130 | 037-02.d2.b1.e1.c2_wide-down-day-three-day-rebound | 7.c | 4 | 0.0714 | 0.0143 | candidate |
 | - | 102-01_days-since-new-low-rise | step 2 | 0 | 0.2393 | 0.2393 | tested: step 5 no effect (-1.93); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 102-02_days-since-lowest-close-rise | step 2 | 0 | 0.2393 | 0.2393 | tested: step 5 no effect (-0.00); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
-| - | 107-02_climax-volume-quick-normalisation | step 2 | 0 | 0.2393 | 0.2393 | tested: step 5 -; step 6 - |
 | - | 110-01_lower-shadow-rebound-graded | step 2 | 0 | 0.2393 | 0.2393 | tested: step 5 no effect (-0.45); step 6 profitable enough |
 | - | 110-02_close-recovery-off-low | step 2 | 0 | 0.2393 | 0.2393 | tested: step 5 no effect (-1.20); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
-| - | 110-01.e1_aged-falling-agitated-rebound | 7.e | 1 | 0.7412 | 0.3706 | tested: step 5 no effect (+0.13); step 6 profitable enough |
+| - | 110-01.e1_aged-falling-agitated-rebound | 7.e | 1 | 0.7326 | 0.3663 | tested: step 5 no effect (+0.13); step 6 profitable enough |
 | - | 037-02.d2.b1_sweep-rebound-more-coins | 7.b | 2 | 0.2374 | 0.0791 | tested: step 5 inconclusive (+1.48); step 6 profitable enough |
-| - | 110-01.e1.e1_raw-stretch-age-rebound | 7.e | 2 | 0.7412 | 0.2471 | tested: step 5 no effect (+0.23); step 6 profitable enough |
-| - | 110-01.e1.e2_wide-range-day-rebound | 7.e | 2 | 0.7412 | 0.2471 | tested: step 5 no effect (+0.75); step 6 not profitable enough (failed: Calmar) |
+| - | 110-01.e1.e1_raw-stretch-age-rebound | 7.e | 2 | 0.7326 | 0.2442 | tested: step 5 no effect (+0.23); step 6 profitable enough |
+| - | 110-01.e1.e2_wide-range-day-rebound | 7.e | 2 | 0.7326 | 0.2442 | tested: step 5 no effect (+0.75); step 6 not profitable enough (failed: Calmar) |
+| - | 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound | 7.e | 3 | 0.7326 | 0.1831 | tested: step 5 no effect (+0.11); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 034-02.g1_falling-agitated-low-close-rebound | 7.g | 1 | 0.1429 | 0.0714 | duplicate of 034-01.g2_falling-agitated-low-close-rebound |
 | - | 110-02.c2_down-day-one-day-reversal | 7.c | 1 | 0.0714 | 0.0357 | duplicate of 110-01.c1_sharp-fall-next-day-rebound |
 | - | 041-02.b2.c2_return-scaled-fall-two-day-bounce | 7.c | 2 | 0.0714 | 0.0238 | duplicate of 041-01.b1.c1_swing-scaled-fall-two-day-bounce |

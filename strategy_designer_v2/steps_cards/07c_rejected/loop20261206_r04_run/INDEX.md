@@ -1,3 +1,4 @@
+037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound_1d: 2 ideas (2 explorations)
 037-02.d2.b1_sweep-rebound-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 102-01_days-since-new-low-rise_1d: 2 ideas (2 explorations)
 102-02_days-since-lowest-close-rise_1d: 2 ideas (2 explorations)
