@@ -3,10 +3,12 @@ targets set by code, never by the model. The strategy's forecast on the bars it 
 record where its forecast is not 0, i.e. its regime is on and the value is not 0) is multiplied by one number k, chosen
 so that its average absolute value, capped at 20 as the engine caps it, is 10:
     mean over speaking bars of min(20, k x |forecast|) = 10
+(k scales the forecast itself, as a forecast scalar does.)
 A forecast recorded at the cap is read as 20 (its size before the cap is not recorded): for k < 1 that under-reads it,
 so the new average can end a little above 10. Every standardise of the strategy's config gets target = its target
-(10 when not written) x k: the forecast is the weighted mean of its components, so scaling every one by k scales it
-by k (up to each component's own cap).
+(10 when not written) x k ** (1 / e), e the exponent of the component's signed_power steps (1 without one): the forecast
+is the weighted mean of its components, so scaling every one by k scales it by k (up to the caps). (First version,
+2026-12-07: x k for every component, wrong for the 3 strategies with a signed_power: 030-03, 018-05, 011-01.b2.)
 
   VENV_PYTHON scalar.py        writes scalar.json here: per v8 book, k and the new target of each standardise
 
@@ -35,13 +37,25 @@ def solve(a):
     return (lo * hi) ** 0.5
 
 
+def power(c):
+    """The product of the exponents of the signed_power ops after standardise (1 without one): the component's value
+    grows as (its standardised value) ** power."""
+    e = 1.0
+    for t in c["transforms"][1:]:
+        if t["op"] == "signed_power":
+            e *= t["params"]["exponent"]
+    return e
+
+
 def targets(cfg, k):
+    """Each component's target, so that the forecast is k times today's (below the caps): k ** (1 / power) times its
+    target, since a value standardised to a target t is proportional to t and a power e raises it to t ** e."""
     out = {}
     for r in cfg["strategies"]["regimes"].values():
         for c in (r or {}).get("components", []):
             t = c["transforms"][0]
             assert t["op"] == "standardise"
-            out[c["id"]] = round(t["params"].get("target", 10.0) * k, 4)
+            out[c["id"]] = round(t["params"].get("target", 10.0) * k ** (1.0 / power(c)), 4)
     return out
 
 

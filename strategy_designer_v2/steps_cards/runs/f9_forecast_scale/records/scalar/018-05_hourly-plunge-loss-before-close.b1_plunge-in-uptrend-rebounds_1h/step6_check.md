@@ -6,18 +6,18 @@ status: profitable enough
 ---
 | Measure | Value | Rule | Passed |
 |---|---|---|---|
-| Sharpe | 1.356 | above 0 | yes |
-| Sharpe minus holding's Sharpe | 0.3695 | above 0 | yes |
-| Lowest Sharpe, one window left out | 1.18 | above 0 | yes |
-| Calmar | 1.185 | above 0.75 | yes |
-| Trades per day | 0.1654 | at least 0.01 | yes |
+| Sharpe | 1.353 | above 0 | yes |
+| Sharpe minus holding's Sharpe | 0.3665 | above 0 | yes |
+| Lowest Sharpe, one window left out | 1.181 | above 0 | yes |
+| Calmar | 1.104 | above 0.75 | yes |
+| Trades per day | 0.2924 | at least 0.01 | yes |
 
 | Informative measure | Value |
 |---|---|
-| Daily standard deviation | 2.107 % |
-| Yearly return | +59.2 % (over 10.59 years) |
-| Days in a position | 56 % of the days of the regime |
-| Mean daily return, on days in a position | 26.88 bps |
+| Daily standard deviation | 1.869 % |
+| Yearly return | +52.1 % (over 10.59 years) |
+| Days in a position | 53 % of the days of the regime |
+| Mean daily return, on days in a position | 25.13 bps |
 | Days of the regime | 100 % of the coins' days |
 | Periods of the regime | 464 |
 
