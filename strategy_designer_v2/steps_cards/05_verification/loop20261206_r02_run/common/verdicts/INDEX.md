@@ -2,3 +2,4 @@
 107-01.e2.e1_swing-scaled-calm-rise-continues_1d: inconclusive (fit: exact) [main: 0.00293017; OLS slope t, day-clustered 1.97664; in-regime grid cases with forecast above 0 292, distinct days of those cases 123, in-regime grid cases (regression) 482, distinct days (regression) 167]
 107-03.e2_straight-climb-continues_1d: confirmed (fit: adapted) [main: 0.0236723; Welch t 2.72665; cases (rising-calm, non-overlapping 5-bar grid) 979, cases in top third 326, cases in bottom third 326, separate days in top third 186, separate days in bottom third 156, cases in supporting regression 805]
 110-02.e1_aged-ninety-day-high-clearance_1d: confirmed (fit: exact) [main: 0.118719; t of the mean, cases of one day pooled 2.67593; cases 116, distinct days 102]
+110-03.e2.e1_calm-rise-nearness-to-high_1d: confirmed (fit: exact) [main: 0.0039036; slope t, day-clustered 2.38311; grid cases in the regime 482, days 167, active bars 5068]

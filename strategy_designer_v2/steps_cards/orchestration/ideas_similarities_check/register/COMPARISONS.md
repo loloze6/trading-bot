@@ -21,6 +21,7 @@
 | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 107-01.e1.e1_calm-rise-near-recent-high_1d (1d) | 0.87 | same period | -0.0002 % (-0.05) | 0.13 |
 | 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 058-03_calm-rise-stretch-continuation_1d (1d) | 0.76 | same period | -0.0038 % (-0.80) | 0.14 |
 | 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 058-03.e1_calm-rise-stretch-ten-days_1d (1d) | 0.55 | same period | +0.0097 % (1.19) | 0.14 |
+| 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 107-01.e1.e1_calm-rise-near-recent-high_1d (1d) | 0.96 | same period | +0.0009 % (0.33) | 0.15 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h | night4_exhaustion_run | 4h | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.b1_break-size-in-ranges_4h (4h) | 0.79 | same period | -0.0003 % (-0.13) | 0.58 |

@@ -14,5 +14,6 @@
 110-02.e2_decisive-new-high-short-follow_1d: 1 ideas (2 explorations)
 110-02_retested-peak-breakout-rise_1d: 1 ideas (2 explorations)
 110-03.e1_shallow-climb-new-high_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+110-03.e2.e1_calm-rise-nearness-to-high_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 110-03.e2_clustered-new-highs-continue_1d: 1 ideas (2 explorations)
 110-03_steady-climb-peak-breakout_1d: not run: entry condition not met (step 5: not observable; step 6: profitable enough)
