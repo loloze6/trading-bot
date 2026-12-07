@@ -343,8 +343,9 @@ def main():
     for symbol, base in zip(symbols, coins(instruments)):
         if du:
             days = coin_rules.dates(base)
-            why = [coin_rules.left_out(base, w["test"]["start"], w["test"]["end"], days=days, warmup_seconds=warmup)
-                   for w in windows]
+            periods = coin_rules.bar_periods(base, bar) if coin_rules.bar_seconds(bar) < 86400 else None
+            why = [coin_rules.left_out(base, w["test"]["start"], w["test"]["end"], days=days, warmup_seconds=warmup,
+                                       bar=bar, bars=periods) for w in windows]
             kept[symbol] = [k for k, y in enumerate(why, 1) if y is None]
             left[symbol] = [(k, y) for k, y in enumerate(why, 1) if y is not None]
     with ThreadPoolExecutor(max_workers=max(1, min(len(symbols), cores()))) as pool:

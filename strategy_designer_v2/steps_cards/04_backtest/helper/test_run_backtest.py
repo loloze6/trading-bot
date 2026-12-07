@@ -256,7 +256,7 @@ def test_data_use_runs_the_runs_coins_on_its_windows_and_leaves_windows_out(monk
     monkeypatch.setattr(rb.coin_rules, "dates", lambda coin: [])
     asked = []
     monkeypatch.setattr(rb.coin_rules, "plan_warmup", lambda python, config, bar: asked.append((python, bar)) or 777)
-    monkeypatch.setattr(rb.coin_rules, "left_out", lambda coin, start, end, days=None, warmup_seconds=None:
+    monkeypatch.setattr(rb.coin_rules, "left_out", lambda coin, start, end, days=None, warmup_seconds=None, bar=None, bars=None:
                         reasons.get((coin, start)) if warmup_seconds == 777 else "no warm-up given")
     seen = []
     monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None: {

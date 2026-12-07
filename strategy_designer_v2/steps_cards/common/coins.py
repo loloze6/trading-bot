@@ -120,12 +120,15 @@ def warmup_start(start, warmup_seconds):
     return (dt.datetime.combine(start, dt.time()) - dt.timedelta(seconds=warmup_seconds)).date()
 
 
-def left_out(coin, start, end, data=DATA, days=None, warmup_seconds=None):
+def left_out(coin, start, end, data=DATA, days=None, warmup_seconds=None, bar=None, bars=None):
     """data_use.md, section 3: why the coin is left out of the window [start, end], or None when it is used. In order:
     the coin's first 90 days (the window starts before its 91st day); a history shorter than the plan's warm-up (the
     coin's file holds fewer days before the window than the warm-up's bars, in days: the wrapper loads that many bars,
     reaching back past a hole, trading-bot/core/launcher.py _warmup_fetch_start; `warmup_seconds`: what the wrapper
-    loads for this plan, `plan_warmup`); a hole of more than one day in the window."""
+    loads for this plan, `plan_warmup`); a hole of more than one day in the window. The daily file decides these for
+    every plan; for a plan on a shorter bar (`bar`, e.g. "1h"), the file the engine reads for it (`bar_file`) must also
+    hold the warm-up's bars before the window and have no hole of more than one day in it (the same two rules, on that
+    file; `bars`: its bar periods, `bar_periods`, read once by the caller)."""
     days = dates(coin, data) if days is None else days
     first = dt.date.fromisoformat(start) if isinstance(start, str) else start
     if first < days[0] + dt.timedelta(days=LISTING_DAYS):
@@ -133,7 +136,57 @@ def left_out(coin, start, end, data=DATA, days=None, warmup_seconds=None):
     if warmup_seconds and bisect.bisect_left(days, first) < warmup_days(warmup_seconds):
         return f"the coin's history is shorter than the plan's warm-up: {warmup_days(warmup_seconds)} days asked"
     hole = longest_hole(days, start, end)
-    return f"a hole of {hole} days" if hole > HOLE_DAYS else None
+    if hole > HOLE_DAYS:
+        return f"a hole of {hole} days"
+    if not bar or bar_seconds(bar) >= 86400:
+        return None
+    bars = bar_periods(coin, bar, data) if bars is None else bars
+    if bars is None:
+        return f"no file for its {bar} bars"
+    t0 = dt.datetime.combine(first, dt.time())
+    if warmup_seconds:
+        need = -(-warmup_seconds // bar_seconds(bar))
+        have = bisect.bisect_left(bars, t0)
+        if have < need:
+            return f"the coin's {bar} history is shorter than the plan's warm-up: {need} bars asked, {have} before the window"
+    bdays = sorted({b.date() for b in bars})
+    hole = longest_hole(bdays, start, end)
+    return f"a hole of {hole} days in its {bar} file" if hole > HOLE_DAYS else None
+
+
+def bar_seconds(bar):
+    """'1h' -> 3600, '4h' -> 14400, '1d' -> 86400."""
+    return int(bar[:-1]) * {"m": 60, "h": 3600, "d": 86400}[bar[-1]]
+
+
+def bar_file(coin, bar, data=DATA):
+    """The file the engine reads for a plan on `bar` bars: the coin's own file of that bar, else the file of the largest
+    bar that divides it (trading-bot/data/coverage.py, data_bar: the engine builds its bars from it); None without one."""
+    own = Path(data) / f"kraken_{coin}USD_{bar}.csv"
+    if own.exists():
+        return own
+    fits = sorted((bar_seconds(f.name.split("_")[-1][:-4]), f) for f in Path(data).glob(f"kraken_{coin}USD_*.csv")
+                  if f.name.split("_")[-1][:-4][:-1].isdigit() and f.name.split("_")[-1][-5] in "mhd")
+    fits = [f for s, f in fits if s <= bar_seconds(bar) and bar_seconds(bar) % s == 0]
+    return fits[-1] if fits else None
+
+
+def bar_periods(coin, bar, data=DATA):
+    """The plan's bar periods the coin's file holds (sorted starts, UTC, naive): each row's time floored to the bar,
+    counted once, as the engine counts its warm-up bars (launcher._warmup_fetch_start); None without a file."""
+    f = bar_file(coin, bar, data)
+    if f is None:
+        return None
+    step = bar_seconds(bar)
+    with open(f) as fh:
+        next(fh)
+        out = set()
+        for r in csv.reader(fh):
+            if r and r[0][:1].isdigit():
+                t = dt.datetime.fromisoformat(r[0][:19])
+                out.add(dt.datetime.fromtimestamp(int(t.replace(tzinfo=dt.timezone.utc).timestamp()) // step * step,
+                                                  dt.timezone.utc).replace(tzinfo=None))
+    return sorted(out)
 
 
 # The warm-up a plan asks (data_use.md, section 3): what the wrapper loads before each window. The bot's own rule

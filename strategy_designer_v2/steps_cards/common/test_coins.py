@@ -91,3 +91,23 @@ def test_the_warm_up_is_counted_in_bars_past_a_hole():
     start = dt.date(2020, 1, 1) + dt.timedelta(days=300)
     assert coins.left_out("X", start, start, days=days, warmup_seconds=290 * 86400) is None
     assert "warm-up: 295 days" in coins.left_out("X", start, start, days=days, warmup_seconds=295 * 86400)
+
+
+def test_a_plan_on_hourly_bars_needs_its_hourly_file_to_cover_the_warm_up_and_the_window(tmp_path):
+    """Fix 4 (runs/COIN_CHOICE_REPLAY_RUN.md): the daily file covers the window, the hourly file holds too few hours
+    before it, or stops inside it: left out, before the engine runs."""
+    import datetime as dt
+    days = [dt.date(2020, 1, 1) + dt.timedelta(days=i) for i in range(900)]
+    (tmp_path / "kraken_XUSD_1d.csv").write_text("timestamp,close\n" + "".join(f"{d} 00:00:00,1\n" for d in days))
+    hours = [dt.datetime(2021, 1, 1) + dt.timedelta(hours=i) for i in range(24 * 400)]     # 2021-01-01 to 2022-02-04
+    (tmp_path / "kraken_XUSD_1h.csv").write_text("timestamp,close\n" + "".join(f"{h},1\n" for h in hours))
+    bars = coins.bar_periods("X", "1h", tmp_path)
+    w = 100 * 86400                                                                   # 2,400 hourly bars
+    assert coins.left_out("X", "2021-03-01", "2021-03-31", tmp_path, days, w) is None  # the daily rule alone
+    why = coins.left_out("X", "2021-03-01", "2021-03-31", tmp_path, days, w, "1h", bars)
+    assert why == "the coin's 1h history is shorter than the plan's warm-up: 2400 bars asked, 1416 before the window"
+    assert coins.left_out("X", "2021-06-01", "2021-06-30", tmp_path, days, w, "1h", bars) is None
+    assert coins.left_out("X", "2022-01-15", "2022-03-31", tmp_path, days, w, "1h", bars) == "a hole of 55 days in its 1h file"
+    assert coins.left_out("X", "2021-06-01", "2021-06-30", tmp_path, days, w, "1d") is None           # a daily plan: unchanged
+    assert coins.left_out("Y", "2021-06-01", "2021-06-30", tmp_path, days, w, "1h", None) == "no file for its 1h bars"
+    assert coins.bar_file("X", "4h", tmp_path).name == "kraken_XUSD_1h.csv"            # built from the hourly file

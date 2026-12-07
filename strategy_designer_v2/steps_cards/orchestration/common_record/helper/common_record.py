@@ -64,22 +64,27 @@ def lock(name):
             fcntl.flock(fh, fcntl.LOCK_UN)
 
 
-def coin_windows(windows, coin_list, usable=coins.usable, warmup_seconds=None, data=None):
+def coin_windows(windows, coin_list, usable=coins.usable, warmup_seconds=None, data=None, bar=None):
     """{coin: ([K of each window it is used in], {reason: [K left out]})}: one count for every coin, made before the
     engine runs (common/data_use.md, section 3). A window is used when it starts after the coin's first 90 days
     (`usable`), the coin's history covers the warm-up the wrapper loads for the plan (`warmup_seconds`,
     coins.plan_warmup), and it has no hole of more than one day; K is the window's number in the file (w1 = its first
-    window for every coin). `data`: the folder of the coins' daily files (default: coins.DATA)."""
+    window for every coin). `data`: the folder of the coins' daily files (default: coins.DATA). `bar`: the plan's bar;
+    for a bar shorter than a day, the file the engine reads for it must also cover the warm-up and the window
+    (coins.left_out)."""
     out = {}
     for c in coin_list:
-        d, keep, left = None, [], {}
+        d, b, keep, left = None, False, [], {}
         for k, w in enumerate(windows, 1):
             start, end = w["test"]["start"], w["test"]["end"]
             if not usable(c, start):
                 why = coins.FIRST_DAYS
             else:
                 d = coins.dates(c, data or coins.DATA) if d is None else d
-                why = coins.left_out(c, start, end, days=d, warmup_seconds=warmup_seconds)
+                if b is False:
+                    b = coins.bar_periods(c, bar, data or coins.DATA) if bar and coins.bar_seconds(bar) < 86400 else None
+                why = coins.left_out(c, start, end, data=data or coins.DATA, days=d, warmup_seconds=warmup_seconds,
+                                     bar=bar, bars=b)
             if why is None:
                 keep.append(k)
             else:
@@ -96,7 +101,7 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
     plan_id, h = plan.stem, header_fields(plan.read_text(encoding="utf-8"))
     bar = h["data-bar"]
     config_path = plan.with_name(plan_id + "_config.json")
-    per = coin_windows(windows, coin_list, usable, coins.plan_warmup(python, config_path, bar), data)
+    per = coin_windows(windows, coin_list, usable, coins.plan_warmup(python, config_path, bar), data, bar)
     if dest.exists():
         import shutil
         shutil.rmtree(dest)

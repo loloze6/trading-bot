@@ -102,7 +102,13 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
    many bars, reaching back past a hole; topic 62, 2026-12-04: it was twice the required bars, counted in days),
    asked from the bot's strategy class on the plan's config (`common/coins.py`, `plan_warmup`); no number is written
    in the cards' code;
-3. it has no hole of more than one day (the rule above).
+3. it has no hole of more than one day (the rule above);
+4. **for a plan on bars shorter than a day, the file the engine reads for that bar** (the coin's own file of the
+   plan's bar, else the largest bar's file that divides it, as `trading-bot/data/coverage.py`'s `data_bar`) **meets 2
+   and 3 too**: it holds the warm-up's bars before the window's start, counted in the plan's bar, and has no hole of
+   more than one day in the window (fix 4 of `runs/COIN_CHOICE_REPLAY_RUN.md`, 2026-12-07: the daily file alone let
+   the engine be called on windows whose hourly file ended or started late; on v8's records it leaves out 70
+   coin-windows, none of which a record had run).
 - **One rule in step 4 (`--data-use`), step 9 (`common_record`) and step 12 (through `common_record.backtest`)**: the
   same function (`coins.left_out`), the same words in `run.md` ("N left out by the data use ...: w1, w2 (reason)") and
   the same count on the index line ("(N left out by the data use)").
