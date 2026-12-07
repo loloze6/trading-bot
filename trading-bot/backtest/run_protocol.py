@@ -260,6 +260,37 @@ def _load_cost_model() -> dict | None:
         return None
 
 
+def load_cost_model_override(path) -> dict:
+    """A per-run cost model (--cost-model-override): what one trade costs on each coin, in place of
+    config/cost_model.json's numbers for this run only.
+
+    Business definition: the cost of one trade on a coin, as a share of the price, is the venue's one-way taker
+    fee (`fee_bps`, charged on the traded value by the engine's commission) plus how far the fill lands from the
+    bar's close against the trade (`slippage_bps`: half the order book's spread plus the slippage of an order of
+    the run's size). A measured one comes from the coin-choice tool's measure stage (live_preparation/
+    coin_choice.md: the venue's fee schedule and order-book snapshots). Shape: {"fee_bps": number,
+    "slippage_bps": {SYMBOL: number, "default": number} or a number}; either key may be absent.
+    Refuses (SystemExit, before any backtest) a file that is not that shape: a missing file, a non-number, a
+    negative cost, a table without "default" (a symbol it does not list would have no cost).
+    Why this cannot leak: the costs are fixed inputs, measured before the run and read once at its start; no
+    price of the run's own windows (or later) enters them."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            o = json.load(f)
+    except (OSError, ValueError) as e:
+        _refuse_before_any_backtest(f"--cost-model-override {path}: {e}")
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0
+    if not isinstance(o, dict) or not set(o) <= {"fee_bps", "slippage_bps"} or not o:
+        _refuse_before_any_backtest(f"--cost-model-override {path}: keys must be fee_bps and/or slippage_bps")
+    if "fee_bps" in o and not num(o["fee_bps"]):
+        _refuse_before_any_backtest(f"--cost-model-override {path}: fee_bps must be a number >= 0")
+    sl = o.get("slippage_bps")
+    if sl is not None and not (num(sl) or (isinstance(sl, dict) and "default" in sl and all(num(v) for v in sl.values()))):
+        _refuse_before_any_backtest(f"--cost-model-override {path}: slippage_bps must be a number >= 0, or a "
+                                    f"table of numbers >= 0 with a 'default' entry")
+    return o
+
+
 # E-062 S2a (code review finding 3): the commission lookup moved, verbatim, to
 # tools/cost_helpers.py so tools/portfolio_whole_test.py's buy-and-hold uses the
 # SAME definition without importing this module (which imports core.launcher).
@@ -2405,6 +2436,14 @@ def main():
                              "to --cost-product's existing resolution). Intended for controlled "
                              "fee-isolation experiments that need an exact rate cost_model.yaml "
                              "doesn't happen to supply as either 'spot' or 'perp'.")
+    parser.add_argument("--cost-model-override", default=None, dest="cost_model_override",
+                        help="A JSON file of this run's costs, in place of config/cost_model.json's "
+                             "for every run_backtest() call: {\"fee_bps\": one-way taker fee, "
+                             "\"slippage_bps\": {SYMBOL: bps, \"default\": bps} or one number}; "
+                             "slippage_bps is each fill's adverse move from the bar's close (half the "
+                             "book spread + the slippage at the order size). Either key may be absent "
+                             "(that cost stays cost_model.json's). --commission-bps still wins for the "
+                             "fee. Absent: byte-identical to today. See load_cost_model_override.")
     parser.add_argument("--exchange", default=None,
                         help="(fix/exchange-plumbing-campaign-aux, Ticket 13): CCXT "
                              "exchange id for every run_backtest() call this campaign makes. "
@@ -2565,6 +2604,16 @@ def main():
               f"(cost_model.json); price_source={protocol['venue'].get('price_source')!r} "
               f"price_proxy={protocol['venue'].get('price_proxy')} funding_modelled="
               f"{protocol['venue'].get('funding_modelled')}")
+    # A per-run cost model (--cost-model-override, load_cost_model_override): its fee is the engine's commission
+    # and the diagnostics' cost unless --commission-bps is given; its slippage table is handed to every
+    # run_backtest() call (the launcher's cost_model_override). Absent: nothing below changes.
+    cost_override = load_cost_model_override(args.cost_model_override) if args.cost_model_override else None
+    if cost_override is not None:
+        if args.commission_bps is None and "fee_bps" in cost_override:
+            commission_bps = float(cost_override["fee_bps"])
+        print(f"[cost-override] {args.cost_model_override}: fee={commission_bps} bps; "
+              f"slippage_bps={cost_override.get('slippage_bps', 'cost_model.json')}")
+    _override_kw = {"cost_model_override": cost_override} if cost_override is not None else {}
     # Protocol-level timeframe (default "1h" preserves exact prior behavior —
     # run_backtest's own interval_seconds=None default falls back identically
     # to the pre-existing global-config-derived interval).
@@ -2636,7 +2685,8 @@ def main():
                               commission_rate=_resolve_commission_rate(
                                   symbol, cost_model, commission_bps, args.cost_product),
                               exchange=exchange, drop_feeds=drop_feeds, trades_log_file=trades_log_file,
-                              **({"market_type": market_type} if market_type is not None else {}))
+                              **({"market_type": market_type} if market_type is not None else {}),
+                              **_override_kw)
             with open(rd / "metrics.json", encoding="utf-8") as f:
                 m = json.load(f)
             holdout_results[symbol] = {"run_id": rd.name, "core": m["core"]}
@@ -2709,7 +2759,8 @@ def main():
                               commission_rate=_resolve_commission_rate(
                                   symbol, cost_model, commission_bps, args.cost_product),
                               exchange=exchange, drop_feeds=drop_feeds, trades_log_file=trades_log_file,
-                              **({"market_type": market_type} if market_type is not None else {}))
+                              **({"market_type": market_type} if market_type is not None else {}),
+                              **_override_kw)
             with open(rd / "metrics.json", encoding="utf-8") as f:
                 m = json.load(f)
             core = m["core"]
@@ -2853,6 +2904,8 @@ def main():
         # O-12: what this run modelled (only when the brief declared a venue)
         **({"venue": {**protocol["venue"], "exchange": exchange, "fee_bps": commission_bps}}
            if market_type is not None else {}),
+        **({"cost_model_override": {"file": args.cost_model_override, **cost_override}}
+           if cost_override is not None else {}),
         "results":                results,
         "per_symbol_summary":     per_symbol,
         "verdict":                verdict,

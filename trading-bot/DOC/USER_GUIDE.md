@@ -835,6 +835,28 @@ keyed by `(exchange, market_type)` with a per-symbol `slippage_bps` map.
   0bps to BTCUSDT=1bps, moving the reference anchor from
   `net_pnl -231.758912` to `-238.279247` (trade count unchanged at 24).
 
+**A per-run cost model: `run_protocol.py --cost-model-override FILE`** (2026-12-07, branch
+`backtest-cost-override`).
+
+- *What a cost model is (business definition).* The cost of one trade on a coin, as a share of the price: the
+  venue's one-way taker **fee** (charged on the traded value, both legs) plus how far each **fill** lands from the
+  bar's close against the trade, which is **half the order book's spread plus the slippage of an order of the run's
+  size**. `config/cost_model.json` holds one estimate per venue (a default slippage for every coin it does not list:
+  18.2 bps on Kraken Futures). A **measured** cost model, per coin, comes from the coin-choice tool's measure stage
+  (`live_preparation/coin_choice.md`: the venue's fee schedule and order-book snapshots).
+- *The file:* `{"fee_bps": 5.0, "slippage_bps": {"FILUSD": 8.7, "XRPUSD": 1.3, "default": 18.2}}`. `slippage_bps`
+  may be one number; a table needs `"default"`. Either key may be absent: that cost stays `cost_model.json`'s. A file
+  of another shape is refused before any backtest (`EXIT_NO_DATA_TOUCHED`).
+- *What it does:* the fee becomes the engine's commission and the diagnostics' cost for every window
+  (`--commission-bps`, when given, still wins for the fee); the slippage table is handed to every `run_backtest()` call
+  as the launcher's existing `cost_model_override`, so each fill moves by the coin's own slippage. The run's
+  `protocol_summary.json` names the file and its numbers; each window's `manifest.json` records the cost model in
+  effect.
+- *Absent:* every file is as before (proof in the build run file:
+  `strategy_designer_v2/steps_cards/runs/BACKTEST_COST_OVERRIDE_BUILD_RUN.md`).
+- *Why this cannot leak:* the costs are fixed inputs, measured before the run and read once at its start; no price of
+  the run's windows (or later) enters them.
+
 `MockPortfolioInfo` (extends `CommonPortfolioDef`,
 `execution/portfolio_info.py`) track balances as a flat
 `{asset: {free, locked}}` dict.
