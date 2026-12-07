@@ -10,6 +10,7 @@
 103-01.b1_stretch-age-on-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 103-03.b1.e1_aged-downtrend-agitated-rebound_1d: plan (fit: exact) [LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, 1d, folds A, B, C, D]
 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d: plan (fit: adapted) [LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, 1d, folds A, B, C, D]
+103-03.b1.e2.e1.e2_subsiding-swings-decline-rebound_1d: plan (fit: adapted) [LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, 1d, folds A, B, C, D]
 103-03.b1.e2.e1_raw-stretch-age-five-days_1d: plan (fit: exact) [LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, 1d, folds A, B, C, D]
 103-03.b1.e2_falling-agitated-stretch-age_1d: plan (fit: adapted) [LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, 1d, folds A, B, C, D]
 103-03.b1_aged-agitation-more-coins_1d: plan (fit: exact) [XRP, ZEC, DOGE, XMR, TRX, ADA, LTC, BTC, ETH, LINK, UNI, AAVE, AVAX, SOL, INJ, NEAR, 1d, folds A, B, C, D]

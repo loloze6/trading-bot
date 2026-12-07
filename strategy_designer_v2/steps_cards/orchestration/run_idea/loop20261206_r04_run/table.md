@@ -24,20 +24,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-03.b1.e1_aged-downtrend-agitated-rebound | 103-03.b1_aged-agitation-more-coins | plan | no effect (-1.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 103-03.b1.e1.c1_aged-agitated-stretch-rebound, 103-03.b1.e1.c2_aged-stretch-ten-day-rebound | 0.77 | 12.2 |
 | 103-03.b1.e2_falling-agitated-stretch-age | 103-03.b1_aged-agitation-more-coins | plan | inconclusive (+0.41) | profitable enough | - | 7.b: 103-03.b1.e2.b1_stretch-age-more-coins, 103-03.b1.e2.b2_stretch-age-twenty-day-rebound; 7.e: 103-03.b1.e2.e1_raw-stretch-age-five-days | 1.08 | 14.0 |
 | 103-03.b1.e2.e1_raw-stretch-age-five-days | 103-03.b1.e2_falling-agitated-stretch-age | plan | no effect (+0.23) | profitable enough | - | 7.c: 103-03.b1.e2.e1.c1_stretch-age-saturating-rebound, 103-03.b1.e2.e1.c2_stretch-age-next-day-rebound; 7.e: 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound, 103-03.b1.e2.e1.e2_subsiding-swings-decline-rebound | 1.22 | 15.0 |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound | 103-03.b1.e2.e1_raw-stretch-age-five-days | plan | confirmed (+2.14) | profitable enough | - | - | 0.30 | 32.4 |
 
 ## Consumption
-20 ideas, 26.65 USD, 290.7 minutes in all.
+21 ideas, 26.95 USD, 323.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.36 | 11.4 |
-| step4_backtest | 0.00 | 209.9 |
-| step5_verdict | 3.86 | 12.7 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.47 | 11.9 |
+| step4_backtest | 0.00 | 220.8 |
+| step5_verdict | 4.06 | 13.3 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 4.07 | 10.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 5.57 | 19.4 |
-| step7_7.e | 3.91 | 10.6 |
+| step7_7.b | 5.57 | 19.5 |
+| step7_7.e | 3.91 | 10.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.c | 5.88 | 15.1 |
+| common_record | 0.00 | 16.6 |
+| similarity_check | 0.00 | 0.1 |
+| portfolio_update | 0.00 | 3.4 |
