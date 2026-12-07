@@ -18,23 +18,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-03.e2_straight-climb-continues | 107-03_unusual-up-day-share-rise | plan | confirmed (+2.96) | profitable enough | - | - | 0.31 | 30.2 |
 | 110-02.e2_decisive-new-high-short-follow | 110-02_retested-peak-breakout-rise | plan | inconclusive (+2.59) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 110-02.e2.b1_decisive-new-high-more-coins | 0.87 | 12.1 |
 | 110-03.e2_clustered-new-highs-continue | 110-03_steady-climb-peak-breakout | plan | inconclusive (+1.27) | profitable enough | - | 7.b: 110-03.e2.b1_clustered-highs-more-coins; 7.e: 110-03.e2.e1_calm-rise-nearness-to-high | 1.34 | 12.2 |
+| 107-01.e1.e1_calm-rise-near-recent-high | 107-01.e1_calm-swing-scaled-rise-continues | plan | confirmed (+2.35) | profitable enough | - | - | 0.27 | 24.5 |
+| 107-01.e2.e1_swing-scaled-calm-rise-continues | 107-01.e2_unusual-up-close-share | plan | confirmed (+2.13) | profitable enough | - | - | 0.27 | 26.2 |
+| 107-02.e2.e1_steady-up-closes-twenty-days | 107-02.e2_recent-up-close-share-continuation | plan | inconclusive (+1.02) | profitable enough | - | 7.b: no ideas: The theme's effect is not in the data. The brief itself says the theory fails if steadiness adds nothing once the size of the past rise is matched, and that is what happens: given the rise, the share of up closes has t near 0 in rising calm (F1) and -2.42 across all regimes (F3). Running the same idea on more coins would test the rise under another name (F2, F4), not how steadily the coin went up.; 7.e: 107-02.e2.e1.e1_calm-rise-path-efficiency | 1.41 | 11.8 |
 
 ## Consumption
-14 ideas, 16.77 USD, 205.6 minutes in all.
+17 ideas, 18.72 USD, 268.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.81 | 8.1 |
-| step4_backtest | 0.00 | 126.3 |
-| step5_verdict | 2.83 | 9.6 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 4.06 | 9.1 |
+| step4_backtest | 0.00 | 152.5 |
+| step5_verdict | 3.43 | 11.6 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.a | 0.49 | 1.0 |
-| step7_7.c | 1.19 | 2.9 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 3.76 | 8.4 |
-| step7_7.e | 4.68 | 11.6 |
-| common_record | 0.00 | 29.9 |
-| similarity_check | 0.00 | 0.2 |
-| portfolio_update | 0.00 | 6.5 |
+| step7_7.a | 0.49 | 1.1 |
+| step7_7.c | 1.19 | 3.0 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.b | 4.26 | 9.2 |
+| step7_7.e | 5.29 | 12.9 |
+| common_record | 0.00 | 57.3 |
+| similarity_check | 0.00 | 0.5 |
+| portfolio_update | 0.00 | 9.6 |

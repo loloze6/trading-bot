@@ -77,6 +77,7 @@ An idea's latest record counts once.
 | 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | cbdc353f9 | 2026-12-04T09:57:53 |
 | 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | df58ebab4 | 2026-12-04T09:04:17 |
 | 107-01.e1.e1_calm-rise-near-recent-high_1d | paying | loop20261206_r02_run | 1d | 12 | 1160b79d1 | 2026-12-07T02:37:32 |
+| 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | paying | loop20261206_r02_run | 1d | 12 | a94a6bf88 | 2026-12-07T03:04:23 |
 | 107-03.e2_straight-climb-continues_1d | paying | loop20261206_r02_run | 1d | 12 | ea9d23379 | 2026-12-07T01:44:43 |
 | 110-02.e1_aged-ninety-day-high-clearance_1d | paying | loop20261206_r02_run | 1d | 12 | 1d3e57b6d | 2026-12-07T01:04:22 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
