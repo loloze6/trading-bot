@@ -6,6 +6,7 @@
 054-02.b2.b1_low-close-reclaim-all-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 102-01_days-since-new-low-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 102-02_days-since-lowest-close-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+103-01.b1.e2_stretch-age-twenty-day-rebound_1d: 2 ideas (2 explorations)
 103-01.b1_stretch-age-on-more-coins_1d: 2 ideas (2 explorations)
 107-02_climax-volume-quick-normalisation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01.e1.e1_raw-stretch-age-rebound_1d: 0 ideas, 2 discoveries (2 explorations)
