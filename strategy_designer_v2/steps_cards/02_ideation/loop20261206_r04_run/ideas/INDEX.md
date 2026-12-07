@@ -1,0 +1,2 @@
+110-01_lower-shadow-rebound-graded: In falling agitated markets, a longer lower shadow relative to the 20-day average range predicts a larger rise over the next 3 days. [instruments: LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, regime: falling agitated, side: long]
+110-02_close-recovery-off-low: In falling agitated markets, a larger close-to-low recovery relative to the 20-day average range predicts a larger rise over the next 3 days. [instruments: LTC, AVAX, ZEC, LDO, GRT, DOGE, ALGO, AAVE, ADA, CRV, BTC, XRP, regime: falling agitated, side: long]
