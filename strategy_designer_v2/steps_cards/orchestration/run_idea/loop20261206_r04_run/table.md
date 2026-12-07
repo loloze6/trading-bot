@@ -20,20 +20,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 054-02.b2.b1_low-close-reclaim-all-coins | 054-02.b2_low-close-reclaim-rebound | plan | no effect (+0.20) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 054-02.b2.b1.c1_high-close-reclaim-rebound; 7.g: no ideas: The one pattern that stands out (F1–F3, a volatility-scaled down day in a falling agitated market rebounding over the next 1 to 2 days) is not a new discovery. It is only about t 2 after the many angles I looked at (returns over 1, 5 and 20 days, close location, range, distance to the low, drawdown, volatility, weekday, coin, window). The regime map already holds it in this cell (047-01.b1 "scaled fall rebound more coins", 034-01.b2.b1 "falling agitated fall three day rebound", 041-03 "agitated fall drop vs range rebound"). The brief's reclaimed-low situation is too rare here (F4), and its close-location grading points the wrong way (F5). | 1.15 | 14.0 |
 | 103-01.b1_stretch-age-on-more-coins | 103-01_aged-falling-agitated-stretch-rise | plan | inconclusive (+1.55) | profitable enough | - | 7.b: 103-01.b1.b1_aged-deep-agitated-decline-rebounds, 103-01.b1.b2_stretch-age-rebound-ten-days; 7.e: 103-01.b1.e1_stretch-age-ten-day-rebound, 103-01.b1.e2_stretch-age-twenty-day-rebound; 7.g: no ideas: Across 11 bar features, weekday and window in falling agitated bars, only the tested idea's own stretch-age gradient appears (F1), and with this many looks and its weak full-test t it does not stand out enough to count as a new pattern. Depth, recency of the low, volatility, bar shape and volume show nothing (F2, F3), so no idea is supported. | 1.43 | 14.8 |
 | 103-01.b1.e2_stretch-age-twenty-day-rebound | 103-01.b1_stretch-age-on-more-coins | plan | inconclusive (-0.05) | profitable enough | - | 7.b: 103-01.b1.e2.b1_stretch-age-ten-day-rebound, 103-01.b1.e2.b2_stretch-age-five-day-rebound; 7.e: 103-01.b1.e2.e1_stretch-age-five-day-rebound, 103-01.b1.e2.e2_stretch-age-ten-day-rebound | 1.14 | 14.2 |
+| 103-03.b1_aged-agitation-more-coins | 103-03_aged-agitation-decline-rise | plan | inconclusive (+1.58) | profitable enough | - | 7.b: 103-03.b1.b1_aged-falling-agitated-stretch-rebounds, 103-03.b1.b2_long-below-mean-decline-rebounds; 7.e: 103-03.b1.e1_aged-downtrend-agitated-rebound, 103-03.b1.e2_falling-agitated-stretch-age; 7.g: 103-03.b1.g1_aged-decline-below-long-mean | 1.37 | 13.3 |
+| 103-03.b1.e1_aged-downtrend-agitated-rebound | 103-03.b1_aged-agitation-more-coins | plan | no effect (-1.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 103-03.b1.e1.c1_aged-agitated-stretch-rebound, 103-03.b1.e1.c2_aged-stretch-ten-day-rebound | 0.77 | 12.2 |
 
 ## Consumption
-16 ideas, 22.21 USD, 236.1 minutes in all.
+18 ideas, 24.35 USD, 261.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.88 | 8.7 |
-| step4_backtest | 0.00 | 170.2 |
-| step5_verdict | 3.09 | 10.0 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.74 | 9.1 |
+| step3_plan | 3.10 | 9.9 |
+| step4_backtest | 0.00 | 188.3 |
+| step5_verdict | 3.50 | 11.5 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 4.07 | 10.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 4.83 | 17.3 |
-| step7_7.e | 2.67 | 7.2 |
+| step7_7.b | 5.19 | 18.5 |
+| step7_7.e | 3.04 | 8.3 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.c | 5.00 | 12.6 |
+| step7_7.c | 5.45 | 13.8 |
