@@ -22,20 +22,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01.b1.e2_stretch-age-twenty-day-rebound | 103-01.b1_stretch-age-on-more-coins | plan | inconclusive (-0.05) | profitable enough | - | 7.b: 103-01.b1.e2.b1_stretch-age-ten-day-rebound, 103-01.b1.e2.b2_stretch-age-five-day-rebound; 7.e: 103-01.b1.e2.e1_stretch-age-five-day-rebound, 103-01.b1.e2.e2_stretch-age-ten-day-rebound | 1.14 | 14.2 |
 | 103-03.b1_aged-agitation-more-coins | 103-03_aged-agitation-decline-rise | plan | inconclusive (+1.58) | profitable enough | - | 7.b: 103-03.b1.b1_aged-falling-agitated-stretch-rebounds, 103-03.b1.b2_long-below-mean-decline-rebounds; 7.e: 103-03.b1.e1_aged-downtrend-agitated-rebound, 103-03.b1.e2_falling-agitated-stretch-age; 7.g: 103-03.b1.g1_aged-decline-below-long-mean | 1.37 | 13.3 |
 | 103-03.b1.e1_aged-downtrend-agitated-rebound | 103-03.b1_aged-agitation-more-coins | plan | no effect (-1.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 103-03.b1.e1.c1_aged-agitated-stretch-rebound, 103-03.b1.e1.c2_aged-stretch-ten-day-rebound | 0.77 | 12.2 |
+| 103-03.b1.e2_falling-agitated-stretch-age | 103-03.b1_aged-agitation-more-coins | plan | inconclusive (+0.41) | profitable enough | - | 7.b: 103-03.b1.e2.b1_stretch-age-more-coins, 103-03.b1.e2.b2_stretch-age-twenty-day-rebound; 7.e: 103-03.b1.e2.e1_raw-stretch-age-five-days | 1.08 | 14.0 |
+| 103-03.b1.e2.e1_raw-stretch-age-five-days | 103-03.b1.e2_falling-agitated-stretch-age | plan | no effect (+0.23) | profitable enough | - | 7.c: 103-03.b1.e2.e1.c1_stretch-age-saturating-rebound, 103-03.b1.e2.e1.c2_stretch-age-next-day-rebound; 7.e: 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound, 103-03.b1.e2.e1.e2_subsiding-swings-decline-rebound | 1.22 | 15.0 |
 
 ## Consumption
-18 ideas, 24.35 USD, 261.7 minutes in all.
+20 ideas, 26.65 USD, 290.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.10 | 9.9 |
-| step4_backtest | 0.00 | 188.3 |
-| step5_verdict | 3.50 | 11.5 |
+| step3_plan | 3.36 | 11.4 |
+| step4_backtest | 0.00 | 209.9 |
+| step5_verdict | 3.86 | 12.7 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 4.07 | 10.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 5.19 | 18.5 |
-| step7_7.e | 3.04 | 8.3 |
+| step7_7.b | 5.57 | 19.4 |
+| step7_7.e | 3.91 | 10.6 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.c | 5.45 | 13.8 |
+| step7_7.c | 5.88 | 15.1 |

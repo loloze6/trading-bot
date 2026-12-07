@@ -1,0 +1,43 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-day excess return on raw stretch age",
+    "value": 4.073095830465832e-05,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.22985382486550196
+    },
+    "threshold": "confirm: slope t >= +2 and old-minus-young Welch t >= +2; reject: either t <= -2"
+  },
+  "supporting_check": {
+    "name": "old minus young mean excess 5-day return (Welch t)",
+    "value": 1.554869676089655,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 365,
+    "separate stretches": 64,
+    "days": 156,
+    "old cases": 182,
+    "young cases": 183
+  },
+  "decided_by": "Neither rule met: the t values do not both reach +2 and neither falls to -2 or less. No effect (common/verdicts.md): t in the idea's direction +0.230 (below 1), 182 cases (30 needed).",
+  "reading": "The situation is a bar whose recorded raw stretch age is 1 or more on the long side; the coin's mean 5-day return is taken on the same non-overlapping grid of all its windows; cases lacking a recorded raw age are left out; the slope's t is OLS with day-clustered errors (scores summed per day, factor G/(G-1)); a separate stretch is a run of consecutive falling-agitated bars within one coin's window; the plan's 'inconclusive' for too few cases is reported as 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1902,
+    "in_regime": 1902,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.230 (below 1), 182 cases (30 needed)",
+    "t_in_idea_direction": 0.22985382486550196,
+    "cases": 182
+  }
+}

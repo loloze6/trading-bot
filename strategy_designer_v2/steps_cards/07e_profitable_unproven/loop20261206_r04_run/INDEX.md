@@ -9,6 +9,8 @@
 103-01.b1.e2_stretch-age-twenty-day-rebound_1d: 2 ideas (2 explorations)
 103-01.b1_stretch-age-on-more-coins_1d: 2 ideas (2 explorations)
 103-03.b1.e1_aged-downtrend-agitated-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+103-03.b1.e2.e1_raw-stretch-age-five-days_1d: 2 ideas (2 explorations)
+103-03.b1.e2_falling-agitated-stretch-age_1d: 1 ideas (2 explorations)
 103-03.b1_aged-agitation-more-coins_1d: 2 ideas (2 explorations)
 107-02_climax-volume-quick-normalisation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01.e1.e1_raw-stretch-age-rebound_1d: 0 ideas, 2 discoveries (2 explorations)

@@ -9,6 +9,8 @@
 103-01.b1.e2_stretch-age-twenty-day-rebound_1d: profitable enough [Sharpe 0.7921; Sharpe minus holding's Sharpe 0.0579; Calmar 0.8474]
 103-01.b1_stretch-age-on-more-coins_1d: profitable enough [Sharpe 0.9312; Sharpe minus holding's Sharpe 0.06061; Calmar 1.121]
 103-03.b1.e1_aged-downtrend-agitated-rebound_1d: not profitable enough [Sharpe 0.4534; Sharpe minus holding's Sharpe -0.5761; Calmar 0.3415]
+103-03.b1.e2.e1_raw-stretch-age-five-days_1d: profitable enough [Sharpe 0.9312; Sharpe minus holding's Sharpe 0.06061; Calmar 1.121]
+103-03.b1.e2_falling-agitated-stretch-age_1d: profitable enough [Sharpe 0.9335; Sharpe minus holding's Sharpe 0.06292; Calmar 1.128]
 103-03.b1_aged-agitation-more-coins_1d: profitable enough [Sharpe 0.9538; Sharpe minus holding's Sharpe 0.2196; Calmar 1.382]
 107-02_climax-volume-quick-normalisation_1d: not profitable enough [Sharpe 0.3694; Sharpe minus holding's Sharpe -0.1817; Calmar 0.2234]
 110-01.e1.e1_raw-stretch-age-rebound_1d: profitable enough [Sharpe 0.9312; Sharpe minus holding's Sharpe 0.06061; Calmar 1.121]

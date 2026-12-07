@@ -9,6 +9,8 @@
 103-01.b1.e2_stretch-age-twenty-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 103-01.b1_stretch-age-on-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 103-03.b1.e1_aged-downtrend-agitated-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+103-03.b1.e2.e1_raw-stretch-age-five-days_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+103-03.b1.e2_falling-agitated-stretch-age_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 103-03.b1_aged-agitation-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-02_climax-volume-quick-normalisation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 110-01.e1.e1_raw-stretch-age-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)

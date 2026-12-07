@@ -9,6 +9,8 @@
 103-01.b1.e2_stretch-age-twenty-day-rebound_1d: inconclusive (fit: exact) [main: -0.00024524; OLS slope t, clustered by day -0.0463632; independent cases 76, distinct days 37, cases with depth below 200-day mean 0]
 103-01.b1_stretch-age-on-more-coins_1d: inconclusive (fit: exact) [main: 0.0159983; Welch t 1.55487; grid cases 365, older half cases 182, younger half cases 183, older half coins 11, younger half coins 12]
 103-03.b1.e1_aged-downtrend-agitated-rebound_1d: no effect (fit: exact) [main: -0.00102454; OLS slope t, clustered by day -1.1707; grid cases in the regime 397, distinct days 165]
+103-03.b1.e2.e1_raw-stretch-age-five-days_1d: no effect (fit: exact) [main: 4.0731e-05; slope t (day-clustered) 0.229854; grid cases 365, separate stretches 64, days 156, old cases 182, young cases 183]
+103-03.b1.e2_falling-agitated-stretch-age_1d: inconclusive (fit: adapted) [main: 0.000921543; OLS t of slope 0.405804; grid cases inside the regime 178, coins with cases 12]
 103-03.b1_aged-agitation-more-coins_1d: inconclusive (fit: exact) [main: 0.000138561; slope t, day-clustered 1.5832; grid cases in the regime 328, days 156]
 107-02_climax-volume-quick-normalisation_1d: no effect (fit: adapted) [main: 0.00442587; t of the mean, cases of one day taken together 0.394598; cases 112, distinct days 94]
 110-01.e1.e1_raw-stretch-age-rebound_1d: no effect (fit: adapted) [main: 4.0731e-05; slope t, day-clustered SE 0.229538; independent cases 365, cases with a day count above 30 142, cases with a day count of 10 or less 90, days the cases fall on 156]
