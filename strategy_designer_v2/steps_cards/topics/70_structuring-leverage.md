@@ -156,5 +156,6 @@ tool that writes the portfolio file (`live/tools/portfolio_from_research.py`) do
 `max_leverage` (added by hand to `v8_20coins_sized`): a file written again needs them added.
 
 ## Links
+The business definitions and the rule, kept current: `../common/leverage.md`.
 `../runs/f10_leverage/`; topic 66 (sizing), topic 69 (coins); `live_preparation/03_safety_stop.md`, `03_size.md`,
 `04_hosting.md` (D7) on master.
