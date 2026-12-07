@@ -8,6 +8,7 @@
 107-02.e2_recent-up-close-share-continuation_1d: profitable enough [Sharpe 1.867; Sharpe minus holding's Sharpe 0.2438; Calmar 3.983]
 107-03.e1.e1_smooth-rise-above-own-past_1d: profitable enough [Sharpe 2.118; Sharpe minus holding's Sharpe 0.495; Calmar 4.339]
 107-03.e1.e2_smooth-rise-ten-day-continuation_1d: profitable enough [Sharpe 1.858; Sharpe minus holding's Sharpe 0.2349; Calmar 2.981]
+107-03.e1.e3_very-smooth-climbers-lead_1d: profitable enough [Sharpe 2.085; Sharpe minus holding's Sharpe 0.4618; Calmar 4.857]
 107-03.e1_smooth-rise-beats-noise_1d: profitable enough [Sharpe 1.981; Sharpe minus holding's Sharpe 0.3586; Calmar 4.022]
 107-03.e2_straight-climb-continues_1d: profitable enough [Sharpe 1.991; Sharpe minus holding's Sharpe 0.3683; Calmar 4.268]
 107-03_unusual-up-day-share-rise_1d: profitable enough [Sharpe 1.832; Sharpe minus holding's Sharpe 0.2089; Calmar 2.594]

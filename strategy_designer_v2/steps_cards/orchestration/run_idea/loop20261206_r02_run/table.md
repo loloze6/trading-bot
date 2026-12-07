@@ -25,23 +25,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 110-03.e2.e1_calm-rise-nearness-to-high | 110-03.e2_clustered-new-highs-continue | plan | confirmed (+2.10) | profitable enough | - | - | 0.27 | 26.9 |
 | 107-02.e2.e2_quietest-calm-uptrend-rises | 107-02.e2_recent-up-close-share-continuation | plan | no effect (+0.22) | profitable enough | - | 7.c: 107-02.e2.e2.c1_quiet-weeks-calm-uptrend-rise, 107-02.e2.e2.c2_quiet-fortnight-short-rise; 7.e: 107-02.e2.e2.e1_quiet-recent-swing-short-rise | 1.46 | 12.2 |
 | 107-03.e1.e2_smooth-rise-ten-day-continuation | 107-03.e1_smooth-rise-beats-noise | plan | confirmed (+2.13) | profitable enough | - | - | 0.27 | 27.6 |
+| 107-03.e1.e3_very-smooth-climbers-lead | 107-03.e1_smooth-rise-beats-noise | plan | inconclusive (+1.76) | profitable enough | - | 7.b: 107-03.e1.e3.b1_smooth-climbers-more-coins; 7.e: 107-03.e1.e3.e1_swing-counted-calm-climb, 107-03.e1.e3.e2_smooth-climb-ten-day | 1.30 | 12.3 |
 
 ## Consumption
-21 ideas, 21.49 USD, 346.1 minutes in all.
+22 ideas, 22.78 USD, 358.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.45 | 11.1 |
-| step4_backtest | 0.00 | 187.1 |
-| step5_verdict | 4.21 | 14.2 |
+| step3_plan | 4.54 | 11.5 |
+| step4_backtest | 0.00 | 196.3 |
+| step5_verdict | 4.41 | 14.9 |
 | step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.a | 0.49 | 1.1 |
 | step7_7.c | 1.75 | 4.4 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 4.26 | 9.2 |
-| step7_7.e | 6.32 | 15.3 |
+| step7_7.b | 4.66 | 9.9 |
+| step7_7.e | 6.93 | 16.6 |
 | common_record | 0.00 | 85.9 |
 | similarity_check | 0.00 | 0.6 |
 | portfolio_update | 0.00 | 15.6 |

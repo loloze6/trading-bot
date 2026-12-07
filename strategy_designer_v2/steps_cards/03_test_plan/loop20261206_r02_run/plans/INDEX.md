@@ -3,6 +3,7 @@
 107-01.e2.e1_swing-scaled-calm-rise-continues_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-01.e2_unusual-up-close-share_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-01_up-day-share-continuation_1d: plan (fit: adapted) [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]
+107-02.e2.e1.e1_calm-rise-path-efficiency_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-02.e2.e1_steady-up-closes-twenty-days_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-02.e2.e2_quietest-calm-uptrend-rises_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-02.e2_recent-up-close-share-continuation_1d: plan (fit: exact) [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]
