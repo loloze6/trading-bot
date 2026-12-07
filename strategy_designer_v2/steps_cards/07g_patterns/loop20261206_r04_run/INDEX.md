@@ -1,3 +1,4 @@
 037-02.d2.b1_sweep-rebound-more-coins_1d: 1 ideas (2 explorations)
+107-02_climax-volume-quick-normalisation_1d: 2 ideas (2 explorations)
 110-01.e1.e2_wide-range-day-rebound_1d: no ideas: Across about 50 angles in falling agitated markets (shadow, range, close location, recent returns, distance to the 20-day extremes, volume, volatility, weekday, coin), no pattern stands out from chance beyond the regime's own upward drift, and that drift is already held by the four falling agitated long strategies on the map.
 110-01.e1_aged-falling-agitated-rebound_1d: no ideas: In falling agitated bars on these coins, no pattern stands out from chance: the lower shadow, the day's fall, the close's location, the stretch's age, volume, volatility, weekday and year were all tried, and the book's gain is the regime's drift concentrated in a few days rather than a graded effect.

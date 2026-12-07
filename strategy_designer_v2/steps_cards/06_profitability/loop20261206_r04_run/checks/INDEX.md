@@ -2,6 +2,7 @@
 037-02.d2.b1_sweep-rebound-more-coins_1d: profitable enough [Sharpe 0.7268; Sharpe minus holding's Sharpe 0.1757; Calmar 0.7858]
 102-01_days-since-new-low-rise_1d: not profitable enough [Sharpe 0.2817; Sharpe minus holding's Sharpe -0.2694; Calmar 0.09047]
 102-02_days-since-lowest-close-rise_1d: not profitable enough [Sharpe 0.3987; Sharpe minus holding's Sharpe -0.1524; Calmar 0.2761]
+107-02_climax-volume-quick-normalisation_1d: not profitable enough [Sharpe 0.3694; Sharpe minus holding's Sharpe -0.1817; Calmar 0.2234]
 110-01.e1.e1_raw-stretch-age-rebound_1d: profitable enough [Sharpe 0.9312; Sharpe minus holding's Sharpe 0.06061; Calmar 1.121]
 110-01.e1.e2_wide-range-day-rebound_1d: not profitable enough [Sharpe 0.6117; Sharpe minus holding's Sharpe 0.06068; Calmar 0.3931]
 110-01.e1_aged-falling-agitated-rebound_1d: profitable enough [Sharpe 0.7878; Sharpe minus holding's Sharpe 0.05361; Calmar 0.8379]

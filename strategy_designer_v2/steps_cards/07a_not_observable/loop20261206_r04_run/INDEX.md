@@ -2,6 +2,7 @@
 037-02.d2.b1_sweep-rebound-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 102-01_days-since-new-low-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 102-02_days-since-lowest-close-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+107-02_climax-volume-quick-normalisation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01.e1.e1_raw-stretch-age-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 110-01.e1.e2_wide-range-day-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01.e1_aged-falling-agitated-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)

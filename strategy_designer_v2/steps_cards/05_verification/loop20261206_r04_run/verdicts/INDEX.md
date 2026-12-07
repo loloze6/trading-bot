@@ -2,6 +2,7 @@
 037-02.d2.b1_sweep-rebound-more-coins_1d: inconclusive (fit: exact) [main: 0.00459604; t of the weighted mean, cases of one day summed 1.48301; cases 1316, distinct days 555]
 102-01_days-since-new-low-rise_1d: no effect (fit: adapted) [main: -0.00156387; OLS slope t -1.92758; grid cases in the regime 526, distinct days 179]
 102-02_days-since-lowest-close-rise_1d: no effect (fit: adapted) [main: -0.000646916; OLS slope t -3.81823e-16; grid cases inside the regime 526]
+107-02_climax-volume-quick-normalisation_1d: no effect (fit: adapted) [main: 0.00442587; t of the mean, cases of one day taken together 0.394598; cases 112, distinct days 94]
 110-01.e1.e1_raw-stretch-age-rebound_1d: no effect (fit: adapted) [main: 4.0731e-05; slope t, day-clustered SE 0.229538; independent cases 365, cases with a day count above 30 142, cases with a day count of 10 or less 90, days the cases fall on 156]
 110-01.e1.e2_wide-range-day-rebound_1d: no effect (fit: exact) [main: 0.00165717; slope t, day-clustered (cases on the same day summed) 0.754433; independent days of regime grid cases 89, regime grid cases 259]
 110-01.e1_aged-falling-agitated-rebound_1d: no effect (fit: exact) [main: 0.000167105; OLS slope t 0.130225; independent in-regime grid cases 328]
