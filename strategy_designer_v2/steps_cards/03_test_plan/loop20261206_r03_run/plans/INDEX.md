@@ -10,6 +10,8 @@
 103-01.b2_wide-range-day-3-day-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: plan (fit: exact) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+103-02.d2.b1_wide-day-near-high-more-coins_1d: missing-components: The idea sizes a wide-day buy by its nearness to the 20-day closing high, which is a product of the [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+104-01.b1.b1_signed-three-day-range-stretch_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, GRT, DOGE, TRX, ADA, XRP, ZEC, INJ, AAVE, 1d, folds A, B, C, D]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, TRX, ADA, XRP, ZEC, INJ, AAVE, 1d, folds A, B, C, D]
 110-01_fast-recovery-speed-rise_1d: plan (fit: adapted) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
 110-02_recovery-completeness-graded-rise_1d: plan (fit: adapted) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]

@@ -8,6 +8,7 @@
 087-02.b3_push-off-low-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-01.b2.b1_wide-day-rise-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-01.b2_wide-range-day-3-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: 1 ideas, 1 discoveries (2 explorations)
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01_fast-recovery-speed-rise_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)

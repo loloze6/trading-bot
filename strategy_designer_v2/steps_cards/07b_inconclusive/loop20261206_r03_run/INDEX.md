@@ -8,6 +8,7 @@
 087-02.b3_push-off-low-more-coins_1d: 2 ideas (2 explorations)
 103-01.b2.b1_wide-day-rise-more-coins_1d: no ideas: The theme's effect is not clearly in the data. All the data was used (F1); the rise does not grow with the day's width (F2, F5); it shows only as a step on the widest days, still short of t 2 (F3); it fades at nearby horizons (F4) and rests on BTC and 2017 (F6). No amendment that stays graded and on the theme would give a clearer answer.
 103-01.b2_wide-range-day-3-day-rise_1d: 2 ideas (2 explorations)
+103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: 1 ideas (2 explorations)
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01_fast-recovery-speed-rise_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)

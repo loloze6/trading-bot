@@ -19,20 +19,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 087-02.b3.b1_moderate-push-off-low-continues | 087-02.b3_push-off-low-more-coins | plan | no effect (+0.37) | not profitable enough (failed: Calmar) | - | 7.c: 087-02.b3.b1.c1_short-push-continues-ten-days; 7.g: no ideas: Across the push, return, distance-to-high, volatility, volume, range, weekday and regime angles in rising agitated markets, no pattern stood apart from chance once the cases of one day were counted together (best day-clustered slope t 0.68). The one strong-looking cell, nearness to the 20-day high, flips sign across coins and years, and the map already holds it (034-01). | 1.29 | 14.2 |
 | 103-01.b2.b1_wide-day-rise-more-coins | 103-01.b2_wide-range-day-3-day-rise | plan | inconclusive (+1.04) | not profitable enough (failed: Calmar) | - | 7.b: no ideas: The theme's effect is not clearly in the data. All the data was used (F1); the rise does not grow with the day's width (F2, F5); it shows only as a step on the widest days, still short of t 2 (F3); it fades at nearby horizons (F4) and rests on BTC and 2017 (F6). No amendment that stays graded and on the theme would give a clearer answer.; 7.g: no ideas: Across about 40 angles (range, close location, 1/5/20-day moves, distance to highs and lows, volume, gap, volatility, weekday, horizons of 1 to 10 days), nothing stands out enough to count. The range effect is at noise (F1). The low-close reversal is limited to one half of the windows and fades by 3 days (F2). The nearness-to-high effect stays under t 2 and is already held in rising agitated long (F3). The other cells are isolated and ungraded (F4). | 1.10 | 13.6 |
 | 103-02.d1.b1_wide-day-uptrend-more-coins | 103-02.d1_wide-day-in-intact-uptrend | plan | no effect (-0.55) | profitable enough | - | 7.c: 103-02.d1.b1.c1_narrow-up-day-continues, 103-02.d1.b1.c2_narrow-day-uptrend-rise; 7.e: 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues; 7.g: no ideas: Across about eleven measures, the weekday split and roughly 55 quintile bins on 358 cases in rising agitated markets, no pattern outside the tested idea reaches a clustered t of 2. The best one, nearness to the 20-day high with t 1.45 to 1.96, repeats momentum books the regime map already holds. | 1.84 | 14.7 |
+| 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues | 103-02.d1.b1_wide-day-uptrend-more-coins | plan | inconclusive (+1.61) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d1.b1.e1.b1_strong-close-continues-more-coins | 0.79 | 12.2 |
+| 103-02.d2.b1_wide-day-near-high-more-coins | 103-02.d2_wide-day-near-recent-high | missing-components | - | - | - | - | 0.09 | 0.4 |
 
 ## Consumption
-15 ideas, 17.96 USD, 205.1 minutes in all.
+17 ideas, 18.84 USD, 217.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.82 | 8.8 |
-| step4_backtest | 0.00 | 158.6 |
-| step5_verdict | 2.88 | 9.2 |
-| step6_check | 0.00 | 0.5 |
+| step3_plan | 2.99 | 9.5 |
+| step4_backtest | 0.00 | 168.7 |
+| step5_verdict | 3.06 | 9.7 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.g | 5.14 | 11.5 |
 | step7_7.a | 1.00 | 2.1 |
 | step7_7.e | 1.02 | 2.3 |
-| step7_7.b | 1.58 | 3.8 |
+| step7_7.b | 2.11 | 5.0 |
 | step7_7.c | 3.53 | 8.1 |
 | step7_7.d | 0.00 | 0.2 |
