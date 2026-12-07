@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar forward return minus coin drift on the forecast",
+    "value": -0.001017771532316154,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": -0.5528217806973361
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and down-close slope > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope on down-close cases above 0",
+    "value": -0.0015550545505295388,
+    "passed": false
+  },
+  "counts": {
+    "non-overlapping cases in the condition": 470,
+    "down-close cases": 203,
+    "days with cases": 223
+  },
+  "decided_by": "The main t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.553 (below 1), 203 cases (30 needed).",
+  "reading": "Situation checked on active bars where the close 20 bars earlier lies in the same window (close/close[-20]-1 > 0 and forecast > 0; 443 earlier active bars left out); drift is the mean of each coin's non-overlapping 5-bar returns on the window grids over all its windows; the slope is an OLS with intercept of drift-adjusted 5-bar returns on the forecast, its t clustered by calendar day (scores summed per day, small-sample factor G/(G-1)*(N-1)/(N-2)); down-close cases are grid cases with close below the previous close in the same window.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2327,
+    "in_regime": 2327,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.553 (below 1), 203 cases (30 needed)",
+    "t_in_idea_direction": -0.5528217806973361,
+    "cases": 203
+  }
+}
