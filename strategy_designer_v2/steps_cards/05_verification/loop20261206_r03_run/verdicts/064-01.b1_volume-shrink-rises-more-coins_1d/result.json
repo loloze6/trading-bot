@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (forecast/10) x (5-day return minus the coin's normal 5-day drift), in-regime grid cases",
+    "value": -0.006294091622594637,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.7809206704766256
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "in-regime grid cases": 817,
+    "distinct days": 349
+  },
+  "decided_by": "Inconclusive rule: t lies between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction -0.781 (below 1), 817 cases (30 needed).",
+  "reading": "Every in-regime bar of each window's 5-bar grid (positions 0,5,10,... with a close 5 bars later in the same window) is a case, flat forecasts included; the normal drift is the coin's mean 5-bar grid return over all its windows; t is the mean over a day-clustered standard error (deviations summed per UTC day, G/(G-1) correction); the minimums are read as at least 100 cases and at least 50 distinct days, either one short making it not observable.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 4190,
+    "in_regime": 4190,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.781 (below 1), 817 cases (30 needed)",
+    "t_in_idea_direction": -0.7809206704766256,
+    "cases": 817
+  }
+}

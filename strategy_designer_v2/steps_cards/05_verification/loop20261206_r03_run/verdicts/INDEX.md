@@ -1,4 +1,6 @@
 036-02.g1_rising-agitated-scaled-rally-continuation_1d: no effect (fit: adapted) [main: 0.00427451; t of the mean, cases of one day summed 0.724388; cases 707, distinct days 355]
+036-02.g2_rising-agitated-rally-continues_1d: no effect (fit: adapted) [main: 0.00838412; t of the mean, same-day cases summed 0.880093; cases 206, distinct days 147]
+064-01.b1_volume-shrink-rises-more-coins_1d: no effect (fit: exact) [main: -0.00629409; t of the mean, cases of one day summed -0.780921; in-regime grid cases 817, distinct days 349]
 087-02.b2.e1_scaled-push-next-day-continuation_1d: inconclusive (fit: exact) [main: 0.00411361; day-clustered t of the weighted mean 1.90316; cases 2132, distinct days 1055]
 087-02.b2.e2_push-atop-strong-run-continues_1d: no effect (fit: exact) [main: 0.0318607; t of mean, cases of one day taken together 0.950995; cases 36, distinct days 34]
 087-02.b2_scaled-rise-continues-five-days_1d: no effect (fit: adapted) [main: 0.0121435; t of the weighted mean, same-day cases taken together 0.972741; cases 444, distinct days 210]
