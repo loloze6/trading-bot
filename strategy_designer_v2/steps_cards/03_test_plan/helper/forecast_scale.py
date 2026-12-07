@@ -174,6 +174,9 @@ def measuring_config_targets_10(config):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(STEPS / "common"))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     a = argparse.ArgumentParser()
     a.add_argument("config", type=Path)
     a.add_argument("--coins", required=True)
