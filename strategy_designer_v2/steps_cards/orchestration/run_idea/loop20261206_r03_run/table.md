@@ -16,20 +16,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 110-01_fast-recovery-speed-rise | - | plan | not observable (+0.78) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day) | - | 7.a: 110-01.a1_fast-recovery-all-coins; 7.g: no ideas: The theme's effect is not in the data. A quick, complete recovery of a sharp fall in a rising agitated market is followed by no move distinguishable from 0 at 2, 5 or 10 days, and its speed does not grade the move (F2–F4). The only clear pattern, nearness to the 20-day high (F5), is already held on the map in this regime, and the wide-day reading (F6) does not stand out from chance after about 40 tables. | 2.42 | 15.0 |
 | 036-02.g2_rising-agitated-rally-continues | 036-02_range-scaled-rally-continuation | plan | no effect (+0.88) | not profitable enough (failed: Calmar) | - | 7.c: 036-02.g2.c1_multi-day-rally-continues-longer, 036-02.g2.c2_three-day-scaled-rally-continues; 7.g: no ideas: Across one-day, five-day and twenty-day scaled rises, nearness to the high, range width, close location, body, volume, weekday and coin in rising agitated markets, nothing graded or stable stands out beyond what that many looks produce by chance, and the one near-significant pattern (nearness to the 20-day high) is already held in this regime and side. | 1.20 | 14.4 |
 | 064-01.b1_volume-shrink-rises-more-coins | 064-01_rising-agitated-volume-shrink-rises | plan | no effect (-0.78) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 064-01.b1.c1_rising-agitated-volume-growth-continues; 7.g: no ideas: In rising agitated markets, volume shrinkage, the past 5-, 20- and 60-day path, volatility level and change, close location, volume spikes, weekday and year all showed no graded pattern beyond chance across nine features. The one near-significant gradient, nearness to the 20-day high (rho 0.093, p 0.11), is already held on the regime map. The brief's effect, more rise after shrunk volume, reads with the opposite sign and is not in the data. | 1.04 | 13.5 |
+| 087-02.b3.b1_moderate-push-off-low-continues | 087-02.b3_push-off-low-more-coins | plan | no effect (+0.37) | not profitable enough (failed: Calmar) | - | 7.c: 087-02.b3.b1.c1_short-push-continues-ten-days; 7.g: no ideas: Across the push, return, distance-to-high, volatility, volume, range, weekday and regime angles in rising agitated markets, no pattern stood apart from chance once the cases of one day were counted together (best day-clustered slope t 0.68). The one strong-looking cell, nearness to the 20-day high, flips sign across coins and years, and the map already holds it (034-01). | 1.29 | 14.2 |
 
 ## Consumption
-12 ideas, 13.73 USD, 162.6 minutes in all.
+13 ideas, 15.02 USD, 176.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.54 | 7.5 |
-| step4_backtest | 0.00 | 126.6 |
-| step5_verdict | 2.31 | 7.4 |
+| step3_plan | 2.65 | 8.0 |
+| step4_backtest | 0.00 | 137.5 |
+| step5_verdict | 2.51 | 8.0 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.77 | 8.4 |
+| step7_7.g | 4.35 | 9.6 |
 | step7_7.a | 1.00 | 2.0 |
 | step7_7.e | 0.44 | 1.2 |
 | step7_7.b | 1.17 | 2.8 |
-| step7_7.c | 2.51 | 5.9 |
+| step7_7.c | 2.92 | 6.7 |
 | step7_7.d | 0.00 | 0.1 |

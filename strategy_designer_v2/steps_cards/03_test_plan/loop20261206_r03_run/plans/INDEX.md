@@ -6,6 +6,7 @@
 087-02.b2_scaled-rise-continues-five-days_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 087-02.b3.b1_moderate-push-off-low-continues_1d: plan (fit: exact) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
 087-02.b3_push-off-low-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+103-01.b2.b1_wide-day-rise-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 103-01.b2_wide-range-day-3-day-rise_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, TRX, ADA, XRP, ZEC, INJ, AAVE, 1d, folds A, B, C, D]
 110-01_fast-recovery-speed-rise_1d: plan (fit: adapted) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
