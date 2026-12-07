@@ -1,3 +1,4 @@
+036-02.g1_rising-agitated-scaled-rally-continuation_1d: not profitable enough [Sharpe 0.8814; Sharpe minus holding's Sharpe 0.4559; Calmar 0.6628]
 087-02.b2.e1_scaled-push-next-day-continuation_1d: not profitable enough [Sharpe 0.969; Sharpe minus holding's Sharpe 0.5435; Calmar 0.5692]
 087-02.b2.e2_push-atop-strong-run-continues_1d: not profitable enough [Sharpe 0.5652; Sharpe minus holding's Sharpe 0.1397; Calmar 0.4459]
 087-02.b2_scaled-rise-continues-five-days_1d: profitable enough [Sharpe 1.05; Sharpe minus holding's Sharpe 0.6241; Calmar 0.7682]

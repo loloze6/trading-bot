@@ -12,20 +12,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 087-02.b2.e1_scaled-push-next-day-continuation | 087-02.b2_scaled-rise-continues-five-days | plan | inconclusive (+1.90) | not profitable enough (failed: Calmar) | - | 7.b: 087-02.b2.e1.b1_scaled-push-more-coins | 0.66 | 12.3 |
 | 087-02.b2.e2_push-atop-strong-run-continues | 087-02.b2_scaled-rise-continues-five-days | plan | no effect (+0.95) | not profitable enough (failed: Calmar) | - | 7.c: 087-02.b2.e2.c1_agitated-rise-push-graded-continuation | 0.75 | 12.8 |
 | 103-01.b2_wide-range-day-3-day-rise | 103-01_wide-range-day-rise | plan | inconclusive (+1.52) | not profitable enough (failed: Calmar) | - | 7.b: 103-01.b2.b1_wide-day-rise-more-coins, 103-01.b2.b2_widest-days-rise-three-days; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.09 | 13.9 |
+| 087-02.b3_push-off-low-more-coins | 087-02_agitated-push-off-low-continues | plan | inconclusive (+1.01) | not profitable enough (failed: Calmar) | - | 7.b: 087-02.b3.b1_moderate-push-off-low-continues, 087-02.b3.b2_btc-push-off-low-continues; 7.g: no ideas: The only pattern near significance is the close at a 20-day high continuing (F2). It is not graded (F3), it rests on one year and one coin after about 30 cuts (F6), and it repeats what the map already holds in rising agitated long (034-01 nearness to high, 034-01.e1 breakout distance, 103-02.d1.e2 twenty-day strength). Meanwhile the brief's short-push variable shows no grading at any horizon from 1 to 10 days (F1, F4). | 1.12 | 13.9 |
+| 036-02.g1_rising-agitated-scaled-rally-continuation | 036-02_range-scaled-rally-continuation | plan | no effect (+0.72) | not profitable enough (failed: Calmar) | - | 7.c: 036-02.g1.c1_scaled-rally-at-20-day-high, 036-02.g1.c2_scaled-one-day-jump-continues; 7.g: no ideas: I looked at about 50 angles: scaled 1-, 3-, 5- and 10-day rises, 20-day return, nearness to the 20- and 60-day high, close location, day width, the short/long range ratio, volume, weekday, coin and year, over horizons of 1, 3, 5 and 10 days. No pattern clears what that many looks demand: the best readings have t around 2 (F3, F4), rest on two years, and the strongest one repeats the nearness-to-high continuation the map already holds in rising markets. | 1.08 | 13.4 |
 
 ## Consumption
-8 ideas, 7.00 USD, 93.3 minutes in all.
+10 ideas, 9.21 USD, 120.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.92 | 4.9 |
-| step4_backtest | 0.00 | 72.9 |
-| step5_verdict | 1.39 | 4.5 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 1.12 | 5.9 |
+| step4_backtest | 0.00 | 94.1 |
+| step5_verdict | 1.74 | 5.6 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.76 | 3.8 |
+| step7_7.g | 2.61 | 5.8 |
 | step7_7.a | 0.49 | 1.0 |
 | step7_7.e | 0.44 | 1.2 |
-| step7_7.b | 0.78 | 1.7 |
-| step7_7.c | 1.24 | 2.9 |
+| step7_7.b | 1.17 | 2.7 |
+| step7_7.c | 1.64 | 3.8 |
 | step7_7.d | 0.00 | 0.1 |
