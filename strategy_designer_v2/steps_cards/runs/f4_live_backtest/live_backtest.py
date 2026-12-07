@@ -2,13 +2,13 @@
 ranking, at the real account, after rounding to Kraken units and after fees; v8 on its own 25 coins as the reference.
 
   VENV_PYTHON -I live_backtest.py records --python VENV_PYTHON   step 4 for v8's 15 strategies on the new coins
-  VENV_PYTHON -I live_backtest.py measure                         coin_days.csv.gz, then results.json and results.md
+  VENV_PYTHON -I live_backtest.py measure                         coin_days_new_coins.csv.gz, then results.json
 
 `records`: each v8 strategy, its plan unchanged (found by step 9's `common_record.find_plan`), on the coins with no
 record, by step 9's own runner (`common_record.backtest`: the windows of research_2016.json, the 90-day rule, the
 plan's warm-up, the hole rule), then step 4's chart files. Written in `records/<run>/<id>/` here (git ignores it).
 `measure`: every strategy's coin-days (the common records for the portfolio coins, the final test's records for UNI,
-XLM, SOL, the new records for the new coins), written compressed in `coin_days.csv.gz` (committed), then the
+XLM, SOL, the new records for the new coins), the new coins' ones written compressed in `coin_days_new_coins.csv.gz` (committed), then the
 portfolio of each list:
 - rule-5 weights; each coin's combined return (rule 6); the coins averaged day by day;
 - the sizing factors measured on the list (`combine/helper/sizing.py`, `factors`; a coin's factor on its own record);
@@ -113,7 +113,8 @@ def coin_days():
             if d is not None:
                 parts.append(d.assign(book=k, source=src))
     out = pd.concat(parts, ignore_index=True)
-    out.to_csv(HERE / "coin_days.csv.gz", index=False, float_format="%.8g")
+    # committed: the new coins' coin-days only (their records are not; the others are read from committed records)
+    out[out.source == "new"].to_csv(HERE / "coin_days_new_coins.csv.gz", index=False, float_format="%.8g")
     return out
 
 
