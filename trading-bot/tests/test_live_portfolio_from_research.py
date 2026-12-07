@@ -3,7 +3,8 @@ live_preparation/02_portfolio_config.md, 03_coin_scaling.md, 03_size.md; strateg
 
 `--no-coin-scaling` writes the file as before (v8 on v8_20coins' coins: byte-identical to portfolios/v8_20coins); the
 default writes the sizing factors exactly as the research's helper gives them, and the bot loads the result;
-`--accepted-fall` moves only the size, in proportion.
+`--accepted-fall` moves only the size, in proportion, and the safety stop (the accepted fall itself); the cap is written
+as given (3 by default, topic 70).
 """
 import json
 import sys
@@ -67,7 +68,10 @@ def test_the_default_writes_the_helpers_factors_and_the_bot_loads_them(tmp_path)
     assert p.size == doc["size"] and p.coin_scaling.on
     assert p.multiplier("BTCUSD") == pytest.approx(doc["size"] * b["coin_scalar"]["BTCUSD"] * b["correlation_factor"])
     without = json.loads((V8_20 / "portfolio.json").read_text())
-    assert {k: v for k, v in doc.items() if k not in ("coin_scaling", "size", "sizing_source")} == without
+    assert doc["stop_fall"] == 0.40 and doc["max_leverage"] == 3          # the two limits (common/leverage.md)
+    assert p.stop_fall == 0.40 and p.max_leverage == 3
+    assert {k: v for k, v in doc.items()
+            if k not in ("coin_scaling", "size", "sizing_source", "stop_fall", "max_leverage")} == without
 
 
 @needs_research
@@ -78,3 +82,12 @@ def test_the_accepted_fall_moves_only_the_size(tmp_path):
     assert b["sizing_source"]["accepted_fall"] == 0.20
     assert b["size"] == pytest.approx(a["size"] / 2, abs=1e-4)
     assert b["coin_scaling"] == a["coin_scaling"]
+    assert b["stop_fall"] == 0.20 and a["stop_fall"] == 0.40           # the safety stop is the accepted fall
+    assert b["max_leverage"] == a["max_leverage"] == 3
+
+
+@needs_research
+@pytest.mark.timeout(300)
+def test_the_cap_is_written_as_given(tmp_path):
+    doc = json.loads((_build(tmp_path / "pf", max_leverage=2.5) / "portfolio.json").read_text())
+    assert doc["max_leverage"] == 2.5 and doc["stop_fall"] == 0.40
