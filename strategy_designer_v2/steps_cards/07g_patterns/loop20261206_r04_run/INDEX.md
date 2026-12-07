@@ -1,0 +1,1 @@
+110-01.e1_aged-falling-agitated-rebound_1d: no ideas: In falling agitated bars on these coins, no pattern stands out from chance: the lower shadow, the day's fall, the close's location, the stretch's age, volume, volatility, weekday and year were all tried, and the book's gain is the regime's drift concentrated in a few days rather than a graded effect.

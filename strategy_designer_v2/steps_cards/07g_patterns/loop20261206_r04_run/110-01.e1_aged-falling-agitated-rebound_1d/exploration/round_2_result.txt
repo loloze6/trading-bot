@@ -1,0 +1,67 @@
+## fa slopes (clustered by day)
+                          reg    n  days  t_day
+feat      H                                    
+neg_r1s   1  falling_agitated  382   203   0.99
+          2  falling_agitated  188    99   0.25
+          3  falling_agitated  127    67   0.56
+low_close 1  falling_agitated  406   223   1.10
+          2  falling_agitated  201   110   0.50
+          3  falling_agitated  135    74   0.49
+lowsh     1  falling_agitated  385   205  -0.31
+          2  falling_agitated  191   101   0.37
+          3  falling_agitated  127    67   0.22
+drop      1  falling_agitated  385   205   1.37
+          2  falling_agitated  191   101   1.18
+          3  falling_agitated  127    67   1.22
+
+## H1 t by regime
+feat              drop  low_close  lowsh  neg_r1s
+reg                                              
+choppy_agitated   0.64       2.10  -0.38     0.10
+choppy_calm       0.71       0.64  -0.45     0.46
+choppy_unknown    4.59       1.39  -0.74     3.43
+falling_agitated  1.37       1.10  -0.31     0.99
+falling_calm     -0.45       1.14  -1.03     0.02
+falling_unknown   3.25       2.38  -0.17     3.96
+rising_agitated   0.25       0.21  -0.98     0.15
+rising_calm      -0.06      -0.30  -0.02    -0.39
+rising_unknown    0.28       0.48  -0.89     0.19
+
+## fa x1 % by quintile of neg_r1s
+   count   mean
+q              
+0     77  0.191
+1     76  0.305
+2     76 -0.061
+3     76  0.665
+4     77  1.206
+
+## fa x1 % by quintile of low_close
+   count   mean
+q              
+0     82  0.280
+1     81 -0.344
+2     81  0.335
+3     81  0.948
+4     81  0.508
+
+## fa neg_r1s H1 by coin-year
+     coin    yr   n     t
+0  BTCUSD  2019  41  0.84
+1  BTCUSD  2021  61 -0.07
+2  LTCUSD  2019  37 -0.70
+3  LTCUSD  2020  63  3.05
+4  LTCUSD  2021  57  0.44
+5  ZECUSD  2021  47  1.13
+
+## fa neg_r1s H1 by year
+     yr    n     t
+0  2019   78 -0.43
+1  2020   92  2.76
+2  2021  184  0.21
+
+## fa H1 by coin
+     coin    n  t_negr1s  t_lowclose
+0  BTCUSD  159      1.59        1.09
+1  LTCUSD  157      0.76        1.38
+2  ZECUSD   47      1.13        0.37
