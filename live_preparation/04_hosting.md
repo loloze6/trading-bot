@@ -187,6 +187,7 @@ company in Latvia, since 2015, open source).
 | Delay | at most about 2 h 15 min after the last good cycle (90 + 45 min: a normal restart's 17 to 30 min warm-up does not alert) |
 | Sent | the request only; nothing about the account, the positions or the keys |
 | The check's address | in a file on the host (`/etc/trading-bot/healthcheck.env`), pasted in the guided session; not in git |
+| **The fall alerts** (topic 70, 2026-12-07) | after the liveness signal, the same timer reads the run's `fall.json` (the safety stop writes the account's fall every hour) and signals one check per level in `HC_FALL_ALERTS` (20 % and 30 %): `/fail` at or above the level, success below; healthchecks.io emails when a check goes down and when it comes back. Those checks: period and grace 1 day (the liveness check already catches a silent bot). Delay: at most about 15 min after the hour the fall crosses a level. Sent: "fail" or "success" only. Proof: `live_preparation/leverage_cap_proof/alerts_proof.py` |
 
 Other channels (WhatsApp, Telegram) later, if email is not seen in time (the operator, 2026-12-04: "focus email, we
 will see after").

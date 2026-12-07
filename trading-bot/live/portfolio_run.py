@@ -229,10 +229,14 @@ class Start:
                         [h, total, inst.strategy.name, inst.coin, inst.value, self.scales[id(inst)]])
 
     def trade(self, h):
-        for c in self.p.coins:
-            if c not in self.marks:
-                continue
-            tgt = pf.target((self.scales[id(i)], i.units) for i in self.instances if i.coin == c)
+        targets = {c: pf.target((self.scales[id(i)], i.units) for i in self.instances if i.coin == c)
+                   for c in self.p.coins if c in self.marks}
+        total = self.account.total(self.marks)
+        targets, leverage, factor = pf.cap(targets, self.marks, total, self.p.max_leverage)
+        if factor != 1.0:                         # the cap acted (topic 70)
+            self._write("cap.csv", ["hour", "total", "leverage_before", "max_leverage", "factor"],
+                        [h, total, leverage, self.p.max_leverage, factor])
+        for c, tgt in targets.items():
             before = self.account.position(c)
             qty = pf.order(tgt, before, self.steps[c])
             fill = self.account.fill(c, qty, self.marks[c]) if qty else {"price": "", "fee": ""}

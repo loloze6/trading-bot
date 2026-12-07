@@ -7,12 +7,14 @@ coin's slice). Every strategy trades every coin. The size (03_size.md) multiplie
 the research (and when absent), 0.5 half, 2 double. Coin scaling (03_coin_scaling.md), when its block is given and on:
 each coin's money is also multiplied by that coin's scalar (its money moves a set daily volatility) and by one
 correlation factor (the portfolio back to the same target); off or absent, nothing changes. The stop fall (03_safety_stop.md), when given: the account's fall
-from its highest value at which the bot closes everything and the run stops.
+from its highest value at which the bot closes everything and the run stops. The cap (topic 70), when `max_leverage` is
+given: the open positions' total value is kept at most max_leverage x the account's total, every coin scaled alike.
 
 The arithmetic, three pure functions:
   scale  = multiplier(coin) x weight x (total / N) / the record's value   set once a day, at 00:00 UTC
            multiplier(coin) = size, or size x coin_scalar[coin] x correlation_factor when coin scaling is on
   target = sum over the coin's strategies of scale x the coins its record holds
+  cap    = when sum over coins of |target| x price > max_leverage x total: every target x (max_leverage x total / that sum)
   order  = target - the account's position, rounded to the nearest exchange step (0 = no order)
 
 Why this cannot leak: it reads only what has already happened (the records after their last decided bar, the
@@ -75,6 +77,7 @@ class Portfolio:
     size: float = 1.0  # multiplies every strategy's real money (03_size.md); 1 when absent from the file
     stop_fall: float | None = None  # the safety stop (03_safety_stop.md); None when absent: no safety stop
     coin_scaling: CoinScaling | None = None  # 03_coin_scaling.md; None when absent: today's logic
+    max_leverage: float | None = None  # the cap (topic 70); None when absent: no cap
 
     @property
     def n_coins(self) -> int:
@@ -96,18 +99,23 @@ class Portfolio:
             line += (f"; coin scaling {'on' if cs.on else 'off'} (measured on {cs.measured_on or 'not given'}, correlation factor {cs.correlation_factor:g}, daily "
                      f"target {cs.daily_target:g}, {len(cs.coin_scalar)} coin scalars, default "
                      f"{'none' if cs.default_scalar is None else format(cs.default_scalar, 'g')})")
+        if self.max_leverage is not None:
+            line += f"; max leverage {self.max_leverage:g}"
         return line
 
     def sizing_record(self) -> dict:
         """The keys a run adds to session.json: none when the block is absent (the file as today)."""
-        return {} if self.coin_scaling is None else {"coin_scaling": self.coin_scaling.record()}
+        out = {} if self.coin_scaling is None else {"coin_scaling": self.coin_scaling.record()}
+        if self.max_leverage is not None:
+            out["max_leverage"] = self.max_leverage
+        return out
 
 
 def load(path) -> Portfolio:
     """Read portfolio.json; refuse, listing every cause, what cannot run (02_portfolio_config.md, "Refused at start"):
     a coin not named <COIN>USD or given twice, a strategy twice, a bar not 1h/4h/1d, a weight not above 0, a config
     that is missing, does not load, or needs an aux feed (not supported live); a size not a number above 0; a stop fall not a number between 0 and 1;
-    a coin_scaling block that is not valid (_coin_scaling)."""
+    a coin_scaling block that is not valid (_coin_scaling); a max_leverage not a number above 0."""
     from strategies.main_strategy import AdvancedStrategy
     path = Path(path)
     doc = json.loads(path.read_text(encoding="utf-8"))
@@ -119,6 +127,9 @@ def load(path) -> Portfolio:
     if "stop_fall" in doc and (not isinstance(stop_fall, (int, float)) or isinstance(stop_fall, bool)
                                or not 0 < stop_fall < 1):
         errors.append(f"stop_fall {stop_fall!r} is not a number between 0 and 1 (0.2 = a 20 % fall)")
+    max_leverage = doc.get("max_leverage")
+    if "max_leverage" in doc and not _number_above_0(max_leverage):
+        errors.append(f"max_leverage {max_leverage!r} is not a number above 0 (3 = positions at most 3 times the account)")
     coins = doc.get("coins") or []
     coin_scaling = _coin_scaling(doc["coin_scaling"], coins, errors) if "coin_scaling" in doc else None
     if not coins:
@@ -154,7 +165,8 @@ def load(path) -> Portfolio:
     if errors:
         raise PortfolioError("portfolio refused:\n  " + "\n  ".join(errors))
     return Portfolio(folder=path.parent, coins=tuple(coins), strategies=tuple(strategies), size=float(size),
-                     stop_fall=float(stop_fall) if "stop_fall" in doc else None, coin_scaling=coin_scaling)
+                     stop_fall=float(stop_fall) if "stop_fall" in doc else None, coin_scaling=coin_scaling,
+                     max_leverage=float(max_leverage) if "max_leverage" in doc else None)
 
 
 def _number_above_0(x) -> bool:
@@ -214,6 +226,21 @@ def scale(weight: float, total: float, n_coins: int, record_value: float, size: 
 def target(holdings) -> float:
     """The coin's target, in coins: the sum of scale x the coins each record holds (bought +, sold short -)."""
     return float(sum(s * units for s, units in holdings))
+
+
+def cap(targets: dict, prices: dict, total: float, max_leverage):
+    """The cap (topic 70): the coins' targets (coin: quantity) kept so that their total value, long and short alike, is
+    at most max_leverage x the account's total, every coin scaled by the same factor (the strategies' mix kept).
+    Returns (targets, leverage before, factor): the targets unchanged and factor 1 when there is no cap or it is not
+    reached; a coin with no price is left out of the sum. Why this cannot leak: it reads the hour's targets, prices and
+    total, already decided; it only scales them down."""
+    if max_leverage is None or not total > 0:
+        return targets, None, 1.0
+    leverage = sum(abs(t) * prices[c] for c, t in targets.items() if prices.get(c)) / total
+    if leverage <= max_leverage:
+        return targets, leverage, 1.0
+    factor = max_leverage / leverage
+    return {c: t * factor for c, t in targets.items()}, leverage, factor
 
 
 def order(target_qty: float, position: float, step: float) -> float:

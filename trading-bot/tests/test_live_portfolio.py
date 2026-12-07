@@ -373,6 +373,53 @@ def test_the_safety_stop_stops_a_paper_run_and_its_restart_is_refused(tmp_path):
                  clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
 
 
+# ---- the cap on leverage and the fall written every hour (topic 70) ----------------------------------------------
+def test_the_cap_scales_every_coin_alike_and_only_above_it():
+    # account 1,000; BTC 0.02 x 100,000 = 2,000 long, ETH -1 x 1,600 = 1,600 short: leverage 3.6
+    targets, prices = {"BTCUSD": 0.02, "ETHUSD": -1.0}, {"BTCUSD": 100_000.0, "ETHUSD": 1_600.0}
+    capped, leverage, factor = pf.cap(targets, prices, 1_000.0, 3)
+    assert leverage == pytest.approx(3.6) and factor == pytest.approx(3 / 3.6)
+    assert capped["BTCUSD"] == pytest.approx(0.02 * 3 / 3.6) and capped["ETHUSD"] == pytest.approx(-3 / 3.6)
+    assert sum(abs(capped[c]) * prices[c] for c in capped) == pytest.approx(3_000.0)
+    same, leverage, factor = pf.cap(targets, prices, 1_000.0, 4)         # 3.6 below 4: unchanged
+    assert same is targets and factor == 1.0 and leverage == pytest.approx(3.6)
+    assert pf.cap(targets, prices, 1_000.0, None) == (targets, None, 1.0)  # no cap
+    capped, leverage, _ = pf.cap(dict(targets, XRPUSD=50.0), prices, 1_000.0, 3)  # no price: left out of the sum
+    assert leverage == pytest.approx(3.6) and capped["XRPUSD"] == pytest.approx(50 * 3 / 3.6)
+
+
+@pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
+@pytest.mark.parametrize("max_leverage", [0, -1, "x", True, None])
+def test_a_max_leverage_not_above_0_is_refused(tmp_path, max_leverage):
+    _portfolio(tmp_path, ["BTCUSD"], [])
+    p = tmp_path / "portfolio.json"
+    p.write_text(json.dumps({"max_leverage": max_leverage, "coins": ["BTCUSD"],
+                             "strategies": [{"config": "strategies/s.json", "bar": "1d", "weight": 0.1}]}))
+    with pytest.raises(pf.PortfolioError) as e:
+        pf.load(p)
+    assert "max_leverage" in str(e.value)
+
+
+@pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
+def test_max_leverage_is_read_and_absent_means_no_cap(tmp_path):
+    path = _portfolio(tmp_path, ["BTCUSD"], [{"config": "strategies/s.json", "bar": "1d", "weight": 0.1}])
+    p = pf.load(path)
+    assert p.max_leverage is None and "max_leverage" not in p.sizing_record() and "leverage" not in p.sizing_line()
+    path.write_text(json.dumps(dict(json.loads(path.read_text()), max_leverage=3)))
+    p = pf.load(path)
+    assert p.max_leverage == 3.0 and p.sizing_record()["max_leverage"] == 3.0 and p.sizing_line().endswith("max leverage 3")
+
+
+def test_the_safety_stop_writes_the_fall_every_hour(tmp_path):
+    from live import safety
+    s = safety.SafetyStop(tmp_path, 0.4)
+    s.check("h1", 10_000)
+    assert json.loads((tmp_path / "fall.json").read_text())["fall"] == 0
+    s.check("h2", 7_500)
+    f = json.loads((tmp_path / "fall.json").read_text())
+    assert f == {"hour": "h2", "total": 7_500.0, "highest": 10_000.0, "fall": 0.25, "stop_fall": 0.4}
+
+
 # ---- live mode against a fake Kraken (live_preparation/03_live_mode.md, "How it is tested") ------------------------
 class TradingKraken(ClockedKraken):
     """As Kraken for orders: market orders fill at once and move the positions; `policy(coin, hour)` may refuse
@@ -438,6 +485,30 @@ def test_live_sends_the_orders_and_the_account_follows_the_targets(tmp_path):
     assert ex.positions == {"BTCUSD": 0.0, "ETHUSD": 0.0}          # the stop's closing orders were sent
     assert json.loads((run.dir / "session.json").read_text())["mode"] == "live"
     assert "Live run" in (run.run_dir / "summary.md").read_text()
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_the_cap_acts_in_a_live_run(tmp_path):
+    import pandas as pd
+    from live import kraken
+    from live.portfolio_paper import PaperRun
+    path = _three_strategies(tmp_path)
+    path.write_text(json.dumps(dict(json.loads(path.read_text()), max_leverage=0.05)))   # far below the positions held
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock)
+    run = PaperRun(path, "live", ex, ex.account, {"BTCUSD": 0.0001, "ETHUSD": 0.001}, clock=clock, sleep=clock.sleep,
+                   root=tmp_path / "runs", send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
+    run.run(max_cycles=24 * 5)
+    coins, account = pd.read_csv(run.dir / "coins.csv"), pd.read_csv(run.dir / "account.csv")
+    assert (run.dir / "cap.csv").exists(), "the cap never acted: the test proves little"
+    cap = pd.read_csv(run.dir / "cap.csv")
+    assert (cap.factor - 0.05 / cap.leverage_before).abs().max() < 1e-12 and (cap.factor < 1).all()
+    value = (coins.target.abs() * coins.mark).groupby(coins.hour).sum()
+    leverage = value / account.set_index("hour").total
+    assert leverage.max() == pytest.approx(0.05)                        # never above the cap
+    assert leverage[cap.hour].values == pytest.approx(0.05)             # at the cap at every hour it acted
 
 
 @pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),

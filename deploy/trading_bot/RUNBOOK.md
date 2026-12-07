@@ -206,6 +206,11 @@ sudo nano /etc/trading-bot/healthcheck.env
 ```
 Make the line read `HC_URL=` followed by the ping URL from 0.2 (no quotes). Save and quit as before.
 
+The fall alerts (topic 70), for a run whose portfolio has `stop_fall`: at healthchecks.io, add two checks named
+"fall 20 %" and "fall 30 %", each with period 1 day and grace 1 day, email on; copy their ping URLs. Then in the same
+file make the line read `HC_FALL_ALERTS=0.20=` the first URL, a comma, `0.30=` the second URL (no quotes, no spaces):
+`HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...`. Empty: no fall alert.
+
 ### 1.10 The run's settings and the start [host]
 ```
 cat /etc/trading-bot/run.env

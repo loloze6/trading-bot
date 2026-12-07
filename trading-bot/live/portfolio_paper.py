@@ -169,8 +169,12 @@ class PaperRun:
     def _orders(self, h, account):
         decided = pd.Timestamp(self.clock())
         self.last_orders = {}
-        for c in self.p.coins:
-            tgt = pf.target((self.scales[id(u)], u.units) for u in self.instances if u.coin == c)
+        targets = {c: pf.target((self.scales[id(u)], u.units) for u in self.instances if u.coin == c) for c in self.p.coins}
+        targets, leverage, factor = pf.cap(targets, self.marks, account["total"], self.p.max_leverage)
+        if factor != 1.0:                         # the cap acted (topic 70)
+            self._write("cap.csv", ["hour", "decided_utc", "total", "leverage_before", "max_leverage", "factor"],
+                        [h, decided, account["total"], leverage, self.p.max_leverage, factor])
+        for c, tgt in targets.items():
             pos = account["positions"].get(c, 0.0)
             qty = pf.order(tgt, pos, self.steps[c])
             self.last_orders[c] = (tgt, pos, qty)

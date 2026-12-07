@@ -95,6 +95,9 @@ make_file healthcheck.env 0640 "$BOT_USER" <<'EOT'
 # The check's address at healthchecks.io (D7), pasted with nano: HC_URL=https://hc-ping.com/...
 # No quotes, no spaces.
 HC_URL=
+# The fall alerts (topic 70): each level and its own check's address, separated by commas, e.g.
+# HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...   (empty: no fall alert)
+HC_FALL_ALERTS=
 EOT
 
 say "7/9 The systemd units"

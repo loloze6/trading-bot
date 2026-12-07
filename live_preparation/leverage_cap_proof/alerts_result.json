@@ -1,0 +1,111 @@
+{
+ "fall 0.10": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/f20",
+   "/f30"
+  ],
+  "said": [
+   "fall 0.1, level 0.20: success sent",
+   "fall 0.1, level 0.30: success sent"
+  ],
+  "expected": [
+   "/live",
+   "/f20",
+   "/f30"
+  ],
+  "pass": true
+ },
+ "fall 0.25": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/f20/fail",
+   "/f30"
+  ],
+  "said": [
+   "fall 0.25, level 0.20: fail sent",
+   "fall 0.25, level 0.30: success sent"
+  ],
+  "expected": [
+   "/live",
+   "/f20/fail",
+   "/f30"
+  ],
+  "pass": true
+ },
+ "fall 0.35": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/f20/fail",
+   "/f30/fail"
+  ],
+  "said": [
+   "fall 0.35, level 0.20: fail sent",
+   "fall 0.35, level 0.30: fail sent"
+  ],
+  "expected": [
+   "/live",
+   "/f20/fail",
+   "/f30/fail"
+  ],
+  "pass": true
+ },
+ "fall exactly 0.20": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/f20/fail",
+   "/f30"
+  ],
+  "said": [
+   "fall 0.2, level 0.20: fail sent",
+   "fall 0.2, level 0.30: success sent"
+  ],
+  "expected": [
+   "/live",
+   "/f20/fail",
+   "/f30"
+  ],
+  "pass": true
+ },
+ "no fall.json": {
+  "exit": 0,
+  "requests": [
+   "/live"
+  ],
+  "said": [
+   "no fall.json for run r (no stop_fall in its portfolio?): no fall signal sent"
+  ],
+  "expected": [
+   "/live"
+  ],
+  "pass": true
+ },
+ "fall.json 100 min old": {
+  "exit": 0,
+  "requests": [
+   "/live"
+  ],
+  "said": [
+   "fall.json is 100 min old (limit 90): no fall signal sent"
+  ],
+  "expected": [
+   "/live"
+  ],
+  "pass": true
+ },
+ "HC_FALL_ALERTS empty": {
+  "exit": 0,
+  "requests": [
+   "/live"
+  ],
+  "said": [],
+  "expected": [
+   "/live"
+  ],
+  "pass": true
+ }
+}

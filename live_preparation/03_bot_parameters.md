@@ -25,6 +25,7 @@ let it send real orders?**
 |---|---|---|---|---|
 | 1 | **Size** | one number that multiplies every position: 1 as in the research, 0.5 half, 2 double | `03_size.md` | built 2026-12-04 |
 | 2 | **Safety stop** | if the account falls X % below its highest value, the bot closes everything and stops; only the operator restarts it | `03_safety_stop.md` | built 2026-12-04 |
+| 2b | **Cap on leverage** (topic 70) | `max_leverage` in `portfolio.json`: the open positions' total value kept at most that many times the account, every coin scaled alike (`cap.csv` when it acts); absent: no cap | topic 70 (`strategy_designer_v2/steps_cards/topics/70_structuring-leverage.md`) | built 2026-12-07 |
 | 3 | **`live` mode** | the bot sends its orders to Kraken: the trading key, an order refused or partly filled, a switch at launch against sending by mistake | `03_live_mode.md` | built 2026-12-04 (no real order before stage 6) |
 
 ## After these three: what can be launched

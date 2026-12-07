@@ -26,7 +26,9 @@ until the operator decides?**
    highest value, the total, the fall), and `summary.md` says "stopped by the safety stop".
 3. **A run marked stopped refuses to start again.** Trading again is a deliberate act of the operator: a new run
    (`--run` a new name), possibly with a smaller size or another portfolio (`03_operations.md`, case 6).
-4. **The highest value is kept in the run folder** (`highest.json`, rewritten when it rises), so a restart after a
+4. **The fall is written every hour** to `fall.json` in the run folder (hour, total, highest, fall, stop fall), read by
+   the host's fall alerts at 20 % and 30 % (topic 70, `04_hosting.md` D7; added 2026-12-07).
+5. **The highest value is kept in the run folder** (`highest.json`, rewritten when it rises), so a restart after a
    crash or a manual stop does not forget it: a stop cannot be loosened by restarting.
 
 **Why the account's total and not each strategy's record:** the operator's risk is the money on the account; the

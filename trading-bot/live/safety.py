@@ -4,6 +4,8 @@ and a host's stop handled as the operator's.
 - SafetyStop: every hour, the account's total against its highest value since the run's first start (kept in the run
   folder, `highest.json`, so a restart does not forget it); when the fall reaches the portfolio's `stop_fall`, the
   caller closes everything and the run is marked stopped (`stopped.json`); a run marked stopped refuses to start again.
+  Every hour the fall is also written to `fall.json` (hour, total, highest, fall), which the host's alerts read
+  (deploy/trading_bot/healthcheck.sh; topic 70).
 - RunLock: a lock file in the run folder (`run.lock`, holding the process id); a second process of the same run is
   refused while the first is alive; a lock left by a process that died is taken over.
 - stop_on_sigterm: SIGTERM (a host's stop, a shutdown) raises KeyboardInterrupt, so it takes Ctrl+C's path: the clean
@@ -18,7 +20,7 @@ import os
 import signal
 from pathlib import Path
 
-HIGHEST, STOPPED, LOCK = "highest.json", "stopped.json", "run.lock"
+HIGHEST, STOPPED, LOCK, FALL = "highest.json", "stopped.json", "run.lock", "fall.json"
 
 
 class RunStopped(RuntimeError):
@@ -48,6 +50,9 @@ class SafetyStop:
             self.highest = total
             (self.dir / HIGHEST).write_text(json.dumps({"highest": total, "hour": str(hour)}) + "\n", encoding="utf-8")
         fall = self.fall(total)
+        (self.dir / FALL).write_text(json.dumps(          # the hour's fall, read by the host's alerts (topic 70)
+            {"hour": str(hour), "total": total, "highest": self.highest, "fall": round(fall, 6),
+             "stop_fall": self.stop_fall}) + "\n", encoding="utf-8")
         if fall < self.stop_fall:
             return False
         (self.dir / STOPPED).write_text(json.dumps(
