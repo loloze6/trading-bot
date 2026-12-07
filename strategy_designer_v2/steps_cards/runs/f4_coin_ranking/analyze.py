@@ -120,7 +120,7 @@ def main():
     corr = r730.corr(min_periods=180)
     # ---- order books
     snaps = {}
-    with gzip.open(HERE / "books.jsonl.gz", "rt") as f:
+    with gzip.open(HERE / "books_rerun.jsonl.gz", "rt") as f:
         for line in f:
             r = json.loads(line)
             snaps.setdefault(r["symbol"], []).append(r)
@@ -173,8 +173,8 @@ def main():
         row["spread_snapshot"] = row["spread"]
         c = cs.get(sym, (None, 0))
         row["spread_cs"], row["cs_pairs"] = c
-        row["spread"] = c[0] if c[0] is not None else row["spread_snapshot"]            # the ranking uses the historical estimate
-        row["spread_source"] = "CS" if c[0] is not None else "snapshot (no 365-day hourly history)"
+        row["spread"] = row["spread_snapshot"]            # the ranking uses the median of the order-book snapshots; the CS estimate is not used
+        row["spread_source"] = "book median"
         a_, b_ = row["spread_cs"], row["spread_snapshot"]
         row["spread_disagree_x2"] = bool(a_ and b_ and (max(a_, b_) / max(min(a_, b_), 1e-9) > 2))
         # funding
@@ -191,10 +191,11 @@ def main():
     df = pd.DataFrame(rows).set_index("symbol")
 
     # ---- step A
-    df["funding_use"] = df.funding_year * NETLONG
+    df["funding_signed_use"] = df.funding_year * NETLONG                 # for reading only
+    df["funding_use"] = df.funding_signed_use.clip(lower=0)          # funding counted only as a cost, never as income
     # variants: (key, spread column, slippage column). The first two follow the brief (Corwin-Schultz spread; 250 USD
     # slippage, then 25 USD); the third is added by us: the order-book spread (the check) instead of the estimate.
-    VARIANTS = [("slip250", "spread", "slip250"), ("slip25", "spread", "slip25"), ("book250", "spread_snapshot", "slip250")]
+    VARIANTS = [("slip250", "spread", "slip250"), ("slip25", "spread", "slip25")]
     for key, sp, sl in VARIANTS:
         df[f"trade_cost{key}"] = 0.5 * df[sp] + df[sl] + df.fee
         df[f"cost{key}_trade_part"] = T * df[f"trade_cost{key}"] / df.sigma
@@ -256,22 +257,22 @@ def main():
                       "4_risk_flagged_among_ranked": int((df.loc[cand].risk != "").sum()),
                       "4_risk_flagged_all": int((df.risk != "").sum())}
     out["input_quality"] = {"snapshots_min_max": [int(df.snapshots.min()), int(df.snapshots.max())], "span_h_min": float(df.span_h.min()) if "span_h" in df else None,
-                            "spread_disagree_over_2x_among_ranked": int(df.loc[cand].spread_disagree_x2.sum()), "spread_from_snapshot_only": int((df.loc[cand].spread_source != "CS").sum()), "snapshot_rounds": "1", "coins_without_book": int((df.snapshots == 0).sum()),
-                            "snapshot_spread_median_over_cs_median": float(df.loc[cand].spread_snapshot.median() / df.loc[cand].spread_cs.median()), "slip250_unfilled_coins": int((df.slip250.isna() & (df.snapshots > 0)).sum()), "fee_values": sorted(set(df.fee.dropna().round(6))),
+                            "cs_vs_book_over_2x_among_ranked": int(df.loc[cand].spread_disagree_x2.sum()), "snapshot_rounds_min_max": [int(df.loc[cand].snapshots.min()), int(df.loc[cand].snapshots.max())], "coins_without_book": int((df.snapshots == 0).sum()),
+                            "cs_median_over_book_median": float(df.loc[cand].spread_cs.median() / df.loc[cand].spread_snapshot.median()), "slip250_unfilled_coins": int((df.slip250.isna() & (df.snapshots > 0)).sum()), "fee_values": sorted(set(df.fee.dropna().round(6))),
                             "spread_median_of_medians": float(df.loc[cand].spread.median()), "sigma_median": float(df.loc[cand].sigma.median())}
     (HERE / "analysis.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     print(json.dumps(out, indent=1, default=str))
     # ---- tables.md
     with open(HERE / "tables.md", "w") as f:
-        titles = {"slip250": "MAIN: Corwin-Schultz spread, 250 USD order's slippage", "slip25": "Corwin-Schultz spread, 25 USD order's slippage", "book250": "EXTRA (ours): order-book spread, 250 USD order's slippage"}
+        titles = {"slip250": "MAIN: order-book spread (median of 12), 250 USD order's slippage, funding as a cost only", "slip25": "Same with the 25 USD order's slippage"}
         for size, _, _ in VARIANTS:
             rk, peak, below = tables[size]
             f.write(f"\n### {titles[size]} ({len(rk)} coins; score peaks at rank {peak})\n\n")
-            f.write("| rank | coin | category | spread CS bp | spread book bp | net | trade cost | funding | cost | score | u250 | u500 | u1000 | u2000 | source | warm-up d | risk | v8 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+            f.write("| rank | coin | category | spread book bp | CS bp (not used) | net | trade cost | funding cost (signed value) | cost | score | u250 | u500 | u1000 | u2000 | source | warm-up d | risk | v8 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
             for _, r in rk.iterrows():
                 mark = " **peak**" if r["rank"] == peak else ""
                 us = " | ".join((f"{r[f'units_{A}']:.1f}" + ("*" if r[f"units_{A}"] < 3 else "")) for A in ACCOUNTS)
-                f.write(f"| {r['rank']}{mark} | {r.coin} | {r.category} | {r.spread_cs*1e4 if r.spread_cs==r.spread_cs else float('nan'):.1f}{' !' if r.spread_disagree_x2 else ''} | {r.spread_snapshot*1e4:.1f} | {r[f'net{size}']:.2f} | {r[f'cost{size}_trade_part']:.2f} | {r[f'cost{size}_funding_part']:+.2f} | {r[f'cost{size}']:.2f} | {r.score:.2f} | {us} | {r.f2_source} | {r.f3_warmup_d:.0f} | {r.risk if isinstance(r.risk, str) else ''} | {r.v8_group if isinstance(r.v8_group, str) else ''} |\n")
+                f.write(f"| {r['rank']}{mark} | {r.coin} | {r.category} | {r.spread_snapshot*1e4:.1f} | {r.spread_cs*1e4:.1f} | {r[f'net{size}']:.2f} | {r[f'cost{size}_trade_part']:.2f} | {r[f'cost{size}_funding_part']:.2f} ({r.funding_signed_use / r.sigma:+.2f}) | {r[f'cost{size}']:.2f} | {r.score:.2f} | {us} | {r.f2_source} | {r.f3_warmup_d:.0f} | {r.risk if isinstance(r.risk, str) else ''} | {r.v8_group if isinstance(r.v8_group, str) else ''} |\n")
 
 
 if __name__ == "__main__":

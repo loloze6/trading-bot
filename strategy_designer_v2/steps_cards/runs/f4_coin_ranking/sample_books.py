@@ -40,14 +40,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--interval", type=float, default=25)
+    ap.add_argument("--only", help="file with one symbol per line (default: every tradeable PF_*)")
+    ap.add_argument("--out", default="books.jsonl.gz")
+    ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     inst = get("https://futures.kraken.com/derivatives/api/v3/instruments")["instruments"]
     syms = sorted(i["symbol"] for i in inst if i["symbol"].startswith("PF_") and i.get("tradeable"))
+    if a.only:
+        syms = [x.strip() for x in open(a.only) if x.strip()]
     for r in range(a.rounds):
         start = time.time()
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(a.workers) as ex:
             rows = list(ex.map(snap, syms))
-        with gzip.open(HERE / "books.jsonl.gz", "at") as f:
+        with gzip.open(HERE / a.out, "at") as f:
             for row in rows:
                 f.write(json.dumps(row, separators=(",", ":")) + "\n")
         print(datetime.now(timezone.utc).isoformat(), "round", r, "coins", len(rows), "errors", sum("error" in x for x in rows), flush=True)
