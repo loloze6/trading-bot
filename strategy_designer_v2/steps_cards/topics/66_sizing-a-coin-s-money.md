@@ -147,7 +147,7 @@ research's worst fall). v8, 25 coins, 40 % accepted: 40 ÷ (2 × 15.3) = **1.30*
 | The coin and correlation factors | built with a switch back to one size (`live_preparation/03_coin_scaling.md`; master `01a4dcfe720`); computed per version by `orchestration/combine/helper/sizing.py` (`sizing.json`; v8 written) |
 | The max drawdown factor | defined; computed by the same helper; the live tool writes it as `size` (branch `live-sizing-factors`, the operator's go; its merge into master: the operator's go) |
 | The minimum order | measured: no loss for the portfolio; per coin, the units in a normal position predict the drift; a rule "at least 3 units" proposed for the coin choice (topic F4) |
-| Money in use | with the factors, up to about 140 % of the account at peaks (180 % with the max drawdown factor 1.30): Kraken's margin at peaks (next steps F10) |
+| Money in use | with the factors, positions about 2.9 times the research's on the 20 live coins: about 200 % of the account at peaks (an estimate); leverage is accepted (the operator, 2026-12-07: "i am fine into using leverage. We just need to structure it"): its structure is next steps F10 |
 
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
@@ -156,7 +156,7 @@ research's worst fall). v8, 25 coins, 40 % accepted: 40 ÷ (2 × 15.3) = **1.30*
 | 2026-12-07 | The coin factor measured on active days only | the operator | never compensates flat days | all days (the same result, a looser definition) |
 | 2026-12-07 | The fourth multiplier is the max drawdown factor, computed from the accepted fall | the operator | the goal is the worst fall accepted, not a hand-picked size | a size by hand |
 | 2026-12-07 | The factors computed per version and by the live tool (changes 1 and 2) | the operator ("1 and 2") | no manual step; computed again by the rules of `common/sizing.md` | |
-| 2026-12-07 | Rule 5's fixed weights kept | the designer's recommendation after the rounding measure; **to be confirmed by the operator** | no setup tried gains at equal risk, before or after rounding | weights per box, risk factor per strategy, money shared among the holders |
+| 2026-12-07 | Rule 5's fixed weights kept | the operator ("Ok for decision keep rule 5's fixed weights"), on the designer's recommendation after the rounding measure | no setup tried gains at equal risk, before or after rounding | weights per box, risk factor per strategy, money shared among the holders |
 
 ## Status and next
 Closed. Left elsewhere:

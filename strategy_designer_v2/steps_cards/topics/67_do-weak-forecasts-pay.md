@@ -1,13 +1,17 @@
-# Topic 67: do weak forecasts pay?
+# Topic 67: forecast range analysis, and progressive entry against allocation steps
 
-Status: **parked** (the operator, 2026-12-07: "Not yet, mark it and extend it with the observation we can do on portfolio
-JSON and forecasts analyzer")  
+Status: **dispatched 2026-12-07** to its own session (the operator: "Note it is not really about weak forecast paying or
+not, but forecast range analysis and comparison of transitional entry VS allocation steps"); parked before
+("mark it and extend it with the observation we can do on portfolio JSON and forecasts analyzer")  
 Where: the strategies' forecasts and the portfolio's sizing (`../common/sizing.md`, topic 66)  
 Opened: 2026-12-07, by the operator, from the rounding measure of topic 66 (`../runs/f5_sizing/rounding.json`)
 
 ## Question
-**Does a position carry its edge in proportion to its forecast, or only when the forecast is strong, so that small
-positions add risk without return?**
+**Would a forecast analysis step, reading each forecast range's results (per strategy, per coin, per portfolio), help the
+research and the portfolio, at which granularity, and do positions that follow the forecast progressively earn more than
+positions set in allocation steps?**
+
+(The first question, "do weak forecasts pay?", is one case of it: the range near 0.)
 
 ## The words
 | Word | Meaning |
@@ -15,6 +19,9 @@ positions add risk without return?**
 | **Weak forecast** | a forecast near 0 (e.g. between −5 and +5 on the ±20 scale; average absolute 10 when a strategy speaks) |
 | **Small position** | a coin's position well below its normal position (`../common/sizing.md`; e.g. below a third of it) |
 | **Dead zone** | a rule that sets a position to 0 when it is below a threshold, the same for every coin |
+| **Forecast range** | a bin of the forecast at entry (below −15, −15 to −10, … , 10 to 15, above 15), as `forecast_analyzer.py` bins it |
+| **Progressive entry** | the position follows the forecast continuously (today: allocation = forecast ÷ 10 × the volatility factor) |
+| **Allocation steps** | the position takes a few set levels (e.g. 0, half, full) by forecast range; rounding to Kraken units is a crude case |
 
 ## Seen (2026-12-07)
 Rounding positions to whole Kraken units drops the small ones. On v8 (25 coins, 20 % a year, rule 5 weights):
