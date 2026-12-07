@@ -1,0 +1,34 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 20-bar move after break bets",
+    "value": 0.13595691246256758,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.3651985645084816
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above-median forecast minus below-median",
+    "value": 0.05745464016994453,
+    "passed": true
+  },
+  "counts": {
+    "cases": 22,
+    "cases on distinct days": 22
+  },
+  "decided_by": "Fewer than 30 cases on distinct days (22), so the data cannot show the idea.",
+  "reading": "Break bars are computed from closes inside each window only, so active bars with fewer than 80 prior bars in their window are left out of the agreement share; a case is a rise of the forecast of 2 or more on the long side, kept once per 20-bar grid cell of its window and only when its 20-bar return ends inside the window; the drift is the coin's mean 20-bar return on the non-overlapping grid of all its windows; cases at the median forecast are left out of the supporting check; the plan's 'fewer than 30 cases on distinct days' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 27,
+    "in_regime": 27,
+    "share": 1.0,
+    "passed": true
+  }
+}

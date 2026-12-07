@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar excess return of cases over the coin's rising-calm grid mean",
+    "value": 0.024391497442068144,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.5993603684664671
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on post_pipeline_value",
+    "value": -0.021472858696955054,
+    "passed": false
+  },
+  "counts": {
+    "cases": 38,
+    "distinct days": 33
+  },
+  "decided_by": "|t| < 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.599 (below 1), 38 cases (30 needed).",
+  "reading": "Bets follow the holding-period rule (a rise of the positive forecast of at least 2 points from its lowest level since the last bet, from 0 after a flat), the first bet in each 10-bar grid cell of a window is the case, the benchmark is each case's own coin's mean 10-bar return over its grid bars whose regime_trend is rising and regime_agitation calm across all its windows, the t clusters cases by UTC day, and the plan's minimums of 30 cases and 30 distinct days are applied as minimum counts (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 59,
+    "in_regime": 59,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.599 (below 1), 38 cases (30 needed)",
+    "t_in_idea_direction": 0.5993603684664671,
+    "cases": 38
+  }
+}
