@@ -1,3 +1,4 @@
+087-02.b2.e1_scaled-push-next-day-continuation_1d: plan (fit: exact) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
 087-02.b2_scaled-rise-continues-five-days_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, TRX, ADA, XRP, ZEC, INJ, AAVE, 1d, folds A, B, C, D]
 110-01_fast-recovery-speed-rise_1d: missing-components: The recovery event itself can be built as a regime condition from the catalogue (`LargestScaledRiseInWindowComponent` with `side` "down", and `CloseRankInWindowComponent`). [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
