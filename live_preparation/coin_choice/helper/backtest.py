@@ -42,10 +42,11 @@ FINAL_GROUP = "final_" + "-".join(coin_rules.FINAL)
 
 
 # ---- pure parts -------------------------------------------------------------------------------------------------
-def traded(position, close, value):
-    """Per bar of one coin-window: the share of the position traded = |position - the previous position carried by
-    the price| (the held quantity's allocation drifts with the price and the equity without any trade)."""
-    drift = position.shift(1) * (1 + close.pct_change()) / (1 + value.pct_change())
+def traded(position, previous, close_return, value_return):
+    """Per bar: the share of the position traded = |position - the previous bar's position carried by the price| (the
+    held quantity's allocation drifts with the price and the equity without any trade); a window's first bar: its
+    whole position."""
+    drift = previous * (1 + close_return) / (1 + value_return)
     return (position - drift).abs().fillna(position.abs())
 
 
@@ -72,7 +73,8 @@ def order_size(notional, sizes=(25, 250)):
 def measures(day):
     day = day.fillna(0.0)
     eq = (1 + day).cumprod()
-    return {"days": int(len(day)), "sharpe": round(float(day.mean() / day.std() * math.sqrt(365)), 2),
+    sd = day.std()
+    return {"days": int(len(day)), "sharpe": round(float(day.mean() / sd * math.sqrt(365)), 2) if len(day) > 2 and sd > 0 else None,
             "yearly": round(float(eq.iloc[-1] ** (365 / len(day)) - 1), 4),
             "worst_fall": round(float((1 - eq / eq.cummax()).max()), 4)}
 
@@ -127,8 +129,8 @@ def book_days(record, coins):
         return None
     b["position"] = b.position.fillna(0.0)
     b = b.sort_values(["coin", "window", "timestamp"])
-    g = b.groupby(["coin", "window"], group_keys=False)
-    b["turn"] = g.apply(lambda x: traded(x.position, x.close, x.value))
+    g = b.groupby(["coin", "window"])
+    b["turn"] = traded(b.position, g.position.shift(1), g.close.pct_change(), g.value.pct_change())
     b["day"] = pd.to_datetime(b.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
     d = b.groupby(["coin", "window", "day"], as_index=False).agg(position=("position", "last"),
                                                                  value=("value", "last"), turn=("turn", "sum"))

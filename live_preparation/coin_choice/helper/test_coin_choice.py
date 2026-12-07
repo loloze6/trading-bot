@@ -49,7 +49,7 @@ def test_traded_share_excludes_the_price_drift_of_a_held_position():
     close = pd.Series([100.0, 110.0, 110.0])
     value = pd.Series([1000.0, 1050.0, 1050.0])      # half the equity in the coin: +10 % on the coin, +5 % on the equity
     pos = pd.Series([0.5, 0.5 * 1.10 / 1.05, 0.0])   # held unchanged, then sold
-    t = B.traded(pos, close, value)
+    t = B.traded(pos, pos.shift(1), close.pct_change(), value.pct_change())
     assert math.isclose(t.iloc[1], 0.0, abs_tol=1e-12) and math.isclose(t.iloc[2], 0.5 * 1.10 / 1.05) and t.iloc[0] == 0.5
 
 
