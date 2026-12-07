@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return over coin's holding mean, on grid bars with forecast > 0 (t with same-day cases summed)",
+    "value": 0.008925114791674975,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 1.0080427119125428
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 independent days; reject: t <= -2 over >= 30 days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-bar return on forecast (t)",
+    "value": -0.4678505277982577,
+    "passed": false
+  },
+  "counts": {
+    "independent days": 132,
+    "cases": 209
+  },
+  "decided_by": "The main t lies between -2 and 2 over at least 30 days.",
+  "reading": "The situation is checked as push (recorded last_history_value, recomputed from closes where missing) >= 2 usual moves with a positive forecast, the regime left to code; the main t uses the per-case mean with a standard error from deviations summed per day; the slope t is the ordinary OLS t of excess on forecast over all cases; fewer than 30 days is reported as not observable per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 658,
+    "in_regime": 658,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.008 (not below 1), 209 cases (30 needed)",
+    "t_in_idea_direction": 1.0080427119125428,
+    "cases": 209
+  }
+}

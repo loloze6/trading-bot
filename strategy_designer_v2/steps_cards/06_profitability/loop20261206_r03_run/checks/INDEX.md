@@ -1,4 +1,8 @@
+087-02.b2.e1_scaled-push-next-day-continuation_1d: not profitable enough [Sharpe 0.969; Sharpe minus holding's Sharpe 0.5435; Calmar 0.5692]
+087-02.b2.e2_push-atop-strong-run-continues_1d: not profitable enough [Sharpe 0.5652; Sharpe minus holding's Sharpe 0.1397; Calmar 0.4459]
 087-02.b2_scaled-rise-continues-five-days_1d: profitable enough [Sharpe 1.05; Sharpe minus holding's Sharpe 0.6241; Calmar 0.7682]
+087-02.b3_push-off-low-more-coins_1d: not profitable enough [Sharpe 0.5567; Sharpe minus holding's Sharpe 0.1312; Calmar 0.2579]
+103-01.b2_wide-range-day-3-day-rise_1d: not profitable enough [Sharpe 0.6234; Sharpe minus holding's Sharpe 0.1979; Calmar 0.4546]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not profitable enough [Sharpe 0.2645; Sharpe minus holding's Sharpe -0.161; Calmar 0.04653]
 110-02_recovery-completeness-graded-rise_1d: not profitable enough [Sharpe 0.7339; Sharpe minus holding's Sharpe 0.3085; Calmar 0.734]
 110-03_recovery-overshoot-graded-rise_1d: not profitable enough [Sharpe -0.3365; Sharpe minus holding's Sharpe -0.7619; Calmar -0.1375]

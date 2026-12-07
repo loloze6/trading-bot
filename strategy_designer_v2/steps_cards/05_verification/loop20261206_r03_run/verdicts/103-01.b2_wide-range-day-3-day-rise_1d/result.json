@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of in-regime excess 3-bar return on forecast (non-overlapping grid)",
+    "value": 0.0006292161775088435,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.5222143735572138
+    },
+    "threshold": "confirm if t >= 2 and the wide-down-day check passes; reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return of grid cases with forecast > 0 and close below prior close (> 0)",
+    "value": -0.0005772830239854213,
+    "passed": false
+  },
+  "counts": {
+    "in-regime grid cases": 1373,
+    "in-regime grid cases with forecast > 0": 509,
+    "wide down day cases": 247
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Situation read as raw range multiple > 0 (day wider than its 20-day mean range) on the long side, raw value recomputed from prices where not recorded; the coin's mean 3-bar return is the mean over every non-overlapping grid return of all its windows; the grid's first bar of a window has no prior close and is left out of the down-day check; all coins in the record are used; the plan's minimum counts lead to 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1568,
+    "in_regime": 1568,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.522 (not below 1), 247 cases (30 needed)",
+    "t_in_idea_direction": 1.5222143735572138,
+    "cases": 247
+  }
+}
