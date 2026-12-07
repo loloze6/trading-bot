@@ -3,7 +3,9 @@
 107-01.e2.e1_swing-scaled-calm-rise-continues_1d: confirmed (fit: exact) [main: 0.00395371; OLS slope t, day-clustered 2.1291; in-regime grid cases with forecast above 0 185, distinct days of those cases 97, in-regime grid cases (regression) 299, distinct days (regression) 133]
 107-01.e2_unusual-up-close-share_1d: inconclusive (fit: exact) [main: 0.00327131; OLS slope t (date-pooled) 1.52483; cases 299, distinct dates 133]
 107-01_up-day-share-continuation_1d: inconclusive (fit: adapted) [main: 0.00203909; OLS slope t 1.52849; grid cases in the regime 299, grid cases with a forecast above 0 185]
+107-02.e2.e1.e1_calm-rise-path-efficiency_1d: not observable (fit: exact) [main: -0.00184166; OLS slope t -1.22565; independent grid cases (distinct days) with forecast > 0 98, grid cases with forecast > 0 (coin-days) 170, distinct days in supporting regression 87]
 107-02.e2.e1_steady-up-closes-twenty-days_1d: inconclusive (fit: exact) [main: 0.12545; slope t, standard errors clustered by date 1.0243; grid cases in the regime 148, distinct dates 66, supporting grid bars with forecast above 0 73]
+107-02.e2.e2.e1_quiet-recent-swing-short-rise_1d: no effect (fit: adapted) [main: 0.000631636; OLS slope t 0.35867; grid cases in the regime 264, cases with a forecast above 0 222, regime days of the book 1228]
 107-02.e2.e2_quietest-calm-uptrend-rises_1d: no effect (fit: exact) [main: 0.00342497; OLS slope t 0.217124; cases 129]
 107-02.e2_recent-up-close-share-continuation_1d: no effect (fit: exact) [main: 0.000787274; slope t, day-clustered 0.532758; grid cases in the regime 299, days of the grid cases 133, grid cases with past 10-bar return 264]
 107-03.e1.e1_smooth-rise-above-own-past_1d: mismatch: the test does not match its plan (agreement 0.28315, regime 1) (fit: exact)

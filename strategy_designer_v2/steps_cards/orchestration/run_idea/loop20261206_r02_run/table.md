@@ -26,23 +26,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-02.e2.e2_quietest-calm-uptrend-rises | 107-02.e2_recent-up-close-share-continuation | plan | no effect (+0.22) | profitable enough | - | 7.c: 107-02.e2.e2.c1_quiet-weeks-calm-uptrend-rise, 107-02.e2.e2.c2_quiet-fortnight-short-rise; 7.e: 107-02.e2.e2.e1_quiet-recent-swing-short-rise | 1.46 | 12.2 |
 | 107-03.e1.e2_smooth-rise-ten-day-continuation | 107-03.e1_smooth-rise-beats-noise | plan | confirmed (+2.13) | profitable enough | - | - | 0.27 | 27.6 |
 | 107-03.e1.e3_very-smooth-climbers-lead | 107-03.e1_smooth-rise-beats-noise | plan | inconclusive (+1.76) | profitable enough | - | 7.b: 107-03.e1.e3.b1_smooth-climbers-more-coins; 7.e: 107-03.e1.e3.e1_swing-counted-calm-climb, 107-03.e1.e3.e2_smooth-climb-ten-day | 1.30 | 12.3 |
+| 107-02.e2.e1.e1_calm-rise-path-efficiency | 107-02.e2.e1_steady-up-closes-twenty-days | plan | not observable (-1.23) | profitable enough | - | 7.a: 107-02.e2.e1.e1.a1_path-efficiency-all-coins; 7.e: 107-02.e2.e1.e1.e1_calm-twenty-day-straightness, 107-02.e2.e1.e1.e2_straight-climb-week-continuation | 1.24 | 12.3 |
+| 107-02.e2.e2.e1_quiet-recent-swing-short-rise | 107-02.e2.e2_quietest-calm-uptrend-rises | plan | no effect (+0.36) | profitable enough | - | 7.c: 107-02.e2.e2.e1.c1_small-up-days-continue, 107-02.e2.e2.e1.c2_quiet-swing-established-coins; 7.e: 107-02.e2.e2.e1.e1_quiet-swing-month-rise, 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise | 1.10 | 11.9 |
+| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range | 107-03.e1.e1_smooth-rise-above-own-past | missing-components | - | - | - | - | 0.07 | 0.3 |
 
 ## Consumption
-22 ideas, 22.78 USD, 358.4 minutes in all.
+25 ideas, 25.20 USD, 382.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.54 | 11.5 |
-| step4_backtest | 0.00 | 196.3 |
-| step5_verdict | 4.41 | 14.9 |
-| step6_check | 0.00 | 0.9 |
-| chart_files | 0.00 | 0.4 |
+| step3_plan | 4.82 | 12.9 |
+| step4_backtest | 0.00 | 213.9 |
+| step5_verdict | 4.79 | 16.0 |
+| step6_check | 0.00 | 1.0 |
+| chart_files | 0.00 | 0.5 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.a | 0.49 | 1.1 |
-| step7_7.c | 1.75 | 4.4 |
+| step7_7.a | 0.97 | 2.0 |
+| step7_7.c | 2.16 | 5.5 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.b | 4.66 | 9.9 |
-| step7_7.e | 6.93 | 16.6 |
+| step7_7.e | 7.79 | 18.8 |
 | common_record | 0.00 | 85.9 |
 | similarity_check | 0.00 | 0.6 |
 | portfolio_update | 0.00 | 15.6 |
