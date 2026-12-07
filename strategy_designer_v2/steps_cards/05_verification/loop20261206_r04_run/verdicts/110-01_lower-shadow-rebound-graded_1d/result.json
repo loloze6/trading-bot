@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of excess 3-bar return on forecast",
+    "value": -0.4543815942310785,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.4543815942310785
+    },
+    "threshold": "confirm if slope t >= 2 with top-minus-bottom third > 0; reject if t <= -2; at least 100 dated cases"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 3-bar return",
+    "value": -0.009383433657662603,
+    "passed": false
+  },
+  "counts": {
+    "independent dated cases in the regime": 301,
+    "coin cases before date averaging": 889
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.454 (below 1), 301 cases (30 needed).",
+  "reading": "The situation is a bar with a lower shadow above 0 with a long forecast (regime left to the regime columns); cases are grid bars (positions 0, 3, 6, ... of each window) in falling agitated regime with a recorded post_pipeline_value, the coin's drift is its mean 3-bar return on the same grid over all its windows, cases of one date are averaged (excess and forecast), and the thirds are the lowest and highest floor(n/3) dated cases by averaged forecast.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2646,
+    "in_regime": 2646,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.454 (below 1), 301 cases (30 needed)",
+    "t_in_idea_direction": -0.4543815942310785,
+    "cases": 301
+  }
+}

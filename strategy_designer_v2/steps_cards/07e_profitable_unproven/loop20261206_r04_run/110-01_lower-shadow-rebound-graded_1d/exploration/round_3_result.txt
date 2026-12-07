@@ -1,0 +1,54 @@
+## regime periods per coin
+coin
+BTCUSD    5
+LTCUSD    4
+XRPUSD    4
+ZECUSD    3
+
+## period lengths
+count    16.000000
+mean     31.625000
+std      17.790915
+min       3.000000
+25%      16.500000
+50%      36.000000
+75%      44.250000
+max      60.000000
+
+## terciles excess fwd
+               low3_bps  mid_bps  top3_bps  t_top-low  slope_t_days   days  periods
+age|h1          -25.797    4.969    97.261      2.656         1.573  249.0     16.0
+age|h3          -17.031  -14.665   245.390      2.048         1.345   83.0     16.0
+age|h5          -93.202   84.734   453.824      2.494         1.272   49.0     16.0
+age|h10        -321.227  130.759   920.046      2.549         1.310   25.0     16.0
+below_run|h1     15.571   26.520    34.342      0.434           NaN  249.0     16.0
+below_run|h3     72.016   69.198    72.481      0.004           NaN   83.0     16.0
+below_run|h5    170.342  132.297   151.605     -0.090           NaN   49.0     16.0
+below_run|h10   231.840  244.907   289.900      0.111           NaN   25.0     16.0
+vratio|h1        66.392   36.089    30.902     -0.717        -0.679  211.0     15.0
+vratio|h3       158.136    4.316   160.091      0.013         0.748   70.0     15.0
+vratio|h5      -152.858  292.654   509.591      2.785         1.218   42.0     15.0
+vratio|h10     -216.909  953.387   505.123      1.577         0.479   21.0     15.0
+
+## age>=20 vs <20 by coin (h5 excess bps)
+          mean          size      
+old      False   True  False True 
+coin                              
+BTCUSD  0.0091  0.0322    17    15
+LTCUSD -0.0198  0.0548    16    17
+XRPUSD  0.0002  0.0042    15    10
+ZECUSD -0.0390  0.0892     7     6
+
+## age>=20 vs <20 by window (h5 excess)
+old   False   True 
+w                  
+w10 -0.0250  0.0625
+w11 -0.0746     NaN
+w13  0.0253  0.0491
+w14 -0.0397 -0.0044
+w17 -0.0227  0.0489
+w7   0.0754     NaN
+w8   0.0433     NaN
+
+## per-period corr(age, ret1): mean, n, share>0
+0.165, 14, 0.71
