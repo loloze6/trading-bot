@@ -48,7 +48,7 @@ master (checked: `diff` of the two JSON files, none).
 | `measure.py` | per strategy: the forecast on the bars it speaks (from `chart_bars.csv.gz`); the portfolio by rule 6 at 20 % a year: Sharpe, yearly (mean daily x 365, as topic 66), worst fall, each strategy's share of the risk | v8 as recorded: Sharpe 2.068, +41.4 %, worst fall 15.6 %: topic 66's row 0 |
 | `rules.py` | rebuilds both forecasts from the coins' closes with the components' own formulas, under four scalings | as configured, rebuilt = the record on every bar (56,609 and 338,935 bars; largest difference 0.005, the record's rounding) |
 | `rerun.py` | reruns 074-01's common record with the engine (step 4's own calls, unchanged), into a scratch folder | 074-01 as configured: `chart_bars.csv.gz` byte for byte the committed one |
-| `emulate.py`, `variants.py` | a record with a new forecast, without the engine (a 4h rerun takes hours here): each event's position scaled by new ÷ old | as configured, emulated: Sharpe 2.067 against 2.068; 074-01 at target 10: see below |
+| `emulate.py`, `variants.py` | a record with a new forecast, without the engine (a 4h rerun takes hours here): each event's position scaled by new ÷ old | as configured, emulated: Sharpe 2.067 against 2.068; 074-01 at target 10, emulated against the engine's rerun: Sharpe 2.050 against 2.051, worst fall 15.6 against 15.5 %, held position 0.64 against 0.63, its forecast the same on every statistic |
 | `elsewhere.py` | the rule "over the bars it speaks" on the 13 others, estimated from their recorded forecasts | on 092-01 (one component) 10.1 against `rules.py`'s exact 10.0; on 074-01 (two components) 10.1 against 8.6: off by up to about 1.5 where a forecast mixes components |
 
 The four scalings (each component, window 60, min_periods 20, cap 20):
@@ -83,7 +83,7 @@ about 0.5; the regime reads it only at 5 or more. 5 ÷ 0.5 x 10 = 100, capped at
 | both at target 10 (the literal standard) | 2.049 | +41.0 % | 14.8 % | 2.2 % | 12.7 % |
 | both 10 over the non-zero bars | 2.064 | +41.3 % | 14.8 % | 1.8 % | 12.8 % |
 | both 10 over the bars they speak | 2.059 | +41.2 % | 15.9 % | 1.5 % | 5.8 % |
-| 074-01 alone at target 10 (emulated) | 2.050 | +41.0 % | 15.6 % | 2.5 % | 8.1 % |
+| 074-01 alone at target 10 (engine rerun) | 2.051 | +41.0 % | 15.5 % | 2.5 % | 8.1 % |
 | 092-01 alone at target 10 (emulated) | 2.065 | +41.3 % | 14.8 % | 1.7 % | 12.8 % |
 
 All the differences are within 0.02 of Sharpe: noise. The only visible effect is 092-01's share of the risk: 8 % as
@@ -125,5 +125,5 @@ component cannot average 10 on the bars it speaks.
   Proposed as a topic card for the operator (not written here: outside this brief).
 
 **Untested:** whether the scale changes step 5's verdicts (its supporting check splits cases by forecast size: an
-on/off forecast has no halves); a 4h engine rerun of 092-01 (emulated, checked on 074-01); the rule's warm-up in the
+on/off forecast has no halves); a 4h engine rerun of 092-01 (emulated; the emulation checked against the engine on 074-01); the rule's warm-up in the
 engine.
