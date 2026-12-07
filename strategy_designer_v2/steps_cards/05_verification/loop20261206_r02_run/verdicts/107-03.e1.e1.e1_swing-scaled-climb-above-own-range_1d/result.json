@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return on forecast (rising calm, non-overlapping grid)",
+    "value": 0.00509418080058706,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.3189995325190287
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passing; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return on grid bars with forecast > 0",
+    "value": 0.034988643596914275,
+    "passed": true
+  },
+  "counts": {
+    "grid bars with forecast > 0": 125,
+    "grid bars in rising calm regime": 299
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return on forecast > 0 grid bars is above 0.",
+  "reading": "The grid is positions 0, 10, 20, ... of each window, and only grid bars with a full 10-bar forward return inside the window count. The coin's mean 10-bar return is taken over all its grid bars in all windows, whatever their regime. Slope and t come from one pooled OLS over all coins, using the rising calm grid bars and including those with forecast 0. Fewer than 30 forecast > 0 grid bars is reported as not observable, per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1273,
+    "in_regime": 1273,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (57 cases, None days)",
+    "main": 0.0029029310360170887,
+    "statistic": 1.3881613622142566,
+    "counts": {
+      "grid bars with forecast > 0": 57,
+      "grid bars in rising calm regime": 160
+    }
+  }
+}

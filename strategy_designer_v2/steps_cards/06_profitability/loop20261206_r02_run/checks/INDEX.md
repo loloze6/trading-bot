@@ -8,6 +8,7 @@
 107-02.e2.e2.e1_quiet-recent-swing-short-rise_1d: profitable enough [Sharpe 1.622; Sharpe minus holding's Sharpe 0.2969; Calmar 1.903]
 107-02.e2.e2_quietest-calm-uptrend-rises_1d: profitable enough [Sharpe 1.756; Sharpe minus holding's Sharpe 0.4367; Calmar 3.28]
 107-02.e2_recent-up-close-share-continuation_1d: profitable enough [Sharpe 1.867; Sharpe minus holding's Sharpe 0.2438; Calmar 3.983]
+107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d: profitable enough [Sharpe 1.678; Sharpe minus holding's Sharpe 0.05528; Calmar 2.233]
 107-03.e1.e1_smooth-rise-above-own-past_1d: profitable enough [Sharpe 2.118; Sharpe minus holding's Sharpe 0.495; Calmar 4.339]
 107-03.e1.e2_smooth-rise-ten-day-continuation_1d: profitable enough [Sharpe 1.858; Sharpe minus holding's Sharpe 0.2349; Calmar 2.981]
 107-03.e1.e3_very-smooth-climbers-lead_1d: profitable enough [Sharpe 2.085; Sharpe minus holding's Sharpe 0.4618; Calmar 4.857]

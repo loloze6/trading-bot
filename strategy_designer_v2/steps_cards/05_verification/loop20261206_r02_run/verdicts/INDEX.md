@@ -8,6 +8,7 @@
 107-02.e2.e2.e1_quiet-recent-swing-short-rise_1d: no effect (fit: adapted) [main: 0.000631636; OLS slope t 0.35867; grid cases in the regime 264, cases with a forecast above 0 222, regime days of the book 1228]
 107-02.e2.e2_quietest-calm-uptrend-rises_1d: no effect (fit: exact) [main: 0.00342497; OLS slope t 0.217124; cases 129]
 107-02.e2_recent-up-close-share-continuation_1d: no effect (fit: exact) [main: 0.000787274; slope t, day-clustered 0.532758; grid cases in the regime 299, days of the grid cases 133, grid cases with past 10-bar return 264]
+107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d: confirmed (fit: exact) [main: 0.00509418; OLS slope t 3.319; grid bars with forecast > 0 125, grid bars in rising calm regime 299]
 107-03.e1.e1_smooth-rise-above-own-past_1d: mismatch: the test does not match its plan (agreement 0.28315, regime 1) (fit: exact)
 107-03.e1.e2_smooth-rise-ten-day-continuation_1d: confirmed (fit: adapted) [main: 0.00395371; slope t (day-clustered) 2.1291; regime cases 299, regime cases with a positive forecast 185, distinct days of the positive-forecast cases 97, distinct days of the regime cases 133]
 107-03.e1.e3_very-smooth-climbers-lead_1d: inconclusive (fit: exact) [main: 0.0016983; t of slope, clustered by day 1.75861; grid cases with forecast above 0 375, distinct days 207]
