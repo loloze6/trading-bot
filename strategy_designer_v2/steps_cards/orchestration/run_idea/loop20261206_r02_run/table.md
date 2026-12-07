@@ -12,20 +12,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-01.e1_calm-swing-scaled-rise-continues | 107-01_up-day-share-continuation | plan | inconclusive (+1.97) | profitable enough | - | 7.b: 107-01.e1.b1_swing-scaled-rise-more-coins; 7.e: 107-01.e1.e1_calm-rise-near-recent-high | 0.92 | 11.8 |
 | 107-03.e1_smooth-rise-beats-noise | 107-03_unusual-up-day-share-rise | plan | inconclusive (+1.78) | profitable enough | - | 7.b: 107-03.e1.b1_smooth-rise-more-coins; 7.e: 107-03.e1.e1_smooth-rise-above-own-past, 107-03.e1.e2_smooth-rise-ten-day-continuation, 107-03.e1.e3_very-smooth-climbers-lead | 0.96 | 11.9 |
 | 110-02.e1_aged-ninety-day-high-clearance | 110-02_retested-peak-breakout-rise | missing-components | - | - | - | - | 0.08 | 0.4 |
+| 110-03.e1_shallow-climb-new-high | 110-03_steady-climb-peak-breakout | plan | no effect (+0.60) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 110-03.e1.c1_strong-run-new-high-continuation, 110-03.e1.c2_long-stood-level-clearance-rise | 1.08 | 11.7 |
+| 107-01.e2_unusual-up-close-share | 107-01_up-day-share-continuation | plan | inconclusive (+1.52) | profitable enough | - | 7.b: 107-01.e2.b1_unusual-up-share-all-coins; 7.e: 107-01.e2.e1_swing-scaled-calm-rise-continues | 1.46 | 12.4 |
 
 ## Consumption
-8 ideas, 8.20 USD, 73.6 minutes in all.
+10 ideas, 10.74 USD, 97.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.85 | 3.6 |
-| step4_backtest | 0.00 | 53.0 |
-| step5_verdict | 1.19 | 3.9 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 2.03 | 4.4 |
+| step4_backtest | 0.00 | 70.1 |
+| step5_verdict | 1.59 | 5.2 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.a | 0.49 | 0.9 |
-| step7_7.c | 0.00 | 0.1 |
+| step7_7.a | 0.49 | 1.0 |
+| step7_7.c | 0.76 | 1.8 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 1.60 | 3.5 |
-| step7_7.e | 3.07 | 8.2 |
+| step7_7.b | 2.36 | 5.2 |
+| step7_7.e | 3.50 | 9.3 |

@@ -308,3 +308,5 @@ loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxLowH
 loop20261203b_r09_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxVolumeFadeSpeed | built: ClimaxVolumeNormalisationSpeedComponent {"base_period": 20, "multiple": 2.0, "window": 4}
 loop20261203b_r09_run | 105-01_fresh-low-agitated-rebound_1d | BarsSinceLowComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30}
 loop20261203b_r09_run | 105-02_fresh-lowest-close-rebound_1d | BarsSinceLowestCloseComponent | built: BarsSinceLowComponent {"max_bars": 30, "period": 30, "source": "close"}
+loop20261206_r02_run | 110-01_old-peak-breakout-age-graded_1d | ClearedPeakAgeComponent | built: ClearedPeakAgeComponent {"period": 60}
+loop20261206_r02_run | 110-02.e1_aged-ninety-day-high-clearance_1d | ClearedHighAgeComponent | built: ClearedPeakAgeComponent {"age": "since", "period": 90}

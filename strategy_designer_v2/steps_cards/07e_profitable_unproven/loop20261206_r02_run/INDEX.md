@@ -1,4 +1,5 @@
 107-01.e1_calm-swing-scaled-rise-continues_1d: 1 ideas (2 explorations)
+107-01.e2_unusual-up-close-share_1d: 1 ideas (2 explorations)
 107-01_up-day-share-continuation_1d: 2 ideas (2 explorations)
 107-03.e1_smooth-rise-beats-noise_1d: 3 ideas (2 explorations)
 107-03_unusual-up-day-share-rise_1d: 2 ideas (2 explorations)
