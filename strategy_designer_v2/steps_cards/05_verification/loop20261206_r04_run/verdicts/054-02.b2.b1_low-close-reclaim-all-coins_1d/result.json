@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean unusual 5-day move (vs coin's mean 5-day return)",
+    "value": 0.004633369031465615,
+    "statistic": {
+      "name": "t of weighted mean, same-day cases pooled",
+      "value": 0.19664110125609538
+    },
+    "threshold": "confirm: > 0 with t >= 2 and supporting difference > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, forecast above minus below median (Welch)",
+    "value": -0.05121141360624506,
+    "passed": false
+  },
+  "counts": {
+    "cases": 41,
+    "distinct days": 31
+  },
+  "decided_by": "t between -2 and 2 (neither confirm nor reject rule met): inconclusive No effect (common/verdicts.md): t in the idea's direction +0.197 (below 1), 41 cases (30 needed).",
+  "reading": "situation recomputed per window as low below the minimum low of the 30 prior bars (bar t excluded) with close at or above it, long side; active bars in a window's first 30 rows cannot be verified and are left out of the agreement share; a case is a bar whose forecast is at least 2 points above the previous bar's (0 before a window's first bar), dropped if within 5 bars after the last kept case in the same window or if t+5 falls outside the window; the coin's drift is the mean of its non-overlapping 5-day returns over all windows; the t clusters the forecast-weighted deviations by calendar day; cases at the median forecast are in neither supporting group.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 72,
+    "in_regime": 72,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.197 (below 1), 41 cases (30 needed)",
+    "t_in_idea_direction": 0.19664110125609538,
+    "cases": 41
+  }
+}

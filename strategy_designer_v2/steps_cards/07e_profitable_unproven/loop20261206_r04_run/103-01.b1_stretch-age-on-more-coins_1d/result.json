@@ -1,0 +1,51 @@
+{
+  "line": "7.e",
+  "backtest": "103-01.b1_stretch-age-on-more-coins_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.4148873,
+  "findings": {
+    "F1": "On the 223 days of its regime in the explore half, the book earned 36.4 bps a day (t 2.04, Sharpe 2.61), while holding the same coins on the same coin-days earned 49.1 bps (Sharpe 2.35); 17.6 bps of the book's 36.4 come from the market's own rise (mean position 0.66 \u00d7 each coin's mean daily return), leaving about 18.8 bps for timing. The book's Sharpe edge over holding comes from holding less than the full coin, not from earning more per day.",
+    "F2": "The gain sits in one period and a few days. Window w17 (2021) holds 184 of the 406 regime coin-days and 0.95 of the 1.77 summed book return (54 %). BTC and LTC together carry 1.41 of the 1.77. The 20 best of the 406 coin-days carry 1.50 (85 %) and the best 10 carry 0.93 (53 %).",
+    "F3": "Graded by the stretch's age (days in the current falling agitated run, counted from the window's start), the 5-day excess return over the coin's drift is clearly ordered. The young tercile (mean age 6 days) has \u22121.61 % (t \u22120.97, 26 cases), the middle (age 20) +1.46 % (t 0.83, 26), and the old (age 39) +6.04 % (t 2.87, 27 cases); Spearman of age against the 5-day excess is 0.28 (p 0.013, 79 cases). The effect sits in the oldest third, which a median split (step 5's t 1.55) dilutes.",
+    "F4": "The age grading grows with the horizon. Spearman of age against the excess return is 0.14 at 1 day (p 0.005, 406 cases), 0.22 at 3 days (p 0.009, 135), 0.28 at 5 days (p 0.013, 79), 0.45 at 10 days (p 0.004, 39) and 0.48 at 20 days (p 0.037, 19). At 10 days the old tercile beats its drift by +9.7 % (t 2.45) against \u22124.4 % for the young.",
+    "F5": "Depth and recent path do not grade the rebound, as the brief claims. Against the 5-day excess, depth below the 90-day high has Spearman \u22120.04 (p 0.71), days since the 30-day low \u22120.14 (p 0.23) and the 20-day return \u22120.003 (p 0.98). At 10 days the three are \u22120.07, \u22120.12 and \u22120.05, none significant, while age gives 0.45.",
+    "F6": "Step 5's size reading (unusual move \u22120.54 %, t \u22120.49, 100 cases; total move +0.12 %, 0.4 times the 0.29 % cost of a trade) counts cases at rises of a standardised forecast. That forecast is high early in long runs as well, so the reading mixes young and old stretches. The old tercile's +6.04 % over 5 days (F3) is about 20 times the cost."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, agitated market, the more days a coin has spent in its current falling, agitated stretch, the larger its rise over the next 10 days.",
+      "consequence": "An old agitated decline is a reason to buy for a rebound that plays out over about two weeks, while a young one is a reason to stay out.",
+      "name": "stretch age ten day rebound",
+      "from": "F3, F4, F5, F6",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a falling, agitated market, the more days a coin has spent in its current falling, agitated stretch, the larger its rise over the next 20 days.",
+      "consequence": "The exhaustion of an aged agitated decline keeps paying over a month, so a long taken late in the stretch can be held well beyond a few days.",
+      "name": "stretch age twenty day rebound",
+      "from": "F3, F4, F5",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "103-01.b1.e1_stretch-age-ten-day-rebound",
+    "103-01.b1.e2_stretch-age-twenty-day-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -1,0 +1,43 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of older-half minus younger-half mean 5-bar excess return (split at median stretch_age)",
+    "value": 0.015998259770632607,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.554869676089655
+    },
+    "threshold": "confirm: t >= 2 and older-half mean excess > 0; reject: t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "older half mean excess 5-bar return > 0",
+    "value": 0.017295215181536306,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 365,
+    "older half cases": 182,
+    "younger half cases": 183,
+    "older half coins": 11,
+    "younger half coins": 12
+  },
+  "decided_by": "Welch t is between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with regime_trend 'falling', regime_agitation 'agitated' and forecast > 0; the older half is stretch_age raw strictly above the median and the younger half at or below it; the 3-coin minimum is applied to each half.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1902,
+    "in_regime": 1902,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.555 (not below 1), 182 cases (30 needed)",
+    "t_in_idea_direction": 1.554869676089655,
+    "cases": 182
+  }
+}

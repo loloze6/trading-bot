@@ -1,0 +1,60 @@
+## age column per coin
+BTCUSD    none
+LTCUSD    none
+XRPUSD    none
+ZECUSD    none
+
+## n cases; share age from record
+n            81.0
+share_rec     1.0
+
+## median age
+24.0
+
+## by age quartile
+        age      x3      x5     x10     x20   n
+q                                              
+q1   6.3333  0.0166 -0.0124 -0.0135 -0.0155  21
+q2  17.8500  0.0207 -0.0010  0.0102  0.1375  20
+q3  30.5000  0.0392  0.0533  0.0939  0.1894  20
+q4  49.1500  0.0312  0.0457  0.0594  0.0819  20
+
+## older-younger t by horizon
+3     0.92
+5     2.44
+10    1.68
+20    0.92
+
+## by coin
+     coin   n  mean_x5  old_x5  young_x5  n_old       t
+0  BTCUSD  33   0.0198  0.0382    0.0072     14  0.9672
+1  LTCUSD  34   0.0256  0.0525   -0.0109     20  1.8975
+2  XRPUSD   4   0.0343     NaN    0.0343      0     NaN
+3  ZECUSD  10  -0.0022  0.0602   -0.0646      5  2.0520
+
+## by year
+   year   n  old_x5  young_x5  n_old  old_x10  young_x10
+0  2018   6  0.0432    0.0752      2  -0.1025     0.1915
+1  2019  17  0.0742   -0.0101      7   0.0579     0.0273
+2  2020  21  0.0165    0.0102     12  -0.0044     0.0400
+3  2021  37  0.0583   -0.0260     18   0.1088    -0.0435
+
+## spearman
+age_x5       0.203
+age_x10      0.256
+age_x20      0.195
+dd60_x5      0.179
+past20_x5   -0.003
+age_dd60     0.746
+
+## age within depth halves
+     depth   n  old_x5  young_x5       t
+0     deep  36  0.0645   -0.0107  2.0019
+1  shallow  36  0.0572    0.0233  1.1548
+
+## older half mean, t
+x5_mean      0.0485
+x5_t         2.9271
+x10_mean     0.0635
+x10_t        3.0325
+n           39.0000
