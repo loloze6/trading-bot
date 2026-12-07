@@ -33,7 +33,9 @@ RISK = {**{c: "privacy" for c in "XMR ZEC DASH ZEN".split()},
         **{c: "exchange token" for c in "BNB CRO".split()},
         **{c: "exchange token (DEX)" for c in "HYPE ASTER".split()},
         **{c: "algorithmic stablecoin ecosystem" for c in ["LUNA2"]},
-        **{c: "stablecoin / tokenised gold (venue category)" for c in "USDT USDC PAXG XAUT".split()}}
+        **{c: "stablecoin (venue category)" for c in "USDT USDC".split()}}   # PAXG, XAUT: tokenised gold, un-flagged by the operator 2026-12-07
+# The operator's decision, 2026-12-07: these coins are excluded from the ranking.
+EXCLUDED = set("ZEC DASH XMR ZEN USDT USDC BNB LUNA2".split())
 
 
 def hold(url):
@@ -205,7 +207,8 @@ def main():
     df["ranked_input_ok"] = df.f2_pass & df[["slip250", "slip25", "spread", "sigma", "funding_year", "fee"]].notna().all(axis=1)
     df.to_csv(HERE / "inputs.csv")
 
-    cand = df[df.ranked_input_ok].index.tolist()
+    df["excluded_by_operator"] = df.coin.isin(EXCLUDED)
+    cand = df[df.ranked_input_ok & ~df.excluded_by_operator].index.tolist()
     ok_c = corr.reindex(index=cand, columns=cand)
     missing_pairs = int(ok_c.isna().sum().sum())
     fill = float(np.nanmedian(ok_c.to_numpy()[np.triu_indices(len(cand), 1)]))
@@ -251,7 +254,7 @@ def main():
                       "2_by_source": df[df.f2_pass].f2_source.value_counts().to_dict(),
                       "2_fail": int((~df.f2_pass).sum()),
                       "2_pass_but_missing_input": int((df.f2_pass & ~df.ranked_input_ok).sum()),
-                      "ranked": len(cand),
+                      "excluded_by_operator": int((df.ranked_input_ok & df.excluded_by_operator).sum()), "ranked": len(cand),
                       "3_covers_962_from_start": int(df[df.f2_pass].f3_covers_962.sum()), "3_no_hole_at_all_among_ranked": int((df.loc[cand].f3_holes == 0).sum()),
                       "3_with_hole_among_ranked": int((df.loc[cand].f3_holes > 0).sum()),
                       "4_risk_flagged_among_ranked": int((df.loc[cand].risk != "").sum()),
