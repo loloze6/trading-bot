@@ -161,3 +161,94 @@ choose).
   for some strategies; then the hand-set targets (or the default 10) helped or hurt them.
 - C. **The scale moves the portfolio**: a strategy whose average is far from 10 today (018-05 at 4.4, 030-03 at 5.0,
   077-01 at 15) takes a very different share of the risk at the same weight, and the portfolio's Sharpe moves.
+
+## How it was run
+- The 15 configs with the measured targets, their common records made again with `common_record.record_one`
+  unchanged (step 4 on the 25 portfolio coins, steps 5 and 6), by `f9_forecast_scale/rerun_v8.py --mode scalar`, into
+  scratch folders. All 15 on the engine: 3 here, 12 in three extra cloud sessions (branches f9-forecast-scale-s1 to
+  s3; the 1h and 4h strategies in coin shards, then assembled). Wall time about 2 hours 15 minutes (18:00 to 20:15
+  UTC); the helper machines ran a daily record in 15 to 18 minutes, 092-01 (4h) in 25, a 1h record in 42 to 63.
+- Each record's summary files are in `f9_forecast_scale/records/scalar/<id>/` (chart files, run.md, config, step 5
+  and step 6 files, result); the windows' files stayed on the machines that ran them.
+- **The proof** (option off): 074-01's common record rerun with the changed engine, every file identical to the
+  committed one (`proof.json`: chart files, 465 window metrics, step 5 and step 6 results).
+- **An error found and corrected during the run:** the first scalar multiplied every target by k. Three strategies
+  raise a component to a power after standardising it (`signed_power`, exponent 3: 030-03, 018-05, 011-01.b2), so
+  their forecast moved by about k cubed. Corrected (target x k^(1/3)); their three records made again. One step 5
+  change seen with the wrong target (011-01.b2 confirmed → inconclusive: more than half its cases at the cap, so its
+  supporting check's upper half was empty) disappeared with the right one.
+- `part2.py` reads the records before (committed) and after: per strategy, the portfolio at v8's weights, and today's
+  rules (`orchestration/combine/helper/update.py`, `select`) on v8's 122 candidates through a scratch mirror of the
+  records (nothing written in `orchestration/combine`). `part2.json`.
+
+## The measures
+**Per strategy** (forecast on the bars it speaks; step 5: status and its statistic; step 6: status):
+
+| Strategy | k | Average before → after | At the cap before → after | Step 5 before → after | Step 6 |
+|---|---|---|---|---|---|
+| 077-01.b1 | 0.67 | 15.0 → 11.0 | 26 % → 8 % | confirmed 2.42 → confirmed 2.42 | profitable enough, unchanged |
+| 074-01.b1.d2 (target 2.5) | 0.98 | 10.2 → 10.1 | 6 % → 5 % | confirmed 2.21 → 2.21 | not profitable enough, unchanged |
+| 026-04 (1h) | 0.91 | 11.0 → 10.5 | 28 % → 26 % | confirmed 5.52 → 5.49 | not profitable enough, unchanged |
+| 031-01.g1.g1.g1.g3 | 1.51 | 7.4 → 10.0 | 8 % → 17 % | confirmed 2.55 → 2.79 | not profitable enough, unchanged |
+| 067-02.b1.b1.d3 | 0.87 | 11.5 → 10.6 | 27 % → 21 % | confirmed 2.23 → 2.20 | profitable enough, unchanged |
+| 030-03 (…d1) | 3.28 | 5.0 → 9.8 | 3 % → 32 % | confirmed 4.93 → 3.29 | not profitable enough, unchanged |
+| 092-01.e1.e1.e1 (target 1) | 0.77 | 12.9 → 10.1 | 6 % → 1 % | confirmed 3.25 → 3.25 | profitable enough, unchanged |
+| 031-01.g1.g1.g2.g1.d1 | 1.00 | 10.0 → 10.0 | 19 % → 19 % | confirmed 5.71 → 5.70 | profitable enough, unchanged |
+| 031-01.g1 | 1.03 | 9.8 → 10.0 | 18 % → 19 % | confirmed 2.79 → 2.79 | not profitable enough, unchanged |
+| 032-01 (…d2) | 1.08 | 9.5 → 10.0 | 14 % → 17 % | confirmed 4.25 → 4.19 | profitable enough, unchanged |
+| 001-01 (…c1) | 1.02 | 9.9 → 10.0 | 15 % → 16 % | confirmed 7.53 → 7.00 | profitable enough, unchanged |
+| 018-05.b1 (1h) | 7.03 | 4.4 → 9.5 | 9 % → 33 % | confirmed 6.09 → 4.79 | profitable enough, unchanged |
+| 011-01.b2.b1.d1 | 1.11 | 9.3 → 10.0 | 13 % → 16 % | confirmed 4.89 → 4.89 | not profitable enough, unchanged |
+| 011-01.b2.b2…b1 | 1.08 | 9.7 → 10.0 | 32 % → 33 % | confirmed 5.28 → 5.35 | profitable enough, unchanged |
+| 026-03 (1h) | 1.02 | 9.8 → 9.95 | 4 % → 4 % | confirmed 5.70 → 5.67 | not profitable enough, unchanged |
+
+- **No verdict changes: 15 of 15 step 5 and 15 of 15 step 6 the same.**
+- The averages go from 4.4–15.0 to 9.5–11.0. Partly on/off today (at the cap on a quarter of their bars or more):
+  077-01 (26 %), 026-04 (28 %), 067-02 (27 %), 011-01.b2…b1 (32 %).
+- Where the scale rises a lot, the forecast reaches the cap more often and step 5's statistic falls (018-05 6.09 →
+  4.79, 030-03 4.93 → 3.29): bigger is less graded, not more right.
+
+**The portfolio, v8's books and weights, at 20 % a year:**
+
+| | Sharpe | Yearly | Worst fall | Largest shares of the risk |
+|---|---|---|---|---|
+| before (committed records) | **2.068** | +41.4 % | 15.6 % | 001-01 24 %, 018-05 20 %, 032-01 15 % |
+| after (measured scalar) | **1.943** | +38.9 % | 15.2 % | 018-05 27 %, 001-01 21 %, 032-01 14 % |
+
+**Today's rules on v8's 122 candidates** (the 15 records before or after; the other 107 unchanged; today's rules
+admit 16 books on the committed records, not v8's 15: rule 2 changed after v8):
+
+| | Books | Sharpe | Yearly | Worst fall | Change |
+|---|---|---|---|---|---|
+| before | 16 | 2.006 | +40.1 % | 16.8 % | |
+| after | 16 | 1.962 | +39.2 % | 14.3 % | 018-05 out (rule 4: now related to 001-01 in a shared box); 031-01.g1.d1 (rebound grows with volatility) in |
+
+074-01 and 092-01 keep their place and weight (0.2 and 0.0909) before and after.
+
+## Reading: which outcome happened
+**A for the verdicts, C for the portfolio.** The scale decides no verdict (A): all 30 step 5 and step 6 answers stay
+the same. It moves the portfolio (C), but not by the two hand-set targets: 074-01 and 092-01 barely change (k 0.98
+and 0.77), keep their verdicts, their place and their weight. What moves it is the default target 10 on 018-05 (an
+average of 4.4 today because its plunge component is cubed: a dead zone). Brought to 10, 018-05 takes 27 % of the
+risk at the same weight, and the portfolio loses 0.13 of Sharpe at v8's weights, 0.04 when the rules choose again
+(018-05 then leaves, related to 001-01).
+
+**The operator's question: did the hand-set targets help these strategies pass step 5 or 6, or win their place?
+No.** With their targets replaced by the measured ones, 074-01 and 092-01 are confirmed by step 5 with the same
+statistic (2.21, 3.25), get the same step 6 answer, and today's rules choose them at the same weight. What a scale
+did decide was elsewhere: 018-05's small forecast (the default target with a cube) kept it unrelated to 001-01 and
+gave v8 its better Sharpe.
+
+## Recommendation
+**Keep v8 on its current records; use the measured scalar only to replace step 3's guessed targets in new plans.**
+- For the research, the measured scalar is safe and removes the guesses (73 configs): it changed no verdict on 15
+  strategies.
+- For the portfolio, a strategy's scale acts as a second weight. Bringing every scale to 10 moved risk to 018-05 and
+  lowered the Sharpe (2.07 → 1.94 at v8's weights). How much risk each strategy should carry is the weights'
+  question (rule 5, topic 66), and topic 66 found that giving rare or small strategies more money loses at equal
+  risk. Changing the scale of the portfolio's strategies should go through that question, not through this one.
+- Not to merge now: the speaking option (built, proven off, not used); the measured scalar in step 3's code (a new
+  build: the operator's go).
+
+**Untested:** the measured scalar on the unseen dates (the unseen test) and on the 107 other candidates; a scalar
+re-estimated as records grow (it is fixed here, from the research's own records).
