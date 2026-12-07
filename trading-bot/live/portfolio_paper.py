@@ -113,7 +113,8 @@ class PaperRun:
         info = {"mode": self.mode, "launched_utc": str(now), "commit": _commit(),
                 "cutoffs": {s.bar: str(self.cutoffs[s.name]) for s in self.p.strategies},
                 "instances": len(self.instances), "steps": {c: self.steps[c] for c in self.p.coins},
-                "warm_up_bars": {f"{s.name}/{c}": 2 * required[s.name] for s in self.p.strategies for c in self.p.coins}}
+                "warm_up_bars": {f"{s.name}/{c}": 2 * required[s.name] for s in self.p.strategies for c in self.p.coins},
+                **self.p.sizing_record()}
         (self.dir / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
         account = self.read_account()
         self._set_scales(now, account["total"])           # at once, not waiting for 00:00 (02_stop_restart.md)
@@ -161,7 +162,7 @@ class PaperRun:
 
     def _set_scales(self, h, total):
         for u in self.instances:
-            self.scales[id(u)] = pf.scale(u.strategy.weight, total, self.p.n_coins, u.value, self.p.size)
+            self.scales[id(u)] = pf.scale(u.strategy.weight, total, self.p.n_coins, u.value, self.p.multiplier(u.coin))
             self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
                         [h, total, u.strategy.name, u.coin, u.value, self.scales[id(u)]])
 
@@ -241,7 +242,7 @@ class PaperRun:
         sent = "sent" if self.mode == "live" else "not sent"
         title = "Live run" if self.mode == "live" else "Paper run"
         lines = [f"# {title} {self.run_dir.name} (orders computed, {sent})", "",
-                 f"- Portfolio: {len(self.p.strategies)} strategies on {self.p.n_coins} coins; size {self.p.size:g}; "
+                 f"- Portfolio: {len(self.p.strategies)} strategies on {self.p.n_coins} coins; {self.p.sizing_line()}; "
                  f"{len(self.instances)} instances",
                  f"- Session: {self.dir.name}, launched {self.launched} UTC",
                  f"- Cycles: {self.cycles}; last hour: {h}",

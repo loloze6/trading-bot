@@ -224,7 +224,7 @@ class Start:
     def set_scales(self, h):
         total = self.account.total(self.marks)
         for inst in self.instances:
-            self.scales[id(inst)] = pf.scale(inst.strategy.weight, total, self.p.n_coins, inst.value, self.p.size)
+            self.scales[id(inst)] = pf.scale(inst.strategy.weight, total, self.p.n_coins, inst.value, self.p.multiplier(inst.coin))
             self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
                         [h, total, inst.strategy.name, inst.coin, inst.value, self.scales[id(inst)]])
 
@@ -327,7 +327,7 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
                 "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "total_at_start": account.total(st.marks),
                 "instances": len(st.slots), "steps": {c: steps[c] for c in p.coins},
-                "warm_up_bars": {k: 2 * v for k, v in st.required.items()}}
+                "warm_up_bars": {k: 2 * v for k, v in st.required.items()}, **p.sizing_record()}
         (session / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
         st.run(workers)
         total = account.total(st.marks)
@@ -337,7 +337,7 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
             tripped = st.tripped
             break
     (run_dir / "summary.md").write_text(
-        f"# Portfolio run {name} (mode backtest)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; size {p.size:g}\n"
+        f"# Portfolio run {name} (mode backtest)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; {p.sizing_line()}\n"
         f"- Bars: {bars}; period: {period} ({windows}); start value: {start_value}\n\n"
         "| Start | Session | Instances | Total at its end |\n|---|---|---|---|\n" + "\n".join(summary) + "\n"
         + _stopped_line(tripped), encoding="utf-8")
@@ -390,12 +390,12 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
     info = {"mode": "mock", "window": f"last {int(days)} days", "days": int(days), "cutoff": str(cutoff), "end": str(end), "commit": _commit(),
             "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "total_at_start": float(start_value), "instances": len(st.slots), "steps": {c: steps[c] for c in p.coins},
-            "warm_up_bars": {k: 2 * v for k, v in st.required.items()}}
+            "warm_up_bars": {k: 2 * v for k, v in st.required.items()}, **p.sizing_record()}
     (session / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
     st.run(workers)
     total = account.total(st.marks)
     (run_dir / "summary.md").write_text(
-        f"# Portfolio run {name} (mode mock)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; size {p.size:g}\n"
+        f"# Portfolio run {name} (mode mock)\n\n- Portfolio: {len(p.strategies)} strategies on {p.n_coins} coins; {p.sizing_line()}\n"
         f"- Period: the last {days} completed days; start value: {start_value}\n- Instances: {len(st.instances)}\n"
         f"- Total at the end: {total:.2f}\n" + _stopped_line(st.tripped), encoding="utf-8")
     return run_dir

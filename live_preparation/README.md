@@ -33,6 +33,7 @@ report (`02_report.md`) closes a session.
 | `02_build.md`, `02_report.md` | stage 2's build with its proofs; the session's report | records |
 | `03_bot_parameters.md` | stage 3: the mechanisms that let the bot be set (size, safety stop, `live` mode); clean-up; values measured for later | built 2026-12-04 |
 | `03_size.md` | one number multiplying every position | built 2026-12-04, proof in the card |
+| `03_coin_scaling.md` | each coin's money at a set daily volatility, then one correlation factor; a switch back to the size alone | built 2026-12-07 (operator's go), proof in the card; not merged |
 | `03_operations.md` | what the bot does in every operational case | agreed, built 2026-12-04 (except `live` and hosting) |
 | `03_safety_stop.md` | close everything at a fall from the highest value; `SIGTERM`; one process per run | built 2026-12-04, proof in the card |
 | `03_live_mode.md` | orders sent to Kraken | built 2026-12-04, tested on a fake Kraken |
@@ -44,4 +45,4 @@ report (`02_report.md`) closes a session.
 |---|---|
 | `funding/` | stage 1's scripts, fetched data and outputs |
 | `parameters/` | stage 3's measurements for later values (coin sets, rounding by account size, Kraken's steps on 2026-12-03) |
-| `size_proof/`, `safety_stop_proof/` | each mechanism's proof: the run and the comparison |
+| `size_proof/`, `safety_stop_proof/`, `coin_scaling_proof/` | each mechanism's proof: the run and the comparison |

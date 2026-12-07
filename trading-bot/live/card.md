@@ -17,7 +17,7 @@ each mode be trusted before the next one adds a real piece?**
 ## Input
 - A portfolio folder: `portfolio.json` (the coins, the strategies with their bar size and weight, the size) and the
   research's strategy configs, unchanged (`live_preparation/02_portfolio_config.md`, `03_size.md`); optionally the
-  stop fall (`03_safety_stop.md`). Written from a
+  stop fall (`03_safety_stop.md`) and the coin scaling block (`03_coin_scaling.md`). Written from a
   research version by `live/tools/portfolio_from_research.py`.
 - The mode and the run's name, at launch.
 - Prices: the research's files (`backtest`) or Kraken Futures' completed hourly candles (`mock`, `paper`, `live`).
@@ -32,7 +32,7 @@ account's real positions.
    account (its record). Above, the portfolio, which only adds.
 2. **The slice and the weight:** each coin gets the account ÷ N; each strategy a fixed part of it, its weight.
 3. **One target per coin:** each record's holding × a scale set daily at 00:00 UTC (size × weight × account ÷ N ÷ the
-   record's value), added per coin: the research's rule 6 written as a position.
+   record's value; × the coin's scalar × the correlation factor when coin scaling is on), added per coin: the research's rule 6 written as a position.
 4. **One market order per coin, every hour:** target − position, rounded to Kraken's step; self-correcting at the
    next hour.
 5. **A stop closes everything; a start begins flat** (`02_stop_restart.md`); what happens in every operational case:
@@ -96,6 +96,7 @@ The operator, from each run's `summary.md` and the build's proofs.
 | `mock` | replay identical | done (2026-12-03) |
 | `paper` | a 10-day simulated run replays identically; a real run reads the account | offline done; real run: stage 4 (key and host) |
 | size | runs without it identical; at 0.5 every target half | done (2026-12-04, `03_size.md`) |
+| coin scaling | absent or off: files identical to master; on: the same records, each coin's scale × its scalar × the factor | built 2026-12-07, `03_coin_scaling.md` (proof); not merged |
 | safety stop, operational cases | it trips at its fall and the run cannot restart; without it, files identical; `SIGTERM` a clean stop; a second process refused | `03_safety_stop.md` (proof), `03_operations.md` |
 | `live` | `03_live_mode.md`'s tests with a fake Kraken; first real orders at stage 6 | built and tested on a fake Kraken (2026-12-04) |
 
