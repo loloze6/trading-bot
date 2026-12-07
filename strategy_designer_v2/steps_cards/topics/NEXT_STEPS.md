@@ -209,6 +209,7 @@ overlap), 10 (backfilling informative measures), topic 45 and topic 08 closed be
 | T56 | [Choppy markets, why no strategy pays](56_choppy-markets-why-no-strategy-pays.md) | the search (line C3) |
 | T63 | [A book admitted or dropped by the sign of a tiny return](63_admitted-by-the-sign-of-a-tiny-return.md) | the portfolio's rule 2: line A28 (DECIDE) |
 | T64 | [Merging the index files record by record](64_merging-index-files-record-by-record.md) | night_merge: built 2026-12-06 (rule 9) |
+| T67 | [Do weak forecasts pay?](67_do-weak-forecasts-pay.md) | strategies' forecasts, sizing (topic 66): the forecast analyzer, the portfolio's files, then a dead zone; parked by the operator |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
 | # | Topic | Status |
