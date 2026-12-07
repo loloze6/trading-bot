@@ -1,35 +1,35 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 22.96 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 26.56 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 104-01.b1.b1.e1_close-high-in-three-day-range | 7.e | 4 | 0.7176 | 0.1435 | candidate |
-| 2 | 104-01.b1.b1.e2_range-scaled-three-day-rise-continues | 7.e | 4 | 0.7176 | 0.1435 | candidate |
-| 3 | 104-02.d1.b1_stretch-near-low-more-coins | 7.b | 3 | 0.2384 | 0.0596 | candidate |
-| 4 | 104-03.b1.b1_wide-up-stretch-more-coins | 7.b | 3 | 0.2384 | 0.0596 | candidate |
-| 5 | 087-02.b3.b2_btc-push-off-low-continues | 7.b | 3 | 0.2384 | 0.0596 | candidate |
-| 6 | 103-01.b2.b2_widest-days-rise-three-days | 7.b | 3 | 0.2384 | 0.0596 | candidate |
-| 7 | 103-02.d2.b2_wide-day-rises-three-days | 7.b | 3 | 0.2384 | 0.0596 | candidate |
-| 8 | 088-01_wide-up-day-range-continues | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
-| 9 | 111-01_short-lower-shadow-share-rise | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
-| 10 | 064-02_rising-agitated-volume-growth-stalls | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
-| 11 | 088-02_up-day-range-ratio-continues | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
-| 12 | 111-02_shallow-dip-below-body-rise | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
-| 13 | 110-01.a1_fast-recovery-all-coins | 7.a | 1 | 0.1111 | 0.0556 | candidate |
-| 14 | 087-02.b2.e1.b1_scaled-push-more-coins | 7.b | 4 | 0.2384 | 0.0477 | candidate |
-| 15 | 104-01.b1.b1.b1_signed-stretch-more-coins | 7.b | 4 | 0.2384 | 0.0477 | candidate |
-| 16 | 062-01.g1_agitated-uptrend-volume-dry-up | 7.g | 2 | 0.1421 | 0.0474 | candidate |
-| 17 | 087-01.g1_raw-swing-unit-push-continuation | 7.g | 2 | 0.1421 | 0.0474 | candidate |
-| 18 | 103-01.g1_quiet-coin-in-agitated-uptrend | 7.g | 2 | 0.1421 | 0.0474 | candidate |
-| 19 | 103-02.d1.e1.d1.d1_wide-day-near-20-day-high | 7.d | 5 | 0.2841 | 0.0473 | candidate |
-| 20 | 104-03.g1_wide-three-day-rise-continuation | 7.g | 2 | 0.1421 | 0.0474 | candidate |
-| 21 | 104-04.g1_agitated-uptrend-volume-burst-continuation | 7.g | 2 | 0.1421 | 0.0474 | candidate |
-| 22 | 103-02.d1.e1.d1.d2_wide-day-only-after-rise | 7.d | 5 | 0.2841 | 0.0473 | candidate |
-| 23 | 112-01_swing-scaled-week-push-rise | 7.g discovery | 3 | 0.168 | 0.042 | candidate |
-| 24 | 112-02_scaled-week-delayed-rise | 7.g discovery | 3 | 0.168 | 0.042 | candidate |
-| 25 | 103-02.d1.b1.e1.b1_strong-close-continues-more-coins | 7.b | 5 | 0.2384 | 0.0397 | candidate |
-| 26 | 103-02.d1.e1.d2.b1_wide-day-trend-more-coins | 7.b | 5 | 0.2384 | 0.0397 | candidate |
+| 1 | 103-02.d2.b1_wide-day-near-high-more-coins | 7.b | 3 | 0.2384 | 0.0596 | candidate |
+| 2 | 104-02.d1.b1_stretch-near-low-more-coins | 7.b | 3 | 0.2384 | 0.0596 | candidate |
+| 3 | 104-03.b1.b1_wide-up-stretch-more-coins | 7.b | 3 | 0.2384 | 0.0596 | candidate |
+| 4 | 087-02.b3.b2_btc-push-off-low-continues | 7.b | 3 | 0.2384 | 0.0596 | candidate |
+| 5 | 103-01.b2.b2_widest-days-rise-three-days | 7.b | 3 | 0.2384 | 0.0596 | candidate |
+| 6 | 103-02.d2.b2_wide-day-rises-three-days | 7.b | 3 | 0.2384 | 0.0596 | candidate |
+| 7 | 088-01_wide-up-day-range-continues | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
+| 8 | 111-01_short-lower-shadow-share-rise | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
+| 9 | 064-02_rising-agitated-volume-growth-stalls | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
+| 10 | 088-02_up-day-range-ratio-continues | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
+| 11 | 111-02_shallow-dip-below-body-rise | 7.g discovery | 2 | 0.168 | 0.056 | candidate |
+| 12 | 110-01.a1_fast-recovery-all-coins | 7.a | 1 | 0.1111 | 0.0556 | candidate |
+| 13 | 087-02.b2.e1.b1_scaled-push-more-coins | 7.b | 4 | 0.2384 | 0.0477 | candidate |
+| 14 | 104-01.b1.b1.b1_signed-stretch-more-coins | 7.b | 4 | 0.2384 | 0.0477 | candidate |
+| 15 | 062-01.g1_agitated-uptrend-volume-dry-up | 7.g | 2 | 0.1421 | 0.0474 | candidate |
+| 16 | 087-01.g1_raw-swing-unit-push-continuation | 7.g | 2 | 0.1421 | 0.0474 | candidate |
+| 17 | 103-01.g1_quiet-coin-in-agitated-uptrend | 7.g | 2 | 0.1421 | 0.0474 | candidate |
+| 18 | 103-02.d1.e1.d1.d1_wide-day-near-20-day-high | 7.d | 5 | 0.2841 | 0.0473 | candidate |
+| 19 | 104-03.g1_wide-three-day-rise-continuation | 7.g | 2 | 0.1421 | 0.0474 | candidate |
+| 20 | 104-04.g1_agitated-uptrend-volume-burst-continuation | 7.g | 2 | 0.1421 | 0.0474 | candidate |
+| 21 | 103-02.d1.e1.d1.d2_wide-day-only-after-rise | 7.d | 5 | 0.2841 | 0.0473 | candidate |
+| 22 | 112-01_swing-scaled-week-push-rise | 7.g discovery | 3 | 0.168 | 0.042 | candidate |
+| 23 | 112-02_scaled-week-delayed-rise | 7.g discovery | 3 | 0.168 | 0.042 | candidate |
+| 24 | 103-02.d1.b1.e1.b1_strong-close-continues-more-coins | 7.b | 5 | 0.2384 | 0.0397 | candidate |
+| 25 | 103-02.d1.e1.d2.b1_wide-day-trend-more-coins | 7.b | 5 | 0.2384 | 0.0397 | candidate |
+| 26 | 104-01.b1.b1.e2.b1_range-scaled-rise-all-coins | 7.b | 5 | 0.2384 | 0.0397 | candidate |
 | 27 | 102-01.c1_shallow-pullbacks-rise-more | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 28 | 102-02.c1_near-high-strength-keeps-rising | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 29 | 107-03.c1_shadow-within-fresh-run-up | 7.c | 1 | 0.0714 | 0.0357 | candidate |
@@ -66,6 +66,9 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 60 | 087-02.b3.b1.c1_short-push-continues-ten-days | 7.c | 4 | 0.0714 | 0.0143 | candidate |
 | 61 | 103-02.d1.b1.c1_narrow-up-day-continues | 7.c | 4 | 0.0714 | 0.0143 | candidate |
 | 62 | 103-02.d1.b1.c2_narrow-day-uptrend-rise | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 63 | 104-01.b1.b1.e1.c1_range-extreme-close-lifts | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 64 | 104-01.b1.b1.e1.c2_high-close-in-tight-range | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 65 | 104-01.b1.b1.e1.c3_high-close-ten-day-range | 7.c | 5 | 0.0714 | 0.0119 | candidate |
 | - | 110-01_fast-recovery-speed-rise | step 2 | 0 | 0.2328 | 0.2328 | tested: step 5 not observable (+0.78); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day) |
 | - | 110-02_recovery-completeness-graded-rise | step 2 | 0 | 0.2328 | 0.2328 | tested: step 5 mismatch; step 6 not profitable enough (failed: Calmar) |
 | - | 110-03_recovery-overshoot-graded-rise | step 2 | 0 | 0.2328 | 0.2328 | tested: step 5 not observable (-4.68); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day) |
@@ -75,14 +78,15 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 087-02.b2_scaled-rise-continues-five-days | 7.b | 2 | 0.2384 | 0.0795 | tested: step 5 no effect (+0.97); step 6 profitable enough |
 | - | 087-02.b3_push-off-low-more-coins | 7.b | 2 | 0.2384 | 0.0795 | tested: step 5 inconclusive (+1.01); step 6 not profitable enough (failed: Calmar) |
 | - | 103-01.b2_wide-range-day-3-day-rise | 7.b | 2 | 0.2384 | 0.0795 | tested: step 5 inconclusive (+1.52); step 6 not profitable enough (failed: Calmar) |
-| - | 087-02.b2.e1_scaled-push-next-day-continuation | 7.e | 3 | 0.7176 | 0.1794 | tested: step 5 inconclusive (+1.90); step 6 not profitable enough (failed: Calmar) |
-| - | 087-02.b2.e2_push-atop-strong-run-continues | 7.e | 3 | 0.7176 | 0.1794 | tested: step 5 no effect (+0.95); step 6 not profitable enough (failed: Calmar) |
+| - | 087-02.b2.e1_scaled-push-next-day-continuation | 7.e | 3 | 0.7093 | 0.1773 | tested: step 5 inconclusive (+1.90); step 6 not profitable enough (failed: Calmar) |
+| - | 087-02.b2.e2_push-atop-strong-run-continues | 7.e | 3 | 0.7093 | 0.1773 | tested: step 5 no effect (+0.95); step 6 not profitable enough (failed: Calmar) |
 | - | 087-02.b3.b1_moderate-push-off-low-continues | 7.b | 3 | 0.2384 | 0.0596 | tested: step 5 no effect (+0.37); step 6 not profitable enough (failed: Calmar) |
 | - | 103-01.b2.b1_wide-day-rise-more-coins | 7.b | 3 | 0.2384 | 0.0596 | tested: step 5 inconclusive (+1.04); step 6 not profitable enough (failed: Calmar) |
 | - | 103-02.d1.b1_wide-day-uptrend-more-coins | 7.b | 3 | 0.2384 | 0.0596 | tested: step 5 no effect (-0.55); step 6 profitable enough |
-| - | 103-02.d2.b1_wide-day-near-high-more-coins | 7.b | 3 | 0.2384 | 0.0596 | tested: step 5 -; step 6 - |
 | - | 104-01.b1.b1_signed-three-day-range-stretch | 7.b | 3 | 0.2384 | 0.0596 | tested: step 5 inconclusive (+1.84); step 6 profitable enough |
 | - | 107-01.b1.b1_red-day-lower-shadow-rebound | 7.b | 2 | 0.2384 | 0.0795 | tested: step 5 no effect (+0.18); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
-| - | 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues | 7.e | 4 | 0.7176 | 0.1435 | tested: step 5 inconclusive (+1.61); step 6 not profitable enough (failed: Calmar) |
+| - | 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues | 7.e | 4 | 0.7093 | 0.1419 | tested: step 5 inconclusive (+1.61); step 6 not profitable enough (failed: Calmar) |
+| - | 104-01.b1.b1.e1_close-high-in-three-day-range | 7.e | 4 | 0.7093 | 0.1419 | tested: step 5 no effect (+0.69); step 6 not profitable enough (failed: Calmar) |
+| - | 104-01.b1.b1.e2_range-scaled-three-day-rise-continues | 7.e | 4 | 0.7093 | 0.1419 | tested: step 5 inconclusive (+1.23); step 6 not profitable enough (failed: Calmar) |
 | - | 062-02.g1_agitated-uptrend-volume-dry-up | 7.g | 2 | 0.1421 | 0.0474 | duplicate of 062-01.g1_agitated-uptrend-volume-dry-up |
-| - | 087-01.b1.e1_scaled-burst-five-day-continuation | 7.e | 3 | 0.7176 | 0.1794 | duplicate of 087-01.b1.c1_scaled-push-continues-five-days |
+| - | 087-01.b1.e1_scaled-burst-five-day-continuation | 7.e | 3 | 0.7093 | 0.1773 | duplicate of 087-01.b1.c1_scaled-push-continues-five-days |

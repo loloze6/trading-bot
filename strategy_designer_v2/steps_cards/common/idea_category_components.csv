@@ -166,3 +166,4 @@ ClimaxLowHoldMarginComponent,0,0,price + volume,,level,by sign,+1,,,support and 
 ClimaxVolumeNormalisationSpeedComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"1 / (1 + bars from the recent volume climax until a bar's volume is at or under its prior 20-bar mean), 0 while not yet back"
 BarsSinceLowComponent,0,0,price,,break,by sign,-1,,,breakout,one rule,"bars since the lowest low of the last period bars, counted down from max_bars: largest on a fresh period-bar low"
 RecoverySpeedAfterSharpFallComponent,0,0,price,,move,by sign,+1,,,,several rules combined,"depth of the most recent sharp one-bar fall in prior-swing units, divided by the bars taken for the close to regain the pre-fall close; 0 until regained"
+RangeInUsualMovesTimesHighProximityComponent,0,0,price,,agitation,none (no direction),0,,,,several rules combined,"the day's high-low range in usual 20-day one-bar moves, times 1 / (1 + percent distance below the 20-day closing high)"

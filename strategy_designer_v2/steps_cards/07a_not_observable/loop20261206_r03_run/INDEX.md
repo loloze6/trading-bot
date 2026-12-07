@@ -11,6 +11,7 @@
 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 104-01.b1.b1.e1_close-high-in-three-day-range_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+104-01.b1.b1.e2_range-scaled-three-day-rise-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 104-01.b1.b1_signed-three-day-range-stretch_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01_fast-recovery-speed-rise_1d: 1 ideas (2 explorations)

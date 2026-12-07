@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-day forward return minus holding on the forecast, non-overlapping 3-bar grid, rising agitated bars",
+    "value": 0.0007298056825494726,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.226630238867351
+    },
+    "threshold": "confirm: t >= 2 with supporting check passed; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 3-day excess return over holding on grid cases with forecast > 0",
+    "value": 0.004274506912936656,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 707,
+    "grid cases in the regime": 1373,
+    "windows with grid cases in the regime": 27,
+    "days with grid cases in the regime": 591
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Holding is each coin's mean 3-day return over the non-overlapping grid of all its windows (all regimes); 'cases on the same day summed into one' is read as a day-clustered (sandwich) standard error of the slope with each day's score contributions summed; grid cases need a forecast and a forward return inside the window; the supporting check and all counts use in-regime grid cases; windows are counted by distinct window label.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.227 (not below 1), 27 cases (30 needed)",
+    "t_in_idea_direction": 1.226630238867351,
+    "cases": 27
+  }
+}

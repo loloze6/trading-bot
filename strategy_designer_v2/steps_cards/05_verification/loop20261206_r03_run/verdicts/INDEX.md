@@ -11,6 +11,7 @@
 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: inconclusive (fit: exact) [main: 0.000894203; day-clustered OLS slope t 1.60653; grid bars with forecast above 0 684, distinct days 359, regime grid bars 1373]
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: no effect (fit: exact) [main: -0.00101777; OLS slope t, clustered by day -0.552822; non-overlapping cases in the condition 470, down-close cases 203, days with cases 223]
 104-01.b1.b1.e1_close-high-in-three-day-range_1d: no effect (fit: exact) [main: 0.000260544; slope t (day-clustered) 0.692616; non-overlapping in-regime cases 1373, distinct days 591]
+104-01.b1.b1.e2_range-scaled-three-day-rise-continues_1d: inconclusive (fit: exact) [main: 0.000729806; slope t, day-clustered 1.22663; grid cases with forecast > 0 707, grid cases in the regime 1373, windows with grid cases in the regime 27, days with grid cases in the regime 591]
 104-01.b1.b1_signed-three-day-range-stretch_1d: inconclusive (fit: adapted) [main: 0.0020338; t of slope, day-clustered errors 1.83809; grid cases with forecast > 0 444, distinct days of grid cases with forecast > 0 210, in-regime grid cases 817]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: no effect (fit: exact) [main: 0.000823857; t of the mean, cases of one day summed 0.18224; cases 1080, distinct days 631]
 110-01_fast-recovery-speed-rise_1d: not observable (fit: adapted) [main: 0.0182191; t of the mean, cases of one day summed 0.784462; cases 28, cases on distinct days 27, active_bars 92]

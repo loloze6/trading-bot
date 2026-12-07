@@ -23,20 +23,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d2.b1_wide-day-near-high-more-coins | 103-02.d2_wide-day-near-recent-high | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 104-01.b1.b1_signed-three-day-range-stretch | 104-01.b1_wide-three-day-range-more-coins | plan | inconclusive (+1.84) | profitable enough | - | 7.b: 104-01.b1.b1.b1_signed-stretch-more-coins; 7.e: 104-01.b1.b1.e1_close-high-in-three-day-range, 104-01.b1.b1.e2_range-scaled-three-day-rise-continues; 7.g: no ideas: The brief's own width effect is not graded in the bars (F1–F3), and what the book earns rests on the 3-day close sign and on nearness to the 20-day high. These are weak across grid offsets (F4–F5), and the nearness to the high is already held in rising agitated long. Nothing else among the roughly ten angles checked over five offsets (stretch, single-day range, location in the 3-day and 20-day ranges, 3-day and 20-day returns, one-day return, volatility ratio, weekday, signed stretch) stands out from chance (F6). | 1.43 | 15.3 |
 | 104-01.b1.b1.e1_close-high-in-three-day-range | 104-01.b1.b1_signed-three-day-range-stretch | plan | no effect (+0.69) | not profitable enough (failed: Calmar) | - | 7.c: 104-01.b1.b1.e1.c1_range-extreme-close-lifts, 104-01.b1.b1.e1.c2_high-close-in-tight-range, 104-01.b1.b1.e1.c3_high-close-ten-day-range | 0.72 | 13.2 |
+| 104-01.b1.b1.e2_range-scaled-three-day-rise-continues | 104-01.b1.b1_signed-three-day-range-stretch | plan | inconclusive (+1.23) | not profitable enough (failed: Calmar) | - | 7.b: 104-01.b1.b1.e2.b1_range-scaled-rise-all-coins | 1.74 | 12.7 |
 
 ## Consumption
-19 ideas, 20.98 USD, 246.2 minutes in all.
+20 ideas, 22.72 USD, 258.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.21 | 10.6 |
-| step4_backtest | 0.00 | 190.8 |
-| step5_verdict | 3.44 | 10.9 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 4.39 | 10.9 |
+| step4_backtest | 0.00 | 201.8 |
+| step5_verdict | 3.62 | 11.4 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 5.57 | 12.4 |
 | step7_7.a | 1.00 | 2.1 |
 | step7_7.e | 1.47 | 3.5 |
-| step7_7.b | 2.35 | 5.6 |
+| step7_7.b | 2.73 | 6.4 |
 | step7_7.c | 3.95 | 9.1 |
 | step7_7.d | 0.00 | 0.2 |
