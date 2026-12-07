@@ -2,6 +2,7 @@
 037-02.d2.b1_sweep-rebound-more-coins_1d: profitable enough [Sharpe 0.7268; Sharpe minus holding's Sharpe 0.1757; Calmar 0.7858]
 042-01.d2.b1_graded-fall-low-close-rebound_1d: not profitable enough [Sharpe 0.1191; Sharpe minus holding's Sharpe -0.4319; Calmar -0.01989]
 054-01.b1.b1_weak-close-reclaim-rebounds_1d: not profitable enough [Sharpe 0.04122; Sharpe minus holding's Sharpe -0.5098; Calmar -0.004]
+054-02.b1.b1_reclaim-rebound-after-deep-fall_1d: not profitable enough [Sharpe -0.1889; Sharpe minus holding's Sharpe -0.7399; Calmar -0.1757]
 102-01_days-since-new-low-rise_1d: not profitable enough [Sharpe 0.2817; Sharpe minus holding's Sharpe -0.2694; Calmar 0.09047]
 102-02_days-since-lowest-close-rise_1d: not profitable enough [Sharpe 0.3987; Sharpe minus holding's Sharpe -0.1524; Calmar 0.2761]
 107-02_climax-volume-quick-normalisation_1d: not profitable enough [Sharpe 0.3694; Sharpe minus holding's Sharpe -0.1817; Calmar 0.2234]
