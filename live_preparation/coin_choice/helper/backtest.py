@@ -201,6 +201,9 @@ def portfolio(cd, weights, coin_list, account, venue):
            "factors": {k: f[k] for k in ("correlation_factor", "worst_fall_at_the_factors", "max_drawdown_factor")},
            "held_coin_days_rounded_to_0": round(float((u[held] == 0).mean()), 3),
            "columns": {k: measures(v) for k, v in days.items()},
+           # the same from 2022 on (data_use.md's check half), a span every list covers: lists starting in different
+           # years compared on the same days
+           "columns_from_2022": {k: measures(v[v.index >= "2022-01-01"]) for k, v in days.items()},
            "per_year": {k: {str(y): measures(s)["sharpe"] for y, s in v.groupby(v.index.year)} for k, v in days.items()
                         if k in ("unrounded, before costs", "rounded, after measured costs")},
            "per_coin": {}}

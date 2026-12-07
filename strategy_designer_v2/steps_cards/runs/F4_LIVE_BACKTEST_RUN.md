@@ -43,7 +43,7 @@ still earn on each list, at the real account, after rounding to Kraken units and
 3. A coin cannot be run (data or warm-up) → named, and why.
 
 ## Reading (after the run, 2026-12-07)
-Script: `f4_live_backtest/live_backtest.py`; results: `f4_live_backtest/results.json`; the new coins' coin-days:
+Script: `f4_live_backtest/live_backtest.py` (its new-coin records were moved to `live_preparation/coin_choice/records/<run>/<id>/f4_live_backtest/` by `COIN_CHOICE_REPLAY_RUN.md`, which supersedes this script); results: `f4_live_backtest/results.json`; the new coins' coin-days:
 `f4_live_backtest/coin_days_new_coins.csv.gz`. Engine time only, no model call. A rerun of `measure` gives an
 identical `results.json`.
 
