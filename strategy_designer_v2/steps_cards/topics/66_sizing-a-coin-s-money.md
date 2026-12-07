@@ -11,6 +11,8 @@ Opened: 2026-12-06, by the operator ("Coming back to sizing"), discussed with th
 factor of the sizing has one stated job, and the bot can place the orders on Kraken?**
 
 ## The words
+The multipliers' definitions and when each is computed again live in `../common/sizing.md` (the shared definition); the table below is the discussion's vocabulary.
+
 | Word | Meaning |
 |---|---|
 | **Raw signal** | what a strategy measures on a coin's bars (e.g. the distance of the RSI from its extreme) |
