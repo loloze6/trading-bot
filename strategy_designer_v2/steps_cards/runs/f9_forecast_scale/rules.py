@@ -6,11 +6,11 @@ ways of putting a component on the forecast scale (standardise, window 60, min_p
   speaking10 target 10 over the past bars where the strategy speaks (its regime on and the component not 0).
 Checked first: as_is rebuilt against the record's own forecast.
 
-  VENV_PYTHON rules.py SCRATCH_DIR       (074's raw values: the bars of rerun.py's 074_as_is; 092's: rebuilt from the
-                                          4h closes, the component's own formula)          writes rules.json here
+  VENV_PYTHON rules.py        (the raw values rebuilt from the coins' closes, the components' own formulas in
+                               trading-bot/strategies/strategy_components.py)            writes rules.json here
 Why this cannot leak: every mean is over values strictly before the bar, as the engine's standardise.
 """
-import json, sys
+import json
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -43,21 +43,44 @@ def stats(f):
             "share_at_cap": round(float((a >= CAP - 0.005).mean()), 3)}
 
 
-def series_074(scratch):
-    parts = []
-    for f in (scratch / "074_as_is" / I074).glob("*/w*/bars.csv.gz"):
-        d = pd.read_csv(f, usecols=["timestamp", "regime", "forecast", "debug_info.components.run_depth.last_history_value",
-                                    "debug_info.components.ret20.last_history_value"])
-        parts.append(d.assign(coin=f.parts[-3], window=f.parent.name))
-    d = pd.concat(parts).rename(columns=lambda c: c.split(".")[-2] if c.startswith("debug") else c)
-    return d.sort_values(["coin", "timestamp"]).drop_duplicates(["coin", "timestamp"])
+def closes(coin, bar):
+    c = pd.read_csv(DATA / f"kraken_{coin}_{bar}.csv", usecols=["timestamp", "close"]).drop_duplicates("timestamp")
+    c = c.sort_values("timestamp").reset_index(drop=True)
+    return pd.to_datetime(c.timestamp, format="ISO8601", utc=True), c.close.to_numpy(float)
 
 
-def rules_074(d):
+def run_before(x, side):
+    """The run (bars moving to `side`, up to 30) that bar t breaks, 0 when bar t does not break it; its length n."""
+    mv = np.r_[False, x[1:] > x[:-1]] if side == "up" else np.r_[False, x[1:] < x[:-1]]
+    br = np.r_[False, x[1:] < x[:-1]] if side == "up" else np.r_[False, x[1:] > x[:-1]]
+    n_out = np.zeros(len(x), int); n = 0
+    for t in range(len(x)):
+        n_out[t] = min(n, 30) if br[t] else 0
+        n = n + 1 if mv[t] else 0
+    return n_out
+
+
+def raw_074(x):
+    """The components of 074-01 (strategy_components.py): run_depth = the down run's loss / std of the 30 daily
+    returns ending at t-1; ret20, trend60 = the 20- and 60-bar return in percent; bounce = the down run's length."""
+    n = run_before(x, "down")
+    r = np.r_[np.nan, x[1:] / x[:-1] - 1]
+    sd = pd.Series(r).shift(1).rolling(30).std().to_numpy()
+    idx = np.arange(len(x))
+    start = x[np.clip(idx - 1 - n, 0, None)]
+    loss = np.where(n > 0, (start - np.r_[np.nan, x[:-1]]) / start, 0.0)
+    depth = np.where((n > 0) & (sd > 0), loss / np.where(sd > 0, sd, 1), 0.0)
+    pct = lambda k: np.r_[[np.nan] * k, (x[k:] - x[:-k]) / x[:-k] * 100]
+    return depth, pct(20), (n >= 2) & (pct(60) < -10)
+
+
+def rules_074(rec):
+    cb = pd.read_csv(rec / "chart_bars.csv.gz", usecols=["coin", "timestamp", "forecast"])
     res, check = {}, []
-    for coin, g in d.groupby("coin"):
-        on = (g.regime == "trending").to_numpy()
-        r1, r2 = g.run_depth.to_numpy(float), g.ret20.to_numpy(float)
+    for coin, g in cb.groupby("coin"):
+        ts, x = closes(coin, "1d")
+        r1, r2, on = raw_074(x)
+        r1, r2 = np.nan_to_num(r1), r2
         rows = {}
         for rule, (t1, k1, k2) in {"as_is": (2.5, None, None), "target10": (10, None, None),
                                    "nonzero10": (10, r1 != 0, r2 != 0),
@@ -66,10 +89,9 @@ def rules_074(d):
             k2 = np.ones(len(r2), bool) if k2 is None else k2
             c1 = np.minimum(0, -scaled(r1, k1, t1)); c2 = np.minimum(0, scaled(r2, k2, 10))
             rows[rule] = np.where(on, np.clip((c1 + c2) / 2, -CAP, CAP), 0.0)
-            rows[rule + "_run_depth"] = np.where(on, c1, 0.0)
-        res[coin] = pd.DataFrame(rows, index=g.timestamp)
-        check.append(pd.DataFrame({"rebuilt": rows["as_is"], "record": g.forecast.to_numpy(float),
-                                   "n": np.arange(len(g))}))
+        f = pd.DataFrame(rows, index=ts).reindex(pd.to_datetime(g.timestamp, format="ISO8601", utc=True))
+        res[coin] = f
+        check.append(pd.DataFrame({"rebuilt": f.as_is.to_numpy(), "record": g.forecast.to_numpy(float)}))
     return res, pd.concat(check)
 
 
@@ -77,31 +99,23 @@ def rules_092(rec):
     cb = pd.read_csv(rec / "chart_bars.csv.gz", usecols=["coin", "timestamp", "forecast"])
     res, check = {}, []
     for coin, g in cb.groupby("coin"):
-        c = pd.read_csv(DATA / f"kraken_{coin}_4h.csv", usecols=["timestamp", "close"]).drop_duplicates("timestamp")
-        c = c.sort_values("timestamp").reset_index(drop=True)
-        x = c.close.to_numpy(float); up = np.r_[False, x[1:] > x[:-1]]; down = np.r_[False, x[1:] < x[:-1]]
-        run = np.zeros(len(x)); n = 0
-        for t in range(len(x)):
-            run[t] = min(n, 30) if down[t] else 0.0     # the run of rises ending at t-1, read on a falling bar
-            n = n + 1 if up[t] else 0
+        ts, x = closes(coin, "4h")
+        run = run_before(x, "up").astype(float)            # run_len and the regime's uprun: the same component
         on = run >= 5
         rows = {r: np.where(on, scaled(run, k, t), 0.0) for r, (t, k) in {
             "as_is": (1, np.ones(len(run), bool)), "target10": (10, np.ones(len(run), bool)),
             "nonzero10": (10, run != 0), "speaking10": (10, on)}.items()}
-        f = pd.DataFrame(rows, index=pd.to_datetime(c.timestamp, format="ISO8601", utc=True))
-        ts = pd.to_datetime(g.timestamp, format="ISO8601", utc=True)
-        f = f.reindex(ts)                                   # the record's bars only (its coins and windows)
+        f = pd.DataFrame(rows, index=ts).reindex(pd.to_datetime(g.timestamp, format="ISO8601", utc=True))
         res[coin] = f
-        check.append(pd.DataFrame({"rebuilt": f.as_is.to_numpy(), "record": g.forecast.to_numpy(float), "n": 999}))
+        check.append(pd.DataFrame({"rebuilt": f.as_is.to_numpy(), "record": g.forecast.to_numpy(float)}))
     return res, pd.concat(check)
 
 
 if __name__ == "__main__":
-    scratch = Path(sys.argv[1]).resolve()
     out = {}
-    for i, (res, chk) in {I074: rules_074(series_074(scratch)), I092: rules_092(REC[I092])}.items():
+    for i, (res, chk) in {I074: rules_074(REC[I074]), I092: rules_092(REC[I092])}.items():
         allf = pd.concat(res.values())
-        chk = chk[chk.n >= W + MP].dropna()                  # 074: past the bars file's own warm-up
+        chk = chk.dropna()
         out[i] = {"check_as_is_vs_record": {"bars": len(chk), "max_abs_diff": round(float((chk.rebuilt - chk.record).abs().max()), 3),
                                             "share_equal_0.01": round(float(((chk.rebuilt - chk.record).abs() < 0.011).mean()), 4)},
                   **{r: stats(allf[r].fillna(0).to_numpy()) for r in allf.columns}}

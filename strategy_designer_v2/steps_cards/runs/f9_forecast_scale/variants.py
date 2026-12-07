@@ -14,7 +14,7 @@ import rules as R  # noqa: E402
 from emulate import emulate  # noqa: E402
 
 scratch = Path(sys.argv[1]).resolve()
-built = {R.I074: R.rules_074(R.series_074(scratch))[0], R.I092: R.rules_092(R.REC[R.I092])[0]}
+built = {R.I074: R.rules_074(R.REC[R.I074])[0], R.I092: R.rules_092(R.REC[R.I092])[0]}
 for i, res in built.items():
     for rule in ("as_is", "target10", "nonzero10", "speaking10"):
         new = {c: f[rule] for c, f in res.items()}
