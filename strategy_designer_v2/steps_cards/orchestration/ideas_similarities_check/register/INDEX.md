@@ -69,13 +69,14 @@ An idea's latest record counts once.
 | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | paying | loop20261203b_r05_run | 1d | 12 | ccfdd346d | 2026-12-03T14:07:18 |
 | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | paying | loop20261203b_r05_run | 1d | 12 | 5123404cb | 2026-12-03T17:32:49 |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | paying | loop20261203b_r05_run | 1d | 12 | aad87de1d | 2026-12-03T18:41:05 |
-| 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | cbdc353f9 | 2026-12-04T09:57:53 |
-| 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | df58ebab4 | 2026-12-04T09:04:17 |
-| 107-02.b1.e1_steady-rise-five-day-continuation_1d | paying | loop20261203b_r08_run | 1d | 12 | 6f19ea14b | 2026-12-04T09:24:25 |
 | 106-01.b2.g2.d2_day-and-slide-depth-rebound_1d | confirmed | loop20261203b_r07_run | 1d | 12 | 059435d19 | 2026-12-04T10:32:35 |
 | 106-01.b2.g2_scaled-fall-two-day-rebound_1d | confirmed | loop20261203b_r07_run | 1d | 12 | de731f93e | 2026-12-04T09:40:57 |
 | 106-01.b2_deep-down-day-rebound_1d | confirmed | loop20261203b_r07_run | 1d | 12 | 1396b72cb | 2026-12-04T08:11:27 |
+| 107-02.b1.e1_steady-rise-five-day-continuation_1d | paying | loop20261203b_r08_run | 1d | 12 | 6f19ea14b | 2026-12-04T09:24:25 |
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | paying | loop20261203b_r09_run | 1d | 12 | 90ce0b19e | 2026-12-04T08:51:26 |
+| 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | cbdc353f9 | 2026-12-04T09:57:53 |
+| 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | df58ebab4 | 2026-12-04T09:04:17 |
+| 110-02.e1_aged-ninety-day-high-clearance_1d | paying | loop20261206_r02_run | 1d | 12 | 1d3e57b6d | 2026-12-07T01:04:22 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |

@@ -1,31 +1,31 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 15.18 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 16.89 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 110-02.e1_aged-ninety-day-high-clearance | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 2 | 107-02.e2_recent-up-close-share-continuation | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 3 | 107-03.e2_straight-climb-continues | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 4 | 110-02.e2_decisive-new-high-short-follow | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 5 | 110-03.e2_clustered-new-highs-continue | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 6 | 107-01.e1.e1_calm-rise-near-recent-high | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 7 | 107-01.e2.e1_swing-scaled-calm-rise-continues | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 8 | 107-03.e1.e1_smooth-rise-above-own-past | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 9 | 107-03.e1.e2_smooth-rise-ten-day-continuation | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 10 | 107-03.e1.e3_very-smooth-climbers-lead | 7.e | 2 | 0.7326 | 0.2442 | candidate |
+| 1 | 107-03.e2_straight-climb-continues | 7.e | 1 | 0.7386 | 0.3693 | candidate |
+| 2 | 110-02.e2_decisive-new-high-short-follow | 7.e | 1 | 0.7386 | 0.3693 | candidate |
+| 3 | 110-03.e2_clustered-new-highs-continue | 7.e | 1 | 0.7386 | 0.3693 | candidate |
+| 4 | 107-01.e1.e1_calm-rise-near-recent-high | 7.e | 2 | 0.7386 | 0.2462 | candidate |
+| 5 | 107-01.e2.e1_swing-scaled-calm-rise-continues | 7.e | 2 | 0.7386 | 0.2462 | candidate |
+| 6 | 107-02.e2.e1_steady-up-closes-twenty-days | 7.e | 2 | 0.7386 | 0.2462 | candidate |
+| 7 | 107-03.e1.e1_smooth-rise-above-own-past | 7.e | 2 | 0.7386 | 0.2462 | candidate |
+| 8 | 107-02.e2.e2_quietest-calm-uptrend-rises | 7.e | 2 | 0.7386 | 0.2462 | candidate |
+| 9 | 107-03.e1.e2_smooth-rise-ten-day-continuation | 7.e | 2 | 0.7386 | 0.2462 | candidate |
+| 10 | 107-03.e1.e3_very-smooth-climbers-lead | 7.e | 2 | 0.7386 | 0.2462 | candidate |
 | 11 | 107-03.b1_up-day-share-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
 | 12 | 110-01.b1_old-peak-breakout-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
 | 13 | 110-02.b1_retested-peak-breakout-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
-| 14 | 092-01.e1.e1.e2_calm-long-run-pause-continuation | 7.e | 6 | 0.7326 | 0.1047 | candidate |
+| 14 | 092-01.e1.e1.e2_calm-long-run-pause-continuation | 7.e | 6 | 0.7386 | 0.1055 | candidate |
 | 15 | 107-01.e1.b1_swing-scaled-rise-more-coins | 7.b | 2 | 0.2353 | 0.0784 | candidate |
 | 16 | 107-01.e2.b1_unusual-up-share-all-coins | 7.b | 2 | 0.2353 | 0.0784 | candidate |
 | 17 | 107-03.e1.b1_smooth-rise-more-coins | 7.b | 2 | 0.2353 | 0.0784 | candidate |
 | 18 | 033-01.g1_calm-uptrend-dip-rebound | 7.g | 1 | 0.1429 | 0.0714 | candidate |
 | 19 | 038-01.g2_scaled-rally-continues-calm-uptrend | 7.g | 1 | 0.1429 | 0.0714 | candidate |
-| 20 | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues | 7.e | 10 | 0.7326 | 0.0666 | candidate |
-| 21 | 063-01.d2.e1.e1.e1.e2.e2.e1.e1_calm-rise-outsized-day-convexity | 7.e | 10 | 0.7326 | 0.0666 | candidate |
-| 22 | 063-01.d2.e1.e1.e1.e2.e2.e2.e1_calm-extreme-rise-convex-continuation | 7.e | 10 | 0.7326 | 0.0666 | candidate |
+| 20 | 063-01.d2.e1.e1.e1.e1.e1.e2.e1_recent-big-day-continues | 7.e | 10 | 0.7386 | 0.0671 | candidate |
+| 21 | 063-01.d2.e1.e1.e1.e2.e2.e1.e1_calm-rise-outsized-day-convexity | 7.e | 10 | 0.7386 | 0.0671 | candidate |
+| 22 | 063-01.d2.e1.e1.e1.e2.e2.e2.e1_calm-extreme-rise-convex-continuation | 7.e | 10 | 0.7386 | 0.0671 | candidate |
 | 23 | 058-02.b1.b1.b1_calm-uptrend-dips-bounce-briefly | 7.b | 3 | 0.2353 | 0.0588 | candidate |
 | 24 | 058-03.b1.d2.b1_calm-rise-stretch-three-days | 7.b | 3 | 0.2353 | 0.0588 | candidate |
 | 25 | 061-01.d2.b1_rising-calm-continuation-more-coins | 7.b | 3 | 0.2353 | 0.0588 | candidate |
@@ -70,53 +70,56 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 64 | 062-01_calm-uptrend-dip-next-day-rebound | 7.g discovery | 6 | 0.168 | 0.024 | candidate |
 | 65 | 102-01.b1.c1_light-pullback-resumes-slower | 7.c | 2 | 0.0714 | 0.0238 | candidate |
 | 66 | 107-02.e1.c1_swing-scaled-five-day-continuation | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 67 | 110-03.e1.c1_strong-run-new-high-continuation | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 68 | 102-01.b1.c2_shallow-pullback-keeps-rising | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 69 | 107-02.e1.c2_swing-scaled-twenty-day-continuation | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 70 | 110-03.e1.c2_long-stood-level-clearance-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
-| 71 | 063-01.d2.e1.e1.e1.e2.e2.b1_calm-big-rise-more-coins | 7.b | 9 | 0.2353 | 0.0235 | candidate |
-| 72 | 063-01.d2.e1.e1.e2.e2.e1.b1_signed-swing-day-more-coins | 7.b | 9 | 0.2353 | 0.0235 | candidate |
-| 73 | 063-01.d2.e1.e1.e1.e1.e1.e2.b1_calm-rise-continues-more-coins | 7.b | 10 | 0.2353 | 0.0214 | candidate |
-| 74 | 063-01.d2.e1.e1.e1.e2.e2.e2.b1_calm-five-day-rise-more-coins | 7.b | 10 | 0.2353 | 0.0214 | candidate |
-| 75 | 074-01.b1.d1.b1.g1_wide-low-close-three-day-rebound | 7.g | 6 | 0.1429 | 0.0204 | candidate |
-| 76 | 074-01.b1.d1.b1.g2_rising-calm-wide-day-continuation | 7.g | 6 | 0.1429 | 0.0204 | candidate |
-| 77 | 103-01_quiet-daily-moves-faster-rise | 7.g discovery | 8 | 0.168 | 0.0187 | candidate |
-| 78 | 103-02_narrow-daily-range-faster-rise | 7.g discovery | 8 | 0.168 | 0.0187 | candidate |
-| 79 | 058-03.b1.d1.c1_calm-stretch-keeps-rising | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 80 | 107-02.e1.e1.c1_calm-rise-five-day-ten | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 81 | 058-03.b1.d1.c2_calm-stretch-ten-day-continuation | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 82 | 107-02.e1.e1.c2_calm-steady-up-day-share | 7.c | 3 | 0.0714 | 0.0179 | candidate |
-| 83 | 107-02.e1.e1.e1.c1_calm-two-week-scaled-rise-continues | 7.c | 4 | 0.0714 | 0.0143 | candidate |
-| 84 | 107-02.e1.e1.e1.c2_calm-two-week-up-day-share-continues | 7.c | 4 | 0.0714 | 0.0143 | candidate |
-| 85 | 063-01.d2.e1.c1_calm-uptrend-strong-week-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 86 | 063-01.d2.e1.c2_calm-uptrend-big-day-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
-| 87 | 063-01.d2.e1.e1.e1.e2.e1.a1_calm-burst-all-coins | 7.a | 9 | 0.1111 | 0.0111 | candidate |
-| 88 | 063-01.d2.e1.e1.c1_calm-rise-big-day-continues | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 89 | 092-01.e1.e1.c1_calm-run-pause-five-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 90 | 063-01.d2.e1.e1.c2_strongest-calm-weeks-continue | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 91 | 092-01.e1.e1.c2_calm-run-pause-three-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
-| 92 | 063-01.d2.e1.e1.e1.e1.c1_calm-uptrend-rise-only-continuation | 7.c | 8 | 0.0714 | 0.0079 | candidate |
-| 93 | 063-01.d2.e1.e1.e1.e1.c2_calm-uptrend-two-week-rise-continues | 7.c | 8 | 0.0714 | 0.0079 | candidate |
-| 94 | 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound | 7.c | 8 | 0.0714 | 0.0079 | candidate |
-| 95 | 063-01.d2.e1.e1.e1.e1.e1.c1_calm-strong-week-continues-5d | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 96 | 063-01.d2.e1.e1.e2.e2.e2.c1_calm-uptrend-big-day-continues | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 97 | 063-01.d2.e1.e1.e1.e1.e1.c2_calm-strongest-weeks-continue-convexly | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 98 | 063-01.d2.e1.e1.e2.e2.e2.c2_calm-uptrend-big-day-ten-days | 7.c | 9 | 0.0714 | 0.0071 | candidate |
-| 99 | 063-01.d2.e1.e1.e1.e1.e1.e1.c1_calm-rise-swing-week-continues | 7.c | 10 | 0.0714 | 0.0065 | candidate |
-| 100 | 063-01.d2.e1.e1.e1.e1.e1.e1.c2_calm-rise-week-short-follow | 7.c | 10 | 0.0714 | 0.0065 | candidate |
-| 101 | 063-01.d2.e1.e1.e1.e2.e2.e1.c2_calm-big-day-ten-days | 7.c | 10 | 0.0714 | 0.0065 | candidate |
-| 102 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1.c1_calm-rise-up-week-continuation | 7.c | 11 | 0.0714 | 0.006 | candidate |
-| 103 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1.c2_calm-swing-scaled-day-continuation | 7.c | 11 | 0.0714 | 0.006 | candidate |
+| 67 | 107-02.e2.c1_swing-scaled-rise-continues | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 68 | 110-03.e1.c1_strong-run-new-high-continuation | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 69 | 102-01.b1.c2_shallow-pullback-keeps-rising | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 70 | 107-02.e1.c2_swing-scaled-twenty-day-continuation | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 71 | 107-02.e2.c2_efficient-20-day-path-continues | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 72 | 110-03.e1.c2_long-stood-level-clearance-rise | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 73 | 063-01.d2.e1.e1.e1.e2.e2.b1_calm-big-rise-more-coins | 7.b | 9 | 0.2353 | 0.0235 | candidate |
+| 74 | 063-01.d2.e1.e1.e2.e2.e1.b1_signed-swing-day-more-coins | 7.b | 9 | 0.2353 | 0.0235 | candidate |
+| 75 | 063-01.d2.e1.e1.e1.e1.e1.e2.b1_calm-rise-continues-more-coins | 7.b | 10 | 0.2353 | 0.0214 | candidate |
+| 76 | 063-01.d2.e1.e1.e1.e2.e2.e2.b1_calm-five-day-rise-more-coins | 7.b | 10 | 0.2353 | 0.0214 | candidate |
+| 77 | 074-01.b1.d1.b1.g1_wide-low-close-three-day-rebound | 7.g | 6 | 0.1429 | 0.0204 | candidate |
+| 78 | 074-01.b1.d1.b1.g2_rising-calm-wide-day-continuation | 7.g | 6 | 0.1429 | 0.0204 | candidate |
+| 79 | 103-01_quiet-daily-moves-faster-rise | 7.g discovery | 8 | 0.168 | 0.0187 | candidate |
+| 80 | 103-02_narrow-daily-range-faster-rise | 7.g discovery | 8 | 0.168 | 0.0187 | candidate |
+| 81 | 058-03.b1.d1.c1_calm-stretch-keeps-rising | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 82 | 107-02.e1.e1.c1_calm-rise-five-day-ten | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 83 | 058-03.b1.d1.c2_calm-stretch-ten-day-continuation | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 84 | 107-02.e1.e1.c2_calm-steady-up-day-share | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 85 | 107-02.e1.e1.e1.c1_calm-two-week-scaled-rise-continues | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 86 | 107-02.e1.e1.e1.c2_calm-two-week-up-day-share-continues | 7.c | 4 | 0.0714 | 0.0143 | candidate |
+| 87 | 063-01.d2.e1.c1_calm-uptrend-strong-week-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 88 | 063-01.d2.e1.c2_calm-uptrend-big-day-continues | 7.c | 5 | 0.0714 | 0.0119 | candidate |
+| 89 | 063-01.d2.e1.e1.e1.e2.e1.a1_calm-burst-all-coins | 7.a | 9 | 0.1111 | 0.0111 | candidate |
+| 90 | 063-01.d2.e1.e1.c1_calm-rise-big-day-continues | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 91 | 092-01.e1.e1.c1_calm-run-pause-five-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 92 | 063-01.d2.e1.e1.c2_strongest-calm-weeks-continue | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 93 | 092-01.e1.e1.c2_calm-run-pause-three-days | 7.c | 6 | 0.0714 | 0.0102 | candidate |
+| 94 | 063-01.d2.e1.e1.e1.e1.c1_calm-uptrend-rise-only-continuation | 7.c | 8 | 0.0714 | 0.0079 | candidate |
+| 95 | 063-01.d2.e1.e1.e1.e1.c2_calm-uptrend-two-week-rise-continues | 7.c | 8 | 0.0714 | 0.0079 | candidate |
+| 96 | 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound | 7.c | 8 | 0.0714 | 0.0079 | candidate |
+| 97 | 063-01.d2.e1.e1.e1.e1.e1.c1_calm-strong-week-continues-5d | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 98 | 063-01.d2.e1.e1.e2.e2.e2.c1_calm-uptrend-big-day-continues | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 99 | 063-01.d2.e1.e1.e1.e1.e1.c2_calm-strongest-weeks-continue-convexly | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 100 | 063-01.d2.e1.e1.e2.e2.e2.c2_calm-uptrend-big-day-ten-days | 7.c | 9 | 0.0714 | 0.0071 | candidate |
+| 101 | 063-01.d2.e1.e1.e1.e1.e1.e1.c1_calm-rise-swing-week-continues | 7.c | 10 | 0.0714 | 0.0065 | candidate |
+| 102 | 063-01.d2.e1.e1.e1.e1.e1.e1.c2_calm-rise-week-short-follow | 7.c | 10 | 0.0714 | 0.0065 | candidate |
+| 103 | 063-01.d2.e1.e1.e1.e2.e2.e1.c2_calm-big-day-ten-days | 7.c | 10 | 0.0714 | 0.0065 | candidate |
+| 104 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1.c1_calm-rise-up-week-continuation | 7.c | 11 | 0.0714 | 0.006 | candidate |
+| 105 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1.c2_calm-swing-scaled-day-continuation | 7.c | 11 | 0.0714 | 0.006 | candidate |
 | - | 107-01_up-day-share-continuation | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.53); step 6 profitable enough |
 | - | 107-03_unusual-up-day-share-rise | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.47); step 6 profitable enough |
 | - | 110-01_old-peak-breakout-age-graded | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.47); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
 | - | 110-02_retested-peak-breakout-rise | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.30); step 6 profitable enough |
 | - | 110-03_steady-climb-peak-breakout | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 not observable (+2.37); step 6 profitable enough |
-| - | 107-01.e1_calm-swing-scaled-rise-continues | 7.e | 1 | 0.7326 | 0.3663 | tested: step 5 inconclusive (+1.97); step 6 profitable enough |
-| - | 107-01.e2_unusual-up-close-share | 7.e | 1 | 0.7326 | 0.3663 | tested: step 5 inconclusive (+1.52); step 6 profitable enough |
-| - | 107-03.e1_smooth-rise-beats-noise | 7.e | 1 | 0.7326 | 0.3663 | tested: step 5 inconclusive (+1.78); step 6 profitable enough |
-| - | 110-03.e1_shallow-climb-new-high | 7.e | 1 | 0.7326 | 0.3663 | tested: step 5 no effect (+0.60); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
-| - | 110-02.e1_aged-ninety-day-high-clearance | 7.e | 1 | 0.7326 | 0.3663 | duplicate of 110-02.e1_aged-ninety-day-high-clearance |
+| - | 107-01.e1_calm-swing-scaled-rise-continues | 7.e | 1 | 0.7386 | 0.3693 | tested: step 5 inconclusive (+1.97); step 6 profitable enough |
+| - | 107-01.e2_unusual-up-close-share | 7.e | 1 | 0.7386 | 0.3693 | tested: step 5 inconclusive (+1.52); step 6 profitable enough |
+| - | 107-02.e2_recent-up-close-share-continuation | 7.e | 1 | 0.7386 | 0.3693 | tested: step 5 no effect (+0.53); step 6 profitable enough |
+| - | 107-03.e1_smooth-rise-beats-noise | 7.e | 1 | 0.7386 | 0.3693 | tested: step 5 inconclusive (+1.78); step 6 profitable enough |
+| - | 110-02.e1_aged-ninety-day-high-clearance | 7.e | 1 | 0.7386 | 0.3693 | tested: step 5 confirmed (+2.29); step 6 profitable enough  GOAL REACHED |
+| - | 110-03.e1_shallow-climb-new-high | 7.e | 1 | 0.7386 | 0.3693 | tested: step 5 no effect (+0.60); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
 | - | 074-01.b1.d1.b1.b1_wide-low-close-three-day-rebound | 7.b | 6 | 0.2353 | 0.0336 | duplicate of 074-01.b1.d1.b2_low-close-three-day-rebound |
-| - | 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days | 7.e | 7 | 0.7326 | 0.0916 | duplicate of 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days |
+| - | 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days | 7.e | 7 | 0.7386 | 0.0923 | duplicate of 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days |
 | - | 063-01.d2.e1.e1.e1.e2.e2.e1.c1_calm-uptrend-dip-rebounds | 7.c | 10 | 0.0714 | 0.0065 | duplicate of 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound |

@@ -1,6 +1,7 @@
 107-01.e1_calm-swing-scaled-rise-continues_1d: inconclusive (fit: exact) [main: 0.00484839; OLS slope t, date-clustered 1.97388; grid cases with forecast > 0 185, distinct dates 97, regime days 1382]
 107-01.e2_unusual-up-close-share_1d: inconclusive (fit: exact) [main: 0.00327131; OLS slope t (date-pooled) 1.52483; cases 299, distinct dates 133]
 107-01_up-day-share-continuation_1d: inconclusive (fit: adapted) [main: 0.00203909; OLS slope t 1.52849; grid cases in the regime 299, grid cases with a forecast above 0 185]
+107-02.e2_recent-up-close-share-continuation_1d: no effect (fit: exact) [main: 0.000787274; slope t, day-clustered 0.532758; grid cases in the regime 299, days of the grid cases 133, grid cases with past 10-bar return 264]
 107-03.e1_smooth-rise-beats-noise_1d: inconclusive (fit: adapted) [main: 0.00157217; OLS slope t, day-clustered 1.78494; grid cases on rising-calm bars with a forecast above 0 375, grid cases on rising-calm bars 610, days of the grid cases 269]
 107-03_unusual-up-day-share-rise_1d: inconclusive (fit: exact) [main: 0.00190132; OLS t of slope 1.47117; grid cases in rising calm 299, grid cases in rising calm with forecast above 0 185, cases in supporting regression 240]
 110-01_old-peak-breakout-age-graded_1d: inconclusive (fit: exact) [main: 0.0642478; t of the mean, same-day cases summed 1.47102; cases 31, distinct days 31]
