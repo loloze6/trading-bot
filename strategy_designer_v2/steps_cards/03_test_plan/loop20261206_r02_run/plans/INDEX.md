@@ -4,7 +4,7 @@
 107-03.e1_smooth-rise-beats-noise_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-03_unusual-up-day-share-rise_1d: plan (fit: exact) [XRP, ATOM, XMR, AAVE, GRT, DOGE, LTC, FIL, CRV, TRX, BCH, ETH, 1d, folds A, B, C, D]
 110-01_old-peak-breakout-age-graded_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
-110-02.e1_aged-ninety-day-high-clearance_1d: missing-components: The situation and the horizon can be built: the regime, a breakout rule and a 20-bar hold. But the idea's [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
+110-02.e1_aged-ninety-day-high-clearance_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 110-02_retested-peak-breakout-rise_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 110-03.e1_shallow-climb-new-high_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 110-03_steady-climb-peak-breakout_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]

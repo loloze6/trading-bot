@@ -1,21 +1,21 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 13.38 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 15.18 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 110-01_old-peak-breakout-age-graded | step 2 | 0 | 0.2479 | 0.2479 | candidate |
-| 2 | 110-02.e1_aged-ninety-day-high-clearance | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 3 | 107-02.e2_recent-up-close-share-continuation | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 4 | 107-03.e2_straight-climb-continues | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 5 | 110-02.e2_decisive-new-high-short-follow | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 6 | 110-03.e2_clustered-new-highs-continue | 7.e | 1 | 0.7326 | 0.3663 | candidate |
-| 7 | 107-01.e1.e1_calm-rise-near-recent-high | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 8 | 107-01.e2.e1_swing-scaled-calm-rise-continues | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 9 | 107-03.e1.e1_smooth-rise-above-own-past | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 10 | 107-03.e1.e2_smooth-rise-ten-day-continuation | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 11 | 107-03.e1.e3_very-smooth-climbers-lead | 7.e | 2 | 0.7326 | 0.2442 | candidate |
-| 12 | 107-03.b1_up-day-share-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
+| 1 | 110-02.e1_aged-ninety-day-high-clearance | 7.e | 1 | 0.7326 | 0.3663 | candidate |
+| 2 | 107-02.e2_recent-up-close-share-continuation | 7.e | 1 | 0.7326 | 0.3663 | candidate |
+| 3 | 107-03.e2_straight-climb-continues | 7.e | 1 | 0.7326 | 0.3663 | candidate |
+| 4 | 110-02.e2_decisive-new-high-short-follow | 7.e | 1 | 0.7326 | 0.3663 | candidate |
+| 5 | 110-03.e2_clustered-new-highs-continue | 7.e | 1 | 0.7326 | 0.3663 | candidate |
+| 6 | 107-01.e1.e1_calm-rise-near-recent-high | 7.e | 2 | 0.7326 | 0.2442 | candidate |
+| 7 | 107-01.e2.e1_swing-scaled-calm-rise-continues | 7.e | 2 | 0.7326 | 0.2442 | candidate |
+| 8 | 107-03.e1.e1_smooth-rise-above-own-past | 7.e | 2 | 0.7326 | 0.2442 | candidate |
+| 9 | 107-03.e1.e2_smooth-rise-ten-day-continuation | 7.e | 2 | 0.7326 | 0.2442 | candidate |
+| 10 | 107-03.e1.e3_very-smooth-climbers-lead | 7.e | 2 | 0.7326 | 0.2442 | candidate |
+| 11 | 107-03.b1_up-day-share-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
+| 12 | 110-01.b1_old-peak-breakout-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
 | 13 | 110-02.b1_retested-peak-breakout-more-coins | 7.b | 1 | 0.2353 | 0.1176 | candidate |
 | 14 | 092-01.e1.e1.e2_calm-long-run-pause-continuation | 7.e | 6 | 0.7326 | 0.1047 | candidate |
 | 15 | 107-01.e1.b1_swing-scaled-rise-more-coins | 7.b | 2 | 0.2353 | 0.0784 | candidate |
@@ -109,6 +109,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 103 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1.c2_calm-swing-scaled-day-continuation | 7.c | 11 | 0.0714 | 0.006 | candidate |
 | - | 107-01_up-day-share-continuation | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.53); step 6 profitable enough |
 | - | 107-03_unusual-up-day-share-rise | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.47); step 6 profitable enough |
+| - | 110-01_old-peak-breakout-age-graded | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.47); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
 | - | 110-02_retested-peak-breakout-rise | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 inconclusive (+1.30); step 6 profitable enough |
 | - | 110-03_steady-climb-peak-breakout | step 2 | 0 | 0.2479 | 0.2479 | tested: step 5 not observable (+2.37); step 6 profitable enough |
 | - | 107-01.e1_calm-swing-scaled-rise-continues | 7.e | 1 | 0.7326 | 0.3663 | tested: step 5 inconclusive (+1.97); step 6 profitable enough |
