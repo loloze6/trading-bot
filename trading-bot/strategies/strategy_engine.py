@@ -7,7 +7,7 @@ import logging
 
 from strategies.registry import (
     apply_transform_pipeline, _load_class, component_effective_lookback, standardise_block_forecast,
-    transform_data_periods, history_op_min_periods, history_op_values_read,
+    transform_data_periods, history_op_min_periods, history_op_values_read, standardise_over,
 )
 from strategies.strategy_base import MarketRegime, SubStrategyComponent
 
@@ -334,6 +334,23 @@ class ConfigDrivenStrategyEngine:
                 self._history[rname][cid]    = deque(maxlen=buf)
                 self._history_tf[rname][cid] = c_spec.get("history_transforms", [])
 
+        # F9 (2026-12-07): a component whose first transform is standardise with
+        # over "speaking" also keeps the values it SPOKE on (not 0, on a bar whose
+        # regime is its own: update(data, regime)), the last `window` + 1 of them;
+        # forecast() hands standardise those past values and the current one.
+        # None of these exist without the option: every other config is unchanged.
+        self._speak: Dict[str, Dict[str, deque]] = {}
+        self._spoke_now: Dict[str, Dict[str, bool]] = {}
+        for rname, rcfg in self._regime_cfgs.items():
+            if rcfg is None or "blocks" in rcfg:
+                continue
+            for c_spec in rcfg["components"]:
+                tfs = c_spec.get("transforms", [])
+                if tfs and tfs[0].get("op") == "standardise" and standardise_over(tfs[0].get("params", {})) == "speaking":
+                    w = tfs[0]["params"]["window"]
+                    self._speak.setdefault(rname, {})[c_spec["id"]] = deque(maxlen=w + 1)
+                    self._spoke_now.setdefault(rname, {})[c_spec["id"]] = False
+
         # History values a component's history ops need (registry.history_op_min_periods,
         # 1 without one) and the values it needs before it forecasts (that, at least
         # the 2 the forecast guard always required). A regime with `blocks` has its
@@ -419,11 +436,18 @@ class ConfigDrivenStrategyEngine:
         the slice equals the block's source buffer. Unused without blocks."""
         self._indicators = dict(indicators)
 
-    def update(self, data: pd.DataFrame) -> None:
+    @property
+    def needs_regime_at_update(self) -> bool:
+        """F9: True when a component standardises over the bars it speaks, so
+        update() needs the bar's regime (AdvancedStrategy passes it)."""
+        return bool(self._speak)
+
+    def update(self, data: pd.DataFrame, regime: MarketRegime = None) -> None:
         self._data = data
         for rname, regime_comps in self._components.items():
             if rname in self._block_regimes:
                 continue  # E-060 S3a: updated per block below, on the block's own window
+            speak = self._speak.get(rname)
             for cid, comp in regime_comps.items():
                 comp.update(data)
                 if comp.is_ready():
@@ -432,6 +456,15 @@ class ConfigDrivenStrategyEngine:
                     if tfs:
                         raw = apply_transform_pipeline(pd.Series([raw]), tfs, data)
                     self._history[rname][cid].append(raw)
+                    if speak is not None and cid in speak:
+                        v = float(raw)
+                        spoke = (regime is not None and regime.value == rname
+                                 and math.isfinite(v) and v != 0.0)
+                        self._spoke_now[rname][cid] = spoke
+                        if spoke:
+                            speak[cid].append(v)
+                elif speak is not None and cid in speak:
+                    self._spoke_now[rname][cid] = False
         if self._block_regimes:
             self._update_blocks(data)
 
@@ -559,6 +592,10 @@ class ConfigDrivenStrategyEngine:
         for regime_hist in self._history.values():
             for h in regime_hist.values():
                 h.clear()
+        for rname, sp in self._speak.items():  # F9 (empty unless opted in)
+            for cid, d in sp.items():
+                d.clear()
+                self._spoke_now[rname][cid] = False
         for reg in self._block_regimes.values():  # E-060 S3a (empty unless opted in)
             for b in reg["blocks"]:
                 b.clear()
@@ -659,7 +696,13 @@ class ConfigDrivenStrategyEngine:
             h   = self._history.get(rkey, {}).get(cid)
             if not h or len(h) < self._need[rkey][cid]:
                 return 0.0, {"not_ready_component": cid}
-            value  = apply_transform_pipeline(pd.Series(list(h)), c["transforms"], self._data)
+            sp = self._speak.get(rkey, {}).get(cid)
+            if sp is None:
+                series = pd.Series(list(h))
+            else:  # F9: the past values it spoke on, then the current value
+                past = list(sp)[:-1] if self._spoke_now[rkey][cid] else list(sp)
+                series = pd.Series(past + [h[-1]])
+            value  = apply_transform_pipeline(series, c["transforms"], self._data)
             w_norm = c["weight"] / total_w
             ensemble += w_norm * value
             debug[cid] = {

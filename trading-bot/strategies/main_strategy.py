@@ -199,7 +199,14 @@ class AdvancedStrategy(MainStrategy):
             stage = "regime_engine"
             self.regime_engine.update(window)
             stage = "strategy_engine"
-            self.strategy_engine.update(window)
+            if self.strategy_engine.needs_regime_at_update:
+                # F9: standardise over the bars a strategy speaks needs this bar's
+                # regime at update time, warm-up bars included (they never call
+                # generate_forecast). Memoized: is_ready()/generate_forecast() reuse it.
+                regime = self._classify_once()[0] if self.regime_engine.is_ready() else None
+                self.strategy_engine.update(window, regime)
+            else:
+                self.strategy_engine.update(window)
         except Exception as e:
             # F5b: count and classify instead of a bare log line (see __init__ note).
             self.component_error_count += 1

@@ -186,8 +186,29 @@ def _vol_target(v: float, h: pd.Series, p: dict[str, Any], d: pd.DataFrame | Non
 # WHY THIS CANNOT LEAK: the mean is taken over history values strictly before
 # the current one (h.iloc[-(window + 1):-1]); the current value is not in its
 # own denominator, and every history value was appended at or before this bar.
+#
+# over (F9, 2026-12-07; optional, default "all": every line above unchanged):
+#   "all"      the mean over the last `window` past values (today's rule);
+#   "speaking" the mean over the last `window` past values the strategy SPOKE on:
+#              values not 0, recorded on bars where the component's regime was the
+#              bar's regime. The engine (strategy_engine.StrategyEngine) keeps that
+#              history and hands it here; on a plain history this op keeps the past
+#              values not 0. min_periods counts speaking values: a strategy that
+#              speaks on 1 bar in 100 waits about 100 x min_periods bars.
+#   Why: a component that is 0 on most bars, or read only in a regime that picks
+#   its extremes, averages far below its size when it speaks; over every bar,
+#   target 10 puts it at the cap (on/off). Over the bars it speaks, 10 is its
+#   average size when it speaks: the definition (common/forecast.md).
+#   Why this cannot leak: the same past values, a subset of them; a bar's regime
+#   is classified from data at or before its close.
 # ---------------------------------------------------------------------------
 STANDARDISE_DEFAULTS = {"target": 10.0, "cap": 20.0}
+STANDARDISE_OVER = ("all", "speaking")
+
+
+def standardise_over(p: Any) -> str:
+    """The `over` of a standardise params dict ("all" when absent)."""
+    return p.get("over", "all") if isinstance(p, dict) else "all"
 
 
 def standardise_param_errors(p: Any) -> list[str]:
@@ -209,6 +230,8 @@ def standardise_param_errors(p: Any) -> list[str]:
         if k in p and not (isinstance(x, (int, float)) and not isinstance(x, bool)
                            and np.isfinite(x) and x > 0):
             errors.append(f"{k} must be a finite number > 0, got {x!r}")
+    if "over" in p and p["over"] not in STANDARDISE_OVER:
+        errors.append(f"over must be one of {list(STANDARDISE_OVER)}, got {p['over']!r}")
     return errors
 
 
@@ -216,7 +239,11 @@ def _standardise(v: float, h: pd.Series, p: dict[str, Any], d: pd.DataFrame | No
     errors = standardise_param_errors(p)
     if errors:
         raise ValueError(f"standardise: {'; '.join(errors)}")
-    past = h.iloc[-(p["window"] + 1):-1]
+    if standardise_over(p) == "speaking":
+        past = h.iloc[:-1]
+        past = past[past != 0].iloc[-p["window"]:]
+    else:
+        past = h.iloc[-(p["window"] + 1):-1]
     if len(past) < p["min_periods"]:
         return 0.0
     return standardise_block_forecast(float(h.iloc[-1]), float(past.abs().mean()),
