@@ -67,6 +67,7 @@
 | 070-01.g1_calm-decline-long-run-break_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.04 | same period | - | +0.0227 % (1.91) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0122 % (1.03) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0124 % (1.05) |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0135 % (1.14) |
 | 074-01.b1.g2_calm-downtrend-relief-fade_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0225 % (1.90) |
 | 020-03_resistance-breakout-continues-up.b1_resistance-breakout-all-coins.b1_resistance-breakout-in-uptrend_1d | paying_rerun_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0097 % (0.81) |
 | 031-01.b1.e2_wide-day-in-strong-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0107 % (0.90) |
@@ -116,6 +117,7 @@
 | 038-02_rising-market-range-scaled-continuation_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0149 % (1.24) |
 | 031-01.g1.d3_deeper-wide-day-fall-rebounds-more_1d | night6_indecision_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0141 % (1.18) |
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-uptrend-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0138 % (1.15) |
+| 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0158 % (1.31) |
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0186 % (1.53) |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0145 % (1.20) |
 | 002-03_price-cross-above-long-sma.d1_above-average-drift-near-highs.e1_short-horizon-uptrend-momentum-near-highs_1d | paying_rerun_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0144 % (1.19) |
@@ -128,10 +130,16 @@
 | 031-02.b1.b2_flat-day-after-strong-rise_1d | night6_indecision_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0145 % (1.21) |
 | 031-03.b1.b1.e2.e2_raw-scaled-rise-continuation_1d | night6_streak_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0144 % (1.20) |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0184 % (1.51) |
+| 107-01.e1.e1_calm-rise-near-recent-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0157 % (1.30) |
 | 023-01_flat-range-top-reverts-down.d1_flat-top-reverts-after-rise.b1_range-top-continues-in-risers_1d | night4_range_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0200 % (1.65) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0137 % (1.13) |
+| 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0158 % (1.31) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0142 % (1.18) |
 | 058-03.e1_calm-rise-stretch-ten-days_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0159 % (1.32) |
+| 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0157 % (1.30) |
+| 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0162 % (1.35) |
+| 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0162 % (1.35) |
+| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0162 % (1.34) |
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0156 % (1.29) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0161 % (1.34) |
 | 017-05_settlement-move-reverses-after.d3_midnight-settlement-daily-reversal_1h | step7ab_b_run | 1h | 1d | 2898 | 0.00 | same period | + | +0.0172 % (1.42) |

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar return on forecast, in regime",
+    "value": -0.0015638660955616221,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.9275818302241419
+    },
+    "threshold": "confirm: slope t >= 2 and top-minus-bottom-third excess return > 0; reject: slope t <= -2; at least 150 grid cases on at least 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "top-minus-bottom-third mean excess 5-bar return (Welch t -1.976)",
+    "value": -0.02182934038411702,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 526,
+    "distinct days": 179
+  },
+  "decided_by": "Inconclusive rule: slope t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.928 (below 1), 526 cases (30 needed).",
+  "reading": "Grid = rows 0,5,10,... of each window, a case kept if its start bar is falling and agitated and close 5 bars later is in the window; coin mean = mean of all its grid 5-bar returns over all windows; thirds = the n//3 lowest and n//3 highest forecasts after a stable sort; the plan's minimum counts lead to 'not observable' as the workflow states.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2605,
+    "in_regime": 2605,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.928 (below 1), 526 cases (30 needed)",
+    "t_in_idea_direction": -1.9275818302241419,
+    "cases": 526
+  }
+}

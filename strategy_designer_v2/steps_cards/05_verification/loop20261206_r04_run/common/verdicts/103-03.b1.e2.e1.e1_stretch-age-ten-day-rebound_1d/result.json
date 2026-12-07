@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of old-stretch (age>=21) minus young-stretch (age<=10) mean 10-bar return above drift",
+    "value": 0.019857202767970168,
+    "statistic": {
+      "name": "Welch t",
+      "value": 0.9892800048298923
+    },
+    "threshold": "confirm if t >= 2 with old mean above drift; reject if t <= -2; at least 30 old and 30 young cases"
+  },
+  "supporting_check": {
+    "name": "old cases' mean 10-bar return minus drift above 0",
+    "value": 0.01936712090491291,
+    "passed": true
+  },
+  "counts": {
+    "old cases": 187,
+    "young cases": 65
+  },
+  "decided_by": "Welch t of old minus young is 0.99, between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.989 (below 1), 65 cases (30 needed).",
+  "reading": "Cases are grid bars (0, 10, 20, ... of each window, with the bar 10 ahead in the same window) where regime_trend is 'falling' and regime_agitation is 'agitated' and the age is recorded; young means a raw age of 10 or less as written; drift is the coin's mean 10-bar return on the same grid over all its windows; the plan's 30-case minimum, when unmet, gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 3349,
+    "in_regime": 3349,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.989 (below 1), 65 cases (30 needed)",
+    "t_in_idea_direction": 0.9892800048298923,
+    "cases": 65
+  }
+}

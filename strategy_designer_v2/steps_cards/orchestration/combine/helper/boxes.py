@@ -27,7 +27,7 @@ from lib import coin_days  # noqa: E402
 
 PLACE = 0.10                           # the card's rule 1: a box holding at least 10 % of its days in a position
 DIGITS = 5                             # a box's numbers in a file (boxes.csv), rounded for a reader: display only
-SHOWN = ("presence", "market", "times_market", "return")   # the numbers rounded there
+SHOWN = ("presence", "market", "times_market", "return", "t")   # the numbers rounded there
 BOXES = [(p, s) for p in REGIMES for s in ("long", "short")]
 
 
@@ -58,8 +58,18 @@ def daily_regimes(coin, days, data=None):
             for x, y in zip(t, a)]
 
 
+def t_of(returns):
+    """The evidence on a box's mean return (rule 2, topic 63): the mean over its standard error, t = mean / sd x
+    sqrt(n), on the box's next-day returns; None under 2 returns or with no spread. Step 5's level of evidence is
+    |t| >= 2. Each coin-day counts as one observation: same-day moves across coins make t larger than it should be, so
+    it errs toward calling a box losing."""
+    x = returns.dropna()
+    sd = x.std() if len(x) > 1 else 0.0
+    return float(x.mean() / sd * len(x) ** 0.5) if sd and sd > 0 else None
+
+
 def read_book(record, data=DATA):
-    """The book's presence, market share, times the market and return per box, and its boxes."""
+    """The book's presence, market share, times the market, return and its evidence (t) per box, and its boxes."""
     b = coin_days(record)
     if b is None or b.empty:
         return None
@@ -75,7 +85,8 @@ def read_book(record, data=DATA):
         presence = len(inbox) / len(held) if len(held) else 0.0
         market = (known.regime == p).mean() if len(known) else 0.0
         out[(p, s)] = {"presence": presence, "market": market, "times_market": presence / market if market else None,
-                       "return": inbox.next_return.mean() if len(inbox) else None, "days": len(inbox)}
+                       "return": inbox.next_return.mean() if len(inbox) else None, "t": t_of(inbox.next_return),
+                       "days": len(inbox)}
     boxes = [k for k, v in out.items() if v["presence"] >= PLACE]
     inside = held[[(p, s) in boxes for p, s in zip(held.regime, held.side)]]
     return {"boxes": boxes, "cells": out, "days_held": len(held), "return_in_boxes": inside.next_return.mean() if len(inside) else None}

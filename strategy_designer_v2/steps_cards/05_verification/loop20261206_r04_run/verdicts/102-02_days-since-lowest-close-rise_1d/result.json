@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar forward return on forecast",
+    "value": -0.0006469159273341783,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -3.81822636238294e-16
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases inside the regime": 526
+  },
+  "decided_by": "Inconclusive rule: t = -0.00 lies between -2 and 2 over 526 cases. No effect (common/verdicts.md): t in the idea's direction -0.000 (below 1), 526 cases (30 needed).",
+  "reading": "A case is a falling-agitated bar (record's regime columns) at positions 0, 5, 10, ... of each window with close[t+5] in the same window; the regressor is the record's forecast at that bar; the coin's mean 5-bar return is taken on the same non-overlapping grid over all its windows; the t is the ordinary OLS slope t.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2733,
+    "in_regime": 2733,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.000 (below 1), 526 cases (30 needed)",
+    "t_in_idea_direction": -3.81822636238294e-16,
+    "cases": 526
+  }
+}

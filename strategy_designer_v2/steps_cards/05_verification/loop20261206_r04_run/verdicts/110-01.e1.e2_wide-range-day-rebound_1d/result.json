@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar forward return minus coin drift on recorded forecast, falling agitated grid bars",
+    "value": 0.0016571707760681328,
+    "statistic": {
+      "name": "slope t, day-clustered (cases on the same day summed)",
+      "value": 0.7544328731910013
+    },
+    "threshold": "slope t >= 2 (with supporting check) confirms; t <= -2 rejects; between is inconclusive; at least 50 independent days"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return over drift, grid cases with forecast above the regime-grid median",
+    "value": 0.01143925864550675,
+    "passed": true
+  },
+  "counts": {
+    "independent days of regime grid cases": 89,
+    "regime grid cases": 259
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.754 (below 1), 89 cases (30 needed).",
+  "reading": "Drift is each coin's mean 10-bar return over the grid positions of all its windows, the sample and the median are the falling agitated grid bars (read from regime_trend/regime_agitation), the slope t uses day-summed score contributions with a G/(G-1) correction, and the plan's 50-day minimum, when unmet, gives 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2733,
+    "in_regime": 2733,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.754 (below 1), 89 cases (30 needed)",
+    "t_in_idea_direction": 0.7544328731910013,
+    "cases": 89
+  }
+}

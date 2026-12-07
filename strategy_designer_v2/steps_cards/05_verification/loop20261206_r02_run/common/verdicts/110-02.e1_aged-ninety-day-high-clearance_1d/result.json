@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 20-bar forward return of cases over holding the coin",
+    "value": 0.11871861288988418,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 2.6759348986752864
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2 and age difference > 0; reject: t <= -2 or age-difference Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, older-than-median peak age minus at/below median",
+    "value": 0.04165887252112466,
+    "passed": true
+  },
+  "counts": {
+    "cases": 116,
+    "distinct days": 102
+  },
+  "decided_by": "Confirm rule met: mean excess return > 0 with t >= 2 and older-minus-younger difference > 0.",
+  "reading": "Situation = bars with recorded peak_age >= 1 (recomputed from closes where not recorded), side long; cases are long-side band rises of the forecast, first per 20-bar grid cell of each window, kept only on bars the record's regime columns read rising and calm and with close[t+20] in the window; the day-pooled t uses per-day summed deviations with a D/(D-1) correction; the plan's minimum of 30 cases and 30 days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 539,
+    "in_regime": 539,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

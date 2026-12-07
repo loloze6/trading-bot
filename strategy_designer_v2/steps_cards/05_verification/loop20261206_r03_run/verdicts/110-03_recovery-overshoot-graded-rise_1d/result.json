@@ -1,0 +1,34 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-day return of long cases over the coin's drift",
+    "value": -0.08156986709939916,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -4.678414173003533
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on signal-bar forecast",
+    "value": 0.00681940960653345,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with cases": 2,
+    "cases": 3
+  },
+  "decided_by": "Only 2 distinct days with cases, under the 30 the plan requires for a verdict.",
+  "reading": "situation recomputed from closes inside each window (largest one-day fall of the last 5 bars over the ddof-1 std of the last 20 one-day returns >= 2, and close above the max of the 5 prior closes, the latter read from the recorded above_prefall raw value when present); active bars too close to a window's start to recompute the fall (3) are left out of the agreement; a case is the first long bet (forecast rise >= 2 from its lowest positive level since the last bet, from 0 after a flat) in each 5-bar grid cell counted from each window's first row, its 5-bar return must end inside the window, the drift is the coin's mean 5-bar return on that grid over all its windows, the t uses per-day summed deviations with a D/(D-1) correction, and the slope is an OLS of excess on the signal bar's forecast.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 5,
+    "in_regime": 5,
+    "share": 1.0,
+    "passed": true
+  }
+}

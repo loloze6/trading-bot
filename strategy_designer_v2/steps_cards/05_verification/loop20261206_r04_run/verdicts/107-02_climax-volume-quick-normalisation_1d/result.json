@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move over the bets (long)",
+    "value": 0.0044258697385154205,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.3945978487108498
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (day-clustered) and upper-minus-lower > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean unusual move (split at median forecast)",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "cases": 112,
+    "distinct days": 94
+  },
+  "decided_by": "Inconclusive rule: the t of the mean unusual move lies between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction +0.395 (below 1), 112 cases (30 needed).",
+  "reading": "The situation is a day with volume >= 2x its prior 20-bar mean 1 to 4 bars back with every close since at or above that day's low, falling back to the component's raw value > 0 where the window's first bars lack the 20-bar history; a case is the first bet of each 5-bar grid cell (rise of the long forecast of >= 2 points from its lowest level since the last bet, from 0 after a flat); the upper half is cases with forecast above the median, the lower half at or below it; the t sums deviations per calendar day with a D/(D-1) correction; the minimum counts, when missed, give 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 317,
+    "in_regime": 317,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.395 (below 1), 112 cases (30 needed)",
+    "t_in_idea_direction": 0.3945978487108498,
+    "cases": 112
+  }
+}

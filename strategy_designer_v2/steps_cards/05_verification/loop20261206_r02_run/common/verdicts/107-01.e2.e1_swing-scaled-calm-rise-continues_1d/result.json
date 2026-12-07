@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast (in-regime grid)",
+    "value": 0.002930168316118292,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 1.9766357024318317
+    },
+    "threshold": "t >= 2 confirms (with upper-minus-lower > 0); t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return, forecast above vs at/below median of positive forecasts",
+    "value": 0.032708298061107886,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cases with forecast above 0": 292,
+    "distinct days of those cases": 123,
+    "in-regime grid cases (regression)": 482,
+    "distinct days (regression)": 167
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Grid of bars 0,10,20,... per window with the 10-bar return inside the window; drift is each coin's mean grid 10-bar return over all its windows and regimes; the regression uses all in-regime grid cases including forecast 0, with residual scores summed per UTC day (cluster SE with G/(G-1) correction); the lower group includes zero forecasts; the plan's minimum counts, when unmet, give 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3092,
+    "in_regime": 3092,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.977 (not below 1), 123 cases (30 needed)",
+    "t_in_idea_direction": 1.9766357024318317,
+    "cases": 123
+  }
+}

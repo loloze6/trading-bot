@@ -32,6 +32,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import boxes as bx  # noqa: E402
+import sizing as sz  # noqa: E402
 import combine as cb  # noqa: E402
 
 COMMON = "common"                                   # the common record's folder under 04_backtest/<run>/
@@ -44,7 +45,7 @@ VERSION_LINE = re.compile(r"^\| (v\d+\w*) \|")
 # The rules in force (the card, "The rules"): one place, written in each version's portfolio.json (`rules`); step 10
 # builds a version when they differ from the last version's. A parameter's change changes them.
 RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
-         "2 admit": "paying on its own run; step 5 confirmed on its common record; its return above 0 in each of its boxes",
+         "2 admit": f"paying on its own run; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
          "3 one per family": "dropped",
          "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
          "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
@@ -237,6 +238,9 @@ def build(name, keys, rows, data=bx.DATA, sha256=None, why=None):
     m["ready"] = m["portfolio_coins"].pop("ready")
     m["portfolio_coins"].pop("above_0")
     cb.write_atomic(out / "measures.json", json.dumps(m, indent=1))
+    if weights:                                          # the sizing factors (common/sizing.md, topic 66), on the version's coins
+        cb.write_atomic(out / "sizing.json", json.dumps({"version": name, "commit": sha, "made_utc": cb.utc_now(),
+                                                         **sz.factors(*sz.frames(weights, rows))}, indent=1) + "\n")
     write_index_line(name, index_line(name, sha, len(keys), len(weights), {**m["portfolio_coins"], "ready": m["ready"]}))
     return weights, m
 

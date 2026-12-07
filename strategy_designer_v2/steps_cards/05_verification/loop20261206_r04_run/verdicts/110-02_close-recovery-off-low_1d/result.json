@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 3-day excess return (vs holding) on forecast, falling-agitated grid bars",
+    "value": -0.0008048917252604649,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": -1.201834327829994
+    },
+    "threshold": "confirm if slope t >= 2 and top-third excess > 0; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third-by-forecast mean 3-day excess return > 0",
+    "value": -0.006256894113719474,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 889,
+    "distinct days": 301
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.202 (below 1), 889 cases (30 needed).",
+  "reading": "Grid = rows 0,3,6,... of each window kept when that bar is falling-agitated (regime columns), including bars whose forecast is 0; holding = coin's mean non-overlapping 3-bar return over all its windows; slope t uses a day-clustered standard error (x-deviation times residual summed per day, G/(G-1) correction); top third = the ceil(n/3) cases with the largest forecast; the plan's 'inconclusive whatever the t' minimums are reported as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2705,
+    "in_regime": 2705,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.202 (below 1), 889 cases (30 needed)",
+    "t_in_idea_direction": -1.201834327829994,
+    "cases": 889
+  }
+}

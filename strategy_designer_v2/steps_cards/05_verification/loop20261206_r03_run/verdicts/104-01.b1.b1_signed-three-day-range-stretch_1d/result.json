@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar excess return on forecast (in-regime grid)",
+    "value": 0.0020338034258119086,
+    "statistic": {
+      "name": "t of slope, day-clustered errors",
+      "value": 1.838090412334585
+    },
+    "threshold": "slope > 0 with t >= 2 (and supporting check) to confirm; slope < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on grid bars with forecast > 0",
+    "value": 0.007912279345729878,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 444,
+    "distinct days of grid cases with forecast > 0": 210,
+    "in-regime grid cases": 817
+  },
+  "decided_by": "The slope's |t| is below 2, which the plan calls inconclusive.",
+  "reading": "Situation is the 3-day return close[t]/close[t-3]-1 > 0 computed inside each window (active bars without three prior closes in the window left out) with the recorded raw stretch positive where recorded, on the long side. The coin's mean 5-bar return is the mean over the non-overlapping 5-bar grid of all bars of all its windows. The grid is positions 0, 5, 10, ... from each window's first row, kept only where regime_trend is rising and regime_agitation is agitated. The slope is an OLS with intercept, with day-clustered (CR1) standard errors. The plan's minimum counts, if not reached, give 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.838 (not below 1), 210 cases (30 needed)",
+    "t_in_idea_direction": 1.838090412334585,
+    "cases": 210
+  }
+}

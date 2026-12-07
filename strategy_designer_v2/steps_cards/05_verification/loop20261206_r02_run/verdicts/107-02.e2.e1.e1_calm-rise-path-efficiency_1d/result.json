@@ -1,0 +1,35 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar forward return minus coin's mean 10-bar return (holding) on forecast, day-summed grid cases with forecast > 0",
+    "value": -0.0018416569077866016,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.2256486268824862
+    },
+    "threshold": "confirm: t >= 2 with partial coefficient > 0; reject: t <= -2; inconclusive otherwise; at least 100 distinct grid days with forecast > 0"
+  },
+  "supporting_check": {
+    "name": "forecast's partial coefficient with past 10-day return added",
+    "value": -0.003893172789127278,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases (distinct days) with forecast > 0": 98,
+    "grid cases with forecast > 0 (coin-days)": 170,
+    "distinct days in supporting regression": 87
+  },
+  "decided_by": "Only 98 distinct grid days with forecast > 0, below the plan's minimum of 100.",
+  "reading": "The 10-day return is recomputed from closes inside each window and active bars whose first 10 rows lack it are left out of the agreement; cases on the same day are combined by summing the excess forward return, the forecast and the past 10-day return per day before an OLS with intercept; holding is the coin's mean 10-bar return over its non-overlapping grid in all windows; grid cases lacking a past 10-day return are left out of the supporting regression only.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1795,
+    "in_regime": 1795,
+    "share": 1.0,
+    "passed": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move per case (long side)",
+    "value": 0.018219095737133897,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.7844622367606537
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 over >= 30 cases on distinct days and positive slope; reject: mean < 0 with t <= -2 over >= 30 cases on distinct days"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on signal-bar forecast",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 28,
+    "cases on distinct days": 27,
+    "active_bars": 92
+  },
+  "decided_by": "Only 27 distinct days carry cases, below the plan's minimum of 30 cases on distinct days.",
+  "reading": "Situation bars are those where the raw recovery_speed value (last_history_value) is positive, i.e. a regained sharp fall, on the long side (forecast > 0), regime left out of this check; a case is the first bet (forecast rise of >= 2 points from its lowest positive level since the last bet, from 0 after flat) in each 5-bar grid cell from each window's first row; the 30-case minimum is counted as distinct case days; the day-clustered t uses per-day summed deviations with a G/(G-1) correction.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 92,
+    "in_regime": 92,
+    "share": 1.0,
+    "passed": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast (day-clustered)",
+    "value": 0.004397994778248564,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.104537586778144
+    },
+    "threshold": "confirm: t >= 2 with top-minus-bottom third > 0; reject: t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "top minus bottom third mean excess 10-bar return",
+    "value": 0.06728868697670932,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 299,
+    "days": 133,
+    "active bars": 3175
+  },
+  "decided_by": "The slope's t is 2 or more and the top-minus-bottom-third difference is above 0.",
+  "reading": "Regime bars are grid bars with regime_trend 'rising' and regime_agitation 'calm'; the coin's mean 10-bar return is over its non-overlapping grid in all windows; grid cases without a recorded post_pipeline_value are left out; the slope's t uses day-clustered standard errors with the usual G/(G-1)*(N-1)/(N-2) correction; thirds are cut by the forecast-sorted order with numpy array_split.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3175,
+    "in_regime": 3175,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002603 on the check half (2022 onward) against +0.004398 on every window",
+    "main": 0.002602643075018953,
+    "statistic": 0.8621543801068435,
+    "counts": {
+      "grid cases in the regime": 160,
+      "days": 52,
+      "active bars": 1738
+    }
+  }
+}

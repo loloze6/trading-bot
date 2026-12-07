@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-bar return minus coin's normal drift on forecast (case bars)",
+    "value": 0.0003198303113628388,
+    "statistic": {
+      "name": "slope t, cases summed per day (day-clustered)",
+      "value": 1.0253810160689905
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "distinct case days": 475,
+    "case bars": 1110
+  },
+  "decided_by": "|t| = 1.03 is below 2 (inconclusive rule).",
+  "reading": "Situation check uses close location (close-low)/(high-low) < 0.5 and close below the previous close inside the same window, leaving out active bars where either cannot be computed (a window's first bar, a zero range); case bars are all bars with forecast > 0 as the criterion says, and 'cases on the same day summed together' is read as an OLS slope (with intercept) whose t uses a standard error with the cases' residual-score terms summed per UTC day (day-clustered), with the plan's 30 distinct case days treated as the minimum count.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1124,
+    "in_regime": 1124,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.025 (not below 1), 475 cases (30 needed)",
+    "t_in_idea_direction": 1.0253810160689905,
+    "cases": 475
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of demeaned 10-day forward return on forecast, regime grid",
+    "value": 0.000631636347904983,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.35867000618702616
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book minus holding, mean daily return on regime days, before costs",
+    "value": -0.0008382451823251471,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 264,
+    "cases with a forecast above 0": 222,
+    "regime days of the book": 1228
+  },
+  "decided_by": "The t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.359 (below 1), 222 cases (30 needed).",
+  "reading": "Situation = recorded raw centred ratio below 0 with a positive forecast (a bar with no recorded raw value counts as not agreeing); coin mean 10-day return = mean of that coin's non-overlapping grid returns over all its windows; slope t = pooled OLS with intercept of demeaned grid return on forecast over regime grid cases; supporting check = mean over regime days of (mean over in-regime coins of allocation x next-close return) minus (mean of the same coins' next-close returns), before costs.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2373,
+    "in_regime": 2373,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.359 (below 1), 222 cases (30 needed)",
+    "t_in_idea_direction": 0.35867000618702616,
+    "cases": 222
+  }
+}

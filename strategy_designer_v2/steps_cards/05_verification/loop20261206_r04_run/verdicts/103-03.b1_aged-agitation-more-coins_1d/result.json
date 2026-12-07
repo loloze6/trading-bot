@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-day excess return on raw agitation age",
+    "value": 0.00013856093830558858,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.5832039534666218
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 50 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 328,
+    "days": 156
+  },
+  "decided_by": "The slope's t lies between -2 and 2 with at least 50 cases (inconclusive rule).",
+  "reading": "Situation = bars with regime_trend 'falling' and regime_agitation 'agitated', expected side long; cases = falling-agitated bars at positions 0,5,10,... of each window with the raw agitation_age recorded and a close 5 bars later in the same window; normal drift = the coin's mean 5-bar return on that grid over all its windows; slope from OLS with intercept, t with day-clustered (CR1) standard errors; fewer than 50 cases is 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1709,
+    "in_regime": 1709,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.583 (not below 1), 328 cases (30 needed)",
+    "t_in_idea_direction": 1.5832039534666218,
+    "cases": 328
+  }
+}

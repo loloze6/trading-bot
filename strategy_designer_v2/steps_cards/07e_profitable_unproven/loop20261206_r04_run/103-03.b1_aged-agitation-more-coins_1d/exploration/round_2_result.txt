@@ -1,0 +1,73 @@
+## debug comp sample type
+<class 'str'>
+
+## debug comp sample
+[]
+
+## 5d excess slope by subset
+                set      var   n  slope_t  spearman
+0               all  fallrun  79    2.666     0.268
+1               all   regrun  79    2.622     0.278
+2               all    agrun  79    1.380     0.198
+3               all    depth  70    1.876     0.180
+4            no w17  fallrun  42    1.445     0.125
+5            no w17   regrun  42    1.560     0.203
+6            no w17    agrun  42    1.946     0.361
+7            no w17    depth  33   -0.174    -0.186
+8               w17  fallrun  37    2.212     0.383
+9               w17   regrun  37    2.212     0.383
+10              w17    agrun  37    2.229     0.412
+11              w17    depth  37    1.935     0.307
+12              BTC  fallrun  32    0.867     0.039
+13              BTC   regrun  32    1.060     0.072
+14              BTC    agrun  32    1.491     0.180
+15              BTC    depth  29    0.179     0.015
+16              LTC  fallrun  33    1.873     0.317
+17              LTC   regrun  33    1.627     0.308
+18              LTC    agrun  33    0.734     0.181
+19              LTC    depth  27    0.826     0.120
+20  uncensored runs  fallrun  53    2.166     0.293
+21  uncensored runs   regrun  53    2.097     0.282
+22  uncensored runs    agrun  53    1.161     0.261
+23  uncensored runs    depth  53    2.311     0.311
+
+## joint 5d: fallrun, depth, agrun (std)
+         beta%      t
+const    2.855  2.337
+fallrun  2.069  0.916
+depth    0.689  0.314
+agrun    0.570  0.413
+
+## f5 by fallrun tercile
+        n  mean_pct   med_pct       hit  lo  hi
+q                                              
+young  26  0.267810 -0.912516  0.461538   1  15
+mid    26  3.023216  1.672610  0.538462  15  30
+old    27  6.640301  6.344948  0.666667  30  57
+
+## f5 by fallrun tercile, no w17
+        n  mean_pct
+q                  
+young  14  2.756098
+mid    16  2.339405
+old    12  6.397629
+
+## book gain by fallrun tercile (daily)
+         n   gain_bps  sum_gain    coin_bps  lo  hi
+q                                                  
+young  135   0.197865  0.002671  -14.729242   1  15
+mid    135  27.445211  0.370510   39.827261  15  30
+old    136  72.211177  0.982072  141.794785  30  61
+
+## w17 by coin
+         n  sum_gain    coin_bps
+coin                            
+BTCUSD  61  0.254053   42.822668
+LTCUSD  57  0.323704   61.698631
+XRPUSD  19  0.136589  106.084793
+ZECUSD  47  0.211890   53.916215
+
+## gain without top 10 coin-days
+total            1.355254
+minus top10      0.627166
+n              406.000000

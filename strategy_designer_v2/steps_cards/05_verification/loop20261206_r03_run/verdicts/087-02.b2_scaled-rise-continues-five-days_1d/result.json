@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 5-day return",
+    "value": 0.012143460276307168,
+    "statistic": {
+      "name": "t of the weighted mean, same-day cases taken together",
+      "value": 0.9727409234368876
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and check passes); reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return",
+    "value": 0.012511478794462419,
+    "passed": true
+  },
+  "counts": {
+    "cases": 444,
+    "distinct days": 210
+  },
+  "decided_by": "The t of the forecast-weighted mean excess return lies between -2 and 2: the inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.973 (below 1), 444 cases (30 needed).",
+  "reading": "Cases are the grid bars (positions 0,5,10,... of each window) in a rising and agitated regime with forecast > 0; the coin's mean 5-day return is the mean over that same grid on all its windows; the t is a day-clustered standard error of the forecast-weighted mean (weighted deviations summed per day, G/(G-1) correction); the halves are the lower and upper floor(n/2) cases ranked by forecast, compared by unweighted mean excess return; fewer than 30 cases or 30 days gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.973 (below 1), 444 cases (30 needed)",
+    "t_in_idea_direction": 0.9727409234368876,
+    "cases": 444
+  }
+}

@@ -1,0 +1,74 @@
+## mean excess h5 by past10 sign
+          n    mean_bps         t
+past10                           
+False   136  -10.584341 -0.083303
+True    156  139.337454  1.277388
+
+## mean excess h5 by eff10 quintile
+        n       eff    mean_bps
+eff10                          
+0.0    54 -0.375090  -77.614796
+1.0    53 -0.099701  -60.746804
+2.0    53  0.100416 -166.090346
+3.0    53  0.328757  208.820579
+4.0    53  0.699067  437.145126
+
+## mean excess h10 by past10 sign
+         n    mean_bps         t
+past10                          
+False   72   27.142536  0.102659
+True    81  105.809342  0.494257
+
+## mean excess h10 by eff10 quintile
+        n       eff    mean_bps
+eff10                          
+0.0    28 -0.380020   29.931583
+1.0    27 -0.140814   41.567952
+2.0    28  0.096141 -577.012524
+3.0    27  0.332354   26.457360
+4.0    28  0.709455  845.530931
+
+## regressions (day-averaged)
+     h        set               model  days      t_up   t_eff10  t_past10  t_dhigh20   t_eff20
+0    5        all  up(sign of past10)   164  0.040669       NaN       NaN        NaN       NaN
+1    5        all        eff10+past10   149       NaN  1.547940 -0.712554        NaN       NaN
+2    5        all      dhigh20+past10   137       NaN       NaN -0.314247   2.238441       NaN
+3    5   past10>0               eff10   107       NaN  2.023275       NaN        NaN       NaN
+4    5   past10>0             dhigh20    99       NaN       NaN       NaN   3.719477       NaN
+5    5   past10>0               eff20    99       NaN       NaN       NaN        NaN  2.776838
+6    5  past10<=0               eff10    60       NaN  0.035515       NaN        NaN       NaN
+7    5  past10<=0             dhigh20    55       NaN       NaN       NaN   0.370608       NaN
+8   10        all  up(sign of past10)    81 -0.686666       NaN       NaN        NaN       NaN
+9   10        all        eff10+past10    73       NaN  1.380487 -0.830593        NaN       NaN
+10  10        all      dhigh20+past10    67       NaN       NaN -0.723882   2.251722       NaN
+11  10   past10>0               eff10    54       NaN  2.339626       NaN        NaN       NaN
+12  10   past10>0             dhigh20    50       NaN       NaN       NaN   3.081229       NaN
+13  10   past10>0               eff20    50       NaN       NaN       NaN        NaN  2.841946
+14  10  past10<=0               eff10    30       NaN  1.224102       NaN        NaN       NaN
+15  10  past10<=0             dhigh20    28       NaN       NaN       NaN   1.861968       NaN
+
+## book gain by forecast tercile
+        n         fc     alloc    gain_bps     nxt_bps
+fc_q                                                  
+0     366   0.197790  0.483973    1.059994    8.011478
+1     366   7.441418  0.703117    0.341624   -2.744352
+2     366  17.541625  1.148638  142.657221  124.704817
+
+## book ex BTC ETH
+days          420.000000
+mean_bps       29.874989
+sharpe          1.622225
+timing_bps     23.815307
+t_timing        1.394996
+
+## timing by coin
+         timing_bps         t      n
+coin                                
+ALGOUSD  -19.316520 -1.100984   38.0
+BCHUSD     4.631202  0.242545   92.0
+BTCUSD    17.501130  0.961837  459.0
+DOGEUSD  -60.461619 -1.556004   21.0
+ETHUSD    26.100591  1.573423  435.0
+LTCUSD   -17.283056 -1.978102  145.0
+XRPUSD    35.274834  0.730257  131.0
+ZECUSD    51.295585  1.557462  101.0

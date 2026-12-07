@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-day forward return of grid cases (forecast > 0, rising agitated)",
+    "value": 0.004274506912936656,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.724388106482142
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-day return on forecast",
+    "value": 0.0007547566662826333,
+    "passed": true
+  },
+  "counts": {
+    "cases": 707,
+    "distinct days": 355
+  },
+  "decided_by": "Inconclusive rule: the t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.724 (below 1), 707 cases (30 needed).",
+  "reading": "Situation bars are bars whose recorded raw scaled 3-day return is above 0 (recomputed from prices where not recorded) with a positive forecast; cases are grid bars (positions 0,3,6,... of each window) with forecast > 0, regime_trend 'rising' and regime_agitation 'agitated', and a 3-bar forward return inside the window; the coin's mean 3-day return is the mean over all its windows' grid bars; the t is mean over a day-clustered standard error (deviations from the mean summed per UTC day, with a G/(G-1) correction); the slope is the OLS slope of excess return on the forecast value.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 2143,
+    "in_regime": 2143,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.724 (below 1), 707 cases (30 needed)",
+    "t_in_idea_direction": 0.724388106482142,
+    "cases": 707
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "clustered-by-day OLS slope of 20-day excess return on forecast (stretch age)",
+    "value": -0.0002452398311137393,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": -0.04636321438047303
+    },
+    "threshold": "confirm: t >= 2 with mean excess > 0 and age slope > 0 with depth; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "age slope with depth below 200-day mean added",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 76,
+    "distinct days": 37,
+    "cases with depth below 200-day mean": 0
+  },
+  "decided_by": "Inconclusive rule: the main slope's t is -0.05, between -2 and 2.",
+  "reading": "Situation bars are those whose raw stretch_age value is above 0 (the joint below-200-mean and agitated run past its 19-bar offset) with a positive forecast; regime bars are regime_trend == 'falling' and regime_agitation == 'agitated'; cases are grid bars 0,20,40,... of each window with a full 20-bar return inside it; the coin's mean 20-day return is taken on the same grid over all its windows; 'cases on the same day pooled' is read as standard errors clustered by calendar day (CR1); the depth below the 200-day mean is computed only inside a window (windows are never joined), so a case without 200 prior closes in its window has no depth, and a check without enough cases is failed.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1709,
+    "in_regime": 1709,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction -0.046 (below 1), 0 cases (30 needed)",
+    "t_in_idea_direction": -0.04636321438047303,
+    "cases": 0
+  }
+}

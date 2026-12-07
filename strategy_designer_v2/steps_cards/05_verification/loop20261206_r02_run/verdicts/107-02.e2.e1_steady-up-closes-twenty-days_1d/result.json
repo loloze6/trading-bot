@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 20-bar excess forward return on 10-day up-close share (rising-calm grid cases, date-clustered SE)",
+    "value": 0.1254504445590086,
+    "statistic": {
+      "name": "slope t, standard errors clustered by date",
+      "value": 1.0243004821712272
+    },
+    "threshold": "confirm if slope t >= 2 (with positive supporting mean); reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 20-bar forward return on grid bars with forecast above 0",
+    "value": 0.06407274598176188,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 148,
+    "distinct dates": 66,
+    "supporting grid bars with forecast above 0": 73
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation = share above one half on the long side (regime left to code); cases are rising/calm grid bars (positions 0, 20, ... of each window) with a 20-bar forward return inside the window; the share is the recorded raw value + 0.5, recomputed from prices where not recorded (up close read as close above previous close, the reading that matches the recorded values better); the excess removes the coin's mean non-overlapping 20-bar return over all its windows; the supporting check uses all grid bars with forecast above 0; the plan's minimum counts are treated as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1795,
+    "in_regime": 1795,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.024 (not below 1), 148 cases (30 needed)",
+    "t_in_idea_direction": 1.0243004821712272,
+    "cases": 148
+  }
+}

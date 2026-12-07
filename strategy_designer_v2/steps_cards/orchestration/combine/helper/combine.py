@@ -25,6 +25,8 @@ from lib import write_atomic, utc_now  # noqa: E402
 RELATED = 0.6                  # rule 4: correlation in size at or above it, on the days of the shared boxes: the same
                                # bet. PROVISIONAL (operator, 2026-12-01): to be confirmed on the unseen coins before it is
                                # fixed; if it does not hold there, 0.5 stays (the card, rule 4)
+LOSING_T = -2.0               # rule 2 (topic 63, the operator 2026-12-06): a box is losing when its return is shown
+                              # negative, t at or below -2: step 5's level of evidence, no new number
 MIN_DAYS = 365                 # under a year of days of the shared boxes in common: not comparable (common/measures.md)
 
 
@@ -78,8 +80,8 @@ def common_step5(r):
 
 
 def choose(books, cells, related=None, step5=None):
-    """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, earning in every box it is placed
-    in), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
+    """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, not shown to lose in any box it is
+    placed in: t > LOSING_T), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
     tells whether two books are the same bet on the days of `regimes` (default: on their research records; update.py
     passes their common records'). `step5(row)`: step 5's answer on the common record (default: common_step5). Rule 3
     (one per family) was dropped (the operator, 2026-12-01; the card's decisions)."""
@@ -88,8 +90,9 @@ def choose(books, cells, related=None, step5=None):
     step5 = common_step5 if step5 is None else step5
     inbox = cells[cells.in_boxes]
     boxes = inbox.groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
-    losing = inbox[~(inbox["return"] > 0)].groupby("key").apply(
-        lambda g: [f"{p} {s} {bx.shown(x)}" for p, s, x in zip(g.regime, g.box_side, g["return"])], include_groups=False).to_dict()
+    losing = inbox[inbox["t"].astype(float) <= LOSING_T].groupby("key").apply(
+        lambda g: [f"{p} {s} {bx.shown(x)} (t {bx.shown(t)})" for p, s, x, t in zip(g.regime, g.box_side, g["return"], g["t"])],
+        include_groups=False).to_dict()
     log, adm = [], []
     for k in rows:
         if rows[k]["kind"] != "paying":
@@ -99,7 +102,7 @@ def choose(books, cells, related=None, step5=None):
         elif (a := step5(rows[k])) != "confirmed":
             log.append(f"not admitted (step 5 on its common record: {a}): {k}")
         elif k in losing:
-            log.append(f"not admitted (does not earn in its box {'; '.join(losing[k])}): {k}")
+            log.append(f"not admitted (shown to lose in its box {'; '.join(losing[k])}): {k}")
         else:
             adm.append(k)
     chosen = []

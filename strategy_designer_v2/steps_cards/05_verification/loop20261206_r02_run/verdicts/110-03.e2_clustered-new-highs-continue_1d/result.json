@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-bar forward return on forecast (rising-calm grid cases, pooled)",
+    "value": 0.0015022372771321952,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.2673520100602875
+    },
+    "threshold": "confirm if slope t >= 2 and mean excess return of forecast>0 cases > 0; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of forecast > 0 cases",
+    "value": 0.011360537567739427,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 299,
+    "grid cases with forecast > 0": 176
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Grid is bars 0,10,20,... of each window with a full 10-bar forward return inside the window; holding is each coin's mean grid return over all its windows (all regimes); cases are grid bars whose regime_trend is rising and regime_agitation is calm; the slope t is the ordinary OLS t; the plan's minimum counts, if missed, give 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1890,
+    "in_regime": 1890,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.267 (not below 1), 176 cases (30 needed)",
+    "t_in_idea_direction": 1.2673520100602875,
+    "cases": 176
+  }
+}

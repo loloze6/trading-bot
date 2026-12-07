@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-day return (vs coin's mean 5-day return) on forecast, in-regime non-overlapping grid bars",
+    "value": 0.00016710473795506905,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.13022546929190676
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive; at least 50 independent in-regime grid cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent in-regime grid cases": 328
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (t = 0.13, n = 328). No effect (common/verdicts.md): t in the idea's direction +0.130 (below 1), 328 cases (30 needed).",
+  "reading": "In-regime means regime_trend == 'falling' and regime_agitation == 'agitated' at the grid bar; the grid is positions 0,5,10,... of each window with the full 5-bar return inside the window; the coin's mean 5-day return uses the same grid over all its windows; the regression is OLS with an intercept and its slope t uses n-2 degrees of freedom; the plan's fewer-than-50-cases rule is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1709,
+    "in_regime": 1709,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.130 (below 1), 328 cases (30 needed)",
+    "t_in_idea_direction": 0.13022546929190676,
+    "cases": 328
+  }
+}

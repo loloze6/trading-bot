@@ -150,7 +150,8 @@ def md_table(path, heading):
 
 
 def available_information(data=DATA):
-    """The information the workflow's data provides (common/data_available.md, "The information the data provides"):
+    """The information the workflow's data provides to a strategy (common/data_available.md, "The information the data
+    provides"): the classed columns of the bar files a strategy reads.
     (the question 1 values, in the standard's order; the columns with values the table does not class)."""
     import pandas as pd
     import idea_category as IC
@@ -163,8 +164,9 @@ def available_information(data=DATA):
         for c in d.columns:
             if d[c].notna().any() and not (d[c] == 0).all():
                 (have.add(classed[c]) if c in classed else unclassed.add(c))
-    if len(assets) > 1:
-        have.add("macro and other markets")
+    # "macro and other markets" is not added for holding several assets' files: the backtest gives a strategy one coin's
+    # bars only, so no strategy can read another asset (2026-12-06, loop20261206_r01_run: step 1 found such a brief not
+    # researchable). Information counts as provided only when a strategy can read it.
     return [x for x in IC.INFORMATION if x in have], sorted(unclassed)
 
 
