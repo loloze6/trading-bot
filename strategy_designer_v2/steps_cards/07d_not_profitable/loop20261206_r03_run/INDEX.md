@@ -10,6 +10,8 @@
 103-01.b2_wide-range-day-3-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+104-01.b1.b1.e1_close-high-in-three-day-range_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
+104-01.b1.b1_signed-three-day-range-stretch_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 110-01_fast-recovery-speed-rise_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
 110-02_recovery-completeness-graded-rise_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)

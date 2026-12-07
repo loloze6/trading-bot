@@ -21,20 +21,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d1.b1_wide-day-uptrend-more-coins | 103-02.d1_wide-day-in-intact-uptrend | plan | no effect (-0.55) | profitable enough | - | 7.c: 103-02.d1.b1.c1_narrow-up-day-continues, 103-02.d1.b1.c2_narrow-day-uptrend-rise; 7.e: 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues; 7.g: no ideas: Across about eleven measures, the weekday split and roughly 55 quintile bins on 358 cases in rising agitated markets, no pattern outside the tested idea reaches a clustered t of 2. The best one, nearness to the 20-day high with t 1.45 to 1.96, repeats momentum books the regime map already holds. | 1.84 | 14.7 |
 | 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues | 103-02.d1.b1_wide-day-uptrend-more-coins | plan | inconclusive (+1.61) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d1.b1.e1.b1_strong-close-continues-more-coins | 0.79 | 12.2 |
 | 103-02.d2.b1_wide-day-near-high-more-coins | 103-02.d2_wide-day-near-recent-high | missing-components | - | - | - | - | 0.09 | 0.4 |
+| 104-01.b1.b1_signed-three-day-range-stretch | 104-01.b1_wide-three-day-range-more-coins | plan | inconclusive (+1.84) | profitable enough | - | 7.b: 104-01.b1.b1.b1_signed-stretch-more-coins; 7.e: 104-01.b1.b1.e1_close-high-in-three-day-range, 104-01.b1.b1.e2_range-scaled-three-day-rise-continues; 7.g: no ideas: The brief's own width effect is not graded in the bars (F1–F3), and what the book earns rests on the 3-day close sign and on nearness to the 20-day high. These are weak across grid offsets (F4–F5), and the nearness to the high is already held in rising agitated long. Nothing else among the roughly ten angles checked over five offsets (stretch, single-day range, location in the 3-day and 20-day ranges, 3-day and 20-day returns, one-day return, volatility ratio, weekday, signed stretch) stands out from chance (F6). | 1.43 | 15.3 |
+| 104-01.b1.b1.e1_close-high-in-three-day-range | 104-01.b1.b1_signed-three-day-range-stretch | plan | no effect (+0.69) | not profitable enough (failed: Calmar) | - | 7.c: 104-01.b1.b1.e1.c1_range-extreme-close-lifts, 104-01.b1.b1.e1.c2_high-close-in-tight-range, 104-01.b1.b1.e1.c3_high-close-ten-day-range | 0.72 | 13.2 |
 
 ## Consumption
-17 ideas, 18.84 USD, 217.7 minutes in all.
+19 ideas, 20.98 USD, 246.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.99 | 9.5 |
-| step4_backtest | 0.00 | 168.7 |
-| step5_verdict | 3.06 | 9.7 |
+| step3_plan | 3.21 | 10.6 |
+| step4_backtest | 0.00 | 190.8 |
+| step5_verdict | 3.44 | 10.9 |
 | step6_check | 0.00 | 0.6 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 5.14 | 11.5 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 5.57 | 12.4 |
 | step7_7.a | 1.00 | 2.1 |
-| step7_7.e | 1.02 | 2.3 |
-| step7_7.b | 2.11 | 5.0 |
-| step7_7.c | 3.53 | 8.1 |
+| step7_7.e | 1.47 | 3.5 |
+| step7_7.b | 2.35 | 5.6 |
+| step7_7.c | 3.95 | 9.1 |
 | step7_7.d | 0.00 | 0.2 |

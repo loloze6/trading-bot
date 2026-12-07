@@ -10,6 +10,8 @@
 103-01.b2_wide-range-day-3-day-rise_1d: not profitable enough [Sharpe 0.6234; Sharpe minus holding's Sharpe 0.1979; Calmar 0.4546]
 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: not profitable enough [Sharpe 0.8117; Sharpe minus holding's Sharpe 0.3862; Calmar 0.4445]
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: profitable enough [Sharpe 1.028; Sharpe minus holding's Sharpe 0.6025; Calmar 0.8577]
+104-01.b1.b1.e1_close-high-in-three-day-range_1d: not profitable enough [Sharpe 0.8182; Sharpe minus holding's Sharpe 0.3927; Calmar 0.4826]
+104-01.b1.b1_signed-three-day-range-stretch_1d: profitable enough [Sharpe 1.169; Sharpe minus holding's Sharpe 0.7438; Calmar 1.052]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not profitable enough [Sharpe 0.2645; Sharpe minus holding's Sharpe -0.161; Calmar 0.04653]
 110-01_fast-recovery-speed-rise_1d: not profitable enough [Sharpe -0.07284; Sharpe minus holding's Sharpe -0.4983; Calmar -0.07746]
 110-02_recovery-completeness-graded-rise_1d: not profitable enough [Sharpe 0.7339; Sharpe minus holding's Sharpe 0.3085; Calmar 0.734]
