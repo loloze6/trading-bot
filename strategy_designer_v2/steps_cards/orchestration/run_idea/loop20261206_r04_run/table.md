@@ -11,20 +11,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 110-02_close-recovery-off-low | - | plan | no effect (-1.20) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 110-02.c1_weak-close-next-day-rebound, 110-02.c2_down-day-one-day-reversal | 0.67 | 12.7 |
 | 110-01.e1_aged-falling-agitated-rebound | 110-01_lower-shadow-rebound-graded | plan | no effect (+0.13) | profitable enough | - | 7.c: 110-01.e1.c1_aged-falling-agitated-uncapped, 110-01.e1.c2_aged-stretch-next-day-rebound; 7.e: 110-01.e1.e1_raw-stretch-age-rebound, 110-01.e1.e2_wide-range-day-rebound; 7.g: no ideas: In falling agitated bars on these coins, no pattern stands out from chance: the lower shadow, the day's fall, the close's location, the stretch's age, volume, volatility, weekday and year were all tried, and the book's gain is the regime's drift concentrated in a few days rather than a graded effect. | 1.50 | 14.0 |
 | 110-01.e1.e1_raw-stretch-age-rebound | 110-01.e1_aged-falling-agitated-rebound | plan | no effect (+0.23) | profitable enough | - | 7.c: 110-01.e1.e1.c1_stretch-age-ten-day-rebound, 110-01.e1.e1.c2_stretch-age-next-day-rise, 110-01.e1.e1.c3_short-shadow-beats-long; 7.e: 0 ideas, 2 discoveries (2 explorations) | 1.16 | 13.7 |
+| 110-01.e1.e2_wide-range-day-rebound | 110-01.e1_aged-falling-agitated-rebound | plan | no effect (+0.75) | not profitable enough (failed: Calmar) | - | 7.c: 110-01.e1.e2.c1_close-at-low-next-day-rebound; 7.g: no ideas: Across about 50 angles in falling agitated markets (shadow, range, close location, recent returns, distance to the 20-day extremes, volume, volatility, weekday, coin), no pattern stands out from chance beyond the regime's own upward drift, and that drift is already held by the four falling agitated long strategies on the map. | 1.10 | 14.1 |
+| 037-02.d2.b1_sweep-rebound-more-coins | 037-02.d2_falling-agitated-sweep-rebound | plan | inconclusive (+1.48) | profitable enough | - | 7.b: 037-02.d2.b1.b1_sweep-rebound-over-three-days; 7.e: 037-02.d2.b1.e1_wide-against-recent-deep-fall-rebound; 7.g: 037-02.d2.b1.g1_sweep-rebound-three-days | 4.71 | 28.0 |
 
 ## Consumption
-7 ideas, 6.22 USD, 81.0 minutes in all.
+9 ideas, 12.04 USD, 123.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.79 | 4.0 |
-| step4_backtest | 0.00 | 62.1 |
-| step5_verdict | 1.12 | 3.6 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 0.98 | 4.8 |
+| step4_backtest | 0.00 | 83.7 |
+| step5_verdict | 1.50 | 4.8 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 0.40 | 1.0 |
+| step7_7.g | 1.20 | 2.9 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 0.00 | 0.1 |
-| step7_7.e | 1.43 | 3.8 |
+| step7_7.b | 3.65 | 14.3 |
+| step7_7.e | 1.82 | 4.8 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 2.48 | 6.2 |
+| step7_7.c | 2.89 | 7.3 |

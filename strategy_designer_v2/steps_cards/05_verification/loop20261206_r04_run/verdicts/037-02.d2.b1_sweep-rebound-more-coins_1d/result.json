@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (vs coin's all-window mean daily return)",
+    "value": 0.0045960398078109975,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 1.4830091520990816
+    },
+    "threshold": "confirm: > 0 with t >= 2 and upper half beats lower half; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, upper-half minus lower-half forecast",
+    "value": 0.006337573850176527,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1316,
+    "distinct days": 555
+  },
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule.",
+  "reading": "Situation = bars whose raw FallTimesRangeExcess value (recomputed from prices where not recorded) is > 0 on a closing fall, expected side long; minimum counts read as both 'at least 30 cases' and 'at least 20 distinct days' being required, a shortfall in either giving 'not observable'; the median split puts cases with forecast > median in the upper half and <= median in the lower half (unweighted means); the day-clustered t sums each day's weighted deviations from the weighted mean, with a G/(G-1) small-sample factor.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1333,
+    "in_regime": 1333,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.483 (not below 1), 1316 cases (30 needed)",
+    "t_in_idea_direction": 1.4830091520990816,
+    "cases": 1316
+  }
+}
