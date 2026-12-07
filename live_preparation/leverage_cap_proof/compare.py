@@ -10,7 +10,8 @@ A2: cap3 = none, plus the run's portfolio.json and summary.md's sizing line; no 
 C: above = base_above, plus the new fall.json; C2: cap3_above = above, as A2.
 B: acts: every hour before the cap's first act identical to none; at that hour every coin's target = none's x the
    factor in cap.csv, and factor = 0.3 / the leverage before.
-D: fall.json (above) = (highest - total) / highest from account.csv at the last hour."""
+D: fall.json (above) = (highest - total) / highest from account.csv at the last hour checked (the window end's closing
+   row, a second row at that hour, is not checked by the safety stop)."""
 import filecmp, json, sys
 from pathlib import Path
 import pandas as pd
@@ -48,9 +49,10 @@ out["B acts"] = {"hours capped": len(cap), "of hours": int(c1.hour.nunique()), "
                  "leverage before: max": float(cap.leverage_before.max()),
                  "pass": bool(same_before) and float((ratio - cap.factor.iloc[0]).abs().max()) < 1e-9}
 acc = pd.read_csv(after / "above" / s / "account.csv")
+acc = acc[~acc.hour.duplicated()]          # the window's end adds a second row at its last hour: the closing, not checked
 fj = json.loads((after / "above" / "fall.json").read_text())
 expected = 1 - acc.total.iloc[-1] / acc.total.cummax().iloc[-1]
-out["D fall.json"] = {"fall.json": fj, "from account.csv": round(float(expected), 6),
+out["D fall.json"] = {"fall.json": fj, "from account.csv (the last hour checked)": round(float(expected), 6),
                       "pass": abs(fj["fall"] - expected) < 1e-6 and str(fj["hour"]) == str(acc.hour.iloc[-1])}
 out["all pass"] = all(v["pass"] for k, v in out.items() if isinstance(v, dict))
 print(json.dumps(out, indent=1, default=str))

@@ -1,6 +1,6 @@
 # Topic 70: structuring the leverage the live bot uses
 
-Status: designing (the rule decided, 2026-12-07; the cap and the fall alerts to build on the operator's go)  
+Status: built and proven on `f10-leverage` (2026-12-07); merging into master: the operator's go  
 Where: live preparation, the bot's sizing and its protections (next steps F10); the sizing (`../common/sizing.md`,
 topic 66); the bot's mechanisms on master (`live_preparation/03_size.md`, `03_safety_stop.md`, `04_hosting.md` D7)  
 Opened: 2026-12-07, from topic 66 (the operator: "i am fine into using leverage. We just need to structure it");
@@ -122,17 +122,38 @@ Recommended and decided: alerts, the cap and the stop together (below); not scal
 | E. The alerts | `healthcheck.sh` against a local HTTP server, fall 0.10, 0.25, 0.35, no `fall.json`, empty `HC_FALL_ALERTS` | success/success; fail/success; fail/fail; no fall signal; no fall signal; the liveness signal unchanged in every case |
 | F. The bot's tests | `pytest` in `trading-bot/` | as before, plus the new ones |
 
+**The proof, run (2026-12-07; `live_preparation/leverage_cap_proof/`: `leverage_cap_proof.py` runs, `compare.py`
+compares, `result.json`; `alerts_proof.py`, `alerts_result.json`).** Before: the reference runs with the code before
+the change (`safety_stop_proof.py`), after the merge of master.
+| Test | Result | Verdict |
+|---|---|---|
+| A. No cap, against before | 199 of 201 files identical; differ: `session.json`, `summary.md` (allowed) | pass |
+| A. Cap ×3 (not reached), against no cap | 198 of 201 identical; differ: `portfolio.json`, `session.json`, `summary.md` (allowed); no `cap.csv` | pass |
+| A. Stop 5 %, against before | 200 of 202 identical; differ: `session.json`, `summary.md`; new: `fall.json` (allowed); with the cap ×3 added: as above | pass |
+| B. Cap ×0.3 (the run's peak ×0.37) | acts at 24 of 2,928 hours; every hour before its first act identical to no cap; at that hour every coin's target × 0.9027, the factor in `cap.csv`; factor = 0.3 ÷ leverage before (gap 3e-16) | pass |
+| C. Refusal (0, −1, "x", true, null) | refused at load, `max_leverage` named (tests) | pass |
+| D. `fall.json` | 0.016489 = (highest − total) ÷ highest at the last hour checked | pass |
+| E. The alerts, 7 cases | fall 0.10: success, success; 0.25: fail, success; 0.35: fail, fail; exactly 0.20: fail, success; no file, a file 100 min old, an empty list: no fall signal; the liveness signal in every case | pass |
+| F. The bot's tests | the new ones: 17 of 17 (a live run on a simulated Kraken: the cap acts, the leverage never above it). The whole suite run beside the proof runs (a loaded machine): 6 failures and 2 errors in `test_built_components`, `test_d146_*` and `test_live_kraken::test_target_switch`; run again alone, all pass on the branch and on master but `test_target_switch`, which fails on both (`truststore` not installed here) | pass (one test not run here, the same on master) |
+
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
 | 2026-12-07 | Leverage = positions' total value ÷ account; measured with the move to liquidation; "margin used" dropped | the operator ("agree with definition") | the operator's own picture (×10: −10 %), Kraken's reserve added | margin used as a measure: only the ceiling, never near |
+| 2026-12-07 | The build: the cap (every coin scaled alike, `cap.csv`), `fall.json`, the alerts through healthchecks.io, the stop and the cap in `v8_20coins_sized` | the operator ("go, build it") | the design above | refusing the excess (favours the coins ordered first) |
 | 2026-12-07 | Email alerts at 20 % and 30 % of fall, the safety stop at 40 %, a cap at ×3 | the operator ("ok, go for alerts 20/30, stop 40, cap x3") | every fall in 10 years came back (the deepest 28 %); the alerts leave the judgment to the operator; the stop and the cap catch what the records never showed | no stop (a broken strategy runs until someone looks); scaling down with the fall (slows the recoveries) |
 
 ## Status and next
-The design above for the operator's go (shared code: `trading-bot/live/`, `deploy/trading_bot/`, the live portfolio
-file); then the build, its proof, and the merge on the operator's go. On the host: two checks to create at
-healthchecks.io (the operator) and a new run with the new portfolio file.
-Open: Kraken's default margin mode (cross) to confirm in its documentation; fees and funding not in the measure.
+Built on `f10-leverage` (the operator's go "go, build it", 2026-12-07) and proven (above): `trading-bot/live/portfolio.py`
+(`max_leverage`, `cap`), `portfolio_run.py` and `portfolio_paper.py` (the cap in both loops, `cap.csv`), `safety.py`
+(`fall.json`), `deploy/trading_bot/healthcheck.sh` and `install.sh` (`HC_FALL_ALERTS`), `RUNBOOK.md` (1.9),
+`portfolios/v8_20coins_sized/portfolio.json` (`stop_fall: 0.4`, `max_leverage: 3`); cards `03_safety_stop.md`,
+`03_bot_parameters.md`, `04_hosting.md` (D7).
+Next: the merge into master (the operator's go); on the host, the two checks at healthchecks.io and their line in
+`healthcheck.env` (RUNBOOK 1.9, the operator), then a new run with the sized portfolio file.
+Open: Kraken's default margin mode (cross) to confirm in its documentation; fees and funding not in the measure; the
+tool that writes the portfolio file (`live/tools/portfolio_from_research.py`) does not write `stop_fall` and
+`max_leverage` (added by hand to `v8_20coins_sized`): a file written again needs them added.
 
 ## Links
 `../runs/f10_leverage/`; topic 66 (sizing), topic 69 (coins); `live_preparation/03_safety_stop.md`, `03_size.md`,
