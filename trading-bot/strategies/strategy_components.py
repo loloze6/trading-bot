@@ -13037,3 +13037,81 @@ class BarsSinceLowComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period
+
+
+class RecoverySpeedAfterSharpFallComponent(SubStrategyComponent):
+    """
+    Speed of the recovery after the most recent sharp one-bar fall, on every bar:
+
+        r[j] = close[j] / close[j-1] - 1
+        s(i) = std (ddof 1) of r[i-vol_period] .. r[i-1]   (the prior returns, bar i's own excluded)
+        i    = the most recent bar in t-period+1 .. t with s(i) > 0 and r[i] <= -k x s(i)
+        d    = t - i
+        raw_value = (-r[i] / s(i)) / d   when such an i exists, d >= 1 and close[t] >= close[i-1]
+        raw_value = 0.0                  otherwise (no sharp fall, i = t, or the close still under close[i-1])
+
+    Range: 0 and up, unbounded above, never negative; no direction. When non-zero it is at least k / (period - 1).
+    It grows with the fall's depth in usual moves and as the bars taken to regain close[i-1] get fewer.
+    Warm-up: period + vol_period + 1 rows, bar t included.
+    NaN: a NaN close in the last period + vol_period + 1 rows gives NaN; a close not above 0 there gives NaN
+    (never on real bars).
+    Building the component raises for period < 2, vol_period < 2, or k not a finite number above 0.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + vol_period + 1 rows of data, the
+    last of which is bar t; no later row exists in data.
+    """
+
+    def __init__(self, name="RecoverySpeedAfterSharpFall", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 10))
+        if self.period < 2:
+            raise ValueError(f"RecoverySpeedAfterSharpFallComponent: period must be >= 2, got {self.period}")
+        self.vol_period = int(self.parameters.get("vol_period", 20))
+        if self.vol_period < 2:
+            raise ValueError(
+                f"RecoverySpeedAfterSharpFallComponent: vol_period must be >= 2, got {self.vol_period}")
+        try:
+            self.k = float(self.parameters.get("k", 2.0))
+        except (TypeError, ValueError):
+            raise ValueError("RecoverySpeedAfterSharpFallComponent: k must be a finite number above 0")
+        if not np.isfinite(self.k) or not self.k > 0:
+            raise ValueError(f"RecoverySpeedAfterSharpFallComponent: k must be a finite number above 0, got {self.k}")
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        w = self.get_required_periods()
+        c = data['close'].astype(float).to_numpy()[-w:]
+        if np.isnan(c).any() or (c <= 0).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = c[1:] / c[:-1] - 1.0
+        n = len(r)
+        value = 0.0
+        found = None
+        for m in range(n - 1, n - 1 - self.period, -1):
+            prior = r[m - self.vol_period:m]
+            s = float(np.std(prior, ddof=1))
+            if s > 0 and r[m] <= -self.k * s:
+                found = m
+                d = n - 1 - m
+                if d >= 1 and c[-1] >= c[m]:
+                    value = float((-r[m] / s) / d)
+                self.debug_info = {'bars_since_fall': d, 'fall_depth_usual_moves': float(-r[m] / s),
+                                   'pre_fall_close': float(c[m])}
+                break
+        if found is None:
+            self.debug_info = {'bars_since_fall': None}
+        self._raw_value = value
+        self.confidence = 1.0
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.period + self.vol_period + 1
