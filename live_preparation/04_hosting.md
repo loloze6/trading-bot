@@ -332,6 +332,12 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 20:06 | **T-f started**: the service stopped (session_03 was still warming up: nothing to close; `inactive`, result success); a one-off timer starts it again at **22:35 UTC** (`systemd-run --on-calendar`), after the alert should have fired (~22:30 UTC); the daily cycle at 00:00 UTC kept | `status`, `systemctl list-timers` |
 | evening | **check 7 on Kraken's real candles**: `portfolio_proof.py` on a copy of the run without session_03 (stopped in its warm-up): **P1 decisions (paper): 80 of 80 records identical** (sessions 01 and 02). Its timing part stopped on two faults of the proof script found here (below); timing and completeness read from `status`: every cycle 16 to 20 s after its hour, 0 hours missing within a session | its output |
 
+| 22:30 / 23:30 Paris | **T-f, the alert**: the last signal at 22:30:23 UTC; healthchecks.io's **DOWN email at 23:30:23 Paris**, received in the inbox | the operator's email |
+| 22:35:33 | the one-off timer started the service (**T-c**, a start from flat): session_04, launched 22:35:37; **warmed at 23:12:42: 37 min** (20 min in the afternoon) | `status`, `stat session.json` |
+| 23:15 | the first signal after the warm-up: healthchecks.io's **UP email at 00:15:29 Paris** ("the downtime lasted 45 minutes") | the operator's email |
+| 2026-12-07 00:00 to 08:00 | session_04's first cycles: **the daily cycle at 00:00 UTC** (01:00 Paris), then every hour, 9 cycles, 0 missing, 0 late (16 s), 0 errors, account 104.83 USD; at 08:00 **16 of 20 orders not zero** (a short on most coins: Monday's daily decisions), 0 sent | `status` |
+| 08:45 | the replay proof on session_04 while it runs: **0 records**: an instance writes its `record.csv` at its session's stop (`live/instance.py`, `stop`); the proof of session_04 is therefore made after its stop. (Session_02's 80 records were its hourly and 4-hour instances, 4 strategies × 20 coins: its daily ones had no bar closed after their cut-off) | its output |
+
 **The cause (measured from here on Kraken's public candles, 2026-12-06):** Kraken Futures' FET perpetual (`PF_FETUSD`) has
 **a hole of several months in 2024** (19,710 hourly candles since 2024-04-17, against 23,112 for every other coin of the
 21; the research's own FET file has none). The bot's download (`live/kraken.py`, `fetch_completed_candles`) stops at the
