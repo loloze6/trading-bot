@@ -42,6 +42,31 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
 - The chain: indicators → forecast → position. A change in the forecast changes the position: it opens, adds to, reduces or closes it.
 - The price move times the position gives the portfolio's gain or loss on that bar. The portfolio's value rises when the position's side matches the price's direction.
 
+## The forecast's scale
+**The forecast's scale is how large it is on the bars where the strategy speaks (its regime has a strategy and its
+forecast is not 0): on average 10, in absolute value, capped at 20, so that a position at the usual forecast carries
+the risk the sizing aims at, the same for every strategy** (`../common/forecast.md`, point 3; `../common/sizing.md`).
+
+- `standardise` at target 10 gives that only for a component that speaks on every bar. A component that is 0 on most
+  bars, or read only in a regime that picks its extremes, averages far below its size when it speaks: at target 10 it
+  sits at the cap (on/off). Until 2026-12-07 the model then guessed a lower target (73 of 1,908 configs, 12 values from
+  0.15 to 20; `../runs/F9_FORECAST_SCALE_RUN.md`).
+- **Measured, with `--scale measured`** (operator, 2026-12-07; F9): the code sets every forecast component's target,
+  never the model. It runs the strategy's forecast, with every target at 10, on the plan's coins and bar size over the
+  plan's folds, finds k so that min(20, k × |forecast|) averages 10 on the bars it speaks, and sets each component's
+  target to 10 × k^(1/p), p the power the component is raised to after its standardise (`signed_power`'s exponent; 1
+  without one): every component, and the forecast, is then k times larger. A target the model wrote is dropped; its
+  `cap` is kept. One number per strategy: two components keep the balance target 10 gives them (074-01: its guessed
+  2.5 on one component was a balance, now gone).
+- **What the measure reads, and why it cannot leak:** the indicators' values on the plan's research data (the coins,
+  the bar size and the folds of the plan's header, the warm-up before the first window), through the strategy's own
+  components; never a bar after the plan's last window, never the unseen dates or the sealed holdout, never a return,
+  a position or a result. It sets how large the positions are, never their side or their timing; the plan is still
+  fixed before any result is seen. Checked: on BTC the measure's forecasts are those of step 4's record of the same
+  plan, bar for bar (119 of 119).
+- **`--scale standard`** (the default, until the operator switches it on in `run_idea`): the config as before, the
+  model's target kept.
+
 ## The fields of a test plan
 **Header, written by the script:**
 1. **idea, brief**
@@ -103,6 +128,11 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
      not there. The plan says so in a `Regime:` line. The components' settings are the declared method's (header
      field 6, `regime-method`). Why: a regime is part of the idea, fixed before its test, built
      the same way for every idea (topic 44, P10 pilot: a regime chosen after the results repeats in 50 % of cells).
+   - **The forecast's scale, measured by code** (`--scale measured`; "The forecast's scale" above): every forecast
+     component's `standardise` target, from the plan's research data; the plan says so in a `Scale:` line (k, the
+     bars it was measured on, the targets) and the measure is saved beside the config (`<plan id>_scale.json`: k, the
+     coins, bar and folds, the speaking bars per coin, the average and the share at the cap at target 10 and after).
+     Why: one rule for every strategy's scale, measured, never guessed.
    - **The brief's side, enforced by code** (operator, 2026-11-22; topic 45, `../runs/SHORT_1D_RUN.md`): for a brief
      whose `side` is "short only", every strategy component's transforms end with `clip` `max` 0; for "long only", `clip`
      `min` 0; the combined forecast is a weighted mean of the components, so it keeps the side. Any other side adds
@@ -130,6 +160,7 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
   helper/
     system_prompt.md           the helper's instructions
     make_test_plan.py          one closed-book call; checks the answer; saves the plan, its config, its index line, its wish block
+    forecast_scale.py          the forecast's measured scale (--scale measured): the only part of step 3 that reads market data
     check_plans.py             code checks on saved plans, for the readings
     reference/                 trimmed copies of the strategy config guide and the component catalogue
   plans/                       created by the helper when it runs (default):
@@ -141,6 +172,8 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
     NNN-KK_short-name_<bar>_config.json   its config (plans only)
     NNN-KK_short-name_<bar>_category.json the idea's category, written by code from the config (plans only; since
                                           2026-11-30, `common/idea_category_record.md`)
+    NNN-KK_short-name_<bar>_scale.json    the forecast's measured scale (plans made with --scale measured; F9,
+                                          2026-12-07)
   validation/reading.md        the reading of the exercise that validated this card
   full_data_run/, hourly_run/, validation_run/   the plans of named runs
 ```
@@ -235,4 +268,5 @@ On two exercises in a row, on the fixed inputs, every plan meets every criterion
 - **The default data** was BTC/USDT, 1d, fold A until exercise 26: 2 years, where t = 2 needs an annual Sharpe of about 1.4. It is now 6 coins and folds A to D (about 8 years).
 
 ## What this step does not do
-It does not run the test, judge a result, or build a missing component.
+It does not run the test, judge a result, or build a missing component. With `--scale measured` it reads the plan's
+research data to size the forecast, never a result.

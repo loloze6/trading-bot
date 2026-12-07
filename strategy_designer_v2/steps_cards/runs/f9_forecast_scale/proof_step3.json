@@ -1,0 +1,14 @@
+{
+ "what": "step 3 with --scale (make_test_plan.py, forecast_scale.py): two fixed inputs (074-01.b1.d2 1d and 092-01.e1.e1.e1 4h: each saved plan's model answer replayed in place of the model call, prove_step3.py), run on the branch before the change (a worktree of commit 5c6cd38) and after",
+ "replay_reproduces_the_committed_configs": "yes, both (json compared)",
+ "option_off_default": "8 of 8 files identical to the code before the change (plans, configs, category files, INDEX.md, COMPONENT_WISHLIST.md)",
+ "option_off_explicit (--scale standard)": "8 of 8 files identical",
+ "option_on (--scale measured)": {
+  "changes": ["the forecast components' standardise targets in each config", "one Scale: line in each plan", "a new <plan id>_scale.json beside each config"],
+  "unchanged": ["INDEX.md", "COMPONENT_WISHLIST.md", "the category files", "every other line of the plans and configs"],
+  "074-01.b1.d2_1d": {"k": 0.330418, "speaking_bars": 839, "targets": {"run_depth": "2.5 -> 3.3042", "ret20": "10 -> 3.3042"}},
+  "092-01.e1.e1.e1_4h": {"k": 0.077766, "speaking_bars": 2150, "targets": {"run_len": "1 -> 0.7777"}}
+ },
+ "measure_matches_step_4": "074-01.b1.d2 on BTC: the measure's forecasts equal its step 4 record's, 119 of 119 speaking bars",
+ "time": "074-01 (6 coins, 1d) about 15 s; 092-01 (12 coins, 4h) about 112 s; 018-05 (6 coins, 1h) about 383 s, on this machine"
+}

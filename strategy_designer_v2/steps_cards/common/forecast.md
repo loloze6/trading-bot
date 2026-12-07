@@ -18,6 +18,12 @@ forecast divided by 10, scaled by the coin's volatility.
      high) stays always negative after it, about -10 on average; one always positive (a volume ratio, a share) stays
      always positive, about +10. A constant (`BuyAndHoldStrategy`, +10) stays +10.
    - So "above its usual level" is not what `standardise` gives. A component's sign after it is its raw sign.
+   - **The scale, measured** (operator, 2026-12-07; F9, `../runs/F9_FORECAST_SCALE_RUN.md`): the forecast is meant to
+     average 10, in absolute value, on the bars the strategy speaks (capped at 20). Target 10 gives that only for a
+     component that speaks on every bar; one that is 0 on most bars averages far below its size when it speaks, and
+     sits at the cap. With step 3's `--scale measured`, the code sets each component's target from the plan's research
+     data so that the forecast averages 10 there (`../03_test_plan/card.md`, "The forecast's scale"); the model's
+     guessed targets are dropped.
    The value after all its transforms is recorded as `debug_info.components.<id>.post_pipeline_value`.
 4. **The forecast** = the sum of (weight x value after transforms) over the regime's components, divided by the sum of
    the weights, clipped to -20..+20. Its sign is the sign of that weighted mean, so it depends on the components' sizes,
