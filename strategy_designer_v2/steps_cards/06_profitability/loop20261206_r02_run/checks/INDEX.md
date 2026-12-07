@@ -4,6 +4,7 @@
 107-03.e1_smooth-rise-beats-noise_1d: profitable enough [Sharpe 1.981; Sharpe minus holding's Sharpe 0.3586; Calmar 4.022]
 107-03_unusual-up-day-share-rise_1d: profitable enough [Sharpe 1.832; Sharpe minus holding's Sharpe 0.2089; Calmar 2.594]
 110-01_old-peak-breakout-age-graded_1d: not profitable enough [Sharpe 1.226; Sharpe minus holding's Sharpe -0.2479; Calmar 1.222]
+110-02.e1_aged-ninety-day-high-clearance_1d: profitable enough [Sharpe 1.869; Sharpe minus holding's Sharpe 0.2462; Calmar 3.482]
 110-02_retested-peak-breakout-rise_1d: profitable enough [Sharpe 2.006; Sharpe minus holding's Sharpe 0.3828; Calmar 4.946]
 110-03.e1_shallow-climb-new-high_1d: not profitable enough [Sharpe 1.061; Sharpe minus holding's Sharpe -0.5622; Calmar 0.9714]
 110-03_steady-climb-peak-breakout_1d: profitable enough [Sharpe 2.026; Sharpe minus holding's Sharpe 0.4345; Calmar 4.721]
