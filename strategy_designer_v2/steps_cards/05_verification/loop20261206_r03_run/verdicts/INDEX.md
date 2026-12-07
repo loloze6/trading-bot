@@ -16,6 +16,7 @@
 104-01.b1.b1.e2_range-scaled-three-day-rise-continues_1d: inconclusive (fit: exact) [main: 0.000729806; slope t, day-clustered 1.22663; grid cases with forecast > 0 707, grid cases in the regime 1373, windows with grid cases in the regime 27, days with grid cases in the regime 591]
 104-01.b1.b1_signed-three-day-range-stretch_1d: inconclusive (fit: adapted) [main: 0.0020338; t of slope, day-clustered errors 1.83809; grid cases with forecast > 0 444, distinct days of grid cases with forecast > 0 210, in-regime grid cases 817]
 104-02.d1.b1_stretch-near-low-more-coins_1d: inconclusive (fit: adapted) [main: 0.00328406; OLS slope t 2.07926; independent 5-bar cases 336]
+104-03.b1.b1_wide-up-stretch-more-coins_1d: inconclusive (fit: exact) [main: 0.00244971; OLS t of slope 1.72503; grid cases with forecast > 0 444]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: no effect (fit: exact) [main: 0.000823857; t of the mean, cases of one day summed 0.18224; cases 1080, distinct days 631]
 110-01_fast-recovery-speed-rise_1d: not observable (fit: adapted) [main: 0.0182191; t of the mean, cases of one day summed 0.784462; cases 28, cases on distinct days 27, active_bars 92]
 110-02_recovery-completeness-graded-rise_1d: mismatch: the test does not match its plan (agreement 0.617647, regime 1) (fit: adapted)

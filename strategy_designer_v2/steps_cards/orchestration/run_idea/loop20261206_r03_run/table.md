@@ -26,20 +26,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-02.d2.b1_wide-day-near-high-more-coins | 103-02.d2_wide-day-near-recent-high | plan | inconclusive (+1.89) | profitable enough | - | 7.b: no ideas: the theme's effect is not in the data. A wide day in a rising agitated market is followed by no more rise than a narrow day, and if anything less: the width's slope t is between -1.23 and +0.72 at every horizon from 1 to 10 days, and the widest fifth trails the narrowest by about 3 % over 5 days (F1, F2, F5, F6). The near-significant result of the tested idea comes only from the nearness to the 20-day high, on narrow days, which is off the theme (F3, F4).; 7.e: 103-02.d2.b1.e1_agitated-uptrend-full-body-up-day; 7.g: no ideas: In rising agitated markets, the brief's width effect points the wrong way (F1), and the only patterns that approach significance repeat ideas the regime map already holds: nearness to the high (F3) and recent strength (F4, which is also not robust across grid offsets). | 1.54 | 15.5 |
 | 103-02.d2.b1.e1_agitated-uptrend-full-body-up-day | 103-02.d2.b1_wide-day-near-high-more-coins | plan | inconclusive (+1.05) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d2.b1.e1.b1_up-share-on-more-coins, 103-02.d2.b1.e1.b2_up-share-two-day-continuation | 0.74 | 13.9 |
 | 104-02.d1.b1_stretch-near-low-more-coins | 104-02.d1_stretch-with-close-near-low | plan | inconclusive (+2.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-02.d1.b1.b1_stretch-closing-at-its-floor; 7.g: no ideas: The brief's multi-day range stretch grades nothing in rising agitated bars (F1, F3), and the one pattern that stands out, a close near the top of its 10-day range continuing (F2), repeats nearness-to-high strategies the regime map already holds in rising markets, while every other angle looked at (F5) is indistinguishable from chance. | 1.09 | 14.2 |
+| 104-03.b1.b1_wide-up-stretch-more-coins | 104-03.b1_wide-three-day-rise-continues | plan | inconclusive (+1.73) | profitable enough | - | 7.b: 104-03.b1.b1.b1_multi-session-stretch-lifts-rise, 104-03.b1.b1.b2_multi-session-stretch-ten-day-rise; 7.e: 104-03.b1.b1.e1_wide-up-stretch-ten-days, 104-03.b1.b1.e2_agitated-swing-scaled-short-push; 7.g: no ideas: The stretch itself carries no graded effect (F1, F2, F3). The only pattern clearing t 2 is the tested idea's own 3-day rise condition (F5). Every other angle on the forecast, positions, trades, offsets, years, weekdays, volume and range location (F6) is inconsistent across grid offsets and years, so none can be told apart from chance after so many looks. | 1.71 | 15.6 |
 
 ## Consumption
-22 ideas, 26.00 USD, 302.1 minutes in all.
+23 ideas, 27.71 USD, 317.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.69 | 12.3 |
-| step4_backtest | 0.00 | 235.8 |
-| step5_verdict | 4.19 | 13.2 |
+| step3_plan | 4.79 | 12.8 |
+| step4_backtest | 0.00 | 247.1 |
+| step5_verdict | 4.35 | 13.6 |
 | step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.37 | 14.2 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 6.77 | 15.1 |
 | step7_7.a | 1.00 | 2.1 |
-| step7_7.e | 1.87 | 4.5 |
-| step7_7.b | 3.94 | 9.4 |
-| step7_7.c | 3.95 | 9.1 |
+| step7_7.e | 2.33 | 5.7 |
+| step7_7.b | 4.52 | 10.7 |
+| step7_7.c | 3.95 | 9.2 |
 | step7_7.d | 0.00 | 0.2 |

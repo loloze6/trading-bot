@@ -16,6 +16,7 @@
 104-01.b1.b1.e2_range-scaled-three-day-rise-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 104-01.b1.b1_signed-three-day-range-stretch_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 104-02.d1.b1_stretch-near-low-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+104-03.b1.b1_wide-up-stretch-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01_fast-recovery-speed-rise_1d: 1 ideas (2 explorations)
 110-02_recovery-completeness-graded-rise_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
