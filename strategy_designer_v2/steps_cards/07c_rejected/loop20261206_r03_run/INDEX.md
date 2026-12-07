@@ -1,1 +1,3 @@
+107-01.b1.b1_red-day-lower-shadow-rebound_1d: 2 ideas (2 explorations)
 110-02_recovery-completeness-graded-rise_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
+110-03_recovery-overshoot-graded-rise_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
