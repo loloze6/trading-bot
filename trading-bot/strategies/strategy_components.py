@@ -13037,3 +13037,78 @@ class BarsSinceLowComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period
+
+
+class ClearedPeakAgeComponent(SubStrategyComponent):
+    """
+    The age of a prior closing peak, read on the bar whose close clears it:
+
+        H = max(close[t-period] .. close[t-1])      (bar t excluded)
+        j = the bar of H (the most recent one on a tie)
+        age = "between" (default): raw_value = t - 1 - j   when close[t] > H, else 0
+        age = "since":             raw_value = t - j       when close[t] > H, else 0
+
+    With period 90 and age "since": t - j when close[t] > max(close[t-90 .. t-1]), else 0.
+    Range: "between" 0 .. period - 1, "since" 0 or 1 .. period; integers, never negative, no direction.
+    "between" (the default) is the original output, unchanged. "since" counts from the peak's own bar,
+    so a clear of a peak set on bar t-1 reads 1 instead of 0.
+    A clear needs a strictly higher close; a tie is not one. The value jumps from 0 to the age where
+    close[t] crosses H, so it belongs in regime rules.
+    Warm-up: period + 1 rows, bar t included.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows of data, bar t
+    (the last row) included; no row after t exists in what it is given.
+
+    NaN: a NaN close among the last period + 1 rows gives NaN, whatever the gate.
+    Building the component raises for a period that is not an integer >= 1, or an age other than
+    "between" or "since".
+    """
+
+    def __init__(self, name="Cleared peak age", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 60)
+        if isinstance(p, bool):
+            raise ValueError(f"ClearedPeakAgeComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"ClearedPeakAgeComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"ClearedPeakAgeComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self.age = self.parameters.get("age", "between")
+        if self.age not in ("between", "since"):
+            raise ValueError(f"ClearedPeakAgeComponent: age must be 'between' or 'since', got {self.age!r}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        closes = data["close"].astype(float).to_numpy()[-(self.period + 1):]
+        if np.isnan(closes).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        window = closes[:-1]
+        c = float(closes[-1])
+        h = float(np.max(window))
+        idx = int(np.flatnonzero(window == h)[-1])
+        # window[0] is bar t-period, window[idx] is bar j = t-period+idx
+        bars_between = (self.period - 1) - idx      # t - 1 - j
+        if c > h:
+            value = bars_between + (1 if self.age == "since" else 0)
+        else:
+            value = 0
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {"prior_high": h, "peak_bars_ago": bars_between + 1, "cleared": bool(c > h),
+                           "age": self.age}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
