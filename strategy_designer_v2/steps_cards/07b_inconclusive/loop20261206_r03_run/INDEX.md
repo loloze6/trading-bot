@@ -10,9 +10,12 @@
 103-01.b2_wide-range-day-3-day-rise_1d: 2 ideas (2 explorations)
 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues_1d: 1 ideas (2 explorations)
 103-02.d1.b1_wide-day-uptrend-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
+103-02.d2.b1.e1_agitated-uptrend-full-body-up-day_1d: 2 ideas (2 explorations)
+103-02.d2.b1_wide-day-near-high-more-coins_1d: no ideas: the theme's effect is not in the data. A wide day in a rising agitated market is followed by no more rise than a narrow day, and if anything less: the width's slope t is between -1.23 and +0.72 at every horizon from 1 to 10 days, and the widest fifth trails the narrowest by about 3 % over 5 days (F1, F2, F5, F6). The near-significant result of the tested idea comes only from the nearness to the 20-day high, on narrow days, which is off the theme (F3, F4).
 104-01.b1.b1.e1_close-high-in-three-day-range_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 104-01.b1.b1.e2_range-scaled-three-day-rise-continues_1d: 1 ideas (2 explorations)
 104-01.b1.b1_signed-three-day-range-stretch_1d: 1 ideas (1 explorations)
+104-02.d1.b1_stretch-near-low-more-coins_1d: 1 ideas (2 explorations)
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 110-01_fast-recovery-speed-rise_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
 110-02_recovery-completeness-graded-rise_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)

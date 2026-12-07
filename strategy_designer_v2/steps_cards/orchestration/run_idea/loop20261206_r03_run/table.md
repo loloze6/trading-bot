@@ -20,24 +20,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-01.b2.b1_wide-day-rise-more-coins | 103-01.b2_wide-range-day-3-day-rise | plan | inconclusive (+1.04) | not profitable enough (failed: Calmar) | - | 7.b: no ideas: The theme's effect is not clearly in the data. All the data was used (F1); the rise does not grow with the day's width (F2, F5); it shows only as a step on the widest days, still short of t 2 (F3); it fades at nearby horizons (F4) and rests on BTC and 2017 (F6). No amendment that stays graded and on the theme would give a clearer answer.; 7.g: no ideas: Across about 40 angles (range, close location, 1/5/20-day moves, distance to highs and lows, volume, gap, volatility, weekday, horizons of 1 to 10 days), nothing stands out enough to count. The range effect is at noise (F1). The low-close reversal is limited to one half of the windows and fades by 3 days (F2). The nearness-to-high effect stays under t 2 and is already held in rising agitated long (F3). The other cells are isolated and ungraded (F4). | 1.10 | 13.6 |
 | 103-02.d1.b1_wide-day-uptrend-more-coins | 103-02.d1_wide-day-in-intact-uptrend | plan | no effect (-0.55) | profitable enough | - | 7.c: 103-02.d1.b1.c1_narrow-up-day-continues, 103-02.d1.b1.c2_narrow-day-uptrend-rise; 7.e: 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues; 7.g: no ideas: Across about eleven measures, the weekday split and roughly 55 quintile bins on 358 cases in rising agitated markets, no pattern outside the tested idea reaches a clustered t of 2. The best one, nearness to the 20-day high with t 1.45 to 1.96, repeats momentum books the regime map already holds. | 1.84 | 14.7 |
 | 103-02.d1.b1.e1_agitated-uptrend-strong-close-continues | 103-02.d1.b1_wide-day-uptrend-more-coins | plan | inconclusive (+1.61) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d1.b1.e1.b1_strong-close-continues-more-coins | 0.79 | 12.2 |
-| 103-02.d2.b1_wide-day-near-high-more-coins | 103-02.d2_wide-day-near-recent-high | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 104-01.b1.b1_signed-three-day-range-stretch | 104-01.b1_wide-three-day-range-more-coins | plan | inconclusive (+1.84) | profitable enough | - | 7.b: 104-01.b1.b1.b1_signed-stretch-more-coins; 7.e: 104-01.b1.b1.e1_close-high-in-three-day-range, 104-01.b1.b1.e2_range-scaled-three-day-rise-continues; 7.g: no ideas: The brief's own width effect is not graded in the bars (F1–F3), and what the book earns rests on the 3-day close sign and on nearness to the 20-day high. These are weak across grid offsets (F4–F5), and the nearness to the high is already held in rising agitated long. Nothing else among the roughly ten angles checked over five offsets (stretch, single-day range, location in the 3-day and 20-day ranges, 3-day and 20-day returns, one-day return, volatility ratio, weekday, signed stretch) stands out from chance (F6). | 1.43 | 15.3 |
 | 104-01.b1.b1.e1_close-high-in-three-day-range | 104-01.b1.b1_signed-three-day-range-stretch | plan | no effect (+0.69) | not profitable enough (failed: Calmar) | - | 7.c: 104-01.b1.b1.e1.c1_range-extreme-close-lifts, 104-01.b1.b1.e1.c2_high-close-in-tight-range, 104-01.b1.b1.e1.c3_high-close-ten-day-range | 0.72 | 13.2 |
 | 104-01.b1.b1.e2_range-scaled-three-day-rise-continues | 104-01.b1.b1_signed-three-day-range-stretch | plan | inconclusive (+1.23) | not profitable enough (failed: Calmar) | - | 7.b: 104-01.b1.b1.e2.b1_range-scaled-rise-all-coins | 1.74 | 12.7 |
+| 103-02.d2.b1_wide-day-near-high-more-coins | 103-02.d2_wide-day-near-recent-high | plan | inconclusive (+1.89) | profitable enough | - | 7.b: no ideas: the theme's effect is not in the data. A wide day in a rising agitated market is followed by no more rise than a narrow day, and if anything less: the width's slope t is between -1.23 and +0.72 at every horizon from 1 to 10 days, and the widest fifth trails the narrowest by about 3 % over 5 days (F1, F2, F5, F6). The near-significant result of the tested idea comes only from the nearness to the 20-day high, on narrow days, which is off the theme (F3, F4).; 7.e: 103-02.d2.b1.e1_agitated-uptrend-full-body-up-day; 7.g: no ideas: In rising agitated markets, the brief's width effect points the wrong way (F1), and the only patterns that approach significance repeat ideas the regime map already holds: nearness to the high (F3) and recent strength (F4, which is also not robust across grid offsets). | 1.54 | 15.5 |
+| 103-02.d2.b1.e1_agitated-uptrend-full-body-up-day | 103-02.d2.b1_wide-day-near-high-more-coins | plan | inconclusive (+1.05) | not profitable enough (failed: Calmar) | - | 7.b: 103-02.d2.b1.e1.b1_up-share-on-more-coins, 103-02.d2.b1.e1.b2_up-share-two-day-continuation | 0.74 | 13.9 |
+| 104-02.d1.b1_stretch-near-low-more-coins | 104-02.d1_stretch-with-close-near-low | plan | inconclusive (+2.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 104-02.d1.b1.b1_stretch-closing-at-its-floor; 7.g: no ideas: The brief's multi-day range stretch grades nothing in rising agitated bars (F1, F3), and the one pattern that stands out, a close near the top of its 10-day range continuing (F2), repeats nearness-to-high strategies the regime map already holds in rising markets, while every other angle looked at (F5) is indistinguishable from chance. | 1.09 | 14.2 |
 
 ## Consumption
-20 ideas, 22.72 USD, 258.9 minutes in all.
+22 ideas, 26.00 USD, 302.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.39 | 10.9 |
-| step4_backtest | 0.00 | 201.8 |
-| step5_verdict | 3.62 | 11.4 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 4.69 | 12.3 |
+| step4_backtest | 0.00 | 235.8 |
+| step5_verdict | 4.19 | 13.2 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 5.57 | 12.4 |
+| step7_7.g | 6.37 | 14.2 |
 | step7_7.a | 1.00 | 2.1 |
-| step7_7.e | 1.47 | 3.5 |
-| step7_7.b | 2.73 | 6.4 |
+| step7_7.e | 1.87 | 4.5 |
+| step7_7.b | 3.94 | 9.4 |
 | step7_7.c | 3.95 | 9.1 |
 | step7_7.d | 0.00 | 0.2 |
