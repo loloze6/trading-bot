@@ -193,7 +193,7 @@ boxes, its return there), `portfolio.json` (the strategies, their boxes and weig
 (in-sample; then the unseen coins; the overlap shown); one line per version in `portfolios/INDEX.md`.
 Versions by rule (steps 10 to 12): the same folder, `boxes.csv` read on the common records, `portfolio.json` with
 `records: common`, `candidates` and `rules` (the rules in force that built it, since 2026-12-02), `records_sha256` and `built_because` (since 2026-12-05), `measures.json` with `portfolio_coins`, `ready` and, after step 12, `final_test`;
-their lines in INDEX.md's second table ("Versions by rule"); `measured_again.json` when a version built before a
+their lines in INDEX.md's second table ("Versions by rule"); `sizing.json`, the version's sizing factors on its coins (coin factors, correlation factor, max drawdown factor: `../../common/sizing.md`; `helper/sizing.py`, since 2026-12-07; `sizing.py VERSION --coins ... --accepted-fall ...` for another coin list or fall, as the live tool needs); `measured_again.json` when a version built before a
 change of measure is measured again by the current one (`update.py --measure-again`: its strategies and weights as
 stored, its `measures.json` untouched); `additions/<name>.md`, what a run or batch adds (A8);
 `final_tests/<final group>.json`, one per final group (with the operator's decision, filled by hand), and

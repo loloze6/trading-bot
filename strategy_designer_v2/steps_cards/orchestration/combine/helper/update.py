@@ -32,6 +32,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import boxes as bx  # noqa: E402
+import sizing as sz  # noqa: E402
 import combine as cb  # noqa: E402
 
 COMMON = "common"                                   # the common record's folder under 04_backtest/<run>/
@@ -237,6 +238,9 @@ def build(name, keys, rows, data=bx.DATA, sha256=None, why=None):
     m["ready"] = m["portfolio_coins"].pop("ready")
     m["portfolio_coins"].pop("above_0")
     cb.write_atomic(out / "measures.json", json.dumps(m, indent=1))
+    if weights:                                          # the sizing factors (common/sizing.md, topic 66), on the version's coins
+        cb.write_atomic(out / "sizing.json", json.dumps({"version": name, "commit": sha, "made_utc": cb.utc_now(),
+                                                         **sz.factors(*sz.frames(weights, rows))}, indent=1) + "\n")
     write_index_line(name, index_line(name, sha, len(keys), len(weights), {**m["portfolio_coins"], "ready": m["ready"]}))
     return weights, m
 

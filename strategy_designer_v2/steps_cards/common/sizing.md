@@ -78,7 +78,7 @@ day (20 % a year). It is a unit, not the risk taken: factor 4 sets the risk from
 | Multiplier | Depends on | Computed again when | By |
 |---|---|---|---|
 | Position volatility factor | the coin's recent prices | every bar, by itself (no decision) | the strategy, in the engine |
-| Coin factor | the coin's strategies and their weights, the coin's history | **the list of strategies or their weights changes** (a new portfolio version); **a coin is added** (its own factor only) | the version's build (step 10) |
+| Coin factor | the coin's strategies and their weights, the coin's history | **the list of strategies or their weights changes** (a new portfolio version); **a coin is added** (its own factor only) | the version's build (step 10: `orchestration/combine/helper/sizing.py`, `sizing.json`) |
 | Correlation factor | how the coins' combined returns move together | **the list of strategies or their weights changes**, **or the list of coins changes** (added or removed); the coin factors change | the version's build (step 10), and again when the bot's coins are chosen |
 | Max drawdown factor | the accepted fall, the portfolio's worst fall at factors 2 and 3 on the coins traded | **the list of strategies or their weights changes**, **the list of coins changes**, or **the accepted fall changes** | the version's build (on its coins), and again when the bot's coins are chosen |
 

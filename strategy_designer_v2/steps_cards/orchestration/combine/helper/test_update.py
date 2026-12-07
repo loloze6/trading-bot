@@ -538,3 +538,14 @@ def test_a_version_without_record_sha256_counts_as_changed(world):
     assert json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"] == \
         ["the records (the last version kept none)"]
     assert up.update(world["data"])[0] is None
+
+
+def test_a_version_writes_its_sizing_factors(world):
+    """common/sizing.md (topic 66, 2026-12-07): each version built writes its coin factors, correlation factor and max
+    drawdown factor, measured on its own books' common records."""
+    a = add_book(world, 1)
+    name, _ = up.update(world["data"])
+    s = json.loads((world["func"] / "portfolios" / name / "sizing.json").read_text())
+    assert s["version"] == name and s["measured_on"] == "active days"
+    assert set(s) >= {"coin_factor", "default_coin_factor", "correlation_factor", "max_drawdown_factor", "accepted_fall"}
+    assert s["max_drawdown_factor"] > 0 and all(v > 0 for v in s["coin_factor"].values())
