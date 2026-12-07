@@ -20,7 +20,7 @@ DATA = STEPS.parents[1] / "trading-bot/local_data"
 sys.path.insert(0, str(STEPS / "orchestration/combine/helper"))
 import combine as cb
 TARGET = 0.20 / math.sqrt(365)
-ACCOUNTS = [None, 500, 1000, 2000, 5000]
+ACCOUNTS = [None, 100, 250, 500, 1000, 2000, 5000]
 v8 = json.loads((STEPS / "orchestration/combine/portfolios/v8/portfolio.json").read_text())
 rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
 steps = {r["coin"] + "USD": r["step"] for r in json.loads((HERE.parent / "f4_coin_choice/live_history.json").read_text())["coins"]}
