@@ -5,5 +5,6 @@
 087-02.b3_push-off-low-more-coins_1d: inconclusive (fit: adapted) [main: 0.00892511; t of the mean, same-day cases summed 1.00804; independent days 132, cases 209]
 103-01.b2_wide-range-day-3-day-rise_1d: inconclusive (fit: adapted) [main: 0.000629216; OLS slope t 1.52221; in-regime grid cases 1373, in-regime grid cases with forecast > 0 509, wide down day cases 247]
 107-01.b1.b1_red-day-lower-shadow-rebound_1d: no effect (fit: exact) [main: 0.000823857; t of the mean, cases of one day summed 0.18224; cases 1080, distinct days 631]
+110-01_fast-recovery-speed-rise_1d: not observable (fit: adapted) [main: 0.0182191; t of the mean, cases of one day summed 0.784462; cases 28, cases on distinct days 27, active_bars 92]
 110-02_recovery-completeness-graded-rise_1d: mismatch: the test does not match its plan (agreement 0.617647, regime 1) (fit: adapted)
 110-03_recovery-overshoot-graded-rise_1d: not observable (fit: adapted) [main: -0.0815699; t of the mean, cases of one day pooled -4.67841; distinct days with cases 2, cases 3]

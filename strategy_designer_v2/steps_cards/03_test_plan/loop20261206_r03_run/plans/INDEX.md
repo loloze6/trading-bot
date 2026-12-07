@@ -1,4 +1,5 @@
 036-02.g1_rising-agitated-scaled-rally-continuation_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
+036-02.g2_rising-agitated-rally-continues_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 087-02.b2.e1_scaled-push-next-day-continuation_1d: plan (fit: exact) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
 087-02.b2.e2_push-atop-strong-run-continues_1d: plan (fit: exact) [BCH, ATOM, ZEC, LDO, FIL, DOGE, NEAR, CRV, ETH, GRT, AVAX, BTC, 1d, folds A, B, C, D]
 087-02.b2_scaled-rise-continues-five-days_1d: plan (fit: adapted) [XRP, TRX, XMR, INJ, GRT, DOGE, CRV, ADA, AAVE, FIL, ATOM, ETH, 1d, folds A, B, C, D]
