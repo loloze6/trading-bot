@@ -151,9 +151,12 @@ Built on `f10-leverage` (the operator's go "go, build it", 2026-12-07) and prove
 `03_bot_parameters.md`, `04_hosting.md` (D7).
 Next: the merge into master (the operator's go); on the host, the two checks at healthchecks.io and their line in
 `healthcheck.env` (RUNBOOK 1.9, the operator), then a new run with the sized portfolio file.
-Open: Kraken's default margin mode (cross) to confirm in its documentation; fees and funding not in the measure; the
-tool that writes the portfolio file (`live/tools/portfolio_from_research.py`) does not write `stop_fall` and
-`max_leverage` (added by hand to `v8_20coins_sized`): a file written again needs them added.
+Open: Kraken's default margin mode (cross) to confirm in its documentation; fees and funding not in the measure.
+Done 2026-12-07 (the operator's yes, through the hosting session; branch `live-stop-cap-writer`): the tool that writes
+the portfolio file (`live/tools/portfolio_from_research.py`) writes `stop_fall` (the accepted fall itself, 0.40) and
+`max_leverage` (3, `--max-leverage`) with the sizing factors; `--no-coin-scaling` writes neither, the file as before.
+Proof: `v8_20coins_sized` written again by the tool is identical to the committed file but for `sizing_source.commit`
+(the helper's commit at writing); `--no-coin-scaling` on the same coins is identical to `v8_20coins`.
 
 ## Links
 The business definitions and the rule, kept current: `../common/leverage.md`.

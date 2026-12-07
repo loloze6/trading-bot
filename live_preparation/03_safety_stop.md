@@ -80,4 +80,5 @@ The size's proof run (v8, 12 coins, window w30, 180 instances, 10,000 USD); its 
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-07 | The live tool (`live/tools/portfolio_from_research.py`) writes `stop_fall` = the accepted fall (0.40 by default, `--accepted-fall`) with the sizing factors, and `max_leverage` (3, topic 70); `--no-coin-scaling`: neither | the operator ("yes", through the hosting session) | one decision: the fall the operator accepts sizes the portfolio and stops it; a file written again no longer loses them (topic 70) |
 | 2026-12-04 | Built as specified, with `SIGTERM` as Ctrl+C and one process per run | the operator | "Please implement the changes then" (after `03_operations.md`) |
