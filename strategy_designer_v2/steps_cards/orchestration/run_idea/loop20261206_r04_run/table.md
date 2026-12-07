@@ -25,20 +25,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 103-03.b1.e2_falling-agitated-stretch-age | 103-03.b1_aged-agitation-more-coins | plan | inconclusive (+0.41) | profitable enough | - | 7.b: 103-03.b1.e2.b1_stretch-age-more-coins, 103-03.b1.e2.b2_stretch-age-twenty-day-rebound; 7.e: 103-03.b1.e2.e1_raw-stretch-age-five-days | 1.08 | 14.0 |
 | 103-03.b1.e2.e1_raw-stretch-age-five-days | 103-03.b1.e2_falling-agitated-stretch-age | plan | no effect (+0.23) | profitable enough | - | 7.c: 103-03.b1.e2.e1.c1_stretch-age-saturating-rebound, 103-03.b1.e2.e1.c2_stretch-age-next-day-rebound; 7.e: 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound, 103-03.b1.e2.e1.e2_subsiding-swings-decline-rebound | 1.22 | 15.0 |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound | 103-03.b1.e2.e1_raw-stretch-age-five-days | plan | confirmed (+2.14) | profitable enough | - | - | 0.30 | 32.4 |
+| 103-03.b1.e2.e1.e2_subsiding-swings-decline-rebound | 103-03.b1.e2.e1_raw-stretch-age-five-days | plan | mismatch | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | - | 0.36 | 13.1 |
+| 105-01.b1_fresh-low-rebound-more-coins | 105-01_fresh-low-agitated-rebound | plan | inconclusive (+1.32) | not profitable enough (failed: Calmar) | - | 7.b: 105-01.b1.b1_steep-fresh-low-rebound-decay; 7.g: no ideas: Across about 25 feature-horizon pairs in a falling agitated sample of only 38–64 days, nothing stood out beyond what that many looks would produce by chance. The best candidate, light volume on the day of the low preceding a larger rebound (t -2.2), contradicts the brief's forced-selling reason and is too weak to stand as a finding. | 1.22 | 13.9 |
 
 ## Consumption
-21 ideas, 26.95 USD, 323.1 minutes in all.
+23 ideas, 28.53 USD, 350.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.47 | 11.9 |
-| step4_backtest | 0.00 | 220.8 |
-| step5_verdict | 4.06 | 13.3 |
+| step3_plan | 3.68 | 13.0 |
+| step4_backtest | 0.00 | 242.9 |
+| step5_verdict | 4.49 | 14.9 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 4.07 | 10.2 |
+| step7_7.g | 4.64 | 11.3 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 5.57 | 19.5 |
+| step7_7.b | 5.94 | 20.4 |
 | step7_7.e | 3.91 | 10.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.c | 5.88 | 15.1 |
