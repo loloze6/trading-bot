@@ -98,9 +98,14 @@
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-uptrend-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0535 % (2.73) |
 | 031-03.b1.b1.e2.e2_raw-scaled-rise-continuation_1d | night6_streak_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0532 % (2.71) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d2_five-day-rise-keeps-going_1d | paying_rerun_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0521 % (2.65) |
+| 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0605 % (3.08) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d1_one-day-reversal-against-trend_1d | paying_rerun_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0573 % (2.91) |
 | 026-02_weekend-drop-reverses-early-week.d2_weekend-break-of-rising-week_1h | night4_weekend_run | 1h | 1h | 2918 | 0.04 | same period | - | +0.0030 % (3.30) |
 | 102-03_absorbed-probe-below-range_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.04 | same period | + | +0.0639 % (3.12) |
+| 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0589 % (2.99) |
+| 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0600 % (3.04) |
+| 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0600 % (3.04) |
+| 107-01.e1.e1_calm-rise-near-recent-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0590 % (2.99) |
 | 029-03_close-below-breakout-bar-low.d1_failed-breakout-after-small-run-up_1d | short_1d_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0719 % (3.65) |
 | 038-02_rising-market-range-scaled-continuation_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0590 % (2.98) |
 | 031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0537 % (2.71) |
@@ -108,10 +113,12 @@
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0577 % (2.91) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0596 % (3.01) |
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0571 % (2.88) |
+| 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0587 % (2.96) |
 | 032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-lean_1d | night7c_chopreversal_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0743 % (3.75) |
 | 031-01.g1.g1.g2.g1.d2_uptrend-thursday-weekend-momentum_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0547 % (2.75) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h | retest_weekend_run | 1h | 1h | 2918 | 0.02 | same period | - | +0.0032 % (3.44) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1d | paying_rerun_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.0744 % (3.75) |
+| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0607 % (3.06) |
 | 028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h | night4_volumehour_run | 1h | 1h | 2918 | 0.02 | same period | + | +0.0025 % (2.72) |
 | 010-03_rsi-above-streak-continuation.e1_rsi-side-predicts-next-week_1d | paying_rerun_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.0750 % (3.78) |
 | 074-01.b1.d2_run-break-fade-steep-slide_1d | night9_fallcalmfade_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.0741 % (3.73) |

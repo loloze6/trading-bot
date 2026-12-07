@@ -17,6 +17,13 @@
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d (1d) | 0.87 | same period | +0.0059 % (0.87) | 0.07 |
 | 107-02.b1.e1_steady-rise-five-day-continuation_1d | loop20261203b_r08_run | 1d | 058-03.b1_calm-rise-continuation-all-coins_1d (1d) | 0.45 | same period | -0.0011 % (-0.17) | 0.03 |
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 047-01.b1_scaled-fall-rebound-more-coins_1d (1d) | 0.81 | same period | +0.0035 % (1.18) | 0.08 |
+| 107-01.e1.e1_calm-rise-near-recent-high_1d | loop20261206_r02_run | 1d | 110-03.e2.e1_calm-rise-nearness-to-high_1d (1d) | 0.96 | same period | +0.0013 % (0.48) | 0.15 |
+| 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d (1d) | 1.00 | same period | -0.0000 % (-35.22) | 0.13 |
+| 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | loop20261206_r02_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 0.90 | same period | +0.0014 % (0.40) | 0.10 |
+| 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 1.00 | same period | -0.0000 % (-35.22) | 0.13 |
+| 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 0.86 | same period | +0.0029 % (0.70) | 0.14 |
+| 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 110-03.e2.e1_calm-rise-nearness-to-high_1d (1d) | 0.74 | same period | +0.0089 % (1.19) | 0.14 |
+| 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 107-01.e1.e1_calm-rise-near-recent-high_1d (1d) | 0.96 | same period | +0.0009 % (0.33) | 0.15 |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d (1d) | 0.51 | same period | +0.0021 % (0.26) | 0.12 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
