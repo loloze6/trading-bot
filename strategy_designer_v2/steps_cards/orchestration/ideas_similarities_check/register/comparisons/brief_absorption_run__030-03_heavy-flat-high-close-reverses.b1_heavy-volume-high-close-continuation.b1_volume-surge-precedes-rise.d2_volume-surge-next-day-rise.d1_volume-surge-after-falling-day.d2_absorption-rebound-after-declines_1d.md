@@ -105,6 +105,7 @@
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d1_one-day-reversal-against-trend_1d | paying_rerun_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0273 % (1.11) |
 | 031-02.b1.b1.b1.d1.g1_wide-day-continues-uptrend_1d | night6_indecision_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0238 % (0.97) |
 | 067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d | replay_night9_chopmonth_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.0413 % (1.67) |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0290 % (1.18) |
 | 074-01.b1.d2_run-break-fade-steep-slide_1d | night9_fallcalmfade_run | 1d | 1d | 2898 | 0.01 | new one period ahead | + | +0.0291 % (1.18) |
 | 058-02.b1.b2.b1.b2.b1.b1_convex-range-edge-continuation_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.01 | same period | - | +0.0434 % (1.76) |
 | 058-03.e1_calm-rise-stretch-ten-days_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0288 % (1.17) |

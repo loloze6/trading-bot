@@ -157,3 +157,4 @@
 | 017-05_settlement-move-reverses-after.d3_midnight-settlement-daily-reversal_1h | step7ab_b_run | 1h | 1d | 2898 | 0.00 | new one period behind | + | +0.0908 % (2.65) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0911 % (2.67) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0923 % (2.69) |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0920 % (2.70) |

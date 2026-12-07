@@ -134,6 +134,7 @@
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0621 % (1.91) |
 | 070-01.b1.b1.b1_deep-calm-decline-relief-fade_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.05 | same period | - | +0.1004 % (3.09) |
 | 067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d | replay_night9_chopmonth_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0640 % (1.97) |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0674 % (2.07) |
 | 029-03_close-below-breakout-bar-low.d1_failed-breakout-after-small-run-up_1d | short_1d_run | 1d | 1d | 2898 | 0.04 | same period | - | +0.0901 % (2.76) |
 | 070-01.g1.d1.b1_deep-slide-run-break-fade-more-coins_1d | replay_night9_fallcalmfade_run | 1d | 1d | 2898 | 0.04 | same period | - | +0.0959 % (2.93) |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal.g2_volatile-reversal-completes-quickly_1d | paying_rerun_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0594 % (1.81) |

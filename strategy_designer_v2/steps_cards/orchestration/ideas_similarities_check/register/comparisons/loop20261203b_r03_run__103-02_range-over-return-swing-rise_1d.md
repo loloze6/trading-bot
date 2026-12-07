@@ -125,6 +125,7 @@
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal_1d | night_005_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0156 % (1.13) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0146 % (1.06) |
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0157 % (1.14) |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 3020 | 0.01 | same period | + | +0.0141 % (1.11) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2779 | 0.01 | same period | - | +0.0179 % (1.30) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2779 | 0.01 | same period | + | +0.0149 % (1.08) |
 | 021-02_below-falling-cloud-continues-down.b1_slow-cloud-fall-continues.b1_slow-cloud-fall-more-coins_1d | night3_ichimoku_run | 1d | 1d | 2779 | 0.01 | same period | - | +0.0179 % (1.30) |
