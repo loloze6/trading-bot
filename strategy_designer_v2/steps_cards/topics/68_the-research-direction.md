@@ -33,5 +33,31 @@ a mechanical rule or by an agent, on which measure, in line with the objective?*
 ## First proposal (E29, before the extension)
 The loop's target: the coin-days where the portfolio holds little or nothing, not a box a strategy already earns in.
 
+## Questions brought from the next-steps table (2026-12-07)
+The operator ("Go for cleaning", 2026-12-07): the research-direction lines of `NEXT_STEPS.md` moved here, to be weighed
+in this step back rather than one by one; their full text stays in git (`NEXT_STEPS.md` before 2026-12-07) and in
+their run files and topic cards.
+
+| Line | Objective | What it proposed (short) | Status when moved |
+|---|---|---|---|
+| A5 | The portfolio's risk stays stable whatever the market | Coins grouped by character; weights by risk; money moved by regime | PARKED |
+| A6 | Among related strategies in a box, the one kept is chosen by a rule, not by order | The card's rule 4 keeps the strategy already in the box: a rule on which one stays (the best by a fixed measure), or both in parallel at a split weight | PARKED (the operator, 2026-11-26) |
+| A7 | A batch research run (the "night") is one standard process, not a set of instructions | A card with its business rules (purpose and expected outcomes written first, sessions, budget, pilot, reading) and one command running every step in order: launch, loop, merge, register, combination, its judge on the unseen coins, the reading; it follows A4's  | PARKED (the operator, 2026-11-26) |
+| A24 | Know whether "not confirmed" was "too few cases" | The 49 replayed books that pay and were not confirmed (35 inconclusive, 14 no effect), on the 25 coins: backtest, step 5 by their own measure, step 6; mechanical, 7 sessions (`runs/REPLAY_UNCONFIRMED_COMMON_RUN.md`) | RUNNING |
+| B2.2 | A run's first ideas come from the data, not from a theme written closed-book | The first step of a run explores the data in its target box the way line 7.g does, and writes the first ideas | PARKED (weakened) |
+| B3 | No money spent finding the same effect twice | Duplicates judged on the plan's config, across a night's sessions | REVIEW |
+| B8 | Decide-next as a helper agent, not mechanical: the next idea chosen by why it exists | An agent step reads each idea's reason | PARKED |
+| B9 | The market-profile rule checked coin by coin, as step 5 checks a forecast | A verdict on each coin's profile against what its price did next; a per-coin rule or the regime detector only if the verdict shows misreadings | PARKED |
+| B21 | Know what our ideas are made of, and how they were reasoned (the operator's two aspects, topic 57) | **A census, no model call:** (1) define an idea's category in `common/` (what it watches, its mechanism, its complexity); (2) by code, which data each of the bot's measures reads, and the tested ideas by what they watch, with the share confirmed; (3) the brief | REVIEW Measured 2026-11-30, second version on standard categories (the operator' |
+| B25 | An idea says the recent move it needs, apart from the regime | The business definition of "the idea's situation" (a fall over the last weeks, a nervous month) as part of the idea, built from components by step 3; the regime stays the lasting state | DECIDE |
+| B27 | Use the ideas already written, before writing new ones | A backlog run: written, untested ideas taken in `select_next`'s order through steps 3 to 6 only (no step 7: no new idea written), inside a new run (today's data draw of 12 coins and regime), within a budget. Needs a small build: a "no step 7" option, and a way | PARKED |
+| C2 | Strategies found after many tries are not luck | A stricter bar for deep strategies; luck by kind of idea | PARKED |
+| C3 | Know whether a strategy can earn in choppy markets, before spending there again | Parked, to revisit: [topic 56](56_choppy-markets-why-no-strategy-pays.md) (the observations and options) | PARKED (the operator, 2026-11-27) |
+| C4 | The measures everything is judged on mean the same on every run | Three points seen when the formulas were read again (step 6: `06_profitability/helper/check_profitability.py`, `rule.yaml`; step 5: `common/verdicts.md`): (1) Calmar divides by the deepest fall, which grows with the length of the history: the new data use (10. | REVIEW |
+| C5 | The plan's test fits the idea, and the same strategy gets the same verdict | Read how each plan words its test (the structure seen: "the move grows with the signal" plus a sub-condition that varies), find the patterns, see which fits which kind of idea, and decide whether step 3 should follow rules drawn from the best structure (the op | PARKED |
+| E14 | A measure is built only when its idea will be tested | The components step builds for an idea stopped at step 3 when that idea would be the next one tested, not when it stops | DECIDE |
+| E15 | Every card has the standard sections, or says why one does not apply | Decide, card by card, for the sections a card lacks without a stated reason: write the section, or the reason. The six step 7 line cards: "Who judges the output", "To observe"; `07_common`: "Fixed inputs"; `components`: "The fields"; `combine`, `loop`, `run_br | DECIDE |
+| E24 | The loop chooses the kind of run by whether a box's money is at turns or not | Use the "regime or strategy" diagnostic (`orchestration/regime_or_strategy/`) at the loop's decision: for a target box whose money left is mostly on labels that held, a run for that market type; mostly on late labels, a run for ideas at the turn | PARKED |
+
 ## Status and next
-Open: the designer prepares the step back (points 1 to 4) and a proposal for the operator.
+Open: the designer prepares the step back (points 1 to 4, and the questions brought from the table) and a proposal for the operator. New evidence (2026-12-07): v8 is weak in 2025-26 in its final test and on every coin list of the coin-choice replay (`../runs/COIN_CHOICE_REPLAY_RUN.md`): a question of the strategies, not of the coins.
