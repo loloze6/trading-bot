@@ -41,7 +41,22 @@ by multiplying all its positions by one number (v8: × 3.15). The size is that n
 - It does not check that Kraken accepts the positions. At size 1 v8 uses at most 70 % of the account (measured,
   `03_bot_parameters.md`); above about 1.4, the positions can exceed the account and need Kraken's margin. An order
   Kraken refuses (for margin or anything else) is handled in `live` mode (mechanism 3).
-- It does not choose the size: that is a value, set later by the operator.
+- It does not choose the size by itself: since 2026-12-07 the size is **computed**, see below.
+
+## The size computed from the accepted fall (2026-12-07)
+The operator's go ("1 and 2", 2026-12-07): the size is no longer a number chosen by hand. It is the **max drawdown
+factor** (`strategy_designer_v2/steps_cards/common/sizing.md`, multiplier 4):
+- **size = the accepted worst fall ÷ (2 × the portfolio's worst fall over its research history, at the coin factors
+  and the correlation factor, on the coins traded)**. The 2 is the planning margin: on the final coins the worst fall
+  was 1.7 times the research's.
+- **Who computes it:** the live tool that writes the portfolio folder, `trading-bot/live/tools/portfolio_from_research.py`.
+  It calls the research's helper (`orchestration/combine/helper/sizing.py`, `for_version`) with the coins given and
+  the accepted fall (`--accepted-fall`, default 0.40), and writes `size` with the `coin_scaling` block
+  (`03_coin_scaling.md`) and `sizing_source` (the version, the helper's commit, the accepted fall, the worst fall).
+- **`--no-coin-scaling`:** writes neither, so the file is exactly as before (size 1 by its absence).
+- **v8 on v8_20coins' 20 coins** (`portfolios/v8_20coins_sized/`): worst fall at the factors 13.64 %; size = 0.40 ÷
+  (2 × 13.64 %) = **1.4664** (the helper divides by the unrounded fall; 1.4663 from the rounded one).
+- The bot itself is unchanged: it reads `size` as before.
 
 ## The proof (before merging)
 | Test | Fixed input | Expected |
@@ -68,3 +83,4 @@ copy of `portfolio.json` differs from a copy without the field.
 | Date | Decision | By | Why |
 |---|---|---|---|
 | 2026-12-04 | The size as specified: a field `size` in `portfolio.json`, 1 when absent, multiplying every strategy's real money | the operator | "Yes go, build the size" |
+| 2026-12-07 | The size is the max drawdown factor, computed from the accepted fall by the live tool (`portfolio_from_research.py`, `--accepted-fall`, default 0.40); `--no-coin-scaling` writes the file as before | the operator ("1 and 2"), through the designer session | the risk set from the worst fall the operator accepts, not a number chosen by hand (`common/sizing.md`) |

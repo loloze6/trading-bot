@@ -18,7 +18,9 @@ each mode be trusted before the next one adds a real piece?**
 - A portfolio folder: `portfolio.json` (the coins, the strategies with their bar size and weight, the size) and the
   research's strategy configs, unchanged (`live_preparation/02_portfolio_config.md`, `03_size.md`); optionally the
   stop fall (`03_safety_stop.md`) and the coin scaling block (`03_coin_scaling.md`). Written from a
-  research version by `live/tools/portfolio_from_research.py`.
+  research version by `live/tools/portfolio_from_research.py`, which also writes the sizing factors (the coin
+  scaling block and `size`, from the research's helper and `--accepted-fall`; `--no-coin-scaling` for none:
+  `live_preparation/03_coin_scaling.md`, `03_size.md`).
 - The mode and the run's name, at launch.
 - Prices: the research's files (`backtest`) or Kraken Futures' completed hourly candles (`mock`, `paper`, `live`).
 - The account: simulated (`backtest`, `mock`) or the real one, read with a key from the environment (`paper`, `live`).

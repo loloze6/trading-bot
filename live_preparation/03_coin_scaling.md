@@ -50,13 +50,37 @@ operator switch back to the previous sizing at once?**
   first values the brief gave (all days: factor 1.613, default 1.32) were replaced by these at the designer
   session's request before the proof was run. `portfolios/v8_20coins` is unchanged.
 
+## The values, filled by the live tool (2026-12-07)
+The operator's go ("1 and 2", 2026-12-07): the block is no longer typed by hand. `trading-bot/live/tools/portfolio_from_research.py`
+calls the research's helper (`strategy_designer_v2/steps_cards/orchestration/combine/helper/sizing.py`,
+`for_version(version, coins, accepted_fall)`; definitions in `common/sizing.md`) for the coins given and writes:
+| In `portfolio.json` | From the helper's result |
+|---|---|
+| `coin_scaling.on` | true |
+| `coin_scaling.coin_scalar` | `coin_factor` (every coin given; a coin with no research record has the default, and is listed in `coins_without_record`) |
+| `coin_scaling.default_scalar` | `default_coin_factor` (the median of the coins with a record) |
+| `coin_scaling.correlation_factor` | `correlation_factor` (measured on the coins given) |
+| `coin_scaling.daily_target` | `reference_daily_vol` |
+| `coin_scaling.measured_on` | `measured_on` ("active days") |
+| `size` | `max_drawdown_factor` (`03_size.md`) |
+| `sizing_source` | the version, the helper's `commit`, `accepted_fall`, `worst_fall_at_the_factors` |
+`--accepted-fall F` (default the helper's `ACCEPTED_FALL`, 0.40) changes only the size. `--no-coin-scaling` writes
+none of these fields: the file exactly as before.
+
+**v8 on v8_20coins' 20 coins** (`portfolios/v8_20coins_sized/`): correlation factor 1.5697 (1.608 on v8's 25 coins:
+fewer coins cancel less); coin factors 0.7729 (DOGE) to 1.4685 (SUI); the six final coins (XLM, SOL, DASH, UNI, LINK,
+SHIB) have no research record and take the default 1.2799; size 1.4664. The multiplier per coin (size × coin factor
+× correlation factor) is 1.78 to 3.38, mean 2.88. `portfolios/v8_20coins_coinscaled/` (hand-typed, 25-coin
+values, size 1) is kept as it was.
+
 ## What it does not do
-- It does not measure the scalars or the factor: the research does, and the operator chooses them.
+- It does not measure the scalars or the factor itself: the research's helper does; the live tool writes them.
 - It does not check that Kraken accepts the positions. With these values, the money behind each coin is about 2 times
   what it was (multiplier 1.24 to 2.36 per coin, mean 2.01 over v8_20coins' coins). On window w30, the money in use
   went from 31 % of the account at most (mean 10 %) to 63 % at most (mean 21 %). `03_bot_parameters.md` measured
   at most 70 % at size 1 over the research's whole period, so with coin scaling the most can be **about 140 % of the
-  account**, which needs Kraken's margin. This estimate is not measured: only w30 was run.
+  account**, which needs Kraken's margin. This estimate is not measured: only w30 was run. With the tool's values
+  for v8 on 20 coins (mean multiplier 2.88), the same estimate is **about 200 %** of the account at the most.
 - Six of v8_20coins' coins have no measured scalar and take the default (1.28): XLM, SOL, DASH, UNI, LINK, SHIB.
   Eleven measured scalars are for coins not in this portfolio, so they are unused: ALGO, ATOM, BCH, CRV, DOT, FIL,
   GRT, LDO, ONDO, PEPE, TAO.
@@ -92,3 +116,4 @@ directly.
 | 2026-12-07 | Coin scaling as specified: an optional block, a switch `on`; absent or off = the previous logic | the operator | "Go. Let's make it parametrized so that we can switch it on/off and back to the previous logic if results are very much deviating" |
 | 2026-12-07 | The values measured on active days (factor 1.608, default 1.28), with `"measured_on": "active days"` in the block | the operator, through the designer session | the coin factor measured on the days its strategies hold a position |
 | 2026-12-07 | When the block is absent, `session.json` and `summary.md` record nothing new, so the files stay identical to before; when it is present (on or off), they record it | this build | the brief asks for both "off = identical files" and "record whether it is on"; this satisfies both |
+| 2026-12-07 | The block filled by the live tool from the research's helper, for the coins traded; `--no-coin-scaling` for the file as before | the operator ("1 and 2"), through the designer session | one source for the numbers, measured on the coins actually traded |
