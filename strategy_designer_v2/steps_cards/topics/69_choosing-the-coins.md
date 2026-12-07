@@ -110,6 +110,7 @@ once on v8: the turnover T. Then the table and the ranking.
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
 | 2026-12-07 | The hard filters (venue, data somewhere, warm-up labelled, risk type flagged) and the ranking formula (cost in Sharpe units, then greedy diversification), the cut apart | the operator ("I trust you on the formula") | one unit (Sharpe), assumptions stated, no weight chosen by hand | criteria weighted by hand; ranking by past profit (fits the history) |
+| 2026-12-07 | Filter 4 applied: ZEC, DASH, XMR, ZEN (privacy), USDT, USDC (stablecoins), BNB (exchange token), LUNA2 (successor of a collapsed project) excluded; PAXG kept, un-flagged | the operator ("Ok, exclude the 8 and keep PAXG") | delisting or structural risk a backtest never shows; stablecoins barely move | PAXG flagged by the first list as a stablecoin: it is tokenised gold, a different category |
 
 ## Status and next
-The inputs to measure, then the ranking table for the operator; then the cut and the account (F11).
+Measured on the venue's 195 perpetuals (`../runs/F4_COIN_RANKING_RUN.md`, branch `f4-coin-ranking`): 81 pass filter 2; the spread from the order book (12 snapshots), funding as a cost only; the ranking rerun without the 8 excluded coins. Then the cut and the account (F11).
