@@ -80,7 +80,7 @@ operator switch back to the previous sizing at once?**
 | 2. on: files that differ | `portfolio.json`, `session.json`, `summary.md`, `scales.csv`, `coins.csv`, `account.csv` (nothing else) | the same six | pass |
 | 2. on: non-zero orders, master / on | 1,859 / 1,919 | 2,895 / 3,030 | more orders: bigger positions cross Kraken's step more often |
 | 2. on: gain after costs on w30, master / on | 90.48 / 212.65 USD | −141.91 / −277.77 USD | about twice, both ways (one window: not a verdict on the change) |
-| 3. Suites | see below | | |
+| 3. Suites (each alone, 2026-12-07) | the bot's: **1,781 passed, 16 skipped, 0 failed** (7 min 51 s; 1,797 collected against master's 1,778: the 19 new tests, `test_live_coin_scaling.py`) | the cards': **374 passed, 2 skipped, 0 failed** (7 min 26 s) | pass |
 
 The scales are compared per USD of the account's total after the first day because the total drifts: bigger
 positions earn and lose more. The first scales use the same total (10,000) and the same records, so they are compared
