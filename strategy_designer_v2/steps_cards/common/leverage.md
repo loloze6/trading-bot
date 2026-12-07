@@ -53,13 +53,28 @@ leverage. We just need to structure it").
 | A bug or a wrong setting (positions far too big) | no | stop at once |
 | Kraken's liquidation | | far (about −98 % of the account); nothing to do |
 
-## The rule (one rule, four parts)
+## The outcome: the rule (decided by the operator, 2026-12-07: "go for alerts 20/30, stop 40, cap x3")
 | Part | Value | What it does | Where |
 |---|---|---|---|
 | **Max drawdown factor** | accepted fall ÷ (2 × the worst fall measured) | sets the risk: a planned worst fall of 20 % | `sizing.md`; `size` in the portfolio file |
 | **Fall alerts** | 20 % and 30 % | an email to the operator at each level crossed, another when the account is back above it; nothing is sold. 20 %: the planned worst; 30 %: beyond anything measured | `HC_FALL_ALERTS` on the host (`04_hosting.md`, D7) |
 | **Safety stop** | 40 % (the accepted fall) | closes everything and waits for the operator: a pause, not an exit; a new run trades again | `stop_fall` in the portfolio file (`03_safety_stop.md`) |
 | **Cap** | ×3 | keeps the positions' total at most 3 times the account, every coin scaled by the same factor; against a bug or a wrong setting | `max_leverage` in the portfolio file (`03_bot_parameters.md`) |
+
+## How it works, every hour (the mechanisms in the bot and on the host)
+1. **The targets.** The strategies decide; each coin's target is computed with the multipliers (`sizing.md`).
+2. **The cap.** Before any order: leverage = Σ |target × price| ÷ the account's total. Above ×3, every coin's target is
+   multiplied by the same factor (3 ÷ leverage), so the mix stays as the strategies decided; a line in `cap.csv`.
+   Example: ×3.6 wanted on 1,000 USD: every coin × 0.83, positions 3,000 USD.
+3. **The orders** are sent (an order Kraken refuses is sent again the next hour).
+4. **The fall.** The account's total is read; the safety stop updates the highest value (`highest.json`) and writes
+   the fall to `fall.json`.
+5. **The stop.** At a fall of 40 %: every coin closed, the run marked stopped (`stopped.json`); it refuses to start
+   again: only the operator starts a new run.
+6. **The alerts** (the host, every 15 minutes): reads `fall.json`; for each level (20 %, 30 %) signals its check at
+   healthchecks.io, "fail" at or above the level, "success" below; healthchecks.io emails the operator when a check
+   goes down and when it comes back. Delay: at most about 15 minutes after the hour.
+   A silent bot is caught by the existing liveness alert (D7), not by these.
 
 **Why these values** (v8, hour by hour over 10 years, 20 live coins; topic 70):
 | Measured | Value | The part it sets |
