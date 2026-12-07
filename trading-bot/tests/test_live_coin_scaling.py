@@ -21,7 +21,7 @@ from live import portfolio as pf  # noqa: E402
 
 V8 = BOT / "portfolios" / "v8_12coins"
 SCALED = BOT / "portfolios" / "v8_20coins_coinscaled"
-BLOCK = {"on": True, "daily_target": 0.01047, "correlation_factor": 1.613,
+BLOCK = {"on": True, "measured_on": "active days", "daily_target": 0.01047, "correlation_factor": 1.613,
          "coin_scalar": {"BTCUSD": 1.372, "ETHUSD": 1.391}, "default_scalar": 1.32}
 needs_v8 = pytest.mark.skipif(not V8.exists(), reason="test portfolio missing")
 
@@ -75,6 +75,7 @@ def test_on_is_size_times_scalar_times_factor_and_a_missing_coin_takes_the_defau
     ({"default_scalar": "x"}, "coin_scaling.default_scalar 'x' is not a number above 0"),
     ({"coin_scalar": {"BTCUSD": 0, "ETHUSD": 1.0}}, "coin_scaling.coin_scalar BTCUSD: 0 is not a number above 0"),
     ({"coin_scalar": [1.0]}, "coin_scaling.coin_scalar [1.0] is not an object"),
+    ({"measured_on": 3}, "coin_scaling.measured_on 3 is not a text"),
 ])
 def test_a_bad_block_is_refused_with_its_cause(tmp_path, change, cause):
     with pytest.raises(pf.PortfolioError) as e:
@@ -101,9 +102,10 @@ def test_a_block_that_is_not_an_object_is_refused(tmp_path):
 @pytest.mark.skipif(not SCALED.exists(), reason="coin-scaled portfolio missing")
 def test_the_coin_scaled_v8_folder_loads_on_with_its_numbers():
     p = pf.load(SCALED / "portfolio.json")
-    assert p.size == 1 and p.coin_scaling.on and p.coin_scaling.correlation_factor == 1.613
-    assert p.multiplier("DOGEUSD") == pytest.approx(0.802 * 1.613)
-    assert p.multiplier("SOLUSD") == pytest.approx(1.32 * 1.613)       # not measured: the default (the median)
+    assert p.size == 1 and p.coin_scaling.on and p.coin_scaling.correlation_factor == 1.608
+    assert p.coin_scaling.measured_on == "active days"
+    assert p.multiplier("DOGEUSD") == pytest.approx(0.773 * 1.608)
+    assert p.multiplier("SOLUSD") == pytest.approx(1.28 * 1.608)       # not measured: the default (the median)
 
 
 # ---- one function, every mode -------------------------------------------------------------------------------------

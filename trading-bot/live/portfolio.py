@@ -48,12 +48,14 @@ class Strategy:
 class CoinScaling:
     """The block `coin_scaling` of portfolio.json (03_coin_scaling.md): each coin's scalar (its money moves the daily
     target volatility), one correlation factor (the portfolio back to the same target), the scalar of a coin not
-    listed (`default_scalar`, None when not given); `on` switches it; `daily_target` is recorded, not computed."""
+    listed (`default_scalar`, None when not given); `on` switches it; `daily_target` and `measured_on` (the
+    definition the numbers were measured with, optional text) are recorded, not used."""
     on: bool
     daily_target: float
     correlation_factor: float
     coin_scalar: tuple          # ((coin, scalar), ...) as given
     default_scalar: float | None = None
+    measured_on: str | None = None  # which measure the numbers are (e.g. "active days"): recorded, not used
 
     def scalar(self, coin: str) -> float:
         return dict(self.coin_scalar).get(coin, self.default_scalar)
@@ -61,7 +63,8 @@ class CoinScaling:
     def record(self) -> dict:
         """What a run records (session.json): the block as read."""
         return {"on": self.on, "daily_target": self.daily_target, "correlation_factor": self.correlation_factor,
-                "coin_scalar": dict(self.coin_scalar), "default_scalar": self.default_scalar}
+                "coin_scalar": dict(self.coin_scalar), "default_scalar": self.default_scalar,
+                "measured_on": self.measured_on}
 
 
 @dataclass(frozen=True)
@@ -90,7 +93,7 @@ class Portfolio:
         line = f"size {self.size:g}"
         cs = self.coin_scaling
         if cs is not None:
-            line += (f"; coin scaling {'on' if cs.on else 'off'} (correlation factor {cs.correlation_factor:g}, daily "
+            line += (f"; coin scaling {'on' if cs.on else 'off'} (measured on {cs.measured_on or 'not given'}, correlation factor {cs.correlation_factor:g}, daily "
                      f"target {cs.daily_target:g}, {len(cs.coin_scalar)} coin scalars, default "
                      f"{'none' if cs.default_scalar is None else format(cs.default_scalar, 'g')})")
         return line
@@ -160,7 +163,7 @@ def _number_above_0(x) -> bool:
 
 def _coin_scaling(block, coins, errors):
     """Read the block `coin_scaling` (03_coin_scaling.md), on or off; add every cause of refusal to `errors`:
-    not an object; `on` not true/false; daily_target, correlation_factor, a coin's scalar or default_scalar (when
+    not an object; `on` not true/false; measured_on (when given) not a text; daily_target, correlation_factor, a coin's scalar or default_scalar (when
     given) not a number above 0; a coin of the portfolio with no scalar and no default_scalar (named)."""
     if not isinstance(block, dict):
         errors.append(f"coin_scaling {block!r} is not an object")
@@ -175,6 +178,9 @@ def _coin_scaling(block, coins, errors):
     default = block.get("default_scalar")
     if "default_scalar" in block and not _number_above_0(default):
         errors.append(f"coin_scaling.default_scalar {default!r} is not a number above 0")
+    measured_on = block.get("measured_on")
+    if "measured_on" in block and not (isinstance(measured_on, str) and measured_on):
+        errors.append(f"coin_scaling.measured_on {measured_on!r} is not a text")
     scalars = block.get("coin_scalar", {})
     if not isinstance(scalars, dict):
         errors.append(f"coin_scaling.coin_scalar {scalars!r} is not an object (coin: number)")
@@ -191,7 +197,8 @@ def _coin_scaling(block, coins, errors):
     return CoinScaling(on=on, daily_target=float(block["daily_target"]),
                        correlation_factor=float(block["correlation_factor"]),
                        coin_scalar=tuple((c, float(v)) for c, v in scalars.items()),
-                       default_scalar=float(default) if "default_scalar" in block else None)
+                       default_scalar=float(default) if "default_scalar" in block else None,
+                       measured_on=measured_on)
 
 
 def scale(weight: float, total: float, n_coins: int, record_value: float, size: float = 1.0) -> float:
