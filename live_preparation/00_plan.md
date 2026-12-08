@@ -25,7 +25,7 @@ risk checked before it is taken?**
 | 3 | **The bot's parameters** | the mechanisms that let the bot be set and trade: the size, the safety stop, `live` mode (sending orders); what happens in every operational case. Mechanisms, not values (the operator, 2026-12-03) | the operator | `03_bot_parameters.md` (built 2026-12-04: size, safety stop, `live` mode, the operational cases) |
 | 4 | **Hosting, then a connectivity run** | where the bot runs; then paper trading for 2 to 3 days: the bot connects, reads prices, places paper orders, keeps its state; nothing judged on profit | the operator | `04_hosting.md` (specified and built 2026-12-04; installed on netcup 2026-12-06; the connectivity run passed 2026-12-08) |
 | 5 | **Paper trading, mocked and fast-forwarded** | the bot's live code played on the last month of real prices, faster than real time, so its decisions can be compared with the backtest's on the same days. In parallel with stage 4 | the operator, after stage 2 | `05_mock_paper_trading.md` |
-| 6 | **Live, small money, closely watched** | the bot trades real money at a small size; daily checks against the expected results | the operator | (to write) |
+| 6 | **Live, small money, closely watched** | the bot trades real money at a small size; daily checks against the expected results | the operator | `06_live.md` (specification in discussion, 2026-12-08) |
 
 Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 
