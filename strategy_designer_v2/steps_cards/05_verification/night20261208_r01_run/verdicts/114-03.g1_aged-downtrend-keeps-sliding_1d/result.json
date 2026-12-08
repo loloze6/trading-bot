@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-bar return on abs(forecast), grid cases with forecast < 0",
+    "value": -0.001109434082465439,
+    "statistic": {
+      "name": "t, SE clustered by day (CR0)",
+      "value": -0.9507265270687514
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and top-third mean excess < 0; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of top third of cases by abs(forecast)",
+    "value": -0.010964990564081739,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases": 861,
+    "windows with cases": 24,
+    "days with cases": 226
+  },
+  "decided_by": "The slope's t lies between -2 and +2.",
+  "reading": "Several literal choices were made: the grid is positions 0,10,... of each window with a full 10 bars ahead; holding is each coin's mean 10-bar return on that grid over all its windows; the t uses CR0 day-clustered errors without small-sample correction; the top third is the n//3 largest abs(forecast) cases; the 'windows' minimum counts distinct window labels; the plan's minimums for cases and windows are reported as 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 9030,
+    "in_regime": 9030,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +0.951 (below 1), 24 cases (30 needed)",
+    "t_in_idea_direction": 0.9507265270687514,
+    "cases": 24
+  }
+}
