@@ -1,0 +1,37 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 20-bar excess return on the forecast (falling-regime grid cases)",
+    "value": -0.0030742891010111617,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": -0.6069542465095004
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 on >= 100 cases; reject: slope < 0 with t <= -2 on >= 100 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the falling regime": 421,
+    "days": 112,
+    "active bars": 9030
+  },
+  "decided_by": "The slope's t is between -2 and 2 on at least 100 cases. No effect (common/verdicts.md): t in the idea's direction -0.607 (below 1), 421 cases (30 needed).",
+  "reading": "Situation = bars where the recorded raw age (fall_age) is negative, meaning the close is below its 200-day mean; the expected side is the sign of the rebuilt centred forecast (fall_age after transforms + offset after transforms) / 2: short when younger than usual, long when older, and bars within 0.5 point of zero count as agreeing; the regime is left out of this check; cases are grid bars 0, 20, 40, ... of each window with regime_trend 'falling', forecast not 0 and a 20-bar forward return inside the window; the coin's mean 20-bar return is taken over all its windows' grid bars; the slope's t is an OLS slope t with standard errors clustered by UTC day (cases on the same day have their score contributions summed), with a G/(G-1)*(n-1)/(n-2) small-sample correction.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 9030,
+    "in_regime": 9030,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.607 (below 1), 421 cases (30 needed)",
+    "t_in_idea_direction": -0.6069542465095004,
+    "cases": 421
+  }
+}
