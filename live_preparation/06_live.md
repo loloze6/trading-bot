@@ -29,8 +29,8 @@ something is broken and able to stop it in a minute?**
 | The account | about 538 USD; margin mode cross on every market (`leveragePreferences: []`); no open position |
 | Alerts | liveness (healthchecks.io, D7 of stage 4); falls of 20 % and 30 % by email (topic 70, tested end to end 2026-12-08) |
 | Safety | the safety stop at 40 % below the highest value; the leverage cap at 3 (from the final file) |
-| The final portfolio | being built by the design session (the coin list, the accepted fall) |
-| Stage 5 (the mock on the last months) | designed and built by the design session; run on the host before stage 6 |
+| The final portfolio | **`trading-bot/portfolios/v8_24coins/`** (2026-12-08, master `498e2eb7722`): v8's 15 strategies on the 24 tested coins the operator chose; size 0.9357, `stop_fall` 0.4, `max_leverage` 3 |
+| Stage 5 (the mock) | decided by the operator in the design session: 2026-09-01 to the day before the run (about 98 days), 538 USD, `v8_24coins`, one standard report tool (reused here, L6), pass = the replay proof identical with the profit read against an expected range; run on the host with one worker; its launch sheet to come |
 | Not known | Kraken's real replies to an order (what it reports for a market order); a minimum order value per coin besides the step |
 
 ## The decisions (one recommendation each; the operator decides)
