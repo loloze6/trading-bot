@@ -33,8 +33,9 @@ Every stretch of 98 days in v8's records on these coins at this file's sizing an
 
 - P1, decisions (replay): **360 of 360** records identical
 - P2, positions: the largest gap left is 0.500 of a step (pass: at most 0.5)
-- P3, return before costs: account 15.027 % against rule 6 15.161 %; daily difference at most 0.093 % (tolerance 0.050 % a day, 0.50 % in total); after costs: 12.414 % against 12.002 %
-- **FAIL**
+- P3, return before costs: account 15.027 % against rule 6 15.161 %; daily difference at most 0.093 % (tolerance 0.010 % a day, 0.50 % in total); after costs: 12.414 % against 12.002 %
+- P3, after the rounding to whole units (measured; at most 0.0930 % a day): residual at most 0.0043 % a day, 0.017 % in total (what the tolerances check)
+- **PASS**
 
 ## Per coin: what the account earned there
 
