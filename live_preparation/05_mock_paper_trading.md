@@ -20,7 +20,7 @@ that the backtest's results can be trusted for live trading, without waiting wee
 ## Points to settle in the discussion
 | Point | Why it matters |
 |---|---|
-| Which month | it must be after the last research window (unused by any choice) and outside the sealed holdout, read through the backtest's holdout guard |
+| Which month | it must be after the last research window (unused by any choice) |
 | Hourly price files | they end on 2025-12-31 today: to refresh for the hourly strategies |
 | Warm-up | the bot needs the history before the month (its stable bars: 475 days for a strategy naming the agitation, up to 1,320 for some books; topic 62, 2026-12-04), as the backtest loads it; the live launcher loads none today (`trading-bot/core/launcher.py`, warm-up TODO) |
 | What the mock replaces | only the exchange connection; everything else is the code that will trade |

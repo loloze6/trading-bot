@@ -23,9 +23,9 @@ risk checked before it is taken?**
 | 1 | **Funding** | a quick check of what perpetual futures' funding would cost v8 (spot prices are the backtests' stand-in; the futures-price topic is not reopened: judged not decisive earlier) | the operator, on the check | `01_funding_check.md` |
 | 2 | **The bot runs a portfolio** | the bot's features for several strategies on several coins at once, at fixed weights, as the portfolio is built (`combine.py`, rule 6); what exists, what is missing | discussed with the operator first | `02_bot_portfolio.md` (specified and built for backtest, mock, paper, 2026-12-03; report `02_report.md`; `live` mode moved to stage 3) |
 | 3 | **The bot's parameters** | the mechanisms that let the bot be set and trade: the size, the safety stop, `live` mode (sending orders); what happens in every operational case. Mechanisms, not values (the operator, 2026-12-03) | the operator | `03_bot_parameters.md` (built 2026-12-04: size, safety stop, `live` mode, the operational cases) |
-| 4 | **Hosting, then a connectivity run** | where the bot runs; then paper trading for 2 to 3 days: the bot connects, reads prices, places paper orders, keeps its state; nothing judged on profit | the operator | `04_hosting.md` (specified and built 2026-12-04; installed on netcup and the connectivity run started 2026-12-06; the 24 clean hours end 2026-12-08 00:00 Paris) |
+| 4 | **Hosting, then a connectivity run** | where the bot runs; then paper trading for 2 to 3 days: the bot connects, reads prices, places paper orders, keeps its state; nothing judged on profit | the operator | `04_hosting.md` (specified and built 2026-12-04; installed on netcup 2026-12-06; the connectivity run passed 2026-12-08) |
 | 5 | **Paper trading, mocked and fast-forwarded** | the bot's live code played on the last month of real prices, faster than real time, so its decisions can be compared with the backtest's on the same days. In parallel with stage 4 | the operator, after stage 2 | `05_mock_paper_trading.md` |
-| 6 | **Live, small money, closely watched** | the bot trades real money at a small size; daily checks against the expected results | the operator | (to write) |
+| 6 | **Live, small money, closely watched** | the bot trades real money at a small size; daily checks against the expected results | the operator | `06_live.md` (specification in discussion, 2026-12-08) |
 
 Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 
@@ -43,7 +43,7 @@ Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
   before it could replace the traded one; the rule for replacing a traded version is to be written before stage 6.
 - **The mocked month must be unseen:** research used the 4-month windows up to the last complete one
   (`04_backtest/windows/research_2016.json`); the days after it were not used to choose anything. The month played in
-  stage 5 is taken there, and through the backtest's holdout guard. Hourly price files end on 2025-12-31 today
+  stage 5 is taken there. Hourly price files end on 2025-12-31 today
   (`trading-bot/local_data/README.md`): they must be refreshed for the hourly strategies first.
 
 ## Decisions

@@ -2,7 +2,7 @@
 
 (`00_plan.md`, stage 4. Words: `03_operations.md` (a run, a start, a clean stop, a hard stop), `02_paper_mode.md`,
 `02_records.md`.)
-Status: **specification approved by the operator, decision by decision** (2026-12-04: D1 to D11). Build: **done 2026-12-04, not yet installed on a host** (section "Build" below).
+Status: **done** (2026-12-08): specified (D1 to D11, 2026-12-04), built, installed on netcup (2026-12-06), the connectivity run passed (2026-12-08; the report below).
 
 ## Business objective, one question
 **Where does the bot run so that it is always on, restarts by itself after a crash or a reboot, tells the operator
@@ -339,6 +339,10 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 2026-12-07 00:00 to 08:00 | session_04's first cycles: **the daily cycle at 00:00 UTC** (01:00 Paris), then every hour, 9 cycles, 0 missing, 0 late (16 s), 0 errors, account 104.83 USD; at 08:00 **16 of 20 orders not zero** (a short on most coins: Monday's daily decisions), 0 sent | `status` |
 | 08:45 | the replay proof on session_04 while it runs: **0 records**: an instance writes its `record.csv` at its session's stop (`live/instance.py`, `stop`); the proof of session_04 is therefore made after its stop. (Session_02's 80 records were its hourly and 4-hour instances, 4 strategies × 20 coins: its daily ones had no bar closed after their cut-off) | its output |
 
+| 2026-12-08 09:00 | session_04's last cycle: **34 cycles since 00:00 UTC on 2026-12-07, 0 missing, 0 late (16 s), 0 errors**, both daily cycles; the account **538.61 USD** (the operator added about 434 USD and closed the BTC position: the next 00:00 set the scales from the new total, `03_operations.md` case 10) | `status` |
+| 09:03 | **the end**: `systemctl stop`: a clean stop (`inactive`, result success; "Stopped: the records closed") | `status` |
+| 09:05 to 09:25 | **check 7 on the whole night: `portfolio_proof.py` on session_04, current code (`4f47eb71fa5`): P1 decisions (paper): 300 of 300 records identical** | its output |
+
 **The cause (measured from here on Kraken's public candles, 2026-12-06):** Kraken Futures' FET perpetual (`PF_FETUSD`) has
 **a hole of several months in 2024** (19,710 hourly candles since 2024-04-17, against 23,112 for every other coin of the
 21; the research's own FET file has none). The bot's download (`live/kraken.py`, `fetch_completed_candles`) stops at the
@@ -370,22 +374,22 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
 - The web console shows lines `systemd-ssh-generator: Failed to query local AF_VSOCK CID`: Debian looking for a link some
   virtual machines have; none on netcup; harmless.
 
-## Report (draft, 2026-12-06; completed after the 24 clean hours)
+## Report (2026-12-08)
 **The question:** does a `paper` run on the host connect, read prices on time, record its orders and survive a restart?
-**So far: yes, every check met; the 24 clean hours and the alert email remain.**
+**Yes: every check met (2026-12-06 to 2026-12-08, the connectivity run passed).**
 
 | Check (D11) | Pass if | Result |
 |---|---|---|
 | 1 Kraken from the host | `live_check` without, then with the key | **met**: candles read; with the read-only key (restricted to the host's IPv4) the account 104.63 USD |
 | 2 The start | all instances warmed, no refusal | **met** on 20 coins (300 of 300); on 21 coins the run refused (FET's hole, as specified) |
-| 3 Every hour | 0 hours missing in the 24 h | so far 0 missing within every session; the 24 h: to come |
-| 4 On time | within 60 s, the first after a start excepted | **16 to 20 s** after the hour (to measure over the 24 h) |
+| 3 Every hour | 0 hours missing in the 24 h | **met**: session_04, 34 cycles (from 00:00 UTC on 2026-12-07 to 09:00 UTC on 2026-12-08), 0 missing; the hours of the planned tests apart |
+| 4 On time | within 60 s, the first after a start excepted | **met**: 16 to 20 s after the hour; 0 late in 34 cycles |
 | 5 The account | one total per cycle | **met**: 104.64 to 104.70 USD |
 | 6 The orders | 20 rows a cycle, none sent, some not zero | **met**: BTC −0.0001 (the operator's position), SUI 1, UNI 0.1; 0 sent |
-| 7 Same decisions | the replay proof PASS | **met** on Kraken's real candles: 80 of 80 records identical (sessions 01, 02) |
-| 8 Tests | each once | lock, the bot's tests (28 passed, 8 skipped), crash (back in 60 s), reboot (clean stop, back at boot): **met**; the alert email and the restart: tonight |
+| 7 Same decisions | the replay proof PASS | **met** on Kraken's real candles: 80 of 80 (sessions 01, 02) and **300 of 300** (session_04, the 34 hours, both daily cycles) |
+| 8 Tests | each once | lock, the bot's tests (28 passed, 8 skipped), crash (back in 60 s), reboot (clean stop, back at boot), the alert (DOWN email 23:30:23, UP 00:15:29 Paris), a start from flat by a timer: **met** |
 
-**Measured on the host (not judged):** warm-up about 20 min (17 here); memory about 1.3 GB used on the host with the bot
+**Measured on the host (not judged):** warm-up 20 min in the afternoon, 37 min at night (17 here); memory about 1.3 GB used on the host with the bot
 warmed (1.0 to 1.1 GB for the bot); disk 2.6 GB of 66 GB; cost 9.58 EUR a month.
 
 **Faults found and fixed on the branch (the operator's go to merge):** `install.sh`'s deploy key set after its first

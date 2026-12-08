@@ -42,8 +42,6 @@ venv; a helper with no `--python` (`select_next`, `combine`, a step by hand) is 
 - **No secrets, no venvs in git.** If you see a key, stop and tell the operator; never echo it.
 - **No lookahead.** A bar's decision uses only data timestamped at or before that bar's close. Every new feature,
   data source or change to how data is read carries a short "why this can't leak" note.
-- **The sealed holdout.** Its dates are only in `trading-bot/config/campaign_data_policy.yaml`; never write them.
-  Never open `local_data/holdout_sealed/`. Name periods by fold id (and years when needed), never by window dates.
 - **No trial ledger.** Do not write to `research/TRIALS.csv` or any ledger. A run's own files are its record.
 - **Shared code needs the operator's go.** A change to `trading-bot/` or `strategy-research/` reaches the
   campaign too. Before it is merged: proof that what runs today gives the same files (a rerun on fixed inputs,
