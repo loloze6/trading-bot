@@ -1,0 +1,2 @@
+114-01_month-end-volume-lifts-start: The heavier a month's last day volume against its weekday norm, the larger the coin's rise over the next 3 days. [instruments: BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, side: long]
+114-02_month-start-volume-lifts-price: The heavier a month's first day volume against its weekday norm, the larger the coin's rise over the next 2 days. [instruments: BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, side: long]
