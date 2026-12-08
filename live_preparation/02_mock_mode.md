@@ -40,7 +40,7 @@ not cover, or not ready after it, makes the run refuse to start (`02_warm_up.md`
 |---|---|---|
 | P1 | each instance decides as the backtest: the backtest engine replays the session's recorded candles (from the same warm-up start, same cut-off), its per-bar record compared with the instance's `record.csv` | byte-identical, every instance |
 | P2 | the account holds the targets | every coin within one step, every hour |
-| P3 | the account earns rule 6 on the same records | the tolerance of `02_build.md` (0.05 % a day, 0.5 point in total) |
+| P3 | the account earns rule 6 on the same records (each record x its weight x the coin's multiplier), the measured rounding to whole units subtracted (each coin's gap between target and position x the hour's price move, from the recorded candles; the operator, 2026-12-08) | the residual: the tolerance given to the proof (stage 5: 0.01 % a day, 0.5 point in total; `02_build.md`'s 0.05 % a day was set at 10,000 USD) |
 
 ## The first test
 The test portfolio of the backtest mode (`trading-bot/portfolios/v8_12coins/`: v8's 15 strategies on 12 coins), over

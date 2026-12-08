@@ -3,9 +3,10 @@
 (`00_plan.md`, stage 5. Words: `02_mock_mode.md` (the mock mode), `02_slice.md`, `02_target_per_coin.md`,
 `02_execution.md`, `03_safety_stop.md`, `03_coin_scaling.md`; the research's shared definitions in
 `strategy_designer_v2/steps_cards/common/`: `measures.md`, `contribution.md`, `sizing.md`, `leverage.md`.)  
-Status: **specified and built 2026-12-08** (the operator's six decisions, "approve all six"); the proof's P3 fixed on
-branch `stage5-mock` (shared code: the operator's go to merge); rehearsed in a design session (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`); **the run itself: on the host, launched by
-the hosting session** (the launch sheet below).
+Status: **done 2026-12-08.** Specified and built (the operator's six decisions, "approve all six"); rehearsed in a design
+session (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`); **the rehearsal counts as stage 5: no mock
+on the host, no paper day; next, stage 6** (the operator, "Go for all", 2026-12-08). P3 subtracts the measured rounding
+(the operator, 2026-12-08; built on branch `p3-rounding`, merging the operator's go).
 
 ## Business objective, one question
 **Before real money: how would the bot, exactly as it will trade (the final portfolio, the account's money, its stop
@@ -45,7 +46,8 @@ on those same candles?**
 | 6 | Where | on the host, one worker (`--workers 1`) |
 
 ## The run (the launch sheet)
-Run on the host, from `trading-bot/`, with the bot's venv (`VENV_PYTHON`), after the branch carrying this card is on
+(Not run on the host: the rehearsal below counts as stage 5, the operator, 2026-12-08. Kept as the way to run the mock
+again, e.g. on another period or portfolio.) Run on the host, from `trading-bot/`, with the bot's venv (`VENV_PYTHON`), after the branch carrying this card is on
 the host. The period's length is computed from today's date (UTC):
 ```
 cd trading-bot
@@ -53,7 +55,7 @@ DAYS=$(( ( $(date -u +%s) - $(date -u -d 2026-09-01 +%s) ) / 86400 ))      # 202
 RUN=stage5_mock_$(date -u +%Y%m%d)
 VENV_PYTHON main.py run_portfolio --portfolio portfolios/v8_24coins/portfolio.json --run $RUN --mode mock \
     --days $DAYS --start-value 538 --workers 1
-VENV_PYTHON live/proof/portfolio_proof.py live_runs/$RUN replay 0.0005 0.005
+VENV_PYTHON live/proof/portfolio_proof.py live_runs/$RUN replay 0.0001 0.005
 VENV_PYTHON live/tools/run_report.py live_runs/$RUN \
     --expected ../strategy_designer_v2/steps_cards/runs/stage5_mock/expected_range.json
 ```
@@ -69,7 +71,7 @@ the report seconds. Each line prints the run folder (mock), PASS or FAIL (proof)
 |---|---|---|
 | P1 | every strategy on every coin decides as the backtest engine on the same candles (the replay) | **360 of 360** records byte-identical (15 strategies x 24 coins) |
 | P2 | the account holds the targets | every coin within half a step, every hour |
-| P3 | the account earns the records' arithmetic (rule 6 with the file's sizing: each record x its weight x the coin's multiplier), before costs on both sides | at most 0.05 % a day and 0.5 point in total (`02_build.md`); the daily tolerance at 538 USD is open (the rehearsal, below) |
+| P3 | the account earns the records' arithmetic (rule 6 with the file's sizing: each record x its weight x the coin's multiplier), before costs on both sides | after the measured rounding to whole units is subtracted (each coin's gap between target and position x the hour's price move; `portfolio_proof.py`, `rounding`): the residual at most 0.01 % a day and 0.5 point in total (the operator, 2026-12-08; `... replay 0.0001 0.005`) |
 A failure of (a) is a defect of the bot: found and fixed before stage 6.
 
 **(b) For reading only: the profit against the expected range.** No pass and no fail: a 98-day stretch is short and the
@@ -129,11 +131,11 @@ The launch sheet's commands exactly (98 days, 2026-09-01 to 2026-12-07; 538 USD;
 | Cap, stop | the cap never acted (leverage at most x0.76, mean x0.25); the stop not tripped |
 | Report | `report.md` written (`strategy_designer_v2/steps_cards/runs/stage5_mock/rehearsal_report.md`); the coins' earnings add up to the account's change to the cent |
 
-**Open, for the operator (P3's daily tolerance at 538 USD).** Recommended: P3 counts the rounding it can measure
-(each coin's gap x the price's move, as above) and checks what is left against a tight daily tolerance; one rule for
-any account size. The alternatives: a daily tolerance that grows as the account shrinks (a number for one case), or
-judging P3 on its total only. Until decided, the host's run reads P1 and P2 as the pass, P3's total as passed or not,
-and its daily days over 0.05 % with their rounding.
+**P3 at 538 USD, decided (the operator, 2026-12-08):** P3 subtracts the rounding it can measure (each coin's gap
+between target and position x the hour's price move, from the recorded candles) and checks what is left, the residual,
+against a tight daily tolerance: one rule for any account size. On the rehearsal the residual is at most 0.0043 % a
+day and +0.017 point in total (the raw difference 0.093 % and −0.13 point); the tolerance 0.01 % a day. Built on
+branch `p3-rounding` (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`, "P3 with the rounding").
 
 ## What this stage does not do
 It does not judge the strategies (the final test did); it does not choose a coin, a size or a limit (stage 3 and the
@@ -142,5 +144,7 @@ operator did); it sends no order.
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-08 | The rehearsal counts as stage 5: no mock on the host, no paper day; straight to stage 6 | the operator | "Go for all", after the designer's reading that a host mock or a paper day would repeat what the rehearsal and stage 4 proved; orders are the unknown, tested at stage 6 |
+| 2026-12-08 | P3 subtracts the measured rounding to whole units and checks the residual against a tight daily tolerance (0.01 %) | the operator | the rehearsal: 2 days over 0.05 %, both exactly rounding at 22.42 USD a coin |
 | 2026-12-08 | The six decisions above: the unseen months to the day before the run; 538 USD; v8_24coins; one report tool; the pass (a) replay P1 to P3, (b) against the expected range for reading only; on the host, one worker | the operator | "approve all six" |
 | 2026-12-02 | A mocked fast-forward instead of weeks of paper trading; run in parallel with the connectivity run | the operator | "I would not wait weeks; mock and play fast forward paper trading on the last month" |

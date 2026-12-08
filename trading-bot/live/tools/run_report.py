@@ -297,6 +297,13 @@ def build(run_dir, expected=None):
                      f"{pct(b['cumulative']['rule6'], 3)}; daily difference at most {pct(b['max_daily_difference'], 3)} "
                      f"(tolerance {pct(t.get('max_daily'), 3)} a day, {pct(t.get('max_cumulative'), 2)} in total); after "
                      f"costs: {pct(a['cumulative']['account'], 3)} against {pct(a['cumulative']['rule6'], 3)}")
+            if "residual" in b:          # the proof subtracts the measured rounding (the operator, 2026-12-08)
+                r = b["residual"]
+                L.append(f"- P3, after the rounding to whole units ("
+                         f"{'measured' if proof['p3'].get('rounding_measured') else 'not measured: no candles'}; at most "
+                         f"{pct(proof['p3']['rounding']['max_daily'], 4)} a day): residual at most "
+                         f"{pct(r['max_daily_difference'], 4)} a day, {pct(r['cumulative_difference'], 3)} in total "
+                         "(what the tolerances check)")
         L += [f"- **{'PASS' if proof.get('pass') else 'FAIL'}**", ""]
 
     L += ["## Per coin: what the account earned there", ""]
