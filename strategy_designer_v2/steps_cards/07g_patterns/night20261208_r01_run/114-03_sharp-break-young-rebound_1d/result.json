@@ -1,0 +1,64 @@
+{
+  "line": "7.g",
+  "backtest": "114-03_sharp-break-young-rebound_1d",
+  "step5": "mismatch",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.54698,
+  "findings": {
+    "F1": "Inside the falling state the move weakens as the state ages, which is the reverse of the brief's claim. Measured on a 10-day grid with each coin's drift removed, falling states in their first 20 days returned +0.2 % (t 0.08, 50 cases) and those 20 to 45 days old +4.5 % (t 1.60, 29). States 45 to 90 days old returned \u22125.6 % (t \u22122.45, 18). Counting states already running when the window began gives the same pattern: +1.2 % (85), +1.6 % (64), \u22123.7 % (t \u22122.21, 58). Across all 210 falling cases the Spearman correlation of age with the 10-day excess return is \u22120.12 (p 0.083).",
+    "F2": "How a 10-day bounce ends inside a falling state depends on the state's age, and again runs opposite to the brief.",
+    "F3": "The tested forecast did not order the falling-state 20-day moves. By forecast quintile the 20-day excess returns were +3.5 %, +0.8 %, \u22120.4 %, \u22129.9 % and +4.4 % (22 cases each; top quintile t 0.78). By depth of the past 30-day fall they were also unordered: the deepest quintile gave +3.4 % (t 0.51, 16 cases).",
+    "F4": "The book lost money while the coins rose. It averaged \u22120.82 bps a day against +29.8 bps for holding the coins. In its falling bars it held a long position only 31 % of the time, so most of its time in the regime was spent short.",
+    "F5": "The falling-state 20-day excess swings strongly by year, so window composition weighs heavily: \u221214.7 % in 2018 (t \u22124.83, 28 cases) against +15.0 % in 2020 (t 2.56, 21 cases).",
+    "F6": "In a choppy market, coins far below their 30-day high kept falling. The quartile furthest from the high returned \u22127.1 % excess over 10 days (t \u22123.34, 40 cases). The next quartiles gave \u22122.1 %, +1.4 % and \u22120.8 %. In falling states the same quartile gave \u22120.3 % (t \u22120.14, 61 cases). These results come from roughly 40 groups examined, so only t-values beyond about 3 stand out clearly; F1 and F2 are suggestive and F6 is the strongest."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling market, the more days that have passed since the coin's falling state began, the larger its fall over the next 10 days.",
+      "consequence": "A trader would short coins whose falling state has run for weeks rather than ones whose fall has just begun.",
+      "name": "aged downtrend keeps sliding",
+      "from": "F1, F3",
+      "side": "short",
+      "regime": "falling",
+      "theme": "on",
+      "refs": [
+        "F1",
+        "F3"
+      ]
+    },
+    {
+      "idea": "In a falling market, the larger the coin's rise over the past 10 days and the fewer days since its falling state began, the larger its rise over the next 10 days.",
+      "consequence": "A trader would buy bounces in young declines rather than sell them, because those bounces carry on.",
+      "name": "young decline bounce continues",
+      "from": "F2, F1",
+      "side": "long",
+      "regime": "falling",
+      "theme": "on",
+      "refs": [
+        "F2",
+        "F1"
+      ]
+    },
+    {
+      "idea": "In a choppy market, the further the coin's close lies below its highest close of the past 30 days, the larger its fall over the next 10 days.",
+      "consequence": "A trader would short coins that are drifting sideways but sit deep under their recent high, a side the regime map leaves almost empty.",
+      "name": "choppy deep below high slides",
+      "from": "F6",
+      "side": "short",
+      "regime": "choppy",
+      "theme": "discovery",
+      "refs": [
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "114-03.g1_aged-downtrend-keeps-sliding",
+    "114-03.g2_young-decline-bounce-continues"
+  ],
+  "discovery_ids": [
+    "114-03.g3_choppy-deep-below-high-slides"
+  ],
+  "no_ideas": null
+}

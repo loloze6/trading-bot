@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 10-bar excess return over coin drift, deepest fifth (choppy, forecast < 0)",
+    "value": 0.0087622642565637,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 0.480949898344621
+    },
+    "threshold": "mean > 0 with t >= 2 (and check passes) to confirm; mean < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "excess return deepest fifth minus shallower half",
+    "value": -0.0017611384451358784,
+    "passed": false
+  },
+  "counts": {
+    "independent days among deepest-fifth cases": 59,
+    "deepest-fifth cases": 121,
+    "all cases": 604,
+    "shallower-half cases": 302
+  },
+  "decided_by": "The main measure's t lies between -2 and 2 (or its sign disagrees with it), meeting neither rule. No effect (common/verdicts.md): t in the idea's direction +0.481 (below 1), 59 cases (30 needed).",
+  "reading": "Situation = raw 30-day closing-high distance below 0 (close under its 30-day high) with a short forecast, the recorded raw value used and recomputed from the window's closes where missing; cases are pooled over all coins and windows, the deepest fifth is the ceil(n/5) most negative forecasts and the shallower half the floor(n/2) forecasts nearest zero (stable sort), the coin's drift is the mean 10-bar return over all its windows' grid bars, the t sums deviations per UTC day, and the plan's minimum of 30 independent days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 6252,
+    "in_regime": 6252,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.481 (below 1), 59 cases (30 needed)",
+    "t_in_idea_direction": 0.480949898344621,
+    "cases": 59
+  }
+}
