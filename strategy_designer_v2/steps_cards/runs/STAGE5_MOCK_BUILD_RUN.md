@@ -39,5 +39,37 @@ and memory.
 - **Kraken reachable from this container:** measured before writing this (the instruments list and an hourly chart
   answered).
 
-## Reading
-(after the run)
+## Reading (2026-12-08, after the run)
+**What was run.** The launch sheet's three commands, here (4 cores, pinned venv): mock `stage5_rehearsal` (cut-off
+2026-09-01 00:00, end 2026-12-08 00:00, 360 instances, commit d4ca1a7bf14), then the replay proof, then the report.
+Raw files not committed (`trading-bot/live_runs/`); this reading and the expected range are the record.
+
+| Outcome | Expected | Happened |
+|---|---|---|
+| E1 decisions | 360 of 360 | **360 of 360 identical** |
+| E2 positions | within half a step | **0.500 of a step: pass, at its limit** |
+| E2 return (P3) | 0.05 % a day, 0.5 point in total | **fail**, two causes below; neither the bot's |
+| E3 profit | inside p10 to p90 | **+12.35 % (66.42 USD)**, Sharpe 2.82, worst fall 4.5 %: inside the range from 2022 (−4.0 % / +3.0 % / +27.9 %), above its median; holding the 24 coins −26.1 % (fall 49.8 %) |
+| E4 duration, memory | 1 to 3 hours; under 2.5 GB | mock **52 min** (warm-up 31 min), **peak 1.69 GB**; proof 54 min, 0.92 GB |
+| E5 cap, stop | cap a few hours; stop not tripped | **cap never acted** (leverage at most x0.76, mean x0.25); stop not tripped (worst hourly fall 5.5 %) |
+
+**P3, cause 1: a defect of the proof, found by this run.** `portfolio_proof.py`'s `p3` computed rule 6 as each
+record's return x its weight, without the coin's multiplier (size x coin scalar x correlation factor,
+`Portfolio.multiplier`), which the account applies since coin scaling (03_coin_scaling.md). Every file proven before
+had a multiplier of 1. Here about 1.9: account +15.03 % before costs against +7.98 %. **Fixed on this branch**: weight x
+`Portfolio.multiplier(coin)` (3 lines). Proof it changes nothing where the multiplier is 1: a fixed input (mock
+`p3proof_v8_12coins_3d`, v8_12coins, 3 days, recorded candles), `proof.json` before and after the change compared
+byte for byte (result below); bot tests `test_live_portfolio.py` and `test_run_report.py` 51 of 51 passed; the full
+bot suite below. Shared code: merging is the operator's go.
+
+**P3, cause 2: rounding at 538 USD.** With the multiplier: +15.03 % against +15.16 % (0.13 point; pass 0.5), but 2 of 97
+days above 0.05 % (2026-11-14 0.093 %, 2026-12-04 0.070 %). Measured: each coin's gap between target and position x
+the hour's price move gives −0.0930 % and −0.0696 % on those days, the whole difference. At 22.42 USD a coin one unit
+of BTC (0.0001 BTC: 5 to 8 USD over the period) or NEAR (1 NEAR: 2 to 3 USD) is a large share of the coin's money; the tolerance of `02_build.md` was set on
+runs at 10,000 USD. Open for the operator (the card): recommended, P3 counts the measured rounding and checks the rest.
+
+**Step back.** The bot decides exactly as the engine (360 of 360) and holds its targets; the only differences between
+the account and the records' arithmetic are rounding, measured to the hundredth of a basis point. On the unseen months
+the market fell 26 % (equal weight) and the bot made +12 % with a 4.5 % worst fall, above the median of what its
+records expect from 2022: one stretch, read, not judged. What a practitioner would do next: launch the same on the host
+(the launch sheet), decide P3's rule for small accounts, and carry the report into stage 6's daily reading.

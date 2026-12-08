@@ -3,8 +3,8 @@
 (`00_plan.md`, stage 5. Words: `02_mock_mode.md` (the mock mode), `02_slice.md`, `02_target_per_coin.md`,
 `02_execution.md`, `03_safety_stop.md`, `03_coin_scaling.md`; the research's shared definitions in
 `strategy_designer_v2/steps_cards/common/`: `measures.md`, `contribution.md`, `sizing.md`, `leverage.md`.)  
-Status: **specified and built 2026-12-08** (the operator's six decisions, "approve all six"); rehearsed in a design
-session (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`); **the run itself: on the host, launched by
+Status: **specified and built 2026-12-08** (the operator's six decisions, "approve all six"); the proof's P3 fixed on
+branch `stage5-mock` (shared code: the operator's go to merge); rehearsed in a design session (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`); **the run itself: on the host, launched by
 the hosting session** (the launch sheet below).
 
 ## Business objective, one question
@@ -57,7 +57,10 @@ VENV_PYTHON live/proof/portfolio_proof.py live_runs/$RUN replay 0.0005 0.005
 VENV_PYTHON live/tools/run_report.py live_runs/$RUN \
     --expected ../strategy_designer_v2/steps_cards/runs/stage5_mock/expected_range.json
 ```
-(The rehearsal's duration and memory, below, say what to expect.) The run folder `live_runs/$RUN/` holds the files;
+**Expect** (the rehearsal, below): the mock about 50 minutes (the first half hour the warm-up, with no line in
+`account.csv`), at most about 1.7 GB of memory (with the paper run's 1.2 GB: about 2.9 of the host's 4 GB; on 2 cores
+shared with `paper`, allow 1 to 1.5 hours); the proof about an hour, about 0.9 GB, **started after the mock has ended**;
+the report seconds. Each line prints the run folder (mock), PASS or FAIL (proof), the report's path. The run folder `live_runs/$RUN/` holds the files;
 `report.md` is what the operator reads; `proof.json` the pass (a).
 
 ## The pass, written before the run
@@ -66,7 +69,7 @@ VENV_PYTHON live/tools/run_report.py live_runs/$RUN \
 |---|---|---|
 | P1 | every strategy on every coin decides as the backtest engine on the same candles (the replay) | **360 of 360** records byte-identical (15 strategies x 24 coins) |
 | P2 | the account holds the targets | every coin within half a step, every hour |
-| P3 | the account earns the records' arithmetic (rule 6 with the file's sizing), before costs on both sides | at most 0.05 % a day and 0.5 point in total (`02_build.md`) |
+| P3 | the account earns the records' arithmetic (rule 6 with the file's sizing: each record x its weight x the coin's multiplier), before costs on both sides | at most 0.05 % a day and 0.5 point in total (`02_build.md`); the daily tolerance at 538 USD is open (the rehearsal, below) |
 A failure of (a) is a defect of the bot: found and fixed before stage 6.
 
 **(b) For reading only: the profit against the expected range.** No pass and no fail: a 98-day stretch is short and the
@@ -113,7 +116,24 @@ It reads only the run folder and writes `report.md` there (its test: every other
 Stage 6 reuses it on the live run (fills from `fills.csv`); its daily comparison with this run is stage 6's to specify.
 
 ## The rehearsal (design session, 2026-12-08)
-(Filled after the rehearsal: `STAGE5_MOCK_BUILD_RUN.md`.)
+The launch sheet's commands exactly (98 days, 2026-09-01 to 2026-12-07; 538 USD; one worker), in a cloud container
+(4 cores, the bot's pinned venv). Details: `strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`.
+| | Result |
+|---|---|
+| Duration, memory | the mock **52 minutes** (31 of them the warm-up of 360 instances), **peak 1.69 GB**; the replay proof **54 minutes**, peak 0.92 GB; the report a few seconds |
+| P1 decisions | **360 of 360 identical** |
+| P2 positions | the largest gap 0.500 of a step: **pass** (at its limit) |
+| P3 return | **fail, two causes, neither the bot's.** (1) The proof left out the coin multiplier (size x coin scalar x correlation factor, about 1.9 here; 1 in every file before coin scaling): account +15.03 % before costs against +7.98 %. Fixed on this branch (`portfolio_proof.py`, `p3`: weight x `Portfolio.multiplier`), unchanged where the multiplier is 1 (proof below). (2) With it: +15.03 % against +15.16 %, 0.13 point in total (pass: 0.5), but 2 days of 97 above the 0.05 % daily tolerance (0.093 %, 0.070 %): **both exactly the rounding to whole units** (each coin's gap between target and position x the hour's price move: −0.0930 % and −0.0696 % on those days). At 22.42 USD a coin, one unit of BTC (5 to 8 USD) or NEAR (2 to 3 USD) is a large share of a coin's money; the tolerance was set at 10,000 USD |
+| Profit | **+66.42 USD (+12.35 %)**, Sharpe 2.82, worst fall 4.5 % (5.5 % hourly); holding the coins −26.1 %, worst fall 49.8 % (BTC −40 % over the period). Inside the expected range (from 2022: −4.0 % / +3.0 % / +27.9 %), above its median |
+| Costs | fees 4.59 USD, slippage 9.27 USD (2.6 % of the start); 2,708 orders; 4.6 % of coin-hours with a target rounded to no position |
+| Cap, stop | the cap never acted (leverage at most x0.76, mean x0.25); the stop not tripped |
+| Report | `report.md` written; the coins' earnings add up to the account's change to the cent |
+
+**Open, for the operator (P3's daily tolerance at 538 USD).** Recommended: P3 counts the rounding it can measure
+(each coin's gap x the price's move, as above) and checks what is left against a tight daily tolerance; one rule for
+any account size. The alternatives: a daily tolerance that grows as the account shrinks (a number for one case), or
+judging P3 on its total only. Until decided, the host's run reads P1 and P2 as the pass, P3's total as passed or not,
+and its daily days over 0.05 % with their rounding.
 
 ## What this stage does not do
 It does not judge the strategies (the final test did); it does not choose a coin, a size or a limit (stage 3 and the
