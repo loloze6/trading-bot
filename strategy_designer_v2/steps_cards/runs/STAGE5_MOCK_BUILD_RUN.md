@@ -77,3 +77,22 @@ the account and the records' arithmetic are rounding, measured to the hundredth 
 the market fell 26 % (equal weight) and the bot made +12 % with a 4.5 % worst fall, above the median of what its
 records expect from 2022: one stretch, read, not judged. What a practitioner would do next: launch the same on the host
 (the launch sheet), decide P3's rule for small accounts, and carry the report into stage 6's daily reading.
+
+## P3 with the rounding (branch `p3-rounding`, 2026-12-08, after the operator's decision)
+The operator approved the recommendation ("Go for all"): P3 subtracts the rounding it can measure, then checks the
+residual against a tight daily tolerance, one rule for any account size. Built in `live/proof/portfolio_proof.py`:
+`rounding(session)` = each coin-hour's (position after the order − target) x the price's move over the next hour, from
+the session's recorded candles, summed per day; P3's tolerances check `residual` = the account's day − the rounding −
+rule 6's day; the raw difference is kept beside it. Without candles (backtest mode) nothing is measured and the residual
+is the raw difference (verdicts unchanged there by construction). The report tool shows the residual. Tests:
+`tests/test_proof_rounding.py` (a hand-built run whose account is rule 6 plus a known rounding: measured to the cent,
+residual 0; without candles, residual = raw), 3 of 3; with `test_live_portfolio.py` and `test_run_report.py`, 54 of 54.
+
+| Proof, rerun in full | Before (raw difference) | After (residual) | Verdict |
+|---|---|---|---|
+| Fixed input at 10,000 USD (`p3proof_v8_12coins_3d`, v8_12coins, 3 days; `0.0005 0.005`) | daily at most 0.0010 %, total +0.0012 point | daily at most 0.0009 %, total +0.0010 point; the rounding at most 0.0002 % a day | PASS before, PASS after; `proof.json` otherwise identical (P1 180/180, P2 0.493, every earlier P3 field), three fields added |
+| The rehearsal at 538 USD (`stage5_rehearsal`; `0.0001 0.005`) | daily at most 0.093 % (2 days over 0.05 %), total −0.13 point | **daily at most 0.0043 %, total +0.017 point** | **PASS** (P1 360/360, P2 0.500) |
+
+The tolerance written in the cards: 0.01 % a day (the residual's worst day here is 0.0043 %), 0.5 point in total.
+The report with this proof: `stage5_mock/rehearsal_report.md`. Limit, stated: when the cap acts, the targets in
+`coins.csv` are the capped ones, so a cap's scaling shows in the residual (it never acted here).

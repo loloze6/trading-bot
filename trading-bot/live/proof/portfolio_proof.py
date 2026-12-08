@@ -13,7 +13,8 @@ position, value), compared line by line with the research's own common record of
 P2, positions: after each hour's orders, every coin's position within one exchange step of its target.
 P3, return: the account's daily return against the research's rule 6 computed from the same records (each record's
 daily return x its weight x the coin's multiplier (the size, the coin scalar, the correlation factor), added per coin, the mean over the coins of that day), before costs on both sides (the
-pass, the operator 2026-12-03), and after costs (shown).
+pass, the operator 2026-12-03), and after costs (shown); the tolerances check the residual left after the measured rounding
+to whole units (`rounding`; the operator, 2026-12-08), the raw difference shown beside it.
 Prints one line per check and a last line PASS or FAIL; writes proof.json in the run folder.
 """
 from __future__ import annotations
@@ -201,13 +202,41 @@ def p2(run_dir, portfolio_steps):
     return worst
 
 
+def rounding(session_dir):
+    """The account's gain or loss from holding whole exchange units instead of its exact targets, per day, in USD: each
+    coin-hour's (position after the hour's order - target) x the price's move over the next hour (the close of the hour
+    ending at h+1 minus that of the hour ending at h), summed over the hours of day d (00:00 to 23:00, the positions
+    the total at d+1 00:00 closes). The prices are the session's recorded candles (mock, paper): None when it has none
+    (backtest mode: the rounding is not measured there and P3 reads the raw difference, as before).
+    Why this is P3's to subtract (the operator, 2026-12-08, stage 5): the records hold exact fractions of a coin, the
+    account whole units; at a small account one unit is a large share of a coin's money (538 USD: one BTC unit is 5 to
+    8 USD of a coin's 22), and this gap is measured, not a tolerance."""
+    s = Path(session_dir)
+    if not (s / "candles").is_dir():
+        return None
+    c = read_hours(s / "coins.csv", ["hour"]).drop_duplicates(["hour", "coin"], keep="last")
+    marks = {}
+    for f in (s / "candles").glob("*.csv"):
+        d = pd.read_csv(f, usecols=["timestamp", "close"])
+        d["end"] = pd.to_datetime(d["timestamp"], format="ISO8601") + datetime.timedelta(hours=1)
+        marks[f.stem] = d.drop_duplicates("end", keep="last").set_index("end")["close"].astype(float)
+    hour = datetime.timedelta(hours=1)
+    move = [marks[k].get(h + hour, float("nan")) - marks[k].get(h, float("nan")) if k in marks else float("nan")
+            for k, h in zip(c["coin"], c["hour"])]
+    usd = ((c["position_before"] + c["order"] - c["target"]) * pd.Series(move, index=c.index)).fillna(0.0)
+    return usd.groupby(c["hour"].dt.normalize()).sum()
+
+
 def p3(run_dir, portfolio):
     """The account's daily return against rule 6 on the same records (day d is decided at d+1 00:00), compared
     BEFORE costs on both sides (the operator, 2026-12-03): the account nets the strategies' orders per coin and so
     pays less than the records do (Tests 1 and 2: about 1.1 % over 16 months); taking each side's own costs out leaves
     only rounding to the step. A record's cost per trade: quantity x filled price x the fee + quantity x |filled price
     - the bar's close| (the slippage); the account's: its fee + quantity x |filled price - the hour's close|.
-    The comparison after costs is reported too."""
+    The comparison after costs is reported too.
+    The rounding to whole units (`rounding`, measured from the recorded candles) is subtracted from the account's day:
+    what is left, the residual, is what the tolerances check (the operator, 2026-12-08); the raw difference is kept
+    beside it. Without candles (backtest mode) the residual is the raw difference."""
     from config.cost_model import resolve_cost_model
     fee = resolve_cost_model("kraken", "futures")[0] / 10000
     from live import portfolio as pf
@@ -251,16 +280,25 @@ def p3(run_dir, portfolio):
         prev = acc.shift(1)
         prev.index = prev.index - datetime.timedelta(days=1)
         acc_gross = acc_ret + acc_cost.reindex(acc_ret.index).fillna(0.0) / prev
+        rnd_usd = rounding(s)
+        measured = rnd_usd is not None
+        rnd = (rnd_usd.reindex(acc_ret.index).fillna(0.0) if measured else pd.Series(0.0, index=acc_ret.index)) / prev
         j = pd.concat([acc_ret.rename("account"), rule6["net"].rename("rule6"), acc_gross.rename("account_gross"),
                        rule6["gross"].rename("rule6_gross")], axis=1, join="inner").dropna()
+        j["rounding"] = rnd.reindex(j.index).fillna(0.0)
+        j["measured"] = measured
         out.append(j)
     j = pd.concat(out)
-    res = {"days": len(j)}
+    res = {"days": len(j), "rounding_measured": bool(j["measured"].all()),
+           "rounding": {"max_daily": float(j["rounding"].abs().max()), "cumulative": float(j["rounding"].sum())}}
     for k, a, b in (("before_costs", "account_gross", "rule6_gross"), ("after_costs", "account", "rule6")):
         diff = (j[a] - j[b]).abs()
+        left = (j[a] - j["rounding"] - j[b]).abs()
         cum = {"account": float((1 + j[a]).prod() - 1), "rule6": float((1 + j[b]).prod() - 1)}
         res[k] = {"max_daily_difference": float(diff.max()), "mean_daily_difference": float(diff.mean()),
-                  "cumulative": cum, "cumulative_difference": cum["account"] - cum["rule6"]}
+                  "cumulative": cum, "cumulative_difference": cum["account"] - cum["rule6"],
+                  "residual": {"max_daily_difference": float(left.max()), "mean_daily_difference": float(left.mean()),
+                               "cumulative_difference": float((1 + j[a] - j["rounding"]).prod() - (1 + j[b]).prod())}}
     return res
 
 
@@ -269,7 +307,12 @@ def show_p3(r3):
         x = r3[k]
         print(f"P3 return {k.replace('_', ' ')}: {r3['days']} days; daily difference max {x['max_daily_difference']:.6f}, "
               f"mean {x['mean_daily_difference']:.6f}; cumulative account {x['cumulative']['account']:.4%} vs rule 6 "
-              f"{x['cumulative']['rule6']:.4%}{' (the pass)' if k == 'before_costs' else ' (shown)'}")
+              f"{x['cumulative']['rule6']:.4%}")
+        y = x["residual"]
+        print(f"   after the rounding ({'measured' if r3['rounding_measured'] else 'not measured: no candles'}; at most "
+              f"{r3['rounding']['max_daily']:.6f} a day): residual daily max {y['max_daily_difference']:.6f}, mean "
+              f"{y['mean_daily_difference']:.6f}; cumulative {y['cumulative_difference']:+.4%}"
+              f"{' (the pass)' if k == 'before_costs' else ' (shown)'}")
 
 
 def main(run_dir, kind, max_daily=None, max_cum=None):
@@ -294,7 +337,7 @@ def main(run_dir, kind, max_daily=None, max_cum=None):
     print(f"P2 positions: the largest gap left is {max(worst.values()):.3f} of a step (pass: at most 0.5)")
     r3 = p3(run_dir, portfolio)
     show_p3(r3)
-    b = r3["before_costs"]
+    b = r3["before_costs"]["residual"]       # the residual after the measured rounding (the operator, 2026-12-08)
     p3_ok = (max_daily is None or b["max_daily_difference"] <= max_daily) and \
             (max_cum is None or abs(b["cumulative_difference"]) <= max_cum)
     ok = n_ok == len(p1) and p2_ok and p3_ok
