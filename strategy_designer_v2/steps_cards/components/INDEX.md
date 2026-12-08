@@ -315,3 +315,6 @@ loop20261206_r02_run | 110-01_old-peak-breakout-age-graded_1d | ClearedPeakAgeCo
 loop20261206_r02_run | 110-02.e1_aged-ninety-day-high-clearance_1d | ClearedHighAgeComponent | built: ClearedPeakAgeComponent {"age": "since", "period": 90}
 loop20261206_r02_run | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | SwingScaledReturnZScore | built: VolatilityScaledReturnZScoreComponent {"period": 20, "vol_period": 20, "z_window": 60}
 night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndComponent | built: DaysToMonthEndComponent {}
+night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
+night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}

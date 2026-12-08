@@ -1,2 +1,2 @@
-114-01_month-end-volume-lifts-start_1d: missing-components: The month's last day and a same-weekday volume baseline both come from the coin's own bars (`timestamp`, `volume`), and the [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
-114-02_month-start-volume-lifts-price_1d: missing-components: The day of the month and the same-weekday volume base are both in the coin's own bars (`timestamp`, `volume`), and [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
+114-01_month-end-volume-lifts-start_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
+114-02_month-start-volume-lifts-price_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
