@@ -59,8 +59,12 @@ record's return x its weight, without the coin's multiplier (size x coin scalar 
 had a multiplier of 1. Here about 1.9: account +15.03 % before costs against +7.98 %. **Fixed on this branch**: weight x
 `Portfolio.multiplier(coin)` (3 lines). Proof it changes nothing where the multiplier is 1: a fixed input (mock
 `p3proof_v8_12coins_3d`, v8_12coins, 3 days, recorded candles), `proof.json` before and after the change compared
-byte for byte (result below); bot tests `test_live_portfolio.py` and `test_run_report.py` 51 of 51 passed; the full
-bot suite below. Shared code: merging is the operator's go.
+byte for byte: **identical** (P1 180 of 180, P2 0.493, P3 0.4205 % against 0.4193 %, PASS, both times); bot tests
+`test_live_portfolio.py` and `test_run_report.py` 51 of 51 passed; the full bot suite 1,820 passed, 16 skipped, 2
+errors (two 30-second timeouts of `test_d146_register_read_feeds_only.py` while two proofs loaded the machine; that
+file alone: 18 of 18 passed). The rehearsal's proof rerun with the fix: P1 360 of 360, P2 0.500, P3 15.03 % against
+15.16 % before costs, daily at most 0.093 %: FAIL on the daily tolerance only (cause 2). The report, with this proof:
+`stage5_mock/rehearsal_report.md`. Shared code: merging is the operator's go.
 
 **P3, cause 2: rounding at 538 USD.** With the multiplier: +15.03 % against +15.16 % (0.13 point; pass 0.5), but 2 of 97
 days above 0.05 % (2026-11-14 0.093 %, 2026-12-04 0.070 %). Measured: each coin's gap between target and position x
