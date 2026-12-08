@@ -1,0 +1,117 @@
+## down: f14 by smoothness tercile
+            n  days      mean         t
+smq                                    
+jumpy   103.0  60.0  0.014626  0.513203
+mid     102.0  49.0 -0.015608 -0.563534
+smooth   99.0  35.0 -0.017040 -0.425954
+
+## up: f14 by smoothness tercile
+            n  days      mean         t
+smq                                    
+jumpy   110.0  57.0  0.013428  0.362536
+mid     106.0  51.0  0.060289  1.045833
+smooth   92.0  44.0  0.022185  0.492223
+
+## down: f28 by smoothness tercile
+           n  days      mean         t
+smq                                   
+jumpy   85.0  48.0  0.001903  0.036482
+mid     92.0  44.0 -0.077546 -1.989175
+smooth  77.0  29.0 -0.039328 -0.909474
+
+## up: f28 by smoothness tercile
+           n  days      mean         t
+smq                                   
+jumpy   94.0  49.0  0.063471  0.870723
+mid     91.0  44.0 -0.011973 -0.182468
+smooth  71.0  37.0 -0.019947 -0.239879
+
+## down: f28 by half x smooth tercile
+                  n  days      mean         t
+half   smq                                   
+w1-12  jumpy   37.0  29.0 -0.031603 -0.584353
+       mid     41.0  28.0 -0.072767 -1.492147
+       smooth  44.0  19.0 -0.069212 -1.219868
+w13-18 jumpy   48.0  19.0  0.027731  0.330650
+       mid     51.0  16.0 -0.081387 -1.360770
+       smooth  33.0  10.0  0.000516  0.007022
+
+## down: f28 by trend x smooth tercile
+trend    smq         
+choppy   jumpy   n       19.000000
+                 days    15.000000
+                 mean    -0.128897
+                 t       -1.897101
+         mid     n       24.000000
+                 days    15.000000
+                 mean    -0.102340
+                 t       -1.542640
+         smooth  n       29.000000
+                 days    13.000000
+                 mean    -0.052189
+                 t       -0.863718
+falling  jumpy   n       35.000000
+                 days    21.000000
+                 mean     0.032475
+                 t        0.408781
+         mid     n       34.000000
+                 days    22.000000
+                 mean    -0.034128
+                 t       -0.482045
+         smooth  n       32.000000
+                 days    13.000000
+                 mean    -0.050314
+                 t       -0.833060
+rising   jumpy   n       27.000000
+                 days    21.000000
+                 mean     0.047761
+                 t        0.504970
+         mid     n       27.000000
+                 days    18.000000
+                 mean    -0.129523
+                 t       -2.129123
+         smooth  n       11.000000
+                 days     8.000000
+                 mean    -0.065126
+                 t       -0.467906
+unknown  jumpy   n        4.000000
+         mid     n        7.000000
+                 days     7.000000
+                 mean    -0.002934
+... (45 rows, first 40 shown)
+
+## down: f28 by agit x smooth tercile
+                    n  days      mean         t
+agit     smq                                   
+agitated jumpy   23.0  13.0  0.045828  0.436184
+         mid     35.0  21.0 -0.076130 -1.571722
+         smooth  16.0  11.0  0.010058  0.089957
+calm     jumpy   29.0  21.0 -0.094474 -1.407949
+         mid     20.0  13.0 -0.075156 -0.867981
+         smooth  25.0  10.0 -0.098593 -1.848244
+unknown  jumpy   33.0  27.0  0.055984  0.766048
+         mid     37.0  26.0 -0.080176 -1.689565
+         smooth  36.0  23.0 -0.020122 -0.358429
+
+## down: f28 by depth*smoothness quartile
+         n  days      mean         t
+sigq                                
+s1    62.0  40.0  0.022905  0.404604
+s2    66.0  37.0 -0.044664 -0.970085
+s3    65.0  31.0 -0.049256 -1.265030
+s4    61.0  21.0 -0.086415 -1.634997
+
+## spearman down smoothness vs f14
+SignificanceResult(statistic=np.float64(-0.10955543785612383), pvalue=np.float64(0.05638576785632653))
+
+## spearman down share vs f14
+SignificanceResult(statistic=np.float64(0.12444579229277546), pvalue=np.float64(0.030060888806123006))
+
+## spearman down smoothness vs f28
+SignificanceResult(statistic=np.float64(-0.09224846080475699), pvalue=np.float64(0.14262794569392445))
+
+## spearman down share vs f28
+SignificanceResult(statistic=np.float64(0.0989548301347242), pvalue=np.float64(0.11568059844583771))
+
+## spearman all signed eff vs f28
+SignificanceResult(statistic=np.float64(0.0012176811408687598), pvalue=np.float64(0.9781154577874935))

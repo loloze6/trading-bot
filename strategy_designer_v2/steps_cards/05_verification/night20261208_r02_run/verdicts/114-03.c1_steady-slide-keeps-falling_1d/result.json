@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 14-bar drift-adjusted forward return on forecast (agitated, forecast < 0, non-overlapping grid)",
+    "value": 0.0001726265998798421,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 0.029773267905913666
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move short-side (-(14-bar return - drift))",
+    "value": 0.00862190822729019,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 310,
+    "distinct days": 108
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.030 (below 1), 310 cases (30 needed).",
+  "reading": "Grid = rows 0,14,28,... of each window; drift = the coin's mean 14-bar return over all its grid points in all windows; cases = grid bars with regime_agitation 'agitated' and forecast < 0; slope by OLS of (return - drift) on forecast with a t whose standard error clusters cases by UTC day (G/(G-1) correction); the plan's minimum of 100 cases on 60 days, when not met, gives 'not observable' per the workflow rule.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 4854,
+    "in_regime": 4854,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.030 (below 1), 310 cases (30 needed)",
+    "t_in_idea_direction": 0.029773267905913666,
+    "cases": 310
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 14-bar return of cases (forecast > 0)",
+    "value": -0.013373989457736518,
+    "statistic": {
+      "name": "t of weighted mean, day-clustered",
+      "value": -1.1825261385990067
+    },
+    "threshold": "confirm: > 0 with t >= 2 and high-minus-low > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return above minus below median forecast",
+    "value": -0.0007074808447655023,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1100,
+    "distinct days": 207
+  },
+  "decided_by": "t lies between -2 and 2, so the test is inconclusive. No effect (common/verdicts.md): t in the idea's direction -1.183 (below 1), 1100 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 14, 28, ... of each window) with forecast > 0 and a close 14 bars later in the same window; the coin's holding mean is the mean of its non-overlapping 14-bar grid returns over all its windows; t is the weighted mean over a standard error clustered by UTC day (day sums of weighted deviations, G/(G-1) correction); the median split excludes cases equal to the median and compares unweighted means; the plan's 'fewer is inconclusive' minimum is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.183 (below 1), 1100 cases (30 needed)",
+    "t_in_idea_direction": -1.1825261385990067,
+    "cases": 1100
+  }
+}
