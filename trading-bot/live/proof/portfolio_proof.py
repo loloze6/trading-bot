@@ -12,7 +12,7 @@ position, value), compared line by line with the research's own common record of
 (portfolio_states.csv of core/launcher.py, run_backtest) run on the same coin, bar size, hourly file and span.
 P2, positions: after each hour's orders, every coin's position within one exchange step of its target.
 P3, return: the account's daily return against the research's rule 6 computed from the same records (each record's
-daily return x its weight, added per coin, the mean over the coins of that day), before costs on both sides (the
+daily return x its weight x the coin's multiplier (the size, the coin scalar, the correlation factor), added per coin, the mean over the coins of that day), before costs on both sides (the
 pass, the operator 2026-12-03), and after costs (shown).
 Prints one line per check and a last line PASS or FAIL; writes proof.json in the run folder.
 """
@@ -210,7 +210,11 @@ def p3(run_dir, portfolio):
     The comparison after costs is reported too."""
     from config.cost_model import resolve_cost_model
     fee = resolve_cost_model("kraken", "futures")[0] / 10000
+    from live import portfolio as pf
     w = {Path(s["config"]).stem: s["weight"] for s in portfolio["strategies"]}
+    # each record's weight x the coin's multiplier, as the account sizes it (Portfolio.multiplier: the size, and with
+    # coin scaling the coin's scalar and the correlation factor; 1 for a file with neither): stage 5, 2026-12-08
+    m = pf.load(Path(run_dir) / "portfolio.json").multiplier
     out = []
     for s, info in sessions(run_dir):
         net, gross = [], []
@@ -228,8 +232,8 @@ def p3(run_dir, portfolio):
             v = d.groupby("day")["postRebalance_total_value"].last()
             c = d.groupby("day")["cost"].sum()
             r = v.pct_change()
-            net.append((r * w[name]).rename((name, coin)))
-            gross.append(((r + c / v.shift(1)) * w[name]).rename((name, coin)))
+            net.append((r * (w[name] * m(coin))).rename((name, coin)))
+            gross.append(((r + c / v.shift(1)) * (w[name] * m(coin))).rename((name, coin)))
         rule6 = {k: pd.concat(x, axis=1).T.groupby(level=1).sum(min_count=1).T.mean(axis=1, skipna=True).dropna()
                  for k, x in (("net", net), ("gross", gross))}
         acc = read_hours(s / "account.csv", ["hour"]).drop_duplicates("hour", keep="last")
