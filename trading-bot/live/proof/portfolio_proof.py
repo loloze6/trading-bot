@@ -19,6 +19,7 @@ Prints one line per check and a last line PASS or FAIL; writes proof.json in the
 """
 from __future__ import annotations
 
+import csv
 import datetime
 import gzip
 import json
@@ -136,7 +137,13 @@ def p1_engine(run_dir, portfolio, workers=None):
 def p1_replay(run_dir, portfolio):
     """The backtest engine on the session's recorded candles (as the removed one-strategy path's replay did for one pair):
     the same warm-up start (the backtest's day), cut-off and costs; its per-bar record against record.csv, byte for
-    byte."""
+    byte. A `paper` or `live` session still running (no `stopped_utc` in session.json; its records are written as they
+    decide, live_preparation/06_live.md, case 5; a session stopped before 2026-12-08 has none either and is read as
+    running): every bar but the last, whose position only a stop closes (as the backtest's end closes it); the same
+    number of bars; and without the balance columns (`balances.*`, `postRebalance_balances.*`):
+    the record holds the account's balances by reference, so every row shows them as they are when the file is written
+    (the stopped record and the engine's both at their end; a running record now, the engine's after its closing).
+    They carry no decision: the same value on every row."""
     import logging
     from core.backtester import BacktestEngine
     from live.portfolio_run import warmup_start
@@ -172,13 +179,23 @@ def p1_replay(run_dir, portfolio):
                 tracker.output_dir = tmp
                 theirs = Path(tracker.to_csv("replay.csv")).read_text(encoding="utf-8").splitlines()
             ours = rec.read_text(encoding="utf-8").splitlines()
+            running = info.get("mode") in ("paper", "live") and "stopped_utc" not in info   # mock, backtest: run to their end
+            if running and len(ours) == len(theirs):
+                ours, theirs = _without_balances(ours[:-1]), _without_balances(theirs[:-1])
             first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
                          None if len(ours) == len(theirs) else min(len(ours), len(theirs)))
-            rows.append({"window": "mock", "strategy": name, "coin": coin, "bars": len(ours),
+            rows.append({"window": "mock", "strategy": name, "coin": coin, "running": running, "bars": len(ours),
                          "engine_bars": len(theirs), "identical": ours == theirs,
                          "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
                                                                          "engine": theirs[first][:200] if first < len(theirs) else None}})
     return rows
+
+
+def _without_balances(lines):
+    """A record's lines without its balance columns (see p1_replay)."""
+    rows = list(csv.reader(lines))
+    keep = [i for i, c in enumerate(rows[0]) if not c.startswith(("balances.", "postRebalance_balances."))] if rows else []
+    return [",".join(r[i] for i in keep if i < len(r)) for r in rows]
 
 
 def timing(run_dir):

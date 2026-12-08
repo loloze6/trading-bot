@@ -111,6 +111,28 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
   hour (where liquidation needs −41 %).
 - Later, a topic: stop orders held at Kraken (they protect between hours and when the bot is down).
 
+### The build (2026-12-08, branch `live-prep-hosting`; merging into master is the operator's go)
+| Piece | Where | Proof |
+|---|---|---|
+| Stop and keep | `live/portfolio_paper.py` (the mark `keep_positions`, read at the stop, cleared at each start); `live/kraken.py` (`account` reads every position: a coin left out of the portfolio is seen and closed); `deploy/trading_bot/stop_keep.sh` (`sudo stop_keep`) | test: a live run stopped with the mark sends nothing; a new run with `size` 0.5 and without ETHUSD starts on the held positions: its first cycle's orders are target − held, ETHUSD closed, nothing else sent; a mark left by a stop during the warm-up is cleared at the next start; `stop_keep_proof.py`: 3 of 3 cases |
+| Case 4 | `live/portfolio_paper.py` (`stop`: 3 retries, 30 s apart); `trading-bot.service` (`TimeoutStopSec=300`) | test: Kraken refuses once: the first retry closes everything, no alert; always: 3 retries, the positions said in `summary.md` and in `alerts.json` (broken) |
+| Case 5 | `live/portfolio_paper.py` (each record written when it decides, after the hour's orders); `live/instance.py` (written whole, then renamed); `live/proof/portfolio_proof.py` (a running `paper` or `live` session: every bar but the last, without the balance columns) | test: during a run every record is written and the replay proof passes on it; the stop changes nothing before the last bar written |
+| Alerts | `live/portfolio_paper.py` (`alerts.json`); `deploy/trading_bot/healthcheck.sh` (`HC_ALERTS`); `status` (two lines) | tests: every order refused: broken at the 2nd hour off target, not the 1st; the cap far below: high exposure at exactly the hours in `cap.csv`; `alerts_proof.py`: 9 of 9 cases; topic 70's fall proof gives its same result file |
+
+- **Where it is off, nothing changes:** a fixed `paper` run (10 days) and a fixed `live` run (5 days, one refusal, one
+  partial fill) on master's code and on this build: 33 files of 35 identical; `session.json` differs by the commit and
+  `stopped_utc`; `alerts.json` is new; the replay proof prints the same and its `proof.json` only gains `running`
+  (`06_live/fixed_run.py`, `compare.py`, `fixed_run_result.json`).
+- **The bot's tests:** 1,832 passed, 16 skipped (the whole suite); the live, proof and report tests 85 of 85 on the final code.
+- **Measured** (a real record's row, 49 columns, on the test machine): an hourly record after 3 months is 0.7 MB and
+  0.14 s to write, after a year 2.9 MB and 0.47 s; ×72 hourly records on `v8_24coins`: about 10 s, then 34 s an hour,
+  after the hour's orders (they are not delayed).
+- **Known:** a session stopped before this build has no `stopped_utc`: the proof reads it as running and leaves its
+  last bar out. Each record's balance columns show the balances when the file is written (a reference, in the
+  engine's tracker): not a decision, left out of a running session's comparison.
+- **On the host, before live:** pull master once merged, then `install.sh` (the new unit, `stop_keep`); add the
+  checks "fall 40 %", "broken" and "high exposure" (RUNBOOK 1.9).
+
 ### Runbook rules (no code)
 - The Kraken Futures account belongs to the bot alone: no manual position, no other trading on it.
 - In `live`, a *bot down* email means: open Kraken's app and check the positions.

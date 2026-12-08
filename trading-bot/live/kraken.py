@@ -86,15 +86,19 @@ def fetch_completed_candles(ex, symbol: str, interval_seconds: int, since: pd.Ti
 def account(ex, coins) -> dict:
     """The real account, read only: its total in USD (Kraken's 'portfolioValue' of the multi-collateral account:
     collateral plus open profit or loss and funding, as account_snapshot reads it) and the signed position in coins
-    on each coin's linear perpetual (0 when none). Two requests, whatever the number of coins."""
+    on each linear perpetual: every one of `coins` (0 when none) and any other the account holds, under its research
+    name (BTCUSD), so the bot sees a coin left out of its portfolio (live_preparation/06_live.md, cases 1 to 3). Two
+    requests, whatever the number of coins."""
     total = float(ex.privateGetAccounts()["accounts"]["flex"]["portfolioValue"])
-    ids = {instrument_id(ex, c).lower(): c for c in coins}
+    ex.load_markets()
+    ids = {m["id"].lower(): f"{m['base']}USD" for m in ex.markets.values() if m.get("linear") and m.get("swap")}
+    ids.update({instrument_id(ex, c).lower(): c for c in coins})
     positions = {c: 0.0 for c in coins}
     for p in ex.privateGetOpenpositions().get("openPositions", []):
         c = ids.get(str(p.get("symbol", "")).lower())
         if c is not None:
             size = float(p["size"])
-            positions[c] += size if p.get("side") == "long" else -size
+            positions[c] = positions.get(c, 0.0) + (size if p.get("side") == "long" else -size)
     return {"total": total, "positions": positions}
 
 

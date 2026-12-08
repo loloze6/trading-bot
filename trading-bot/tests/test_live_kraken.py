@@ -84,3 +84,18 @@ def test_target_switch():
         kraken.make_exchange("test", with_keys=False)
     with pytest.raises(ValueError):
         kraken.make_exchange("demo", with_keys=False)
+
+
+class FakeMarkets(FakeAccount):
+    markets = {"BTC/USD:USD": {"id": "PF_XBTUSD", "base": "BTC", "linear": True, "swap": True},
+               "ETH/USD:USD": {"id": "PF_ETHUSD", "base": "ETH", "linear": True, "swap": True},
+               "BTC/USD:BTC": {"id": "PI_XBTUSD", "base": "BTC", "linear": False, "swap": True}}
+
+
+def test_the_account_shows_every_position_not_only_the_portfolios():
+    """live_preparation/06_live.md, cases 1 to 3: a coin left out of the portfolio is seen (and then closed)."""
+    ex = FakeMarkets([{"side": "short", "symbol": "PF_XBTUSD", "size": "0.0123"},
+                      {"side": "long", "symbol": "pf_ethusd", "size": "2"},
+                      {"side": "long", "symbol": "PI_XBTUSD", "size": "5"}])          # inverse: not the bot's
+    assert kraken.account(ex, ["BTCUSD"]) == {"total": 1234.5, "positions": {"BTCUSD": -0.0123, "ETHUSD": 2.0}}
+    assert kraken.account(FakeMarkets([]), ["BTCUSD"]) == {"total": 1234.5, "positions": {"BTCUSD": 0.0}}

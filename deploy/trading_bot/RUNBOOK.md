@@ -211,6 +211,16 @@ The fall alerts (topic 70), for a run whose portfolio has `stop_fall`: at health
 file make the line read `HC_FALL_ALERTS=0.20=` the first URL, a comma, `0.30=` the second URL (no quotes, no spaces):
 `HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...`. Empty: no fall alert.
 
+For live (stage 6, `live_preparation/06_live.md`), three more checks, made the same way (period 1 day, grace 1 day,
+email on):
+- "fall 40 %": it goes down when **the safety stop acts**. Add it at the end of the same line: `,0.40=` and its URL.
+- "broken" and "high exposure": a new line in the same file (no quotes, no spaces):
+  `HC_ALERTS=broken=https://hc-ping.com/...,high_exposure=https://hc-ping.com/...`. Empty: none.
+  *Broken*: a position still open after a stop (Kraken refused the closing orders 4 times), or the positions far from
+  the bot's targets for 2 hours in a row. *High exposure*: the cap acted (the strategies wanted more than 3 times the
+  account; the bot shrank its positions and goes on).
+Check that the line is there without showing its URLs: `sudo grep -c '^HC_ALERTS=broken=' /etc/trading-bot/healthcheck.env` prints `1`.
+
 ### 1.10 The run's settings and the start [host]
 ```
 cat /etc/trading-bot/run.env
@@ -389,10 +399,19 @@ Send the whole output to Claude 📤. What you look at yourself:
 | `Cycles` | no hours missing (outside the planned tests) |
 | `Errors today` | 0 |
 | `Last alert signal` | less than 20 minutes ago |
+| `Broken`, `High exposure` | `none (at <the last hour>)` |
 | `Reboot needed` | `no` (if `YES`: do not reboot during the run; tell Claude) |
 
 If the email "trading-bot is DOWN" arrives: log in (PC or phone), type `status`, send it to Claude. Nothing else is urgent: in
-`paper` nothing is traded.
+`paper` nothing is traded. **In `live`**: also open Kraken's app and look at the open positions; if the bot is not back
+within the hour, close them there.
+
+**In `live`, the rules** (`06_live.md`):
+- The Kraken Futures account belongs to the bot alone: no position by hand, no other trading on it.
+- After any stop that should leave the account flat (`systemctl stop`, the safety stop), check in Kraken's app that no
+  position is open. (`stop_keep` keeps them, on purpose.)
+- An email "broken" or "high exposure": `status`, sent to Claude 📤; "broken / not flat after the stop": close the
+  positions it names in Kraken's app.
 
 ---
 
@@ -401,7 +420,8 @@ If the email "trading-bot is DOWN" arrives: log in (PC or phone), type `status`,
 |---|---|---|
 | See everything | `status` | the screen of Part 3 |
 | Restart the bot | `sudo systemctl restart trading-bot` | back in a prompt; `status` in 20 minutes: a new session |
-| Stop the bot (clean) | `sudo systemctl stop trading-bot` | `status`: `inactive` |
+| Stop the bot (clean) | `sudo systemctl stop trading-bot` | `status`: `inactive`; every position closed |
+| Stop it **keeping the positions** (a planned change only, Part 5) | `sudo stop_keep` | `Stopped, positions kept` |
 | Start it | `sudo systemctl start trading-bot` | `status`: `active`, warm-up |
 | Reboot the host | `sudo reboot` | the bot is back by itself within 3 minutes (then its 17-minute warm-up) |
 | If the phone cannot log in | netcup panel in the browser → your server → **Screen / Console**; or **Restart / Stop** buttons there | |
@@ -447,6 +467,27 @@ sudo systemctl start trading-bot
 ```
 You should see: `status` shows the new run's name and, after the warm-up, its cycles. The old run's folder stays as it was.
 (Starting the **same** run name with a different file is refused by the bot, on purpose.)
+
+### Stop and keep the positions: a planned change without paying the fees again (`06_live.md`, cases 1 to 3)
+For a change you plan: the max drawdown factor (`size`), a strategy or a coin switched off or on, a new version of the
+code. Any other stop (`systemctl stop`, a reboot, a crash, the safety stop) closes everything, as before.
+```
+sudo stop_keep
+```
+You should see: `Stopped, positions kept (summary.md)`. Then the change:
+- **New code only:** `sudo git -C /opt/trading-bot pull`, then `sudo bash /opt/trading-bot/deploy/trading_bot/install.sh`
+  (the same run starts again).
+- **Another portfolio** (another size, strategies or coins: Claude prepares its folder in git): `sudo git -C /opt/trading-bot pull`,
+  then `sudo nano /etc/trading-bot/run.env`: a **new** `RUN_NAME=` and the new `PORTFOLIO=`.
+
+Then:
+```
+sudo systemctl start trading-bot
+```
+You should see: `status` warming up (20 to 37 minutes), then at its first hourly cycle the orders in `summary.md`: only the
+difference between the new targets and the positions held; a coin no longer in the portfolio is closed. Until that first
+cycle the positions are held without being managed and the safety stop is not checked: start again soon after the stop.
+A new run's safety stop starts from the account's total at its start.
 
 ### When the service gave up (three failures in an hour)
 `status` shows `failed`, and the alert email follows. Send `status` and

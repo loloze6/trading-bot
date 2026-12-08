@@ -1,0 +1,31 @@
+{
+ "what": "fixed_run.py on master's live code (before) and on this build (after), the folders compared file by file (compare.py)",
+ "before_commit": "a9387cbb43c",
+ "compare": [
+  "files 37 before, 39 after; identical 33",
+  "differ: ['live/proof.json', 'live/session_01/session.json', 'paper/proof.json', 'paper/session_01/session.json']",
+  "only before: []",
+  "only after: ['live/alerts.json', 'paper/alerts.json']"
+ ],
+ "allowed": {
+  "session.json": "the commit, and stopped_utc added at the stop",
+  "alerts.json": "new: the alerts' reasons (none in these runs)",
+  "proof.json": "each P1 row gains the field `running` (false: both sessions stopped); everything else identical"
+ },
+ "proof_printout": {
+  "paper": [
+   "P1 decisions (paper): 6 of 6 records identical",
+   "Timing: the latest decision 3 s after its hour (pass: at most 60); hours missing: 0 (pass: 0)",
+   "PASS",
+   "VERDICT True"
+  ],
+  "live": [
+   "P1 decisions (paper): 6 of 6 records identical",
+   "Timing: the latest decision 3 s after its hour (pass: at most 60); hours missing: 0 (pass: 0)",
+   "PASS",
+   "VERDICT True"
+  ]
+ },
+ "proof_printout_identical_to_before": true,
+ "proof_json_identical_apart_from_the_added_running_field": true
+}

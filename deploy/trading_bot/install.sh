@@ -96,8 +96,11 @@ make_file healthcheck.env 0640 "$BOT_USER" <<'EOT'
 # No quotes, no spaces.
 HC_URL=
 # The fall alerts (topic 70): each level and its own check's address, separated by commas, e.g.
-# HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...   (empty: no fall alert)
+# HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...,0.40=https://hc-ping.com/...   (empty: none)
 HC_FALL_ALERTS=
+# The alerts broken and high exposure (live_preparation/06_live.md): each category and its own check's address, e.g.
+# HC_ALERTS=broken=https://hc-ping.com/...,high_exposure=https://hc-ping.com/...   (empty: no such alert)
+HC_ALERTS=
 EOT
 
 say "7/9 The systemd units"
@@ -117,7 +120,7 @@ ufw default allow outgoing
 ufw allow "$SSH_PORT/tcp"
 ufw --force enable
 
-say "9/9 Security updates by themselves, reboots never; the status command"
+say "9/9 Security updates by themselves, reboots never; the status and stop_keep commands"
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOT'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -127,6 +130,7 @@ cat > /etc/apt/apt.conf.d/52trading-bot-unattended <<'EOT'
 Unattended-Upgrade::Automatic-Reboot "false";
 EOT
 ln -sf "$SRC/status.py" /usr/local/bin/status
+ln -sf "$SRC/stop_keep.sh" /usr/local/bin/stop_keep
 
 echo
 echo "Installed. The bot is NOT started. Next: RUNBOOK.md (the Kraken key, live_check, the alert's address, start)."

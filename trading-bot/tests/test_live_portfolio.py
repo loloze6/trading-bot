@@ -539,3 +539,191 @@ def test_live_without_orders_on_is_refused():
     r = subprocess.run([sys.executable, str(BOT / "main.py"), "run_portfolio", "--portfolio", "x.json", "--run", "y",
                         "--mode", "live"], capture_output=True, text=True, cwd=BOT)
     assert r.returncode == 2 and "--orders on" in r.stderr
+
+
+# ---- stage 6's cases (live_preparation/06_live.md): records as they decide, retries after a stop, alerts, keep ----
+def _cycles(run, clock, n):
+    """The run loop's own steps, without its stop: launch, then n cycles on the clock."""
+    from live.portfolio_paper import FIRST_TRY, HOUR
+    import pandas as pd
+    run.launch()
+    seen = []
+    for _ in range(n):
+        h = pd.Timestamp(clock()).floor("h") + HOUR
+        clock.sleep((h + FIRST_TRY - pd.Timestamp(clock())).total_seconds())
+        run.cycle(h)
+        seen.append(json.loads((run.run_dir / "alerts.json").read_text()))
+    return seen
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_records_are_written_as_they_decide_and_the_replay_proof_runs_during_the_run(tmp_path):
+    from live.portfolio_paper import PaperRun
+    from live.proof.portfolio_proof import p1_replay
+    clock = Clock("2025-05-20 14:20:07")
+    run = PaperRun(_three_strategies(tmp_path), "paper", ClockedKraken(clock),
+                   lambda: {"total": 10_000.0, "positions": {"BTCUSD": 0.0, "ETHUSD": 0.0}},
+                   {"BTCUSD": 0.0001, "ETHUSD": 0.001}, clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+    _cycles(run, clock, 24 * 3)
+    records = sorted((run.dir / "records").glob("*/*/record.csv"))
+    assert len(records) == len(run.instances), "a record not written during the run"
+    assert not list((run.dir / "records").glob("*/*/record.csv.part"))
+    mid = {r: r.read_text().splitlines() for r in records}
+    running = p1_replay(run.run_dir, json.loads((run.run_dir / "portfolio.json").read_text()))
+    assert running and all(r["running"] and r["identical"] for r in running), [r for r in running if not r["identical"]]
+    run.stop()
+    final = {r: r.read_text().splitlines() for r in records}
+    from live.proof.portfolio_proof import _without_balances
+    for r in records:                       # the stop changes nothing before the last bar written during the run
+        n = len(mid[r]) - 1
+        assert _without_balances(final[r])[:n] == _without_balances(mid[r])[:n]
+    stopped = p1_replay(run.run_dir, json.loads((run.run_dir / "portfolio.json").read_text()))
+    assert all(not r["running"] and r["identical"] for r in stopped)
+
+
+def _refusing(ex):
+    def policy(coin, hour):
+        raise RuntimeError("Kraken unavailable")
+    ex.policy = policy
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+@pytest.mark.parametrize("refused", [1, 99])
+def test_a_stop_closes_again_what_is_still_open_then_says_what_is_left(tmp_path, refused):
+    """Kraken refuses the stop's closing orders `refused` times: once, the first retry closes everything; always, the 3
+    retries (30 s apart) leave the positions open: said in summary.md and in alerts.json (broken)."""
+    import pandas as pd
+    from live import kraken
+    from live.portfolio_paper import PaperRun, CLOSE_RETRIES, CLOSE_WAIT
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock)
+    run = PaperRun(_three_strategies(tmp_path), "live", ex, ex.account, {"BTCUSD": 0.0001, "ETHUSD": 0.001},
+                   clock=clock, sleep=clock.sleep, root=tmp_path / "runs",
+                   send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
+    _cycles(run, clock, 24 * 5)
+    held = {c: q for c, q in ex.positions.items() if q}
+    assert held, "no position at the stop: the test proves little"
+    left = {"n": refused}
+
+    def policy(coin, hour):
+        if left["n"] > 0:
+            raise RuntimeError("Kraken unavailable")
+        return 1.0
+    ex.policy = policy
+    real_sleep, waits = clock.sleep, []
+
+    def sleep(s):
+        waits.append(s)
+        left["n"] -= 1
+        real_sleep(s)
+    run.sleep = sleep
+    run.stop()
+    alerts = json.loads((run.run_dir / "alerts.json").read_text())
+    summary = (run.run_dir / "summary.md").read_text()
+    if refused == 1:
+        assert waits == [CLOSE_WAIT] and ex.positions == {"BTCUSD": 0.0, "ETHUSD": 0.0}
+        assert alerts["broken"] == [] and "Not flat" not in summary
+    else:
+        assert waits == [CLOSE_WAIT] * CLOSE_RETRIES and ex.positions == {**{"BTCUSD": 0.0, "ETHUSD": 0.0}, **held}
+        assert alerts["broken"] == ["not flat after the stop: " + ", ".join(f"{c} {q:g}" for c, q in sorted(held.items()))]
+        assert "**Not flat after the stop** (3 retries)" in summary
+    fills = pd.read_csv(run.dir / "fills.csv")
+    assert (fills["error"].fillna("") == "RuntimeError: Kraken unavailable").sum() == len(held) * min(refused, 1 + CLOSE_RETRIES)
+    assert "stopped_utc" in json.loads((run.dir / "session.json").read_text())
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_positions_off_target_two_hours_in_a_row_are_broken_and_the_cap_is_high_exposure(tmp_path):
+    from live import kraken
+    from live.portfolio_paper import PaperRun, OFF_TARGET_HOURS
+    path = _three_strategies(tmp_path)
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock)
+    _refusing(ex)                                                   # every order refused: the account stays flat
+    run = PaperRun(path, "live", ex, ex.account, {"BTCUSD": 0.0001, "ETHUSD": 0.001}, clock=clock,
+                   sleep=clock.sleep, root=tmp_path / "runs", send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
+    seen = _cycles(run, clock, 24 * 5)
+    gaps = [sum(abs(t) * run.marks[c] for c, (t, _, _) in run.last_orders.items())]
+    assert gaps[0] > 0.10 * 10_000, "the targets never reach 10 % of the account: the test proves little"
+    off = [i for i, a in enumerate(seen) if any(r.startswith("positions off target") for r in a["broken"])]
+    assert off, "never broken"
+    first = off[0]                         # the hour before it was off target once only: not yet broken
+    assert not any(r.startswith("positions off target") for r in seen[first - 1]["broken"])
+    assert all(a["high_exposure"] == [] for a in seen)               # no cap in this portfolio
+    # the cap: the same run with a cap far below the positions; orders filled
+    path.write_text(json.dumps(dict(json.loads(path.read_text()), max_leverage=0.05)))
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock)
+    run = PaperRun(path, "live", ex, ex.account, {"BTCUSD": 0.0001, "ETHUSD": 0.001}, clock=clock, sleep=clock.sleep,
+                   root=tmp_path / "runs2", send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
+    seen = _cycles(run, clock, 24 * 5)
+    import pandas as pd
+    capped = set(pd.read_csv(run.dir / "cap.csv")["hour"].astype(str))
+    flagged = {a["hour"] for a in seen if a["high_exposure"]}
+    assert capped and flagged == capped
+    assert all(a["broken"] == [] for a in seen)                      # orders filled: never off target
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_stop_and_keep_then_a_changed_portfolio_trades_only_the_difference(tmp_path):
+    """06_live.md, cases 1 to 3: a live run marked keep_positions stops without closing; a new run with another size and
+    without ETHUSD starts on the held positions: its first cycle's orders are target - held, ETHUSD closed, nothing
+    else sent."""
+    import pandas as pd
+    from live import kraken, portfolio as pf
+    from live.portfolio_paper import PaperRun, KEEP
+    steps = {"BTCUSD": 0.0001, "ETHUSD": 0.001}
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock)
+    send = lambda coin, qty: kraken.send_market_order(ex, coin, qty)
+    run = PaperRun(_three_strategies(tmp_path), "live", ex, ex.account, steps, clock=clock, sleep=clock.sleep,
+                   root=tmp_path / "runs", send=send)
+    _cycles(run, clock, 24 * 5)
+    held = dict(ex.positions)
+    assert held["BTCUSD"] and held["ETHUSD"], "no position on a coin: the test proves little"
+    (run.run_dir / KEEP).touch()
+    sent = len(ex.sent)
+    run.stop()
+    assert ex.positions == held and len(ex.sent) == sent                 # nothing sent, nothing closed
+    assert not (run.run_dir / KEEP).exists()
+    assert "positions kept" in (run.run_dir / "summary.md").read_text()
+    last = pd.read_csv(run.dir / "coins.csv").groupby("coin").tail(1)
+    assert not last["sent"].any() and (last["target"] == 0).all()        # the stop's orders recorded, not sent
+    assert json.loads((run.run_dir / "alerts.json").read_text())["broken"] == []
+    # the change: another size, ETHUSD left out; a new run on the account as it is
+    path = _three_strategies(tmp_path)
+    doc = json.loads(path.read_text())
+    path.write_text(json.dumps(dict(doc, coins=["BTCUSD"], size=0.5)))
+    clock.sleep(3600)
+    run2 = PaperRun(path, "live2", ex, ex.account, steps, clock=clock, sleep=clock.sleep, root=tmp_path / "runs",
+                    send=send)
+    sent = len(ex.sent)
+    _cycles(run2, clock, 1)
+    first = pd.read_csv(run2.dir / "coins.csv").set_index("coin")
+    assert set(first.index) == {"BTCUSD", "ETHUSD"}
+    for c in first.index:
+        assert first.loc[c, "position"] == pytest.approx(held[c])          # it started on the held positions
+        assert first.loc[c, "order"] == pf.order(first.loc[c, "target"], held[c], steps[c])
+    assert first.loc["ETHUSD", "target"] == 0 and first.loc["ETHUSD", "order"] == -held["ETHUSD"]
+    assert len(ex.sent) - sent == int((first["order"] != 0).sum())       # only those orders sent
+    assert ex.positions["ETHUSD"] == 0.0
+
+
+def test_a_mark_left_by_a_stop_during_the_warm_up_is_not_carried_over(tmp_path):
+    from live.portfolio_paper import PaperRun, KEEP
+    clock = Clock("2025-05-20 14:20:07")
+    run = PaperRun(_small_paper(tmp_path), "paper", ClockedKraken(clock),
+                   lambda: {"total": 10_000.0, "positions": {"BTCUSD": 0.0}}, {"BTCUSD": 0.0001},
+                   clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+    run.run_dir.mkdir(parents=True, exist_ok=True)
+    (run.run_dir / KEEP).touch()
+    run.launch()
+    assert not (run.run_dir / KEEP).exists()

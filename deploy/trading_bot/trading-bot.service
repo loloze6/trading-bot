@@ -26,8 +26,10 @@ Environment=MPLCONFIGDIR=/tmp/matplotlib-bot
 ExecStart=/opt/trading-bot/venv/bin/python main.py run_portfolio --portfolio ${PORTFOLIO} --run ${RUN_NAME} --mode ${MODE}
 Restart=on-failure
 RestartSec=60
-# A clean stop closes the records and records the closing orders; 120 s before the system kills it.
-TimeoutStopSec=120
+# A clean stop closes the records and records the closing orders; in live it sends them, reads the account again and
+# closes what is still open, at most 3 times 30 s apart (live_preparation/06_live.md, case 4): 300 s before the system
+# kills it.
+TimeoutStopSec=300
 KillSignal=SIGTERM
 
 [Install]

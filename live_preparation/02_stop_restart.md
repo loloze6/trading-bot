@@ -46,4 +46,5 @@ does the bot go on trading the portfolio the research tested?**
 | Date | Decision | By | Why |
 |---|---|---|---|
 | 2026-12-03 | Close every position at a stop; start flat at a restart; a crash handled by the same rule | the operator | "Ok" (today's rule; the research restarts flat every window) |
+| 2026-12-08 | Added for a planned change only: **stop and keep the positions** (`sudo stop_keep`): the stop closes the records but sends no closing order; the next start trades only target − held (`06_live.md`, cases 1 to 3). Every other stop, a reboot, a crash and the safety stop close as above. The replay option above stays parked | the operator, in the design session | "Agree, go for all" |
 | 2026-12-03 | `paper`'s simulated exchange account saved every hour and read at restart; **dropped the same day**: `paper` reads the real account (`02_modes.md`) | the operator | "Ok" |

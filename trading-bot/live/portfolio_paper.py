@@ -11,8 +11,12 @@ of its size forming at launch (02_warm_up.md); a run with any instance not warme
 (02_clock.md): a few seconds after the hour, each coin's candles completed since the last one fed (one retry if the
 last hour's is missing), the instances whose bar closed decide on their records, at 00:00 the real account's total is
 read and the scales set, each coin's order computed against the real account's position and recorded, the summary
-rewritten. At a stop (Ctrl+C, or SIGTERM: a host's stop) the records close and the closing orders are recorded
-(02_stop_restart.md). The safety stop (03_safety_stop.md), when the portfolio gives `stop_fall`: checked every hour on
+rewritten; each record that decided a bar is written (06_live.md, case 5). At a stop (Ctrl+C, or SIGTERM: a host's
+stop) the records close and the closing orders are recorded (02_stop_restart.md); in `live`, sent, then the account is
+read again and what is still open is closed again, at most 3 times 30 s apart (06_live.md, case 4). A stop that finds
+the run marked `keep_positions` (deploy/trading_bot/stop_keep.sh) sends no closing order: the positions are kept for a
+planned change, and the next start trades only the difference (06_live.md, cases 1 to 3). Every hour and at the stop,
+`alerts.json`: the reasons for the host's alerts *broken* and *high exposure* (06_live.md). The safety stop (03_safety_stop.md), when the portfolio gives `stop_fall`: checked every hour on
 the account's total; when it trips, the same stop, and the run is marked stopped (a restart is refused). One process
 per run: a lock in the run folder (03_operations.md, case 14; live/safety.py).
 
@@ -37,6 +41,9 @@ from live import kraken, portfolio as pf, safety
 from live.portfolio_run import LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, warmup_start
 
 HOUR = datetime.timedelta(hours=1)
+KEEP = "keep_positions"                       # the run folder's mark: the next stop keeps the positions (06_live.md)
+CLOSE_RETRIES, CLOSE_WAIT = 3, 30             # a stop's closing orders sent again while open: times, seconds apart
+OFF_TARGET_SHARE, OFF_TARGET_HOURS = 0.10, 2  # broken: the positions' gap to the targets, share of the account, hours
 FIRST_TRY = datetime.timedelta(seconds=3)     # Kraken publishes an hour's candle within 2 s (live/validation)
 RETRY = 5                                     # seconds before the one retry
 logger = logging.getLogger("trading_bot")
@@ -81,7 +88,8 @@ class PaperRun:
         n = 1 + len(list(self.run_dir.glob("session_*")))
         self.dir = self.run_dir / f"session_{n:02d}"
         self.marks, self.mark_time, self.scales = {}, {}, {}
-        self.cycles, self.stopped, self.tripped = 0, False, None
+        self.cycles, self.stopped, self.tripped, self.kept, self.left_open = 0, False, None, False, {}
+        self.cap_factor, self.off_target_hours = 1.0, 0
         self.safety = safety.SafetyStop(self.run_dir, self.p.stop_fall) if self.p.stop_fall else None
 
     # ---- launch ---------------------------------------------------------------------------------------------------
@@ -89,6 +97,7 @@ class PaperRun:
         from strategies.main_strategy import AdvancedStrategy
         now = pd.Timestamp(self.clock())
         self.launched = now
+        (self.run_dir / KEEP).unlink(missing_ok=True)     # a mark left by a stop during the warm-up: never carried over
         self.cutoffs = {s.name: now.floor(f"{s.interval}s") for s in self.p.strategies}
         required = {s.name: AdvancedStrategy(config_path=str(s.config)).required_bars for s in self.p.strategies}
         first_day = min(warmup_start(self.cutoffs[s.name], required[s.name], s.interval) for s in self.p.strategies)
@@ -112,7 +121,7 @@ class PaperRun:
             raise RunRefused("not warmed:\n  " + "\n  ".join(refusals))
         info = {"mode": self.mode, "launched_utc": str(now), "commit": _commit(),
                 "cutoffs": {s.bar: str(self.cutoffs[s.name]) for s in self.p.strategies},
-                "instances": len(self.instances), "steps": {c: self.steps[c] for c in self.p.coins},
+                "instances": len(self.instances), "steps": dict(self.steps),
                 "warm_up_bars": {f"{s.name}/{c}": 2 * required[s.name] for s in self.p.strategies for c in self.p.coins},
                 **self.p.sizing_record()}
         (self.dir / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
@@ -128,10 +137,20 @@ class PaperRun:
         return rows
 
     def _feed(self, h):
+        self.fed = []
         for u in self.instances:
             last = u.advance(h)
+            if last is not None:
+                self.fed.append(u)
             if last is not None and (self.mark_time.get(u.coin) is None or last["_end"] > self.mark_time[u.coin]):
                 self.mark_time[u.coin], self.marks[u.coin] = last["_end"], float(last["close"])
+
+    def _write_records(self):
+        """Each record that decided a bar this cycle, written whole (06_live.md, case 5): the replay proof runs during the
+        run. Measured: a year of hourly bars is about 2.9 MB and 0.5 s per record (06_live.md, "The build")."""
+        for u in self.fed:
+            if u.inst.decided:
+                u.inst.write()
 
     # ---- the hourly cycle -----------------------------------------------------------------------------------------
     def cycle(self, h):
@@ -154,11 +173,15 @@ class PaperRun:
         account = self.read_account()
         if h.hour == 0:
             self._set_scales(h, account["total"])
-        self._orders(h, account)
+        self._off_target(account)
+        decided = self._orders(h, account)
+        self._write("account.csv", ["hour", "decided_utc", "total"], [h, decided, account["total"]])
         if self.safety is not None and self.safety.check(h, account["total"]):
             self.tripped = h                      # the run loop stops after this cycle (03_safety_stop.md)
         self.cycles += 1
+        self._alerts(h)
         self._summary(account, h)
+        self._write_records()                     # after the orders: the writing never delays them
 
     def _set_scales(self, h, total):
         for u in self.instances:
@@ -166,11 +189,16 @@ class PaperRun:
             self._write("scales.csv", ["hour", "total", "strategy", "coin", "record_value", "scale"],
                         [h, total, u.strategy.name, u.coin, u.value, self.scales[id(u)]])
 
-    def _orders(self, h, account):
+    def _orders(self, h, account, send=True):
+        """Each coin's order: its target minus the account's position. The coins are the portfolio's and any other the
+        account holds with a known step (target 0: closed; 06_live.md, cases 1 to 3). `send=False`: computed and
+        recorded, not sent (a stop that keeps the positions). Returns the time of the decision."""
         decided = pd.Timestamp(self.clock())
         self.last_orders = {}
         targets = {c: pf.target((self.scales[id(u)], u.units) for u in self.instances if u.coin == c) for c in self.p.coins}
+        targets.update({c: 0.0 for c, q in account["positions"].items() if c not in targets and q and c in self.steps})
         targets, leverage, factor = pf.cap(targets, self.marks, account["total"], self.p.max_leverage)
+        self.cap_factor = factor
         if factor != 1.0:                         # the cap acted (topic 70)
             self._write("cap.csv", ["hour", "decided_utc", "total", "leverage_before", "max_leverage", "factor"],
                         [h, decided, account["total"], leverage, self.p.max_leverage, factor])
@@ -178,12 +206,38 @@ class PaperRun:
             pos = account["positions"].get(c, 0.0)
             qty = pf.order(tgt, pos, self.steps[c])
             self.last_orders[c] = (tgt, pos, qty)
-            sent = self.send is not None and qty != 0
+            sent = send and self.send is not None and qty != 0
             self._write("coins.csv", ["hour", "decided_utc", "coin", "target", "position", "order", "mark", "sent"],
                         [h, decided, c, tgt, pos, qty, self.marks.get(c, ""), sent])
             if sent:
                 self._fill(h, c, qty)
-        self._write("account.csv", ["hour", "decided_utc", "total"], [h, decided, account["total"]])
+        return decided
+
+    def _off_target(self, account):
+        """`live`: the positions' gap to the previous hour's targets, valued at the marks (06_live.md, *broken*): the
+        hours in a row it is above OFF_TARGET_SHARE of the account. In `paper` no order is sent: not measured."""
+        if self.send is None or not getattr(self, "last_orders", None) or not account["total"] > 0:
+            return
+        gap = sum(abs(account["positions"].get(c, 0.0) - t) * self.marks.get(c, 0.0)
+                  for c, (t, _, _) in self.last_orders.items())
+        self.off_target_hours = self.off_target_hours + 1 if gap > OFF_TARGET_SHARE * account["total"] else 0
+
+    def _open(self, account):
+        """The coins whose position is one step or more from flat."""
+        return {c: q for c, q in account["positions"].items() if c in self.steps and pf.order(0.0, q, self.steps[c])}
+
+    def _alerts(self, h):
+        """alerts.json: for each of the host's alert categories, the reasons that hold now (06_live.md)."""
+        broken, exposure = [], []
+        if self.left_open:
+            broken.append("not flat after the stop: " + ", ".join(f"{c} {q:g}" for c, q in sorted(self.left_open.items())))
+        if self.off_target_hours >= OFF_TARGET_HOURS:
+            broken.append(f"positions off target for {self.off_target_hours} hours (above {OFF_TARGET_SHARE:.0%} of the "
+                          "account)")
+        if self.cap_factor != 1.0 and not self.stopped:
+            exposure.append(f"the cap acted (factor {self.cap_factor:.3f})")
+        doc = {"hour": str(h), "broken": broken, "high_exposure": exposure}
+        (self.run_dir / "alerts.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
 
     def _fill(self, h, coin, qty):
         """`live`: send the order, record what Kraken did; an order refused or partly filled needs no special case
@@ -224,12 +278,33 @@ class PaperRun:
 
     def stop(self):
         """Every record closes; the closing orders are computed and recorded (`paper`) or sent (`live`)
-        (02_stop_restart.md)."""
+        (02_stop_restart.md); `live`: what is still open is closed again, at most CLOSE_RETRIES times CLOSE_WAIT s
+        apart, and what is left is said (06_live.md, case 4). The run marked KEEP (and not stopped by the safety stop):
+        the closing orders recorded, not sent; the mark removed (06_live.md, cases 1 to 3)."""
         for u in self.instances:
             u.stop()
+        mark = self.run_dir / KEEP
+        self.kept = self.tripped is None and mark.exists()
+        if mark.exists():
+            mark.unlink()
+        h = pd.Timestamp(self.clock())
         account = self.read_account()
-        self._orders(pd.Timestamp(self.clock()), account)
+        decided = self._orders(h, account, send=not self.kept)
+        self._write("account.csv", ["hour", "decided_utc", "total"], [h, decided, account["total"]])
+        if self.send is not None and not self.kept:
+            account = self.read_account()
+            for _ in range(CLOSE_RETRIES):
+                if not self._open(account):
+                    break
+                self.sleep(CLOSE_WAIT)
+                self._orders(pd.Timestamp(self.clock()), self.read_account())
+                account = self.read_account()
+            self.left_open = self._open(account)
         self.stopped = True
+        info = json.loads((self.dir / "session.json").read_text(encoding="utf-8"))
+        info["stopped_utc"] = str(pd.Timestamp(self.clock()))
+        (self.dir / "session.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
+        self._alerts(h)
         self._summary(account)
 
     # ---- records ---------------------------------------------------------------------------------------------------
@@ -262,9 +337,22 @@ class PaperRun:
         if self.tripped is not None:
             lines.append(f"\n- **Stopped by the safety stop** at {self.tripped} (`stopped.json`): the records closed, the "
                          f"closing orders {closing}; the run cannot be restarted")
+        elif self.kept:
+            lines.append("\n- Stopped, **positions kept** (`stop_keep`): the records closed; no closing order sent; the "
+                         "next start trades only the difference")
         elif self.stopped:
             lines.append(f"\n- Stopped: the records closed; the closing orders {closing}")
+        if self.left_open:
+            lines.append(f"\n- **Not flat after the stop** ({CLOSE_RETRIES} retries): "
+                         + ", ".join(f"{c} {q:g}" for c, q in sorted(self.left_open.items())) + ": close them on Kraken")
         (self.run_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _steps(ex, p):
+    """The exchange's step of each portfolio coin and of any other coin the account holds at the start: a coin left out
+    of the portfolio is closed at the first cycle (06_live.md, cases 1 to 3)."""
+    held = [c for c, q in kraken.account(ex, p.coins)["positions"].items() if q and c not in p.coins]
+    return kraken.instrument_steps(list(p.coins) + held, ex)
 
 
 def start(portfolio_json, name):
@@ -273,7 +361,7 @@ def start(portfolio_json, name):
         raise RunRefused(f"paper reads the real account: set {kraken.KEY_VAR} and {kraken.SECRET_VAR} (read only)")
     ex = kraken.make_exchange("real")
     p = pf.load(portfolio_json)
-    steps = kraken.instrument_steps(p.coins, ex)
+    steps = _steps(ex, p)
     run = PaperRun(portfolio_json, name, ex, lambda: kraken.account(ex, p.coins), steps)
     run.run()
     return run.run_dir
@@ -287,7 +375,7 @@ def start_live(portfolio_json, name):
                          "no withdrawal)")
     ex = kraken.make_exchange("real")
     p = pf.load(portfolio_json)
-    steps = kraken.instrument_steps(p.coins, ex)
+    steps = _steps(ex, p)
     run = PaperRun(portfolio_json, name, ex, lambda: kraken.account(ex, p.coins), steps,
                    send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
     run.run()

@@ -1,0 +1,150 @@
+{
+ "no reason": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (0 reasons): success sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "broken: not flat after the stop": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (1 reasons): fail sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "high exposure: the cap acted": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken",
+   "/exposure/fail"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (0 reasons): success sent",
+   "high_exposure (1 reasons): fail sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken",
+   "/exposure/fail"
+  ],
+  "pass": true
+ },
+ "both": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken/fail",
+   "/exposure/fail"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (1 reasons): fail sent",
+   "high_exposure (1 reasons): fail sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken/fail",
+   "/exposure/fail"
+  ],
+  "pass": true
+ },
+ "the safety stop (fall 0.41) and broken": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/f40/fail",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "fall 0.41, level 0.40: fail sent",
+   "broken (1 reasons): fail sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/f40/fail",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "no alerts.json": {
+  "exit": 0,
+  "requests": [
+   "/live"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "no alerts.json for run r: no alert signal sent"
+  ],
+  "expected": [
+   "/live"
+  ],
+  "pass": true
+ },
+ "alerts.json 100 min old": {
+  "exit": 0,
+  "requests": [
+   "/live"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "alerts.json is older than 90 min: no alert signal sent"
+  ],
+  "expected": [
+   "/live"
+  ],
+  "pass": true
+ },
+ "HC_ALERTS empty": {
+  "exit": 0,
+  "requests": [
+   "/live"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)"
+  ],
+  "expected": [
+   "/live"
+  ],
+  "pass": true
+ },
+ "summary.md 100 min old (the bot silent)": {
+  "exit": 0,
+  "requests": [],
+  "said": [
+   "summary.md is 100 min old (limit 90): no signal sent"
+  ],
+  "expected": [],
+  "pass": true
+ }
+}
