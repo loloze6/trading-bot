@@ -2,7 +2,7 @@
 
 (`00_plan.md`, stage 4. Words: `03_operations.md` (a run, a start, a clean stop, a hard stop), `02_paper_mode.md`,
 `02_records.md`.)
-Status: **specification approved by the operator, decision by decision** (2026-12-04: D1 to D11). Build: **done 2026-12-04, not yet installed on a host** (section "Build" below).
+Status: **done** (2026-12-08): specified (D1 to D11, 2026-12-04), built, installed on netcup (2026-12-06), the connectivity run passed (2026-12-08; the report below).
 
 ## Business objective, one question
 **Where does the bot run so that it is always on, restarts by itself after a crash or a reboot, tells the operator
