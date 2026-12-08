@@ -1,19 +1,5 @@
 [
   {
-    "idea": "114-02_month-start-volume-lifts-price",
-    "backtest": "114-02_month-start-volume-lifts-price_1d",
-    "parent": null,
-    "cost": 0.0665,
-    "step3": "missing-components",
-    "finished_at": "2026-12-08T22:56:53Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0665,
-        "seconds": 11.9
-      }
-    }
-  },
-  {
     "idea": "114-01_month-end-volume-lifts-start",
     "backtest": "114-01_month-end-volume-lifts-start_1d",
     "parent": null,
@@ -77,6 +63,145 @@
       "step7_7.b": {
         "usd": 0.0,
         "seconds": 0.6
+      }
+    }
+  },
+  {
+    "idea": "114-02_month-start-volume-lifts-price",
+    "backtest": "114-02_month-start-volume-lifts-price_1d",
+    "parent": null,
+    "cost": 1.1209,
+    "step3": "plan",
+    "category": {
+      "information": "volume + calendar",
+      "source_of_return": "seasonality",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.27)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "114-02.b1_month-start-volume-more-coins, 114-02.b2_month-start-volume-three-day-lift",
+      "7.g": "114-02.g1_rising-agitated-sharp-fall-rebound"
+    },
+    "finished_at": "2026-12-08T23:43:58Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1691,
+        "seconds": 42.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 511.8
+      },
+      "step5_verdict": {
+        "usd": 0.1753,
+        "seconds": 28.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.392,
+        "seconds": 52.7
+      },
+      "step7_7.b": {
+        "usd": 0.3845,
+        "seconds": 59.5
+      }
+    }
+  },
+  {
+    "idea": "114-02.b1_month-start-volume-more-coins",
+    "backtest": "114-02.b1_month-start-volume-more-coins_1d",
+    "parent": "114-02_month-start-volume-lifts-price",
+    "cost": 0.7432,
+    "step3": "plan",
+    "category": {
+      "information": "volume + calendar",
+      "source_of_return": "seasonality",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.52)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "114-02.b1.b1_heavy-month-end-volume-4-day-rise, 114-02.b1.b2_heavy-month-start-volume-5-day-hold"
+    },
+    "finished_at": "2026-12-08T23:54:36Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1085,
+        "seconds": 32.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 487.8
+      },
+      "step5_verdict": {
+        "usd": 0.221,
+        "seconds": 47.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.4137,
+        "seconds": 66.6
       }
     }
   }
