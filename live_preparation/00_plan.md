@@ -43,7 +43,7 @@ Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
   before it could replace the traded one; the rule for replacing a traded version is to be written before stage 6.
 - **The mocked month must be unseen:** research used the 4-month windows up to the last complete one
   (`04_backtest/windows/research_2016.json`); the days after it were not used to choose anything. The month played in
-  stage 5 is taken there, and through the backtest's holdout guard. Hourly price files end on 2025-12-31 today
+  stage 5 is taken there. Hourly price files end on 2025-12-31 today
   (`trading-bot/local_data/README.md`): they must be refreshed for the hourly strategies first.
 
 ## Decisions
