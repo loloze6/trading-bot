@@ -27,7 +27,7 @@ their risk than any one alone.
 | Order | Line | Why |
 |---|---|---|
 | 1 | F4: the coins the live bot trades: the operator's choice of the list (the replay done) | the traded portfolio first |
-| 2 | F10 on the host: the replay proof of the connectivity run, the update, the new run with `v8_20coins_sized` (the hosting session) | the server takes the stop, the cap and the alerts |
+| 2 | Stage 6 before live (the operator, 2026-12-08): the hosting session builds cases 4 (retries) and 5 (hourly record), the alerts, the "stop and keep the positions" command; no liquidation guard, no replay; the trading key; then live with `v8_24coins` at 538 USD, the first hours watched | the live start |
 | 3 | F5: the money given to the bot | after the coins |
 | 4 | E29 / topic 68: the research's step back, before the loop is restarted (v8 is weak in 2025-26 in the final test and in the coin backtest) | the research feeds the next version |
 | 5 | The coin-choice tool on the backtest's cost override (`run_protocol.py --cost-model-override`, merged into master `ba14d934645`, the operator, 2026-12-07): switched the next time the tool runs, its proof a rerun of one list (2.5 to 5 h) | today's results stand: the tool's own charge matched the engine's within 1.3 % |
