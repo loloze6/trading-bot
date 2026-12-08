@@ -130,6 +130,9 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 - **Known:** a session stopped before this build has no `stopped_utc`: the proof reads it as running and leaves its
   last bar out. Each record's balance columns show the balances when the file is written (a reference, in the
   engine's tracker): not a decision, left out of a running session's comparison.
+- **Open point:** each hourly record is rewritten whole, so the writing grows with the run (about 10 s an hour after 3
+  months, 34 s after a year, after the orders): acceptable now; if a run lasts long, append the new rows instead (the
+  design session's review, 2026-12-08).
 - **On the host, before live:** pull master once merged, then `install.sh` (the new unit, `stop_keep`); add the
   checks "fall 40 %", "broken" and "high exposure" (RUNBOOK 1.9).
 

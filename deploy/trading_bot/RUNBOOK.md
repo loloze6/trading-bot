@@ -408,6 +408,7 @@ within the hour, close them there.
 
 **In `live`, the rules** (`06_live.md`):
 - The Kraken Futures account belongs to the bot alone: no position by hand, no other trading on it.
+  A position opened by hand on any perpetual is closed by the bot at its next start.
 - After any stop that should leave the account flat (`systemctl stop`, the safety stop), check in Kraken's app that no
   position is open. (`stop_keep` keeps them, on purpose.)
 - An email "broken" or "high exposure": `status`, sent to Claude 📤; "broken / not flat after the stop": close the
