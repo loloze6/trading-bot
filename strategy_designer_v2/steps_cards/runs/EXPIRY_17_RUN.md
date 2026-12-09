@@ -159,3 +159,90 @@ coins is listed.
 - The old coins of a strategy are still few in 2016-2018 (2 to 7) and more in 2021: "before" is weighted toward 2021's
   coin-days, "from 2022" is on the same coins throughout.
 - The same selection bias as above (chosen on all windows), the same correlation between the 17.
+
+## Reading of the second measure
+(2026-12-09, about 14:30 Paris; `runs/expiry_17/old_coins_per_strategy.csv`, `old_coins_summary.json`. The first
+measure's files were rerun with the extended script and came out identical.)
+
+**Outcome: A, not the coins.** On each strategy's old coins only, 14 of 17 are still lower from 2022 in down windows,
+p = 0.013. The newer coins also do worse than the old ones in the same down windows (13 of 17), so they add to the drop,
+but they do not make it.
+
+The old coins: 17 coins have a return before 2022 in at least one record (AAVE, ADA, ALGO, ATOM, BCH, BTC, CRV, DOGE,
+DOT, ETH, FIL, GRT, LTC, TRX, XMR, XRP, ZEC); per strategy 9 to 17, depending on its warm-up. Most enter only in
+2020-21, so "before" on the old coins is mostly 2021's coin-days, with 2018 on the oldest 6-7.
+
+### Down windows first
+| | Lower from 2022 | Higher | Sign test p | Median change of Sharpe | Lower / higher by more than 0.3 | Coin-days before / from 2022 (summed over the 17) |
+|---|---|---|---|---|---|---|
+| Old coins only | 14 | 3 | **0.013** | -0.29 | 8 / 1 | 112,495 / 237,735 |
+| All coins (first measure) | 16 | 1 | 0.0003 | -0.45 | 11 / 1 | |
+
+From 2022, same down windows: newer coins below old coins for **13 of 17**; median Sharpe 0.18 on the old coins,
+-0.23 on the newer (coin-days 237,735 old, 97,239 newer).
+
+| Strategy | Old / newer coins | Old coins, Sharpe: before → from 2022 | Old coins, mean per window %: before → from 2022 | Old coins' coin-days before / from 2022 | Newer coins' Sharpe from 2022 | Newer coins' coin-days |
+|---|---|---|---|---|---|---|
+| 077-01 choppy-agitated-width-graded-rebound | 12 / 13 | 1.57 → 0.18 | +1.8 → +0.2 | 5,089 / 11,458 | -0.45 | 7,594 |
+| 074-01 run-break-fade-steep-slide | 17 / 8 | 1.56 → 0.20 | +5.8 → +0.5 | 7,749 / 16,283 | 0.50 | 4,818 |
+| 026-04 heavy-weekend-falls-continue | 17 / 8 | 0.29 → 0.74 | +0.2 → +1.8 | 7,749 / 16,283 | 0.90 | 4,818 |
+| 031-01 volatile-down-day-next-day-rebound | 12 / 13 | 0.78 → 0.75 | +2.6 → +2.3 | 5,693 / 11,458 | 0.18 | 8,074 |
+| 030-03 heavy-volume-bottom-close-rebound | 17 / 8 | 1.04 → 0.58 | +2.5 → +1.5 | 7,749 / 16,283 | -0.33 | 4,818 |
+| 103-02 wide-day-lift-more-coins | 12 / 13 | -0.20 → -0.36 | -0.6 → -0.9 | 5,089 / 11,458 | -1.21 | 7,594 |
+| 092-01 long-run-pause-continues | 17 / 8 | 0.13 → 0.04 | +0.4 → -0.0 | 7,749 / 16,283 | 0.13 | 4,818 |
+| 028-04 quiet-dip-in-uptrend-recovers | 10 / 6 | -0.45 → -1.45 | -2.5 → -6.7 | 5,444 / 9,052 | -1.50 | 2,899 |
+| 031-01 thursday-rise-into-weekend | 17 / 8 | 0.94 → 0.18 | +3.1 → +0.6 | 7,749 / 16,283 | 0.36 | 4,818 |
+| 031-01 weekly-gains-carry-into-saturday | 17 / 8 | -0.04 → 0.07 | -0.1 → +0.1 | 7,749 / 16,283 | -0.99 | 4,818 |
+| 032-01 calm-chop-continuation-lean | 17 / 8 | 0.72 → 0.42 | +5.7 → +2.7 | 7,265 / 16,283 | 0.29 | 4,456 |
+| 001-01 high-rsi-trend-continuation | 17 / 8 | -0.39 → -1.24 | -2.4 → -4.8 | 7,749 / 16,283 | -1.57 | 4,818 |
+| 018-05 plunge-in-uptrend-rebounds | 17 / 8 | -0.46 → -1.01 | -3.6 → -7.3 | 7,749 / 16,283 | -1.09 | 4,818 |
+| 067-02 calm-choppy-month-rise-continues | 12 / 13 | 0.21 → 0.48 | +0.6 → +1.2 | 5,089 / 11,458 | -0.46 | 7,594 |
+| 011-01 weekend-reversal-in-rising-volatility | 17 / 8 | 1.17 → 0.15 | +4.1 → +0.4 | 7,749 / 16,283 | 0.04 | 4,818 |
+| 011-01 turbulent-weekend-fall-rebound | 9 / 14 | 0.65 → 0.36 | +2.4 → +0.9 | 3,875 / 8,563 | 0.22 | 7,713 |
+| 026-03 saturday-continuation-with-weekly-trend | 12 / 13 | 0.66 → 0.38 | +1.7 → +1.0 | 5,210 / 11,458 | -0.23 | 7,953 |
+
+### Then up windows
+| | Lower from 2022 | Higher | Sign test p | Median change of Sharpe | Lower / higher by more than 0.3 | Coin-days before / from 2022 |
+|---|---|---|---|---|---|---|
+| Old coins only | 11 | 6 | 0.33 | -0.39 | 11 / 3 | 152,164 / 180,025 |
+| All coins (first measure) | 11 | 6 | 0.33 | -0.27 | 8 / 4 | |
+
+From 2022, same up windows: newer coins below old coins for 6 of 17; median Sharpe 0.84 old, 1.19 newer (coin-days
+180,025 old, 91,997 newer). In rising markets the newer coins do better, not worse.
+
+| Strategy | Old coins, Sharpe: before → from 2022 | Old coins, mean per window % | Coin-days before / from 2022 | Newer coins' Sharpe from 2022 | Newer coins' coin-days |
+|---|---|---|---|---|---|
+| 077-01 | 0.91 → 1.19 | +0.9 → +1.0 | 7,474 / 8,699 | 0.79 | 6,900 |
+| 074-01 | 0.05 → -1.89 | +0.0 → -1.8 | 10,249 / 12,324 | -1.43 | 4,721 |
+| 026-04 | 0.35 → -0.02 | +0.3 → -0.0 | 10,129 / 12,325 | -0.47 | 4,721 |
+| 031-01 volatile-down-day | 0.94 → 0.58 | +3.9 → +1.7 | 7,715 / 8,699 | 0.49 | 7,264 |
+| 030-03 | 0.99 → 0.60 | +3.0 → +1.0 | 10,249 / 12,324 | 1.49 | 4,721 |
+| 103-02 | 0.50 → 2.03 | +0.9 → +6.5 | 7,474 / 8,699 | 1.71 | 6,900 |
+| 092-01 | 2.08 → 1.64 | +12.6 → +7.4 | 10,249 / 12,325 | 2.06 | 4,721 |
+| 028-04 | 1.91 → -0.13 | +12.6 → -0.9 | 8,324 / 6,762 | 1.19 | 2,658 |
+| 031-01 thursday | 1.54 → 1.77 | +8.9 → +12.1 | 10,249 / 12,324 | 1.79 | 4,721 |
+| 031-01 weekly-gains | 1.02 → 1.22 | +4.4 → +4.2 | 10,249 / 12,324 | 0.79 | 4,721 |
+| 032-01 | 1.87 → -0.18 | +20.7 → -1.8 | 9,164 / 12,324 | 0.72 | 4,358 |
+| 001-01 | 2.82 → 2.16 | +44.8 → +26.2 | 10,249 / 12,324 | 2.65 | 4,721 |
+| 018-05 | 2.53 → 1.99 | +28.4 → +22.7 | 10,129 / 12,325 | 2.72 | 4,721 |
+| 067-02 | 0.55 → 1.09 | +1.7 → +4.9 | 7,474 / 8,699 | 1.21 | 6,900 |
+| 011-01 weekend-reversal | -0.00 → 0.84 | +0.2 → +3.1 | 10,249 / 12,324 | 1.31 | 4,721 |
+| 011-01 turbulent-weekend | 1.44 → 0.69 | +6.5 → +1.5 | 5,786 / 6,524 | 0.85 | 7,386 |
+| 026-03 | 1.59 → 0.39 | +5.4 → +1.1 | 6,752 / 8,700 | 0.29 | 7,142 |
+
+### What it shows
+- **In down windows the weakening holds on the same coins** (14 of 17, p = 0.013), smaller than on all coins (median
+  -0.29 against -0.45). Roughly: the time explains most of it, the newer coins the rest (they do worse than the old ones
+  in the same down windows, 13 of 17).
+- **In up windows, nothing new:** 11 of 17 lower, not significant, on old coins as on all coins; the newer coins do
+  better there.
+- A correction to the brief: the records hold 9 to 17 coins with data before 2022 per strategy (17 in all), not 9;
+  most of them start in 2020-21.
+
+### Still untested
+- **Time or the one crash.** "Before" in down windows is 2018 (three windows on 6-7 coins), 2019-3 and 2021-2/3; "from
+  2022" is 2022 and five milder falls. A strategy that did well in 2018's crash and the 2021 summer fall and badly in
+  slow slides reads the same as one whose idea faded. Not separated here. The next aspect: hold the kind of fall equal
+  (e.g. compare down windows of similar depth, or before vs from 2022 leaving 2018 out).
+- The same selection bias (chosen on all windows, which works against finding a weakening) and the correlation
+  between the 17 (p overstates the evidence).
