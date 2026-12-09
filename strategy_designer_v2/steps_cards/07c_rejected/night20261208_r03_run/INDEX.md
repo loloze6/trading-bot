@@ -4,4 +4,5 @@
 114-02.b1_month-start-volume-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 114-02.b2.b1_month-start-volume-lift-wider_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
 114-02.b2_month-start-volume-three-day-lift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+114-02.g1_rising-agitated-sharp-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 114-02_month-start-volume-lifts-price_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

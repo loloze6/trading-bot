@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (in-regime, forecast > 0)",
+    "value": 0.0030383188159366172,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 1.0691396725260423
+    },
+    "threshold": "confirm: > 0 with t >= 2 and slope > 0; reject: < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast",
+    "value": 0.0005229072882572679,
+    "passed": true
+  },
+  "counts": {
+    "in-regime fall days (cases)": 1929,
+    "distinct days": 911
+  },
+  "decided_by": "t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are in-regime bars (regime_trend rising, regime_agitation agitated) with forecast > 0 and a next-day return inside the window, the coin's mean is the mean of all its next-day returns across all windows, and the weighted mean's t uses a day-clustered standard error (forecast-weighted deviations summed per day, K/(K-1) correction).",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1948,
+    "in_regime": 1948,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.069 (not below 1), 1929 cases (30 needed)",
+    "t_in_idea_direction": 1.0691396725260423,
+    "cases": 1929
+  }
+}
