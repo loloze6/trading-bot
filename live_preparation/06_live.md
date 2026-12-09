@@ -153,6 +153,23 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 - **On the host, before live:** pull master once merged, then `install.sh` (the new unit, `stop_keep`); add the
   checks "fall 40 %", "broken" and "high exposure" (RUNBOOK 1.9).
 
+### The build of the daily replay proof (2026-12-09)
+| Piece | Where | Proof |
+|---|---|---|
+| The check | `trading-bot/live/proof/daily.py`; `portfolio_proof.p1_replay` names each row's session | test (86 of 86 live, proof and report tests): a running paper session, unchanged: identical, no reason, no file of the run changed; stopped, one forecast changed by hand in one record: that record *broken*; the next check (nothing changed): still *broken*; the record put back: identical, the session done; the next check proves nothing again |
+| The timer | `deploy/trading_bot/trading-bot-proof.service`, `.timer` (00:20 UTC; lowest priority; the first stopped if memory runs out); `install.sh` installs and starts it | on the host after the install: `systemctl list-timers trading-bot-proof.timer` shows the next run; one run by hand (`sudo systemctl start trading-bot-proof`) writes `alerts_proof.json` |
+| The alert | `healthcheck.sh`: every `alerts*.json` of the run, each while younger than its own `max_age_min`; `status`: the line `Replay proof` | `06_live/alerts_proof.py`: 14 of 14 (the 9 earlier cases, and: the proof differs with the bot's alerts clean, 10 hours old still counted, 26 hours old ignored, identical, the proof's file alone) |
+
+- **Where it is off, nothing changes:** the fixed `paper` and `live` runs again (`06_live/fixed_run.py`) against stage 6's:
+  every file identical but `session.json`'s commit; the daily proof run on them adds only `alerts_proof.json`
+  (6 of 6 identical each, 22 s).
+- **Its cost:** on a 90-day paper session (2,160 hourly bars, 540 four-hour, 90 daily) 26 s for 6 records, against 22 s
+  on 5 days: the warm-up replayed for each record dominates, the run's length adds little (4.3 s per record here).
+  `v8_24coins` has 360 records with longer warm-ups: its replay proof measured 54 min on stage 5's 98 days (one core,
+  0.92 GB): about an hour of the host's second core every night, at the lowest priority.
+- **Known:** the host's current paper run (`paper_v8_20coins_sized`) has sessions stopped before stage 6's build (no
+  `stopped_utc`): the check proves them every day. Harmless; the live run is a new run.
+
 ### Runbook rules (no code)
 - The Kraken Futures account belongs to the bot alone: no manual position, no other trading on it.
 - In `live`, a *bot down* email means: open Kraken's app and check the positions.
