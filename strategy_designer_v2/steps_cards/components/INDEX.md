@@ -314,3 +314,5 @@ loop20261206_r04_run | 107-02_climax-volume-quick-normalisation_1d | ClimaxNorma
 loop20261206_r02_run | 110-01_old-peak-breakout-age-graded_1d | ClearedPeakAgeComponent | built: ClearedPeakAgeComponent {"period": 60}
 loop20261206_r02_run | 110-02.e1_aged-ninety-day-high-clearance_1d | ClearedHighAgeComponent | built: ClearedPeakAgeComponent {"age": "since", "period": 90}
 loop20261206_r02_run | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | SwingScaledReturnZScore | built: VolatilityScaledReturnZScoreComponent {"period": 20, "vol_period": 20, "z_window": 60}
+night20261208_r02_run | 114-01_smooth-rise-keeps-rising_1d | smooth-rise return | built: EfficiencyWeightedReturnComponent {"period": 28}
+night20261208_r02_run | 114-02_smooth-slide-keeps-falling_1d | EfficiencyWeightedReturn | exists: EfficiencyWeightedReturnComponent {"period": 28}

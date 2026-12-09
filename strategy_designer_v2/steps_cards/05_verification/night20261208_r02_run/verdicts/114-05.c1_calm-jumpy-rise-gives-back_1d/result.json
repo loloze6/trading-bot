@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 14-bar excess return on short size (calm, non-overlapping grid)",
+    "value": -0.0020381900651190313,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": -0.508036421464491
+    },
+    "threshold": "confirm: t <= -2 with supporting check passing; reject: t >= +2; else inconclusive; min 100 cases on 60 days"
+  },
+  "supporting_check": {
+    "name": "mean position-signed excess return (minus y) > 0",
+    "value": 0.0010808315209602012,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 429,
+    "distinct days": 135
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.508 (below 1), 429 cases (30 needed).",
+  "reading": "Cases are bars at grid positions 0,14,28,... of each window with regime_agitation 'calm', a forecast below 0 and a close 14 bars later in the same window; the coin's mean is over the same grid on all its windows; the slope's t is a day-clustered (cases of a UTC day summed) sandwich standard error with G/(G-1) correction; the minimum counts make the status 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 6497,
+    "in_regime": 6497,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.508 (below 1), 429 cases (30 needed)",
+    "t_in_idea_direction": 0.508036421464491,
+    "cases": 429
+  }
+}

@@ -1,5 +1,8 @@
 114-03.c1_steady-slide-keeps-falling_1d: no effect (fit: exact) [main: 0.000172627; OLS slope t, clustered by day 0.0297733; grid cases 310, distinct days 108]
 114-03_many-up-days-continue_1d: no effect (fit: exact) [main: -0.00122174; OLS slope t -0.512703; in-regime grid cases 1041, top third cases 347, bottom third cases 347]
 114-04_many-down-days-continue_1d: inconclusive (fit: adapted) [main: 0.0147747; t of the mean, cases of one day summed 1.28356; distinct days with a case 207, cases 1105]
+114-05.c1_calm-jumpy-rise-gives-back_1d: no effect (fit: adapted) [main: -0.00203819; OLS slope t, day-clustered -0.508036; independent cases 429, distinct days 135]
 114-05_jumpy-rise-gives-back_1d: no effect (fit: exact) [main: -0.0107088; ordinary t of the weighted mean, cases summed per day -0.724464; independent cases (distinct days) 222, grid cases 1041]
+114-06.c1.b1_steady-deep-fall-more-coins_1d: no effect (fit: exact) [main: -0.0195893; t of the mean, cases of one day summed -0.766664; independent case-days 102, cases 562]
+114-06.c1_steady-deep-fall-continues_1d: inconclusive (fit: adapted) [main: 0.00386032; date-clustered OLS t 1.02752; grid cases with forecast below 0 562, distinct dates 102]
 114-06_jumpy-fall-rebounds_1d: no effect (fit: exact) [main: -0.013374; t of weighted mean, day-clustered -1.18253; cases 1100, distinct days 207]
