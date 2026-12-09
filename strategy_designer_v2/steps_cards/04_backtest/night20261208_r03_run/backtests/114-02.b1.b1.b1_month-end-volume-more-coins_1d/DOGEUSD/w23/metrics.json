@@ -1,0 +1,146 @@
+{
+  "core": {
+    "net_return_pct": 3.653,
+    "sharpe": 1.783,
+    "max_drawdown_pct": -1.282,
+    "trade_count": 4,
+    "win_rate": 50.0,
+    "avg_trade_net_pnl": 8.9578,
+    "fees_paid": 2.498209,
+    "gross_pnl": 38.32941,
+    "net_pnl": 35.831201,
+    "cost_drag_pct": 6.5177,
+    "forecast_return_corr": null,
+    "forecast_return_corr_pvalue": null,
+    "forecast_return_corr_pvalue_block_adjusted": null,
+    "forecast_return_corr_n_eff": null,
+    "forecast_return_corr_all_bars": 0.099985,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.275403,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 2.25,
+    "sigma_bar_bps": 293.4299,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": null,
+    "post_backtest_route": null,
+    "post_backtest_route_rationale": null,
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -46.6022,
+    "post_backtest_cost_check_real": null,
+    "post_backtest_route_real": null,
+    "post_backtest_route_real_rationale": null,
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "trending": {
+      "bar_count": 4,
+      "avg_forecast": 9.038064,
+      "trade_count": 4,
+      "total_net_pnl": 35.831202
+    },
+    "unknown": {
+      "bar_count": 119,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 2,
+      "profitable_trades": 1,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": -12.0572,
+      "avg_pnl_per_trade_usd": -6.0286
+    },
+    "10_to_15": {
+      "total_forecasts": 1,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -1.3916,
+      "avg_pnl_per_trade_usd": -1.3916
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 1,
+      "profitable_trades": 1,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 49.28,
+      "avg_pnl_per_trade_usd": 49.28
+    }
+  },
+  "dynamic": {
+    "debug_info.components.wkday_vol.last_history_value": {
+      "trending": {
+        "mean": 0.817542,
+        "std": 0.533283
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wkday_vol.post_pipeline_value": {
+      "trending": {
+        "mean": 10.511409,
+        "std": 11.459493
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wkday_vol.weight_normalized": {
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wkday_vol.weighted_contribution": {
+      "trending": {
+        "mean": 10.511409,
+        "std": 11.459493
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "trending": {
+      "forward_return_mean": 0.01041798,
+      "forward_return_std": 0.01767688,
+      "n_bars": 3,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.00160091,
+      "forward_return_std": 0.02956388,
+      "n_bars": 119,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -1.3527,
+    "sharpe": 1.2888,
+    "sortino": 3.8951,
+    "exposure_pct": 6.5041,
+    "turnover": 4.060446,
+    "n_bars_total": 123,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 7,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 4-bar excess return on forecast, month-end cases",
+    "value": 0.0011545759168320399,
+    "statistic": {
+      "name": "slope t, cases summed by date (cluster-robust)",
+      "value": 1.0831282164077634
+    },
+    "threshold": "confirm: t >= 2 with forecast-weighted mean excess > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 4-bar return",
+    "value": 0.006718367460824307,
+    "passed": true
+  },
+  "counts": {
+    "cases": 693,
+    "distinct month-end dates": 93
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2.",
+  "reading": "A case is every month-end bar (the bar's UTC date is the last day of its calendar month) with forecast > 0 and a close 4 rows later in the same window; the drift is the coin's mean 4-bar return on the non-overlapping grid (rows 0,4,8,...) of all its windows pooled; the slope is OLS of excess return on forecast with a cluster-robust standard error that sums the cases' score terms per month-end date (G/(G-1) correction); the plan's 'at least 200 cases on 40 dates' minimum is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.083 (not below 1), 693 cases (30 needed)",
+    "t_in_idea_direction": 1.0831282164077634,
+    "cases": 693
+  }
+}

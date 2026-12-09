@@ -1,3 +1,4 @@
+114-02.b1.b1.b1_month-end-volume-more-coins_1d: 1 ideas (2 explorations)
 114-02.b1.b1_heavy-month-end-volume-4-day-rise_1d: 0 ideas, 1 discoveries (2 explorations)
 114-02.b1.b2_heavy-month-start-volume-5-day-hold_1d: 0 ideas, 2 discoveries (2 explorations)
 114-02.b2.b1_month-start-volume-lift-wider_1d: no ideas: I looked at the turn-of-month days, volume against the same weekday, weekday, regime, past 1-day and 5-day moves, range, close position, the book's day-of-month returns and its trades. Nothing stands out from chance across that many angles: the turn-of-month drift has t 1.48, volume at the month's turn is lower rather than heavier, and the only strong pattern (a low close rebounding in a choppy agitated market) is already in the regime map.
