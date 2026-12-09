@@ -152,3 +152,16 @@ card's outcomes committed before its numbers).**
   volatility, but the fall that sets the size is the slow 10-month bleed (2025-07 to 2026-05), which no swing or stretch
   measure sees. Note: the "return at the accepted fall" is computed in two frames across the sessions (fast-vol recomputes
   the coin factors: baseline 42.7 %; the other two: 46.7 %); Calmar and the worst fall at the factors compare.
+- *Own-results protection (2026-12-09, branches `protect-own-results-strategy`, `protect-own-results-coin`):* halve while
+  the last 60 days are in loss.
+  | Version | Calmar all / 2022-26 | Worst fall at the factors (size) | Yearly at the accepted fall, all / 2022-26 |
+  |---|---|---|---|
+  | none | 2.711 / 1.521 | 21.38 % (0.936) | 46.7 / 26.2 % |
+  | per strategy, 60 d | **3.123 / 1.753** | **17.03 % (1.174)** | **52.2 / 29.0 %** |
+  | per strategy, 30 d (sensitivity) | 2.397 / 1.349 | 20.36 % (0.982) | 39.5 / 22.3 % |
+  | per strategy and coin, 60 d | 2.486 / 1.291 | 20.67 % (0.968) | 38.5 / 20.1 % |
+  | keep the gain + per strategy 60 d | 3.098 / 1.778 | 16.43 % (1.217) | 51.8 / 29.1 % |
+  Per strategy at 60 days is the strongest protection tested (the bleed 17.24 % to 13.01 %), but 30 days fails: the result
+  depends on the window, so it may be a fit. Per coin fails (a 60-day sum on one coin is noise: halved days still pay).
+  Keep the gain adds nothing on top. Next proposed: the same rule over windows fixed in advance (30, 45, 60, 90, 120,
+  180 days) read as a curve, not to choose one: a broad band of long windows that help = a horizon; 60 alone = a fit.
