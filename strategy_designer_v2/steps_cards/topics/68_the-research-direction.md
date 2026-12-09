@@ -61,3 +61,28 @@ their run files and topic cards.
 
 ## Status and next
 Open: the designer prepares the step back (points 1 to 4, and the questions brought from the table) and a proposal for the operator. New evidence (2026-12-07): v8 is weak in 2025-26 in its final test and on every coin list of the coin-choice replay (`../runs/COIN_CHOICE_REPLAY_RUN.md`): a question of the strategies, not of the coins.
+
+## The step back, by reasoning first (the designer, 2026-12-09; the operator: "a deep logical thinking before and assumptions of explanation", not a brute-force measure)
+**Facts (measured, existing files).**
+- The portfolio (v21 = v18, 17 strategies) by window against holding the same coins (`orchestration/portfolio_analysis/v21/periods.csv`): in the
+  2018 fall (holding -38 % to -54 % a window) it earned +2 % to +4 % a window; in the 2022 fall (holding -27 % to -46 %) about 0;
+  in 2025-26 (holding -22 % to -31 % in three windows) -1 % to -4 %. The same kind of market, a different result: what decayed is
+  the strategies' edge, not the market type.
+- About a third of the portfolio's weight (0.32) is day-of-week effects (weekend, Saturday, Monday, Thursday): the textbook kind of
+  effect that fades once a market matures.
+- A strategy sees only its own coin (`common/idea_definition.md`: "never alongside another coin, the market or an average of coins";
+  `common/data_available.md`: another coin or BTC's trend not provided). loop20261206_r01 stopped on this (cross-asset gaps).
+  Night 20261208 r03's theme (the other coins) could only produce own-coin volume and calendar ideas.
+- Step 6 asks every strategy alone to beat holding the same coins' Sharpe over 2016-2026 (about 1.06, set by the 2016-17 and 2021
+  bull years) and a Calmar of 0.75. Every admission test so far (admission gain, the Sharpe condition, the loop aim) drew from
+  candidates that had already passed step 6; their correlation with the portfolio was 0.36 to 0.45.
+
+**Assumptions of explanation (each with what it predicts).**
+| # | Assumption | Predicts |
+|---|---|---|
+| H1 | The effects found are mostly 2016-2021 effects that have faded (crypto matured: futures, ETFs, arbitrage) | the held strategies' Sharpe after 2022 well below before; calendar ones the most |
+| H2 | The judge reads 2016-2026 as one block, so an effect strong in 2016-2021 passes even if dead since 2022, and an effect alive only since 2022 (4 years) is "inconclusive" | among recent ideas, many "inconclusive" whose t comes from 2022-2026 alone |
+| H3 | "Beat holding alone" removes the strategies the portfolio needs: one that earns when the coins fall is idle or short most days, its Sharpe alone below 1.06 | failed books that earned in 2022 and 2025-26 failed step 6 on "Sharpe minus holding" or Calmar only |
+| H4 | The search space (one coin's own price and volume, daily bars) is mined out after about 1,500 ideas; the effects alive in a mature crypto market are relative (coin against coin, coin against the market) or come from other data (funding, basis) that no strategy can read | new ideas land on the held strategies' days (tonight's one admission candidate was a duplicate) |
+H1 and H2 explain why the portfolio weakened; H3 and H4 why the search cannot repair it; they hold together, they do not compete.
+The admission rules (tested three times) are not the fault: they can only choose among what steps 5 and 6 let through.
