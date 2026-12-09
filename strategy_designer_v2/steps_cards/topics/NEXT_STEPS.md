@@ -35,9 +35,11 @@ their risk than any one alone.
 The live bot: `live_preparation/06_live.md` (stage 6; first live order 2026-12-09), its own session.
 
 ## A, B, C. The portfolio, the search, trust
-No open line (cleaned 2026-12-07, the operator: "Go for cleaning"). The finished ones are in git; the research-direction
-questions (A5 to A7, A24, B2.2, B3, B8, B9, B21, B25, B27, C2 to C5, E14, E15, E24) are in
-[topic 68](68_the-research-direction.md), weighed together in its step back (line E29).
+The research-direction questions (A5 to A7, A24, B2.2, B3, B8, B9, B21, B25, B27, C2 to C5, E14, E15, E24) are in
+[topic 68](68_the-research-direction.md), weighed together in its step back (line E29). Open lines:
+| # | Business objective | What to do | Evidence | Status | Next action |
+|---|---|---|---|---|---|
+| A29 (new, 2026-12-09; the operator: "on strategy applied on 1h, the regime is calculated on 1h bar? If so is it to be considered the same box than daily strategies") | A box means the same market state whatever a strategy's bar size | Today a strategy on hourly (or 4-hour) bars gets its regime from the price file of its own bar size: the same rule in days (200-day mean held 20 days; 90-day swing against the past year's), counted in bars (x 24 on hourly, `common/regime.py`, `per_day`); its agitation reads the swing of hourly returns, and its state can change at any hour. The portfolio places it in the same twelve boxes as the daily strategies, read at the previous day's close (`common/contribution.md`, `combine/card.md`). Whether an hourly "falling calm" is the same state as a daily one is not measured | the operator's question; v8 holds two hourly strategies (028-04, 018-05) | **PARKED** | to measure when reopened: on the same coin-days, how often the hourly and daily regimes agree, by state |
 
 ## E. Machinery: nights run as planned, nothing lost, master up to date
 | # | Business objective | What to do | Evidence | Status | Next action |
