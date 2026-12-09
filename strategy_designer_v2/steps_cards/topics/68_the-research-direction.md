@@ -131,3 +131,10 @@ card's outcomes committed before its numbers).**
   twice its share of the positions: 001-01 (high RSI, trend continues) and 018-05 (a plunge in an uptrend rebounds). No
   measured condition (coin regime, market regime, forecast size) sees their losses before; they lose when a rise breaks.
   Leave-one-out: removing 018-05 gives Calmar 2.71 to 3.04 (size 0.94 to 1.05), yearly 46.7 % to 42.7 %.
+- *The two recurring losers (`runs/RISE_BREAKS_RUN.md`, branch `measure-rise-breaks`):* mixed, close to "none carries
+  over". 9 standard conditions fixed first, chosen on 2016-21, judged on 2022-26. For 001-01, "the coin's fall from its
+  20-day high" carries over (-23 then -19 bps a day), but halving the position there changes nothing (Calmar 2.711 to
+  2.695, size 0.936 to 0.933): the strategy is already winding down on those days. For 018-05 no condition qualifies; it
+  flipped after market sell-offs (after the market's worst 3 days: +66 bps a day before 2022, -15 since). The worst days
+  sit where moves are bigger both ways, not where the edge is negative. Next aspect named: the data drawn (funding, open
+  interest, liquidations: crowded longs); the local data has funding for 2 coins from 2023-11 only.
