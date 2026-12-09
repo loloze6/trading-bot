@@ -1,4 +1,5 @@
 114-01_young-fall-keeps-falling_1d: no effect (fit: adapted) [main: -0.00307429; slope t, clustered by day -0.606954; grid cases in the falling regime 421, days 112, active bars 9030]
+114-02.g1.g1_wide-week-in-calm-decline_1d: confirmed (fit: adapted) [main: -0.0474476; Welch t -3.15651; grid cases 694, top tercile cases 231, bottom tercile cases 231]
 114-02.g1_quiet-pause-in-decline-resumes_1d: no effect (fit: adapted) [main: -0.00237633; OLS slope t -2.07118; independent cases 1270]
 114-02_young-fall-bounce-given-back_1d: no effect (fit: exact) [main: -0.00209369; t of the mean (cases of one day summed) -0.10661; cases 444, distinct days 144]
 114-03.g1.b1_aged-downtrend-more-coins_1d: inconclusive (fit: adapted) [main: 0.00110943; OLS slope t 1.53616; active bars 9030, grid cases 861]

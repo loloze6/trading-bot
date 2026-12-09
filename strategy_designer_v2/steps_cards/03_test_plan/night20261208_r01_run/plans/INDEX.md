@@ -4,6 +4,7 @@
 114-02_young-fall-bounce-given-back_1d: plan (fit: exact) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
 114-03.g1.b1_aged-downtrend-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, AVAX, SOL, INJ, NEAR, UNI, AAVE, 1d, folds A, B, C, D]
 114-03.g1.b2_aged-calm-downtrend-slides_1d: plan (fit: exact) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
+114-03.g1.g1_choppy-slide-twenty-day-continuation_1d: plan (fit: adapted) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
 114-03.g1_aged-downtrend-keeps-sliding_1d: plan (fit: exact) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
 114-03.g2.b1.b1_young-decline-bounce-full-coin-set_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 114-03.g2.b1_young-decline-bounce-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, 1d, folds A, B, C, D]

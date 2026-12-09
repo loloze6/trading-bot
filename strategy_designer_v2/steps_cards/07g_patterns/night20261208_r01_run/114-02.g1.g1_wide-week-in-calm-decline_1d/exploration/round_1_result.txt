@@ -1,0 +1,158 @@
+## by regime
+                  count    mean     std       t  fwd_mean
+reg                                                      
+choppy agitated      77  0.0007  0.1597  0.0358    0.0243
+choppy calm         105 -0.0247  0.1364 -1.8594   -0.0040
+choppy unknown       35 -0.0293  0.1220 -1.4200   -0.0036
+falling agitated     67  0.0287  0.1513  1.5543    0.0516
+falling calm        174 -0.0134  0.1489 -1.1895    0.0057
+falling unknown      35 -0.0063  0.1302 -0.2866    0.0136
+rising agitated     207  0.0213  0.2345  1.3083    0.0514
+rising calm         111 -0.0134  0.1380 -1.0238    0.0097
+rising unknown       74  0.0173  0.2175  0.6840    0.0471
+
+## falling calm by age
+              count    mean     std       t  fwd_mean
+age_b                                                
+(0, 40]          86  0.0068  0.1478  0.4249    0.0255
+(40, 80]         53 -0.0572  0.1302 -3.2013   -0.0378
+(80, 150]        35  0.0033  0.1673  0.1161    0.0229
+(150, 10000]      0     NaN     NaN     NaN       NaN
+
+## falling (any agit) by age
+              count    mean     std       t  fwd_mean
+age_b                                                
+(0, 40]         158  0.0085  0.1453  0.7392    0.0287
+(40, 80]         78 -0.0330  0.1290 -2.2624   -0.0129
+(80, 150]        40  0.0149  0.1832  0.5139    0.0349
+(150, 10000]      0     NaN     NaN     NaN       NaN
+
+## falling calm by width tercile
+     count    mean     std       t  fwd_mean
+q                                           
+lo      48 -0.0006  0.1259 -0.0335    0.0208
+mid     47 -0.0085  0.1191 -0.4889    0.0099
+hi      48 -0.0686  0.1488 -3.1935   -0.0514
+
+## falling calm by ret5 tercile
+     count    mean     std       t  fwd_mean
+q                                           
+lo      48 -0.0110  0.1526 -0.4991    0.0075
+mid     47 -0.0518  0.1260 -2.8202   -0.0327
+hi      48 -0.0158  0.1219 -0.8956    0.0036
+
+## falling calm by ret20 tercile
+     count    mean     std       t  fwd_mean
+q                                           
+lo      48 -0.0290  0.1273 -1.5765   -0.0096
+mid     47 -0.0318  0.1233 -1.7659   -0.0118
+hi      48 -0.0175  0.1533 -0.7887    0.0003
+
+## all regimes ret20 x regime
+                      count    mean
+reg              q                 
+choppy agitated  lo      26 -0.0394
+                 mid     18  0.0813
+                 hi      19  0.0001
+choppy calm      lo      20 -0.0854
+                 mid     21 -0.0110
+                 hi      30  0.0034
+choppy unknown   lo      12 -0.0701
+                 mid      2 -0.0508
+                 hi       3 -0.0563
+falling agitated lo      19  0.0880
+                 mid     19  0.0452
+                 hi      13  0.0315
+falling calm     lo      78 -0.0290
+                 mid     45 -0.0230
+                 hi      20 -0.0210
+falling unknown  lo       7 -0.0483
+                 mid     11  0.0048
+                 hi       6  0.0536
+rising agitated  lo      30 -0.0063
+                 mid     50  0.0460
+                 hi      71  0.0583
+rising calm      lo      15 -0.1000
+                 mid     35 -0.0029
+                 hi      36  0.0099
+rising unknown   lo      13 -0.0563
+                 mid     19  0.0111
+                 hi      22  0.0669
+
+## all regimes width x regime
+                      count    mean
+reg              q                 
+choppy agitated  lo      20 -0.0072
+                 mid     27  0.0255
+                 hi      16 -0.0064
+choppy calm      lo      19  0.0124
+                 mid     27 -0.0228
+                 hi      25 -0.0583
+choppy unknown   lo       3 -0.0276
+                 mid      2 -0.0737
+                 hi      12 -0.0735
+falling agitated lo      13  0.0176
+                 mid     16  0.1124
+                 hi      22  0.0415
+falling calm     lo      45 -0.0049
+                 mid     48  0.0001
+                 hi      50 -0.0701
+falling unknown  lo      12  0.0333
+                 mid      5 -0.0195
+                 hi       7 -0.0380
+rising agitated  lo      63 -0.0015
+                 mid     52  0.1090
+                 hi      36  0.0188
+rising calm      lo      23 -0.0197
+                 mid     26  0.0082
+                 hi      37 -0.0271
+rising unknown   lo      22 -0.0055
+                 mid     17  0.0082
+                 hi      15  0.0621
+
+## spearman by regime
+                            n    rho       p
+choppy agitated  width   63.0  0.027  0.8364
+                 ret5    63.0  0.040  0.7534
+                 ret20   63.0  0.157  0.2188
+choppy calm      width   71.0 -0.312  0.0081
+                 ret5    71.0  0.235  0.0489
+                 ret20   71.0  0.299  0.0112
+falling agitated width   51.0  0.015  0.9192
+                 ret5    51.0 -0.254  0.0723
+                 ret20   51.0 -0.164  0.2494
+falling calm     width  143.0 -0.190  0.0233
+                 ret5   143.0  0.035  0.6819
+                 ret20  143.0  0.102  0.2252
+rising agitated  width  151.0  0.109  0.1829
+                 ret5   151.0  0.119  0.1460
+                 ret20  151.0  0.053  0.5202
+rising calm      width   86.0 -0.016  0.8803
+                 ret5    86.0  0.102  0.3494
+                 ret20   86.0  0.290  0.0067
+rising unknown   width   54.0  0.071  0.6122
+                 ret5    54.0  0.259  0.0581
+                 ret20   54.0  0.229  0.0958
+
+## days by weekday
+   book_return       coin_return      
+          mean count        mean count
+wd                                    
+0     0.000487  1299    0.002005  1299
+1    -0.000811  1291    0.000966  1291
+2    -0.000031  1289    0.004712  1289
+3     0.000856  1305   -0.002427  1305
+4    -0.001111  1293    0.004967  1293
+5    -0.000006  1291    0.006585  1291
+6    -0.000447  1294    0.001364  1294
+
+## coin ret weekday t
+       mean      std  count        t
+wd                                  
+0   0.00201  0.05844   1299  1.23689
+1   0.00097  0.05492   1291  0.63163
+2   0.00471  0.06430   1289  2.63093
+3  -0.00243  0.06442   1305 -1.36108
+4   0.00497  0.05297   1293  3.37174
+5   0.00659  0.04676   1291  5.05984
+6   0.00136  0.04521   1294  1.08518

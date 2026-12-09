@@ -1,3 +1,4 @@
+114-02.g1.g1_wide-week-in-calm-decline_1d: no ideas: The idea's width effect depends on the grid's phase (F1) and is far too small to pay (F2), and the brief's young-decline effect is absent (F3). The one robust pattern, the Saturday rise (F5), is a fixed calendar effect: I found no grading of it, and it sits next to the already-held late-week gain idea (045-01), so it supports no graded idea of its own.
 114-02.g1_quiet-pause-in-decline-resumes_1d: 2 ideas (2 explorations)
 114-02_young-fall-bounce-given-back_1d: 1 ideas (2 explorations)
 114-03.g1.b1_aged-downtrend-more-coins_1d: 0 ideas, 2 discoveries (2 explorations)

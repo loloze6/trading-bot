@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top-third minus bottom-third |forecast| drift-adjusted 10-bar return, falling calm grid bars",
+    "value": -0.04744758119635901,
+    "statistic": {
+      "name": "Welch t",
+      "value": -3.156514640922563
+    },
+    "threshold": "Welch t <= -2 confirms (with supporting check), t >= +2 rejects, otherwise inconclusive; at least 30 grid cases per tercile"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 10-bar return over all grid cases < 0",
+    "value": -0.0022992635096853796,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 694,
+    "top tercile cases": 231,
+    "bottom tercile cases": 231
+  },
+  "decided_by": "Top-minus-bottom Welch t <= -2 and the mean drift-adjusted return over all grid cases is below 0: the confirm rule.",
+  "reading": "Situation check: active bars must have a positive raw week width (recomputed as a non-zero range of the 5 prior closes where not recorded) and a negative forecast; terciles are cut by rank of |forecast| over all pooled falling-calm grid cases (n//3 lowest and n//3 highest, ties broken by coin, window and time), grid cases with forecast 0 included; the coin's drift is its mean 10-bar return on the non-overlapping grid of all its windows and bars; a tercile below 30 cases is 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 7161,
+    "in_regime": 7161,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure -0.04748 on the check half (2022 onward) against -0.04745 on every window",
+    "main": -0.04747515578966044,
+    "statistic": -2.629690062730358,
+    "counts": {
+      "grid cases": 520,
+      "top tercile cases": 173,
+      "bottom tercile cases": 173
+    }
+  }
+}
