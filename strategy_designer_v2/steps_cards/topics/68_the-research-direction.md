@@ -86,3 +86,22 @@ Open: the designer prepares the step back (points 1 to 4, and the questions brou
 | H4 | The search space (one coin's own price and volume, daily bars) is mined out after about 1,500 ideas; the effects alive in a mature crypto market are relative (coin against coin, coin against the market) or come from other data (funding, basis) that no strategy can read | new ideas land on the held strategies' days (tonight's one admission candidate was a duplicate) |
 H1 and H2 explain why the portfolio weakened; H3 and H4 why the search cannot repair it; they hold together, they do not compete.
 The admission rules (tested three times) are not the fault: they can only choose among what steps 5 and 6 let through.
+
+**Reviewed with the operator (2026-12-09).**
+- *H1 and H2 are one subject* (the operator: "both are about the expiry of an idea"): H1 is the market (an effect dies),
+  H2 is our judge (it reads 2016-2026 as one block, so it cannot see the death). Kept as one: **expiry, and a judge blind to it**.
+- *H3 was wrong as written:* step 6 already compares a strategy with holding **on the days of the regime it names**
+  (`06_profitability/helper/check_profitability.py`), so a strategy that earns in a falling regime is compared with a
+  falling market. The operator's point stands instead: the regime can only help if one regime **holds the portfolio's
+  drawdown**. Measured already (`portfolio_analysis/v21/analysis.md`, section 4, weak windows by box): in the 8 weak
+  windows the coins fell in **every** regime (holding, bps a day: rising agitated -38.8, choppy agitated -35.2, choppy calm
+  -26.3, falling calm -19.1, rising calm -15.1, falling agitated -0.9), and the portfolio's loss is spread over every
+  box (-0.1 to -5.1 points each). No regime owns the drawdown: the regime is read from the coin's own past at the
+  previous close, and in the weak windows it still says "rising" while the coins fall. 41 % of the portfolio's coin-days
+  are "regime unknown" (27 %) or "not ready" (14 %).
+- *H4 was too quick* (the operator): the variety is measured by the idea category (`common/idea_category.md`, census
+  B21 on 1,474 ideas, 393 recorded since): price 98.6 %, own past 100 %; trend, reversal, seasonality only. Never
+  tried: derivatives (funding, basis, open interest), order book and trades, on-chain, sentiment, other markets;
+  carry, value, volatility, relative value, event. The portfolio's 17 strategies sit in the same corner (own past 17 of
+  17; price, volume, calendar only). The operator's check, "test the effect on the portfolio of a new variety of idea",
+  matches topic 61's proposed 16-run test (about 480 USD), never run.
