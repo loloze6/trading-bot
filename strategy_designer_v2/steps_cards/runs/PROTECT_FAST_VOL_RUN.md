@@ -64,5 +64,63 @@ close is day d's previous close), and it is decided before day d's return. Its s
 - One fixed setting (10 and 60 days); the 20-day variant only shows sensitivity.
 - The worst falls are few (a handful of separate falls in ten years): a change in them is weak evidence.
 
-## The measure
-(below, after the run)
+## The measure (2026-12-09, `protect_fast_vol/`: `measures.csv`, `falls.csv`, `result.json`)
+**Baseline check:** 3 864 days, all in common with `expected_range.daily.csv.gz`, largest daily difference 5e-10;
+worst fall at the factors 21.38 %. Reproduced.
+
+**One word made precise after the first run (no number tuned).** "The yearly return at the accepted fall" was first
+computed as the live daily series rescaled by the new size. That mixes two frames: the worst fall at the factors
+re-measures each coin's factor on the scaled records (`sizing.py` `factors`: each coin brought back to the reference
+daily volatility), so a smaller average position is scaled back up there (mean coin factor 1.25 → 1.51). The return at
+the accepted fall is therefore read in the factors' own frame: the records (engine costs only) at the re-measured coin
+and correlation factors, times 40 % ÷ (2 × the worst fall at the factors). The baseline there makes 42.7 % a year (the
+live series makes 46.7 %: measured costs and the live file's fixed coin factors differ).
+
+| Measure | Baseline | Protected (10 d ÷ 60 d) | Sensitivity (20 d ÷ 60 d) |
+|---|---|---|---|
+| Calmar, all years | **2.71** | **2.31** | 2.44 |
+| Calmar, 2022-26 | **1.52** | **1.23** | 1.32 |
+| yearly return / deepest fall, all years | 46.7 % / 17.2 % | 36.8 % / 15.9 % | 39.6 % / 16.2 % |
+| yearly return / deepest fall, 2022-26 | 26.2 % / 17.2 % | 19.6 % / 15.9 % | 21.4 % / 16.2 % |
+| worst fall at the factors, all years | **21.4 %** | **23.4 %** | 22.9 % |
+| worst fall at the factors, 2022-26 | 22.9 % | 25.0 % | 24.1 % |
+| size that follows (40 % ÷ 2 × fall) | 0.936 | 0.854 | 0.875 |
+| yearly return at the accepted fall, all years | 42.7 % | 38.1 % | 39.1 % |
+| yearly return at the accepted fall, 2022-26 | 19.6 % | 16.4 % | 17.2 % |
+| Sharpe, all years / 2022-26 | 2.20 / 1.47 | 2.20 / 1.38 | 2.21 / 1.40 |
+| share of held coin-days it acts | 0 | 36.9 % (mean factor 0.92) | 41.8 % (0.93) |
+| share of days it acts on some held coin | 0 | 78 % | 81 % |
+
+**The baseline's 5 deepest falls, and the protected portfolio over the same dates:**
+
+| # | Peak → trough | Baseline | Protected | Sensitivity |
+|---|---|---|---|---|
+| 1 | 2025-07-22 → 2026-05-17 (10 months) | 17.2 % | 15.9 % | 16.2 % |
+| 2 | 2022-11-05 → 2022-11-09 (4 days) | 13.4 % | 10.1 % | 11.6 % |
+| 3 | 2017-01-04 → 2017-01-11 | 12.5 % | 8.6 % | 8.7 % |
+| 4 | 2016-06-16 → 2016-06-22 | 12.5 % | 9.7 % | 11.1 % |
+| 5 | 2017-03-16 → 2017-03-18 | 12.3 % | 6.9 % | 8.9 % |
+
+The protected portfolio's own 5 deepest: 15.9 % (2025-26), 11.0 % (2019-06 → 2019-12), 10.9 % (2020-02 → 2020-03),
+10.2 % (2022-06 → 2022-11), 9.7 % (2016-06).
+
+## The reading
+**Outcome 2: it does not protect.** Calmar is lower on all years (2.71 → 2.31) and on 2022-26 (1.52 → 1.23), and the
+worst fall at the factors is higher (21.4 % → 23.4 %). **It cut the return more than the fall:** the yearly return
+-21 % (46.7 → 36.8 %), the deepest fall -8 % (17.2 → 15.9 %); at the accepted fall the account makes 38.1 % a year
+instead of 42.7 %. Sharpe is unchanged (2.20): it lowers risk and return in proportion on ordinary days, and gives no
+edge. The sensitivity (20 days) says the same, a little milder.
+
+What it shows: the protection does its job on the **fast** falls: the four short crashes (2 to 7 days) are cut by
+25 % to 45 %. But the portfolio's **deepest fall is a slow one** (2025-07 → 2026-05, ten months) where the coins'
+swing does not jump, and it is cut by 8 % only, while the insurance is paid on 37 % of held coin-days. Once the
+coin factors bring the volatility back to the reference, that slow fall weighs more, and the worst fall at the
+factors rises. So the worst fall that sets the size is not a breaking rise with a swing spike; it is a grind.
+
+Step back (a practitioner's next change, not done here): the aspect not yet measured is **what the 2025-07 → 2026-05
+fall is made of** (which strategies and coins, how many days, whether it is many small losses or a few large ones).
+A protection that answers it would read something slow (e.g. a strategy's own recent losses over weeks), not a
+day-to-day swing. Proposed to the designer, not built.
+
+Untested, as stated: daily-close simulation (approximate for 028-04 and 018-05); cap and safety stop not modelled;
+one fixed setting; the deepest falls are few (5 shown, one of them sets the size).
