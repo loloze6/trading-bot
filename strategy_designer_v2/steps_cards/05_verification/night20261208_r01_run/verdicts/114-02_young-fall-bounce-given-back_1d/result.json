@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short score (-forecast/10) x -(10-bar return - coin mean 10-bar return), falling regime, forecast < 0, non-overlapping grid",
+    "value": -0.0020936918460899576,
+    "statistic": {
+      "name": "t of the mean (cases of one day summed)",
+      "value": -0.1066097078918951
+    },
+    "threshold": "mean > 0 with t >= 2 (confirm, with younger half > older half); mean < 0 with t <= -2 (reject); at least 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "younger-half mean score minus older-half mean score",
+    "value": 0.011249889945486004,
+    "passed": true
+  },
+  "counts": {
+    "cases": 444,
+    "distinct days": 144
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.107 (below 1), 444 cases (30 needed).",
+  "reading": "Score t uses the mean of case scores with a standard error from per-day summed deviations; days since the falling state began are ranked by 5-day close rise / recorded raw value (= scale x (1 + n - 20)), cases with no 5-day rise inside the window are left out of the halves, and the halves are the floor(N/2) youngest vs the floor(N/2) oldest.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 4542,
+    "in_regime": 4542,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.107 (below 1), 444 cases (30 needed)",
+    "t_in_idea_direction": -0.1066097078918951,
+    "cases": 444
+  }
+}
