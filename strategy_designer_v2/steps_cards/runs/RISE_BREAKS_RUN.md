@@ -101,3 +101,88 @@ halving would cut its gains as much as its losses (Calmar about unchanged).
 - **Costs:** the cost of changing the scale is approximated as above (a scale change on a held position = a trade of
   half the position); the cap (3 × the account) and the safety stop are not in this arithmetic (as `expected_range.py`).
 - The 9 notions, each at one window: a notion not on the list (funding, liquidations, volume, order books) is untested.
+
+## Reading (2026-12-09, about 18:10 Paris; live file, 24 coins, 3,864 days 2016-01-02 to 2026-08-31, 538 USD)
+Outputs in `rise_breaks/`: `result.json`, `conditions.csv` (all 9 conditions, both strategies, both halves),
+`portfolio.csv`. Script: `rise_breaks/rise_breaks.py` (about 30 s; rerun twice, identical files).
+
+**Check.** The portfolio's daily total reproduces `expected_range.daily.csv.gz` "after measured costs" on all 3,864
+days (largest difference 5e-10); the worst fall at the factors 21.38 %, size 0.9355, as the file.
+
+**The days.** A: 25,557 coin-days in a position (8,932 in 2016-21, 16,625 in 2022-26), 55.6 % losing, mean +28.9 bps a
+day then +16.1. B: 25,044 (8,375 / 16,669), 48.3 % losing, +26.8 then +11.9 bps.
+
+**Outcome: (3) Mixed**, and in substance close to (2). One condition, chosen for A on 2016-21, still separates on
+2022-26, but halving on it does not raise Calmar; for B no condition passes the choice rule.
+
+**1. The choice on 2016-21 and its reading on 2022-26** (mean return per day when the condition holds minus when it
+does not, bps; t clustered by day; the rule: negative with t ≤ -2, the 2 lowest t)
+| Strategy | Chosen | 2016-21: difference, t | 2022-26: difference, t | Carries over? |
+|---|---|---|---|---|
+| A 001-01.a1.c1 | 1 the coin's fall from its 20-day high (top fifth) | -23.0, -2.48 | -18.7, -2.42 | **yes** |
+| A | 2 the coin's 3-day return (bottom fifth) | -22.0, -2.27 | -11.4, -1.25 | no |
+| B 018-05.b1 | none: all 9 differences are positive on 2016-21 (+7.5 to +49.1) | | | |
+
+**2. The effect on the portfolio** (A's position halved on the days condition 1 or 2 holds: 26.6 % of its days; the
+cost of each change of scale charged)
+| | Yearly 2022-26 | Worst fall 2022-26 | **Calmar 2022-26** | Calmar all years | Worst fall at the factors | Size it gives |
+|---|---|---|---|---|---|---|
+| no change | 26.2 % | 17.2 % | **1.521** | 2.711 | 21.38 % | 0.936 |
+| A halved | 26.0 % | 17.1 % | **1.517** | 2.695 | 21.44 % | 0.933 |
+Calmar on 2022-26 -0.3 % (the guide asked +5 %); the worst fall at the factors does not move (slightly up). B halved =
+no change (nothing chosen); A and B halved = A halved.
+
+**3. Why the separation does not pay** (one check added after reading, to explain the table, not to choose): on the
+days A's condition 1 holds, A's position is a quarter of its usual size (|position| 0.12 against 0.49-0.58) and its days
+move 1-1.4 % against 3.6-4.0 %. These are days A is already winding down after the coin left its high: their mean is
+about 0 (2022-26: -0.02 bps, sum -0.5 % against +26.8 % on the other days) and they hold 1-2 % of A's worst-10 % days
+(against 12 % on the other days). Halving them cuts nothing that hurts.
+
+**4. Where the worst days are** (all 9 conditions read; `conditions.csv`)
+- The worst-10 % days sit where the **coin is stretched (3) or its swing is rising (4)**: about twice their share for
+  both strategies, in both halves (A: 17-21 % of the days when those hold against 8-9 %; B: 14-17 % against 7-10 %).
+  But the mean is **higher** there (A: +34 to +45 bps against +11 to +27; B: +43 to +53 against +4 to +23), so the
+  big losing days come with bigger winning days: a bigger move both ways, as `WORST_FALLS_RUN` found for the
+  forecast's size. Halving there would cut more gain than loss.
+- **B flips between the halves** on the market conditions: after the market's 3 worst days (5) it made +66 bps a day
+  in 2016-21 against +17 otherwise, and -15 against +19 in 2022-26; after a bad 5 days of its own (8), +44 against +22,
+  then -4 against +18. The plunge-rebound paid after market sell-offs before 2022 and lost after them since. No rule
+  chosen on 2016-21 would have seen it (the choice asked a negative difference; it was positive).
+- Share of losing days: no condition moves it by more than 9 points for either strategy in either half.
+
+## Against the expectation
+Expected (2) leaning (3): found (3). As expected, the market conditions (5, 6, 7) did not carry over, and for A the
+coin's fall from its high did; as expected too, halving on it left Calmar unchanged. Not expected: B's response to
+market sell-offs reversed sign between the halves.
+
+## What this means for the lever (not a design)
+- With these 9 notions, read at the daily close, **no component that halves A's or B's position would have cut their
+  losses more than their gains on 2022-26.** Their losing days are the variance of a bet that pays on those same days,
+  not a foreseeable negative expectation.
+- The one separation that carries over (A, condition 1) marks days A is already leaving: the strategy's own exit does
+  the job.
+- B's reversal after market sell-offs (+49 bps difference before 2022, -34 after) is a change of behaviour between the
+  halves, the kind `EXPIRY_17_RUN` measures; it is a finding about B, not a component.
+
+## Untested (what this does not show)
+- **Few falls:** the losing days cluster in few market episodes; the t is clustered by day, not by episode, so even the
+  one carry-over (t -2.42) overstates the evidence.
+- **The two strategies' days overlap** (both long, often the same coins and days): conditions were chosen per
+  strategy; only A's was applied, so the overlap did not matter here.
+- **One fixed scale (one half), at the daily close.** B is hourly: a component acting at each hour, on hourly measures,
+  is not tested. Other scales and a continuous scaling (e.g. by the measure's size) are not tested.
+- **Costs:** the change of scale is charged as a trade of half the position at the measured cost (included); the cap
+  (3 × the account) and the safety stop are not in this arithmetic.
+- **Notions not on the list:** funding, open interest, liquidations, volume, order books, the coins' correlation. The
+  local data has funding for 2 coins only (AVAX, SOL; Binance, from 2023-11): not enough to read 2016-21.
+- 9 conditions × 2 strategies on the first half: with 18 tries, one t ≤ -2 by chance is plausible (the choice rule
+  does not correct for it).
+
+## Next aspect to investigate (proposed, not done)
+By the dead-end rule, taking the objective's words: *the data drawn* is the aspect not yet measured. A rise that breaks
+in crypto is often crowded longs being closed (funding high, open interest high, then liquidations); none of the 9
+notions sees crowding. **Recommended next:** a data step first: which history of funding and open interest exists for
+the live file's coins (Kraken futures, others) and from when; I do not know whether any reaches 2016-21. If it starts
+later, the choose/judge split must move (e.g. choose on 2019-22, judge on 2023-26), said before reading. Second, not
+data: B's sign flip after market sell-offs (section 4) is worth one look in its own records (2018 and 2022 trades) before
+any idea built on it.
