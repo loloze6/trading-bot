@@ -122,3 +122,40 @@ The weakening in down windows is not in one kind of idea: all three kinds are lo
 One change: **rerun this measure on the coins present before 2022 only** (the same coins on both sides), down windows
 first. If 16 of 17 still weaken there, the time explains it (expiry or a change of down-market kind); if not, the new
 coins do. Proposed, not built: the operator decides.
+
+---
+
+# EXPIRY_17, second measure: the old coins only (written before the measure)
+
+**The operator (2026-12-09, through the designer):** "Yes go" to the proposed next step.
+
+## Purpose
+The first measure compared before 2022 (few coins) with from 2022 (up to 25 coins). One question: **do the coins that
+already traded before 2022 also weaken from 2022 in down windows?** If yes, the coins do not explain it; if not, the
+newer coins do.
+
+## The words (added to those above)
+| Word | Meaning |
+|---|---|
+| A strategy's old coins | the coins of its common record with at least one usable window before 2022: at least one day with a return (`book_coin_days`, after its own warm-up) in windows 1 to 18. Per strategy, by one rule, because the records' warm-ups differ (the first measure counted 9 to 17 such coins) |
+| Its newer coins | the other coins of its record: their first return is in window 19 or later, so they exist only from 2022 |
+| Its result on a set of coins | as above (Sharpe on the pooled daily returns; mean return per window), with a day's return the mean over the set's coins that have a return that day |
+| Coin-days | the number of (coin, day) returns a result rests on |
+
+## What is measured (`runs/expiry_17/expiry_17.py --old-coins`, writing `old_coins_per_strategy.csv`, `old_coins_summary.json`)
+For each of the 17, on its old coins only: Sharpe and mean per window, before and from 2022, in down windows then in up
+windows; the coin-days of each group. Sign test across the 17 (two-sided, ties left out), median change.
+Then, from 2022 only, in down and in up windows: its Sharpe on its newer coins beside its Sharpe on its old coins, with
+the coin-days; the count of strategies whose newer coins do worse than its old coins (counts only). The union of the old
+coins is listed.
+
+## Expected outcomes, fixed before reading
+| # | Outcome | Shown by | What it would mean |
+|---|---|---|---|
+| A | **Not the coins** | on the old coins, down windows: sign test significant (p < 0.05), most lower from 2022 | the weakening is time, or the one-crash sample of 2018 (the next aspect to test: the kind of fall) |
+| B | **The newer coins** | on the old coins, down windows: not significant, or signs mixed | the weakening came from the newer coins; the newer coins' from-2022 Sharpe should sit below the old coins' in the same windows |
+
+## Limits, said before
+- The old coins of a strategy are still few in 2016-2018 (2 to 7) and more in 2021: "before" is weighted toward 2021's
+  coin-days, "from 2022" is on the same coins throughout.
+- The same selection bias as above (chosen on all windows), the same correlation between the 17.
