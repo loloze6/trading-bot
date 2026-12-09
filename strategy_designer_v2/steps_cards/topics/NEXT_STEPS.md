@@ -56,6 +56,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | # | Business objective | Topic | Status | Next action |
 |---|---|---|---|---|
 | F9 (new, 2026-12-07; side question, parked) | A strategy's forecast scale is the standard one | 074-01 (a block target 2.5, then 10) and 092-01 (target 1) scale their forecast differently from the other 13 (target 10): why, and should they | **MERGED** into the working branch (2026-12-07; its engine option, rejected, left out); `--scale measured` off by default | switched on when the research restarts (after topic 68) |
+| F12 (new, 2026-12-09; the operator: "park an idea ... making the bot placing maker order") | A trade costs less | The live bot places maker orders (limit orders resting in the book) instead of taker orders: a lower fee, and no half spread or slippage paid; the risk is an order not filled, or filled late, so a position off its target | Today's cost of a trade = taker fee + half the spread + the slippage (`live_preparation/coin_choice.md`; topic 38, where the maker option was already parked) | **PARKED** | reopen after the first live weeks, with the live fills (`fills.csv`) as evidence of what is paid |
 
 ## Open topic cards, no step yet (PARKED)
 | # | Topic | Where |
