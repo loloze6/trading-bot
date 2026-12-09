@@ -1,11 +1,11 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 7.54 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 9.82 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 114-03.g1.b2_aged-calm-downtrend-slides | 7.b | 2 | 0.244 | 0.0813 | candidate |
-| 2 | 114-03.g2_young-decline-bounce-continues | 7.g | 1 | 0.1413 | 0.0707 | candidate |
+| 1 | 114-03.g2.b1_young-decline-bounce-more-coins | 7.b | 2 | 0.244 | 0.0813 | candidate |
+| 2 | 114-03.g2.b2_young-decline-bounce-five-days | 7.b | 2 | 0.244 | 0.0813 | candidate |
 | 3 | 114-03.g1.g1_choppy-slide-twenty-day-continuation | 7.g | 2 | 0.1413 | 0.0471 | candidate |
 | 4 | 115-01.g1_swing-scaled-choppy-depth-slide | 7.g | 2 | 0.1413 | 0.0471 | candidate |
 | 5 | 114-03.g1.g2_lost-uptrend-slide-continues | 7.g | 2 | 0.1413 | 0.0471 | candidate |
@@ -16,10 +16,16 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 10 | 117-03_choppy-break-below-mean-lengthens | 7.g discovery | 3 | 0.1667 | 0.0417 | candidate |
 | 11 | 114-01.c1_young-decline-bounces-given-back | 7.c | 1 | 0.0714 | 0.0357 | candidate |
 | 12 | 114-01.c2_young-declines-rebound | 7.c | 1 | 0.0714 | 0.0357 | candidate |
-| 13 | 115-01.c1_choppy-raw-depth-slides | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 13 | 114-03.g1.b2.g1_choppy-slide-keeps-sliding | 7.g | 3 | 0.1413 | 0.0353 | candidate |
+| 14 | 115-01.c1_choppy-raw-depth-slides | 7.c | 2 | 0.0714 | 0.0238 | candidate |
+| 15 | 114-03.g1.b2.c1_aged-calm-decline-slides-further | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 16 | 114-03.g1.b2.c2_aged-agitated-decline-rebounds | 7.c | 3 | 0.0714 | 0.0179 | candidate |
+| 17 | 114-03.g1.b2.c3_calm-decline-short-term-continuation | 7.c | 3 | 0.0714 | 0.0179 | candidate |
 | - | 114-01_young-fall-keeps-falling | step 2 | 0 | 0.2459 | 0.2459 | tested: step 5 no effect (-0.61); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 114-02_young-fall-bounce-given-back | step 2 | 0 | 0.2459 | 0.2459 | tested: step 5 -; step 6 - |
 | - | 114-03_sharp-break-young-rebound | step 2 | 0 | 0.2459 | 0.2459 | tested: step 5 mismatch; step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 115-01_choppy-deep-below-high-slides | 7.g discovery | 1 | 0.1667 | 0.0833 | tested: step 5 no effect (+0.48); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 114-03.g1_aged-downtrend-keeps-sliding | 7.g | 1 | 0.1413 | 0.0707 | tested: step 5 inconclusive (-0.95); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 114-03.g2_young-decline-bounce-continues | 7.g | 1 | 0.1413 | 0.0707 | tested: step 5 inconclusive (+1.27); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 114-03.g1.b1_aged-downtrend-more-coins | 7.b | 2 | 0.244 | 0.0813 | tested: step 5 inconclusive (+1.54); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 114-03.g1.b2_aged-calm-downtrend-slides | 7.b | 2 | 0.244 | 0.0813 | tested: step 5 no effect (+0.50); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |

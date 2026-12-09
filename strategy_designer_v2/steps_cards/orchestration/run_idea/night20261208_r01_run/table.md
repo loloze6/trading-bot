@@ -10,20 +10,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 115-01_choppy-deep-below-high-slides | - | plan | no effect (+0.48) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 115-01.c1_choppy-raw-depth-slides; 7.g: 115-01.g1_swing-scaled-choppy-depth-slide, 115-01.g2_calm-chop-depth-slide | 1.47 | 14.9 |
 | 114-03.g1_aged-downtrend-keeps-sliding | 114-03_sharp-break-young-rebound | plan | inconclusive (-0.95) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g1.b1_aged-downtrend-more-coins, 114-03.g1.b2_aged-calm-downtrend-slides; 7.g: 114-03.g1.g1_choppy-slide-twenty-day-continuation, 114-03.g1.g2_lost-uptrend-slide-continues | 1.25 | 11.3 |
 | 114-03.g1.b1_aged-downtrend-more-coins | 114-03.g1_aged-downtrend-keeps-sliding | plan | inconclusive (+1.54) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The tested idea is short of the bar with no more data available (F1, F6), and its effect neither grows with the fall's age nor holds in any coin, year, regime or horizon (F2–F5); the only clear effect is in the choppy regime, off this brief's falling-market situation (F8).; 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.93 | 12.0 |
+| 114-03.g1.b2_aged-calm-downtrend-slides | 114-03.g1_aged-downtrend-keeps-sliding | plan | no effect (+0.50) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-03.g1.b2.c1_aged-calm-decline-slides-further, 114-03.g1.b2.c2_aged-agitated-decline-rebounds, 114-03.g1.b2.c3_calm-decline-short-term-continuation; 7.g: 114-03.g1.b2.g1_choppy-slide-keeps-sliding | 1.08 | 13.6 |
+| 114-03.g2_young-decline-bounce-continues | 114-03_sharp-break-young-rebound | plan | inconclusive (+1.27) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g2.b1_young-decline-bounce-more-coins, 114-03.g2.b2_young-decline-bounce-five-days; 7.g: no ideas: Neither the falling state's age nor the 10-day rise grades the next 10 days in this data (F1–F4); the one regime contrast repeats long strategies already held in falling agitated markets (F5); and the other patterns are not stronger than chance across about 60 cells of offsets, ages, quintiles, weekdays and regimes (F6). | 1.19 | 13.9 |
 
 ## Consumption
-6 ideas, 5.51 USD, 60.9 minutes in all.
+8 ideas, 7.79 USD, 88.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.66 | 3.5 |
-| step4_backtest | 0.00 | 44.1 |
-| step5_verdict | 0.97 | 3.1 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 0.99 | 5.2 |
+| step4_backtest | 0.00 | 64.4 |
+| step5_verdict | 1.38 | 4.5 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.93 | 4.7 |
+| step7_7.g | 2.71 | 6.6 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 0.74 | 2.1 |
-| step7_7.c | 1.22 | 2.8 |
+| step7_7.b | 1.11 | 3.1 |
+| step7_7.c | 1.60 | 3.8 |

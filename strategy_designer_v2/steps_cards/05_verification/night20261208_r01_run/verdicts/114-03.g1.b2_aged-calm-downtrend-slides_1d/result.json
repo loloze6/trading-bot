@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return on forecast",
+    "value": 0.0009899636145342654,
+    "statistic": {
+      "name": "t with errors clustered by day",
+      "value": 0.49842512058139804
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 (and oldest-minus-youngest third < 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return, largest-|forecast| third minus smallest third",
+    "value": -0.011325061116899574,
+    "passed": true
+  },
+  "counts": {
+    "cases": 615,
+    "distinct days": 172
+  },
+  "decided_by": "Inconclusive: the slope's day-clustered t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.498 (below 1), 615 cases (30 needed).",
+  "reading": "Cases are bars at positions 0,10,20,... of each window with a non-zero forecast and a full 10-bar forward return inside the window, the coin's mean 10-bar return is taken on that same grid over all its windows, the slope is OLS with an intercept and a CR1 day-clustered t, the thirds split the cases sorted by |forecast| into three near-equal groups, and a shortfall of the minimum counts is reported as not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 6339,
+    "in_regime": 6339,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.498 (below 1), 615 cases (30 needed)",
+    "t_in_idea_direction": 0.49842512058139804,
+    "cases": 615
+  }
+}

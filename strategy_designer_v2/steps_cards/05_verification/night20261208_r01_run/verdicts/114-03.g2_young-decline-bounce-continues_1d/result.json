@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess forward return on forecast (falling regime, 10-bar grid)",
+    "value": 0.0013761562531416722,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.269579548372373
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting slope > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of excess forward return on fall_age post_pipeline_value",
+    "value": 0.001215895030928404,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 1059,
+    "distinct days": 236
+  },
+  "decided_by": "The main slope's t lies between -2 and 2.",
+  "reading": "The situation is graded, so a bar counts as the situation on its side when the close has been at least 20 bars under the 200-day mean (raw fall_age <= -20) and the forecast's sign equals the sign of the graded score (rise10 + fall_age + offset values after transforms)/3, a positive score being the long side; the grid is positions 0,10,20,... of each window, the drift is each coin's mean 10-bar grid return over all its windows, slopes are pooled OLS over all coins, and a minimum count not reached gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 11053,
+    "in_regime": 11053,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.270 (not below 1), 1059 cases (30 needed)",
+    "t_in_idea_direction": 1.269579548372373,
+    "cases": 1059
+  }
+}
