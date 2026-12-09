@@ -48,9 +48,8 @@ falling-market ideas means "no effect large enough" or "no fair trial".
 - **The test of the question:** falling (calm, agitated and plain together) against rising.
   - **(1) No fair trial** if the falling group's median chance is under 50 % **and** at least 15 points below the
     rising group's.
-  - **(2) Fair trial** if the falling group's median chance is at least 50 % **or** within 15 points of the rising
-    group's... and not (1): precisely, (2) if the gap (rising minus falling) is under 15 points and falling's median is
-    at least 50 %.
+  - **(2) Fair trial** if the gap (rising minus falling) is under 15 points **and** the falling group's median chance
+    is at least 50 %.
   - **(3) Mixed** otherwise (for example a 15-point gap but falling above 50 %, or both low), or when long and short,
     or the two data uses, give different outcomes by the same rule.
 - **Secondary:** the same table long and short apart, and before / from data use 2 apart, where a group holds at
