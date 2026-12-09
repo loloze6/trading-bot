@@ -10,3 +10,4 @@
 114-02.g1.b2_turn-of-month-sharp-fall-rebound_1d: plan (fit: adapted) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
 114-02.g1_rising-agitated-sharp-fall-rebound_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
 114-02_month-start-volume-lifts-price_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
+117-01_heavy-volume-low-close-rebound_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]

@@ -15,20 +15,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-02.g1.b1_sharp-fall-rebound-more-coins | 114-02.g1_rising-agitated-sharp-fall-rebound | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 114-02.g1.b1.b1_sharp-fall-rebound-all-coins, 114-02.g1.b1.b2_sharp-fall-rebound-rising-market; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.07 | 10.9 |
 | 114-02.g1.b2_turn-of-month-sharp-fall-rebound | 114-02.g1_rising-agitated-sharp-fall-rebound | plan | no effect (-0.43) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-02.g1.b2.c1_month-turn-fall-rebound-three-days; 7.g: 0 ideas, 3 discoveries (2 explorations) | 1.18 | 11.0 |
 | 114-02.b1.b1.b1_month-end-volume-more-coins | 114-02.b1.b1_heavy-month-end-volume-4-day-rise | plan | inconclusive (+1.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. Days around the month's turn earn no more than other days (F3) and trade on lighter volume, not heavier (F4). The idea's volume grading shows no slope (F2) in any year or regime (F5). The test already used every coin and fold available, so more data cannot sharpen it. The one clear grading at month end (F6) is a momentum effect off the theme, not shown to belong to the month's turn.; 7.g: 114-02.b1.b1.b1.g1_agitated-sharp-fall-next-day-rebound | 1.11 | 11.5 |
+| 114-02.g1.b1.b2_sharp-fall-rebound-rising-market | 114-02.g1.b1_sharp-fall-rebound-more-coins | plan | inconclusive (+1.75) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 114-02.g1.b1.b2.b1_sharp-fall-rebound-more-coins; 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.97 | 11.2 |
+| 117-01_heavy-volume-low-close-rebound | - | plan | confirmed (+2.82) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.d: 117-01.d1_extreme-forced-selling-two-day-rebound, 117-01.d2_rising-market-forced-selling-rebound, 117-01.d3_choppy-market-forced-selling-rebound; 7.g: 117-01.g1_extreme-forced-selling-two-day-rebound, 117-01.g2_rising-agitated-forced-selling-rebound, 117-01.g3_heavy-volume-sharp-fall-rebound | 1.27 | 11.9 |
 
 ## Consumption
-11 ideas, 13.11 USD, 122.5 minutes in all.
+13 ideas, 15.36 USD, 145.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.56 | 5.8 |
-| step4_backtest | 0.00 | 90.8 |
-| step5_verdict | 2.29 | 6.9 |
-| step6_check | 0.00 | 0.3 |
+| step3_plan | 3.74 | 6.5 |
+| step4_backtest | 0.00 | 107.6 |
+| step5_verdict | 2.66 | 8.0 |
+| step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.85 | 9.4 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 0.45 | 1.2 |
+| step7_7.g | 4.74 | 11.7 |
+| step7_7.d | 0.57 | 1.3 |
+| step7_7.c | 0.45 | 1.3 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 2.95 | 7.7 |
+| step7_7.b | 3.19 | 8.3 |
+| similarity_check | 0.00 | 0.1 |

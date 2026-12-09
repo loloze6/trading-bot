@@ -76,7 +76,6 @@ An idea's latest record counts once.
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | paying | loop20261203b_r09_run | 1d | 12 | 90ce0b19e | 2026-12-04T08:51:26 |
 | 103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | cbdc353f9 | 2026-12-04T09:57:53 |
 | 103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d | confirmed | loop20261203b_r10_run | 1d | 12 | df58ebab4 | 2026-12-04T09:04:17 |
-| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | paying | loop20261206_r04_run | 1d | 12 | e7eabad85 | 2026-12-07T05:10:32 |
 | 107-01.e1.e1_calm-rise-near-recent-high_1d | paying | loop20261206_r02_run | 1d | 12 | 1160b79d1 | 2026-12-07T02:37:32 |
 | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | paying | loop20261206_r02_run | 1d | 12 | a94a6bf88 | 2026-12-07T03:04:23 |
 | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | paying | loop20261206_r02_run | 1d | 12 | 595d6a578 | 2026-12-07T06:02:01 |
@@ -84,10 +83,12 @@ An idea's latest record counts once.
 | 107-03.e2_straight-climb-continues_1d | paying | loop20261206_r02_run | 1d | 12 | ea9d23379 | 2026-12-07T01:44:43 |
 | 110-02.e1_aged-ninety-day-high-clearance_1d | paying | loop20261206_r02_run | 1d | 12 | 1d3e57b6d | 2026-12-07T01:04:22 |
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | paying | loop20261206_r02_run | 1d | 12 | 501f25a25 | 2026-12-07T03:52:55 |
+| 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | paying | loop20261206_r04_run | 1d | 12 | e7eabad85 | 2026-12-07T05:10:32 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |
 | 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d | confirmed | night20261203_r01_run | 1d | 12 | ffe72817a | 2026-12-03T01:28:08 |
+| 117-01_heavy-volume-low-close-rebound_1d | confirmed | night20261208_r03_run | 1d | 12 | 672e59d08 | 2026-12-09T01:41:02 |
 | 018-06_hourly-plunge-multiday-continuation.b1_hourly-plunge-two-day-rebound.b1_hourly-plunge-rebound-19-coins_1h | confirmed | night3_1h_run | 1h | 19 | a0eaa494f | 2026-11-21T01:56:41 |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e1_weekly-momentum-three-day-continuation_4h | confirmed | night3_4h_run | 4h | 19 | 1172c9814 | 2026-11-21T01:06:54 |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e2_breakout-in-falling-week-fails_4h | confirmed | night3_4h_run | 4h | 19 | 6a34a7710 | 2026-11-21T01:15:49 |

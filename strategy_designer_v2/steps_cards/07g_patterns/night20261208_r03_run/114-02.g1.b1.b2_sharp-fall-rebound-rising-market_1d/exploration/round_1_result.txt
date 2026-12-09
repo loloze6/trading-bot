@@ -1,0 +1,105 @@
+## nextday_ex_by_z_all
+                  mean         t       n
+zb                                      
+(-inf, -2.0]  0.016292  1.812240   161.0
+(-2.0, -1.0]  0.011700  1.493433   617.0
+(-1.0, -0.3]  0.001416  0.562942  1465.0
+(-0.3, 0.3]  -0.002617 -1.289078  1904.0
+(0.3, 1.0]   -0.003100 -1.624907  1431.0
+(1.0, 2.0]   -0.003090 -1.080862   715.0
+(2.0, inf]    0.012090  1.792669   260.0
+
+## by_regime
+                 reg       case      mean         t     n
+0    choppy agitated  fall z<-1  0.011406  1.172274    33
+1    choppy agitated   rise z>1 -0.000400 -0.045355    53
+2    choppy agitated        all  0.003306  0.805007   358
+3        choppy calm  fall z<-1 -0.006559 -0.594174    66
+4        choppy calm   rise z>1 -0.004148 -0.602206    79
+5        choppy calm        all -0.003115 -1.150517   544
+6     choppy unknown  fall z<-1  0.015830  1.087220    78
+7     choppy unknown   rise z>1 -0.012816 -1.525014    78
+8     choppy unknown        all -0.003261 -0.616823   523
+9   falling agitated  fall z<-1  0.017742  1.534920    34
+10  falling agitated   rise z>1 -0.003350 -0.406003    58
+11  falling agitated        all  0.004968  1.517373   411
+12      falling calm  fall z<-1  0.003696  0.546775   111
+13      falling calm   rise z>1 -0.004035 -0.754240    90
+14      falling calm        all -0.005116 -2.381647   829
+15   falling unknown  fall z<-1 -0.005468 -0.757164    94
+16   falling unknown   rise z>1  0.007057  0.907928   103
+17   falling unknown        all -0.000889 -0.366988   768
+18   rising agitated  fall z<-1  0.013881  2.333633   141
+19   rising agitated   rise z>1  0.010159  1.131264   203
+20   rising agitated        all  0.003057  1.078326  1213
+21       rising calm  fall z<-1  0.014913  2.546149    94
+22       rising calm   rise z>1  0.003605  0.561131   139
+23       rising calm        all -0.000407 -0.170082   761
+24    rising unknown  fall z<-1  0.037835  1.187694   127
+25    rising unknown   rise z>1 -0.002616 -0.532277   172
+26    rising unknown        all  0.004479  1.036147  1146
+
+## by_regime_3d
+                 reg       case      mean         t   n
+0    choppy agitated  fall z<-1  0.015541  0.309380  11
+1    choppy agitated   rise z>1 -0.003777 -0.203769  19
+2        choppy calm  fall z<-1  0.000640  0.030535  24
+3        choppy calm   rise z>1 -0.013955 -1.009348  26
+4     choppy unknown  fall z<-1  0.051428  1.744565  24
+5     choppy unknown   rise z>1 -0.044874 -1.561060  30
+6   falling agitated  fall z<-1  0.018966  0.884331  14
+7   falling agitated   rise z>1  0.008254  0.486182  20
+8       falling calm  fall z<-1 -0.024594 -1.389491  36
+9       falling calm   rise z>1 -0.005128 -0.406078  29
+10   falling unknown  fall z<-1 -0.001191 -0.062850  32
+11   falling unknown   rise z>1  0.009907  0.336117  35
+12   rising agitated  fall z<-1  0.016825  0.671048  38
+13   rising agitated   rise z>1  0.055633  1.135442  67
+14       rising calm  fall z<-1  0.018139  0.895681  33
+15       rising calm   rise z>1  0.003314  0.245536  53
+16    rising unknown  fall z<-1 -0.027539 -1.547879  38
+17    rising unknown   rise z>1  0.012504  0.736194  48
+
+## turn_of_month_sameday
+      tom      mean         t     n  logvol_rel
+0   d4-10 -0.001428 -0.522337  1820   -0.035754
+1  first3  0.006077  1.570128   715   -0.075119
+2    last  0.006792  1.342942   260   -0.080685
+3   other -0.000694 -0.337885  5058    0.041954
+
+## weekday_sameday
+   wd      mean         t     n
+0   0 -0.003700 -0.893546  1126
+1   1 -0.002954 -0.847467  1119
+2   2  0.002554  0.557423  1116
+3   3 -0.000536 -0.092173  1133
+4   4  0.002608  0.719316  1120
+5   5  0.002575  0.912067  1116
+6   6 -0.000504 -0.187144  1123
+
+## rising_fall_hi_vol
+(np.float64(0.015487466619222888), np.float64(2.184724967660639), 164)
+
+## rising_fall_lo_vol
+(np.float64(0.002530348226052801), np.float64(0.48413344554455623), 164)
+
+## rising_fall_terciles_by_ag
+         ag  tercile      mean         t    n
+0  agitated     deep  0.010464  2.029732  194
+1  agitated      mid  0.003167  0.530875  193
+2  agitated  shallow -0.003393 -0.712992  194
+3      calm     deep  0.013167  2.417598  118
+4      calm      mid -0.009598 -1.797184  114
+5      calm  shallow  0.001091  0.252564  117
+6   unknown     deep  0.029301  1.336149  193
+7   unknown      mid -0.000462 -0.081385  190
+8   unknown  shallow  0.004168  0.787001  192
+
+## rising_fall_by_year
+   year      mean         t    n
+0  2016 -0.022400 -0.764502   13
+1  2017  0.027737  1.750821   32
+2  2018 -0.000078 -0.002802   19
+3  2019  0.009562  0.849381   38
+4  2020  0.012211  1.645047  128
+5  2021  0.042749  1.349790  132

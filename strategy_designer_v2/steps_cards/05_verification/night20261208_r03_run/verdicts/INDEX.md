@@ -10,3 +10,4 @@
 114-02.g1.b2_turn-of-month-sharp-fall-rebound_1d: no effect (fit: adapted) [main: -0.00365701; day-clustered t of the weighted mean -0.426843; cases 221, distinct days 109]
 114-02.g1_rising-agitated-sharp-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00303832; t of the weighted mean, cases summed per day 1.06914; in-regime fall days (cases) 1929, distinct days 911]
 114-02_month-start-volume-lifts-price_1d: inconclusive (fit: exact) [main: 0.000707324; slope t, cases summed per date 1.26851; first-of-month cases 924, distinct dates 124]
+117-01_heavy-volume-low-close-rebound_1d: confirmed (fit: exact) [main: 0.000409678; t (day-clustered SE) 2.81724; down-day cases 14498, top fifth cases 2900, days of cases (clusters) 2934]
