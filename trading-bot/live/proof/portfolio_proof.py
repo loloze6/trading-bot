@@ -184,7 +184,8 @@ def p1_replay(run_dir, portfolio):
                 ours, theirs = _without_balances(ours[:-1]), _without_balances(theirs[:-1])
             first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
                          None if len(ours) == len(theirs) else min(len(ours), len(theirs)))
-            rows.append({"window": "mock", "strategy": name, "coin": coin, "running": running, "bars": len(ours),
+            rows.append({"window": "mock", "session": s.name, "strategy": name, "coin": coin, "running": running,
+                         "bars": len(ours),
                          "engine_bars": len(theirs), "identical": ours == theirs,
                          "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
                                                                          "engine": theirs[first][:200] if first < len(theirs) else None}})

@@ -108,6 +108,15 @@ def alerts(run_dir):
     doc = json.loads(path.read_text(encoding="utf-8"))
     for key, name in (("broken", "Broken"), ("high_exposure", "High exposure")):
         line(name, "; ".join(doc.get(key) or []) or f"none (at {doc.get('hour')})")
+    proof = run_dir / "alerts_proof.json"
+    if not proof.is_file():
+        line("Replay proof", "never run yet (every day at 00:20 UTC: trading-bot-proof.timer)")
+        return
+    p = json.loads(proof.read_text(encoding="utf-8"))
+    n = p.get("differs_count", 0)
+    verdict = f"{n} records DIFFER (broken)" if n else "identical"
+    line("Replay proof", f"{p.get('checked_utc', '?')[:16]} UTC: {p.get('identical')} of {p.get('records')} records "
+                         f"identical; {verdict}; sessions {', '.join(p.get('sessions') or []) or 'none changed'}")
 
 
 def errors(log_file):

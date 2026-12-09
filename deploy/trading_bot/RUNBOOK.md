@@ -216,8 +216,9 @@ email on):
 - "fall 40 %": it goes down when **the safety stop acts**. Add it at the end of the same line: `,0.40=` and its URL.
 - "broken" and "high exposure": a new line in the same file (no quotes, no spaces):
   `HC_ALERTS=broken=https://hc-ping.com/...,high_exposure=https://hc-ping.com/...`. Empty: none.
-  *Broken*: a position still open after a stop (Kraken refused the closing orders 4 times), or the positions far from
-  the bot's targets for 2 hours in a row. *High exposure*: the cap acted (the strategies wanted more than 3 times the
+  *Broken*: a position still open after a stop (Kraken refused the closing orders 4 times), the positions far from
+  the bot's targets for 2 hours in a row, or a decision different from the engine in the daily replay proof (every
+  day at 00:20 UTC, by itself). *High exposure*: the cap acted (the strategies wanted more than 3 times the
   account; the bot shrank its positions and goes on).
 Check that the line is there without showing its URLs: `sudo grep -c '^HC_ALERTS=broken=' /etc/trading-bot/healthcheck.env` prints `1`.
 
@@ -400,6 +401,7 @@ Send the whole output to Claude 📤. What you look at yourself:
 | `Errors today` | 0 |
 | `Last alert signal` | less than 20 minutes ago |
 | `Broken`, `High exposure` | `none (at <the last hour>)` |
+| `Replay proof` | checked today at 00:20 UTC, `identical` |
 | `Reboot needed` | `no` (if `YES`: do not reboot during the run; tell Claude) |
 
 If the email "trading-bot is DOWN" arrives: log in (PC or phone), type `status`, send it to Claude. Nothing else is urgent: in

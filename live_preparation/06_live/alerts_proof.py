@@ -4,8 +4,9 @@ against a local HTTP server that records every request's path, on a fake bot fol
     python3 live_preparation/06_live/alerts_proof.py
 
 Expected: the liveness request (/live) whenever summary.md is fresh; then, per category in HC_ALERTS, /broken or
-/exposure for "success" (no reason listed), .../fail when alerts.json lists a reason; nothing for them when
-alerts.json is missing or old, or HC_ALERTS is empty; the fall alerts unchanged beside them (topic 70's own proof,
+/exposure for "success" (no reason listed), .../fail when an alerts file lists a reason (alerts.json, the bot's;
+alerts_proof.json, the daily replay proof's, counted for its own 25 hours); nothing for a category no recent file
+lists, or when HC_ALERTS is empty; the fall alerts unchanged beside them (topic 70's own proof,
 live_preparation/leverage_cap_proof/alerts_proof.py, gives its same result file)."""
 import http.server, json, os, subprocess, tempfile, threading, time
 from pathlib import Path
@@ -29,7 +30,8 @@ base = f"http://127.0.0.1:{srv.server_port}"
 ALERTS = f"broken={base}/broken,high_exposure={base}/exposure"
 
 
-def case(broken=(), exposure=(), alerts=ALERTS, file=True, age_min=0, fall=None, summary_age_min=0):
+def case(broken=(), exposure=(), alerts=ALERTS, file=True, age_min=0, fall=None, summary_age_min=0, proof=None,
+         proof_age_min=0):
     with tempfile.TemporaryDirectory() as d:
         run = Path(d) / "bot/live_runs/r"
         run.mkdir(parents=True)
@@ -41,6 +43,11 @@ def case(broken=(), exposure=(), alerts=ALERTS, file=True, age_min=0, fall=None,
             f = run / "alerts.json"
             f.write_text(json.dumps({"hour": "h", "broken": list(broken), "high_exposure": list(exposure)}))
             t = time.time() - age_min * 60
+            os.utime(f, (t, t))
+        if proof is not None:            # the daily replay proof's file: its own max age, 25 hours
+            f = run / "alerts_proof.json"
+            f.write_text(json.dumps({"hour": "h", "max_age_min": 1500, "broken": list(proof), "high_exposure": []}))
+            t = time.time() - proof_age_min * 60
             os.utime(f, (t, t))
         if fall is not None:
             (run / "fall.json").write_text(json.dumps({"hour": "h", "total": 1.0, "highest": 1.0, "fall": fall,
@@ -62,6 +69,14 @@ expected = {
              ["/live", "/broken/fail", "/exposure/fail"]),
     "the safety stop (fall 0.41) and broken": (case(broken=["x"], fall=0.41), ["/live", "/f40/fail", "/broken/fail", "/exposure"]),
     "no alerts.json": (case(file=False), ["/live"]),
+    "the daily proof differs, the bot's alerts clean": (case(proof=["replay: session_01 s BTCUSD differs from the engine"]),
+                                                        ["/live", "/broken/fail", "/exposure"]),
+    "the daily proof differs, 10 hours old (within its 25 h)": (case(proof=["replay: x"], proof_age_min=600),
+                                                                ["/live", "/broken/fail", "/exposure"]),
+    "the daily proof differs, 26 hours old (ignored)": (case(proof=["replay: x"], proof_age_min=1560),
+                                                        ["/live", "/broken", "/exposure"]),
+    "the daily proof identical": (case(proof=[]), ["/live", "/broken", "/exposure"]),
+    "only the daily proof's file (no alerts.json)": (case(file=False, proof=["replay: x"]), ["/live", "/broken/fail", "/exposure"]),
     "alerts.json 100 min old": (case(broken=["x"], age_min=100), ["/live"]),
     "HC_ALERTS empty": (case(broken=["x"], alerts=""), ["/live"]),
     "summary.md 100 min old (the bot silent)": (case(broken=["x"], summary_age_min=100), []),

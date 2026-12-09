@@ -104,10 +104,106 @@
   ],
   "said": [
    "signal sent (summary.md 0 min old)",
-   "no alerts.json for run r: no alert signal sent"
+   "broken: no recent alerts file lists it: no signal sent",
+   "high_exposure: no recent alerts file lists it: no signal sent"
   ],
   "expected": [
    "/live"
+  ],
+  "pass": true
+ },
+ "the daily proof differs, the bot's alerts clean": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (1 reasons): fail sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "the daily proof differs, 10 hours old (within its 25 h)": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (1 reasons): fail sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "the daily proof differs, 26 hours old (ignored)": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (0 reasons): success sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "the daily proof identical": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (0 reasons): success sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken",
+   "/exposure"
+  ],
+  "pass": true
+ },
+ "only the daily proof's file (no alerts.json)": {
+  "exit": 0,
+  "requests": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
+  ],
+  "said": [
+   "signal sent (summary.md 0 min old)",
+   "broken (1 reasons): fail sent",
+   "high_exposure (0 reasons): success sent"
+  ],
+  "expected": [
+   "/live",
+   "/broken/fail",
+   "/exposure"
   ],
   "pass": true
  },
@@ -118,7 +214,8 @@
   ],
   "said": [
    "signal sent (summary.md 0 min old)",
-   "alerts.json is older than 90 min: no alert signal sent"
+   "broken: no recent alerts file lists it: no signal sent",
+   "high_exposure: no recent alerts file lists it: no signal sent"
   ],
   "expected": [
    "/live"

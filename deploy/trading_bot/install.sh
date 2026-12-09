@@ -104,13 +104,17 @@ HC_ALERTS=
 EOT
 
 say "7/9 The systemd units"
-for u in trading-bot.service trading-bot-healthcheck.service trading-bot-healthcheck.timer; do
+for u in trading-bot.service trading-bot-healthcheck.service trading-bot-healthcheck.timer \
+         trading-bot-proof.service trading-bot-proof.timer; do
     install -m 0644 "$SRC/$u" "/etc/systemd/system/$u"
 done
 systemctl daemon-reload
 # The alert's timer runs from now on (it sends nothing while HC_URL is empty). The bot itself is NOT started or enabled
 # here: the operator does it after the key (RUNBOOK.md).
 systemctl enable --now trading-bot-healthcheck.timer
+# The daily replay proof (live_preparation/06_live.md): from now on, every day at 00:20 UTC; nothing to prove while no
+# run has started.
+systemctl enable --now trading-bot-proof.timer
 
 say "8/9 Firewall: everything in refused except SSH, everything out allowed"
 SSH_PORT="$(sshd -T 2>/dev/null | awk '$1 == "port" {print $2; exit}')"

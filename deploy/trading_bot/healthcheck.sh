@@ -12,8 +12,10 @@
 # signal is reported and does not stop the others. Nothing about the account leaves the host but "fail" or "success".
 #
 # The alerts *broken* and *high exposure* (live_preparation/06_live.md), the same way: for each category in HC_ALERTS,
-# the run's alerts.json (written every hour and at the stop by the bot) is read; "<address>/fail" when the category
-# lists a reason, "<address>" when it lists none. Sent under the same conditions as the fall signals.
+# the run's alerts files are read (alerts.json, written every hour and at the stop by the bot; alerts_proof.json,
+# written by the daily replay proof), each while younger than its own max_age_min (default MAX_AGE_MIN);
+# "<address>/fail" when one of them lists a reason for the category, "<address>" when none does. Sent under the same
+# conditions as the fall signals.
 #
 # Settings (from the service's EnvironmentFile; the variables after the first two exist so it can be tested off the host):
 #   RUN_NAME   the run's name                         (/etc/trading-bot/run.env)
@@ -100,23 +102,30 @@ fall_alerts() {
 }
 
 alerts() {
-    local file="$BOT_DIR/live_runs/$RUN_NAME/alerts.json"
     [ -n "$HC_ALERTS" ] || return 0
-    if [ ! -f "$file" ]; then
-        echo "no alerts.json for run $RUN_NAME: no alert signal sent"
-        return 0
-    fi
-    if [ $(( (now - $(stat -c %Y "$file")) / 60 )) -ge "$MAX_AGE_MIN" ]; then
-        echo "alerts.json is older than $MAX_AGE_MIN min: no alert signal sent"
-        return 0
-    fi
     local alert category url reasons
     for alert in ${HC_ALERTS//,/ }; do
         category="${alert%%=*}"
         url="${alert#*=}"
-        if ! reasons="$(python3 -c 'import json, sys; print(len(json.load(open(sys.argv[1]))[sys.argv[2]]))' \
-                "$file" "$category" 2>/dev/null)"; then
-            echo "$category: not in alerts.json: no signal sent"
+        # every alerts file of the run (alerts.json: the bot, every hour; alerts_proof.json: the daily replay proof),
+        # each counted while younger than its own max_age_min (default MAX_AGE_MIN): the reasons listed for the category
+        reasons="$(python3 - "$BOT_DIR/live_runs/$RUN_NAME" "$category" "$MAX_AGE_MIN" "$now" <<'PY'
+import json, os, sys
+from pathlib import Path
+run, category, default, now = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+n, read = 0, 0
+for f in sorted(run.glob("alerts*.json")):
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        continue
+    if (now - f.stat().st_mtime) / 60 < int(d.get("max_age_min", default)) and isinstance(d.get(category), list):
+        n, read = n + len(d[category]), read + 1
+print(n if read else "none")
+PY
+)"
+        if [ "$reasons" = "none" ]; then
+            echo "$category: no recent alerts file lists it: no signal sent"
             continue
         fi
         signal "$category ($reasons reasons)" "$url" "$([ "$reasons" -gt 0 ] && echo 1 || echo 0)"

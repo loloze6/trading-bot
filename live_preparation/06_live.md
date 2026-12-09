@@ -53,7 +53,7 @@ What the operator must be able to do, or be told, while the bot trades real mone
 | Category | Alert | What the bot does | Today |
 |---|---|---|---|
 | **Bot down** | no cycle for more than 90 min (liveness) | nothing: it is not running | exists (`04_hosting.md`, D7) |
-| **Broken** | a position still open after a stop and its retries (case 4); the positions far from the bot's targets for hours in a row. (A decision different from the replay, P1, is broken too: the daily proof shows it, no email) | already stopped; keeps trading | built (below) |
+| **Broken** | a position still open after a stop and its retries (case 4); the positions far from the bot's targets for hours in a row; a decision different from the engine in the daily replay proof (P1) | already stopped; keeps trading; keeps trading | built (below) |
 | **High exposure** | the cap acted (the strategies wanted more than 3 times the account) | keeps trading, shrunk | built (below). Liquidation close: no alert, no guard (case 6, below) |
 | **Big loss** | the fall reaches 20 %, then 30 %; the safety stop acted (40 % below the highest: closes everything, the run stops and cannot restart) | keeps trading; closes and stops | 20 % and 30 % exist (topic 70); the safety stop: a level 0.40 added to `HC_FALL_ALERTS` (no code) |
 
@@ -104,6 +104,23 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
   otherwise; healthchecks.io emails when a check goes down and when it comes back.
 - *Big loss:* the level 0.40 added to `HC_FALL_ALERTS`: it fails when the safety stop acts.
 
+**The daily replay proof** (the operator, 2026-12-09: "Go for both").
+- *What it is:* once a day, at 00:20 UTC (20 minutes after the 00:00 cycle, when no cycle writes), the host replays the
+  run's decisions through the backtest engine (P1, `live/proof/portfolio_proof.py`'s replay); a decision different from
+  the engine is *broken*: the broken email. Identical: no email; `status` shows the date and count of the last check.
+- *Which sessions:* every session of the run until a check finds it stopped and identical: the running session every
+  day, a session stopped since the last check once more, a session that differs every day (the alert stays until a
+  check finds it identical).
+- *How:* `trading-bot-proof.timer` runs `live/proof/daily.py live_runs/$RUN_NAME` as the bot's user, at the lowest
+  priority and the first the system stops if memory runs out (the bot never is). It works on a copy of those sessions
+  taken first (one consistent moment) and writes `alerts_proof.json` in the run folder: the format of `alerts.json`
+  plus the check's detail. The host reads every alerts file of the run, each while younger than its own
+  `max_age_min` (the bot's: 90 min; the proof's: 25 hours); a proof that has not run for 25 hours is ignored, and
+  `status` shows its date.
+- *Only P1 is alerted:* P1 is exact (the same code on the same candles: any difference is a fault). P2 (positions)
+  and P3 (return) depend on the market in `live` (fills, fees, funding): positions far from their targets already have
+  their hourly alert (*broken*), the return is read in the report (L6).
+
 **Case 6: no liquidation guard** (the operator's choice of option (a)).
 - *Why:* the cap keeps the positions at most 3 times the account; at ×3 the 40 % safety stop acts after a move of
   about 13 % against all positions, Kraken liquidates at about 28 % (EU maintenance 5 %: 1/3 − 5 %). The only gap is a
@@ -149,7 +166,7 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 | L3 | The switch to `live` on the host | the same service; `run.env` gets `MODE=live` and one explicit line `ORDERS=on` (absent: the bot cannot send); a small change of the unit and the runbook | to discuss |
 | L4 | What must be true before the first order | the host on master `ad66d1ecbf5` or later (P3 with the rounding), and on the merge of this stage's build; the trading key in place and `live_check` reading the account; the account flat (no manual position); the operator present. (No paper day on `v8_24coins`: the operator's decision, above) | partly decided |
 | L5 | The first hours | started by the operator at a chosen time, watched order by order: each order sent, accepted, filled at the intended size, any refusal; every position within half a step of its target | **decided** (2026-12-08) |
-| L6 | The daily check | `status` plus `run_report.py RUN --expected expected_range.json` (the stage 5 tool) once a day; the replay proof after the first day, then weekly; 2 minutes | to discuss |
+| L6 | The daily check | `status` plus `run_report.py RUN --expected expected_range.json` (the stage 5 tool) once a day; the replay proof runs by itself every day (its line in `status`; a difference sends the broken email); 2 minutes | the replay part **decided** (2026-12-09); the rest to discuss |
 | L7 | Stop by hand | any sign of *broken* (see the words): `systemctl stop` (a clean stop closes every position); a bad stretch: no action, the alerts and the safety stop are the limits | to discuss |
 | L8 | Changing what trades | a new portfolio only after its own final test and a 1-day `paper` on the host; the switch is a clean stop and a new run (`03_operations.md`, cases 6 and 7) | to discuss again with cases 1 and 2 below |
 | L9 | The end of "closely watched" | 4 weeks, then a review against the expected range: carry on as is, change the size, or stop | to discuss |
@@ -159,5 +176,6 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 |---|---|---|---|
 | 2026-12-08 | L1: 538 USD from the start | the operator | "538 from the start" |
 | 2026-12-08 | The six cases above, their needs, all before live; the alerts in four categories; the cap stays (shrinks and keeps trading), a stop only when liquidation is close | the operator | "Agree on needs 1, 2, 3, 5, all before live"; on the cap: "Hard stop is loosing money due to fees. So no"; on liquidation: "having a hard stop from a liquidation risk close" |
+| 2026-12-09 | The daily replay proof, automatic, a P1 difference sends the broken email; the stage 6 build merged into master | the operator, in the design session | "Go for both" |
 | 2026-12-08 | The answers to the cases: stop and keep (one command, for a planned change only; a normal stop, a reboot, a crash and the safety stop close as today); case 4: 3 retries 30 s apart, stop limit 300 s; case 5: records written as they decide; the alerts *broken* and *high exposure*, the 0.40 level for the safety stop; no liquidation guard (stop orders at Kraken: a topic, later); L2 and L5 | the operator, in the design session | "Agree, go for all"; on resume: "what would be the difference with a simple stop bot and keep positions followed by standard bot change, followed by a start" (no replay) |
 | 2026-12-08 | Stage 5 is the rehearsal; no mock on the host and no paper day on `v8_24coins` before live | the operator, in the design session | "Go for all": what a paper day would check is covered (the 24 coins' candles and decisions by the rehearsal, the host by stage 4's 300 of 300); the unknown left is the orders, which only live tests |

@@ -727,3 +727,45 @@ def test_a_mark_left_by_a_stop_during_the_warm_up_is_not_carried_over(tmp_path):
     (run.run_dir / KEEP).touch()
     run.launch()
     assert not (run.run_dir / KEEP).exists()
+
+
+# ---- the daily replay proof (live_preparation/06_live.md): a decision changed by hand is broken ---------------------
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_the_daily_replay_proof_alerts_a_changed_decision_and_keeps_it(tmp_path):
+    from live.portfolio_paper import PaperRun
+    from live.proof import daily
+    clock = Clock("2025-05-20 14:20:07")
+    run = PaperRun(_three_strategies(tmp_path), "paper", ClockedKraken(clock),
+                   lambda: {"total": 10_000.0, "positions": {"BTCUSD": 0.0, "ETHUSD": 0.0}},
+                   {"BTCUSD": 0.0001, "ETHUSD": 0.001}, clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+    _cycles(run, clock, 24 * 3)
+    before = {p: p.read_bytes() for p in run.run_dir.rglob("*") if p.is_file()}
+    assert daily.main(run.run_dir)                                     # running, unchanged: identical, no alert
+    first = json.loads((run.run_dir / "alerts_proof.json").read_text())
+    assert first["broken"] == [] and first["sessions"] == ["session_01"] and first["identical"] == first["records"] == 6
+    assert first["max_age_min"] == 1500
+    after = {p: p.read_bytes() for p in run.run_dir.rglob("*") if p.is_file() and p.name != "alerts_proof.json"}
+    assert after == before                                             # it changes no file of the run
+    run.stop()
+    rec = sorted((run.dir / "records").glob("092-01*/ETHUSD/record.csv"))[0]
+    lines = rec.read_text().splitlines()
+    head = lines[0].split(",")
+    row = lines[3].split(",")
+    i = head.index("forecast")
+    row[i] = str(float(row[i] or 0) + 1.0)                             # one decision changed by hand
+    rec.write_text("\n".join(lines[:3] + [",".join(row)] + lines[4:]) + "\n")
+    assert not daily.main(run.run_dir)                                 # stopped since the last check: proven again
+    second = json.loads((run.run_dir / "alerts_proof.json").read_text())
+    assert second["broken"] == [f"replay: session_01 {rec.parent.parent.name} ETHUSD differs from the engine"]
+    assert second["identical"] == 5 and second["records"] == 6
+    assert not daily.main(run.run_dir)                                 # nothing changed since: the difference stays
+    third = json.loads((run.run_dir / "alerts_proof.json").read_text())
+    assert third["broken"] == second["broken"] and third["sessions"] == ["session_01"]
+    rec.write_text("\n".join(lines) + "\n")                            # put back: identical again, the alert ends
+    assert daily.main(run.run_dir)
+    fourth = json.loads((run.run_dir / "alerts_proof.json").read_text())
+    assert fourth["broken"] == []
+    assert daily.main(run.run_dir)                                     # a stopped session already proven: not again
+    assert json.loads((run.run_dir / "alerts_proof.json").read_text())["sessions"] == []
