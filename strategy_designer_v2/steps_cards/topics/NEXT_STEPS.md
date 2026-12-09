@@ -7,7 +7,7 @@ the next action. A step found by a run or an analysis is added with its source. 
 (git keeps them). Amended 2026-11-27 after night 9's review (M1 to M7, `runs/NIGHT9_RUN.md`, topic 47).
 
 Brought up to date 2026-12-06 (the operator: "next step table list should be brought up to date"): lines A28, C6, C7, E25 to E28, F4 to F6; the "now" line.
-Cleaned twice on 2026-12-07 (the operator: "Cleaning up the table - go"; "F7 delete"; "Go for cleaning"). Second pass: 16 lines finished or overtaken removed (A1, A4, A12, A13, A22, A25, B23, B24, B26, C1, E11, E13, E16, E23, the night's two open rows), 18 research-direction lines moved to topic 68. First pass: finished lines removed (DONE, closed, stopped, withdrawn: 44 in sections A to E and the night's table; F0 to F3, F6, F8 done or overtaken by `live_preparation/`; F7 deleted by the operator); the "Done" section dropped; the order replaced by "Now, in order"; the topic lists brought up to date. Git keeps every removed line; each finished line's reasons stay in its run file or topic card.
+Cleaned on 2026-12-09 (the operator: "Go for table clean up"): the live lines F4, F5, F10, F11 done and removed; the "now" order rewritten (the step back first); E28 named, E30 added; topic 69 closed. Cleaned twice on 2026-12-07 (the operator: "Cleaning up the table - go"; "F7 delete"; "Go for cleaning"). Second pass: 16 lines finished or overtaken removed (A1, A4, A12, A13, A22, A25, B23, B24, B26, C1, E11, E13, E16, E23, the night's two open rows), 18 research-direction lines moved to topic 68. First pass: finished lines removed (DONE, closed, stopped, withdrawn: 44 in sections A to E and the night's table; F0 to F3, F6, F8 done or overtaken by `live_preparation/`; F7 deleted by the operator); the "Done" section dropped; the order replaced by "Now, in order"; the topic lists brought up to date. Git keeps every removed line; each finished line's reasons stay in its run file or topic card.
 
 **The aim:** strategies that earn on years the research never used, combined so that together they earn more for
 their risk than any one alone.
@@ -23,14 +23,16 @@ their risk than any one alone.
 | **PARKED** | kept, not now; the line says when to reopen |
 | **DONE** | finished; removed at the next clean-up (git keeps it) |
 
-## Now, in order (the designer, 2026-12-07; the operator decides)
+## Now, in order (the designer, 2026-12-09; the operator decides)
 | Order | Line | Why |
 |---|---|---|
-| 1 | F4: the coins the live bot trades: the operator's choice of the list (the replay done) | the traded portfolio first |
-| 2 | Stage 6 before live (the operator, 2026-12-08): the hosting session builds cases 4 (retries) and 5 (hourly record), the alerts, the "stop and keep the positions" command; no liquidation guard, no replay; the trading key; then live with `v8_24coins` at 538 USD, the first hours watched | the live start |
-| 3 | F5: the money given to the bot | after the coins |
-| 4 | E29 / topic 68: the research's step back, before the loop is restarted (v8 is weak in 2025-26 in the final test and in the coin backtest) | the research feeds the next version |
-| 5 | The coin-choice tool on the backtest's cost override (`run_protocol.py --cost-model-override`, merged into master `ba14d934645`, the operator, 2026-12-07): switched the next time the tool runs, its proof a rerun of one list (2.5 to 5 h) | today's results stand: the tool's own charge matched the engine's within 1.3 % |
+| 1 | E29 / topic 68: the research's step back, a logical analysis first (the operator, 2026-12-09: "a deep logical thinking before, and assumptions of explanation", not a brute-force measure) | the portfolio has not changed since v18 (4 versions, 3 nights); v8, now live, is flat in 2025-26 |
+| 2 | E28: the critical alert is on `claude-agent-sdk` | pinned only in `strategy-research/config/requirements-mac.txt` (the earlier campaign); the live bot does not use it |
+| 3 | E30: the night's 5 built components into master | the operator's go |
+| 4 | T71: the coin ranking (remove, enhance or use it) | parked until the live start (2026-12-09) |
+| 5 | The coin-choice tool on the backtest's cost override (`run_protocol.py --cost-model-override`, master `ba14d934645`): switched the next time the tool runs, its proof a rerun of one list (2.5 to 5 h) | today's results stand: the tool's own charge matched the engine's within 1.3 % |
+
+The live bot: `live_preparation/06_live.md` (stage 6; first live order 2026-12-09), its own session.
 
 ## A, B, C. The portfolio, the search, trust
 No open line (cleaned 2026-12-07, the operator: "Go for cleaning"). The finished ones are in git; the research-direction
@@ -46,17 +48,14 @@ questions (A5 to A7, A24, B2.2, B3, B8, B9, B21, B25, B27, C2 to C5, E14, E15, E
 | E8 (9) | A clean repository | Delete the merged branches | The designer's delete is refused | **DECIDE** | the operator, on GitHub's branches page: `f9-forecast-scale-s1` to `s3`, `final-coins-data`; once merged and no longer needed: `f9-forecast-scale`, `f4-coin-ranking`, `f4-live-backtest`, `live-stop-cap-writer`, `f10-leverage` (refused from the sessions) |
 | E9 (6, 7, 3i, T37) | Simpler and faster runs | One Python environment for every step; a faster step 5; a smaller register (the rebuild took 38 min); jobs past the 2-hour limit | — | **PARKED** | reopen when one blocks a run |
 | E29 (new, 2026-12-07; [topic 68](68_the-research-direction.md)) | The research looks where the portfolio is weak, by rules and measures that fit the objective | Extended by the operator (2026-12-07): a step back on the last nights, the improvements made and their measured impact, which decisions are mechanical or agentic and on which measure, from the objective and v8's weak points (topic 68); first idea: target the coin-days where the portfolio is idle | loop20261206 stopped by its rule (E27); topic 66: few strategies hold at once (2 of 15) | **OPEN** | the designer: the step back and a proposal |
-| E28 (new, 2026-12-06) | No known flaw in the bot's libraries | GitHub reports 1 critical Dependabot alert on master: read which library, propose the update with its proof | the push messages since 2026-12-05 | **to check** | the designer |
+| E28 (new, 2026-12-06) | No known flaw in the bot's libraries | The critical Dependabot alert is on `claude-agent-sdk` (the operator, 2026-12-09): pinned (0.2.180) only in `strategy-research/config/requirements-mac.txt`, the earlier campaign's Mac file; not in `trading-bot/requirements.txt`, not imported by the live bot or `deploy/` | the push messages since 2026-12-05; the alert page (the designer's access refused, 403) | **to decide** | the designer proposes: raise the pin to the patched version, or remove the file's pin (its code no longer runs, CLAUDE.md) |
+| E30 (new, 2026-12-09) | Components built by a run reach master | RiseTimesBelowAverageRunYouth, EfficiencyWeightedReturn, DayOfMonth, DaysToMonthEnd, SameWeekdayVolumeRatio: built by night20261208's runs under the standing go, on the working branch, build records in `components/builds/` | `runs/NIGHT_20261208_RUN.md` | **GO?** | the operator's go, then the designer merges with the build records |
 
 ## F. Toward live
-Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the repository's root), one card per stage; the rows below are the open questions it raised.
+Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the repository's root), one card per stage. F4 (the coins: the 24 tested, topic 69), F5 (the money: 538 USD, accepted fall 40 %), F10 (leverage: built, on the host) and F11 (units: a reading, not a cut) are done (2026-12-09 clean-up; git keeps them).
 | # | Business objective | Topic | Status | Next action |
 |---|---|---|---|---|
-| F4 (new, 2026-12-06; the operator's next topic; [topic 69](69_choosing-the-coins.md)) | The first live bot trades coins whose live data serves its strategies | The coin choice, stage 6 of `live_preparation/00_plan.md`; inputs: the final test, each coin's live history (FET: Kraken futures' hourly candles have a hole of 3,329 hours, 2024-07-12 23:00 to 2024-11-28 17:00, measured by the stage 4 session; the research's spot file has none: FET left out of the paper run, master `4f47eb71fa5`); the question in [topic 65](65_coin-eligibility-live-history.md) (on `live-prep-hosting`), costs (evidence: the paper run refused 3 times on FET) | **DECIDE** (2026-12-07): the coin-choice mechanism built and replayed (`live_preparation/coin_choice.md`, `runs/COIN_CHOICE_REPLAY_RUN.md`, merged into the working branch): after measured costs, top 12 / 20 / 25 Sharpe 1.20 / 1.75 / 1.89 at 100 USD; from 2022 top 25 1.50 against the final test's 1.54: the number of coins and the costs matter, the choice of coins little | decided 2026-12-08 (the operator, "A, keep 40%"): the 24 tested coins (topic 69), accepted fall 40 %; account about 538 USD. Next: the designer builds the live portfolio file, then stage 5 (the mock, designed in the designer's session) |
-| F5 (new, 2026-12-06; the operator) | The money given to the bot is set by a definition, not a guess | The sizing: the mechanism exists (`live_preparation/03_size.md`: one number multiplies every position); to define: the account, the worst fall accepted, the size that follows (v8 at a 20 % worst fall: ×2.69 on today's records) | **to write** (after F4) | the designer with the operator |
 | F9 (new, 2026-12-07; side question, parked) | A strategy's forecast scale is the standard one | 074-01 (a block target 2.5, then 10) and 092-01 (target 1) scale their forecast differently from the other 13 (target 10): why, and should they | **MERGED** into the working branch (2026-12-07; its engine option, rejected, left out); `--scale measured` off by default | switched on when the research restarts (after topic 68) |
-| F10 (new, 2026-12-07; topic 70) | Leverage used by a structure, not by accident | Measured (topic 70): ×0.34 on average, ×2.18 at the worst hour, liquidation far (−45 % against every position at once at that hour); every fall in 10 years came back (deepest 28 %). Decided (the operator, 2026-12-07): email alerts at 20 % and 30 % of fall, the safety stop at 40 %, a cap at ×3. Built and proven on `f10-leverage` (topic 70): the cap (`max_leverage`), `fall.json`, the fall alerts (`healthcheck.sh`), `stop_fall` 0.4 and `max_leverage` 3 in `v8_20coins_sized` | **MERGED** into master (`0e342c53b82`, the operator) | the operator, on the host (RUNBOOK 1.9): the two checks at healthchecks.io, `HC_FALL_ALERTS`, a new run. Open: Kraken's default margin mode (cross) to confirm in its documentation. Margin mode: **cross**, read on the account (the hosting session, 2026-12-07). `portfolio_from_research.py` writes `stop_fall` and `max_leverage`: merged into master `2ab53c58ed2` (the operator) |
-| F11 (new, 2026-12-07; topic 66) | A coin's live result follows its backtest | The coin rule's second step: a coin traded only if its normal position holds at least 3 Kraken units at the account (the drift then under about 12 %); with F4's first step | **REVISED** (2026-12-07): in the first live backtest, rounding cost nothing at portfolio level (+0.01 Sharpe) with 7 of 11 coins under 3 units; units become a reading computed from each list's own sizing, not a cut (topic 69) | the operator: the account, with F4's replay |
 
 ## Open topic cards, no step yet (PARKED)
 | # | Topic | Where |
@@ -79,8 +78,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T56 | [Choppy markets, why no strategy pays](56_choppy-markets-why-no-strategy-pays.md) | the search (line C3) |
 | T67 | [Forecast range analysis, and progressive entry against allocation steps](67_do-weak-forecasts-pay.md) | measured 2026-12-07 (allocation steps: no gain); the designer's proposals (a read-out per version; follow-ups to topic 68) await the operator |
 | T68 | [The research direction](68_the-research-direction.md) | line E29 |
-| T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking, after the live start |
-| T69 | [Choosing the coins](69_choosing-the-coins.md) | line F4 |
+| T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; reopens now (live start 2026-12-09) |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
 | # | Topic | Status |
@@ -115,4 +113,5 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | 63 | [A book admitted or dropped by the sign of a tiny return](63_admitted-by-the-sign-of-a-tiny-return.md) | decided 2026-12-06 (rule 2 on evidence, t ≤ −2) |
 | 64 | [Merging the index files record by record](64_merging-index-files-record-by-record.md) | built 2026-12-06 (night_merge rule 9) |
 | 66 | [Sizing a coin's money](66_sizing-a-coin-s-money.md) | closed 2026-12-07 (`common/sizing.md`) |
+| 69 | [Choosing the coins](69_choosing-the-coins.md) | decided 2026-12-08 (the 24 tested coins, accepted fall 40 %) |
 | 70 | [Structuring leverage](70_structuring-leverage.md) | built and merged 2026-12-07 (`common/leverage.md`); on the host: line F10 |
