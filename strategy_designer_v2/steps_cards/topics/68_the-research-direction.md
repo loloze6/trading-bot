@@ -105,3 +105,13 @@ The admission rules (tested three times) are not the fault: they can only choose
   carry, value, volatility, relative value, event. The portfolio's 17 strategies sit in the same corner (own past 17 of
   17; price, volume, calendar only). The operator's check, "test the effect on the portfolio of a new variety of idea",
   matches topic 61's proposed 16-run test (about 480 USD), never run.
+
+**The operator's rule for any fix (2026-12-09):** no hard-coded rule in the engine. An exit when a move is done or given
+back (reason 5, topic 35), or a lower exposure in a falling market (reason 10), is a **component of a strategy**, found by
+the research, that changes the forecast and so lowers or closes the position, weighted with the other strategies.
+**The judge (reason 10):** the measure "what a strategy adds to the portfolio's return at the accepted fall" is step 6's
+**Calmar** (yearly return ÷ deepest fall), read on the portfolio with and without the strategy instead of on the strategy
+alone (the operator: "isn't it the exact idea reflected by one of the criteria"). Measures launched: reason 5
+(`runs/MOVE_KEPT_RUN.md`, branch `measure-move-kept`), reason 6 (`runs/FALLING_POWER_RUN.md`, branch
+`measure-falling-power`); the expiry test: `runs/EXPIRY_17_RUN.md` (branch `test-expiry-17`): weakening in falling
+markets only (16 of 17, p 0.0003; old coins only 14 of 17, p 0.013), not in rising ones.
