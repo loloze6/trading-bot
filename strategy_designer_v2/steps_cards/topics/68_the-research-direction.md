@@ -115,3 +115,19 @@ alone (the operator: "isn't it the exact idea reflected by one of the criteria")
 (`runs/MOVE_KEPT_RUN.md`, branch `measure-move-kept`), reason 6 (`runs/FALLING_POWER_RUN.md`, branch
 `measure-falling-power`); the expiry test: `runs/EXPIRY_17_RUN.md` (branch `test-expiry-17`): weakening in falling
 markets only (16 of 17, p 0.0003; old coins only 14 of 17, p 0.013), not in rising ones.
+
+**The three measures (2026-12-09, branches `measure-falling-power`, `measure-move-kept`, `measure-worst-falls`; each
+card's outcomes committed before its numbers).**
+- *Reason 6 (`runs/FALLING_POWER_RUN.md`):* outcome 2, falling-market ideas had a fair trial (falling is 45 % of coin-days;
+  median chance 52 % at a typical real effect); from data use 2, 100 of 142 falling verdicts are "no effect": a measured
+  absence. Wider: every regime-limited idea has a low chance (rising 32 %, choppy 31 %, against 88 % with no regime).
+- *Reason 5 (`runs/MOVE_KEPT_RUN.md`):* mixed; against a random entry (same coin, side, window, bars held), the weakening
+  in falling markets is at the entry: from 2022, in down windows, the strategies' best gain is no better than random
+  (above it for 16 of 21 strategy-sides before 2022, 10 of 21 from 2022). The exit is not the main fault, except daily
+  long trades of 3 bars or more in down windows (best close 5.96 % against 4.69 % random, then -1.04 % kept). No typical
+  peak bar: a time horizon would not catch it; a component reading the move given back could.
+- *Point 10 (`runs/WORST_FALLS_RUN.md`):* mixed; the fall that sets the size (2025-07 to 2026-05, 17.2 %) is a 10-month bleed
+  (12 of 15 strategies lost); two strategies are in the top four losers in 13 and 12 of 13 episodes, each losing about
+  twice its share of the positions: 001-01 (high RSI, trend continues) and 018-05 (a plunge in an uptrend rebounds). No
+  measured condition (coin regime, market regime, forecast size) sees their losses before; they lose when a rise breaks.
+  Leave-one-out: removing 018-05 gives Calmar 2.71 to 3.04 (size 0.94 to 1.05), yearly 46.7 % to 42.7 %.
