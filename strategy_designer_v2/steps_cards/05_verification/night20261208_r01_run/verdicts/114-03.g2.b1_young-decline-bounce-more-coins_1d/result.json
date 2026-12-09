@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of drift-removed 10-bar forward return on forecast",
+    "value": 0.0014935044849609138,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.8082152038838586
+    },
+    "threshold": "confirm: t >= 2 with supporting check passing; reject: t <= -2; at least 100 grid cases"
+  },
+  "supporting_check": {
+    "name": "regime-day book Sharpe before costs minus holding Sharpe on same coin-days",
+    "value": -0.12619765921168508,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 861
+  },
+  "decided_by": "The slope t lies between -2 and 2.",
+  "reading": "Cases are all falling-regime bars (regime_trend) at positions 0, 10, 20, ... of each window with a 10-bar forward return in the window, forecast 0 included; the slope t is the pooled OLS slope over its standard error with an intercept; the coin mean is over the non-overlapping 10-bar grid of all its windows; the book's daily return before costs is the held allocation times the next close-to-close return on falling days, averaged over coins per day; the plan's minimum of 100 grid cases maps to 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 9030,
+    "in_regime": 9030,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.808 (not below 1), 861 cases (30 needed)",
+    "t_in_idea_direction": 1.8082152038838586,
+    "cases": 861
+  }
+}

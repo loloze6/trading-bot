@@ -2,6 +2,7 @@
 114-03.g1.b1_aged-downtrend-more-coins_1d: not profitable enough [Sharpe -0.119; Sharpe minus holding's Sharpe -0.3458; Calmar -0.1852]
 114-03.g1.b2_aged-calm-downtrend-slides_1d: not profitable enough [Sharpe -0.2972; Sharpe minus holding's Sharpe -0.481; Calmar -0.267]
 114-03.g1_aged-downtrend-keeps-sliding_1d: not profitable enough [Sharpe -0.119; Sharpe minus holding's Sharpe -0.3458; Calmar -0.1852]
+114-03.g2.b1_young-decline-bounce-more-coins_1d: not profitable enough [Sharpe -0.01209; Sharpe minus holding's Sharpe -0.2389; Calmar -0.07817]
 114-03.g2_young-decline-bounce-continues_1d: not profitable enough [Sharpe 0.1148; Sharpe minus holding's Sharpe -0.1351; Calmar 0.02389]
 114-03_sharp-break-young-rebound_1d: not profitable enough [Sharpe -0.2568; Sharpe minus holding's Sharpe -0.5067; Calmar -0.1377]
 115-01_choppy-deep-below-high-slides_1d: not profitable enough [Sharpe -0.7448; Sharpe minus holding's Sharpe -1.64; Calmar -0.3592]
