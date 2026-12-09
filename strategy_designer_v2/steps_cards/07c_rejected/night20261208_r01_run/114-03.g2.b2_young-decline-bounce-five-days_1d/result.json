@@ -1,0 +1,64 @@
+{
+  "line": "7.c",
+  "backtest": "114-03.g2.b2_young-decline-bounce-five-days_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.3958456,
+  "findings": {
+    "F1": "Inside the falling state, the 5-day return minus holding was positive while the state was young and negative once it aged: +0.79 % in days 1\u201330 (t 0.92, n 107), +4.23 % in days 31\u201350 (t 2.54, n 24), \u22124.05 % in days 51\u201380 (t \u22121.87, n 17) and \u22121.52 % in days 81\u2013120 (t \u22121.00, n 9); 20-day returns showed the same split (\u221218.0 % in days 51\u201380, t \u22123.70, only n 4). These are uncensored falling periods on the 5-bar grid, with an ordinary t.",
+    "F2": "The rise over the past 10 days carried on only in young falls: in falls of 50 days or fewer, a 10-day rise was followed by +2.33 % over 5 days (t 2.13, n 64) and +4.72 % over 10 days (t 2.40, n 27). After a 10-day fall the move was flat (+0.55 %, t 0.51, n 67).",
+    "F3": "In falls older than 50 days, a 10-day fall was followed by a further \u22124.92 % over 5 days (t \u22122.54, n 14) and \u22127.36 % over 10 days (t \u22122.19, n 6), so aged declines kept sliding, not slowing. This rests on few cases.",
+    "F4": "The tested forecast did not separate these cases: bars with a positive forecast earned +0.54 % over 5 days (t 0.64, n 138), against +0.16 % (t 0.21, n 157) for the rest. Its youth weight 1/(1 + days into the state) puts almost all its size in the state's first days, where the effect was weakest (+0.79 %, t 0.92), not in days 31\u201350 where it was largest (+4.23 %).",
+    "F5": "Across all falling grid cases, only the top fifth of 10-day rises was followed by a clear 5-day gain, +3.03 % (t 2.25, n 54); the four lower fifths ranged from \u22121.73 % to +0.48 % with every |t| under 1.8, so the response to the rise was not graded below the top fifth.",
+    "F6": "Young falls in an agitated market gave +2.20 % over 5 days (t 2.14, n 89), against +0.60 % in calm young falls (t 0.64, n 98). Old calm falls gave \u22122.21 % (t \u22121.73, n 69).",
+    "F7": "The result split sharply by year and coin: 2018 gave \u22122.91 % (t \u22122.96, n 95) and 2020 gave +3.91 % (t 3.22, n 56). BTC (\u22120.51 %, n 103) and LTC (\u22120.69 %, n 125) were negative, while XMR (+4.62 %, t 2.10, n 18) and ZEC (+4.86 %, t 1.62, n 20) were positive. 45 % of falling bars sit in periods already under way when their window starts, so their age is unknown."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling market, the larger the coin's rise over the past 10 days, the larger its rise over the next 10 days, while the falling state is still young: the bounce carries on in the first weeks of a decline, rather than being given back.",
+      "consequence": "A trader would buy a strong 10-day bounce in a decline that began only weeks ago and hold it about ten days, not sell it.",
+      "name": "young decline bounce ten days",
+      "from": "F1, F2, F5",
+      "side": "long",
+      "regime": "falling",
+      "refs": [
+        "F1",
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a falling agitated market, the larger the coin's rise over the past 10 days and the fewer days since its falling state began, the larger its rise over the next 5 days.",
+      "consequence": "A trader would buy bounces in young declines only when the coin is swinging widely, and stay out of them in calm declines.",
+      "name": "agitated young fall bounce",
+      "from": "F2, F6",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F2",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a falling market, the larger the coin's fall over the past 10 days and the more days since its falling state began, the larger its fall over the next 5 days.",
+      "consequence": "A trader would sell fresh weakness in a decline that has lasted for months, because aged declines keep sliding instead of slowing.",
+      "name": "aged decline keeps sliding",
+      "from": "F1, F3, F6",
+      "side": "short",
+      "regime": "falling",
+      "refs": [
+        "F1",
+        "F3",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "114-03.g2.b2.c1_young-decline-bounce-ten-days",
+    "114-03.g2.b2.c2_agitated-young-fall-bounce",
+    "114-03.g2.b2.c3_aged-decline-keeps-sliding"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of position held x (10-bar forward return minus coin's mean 10-bar return), short grid cases",
+    "value": 0.009112392101502187,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.5977608800884937
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and correlation > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "correlation of forecast with 10-bar forward excess return",
+    "value": -0.07233168613940023,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases (distinct days) in a position": 162,
+    "grid cases": 357
+  },
+  "decided_by": "The t lies between -2 and 2 (or is undefined), which the plan calls inconclusive.",
+  "reading": "Position held is postRebalance_current_allocation on grid bars with forecast < 0; the coin's mean 10-bar return is the mean of its non-overlapping grid returns over all its windows; the t clusters cases by UTC day (deviations summed per day); fewer than 30 distinct days is reported as 'not observable' per the minimum-count rule.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3558,
+    "in_regime": 3558,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.598 (not below 1), 162 cases (30 needed)",
+    "t_in_idea_direction": 1.5977608800884937,
+    "cases": 162
+  }
+}

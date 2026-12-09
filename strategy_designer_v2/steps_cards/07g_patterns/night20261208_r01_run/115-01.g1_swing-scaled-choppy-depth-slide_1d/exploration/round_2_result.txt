@@ -1,0 +1,90 @@
+## excess by horizon x trend x depth (day-clustered t)
+                        n     mean_%     t_day   days
+3  choppy  deepest  152.0  -1.418218 -0.790561   85.0
+           q2       119.0   0.075697  0.060897   76.0
+           rest     341.0  -0.157462 -0.208425  177.0
+   rising  deepest   89.0  -1.013530 -0.714849   58.0
+           q2       228.0  -0.588746 -0.693166  137.0
+           rest     860.0   0.973350  1.394662  333.0
+   falling deepest  296.0  -1.264947 -1.297940  104.0
+           q2       189.0  -0.602745 -0.736013  102.0
+           rest     407.0   0.334044  0.521492  167.0
+5  choppy  deepest   90.0  -1.316268 -0.401181   48.0
+           q2        71.0  -3.255184 -2.685780   47.0
+           rest     208.0  -0.120039 -0.120056  106.0
+   rising  deepest   44.0  -3.218847 -1.126349   32.0
+           q2       142.0  -1.356821 -0.933380   82.0
+           rest     512.0   2.078844  1.485086  206.0
+   falling deepest  187.0  -1.342503 -0.634934   61.0
+           q2       107.0  -0.945753 -0.669745   56.0
+           rest     240.0  -0.013652 -0.012342   98.0
+10 choppy  deepest   47.0  -8.169647 -2.834801   26.0
+           q2        34.0  -6.044468 -3.104005   23.0
+           rest     104.0   0.159633  0.084271   52.0
+   rising  deepest   24.0  -7.217616 -2.566077   18.0
+           q2        68.0  -1.412600 -0.362811   39.0
+           rest     251.0   4.409761  1.655392  101.0
+   falling deepest   88.0  -1.402339 -0.397112   29.0
+           q2        56.0  -1.541498 -0.557342   31.0
+           rest     119.0  -0.461826 -0.177867   48.0
+20 choppy  deepest   17.0  -6.278392 -0.968211   11.0
+           q2        20.0  -9.689119 -1.588693   11.0
+           rest      42.0  -1.637396 -0.330326   21.0
+   rising  deepest   10.0 -14.593107 -1.309547    7.0
+           q2        27.0   1.249475  0.194001   18.0
+           rest     110.0   4.549353  1.060108   43.0
+   falling deepest   42.0  -0.942917 -0.110167   12.0
+           q2        21.0  -0.368587 -0.061625   13.0
+           rest      52.0   0.546056  0.107252   20.0
+
+## deep 2 quintiles, 10d ex, by trend x window half
+               count  <lambda_0>
+trend                           
+choppy w1-9       20   -4.012616
+       w10-18     61   -8.348082
+rising w1-9       27    0.547581
+       w10-18     65   -4.370219
+
+## deep 2 quintiles, 10d ex, by trend x coin
+                count  <lambda_0>
+trend  coin                      
+choppy ADAUSD       6   -9.991699
+       BCHUSD       9   -9.725021
+       BTCUSD      12   -5.739144
+       DOGEUSD      5   -3.357726
+       DOTUSD       5   -4.186885
+       GRTUSD       2   -0.186813
+       LTCUSD      18   -5.099888
+       TRXUSD       2  -12.114700
+       XMRUSD       9   -8.921573
+       ZECUSD      13  -10.670921
+rising ADAUSD       8   -9.770911
+       BCHUSD      11   -0.102485
+       BTCUSD      15    1.155333
+       DOGEUSD      6  -15.005104
+       DOTUSD       2  -21.815821
+       GRTUSD       2  -18.024661
+       LTCUSD      19   -2.143787
+       TRXUSD       3  -13.572071
+       XMRUSD      16    0.442116
+       ZECUSD      10    3.677097
+
+## spearman depth vs ex
+choppy swing-scaled      0.282151
+choppy pct               0.268527
+rising swing-scaled      0.169435
+rising pct               0.180245
+n choppy               185.000000
+n rising               343.000000
+
+## choppy bars: by raw depth quintile, share short, mean forecast, pos gain bps
+          bars  share_short    mean_fc  pos_gain_bps  next1d_bps
+dq                                                              
+deepest  379.0     0.997361 -16.214516     13.530953   11.258689
+q2       378.0     0.981481  -8.818176    -10.318734   35.220336
+q3       378.0     0.812169  -4.174074     -7.180516   22.711537
+q4       378.0     0.452381  -0.697750      1.031588   34.514175
+near     378.0     0.179894  -0.009691      3.443837   13.255138
+
+## corr forecast vs raw depth (choppy)
+0.9373865013657582

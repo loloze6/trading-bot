@@ -1,0 +1,61 @@
+{
+  "line": "7.c",
+  "backtest": "114-03.g1.g1.b1_choppy-slide-on-more-coins_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.45672770000000007,
+  "findings": {
+    "F1": "Inside the choppy regime, a deeper 20-day fall is not followed by a deeper 10-day fall: on 122 non-overlapping falling cases the slope of the 10-day excess return on the 20-day return is +0.040 (t 0.38). The terciles do not line up either: deepest third \u22123.0 %, middle \u22125.8 %, shallowest \u22120.8 %. Step 5 found the same, with slope t \u22121.24 over 357 cases and an unusual move of +0.30 % (t 0.32), which is 1.0 times the 0.30 % cost of a trade.",
+    "F2": "What the market did in choppy falls was a level drift, not a graded one. The mean 10-day excess return of choppy falls is \u22123.2 %, and it holds in 5 of 6 years and 9 of 10 coins. It is strongest in calm choppy (\u22125.2 %, t \u22123.04, n 43) and in choppy stretches that came out of a rising state (\u22124.6 %, t \u22123.28, n 90). Within each of these the depth of the past fall still grades nothing (slopes \u22120.002, t \u22120.01 and \u22120.065, t \u22120.59).",
+    "F3": "Choppy stretches that just left a rising state fall more the younger they are. The 10-day excess return is \u22125.5 % in their first 10 days (n 51), \u22122.8 % in days 10\u201320 (n 42) and \u22121.9 % in days 20\u201340 (n 18). The slope on age is weak once cases of the same day are taken together (t 0.87, 114 cases, 56 days), and the youngest cases also carry the deepest past falls (mean 20-day return \u221222 % against \u22127 %).",
+    "F4": "The choppy regime does show momentum, but it lives on the rise side. Over both sides the slope of the 10-day excess return on the 20-day return is +0.095 (t 2.29 with same-day cases together, 217 cases, 99 days). On rises alone it is +0.171 (t 3.02, 95 cases), while on falls alone it is +0.040 (t 0.38). So the tested short side measured the half without the effect.",
+    "F5": "The brief's own situation, the age of a falling state, points the other way from the brief: older falling states fall more, not less. The 10-day excess return is \u22120.1 % at age \u226420 days, +3.0 % at 20\u201340, \u22120.5 % at 40\u201360 and \u22124.2 % at 60\u2013100. With same-day cases together, the slope of the 5-day excess return on age is \u22120.00072 (t \u22121.88, 335 cases) for all falling states. It is \u22120.00087 (t \u22122.14, 176 cases, 64 days) in falling calm states, and \u22120.00087 (t \u22122.48) when the past 20 days fell.",
+    "F6": "The age effect in falling states is not uniform. In falling agitated states the 10-day slope on age is positive (+0.0028, t 2.05, 74 cases), so there young declines fall more, as the brief says. By period, falling states with age >40 fell more than younger ones up to 2019 (\u22124.2 % against \u22122.1 % over 10 days). From 2020 both ages rose against holding (+4.3 % and +6.9 %, only 14 old cases)."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, calm market, the longer the coin has been in its falling state, the larger its fall over the next 5 days.",
+      "consequence": "A trader would short calm declines more as they age, instead of pressing young ones, the opposite of the brief's expectation outside agitated markets.",
+      "name": "aged calm decline keeps falling",
+      "from": "F5, F6",
+      "side": "short",
+      "regime": "falling calm",
+      "refs": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a falling, agitated market, the fewer days the coin has been in its falling state, the larger its fall over the next 10 days.",
+      "consequence": "A trader would short young, agitated declines hardest and ease the short as the falling state ages.",
+      "name": "young agitated decline slides",
+      "from": "F6, F5",
+      "side": "short",
+      "regime": "falling agitated",
+      "refs": [
+        "F6",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a choppy market that the coin entered from a rising state, the fewer days since it left the rising state, the larger its fall over the next 10 days.",
+      "consequence": "A trader would short a coin that has just slipped from a rise into a sideways stretch, most heavily in its first days there.",
+      "name": "fresh chop after rise",
+      "from": "F2, F3",
+      "side": "short",
+      "regime": "choppy",
+      "refs": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "114-03.g1.g1.b1.c1_aged-calm-decline-keeps-falling",
+    "114-03.g1.g1.b1.c2_young-agitated-decline-slides",
+    "114-03.g1.g1.b1.c3_fresh-chop-after-rise"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

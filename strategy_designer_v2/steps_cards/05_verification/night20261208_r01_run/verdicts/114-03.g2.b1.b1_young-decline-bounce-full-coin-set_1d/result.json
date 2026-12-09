@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x (10-bar forward return - coin's mean 10-bar return), falling-regime grid cases",
+    "value": 0.00050248397216399,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 0.8451082295784884
+    },
+    "threshold": "confirm: mean > 0 with t >= 2.0 and supporting check passing; reject: mean < 0 with t <= -2.0"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third of |forecast|, excess return in forecast direction",
+    "value": 0.01934759637862827,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (grid cells)": 859,
+    "distinct days": 226
+  },
+  "reading": "Situation check: an active bar agrees when the recorded raw component value has the forecast's sign and, where the 10-bar return is readable inside the window, the 10-bar return's sign (the falling state itself is the regime, checked by code); cases are grid bars (positions 0, 10, 20, ... of each window) with regime_trend 'falling', a non-zero forecast and a forward close inside the window, the coin's mean is over its non-overlapping 10-bar grid returns of all windows, the t uses case deviations summed per UTC day (clustered, D/(D-1) correction), the thirds are n//3 cases each by |forecast|, and the plan's minimum counts give 'not observable'.",
+  "status": "no effect",
+  "decided_by": "The t of the main mean lies between -2.0 and 2.0. No effect (common/verdicts.md): t in the idea's direction +0.845 (below 1), 859 cases (30 needed).",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 9025,
+    "in_regime": 9025,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.845 (below 1), 859 cases (30 needed)",
+    "t_in_idea_direction": 0.8451082295784884,
+    "cases": 859
+  }
+}

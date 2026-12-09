@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of 10-day excess return on forecast, falling-regime grid cases",
+    "value": 0.0011094340824654343,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.5361623411800027
+    },
+    "threshold": "confirm: slope t >= 2 with at least 100 grid cases and the oldest third's mean excess return below the youngest third's; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "oldest third minus youngest third mean 10-day excess return",
+    "value": -0.019435465178091846,
+    "passed": true
+  },
+  "counts": {
+    "active bars": 9030,
+    "grid cases": 861
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Grid cases are the bars at positions 0, 10, 20, ... of each window with regime_trend 'falling' and a 10-bar forward close in the window, regressed with their recorded forecast (zero included); the coin's mean is over all its grid returns in all windows; thirds are n//3 cases sorted by forecast, the most negative being the oldest.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 9030,
+    "in_regime": 9030,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.536 (not below 1), 861 cases (30 needed)",
+    "t_in_idea_direction": 1.5361623411800027,
+    "cases": 861
+  }
+}

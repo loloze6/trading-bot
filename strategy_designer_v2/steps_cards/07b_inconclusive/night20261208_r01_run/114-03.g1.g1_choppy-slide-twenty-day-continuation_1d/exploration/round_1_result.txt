@@ -1,0 +1,111 @@
+## all choppy grid, fall vs rise 20d
+                         fall       rise
+n                  122.000000  95.000000
+days                61.000000  47.000000
+short_excess_mean    0.032239   0.000972
+t                    1.578014   0.051659
+raw_fwd_mean        -0.002238   0.029157
+
+## fall by depth quartile (x10)
+            n  days  short_excess_mean         t  raw_fwd_mean
+q                                                             
+deepest  31.0  14.0           0.030090  0.703067     -0.000703
+q2       30.0  21.0           0.029072  0.973332     -0.003824
+q3       30.0  23.0           0.081062  2.943882     -0.051503
+shallow  31.0  24.0          -0.009794 -0.278250      0.045437
+
+## fall by horizon
+                           5           10          20
+n                  122.000000  122.000000  112.000000
+days                61.000000   61.000000   55.000000
+short_excess_mean    0.033312    0.032239    0.040688
+t                    1.475230    1.578014    1.156099
+raw_fwd_mean        -0.018095   -0.002238    0.020330
+
+## fall by agitation
+             n  days  short_excess_mean         t  raw_fwd_mean
+ag                                                             
+agitated  42.0  26.0           0.016303  0.505098      0.013148
+calm      43.0  27.0           0.052401  2.192986     -0.020453
+unknown   37.0  27.0           0.026898  0.747922      0.001465
+
+## fall by previous trend
+            n  days  short_excess_mean         t  raw_fwd_mean
+prev                                                          
+falling  16.0  14.0           0.031631  0.906279     -0.010365
+none     16.0  10.0          -0.045286 -0.592197      0.063564
+rising   90.0  44.0           0.046130  2.116611     -0.012492
+
+## fall by coin
+coin                      
+ADAUSD   n                     9.000000
+         days                  9.000000
+         short_excess_mean     0.038022
+         t                     0.580765
+         raw_fwd_mean          0.024134
+BCHUSD   n                    15.000000
+         days                 15.000000
+         short_excess_mean     0.052179
+         t                     1.741478
+         raw_fwd_mean         -0.043121
+BTCUSD   n                    14.000000
+         days                 14.000000
+         short_excess_mean     0.034058
+         t                     0.936985
+         raw_fwd_mean         -0.006215
+DOGEUSD  n                     6.000000
+         days                  6.000000
+         short_excess_mean     0.068396
+         t                     1.644447
+         raw_fwd_mean          0.104108
+DOTUSD   n                     7.000000
+         days                  7.000000
+         short_excess_mean     0.014139
+         t                     0.256540
+         raw_fwd_mean         -0.017061
+GRTUSD   n                     2.000000
+LTCUSD   n                    30.000000
+         days                 30.000000
+         short_excess_mean     0.003429
+         t                     0.096373
+         raw_fwd_mean          0.027192
+TRXUSD   n                     4.000000
+         days                  4.000000
+         short_excess_mean     0.090324
+         t                     2.561759
+         raw_fwd_mean         -0.048038
+XMRUSD   n                    15.000000
+         days                 15.000000
+         short_excess_mean     0.053223
+         t                     1.550786
+... (46 rows, first 40 shown)
+
+## fall by year
+         n  days  short_excess_mean         t  raw_fwd_mean
+year                                                       
+2016  11.0  11.0           0.016624  0.948375      0.013997
+2017   6.0   6.0          -0.238675 -1.523621      0.263614
+2018  15.0  11.0           0.069579  1.245291     -0.049016
+2019   9.0   7.0           0.091810  5.593000     -0.071878
+2020  31.0  11.0           0.035913  0.705210     -0.000666
+2021  50.0  15.0           0.043982  1.631888     -0.012119
+
+## fall by 5d also down
+          n  days  short_excess_mean         t  raw_fwd_mean
+p5                                                          
+False  41.0  26.0           0.036783  1.750651     -0.005042
+True   81.0  40.0           0.029940  1.050691     -0.000819
+
+## corr p20 vs x10 (fall)
+0.0342427857868029
+
+## corr p20 vs x10 (all choppy)
+0.18894227313431208
+
+## rise by quartile (x10, short sign)
+          n  days  short_excess_mean         t  raw_fwd_mean
+q                                                           
+small  24.0  21.0           0.017108  0.528011      0.019089
+q2     24.0  21.0           0.034913  1.363678     -0.001955
+q3     23.0  15.0           0.010089  0.239161      0.018043
+large  24.0  15.0          -0.057844 -2.025131      0.080988
