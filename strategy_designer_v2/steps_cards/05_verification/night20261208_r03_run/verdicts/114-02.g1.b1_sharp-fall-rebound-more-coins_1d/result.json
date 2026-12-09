@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (in-regime bars)",
+    "value": 0.00036710921539498344,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.2835498981247668
+    },
+    "threshold": "t >= 2 confirms (with supporting check passing); t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return, forecast > 0",
+    "value": 0.003391617164892658,
+    "passed": true
+  },
+  "counts": {
+    "in-regime bars with forecast > 0": 1929,
+    "distinct days of in-regime bars with forecast > 0": 911,
+    "in-regime bars in the regression": 3849,
+    "distinct days in the regression (clusters)": 1498
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2.",
+  "reading": "In-regime means regime_trend == 'rising' and regime_agitation == 'agitated'. The excess return is close[t+1]/close[t]-1 minus the coin's mean 1-bar return over all its windows. The slope's t uses day-clustered (CR1) standard errors from OLS with an intercept. The minimum is read as both counts being required (at least 150 bars with forecast > 0, and at least 100 distinct days), counted on bars that have a next-day return. In the situation check, the raw value's sign (or the day's return where it is not recorded) marks the fall.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 1948,
+    "in_regime": 1948,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.284 (not below 1), 911 cases (30 needed)",
+    "t_in_idea_direction": 1.2835498981247668,
+    "cases": 911
+  }
+}

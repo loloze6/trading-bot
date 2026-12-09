@@ -12,20 +12,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-02.b2.b1_month-start-volume-lift-wider | 114-02.b2_month-start-volume-three-day-lift | plan | mismatch | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.g: no ideas: I looked at the turn-of-month days, volume against the same weekday, weekday, regime, past 1-day and 5-day moves, range, close position, the book's day-of-month returns and its trades. Nothing stands out from chance across that many angles: the turn-of-month drift has t 1.48, volume at the month's turn is lower rather than heavier, and the only strong pattern (a low close rebounding in a choppy agitated market) is already in the regime map. | 0.70 | 10.9 |
 | 114-02.b1.b2_heavy-month-start-volume-5-day-hold | 114-02.b1_month-start-volume-more-coins | plan | mismatch | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.01 | 11.9 |
 | 114-02.g1_rising-agitated-sharp-fall-rebound | 114-02_month-start-volume-lifts-price | plan | inconclusive (+1.07) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 114-02.g1.b1_sharp-fall-rebound-more-coins, 114-02.g1.b2_turn-of-month-sharp-fall-rebound; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.13 | 10.8 |
+| 114-02.g1.b1_sharp-fall-rebound-more-coins | 114-02.g1_rising-agitated-sharp-fall-rebound | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 114-02.g1.b1.b1_sharp-fall-rebound-all-coins, 114-02.g1.b1.b2_sharp-fall-rebound-rising-market; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.07 | 10.9 |
+| 114-02.g1.b2_turn-of-month-sharp-fall-rebound | 114-02.g1_rising-agitated-sharp-fall-rebound | plan | no effect (-0.43) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-02.g1.b2.c1_month-turn-fall-rebound-three-days; 7.g: 0 ideas, 3 discoveries (2 explorations) | 1.18 | 11.0 |
 
 ## Consumption
-8 ideas, 9.75 USD, 89.2 minutes in all.
+10 ideas, 12.00 USD, 111.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.28 | 4.5 |
-| step4_backtest | 0.00 | 66.9 |
-| step5_verdict | 1.73 | 5.2 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 3.45 | 5.2 |
+| step4_backtest | 0.00 | 82.5 |
+| step5_verdict | 2.11 | 6.3 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 2.56 | 6.2 |
+| step7_7.g | 3.44 | 8.4 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 0.00 | 0.1 |
+| step7_7.c | 0.45 | 1.2 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 2.18 | 5.7 |
+| step7_7.b | 2.55 | 6.6 |

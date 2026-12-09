@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-bar excess return over the coin's mean daily return",
+    "value": -0.003657005094677898,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": -0.4268427393033903
+    },
+    "threshold": "confirm: t >= 2 with >= 100 cases on >= 50 days and supporting check passed; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "unweighted mean excess return, upper half of forecasts minus lower half",
+    "value": -0.007964115351273946,
+    "passed": false
+  },
+  "counts": {
+    "cases": 221,
+    "distinct days": 109
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.427 (below 1), 221 cases (30 needed).",
+  "reading": "A case is a bar with forecast > 0, regime_trend 'rising' and regime_agitation 'agitated', and a next bar in the same window; the fall in the situation check is a non-zero raw scaled_fall (or a lower close where it is not recorded); the forecast halves split at the cases' median forecast (upper: >= median, lower: < median); the day-clustered t sums the weighted deviations of one UTC day's cases, with a K/(K-1) correction over K days.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 240,
+    "in_regime": 240,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.427 (below 1), 221 cases (30 needed)",
+    "t_in_idea_direction": -0.4268427393033903,
+    "cases": 221
+  }
+}
