@@ -13369,3 +13369,227 @@ class VolatilityScaledReturnZScoreComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.z_window + max(self.period, self.vol_period)
+
+
+class DaysToMonthEndComponent(SubStrategyComponent):
+    """
+    Days from the coming bar's start to the next first day of a month, on every bar:
+
+        c = timestamp[t] + (timestamp[t] - timestamp[t-1])        (the coming bar's start, UTC)
+        d = the UTC calendar date of c
+        F = d if d is the 1st of its month, else the 1st of the month after d's month
+        raw_value = (F - d) in days
+
+    Range: integers 0 to 30, never negative, no direction. It reads 0 when the coming bar starts on a month's first
+    day (on 1d bars: bar t is the month's last day), 1 the day before, and up to 30 (coming bar on the 2nd of a 31-day
+    month). It falls by one each day toward the turn of the month.
+    Warm-up: 2 rows (bar t and bar t-1).
+    NaN: a NaN/NaT timestamp on bar t or t-1 gives NaN; a spacing not above 0 gives NaN (never on real bars).
+    Naive timestamps are read as UTC; numeric timestamps are read as epoch seconds, ms, us or ns by size.
+
+    WHY THIS CANNOT LEAK: it reads only the `timestamp` column of bar t and bar t-1 (the last two rows of data); the
+    coming bar's start is bar t's timestamp plus one bar's spacing, known at bar t's close.
+    """
+
+    def __init__(self, name="DaysToMonthEnd", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self._raw_value = 0.0
+
+    @staticmethod
+    def _to_utc_seconds(x):
+        if x is None:
+            return float("nan")
+        try:
+            if pd.isna(x):
+                return float("nan")
+        except (TypeError, ValueError):
+            pass
+        if isinstance(x, (int, float, np.integer, np.floating)) and not isinstance(x, (bool, np.bool_)):
+            v = float(x)
+            a = abs(v)
+            if a < 1e11:
+                return v
+            if a < 1e14:
+                return v / 1e3
+            if a < 1e17:
+                return v / 1e6
+            return v / 1e9
+        ts = pd.Timestamp(x)
+        if ts is pd.NaT:
+            return float("nan")
+        if ts.tzinfo is None:
+            ts = ts.tz_localize("UTC")
+        else:
+            ts = ts.tz_convert("UTC")
+        return ts.value / 1e9
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        ts = data["timestamp"]
+        t1 = self._to_utc_seconds(ts.iloc[-1])
+        t0 = self._to_utc_seconds(ts.iloc[-2])
+        if np.isnan(t1) or np.isnan(t0) or not (t1 - t0) > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        c = round(t1 + (t1 - t0), 6)
+        day_index = int(np.floor(c / 86400.0))
+        d = pd.Timestamp(day_index * 86400, unit="s")
+        if d.day == 1:
+            days = 0
+        else:
+            if d.month == 12:
+                f = pd.Timestamp(year=d.year + 1, month=1, day=1)
+            else:
+                f = pd.Timestamp(year=d.year, month=d.month + 1, day=1)
+            days = int((f - d).days)
+        self._raw_value = float(days)
+        self.confidence = 1.0
+        self.debug_info = {"coming_bar_date": str(d.date()), "days_to_month_turn": days}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return 2
+
+
+class SameWeekdayVolumeRatioComponent(SubStrategyComponent):
+    """
+    Volume against its usual level on the same weekday, on every bar:
+
+        base = volume[t - k*step] for k = 1 .. weeks        (bar t excluded)
+        raw_value = volume[t] / mean(base)
+
+    With step 7 on daily bars each base bar falls on bar t's weekday; at the defaults (weeks 12, step 7)
+    the base is the 12 same-weekday volumes of the last 12 weeks.
+    Range: 0 and up, unbounded above (the base excludes bar t), never negative, no direction; 1 when bar t
+    trades its weekday's usual volume, growing as it trades heavier, 0 on a zero-volume bar.
+    Warm-up: weeks * step + 1 rows, bar t included (85 at the defaults).
+    NaN: a NaN volume among the weeks + 1 values read gives NaN; a base mean not above 0 gives NaN
+    (weeks zero-volume base bars, never on real bars). A missing `volume` column raises.
+    Building the component raises for weeks or step that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the `volume` column of bar t (the last row of data) and of bars
+    t - step .. t - weeks*step, all at or before bar t; a bar's volume is known at that bar's close.
+    """
+
+    def __init__(self, name="SameWeekdayVolumeRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.weeks = self._int_param("weeks", 12)
+        self.step = self._int_param("step", 7)
+        self._raw_value = 0.0
+
+    def _int_param(self, key, default):
+        v = self.parameters.get(key, default)
+        if isinstance(v, bool):
+            raise ValueError(f"SameWeekdayVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        try:
+            iv = int(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"SameWeekdayVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        if iv != v or iv < 1:
+            raise ValueError(f"SameWeekdayVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        return iv
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        vol = data['volume'].astype(float).to_numpy()
+        t = len(vol) - 1
+        cur = float(vol[t])
+        base = np.array([vol[t - k * self.step] for k in range(1, self.weeks + 1)], dtype=float)
+        if np.isnan(cur) or np.isnan(base).any():
+            self._raw_value = float("nan")
+        else:
+            den = float(base.mean())
+            self._raw_value = float(cur / den) if den > 0 else float("nan")
+        self.confidence = 1.0
+        self.debug_info = {'volume': cur, 'same_weekday_mean': float(np.mean(base)),
+                           'weeks': self.weeks, 'step': self.step}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.weeks * self.step + 1
+
+
+class DayOfMonthComponent(SubStrategyComponent):
+    """
+    The UTC calendar day of the month of the current bar:
+
+        raw_value = d, the day (1 to 31) of timestamp[t] read in UTC
+
+    Range: integers 1 to 31, never negative, no direction. It rises by one each day and returns to 1 when a month
+    starts. A rule `between` 0.5 and 1.5 selects the bars dated the 1st of a month.
+    Warm-up: 1 row (bar t).
+    Timestamps: naive timestamps are read as UTC, aware ones are converted to UTC. Numeric timestamps are read as
+    epoch seconds, ms, us or ns by their size (below 1e11 seconds, below 1e14 ms, below 1e17 us, else ns).
+    NaN: a NaN, NaT or None timestamp on bar t gives NaN. A missing `timestamp` column raises.
+
+    WHY THIS CANNOT LEAK: it reads only the `timestamp` of bar t, the last row of data, which is known at that
+    bar's close; no other row and no later row is read.
+    """
+
+    def __init__(self, name="DayOfMonth", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self._raw_value = 0.0
+
+    @staticmethod
+    def _utc_day(ts):
+        if ts is None:
+            return float("nan")
+        try:
+            if pd.isna(ts):
+                return float("nan")
+        except (TypeError, ValueError):
+            pass
+        if isinstance(ts, (bool, np.bool_)):
+            return float("nan")
+        if isinstance(ts, (int, float, np.integer, np.floating)):
+            v = float(ts)
+            a = abs(v)
+            if a < 1e11:
+                unit = "s"
+            elif a < 1e14:
+                unit = "ms"
+            elif a < 1e17:
+                unit = "us"
+            else:
+                unit = "ns"
+            stamp = pd.to_datetime(v, unit=unit, utc=True)
+        else:
+            stamp = pd.Timestamp(ts)
+            if stamp is pd.NaT:
+                return float("nan")
+            if stamp.tzinfo is None:
+                stamp = stamp.tz_localize("UTC")
+            else:
+                stamp = stamp.tz_convert("UTC")
+        return float(stamp.day)
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        ts = data['timestamp'].iloc[-1]
+        day = self._utc_day(ts)
+        self._raw_value = float(day)
+        self.confidence = 1.0
+        self.debug_info = {'timestamp': str(ts), 'day_of_month': day}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return 1
