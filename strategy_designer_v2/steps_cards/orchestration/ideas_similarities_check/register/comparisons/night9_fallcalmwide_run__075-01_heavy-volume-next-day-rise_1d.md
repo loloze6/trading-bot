@@ -49,6 +49,7 @@
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.06 | same period | + | +0.0349 % (1.29) |
 | 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.g1_deep-drawdown-rebound-in-downtrends.g1_two-week-momentum-continuation.g1_momentum-continuation-in-uptrends_1d | paying_rerun_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0166 % (0.63) |
 | 034-01.d1_wide-range-low-close-rebound_1d | night7_steadydecline_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0224 % (0.85) |
+| 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0199 % (0.75) |
 | 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.d1_nearness-with-rising-week.g2_falling-month-high-fades.g1_rising-month-weekly-momentum_1d | paying_rerun_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0198 % (0.75) |
 | 031-01.b1.b2.b2.e2_short-rise-in-uptrend-continues_1d | night6_indecision_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0209 % (0.79) |
 | 077-01.b1_choppy-agitated-width-graded-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0190 % (0.71) |

@@ -67,6 +67,7 @@
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0199 % (0.71) |
 | 058-02.b1.b2.b1.b2.b1_calm-rising-range-position_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0191 % (0.68) |
 | 024-02_fading-volume-downrun-rebound-size.d3_trend-strength-lifts-pullback-rebound.e1_thirty-day-trend-continuation-graded_4h | night4_exhaustion_run | 4h | 1d | 2898 | 0.07 | same period | + | +0.0157 % (0.56) |
+| 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0197 % (0.71) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0262 % (0.94) |
 | 022-04_signal-weights-carry-forward.b1_nearness-power-turns-around.g1_range-expansion-precedes-rises.d1_range-expansion-in-uptrends.b1_range-expansion-uptrend-more-coins_1d | retest_learned_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0191 % (0.68) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0103 % (0.37) |

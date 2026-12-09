@@ -77,6 +77,7 @@
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.06 | same period | + | +0.0715 % (2.22) |
 | 024-03_uprun-volume-fade-depth-giveback.d2_stretch-above-average-continues_4h | night4_exhaustion_run | 4h | 1d | 2897 | 0.06 | same period | + | +0.0615 % (1.95) |
 | 018-02_hourly-breakout-multiday-continuation_1h | paying_rerun_run | 1h | 1d | 2897 | 0.05 | same period | + | +0.0661 % (2.10) |
+| 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 1d | 2897 | 0.05 | same period | + | +0.0674 % (2.14) |
 | 031-01.b1.b2.b2.e2_short-rise-in-uptrend-continues_1d | night6_indecision_run | 1d | 1d | 2897 | 0.05 | same period | + | +0.0688 % (2.18) |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h | paying_rerun_run | 4h | 1d | 2897 | 0.05 | same period | + | +0.0579 % (1.83) |
 | 048-01_scaled-up-week-continuation_1d | night7_panic_run | 1d | 1d | 2897 | 0.05 | same period | + | +0.0665 % (2.11) |

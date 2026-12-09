@@ -71,6 +71,7 @@
 | 107-01.e1.e1_calm-rise-near-recent-high_1d | loop20261206_r02_run | 1d | 1d | 3623 | 0.23 | same period | + | +0.0583 % (3.61) |
 | 038-02_rising-market-range-scaled-continuation_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.22 | same period | + | +0.0574 % (3.49) |
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 1d | 3623 | 0.22 | same period | + | +0.0587 % (3.63) |
+| 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 1d | 3623 | 0.22 | same period | + | +0.0563 % (3.47) |
 | 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 1d | 3623 | 0.21 | same period | + | +0.0623 % (3.81) |
 | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 1d | 3623 | 0.20 | same period | + | +0.0629 % (3.83) |
 | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 3623 | 0.20 | same period | + | +0.0629 % (3.83) |

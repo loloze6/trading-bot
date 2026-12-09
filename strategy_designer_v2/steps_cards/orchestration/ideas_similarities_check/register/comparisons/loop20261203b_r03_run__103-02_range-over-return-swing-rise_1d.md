@@ -57,6 +57,7 @@
 | 031-03.g1.b1.g2_swelling-volume-after-rises_1d | night6_longreversal_run | 1d | 1d | 2779 | 0.10 | same period | + | +0.0033 % (0.25) |
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-uptrend-continuation_1d | paying_rerun_run | 1d | 1d | 2779 | 0.09 | same period | + | +0.0046 % (0.35) |
 | 041-02_wide-down-day-next-day-rebound_1d | night7_panic_run | 1d | 1d | 2779 | 0.09 | same period | + | +0.0082 % (0.62) |
+| 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 1d | 3020 | 0.09 | same period | + | +0.0041 % (0.34) |
 | 031-02.b1.b1.b1.g3_heavy-volume-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2779 | 0.09 | same period | + | +0.0011 % (0.08) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2779 | 0.09 | same period | + | +0.0000 % (0.00) |
 | 034-01.b1_nearness-to-high-10-days_1d | replay_night7_rangefail_run | 1d | 1d | 2779 | 0.09 | same period | + | +0.0034 % (0.26) |
