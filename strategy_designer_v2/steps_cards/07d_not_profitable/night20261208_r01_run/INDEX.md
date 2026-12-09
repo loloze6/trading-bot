@@ -4,6 +4,8 @@
 114-02_young-fall-bounce-given-back_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-03.g1.b1_aged-downtrend-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-03.g1.b2_aged-calm-downtrend-slides_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+114-03.g1.g1.b1_choppy-slide-on-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+114-03.g1.g1_choppy-slide-twenty-day-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-03.g1_aged-downtrend-keeps-sliding_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-03.g2.b1.b1_young-decline-bounce-full-coin-set_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-03.g2.b1_young-decline-bounce-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)

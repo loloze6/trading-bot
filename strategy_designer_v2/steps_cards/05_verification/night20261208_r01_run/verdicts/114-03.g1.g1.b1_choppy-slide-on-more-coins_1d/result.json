@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on the forecast (choppy, forecast < 0)",
+    "value": -0.001546652338721692,
+    "statistic": {
+      "name": "OLS slope t, standard errors with cases of the same day summed (clustered by day)",
+      "value": -1.2413790518006047
+    },
+    "threshold": "confirm t >= 2, reject t <= -2, over at least 100 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of the most negative third of the forecast < 0",
+    "value": -0.006203345034457275,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 357,
+    "days": 162
+  },
+  "decided_by": "Inconclusive: the slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.241 (below 1), 357 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,10,20,... of each window, with a full 10-bar forward return) where regime_trend is 'choppy' and fall20's post_pipeline_value (the forecast where it is not recorded) is below 0; holding is the coin's mean 10-bar return on the same grid over all its windows; 'cases on the same day summed together' is read as a slope from all cases with its standard error from per-day summed scores (clustered by day); the 100 independent cases are the grid cases; the most negative third is the cases at or below the forecast's 1/3 quantile.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3558,
+    "in_regime": 3558,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.241 (below 1), 357 cases (30 needed)",
+    "t_in_idea_direction": -1.2413790518006047,
+    "cases": 357
+  }
+}

@@ -4,6 +4,8 @@
 114-02_young-fall-bounce-given-back_1d: no effect (fit: exact) [main: -0.00209369; t of the mean (cases of one day summed) -0.10661; cases 444, distinct days 144]
 114-03.g1.b1_aged-downtrend-more-coins_1d: inconclusive (fit: adapted) [main: 0.00110943; OLS slope t 1.53616; active bars 9030, grid cases 861]
 114-03.g1.b2_aged-calm-downtrend-slides_1d: no effect (fit: exact) [main: 0.000989964; t with errors clustered by day 0.498425; cases 615, distinct days 172]
+114-03.g1.g1.b1_choppy-slide-on-more-coins_1d: no effect (fit: exact) [main: -0.00154665; OLS slope t, standard errors with cases of the same day summed (clustered by day) -1.24138; independent cases 357, days 162]
+114-03.g1.g1_choppy-slide-twenty-day-continuation_1d: inconclusive (fit: adapted) [main: 0.00911239; t of the mean, cases of one day summed 1.59776; independent grid cases (distinct days) in a position 162, grid cases 357]
 114-03.g1_aged-downtrend-keeps-sliding_1d: inconclusive (fit: exact) [main: -0.00110943; t, SE clustered by day (CR0) -0.950727; independent grid cases 861, windows with cases 24, days with cases 226]
 114-03.g2.b1.b1_young-decline-bounce-full-coin-set_1d: no effect (fit: exact) [main: 0.000502484; t of the mean, same-day cases summed 0.845108; independent cases (grid cells) 859, distinct days 226]
 114-03.g2.b1_young-decline-bounce-more-coins_1d: inconclusive (fit: exact) [main: 0.0014935; OLS slope t 1.80822; grid cases 861]
