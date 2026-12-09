@@ -1,0 +1,146 @@
+{
+  "core": {
+    "net_return_pct": 1.178,
+    "sharpe": 1.537,
+    "max_drawdown_pct": -0.202,
+    "trade_count": 7,
+    "win_rate": 57.14,
+    "avg_trade_net_pnl": 1.556863,
+    "fees_paid": 1.54272,
+    "gross_pnl": 12.440762,
+    "net_pnl": 10.898042,
+    "cost_drag_pct": 12.4005,
+    "forecast_return_corr": null,
+    "forecast_return_corr_pvalue": null,
+    "forecast_return_corr_pvalue_block_adjusted": null,
+    "forecast_return_corr_n_eff": null,
+    "forecast_return_corr_all_bars": -0.070515,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.447571,
+    "forecast_return_corr_all_bars_n_eff": 119,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 2.57,
+    "sigma_bar_bps": 441.666,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": null,
+    "post_backtest_route": null,
+    "post_backtest_route_rationale": null,
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 55.6,
+    "post_backtest_cost_check_real": null,
+    "post_backtest_route_real": null,
+    "post_backtest_route_real_rationale": null,
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 4,
+      "avg_forecast": 9.108836,
+      "trade_count": 7,
+      "total_net_pnl": 10.898043
+    },
+    "unknown": {
+      "bar_count": 116,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 2,
+      "profitable_trades": 2,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 0.3541,
+      "avg_pnl_per_trade_usd": 0.177
+    },
+    "5_to_10": {
+      "total_forecasts": 3,
+      "profitable_trades": 1,
+      "success_rate_pct": 33.33,
+      "total_net_pnl_usd": -3.6336,
+      "avg_pnl_per_trade_usd": -1.2112
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 2,
+      "profitable_trades": 1,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": 14.1775,
+      "avg_pnl_per_trade_usd": 7.0888
+    }
+  },
+  "dynamic": {
+    "debug_info.components.wkday_vol.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.998043,
+        "std": 0.710661
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wkday_vol.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 9.108836,
+        "std": 7.386266
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wkday_vol.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wkday_vol.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 9.108836,
+        "std": 7.386266
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": -0.0151506,
+      "forward_return_std": 0.02092618,
+      "n_bars": 3,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.00272125,
+      "forward_return_std": 0.04460978,
+      "n_bars": 116,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -3.8241,
+    "sharpe": 0.5042,
+    "sortino": 0.7113,
+    "exposure_pct": 10.0,
+    "turnover": 2.68777,
+    "n_bars_total": 120,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 9,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

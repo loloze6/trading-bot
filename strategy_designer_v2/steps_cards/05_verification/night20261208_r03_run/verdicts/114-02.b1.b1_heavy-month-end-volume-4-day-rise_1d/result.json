@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of excess 4-bar return on forecast, month-end cases, clustered by day",
+    "value": 0.001790749291656055,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.2048050946339413
+    },
+    "threshold": "confirm: slope t >= 2 and forecast-weighted mean excess > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 4-bar return",
+    "value": 0.005642069166008983,
+    "passed": true
+  },
+  "counts": {
+    "distinct month-end days": 93,
+    "coin-cases": 693
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Situation = bars whose UTC date is the last day of its calendar month (next day is the 1st), expected side long; a bar agrees if forecast > 0 there and the raw volume ratio, where recorded, is positive. Cases are month-end bars with forecast > 0 and t+4 inside the window; the coin's mean 4-bar return uses grid positions 0,4,8,... of each window pooled over all its windows; the slope is from OLS with an intercept and cluster-robust (CR1) standard errors by calendar day.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.205 (not below 1), 693 cases (30 needed)",
+    "t_in_idea_direction": 1.2048050946339413,
+    "cases": 693
+  }
+}

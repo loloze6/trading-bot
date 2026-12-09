@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 2-day return on forecast, first-of-month cases",
+    "value": 0.002268070003044414,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": 1.5200217865934664
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and top-minus-bottom third > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-day return, top third minus bottom third of forecast",
+    "value": 0.01683333376527403,
+    "passed": true
+  },
+  "counts": {
+    "distinct first-of-month dates": 124,
+    "coin-cases": 924
+  },
+  "decided_by": "The slope's day-clustered t lies between -2 and +2.",
+  "reading": "Cases are all first-of-month bars (UTC timestamp day 1) with a 2-bar forward return inside their window, including forecast-0 cases; holding is each coin's mean non-overlapping 2-bar return over all its windows; the clustered t uses the CR1 sandwich with clusters by calendar date; thirds are the n//3 lowest and n//3 highest cases sorted by forecast (ties by date then coin); the plan's 'fewer cases' rule is reported as 'not observable'; the situation check takes the expected side as the sign of the rebuilt (wkday_vol post-pipeline + offset)/2 on first-of-month bars, near-zero values counted as agreeing.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.520 (not below 1), 924 cases (30 needed)",
+    "t_in_idea_direction": 1.5200217865934664,
+    "cases": 924
+  }
+}

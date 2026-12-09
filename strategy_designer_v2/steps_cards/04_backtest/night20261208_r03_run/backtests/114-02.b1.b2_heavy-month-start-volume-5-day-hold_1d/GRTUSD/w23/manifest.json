@@ -1,0 +1,158 @@
+{
+  "run_id": "20261209T003356Z_026db91f",
+  "created_utc": "2026-12-09T00:34:01.074699+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "dom",
+          "class": "strategies.strategy_components.DayOfMonthComponent",
+          "params": {}
+        },
+        {
+          "id": "wdvol",
+          "class": "strategies.strategy_components.SameWeekdayVolumeRatioComponent",
+          "params": {
+            "weeks": 12,
+            "step": 7
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "trending",
+          "any_of": [
+            [
+              {
+                "id": "dom",
+                "op": "between",
+                "low": 0.5,
+                "high": 1.5
+              },
+              {
+                "id": "wdvol",
+                "op": "gte",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "trending": {
+          "components": [
+            {
+              "id": "vol_excess",
+              "class": "strategies.strategy_components.SameWeekdayVolumeRatioComponent",
+              "params": {
+                "weeks": 12,
+                "step": 7
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 85,
+                    "min_periods": 21
+                  }
+                }
+              ]
+            },
+            {
+              "id": "offset",
+              "class": "strategies.strategy_components.BuyAndHoldStrategy",
+              "params": {},
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 85,
+                    "min_periods": 21
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "mean_reversion": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 5
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "026db91f996a1a00f276ece71c42d3ad31a79cf3b857743c53cc141f96816ecd",
+  "data": {
+    "symbols": [
+      "GRTUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2022-11-12 00:00:00",
+    "end": "2023-08-31 00:00:00",
+    "bar_count": 293,
+    "data_sha256": "3673e3ed458a94d78d4319f38ceac25064ea6f4d238bb4db04ec330e163fcff1"
+  },
+  "git_sha": "0c771465edb99e9f60009b0bbe564962de6c971f-dirty",
+  "engine": {
+    "lookback": 86,
+    "warmup": 86
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": []
+  }
+}

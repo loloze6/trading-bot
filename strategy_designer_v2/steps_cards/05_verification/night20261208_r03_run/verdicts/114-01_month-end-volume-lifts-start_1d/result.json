@@ -1,0 +1,19 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.7617328519855595,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return after month-end high-volume bets (minus coin's normal 3-bar drift)",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and upper-minus-lower > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 277
+  },
+  "decided_by": "Only 76.2% of the 277 bars with a non-zero forecast are long on a month's last day with volume at or above its same-weekday 12-week usual, below the 90% needed.",
+  "reading": "Month-end is the bar whose UTC date is the calendar month's last day, the situation needs the raw same-weekday volume ratio >= 1 (the veto's threshold) with a positive forecast; a case is a long bet (forecast rise >= 2 from its lowest level since the last bet, from 0 after flat) on a month-end bar, once per 3-bar grid cell; the t clusters cases by UTC day with a D/(D-1) correction; the upper half is forecast > median and the lower half forecast <= median; unmet minimum counts give 'not observable'."
+}

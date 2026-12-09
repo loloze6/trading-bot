@@ -1,0 +1,13 @@
+114-01_month-end-volume-lifts-start_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
+114-02.b1.b1.b1_month-end-volume-more-coins_1d: no ideas: The theme's effect is not in the data. Days around the month's turn earn no more than other days (F3) and trade on lighter volume, not heavier (F4). The idea's volume grading shows no slope (F2) in any year or regime (F5). The test already used every coin and fold available, so more data cannot sharpen it. The one clear grading at month end (F6) is a momentum effect off the theme, not shown to belong to the month's turn.
+114-02.b1.b1_heavy-month-end-volume-4-day-rise_1d: 1 ideas (2 explorations)
+114-02.b1.b2_heavy-month-start-volume-5-day-hold_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
+114-02.b1_month-start-volume-more-coins_1d: 2 ideas (2 explorations)
+114-02.b2.b1_month-start-volume-lift-wider_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
+114-02.b2_month-start-volume-three-day-lift_1d: 1 ideas (2 explorations)
+114-02.g1.b1.b2_sharp-fall-rebound-rising-market_1d: 1 ideas (1 explorations)
+114-02.g1.b1_sharp-fall-rebound-more-coins_1d: 2 ideas (2 explorations)
+114-02.g1.b2_turn-of-month-sharp-fall-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+114-02.g1_rising-agitated-sharp-fall-rebound_1d: 2 ideas (2 explorations)
+114-02_month-start-volume-lifts-price_1d: 2 ideas (2 explorations)
+117-01_heavy-volume-low-close-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)

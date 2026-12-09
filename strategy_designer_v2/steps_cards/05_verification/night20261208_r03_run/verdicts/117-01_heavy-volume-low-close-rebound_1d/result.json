@@ -1,0 +1,40 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, pooled, day-clustered",
+    "value": 0.0004096781762330459,
+    "statistic": {
+      "name": "t (day-clustered SE)",
+      "value": 2.8172395466136093
+    },
+    "threshold": "confirm: t >= 2 with top-fifth mean excess > 0; reject: t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return of top-fifth forecast cases",
+    "value": 0.006906520922817194,
+    "passed": true
+  },
+  "counts": {
+    "down-day cases": 14498,
+    "top fifth cases": 2900,
+    "days of cases (clusters)": 2934
+  },
+  "decided_by": "The slope's t is 2 or more and the top-fifth mean excess return is above 0.",
+  "reading": "Situation = close below the prior close in the same window with the raw component above 0 (close below the high, volume above 0) and a long forecast, active bars on a window's first row (no prior close) left out of the check; cases = down-day bars with forecast > 0 and a next close in the window; the top fifth = cases with forecast at or above the 80th percentile of case forecasts; slope from OLS with intercept, t with day-clustered standard errors (CR1 small-sample correction); below the plan's minimum counts the status is 'not observable'.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0003318 on the check half (2022 onward) against +0.0004097 on every window",
+    "main": 0.000331776117576759,
+    "statistic": 2.205769423558941,
+    "counts": {
+      "down-day cases": 10026,
+      "top fifth cases": 2006,
+      "days of cases (clusters)": 1481
+    }
+  }
+}

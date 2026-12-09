@@ -1,0 +1,19 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.796923076923077,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "slope t of excess 5-bar return on forecast, clustered by date",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: t >= 2 with forecast-weighted mean excess > 0; reject: t <= -2; at least 100 cases on 40 dates"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 325
+  },
+  "decided_by": "Fewer than 90 percent of the bars with a non-zero forecast are first-of-month bars with a same-weekday volume ratio at or above 1 and a long forecast.",
+  "reading": "Cases are bars stamped day 1 (UTC) with forecast > 0 and 5 bars left in the window; the coin's mean 5-bar return is taken on the non-overlapping grid of all its windows; the slope's t uses OLS with date-clustered standard errors (small-sample factor G/(G-1)*(N-1)/(N-2)); the plan's minimum counts not reached give 'not observable'."
+}

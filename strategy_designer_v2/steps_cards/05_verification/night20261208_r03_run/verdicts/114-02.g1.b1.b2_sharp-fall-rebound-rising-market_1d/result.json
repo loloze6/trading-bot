@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return, rising regime, forecast > 0",
+    "value": 0.004075369856155894,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 1.7495104872811715
+    },
+    "threshold": "confirm: positive with day-clustered t >= 2 and supporting check passes; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third by forecast, mean next-day excess return (Welch t)",
+    "value": 2.282528227756814,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0": 4476,
+    "distinct days": 1719
+  },
+  "decided_by": "The main measure's t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive.",
+  "reading": "Cases and the minimum counts are the bars with regime_trend 'rising', forecast > 0 and a next close in the same window, the excess uses each coin's mean next-day return over all its windows, the t sums the weighted deviations per UTC day, and the thirds are n//3 bars from each end ranked by forecast with ties broken by time then coin.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 4523,
+    "in_regime": 4523,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.750 (not below 1), 1719 cases (30 needed)",
+    "t_in_idea_direction": 1.7495104872811715,
+    "cases": 1719
+  }
+}

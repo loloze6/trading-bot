@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the excess 2-bar forward return on the forecast, first-of-month bars",
+    "value": 0.0007073241135909309,
+    "statistic": {
+      "name": "slope t, cases summed per date",
+      "value": 1.268511195953781
+    },
+    "threshold": "confirm: slope t >= +2 and top-minus-bottom third > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return, top third minus bottom third of forecasts",
+    "value": 0.01683333376527403,
+    "passed": true
+  },
+  "counts": {
+    "first-of-month cases": 924,
+    "distinct dates": 124
+  },
+  "decided_by": "The slope's t lies between -2 and +2.",
+  "reading": "All first-of-month bars with a full 2-bar forward return inside their window are cases (including bars whose forecast is 0; they are a month apart so none overlap); the coin's mean 2-bar return comes from the non-overlapping grid of all its windows; the slope's t is date-clustered (each case's score x-deviation times residual summed per date, with a G/(G-1) correction); thirds are the lowest and highest floor(n/3) cases ranked by forecast.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.269 (not below 1), 924 cases (30 needed)",
+    "t_in_idea_direction": 1.268511195953781,
+    "cases": 924
+  }
+}

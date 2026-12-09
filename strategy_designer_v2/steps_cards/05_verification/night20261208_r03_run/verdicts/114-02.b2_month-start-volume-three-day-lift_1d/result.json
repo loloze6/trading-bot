@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 3-day excess return on the same-weekday volume ratio, first-of-month bars",
+    "value": 0.009205253713705203,
+    "statistic": {
+      "name": "date-clustered OLS slope t",
+      "value": 1.7557201722377194
+    },
+    "threshold": "slope t >= 2 confirms (with positive check); t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "position-weighted mean excess 3-day return",
+    "value": 0.006909781896076361,
+    "passed": true
+  },
+  "counts": {
+    "first-of-month cases": 924,
+    "distinct dates": 124
+  },
+  "decided_by": "Inconclusive rule: the slope's t lies between -2 and 2.",
+  "reading": "Cases are every 1st-of-month bar (UTC date) with a recorded wd_vol ratio and a close 3 bars later in the same window (they never overlap, so no grid is applied); the coin's mean 3-day return is taken on the non-overlapping 0,3,6,... grid of all its windows; the slope comes from OLS with intercept and date-clustered (CR1) standard errors; the check is sum(allocation x excess)/sum(allocation) on those bars.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.756 (not below 1), 924 cases (30 needed)",
+    "t_in_idea_direction": 1.7557201722377194,
+    "cases": 924
+  }
+}

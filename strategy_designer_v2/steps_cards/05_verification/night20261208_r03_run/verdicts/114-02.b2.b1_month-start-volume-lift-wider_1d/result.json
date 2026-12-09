@@ -1,0 +1,19 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.796923076923077,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 3-bar return of first-of-month cases with forecast >= 2",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: > 0 with t >= 2 (and correlation > 0); reject: < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 325
+  },
+  "decided_by": "Fewer than 90% of the bars with a non-zero forecast are long bars on a month's first day with same-weekday volume ratio >= 1, as the Fidelity's situation and side require.",
+  "reading": "Cases are first-of-month bars (UTC date) with forecast >= 2 and a full 3-bar forward return inside their window; the coin's mean 3-bar return is taken on the non-overlapping grid (positions 0,3,6,...) of all its windows; the t of the weighted mean clusters by date (per-date sums of weight x deviation from the weighted mean, SE = sqrt(D/(D-1) * sum of squared date sums) / sum of weights); the correlation is Pearson over cases; the minimum counts are read on cases with a valid return, and fewer than the minimums gives 'not observable'."
+}

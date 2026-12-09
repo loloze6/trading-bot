@@ -318,3 +318,7 @@ night20261208_r01_run | 114-02_young-fall-bounce-given-back_1d | RiseTimesFallin
 night20261208_r01_run | 114-03.g2.b2_young-decline-bounce-five-days_1d | YoungFallWeightedReturn | built: RiseTimesBelowAverageRunYouthComponent {"form": "signed", "ma_period": 200, "min_run": 20, "rise_period": 10}
 night20261208_r02_run | 114-01_smooth-rise-keeps-rising_1d | smooth-rise return | built: EfficiencyWeightedReturnComponent {"period": 28}
 night20261208_r02_run | 114-02_smooth-slide-keeps-falling_1d | EfficiencyWeightedReturn | exists: EfficiencyWeightedReturnComponent {"period": 28}
+night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndComponent | built: DaysToMonthEndComponent {}
+night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
+night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
