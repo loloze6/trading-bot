@@ -110,7 +110,8 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
   the engine is *broken*: the broken email. Identical: no email; `status` shows the date and count of the last check.
 - *Which sessions:* every session of the run until a check finds it stopped and identical: the running session every
   day, a session stopped since the last check once more, a session that differs every day (the alert stays until a
-  check finds it identical).
+  check finds it identical). A check that cannot run (an error: a file missing, a copy failing) leaves the decisions
+  unproven: *broken* too, with the error as its reason (the design session's review, 2026-12-09).
 - *How:* `trading-bot-proof.timer` runs `live/proof/daily.py live_runs/$RUN_NAME` as the bot's user, at the lowest
   priority and the first the system stops if memory runs out (the bot never is). It works on a copy of those sessions
   taken first (one consistent moment) and writes `alerts_proof.json` in the run folder: the format of `alerts.json`
@@ -156,7 +157,7 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 ### The build of the daily replay proof (2026-12-09)
 | Piece | Where | Proof |
 |---|---|---|
-| The check | `trading-bot/live/proof/daily.py`; `portfolio_proof.p1_replay` names each row's session | test (86 of 86 live, proof and report tests): a running paper session, unchanged: identical, no reason, no file of the run changed; stopped, one forecast changed by hand in one record: that record *broken*; the next check (nothing changed): still *broken*; the record put back: identical, the session done; the next check proves nothing again |
+| The check | `trading-bot/live/proof/daily.py`; `portfolio_proof.p1_replay` names each row's session | test (86 of 86 live, proof and report tests): a running paper session, unchanged: identical, no reason, no file of the run changed; stopped, one forecast changed by hand in one record: that record *broken*; the next check (nothing changed): still *broken*; the record put back: identical, the session done; the next check proves nothing again; a session whose candles are missing: *broken*, "replay proof failed to run: FileNotFoundError ..." |
 | The timer | `deploy/trading_bot/trading-bot-proof.service`, `.timer` (00:20 UTC; lowest priority; the first stopped if memory runs out); `install.sh` installs and starts it | on the host after the install: `systemctl list-timers trading-bot-proof.timer` shows the next run; one run by hand (`sudo systemctl start trading-bot-proof`) writes `alerts_proof.json` |
 | The alert | `healthcheck.sh`: every `alerts*.json` of the run, each while younger than its own `max_age_min`; `status`: the line `Replay proof` | `06_live/alerts_proof.py`: 14 of 14 (the 9 earlier cases, and: the proof differs with the bot's alerts clean, 10 hours old still counted, 26 hours old ignored, identical, the proof's file alone) |
 

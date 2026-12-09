@@ -13,6 +13,7 @@ What it writes: RUN_DIR/alerts_proof.json, the alerts' format (alerts.json) plus
   {"hour": when checked, "max_age_min": 1500, "broken": [one reason per record that differs], "high_exposure": [],
    "checked_utc", "sessions": [proven], "records", "identical", "differs": [the first ten], "done": [sessions proven
    stopped and identical, not proven again], "seconds"}
+A check that cannot run (an error) writes one broken reason, "replay proof failed to run: <the error>".
 `max_age_min`: the host counts it for 25 hours (a daily file), then ignores it (the timer has not run: `status` shows
 the date of the last check). Only P1 is alerted: P2 (positions) and P3 (return) depend on the market in `live` (fills,
 fees, funding); positions far from their targets already have their hourly alert, the return is read in the report.
@@ -26,6 +27,7 @@ import shutil
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -54,11 +56,35 @@ def snapshot(run_dir, names, into):
 
 
 def main(run_dir):
+    """The check, written to RUN_DIR/alerts_proof.json; True when every record is identical. A check that cannot run
+    (any error: a file missing, a copy failing) leaves P1 unproven: that is *broken* too, with the error as its reason
+    (the design session's review, 2026-12-09); the sessions already done stay done."""
     run_dir = Path(run_dir)
     started = time.time()
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     path = run_dir / RESULT
-    last = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    last = None
+    try:
+        last = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        return _check(run_dir, path, last, now, started)
+    except Exception as e:
+        traceback.print_exc()
+        reason = f"replay proof failed to run: {type(e).__name__}: {e}"
+        _write(path, {"hour": now.isoformat(), "max_age_min": MAX_AGE_MIN, "broken": [reason], "high_exposure": [],
+                      "checked_utc": now.isoformat(), "error": reason, "sessions": [], "records": 0, "identical": 0,
+                      "differs": [], "differs_count": 0, "done": (last or {}).get("done", []),
+                      "seconds": round(time.time() - started, 1)})
+        print(f"replay proof of {run_dir.name}: {reason}")
+        return False
+
+
+def _write(path, doc):
+    part = path.with_name(RESULT + ".part")
+    part.write_text(json.dumps(doc, indent=1, default=str) + "\n", encoding="utf-8")
+    part.replace(path)
+
+
+def _check(run_dir, path, last, now, started):
     names = to_prove(run_dir, last)
     with tempfile.TemporaryDirectory(prefix="proof_") as tmp:
         snapshot(run_dir, names, tmp)
@@ -75,9 +101,7 @@ def main(run_dir):
            "checked_utc": now.isoformat(), "sessions": names, "records": len(rows),
            "identical": sum(r["identical"] for r in rows), "differs": differs[:10], "differs_count": len(differs),
            "done": done, "seconds": round(time.time() - started, 1)}
-    part = path.with_name(RESULT + ".part")
-    part.write_text(json.dumps(doc, indent=1, default=str) + "\n", encoding="utf-8")
-    part.replace(path)
+    _write(path, doc)
     print(f"replay proof of {run_dir.name}: sessions {', '.join(names) or 'none changed'}; "
           f"{doc['identical']} of {len(rows)} records identical; {len(differs)} differ; {doc['seconds']:.0f} s")
     return not differs

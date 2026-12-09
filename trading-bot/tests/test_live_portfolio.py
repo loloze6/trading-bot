@@ -769,3 +769,21 @@ def test_the_daily_replay_proof_alerts_a_changed_decision_and_keeps_it(tmp_path)
     assert fourth["broken"] == []
     assert daily.main(run.run_dir)                                     # a stopped session already proven: not again
     assert json.loads((run.run_dir / "alerts_proof.json").read_text())["sessions"] == []
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_a_daily_replay_proof_that_cannot_run_is_broken(tmp_path):
+    from live.portfolio_paper import PaperRun
+    from live.proof import daily
+    clock = Clock("2025-05-20 14:20:07")
+    run = PaperRun(_small_paper(tmp_path), "paper", ClockedKraken(clock),
+                   lambda: {"total": 10_000.0, "positions": {"BTCUSD": 0.0}}, {"BTCUSD": 0.0001},
+                   clock=clock, sleep=clock.sleep, root=tmp_path / "runs")
+    _cycles(run, clock, 24)
+    (run.dir / "candles" / "BTCUSD.csv").unlink()                      # a session that cannot be read
+    assert not daily.main(run.run_dir)
+    doc = json.loads((run.run_dir / "alerts_proof.json").read_text())
+    assert len(doc["broken"]) == 1 and doc["broken"][0].startswith("replay proof failed to run: FileNotFoundError")
+    assert doc["error"] == doc["broken"][0] and doc["max_age_min"] == 1500

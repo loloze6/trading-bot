@@ -114,7 +114,7 @@ def alerts(run_dir):
         return
     p = json.loads(proof.read_text(encoding="utf-8"))
     n = p.get("differs_count", 0)
-    verdict = f"{n} records DIFFER (broken)" if n else "identical"
+    verdict = p["error"] if p.get("error") else f"{n} records DIFFER (broken)" if n else "identical"
     line("Replay proof", f"{p.get('checked_utc', '?')[:16]} UTC: {p.get('identical')} of {p.get('records')} records "
                          f"identical; {verdict}; sessions {', '.join(p.get('sessions') or []) or 'none changed'}")
 
