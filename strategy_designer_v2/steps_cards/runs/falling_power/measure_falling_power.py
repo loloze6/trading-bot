@@ -1,11 +1,11 @@
 """Falling power (runs/FALLING_POWER_RUN.md): the chance of confirmation each step 5 verdict had, by its idea's regime.
 
-  VENV_PYTHON runs/falling_power/measure_falling_power.py        writes verdicts.csv and summary.md beside this file
+  VENV_PYTHON runs/falling_power/measure_falling_power.py        writes verdicts.csv.gz and summary.md beside this file
 
 Reads existing records only (step 5's verdicts, their plans, ideas and size.json); no model call, no backtest.
 Why this cannot leak: it reads finished verdicts after the fact; nothing here feeds a strategy or a step.
 """
-import csv, math, re, statistics, sys
+import csv, gzip, math, re, statistics, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 import json
@@ -191,7 +191,7 @@ def main():
 
     fields = ["run", "plan", "idea", "regime", "trend", "side", "data_use", "answer", "T", "T_default", "min_cases",
               "t_dir", "cases", "d", "power", "power_half", "n80", "strength", "strength_t", "power_size", "plan_found", "why"]
-    with open(HERE / "verdicts.csv", "w", newline="") as fh:
+    with gzip.open(HERE / "verdicts.csv.gz", "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         for r in rows:

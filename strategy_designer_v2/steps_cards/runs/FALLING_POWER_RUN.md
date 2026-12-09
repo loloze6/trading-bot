@@ -75,7 +75,7 @@ falling-market ideas means "no effect large enough" or "no fair trial".
   the data without the answer we test.
 
 ## Files
-`runs/falling_power/measure_falling_power.py` (the script), its outputs beside it (`verdicts.csv`, `summary.md`).
+`runs/falling_power/measure_falling_power.py` (the script), its outputs beside it (`verdicts.csv.gz`, `summary.md`).
 
 ## Reading (2026-12-09, after the measure)
 **Outcome (2): falling-market ideas had a fair trial, as fair as rising-market ones and fairer.** By the rule fixed
@@ -122,10 +122,10 @@ in `falling_power/summary.md` (last table); the top of it:
 | 074-01_falling-market-run-break-fade_1d | night9_fallcalmfade_run | 3.54 | 406 | 47 % | supporting check failed |
 | 070-01.g1.d1_deep-slide-calm-run-break-fade_1d | replay_night9_fallcalmfade_run | 3.01 | 59 | 10 % | supporting check failed |
 | 058-01.b1.b1.b1_rally-giveback-over-twenty-days_1d | night8_fallingagitated_run | 2.92 | 112 | 16 % | supporting check failed |
-| 060-02.d1.d3_shrinkage-short-in-moderate-falls_1d | night8_fallingcalm_run | 2.62 | 386 | 45 % | supporting check failed |
+| 060-02.d1.d3_shrinkage-short-in-moderate-falls_1d | night8_fallingcalm_run | 2.62 | 386 | 45 % | direction check disagreed |
 | 050-02.b1.d2_scaled-rise-strong-case_1d | night10_fallcalmlong_run | 2.39 | 297 | 36 % | supporting check failed |
 
-The ones with t above the threshold were not lost for lack of cases: their supporting check failed.
+The ones with t above the threshold were not lost for lack of cases: their supporting check failed, or (060-02.d1.d3) the check years pointed the other way.
 
 **What it shows, and the step back.** The operator's fear is not what the records show for falling markets. They show
 something wider: **every idea limited to a regime had a low chance** (median 31 % to 52 %, against 88 % for ideas with
