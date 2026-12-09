@@ -189,6 +189,13 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 | L8 | Changing what trades | the design session prepares the new portfolio folder; then `stop_keep`, a new run name, a start. Smaller size, a strategy or coin off: nothing new trades, no test. A new strategy or coin on: only after its final test in the research. If the new run refuses to start (data missing): start the old run name again, it takes the held positions back | **decided** (2026-12-09) |
 | L9 | The end of "closely watched" | at 4 weeks (about 6 January) the operation is judged (no broken, the replay identical, orders filled); the money only read against the 28-day range (`runs/stage5_mock/expected_range_28d.json`: from 2022 p10 −2.6 %, median 0.0 %, p90 +7.8 %, half the stretches lose, median worst fall 2.4 %; outside, below −2.6 % or a fall above 5.4 %: a look, not a verdict); the money review (carry on, change the size, stop) at about 3 months against the 98-day range | **decided** (2026-12-09; the design session's 28-day range) |
 
+## Run log
+| When (UTC) | What |
+|---|---|
+| 2026-12-09 14:05 | the replay proof on `paper_v8_24coins`: 96 of 96 records identical (hourly and 4-hour; 3 bars each, the last open) |
+| 2026-12-09 15:38 | the trading key installed and read by `live_check`: account 538.60 USD; Kraken Futures: no open position, no open order |
+| 2026-12-09 ~15:50 | **the live run started**: `live_v8_24coins`, `v8_24coins` on 538.60 USD; the bot's command line ends `--mode live --orders on` |
+
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
