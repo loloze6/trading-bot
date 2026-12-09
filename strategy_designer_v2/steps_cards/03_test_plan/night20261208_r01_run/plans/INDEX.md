@@ -12,4 +12,6 @@
 114-03.g2.b2_young-decline-bounce-five-days_1d: plan (fit: adapted) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
 114-03.g2_young-decline-bounce-continues_1d: plan (fit: exact) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
 114-03_sharp-break-young-rebound_1d: plan (fit: adapted) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
+115-01.g1.b1_choppy-depth-slide-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+115-01.g1_swing-scaled-choppy-depth-slide_1d: plan (fit: exact) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]
 115-01_choppy-deep-below-high-slides_1d: plan (fit: adapted) [BTC, DOT, ZEC, INJ, GRT, DOGE, ADA, BCH, LTC, XMR, AVAX, TRX, 1d, folds A, B, C, D]

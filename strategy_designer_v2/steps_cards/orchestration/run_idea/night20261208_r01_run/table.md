@@ -18,21 +18,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-03.g2.b1.b1_young-decline-bounce-full-coin-set | 114-03.g2.b1_young-decline-bounce-more-coins | plan | no effect (+0.85) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-03.g2.b1.b1.c1_agitated-young-decline-bounce-persists, 114-03.g2.b1.b1.c2_young-declines-rebound-old-slide; 7.g: 114-03.g2.b1.b1.g1_choppy-slide-keeps-falling | 1.14 | 11.9 |
 | 114-02.g1.g1_wide-week-in-calm-decline | 114-02.g1_quiet-pause-in-decline-resumes | plan | confirmed (-3.16) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: no ideas: The idea's width effect depends on the grid's phase (F1) and is far too small to pay (F2), and the brief's young-decline effect is absent (F3). The one robust pattern, the Saturday rise (F5), is a fixed calendar effect: I found no grading of it, and it sits next to the already-held late-week gain idea (045-01), so it supports no graded idea of its own. | 0.76 | 13.9 |
 | 114-03.g1.g1_choppy-slide-twenty-day-continuation | 114-03.g1_aged-downtrend-keeps-sliding | plan | inconclusive (+1.60) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g1.g1.b1_choppy-slide-on-more-coins; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.27 | 14.5 |
+| 114-03.g1.g1.b1_choppy-slide-on-more-coins | 114-03.g1.g1_choppy-slide-twenty-day-continuation | plan | no effect (-1.24) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-03.g1.g1.b1.c1_aged-calm-decline-keeps-falling, 114-03.g1.g1.b1.c2_young-agitated-decline-slides, 114-03.g1.g1.b1.c3_fresh-chop-after-rise; 7.g: 114-03.g1.g1.b1.g1_fresh-turn-from-rise-fades | 1.20 | 14.8 |
+| 115-01.g1_swing-scaled-choppy-depth-slide | 115-01_choppy-deep-below-high-slides | plan | inconclusive (+1.50) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 115-01.g1.b1_choppy-depth-slide-more-coins; 7.g: 115-01.g1.g1_calm-chop-deep-break-slides | 1.18 | 14.5 |
+| 115-01.g1.b1_choppy-depth-slide-more-coins | 115-01.g1_swing-scaled-choppy-depth-slide | plan | inconclusive (+1.26) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 115-01.g1.b1.b1_choppy-depth-slide-nineteen-coins; 7.g: 115-01.g1.b1.g1_calm-chop-deep-slide | 0.93 | 13.6 |
 
 ## Consumption
-14 ideas, 16.79 USD, 180.1 minutes in all.
+17 ideas, 20.10 USD, 223.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.01 | 9.6 |
-| step4_backtest | 0.00 | 132.0 |
-| step5_verdict | 2.74 | 9.0 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.29 | 10.8 |
+| step4_backtest | 0.00 | 164.7 |
+| step5_verdict | 3.33 | 10.9 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 5.72 | 14.1 |
+| step7_7.g | 7.09 | 18.0 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 1.92 | 5.3 |
-| step7_7.c | 3.40 | 8.5 |
+| step7_7.b | 2.53 | 6.8 |
+| step7_7.c | 3.86 | 9.8 |
 | similarity_check | 0.00 | 0.2 |

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short gain vs coin drift, 10 bars",
+    "value": 0.017540652014348516,
+    "statistic": {
+      "name": "t of the weighted mean, day-clustered",
+      "value": 1.501797990079555
+    },
+    "threshold": "confirm if t >= 2 with deepest-minus-shallowest fifth < 0; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "deepest fifth minus shallowest fifth, mean excess 10-bar return",
+    "value": -0.017201030057609656,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a nonzero forecast in the choppy regime": 604,
+    "days of the cases": 251
+  },
+  "decided_by": "The weighted short gain's t lies between -2 and 2.",
+  "reading": "Situation = raw depth < 0 (close below its 30-day closing high) with forecast < 0 (short); coin drift = mean of non-overlapping 10-bar returns on each window's grid over all its windows; t clusters weighted deviations by UTC day (sum per day, SE = sqrt(G/(G-1) * sum of squared day sums)); fifths = floor(n/5) cases (at least 1) at each end of the cases sorted by |forecast|, unweighted mean excess return; the plan's 'fewer than 100 grid cases' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 6256,
+    "in_regime": 6256,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.502 (not below 1), 251 cases (30 needed)",
+    "t_in_idea_direction": 1.501797990079555,
+    "cases": 251
+  }
+}

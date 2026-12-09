@@ -12,4 +12,6 @@
 114-03.g2.b2_young-decline-bounce-five-days_1d: no effect (fit: adapted) [main: -0.000275277; slope t, day-clustered SE -0.566479; grid cases with a positive forecast 798, falling-regime grid cases 1756, days of the falling-regime grid cases 460]
 114-03.g2_young-decline-bounce-continues_1d: inconclusive (fit: exact) [main: 0.00137616; OLS slope t 1.26958; grid cases 1059, distinct days 236]
 114-03_sharp-break-young-rebound_1d: mismatch: the test does not match its plan (agreement 0.251188, regime 1) (fit: adapted)
+115-01.g1.b1_choppy-depth-slide-more-coins_1d: inconclusive (fit: exact) [main: 0.000889914; OLS slope t 1.25692; independent grid cases 606]
+115-01.g1_swing-scaled-choppy-depth-slide_1d: inconclusive (fit: exact) [main: 0.0175407; t of the weighted mean, day-clustered 1.5018; grid cases with a nonzero forecast in the choppy regime 604, days of the cases 251]
 115-01_choppy-deep-below-high-slides_1d: no effect (fit: adapted) [main: 0.00876226; t of the mean, same-day cases summed 0.48095; independent days among deepest-fifth cases 59, deepest-fifth cases 121, all cases 604, shallower-half cases 302]
