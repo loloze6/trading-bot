@@ -5,7 +5,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | Idea | Parent | Step 3 | Step 5 | Step 6 | Unseen dates | Step 7: ideas proposed | USD | Minutes |
 |---|---|---|---|---|---|---|---|---|
 | 114-01_young-fall-keeps-falling | - | plan | no effect (-0.61) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-01.c1_young-decline-bounces-given-back, 114-01.c2_young-declines-rebound | 0.86 | 10.5 |
-| 114-02_young-fall-bounce-given-back | - | missing-components | - | - | - | - | 0.10 | 0.5 |
 | 114-03_sharp-break-young-rebound | - | plan | mismatch | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 114-03.g1_aged-downtrend-keeps-sliding, 114-03.g2_young-decline-bounce-continues | 0.89 | 11.7 |
 | 115-01_choppy-deep-below-high-slides | - | plan | no effect (+0.48) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 115-01.c1_choppy-raw-depth-slides; 7.g: 115-01.g1_swing-scaled-choppy-depth-slide, 115-01.g2_calm-chop-depth-slide | 1.47 | 14.9 |
 | 114-03.g1_aged-downtrend-keeps-sliding | 114-03_sharp-break-young-rebound | plan | inconclusive (-0.95) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g1.b1_aged-downtrend-more-coins, 114-03.g1.b2_aged-calm-downtrend-slides; 7.g: 114-03.g1.g1_choppy-slide-twenty-day-continuation, 114-03.g1.g2_lost-uptrend-slide-continues | 1.25 | 11.3 |
@@ -13,21 +12,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-03.g1.b2_aged-calm-downtrend-slides | 114-03.g1_aged-downtrend-keeps-sliding | plan | no effect (+0.50) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-03.g1.b2.c1_aged-calm-decline-slides-further, 114-03.g1.b2.c2_aged-agitated-decline-rebounds, 114-03.g1.b2.c3_calm-decline-short-term-continuation; 7.g: 114-03.g1.b2.g1_choppy-slide-keeps-sliding | 1.08 | 13.6 |
 | 114-03.g2_young-decline-bounce-continues | 114-03_sharp-break-young-rebound | plan | inconclusive (+1.27) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g2.b1_young-decline-bounce-more-coins, 114-03.g2.b2_young-decline-bounce-five-days; 7.g: no ideas: Neither the falling state's age nor the 10-day rise grades the next 10 days in this data (F1–F4); the one regime contrast repeats long strategies already held in falling agitated markets (F5); and the other patterns are not stronger than chance across about 60 cells of offsets, ages, quintiles, weekdays and regimes (F6). | 1.19 | 13.9 |
 | 114-03.g2.b1_young-decline-bounce-more-coins | 114-03.g2_young-decline-bounce-continues | plan | inconclusive (+1.81) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g2.b1.b1_young-decline-bounce-full-coin-set; 7.g: 114-03.g2.b1.g1_choppy-slide-keeps-falling | 1.06 | 12.7 |
-| 114-03.g2.b2_young-decline-bounce-five-days | 114-03.g2_young-decline-bounce-continues | missing-components | - | - | - | - | 0.09 | 0.4 |
+| 114-02_young-fall-bounce-given-back | - | plan | no effect (-0.11) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-02.c1_young-decline-rebounds, 114-02.c2_aged-decline-keeps-sliding; 7.g: 114-02.g1_quiet-pause-in-decline-resumes | 2.37 | 12.6 |
+| 114-03.g2.b2_young-decline-bounce-five-days | 114-03.g2_young-decline-bounce-continues | plan | no effect (-0.57) | not profitable enough (failed: Calmar) | - | 7.c: 114-03.g2.b2.c1_young-decline-bounce-ten-days, 114-03.g2.b2.c2_agitated-young-fall-bounce, 114-03.g2.b2.c3_aged-decline-keeps-sliding; 7.g: no ideas: Across all the angles looked at (forecast ingredients, falling-state age, regime and agitation cells, past-rise quintiles, range position, scaled 1-day moves, volatility, weekday, positions, windows, years, coins), no pattern stands out beyond multiple-testing chance. The one graded reading near t 2.5 (F3) rests on 21 to 42 days and repeats a falling-agitated idea the map already holds, and the choppy underperformance (F4) is an ungraded condition carried by one year. | 1.19 | 12.1 |
 
 ## Consumption
-10 ideas, 8.93 USD, 101.5 minutes in all.
+10 ideas, 12.30 USD, 125.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.29 | 6.7 |
-| step4_backtest | 0.00 | 73.5 |
-| step5_verdict | 1.59 | 5.2 |
+| step3_plan | 2.61 | 7.6 |
+| step4_backtest | 0.00 | 90.6 |
+| step5_verdict | 1.99 | 6.6 |
 | step6_check | 0.00 | 0.4 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 3.13 | 7.7 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 3.98 | 9.7 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 1.34 | 3.7 |
-| step7_7.c | 1.60 | 3.8 |
+| step7_7.b | 1.34 | 3.8 |
+| step7_7.c | 2.39 | 6.0 |

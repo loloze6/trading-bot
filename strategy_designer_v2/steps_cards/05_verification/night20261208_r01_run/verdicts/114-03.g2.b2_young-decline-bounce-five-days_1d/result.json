@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar forward return minus coin holding mean on forecast, falling-regime grid cases pooled",
+    "value": -0.0002752765648719024,
+    "statistic": {
+      "name": "slope t, day-clustered SE",
+      "value": -0.5664791370322045
+    },
+    "threshold": "confirm if slope t >= 2 and supporting check passes; reject if t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 5-bar excess return on positive-forecast falling-regime grid cases > 0",
+    "value": -0.002238940786372329,
+    "passed": false
+  },
+  "counts": {
+    "grid cases with a positive forecast": 798,
+    "falling-regime grid cases": 1756,
+    "days of the falling-regime grid cases": 460
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.566 (below 1), 460 cases (30 needed).",
+  "reading": "Cases are falling-regime bars (regime_trend) at positions 0,5,10,... of each window with a 5-bar return inside it, holding is the coin's mean 5-bar grid return over all its windows, the slope is OLS with intercept and a day-clustered standard error (x-centred residual products summed per day, no small-sample factor), and the supporting check and the positive-forecast count use the same falling-regime grid cases.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 4097,
+    "in_regime": 4097,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.566 (below 1), 460 cases (30 needed)",
+    "t_in_idea_direction": -0.5664791370322045,
+    "cases": 460
+  }
+}
