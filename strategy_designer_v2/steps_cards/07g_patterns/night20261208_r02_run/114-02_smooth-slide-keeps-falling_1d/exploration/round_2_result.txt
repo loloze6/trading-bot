@@ -1,0 +1,68 @@
+## next-day excess by move z
+                    n      ex_bps    t_days
+mv                                         
+(-99.0, -2.0]   201.0  109.798705  1.325290
+(-2.0, -1.0]    850.0   54.414146  1.556206
+(-1.0, -0.5]   1275.0   23.984145  1.023283
+(-0.5, 0.5]    4469.0  -16.646447 -1.054535
+(0.5, 1.0]     1347.0  -16.325984 -0.809904
+(1.0, 2.0]      984.0  -25.900644 -1.033865
+(2.0, 99.0]     340.0   67.555759  1.027156
+
+## down>1sd next-day excess by regime
+                      n      ex_bps    t_days
+reg                                          
+choppy agitated    76.0  131.345470  1.601126
+choppy calm        80.0  121.301551  1.830897
+choppy unknown     90.0  149.887438  1.382562
+falling agitated   42.0  197.327820  1.989584
+falling calm      202.0   34.980178  0.607626
+falling unknown    97.0   73.303996  1.070090
+rising agitated   167.0  -24.124902 -0.363012
+rising calm       108.0   28.705594  0.441706
+rising unknown    137.0   77.804456  1.079128
+unknown unknown    52.0   56.740501  0.547843
+
+## down>1sd by window: share windows ex>0
+0.8333333333333334
+
+## down>1sd by coin
+             n      ex_bps
+coin                      
+AAVEUSD   24.0  -73.946527
+ATOMUSD   73.0  133.186232
+BTCUSD   172.0  -21.937452
+CRVUSD    23.0  -64.945482
+DOGEUSD   36.0  193.662692
+FILUSD    19.0  222.933713
+GRTUSD    21.0  100.544528
+LTCUSD   181.0   49.146288
+TRXUSD    40.0   37.251750
+XMRUSD   160.0  104.891441
+XRPUSD   136.0   52.150440
+ZECUSD   166.0  108.801216
+
+## spearman (-z, next excess) on down days
+SignificanceResult(statistic=np.float64(0.0858096158037864), pvalue=np.float64(5.811772746667957e-09))
+
+## 3-day excess by last-day z (grid 3)
+                n    ex_pct    t_days
+mv                                   
+(-99, -2]    63.0  3.258943  1.157847
+(-2, -1]    273.0  0.693610  0.564375
+(-1, 0]    1104.0 -0.559287 -1.034339
+(0, 1]     1175.0 -0.037330 -0.084895
+(1, 2]      299.0 -0.689282 -1.111019
+(2, 99]     125.0  3.781937  1.266191
+
+## choppy falls: spearman sig vs ex
+SignificanceResult(statistic=np.float64(0.17314814814814813), pvalue=np.float64(0.12214963960085506))
+
+## choppy all: spearman r28 vs ex
+SignificanceResult(statistic=np.float64(0.10617846566922912), pvalue=np.float64(0.21516922922309528))
+
+## choppy by r28 sign
+         n       ex%    t_days
+r28                           
+-1.0  81.0 -6.404546 -1.983316
+ 1.0  57.0  0.004389  0.000913

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9983140147523709,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "least-squares slope of 14-bar excess return on forecast, agitated grid cases",
+    "value": 0.00022398843799371332,
+    "statistic": {
+      "name": "t of slope, day-clustered",
+      "value": 0.13301280589960363
+    },
+    "threshold": "confirm: t >= 2 with supporting check passing; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return of top-third-forecast cases > 0",
+    "value": 0.007343051140733478,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 639,
+    "distinct days": 178,
+    "grid cases with positive forecast": 329
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.133 (below 1), 329 cases (30 needed).",
+  "reading": "Cases are the bars at positions 0, 14, 28, ... of each window that are agitated, have a forecast, and have a 14-bar forward return inside the window. The coin's mean 14-bar return is taken over the same non-overlapping grid of all its windows, every regime included. The slope comes from OLS with an intercept, and its t uses day-clustered (CR1) standard errors. The top third is the ceil(n/3) cases with the largest forecasts, with ties broken in record order. A minimum count that is not reached gives 'not observable'.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 4745,
+    "in_regime": 4745,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.133 (below 1), 329 cases (30 needed)",
+    "t_in_idea_direction": 0.13301280589960363,
+    "cases": 329
+  }
+}

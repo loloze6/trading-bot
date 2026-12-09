@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9982324348210341,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "cluster-by-date OLS slope t of 14-bar excess return on forecast",
+    "value": 0.0026548823789588408,
+    "statistic": {
+      "name": "slope t, SE clustered by date",
+      "value": 1.778747807805398
+    },
+    "threshold": "confirm if t >= 2 and top-minus-bottom third > 0; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 14-bar return (forecast > 0)",
+    "value": 0.04900470667753659,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2152,
+    "cases with a forecast above 0": 1044,
+    "distinct dates of cases with a forecast above 0": 222
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Cases are grid bars 0,14,28,... of each window with a full 14-bar forward return in the window, the coin's mean is the mean of those grid returns over all its windows, same-date grouping is a date-clustered (CR1) OLS standard error, thirds are the floor(n/3) lowest and highest forecasts, and the plan's 'inconclusive' for too few cases is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.779 (not below 1), 222 cases (30 needed)",
+    "t_in_idea_direction": 1.778747807805398,
+    "cases": 222
+  }
+}

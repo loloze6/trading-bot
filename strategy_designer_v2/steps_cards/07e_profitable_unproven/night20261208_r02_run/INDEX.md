@@ -1,3 +1,8 @@
+114-01.b1.e1_smooth-rise-five-day-continuation_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+114-01.b1.e2_agitated-smooth-rise-continues_1d: 2 ideas (2 explorations)
+114-01.b1_smooth-rise-more-coins_1d: 3 ideas (2 explorations)
+114-01_smooth-rise-keeps-rising_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+114-02_smooth-slide-keeps-falling_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 114-03.c1_steady-slide-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 114-03_many-up-days-continue_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 114-04_many-down-days-continue_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

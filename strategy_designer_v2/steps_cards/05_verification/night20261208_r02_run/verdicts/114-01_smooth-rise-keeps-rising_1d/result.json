@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9981667634208194,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-14-bar excess return on forecast, pooled",
+    "value": 0.0015674008872665404,
+    "statistic": {
+      "name": "slope t, cases summed per day",
+      "value": 1.765781325982978
+    },
+    "threshold": "t >= 2 to confirm (with ordinary-day slope > 0); t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "slope on grid cases with |forecast| below its median",
+    "value": 0.0031915605654178492,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 2152,
+    "days": 271,
+    "ordinary-day cases": 1076,
+    "active bars": 32729
+  },
+  "decided_by": "The main slope's t is between -2 and 2.",
+  "reading": "Active bars are bars with a non-zero forecast and a raw value that is recorded or can be recomputed inside the window; the main slope's t is the date-clustered (summed per day) sandwich t with a G/(G-1) correction; the supporting check uses grid cases with |forecast| strictly below the median; the 300-grid-case minimum maps to 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.766 (not below 1), 1076 cases (30 needed)",
+    "t_in_idea_direction": 1.765781325982978,
+    "cases": 1076
+  }
+}
