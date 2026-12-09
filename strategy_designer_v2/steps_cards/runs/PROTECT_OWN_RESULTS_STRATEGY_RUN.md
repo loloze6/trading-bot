@@ -93,7 +93,7 @@ strategy's months), not fully.
 - The recent result counts every coin of the portfolio equally (before the coin multipliers); a strategy whose coins
   have different multipliers is judged on its unweighted sum.
 
-## Reading (2026-12-09, about 23:30 Paris; live file, 24 coins, 3,864 days 2016-01-02 to 2026-08-31, 538 USD)
+## Reading (2026-12-09, about 22:40 Paris; live file, 24 coins, 3,864 days 2016-01-02 to 2026-08-31, 538 USD)
 Outputs in `protect_own_results_strategy/`: `measures.csv` (the measures, five variants), `falls.csv` (the 5 deepest
 falls), `acts.csv` (per strategy, the share of its days halved), `result.json` (all of it). Script:
 `protect_own_results_strategy/protect_own_results_strategy.py` (about 12 s; rerun twice, identical files). The rule
