@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short 14-bar return on grid cases (forecast < 0)",
+    "value": 0.014774736969345195,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.2835633804669477
+    },
+    "threshold": "above 0 with t >= 2 (confirm); below 0 with t <= -2 (reject)"
+  },
+  "supporting_check": {
+    "name": "WLS slope of excess short return on |forecast|",
+    "value": 0.005767706956212798,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with a case": 207,
+    "cases": 1105
+  },
+  "decided_by": "t lies between -2 and 2, so neither the confirm nor the reject rule is met.",
+  "reading": "Situation is a negative 28-bar close-to-close return inside the window (short side), falling back on the recorded loss_spread raw value being negative for the first 28 bars of a window; the WLS weights each case by 1 / (number of cases on its day) so each day counts once, the day-clustered t uses the D/(D-1) correction, and the plan's minimum of 30 distinct days is applied as a minimum count (not observable).",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.284 (not below 1), 207 cases (30 needed)",
+    "t_in_idea_direction": 1.2835633804669477,
+    "cases": 207
+  }
+}

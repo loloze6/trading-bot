@@ -1,0 +1,1 @@
+114-01.b1.e1_smooth-rise-five-day-continuation_1d: confirmed (fit: exact) [main: 0.00140612; slope t, cases of one day clustered 3.21305; grid cases with forecast > 0 5164, distinct days of grid cases with forecast > 0 696, grid cases (all) 11038, distinct days (all grid cases) 807]

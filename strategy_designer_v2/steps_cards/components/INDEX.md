@@ -316,3 +316,5 @@ loop20261206_r02_run | 110-02.e1_aged-ninety-day-high-clearance_1d | ClearedHigh
 loop20261206_r02_run | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | SwingScaledReturnZScore | built: VolatilityScaledReturnZScoreComponent {"period": 20, "vol_period": 20, "z_window": 60}
 night20261208_r01_run | 114-02_young-fall-bounce-given-back_1d | RiseTimesFallingStateYouth | built: RiseTimesBelowAverageRunYouthComponent {"ma_period": 200, "max_bars": 365, "min_run": 20, "rise_period": 5}
 night20261208_r01_run | 114-03.g2.b2_young-decline-bounce-five-days_1d | YoungFallWeightedReturn | built: RiseTimesBelowAverageRunYouthComponent {"form": "signed", "ma_period": 200, "min_run": 20, "rise_period": 10}
+night20261208_r02_run | 114-01_smooth-rise-keeps-rising_1d | smooth-rise return | built: EfficiencyWeightedReturnComponent {"period": 28}
+night20261208_r02_run | 114-02_smooth-slide-keeps-falling_1d | EfficiencyWeightedReturn | exists: EfficiencyWeightedReturnComponent {"period": 28}

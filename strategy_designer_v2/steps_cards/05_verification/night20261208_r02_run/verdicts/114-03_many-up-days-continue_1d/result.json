@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 14-bar excess return on forecast (in-regime, grid, pooled)",
+    "value": -0.0012217378865704855,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.5127026039163219
+    },
+    "threshold": "slope > 0 with t >= 2 (and top third above bottom third) confirms; slope < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third minus bottom third of forecasts",
+    "value": -0.007246983923789949,
+    "passed": false
+  },
+  "counts": {
+    "in-regime grid cases": 1041,
+    "top third cases": 347,
+    "bottom third cases": 347
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.513 (below 1), 347 cases (30 needed).",
+  "reading": "Situation = recomputed 28-bar close-to-close return > 0 within the window with the up_share raw value recorded, side long (forecast > 0); active bars in a window's first 28 bars, where the return cannot be computed from recorded closes, are left out of the agreement; holding = the coin's mean 14-bar return on the non-overlapping grid (positions 0, 14, 28, ... of each window) over all its windows; the slope's t is the ordinary OLS t; top and bottom thirds are the n//3 highest and n//3 lowest forecasts after a stable sort; fewer than 200 in-regime grid cases gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.513 (below 1), 347 cases (30 needed)",
+    "t_in_idea_direction": -0.5127026039163219,
+    "cases": 347
+  }
+}

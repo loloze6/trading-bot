@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (28-bar return minus coin's mean 28-bar return) x -forecast/10 on grid bars with forecast <= -2",
+    "value": -0.019589272715421283,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.7666644683206733
+    },
+    "threshold": "confirm: positive with t >= 2 (and check passes); reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 28-bar return, more-spread half minus less-spread half (split at median fall_smoothness post_pipeline_value)",
+    "value": 0.008291994233866132,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 102,
+    "cases": 562
+  },
+  "decided_by": "The main t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.767 (below 1), 102 cases (30 needed).",
+  "reading": "The main t uses the mean over cases with deviations summed per UTC day (day-clustered standard error), the coin's mean 28-bar return is the mean over its non-overlapping grid returns in all windows, and the more-spread half is the cases with fall_smoothness post_pipeline_value strictly below the median (more negative), with an unweighted excess-return difference tested by Welch t over cases.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.767 (below 1), 102 cases (30 needed)",
+    "t_in_idea_direction": -0.7666644683206733,
+    "cases": 102
+  }
+}

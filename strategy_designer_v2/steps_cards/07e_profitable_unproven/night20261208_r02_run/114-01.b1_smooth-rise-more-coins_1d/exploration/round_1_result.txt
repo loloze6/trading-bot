@@ -1,0 +1,134 @@
+## book summary
+book mean bps        18.708129
+drift part bps       13.253254
+timing part bps       5.454876
+book sharpe           1.420224
+hold sharpe           1.394935
+days               2174.000000
+
+## by coin
+         share  drift_share  days  mean_alloc
+coin                                         
+AAVEUSD -0.001       -0.001   245       0.251
+ATOMUSD  0.038        0.048   853       0.313
+BTCUSD   0.249        0.226  2192       0.517
+CRVUSD   0.019        0.018   365       0.226
+DOGEUSD  0.073        0.064   610       0.260
+FILUSD   0.001       -0.002   245       0.110
+GRTUSD   0.002       -0.001   245       0.149
+LTCUSD   0.305        0.175  2190       0.345
+TRXUSD   0.017        0.016   487       0.377
+XMRUSD   0.115        0.067  1705       0.323
+XRPUSD   0.095        0.047  1582       0.266
+ZECUSD   0.087        0.039  1705       0.273
+
+## by window
+     share  drift_share
+win                    
+w1   0.030        0.050
+w10  0.050        0.041
+w11  0.011        0.027
+w12 -0.019        0.018
+w13  0.054        0.039
+w14  0.093        0.069
+w15  0.098        0.056
+w16  0.148        0.039
+w17  0.014        0.019
+w18  0.008        0.030
+w2   0.083        0.056
+w3   0.057        0.101
+w4   0.159        0.057
+w5   0.205        0.027
+w6   0.177        0.033
+w7  -0.041        0.008
+w8  -0.031        0.011
+w9  -0.096        0.015
+
+## by year
+      share  hold_mean_bps
+year                      
+2016  0.170         17.916
+2017  0.541        126.630
+2018 -0.168        -35.062
+2019  0.042          9.288
+2020  0.245         35.518
+2021  0.170         53.890
+
+## by regime
+                  share  drift_share  coin_days  inpos_days
+reg                                                        
+None None         0.000        0.000        102           0
+choppy agitated   0.195        0.031        813         401
+choppy calm       0.050        0.098       1003         665
+choppy unknown    0.017        0.049       1033         579
+falling agitated  0.014        0.012        710         318
+falling calm     -0.027        0.077       1910         764
+falling unknown   0.003        0.016       1045         385
+rising agitated   0.150        0.093       2120        1476
+rising calm       0.226        0.173       1133         937
+rising unknown    0.234        0.104       1795        1333
+unknown unknown   0.140        0.044        760         448
+
+## in-position mean coin return by regime bps
+                    mean  count
+reg                            
+choppy agitated    79.92    401
+choppy calm        28.45    665
+choppy unknown     16.22    579
+falling agitated   33.50    318
+falling calm      -12.70    764
+falling unknown    55.10    385
+rising agitated    48.24   1476
+rising calm        39.30    937
+rising unknown     89.50   1333
+unknown unknown   118.80    448
+
+## trades
+n             1416.000000
+sum          33873.164960
+top5 sum      4217.147318
+top10 sum     7579.295652
+median           2.242063
+win share        0.567090
+
+## horizons
+    h  slope t     n  ex fc>0 %  ex fc=0 %  welch t  raw fc>0 %  raw fc=0 %
+0   5    2.332  2427      0.729     -0.841    2.219       2.564       0.734
+1   7    1.681  1730      1.328     -1.573    2.628       4.229       1.021
+2  14    1.239   816      1.198     -1.402    1.181       6.522       3.572
+3  28    0.935   408      2.922     -3.522    1.230      14.793       6.889
+
+## rising: ex on z(ret28), z(er28)
+b ret28      0.006830
+t ret28      0.275134
+b er28      -0.015065
+t er28      -0.606836
+n          308.000000
+
+## rising: mean ex14 % by ret tercile x er tercile
+q_er   jumpy    mid  smooth
+q_ret                      
+lo     -2.57   1.18     NaN
+mid    17.28   6.40    0.32
+hi     -6.40  12.13   -1.95
+
+## falling: mean ex14 % by er tercile
+        mean  count
+q_er               
+jumpy   0.53    101
+mid    -2.38    101
+smooth -4.28    102
+
+## rising-28d cases ex14 by regime
+                   mean  count  <lambda_0>
+reg                                       
+choppy agitated   0.100     19       1.032
+choppy calm      -0.065     27      -1.606
+choppy unknown   -0.013     11      -0.164
+falling agitated  0.053     10       1.037
+falling calm     -0.095     34      -2.297
+falling unknown   0.016     16       0.352
+rising agitated   0.064     75       1.333
+rising calm      -0.044     42      -1.488
+rising unknown    0.056     51       1.046
+unknown unknown   0.125     23       0.832

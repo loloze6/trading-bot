@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed 28-bar excess return over holding, agitated grid bars with forecast < 0",
+    "value": -0.018104780924344192,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.5422154000468664
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting difference > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper-fall half minus shallower half, mean short-signed excess return (Welch t -0.590)",
+    "value": -0.02472893434061052,
+    "passed": false
+  },
+  "counts": {
+    "independent days carrying cases": 53,
+    "cases": 158
+  },
+  "decided_by": "The main measure's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.542 (below 1), 53 cases (30 needed).",
+  "reading": "The grid starts at each window's first row with the 28-bar return inside the window; holding is each coin's mean grid 28-bar return over all its windows; the t uses the mean over cases with a standard error from deviations summed per UTC day; the deeper half is forecast <= the median forecast, the shallower half forecast > it; and the plan's 'fewer than 30 independent days' rule is applied as a minimum count, giving 'not observable'.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 4854,
+    "in_regime": 4854,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.542 (below 1), 53 cases (30 needed)",
+    "t_in_idea_direction": -0.5422154000468664,
+    "cases": 53
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9981051634296542,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 14-bar excess return on forecast (forecast < 0 grid cases)",
+    "value": 0.0001906953030839504,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 0.170509100521701
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean position-signed 14-bar excess return on grid cases with forecast <= -10",
+    "value": 0.013584929863844054,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast below 0": 1105,
+    "grid cases at or below -10": 367,
+    "days of the forecast-below-0 grid cases": 207
+  },
+  "decided_by": "The slope's t is strictly between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.171 (below 1), 207 cases (30 needed).",
+  "reading": "Grid cases need a full 14-bar forward return inside their window; holding is each coin's mean 14-bar return over all its windows' grid bars; the slope's t uses day-clustered (sandwich) standard errors without small-sample correction; the plan's minimum counts, which it calls inconclusive, give 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.171 (below 1), 207 cases (30 needed)",
+    "t_in_idea_direction": 0.170509100521701,
+    "cases": 207
+  }
+}

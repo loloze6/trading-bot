@@ -1,0 +1,59 @@
+## ex on p28 by regime
+     H               reg    n  days   b_p28  t_p28
+0   14      falling_calm   98    37 -0.0817  -0.51
+1   14       choppy_calm   47    25  0.0696   0.45
+2   14  falling_agitated   39    14  0.0912   0.63
+3   14       rising_calm   53    31 -0.2385  -1.97
+4   14   rising_agitated  105    57  0.0714   0.95
+5   14   choppy_agitated   47    33  0.1723   1.23
+6   14               ALL  612   120  0.0258   0.55
+7   28      falling_calm   49    19 -0.3182  -1.59
+8   28       choppy_calm   21    13  0.3038   1.17
+9   28  falling_agitated   18     7  0.9339   1.16
+10  28       rising_calm   28    16 -0.2238  -1.03
+11  28   rising_agitated   51    29  0.2298   1.61
+12  28   choppy_agitated   26    16  0.5513   1.32
+13  28               ALL  306    60  0.0319   0.56
+
+## falls: ex on p28 and loss-share
+    H           reg    n  days   b_p28    b_ls  t_p28  t_ls
+0  14  falling_calm   64    26 -0.0405 -0.1309  -0.16 -0.41
+1  14   choppy_calm   20    15 -0.3429 -0.8521  -1.91 -1.29
+2  14           ALL  303    84  0.2248  0.2027   1.33  0.86
+3  28  falling_calm   31    13 -0.7064 -0.2350  -1.78 -0.30
+4  28   choppy_calm   11     8 -0.5206 -1.2211  -1.13 -1.33
+5  28           ALL  155    40  0.2407  0.3341   0.77  0.62
+
+## falling calm H14 by window
+     mean_ex   n
+w               
+w1      5.62   1
+w10     2.75  12
+w12   -10.42  19
+w13    25.52   2
+w14    11.44   4
+w18    -4.90   9
+w3     -1.96   4
+w8    -10.75  23
+w9    -13.04  24
+
+## falling any H14 by agitation
+          mean_ex   n
+ag                   
+agitated     4.34  39
+calm        -6.89  98
+unknown      3.76  53
+
+## book pnl by regime
+                  pnl_bps     t  inpos     n
+reg                                         
+choppy_agitated    -21.25 -1.73   0.83   813
+choppy_calm         -2.02 -0.25   0.79  1003
+choppy_unknown      -5.10 -0.57   0.86  1033
+falling_agitated   -15.36 -3.39   0.92   710
+falling_calm        -5.68 -0.88   0.94  1910
+falling_unknown     -5.72 -0.92   0.89  1045
+rising_agitated     -6.56 -1.85   0.67  2120
+rising_calm        -22.53 -3.41   0.58  1133
+rising_unknown      -7.61 -1.53   0.69  1795
+unknown_unknown    -23.86 -1.91   0.74   760

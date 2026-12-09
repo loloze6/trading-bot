@@ -1,0 +1,106 @@
+## regressions
+     h    regime                          test      t    n  days
+0    7  agitated                  t_mom_signed   0.72  385   157
+1    7  agitated          t_rise_size(up only)  -1.16  222   110
+2    7  agitated          t_smooth_er(up only)  -1.36  222   110
+3    7  agitated             t_jshare(up only)  -0.17  222   110
+4    7  agitated  t_smooth_er(down, fall-cont)   0.92  163    78
+5    7  agitated     t_jshare(down, fall-cont) -16.18  163    78
+6    7      calm                  t_mom_signed  -0.25  433   153
+7    7      calm          t_rise_size(up only)  -0.42  225    95
+8    7      calm          t_smooth_er(up only)   1.05  225    95
+9    7      calm             t_jshare(up only)   2.82  225    95
+10   7      calm  t_smooth_er(down, fall-cont)  -0.63  208    84
+11   7      calm     t_jshare(down, fall-cont)   0.44  208    84
+12   7       all                  t_mom_signed   0.92  961   259
+13   7       all          t_rise_size(up only)  -0.09  518   176
+14   7       all          t_smooth_er(up only)   0.06  518   176
+15   7       all             t_jshare(up only)   1.08  518   176
+16   7       all  t_smooth_er(down, fall-cont)   0.08  442   153
+17   7       all     t_jshare(down, fall-cont)  -2.37  442   153
+18  14  agitated                  t_mom_signed   1.39  180    73
+19  14  agitated          t_rise_size(up only)  -0.41   99    50
+20  14  agitated          t_smooth_er(up only)  -0.75   99    50
+21  14  agitated             t_jshare(up only)  -1.49   99    50
+22  14  agitated  t_smooth_er(down, fall-cont)   1.89   81    37
+23  14  agitated     t_jshare(down, fall-cont)  -1.12   81    37
+24  14      calm                  t_mom_signed  -0.31  198    71
+25  14      calm          t_rise_size(up only)   0.06  103    43
+26  14      calm          t_smooth_er(up only)   1.04  103    43
+27  14      calm             t_jshare(up only)   3.10  103    43
+28  14      calm  t_smooth_er(down, fall-cont)   0.94   95    40
+29  14      calm     t_jshare(down, fall-cont)  -0.99   95    40
+30  14       all                  t_mom_signed   1.29  444   120
+31  14       all          t_rise_size(up only)   0.55  231    80
+32  14       all          t_smooth_er(up only)   0.17  231    80
+33  14       all             t_jshare(up only)   1.60  231    80
+34  14       all  t_smooth_er(down, fall-cont)   1.61  212    74
+35  14       all     t_jshare(down, fall-cont)  -2.12  212    74
+36  28  agitated                  t_mom_signed   1.70   90    37
+37  28  agitated          t_rise_size(up only)  -1.15   47    21
+38  28  agitated          t_smooth_er(up only)  -1.24   47    21
+39  28  agitated             t_jshare(up only)  -2.12   47    21
+... (54 rows, first 40 shown)
+
+## agit_14d_excess_by_side_smooth
+               mean  count
+side er_t                 
+down jumpy   0.0348     27
+     mid     0.0039     27
+     smooth -0.0204     27
+up   jumpy   0.0740     33
+     mid     0.1085     33
+     smooth  0.0239     33
+
+## agit_14d_excess_by_side_size
+              mean  count
+side sz_t                
+down small  0.0402     27
+     mid    0.0268     27
+     large -0.0487     27
+up   small  0.0577     33
+     mid    0.1156     33
+     large  0.0332     33
+
+## agit_14d_by_trend_side
+                     mean  count
+regime_trend side               
+choppy       down -0.0280     26
+             up    0.1587     16
+falling      down  0.0727     25
+             up    0.0712     10
+rising       down -0.0198     30
+             up    0.0488     73
+
+## agit_14d_by_coin_side
+                mean  count
+coin    side               
+ATOMUSD down  0.0396      9
+        up   -0.1078      9
+BTCUSD  down  0.0056     20
+        up    0.0388     29
+DOGEUSD down  0.0132      5
+LTCUSD  down  0.0016     16
+        up    0.1179     29
+XMRUSD  down  0.0457      7
+        up    0.0642     15
+XRPUSD  down -0.0366     11
+        up    0.3182      5
+ZECUSD  down  0.0013     13
+        up    0.0572     12
+
+## agit_14d_by_year_side
+             mean  count
+year side               
+2016 down -0.0501      2
+     up   -0.0386      3
+2017 down  0.0908      7
+     up    0.1370     24
+2018 down  0.0039      7
+     up   -0.2179      3
+2019 down -0.0196      9
+     up   -0.0077     10
+2020 down  0.0182     20
+     up   -0.0235     18
+2021 down -0.0071     36
+     up    0.1170     41

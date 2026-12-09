@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "weighted mean unusual 14-bar give-back (short direction), weight abs(forecast)",
+    "value": -0.010708839081448663,
+    "statistic": {
+      "name": "ordinary t of the weighted mean, cases summed per day",
+      "value": -0.7244639191565213
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2; else inconclusive; at least 150 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean give-back, top third abs(forecast) minus bottom third",
+    "value": 0.042218743283127386,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (distinct days)": 222,
+    "grid cases": 1041
+  },
+  "decided_by": "t is between -2 and 2 (or cannot be computed), meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -0.724 (below 1), 222 cases (30 needed).",
+  "reading": "Situation = raw TopGainsShareOfRise value > 0 (a positive 28-day gain) with forecast < 0 on active bars; normal drift = the coin's mean 14-bar return on the 0,14,28,... grid of all its windows; t = weighted mean over its standard error with weighted deviations summed per UTC day (n_days/(n_days-1) correction); thirds = cases sorted by abs(forecast), floor(n/3) cases in the top and bottom thirds, unweighted means.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.724 (below 1), 222 cases (30 needed)",
+    "t_in_idea_direction": -0.7244639191565213,
+    "cases": 222
+  }
+}
