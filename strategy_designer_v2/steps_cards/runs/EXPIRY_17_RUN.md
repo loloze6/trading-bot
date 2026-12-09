@@ -51,4 +51,74 @@ only, no further test).
 - Pooled Sharpe over few windows (6 down windows before) is noisy; the sign test counts directions, not sizes.
 
 ## Reading
-(to be written after the measure)
+(2026-12-09, about 15:00 Paris; `runs/expiry_17/per_strategy.csv`, `summary.json`; the script ran in 50 s)
+
+**Outcome: E3, mixed.** The strategies weaken from 2022 in down markets, and not significantly in up markets.
+
+| Kind of window | Lower from 2022 | Higher | Sign test, two-sided p | Median change of Sharpe | Lower by more than 0.3 / higher by more than 0.3 |
+|---|---|---|---|---|---|
+| up (12 before, 6 from 2022) | 11 | 6 | **0.33**, not significant | -0.27 | 8 / 4 |
+| down (6 before, 8 from 2022) | 16 | 1 | **0.0003**, significant | -0.45 | 11 / 1 |
+
+Same 17 strategies, same windows, same definition of the kind of window for all. One of the 16 is near a tie: 092-01
+in down windows, 0.133 then 0.132.
+
+### Per strategy
+Sharpe on daily returns pooled over the group's windows; mean return per window in down windows, in %; days in a
+position over 3,864 days. Key: idea number and its last name.
+
+| Strategy | Source of return | Information | Sharpe up: before → from 2022 | Sharpe down: before → from 2022 | Mean per down window, % | Days in a position |
+|---|---|---|---|---|---|---|
+| 077-01 choppy-agitated-width-graded-rebound | none named | price | 0.91 → 1.22 | 1.57 → -0.14 | +1.8 → -0.1 | 333 |
+| 074-01 run-break-fade-steep-slide | trend | price | 0.05 → -2.00 | 1.56 → 0.28 | +5.8 → +0.7 | 817 |
+| 026-04 heavy-weekend-falls-continue | trend + seasonality | price + volume + calendar | 0.35 → -0.10 | 0.29 → 0.75 | +0.2 → +1.8 | 190 |
+| 031-01 volatile-down-day-next-day-rebound | reversal | price | 0.94 → 0.57 | 0.78 → 0.55 | +2.6 → +1.5 | 1197 |
+| 030-03 heavy-volume-bottom-close-rebound | reversal | price + volume | 0.99 → 0.92 | 1.04 → 0.52 | +2.5 → +1.3 | 1362 |
+| 103-02 wide-day-lift-more-coins | none named | price | 0.50 → 2.13 | -0.20 → -0.65 | -0.6 → -1.4 | 1114 |
+| 092-01 long-run-pause-continues | trend | price | 2.08 → 1.89 | 0.13 → 0.13 | +0.4 → +0.3 | 2937 |
+| 028-04 quiet-dip-in-uptrend-recovers | reversal | price + volume | 1.91 → 0.20 | -0.45 → -1.71 | -2.5 → -7.4 | 2346 |
+| 031-01 thursday-rise-into-weekend | trend + seasonality | price + calendar | 1.54 → 1.82 | 0.94 → 0.11 | +3.1 → +0.4 | 932 |
+| 031-01 weekly-gains-carry-into-saturday | trend + seasonality | price + calendar | 1.02 → 1.16 | -0.04 → -0.08 | -0.1 → -0.1 | 468 |
+| 032-01 calm-chop-continuation-lean | trend | price | 1.87 → 0.10 | 0.72 → 0.46 | +5.7 → +3.0 | 3772 |
+| 001-01 high-rsi-trend-continuation | trend | price | 2.82 → 2.36 | -0.39 → -1.37 | -2.4 → -5.1 | 3316 |
+| 018-05 plunge-in-uptrend-rebounds | trend + reversal | price | 2.53 → 2.26 | -0.46 → -1.07 | -3.6 → -7.7 | 3231 |
+| 067-02 calm-choppy-month-rise-continues | trend | price | 0.55 → 1.31 | 0.21 → 0.17 | +0.6 → +0.3 | 1727 |
+| 011-01 weekend-reversal-in-rising-volatility | reversal + seasonality | price + calendar | -0.00 → 1.05 | 1.17 → 0.20 | +4.1 → +0.6 | 903 |
+| 011-01 turbulent-weekend-fall-rebound | reversal + seasonality | price + calendar | 1.44 → 0.82 | 0.65 → 0.33 | +2.4 → +0.8 | 581 |
+| 026-03 saturday-continuation-with-weekly-trend | trend + seasonality | price + calendar | 1.59 → 0.34 | 0.66 → 0.21 | +1.7 → +0.5 | 810 |
+
+### By kind of idea (counts only; a strategy with two sources counts in both; 2 strategies name no source)
+| Kind | Strategies | Lower from 2022, up windows | Lower from 2022, down windows |
+|---|---|---|---|
+| trend | 10 | 7 | 9 |
+| reversal | 6 | 5 | 6 |
+| seasonality (calendar) | 6 | 3 | 5 |
+
+The weakening in down windows is not in one kind of idea: all three kinds are lower in nearly every case.
+
+### What it shows
+- In down markets the drop is shared: 16 of 17 lower, most by a lot (11 by more than 0.3 of Sharpe). Not one or two
+  strategies pulling the portfolio down. In up markets the changes go both ways (6 of 17 higher, 4 by more than 0.3).
+- Three strategies that lose money in down windows lose more from 2022 (028-04, 001-01, 018-05: -2.4 to -3.6 % a
+  window before, -5.1 to -7.7 % from 2022). Their losses in falls have grown.
+
+### Why this is not yet "ideas expire" (what is untested)
+- **Not out of sample.** The 17 were selected using all 32 windows, 2022-26 included. That bias works against finding a
+  weakening, so it does not explain the 16 of 17 away; but "from 2022" is not a fresh test either.
+- **The coins differ, more than said.** The records do not have 9 coins before 2022, they grow window by window: 2 coins
+  in 2016, 6 or 7 in the 2018 down windows, 17 by late 2021, 25 from 2025 (record of 032-01). The before-2022 down
+  windows are mostly 2018 on the oldest 6-7 coins; from 2022 they are 17-25 coins, including newer, smaller ones. The
+  weakening in down markets may be the newer coins, not the time. Untested: the same comparison on the coins present
+  before 2022 only.
+- **The down windows are few and different.** Before 2022: 2018 (three windows, one episode, a -38 to -54 % fall each),
+  2019-3, 2021-2 and 2021-3. From 2022: 2022 (three windows) and five milder ones. The depth and kind of fall is not
+  held equal; a strategy may do well in a crash and badly in a slow slide, which would read as "weakening".
+- The windows of one strategy are not independent of another's (same days, same coins): the 17 sign-test trials are
+  correlated, so p = 0.0003 overstates the evidence. A common cause (the market's down windows from 2022 being of
+  another kind) would move all 17 together.
+- The kind of window is the portfolio's holding return on all coins, not each strategy's own.
+
+### The next step a practitioner would take
+One change: **rerun this measure on the coins present before 2022 only** (the same coins on both sides), down windows
+first. If 16 of 17 still weaken there, the time explains it (expiry or a change of down-market kind); if not, the new
+coins do. Proposed, not built: the operator decides.
