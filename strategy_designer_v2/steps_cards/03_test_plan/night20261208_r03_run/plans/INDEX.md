@@ -1,5 +1,6 @@
 114-01_month-end-volume-lifts-start_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
 114-02.b1.b1_heavy-month-end-volume-4-day-rise_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
+114-02.b1.b2_heavy-month-start-volume-5-day-hold_1d: plan (fit: exact) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
 114-02.b1_month-start-volume-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 114-02.b2.b1_month-start-volume-lift-wider_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 114-02.b2_month-start-volume-three-day-lift_1d: plan (fit: adapted) [BCH, ATOM, XMR, CRV, FIL, DOGE, AVAX, ETH, ADA, TRX, GRT, LDO, 1d, folds A, B, C, D]
