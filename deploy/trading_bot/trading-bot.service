@@ -3,10 +3,11 @@
 #
 # Exit codes (trading-bot/main.py): 0 after a clean stop or the safety stop (the unit stays stopped), 1 after a refusal
 # or an error (restarted, within the limit below). SIGTERM is the bot's clean stop (live/safety.py).
-# This unit never passes `--orders on`: with MODE=live, main.py refuses to start (`mode live sends real orders: add
-# --orders on`), so a change of run.env alone can never send an order. Stage 6 writes its own unit.
+# Real orders need TWO lines in run.env (live_preparation/06_live.md, L3): MODE=live and ORDERS=--orders on. $ORDERS,
+# written unbraced as its own word, becomes zero words when the line is absent: then MODE=live is refused by main.py
+# (`mode live sends real orders: add --orders on`), and MODE=paper sends nothing whatever the line says.
 [Unit]
-Description=Trading bot (paper run)
+Description=Trading bot (the run in /etc/trading-bot/run.env)
 After=network-online.target time-sync.target
 Wants=network-online.target time-sync.target
 # At most 3 starts within an hour (the first start counts): the 3rd failure is not restarted, the unit stays "failed".
@@ -23,7 +24,7 @@ EnvironmentFile=/etc/trading-bot/run.env
 EnvironmentFile=/etc/trading-bot/kraken.env
 Environment=PYTHONUNBUFFERED=1
 Environment=MPLCONFIGDIR=/tmp/matplotlib-bot
-ExecStart=/opt/trading-bot/venv/bin/python main.py run_portfolio --portfolio ${PORTFOLIO} --run ${RUN_NAME} --mode ${MODE}
+ExecStart=/opt/trading-bot/venv/bin/python main.py run_portfolio --portfolio ${PORTFOLIO} --run ${RUN_NAME} --mode ${MODE} $ORDERS
 Restart=on-failure
 RestartSec=60
 # A clean stop closes the records and records the closing orders; in live it sends them, reads the account again and

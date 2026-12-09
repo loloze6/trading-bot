@@ -492,6 +492,15 @@ difference between the new targets and the positions held; a coin no longer in t
 cycle the positions are held without being managed and the safety stop is not checked: start again soon after the stop.
 A new run's safety stop starts from the account's total at its start.
 
+### The switch to live (`06_live.md`, L3; on the live day only, with Claude)
+Real orders need two lines in `/etc/trading-bot/run.env`: `MODE=live` **and** `ORDERS=--orders on`. Without the second
+line the bot refuses to start in live; in paper it never sends an order, whatever that line says. Check what the
+running bot was given (it prints its command line, no secret):
+```
+ps -o args= -C python | grep run_portfolio
+```
+You should see: in paper, a line ending with `--mode paper`; in live, ending with `--mode live --orders on`.
+
 ### When the service gave up (three failures in an hour)
 `status` shows `failed`, and the alert email follows. Send `status` and
 ```

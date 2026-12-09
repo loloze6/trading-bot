@@ -84,6 +84,8 @@ make_file run.env 0644 root <<'EOT'
 RUN_NAME=connectivity_v8_20coins
 PORTFOLIO=portfolios/v8_20coins/portfolio.json
 MODE=paper
+# Live only (live_preparation/06_live.md, L3): with MODE=live, add the line ORDERS=--orders on. Absent: no order is
+# ever sent (MODE=live is then refused at start).
 EOT
 make_file kraken.env 0640 "$BOT_USER" <<'EOT'
 # Kraken Futures key (D5): paste the two values after the = signs with nano; never on a command line.
