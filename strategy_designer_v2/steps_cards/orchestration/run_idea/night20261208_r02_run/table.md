@@ -19,23 +19,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-01.b1.e2_agitated-smooth-rise-continues | 114-01.b1_smooth-rise-more-coins | plan | no effect (+0.13) | profitable enough | - | 7.c: 114-01.b1.e2.c1_agitated-smooth-fall-continues, 114-01.b1.e2.c2_agitated-smooth-fall-month; 7.e: 114-01.b1.e2.e1_agitated-fall-keeps-falling, 114-01.b1.e2.e2_agitated-jumpy-rise-continues | 1.28 | 11.8 |
 | 114-01.b1.e3_smooth-decline-keeps-falling | 114-01.b1_smooth-rise-more-coins | plan | no effect (+0.25) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-01.b1.e3.c1_choppy-fall-keeps-falling, 114-01.b1.e3.c2_smooth-slide-in-bear-continues, 114-01.b1.e3.c3_choppy-four-week-direction-carries | 0.67 | 11.0 |
 | 114-01.b1.e2.e1_agitated-fall-keeps-falling | 114-01.b1.e2_agitated-smooth-rise-continues | plan | no effect (-0.54) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-01.b1.e2.e1.c1_agitated-rise-keeps-rising, 114-01.b1.e2.e1.c2_agitated-rise-one-week-carry | 0.67 | 10.9 |
+| 114-01.b1.e2.e2_agitated-jumpy-rise-continues | 114-01.b1.e2_agitated-smooth-rise-continues | plan | no effect (+0.56) | profitable enough | - | 7.c: 114-01.b1.e2.e2.c1_agitated-smooth-fall-continues, 114-01.b1.e2.e2.c2_calm-steady-rise-continues; 7.e: 0 ideas, 1 discoveries (2 explorations) | 1.18 | 12.9 |
+| 114-02.b1_smooth-slide-more-coins | 114-02_smooth-slide-keeps-falling | plan | no effect (+0.17) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: Smoothness adds no continuation beyond size at any horizon from 7 to 28 days, on either side (F1, F3), and the size of the move itself is not graded into continuation (F2, F4). The only non-zero readings are one coin, one regime slice or a few outliers that flip with the grid (F5–F7), so the theme's effect is not in the data.; 7.g: no ideas: The theme's effect (smooth moves carrying on more than jumpy ones) is not in this backtest's data (F1–F3); the one pattern that stands out, rising-market continuation (F5), is already held on the regime map; and no other angle stood out beyond chance given how many were looked at (F4, F6). | 1.31 | 13.5 |
+| 114-01.b1.b1_smooth-rise-in-rising-markets | 114-01.b1_smooth-rise-more-coins | plan | inconclusive (+1.66) | profitable enough | - | 7.b: 114-01.b1.b1.b1_smooth-rise-more-coins; 7.e: 114-01.b1.b1.e1_smooth-path-four-week-continuation; 7.g: no ideas: The tested smoothness grading is absent here (F1–F3), and the choppy smooth-fall pattern is unstable across grid starts (F4). The only graded pattern that holds up is the down-day rebound in choppy markets (F5); at t 2.2–2.7 after about 50 angles it barely stands out, and it repeats ideas the map already holds in choppy calm and choppy agitated longs ("calm chop wide low close", "choppy agitated low close rebound"). The weekday effect (F6) is unclustered and sits within the coins' general drift. | 1.52 | 13.4 |
 
 ## Consumption
-15 ideas, 19.39 USD, 210.8 minutes in all.
+18 ideas, 23.39 USD, 250.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.77 | 7.3 |
-| step4_backtest | 0.00 | 137.5 |
-| step5_verdict | 2.83 | 8.4 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.05 | 8.6 |
+| step4_backtest | 0.00 | 166.7 |
+| step5_verdict | 3.42 | 10.2 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 3.17 | 7.3 |
-| step7_7.e | 1.22 | 2.5 |
-| step7_7.b | 5.61 | 18.6 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 3.78 | 9.2 |
+| step7_7.g | 4.32 | 9.5 |
+| step7_7.e | 2.08 | 4.7 |
+| step7_7.b | 5.83 | 19.1 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.c | 4.69 | 11.6 |
 | common_record | 0.00 | 15.7 |
 | similarity_check | 0.00 | 0.1 |
 | portfolio_update | 0.00 | 3.1 |

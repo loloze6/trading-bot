@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 14-day excess return on forecast, agitated bars, 14-bar grid",
+    "value": 0.0008634353955966214,
+    "statistic": {
+      "name": "OLS slope t, SE clustered by day",
+      "value": 0.5577401782365633
+    },
+    "threshold": "confirm t >= 2 with supporting check passed; reject t <= -2; else inconclusive; < 100 independent cases inconclusive"
+  },
+  "supporting_check": {
+    "name": "jump_share coefficient t in joint regression on both post_pipeline_values (positive, t >= 1)",
+    "value": 0.4605541738195694,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 178,
+    "cases": 639,
+    "cases in supporting check": 639
+  },
+  "decided_by": "The slope t is between -2 and 2 (the plan's inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.558 (below 1), 178 cases (30 needed).",
+  "reading": "The situation is a positive 28-day rise (rise28 raw > 0, recomputed from closes when not recorded) with a long forecast; the coin's mean 14-day return is taken over the non-overlapping 14-bar grid of all its windows; 'cases of one day pooled' is read as standard errors clustered by UTC day, and the independent cases as the number of distinct days; regressions include an intercept and drop rows with missing values.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 4746,
+    "in_regime": 4746,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.558 (below 1), 178 cases (30 needed)",
+    "t_in_idea_direction": 0.5577401782365633,
+    "cases": 178
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9979760011565708,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next 14-bar excess return on forecast, rising-regime grid bars",
+    "value": 0.0037725091056330885,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.6584757650882151
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases with a positive forecast": 450,
+    "distinct days": 201
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Situation = raw 28-day efficiency-weighted return > 0 with a long forecast (raw value recomputed from closes only where unrecorded); the slope is OLS over all rising-regime grid cases with a valid 14-bar return (forecast 0 included), its t uses a day-clustered standard error (per-case score (x - mean x) x residual summed per day, small-sample factor G/(G-1)); the coin's mean 14-bar return is taken on the 14-bar grid of all its windows in every regime; distinct days are those of the cases in the slope; the plan's case minimums are treated as minimum counts (not observable).",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 6917,
+    "in_regime": 6917,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.658 (not below 1), 450 cases (30 needed)",
+    "t_in_idea_direction": 1.6584757650882151,
+    "cases": 450
+  }
+}

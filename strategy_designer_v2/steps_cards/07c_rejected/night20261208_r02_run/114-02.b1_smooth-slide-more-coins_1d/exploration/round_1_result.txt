@@ -1,0 +1,87 @@
+## deciles of r28*er28 vs 14d excess (all signs)
+    n   score     r28      er    ex14       t
+q                                            
+0  62 -0.1577 -0.4081  0.3881 -0.0399 -0.6955
+1  61 -0.0727 -0.2710  0.2789 -0.0109 -0.3064
+2  61 -0.0342 -0.1890  0.1817 -0.0155 -0.5567
+3  61 -0.0100 -0.0961  0.1064 -0.0176 -0.6976
+4  61 -0.0011 -0.0256  0.0329  0.0571  1.4923
+5  61  0.0013  0.0303  0.0339 -0.0113 -0.3117
+6  61  0.0093  0.0880  0.1094  0.0337  0.6401
+7  61  0.0370  0.2044  0.1879  0.1105  1.3355
+8  61  0.0986  0.3527  0.2940  0.0226  0.5624
+9  62  0.4700  0.9783  0.4400  0.0053  0.1015
+
+## 2x2 size x smoothness, 14d excess
+   side    big  smooth    n    ex14     t
+0  fall  False   False  130  0.0199  0.67
+1  fall  False    True   22 -0.0541 -1.86
+2  fall   True   False   22 -0.0294 -0.66
+3  fall   True    True  129 -0.0215 -0.61
+4  rise  False   False  132  0.0365  0.88
+5  rise  False    True   22 -0.0126 -0.20
+6  rise   True   False   22  0.1695  1.25
+7  rise   True    True  132  0.0124  0.31
+
+## slopes of excess on score / er / r (t day-clustered)
+     h   P  side     n  t_score  t_er   t_r    b_r
+0    5  14  fall  1026    -1.98  1.02 -1.69 -0.114
+1    5  14  rise  1093     0.35  1.52  0.33  0.007
+2    5  28  fall   863    -0.28 -0.53  0.01  0.001
+3    5  28  rise   951    -0.03  1.87 -0.08 -0.001
+4   14  14  fall   352     1.16 -1.10  1.05  0.176
+5   14  14  rise   362     0.01 -0.89  0.37  0.031
+6   14  28  fall   303     0.84 -1.06  1.14  0.179
+7   14  28  rise   308    -0.18 -0.62 -0.21 -0.010
+8   28  14  fall   178     1.39 -1.38  2.03  0.678
+9   28  14  rise   128    -3.30 -0.15 -2.33 -0.140
+10  28  28  fall   155     0.04 -0.33  0.57  0.170
+11  28  28  rise   151    -4.14 -0.52 -3.26 -0.095
+
+## falls by regime
+     trend      agit   n    ex14     t  t_slope_score
+0   choppy  agitated  28 -0.0552 -1.41           2.28
+1   choppy      calm  20 -0.0453 -1.11            NaN
+2   choppy   unknown  33 -0.0556 -1.36           0.43
+3  falling  agitated  29  0.0576  1.13           1.88
+4  falling      calm  64 -0.0465 -1.48          -0.03
+5  falling   unknown  37  0.0776  1.23          -1.30
+6   rising  agitated  30 -0.0541 -1.22           0.90
+7   rising   unknown  35 -0.0139 -0.50           1.93
+8  unknown   unknown  16  0.0783  1.18            NaN
+
+## rises by regime
+     trend      agit   n    ex14     t
+0   choppy  agitated  19  0.1183  1.25
+1   choppy      calm  27 -0.0519 -0.98
+2  falling      calm  34 -0.0822 -1.21
+3  falling   unknown  16  0.0330  0.61
+4   rising  agitated  75  0.0757  1.47
+5   rising      calm  42 -0.0304 -0.73
+6   rising   unknown  51  0.0622  0.89
+7  unknown   unknown  23  0.1330  0.90
+
+## falls by coin
+       coin   n    ex14     t
+0   AAVEUSD   7  0.0565  0.56
+1   ATOMUSD  22  0.0339  0.68
+2    BTCUSD  46  0.0102  0.43
+3    CRVUSD   8  0.0050  0.06
+4   DOGEUSD  15 -0.1943 -4.17
+5    FILUSD  11  0.0445  0.76
+6    GRTUSD   7  0.0674  1.06
+7    LTCUSD  52 -0.0349 -1.52
+8    TRXUSD  12  0.0189  0.38
+9    XMRUSD  37  0.0061  0.20
+10   XRPUSD  43  0.0086  0.17
+11   ZECUSD  43 -0.0169 -0.54
+
+## falls by year
+      size    mean
+yr                
+2016    15 -0.0219
+2017    18  0.0530
+2018    71 -0.0315
+2019    46  0.0011
+2020    53  0.0156
+2021   100 -0.0128
