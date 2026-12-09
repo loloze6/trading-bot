@@ -1,0 +1,37 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of y (short's 10-bar excess gain over holding) on abs(forecast)",
+    "value": -0.002376329362372746,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -2.071177896117369
+    },
+    "threshold": "confirm: slope t >= +2 and mean y > 0; reject: slope t <= -2; otherwise inconclusive; at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean of y above 0",
+    "value": 0.007195639213357703,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 1270
+  },
+  "decided_by": "The slope's t is -2 or less: quieter weeks are followed by smaller falls than holding. No effect (common/verdicts.md): the plan's reject rule is met.",
+  "reading": "Situation bars are falling-regime bars with a finite quietness value (graded, so any value counts) and the expected side is short; the grid is positions 0,10,20,... of each window with a forward close inside the window, holding is the coin's mean 10-bar return on that grid over all its windows, the slope's t is the ordinary OLS t, and fewer than 30 cases gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 13241,
+    "in_regime": 13241,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "the plan's reject rule is met"
+  }
+}

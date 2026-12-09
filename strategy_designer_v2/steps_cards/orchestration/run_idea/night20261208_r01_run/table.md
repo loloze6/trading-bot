@@ -14,20 +14,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-03.g2.b1_young-decline-bounce-more-coins | 114-03.g2_young-decline-bounce-continues | plan | inconclusive (+1.81) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 114-03.g2.b1.b1_young-decline-bounce-full-coin-set; 7.g: 114-03.g2.b1.g1_choppy-slide-keeps-falling | 1.06 | 12.7 |
 | 114-02_young-fall-bounce-given-back | - | plan | no effect (-0.11) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-02.c1_young-decline-rebounds, 114-02.c2_aged-decline-keeps-sliding; 7.g: 114-02.g1_quiet-pause-in-decline-resumes | 2.37 | 12.6 |
 | 114-03.g2.b2_young-decline-bounce-five-days | 114-03.g2_young-decline-bounce-continues | plan | no effect (-0.57) | not profitable enough (failed: Calmar) | - | 7.c: 114-03.g2.b2.c1_young-decline-bounce-ten-days, 114-03.g2.b2.c2_agitated-young-fall-bounce, 114-03.g2.b2.c3_aged-decline-keeps-sliding; 7.g: no ideas: Across all the angles looked at (forecast ingredients, falling-state age, regime and agitation cells, past-rise quintiles, range position, scaled 1-day moves, volatility, weekday, positions, windows, years, coins), no pattern stands out beyond multiple-testing chance. The one graded reading near t 2.5 (F3) rests on 21 to 42 days and repeats a falling-agitated idea the map already holds, and the choppy underperformance (F4) is an ungraded condition carried by one year. | 1.19 | 12.1 |
+| 114-02.g1_quiet-pause-in-decline-resumes | 114-02_young-fall-bounce-given-back | plan | no effect (-2.07) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-02.g1.c1_quiet-pause-rebounds-calm-decline, 114-02.g1.c2_aging-decline-keeps-sliding; 7.g: 114-02.g1.g1_wide-week-in-calm-decline, 114-02.g1.g2_wide-down-week-continues | 1.31 | 14.6 |
+| 114-03.g2.b1.b1_young-decline-bounce-full-coin-set | 114-03.g2.b1_young-decline-bounce-more-coins | plan | no effect (+0.85) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-03.g2.b1.b1.c1_agitated-young-decline-bounce-persists, 114-03.g2.b1.b1.c2_young-declines-rebound-old-slide; 7.g: 114-03.g2.b1.b1.g1_choppy-slide-keeps-falling | 1.14 | 11.9 |
 
 ## Consumption
-10 ideas, 12.30 USD, 125.3 minutes in all.
+12 ideas, 14.76 USD, 151.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.61 | 7.6 |
-| step4_backtest | 0.00 | 90.6 |
-| step5_verdict | 1.99 | 6.6 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 2.84 | 8.8 |
+| step4_backtest | 0.00 | 109.9 |
+| step5_verdict | 2.35 | 7.7 |
+| step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.98 | 9.7 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
+| step7_7.g | 4.83 | 11.9 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.d | 0.00 | 0.2 |
 | step7_7.b | 1.34 | 3.8 |
-| step7_7.c | 2.39 | 6.0 |
+| step7_7.c | 3.40 | 8.4 |
