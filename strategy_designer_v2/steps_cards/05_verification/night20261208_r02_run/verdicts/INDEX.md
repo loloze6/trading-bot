@@ -1,5 +1,7 @@
 114-01.b1.e1_smooth-rise-five-day-continuation_1d: confirmed (fit: exact) [main: 0.00103002; slope t, cases of one day clustered 2.56041; grid cases with forecast > 0 3082, distinct days of grid cases with forecast > 0 664, grid cases (all) 6386, distinct days (all grid cases) 807]
+114-01.b1.e2.e1_agitated-fall-keeps-falling_1d: no effect (fit: exact) [main: -0.0181048; t of the mean, cases of one day summed -0.542215; independent days carrying cases 53, cases 158]
 114-01.b1.e2_agitated-smooth-rise-continues_1d: no effect (fit: adapted) [main: 0.000223988; t of slope, day-clustered 0.133013; grid cases 639, distinct days 178, grid cases with positive forecast 329]
+114-01.b1.e3_smooth-decline-keeps-falling_1d: no effect (fit: exact) [main: 0.000190695; OLS t of slope 0.248028; grid bars with forecast < 0 1105, supporting regression cases 847]
 114-01.b1_smooth-rise-more-coins_1d: inconclusive (fit: exact) [main: 0.00265488; slope t, SE clustered by date 1.77875; cases 2152, cases with a forecast above 0 1044, distinct dates of cases with a forecast above 0 222]
 114-01_smooth-rise-keeps-rising_1d: inconclusive (fit: exact) [main: 0.0015674; slope t, cases summed per day 1.76578; grid cases 2152, days 271, ordinary-day cases 1076, active bars 32729]
 114-02_smooth-slide-keeps-falling_1d: inconclusive (fit: adapted) [main: 0.0122612; t of the mean, cases of one day summed 1.09696; negative-forecast grid cells 1105, distinct days 207]

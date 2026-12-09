@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9981051634296542,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of 14-bar excess return on forecast (grid bars with forecast < 0)",
+    "value": 0.00019069530308395298,
+    "statistic": {
+      "name": "OLS t of slope",
+      "value": 0.24802804507515022
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 on >= 100 cases; reject: slope < 0 with t <= -2 on >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "forecast coefficient in OLS of excess return on forecast and 28-day return (t >= 2, positive)",
+    "value": 0.11931822452934933,
+    "passed": false
+  },
+  "counts": {
+    "grid bars with forecast < 0": 1105,
+    "supporting regression cases": 847
+  },
+  "decided_by": "Main t between -2 and 2 (or slope sign not matching): the plan's inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.248 (below 1), 847 cases (30 needed).",
+  "reading": "Situation read as raw component (28-day return x efficiency ratio) < 0 with forecast < 0; coin mean 14-bar return taken over all non-overlapping grid bars of all its windows; OLS with intercept and classical standard errors; supporting regression uses the grid bars where the 28-day return is computable inside the window; fewer than 100 cases gives 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.248 (below 1), 847 cases (30 needed)",
+    "t_in_idea_direction": 0.24802804507515022,
+    "cases": 847
+  }
+}

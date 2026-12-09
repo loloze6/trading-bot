@@ -1,5 +1,7 @@
 114-01.b1.e1_smooth-rise-five-day-continuation_1d: profitable enough [Sharpe 1.304; Sharpe minus holding's Sharpe 0.3394; Calmar 1.278]
+114-01.b1.e2.e1_agitated-fall-keeps-falling_1d: not profitable enough [Sharpe -0.7251; Sharpe minus holding's Sharpe -1.648; Calmar -0.3041]
 114-01.b1.e2_agitated-smooth-rise-continues_1d: profitable enough [Sharpe 1.121; Sharpe minus holding's Sharpe 0.1986; Calmar 1.443]
+114-01.b1.e3_smooth-decline-keeps-falling_1d: not profitable enough [Sharpe -0.4247; Sharpe minus holding's Sharpe -1.389; Calmar -0.1969]
 114-01.b1_smooth-rise-more-coins_1d: profitable enough [Sharpe 1.221; Sharpe minus holding's Sharpe 0.2568; Calmar 0.919]
 114-01_smooth-rise-keeps-rising_1d: not profitable enough [Sharpe 0.8356; Sharpe minus holding's Sharpe -0.1287; Calmar 0.6175]
 114-02_smooth-slide-keeps-falling_1d: not profitable enough [Sharpe -0.4247; Sharpe minus holding's Sharpe -1.389; Calmar -0.1969]

@@ -17,23 +17,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 114-01.b1_smooth-rise-more-coins | 114-01_smooth-rise-keeps-rising | plan | inconclusive (+1.78) | profitable enough | - | 7.b: 114-01.b1.b1_smooth-rise-in-rising-markets; 7.e: 114-01.b1.e1_smooth-rise-five-day-continuation, 114-01.b1.e2_agitated-smooth-rise-continues, 114-01.b1.e3_smooth-decline-keeps-falling | 1.28 | 12.6 |
 | 114-01.b1.e1_smooth-rise-five-day-continuation | 114-01.b1_smooth-rise-more-coins | plan | confirmed (+2.56) | profitable enough | - | - | 0.26 | 29.2 |
 | 114-01.b1.e2_agitated-smooth-rise-continues | 114-01.b1_smooth-rise-more-coins | plan | no effect (+0.13) | profitable enough | - | 7.c: 114-01.b1.e2.c1_agitated-smooth-fall-continues, 114-01.b1.e2.c2_agitated-smooth-fall-month; 7.e: 114-01.b1.e2.e1_agitated-fall-keeps-falling, 114-01.b1.e2.e2_agitated-jumpy-rise-continues | 1.28 | 11.8 |
+| 114-01.b1.e3_smooth-decline-keeps-falling | 114-01.b1_smooth-rise-more-coins | plan | no effect (+0.25) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-01.b1.e3.c1_choppy-fall-keeps-falling, 114-01.b1.e3.c2_smooth-slide-in-bear-continues, 114-01.b1.e3.c3_choppy-four-week-direction-carries | 0.67 | 11.0 |
+| 114-01.b1.e2.e1_agitated-fall-keeps-falling | 114-01.b1.e2_agitated-smooth-rise-continues | plan | no effect (-0.54) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 114-01.b1.e2.e1.c1_agitated-rise-keeps-rising, 114-01.b1.e2.e1.c2_agitated-rise-one-week-carry | 0.67 | 10.9 |
 
 ## Consumption
-13 ideas, 18.05 USD, 188.8 minutes in all.
+15 ideas, 19.39 USD, 210.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.61 | 6.7 |
-| step4_backtest | 0.00 | 119.2 |
-| step5_verdict | 2.46 | 7.3 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
+| step3_plan | 2.77 | 7.3 |
+| step4_backtest | 0.00 | 137.5 |
+| step5_verdict | 2.83 | 8.4 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
 | step7_7.g | 3.17 | 7.3 |
 | step7_7.e | 1.22 | 2.5 |
 | step7_7.b | 5.61 | 18.6 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 2.98 | 7.4 |
+| step7_7.c | 3.78 | 9.2 |
 | common_record | 0.00 | 15.7 |
 | similarity_check | 0.00 | 0.1 |
 | portfolio_update | 0.00 | 3.1 |

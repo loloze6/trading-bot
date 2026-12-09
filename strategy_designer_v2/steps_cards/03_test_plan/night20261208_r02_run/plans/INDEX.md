@@ -1,4 +1,6 @@
 114-01.b1.e1_smooth-rise-five-day-continuation_1d: plan (fit: exact) [BTC, ATOM, XMR, AAVE, FIL, DOGE, CRV, ZEC, GRT, XRP, TRX, LTC, 1d, folds A, B, C, D]
+114-01.b1.e2.e1_agitated-fall-keeps-falling_1d: plan (fit: exact) [BTC, ATOM, XMR, AAVE, FIL, DOGE, CRV, ZEC, GRT, XRP, TRX, LTC, 1d, folds A, B, C, D]
+114-01.b1.e2.e2_agitated-jumpy-rise-continues_1d: plan (fit: exact) [BTC, ATOM, XMR, AAVE, FIL, DOGE, CRV, ZEC, GRT, XRP, TRX, LTC, 1d, folds A, B, C, D]
 114-01.b1.e2_agitated-smooth-rise-continues_1d: plan (fit: adapted) [BTC, ATOM, XMR, AAVE, FIL, DOGE, CRV, ZEC, GRT, XRP, TRX, LTC, 1d, folds A, B, C, D]
 114-01.b1.e3_smooth-decline-keeps-falling_1d: plan (fit: exact) [BTC, ATOM, XMR, AAVE, FIL, DOGE, CRV, ZEC, GRT, XRP, TRX, LTC, 1d, folds A, B, C, D]
 114-01.b1_smooth-rise-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]

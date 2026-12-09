@@ -1,5 +1,7 @@
 114-01.b1.e1_smooth-rise-five-day-continuation_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+114-01.b1.e2.e1_agitated-fall-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-01.b1.e2_agitated-smooth-rise-continues_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+114-01.b1.e3_smooth-decline-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 114-01.b1_smooth-rise-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 114-01_smooth-rise-keeps-rising_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 114-02_smooth-slide-keeps-falling_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
