@@ -138,3 +138,17 @@ card's outcomes committed before its numbers).**
   flipped after market sell-offs (after the market's worst 3 days: +66 bps a day before 2022, -15 since). The worst days
   sit where moves are bigger both ways, not where the edge is negative. Next aspect named: the data drawn (funding, open
   interest, liquidations: crowded longs); the local data has funding for 2 coins from 2023-11 only.
+- *Protection, not prediction (the operator, 2026-12-09: "lower the position ... protecting against a rise break").*
+  Three protections, each a fixed setting applied to every strategy of v8_24coins, simulated on its records (branches
+  `protect-keep-gain`, `protect-fast-vol`, `protect-stretch`; cards committed before the numbers). Baseline: Calmar 2.711
+  (all years) / 1.521 (2022-26), worst fall at the factors 21.38 %.
+  | Protection | Calmar all / 2022-26 | Worst fall at the factors | Outcome |
+  |---|---|---|---|
+  | Keep the gain (halve after half the best gain is given back) | 2.763 / 1.600 | 20.54 % | protects, modestly |
+  | Faster volatility (10-day against 60-day) | 2.31 / 1.23 | 23.4 % | does not |
+  | Stretched rise (halve beyond 2 standard deviations) | 2.460 / 1.264 | 22.30 % | does not |
+  Readings: the sizing brings the portfolio back to one reference swing before the fall is measured, so a protection
+  helps only if it cuts the fall **per unit of swing**. The fast crashes (2 to 7 days) are cut 25 to 45 % by the faster
+  volatility, but the fall that sets the size is the slow 10-month bleed (2025-07 to 2026-05), which no swing or stretch
+  measure sees. Note: the "return at the accepted fall" is computed in two frames across the sessions (fast-vol recomputes
+  the coin factors: baseline 42.7 %; the other two: 46.7 %); Calmar and the worst fall at the factors compare.
