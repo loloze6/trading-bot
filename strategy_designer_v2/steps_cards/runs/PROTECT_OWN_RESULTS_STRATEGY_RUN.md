@@ -92,3 +92,110 @@ strategy's months), not fully.
 - **Few falls:** the worst falls are a handful of episodes; the 5 deepest are read one by one, not as a statistic.
 - The recent result counts every coin of the portfolio equally (before the coin multipliers); a strategy whose coins
   have different multipliers is judged on its unweighted sum.
+
+## Reading (2026-12-09, about 23:30 Paris; live file, 24 coins, 3,864 days 2016-01-02 to 2026-08-31, 538 USD)
+Outputs in `protect_own_results_strategy/`: `measures.csv` (the measures, five variants), `falls.csv` (the 5 deepest
+falls), `acts.csv` (per strategy, the share of its days halved), `result.json` (all of it). Script:
+`protect_own_results_strategy/protect_own_results_strategy.py` (about 12 s; rerun twice, identical files). The rule
+checked by hand on 001-01 for three days (e.g. 2025-09-15: sum of the 60 previous days -0.36, halved; 2024-03-01: +2.84,
+full).
+
+**Check.** The baseline reproduces `expected_range.daily.csv.gz` "after measured costs" on all 3,864 days (largest
+difference 5e-10); worst fall at the factors 21.38 %, size that follows 0.9355. Keep-the-gain, rerun here, gives exactly
+the numbers of `PROTECT_KEEP_GAIN_RUN.md`.
+
+**Outcome: (1) it protects, at the setting (60 days), clearly more than keep-the-gain. But the 30-day sensitivity gives
+(2): the result depends on the window.** Against the expectation ((3) leaning (1) on 2022-26).
+
+| | No protection | **Own results, 60 days** (the setting) | Own results, 30 days (sensitivity) | Keep the gain | Both (60 days and keep the gain) |
+|---|---|---|---|---|---|
+| Calmar, all years | 2.711 | **3.123** (+15 %) | 2.397 | 2.763 | 3.098 |
+| Calmar, 2022-26 | 1.521 | **1.753** (+15 %) | 1.349 | 1.600 | 1.778 |
+| Worst fall at the factors, all years | 21.38 % | **17.03 %** (-20 %) | 20.36 % | 20.54 % | 16.43 % |
+| Worst fall at the factors, 2022-26 | 22.91 % | 18.42 % | 21.94 % | 22.20 % | 17.88 % |
+| Size that follows (40 % ÷ (2 × fall)) | 0.9355 | 1.1744 | 0.9823 | 0.9737 | 1.2173 |
+| Yearly return, all years / 2022-26 (at the file's size) | 46.7 % / 26.2 % | 40.6 % / 22.8 % | 37.6 % / 21.1 % | 44.9 % / 26.0 % | 38.8 % / 22.3 % |
+| Deepest fall (at the file's size) | 17.24 % | 13.01 % | 15.68 % | 16.23 % | 12.53 % |
+| Sharpe, all years / 2022-26 | 2.204 / 1.474 | 2.158 / 1.462 | 2.034 / 1.358 | 2.214 / 1.544 | 2.156 / 1.505 |
+| **Yearly return at the accepted fall, all years / 2022-26** | 46.7 % / 26.2 % | **52.2 % / 29.0 %** | 39.5 % / 22.3 % | 47.1 % / 27.3 % | 51.8 % / 29.1 % |
+| Held strategy-coin-days scaled down, all years / 2022-26 | | 39.8 % / 45.8 % | 42.1 % / 46.8 % | 13.8 % / 13.8 % | 47.4 % / 52.4 % |
+| Portfolio days with at least one strategy scaled down | | 97.1 % | 97.3 % | 77.9 % | 99.2 % |
+
+The method for the yearly return at the accepted fall is `protect_keep_gain.py`'s: every coin multiplier × (size that
+follows ÷ the file's size), the same arithmetic rerun (units rounded at that size, the measured cost at the new order
+size), its yearly return over the span.
+
+**What it cut, return against fall (60 days).** At the file's size it cut the yearly return by 13 % (relative, both
+spans), the deepest fall by 25 % and the worst fall at the factors by 20 %. Sharpe is a little lower (2.204 to 2.158):
+it does not improve the day-to-day return per unit of swing; it cuts the **deep falls** more than the return, which is
+what the size reads. Once the size is raised to the accepted fall (0.94 to 1.17): +5.5 points a year on all years,
++2.8 on 2022-26. Keep-the-gain gave +0.4 and +1.1.
+
+**The 5 deepest falls (the baseline's, depth on the same dates)**
+| Peak → trough | None | Own 60 d | Own 30 d | Keep the gain | Both |
+|---|---|---|---|---|---|
+| 2025-07-22 → 2026-05-17 (the bleed, not recovered) | 17.24 % | **13.01 %** | 15.68 % | 16.23 % | 12.53 % |
+| 2022-11-05 → 2022-11-09 | 13.39 % | 10.47 % | 11.44 % | 11.52 % | 9.29 % |
+| 2017-01-04 → 2017-01-11 | 12.51 % | 10.73 % | 11.51 % | 12.31 % | 10.51 % |
+| 2016-06-16 → 2016-06-22 | 12.47 % | 11.71 % | **13.22 %** | 11.69 % | 10.94 % |
+| 2017-03-16 → 2017-03-18 | 12.33 % | 10.91 % | 10.91 % | 12.30 % | 10.88 % |
+- **The bleed:** with 60 days its trough moves from 2026-05-17 to 2026-01-27; from February the protected portfolio stops
+  falling deeper, because by then most strategies have lost over 60 days and hold half (in the bleed, the share of days
+  halved: 001-01 79 %, 074-01 86 %, 026-03 73 %, 018-05 64 %; 030-03 only 9 %). This is the slow-bleed case the
+  protection was meant for, and it works there.
+- **The sharp falls** (2017, 2022-11, 2016-06: 2 to 7 days) are cut too, but not because it saw them: a strategy is at
+  half on about 40 % of its held days anyway, so whatever was at half when the fall came lost half. Part of the gain is
+  a lower average exposure, not a reaction.
+- The protected portfolio's own 5 deepest: the bleed (13.01 %), 2016-06 (11.71 %), 2017-03 (10.91 %), 2017-01
+  (10.73 %), and 2020-02 to 2020-03 (10.72 %, the COVID crash, which comes in at fifth).
+
+**Where it acts** (`acts.csv`): on every strategy, much more than keep-the-gain. Share of a strategy's days halved (from
+its 60th day): 21 % (077-01) to 53 % (074-01); the two recurring losers 001-01 51 % (69 % from 2022) and 018-05 44 %
+(60 % from 2022). From 2022 every strategy is halved 33 % to 69 % of its days: a large part of the portfolio's 2022-26
+exposure is cut.
+
+**Sensitivity (30 days): the opposite.** Calmar lower on both spans (2.397 / 1.349), the return at the accepted fall
+lower (39.5 % / 22.3 %), although the worst fall at the factors is a little lower (20.36 %). It acts on about as many
+days as 60 days (42 % against 40 %), but it reacts to shorter dips: it halves a strategy after a month's dip and misses
+the rebound that follows, and in 2016-06 it made the fall deeper (13.22 % against 12.47 %). So the result is not a
+property of "a strategy's own results" in general: it depends on the window. Two settings pointing in opposite
+directions is not enough to say whether 60 days is a real horizon (a slow bleed is seen only by a slow measure) or a
+window that happens to fit this history's falls.
+
+**Both together.** They do not add up. Against 60 days alone: Calmar 3.098 against 3.123 on all years, 1.778 against
+1.753 on 2022-26; the worst fall at the factors 16.43 % against 17.03 %; the return at the accepted fall 51.8 % against
+52.2 % (all years), 29.1 % against 29.0 % (2022-26). Keep-the-gain adds almost nothing once the own-results protection
+is on: both cut the same strategies' exposure in the same falls.
+
+## Against the expectation
+Expected (3) leaning (1) on 2022-26: found (1) on both spans at 60 days, larger than expected (Calmar +15 % on each).
+Expected: the 2016-21 dips are short, so all years flat or lower; found: all years improve as much as 2022-26, partly
+because a strategy halved 40 % of the time lowers every fall, including the sharp ones it does not see. As expected,
+the 30-day window whipsaws; not expected: by that much (Calmar below the baseline on both spans). Expected, the two
+protections add partly; found, they hardly add.
+
+## What this means (not a design)
+- At 60 days, the strongest of the four protections tested: the only one that moves the bleed that sets the size
+  (17.2 % to 13.0 %), and +5.5 points a year at the accepted fall. It fits the theory: a slow bleed is seen only by a
+  slow measure of the strategy's own results.
+- **But it is not yet a result to build on:** the 30-day window reverses it. Before a build, the next measure proposed
+  (not done, the operator's go): the same rule over a range of windows fixed in advance (e.g. 30, 45, 60, 90, 120,
+  180 days), read as a curve, never to choose one; if the gain holds over a broad band of long windows (60 and longer),
+  it is a horizon; if 60 is a lone peak, it is a fit. And the same per strategy (which strategies it helps, which it
+  hurts), as proposed after keep-the-gain.
+- If it holds: a candidate **component of a strategy** that lowers the forecast to half while the strategy's own
+  60-day result is negative, built per strategy and judged by the workflow's own test and the portfolio's Calmar.
+  Keep-the-gain would then not be worth adding on top.
+
+## Untested (what this does not show)
+- **Daily-close simulation:** approximate for the intraday strategies (018-05, 026-03, 026-04 hourly; 092-01
+  4-hourly); the scale acts only at daily closes.
+- **No cap** (3 × the account) **or safety stop** modelled.
+- **One setting** (60 days, threshold 0, scale 1/2) plus the 30-day variation, which disagrees; no other window, no
+  other threshold or scale tried.
+- **Few falls:** the gain in Calmar rests mostly on the 2025-26 bleed and 2022-11; with so few falls, +15 % of Calmar
+  is not a statistical result.
+- The recent result sums every coin of the strategy unweighted (before the coin multipliers) and uses the strategy's
+  full-size record (the protection's own halving does not feed back).
+- Scaling a coin-day's whole part also scales a trade that opens a new position inside that day; the cost of a change
+  of scale is charged (included).
