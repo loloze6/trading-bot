@@ -1,3 +1,5 @@
 114-01_month-end-volume-lifts-start_1d: mismatch: the test does not match its plan (agreement 0.761733) (fit: exact)
+114-02.b1.b1_heavy-month-end-volume-4-day-rise_1d: inconclusive (fit: exact) [main: 0.00179075; slope t (day-clustered) 1.20481; distinct month-end days 93, coin-cases 693]
 114-02.b1_month-start-volume-more-coins_1d: inconclusive (fit: adapted) [main: 0.00226807; day-clustered t of the slope 1.52002; distinct first-of-month dates 124, coin-cases 924]
+114-02.b2_month-start-volume-three-day-lift_1d: inconclusive (fit: adapted) [main: 0.00920525; date-clustered OLS slope t 1.75572; first-of-month cases 924, distinct dates 124]
 114-02_month-start-volume-lifts-price_1d: inconclusive (fit: exact) [main: 0.000707324; slope t, cases summed per date 1.26851; first-of-month cases 924, distinct dates 124]

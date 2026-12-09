@@ -1,0 +1,146 @@
+{
+  "core": {
+    "net_return_pct": 5.604,
+    "sharpe": 1.47,
+    "max_drawdown_pct": -2.68,
+    "trade_count": 6,
+    "win_rate": 66.67,
+    "avg_trade_net_pnl": 9.172201,
+    "fees_paid": 3.309602,
+    "gross_pnl": 58.34281,
+    "net_pnl": 55.033208,
+    "cost_drag_pct": 5.6727,
+    "forecast_return_corr": null,
+    "forecast_return_corr_pvalue": null,
+    "forecast_return_corr_pvalue_block_adjusted": null,
+    "forecast_return_corr_n_eff": null,
+    "forecast_return_corr_all_bars": 0.098988,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.280216,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 2.33,
+    "sigma_bar_bps": 198.6339,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": null,
+    "post_backtest_route": null,
+    "post_backtest_route_rationale": null,
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 307.7169,
+    "post_backtest_cost_check_real": null,
+    "post_backtest_route_real": null,
+    "post_backtest_route_real_rationale": null,
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 4,
+      "avg_forecast": 8.692867,
+      "trade_count": 6,
+      "total_net_pnl": 55.033208
+    },
+    "unknown": {
+      "bar_count": 119,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 1,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -2.5127,
+      "avg_pnl_per_trade_usd": -2.5127
+    },
+    "5_to_10": {
+      "total_forecasts": 3,
+      "profitable_trades": 2,
+      "success_rate_pct": 66.67,
+      "total_net_pnl_usd": 45.6,
+      "avg_pnl_per_trade_usd": 15.2
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 2,
+      "profitable_trades": 2,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 11.9459,
+      "avg_pnl_per_trade_usd": 5.9729
+    }
+  },
+  "dynamic": {
+    "debug_info.components.wd_vol.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.920171,
+        "std": 0.531792
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wd_vol.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 8.692867,
+        "std": 5.212262
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wd_vol.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.wd_vol.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 8.692867,
+        "std": 5.212262
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": 0.01848309,
+      "forward_return_std": 0.060864,
+      "n_bars": 4,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00053431,
+      "forward_return_std": 0.0173898,
+      "n_bars": 118,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -4.2589,
+    "sharpe": 1.0828,
+    "sortino": 3.4899,
+    "exposure_pct": 9.7561,
+    "turnover": 6.337318,
+    "n_bars_total": 123,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 9,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
