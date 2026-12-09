@@ -30,7 +30,7 @@ trade the peak comes, how much is given back after it). The component is not des
 | Before / from 2022 | the trade's entry before 2022-01-01 / from it (windows 1-18 / 19-32) |
 | Source of return | from the strategy's category (`common/idea_category.py`, read as the portfolio analysis reads it, `category_of`): trend, reversal, seasonality; a strategy with two sources counts in both; "none named" apart |
 
-## What is measured (`runs/move_kept/move_kept.py`)
+## What is measured (`runs/move_kept/move_kept.py`; two measures added after the first reading, below the outcomes)
 One table of trades (kept out of git; rebuilt by the script). Then, by group: trades, median MFE, median realised,
 median share kept, sum realised / sum MFE, median left on the table, trades with MFE 0; and for the peak: median bar of
 the peak, median peak place over bars held, median given back. The groups: kind (i) by trend element (rising, choppy,
@@ -67,5 +67,108 @@ every kind of market (e.g. under 30 % everywhere), the exit leaves money everywh
 - The records' trades are each strategy's whole record on every coin, not only v21's boxes for it.
 - Selected on all 32 windows (EXPIRY_17's limit): from 2022 is not out of sample.
 
+## Added after the first reading (2026-12-09, before writing the reading)
+Two measures, added because the first tables could not be read without them; the test above is unchanged.
+| Added | Why |
+|---|---|
+| **The best close** reached after the entry bar, up to the exit bar, in the trade's direction, and its bar (the peak's place below uses it) | a strategy decides at a bar's close: the best close is what an exit decided at a close could have kept; the high is not reachable that way. Half the trades last one bar, where MFE (on the high) is given back inside the bar |
+| **A random entry (the baseline)**: per trade, the same coin, side and bars held, entered at a random bar of the same test window (5 draws, their mean; from the bar's close, no fees, no slippage). Compared by means and sums only | a coin with no idea also reaches a large MFE and gives most of it back (a price path's best point lies well above where it ends). Without a baseline, "the strategy gives the move back" and "the coin goes up and down" read the same |
+
 ## Reading
-(to be written after the run)
+(2026-12-09, about 14:50 Paris; `runs/move_kept/summary.json`, `groups.csv`, `per_strategy.csv`; the table of trades
+`trades.csv.gz` is rebuilt by the script in about 1 minute, kept out of git)
+
+**64,256 trades** of the 17 strategies (53,964 long, 10,292 short). 312 have no matching price bar (left out of the
+excursions). 17,241 have no regime at entry (80 % of a coin's first year has none, the regime's history not being
+ready; after it, the records themselves have no regime on about 19 % of coin-days): left out of reading (i), kept in
+(ii). Check: 63,944 trades come from records made after 2026-11-23; on 98.4 % of them the MFE recomputed here equals
+the engine's within 0.01 point (all the records are recent: the entry-bar fix was not needed, the recomputation agrees).
+
+**Outcome: (3), mixed.** By the rules fixed before reading:
+
+| Reading | Strategy-sides compared | Share kept lower in falling / down | Median difference, points | MFE falling / rising (median ratio) | By the rule |
+|---|---|---|---|---|---|
+| (i) coin's regime at entry, all years | 17 | 11 | -3.5 | 0.85 | (2): difference under 5 points |
+| (i) before 2022 | 14 | 5 | +2.4 | 0.76 | (2) |
+| (i) from 2022 | 17 | 12 | -6.6 | 0.92 | between (1) and (2) |
+| (ii) window down vs up, all years | 21 | 16 | -10.4 | 0.94 | (1) |
+| (ii) long only | 15 | **15** | -12.3 | 0.91 | (1) |
+| (ii) long, before 2022 / from 2022 | 15 / 15 | 11 / 11 | -18.1 / -14.6 | 0.98 / 0.90 | (1) / (1) |
+| (ii) short only | 6 | 1 | +21.6 | 1.59 | shorts keep more in down windows (on their side) |
+
+So: long books keep clearly less of the move in down windows, with a move nearly as large, before 2022 as much as
+from 2022; by the coin's own regime at entry the difference is small.
+
+**The level is low everywhere.** Long trades: median MFE 2.1 %, median realised 0.10 %, median share kept 14 % (28 %
+before 2022, 5 % from 2022; sum of realised over sum of MFE 23 % then 8 %). Left on the table: median 2.4 points a
+trade. Short trades keep a negative share (median -25 %). The MFE itself did not shrink from 2022 for longs (median
+2.14 % before, 2.13 % from).
+
+### The baseline changes the reading
+A random long entry of the same coin and length gives the same pattern in down windows: it keeps -3 % of its MFE before
+2022 and -7 % from 2022 (sum of realised over sum of MFE), against +26 % and +21 % in up windows. A long position held
+in a falling window gives its gains back whatever the idea: the outcome (1) on reading (ii) is mostly that.
+
+What separates the strategies from a random entry, long, mean per trade in %:
+
+| Long trades | Best close reached: strategy / random | Realised: strategy / random |
+|---|---|---|
+| down windows, before 2022 (6,857 trades) | 2.81 / 2.24 | +0.26 / -0.16 |
+| down windows, from 2022 (15,978) | **1.62 / 1.72** | **-0.64 / -0.28** |
+| up windows, before 2022 (13,238) | 4.29 / 3.58 | +2.04 / +1.54 |
+| up windows, from 2022 (17,891) | 3.86 / 3.33 | +1.34 / +1.18 |
+
+Per strategy-side (at least 30 trades in the group; both sides):
+
+| Group | Strategy-sides | Best close above random | Median excess, points | Realised above random | Move above random by 0.2 point or more, yet realised not |
+|---|---|---|---|---|---|
+| down windows, before 2022 | 21 | 16 | +1.03 | 16 | 2 |
+| down windows, from 2022 | 21 | **10** | **-0.04** | 8 | **1** |
+| up windows, before 2022 | 19 | 12 | +0.33 | 15 | 0 |
+| up windows, from 2022 | 21 | 14 | +0.34 | 12 | 1 |
+
+**From 2022 in down windows, the strategies' entries find no larger move than a random entry** (half the strategies
+above, half below, median -0.04 point at the best close); before 2022 they found one (16 of 21, +1.03 point). The case
+the operator describes, a move above chance that the strategy then gives back, is found in 1 or 2 strategy-sides of 21.
+On this measure, the weakening in falling markets from 2022 is at the entry (the move is no longer there beyond what
+the coin does anyway), not at the exit. By source, long, down windows (all years): trend entries reach the same best
+close as random (2.88 / 2.91) and end worse (-0.75 / -0.34); reversal entries are the same as random (2.08 / 2.06,
+-0.18 / -0.20); seasonality entries above it (0.80 / 0.38, +0.24 / -0.23).
+
+**One place where the operator's picture holds from 2022:** daily long trades held 3 bars or more in down windows
+(1,764 trades): best close 5.96 % against 4.69 % random (a move 1.3 points above chance), realised -1.04 % against
+-0.86 %: the extra move is reached, then given back entirely. Before 2022 the same trades kept part of it (best close
+11.5 / 6.9, realised +1.6 / -0.8). Hourly long trades of 3+ bars from 2022 in down windows: best close below random
+(3.60 / 4.49).
+
+### What a component that lowers the forecast when the move is done would need to see
+- **Only trades of 3 bars or more can be helped by a decision at a close.** 47 % of trades last one bar (56 % of daily
+  trades), 62 % one or two. On a one-bar trade the move is given back inside the bar (mean MFE 3.2 % on the high, the
+  close 0.4 %): no decision at a close can keep it. Trades of 1-2 bars sum to -834 points of realised gain, trades of
+  3+ bars to +43,312: all the gain is in the longer trades.
+- **Where the peak comes, trades of 3+ bars** (the best close): daily, bar 3 of a median 5-7 held (50-67 % of the way);
+  hourly long, bar 6 to 22 of 13-77; 4-hour long, bar 4-5 of 8-10. The share of peaks in the first half of the trade is
+  37 % to 58 % in every group, near the 50 % a price path with no pattern gives: **the peak does not come at a typical
+  bar.** A shorter or longer horizon in time would not catch it.
+- **How much is given back after it**, trades of 3+ bars with MFE of at least 1 %: median 77-111 % of the MFE on daily
+  trades, 52-76 % on hourly long trades; daily long, down windows from 2022: mean best close 5.96 %, realised -1.04 %
+  (7 points given back from the best close).
+- So such a component would have to read something other than time: the price's giveback from the best close since
+  entry, or a change in what made the entry, and it would only pay where the move is above chance (above: daily long
+  trades of 3+ bars). Not designed here.
+
+### What it shows, and what one change a practitioner would make
+- The operator's statement, "the move is there, the strategy does not keep it", is true in raw numbers (a median MFE of
+  2 %, far above fees, 86 % of it left) but it is also true of a random entry. Measured against a random entry, from
+  2022 in falling windows the move itself is gone for most strategies; the exit is not the main fault.
+- The one change: before any exit component, measure **each idea's move above a random entry** (best close and
+  realised, by kind of market), as step 5 could. An exit can only keep a move the entry finds; from 2022 in falling
+  markets that is the missing part. The exit component is worth testing on daily long ideas whose trades last 3+ bars.
+
+### Untested, and limits
+- Realised gains are before fees (the engine's `realized_return`). The baseline enters at the close with no slippage,
+  the strategies at their fill price: differences under about 0.2 point are within that.
+- Old coins only (EXPIRY_17 found the weakening on them too): not split here.
+- The baseline keeps the coin, side, window and length, not the time of day or week (a seasonality idea's random entry
+  is at any hour); not the regime either.
+- Whole records on every coin, not only v21's boxes; selected on all 32 windows (from 2022 is not out of sample).
