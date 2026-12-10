@@ -1,11 +1,12 @@
 {
  "id": "H016",
- "parent": "H005",
- "aspect": "data drawn",
- "statement": "Falling-market ideas stopped confirming from data use 2 because of what that data use reads, not for lack of cases: at the same chance, their confirmation rate collapsed.",
- "if_true": "From data use 2, falling ideas confirm at a share at least 15 points below the earlier data use at a matched chance, and the drop follows the coins or years that data use 2 added.",
- "if_false": "Read on the same coins and years, falling ideas from data use 2 confirm at a share within 10 points of the earlier ones.",
+ "parent": "H006",
+ "aspect": "sizing",
+ "statement": "The sizing gives every strategy the same reaction to its own recent results, while only a few strategies (such as 018-05) have losing periods that persist; so a per-strategy forecast of whether recent results continue, rather than one shared rule, would add money only where that persistence is measured.",
+ "if_true": "Measured strategy by strategy over windows of 30 to 180 days, the link between a strategy's trailing return and its next-period return is positive across the whole band for a minority of strategies, including 018-05. Over the band, halving only those strategies gives a higher Calmar than the baseline on all years and on 2022-26, and beats halving a random set of strategies of the same size.",
+ "if_false": "No strategy shows a positive trailing-to-next link across the band (018-05 only at 45 to 60 days), or halving only the persistent strategies does not beat the baseline and the random set on Calmar across the band.",
  "test_kind": "comparison",
+ "rests_on": "judge/exercise_run/H006.json: per_strategy_60_days: 018-05 carries 83 % (all years) and 96 % (2022-26) of the Calmar gain; the other 12 together have lower Calmar; 018-05 earns -0.4 %/yr on halved days vs 11.3 % on other days; rows 90/120/180: Calmar 2.207/2.507/2.457 vs baseline 2.711",
  "source": "reading",
  "status": "open"
 }

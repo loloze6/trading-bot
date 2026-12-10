@@ -2,16 +2,10 @@
  "hypothesis": "H003",
  "verdict": "rejected",
  "outcome_met": "2",
- "reading": "Outcome 1 is not met. Of the 5 deepest falls' days, 62 % lie in 'market falling' (0.62 ≥ 0.60, holds). That state holds 34 % of all days, and 0.34 > 0.333, so 'at most a third' fails. The portfolio earns +5.8 bps/day in that state, not a negative result, which fails. In 2022-2026 it loses in 'rising calm' (−2.8) and 'rising agitated' (−2.1), so it does not earn elsewhere either. Outcome 2 is met: its rule is written as 'the rule of outcome 1 fails'. Its 'spread in about their share' wording reads poorly on days (0.62 against 0.34), but it holds by episodes: 4 of the 5 falls lie in choppy or rising markets. The 62 % is carried by a single episode, the 296-day fall of 2025-07 to 2026-05 (−17.2 %, market −60 %). The other four falls last 2-7 days each (−12 to −13 %). By trend, the portfolio earns in every trend and period: falling markets +9.7 bps/day before 2022 and +3.9 after. The largest drop is in rising days, from 16.1 to 3.8 bps/day. There the market's next-day move fell from +78.9 to −5.8 bps, so the portfolio went from 62.8 bps under holding to 9.6 above it. Coin-level regimes (v21) also spread the loss over every box. Not shown: one regime cut only; no significance test; the 'all days' share comes from a single row; one long episode decides the day count.",
+ "reading": "Outcome 1, not met. 62 % of the 5 falls' days lie in the falling market trend, which passes the 60 % bar. But that trend holds 1326/3864 = 34.3 % of all days, more than a third (33.3 %), so the second condition fails. The portfolio earns +5.8 bps/day there, not a loss (by period: +9.7 before 2022, +3.9 after), so the third condition also fails. Outcome 2, met: the rule of outcome 1 fails.\n\nWhat the result shows: the falls are 5 episodes, and one carries the share. 2025-07 to 2026-05 lasts 296 days, is 17.2 % deep and is 66 % in a falling market. The other 4 last 2 to 7 days each, are 12 to 13 % deep, and fell in a choppy or rising market. In a falling market the portfolio beats holding after 2022 (+3.9 vs −0.4 bps/day). Its largest loss of pace is in the rising trend: 16.1 down to 3.8 bps/day, Sharpe 2.9 down to 0.79. The selected market states 'rising calm' and 'rising agitated' lose −2.8 and −2.1 bps/day after 2022. On rising-trend days after 2022 the market itself moves −5.8 bps/day. No statistical test was run (test: none).\n\nWhat it does not show: 5 episodes are few, and 1 of them decides the 62 %. The rule was not tried at other thresholds or other numbers of falls. Only 2 rows of the market-state table are given, so the per-state reading is partial. Rejecting a whole-market regime as the lever does not clear the coin regimes. The note says the loss is spread over every coin regime (−0.1 to −5.1 points per box).",
  "new_hypotheses": [
-  {
-   "id": "H011",
-   "reason": "Rising-day portfolio result went from 16.1 to 3.8 bps/day (−12.3), the largest drop of the three trends, while falling days dropped 5.8 and choppy rose 7.5. On the same days holding went from 78.9 to −5.8 bps."
-  },
-  {
-   "id": "H012",
-   "reason": "4 of the 5 deepest falls (−12 to −13 % each) last 2-7 days and lie in choppy or rising markets, outside the falling state."
-  }
+  "H010",
+  "H011"
  ],
- "cost": 0.118
+ "cost": 0.1123
 }

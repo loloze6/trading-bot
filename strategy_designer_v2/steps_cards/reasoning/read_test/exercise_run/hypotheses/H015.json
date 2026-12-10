@@ -2,10 +2,11 @@
  "id": "H015",
  "parent": "H005",
  "aspect": "test",
- "statement": "Ideas limited to rising or choppy markets get no fair trial at step 5: their verdicts hold about a quarter of the cases of ideas with no regime named, so real effects read 'inconclusive' and are thrown away.",
- "if_true": "At the same d*, the rising and choppy groups' median chance stays at least 30 points below the no-regime group's, both across long and short and across data uses, and holds at half and at 1.5 times d*.",
- "if_false": "The gap against the no-regime group falls under 15 points once cases are matched, or vanishes at other settings of d*.",
+ "statement": "Step 5 throws away falling-market ideas whose effect is real but smaller than the typical confirmed effect: their 'inconclusive' verdicts point the idea's way far more often than no effect would.",
+ "if_true": "The falling inconclusive ideas with t ≥ 1 the idea's way are confirmed, or keep t ≥ 1, on the later data use clearly more often than those with t < 1. This still holds after correcting t for cases that overlap in time.",
+ "if_false": "Once overlap is corrected, the share with t ≥ 1 falls to about the no-effect rate (about 16 %), or those ideas do no better on later data than the others.",
  "test_kind": "comparison",
+ "rests_on": "comparison/exercise_run/H005.json: Table 'falling inconclusive': 190 of 217 have t pointing the idea's way and 148 of 217 (68 %) have t ≥ 1, against about 16 % expected with no effect. Note in 'notes': cases overlap in time.",
  "source": "reading",
  "status": "open"
 }

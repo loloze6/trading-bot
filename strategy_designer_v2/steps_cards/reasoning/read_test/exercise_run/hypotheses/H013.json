@@ -2,10 +2,11 @@
  "id": "H013",
  "parent": "H004",
  "aspect": "execution",
- "statement": "Trend-following long trades in down windows lose more than a random entry holding the same bars, though the move they meet is the same, so their capture of the move is at fault there.",
- "if_true": "Per trend strategy-side, long trades in down windows have realised minus random realised below -0.2 points while best close minus random best close is within ±0.2, in most trend strategy-sides and in both periods.",
- "if_false": "Realised minus random is within ±0.2 points for most trend strategy-sides, or the gap follows a smaller best close than random.",
+ "statement": "The portfolio's many trades of 1 to 2 bars lose money once fees are paid, because so short a hold captures too little of the move to cover the fees.",
+ "if_true": "Trades of 1-2 bars have a negative summed return after fees. Their realised return per trade is not above a random entry of the same length. Removing them raises the portfolio's return at the same fall.",
+ "if_false": "Trades of 1-2 bars realise above a same-length random entry by more than 0.2 points after fees, or the portfolio's return at the same fall does not rise without them.",
  "test_kind": "comparison",
+ "rests_on": "comparison/exercise_run/H004.json: table 'trade length': 62% of trades last 1-2 bars, summing -834 points before fees, against +43,312 points for trades of 3+ bars",
  "source": "reading",
  "status": "open"
 }
