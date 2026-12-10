@@ -1,0 +1,16 @@
+{"subject": "strategies", "portfolio": null, "measure": "sharpe",
+ "split": ["market"], "filter": {"coins": "all", "sides": "all"},
+ "baseline": "other_part", "parts": "all", "period_split": "2022-01-01", "test": "sign_across", "seed": 0,
+ "expected": [
+  {"outcome": "E1 a real weakening: in both kinds of window most strategies lower from 2022, p < 0.05", "when": [
+   {"in": "tests", "where": {"market": "down"}, "column": "p", "op": "<", "value": 0.05},
+   {"in": "tests", "where": {"market": "down"}, "column": "lower", "op": ">=", "value": 12},
+   {"in": "tests", "where": {"market": "up"}, "column": "p", "op": "<", "value": 0.05},
+   {"in": "tests", "where": {"market": "up"}, "column": "lower", "op": ">=", "value": 12}]},
+  {"outcome": "E2 chance: neither sign test significant", "when": [
+   {"in": "tests", "where": {"market": "down"}, "column": "p", "op": ">=", "value": 0.05},
+   {"in": "tests", "where": {"market": "up"}, "column": "p", "op": ">=", "value": 0.05}]},
+  {"outcome": "E3 mixed, as on v21: down windows at least 12 of 15 lower with p < 0.05, up windows not significant (expected)", "when": [
+   {"in": "tests", "where": {"market": "down"}, "column": "p", "op": "<", "value": 0.05},
+   {"in": "tests", "where": {"market": "down"}, "column": "lower", "op": ">=", "value": 12},
+   {"in": "tests", "where": {"market": "up"}, "column": "p", "op": ">=", "value": 0.05}]}]}

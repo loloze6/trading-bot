@@ -1,0 +1,10 @@
+{"subject": "strategies", "portfolio": null, "measure": "share_of_losses",
+ "split": ["fall"], "filter": {"coins": "all", "sides": "all"},
+ "baseline": "none", "parts": "all", "period_split": "2022-01-01", "test": "none", "seed": 0,
+ "expected": [
+  {"outcome": "reproduces WORST_FALLS_RUN.md fall 1 (positions exactly, losses within 3 points)", "when": [
+   {"in": "rows", "where": {"fall": "fall 1", "member": "001-01.a1.c1"}, "column": "measure", "op": "within", "value": [0.23, 0.29]},
+   {"in": "rows", "where": {"fall": "fall 1", "member": "001-01.a1.c1"}, "column": "share_of_positions", "op": "within", "value": [0.115, 0.125]},
+   {"in": "rows", "where": {"fall": "fall 1", "member": "018-05.b1"}, "column": "measure", "op": "within", "value": [0.21, 0.27]},
+   {"in": "rows", "where": {"fall": "fall 1", "member": "018-05.b1"}, "column": "share_of_positions", "op": "within", "value": [0.145, 0.155]},
+   {"in": "rows", "where": {"fall": "fall 1", "member": "001-01.a1.c1"}, "column": "days", "op": "==", "value": 299}]}]}

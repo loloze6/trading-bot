@@ -1,0 +1,17 @@
+{"subject": "portfolio", "portfolio": null, "measure": "mean",
+ "split": ["market_regime.trend", "period"], "filter": {"coins": "all", "sides": "all"},
+ "baseline": "holding", "parts": "all", "period_split": "2022-01-01", "test": "none", "seed": 0,
+ "expected": [
+  {"outcome": "reproduces MARKET_REGIME_CHECK_RUN.md (bps a day to 0.1, days exactly)", "when": [
+   {"in": "rows", "where": {"market_regime.trend": "rising", "period": "before"}, "column": "measure", "op": "within", "value": [0.001605, 0.001615]},
+   {"in": "rows", "where": {"market_regime.trend": "rising", "period": "from"}, "column": "measure", "op": "within", "value": [0.000375, 0.000385]},
+   {"in": "rows", "where": {"market_regime.trend": "choppy", "period": "before"}, "column": "measure", "op": "within", "value": [0.001135, 0.001145]},
+   {"in": "rows", "where": {"market_regime.trend": "choppy", "period": "from"}, "column": "measure", "op": "within", "value": [0.001885, 0.001895]},
+   {"in": "rows", "where": {"market_regime.trend": "falling", "period": "before"}, "column": "measure", "op": "within", "value": [0.000965, 0.000975]},
+   {"in": "rows", "where": {"market_regime.trend": "falling", "period": "from"}, "column": "measure", "op": "within", "value": [0.000385, 0.000395]},
+   {"in": "rows", "where": {"market_regime.trend": "rising", "period": "before"}, "column": "days", "op": "==", "value": 1465},
+   {"in": "rows", "where": {"market_regime.trend": "rising", "period": "from"}, "column": "days", "op": "==", "value": 482},
+   {"in": "rows", "where": {"market_regime.trend": "choppy", "period": "before"}, "column": "days", "op": "==", "value": 264},
+   {"in": "rows", "where": {"market_regime.trend": "choppy", "period": "from"}, "column": "days", "op": "==", "value": 327},
+   {"in": "rows", "where": {"market_regime.trend": "falling", "period": "before"}, "column": "days", "op": "==", "value": 445},
+   {"in": "rows", "where": {"market_regime.trend": "falling", "period": "from"}, "column": "days", "op": "==", "value": 881}]}]}

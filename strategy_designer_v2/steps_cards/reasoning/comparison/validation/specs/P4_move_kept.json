@@ -1,0 +1,7 @@
+{"subject": "trades", "portfolio": null, "measure": "best_gain",
+ "split": ["market", "period"], "filter": {"coins": "all", "sides": "all"},
+ "baseline": "random_entry", "parts": "all", "period_split": "2022-01-01", "test": "sign_across", "seed": 0,
+ "expected": [
+  {"outcome": "as v21 (MOVE_KEPT_RUN.md): down windows before 2022 most strategy-sides above random (at least two thirds); from 2022 about half (40 to 60 %) (expected)", "when": [
+   {"in": "tests", "where": {"market": "down", "period": "before"}, "column": "higher_share", "op": ">=", "value": 0.667},
+   {"in": "tests", "where": {"market": "down", "period": "from"}, "column": "higher_share", "op": "within", "value": [0.40, 0.60]}]}]}
