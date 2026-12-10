@@ -105,4 +105,4 @@ Three runs, each over the 122 books combine read for v8 ("built from"), 4 in par
 `SETTINGS` declared (`from`, `to`, kind none); an unknown name or a `to` after chosen_on's end is refused; the windows
 read are inside both the setting and chosen_on. Proof: `h010_2022_2023.spec.json` rerun on the new code gives the same
 file (inputs, check, by_setting, judge, verdict, decided_by equal; the seconds differ). Tests: 182 passed (reasoning +
-common/test_pinned.py, with the designer's branch merged; 8 in test_step5.py).
+common/test_pinned.py, with the designer's branch merged; 11 in test_step5.py: one per rule of the convention).

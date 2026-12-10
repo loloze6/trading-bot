@@ -91,10 +91,26 @@ def test_a_held_book_not_confirmed_leaves_and_a_book_not_held_is_only_listed(mon
     assert out["check"]["not_replayed"] == [{"strategy": "h3", "held": True, "why": "no bars on this disk"}]
 
 
-def test_the_setting_names_and_chosen_on_are_checked():
-    on = ["2022-01-01", "2023-12-31"]
-    assert s5.checked({"setting": {"from": "2016-01-01", "to": "2023-12-31"}, "chosen_on": on}) == {"from": "2022-01-01", "to": "2023-12-31"}
-    with pytest.raises(SystemExit):
-        s5.checked({"setting": {"from": "2022-01-01", "months": 24}, "chosen_on": on})
-    with pytest.raises(SystemExit):
-        s5.checked({"setting": {"from": "2022-01-01", "to": "2024-12-31"}, "chosen_on": on})
+ON = ["2022-01-01", "2023-12-31"]
+
+
+def test_the_settings_are_a_literal_dict_each_with_its_kind():
+    import ast, re
+    tree = ast.parse(Path(s5.__file__).read_text())
+    node = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "SETTINGS")
+    d = ast.literal_eval(node.value)
+    assert set(d) == {"from", "to"} and all(re.search(r"its kind: (length|share|threshold|none)$", v) for v in d.values())
+
+
+def test_a_setting_name_not_declared_is_refused():
+    with pytest.raises(SystemExit, match="from, to"):
+        s5.checked({"setting": {"from": "2022-01-01", "months": 24}, "chosen_on": ON})
+
+
+def test_the_windows_read_are_inside_both_the_setting_and_chosen_on():
+    assert s5.checked({"setting": {"from": "2016-01-01", "to": "2023-06-30"}, "chosen_on": ON}) == {"from": "2022-01-01", "to": "2023-06-30"}
+
+
+def test_a_setting_past_chosen_on_is_refused():
+    with pytest.raises(SystemExit, match="after chosen_on"):
+        s5.checked({"setting": {"from": "2022-01-01", "to": "2024-12-31"}, "chosen_on": ON})
