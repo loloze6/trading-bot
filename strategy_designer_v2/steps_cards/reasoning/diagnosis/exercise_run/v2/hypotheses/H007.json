@@ -1,0 +1,15 @@
+{
+ "id": "H007",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "The admission rule caps correlation over the whole history, but the members' correlation rises in down markets. Diversification is weakest exactly where the portfolio loses.",
+ "if_true": "Measure the correlation of each member's daily return with the portfolio's, split by market (up against down) and period. From 2022 the median correlation in down windows exceeds that in up windows by more than 0.2, and a sign test across the 17 members gives p < 0.05.",
+ "if_false": "Members' correlation with the portfolio is about the same in down and up windows (median gap under 0.1, sign test p > 0.3).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: fall 1, 12 of 15 strategies lost on all 24 coins",
+  "falls_by_strategy: 8 down windows from 2022, top 4 losers take 69-98 % of losses"
+ ]
+}

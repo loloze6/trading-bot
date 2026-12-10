@@ -1,0 +1,15 @@
+{
+ "id": "H004",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "Trades of one or two bars pay entry and exit costs without holding long enough to capture a move. Under P1, the capture is at fault rather than the market.",
+ "if_true": "Split the long trades' mean realised return by bars held (1, 2, 3 to 5, 6 or more) and by period, against a random entry. Trades of 1 and 2 bars realise below random in both periods. Trades of 3 bars or more realise at or above random.",
+ "if_false": "Trades of 1 and 2 bars realise at or above random in at least one period. Their negative sum then comes from the moves on offer, not from how they are captured.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: 47 % of trades last one bar, 62 % one or two",
+  "trades_vs_random_kept: trades of 1-2 bars sum to -834 points realised, 3+ bars to +43,312"
+ ]
+}

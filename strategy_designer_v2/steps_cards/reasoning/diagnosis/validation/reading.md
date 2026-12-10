@@ -87,3 +87,36 @@ test's vocabulary, not the reasoning.
 - The register of tested hypotheses (`cycle/C_run/hypotheses.json`): read leniently (a list, or a key `hypotheses`);
   the cycle's real file not yet seen.
 - A second campaign turn (hypotheses already tested pasted): not exercised.
+
+## Rerun with the adopted vocabulary (2026-12-10, `exercise_run/v2/`)
+The designer adopted the proposals (ccr-6624e33e-aakrpv d93a97ef2f6, merged here): `rests_on`; comparison gains
+`correlation`, `bars_held`, `coin_age` and a `period` filter; a 4th test kind, `rule`. The prompt now lists that
+vocabulary, the four kinds in cost order, and the line "a test that needs a measure, split or filter not in this list,
+or a step to rerun, is not a comparison". Same facts, catalogue and principles. One call: 0.3254 USD, 90 s; 14
+hypotheses on 10 of 10 aspects; kinds 7 comparison, 1 change, 3 rule, 3 pipeline; nothing to fix.
+
+| # | Finding | Call v2 |
+|---|---|---|
+| 1 | market mix | ✗ no hypothesis on the mix of up and down windows (present in calls 1 and 2) |
+| 2 | weakened in falling markets only (expiry) | ✓ H001 (slow falls from 2022), H013 (step 5 blind to it, as a `rule`) |
+| 3 | entries, not exits | ½ H003 blames the exits; its `if_false` does not name the entry |
+| 4 | one or two strategies carry the falls | ✓ H006 (001-01 and 018-05) |
+| 5 | no regime holds the losses | ½ H008, H009 blame the regime label (unlabelled days; "rising" in bear rallies), not the spread of the losses |
+| 6 | step 6 judges alone | ✗ H005 blames "admitted once, never judged again"; H012's `if_false` names step 6 only as a hurdle |
+| 7 | crowded rises, other information | ✓ H011 (funding, crowded longs) |
+| | **Score** | **4 of 7, + 2 partial** (calls 1 and 2: 5 + 1 partial, 4 + 3 partial) |
+
+**Testable as written: 14 of 14 on the vocabulary** (calls 1 and 2: 7 of 14, 7 of 15). Caveats, said plainly:
+- H004 and H009 measure the trades' **realised return** against a random entry: `comparison.md` lists `best_gain` and
+  `kept` for trades and `mean` per day; whether `mean` on trades is the realised return is not written. If not, these
+  two are not comparisons as written.
+- H011 needs a funding history the catalogue says does not exist for the portfolio's coins (2 coins from 2023-11): by
+  `information.md` it is `untestable` with an information request, not a `pipeline` test the cycle can plan now.
+- Not facts, assumptions inside a statement: H008 says the unlabelled days are "mostly new coins" (not in the facts).
+  No claim contradicts a fact.
+
+**What it shows.** The vocabulary closed the testability gap (0 of 14 untestable on the vocabulary, against about
+half before). The score did not move up: 4 full findings, the same as call 2, and the mix (finding 1), found in both
+earlier calls, is missing this time. With three calls at 5, 4 and 4 full findings, one call's set of hypotheses varies
+by about one finding; the step finds 4 to 5 of the step back's 7 per call, and all 7 at least partly over three
+calls. Finding 6 is still the weakest (✗, ½, ✗).

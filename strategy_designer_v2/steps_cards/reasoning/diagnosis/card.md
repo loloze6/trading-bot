@@ -130,11 +130,11 @@ The designer, against the 7 findings written below before the run; then the oper
    as facts rather than hypotheses.
 4. Total model cost recorded, under 5 USD.
 
-**Status (2026-12-10): built; exercise run, partly met** (`validation/reading.md`). Code: 8 tests pass. Exercise: 2
-calls, 0.43 USD; readable at once; 14 and 15 hypotheses on 10 of 10 aspects. Score: call 1 **5 of 7** (+1 partial),
-call 2 **4 of 7** (+3 partial); the judge finding (6) is the weakest, as expected. About half the hypotheses are not
-testable as written with today's comparison and change vocabulary (named in the reading). Untested: the diagnosis set
-through the real `compare.py` (not merged).
+**Status (2026-12-10): built; exercise run, partly met** (`validation/reading.md`). Code: 8 tests pass. Three calls,
+0.76 USD in all, each readable at once, 14 to 15 hypotheses on 10 of 10 aspects. Score (rule: at least 5 of 7): call 1
+**5 of 7** (+1 partial), call 2 **4** (+3 partial), call v2 with the adopted vocabulary and `rule` kind **4** (+2
+partial); testable as written: 7 of 14, 7 of 15, then **14 of 14** (2 with a caveat on the trades' realised return).
+Untested: the diagnosis set through the real `compare.py` (not merged; the designer wires it).
 
 ## 13. Open (for the operator)
 - **`rests_on` in `common/hypothesis.md`** (proposed): the facts a hypothesis rests on, by name. Without it, a
