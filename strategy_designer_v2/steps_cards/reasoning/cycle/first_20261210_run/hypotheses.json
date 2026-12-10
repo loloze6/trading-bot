@@ -10,7 +10,32 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/first_20261210_run/hypotheses/H001.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "trades",
+        "portfolio": null,
+        "measure": "kept",
+        "split": [
+          "market",
+          "strategy"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "long"
+        },
+        "baseline": "random_entry",
+        "parts": "all",
+        "period_split": "2022-01-01",
+        "test": "sign_across",
+        "seed": 0
+      },
+      "expected": [
+        "Support: in market = down from 2022, at least 11 of the 13 long strategies (or of those with trades) keep a lower share than the random entry, with sign-test p under 0.05, and fewer do so in market = up.",
+        "Open stands: in market = down from 2022, 8 to 10 of the 13 keep a lower share than random, or p is 0.05 or more with at least 8 lower.",
+        "Rejected: in market = down from 2022, 7 or fewer of the 13 keep a lower share than random, so the shortfall is not general across strategies."
+      ]
+    },
     "request": null,
     "brief": null,
     "rule": null,
@@ -30,11 +55,11 @@
         "verdict": "open",
         "outcome_met": "1",
         "reading": "Outcome 1: met. In down windows, 4 of 13 long strategies keep a lower share than the random entry: 001-01.a1.c1 (\u22120.204), 018-05.b1 (\u22120.087), 032-01 (\u22120.174) and 067-02 (\u22120.484). 4 \u2264 7, and the rule's 'or' needs only this condition. A sign test of 4 against 9 gives a two-sided p of about 0.27. The table's per-strategy p of 1.0 has one member each, so it does not test the group. Outcome 2: not met, because 4 < 10. Outcome 3: not met, because outcome 1 holds.\n\nWhat the result shows: the down-window shortfall in share kept is not general. Nine of 13 long members keep more than random, by +0.107 to +0.707. Their random baselines are the more negative ones (\u22120.18 to \u22120.58), against \u22120.09 to \u22120.15 for the four that fall short. In up windows, 6 of 13 fall short of random. Trades per member run from 162 to 3284; episodes run from 81 to 385.\n\nVerdict: open, not rejected. The plan says only 'rejected or open'. The table returned covers the whole history ('all'), not the period from 2022 that the statement names. It also has no split by bars held, which the statement's if_true needs. So the claim from 2022 is neither shown nor refuted.\n\nNot tested: the split before and after 2022, and the split by holding length. The checks show 298 trades without a price bar and 29 strategy-coins without diagnostics.",
-        "decision": null,
+        "decision": "reopen",
         "judge": null
       }
     ],
-    "next_test": "H001.2",
+    "next_test": "H001.3",
     "next_kind": "comparison"
   },
   {

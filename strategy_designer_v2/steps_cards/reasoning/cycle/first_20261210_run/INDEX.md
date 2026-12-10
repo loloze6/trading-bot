@@ -13,3 +13,4 @@
 | 9 | H006 | sizing | rule | awaiting the operator | 0.09 |
 | 10 | H010 | test | rule | awaiting the operator | 0.08 |
 | 11 | H013 | ideas | pipeline | awaiting the pipeline | 0.08 |
+| 12 | H001.2 | execution | comparison | open, reopen | 0.48 |

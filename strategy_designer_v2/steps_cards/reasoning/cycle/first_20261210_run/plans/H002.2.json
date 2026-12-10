@@ -1,0 +1,29 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "year",
+      "market"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "short"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    "In market = down, the difference (trades minus random entry) is above 0 in at least 3 of the 5 years 2022 to 2026: the persistence did not fade for shorts, so the verdict becomes rejected (the hypothesis's if_false).",
+    "In market = down, the difference is above 0 in exactly 2 of the 5 years: the verdict stays open.",
+    "In market = down, the difference is at or below 0 in at least 4 of the 5 years: the verdict moves toward supported, pending the same reading with sides long."
+  ],
+  "hypothesis": "H002.2",
+  "redo_of": "H002",
+  "cost": 0.0
+}

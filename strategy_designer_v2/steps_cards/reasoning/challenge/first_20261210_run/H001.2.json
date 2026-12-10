@@ -1,0 +1,53 @@
+{
+ "hypothesis": "H001.2",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "ok: the sign test runs across 13 long strategies, not days. Each member holds 81 to 385 episodes and 162 to 3284 trades in down windows. Thirteen members is enough for a sign test, but only at 11 of 13 or more: 10 against 3 gives a two-sided p of about 0.09.",
+  "period": "at risk: the statement claims a change 'since 2022', and the plan names period_split 2022-01-01. The result's filter, however, reads period 'all', and the reading says the table 'covers the whole history'. The pooled figures the hypothesis rests on came from the years from 2022 (down from -0.4642, t -3.553; down before +0.534), so the period that carries the claim was never read strategy by strategy.",
+  "baseline": "ok: each strategy's share kept is set against a random entry with the same coin, side, window and bars held, at seed 0 (P7).",
+  "setting": "not applicable: this is a comparison with no setting, so there is no band to read (P5).",
+  "lookahead": "ok: the split 'market' labels each window by its holding return after the fact. It describes the trades and decides nothing, so no decision is taken on future data.",
+  "frame": "not applicable: 'kept' is a trade-level share with no sizing, so the size frame does not enter.",
+  "aspect": "ok, with a limit: the hypothesis blames execution, and share kept against a random entry with the same bars held reads entry and exit timing. The holding-length part of if_true cannot be read, because the comparison tool accepts no 'bars_held' split. The redo therefore tests the general shortfall, not its growth with holding length."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The claim acted on is the shortfall from 2022. The only strategy-by-strategy reading (4 of 13 lower) is on all years, so the claim stays untested until the from-2022 table is read."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "kept",
+   "split": [
+    "market",
+    "strategy"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Support: in market = down from 2022, at least 11 of the 13 long strategies (or of those with trades) keep a lower share than the random entry, with sign-test p under 0.05, and fewer do so in market = up.",
+   "Open stands: in market = down from 2022, 8 to 10 of the 13 keep a lower share than random, or p is 0.05 or more with at least 8 lower.",
+   "Rejected: in market = down from 2022, 7 or fewer of the 13 keep a lower share than random, so the shortfall is not general across strategies."
+  ]
+ },
+ "why": "The verdict is open only because the table read all years, while the statement and the pooled evidence (down from -0.4642, t -3.553) are about 2022 onward. The same sign test filtered to the period from 2022 can turn it either way: 11 or more of 13 lower supports the claim, and 7 or fewer rejects it. The holding-length split cannot be run, since the tool rejects 'bars_held'.",
+ "cost": 0.329406,
+ "model": "claude-opus-5-5",
+ "seconds": 58.9,
+ "fixed": [
+  "answer 1 unreadable: redo.spec.split: 'bars_held' is not one of ['period', 'year', 'window', 'market', 'market_regime', 'coin_regime', 'strategy', 'coin', 'side', 'source_of_return', 'fall']"
+ ],
+ "at": "2026-12-10T01:11:29Z"
+}

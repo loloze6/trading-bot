@@ -1,0 +1,26 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the reading rests on 13 long strategies, with 4 lower and 9 higher in down windows (p about 0.27). Episodes per member run from 81 to 385. Two members carry most trades: 001-01.a1.c1 has 3284 and 018-05.b1 has 3293, and both are among the 4 that fall short. 298 trades have no price bar. A pooled-trade redo could be carried by these two strategies, so it must be read with that in mind (P6).",
+  "period": "at risk: the statement and if_true name 'from 2022'. The result's filter is period 'all', even though the plan set period_split 2022-01-01. The hypothesis rests on a pre-2022 down-window difference of +0.534 against -0.4642 from 2022. Pooling the two can hide a 2022+ shortfall. The 2022+ effect was also found on the same years it would be judged on, and no hold-out part is stated.",
+  "baseline": "ok: random_entry (same coin, side, window and bars held, seed 0) is the counterfactual for share kept (P7). Down-window baselines vary widely, from -0.086 to -0.577, which the reading notes.",
+  "setting": "not applicable: a descriptive comparison with no setting or modifier.",
+  "lookahead": "ok: the market split uses each window's own holding return, so it is hindsight. That is acceptable for a diagnosis of what happened in down windows, but it cannot become a trading rule as it stands.",
+  "frame": "ok: 'kept' is a trade-level measure. No size or multiplier enters, so the portfolio frame does not apply.",
+  "aspect": "at risk: the aspect is execution, meaning exits that hold through rebounds-then-breaks. The test split by strategy, not by bars_held, so it only asks whether the shortfall is general. The if_true needs the 6+ bar deficit against the 1-2 bar deficit, and that was never read."
+ },
+ "principles": [
+  {"principle": "P9", "why": "The reading's 'shortfall not general' was drawn on all history, while the claim is about 2022 onward; acting on it, or spinning off H027, before the from-2022 holding-length test runs acts on an untested reading."},
+  {"principle": "P6", "why": "The 4-of-13 count mixes pre-2022 down episodes, where the rests_on difference is +0.534, with post-2022 ones, so it does not count the cases the statement names."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "trades", "portfolio": null, "measure": "kept", "split": ["market", "bars_held"],
+           "filter": {"coins": "all", "sides": "long", "period": "from"},
+           "baseline": "random_entry", "parts": "all", "period_split": "2022-01-01", "test": "difference", "seed": 0},
+  "expected": [
+   "In market = down, bars_held = 6 or more: difference against random below zero with t under -2, and at least twice as negative as the difference for bars_held = 1 and for bars_held = 2. The holding gives back the move, so the hypothesis is supported (reverses 'open').",
+   "In market = down, the difference for bars_held = 6 or more is no more negative than for bars_held = 1 and 2, or its t is -2 or above. The loss is not in the holding, so the hypothesis is rejected.",
+   "Any other reading: open, and the counts per strategy must be checked before any build."
+  ]},
+ "why": "The reading left H001 open on a table that pools all history, but the claim is about 2022 onward, where rests_on shows -0.4642 against +0.534 before. The table also never splits by holding length, which is the execution mechanism the statement blames. One comparison on long trades from 2022, split by market and bars held against a random entry, would plausibly settle it either way, so the verdict is reopened. Because 001-01 and 018-05 hold most trades, a support must not rest on those two strategies alone."}
+```

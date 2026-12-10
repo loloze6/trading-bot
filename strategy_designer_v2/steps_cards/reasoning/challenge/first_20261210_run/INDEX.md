@@ -2,6 +2,7 @@
 
 | Hypothesis | Decision | Principles | Redo | Cost (USD) |
 |---|---|---|---|---|
+| H001.2 | reopen | P9 | comparison | 0.3294 |
 | H001 | reopen | P6, P9 | comparison | 0.4759 |
 | H002 | reopen | P6 | comparison | 0.1705 |
 | H003 | keep | - | - | 0.1584 |
