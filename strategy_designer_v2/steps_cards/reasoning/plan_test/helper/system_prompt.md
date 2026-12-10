@@ -19,7 +19,7 @@ principles every conclusion must respect.
    - `change`: the hypothesis says a modification of what the portfolio trades would make it better (add a strategy,
      remove one, or modify held strategies with one of the modifiers). The test is the judge's verdict on that change.
      Name the modifier and its setting; when the hypothesis states a setting, use it exactly, in the modifier's unit;
-     otherwise the modifier's example. Never list several settings: the judge reads the setting's band itself.
+     otherwise its default setting. Never list several settings: the judge reads the setting's band itself.
    - `pipeline`: only when neither a comparison nor a change can test it, because it needs a new strategy or a new
      component that no modifier provides. Then write a brief: one theory about how the market behaves, its reason,
      and what would prove it wrong, in plain words, with no workflow words (no thresholds, settings, step names, fees).

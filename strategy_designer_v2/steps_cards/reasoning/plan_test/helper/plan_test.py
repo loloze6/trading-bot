@@ -58,8 +58,16 @@ def vocabulary(comparison=None, change=None, category=None):
 
 
 def modifiers():
-    """The judge's modifiers today (helper/modifiers.json; replaced by the judge's own list once merged)."""
-    return json.loads((HERE / "modifiers.json").read_text())["modifiers"]
+    """The judge's modifiers (reasoning/judge/helper/modifiers.py, its registry): name, what it does (its docstring's
+    rule, before its source), its setting's kind and band, its default setting."""
+    sys.path.insert(0, str(REASONING / "judge" / "helper"))
+    import modifiers as m
+    out = []
+    for name, d in m.MODIFIERS.items():
+        doc = " ".join((d["fn"].__doc__ or "").split("Source:")[0].split())
+        out.append({"name": name, "does": doc, "setting": m.RULES[d["kind"]],
+                    "example": d["setting"]})
+    return out
 
 
 # ---- the checks: refuse only the unreadable, fix a near miss ----
@@ -238,7 +246,7 @@ def hypothesis_file(campaign, hid, source=None):
 
 def request_of(h, mods, catalogue):
     shown = {k: h.get(k) for k in ("statement", "aspect", "if_true", "if_false")}
-    ml = "\n".join(f"- `{m['name']}`: {m['does']}. Setting: {m['setting']} (example: {m['example']})." for m in mods)
+    ml = "\n".join(f"- `{m['name']}`: {m['does']} Setting: {m['setting']}. Default setting: {m['example']}." for m in mods)
     return (f"[THE HYPOTHESIS]\n{json.dumps(shown, indent=2)}\n"
             f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n\n"
             f"[THE MODIFIERS A CHANGE CAN USE]\n{ml}\nThe kinds `add` and `remove` need no modifier.\n\n"

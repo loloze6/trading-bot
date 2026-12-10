@@ -10,4 +10,4 @@
 | H006 | change | yes | yes | yes | yes | yes | 5/5 |
 | H007 | untestable | not scored: untestable with a derivatives request from before 2022: yes |
 
-**Total: 29 of 30.** Model cost, all plans: 0.8299 USD.
+**Total: 29 of 30.** Model cost, all plans: 0.7428 USD.

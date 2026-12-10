@@ -48,13 +48,16 @@ The expected plan for (c) was changed accordingly (split includes `market` and `
 | 1 | (the first prompt, sha `9f882593d016`) | 29 of 30 | 4 of 4 | no (not in the vocabulary yet) | 0.3248 USD |
 | 2 | fix 1 in the "split and filter" lines | 27 of 30 | 3 of 4 | no (filter old) | 0.8152 USD |
 | 3 | + step 1's "hold constant" narrowed to what `if_false` names (its list of examples named "a different set of coins": the cause) | **29 of 30** | **0 of 4** | **yes** (split `coin_age` × `market`, verdicts read on the old-coin cells, the right way round) | 0.8299 USD |
-Run 3 is the validated one (prompt sha `7b4f52852f43`, `../exercise_run/`). Its only miss is still (d): split
+| 4 | the modifiers read from the judge's registry (`reasoning/judge/helper/modifiers.py`, merged; `helper/modifiers.json` removed) and `comparison.md`'s new rule "the subject is what the statement names" (merged) | **29 of 30** | 0 of 4 | yes | 0.7428 USD |
+Run 4 is the validated one (`../exercise_run/`; the prompt sha differs per plan only by the hypothesis pasted). The
+same plans as run 3 in kind, subject, baseline, test and modifier; (a) now splits `market` × `period` with `other_part`.
+Run 3 (prompt sha `7b4f52852f43`, commit `7698060a4cd`). Its only miss is still (d): split
 `period` × `strategy`, no `market`. Run 3 also: (b) split `market` × `period` with a written mix-share rule; (f) adds an
 `open` outcome when the judge says `helps` but the worst fall is equal, not lower (the gap between the judge's "not
 higher" and the hypothesis's "lower"). 17 of 17 outcomes are rules; 7 of 7 readable at the first attempt, 0 fixes.
 The code also changed: a value list no longer takes the backticked words inside a value's explanation (`coin_age`'s
 `old` and `new`); a test checks it (17 passed).
-Total model cost of the three runs: **1.97 USD** (runs 2 and 3 cost more per call: each changed prompt is written to the
+Total model cost of the four runs: **2.71 USD** (runs 2 and 3 cost more per call: each changed prompt is written to the
 cache again).
 
 ## A limit of the exercise
