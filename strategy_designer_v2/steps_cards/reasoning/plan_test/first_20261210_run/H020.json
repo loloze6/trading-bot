@@ -1,0 +1,58 @@
+{
+  "hypothesis": "H020",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "strategy",
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "all"
+    },
+    "baseline": "random_entry",
+    "parts": {
+      "choose": [
+        "2016-01-01",
+        "2021-12-31"
+      ],
+      "judge": [
+        "2022-01-01",
+        "2026-11-26"
+      ]
+    },
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In BOTH parts (choose: before 2022; judge: from 2022), all three hold. (a) In the cells strategy = 001-01.a1.c1, market = down and strategy = 067-02.b1.b1.d3, market = down, the difference (best_gain minus random_entry best_gain) is at or below 0. (b) For every long strategy, define gap = difference in its market = up cell minus difference in its market = down cell. 001-01.a1.c1 and 067-02.b1.b1.d3 have the two largest gaps among all long strategies. (c) Each of those four cells (the two strategies x market = down, in each part) has trades in at least 2 distinct windows.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "At least one of the following holds. (a) In the choose part (before 2022), 001-01.a1.c1 or 067-02.b1.b1.d3 has a market = down difference above 0 with p under 0.05. (b) In either part, the gap (up-cell difference minus down-cell difference) of 001-01.a1.c1 or of 067-02.b1.b1.d3 is at or below the median gap of the other long strategies in that part.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. This includes any case where a cell of 001-01.a1.c1 or 067-02.b1.b1.d3, market = down, rests on trades in fewer than 2 distinct windows in either part.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the two sides is each long member's best_gain advantage over a random entry (same coin, window and bars held), split into up and down windows, read separately before and from 2022. The hypothesis says the two named members alone lose their edge in down windows, in both periods. Its alternative says the gap is shared by all long members, or appears only after 2022. Splitting by strategy sets these two members against the rest of the long book. Reading the choose and judge parts unchanged separates an entry-rule cause (present before 2022) from a post-2022 market effect. Existing trade records and the random-entry baseline hold all of this, so a comparison is the cheapest test, and no backtest or change is needed.",
+  "cost": 0.0973,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "97f1d9ba69f4",
+    "seconds": 24.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

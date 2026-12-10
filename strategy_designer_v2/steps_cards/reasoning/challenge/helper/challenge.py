@@ -68,7 +68,7 @@ def section(text, title):
     return m.group(0).strip()
 
 
-def request(files, root):
+def request(files, root, earlier=()):
     """The request: the definitions (pasted from common/, one place each), then the four files."""
     rd = lambda n: (COMMON / n).read_text(encoding="utf-8")
     parts = ["# The definitions",
@@ -89,6 +89,9 @@ def request(files, root):
     for name, (path, text) in files.items():
         parts.append(f"## The {name} ({path.relative_to(root)})\n" + (text.strip() if text is not None else
                      "(no result file: the plan is not run by the cycle, or not yet)"))
+    if earlier:
+        parts.append("# The hypothesis's earlier tests (they did not settle it)\n" + json.dumps(earlier, indent=1, ensure_ascii=False)
+                     + "\nA reopen's redo must test what none of these tests already ran (plan_test's rule): never the same test again.")
     return "\n\n".join(parts) + "\n"
 
 
@@ -272,13 +275,24 @@ def index(folder):
     return "\n".join(lines) + "\n"
 
 
+def earlier_tests(campaign, h, root=REASONING):
+    """The hypothesis's tests before this one: plan_test's own function (reasoning/plan_test/helper/plan_test.py,
+    `earlier_tests`, one place), loaded from its file."""
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / "plan_test" / "helper" / "plan_test.py"
+    spec = importlib.util.spec_from_file_location("reasoning_plan_test", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.earlier_tests(campaign, h, root)
+
+
 def run(campaign, h, model=MODEL, root=REASONING, out_root=STEP, call=None):
     if call is None:
         from lib import call
     from lib import write_atomic, utc_now
     files = inputs(Path(root), campaign, h)
     system = (HERE / "system_prompt.md").read_text(encoding="utf-8")
-    req, cost, t0, faults = request(files, Path(root)), 0.0, time.time(), []
+    req, cost, t0, faults = request(files, Path(root), earlier_tests(campaign, h, root)), 0.0, time.time(), []
     folder = Path(out_root) / f"{campaign}_run"
     folder.mkdir(parents=True, exist_ok=True)
     for attempt in (1, 2):

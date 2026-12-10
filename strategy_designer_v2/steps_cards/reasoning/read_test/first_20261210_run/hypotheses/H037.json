@@ -1,0 +1,12 @@
+{
+ "id": "H037",
+ "parent": "H002",
+ "aspect": "portfolio",
+ "statement": "The members whose long entries still beat a random entry in falling windows since 2022 (031-01.g1, 030-03.b1.b2.d1) carry a small share of the down-window book, while the members below random there (018-05.b1) carry the most trades, so the portfolio holds its down-market exposure where the entry edge is missing.",
+ "if_true": "From 2022, down windows, old coins: the trade-weighted share of portfolio exposure in members whose best_gain beats random on most coins is below their share of members, and reweighting toward them raises the down-window difference against random entry.",
+ "if_false": "Members that beat random in down windows hold at least their equal share of down-window exposure, or reweighting does not raise the pooled difference against random entry.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H002.3.json: Table all, market down: 031-01.g1 long difference > 0 on 20 of 22 coins; 030-03.b1.b2.d1 long > 0 on 19 of 22 (about 25-55 trades per coin each); 018-05.b1 long < 0 on 14 of 16 coins with 96-234 trades per coin.",
+ "source": "reading",
+ "status": "open"
+}

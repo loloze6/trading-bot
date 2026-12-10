@@ -1,0 +1,55 @@
+{
+ "hypothesis": "H026.2",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: one strategy (026-03.d3.d1.d1 short) carries the result. The cell that decides, down windows before 2022, is missing from the result. The reading estimates it at about 18 days (93 pooled minus 75 since 2022, from H019). That is few clusters, so the redo may come back open again. That is a limit to show, not a reason to skip the redo (P6).",
+  "period": "ok: the split at 2022-01-01 matches the judge part. The pre-2022 years are only read for whether the edge existed then, not chosen on. But the spec set period_split without a period split or a period filter. The result's filter says period \"all\" and there is one pooled table, so the split was never applied.",
+  "baseline": "ok: random_entry on the same coin, side, window and bars held, seed 0, as the statement implies (P7). Pooled down difference is +0.140 (t 0.45), pooled up is −0.438 (t −1.92).",
+  "setting": "not applicable: a descriptive comparison with no modifier setting. The only fixed choice is seed 0 for the random entry.",
+  "lookahead": "ok: the market split labels a window by its holding return after the fact. It describes where the trades fell and decides nothing traded, so it is acceptable for this reading.",
+  "frame": "ok: the measure is the mean return per trade against random entry. That fits an entry-edge claim. No size or Calmar is read, so no frame is broken.",
+  "aspect": "at risk: the hypothesis names the portfolio aspect ('holds weight in the short book'). Every number tested is an entry edge against random, which is execution. Even a supported result would not show what 026-03's weight does to the portfolio. That is a question for a later remove change, not for this redo."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "H026 rests on the assumption that 026-03 short beat random in down windows before 2022. The result never measured that cell, so the assumption is still untested."
+  },
+  {
+   "principle": "P6",
+   "why": "The pooled +0.140 over 93 down days mixes about 18 pre-2022 days with 75 later days at −0.034, so the pre-2022 cell must be read on its own clusters."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "strategy",
+    "market"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "short"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "In cell strategy = 026-03.d3.d1.d1, market = down (before 2022): difference against random entry at or below 0. if_false is met and H026 turns to rejected.",
+   "In the same cell: difference above 0 with day-clustered t at p at or above 0.05. H026 stays open, with the cluster count shown.",
+   "In the same cell: difference above 0 with day-clustered t at p under 0.05. The pre-2022 edge is confirmed, and with H019's post-2022 numbers H026 turns to supported."
+  ]
+ },
+ "why": "The open verdict comes from a spec error, not from the evidence. period_split was set, but neither the split nor the filter used period, so the result pools all years and the before-2022 down cell is absent. Rerunning with filter period 'before' is a test not yet reported. Its plausible result (a pre-2022 down difference at or below 0, or above 0 at p under 0.05) would turn H026 to rejected or supported (P9). Note also that the hypothesis names the portfolio aspect while the test reads an entry edge.",
+ "cost": 0.141994,
+ "model": "claude-opus-5-5",
+ "seconds": 26.5,
+ "fixed": [],
+ "at": "2026-12-10T01:35:50Z"
+}

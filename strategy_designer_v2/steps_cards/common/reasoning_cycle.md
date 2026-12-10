@@ -23,15 +23,17 @@ the verdict challenged, and adds what it learned to the list.** Standard practic
 | **choose** (code, inside the cycle) | the next open hypothesis by the rule below | no | its id |
 | **plan_test** | writes the test: a comparison specification (`comparison.md`), a change (`change.md`) or a brief for the pipeline, and its expected outcomes, before anything runs (one model call) | yes | the plan |
 | **run** (code) | `reasoning/comparison/` or `reasoning/judge/`; a `pipeline` plan is handed to `run_brief` (not run by the cycle until the operator's switch 3); a `rule` plan (a change to how the workflow decides) is listed for the operator, never run by the cycle | no | the result |
-| **read_test** | the verdict, by the expected outcomes, and the new hypotheses the result suggests (one model call) | yes | the verdict |
-| **challenge** | the verdict's assumptions against the checklist and the trading principles; keeps it or reopens it with the test that would settle it (one model call) | yes | the challenge |
+| **read_test** | the verdict, by the expected outcomes, and the new hypotheses the result suggests; a supported cause is followed by a candidate fix (a `change`) when a modifier fits, since the cycle's objective is to explain and fix (one model call) | yes | the verdict |
+| **challenge** | the verdict's assumptions against the checklist and the trading principles, given the hypothesis's earlier tests; keeps it or reopens it with a test that would settle it and that none of the earlier tests already ran (one model call) | yes | the challenge |
 
 ## The rule that chooses the next hypothesis (one rule, no score to tune)
 Among the open hypotheses:
 1. **the aspect tested least** (counted by verdicts given in this campaign: an untested aspect first). This is the step
    back built in: a line that keeps failing moves the cycle to another aspect;
-2. then **the cheapest test**: `comparison`, then `change`, then `rule` and `pipeline`;
-3. then the **oldest** (by id).
+2. then **a hypothesis never tested before a retest** (the first campaign, 2026-12-10: with the oldest first, retests of
+   the same few hypotheses crowded out the untested ones, 12 of 30 turns);
+3. then **the cheapest test**: `comparison`, then `change`, then `rule` and `pipeline`;
+4. then the **oldest** (by id).
 A hypothesis reopened by its challenge is open again, with the redo its challenge named.
 
 ## A verdict

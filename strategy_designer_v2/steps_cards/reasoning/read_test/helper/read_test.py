@@ -124,6 +124,18 @@ def hypothesis_definition(text):
 
 
 # ---------- the request ----------
+def fixes():
+    """The changes a fix can be (common/change.md): the judge's modifiers (reasoning/judge/helper/modifiers.py, its
+    registry, one place), and the kinds `remove` and `add`."""
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / "judge" / "helper" / "modifiers.py"
+    spec = importlib.util.spec_from_file_location("reasoning_modifiers", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    lines = [f"- modify, `{n}`: " + " ".join((d["fn"].__doc__ or "").split("Source:")[0].split()) for n, d in m.MODIFIERS.items()]
+    return "\n".join(lines + ["- remove: a held strategy leaves the portfolio.", "- add: a candidate strategy enters the portfolio."])
+
+
 def request(hyp, plan, result, others):
     """The request: the definitions, the hypothesis, its plan, its result, the campaign's other hypotheses."""
     def block(title, text):
@@ -140,6 +152,7 @@ def request(hyp, plan, result, others):
         block("Its test plan (the expected outcomes were fixed before the test ran)", json.dumps(plan_shown, indent=1, ensure_ascii=False)),
         block("The test's result", json.dumps(result, indent=1, ensure_ascii=False)),
         block("The campaign's other hypotheses", "\n".join(lines) or "(none)"),
+        block("The changes a fix can be (common/change.md; judged on the portfolio by the judge)", fixes()),
         "Give the verdict, as the system prompt says: one JSON object in a ```json block.",
     ])
 

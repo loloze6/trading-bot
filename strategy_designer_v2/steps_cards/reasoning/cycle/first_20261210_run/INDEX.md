@@ -22,3 +22,13 @@
 | 18 | H030 | test | comparison | supported, reopen | 0.40 |
 | 19 | H026 | portfolio | comparison | supported, reopen | 0.36 |
 | 20 | H030 | test | comparison | supported, reopen | 0.11 |
+| 21 | H030.2 | test | comparison | open, reopen | 0.26 |
+| 22 | H001.3 | execution | comparison | open, reopen | 0.32 |
+| 23 | H002.3 | market | comparison | rejected, reopen | 2.49 |
+| 24 | H012.3 | information | comparison | open, keep | 1.80 |
+| 25 | H020 | judge | comparison | rejected, keep | 0.56 |
+| 26 | H026.2 | portfolio | comparison | open, reopen | 0.27 |
+| 27 | H030.3 | test | comparison | supported, reopen | 0.33 |
+| 28 | H008 | regime | rule | awaiting the operator | 0.09 |
+| 29 | H001.4 | execution | comparison | open, reopen | 0.25 |
+| 30 | H002.4 | market | comparison | open, reopen | 2.03 |

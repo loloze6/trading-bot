@@ -1,0 +1,29 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "strategy",
+      "period"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses (H030 supported): in the cell strategy = 018-05.b1, period = before 2022, the best_gain difference against random entry is at or below 0, while most of the other long members in the same period are above 0.",
+    "Confirms open: in the cell strategy = 018-05.b1, period = before 2022, the difference is above 0 with |t| under 1.96.",
+    "Reverses (H030 rejected): in the cell strategy = 018-05.b1, period = before 2022, the difference is above 0 with |t| at least 1.96."
+  ],
+  "hypothesis": "H030.3",
+  "redo_of": "H030.2",
+  "cost": 0.0
+}

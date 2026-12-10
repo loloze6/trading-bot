@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H012.3",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market_regime",
+      "coin_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read only cells where neither regime label is unknown. In each cell, a member (a strategy) is 'lower' when its mean realised return per long trade is below its random-entry mean in that cell. A disagreement cell is any cell whose market_regime trend is falling and whose coin_regime trend is rising or choppy, at any agitation. A both-falling cell is any cell whose market_regime trend is falling and whose coin_regime trend is falling, at any agitation. All three conditions must hold. (1) At least one disagreement cell has more than half of its members lower, with a two-sided sign-test p under 0.05. (2) That same cell's share of lower members is strictly the highest share among all known cells, rising-market cells included. (3) No both-falling cell has more than half of its members lower with a sign-test p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The cells are defined as in E1. At least one of two conditions holds. (a) No disagreement cell has more than half of its members lower with a two-sided sign-test p under 0.05. (b) Every disagreement cell's share of lower members is at or below the highest share of lower members among the both-falling cells.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Example 1: a disagreement cell is significantly majority-lower and above every both-falling cell, but a rising-market cell has an equal or higher share of lower members. Example 2: it is above every both-falling cell, but a both-falling cell is also significantly majority-lower.",
+      "verdict": "open"
+    }
+  ],
+  "why": "H012 read this split with a day-clustered difference. That let one liquidation episode traded by many strategies fill a cell, and it pooled over agitation without p values. This test reads the same existing trades from 2022 against random entry, with the strategies as the independent members, using a sign test per regime cell. Each disagreement cell gets its own count and p value. If the missing market information is the cause, most strategies must lose against random where the market falls and the coin's own trend does not: more broadly there than in any other cell, and not equally where both fall. That is the if_true / if_false contrast, read on independent cases. Re-reading existing trades is the cheapest way to test it. A market-aware component only makes sense if this result is supported.",
+  "cost": 0.2365,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "9fc14bb67edd",
+    "seconds": 40.4,
+    "attempts": 2,
+    "fixed": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "hypothesis": "H002.4",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the sign tests count members (12 to 19 strategy-sides) within each coin, not coins. The plan's rule needs a share across the 22 coins, and no test gives it. The down windows are shared by all 22 coins, so the coins are not independent episodes either (P6). The number of down windows is not in the files.",
+  "period": "at risk: the result has filter period = all, so before and from 2022 are pooled. The hypothesis is a fade after 2022-01-01, and this result cannot show one. Nothing was chosen on the judged years.",
+  "baseline": "ok: random_entry (same coin, side, window and bars held, seed 0). Each row gives the members' best_gain and the baseline's (P7).",
+  "setting": "not applicable: a comparison with no setting. The single date 2022-01-01 is fixed by the hypothesis.",
+  "lookahead": "ok: the market split labels a window by its own holding return. That is a descriptive attribution, not a decision taken inside the window. The random baseline is drawn inside the same window.",
+  "frame": "ok: a trade-level best_gain in percent. No size or multiplier enters.",
+  "aspect": "at risk: the aspect is market, but the measure is the strategies' best close against a random entry, which is the strategies' edge, not what the market offered. The reading's '238 of 374 cells' pooled is on that level and does not separate a market-wide fade from the rules. The rows also hold the random entry's own best_gain, which is the market-level number."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "H002.3's rejection and H002.4's open verdict both rest on whether the edge was coin-wide before 2022. That premise has never been measured: rests_on gives a pooled 'down before difference 0.824', and this result pools all years."
+  },
+  {
+   "principle": "P6",
+   "why": "The rule must count coins (22) with one trade-weighted mean each, not member cells (374) or days. The result's sign tests count members, so the case count the plan fixed was never produced."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "best_gain",
+   "split": [
+    "market",
+    "coin"
+   ],
+   "filter": {
+    "coins": "old",
+    "sides": "all"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reading market = down, before 2022-01-01: for each coin, take the trade-weighted mean of the rows' difference over its members. At least 3/4 of the coins with trades have this mean above 0, and the two-sided sign test across those coins gives p under 0.05. Set against 13 of 22 from 2022, this means the edge was coin-wide before and faded: H002 supported.",
+   "Same reading: fewer than 3/4 of the coins are above 0, or the sign test across coins gives p of 0.05 or more. No clear coin-wide edge existed before 2022, so no fade is shown: H002 rejected.",
+   "Same reading: fewer than half the coins are above 0. The edge was never coin-wide and the premise fails: H002 rejected."
+  ]
+ },
+ "why": "The verdict leaves H002 open because the result pooled all years (filter period = all) and its sign tests counted members, not coins. No outcome could be read. The plan's own rule can be read from existing records with the before-2022 filter and one trade-weighted mean per coin. Given the pooled 0.824 before against 0.009887 after, that test could plausibly settle H002 either way, so P9 and P6 call for this redo rather than leaving the verdict open.",
+ "cost": 1.008251,
+ "model": "claude-opus-5-5",
+ "seconds": 34.5,
+ "fixed": [],
+ "at": "2026-12-10T01:39:46Z"
+}

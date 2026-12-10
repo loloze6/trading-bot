@@ -4,7 +4,7 @@
       [--steps STEPS.json] [--root DIR]          (the last two for the proof's stubs only)
 
 The diagnosis once, then turns: rebuild the register from the steps' files, choose one open hypothesis by the rule
-(the aspect with the fewest verdicts, the cheapest test kind, the oldest id), plan its test, run it (compare or judge),
+(the aspect with the fewest verdicts, a hypothesis never tested before a retest, the cheapest test kind, the oldest id), plan its test, run it (compare or judge),
 read it, challenge it. A pipeline plan waits for the operator's switch 3, a rule plan for the operator; an untestable plan is reported. Every step
 call is one journal line; a step whose output exists is not called again; it stops on the budget, the turns, or no open
 hypothesis left, and writes the report. It decides nothing but which hypothesis comes next.
@@ -168,14 +168,14 @@ def verdicts_by_aspect(reg):
 
 
 def choose(reg):
-    """The rule of reasoning_cycle.md: among the open hypotheses, the aspect tested least, then the cheapest test kind,
-    then the oldest id. Returns the entry, or None when no hypothesis is open."""
+    """The rule of reasoning_cycle.md: among the open hypotheses, the aspect tested least, then a hypothesis never tested
+    before a retest, then the cheapest test kind, then the oldest id. Returns the entry, or None when none is open."""
     n = verdicts_by_aspect(reg)
     open_ = [e for e in reg.values() if e["status"] == "open"]
     if not open_:
         return None
-    return min(open_, key=lambda e: (n.get(e.get("aspect"), 0), KIND_RANK.get(e["next_kind"], len(KIND_RANK)),
-                                     id_number(e["id"]), e["id"]))
+    return min(open_, key=lambda e: (n.get(e.get("aspect"), 0), 1 if e["tests"] else 0,
+                                     KIND_RANK.get(e["next_kind"], len(KIND_RANK)), id_number(e["id"]), e["id"]))
 
 
 class Cycle:

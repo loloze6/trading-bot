@@ -1,0 +1,54 @@
+{
+ "hypothesis": "H001.3",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: 13 long strategies carry the plan's count, each with 81 to 385 down-window episodes. But the split [market, strategy] left one member per cell, so every test shows p = 1.0 and no p across strategies exists (P6). The 'from -0.4642, t -3.553' the hypothesis rests on pools trades with a t clustered by day, not by strategy. The checks also report 298 trades with no price bar.",
+  "period": "at risk: the result's filter reads period 'all' and its only table is 'all'. The from-2022 reading that every outcome needs is missing. The pooled 4 of 13 lower mixes in the years before 2022, where the difference was +0.534. The 2022 cut was found on the same records the test reads.",
+  "baseline": "ok: random_entry keeps the same coin, side, window and bars held, with seed 0 (P7). Every row gives the strategy's share kept next to the random one.",
+  "setting": "not applicable: a comparison has no setting and no band. The only free choice is the random seed, fixed at 0.",
+  "lookahead": "ok: the split 'market' uses the window's own holding return, which is known only after the window. But the random entry is drawn in the same windows, so both sides share that hindsight. It is a descriptive split, not a decision rule.",
+  "frame": "not applicable: the measure is the share kept per trade, not a portfolio return. No size is set or rescaled.",
+  "aspect": "at risk: the hypothesis blames execution, meaning the holding. Its if_true splits by bars_held (6+ against 1-2 bars). Plan H001.3 counts strategies instead, which can show that the shortfall is general but cannot separate holding from entry. The reading notes this split is absent."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The from-2022 shortfall the hypothesis acts on was never read strategy by strategy, because the result has no from-2022 part. A rerun with that filter tests it before any exit component is built."
+  },
+  {
+   "principle": "P6",
+   "why": "The pooled t -3.553 counts trades clustered by day. Splitting only by market gives the count across the 13 strategies with a two-sided sign p, which is the independent-case reading the plan asked for."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "kept",
+   "split": [
+    "market"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Rejected: in market = down from 2022, 7 or fewer of the 13 long strategies keep a lower share than the random entry.",
+   "Open stands: in market = down from 2022, 8 to 10 of the 13 keep a lower share than random, or p is 0.05 or more with at least 8 lower.",
+   "Support: in market = down from 2022, at least 11 of the 13 keep a lower share than random, with sign-test p under 0.05, and fewer do so in market = up."
+  ]
+ },
+ "why": "The 'open' verdict was not reached on the plan's question. The result reads period 'all' with no from-2022 part, so none of the three outcomes could be applied. Splitting by market alone, filtered from 2022, gives the count of the 13 strategies and its sign p. The pooled 4 of 13 lower makes a rejection plausible, and the -0.4642 pooled deficit after 2022 makes a support plausible. Either would turn the verdict around (P9, P6).",
+ "cost": 0.16485,
+ "model": "claude-opus-5-5",
+ "seconds": 29.0,
+ "fixed": [],
+ "at": "2026-12-10T01:27:14Z"
+}

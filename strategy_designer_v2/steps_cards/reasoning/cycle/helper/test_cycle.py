@@ -179,3 +179,12 @@ def test_command_line(tmp_path):
     assert (tmp_path / "cycle" / "cli_run" / "report.md").exists()
     for bad in (["--campaign", "x_run"], ["--campaign", "x", "--budget", "0"], ["--campaign", "x", "--turns", "0"]):
         assert subprocess.run([sys.executable, str(HERE / "cycle.py")] + bad, capture_output=True).returncode != 0
+
+
+def test_choose_a_never_tested_hypothesis_before_a_retest():
+    """Within an aspect, a hypothesis never tested comes before a retest, even a cheaper or older one (the first
+    campaign: retests of a few hypotheses took 12 of 30 turns)."""
+    retest = entry(1, "execution", "comparison")
+    retest["tests"] = [{"verdict": "open"}]
+    reg = {e["id"]: e for e in [retest, entry(2, "execution", "change"), entry(3, "market", "comparison", verdicts=1, status="supported")]}
+    assert C.choose(reg)["id"] == "H002"

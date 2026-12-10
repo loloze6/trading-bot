@@ -1,0 +1,29 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "kept",
+    "split": [
+      "market",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Support: in market = down from 2022, at least 11 of the 13 long strategies (or of those with trades) keep a lower share than the random entry, with sign-test p under 0.05, and fewer do so in market = up.",
+    "Open stands: in market = down from 2022, 8 to 10 of the 13 keep a lower share than random, or p is 0.05 or more with at least 8 lower.",
+    "Rejected: in market = down from 2022, 7 or fewer of the 13 keep a lower share than random, so the shortfall is not general across strategies."
+  ],
+  "hypothesis": "H001.3",
+  "redo_of": "H001.2",
+  "cost": 0.0
+}

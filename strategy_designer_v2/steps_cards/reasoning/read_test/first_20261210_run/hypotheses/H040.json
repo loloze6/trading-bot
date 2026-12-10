@@ -1,0 +1,12 @@
+{
+ "id": "H040",
+ "parent": "H026",
+ "aspect": "portfolio",
+ "statement": "067-02.b1.b1.d3 short is held as part of the down-market short book, but its entries beat a random entry only in up windows and fall below it in down windows, where most of its trades are, so its weight in the short book carries no down-window entry edge.",
+ "if_true": "Split at 2022-01-01, 067-02.b1.b1.d3 short's difference against random entry in down windows is at or below 0 in both periods, while in up windows it is above 0.",
+ "if_false": "Its difference against random entry in down windows is above 0 at p under 0.05 in either period, or its up-window difference is at or below 0 in both periods.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H026.2.json: this result, tables.all tests: 067-02.b1.b1.d3 down difference −0.761, t −1.23, 345 trades, 205 clusters; 067-02.b1.b1.d3 up difference +2.181, t 1.73, 134 trades, 82 clusters (whole history pooled)",
+ "source": "reading",
+ "status": "open"
+}

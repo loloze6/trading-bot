@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H002.3",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "market",
+      "coin"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Cell market = down, trades from 2022-01-01, old coins, long and short pooled. Of the N coins with trades in that cell, more than half have a mean best_gain minus the random entry's mean best_gain at or below 0, and the two-sided sign test across coins gives p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Cell market = down, trades from 2022-01-01, old coins. At least half of the N coins have a mean best_gain minus the random entry's mean best_gain above 0.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Cell market = down. More than half of the N coins have a difference at or below 0, but the sign test p is 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The statement says the down-market trend effect faded for every coin and is not specific to our rules. Its independent cases are therefore the coins, not the years or the strategies. H002 pooled every coin into two cells, and H002.2 split by year for shorts only. In both, a few members carried the sign (026-04, 018-05) and one year's episode could carry the count. This test counts coins: in down windows from 2022, on long and short trades together, it asks whether the trades' best close beats a random entry on the same coin, side and bars held. A market-wide fade predicts that most coins sit at or below the random entry. If the persistence survives, at least half the coins stay above it. The test reads existing trade records, so it is the cheapest one that can tell the two apart. This test does not measure the fade against the years before 2022. If E1 is met, the next test is the same coin count before 2022 (filter period = before), which must show most coins above the random entry for 'stopped persisting' to hold.",
+  "cost": 0.1725,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "b6662c447504",
+    "seconds": 27.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

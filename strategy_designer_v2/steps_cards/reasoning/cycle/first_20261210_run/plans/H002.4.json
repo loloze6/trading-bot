@@ -1,0 +1,29 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "market",
+      "coin"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Cell market = down, before 2022-01-01, old coins, long and short pooled, each coin's trade-weighted mean best_gain minus the random entry's: at least 3/4 of the N coins with trades are above 0, and the two-sided sign test across coins gives p under 0.05. Set against 13 of 22 (p about 0.52) from 2022, the edge was clear before and fell to chance level. This reverses the rejection: the fade is market-wide (supported).",
+    "Same cell: fewer than 3/4 of the coins are above 0, or p is 0.05 or more. There was no clear coin-wide edge before 2022 either, so no fade is shown and the rejection stands.",
+    "Same cell: fewer than half the coins are above 0 before 2022. The edge was never coin-wide, the hypothesis's premise fails, and the rejection stands."
+  ],
+  "hypothesis": "H002.4",
+  "redo_of": "H002.3",
+  "cost": 0.0
+}

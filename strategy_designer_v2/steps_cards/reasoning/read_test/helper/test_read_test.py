@@ -117,3 +117,9 @@ def test_a_retest_id_reads_the_cycles_plan_and_an_untestable_plan_stops(tmp_path
     (inp / "plan_test/c_run/H001.json").write_text(json.dumps({"kind": "untestable", "request": {}, "expected": []}))
     with pytest.raises(SystemExit):
         rt.read_inputs(inp, "c", "H001")
+
+
+def test_the_request_lists_the_fixes_a_change_can_be():
+    """The judge's modifiers (one place) and remove / add, for a supported cause's candidate fix."""
+    f = rt.fixes()
+    assert "`keep_gain`" in f and "`own_results`" in f and "remove:" in f and "add:" in f

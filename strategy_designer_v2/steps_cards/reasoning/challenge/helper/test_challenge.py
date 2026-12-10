@@ -137,3 +137,10 @@ def test_a_redo_the_comparison_tool_refuses_is_refused():
     """The redo's spec passes the tool's own check, or the answer is sent back (the first campaign stopped on H030.2)."""
     assert c.tool_check({"subject": "trades", "measure": "best_gain", "baseline": "holding"}) is not None
     assert c.tool_check({"subject": "strategies", "measure": "sharpe", "baseline": "holding"}) is None
+
+
+def test_the_request_carries_the_earlier_tests():
+    """A retest's challenge sees the tests that did not settle the hypothesis, and the rule against repeating them."""
+    req = c.request({}, Path("."), [{"test": "H001", "verdict": "open"}])
+    assert "earlier tests" in req and "never the same test again" in req and '"test": "H001"' in req
+    assert "earlier tests" not in c.request({}, Path("."), [])

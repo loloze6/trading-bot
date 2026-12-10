@@ -54,6 +54,10 @@ other hypotheses of the same campaign, one line each.
   numbers show it there), not one of the campaign's other hypotheses, not a restatement of the verdict.
 - Each passes the trading principles (for example: a fix is a component that changes a forecast, never a hard-coded
   rule; a result at one setting is not a result; compare with what would have happened otherwise).
+- **When the verdict is `supported` and one of the changes listed in the request could cut what the cause costs the
+  portfolio, one of the new hypotheses is that fix, test kind `change`**: the cycle's objective is to explain and fix.
+  Name the change (modify with which component, or remove, or add), the strategies it acts on, and what the portfolio's
+  Calmar and worst fall would show if it helps and if it does not.
 - Write none when the result points nowhere new. Prefer one well-founded hypothesis to three weak ones.
 
 ## The answer

@@ -1,0 +1,11 @@
+{
+ "hypothesis": "H002.3",
+ "verdict": "rejected",
+ "outcome_met": "E2",
+ "reading": "The result does not report one pooled mean per coin. I computed it from the member rows: the trade-weighted mean best_gain minus the random entry's mean, long and short pooled, down windows from 2022, 22 old coins. 9 coins are at or below 0 (AAVE, ADA, ATOM, DOT, FIL, INJ, LINK, LTC, XRP) and 13 are above. ATOM (-0.0025), BTC (+0.005) and CRV (+0.001) sit near 0.\nE1 not met: it needs more than 11 of 22 coins at or below 0 and there are 9. Sign test across coins, 9 against 13: p ≈ 0.52, not under 0.05.\nE2 met: it needs at least 11 of 22 coins above 0 and there are 13. It still holds at 11 if BTC and CRV flip. Counted with each member weighted equally (the result's own tests), more members are above random in 16 of 22 coins.\nE3 not met: it needs more than half of coins at or below 0.\nWhat the result shows: the down-window edge did not fade across coins. It splits by member. 031-01.g1 long beats random in 20 of 22 coins, 030-03 long in 19 of 22, and 026-04 short in 16 of 16. 018-05.b1 long falls below random in 14 of 16 coins, and 032-01 long in 15 of 21. Within single coins, only XLM's member split is clear (10 of 12 members higher, p 0.039).\nWhat it does not show: there is no before-2022 count, so 'stopped' is untested. Best gain measures how far a trade reaches, not what it keeps. Each coin pools members with very unequal trade counts.",
+ "new_hypotheses": [
+  "H036",
+  "H037"
+ ],
+ "cost": 1.2857
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "strategy",
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "short"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    "In cell strategy = 026-03.d3.d1.d1, market = down, before 2022: the difference against random entry is at or below 0. Then 026-03 never had the down-window edge it was assumed to bring, if_false is met, and H026 turns to rejected.",
+    "In cell strategy = 026-03.d3.d1.d1, market = down, before 2022: the difference is above 0 with a day-clustered t p under 0.05. Then H026 stays supported.",
+    "Any other result (difference above 0 with p at or above 0.05): H026 is open."
+  ],
+  "hypothesis": "H026.2",
+  "redo_of": "H026",
+  "cost": 0.0
+}

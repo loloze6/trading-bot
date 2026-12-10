@@ -1,0 +1,51 @@
+{
+ "hypothesis": "H030.2",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "ok: 018-05.b1 long has 8171 trades in 675 episodes over 1559 days. Across members, 13 long strategies are read: 11 show a positive difference and 2 a negative one (P6). The verdict rests on one strategy, which is what the hypothesis names.",
+  "period": "at risk: the hypothesis names 018-05.b1's choose years before 2022, but the plan pooled all years ('parts': 'all', with no period split). The reading says so: 'the trade-weighted reading of the choose years is therefore untested'. The H018 rows it rests on give a trade-weighted −0.302 before 2022. The pooled +0.0506 mixes in the years from 2022, so a before-2022 cell could fall at or below 0.",
+  "baseline": "ok: the baseline is random_entry on the same coin, window and bars held, which is the one the statement implies (P7). Random earns 1.124 against 1.176 for the strategy, or 96% of it. There is only one seed (0), which the reading notes.",
+  "setting": "not applicable: a comparison with no setting. Only the random seed is fixed.",
+  "lookahead": "ok: the random entry uses the same coin, window and bars held, at a fixed seed. 298 trades lack a price bar, against 8171 trades for this strategy alone.",
+  "frame": "not applicable: a per-trade measure. No sizing or portfolio multiplier enters it.",
+  "aspect": "at risk: the hypothesis blames step 5 (test) for admitting entries that 'never beat random'. Its if_true is stated on best_gain, trade-weighted. The plan measured 'mean', the realised return per trade, which mixes the exit and holding with the entry. So the entry claim was never read on the measure the hypothesis names."
+ },
+ "principles": [
+  {
+   "principle": "P1",
+   "why": "The realised mean of +0.0506 (t 0.18) blends entry with exit and holding, so it cannot separate an entry that equals random from a capture that gives back the move. best_gain against random entry isolates the entry the hypothesis blames."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "best_gain",
+   "split": [
+    "strategy",
+    "period"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses (H030 supported): in the cell strategy = 018-05.b1, period = before 2022, the best_gain difference against random entry is at or below 0, while most of the other long members in the same period are above 0.",
+   "Confirms open: in the cell strategy = 018-05.b1, period = before 2022, the difference is above 0 with |t| under 1.96.",
+   "Reverses (H030 rejected): in the cell strategy = 018-05.b1, period = before 2022, the difference is above 0 with |t| at least 1.96."
+  ]
+ },
+ "why": "The verdict 'open' read a realised-return mean pooled over all years. The hypothesis is stated on best_gain over the choose years before 2022, where H018's rows already give a trade-weighted −0.302. One comparison from existing records (best_gain, split by strategy and period, against random entry) would plausibly turn 'open' into supported or rejected, so the period and aspect items carry a reopen.",
+ "cost": 0.128533,
+ "model": "claude-opus-5-5",
+ "seconds": 22.7,
+ "fixed": [],
+ "at": "2026-12-10T01:26:08Z"
+}

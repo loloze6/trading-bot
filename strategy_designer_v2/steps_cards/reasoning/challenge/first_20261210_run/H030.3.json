@@ -1,0 +1,55 @@
+{
+ "hypothesis": "H030.3",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: one strategy carries the result. Before 2022, 018-05.b1 long has 2632 trades over 359 episodes, with a best_gain difference of −0.302 and t −0.65. Its sign cannot be told from zero, and the reading says so. The contrast with the others is also on signs only: 10 of 12 are above 0, but only 2 have |t| ≥ 1.96 (001-01.a1.c1 at 6.01, 030-03.b1.b2.d1 at 2.68).",
+  "period": "ok: before 2022 stands for step 5's choose years. The from-2022 cell points the same way (−0.498, t −1.96, 316 episodes), so nothing hinges on the split date.",
+  "baseline": "ok for the measure read: random_entry with the same coin, window and bars held, seed 0. The statement's other half is untested: step 5's 'return over holding' was never compared here (P7).",
+  "setting": "at risk: one seed (0) and one split date. A sign rule on a difference with t −0.65 is the kind of reading a different random draw could flip (P5). This does not carry the decision on its own.",
+  "lookahead": "ok: best_gain is a trade outcome, not a decision. The random entries use a fixed seed and the split is a fixed date, so nothing is read at a previous close.",
+  "frame": "at risk: best_gain measures the best close the trade reached, which is what the market offered inside the trade. The statement claims 'its gains are market exposure', which is about what the strategy earned. The realised mean per trade against random entry was not read, and good exits could make earned return beat random while best_gain trails it.",
+  "aspect": "at risk: the aspect is test, the claim that step 5 used the wrong baseline. The reading itself says 'this test does not check that step 5 judged 018-05.b1 against holding'. Before 2022, 9 of 11 other admitted members also miss |t| ≥ 1.96 against random. A random-entry step 5 at that bar would not single out 018-05.b1, so the result does not show this baseline is what let it in."
+ },
+ "principles": [
+  {
+   "principle": "P7",
+   "why": "The claim that its gains are market exposure needs the earned return (mean per trade) against random entry, and only best_gain, the move offered, was compared."
+  },
+  {
+   "principle": "P9",
+   "why": "A support built on a sign at t −0.65 would lead the team to drop 018-05.b1 or rework step 5 before the earned-return claim has been tested."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "strategy",
+    "period"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses (H030 rejected): in the cell strategy = 018-05.b1, period = before 2022, the mean realised return per trade is above random entry with t at least 1.96.",
+   "Confirms (H030 supported): in the cell strategy = 018-05.b1, period = before 2022, the difference is at or below 0, or above 0 with t under 1.96.",
+   "Confirms with a caveat: the before-2022 cell is above 0 with t under 1.96 while the from-2022 cell is at or below 0. Gains are not shown beyond market exposure."
+  ]
+ },
+ "why": "Reopen. The support rests on the sign of a best_gain difference (−0.302, t −0.65), which measures what the market offered inside the trades, not what 018-05.b1 earned. The statement's core claim, 'gains are market exposure', is about earned return (frame, P7). One comparison of mean realised return against random entry over the same cells would settle it: a significantly positive difference before 2022 would reverse the support.",
+ "cost": 0.17723,
+ "model": "claude-opus-5-5",
+ "seconds": 34.1,
+ "fixed": [],
+ "at": "2026-12-10T01:36:59Z"
+}

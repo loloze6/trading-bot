@@ -1,0 +1,54 @@
+{
+ "hypothesis": "H001.4",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: 13 long strategies carry the sign test, with 81 to 385 episodes each in down windows. But every count read is whole-history: 4 lower, 9 higher, p 0.267. The from-2022 count the outcomes need is missing, so no case has yet been counted on the years the statement names (P6).",
+  "period": "at risk: the statement and all three outcomes are about 'market = down from 2022', yet the result's filter reads period 'all' and its only table is 'all'. The plan gave period_split 2022-01-01 but no period filter. Nothing was chosen on the judged years, but the judged years were never isolated.",
+  "baseline": "ok: random_entry is the right counterfactual. It uses the same coin, side, window and bars held, with seed 0. Each row shows the strategy's kept share against random, e.g. 001-01.a1.c1 -0.330 against -0.126 (P7).",
+  "setting": "not applicable: a comparison with no tunable setting. The 2022 date is fixed by the hypothesis and the check half.",
+  "lookahead": "ok: the market split is the window's holding return up or down. It describes where the trade sat, not a trading decision. Kept is measured at the trade's own exit.",
+  "frame": "ok: a per-trade share kept, compared within each strategy. No sizing or portfolio rescaling is involved. 298 trades lacked a price bar and 29 strategy-coins lacked diagnostics; both are small against thousands of trades.",
+  "aspect": "at risk: the aspect is execution (holding through rebounds-then-breaks). The if_true names a bars_held split, but the plan dropped it. A deficit of kept against a random entry matched on bars held can still come from entry timing. Even a support would not isolate the holding."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The claim that long exits give back the move from 2022 rests on aggregate numbers (difference -0.4642, t -3.553). The plan's own strategy-by-strategy test was never run on those years, and the redo settles it."
+  },
+  {
+   "principle": "P6",
+   "why": "The whole-history count (4 of 13 lower) mixes years. The cases that matter are the 13 strategies counted on from-2022 down windows only, which the redo provides."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "kept",
+   "split": [
+    "market"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Rejected: in market = down, period from 2022, 7 or fewer of the 13 long strategies (or of those with trades, count shown) keep a lower share than the random entry.",
+   "Open stands: in market = down from 2022, 8 to 10 of the 13 keep a lower share than random, or p is 0.05 or more with at least 8 lower.",
+   "Support: in market = down from 2022, at least 11 of the 13 keep a lower share than random, sign-test p under 0.05, and fewer are lower in market = up from 2022."
+  ]
+ },
+ "why": "The 'open' verdict rests on a test that read the whole history, while every outcome is ruled on down windows from 2022. Adding the from-2022 period filter could plausibly turn 'open' into a rejection, as the whole history already shows only 4 of 13 lower. It could equally turn it into a support, given the aggregate from-2022 deficit of -0.4642 with t -3.553. The period item carries the reopen. The missing bars_held split remains a limit on the execution aspect even if this redo supports.",
+ "cost": 0.133985,
+ "model": "claude-opus-5-5",
+ "seconds": 24.2,
+ "fixed": [],
+ "at": "2026-12-10T01:38:18Z"
+}

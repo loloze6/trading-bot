@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H012.3",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: 12 strategies are the members, read with a sign test per cell. The one significant disagreement cell (falling calm market × choppy agitated coin, 9 of 10 lower, p 0.021) rests on members with 1 to 13 trades and 1 to 10 episodes each, and the reading says so (P6). That thinness weakens a support, and no support was given. The cells share the same 12 members, so they are not independent, and the reading says this too.",
+  "period": "ok: nothing was chosen on the years it is judged on. The split date 2022-01-01 and the cell rules were fixed in the plan before the reading. From 2022 is the period the hypothesis itself names.",
+  "baseline": "ok: each member is set against random_entry (same coin, side, window and bars held, seed 0), as the if_true statement asks (P7). A rising-market cell (rising calm × rising calm, 10 of 11 lower) also gives the cross-cell comparison that the plan required.",
+  "setting": "ok: regime.py's labels are the one fixed definition, and no tunable setting was chosen here. The verdict is open, so no conclusion rests on a single setting (P5).",
+  "lookahead": "ok: both regime splits are read at the previous close. The 8523 coin-days without a regime and the 'unknown' cells are excluded as the plan states, and they do not touch the decision.",
+  "frame": "ok: the statement is about long rules on a coin, so the right level is trades, read as mean return per trade against random. Nothing is sized or read at the portfolio level.",
+  "aspect": "ok: the comparison asks exactly what the information aspect needs: whether the deficit is largest where market and coin regimes disagree. The result shows it is not uniquely there. The deficit is as broad in rising calm markets (10/11 and 10/12 lower), which points to something other than missing market information."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The verdict follows the plan's fixed rules. E1 fails on its condition (2), because rising calm × rising calm (10/11 = 0.909) sits above the best disagreement cell (9/10 = 0.90). E2 fails because that cell is significant and above the highest both-falling share (8/12 = 0.67). So E3 and open are correct. One error in the reading does not move this: of the 7 other disagreement cells it gives a range of 4/11 to 7/9 lower, but falling calm × choppy calm is 2/12. No single new test on these records would turn open into a clean support or rejection without changing the question. The follow-up H038 is the right place for that.",
+ "cost": 0.758881,
+ "model": "claude-opus-5-5",
+ "seconds": 19.8,
+ "fixed": [],
+ "at": "2026-12-10T01:33:00Z"
+}

@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H008",
+  "kind": "rule",
+  "rule": {
+    "what": "Today's admission rule, 'not shown to lose in any coin regime and side', reads the coin regime label from regime.py. That label leaves 16172 coin-days unlabelled because it needs a long history first. In the replay the rule stays exactly the same: the same loss criterion, the same parts of the history it reads and the same sides. Only the label on those 16172 currently unlabelled coin-days changes. On each of those days, regime.py is computed at the previous close, with each of its lookbacks capped at the days the coin has by then. A day still gets no label if the coin has fewer days than regime.py's shortest lookback. The cap and that minimum are fixed before any replay. Every coin-day that is labelled today keeps its current label, so any change in the verdict can only come from the newly labelled days.",
+    "replay": "Recompute, for each of the 15 held strategies of trading-bot/portfolios/v8_24coins/portfolio.json, the admission table (coin regime \u00d7 side cells, on the coins and sides where the strategy trades). Use its existing daily records and trades, once with today's label and once with the filled label, side by side. For each cell, report: the strategy's result under today's label and under the filled label; whether the cell meets today's 'shown to lose' criterion under each; the number of newly labelled coin-days in the cell; how many coins they fall on; how many episodes they form (an episode is a contiguous run of newly labelled days on one coin); and their share of the cell's days. Also report which strategies are admitted under each label."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Under the filled label, at least 1 of the 15 held strategies has a coin regime \u00d7 side cell where it trades that meets today's 'shown to lose' criterion and did not meet it under today's label, so the strategy is not admitted in the replay. The newly labelled days in that cell form at least 2 episodes.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Under the filled label, all 15 held strategies are admitted. No coin regime \u00d7 side cell of any of them meets the 'shown to lose' criterion that did not already meet it under today's label.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Under the filled label, at least 1 held strategy is not admitted because a cell newly meets the 'shown to lose' criterion, but in every such cell the newly labelled days form exactly 1 episode.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames a decision input: the regime label's long warm-up blinds the admission rule. The test is therefore that rule replayed on existing records with only the blind days filled in, side by side with today's. Because existing labels are frozen, if_true predicts at least one strategy newly failing in a cell fed by the filled days, and if_false predicts the same 15 admitted. Only the label changes, not the loss criterion, so no strategy can drop for another reason. Under P6, a newly shown loss that rests on one episode is one case, not a finding, so that result is left open.",
+  "cost": 0.0929,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "2a077676ac24",
+    "seconds": 22.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}

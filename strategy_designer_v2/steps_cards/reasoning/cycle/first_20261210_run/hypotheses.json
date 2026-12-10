@@ -17,8 +17,7 @@
         "portfolio": null,
         "measure": "kept",
         "split": [
-          "market",
-          "strategy"
+          "market"
         ],
         "filter": {
           "coins": "all",
@@ -31,9 +30,9 @@
         "seed": 0
       },
       "expected": [
-        "Support: in market = down from 2022, at least 11 of the 13 long strategies (or of those with trades) keep a lower share than the random entry, with sign-test p under 0.05, and fewer do so in market = up.",
+        "Rejected: in market = down, period from 2022, 7 or fewer of the 13 long strategies (or of those with trades, count shown) keep a lower share than the random entry.",
         "Open stands: in market = down from 2022, 8 to 10 of the 13 keep a lower share than random, or p is 0.05 or more with at least 8 lower.",
-        "Rejected: in market = down from 2022, 7 or fewer of the 13 keep a lower share than random, so the shortfall is not general across strategies."
+        "Support: in market = down from 2022, at least 11 of the 13 keep a lower share than random, sign-test p under 0.05, and fewer are lower in market = up from 2022."
       ]
     },
     "request": null,
@@ -57,9 +56,27 @@
         "reading": "Outcome 1: met. In down windows, 4 of 13 long strategies keep a lower share than the random entry: 001-01.a1.c1 (\u22120.204), 018-05.b1 (\u22120.087), 032-01 (\u22120.174) and 067-02 (\u22120.484). 4 \u2264 7, and the rule's 'or' needs only this condition. A sign test of 4 against 9 gives a two-sided p of about 0.27. The table's per-strategy p of 1.0 has one member each, so it does not test the group. Outcome 2: not met, because 4 < 10. Outcome 3: not met, because outcome 1 holds.\n\nWhat the result shows: the down-window shortfall in share kept is not general. Nine of 13 long members keep more than random, by +0.107 to +0.707. Their random baselines are the more negative ones (\u22120.18 to \u22120.58), against \u22120.09 to \u22120.15 for the four that fall short. In up windows, 6 of 13 fall short of random. Trades per member run from 162 to 3284; episodes run from 81 to 385.\n\nVerdict: open, not rejected. The plan says only 'rejected or open'. The table returned covers the whole history ('all'), not the period from 2022 that the statement names. It also has no split by bars held, which the statement's if_true needs. So the claim from 2022 is neither shown nor refuted.\n\nNot tested: the split before and after 2022, and the split by holding length. The checks show 298 trades without a price bar and 29 strategy-coins without diagnostics.",
         "decision": "reopen",
         "judge": null
+      },
+      {
+        "test": "H001.3",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "Outcome 1: cannot be judged. It needs the count of long strategies keeping less than random in market = down from 2022, plus a sign-test p. The result has neither: its filter reads period 'all' and its only table is 'all', with no from-2022 part. Outcome 2: cannot be judged, same missing from-2022 count and p. Outcome 3: cannot be judged, same missing count. None of the three can be applied, so no outcome is met.\n\nWhat the pooled table (all years) shows: in down windows, 4 of 13 long strategies keep a lower share than the random entry: 001-01.a1.c1 \u22120.204, 018-05.b1 \u22120.087, 032-01 \u22120.174 and 067-02 \u22120.484. The other 9 keep more, by +0.107 to +0.707. In up windows, 6 of 13 keep less. Each per-strategy test holds one member (p = 1.0), and no across-strategy p is reported. The down windows cover 81 to 385 episodes per member.\n\nWhat it does not show: anything from 2022 on, which is the period the plan names. The pooled count cannot stand in for it, because the hypothesis rests on a change after 2022 (before-2022 difference +0.534). The holding-length split in if_true (6+ bars against 1\u20132 bars) is also absent. The checks report 298 trades with no price bar and 29 strategy-coins with no trade diagnostics. The test must be rerun with the from-2022 part.",
+        "decision": "reopen",
+        "judge": null
+      },
+      {
+        "test": "H001.4",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "Every outcome is ruled on market = down from 2022, but the result has no from-2022 table. Its filter reads period 'all', its only table is 'all', and its rows carry no period column. The rows are whole-history: 001-01.a1.c1 long down keeps -0.330 against random -0.126, not the from-2022 -0.5635 against -0.2624 the hypothesis cites. Missing number: the count of 13 long members below random in down windows from 2022, and its sign-test p.\n1: not met; the from-2022 count of members below random is missing (rule: 7 or fewer).\n2: not met; same missing count (rule: 8 to 10, or p \u2265 0.05 with at least 8).\n3: not met; same missing count and p (rule: at least 11, p < 0.05, fewer in up).\nWhat the whole history shows: in down windows 4 of 13 long members keep a lower share than random and 9 keep more, sign-test p = 0.267. The 4 below are 001-01.a1.c1 (-0.204), 018-05.b1 (-0.087), 032-01 (-0.174) and 067-02 (-0.484). In up windows 6 are lower and 7 higher, p = 1.0. Episodes per member in down windows run from 81 to 385.\nWhat it does not show: anything about 2022 onward, which the statement is about. It also says nothing about bars held, which the statement's if_true names. 298 trades lacked a price bar and 29 strategy-coins lacked diagnostics. The test must be rerun with the period split applied.",
+        "decision": "reopen",
+        "judge": null
       }
     ],
-    "next_test": "H001.3",
+    "next_test": "H001.5",
     "next_kind": "comparison"
   },
   {
@@ -73,7 +90,32 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/first_20261210_run/hypotheses/H002.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "trades",
+        "portfolio": null,
+        "measure": "best_gain",
+        "split": [
+          "market",
+          "coin"
+        ],
+        "filter": {
+          "coins": "old",
+          "sides": "all"
+        },
+        "baseline": "random_entry",
+        "parts": "all",
+        "period_split": "2022-01-01",
+        "test": "sign_across",
+        "seed": 0
+      },
+      "expected": [
+        "Reading market = down, before 2022-01-01: for each coin, take the trade-weighted mean of the rows' difference over its members. At least 3/4 of the coins with trades have this mean above 0, and the two-sided sign test across those coins gives p under 0.05. Set against 13 of 22 from 2022, this means the edge was coin-wide before and faded: H002 supported.",
+        "Same reading: fewer than 3/4 of the coins are above 0, or the sign test across coins gives p of 0.05 or more. No clear coin-wide edge existed before 2022, so no fade is shown: H002 rejected.",
+        "Same reading: fewer than half the coins are above 0. The edge was never coin-wide and the premise fails: H002 rejected."
+      ]
+    },
     "request": null,
     "brief": null,
     "rule": null,
@@ -95,9 +137,27 @@
         "reading": "Outcome 1 (difference above 0 in at least 3 of 5 down years, 2022-2026): not met. 2 of 5 are above 0: 2022 +0.421, 2024 +0.705. Outcome 2 (exactly 2 of 5 above 0): met, for the same two years. Outcome 3 (at or below 0 in at least 4 of 5): not met. Only 3 of 5 are at or below 0: 2023 -0.024, 2025 -0.055, 2026 -0.348. The verdict is open, as the plan writes.\n\nWhat the result shows. The short trades on old coins, in down windows from 2022, cover 6 to 7 members and 4,790 trades. They show no consistent lead over a random entry. No year's difference is far from zero: |t| is at most 1.11, with 84 to 266 clusters a year. The years before 2022 look much the same. Of 3 down years, 2 are above 0: 2018 +1.034 (t 1.61) and 2021 +0.872 (t 1.06). 2019 is at -0.256. So for shorts there was no clear per-year edge before 2022 that could then have faded.\n\nBy member, the signs change from year to year. 026-04 is above random in 2022, 2024 and 2025 (+2.85, +9.10, +4.63) and below in 2023 and 2026. In 2026, 4 of 6 members are below random.\n\nWhat the result does not show. The long side, which the plan names as still pending, is untested. This is one seed of the random entry. Each year holds few episodes per member, as few as 3. 298 trades have no price bar, and 29 strategy-coins have no trade diagnostics. The pooled years are weighted by trade count, so 032-01 and 074-01 carry most of the trades.",
         "decision": "keep",
         "judge": null
+      },
+      {
+        "test": "H002.3",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "The result does not report one pooled mean per coin. I computed it from the member rows: the trade-weighted mean best_gain minus the random entry's mean, long and short pooled, down windows from 2022, 22 old coins. 9 coins are at or below 0 (AAVE, ADA, ATOM, DOT, FIL, INJ, LINK, LTC, XRP) and 13 are above. ATOM (-0.0025), BTC (+0.005) and CRV (+0.001) sit near 0.\nE1 not met: it needs more than 11 of 22 coins at or below 0 and there are 9. Sign test across coins, 9 against 13: p \u2248 0.52, not under 0.05.\nE2 met: it needs at least 11 of 22 coins above 0 and there are 13. It still holds at 11 if BTC and CRV flip. Counted with each member weighted equally (the result's own tests), more members are above random in 16 of 22 coins.\nE3 not met: it needs more than half of coins at or below 0.\nWhat the result shows: the down-window edge did not fade across coins. It splits by member. 031-01.g1 long beats random in 20 of 22 coins, 030-03 long in 19 of 22, and 026-04 short in 16 of 16. 018-05.b1 long falls below random in 14 of 16 coins, and 032-01 long in 15 of 21. Within single coins, only XLM's member split is clear (10 of 12 members higher, p 0.039).\nWhat it does not show: there is no before-2022 count, so 'stopped' is untested. Best gain measures how far a trade reaches, not what it keeps. Each coin pools members with very unequal trade counts.",
+        "decision": "reopen",
+        "judge": null
+      },
+      {
+        "test": "H002.4",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "1: not met. Its rule needs the cell market down, before 2022-01-01, with one trade-weighted mean difference per coin. The result has no period split (filter period = all), and its sign tests count members within each coin, not coins. So the before-2022 coin share and p are missing. 2: not met, for the same missing numbers. 3: not met, for the same missing numbers.\n\nWhat the result shows covers all years pooled, before and from 2022 together, and only down windows. Members' entries beat a random entry, measured by the best close reached, on 238 of 374 member-coin cells (64%). More members are above random than below in 19 of 22 coins; DOT (7 of 19) and SOL (6 of 14) are below, and LINK is tied 7 to 7. The member sign test gives p under 0.05 on 4 coins only: BTC 14/17, ETH 13/15, DOGE 13/17 and XLM 10/12. 026-04 short is above random on all 16 coins in down windows, on 6 to 25 trades per coin.\n\nWhat it does not show: whether the edge was coin-wide before 2022 and faded after. That is the claim under test, and this result cannot separate the two periods. 298 trades lack a price bar, and 29 strategy-coins lack diagnostics. The test must be rerun with the period split applied and with coin-level means before it can read H002.",
+        "decision": "reopen",
+        "judge": null
       }
     ],
-    "next_test": "H002.3",
+    "next_test": "H002.5",
     "next_kind": "comparison"
   },
   {
@@ -240,15 +300,28 @@
     "if_false": "Replayed admission: the same 15 strategies are admitted, none shown to lose in the newly labelled days.",
     "test_kind": "rule",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/first_20261210_run/hypotheses/H008.json",
     "redo": null,
     "request": null,
     "brief": null,
-    "rule": null,
-    "tests": [],
-    "next_test": "H008",
-    "next_kind": "rule"
+    "rule": {
+      "what": "Today's admission rule, 'not shown to lose in any coin regime and side', reads the coin regime label from regime.py. That label leaves 16172 coin-days unlabelled because it needs a long history first. In the replay the rule stays exactly the same: the same loss criterion, the same parts of the history it reads and the same sides. Only the label on those 16172 currently unlabelled coin-days changes. On each of those days, regime.py is computed at the previous close, with each of its lookbacks capped at the days the coin has by then. A day still gets no label if the coin has fewer days than regime.py's shortest lookback. The cap and that minimum are fixed before any replay. Every coin-day that is labelled today keeps its current label, so any change in the verdict can only come from the newly labelled days.",
+      "replay": "Recompute, for each of the 15 held strategies of trading-bot/portfolios/v8_24coins/portfolio.json, the admission table (coin regime \u00d7 side cells, on the coins and sides where the strategy trades). Use its existing daily records and trades, once with today's label and once with the filled label, side by side. For each cell, report: the strategy's result under today's label and under the filled label; whether the cell meets today's 'shown to lose' criterion under each; the number of newly labelled coin-days in the cell; how many coins they fall on; how many episodes they form (an episode is a contiguous run of newly labelled days on one coin); and their share of the cell's days. Also report which strategies are admitted under each label."
+    },
+    "tests": [
+      {
+        "test": "H008",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H009",
@@ -382,9 +455,18 @@
         "reading": "The result gives t and cluster counts, not p. Each p below is two-sided, with clusters \u2212 1 degrees of freedom. Disagreement cells (market falling; coin rising or choppy): FA/choppy-agitated \u22125.49 (t \u22122.37, 156 clusters, p\u22480.02); FC/rising-calm \u22128.05 (t \u22123.28, 127, p\u22480.001); FC/choppy-agitated \u22121.22 (p\u22480.11); FC/rising-agitated \u22122.19 (p\u22480.15); FC/choppy-calm +5.07. Three cells have no before-2022 trades. Both-falling cells: FA/FA \u22123.07 (t \u22123.30, 246, p\u22480.001); FA/FC +1.17; FC/FA \u22120.09; FC/FC \u22120.08.\nE1 not met: (1) holds for FC/rising-calm; (2) holds, \u22128.05 < \u22123.07; (3) fails, because FA/FA is significantly negative.\nE2 not met: FC/rising-calm has p < 0.05 and a negative difference, and \u22128.05 is below \u22123.07.\nE3 met (residual) \u2192 open.\nWhat it shows: long trades got worse from 2022 both where the market falls and the coin does not, and where both fall. Missing market information does not single out the market-coin disagreement. The decline is broad. Rising-agitated/rising-agitated fell \u22123.99 (t \u22125.24, 1639 vs 1998 trades), rising-agitated/rising-calm \u22129.90 (t \u22125.12), and rising-calm market/falling-calm coin \u22123.65 (t \u22123.71).\nWhat it does not show: the decisive disagreement cell rests on 13 before-2022 trades, and FA/choppy-agitated on 53. In those cells, single members with 1 to 9 old trades carry the largest drops: 001-01.a1.c1 at \u221215.4 and \u221222.5. There is no random-entry baseline here. There is one split date, one coin set (old coins), and long trades only.",
         "decision": "keep",
         "judge": null
+      },
+      {
+        "test": "H012.3",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met. (1) holds: falling calm market \u00d7 choppy agitated coin has 9 of 10 members lower, share 0.90, p 0.021. (2) fails: rising calm \u00d7 rising calm has 10 of 11 lower, share 0.909, which is above 0.90. (3) holds: the both-falling cells have p of 1.0, 0.39, 0.55 and 0.15. E2 not met. (a) fails, because the 9/10 cell is significant. (b) fails, because 0.90 and 7/9 = 0.78 (falling agitated \u00d7 rising calm) are above the highest both-falling share, 8/12 = 0.67. So E3 is met (its example 1), and the verdict is open.\n\nWhat the result shows: of the 8 disagreement cells, only 1 is significant. The other 7 range from 4/11 to 7/9 lower, with p from 0.18 to 1.0. That one cell rests on 10 members with 1 to 13 trades each and 1 to 10 episodes each. Being below random is as broad or broader in calm rising markets: 10/11 (p 0.012) and 10/12 (p 0.039). In choppy or falling calm markets, a coin that is agitated while the market is calm shows 42 of 63 member-cells lower (0.67). A calm coin in the same markets shows 20 of 70 (0.29). When both market and coin are agitated, 48 of 104 member-cells are lower (0.46).\n\nWhat it does not show: the period from 2022 is one setting, and there is no before-2022 comparison. Cells share the same 12 members, so they are not independent. Pooled shares across cells are descriptive only. The 'unknown' market cells, which were excluded, hold many trades, and members beat random there (12/12 in unknown \u00d7 choppy calm, p 0.0005).",
+        "decision": "keep",
+        "judge": null
       }
     ],
-    "next_test": "H012.3",
+    "next_test": "H012.4",
     "next_kind": "comparison"
   },
   {
@@ -565,15 +647,25 @@
     "if_false": "The up-minus-down gap is similar across long members, or 001-01 and 067-02 beat random in down windows before 2022, so the gap is a post-2022 market effect, not their entry rule.",
     "test_kind": "comparison",
     "source": "reading",
-    "status": "open",
+    "status": "rejected",
     "file": "read_test/first_20261210_run/hypotheses/H020.json",
     "redo": null,
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H020",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H020",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met. (a) fails in the choose part: down-window differences are 001-01.a1.c1 +1.244 and 067-02.b1.b1.d3 +1.474, both above 0. (b) holds in both parts: choose gaps 001-01 3.875\u22121.244=2.631 and 067-02 2.585\u22121.474=1.111 rank 1st and 2nd (next is 032-01 at 1.032); judge gaps 067-02 3.046\u2212(\u22120.678)=3.725 and 001-01 3.173\u2212(\u22120.083)=3.256 rank 1st and 2nd. (c) holds: 135, 31, 187 and 59 episodes. E2 met through (a): 001-01 down-window choose +1.244, t 2.147 over 332 clusters, two-sided p \u2248 0.03 < 0.05. E2(b) is not met: the median gap of the other 11 members is \u22120.726 (choose) and +0.089 (judge), and both named members sit above it. E3 is not met.\n\nWhat the result shows: before 2022 both named members beat random entry in down windows, so their entry rules had a down-window edge. That edge was lost only from 2022 (\u22120.08, t \u22120.36; \u22120.68, t \u22120.53). The loss is not confined to them. The down-window difference fell in 11 of 13 long members, and it is negative in 7 of 13 from 2022 against 1 of 13 before. 018-05.b1 has the clearest case (\u22120.74, t \u22122.47). Their up-window edge held (001-01: 3.87 to 3.17; 067-02: 2.59 to 3.05).\n\nWhat it does not show: the p value is computed from t, not reported. The test uses one seed of the random entry. It does not say whether the post-2022 loss comes from the market (H002) or from members chosen on the same pre-2022 years.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H021",
@@ -702,9 +794,9 @@
         "seed": 0
       },
       "expected": [
-        "In cell strategy = 026-03.d3.d1.d1, market = down, before 2022: the difference against random entry is at or below 0. Then 026-03 never had the down-window edge it was assumed to bring, if_false is met, and H026 turns to rejected.",
-        "In cell strategy = 026-03.d3.d1.d1, market = down, before 2022: the difference is above 0 with a day-clustered t p under 0.05. Then H026 stays supported.",
-        "Any other result (difference above 0 with p at or above 0.05): H026 is open."
+        "In cell strategy = 026-03.d3.d1.d1, market = down (before 2022): difference against random entry at or below 0. if_false is met and H026 turns to rejected.",
+        "In the same cell: difference above 0 with day-clustered t at p at or above 0.05. H026 stays open, with the cluster count shown.",
+        "In the same cell: difference above 0 with day-clustered t at p under 0.05. The pre-2022 edge is confirmed, and with H019's post-2022 numbers H026 turns to supported."
       ]
     },
     "request": null,
@@ -719,9 +811,18 @@
         "reading": "E1 met. Down cell: difference \u22120.034, which is at or below 0, so it holds (303 trades, 75 days). Up cell: difference \u22120.476, below 0, with t \u22122.017 over 49 day clusters. That gives p \u2248 0.049 on a t with 48 degrees of freedom, under 0.05, so it holds. E2 not met: the down difference \u22120.034 is not above 0. E3 not met, because E1 is met.\n\nWhat it shows: since 2022, 026-03 short enters no better than a random entry on the same coin, side, window and bars held when the market falls. Its mean is 0.026% per trade against 0.060% for random. In up windows it enters worse: \u22120.550% against \u22120.067%, over 229 trades on 49 days. Each day is one episode, so there are 49 cases.\n\nWhat it does not show: the up-window p sits just under the bar (|t| 2.017 against about 2.011). The plan defers the second half of the hypothesis, that 026-03 beat random before 2022, to a further reading with period = before. If its down-window difference there is at or below 0, this verdict turns to rejected. This is one setting and one seed of the random entry. Other members show a similar pattern: 026-04 short is \u22120.520 in up windows (t \u22121.31) but +2.139 in down windows (t 1.57). No down-window short cell beats random at p < 0.05; the highest t is 1.57.",
         "decision": "reopen",
         "judge": null
+      },
+      {
+        "test": "H026.2",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "Outcome 1 (down, before 2022, difference at or below 0): not met, because the result has no before-2022 number for 026-03.d3.d1.d1 down. Outcome 2 (before 2022, difference above 0 with p under 0.05): not met, for the same reason. Outcome 3 (residual): not met. Its rule also names the before-2022 down cell (difference above 0, p at or above 0.05), and that cell is absent. The spec asks for a split at 2022-01-01, but the result's filter says period \"all\". It gives one table, \"all\", with no period column, so every row pools the whole history.\n\nThe pooled numbers for 026-03 short follow, measured against a random entry on the same coin, window and bars held. In down windows, 329 trades on 93 days give a difference of +0.140 (t 0.45). In up windows, 241 trades on 61 days give a difference of \u22120.438 (t \u22121.92, about p 0.06). H019 counted 75 down days and 49 up days since 2022 for this member. That would leave about 18 down days and 12 up days before 2022, but this result cannot show their difference.\n\nThe question H026 rests on is still untested: did 026-03 short beat random in down windows before 2022? The pooled down difference of +0.140 cannot answer it. It mixes about 18 pre-2022 days with 75 later days whose difference was \u22120.034. The test should be rerun with the period split applied. Among the other members, 067-02.b1.b1.d3 short beats random in up windows (+2.18, t 1.73, 82 days) and falls below it in down windows (\u22120.76, t \u22121.23, 205 days). None of these numbers can move this verdict.",
+        "decision": "reopen",
+        "judge": null
       }
     ],
-    "next_test": "H026.2",
+    "next_test": "H026.3",
     "next_kind": "comparison"
   },
   {
@@ -805,7 +906,32 @@
     "source": "reading",
     "status": "open",
     "file": "read_test/first_20261210_run/hypotheses/H030.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "trades",
+        "portfolio": null,
+        "measure": "mean",
+        "split": [
+          "strategy",
+          "period"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "long"
+        },
+        "baseline": "random_entry",
+        "parts": "all",
+        "period_split": "2022-01-01",
+        "test": "difference",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses (H030 rejected): in the cell strategy = 018-05.b1, period = before 2022, the mean realised return per trade is above random entry with t at least 1.96.",
+        "Confirms (H030 supported): in the cell strategy = 018-05.b1, period = before 2022, the difference is at or below 0, or above 0 with t under 1.96.",
+        "Confirms with a caveat: the before-2022 cell is above 0 with t under 1.96 while the from-2022 cell is at or below 0. Gains are not shown beyond market exposure."
+      ]
+    },
     "request": null,
     "brief": null,
     "rule": null,
@@ -822,14 +948,23 @@
       {
         "test": "H030.2",
         "kind": "comparison",
-        "verdict": null,
-        "outcome_met": null,
-        "reading": null,
-        "decision": null,
+        "verdict": "open",
+        "outcome_met": "3",
+        "reading": "Outcome 1 not met: in the cell 018-05.b1, the difference is +0.0506, which is above 0, but |t| = 0.18 is under 1.96. Outcome 2 not met: the difference of +0.0506 (rows: 1.1758 \u2212 1.1245 = +0.0513) is above 0, not at or below 0. Outcome 3 met: the difference is above 0 and |t| = 0.18 is under 1.96.\n\nWhat it shows: 018-05.b1 long has 8171 trades over 1559 days in 675 episodes. Its mean return per trade is 1.176. A random entry on the same coin, window and bars held earns 1.124, so random reaches 96% of the mean. Even with the largest trade count in the book, the entry edge cannot be told from zero, but it is not shown to be zero either. Across the 13 long members, 11 show a positive difference and 2 a negative one (026-03 \u22120.014; 032-01 \u22120.371). Only 3 clear |t| \u2265 1.96: 011-01.b2.b2.b1.d3.b1 at 2.53, 031-01.g1 at 2.47 and 030-03.b1.b2.d1 at 2.22.\n\nWhat it does not show: the hypothesis names the choose years before 2022, but the result reports only the pooled period, with no before/after-2022 table. The trade-weighted reading of the choose years is therefore untested. The result does not test whether step 5 compared the member with random entry. The run has one seed for the random baseline. 298 trades lack a price bar.",
+        "decision": "reopen",
+        "judge": null
+      },
+      {
+        "test": "H030.3",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "1",
+        "reading": "Outcome 1: met. Its first condition is 018-05.b1 before 2022, difference \u2264 0: 7.808 \u2212 8.111 = \u22120.302 \u2264 0, so it holds. Its second is that most other long members before 2022 are above 0: 10 of 12 are, and only 026-03.d3.d1.d1 (\u22120.568) and 092-01.e1.e1.e1 (\u22120.199) are not, so it holds. Outcome 2: not met, because it needs a difference above 0 and \u22120.302 is not. Outcome 3: not met, for the same reason.\n\nWhat the result shows: before 2022, 018-05.b1 long had 2632 trades over 657 days and 359 episodes. Its best gain trails a random entry with the same coin, window and bars held by 0.302 (t \u22120.65), which is level with random and not shown worse. From 2022 it trails by 0.498 over 5539 trades and 316 episodes (t \u22121.96). Its high best gain (7.81) is almost all carried by its windows and holding lengths: random entry reaches 8.11.\n\nWhat it does not show: the statement's other claim is untested. This test does not check that step 5 judged 018-05.b1 against holding, nor that its return over holding was positive. The before-2022 shortfall cannot be told from zero, so 'never beat random' means not shown better, not shown worse. Of the 10 members above random, only 2 have |t| \u2265 1.96 (001-01.a1.c1 at 6.01 and 030-03.b1.b2.d1 at 2.68), so 'most others beat random' rests on signs, not on evidence beyond chance (H031's concern). The result is one measure, one seed and one split date.",
+        "decision": "reopen",
         "judge": null
       }
     ],
-    "next_test": "H030.2",
+    "next_test": "H030.4",
     "next_kind": "comparison"
   },
   {
@@ -888,5 +1023,157 @@
     "tests": [],
     "next_test": "H033",
     "next_kind": "comparison"
+  },
+  {
+    "id": "H034",
+    "parent": "H030",
+    "aspect": "test",
+    "statement": "Step 5 admitted 001-01.a1.c1 long on its return over holding, although a random entry on the same coin, window and bars held earns almost all of its mean, so its weight in the portfolio carries exposure chosen by window and holding length rather than an entry edge.",
+    "if_true": "Over its choose years before 2022, 001-01.a1.c1 long's mean return per trade minus random entry is at or below 0, or above 0 with |t| under 1.96, across at least three random-entry seeds.",
+    "if_false": "Over its choose years before 2022, the difference against random entry is above 0 with |t| \u2265 1.96 at most seeds.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H034.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H034",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H035",
+    "parent": "H001",
+    "aspect": "execution",
+    "statement": "The exit of 032-01.b1.b1.e2.d1.d1.d2 long gives back more of the move than a random entry in rising and falling windows alike, so its weak capture is an exit fault independent of the market's direction.",
+    "if_true": "Trades, measure share of best close kept, 032-01 long against a random entry with the same coin, window and bars held: the difference is negative in both up and down windows, both before and from 2022 (4 of 4 cells below zero).",
+    "if_false": "Same comparison: the difference is zero or positive in at least 2 of the 4 cells (market up/down \u00d7 before/from 2022).",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H035.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H035",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H036",
+    "parent": "H002",
+    "aspect": "execution",
+    "statement": "032-01.b1.b1.e2.d1.d1.d2 long enters without reading the market's direction, so since 2022 its long entries reach less far than a random entry in falling windows while staying level with it in rising ones.",
+    "if_true": "From 2022, old coins, best_gain minus random entry for this member: at or below 0 on clearly more than half of coins in down windows (sign test p < 0.05), and no majority below 0 in up windows.",
+    "if_false": "Its down-window difference is below 0 on no more coins than its up-window difference, or the down-window sign test gives p of 0.05 or more.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H036.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H036",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H037",
+    "parent": "H002",
+    "aspect": "portfolio",
+    "statement": "The members whose long entries still beat a random entry in falling windows since 2022 (031-01.g1, 030-03.b1.b2.d1) carry a small share of the down-window book, while the members below random there (018-05.b1) carry the most trades, so the portfolio holds its down-market exposure where the entry edge is missing.",
+    "if_true": "From 2022, down windows, old coins: the trade-weighted share of portfolio exposure in members whose best_gain beats random on most coins is below their share of members, and reweighting toward them raises the down-window difference against random entry.",
+    "if_false": "Members that beat random in down windows hold at least their equal share of down-window exposure, or reweighting does not raise the pooled difference against random entry.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H037.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H037",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H038",
+    "parent": "H012",
+    "aspect": "information",
+    "statement": "Strategies read only their own coin's swing, so they cannot tell a swing that belongs to the coin alone (the coin agitated while the market is calm) from a market-wide swing, and their long entries on coin-only agitation lose to random entries.",
+    "if_true": "Long trades from 2022 against random entry, with cells grouped by coin agitation \u00d7 market agitation in choppy or falling markets: the share of members below random is clearly higher where the coin is agitated and the market is calm than where both are agitated or both are calm. A sign test on members, pooled within each group, gives p under 0.05 for the coin-only group, and the result holds on before-2022 trades too.",
+    "if_false": "The share below random where the coin is agitated alone is no higher than where both are agitated (about 0.46), or the gap appears in only one period, so coin-only agitation is not where the missing market information costs the long book.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H038.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H038",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H039",
+    "parent": "H020",
+    "aspect": "test",
+    "statement": "Step 5 admitted long members partly on large before-2022 down-window entry edges that were chance highs on few falling episodes, so the members with the largest such edge lost the most from 2022, a shrinkage of selected edges rather than a change in the market alone.",
+    "if_true": "Across long members, the choose-part down-window difference vs random entry correlates positively with its drop to the judge part (rank correlation clearly above 0, e.g. at least 0.5), and this holds across random-entry seeds, while the up-window differences show a weaker or no such relation.",
+    "if_false": "The drop from choose to judge in down-window difference is similar whatever the member's choose-part edge (rank correlation near 0), or the same relation appears equally in up windows, pointing to a market-wide change instead.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H039.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H039",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H040",
+    "parent": "H026",
+    "aspect": "portfolio",
+    "statement": "067-02.b1.b1.d3 short is held as part of the down-market short book, but its entries beat a random entry only in up windows and fall below it in down windows, where most of its trades are, so its weight in the short book carries no down-window entry edge.",
+    "if_true": "Split at 2022-01-01, 067-02.b1.b1.d3 short's difference against random entry in down windows is at or below 0 in both periods, while in up windows it is above 0.",
+    "if_false": "Its difference against random entry in down windows is above 0 at p under 0.05 in either period, or its up-window difference is at or below 0 in both periods.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H040.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H040",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H041",
+    "parent": "H030",
+    "aspect": "portfolio",
+    "statement": "026-03.d3.d1.d1 long is held in the long book although its entries reach less far than a random entry with the same coin, window and bars held, both before and from 2022, so its weight carries market exposure without an entry edge.",
+    "if_true": "Over several random-entry seeds, 026-03.d3.d1.d1 long's best_gain difference against random is at or below 0 in both periods, and removing it from the portfolio does not lower the portfolio's return at the reference swing.",
+    "if_false": "Over several seeds its difference is above 0 in at least one period with |t| \u2265 1.96, or removing it lowers the portfolio's return at the reference swing.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H041.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H041",
+    "next_kind": "change"
   }
 ]
