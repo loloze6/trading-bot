@@ -1,8 +1,8 @@
 # Change E2: in each box, a strategy earns per day held at least what holding the coin earns there
 
 (The run `../../../runs/BOX_PEERS_CALMAR_RUN.md`, change E2, the operator's reference. Part `admission`
-(`../helper/parts/admission.py`, setting `{"added_bar": "box_holding_gain", "before": "2022-01-01", "inputs":
-"built_from"}`), tests `../helper/test_admission.py`. Written 2026-12-10, before any run; the findings are added below.)
+(`../helper/parts/admission.py`, setting `{"added_bar": "box_holding_gain", "before": "2022-01-01"}`, with the
+spec's `"inputs": "built from"`), tests `../helper/test_admission.py`. Written 2026-12-10, before any run; the findings are added below.)
 
 ## The bar, in plain words
 In each of its boxes (rule 1's boxes, unchanged), a strategy's **return per day held** there must be at least what
@@ -31,7 +31,7 @@ which.
 
 ## The inputs and the base
 The 122 candidates of v8 ("built from"). Today's rules on them give 16 strategies, not the live file's 15
-(`admission.md`, E0: rule 2 changed after v8 was built). The part's `inputs: built_from` forces these inputs and gives
+(`admission.md`, E0: rule 2 changed after v8 was built). The spec's `"inputs": "built from"` (one spelling with E1's, since the merge) forces these inputs and gives
 the frame today's rules on them as the base (`today`), as `common/replay.md` asks ("compared with its own rule at
 today's setting ... never with a portfolio made under other rules").
 

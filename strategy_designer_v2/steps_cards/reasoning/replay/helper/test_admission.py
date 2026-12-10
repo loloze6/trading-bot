@@ -158,5 +158,36 @@ def test_the_bars_return_in_a_box_is_combines():
 
 
 def test_the_e2_spec_is_taken():
-    ad.check_spec({"setting": {"added_bar": "box_holding_gain", "before": "2022-01-01", "inputs": "built_from"},
-                   "chosen_on": ["2016-01-01", "2021-12-31"]})
+    ad.check_spec(json.loads((HERE.parent / "validation" / "box_change_e2" / "e2.json").read_text()))
+
+
+def test_box_peers_bar_compares_with_todays_chosen_others_in_each_box(monkeypatch):
+    """E1: in each box, the input's return at least the mean of today's chosen others placed there (itself left out);
+    a box with no peer sets no bar; the pool is today's chosen, so a weak input outside it cannot lower the bar."""
+    row = lambda k, p, s, x, n=50, inb=True: {"key": k, "regime": p, "box_side": s, "return": x, "days": n, "in_boxes": inb}
+    whole = pd.DataFrame([row("a", "rising calm", "long", 0), row("b", "rising calm", "long", 0),
+                          row("c", "rising calm", "long", 0), row("w", "rising calm", "long", 0),
+                          row("c", "falling calm", "short", 0), row("d", "falling calm", "short", 0)])
+    cut = pd.DataFrame([row("a", "rising calm", "long", 0.0010), row("b", "rising calm", "long", 0.0020),
+                        row("c", "rising calm", "long", 0.0016), row("w", "rising calm", "long", -0.0100),
+                        row("c", "falling calm", "short", 0.0001), row("d", "falling calm", "short", None, 0)])
+    monkeypatch.setattr(ad.up, "cells", lambda rows, keys, data=None: cut)
+    res = ad.box_peers_bar(["a", "b", "c", "d", "w"], whole, ["a", "b", "d"], {}, "2022-01-01", {})
+    assert res["a"]["passed"] is False                  # 10 bp under b's 20
+    assert res["b"]["passed"] is True                   # 20 bp over a's 10
+    assert res["c"]["passed"] is True                   # 16 bp over (10 + 20) / 2 = 15; w (not chosen) is no peer
+    assert res["c"]["boxes"][1]["passed"] is None       # falling calm short: d, its peer, has no day there
+    assert res["d"]["passed"] is None                   # no day before the date: not read
+    assert res["w"]["passed"] is False
+
+
+def test_days_before_cuts_the_box_readers_days_then_gives_them_back():
+    old = ad.cb.bx.coin_days
+    b = pd.DataFrame({"day": pd.to_datetime(["2021-12-31", "2022-01-01"]), "value": [1.0, 1.1]})
+    ad.cb.bx.coin_days = lambda record: b
+    try:
+        with ad.days_before("2022-01-01"):
+            assert list(ad.cb.bx.coin_days(None).day) == [pd.Timestamp("2021-12-31")]
+        assert len(ad.cb.bx.coin_days(None)) == 2
+    finally:
+        ad.cb.bx.coin_days = old
