@@ -94,3 +94,13 @@ Three families proposed by the operator, to define and then check for stability:
    worst fall).
 2. **Loss pattern:** frequent, repeated losses made up by rare large gains, which look profitable on average.
 3. **Resistance:** what the strategy does when the market changes and falls (protection, or falling with it).
+
+
+## Correction (2026-12-10, the operator: "think about your conclusions twice before telling them as facts")
+The statement above that "a per-strategy gain read on past years does not rank what a strategy will bring later" was
+too broad. What was measured is narrower: among strategies **already selected**, inside one box, their rank **against
+each other** on gain per day held does not repeat (0.02 to 0.04). Measured since (`strategy_traits/gain_persistence.py`):
+of v8's 122 candidates, all earned in 2016-2021 and **113 of 122 still earn in 2022-2026**; the rank of their mean
+return repeats (rank correlation **0.80**), their Sharpe too (0.45); the 15 held earn in both periods (15 of 15),
+keeping about 28 % of their 2016-2021 gain (median). **The research's selection carries to years it did not see; what
+does not carry is the fine ranking among strategies that all passed it.** E1 to E3 failed for that narrower reason.

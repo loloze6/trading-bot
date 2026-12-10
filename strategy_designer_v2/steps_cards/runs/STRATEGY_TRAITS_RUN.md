@@ -40,7 +40,7 @@ Once the days in the market are known, their link to the 2022-26 effect falls to
    Exposure hurts when the market falls and pays when it rises; and a strategy's effect on the Calmar is itself not
    stable between the halves (0.13).
 3. **Loss pattern is weakly stable (0.35 to 0.42), and profit concentration not at all (0.07):** no rule can rest on them.
-4. So: no measure tells which strategy is good in every period. What is stable, and measurable at creation, is **how
+4. (Corrected below, "Correction": too broad.) So: no measure tells which strategy is good in every period. What is stable, and measurable at creation, is **how
    much market exposure each strategy brings**. That is a risk to spread and size, not a quality to select on.
 
 ## Step (a): how often and how much, and the share of the falls (the operator: "considering their temporality")
@@ -120,3 +120,13 @@ moves from a 7-day crash to a deeper one). **The band is not even:** 4⁄3 lower
 almost nothing; by the judge's rule (every setting) it does not pass. **The frame** (the judge keeps the live file's
 coin factors) misled twice today (E1 up, the cap down): it should measure the factors again for each changed portfolio,
 as a version does (a change to `change.md`, the operator's).
+
+
+## Correction (2026-12-10, the operator: "think about your conclusions twice before telling them as facts")
+The statement above that "a per-strategy gain read on past years does not rank what a strategy will bring later" was
+too broad. What was measured is narrower: among strategies **already selected**, inside one box, their rank **against
+each other** on gain per day held does not repeat (0.02 to 0.04). Measured since (`strategy_traits/gain_persistence.py`):
+of v8's 122 candidates, all earned in 2016-2021 and **113 of 122 still earn in 2022-2026**; the rank of their mean
+return repeats (rank correlation **0.80**), their Sharpe too (0.45); the 15 held earn in both periods (15 of 15),
+keeping about 28 % of their 2016-2021 gain (median). **The research's selection carries to years it did not see; what
+does not carry is the fine ranking among strategies that all passed it.** E1 to E3 failed for that narrower reason.
