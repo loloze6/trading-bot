@@ -19,6 +19,9 @@ the need took the regime of the first book holding the coin-day, so it moved whe
 hourly book reads the regime at its own bar size).
 **Added 2026-12-04 (topic 61; the operator: "try it and observe it, alternating"; `runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`):
 a third optional part, the kinds the portfolio lacks, given to a variety run** (below, "A variety run").
+**Added 2026-12-10 (R4, the operator's frame for the reasoning layer; branch `night20261210_layer_r4`): a research
+direction, the reasoning layer's one output: a theme and a box for `run_brief`, ranked by the gap it targets** (below,
+"A research direction").
 
 ## Business objective, one question
 **Where should the next run search, and with what kind of idea, so that what it finds fills what the portfolio lacks
@@ -179,6 +182,28 @@ note and the fields read the run's file, header lines and a plan's category.
   recorded as for every idea (`idea_category_record.md`), so the reading can count the ideas of a lacked kind.
 - **Known before the first run:** no component of the bot reads another coin today (`idea_category_components.csv`):
   a kept "other coins" idea needs the components step to build one. That is visible in the variety runs' files.
+
+## A research direction: what the reasoning layer gives the research (R4; the operator, 2026-12-10)
+**Business definition first.** **A research direction is what the research workflow should look for next to make the
+portfolio stronger: a theory of market behaviour to research, where (a box: a regime and a side, when the evidence
+names one), with which information, and why it would strengthen the portfolio: the portfolio's weakness or gap that
+the reasoning layer's tests measured, and its size.** It is the reasoning layer's one output (`reasoning/README.md`):
+the layer gives direction to the research; it does not change the workflow's rules, the judge, the admission, the
+sizing or the portfolio's composition (the operator, R4).
+| Word | What it is, in plain words |
+|---|---|
+| **theme** | the theory, in the operator's words for a brief (`run_brief --theme`): how the market behaves, why, and what would prove it wrong; no workflow words (no threshold, setting, step name) |
+| **box** | the run's target box when the evidence names one (`run_brief --target-box "falling calm, long"`, this card's "How a run is given it"); none otherwise |
+| **information** | the kind of information the theory reads (`idea_category.md`, question 1); said in the theme |
+| **gap** | the portfolio's weakness or missing money the direction targets, as its evidence measured it: the measure, the cells, the number, the result file |
+| **gap size** | the gap in **points of return** (percentage points: a chained return difference of -1.27 against holding is 127 points), read from the evidence's result; none when the evidence measures no return |
+- **One direction = one `run_brief` call:** a theme, and a box when there is one. Written by the reasoning cycle as
+  `reasoning/cycle/<campaign>_run/directions/<H>.json` (`theme`, `target_box`, `information`, `gap`, `gap_points`,
+  `evidence`, `rank`, `command`) and `<H>.theme.txt` (the theme alone, for `--theme "$(cat ...)"`).
+- **Written only from a supported hypothesis** (a test's verdict kept by its challenge): a direction rests on measured
+  evidence, never on an explanation alone.
+- **Ranked by its gap size** (`reasoning_cycle.md`, "The research directions, ranked").
+- It refuses nothing and runs nothing: the operator (or the designer) launches `run_brief` with it.
 
 ## What this definition does not do
 It does not write a brief, choose an idea (`select_next` is unchanged) or refuse an idea outside the direction.

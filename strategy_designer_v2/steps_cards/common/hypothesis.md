@@ -36,6 +36,29 @@ aspect whose definition names what it blames.
 | **sizing** | how a forecast becomes money at work: the multipliers, the size, the cap, the safety stop (`sizing.md`) | which strategies are held (portfolio) | "the sizing scales a calmer portfolio back up" |
 | **execution** | what a strategy does with a move once it decides: its trades' entries, exits and holding, their costs and fills | whether it is admitted (judge) | "the strategies give back the move" |
 
+## What the reasoning layer writes: hypotheses whose remedy is a research direction (R1-R4; the operator, 2026-12-10)
+The layer's question is standard: **"How can we build a stronger portfolio?"** (R1), for any portfolio, any time, never
+tied to a date or a decline. Its one output is research directions (`direction.md`, "A research direction"): it gives
+direction to the research workflow, and does not challenge the workflow's rules or the portfolio creation logic (R4).
+So **the layer writes only hypotheses whose remedy is a research direction**: a hypothesis says **where new
+strategies could make the portfolio stronger** (a gap: money the portfolio does not take, a market state, a side or a
+kind of information it does not cover, a loss no held strategy offsets) and what we would observe if that gap and an
+opportunity in it exist. The aspect list above stays as defined (in force); the layer's hypotheses blame one of:
+| Aspect in the frame | Why it is in the layer's frame |
+|---|---|
+| **market** | what the market offers where the portfolio does not take it: an opportunity for new strategies |
+| **regime** | a market state (a box) where the portfolio is weak or absent: the direction's box |
+| **information** | a kind of information no held strategy reads that could serve there: the direction's information |
+| **ideas** | a kind of idea (a source of return, a horizon) the research has not proposed: the direction's theme |
+| **portfolio** | what the portfolio holds lacks something (a source of return, a side, a counterweight in its falls) that a new strategy would add; never a change of its composition by hand |
+**Out of the frame:** `data drawn`, `test`, `judge`, `sizing` (they change how the workflow or the portfolio creation
+logic decides: rules, R4) and `execution` (it changes what held strategies do: a change of the portfolio, not a
+direction). A hypothesis written on them, or whose test kind is `change` or `rule`, is recorded with status
+`out of frame`, listed in the report, never tested by the layer (the judge and the replay stay the operator's tools).
+**The layer's test kinds:** `comparison` (evidence on existing records and market data that the gap and an opportunity
+exist) and `pipeline` (the direction itself, written as a brief for `run_brief`); `untestable` stays (an information
+request, listed, never blocking).
+
 ## The fields (three lines each)
 - **`id`**: `H` and three digits, in its campaign (`H001`); a child's id is its own number, with `parent` naming the
   hypothesis it came from.
@@ -61,7 +84,7 @@ aspect whose definition names what it blames.
 - **`source`**: `diagnosis`, `reading` (written by the reader of another hypothesis's test), `operator`.
   - For: where it came from. Used by: the operator. Without it: no track of the reasoning.
 - **`status`**: `open` (not tested, or reopened), `supported`, `rejected`, `untestable` (needs information that does
-  not exist: an information request, `information.md`).
+  not exist: an information request, `information.md`), `out of frame` (outside the reasoning layer's frame, above).
   - For: the list's state. Used by: the cycle. Without it: a hypothesis tested twice, or never.
 
 ## In prompts
