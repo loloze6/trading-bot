@@ -143,7 +143,7 @@ def test_difference_without_baseline_is_the_cell_against_the_rest():
 def trades():
     t = pd.DataFrame({"day": pd.to_datetime(["2021-12-30", "2021-12-31", "2022-01-01", "2022-01-02"]),
                       "coin": ["A", "A", "B", "B"], "strategy": ["s1", "s1", "s1", "s1"], "side": ["long", "long", "short", "long"],
-                      "realised": [1.0, -1.0, 2.0, 0.5], "best_gain": [2.0, -0.5, 4.0, 1.0],
+                      "realised": [1.0, -1.0, 2.0, 0.5], "best_gain": [2.0, -0.5, 4.0, 1.0], "bars_held": [1, 2, 4, 7],
                       "pl_realised": [0.0, 0.0, 1.0, 1.0], "pl_best_gain": [1.0, 1.0, 1.0, 2.0]})
     return t.assign(member=t.strategy + " " + t.side)
 
@@ -197,14 +197,16 @@ def test_parts_choose_and_judge():
 
 
 def test_expected_outcomes_read_by_rule():
-    spec = {"subject": "portfolio", "measure": "mean", "split": ["period"], "expected": [
+    expected = [
         {"outcome": "rises from 2022", "when": [{"where": {"period": "from"}, "column": "measure", "op": ">", "value": 0},
                                                 {"where": {"period": "from"}, "column": "days", "op": "==", "value": 2}]},
         {"outcome": "no such cell", "when": [{"where": {"period": "never"}, "column": "measure", "op": "within", "value": [0, 1]}]},
-        {"outcome": "no condition"}]}
-    r = run(spec)
-    assert [o["met"] for o in r["expected"]] == [True, False, None]
-    assert r["expected"][0]["conditions"][0]["actual"] == pytest.approx(0.005)
+        {"outcome": "no condition"}]
+    r = run({"subject": "portfolio", "measure": "mean", "split": ["period"], "expected": expected})
+    assert "expected" not in r and "expected" not in r["spec"]          # the plan's; ignored by the tool
+    e = C.read_expected(expected, r["tables"])                          # read by validation/check_expected.py
+    assert [o["met"] for o in e] == [True, False, None]
+    assert e[0]["conditions"][0]["actual"] == pytest.approx(0.005)
 
 
 # ---- same specification, same file; invalid values refused -------------------------------------------------------
@@ -215,7 +217,7 @@ def test_same_spec_same_result():
 
 @pytest.mark.parametrize("spec, says", [
     ({"subject": "coins", "measure": "mean"}, "allowed: portfolio, strategies, trades"),
-    ({"subject": "portfolio", "measure": "kept"}, "allowed: mean, sharpe, calmar, worst_fall, return, share_of_losses"),
+    ({"subject": "portfolio", "measure": "kept"}, "allowed: mean, sharpe, correlation, calmar, worst_fall, return, share_of_losses"),
     ({"subject": "trades", "measure": "sharpe"}, "allowed: mean, best_gain, kept"),
     ({"subject": "portfolio", "measure": "mean", "split": ["weekday"]}, "allowed: period, year, window"),
     ({"subject": "portfolio", "measure": "mean", "split": ["year", "coin", "side"]}, "none, one or two"),
@@ -226,6 +228,8 @@ def test_same_spec_same_result():
     ({"subject": "portfolio", "measure": "mean", "parts": "half"}, "allowed: \"all\""),
     ({"subject": "portfolio", "measure": "mean", "colour": "red"}, "allowed: subject, portfolio, measure"),
     ({"subject": "portfolio", "measure": "mean", "period_split": "soon"}, "allowed: a date"),
+    ({"subject": "portfolio", "measure": "mean", "split": ["bars_held"]}, "invalid split for portfolio 'bars_held'"),
+    ({"subject": "portfolio", "measure": "mean", "filter": {"period": "2022"}}, "allowed: all, before, from"),
 ])
 def test_invalid_values_refused_with_allowed_list(spec, says):
     with pytest.raises(C.Invalid, match=None) as e:
@@ -238,3 +242,41 @@ def test_main_refuses_before_reading_records(tmp_path, capsys):
     f.write_text(json.dumps({"subject": "portfolio", "measure": "median"}))
     assert C.main([str(f), "--out", str(tmp_path / "out.json")]) == 2
     assert "allowed: mean" in capsys.readouterr().err and not (tmp_path / "out.json").exists()
+
+
+# ---- additions of 2026-12-10 (common/comparison.md: coin_age, bars_held, filter period, correlation) ----------------
+def test_coin_age_split():
+    r = run({"subject": "strategies", "measure": "mean", "split": ["coin_age"]})
+    assert one(r, coin_age="old", member="s2")["measure"] == pytest.approx(-0.02)
+    assert one(r, coin_age="new", member="s2")["measure"] == pytest.approx(0.02 / 3)
+
+
+def test_bars_held_split():
+    r = run({"subject": "trades", "measure": "mean", "split": ["bars_held"]}, trades())
+    assert [x["bars_held"] for x in rows(r)] == ["1", "2", "3 to 5", "6 or more"]
+    assert one(r, bars_held="3 to 5", member="s1 short")["measure"] == pytest.approx(2.0)
+
+
+def test_period_filter():
+    assert rows(run({"subject": "portfolio", "measure": "mean", "filter": {"period": "before"}}))[0]["measure"] == pytest.approx(0.0)
+    assert rows(run({"subject": "portfolio", "measure": "mean", "filter": {"period": "from"}}))[0]["days"] == 2
+
+
+def test_correlation_with_the_subject_and_with_holding():
+    port = np.array([-0.01, 0.01, -0.02, 0.03])
+    r = run({"subject": "strategies", "measure": "correlation", "split": ["strategy"]})
+    s1 = np.array([0.01, 0.02, -0.03, 0.01])          # with the portfolio's day, not with itself (strategy names no days)
+    assert one(r, strategy="s1", member="s1")["measure"] == pytest.approx(np.corrcoef(s1, port)[0, 1])
+    r = run({"subject": "portfolio", "measure": "correlation", "baseline": "holding"})
+    hold = np.array([0.05, -0.005, -0.005, -0.005])
+    assert rows(r)[0]["measure"] == pytest.approx(np.corrcoef(port, hold)[0, 1]) and rows(r)[0]["baseline"] is None
+
+
+def test_share_of_losses_is_taken_on_the_days_split():
+    # portfolio by window x coin: each coin's share of the window's losses (not 100 % of its own cell)
+    r = run({"subject": "portfolio", "measure": "share_of_losses", "split": ["window", "coin"]})
+    assert one(r, window="w1", coin="B")["measure"] == 1.0 and one(r, window="w1", coin="A")["measure"] == 0.0
+    assert one(r, window="w1", coin="B")["share_of_positions"] == pytest.approx(0.25 / 1.75)
+    assert one(r, window="w2", coin="A")["measure"] == 1.0
+    r = run({"subject": "strategies", "measure": "share_of_losses", "baseline": "other_part"})
+    assert one(r, member="s1")["measure"] == 1.0 and one(r, member="s1")["baseline"] == 0.0

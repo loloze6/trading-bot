@@ -12,7 +12,8 @@ measures made by hand on 2026-12-09 are each one specification of it.
 
 ## Input
 - **A specification** (`SPEC.json`, the shape of `../README.md`): subject, portfolio, measure, split, filter, baseline,
-  parts, period_split, test, seed, and `expected` (the outcomes, written before the run; optional).
+  parts, period_split, test, seed. An `expected` key is accepted and ignored: the expected outcomes are the plan's
+  (`common/comparison.md`, 2026-12-10), read by `read_test`.
 - **The records it reads** (nothing else; it runs no backtest and changes nothing):
   - the portfolio file (default the live one, `trading-bot/portfolios/v8_24coins/portfolio.json`) and its research
     version's records, through `common/portfolio_book.py` (`Book`);
@@ -45,7 +46,9 @@ stated parts of the history, with its expected outcomes written before it is rea
 | **subject `trades`** | one member per strategy and side (`001-01.a1.c1 long`): its trades in the cell (by entry). A trade: one engine trade of the strategy's records on the portfolio's coins, deduplicated on (coin, side, entry time). `realised` = the engine's `realized_return` (%, before fees); `best_gain` = the best close reached after the entry bar up to the exit bar, in the trade's direction, from the entry price (%), from the price file of the strategy's bar. Ported from `runs/move_kept/move_kept.py` (`excursions`, branch measure-move-kept) |
 | **measure `mean`** | days: the mean daily value; trades: the mean `realised` per trade |
 | **`sharpe`, `calmar`, `worst_fall`, `return`** | on the cell's daily series, its days in order (`portfolio_book.measures`; `return` = chained); days not in the cell are left out, not set to 0 |
-| **`share_of_losses`** | in a cell, per member: its summed part ÷ the summed losses of the members that lost (0 for a member that gained); beside it, `share_of_positions` = its summed position ÷ all members'. All its coin-days count, flat at the previous close included (a 1-hour strategy's day trades) |
+| **The days split** | the split values that name days: `period`, `year`, `window`, `market`, `market_regime` (and its elements), `fall`. The others (`coin`, `coin_regime`, `coin_age`, `side`, `strategy`, `source_of_return`) name parts of those days |
+| **`share_of_losses`** | on the days split, per row (member × the other split values): its summed part ÷ the summed losses of the rows that lost there (0 for a row that gained); beside it, `share_of_positions` = its summed position ÷ all rows'. So `fall` × `coin` gives each coin's share of the fall's losses. All coin-days count, flat at the previous close included (a 1-hour strategy's day trades) |
+| **`correlation`** | days: a member's daily series with the subject's daily return on the days split (all members, every other split value), on their common days; with baseline `holding`, with the member's holding series instead (the `baseline` column is then empty); with `other_part`, from against before. None under 3 common days |
 | **`best_gain`** | trades: the mean `best_gain` per trade |
 | **`kept`** | trades: Σ realised ÷ Σ best_gain over the cell's trades (a best_gain under 0 counts 0) |
 | **split `period`** | `before` / `from` the `period_split` date |
@@ -56,7 +59,10 @@ stated parts of the history, with its expected outcomes written before it is rea
 | **`strategy`, `coin`, `side`** | the strategy's short name; the coin; the side of the position at the previous close (`long`, `short`, `flat`) or the trade's direction |
 | **`source_of_return`** | the strategy's category (`idea_category.md`): `trend`, `reversal`, `seasonality`, or `none named`; a strategy with two sources is in both cells (the cells then do not add up) |
 | **`fall`** | the portfolio's 5 deepest falls (`portfolio_book.falls`): `fall 1` to `fall 5`, each from the day after its peak to its trough; every other day `outside`. For trades: the entry day |
-| **filter `coins: old`** | coins whose daily price file starts before 2022-01-01 |
+| **`coin_age`** | `old`: coins whose daily price file starts before 2022-01-01; `new`: the others |
+| **`bars_held`** | trades only: `1`, `2`, `3 to 5`, `6 or more` bars from entry to exit (a trade without a price bar has none) |
+| **filter `coins: old`** | the `old` coins of `coin_age` |
+| **filter `period`** | `all`, or only the days `before` / `from` the `period_split` date |
 | **baseline `holding`** | portfolio and strategies: the same coin-days held equal weight (the mean over the member's coin-days in the cell of each coin's close-to-close return, per day), with the same measure; none for `share_of_losses` |
 | **`random_entry`** | trades only: the same coin, side and bars held, entered at a random bar of the same test window, 5 draws (their mean), from the bar's close, no fees, `seed` fixed (ported from `move_kept.py`, `placebo`) |
 | **`other_part`** | the measure from `period_split` on, set against the same cell and member before it |
@@ -73,22 +79,20 @@ stated parts of the history, with its expected outcomes written before it is rea
   measure `share_of_positions` (share_of_losses) or `trades`, `baseline_trades` (trades). A test: the cell's values and
   `lower`, `higher`, `ties`, `higher_share` (higher ÷ (lower + higher)), `p` (sign_across) or `difference`, `t`, `n`, `clusters` (difference).
   - For: the numbers, taken apart. Used by: `read_test`, the cycle's report. Without it: a reading by impression.
-- **`expected`**: each outcome of the specification with `met` (true, false, or null when it gives no condition) and
-  each condition's actual value.
-  - For: a verdict by the rule written before. Used by: `read_test`. Without it: every result "supports".
 - **`checks`**: the parts' sum against `Book.daily` (largest difference), trades without a price bar, coin-days
   without a regime.
   - For: visibility. Used by: the operator. Without it: a silent gap.
 
-**An expected outcome** in the specification: `{"outcome": "...", "when": [conditions]}`; a condition
-`{"table": "all", "in": "rows"|"tests", "where": {split values, "member"}, "column": "...", "op": "<|<=|>|>=|==|within", "value": x}`
-(`within`: `[low, high]`). An outcome is met when every condition holds; a condition on no row is not met.
+**The proof's expected outcomes** are kept in its specifications (written before it ran) and read by
+`validation/check_expected.py` (`compare.read_expected`): `{"outcome", "when": [{"in": "rows"|"tests", "where":
+{split values, "member"}, "column", "op": <|<=|>|>=|==|within, "value"}]}`; met when every condition holds.
 
 ## Storage and naming
 ```
 reasoning/comparison/
   card.md                      this card
   helper/compare.py            the function; helper/test_compare.py its tests (hand-made records, seconds)
+  validation/check_expected.py reads the proof's expected outcomes on its results
   validation/specs/P1..P4.json the proof's specifications; validation/proof/ their results; validation/reading.md
   <campaign>_run/H001.json     a campaign's results, one per hypothesis (written by the cycle, ../README.md)
 ```
@@ -116,6 +120,9 @@ exact, losses 24.5 % and 22.5 % (the run's 26 / 24 when only coin-days held at t
 predicted); its "299 days" condition was mis-copied (299 calendar days, 296 days with a return). P3: E3 met, down
 windows 13 of 15 lower (p 0.0074), up 10 of 15 (p 0.30). P4: down windows 18 of 19 strategy-sides above random
 before 2022, 10 of 20 from 2022. Tests: 43 passed in 0.6 s. Run times 13 to 24 s; same bytes on rerun.
+**Additions of 2026-12-10** (designer: `coin_age`, `bars_held`, filter `period`, `correlation`; `expected` ignored;
+shares on the days split): 50 tests pass (0.7 s); P1-P4's tables byte-identical after them; the diagnosis set's 12
+specifications and 3 using the additions run on the records in 10.6 to 18.2 s (`validation/reading.md`, addendum).
 
 ## Open (for the operator)
 - **The element of a regime split.** `common/comparison.md` lists `market_regime` and `coin_regime` but the 2026-12-09
@@ -125,9 +132,9 @@ before 2022, 10 of 20 from 2022. Tests: 43 passed in 0.6 s. Run times 13 to 24 s
 - **A member with few trades** counts in `sign_across` like any other (no minimum: not in the definition). MOVE_KEPT
   counted strategy-sides with at least 30 trades. If the operator wants a minimum, it belongs in the definition
   (`comparison.md`, test row), not in this code.
-- **`expected` in the specification.** `../README.md`'s specification shape has no `expected` key while
-  `comparison.md` says a specification carries its outcomes; built: an optional `expected` key, read by rule (shape
-  above). Proposed: add it to the README's specification shape.
+- **`expected`**: settled by the designer (2026-12-10): the outcomes are the plan's; the tool ignores the key.
+- **`correlation` with a split naming no days** (e.g. `strategy`): read against the subject's whole day, not the cell
+  (with itself it would be 1). Said here; the definition says "with the subject's".
 
 - **A day's portfolio coin-days without a trade file.** 29 strategy-coins have returns but no
   `trade_diagnostics.json.gz` (026-03 on 11 coins): the `trades` subject misses them, counted in `checks`. Rebuilding
