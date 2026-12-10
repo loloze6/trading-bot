@@ -1,11 +1,12 @@
 {
  "id": "H012",
- "parent": "H003",
- "aspect": "portfolio",
- "statement": "The portfolio's short sharp falls come from many held strategies holding the same coins in the same direction at once, not from the market's state.",
- "if_true": "In the four 2-7-day falls (2016-06, 2017-01, 2017-03, 2022-11), the overlap of held positions (strategies on the same coin and side) is clearly above its usual level. Most of each fall comes from the overlapping positions.",
- "if_false": "During those falls the overlap is near its usual level, or the loss is spread over positions that do not overlap.",
+ "parent": "H004",
+ "aspect": "execution",
+ "statement": "The trend strategies' long trades lose more than a random entry in falling windows although they reach the same move, because their exit holds through the reversal instead of closing when the trend breaks.",
+ "if_true": "For trend-source long trades in down windows, realised minus random realised is below -0.2 points per trade in most trend strategy-sides, while best close minus random best close is within ±0.2 points.",
+ "if_false": "Trend long trades in down windows realise within 0.2 points of random, or their best close is also below random (the entry, not the exit, is short).",
  "test_kind": "comparison",
+ "rests_on": "comparison/exercise_run/H004.json: table 'long, down windows, by source of return': trend best close 2.88 vs random 2.91, realised -0.75 vs random -0.34",
  "source": "reading",
  "status": "open"
 }

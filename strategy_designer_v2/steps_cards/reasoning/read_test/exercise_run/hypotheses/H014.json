@@ -1,11 +1,12 @@
 {
  "id": "H014",
- "parent": "H004",
- "aspect": "execution",
- "statement": "Trades held one or two bars, 62 % of all trades, add nothing to the portfolio: they cost a share of risk and fees without beating a random entry of the same length.",
- "if_true": "Per strategy-side, the realised gain of 1-2 bar trades minus that of a random entry of the same coin, window and length is within ±0.2 points or negative in most strategy-sides.",
- "if_false": "Most strategy-sides' 1-2 bar trades beat a random entry of the same length by more than 0.2 points.",
+ "parent": "H005",
+ "aspect": "test",
+ "statement": "Ideas that act only in rising or choppy markets never had a fair trial at step 5: they are tested on about half the cases of the others, so real effects read 'inconclusive' and were thrown away.",
+ "if_true": "Among rising- and choppy-market inconclusive verdicts, the share with t pointing the idea's way and t ≥ 1 is well above the about 16 % that no effect gives. Ideas with t ≥ 1 there are confirmed on the later data use more often than those with t < 1.",
+ "if_false": "Their inconclusive verdicts have t ≥ 1 the idea's way at about the no-effect rate (about 16 %). Ideas with t ≥ 1 confirm on later data no more often than the rest.",
  "test_kind": "comparison",
+ "rests_on": "comparison/exercise_run/H005.json: Table 'trend of the idea': rising has median_chance 0.32 (196 of 277 under 50 %, median cases 258, 118 inconclusive), choppy has 0.31 (210 of 286, median cases 251, 165 inconclusive), against 'no trend named' at 0.88 (median cases 1094). Slices: rising short 24 %, rising from data use 2 26 %.",
  "source": "reading",
  "status": "open"
 }

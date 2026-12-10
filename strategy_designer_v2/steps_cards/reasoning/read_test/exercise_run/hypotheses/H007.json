@@ -2,10 +2,11 @@
  "id": "H007",
  "parent": "H001",
  "aspect": "market",
- "statement": "The strategies' lower Sharpe in down windows from 2022 comes from a change in the kind of fall: the deep 2018 falls (−38 to −54 % a window) that they paid in gave way to milder falls, not from expired edges.",
- "if_true": "Comparing down windows of similar depth, or dropping the 2018 episode, the share of the 17 strategies lower from 2022 is no longer significant (sign test p ≥ 0.05), and the strategies' down-window return rises with fall depth.",
- "if_false": "Within down windows of similar depth, and without the 2018 episode, most strategies are still lower from 2022 (sign test p < 0.05).",
+ "statement": "The strategies' lower Sharpe in down windows from 2022 comes from the depth of the falls (deep falls such as 2018 paid, mild falls do not), not from the ideas fading over time.",
+ "if_true": "Within each period, the strategies' Sharpe in deep down windows (2018, 2022) is higher than in mild down windows. Comparing deep with deep (2018 against 2022), most strategies show no significant drop (sign test p ≥ 0.05).",
+ "if_false": "Comparing 2022's deep windows with 2018's, most strategies are still lower (sign test p < 0.05). Fall depth does not order the strategies' Sharpe within a period.",
  "test_kind": "comparison",
+ "rests_on": "comparison/exercise_run/H001.json: notes: down windows before 2022 are 2018 (three windows, −38 to −54%) and 2019-3, 2021-2, 2021-3; from 2022 they are 2022 (three windows) and five milder ones. Sign test table, down row: 16 lower, 1 higher, p = 0.0003.",
  "source": "reading",
  "status": "open"
 }

@@ -3,10 +3,11 @@ to (card: ../card.md; the layer's contracts: ../../README.md).
 
   VENV reasoning/read_test/helper/read_test.py --campaign C --hypothesis H [--model M] [--inputs DIR]
 
-Reads the hypothesis (diagnosis/C_run/hypotheses/H.json, or read_test/C_run/hypotheses/H.json for a child), its plan
-(plan_test/C_run/H.json) and its result (comparison/C_run/H.json for a comparison plan, judge/C_run/H.json for a
-change), all under --inputs (default: reasoning/); writes read_test/C_run/H.json and each child
-read_test/C_run/hypotheses/H00k.json in this step's own folder. One closed-book model call (common/lib.py's call);
+H is a test id: a hypothesis's id (H001), or a retest (H001.2, its plan the challenge's redo copied by the cycle).
+Reads the hypothesis (diagnosis/C_run/hypotheses/H001.json, or read_test/C_run/hypotheses/H001.json for a child), the
+plan (plan_test/C_run/H.json, else cycle/C_run/plans/H.json) and the result (comparison/C_run/H.json for a comparison
+plan, judge/C_run/H.json for a change), all under --inputs (default: reasoning/); writes read_test/C_run/H.json and
+each child read_test/C_run/hypotheses/H00k.json in this step's own folder. One closed-book model call (common/lib.py's call);
 an answer code cannot read is sent back with the reason, up to two times.
 """
 import argparse, json, re, sys
@@ -21,8 +22,9 @@ sys.path.insert(0, str(COMMON))
 VERDICTS = ("supported", "rejected", "open")
 ASPECTS = ("market", "data drawn", "information", "regime", "ideas", "test", "judge", "portfolio", "sizing", "execution")
 TEST_KINDS = ("comparison", "change", "pipeline")
-CHILD_FIELDS = ("aspect", "statement", "if_true", "if_false", "test_kind")
-HYPOTHESIS_FIELDS = ("id", "parent", "aspect", "statement", "if_true", "if_false", "test_kind", "source", "status")
+CHILD_FIELDS = ("aspect", "statement", "if_true", "if_false", "test_kind", "rests_on")
+HYPOTHESIS_FIELDS = ("id", "parent", "aspect", "statement", "if_true", "if_false", "test_kind", "rests_on", "source",
+                     "status")
 MAX_CHILDREN = 3
 SEND_BACKS = 2
 DEFAULT_MODEL = "claude-opus-5-5"
@@ -60,24 +62,32 @@ def next_free_number(inputs, campaign):
     return max(nums, default=0) + 1
 
 
-def read_inputs(inputs, campaign, hid):
-    """(hypothesis, plan, result, kind of result) for H; exits with a plain message when one is missing."""
-    hyps = campaign_hypotheses(inputs, campaign)
+def hypothesis_of(test_id):
+    """The hypothesis a test id is about: H001.2 -> H001 (README, "a test id")."""
+    return test_id.split(".")[0]
+
+
+def read_inputs(inputs, campaign, tid):
+    """(hypothesis, plan, result, campaign's hypotheses, result file) for test id tid; exits with a plain message when
+    one is missing, or when the plan's kind has no result (pipeline, untestable)."""
+    hyps, hid = campaign_hypotheses(inputs, campaign), hypothesis_of(tid)
     if hid not in hyps:
         sys.exit(f"read_test: hypothesis {hid} not found in {', '.join(map(str, hypothesis_dirs(inputs, campaign)))}")
-    plan_file = inputs / "plan_test" / f"{campaign}_run" / f"{hid}.json"
-    if not plan_file.exists():
-        sys.exit(f"read_test: no plan for {hid} ({plan_file})")
+    plans = [inputs / "plan_test" / f"{campaign}_run" / f"{tid}.json", inputs / "cycle" / f"{campaign}_run" / "plans" / f"{tid}.json"]
+    plan_file = next((f for f in plans if f.exists()), None)
+    if plan_file is None:
+        sys.exit(f"read_test: no plan for {tid} ({', '.join(map(str, plans))})")
     plan = json.loads(plan_file.read_text(encoding="utf-8"))
     kind = plan.get("kind")
     folder = {"comparison": "comparison", "change": "judge"}.get(kind)
     if folder is None:
-        sys.exit(f"read_test: {hid}'s plan is of kind {kind!r}: no result to read here (a pipeline plan is run by "
-                 "run_brief after the operator's switch 3)")
-    result_file = inputs / folder / f"{campaign}_run" / f"{hid}.json"
+        sys.exit(f"read_test: {tid}'s plan is of kind {kind!r}: no result to read here (a pipeline plan is run by "
+                 "run_brief after the operator's switch 3; an untestable one is an information request)")
+    result_file = inputs / folder / f"{campaign}_run" / f"{tid}.json"
     if not result_file.exists():
-        sys.exit(f"read_test: no result for {hid} ({result_file})")
-    return hyps[hid], plan, json.loads(result_file.read_text(encoding="utf-8")), hyps
+        sys.exit(f"read_test: no result for {tid} ({result_file})")
+    rel = f"{folder}/{campaign}_run/{tid}.json"
+    return hyps[hid], plan, json.loads(result_file.read_text(encoding="utf-8")), hyps, rel
 
 
 def outcome_ids(plan):
@@ -86,6 +96,31 @@ def outcome_ids(plan):
     for i, o in enumerate(plan.get("expected") or [], 1):
         out.append(str(o.get("id") or i) if isinstance(o, dict) else str(i))
     return out
+
+
+def outcome_verdicts(plan):
+    """{outcome id: the verdict it gives when met}, for the outcomes that carry one (plan_test's shape)."""
+    out = {}
+    for i, o in zip(outcome_ids(plan), plan.get("expected") or []):
+        v = clean_word(o.get("verdict")) if isinstance(o, dict) else ""
+        if v in VERDICTS:
+            out[i] = v
+    return out
+
+
+def hypothesis_definition(text):
+    """hypothesis.md as a prompt pastes it (its "In prompts" rule): the aspects table without its examples column."""
+    lines, in_table = [], False
+    for line in text.splitlines():
+        if line.startswith("| Aspect |"):
+            in_table = True
+        if in_table and line.startswith("|"):
+            cells = line.strip().strip("|").split("|")
+            line = "| " + " | ".join(c.strip() for c in cells[:-1]) + " |"
+        elif in_table:
+            in_table = False
+        lines.append(line)
+    return "\n".join(lines)
 
 
 # ---------- the request ----------
@@ -99,7 +134,7 @@ def request(hyp, plan, result, others):
                               for i, o in zip(outcome_ids(plan), plan.get("expected") or [])]
     lines = [f"- {h.get('id')} [{h.get('aspect')}; {h.get('status')}] {h.get('statement')}" for h in others]
     return "\n".join([
-        block("The definition of a hypothesis", (COMMON / "hypothesis.md").read_text(encoding="utf-8")),
+        block("The definition of a hypothesis", hypothesis_definition((COMMON / "hypothesis.md").read_text(encoding="utf-8"))),
         block("The trading principles", (COMMON / "trading_principles.md").read_text(encoding="utf-8")),
         block("The hypothesis tested", json.dumps(hyp, indent=1, ensure_ascii=False)),
         block("Its test plan (the expected outcomes were fixed before the test ran)", json.dumps(plan_shown, indent=1, ensure_ascii=False)),
@@ -140,8 +175,9 @@ def match_outcome(value, ids):
     return low.get(head.lower().strip("()[]*` "))
 
 
-def check(answer, ids):
-    """The verdict, outcome met and children, fixed where the deviation is minor; Unreadable where it is not."""
+def check(answer, ids, given=None):
+    """The verdict, outcome met and children, fixed where the deviation is minor; Unreadable where it is not. `given`:
+    {outcome id: verdict} written in the plan; the outcome met's verdict is then the plan's, by code."""
     verdict = clean_word(answer.get("verdict"))
     if verdict not in VERDICTS:
         raise Unreadable(f"the verdict {answer.get('verdict')!r} is not one of supported, rejected, open")
@@ -151,6 +187,9 @@ def check(answer, ids):
                          "and is not none")
     if outcome != str(answer.get("outcome_met")).strip():
         note(f"outcome_met {answer.get('outcome_met')!r} read as {outcome!r}")
+    if outcome in (given or {}) and verdict != given[outcome]:
+        note(f"outcome {outcome} gives {given[outcome]!r} in the plan: verdict {verdict!r} set to it")
+        verdict = given[outcome]
     if outcome == "none" and verdict != "open":
         note(f"no outcome met: verdict {verdict!r} set to 'open' (the definition)")
         verdict = "open"
@@ -187,13 +226,14 @@ def main(argv=None):
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--inputs", default=str(REASONING), help="the folder holding the other steps' folders")
     a = ap.parse_args(argv)
+    tid = a.hypothesis
     from lib import call, write_atomic  # noqa: E402  (common/lib.py)
 
-    inputs, hid = Path(a.inputs).resolve(), a.hypothesis
-    hyp, plan, result, hyps = read_inputs(inputs, a.campaign, hid)
+    inputs, hid = Path(a.inputs).resolve(), hypothesis_of(tid)
+    hyp, plan, result, hyps, result_rel = read_inputs(inputs, a.campaign, tid)
     ids = outcome_ids(plan)
     if not ids:
-        sys.exit(f"read_test: {hid}'s plan has no expected outcomes")
+        sys.exit(f"read_test: {tid}'s plan has no expected outcomes")
     system = (HERE / "system_prompt.md").read_text(encoding="utf-8")
     req = request(hyp, plan, result, [h for k, h in sorted(hyps.items()) if k != hid])
     cost, retry, out = 0.0, "", None
@@ -201,7 +241,7 @@ def main(argv=None):
         text, c = call(a.model, system, req + retry)
         cost += c
         try:
-            out = check(parse(text), ids)
+            out = check(parse(text), ids, outcome_verdicts(plan))
             break
         except Unreadable as e:
             note(f"answer sent back ({attempt + 1}): {e}")
@@ -217,14 +257,14 @@ def main(argv=None):
         n += 1
         child = {"id": cid, "parent": hid, "aspect": c["aspect"], "statement": c["statement"].strip(),
                  "if_true": c["if_true"].strip(), "if_false": c["if_false"].strip(), "test_kind": c["test_kind"],
-                 "source": "reading", "status": "open"}
+                 "rests_on": f"{result_rel}: {str(c['rests_on']).strip()}", "source": "reading", "status": "open"}
         write_atomic(run / "hypotheses" / f"{cid}.json", json.dumps(child, indent=1, ensure_ascii=False) + "\n")
-        new.append({"id": cid, "reason": str(c.get("reason") or "").strip()})
-    verdict = {"hypothesis": hid, "verdict": out["verdict"], "outcome_met": out["outcome_met"],
+        new.append(cid)
+    verdict = {"hypothesis": tid, "verdict": out["verdict"], "outcome_met": out["outcome_met"],
                "reading": out["reading"], "new_hypotheses": new, "cost": round(cost, 4)}
-    write_atomic(run / f"{hid}.json", json.dumps(verdict, indent=1, ensure_ascii=False) + "\n")
-    print(f"{hid}: {out['verdict']} (outcome {out['outcome_met']}); new hypotheses: "
-          f"{', '.join(x['id'] for x in new) or 'none'}; {cost:.4f} USD")
+    write_atomic(run / f"{tid}.json", json.dumps(verdict, indent=1, ensure_ascii=False) + "\n")
+    print(f"{tid}: {out['verdict']} (outcome {out['outcome_met']}); new hypotheses: "
+          f"{', '.join(new) or 'none'}; {cost:.4f} USD")
     return verdict
 
 

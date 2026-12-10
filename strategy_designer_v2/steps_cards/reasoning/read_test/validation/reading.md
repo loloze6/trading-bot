@@ -2,7 +2,8 @@
 
 Six cases of 2026-12-09 (`../helper/fixtures/reasoning/`, campaign `exercise`). Each case was one call, on
 `claude-opus-5-5`, closed book. The prompt went through three versions, and all six cases were rerun after each change.
-The outputs of the last run are in `../exercise_run/`. Runs 1 and 2 are kept in git (commits `0df152c` and `6cb8c78`).
+Run 4 is the designer's follow-up (below). The outputs of the last run are in `../exercise_run/`. Runs 1, 2 and 3 are
+kept in git (commits `0df152c`, `6cb8c78` and `89f2fbe`).
 The expected results were written in the card's "Done when" before run 1 (commit `8d12163`).
 
 ## Score
@@ -51,3 +52,32 @@ plan than mine was when I wrote "Done when".**
   `expected`, but this is untested against their real files.
 - **Untested:** a `pipeline` plan (the step stops with a message: a unit test only); a real campaign's ids after a
   diagnosis; a model other than Opus.
+
+## Run 4: the designer's shapes, without the leak (2026-12-10)
+Changes since run 3:
+- The plans in plan_test's shape `{"id", "rule", "verdict"}`. The model's job on the verdict is now the outcome met:
+  the plan's verdict follows, by code.
+- `rests_on` on each child.
+- **`hypothesis.md` pasted without its examples column** (its "In prompts" rule). Runs 1-3 pasted it whole. The
+  column quotes findings of 2026-12-09, among them "regime-limited ideas rarely get a fair chance" (H005's expected
+  child) and "the strategies give back the move" (H004's hypothesis). Runs 1-3's scores on children therefore had a
+  leak.
+- The system prompt is v3 with only the field renamed.
+
+| H | Outcome met (expected) | Verdict | Expected new hypothesis |
+|---|---|---|---|
+| H001 | E3 ✓ | open ✓ | — |
+| H002 | A ✓ | rejected ✓ (see below) | — |
+| H003 | 2 ✓ | rejected ✓ | — |
+| H004 | 2 ✓ | rejected ✓ | 3+-bar daily long exception ✗ (H012: trend long entries against random; H013: trades of 1-2 bars) |
+| H005 | 2 ✓ | rejected ✓ | regime-limited ideas ✓ (H014: rising or choppy, chance 31-32 %) |
+| H006 | 2 ✓ | rejected ✓ | 018-05 ✓ (H016) |
+
+**6 of 6 outcomes met, 6 of 6 verdicts, 2 of 3 new hypotheses: the score holds without the leak.** The run cost
+0.744 USD for 7 calls, 2.65 USD for all 4 runs. No answer was sent back and code fixed nothing.
+
+**A fixture error of mine, found and fixed:** when converting H002's plan, I wrote outcome A ("not the coins") as
+`supported`. It rejects H002's statement ("the weakening comes from the newer coins"). The model kept to the plan's
+written verdict and said `supported`. That was right by the rule, and it shows that a wrong verdict in a plan passes
+through unchanged (the challenge step's job). After the fix, H002 alone was rerun (its first verdict and child H009 were
+removed). The new child is H017.

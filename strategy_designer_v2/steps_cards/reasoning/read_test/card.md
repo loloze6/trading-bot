@@ -16,11 +16,12 @@ the line.
 | What | Where (campaign C, hypothesis H) |
 |---|---|
 | the hypothesis (`../../common/hypothesis.md`) | `diagnosis/C_run/hypotheses/H.json`, or `read_test/C_run/hypotheses/H.json` for a child |
-| its plan: the test and its expected outcomes | `plan_test/C_run/H.json` (`{"hypothesis", "kind", "spec"/"change"/"brief", "expected", "cost"}`) |
+| its plan: the test and its expected outcomes `[{"id", "rule", "verdict"}]` | `plan_test/C_run/H.json`; for a retest (`H001.2`, `../README.md`, "a test id"), `cycle/C_run/plans/H001.2.json` |
 | its result | `comparison/C_run/H.json` (plan kind `comparison`, `../../common/comparison.md`) or `judge/C_run/H.json` (kind `change`, `../../common/change.md`) |
 | the campaign's other hypotheses (id, aspect, statement, status) | the hypothesis files of `diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/` |
 | the definitions | `../../common/hypothesis.md`, `../../common/trading_principles.md` |
-A `pipeline` plan has no result here (the cycle does not run it before switch 3): the step says so and stops.
+H is a test id: the hypothesis's own id (`H001`) or a retest (`H001.2`, the hypothesis `H001`). A `pipeline` plan (not
+run before switch 3) and an `untestable` one (an information request) have no result here: the step says so and stops.
 
 ## Output
 `read_test/C_run/H.json` (the verdict) and one file per new hypothesis, `read_test/C_run/hypotheses/H00k.json`.
@@ -41,7 +42,7 @@ applies them) and the **decision tree** of the scientific method (each answer ch
   move the verdict.
 - **A new hypothesis** (0 to 3) follows the definition (`hypothesis.md`): about the portfolio and the work that builds
   it, one aspect of the fixed list, a measurable `if_true` and `if_false`, a `test_kind`. It is new (not the tested
-  hypothesis, not one of the campaign's), and it rests on a number of this result (its reason).
+  hypothesis, not one of the campaign's), and it rests on numbers of this result (`rests_on`: the result file and the cells it cites).
 
 ## The fields
 **The verdict file** (`read_test/C_run/H.json`):
@@ -55,15 +56,15 @@ applies them) and the **decision tree** of the scientific method (each answer ch
 - **`reading`**: plain words: one line per expected outcome (met or not, with the numbers against its rule), then
   what the result shows, with the counts (members, episodes, days), and what it does not show.
   - For: the operator and the challenge read the why. Used by: the challenge, the report. Without it: a bare word.
-- **`new_hypotheses`**: `[{"id", "reason"}]`, the children written, each with the number of the result it rests on.
+- **`new_hypotheses`**: the ids of the children written (each child's `rests_on` says what of the result it rests on).
   - For: the next questions and their origin. Used by: the cycle, the operator. Without it: the line stops.
 - **`cost`**: the USD of the step's model calls (a sent-back answer included).
   - For: visibility. Used by: the cycle's budget, the operator. Without it: an unaccounted spend.
 
 **A child** (`read_test/C_run/hypotheses/H00k.json`): the fields of `hypothesis.md` exactly (`id`, `parent`, `aspect`,
-`statement`, `if_true`, `if_false`, `test_kind`, `source`, `status`). The model writes `aspect`, `statement`,
-`if_true`, `if_false`, `test_kind`; code writes `id` (the next free number of the campaign: the highest H number in
-`diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/`, plus one), `parent` (H), `source` (`reading`),
+`statement`, `if_true`, `if_false`, `test_kind`, `rests_on`, `source`, `status`). The model writes `aspect`, `statement`,
+`if_true`, `if_false`, `test_kind` and the cells `rests_on` cites; code writes the result file before them, and `id` (the next free number of the campaign: the highest H number in
+`diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/`, plus one), `parent` (the hypothesis of H), `source` (`reading`),
 `status` (`open`).
 
 ## Storage and naming
@@ -88,15 +89,17 @@ by what the plan says that outcome means, writes the reading, and writes 0 to 3 
 
 **Closed book**, one call through `../../common/lib.py`'s `call`: no tools, no files, no web. Pasted: the hypothesis,
 the plan, the result, the campaign's other hypotheses (one line each, so a child is new: the only paste beyond the
-brief of 2026-12-09, needed by "each is new"), `hypothesis.md`, `trading_principles.md`. Nothing about the pipeline.
+brief of 2026-12-09, needed by "each is new"), `hypothesis.md` without its examples column (its "In prompts" rule: the examples are findings of 2026-12-09),
+`trading_principles.md`. Nothing about the pipeline.
 
 **Checks in code** (they refuse only an answer they cannot read, and send it back with the reason, up to two times):
 - refused: no JSON object; a verdict that is not one of the three; an `outcome_met` that names no outcome of the plan
-  and is not `none`; a child missing one of `aspect`, `statement`, `if_true`, `if_false`, `test_kind`, or with an
+  and is not `none`; a child missing one of `aspect`, `statement`, `if_true`, `if_false`, `test_kind`, `rests_on`, or with an
   aspect or test kind outside their lists.
 - fixed, never refused: case, spaces and markup in the verdict, the outcome id (`"E3 (mixed)"` → `E3`, `"outcome 2"` →
   `2`), the aspect (`data_drawn` → `data drawn`) and the test kind; `outcome_met` `none` with verdict other than `open`
-  → `open` (the definition: no outcome met, open); more than 3 children → the first 3; `id`, `parent`, `source` and
+  → `open` (the definition: no outcome met, open); a verdict other than the plan's `verdict` for the outcome met → the
+  plan's (written before the test); more than 3 children → the first 3; `id`, `parent`, `source` and
   `status` written by code. Each fix prints one line on standard error.
 
 **Model:** `claude-opus-5-5` by default (`--model`). **Cost:** recorded per call in `cost`; measured 0.08 to 0.12 USD and about 20 s a
@@ -150,26 +153,18 @@ reading. A reader that keeps to the rule will say `open` with a child on the ent
 `rejected` strictly, and the reading says which happened. If it says `open`, that is the card's rule working, and the
 point goes to "Open" (should a baseline in the result be allowed to decide a verdict?).
 
-**Status: passed (2026-12-10), run 3 of prompt v3: 6 of 6 verdicts, 2 of 3 expected new hypotheses (H004's 3+-bar
-exception missed in all 3 runs); 1.90 USD for the 18 calls of 3 runs (`validation/reading.md`).** H004 came out
+**Status: passed (2026-12-10).** Run 3 (prompt v3): 6 of 6 verdicts, 2 of 3 expected new hypotheses. Run 4 (the
+designer's shapes, `hypothesis.md` without its examples column, which leaked into runs 1-3): 6 of 6 outcomes met and
+verdicts, 2 of 3 new hypotheses; H004's 3+-bar exception missed in all 4 runs. 2.65 USD for the 25 calls of 4 runs
+(`validation/reading.md`). H004 came out
 `rejected` by outcome 2, not `open` as said before: the plan names reading (i) primary, and on it outcome 2's "or under
 5 points" holds (-3.5); the reading is the closer one.
 
 ## Open
-(points for the operator; not ruled on)
-1. **The outcome's shape in a plan.** This step reads each outcome's `id`, `name`, `rule` and `means` when present
-   (the fixtures write them so), else its position. Proposed for `reasoning_cycle.md` (or plan_test's card): an
-   expected outcome is `{"id", "name", "rule", "means"}`, `means` saying whether it supports or rejects the statement
-   or neither. The verdict then traces to words written before the test.
-2. **A plan names its primary reading.** H004 was decided by which reading the plan called the test. Proposed for
-   `comparison.md`: when a specification has several splits, the expected outcomes say which reading the rule is
-   applied to.
-3. **A `reason` field for a child.** `hypothesis.md` has none; the reason is kept in the verdict file's
-   `new_hypotheses` (`{"id", "reason"}`). Proposed: add `reason` to `hypothesis.md` for `source: reading`.
-4. **A baseline added after the plan.** The rule here lets it feed the reading and the children, never the verdict.
-   Confirm, or say it may decide when the challenge accepts it.
-5. **The campaign's other hypotheses are pasted** (one line each), beyond the list given on 2026-12-09, so a child is
-   new. In the exercise all six fixtures were visible from the first case.
+Settled by the designer (2026-12-10, `../README.md`, `../../common/comparison.md`, `../../common/hypothesis.md`): an
+expected outcome is `{"id", "rule", "verdict"}`; with several splits a rule names its reading; a child rests on its
+parent's result in `rests_on` (no `reason` field); a cut added after the plan never moves the verdict; the campaign's
+other hypotheses are pasted. Nothing open.
 
 ## What this step does not do
 It does not plan or run a test, challenge its own verdict, choose the next hypothesis, or change anything that trades.
