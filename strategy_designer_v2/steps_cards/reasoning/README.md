@@ -41,7 +41,8 @@ reasoning/diagnosis/C_run/facts.json, facts.md        the diagnosis set's result
 reasoning/diagnosis/C_run/hypotheses/H001.json ...    the first hypotheses (common/hypothesis.md fields)
 reasoning/diagnosis/C_run/call.json                   the model call: prompt sha, cost, seconds
 reasoning/plan_test/C_run/H001.json                   {"hypothesis", "kind": comparison|change|pipeline|untestable,
-                                                       "spec" | "change" | "brief" | "request", "expected": [outcomes], "cost"}
+                                                       "spec" | "change" | "brief" | "rule" | "request", "expected": [{"id", "rule",
+                                                       "verdict"}], "why", "cost"}
 reasoning/comparison/C_run/H001.json                  the comparison's result (common/comparison.md)
 reasoning/judge/C_run/H001.json                       the judge's result (common/change.md): "verdict": "helps" | "does not help", "decided_by"
 reasoning/read_test/C_run/H001.json                   {"hypothesis", "verdict": supported|rejected|open,
@@ -69,4 +70,6 @@ it lists it in the report.
 - **A change** (`common/change.md`): `{"kind": "add|modify|remove", "portfolio": path or null, "strategies":
   [keys or short names] or "all", "modifier": {"name": "...", "setting": value} or null, "candidate": key or null}`
 - **A hypothesis** (`common/hypothesis.md`): `{"id", "parent", "aspect", "statement", "if_true", "if_false",
-  "test_kind", "source", "status"}`
+  "test_kind", "rests_on", "source", "status"}`; a child written by `read_test` rests on its parent's result
+  (`rests_on`: the result file and the cells it cites)
+- **A reading:** a baseline or a cut added after the plan feeds the reading and the children, never the verdict

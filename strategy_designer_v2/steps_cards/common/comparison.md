@@ -28,7 +28,7 @@ reading** (choose on one part, judge on another).
 | **baseline** | against what | `none` (descriptive), `holding` (the same coins held, equal weight, same days), `random_entry` (trades: the same coin, side, window and bars held, entered at a random bar, fixed seed), `other_part` (the same subject before against after a date) |
 | **parts** | which history decides | `all`, or `choose` and `judge` (two date ranges: anything selected is selected on `choose` and read unchanged on `judge`) |
 | **test** | how "more than chance" is read | `none`, `sign_across` (members of the split lower against higher; two-sided sign test), `difference` (the mean difference with a t clustered by day) |
-| **expected** | the outcomes, fixed before reading | a list of outcomes, each a rule on the result (e.g. "at least 12 of 17 lower, p under 0.05"); written in the test's plan (`reasoning/plan_test/`, its top-level `expected`), not in the specification the tool runs |
+| **expected** | the outcomes, fixed before reading | a list of outcomes, each a rule on the result (e.g. "at least 12 of 17 lower, p under 0.05"); written in the test's plan (`reasoning/plan_test/`, its top-level `expected`: each `{"id", "rule", "verdict"}`, the verdict it gives the hypothesis when met), not in the specification the tool runs; with several splits, a rule names the reading (the split's values) it applies to |
 
 ## The result (one file)
 The specification, then one table per split (rows: the split's values; columns: the measure, the baseline's measure,
