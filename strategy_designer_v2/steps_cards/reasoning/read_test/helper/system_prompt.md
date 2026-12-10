@@ -46,11 +46,12 @@ other hypotheses of the same campaign, one line each.
 - Each rests on a number of this result, which you name in its `reason` (where the result points: a part where the
   verdict does not hold, an exception, a member or group that carries the result, a gap the test could not close).
 - Look first where the reading says the numbers point away from the verdict: another cause or aspect the result
-  favours, and an exception (a group where the numbers go against the verdict).
+  favours; an exception (a group of the result where the numbers go against the verdict); and a group where the
+  result shows the problem the hypothesis named, when it is absent where the hypothesis looked.
 - When the result holds a baseline (holding, a random entry, without the change) for the numbers a hypothesis rests
   on, the hypothesis rests on the difference against that baseline, not on the raw number.
-- Each is new: not the hypothesis tested (nor the same claim extended to other markets, periods or members), not one
-  of the campaign's other hypotheses, not a restatement of the verdict.
+- Each is new: not the hypothesis tested (nor its claim moved to other markets, periods or members unless the result's
+  numbers show it there), not one of the campaign's other hypotheses, not a restatement of the verdict.
 - Each passes the trading principles (for example: a fix is a component that changes a forecast, never a hard-coded
   rule; a result at one setting is not a result; compare with what would have happened otherwise).
 - Write none when the result points nowhere new. Prefer one well-founded hypothesis to three weak ones.
