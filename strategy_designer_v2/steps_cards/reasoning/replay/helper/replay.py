@@ -70,9 +70,10 @@ def judge_rows(spec, by_setting, settings):
     for s in settings:
         p = by_setting[str(s)]
         if "coin_factors" in p or "correlation_factor" in p:
-            raise SystemExit("replay: a portfolio with new factors needs the sizing part's evaluation (not built yet)")
-        w = p.get("weights") or w0
-        r = {"setting": s, **jg.evaluate(B, w, None, pb, split), "weights": {pb.short(k): round(v, 4) for k, v in w.items()}}
+            r = {"setting": s, **part_module("sizing").evaluate(B, p, w0, split)}
+        else:
+            w = p.get("weights") or w0
+            r = {"setting": s, **jg.evaluate(B, w, None, pb, split), "weights": {pb.short(k): round(v, 4) for k, v in w.items()}}
         r["helps"] = not jg.row_helps(r, base)
         rows.append(r)
     return [base] + rows, jg.verdict(rows, base)

@@ -117,6 +117,39 @@ class Book:
         cols = R.columns[ww > 0]
         return sz.factors(R[cols], P[cols], ww[cols], [c + "USD" for c in self.coins])["worst_fall_at_the_factors"]
 
+    def at_factors(self, coin_factors, correlation_factor):
+        """A copy of the book sized at other coin factors and another correlation factor (added 2026-12-10 for the
+        replay of the sizing, `common/replay.md`; the other methods are unchanged): every row's multiplier is the
+        file's size x the given coin factor x the given correlation factor, and its `factors_fall` is the worst fall
+        at those factors, measured as `sizing.factors` measures it (the common records' coins: the books' weighted
+        return summed per coin-day, x the coin factor, averaged over the coins day by day, x the correlation factor),
+        on the days from `start` when given (the factors kept: `factors_fall` with a start measures them again on
+        those days, the copy does not; the judge shows that fall only). `coin_factors`: {coin with or without "USD": factor}, every coin of
+        the book. At the file's own factors the copy gives the book's measures (`test_sizing.py`)."""
+        import copy
+        import coins as coin_rules
+        cf = {(c[:-3] if c.endswith("USD") else c): float(v) for c, v in coin_factors.items()}
+        new = copy.copy(self)
+        new.m = np.array([self.file["size"] * cf[c] * correlation_factor for c in self.coin])
+        common = [c + "USD" for c in coin_rules.portfolio_group()]
+
+        def factors_fall(w=None, K=None, start=None):
+            on = self.R.index.get_level_values("coin").isin(common)
+            if start is not None:
+                on &= self.R.index.get_level_values("day") >= start
+            K = self.ones() if K is None else K
+            R = (self.R * K)[on]
+            ww = pd.Series(self.weights if w is None else w).reindex(R.columns).fillna(0.0)
+            cols = R.columns[ww > 0]
+            ret = (R[cols] * ww[cols]).sum(axis=1, min_count=1).dropna()
+            ret = ret[ret.index.get_level_values("coin").str[:-3].isin(self.coins)]
+            scaled = ret * np.array([cf[c[:-3]] for c in ret.index.get_level_values("coin")])
+            eq = (1 + scaled.groupby(level="day").mean() * correlation_factor).cumprod()
+            return round(float((1 - eq / eq.cummax()).max()), 4)
+
+        new.factors_fall = factors_fall
+        return new
+
 
 def measures(day):
     """Yearly return (chained), worst fall, Calmar, Sharpe (sqrt 365) of a daily return series."""
