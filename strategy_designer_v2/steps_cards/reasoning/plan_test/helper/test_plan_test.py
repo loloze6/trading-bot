@@ -73,7 +73,8 @@ def test_the_period_split_takes_the_default_when_a_period_is_read():
     ({"kind": "untestable", "request": {"kind": "funding"}}, "request.kind"),
     ({"kind": "a guess"}, "kind"),
 ])
-def test_the_unreadable_is_refused(bad, why):
+def test_the_unreadable_is_refused(bad, why, monkeypatch, tmp_path):
+    monkeypatch.setattr(p, "parts_dir", lambda: tmp_path)      # the frame's rules alone, whatever part is built
     with pytest.raises(ValueError, match=why):
         p.check(bad, V, MODS)
 
