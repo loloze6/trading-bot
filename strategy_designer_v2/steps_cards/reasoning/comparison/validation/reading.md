@@ -7,6 +7,8 @@ Data: the live portfolio `trading-bot/portfolios/v8_24coins/portfolio.json` (15 
 `Book.daily()` exactly (largest difference 0.0).
 
 ## Summary
+Expected outcomes read with `check_expected.py` (the tool ignores `expected` since the addendum below).
+
 | Proof | Expected outcome (written before) | Met | Run time |
 |---|---|---|---|
 | P1 market regime | the 2026-12-09 table to 0.1 bps, days exactly | **yes** (12 of 12 conditions) | 13.6 s |
@@ -92,3 +94,18 @@ minimum is given beside, read from the same rows.
 - A portfolio file other than the live one.
 - The `expected` reader covers comparisons of one cell's number with a value; an outcome comparing two cells ("lower
   in down than in up") must be written as two conditions on values.
+
+## Addendum (2026-12-10, later the same night): the designer's additions to `common/comparison.md`
+Built: split `coin_age` (old / new), split `bars_held` (trades: 1, 2, 3 to 5, 6 or more; refused for the other
+subjects), filter `period` (all / before / from), measure `correlation`; a specification's `expected` is ignored (the
+plan's). One rule changed: **`share_of_losses` (and the correlation's reference) is taken on the days split** (period,
+year, window, market, market regime, fall), the other split values being parts of it. Before, a share was taken inside
+each cell: the diagnosis's "portfolio, share of losses, fall × coin" would have given every coin 100 %.
+- Tests: 50 passed (0.7 s), 7 new (one per addition, the share across coins, `expected` ignored, two refusals).
+- P1-P4 rerun: their tables and checks are identical to the proof's (the `spec` echo lost `expected`).
+- On the records, the diagnosis set's 12 specifications: all ran, 10.6 to 17.6 s. Fall × coin (d08): fall 1's 24 coin
+  shares sum to 1.000, the top 6 (FIL, DOT, SHIB, GRT, AAVE, LTC) carry 49.2 % (WORST_FALLS: 50 %, counting held
+  coin-days only). The coin regime (d06): 16,172 coin-days without a regime (counted in `checks`).
+- Three specifications using the additions ran: correlation by market × period (11.4 s), kept by bars held × coin age
+  against a random entry (18.2 s), mean by coin age from 2022 with the difference test (11.3 s). Not read against any
+  earlier measure: untested beyond running and the hand-made tests.

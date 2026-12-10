@@ -42,18 +42,23 @@ OLD_BEFORE = pd.Timestamp("2022-01-01")   # `coins: old`: data before 2022 (comm
 
 # ---- the fixed lists (common/comparison.md) ------------------------------------------------------------------------
 SUBJECTS = ("portfolio", "strategies", "trades")
-DAY_MEASURES = ("mean", "sharpe", "calmar", "worst_fall", "return", "share_of_losses")
+DAY_MEASURES = ("mean", "sharpe", "correlation", "calmar", "worst_fall", "return", "share_of_losses")
 MEASURES = {"portfolio": DAY_MEASURES, "strategies": DAY_MEASURES, "trades": ("mean", "best_gain", "kept")}
 SPLITS = ("period", "year", "window", "market", "market_regime", "market_regime.trend", "market_regime.agitation",
           "coin_regime", "coin_regime.trend", "coin_regime.agitation", "strategy", "coin", "side", "source_of_return",
-          "fall")
+          "fall", "coin_age", "bars_held")
+TRADES_ONLY = ("bars_held",)                                   # trades: 1, 2, 3 to 5, 6 or more bars
+DAY_DIMS = ("period", "year", "window", "market", "market_regime", "market_regime.trend", "market_regime.agitation",
+            "fall")                                            # the splits that name days (the others name coins, sides, ...)
+PERIOD_FILTERS = ("all", "before", "from")
 COIN_FILTERS = ("all", "old")
 SIDE_FILTERS = ("all", "long", "short")
 BASELINES = {"portfolio": ("none", "holding", "other_part"), "strategies": ("none", "holding", "other_part"),
              "trades": ("none", "random_entry", "other_part")}
 TESTS = ("none", "sign_across", "difference")
 OPS = ("<", "<=", ">", ">=", "==", "within")
-DEFAULTS = {"subject": None, "portfolio": None, "measure": None, "split": [], "filter": {"coins": "all", "sides": "all"},
+DEFAULTS = {"subject": None, "portfolio": None, "measure": None, "split": [],
+            "filter": {"coins": "all", "sides": "all", "period": "all"},
             "baseline": "none", "parts": "all", "period_split": "2022-01-01", "test": "none", "seed": 0, "expected": []}
 
 
@@ -67,7 +72,8 @@ def _one_of(name, value, allowed):
 
 
 def read_spec(spec):
-    """The specification with its defaults, every value checked against its fixed list (refused: Invalid)."""
+    """The specification with its defaults, every value checked against its fixed list (refused: Invalid). An
+    `expected` key is accepted and ignored: the expected outcomes are the plan's (common/comparison.md)."""
     unknown = sorted(set(spec) - set(DEFAULTS))
     if unknown:
         raise Invalid(f"invalid key {unknown[0]!r}: allowed: {', '.join(DEFAULTS)}")
@@ -76,13 +82,15 @@ def read_spec(spec):
     _one_of("subject", s["subject"], SUBJECTS)
     _one_of("measure", s["measure"], MEASURES[s["subject"]])
     split = s["split"] if isinstance(s["split"], list) else [s["split"]]
+    allowed = SPLITS if s["subject"] == "trades" else tuple(d for d in SPLITS if d not in TRADES_ONLY)
     if len(split) > 2:
-        raise Invalid(f"invalid split {split!r}: allowed: none, one or two of {', '.join(SPLITS)}")
+        raise Invalid(f"invalid split {split!r}: allowed: none, one or two of {', '.join(allowed)}")
     for d in split:
-        _one_of("split", d, SPLITS)
+        _one_of(f"split for {s['subject']}", d, allowed)
     s["split"] = split
     _one_of("filter.coins", s["filter"]["coins"], COIN_FILTERS)
     _one_of("filter.sides", s["filter"]["sides"], SIDE_FILTERS)
+    _one_of("filter.period", s["filter"]["period"], PERIOD_FILTERS)
     _one_of("baseline", s["baseline"], BASELINES[s["subject"]])
     _one_of("test", s["test"], TESTS)
     if s["parts"] != "all":
@@ -95,10 +103,7 @@ def read_spec(spec):
         raise Invalid(f"invalid period_split {s['period_split']!r}: allowed: a date, e.g. 2022-01-01")
     if not isinstance(s["seed"], int):
         raise Invalid(f"invalid seed {s['seed']!r}: allowed: an integer")
-    for o in s["expected"]:
-        for c in o.get("when", []):
-            _one_of("expected op", c.get("op"), OPS)
-            _one_of("expected in", c.get("in", "rows"), ("rows", "tests"))
+    s.pop("expected")
     return s
 
 
@@ -332,7 +337,7 @@ def trades_of(B, seed, need_random):
             if need_random:
                 t[["pl_realised", "pl_best_gain"]] = random_entry(t, px, bounds, rng)
             parts.append(pd.DataFrame({"day": t.entry_time.dt.normalize(), "coin": c, "member_key": k,
-                                       "side": t.direction, "realised": t.realized_return.astype(float),
+                                       "side": t.direction, "bars_held": t.bars_held, "realised": t.realized_return.astype(float),
                                        "best_gain": t.best_gain,
                                        "pl_realised": t.get("pl_realised", np.nan), "pl_best_gain": t.get("pl_best_gain", np.nan)}))
     t = pd.concat(parts, ignore_index=True)
@@ -379,7 +384,7 @@ def load(s):
         data.checks["coin_days_without_regime"] = int((data.coin_regime.regime == "unknown").sum())
     if "source_of_return" in dims:
         data.sources = sources_of(B.rows, [k for k, v in B.weights.items() if v > 0], pb.short)
-    if s["filter"]["coins"] == "old":
+    if s["filter"]["coins"] == "old" or "coin_age" in dims:
         data.old = old_coins(coins)
     return obs, data
 
@@ -429,6 +434,11 @@ def label(obs, data, dim, s, falls):
         return obs.strategy.map(data.sources).to_numpy()            # a list: exploded after
     if dim == "fall":
         return day.map(lambda d: falls.get(d, "outside")).to_numpy()
+    if dim == "coin_age":
+        return np.where(obs.coin.isin(data.old), "old", "new")
+    if dim == "bars_held":
+        n = obs.bars_held
+        return np.select([n == 1, n == 2, (n >= 3) & (n <= 5), n >= 6], ["1", "2", "3 to 5", "6 or more"], None)
     raise ValueError(dim)
 
 
@@ -455,6 +465,10 @@ def table(obs, data, s, falls):
     cut = pd.Timestamp(s["period_split"])
     hold = data.hold if days_subject else None
     rows, tests = [], []
+    other = s["baseline"] == "other_part"
+    dd = [d for d in s["split"] if d in DAY_DIMS]
+    nd = [d for d in s["split"] if d not in DAY_DIMS]
+    whole = wholes(obs, s, dd, nd, cut) if days_subject and s["measure"] in ("share_of_losses", "correlation") else {}
     cells = obs.groupby(s["split"], sort=False) if s["split"] else [((), obs)]
     for cell, c in sorted(cells, key=lambda kv: [_key(v) for v in (kv[0] if isinstance(kv[0], tuple) else (kv[0],))]):
         cell = cell if isinstance(cell, tuple) else (cell,)
@@ -470,15 +484,7 @@ def table(obs, data, s, falls):
         by_m = {k: dict(tuple(x.groupby("member"))) if x is not None else {} for k, x in side_of.items()}
         empty = c.iloc[:0]
         out_m = dict(tuple(outside.groupby("member"))) if outside is not None else {}
-        if s["measure"] == "share_of_losses":
-            share = {}
-            for side, x in side_of.items():
-                if x is None:
-                    continue
-                pm, pos = x.groupby("member").value.sum(), x.groupby("member").position.sum()
-                gross = float(-pm[pm < 0].sum())
-                share[side] = {m: (float(-pm[m] / gross) if pm.get(m, 0) < 0 and gross > 0 else 0.0,
-                                   float(pos.get(m, 0) / pos.sum()) if pos.sum() > 0 else None) for m in members}
+        gk = tuple(where[d] for d in dd)
         for m in members:
             x = by_m["m"].get(m, empty)
             b = by_m["b"].get(m, empty) if side_of["b"] is not None else None
@@ -491,12 +497,16 @@ def table(obs, data, s, falls):
                     bser = b.groupby("day").value.sum()
                 else:
                     bser = None
+                k = tuple(where[d] for d in nd) + (m,)
                 if s["measure"] == "share_of_losses":
-                    meas, row["share_of_positions"] = share["m"][m] if len(x) else (None, None)
-                    base = share["b"][m][0] if "b" in share and len(b) else None
-                    if "b" in share:
-                        row["baseline_share_of_positions"] = _r(share["b"][m][1]) if len(b) else None
-                    row["share_of_positions"] = _r(row["share_of_positions"])
+                    meas, pos = whole["m"]["share"].get((gk, k), (None, None)) if len(x) else (None, None)
+                    row["share_of_positions"] = _r(pos)
+                    base = whole["b"]["share"].get((gk, k), (None, None))[0] if other and len(b) else None
+                    if other:
+                        row["baseline_share_of_positions"] = _r(whole["b"]["share"].get((gk, k), (None, None))[1]) if len(b) else None
+                elif s["measure"] == "correlation":
+                    meas = correlation(ser, bser if s["baseline"] == "holding" else whole["m"]["day"].get(gk))
+                    base = correlation(bser, whole["b"]["day"].get(gk)) if other else None
                 else:
                     meas = day_measure(ser, s["measure"])
                     base = day_measure(bser, s["measure"]) if bser is not None else None
@@ -559,6 +569,39 @@ def table(obs, data, s, falls):
     return {"rows": rows, "tests": tests}
 
 
+def wholes(obs, s, dd, nd, cut):
+    """Per side (m: the measure's days; b: the days before the period split, for other_part) and per value of the
+    day-naming splits (`DAY_DIMS`): the subject's daily return on those days (all members, every other split value:
+    the whole a correlation is read against), and each (other split values, member)'s share of the subject's losses
+    and of its positions there (common/comparison.md: "a member's share of the subject's losses on the days split")."""
+    sides = {"m": obs[obs.day >= cut], "b": obs[obs.day < cut]} if s["baseline"] == "other_part" else {"m": obs}
+    out = {}
+    for side, x in sides.items():
+        share, day = {}, {}
+        for gk, g in (x.groupby(dd, sort=False) if dd else [((), x)]):
+            gk = gk if isinstance(gk, tuple) else (gk,)
+            day[gk] = g.drop_duplicates(["day", "coin", "strategy"]).groupby("day").value.sum()   # once per part
+            pm, pos = g.groupby(nd + ["member"]).value.sum(), g.groupby(nd + ["member"]).position.sum()
+            gross, tot = float(-pm[pm < 0].sum()), float(pos.sum())
+            for k in pm.index:
+                kk = k if isinstance(k, tuple) else (k,)
+                share[(gk, kk)] = (float(-pm[k] / gross) if pm[k] < 0 and gross > 0 else 0.0,
+                                   float(pos[k] / tot) if tot > 0 else None)
+        out[side] = {"share": share, "day": day}
+    return out
+
+
+def correlation(a, b):
+    """The correlation of two daily series on their common days; None under 3 common days or with no spread."""
+    if a is None or b is None:
+        return None
+    j = a.index.intersection(b.index)
+    if len(j) < 3:
+        return None
+    x, y = a[j].to_numpy(float), b[j].to_numpy(float)
+    return float(np.corrcoef(x, y)[0, 1]) if x.std() > 0 and y.std() > 0 else None
+
+
 def read_expected(expected, tables):
     """Each outcome with `met` by its conditions (all must hold; a condition on no row is not met)."""
     out = []
@@ -584,6 +627,9 @@ def compare(s, obs, data):
         obs = obs[obs.coin.isin(data.old)]
     if s["filter"]["sides"] != "all":
         obs = obs[obs.side == s["filter"]["sides"]]
+    if s["filter"]["period"] != "all":
+        before = obs.day < pd.Timestamp(s["period_split"])
+        obs = obs[before if s["filter"]["period"] == "before" else ~before]
     ranges = {"all": (None, None)} if s["parts"] == "all" else {k: tuple(map(pd.Timestamp, s["parts"][k])) for k in ("choose", "judge")}
     tables = {}
     for name, (a, b) in ranges.items():
@@ -594,7 +640,7 @@ def compare(s, obs, data):
         if falls:
             tables[name]["falls"] = [{"fall": f"fall {k}", **f} for k, f in enumerate(__import__("portfolio_book").falls(pday.sort_index(), FALLS), 1)]
     spec = {k: v for k, v in s.items()}
-    return {"spec": spec, "tables": tables, "expected": read_expected(s["expected"], tables),
+    return {"spec": spec, "tables": tables,
             "checks": {k: _r(v, 12) if isinstance(v, float) else v for k, v in sorted(data.checks.items())}}
 
 
@@ -620,8 +666,7 @@ def main(argv=None):
     res = compare(s, obs, data)
     x.out.parent.mkdir(parents=True, exist_ok=True)
     x.out.write_text(json.dumps(res, indent=1, default=str) + "\n")
-    print(f"{x.out}: {sum(len(t['rows']) for t in res['tables'].values())} rows; "
-          f"expected met: {[o['met'] for o in res['expected']]}; {time.time() - t0:.1f} s")
+    print(f"{x.out}: {sum(len(t['rows']) for t in res['tables'].values())} rows; {time.time() - t0:.1f} s")
     return 0
 
 

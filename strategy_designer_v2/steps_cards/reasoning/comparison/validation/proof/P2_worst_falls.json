@@ -8,82 +8,14 @@
   ],
   "filter": {
    "coins": "all",
-   "sides": "all"
+   "sides": "all",
+   "period": "all"
   },
   "baseline": "none",
   "parts": "all",
   "period_split": "2022-01-01",
   "test": "none",
-  "seed": 0,
-  "expected": [
-   {
-    "outcome": "reproduces WORST_FALLS_RUN.md fall 1 (positions exactly, losses within 3 points)",
-    "when": [
-     {
-      "in": "rows",
-      "where": {
-       "fall": "fall 1",
-       "member": "001-01.a1.c1"
-      },
-      "column": "measure",
-      "op": "within",
-      "value": [
-       0.23,
-       0.29
-      ]
-     },
-     {
-      "in": "rows",
-      "where": {
-       "fall": "fall 1",
-       "member": "001-01.a1.c1"
-      },
-      "column": "share_of_positions",
-      "op": "within",
-      "value": [
-       0.115,
-       0.125
-      ]
-     },
-     {
-      "in": "rows",
-      "where": {
-       "fall": "fall 1",
-       "member": "018-05.b1"
-      },
-      "column": "measure",
-      "op": "within",
-      "value": [
-       0.21,
-       0.27
-      ]
-     },
-     {
-      "in": "rows",
-      "where": {
-       "fall": "fall 1",
-       "member": "018-05.b1"
-      },
-      "column": "share_of_positions",
-      "op": "within",
-      "value": [
-       0.145,
-       0.155
-      ]
-     },
-     {
-      "in": "rows",
-      "where": {
-       "fall": "fall 1",
-       "member": "001-01.a1.c1"
-      },
-      "column": "days",
-      "op": "==",
-      "value": 299
-     }
-    ]
-   }
-  ]
+  "seed": 0
  },
  "tables": {
   "all": {
@@ -1119,91 +1051,6 @@
    ]
   }
  },
- "expected": [
-  {
-   "outcome": "reproduces WORST_FALLS_RUN.md fall 1 (positions exactly, losses within 3 points)",
-   "met": false,
-   "conditions": [
-    {
-     "in": "rows",
-     "where": {
-      "fall": "fall 1",
-      "member": "001-01.a1.c1"
-     },
-     "column": "measure",
-     "op": "within",
-     "value": [
-      0.23,
-      0.29
-     ],
-     "actual": 0.24524539,
-     "rows_matched": 1,
-     "met": true
-    },
-    {
-     "in": "rows",
-     "where": {
-      "fall": "fall 1",
-      "member": "001-01.a1.c1"
-     },
-     "column": "share_of_positions",
-     "op": "within",
-     "value": [
-      0.115,
-      0.125
-     ],
-     "actual": 0.12025655,
-     "rows_matched": 1,
-     "met": true
-    },
-    {
-     "in": "rows",
-     "where": {
-      "fall": "fall 1",
-      "member": "018-05.b1"
-     },
-     "column": "measure",
-     "op": "within",
-     "value": [
-      0.21,
-      0.27
-     ],
-     "actual": 0.22478448,
-     "rows_matched": 1,
-     "met": true
-    },
-    {
-     "in": "rows",
-     "where": {
-      "fall": "fall 1",
-      "member": "018-05.b1"
-     },
-     "column": "share_of_positions",
-     "op": "within",
-     "value": [
-      0.145,
-      0.155
-     ],
-     "actual": 0.15018409,
-     "rows_matched": 1,
-     "met": true
-    },
-    {
-     "in": "rows",
-     "where": {
-      "fall": "fall 1",
-      "member": "001-01.a1.c1"
-     },
-     "column": "days",
-     "op": "==",
-     "value": 299,
-     "actual": 296,
-     "rows_matched": 1,
-     "met": false
-    }
-   ]
-  }
- ],
  "checks": {
   "parts_sum_vs_book_daily": 0.0
  }
