@@ -81,7 +81,7 @@ Three runs, each over the 122 books combine read for v8 ("built from"), 4 in par
 - Read on 3 of the 15: **2 confirmed on 2016-2021 and not on 2022 to the last day** (092-01.e1.e1.e1, 074-01.b1.d2);
   011-01….b1.d1 confirmed on both. E1 (at least 4) and E2 (at least 13 confirmed on 2022-2026) are not decided on 3.
 - 2016-2021 alone: all 3 held stay confirmed: no held book leaves; the portfolio is today's. The frame then still
-  judges it, because books not held changed (3 of the 7 not held: confirmed → inconclusive or the reverse), and says
+  judges it, because books not held changed (2 of the 7 not held: confirmed → inconclusive), and says
   "does not help" (0.4672 not above 0.4672): the portfolio did not change. See "For the designer".
 - The old fold records hold no window before 2018 (folds B and C are 2018-2021); 092-01 (new data use) reads 2016-2021.
 
