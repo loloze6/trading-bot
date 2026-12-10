@@ -112,14 +112,14 @@ class Campaign:
         reg = {}
         for hid, h in self.hypotheses().items():
             tests = self.tests(hid)
-            status, redo, request, brief = h.get("status") or "open", None, h.get("information_request"), None
+            status, redo, request, brief = h.get("status") or "open", None, h.get("request"), None
             if status not in ("open", "untestable"):
                 status = "open"           # a file's status other than untestable is the writer's, not a verdict
             if tests:
                 last = tests[-1]
                 kind = last["plan"].get("kind")
                 if kind == "untestable":
-                    status, request = "untestable", last["plan"].get("information_request") or request
+                    status, request = "untestable", last["plan"].get("request") or request
                 elif kind == "pipeline":
                     status, brief = "awaiting the pipeline", last["plan"].get("brief")
                 elif last["challenge"]:
@@ -131,7 +131,7 @@ class Campaign:
                     status = "open"
             entry = {k: h.get(k) for k in ("id", "parent", "aspect", "statement", "if_true", "if_false", "test_kind",
                                            "source")}
-            entry.update({"status": status, "file": h["file"], "redo": redo, "information_request": request,
+            entry.update({"status": status, "file": h["file"], "redo": redo, "request": request,
                           "brief": brief,
                           "tests": [{"test": t["test"], "kind": t["plan"].get("kind"),
                                      "verdict": (t["reading"] or {}).get("verdict"),
@@ -385,7 +385,7 @@ def report(camp, lines, reason):
                 f"Not tested: {len(untested)} ({', '.join(untested) or 'none'}).", ""]
     out += ["## The information requests (`common/information.md`)", ""]
     reqs = [e for e in reg.values() if e["status"] == "untestable"]
-    out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['information_request']) if isinstance(e['information_request'], (dict, list)) else e['information_request']) or 'no request written'}" for e in reqs] or ["None."]
+    out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['request']) if isinstance(e['request'], (dict, list)) else e['request']) or 'no request written'}" for e in reqs] or ["None."]
     out += ["", "## The changes the judge found helpful (`common/change.md`), for the operator", ""]
     helps = [(e, t) for e in reg.values() for t in e["tests"] if t["judge"] == "helps"]
     out += [f"- {t['test']} ({e.get('aspect')}): {json.dumps((read(camp.plan_file(t['test'])) or {}).get('change'))}; "

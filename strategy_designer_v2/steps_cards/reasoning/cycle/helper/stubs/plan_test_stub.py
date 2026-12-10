@@ -8,7 +8,7 @@ body = {"comparison": {"spec": {"subject": "portfolio", "measure": "return", "sp
                                 "parts": "all", "test": "sign_across", "seed": 0}},
         "change": {"change": {"kind": "modify", "portfolio": None, "strategies": "all",
                               "modifier": {"name": "stub", "setting": 1}, "candidate": None}},
-        "pipeline": {"brief": f"a brief for {t}"}, "untestable": {"information_request": f"funding for {t}"}}
+        "pipeline": {"brief": f"a brief for {t}"}, "untestable": {"request": f"funding for {t}"}}
 put(ROOT / "plan_test" / f"{c}_run" / f"{t}.json",
     {"hypothesis": t, "expected": ["if true: ...", "if false: ..."], **body.get(plan["kind"], {}), **plan,
      "cost": COST})

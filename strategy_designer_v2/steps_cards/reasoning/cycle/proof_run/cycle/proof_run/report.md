@@ -59,4 +59,4 @@ Tested: 5 of 10 (market, regime, judge, portfolio, execution). Not tested: 5 (da
 | judge | 2 | 0.20 | 0.1 |
 | read_test | 6 | 0.60 | 0.2 |
 | challenge | 6 | 0.60 | 0.2 |
-| all | 26 | 2.60 | 0.8 |
+| all | 26 | 2.60 | 0.9 |

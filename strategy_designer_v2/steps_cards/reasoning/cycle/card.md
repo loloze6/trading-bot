@@ -25,7 +25,7 @@ A hypothesis can be tested more than once (its challenge reopened it, or its ver
 has the id `H001`; test k has the id `H001.k`.** Every file of a test is named by the test id, in the step's folder
 (`plan_test/C_run/H001.2.json`, `comparison/C_run/H001.2.json`, ...). The plan of test k (k ≥ 2) is the redo the
 challenge of test k-1 named, copied by the cycle to `cycle/C_run/plans/H001.k.json`; with no redo named, `plan_test`
-writes it. (A proposal to the contracts: "Open" below.)
+writes it. (`../README.md`, the contracts.)
 
 ## The start
 The diagnosis, once per campaign: `diagnose.py --campaign C [--portfolio P]`, skipped when
@@ -143,13 +143,10 @@ Status: **met** with the stubs, 2026-12-10 (`validation/reading.md`): the 9 test
 8 turns, 26 calls and 2.60 USD predicted before it ran. Untested: the real steps (not built yet when this was built).
 
 ## Open (for the designer and the operator)
-- **The test id `H.k`** (a hypothesis tested again): the contracts name files by hypothesis only. Proposed: the agent
-  steps `read_test` and `challenge` (and `plan_test`, for a test with no redo) accept `--hypothesis H001.2`, read the
-  plan from `plan_test/C_run/H001.2.json` or `cycle/C_run/plans/H001.2.json`, and write `H001.2.json`.
-- **An `untestable` plan:** the contract's plan kinds are `comparison|change|pipeline`. Proposed: `plan_test` writes
-  kind `untestable` with `"information_request"` (`information.md`: the kind, the coins, the history, the hypothesis).
-- **The judge's helpful changes** are read as the judge file's `"verdict": "helps"` (`change.md` names the verdict,
-  not its key).
+Adopted in `../README.md` by the designer (2026-12-10, `892d324fe0e`), and followed here: the test id `H001.2` (every
+step accepts `--hypothesis H001.2`; a retest's plan is the challenge's redo, copied to `cycle/C_run/plans/`); the
+`untestable` plan with its information request under `request`; the judge's result `"verdict": "helps" | "does not
+help"` with `"decided_by"`. Still open:
 - **Hypotheses from the operator** (`source: operator`): no folder in the contracts; proposed
   `reasoning/cycle/C_run/operator/H0xx.json`, read into the register like the others (not built).
 
