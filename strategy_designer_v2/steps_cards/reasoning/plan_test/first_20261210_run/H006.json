@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H006",
+  "kind": "rule",
+  "rule": {
+    "what": "The coin factors in sizing.md are today estimated once, on the history the scale was set on. In the replayed rule, each coin's factor is re-estimated at every rebalance with the same formula, but only on the trailing N days known at the previous close. That is the 'recent window' of the hypothesis, rolled forward so no factor ever uses the days it then sizes. N is a length, so it is read on a band fixed now: 243, 365 and 548 days (2/3, 1 and 3/2 of 365). The correlation factor is kept. The max drawdown factor (the size) is recomputed from each replay's own worst fall, as in the judge's frame. Strategies, signals and costs are unchanged.",
+    "replay": "Replay the live portfolio trading-bot/portfolios/v8_24coins/portfolio.json on its held strategies' existing daily records, all coins, all years. Run today's fixed coin factors side by side with the rolling factors at each of the three N. For each replay, report five things. (a) Fall 1: its dates and depth, plus the depths of the five deepest falls. (b) The share of fall 1's losses from FIL, DOT, SHIB and GRT together, with the same share coin by coin. (c) Those four coins' share of gross positions (the sum of absolute position sizes) over the days of fall 1. (d) The ratio (b)/(c). (e) The portfolio's Calmar on all years and on the judge part (from 2022-01-01), together with the worst fall at the factors and the return at the accepted fall. Fall 1 is identified separately in each replay, because a different sizing can move it."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Two conditions must both hold. First, under today's factors the four coins' ratio (share of fall-1 losses \u00f7 share of gross positions over fall 1) is above 2. Second, at every N in {243, 365, 548}, the rolling-factor replay satisfies all three of the following: that ratio is at or below 2; the judge-part Calmar (from 2022-01-01) is higher than today's; and the worst fall at the factors is not higher than today's.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Any one of three results: (i) under today's factors the four coins' ratio over fall 1 is at or below 2, so the premise is absent; (ii) at every N in {243, 365, 548} the rolling-factor replay leaves the ratio above 2; (iii) at every N in {243, 365, 548} the rolling-factor replay's judge-part Calmar is not higher than today's.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Examples: the ratio falls to 2 or below at some N but not all; or the judge-part Calmar rises at some N but not all.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames how the sizing is set (the coin factors), not what trades. So the cheapest test that separates if_true from if_false is the same records replayed under a changed sizing rule, side by side with today's. It reads exactly the two quantities both outcomes name: the four coins' fall-1 loss share against their position share, and the return per unit of fall. The factors roll on trailing data only and the Calmar is judged from 2022, so the re-estimation never sees the bleed it is scored on. The window length is read on its band (P5). Fall 1 is a single episode (P6), so a supported result rests on one case. The Calmar on the judge part, read at all three window lengths, is what keeps the verdict from resting on that fall alone.",
+  "cost": 0.0942,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "ce8f5e0a0215",
+    "seconds": 22.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

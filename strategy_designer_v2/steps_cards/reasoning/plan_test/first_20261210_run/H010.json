@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H010",
+  "kind": "rule",
+  "rule": {
+    "what": "Step 5's admission bar is applied unchanged (same measure, same threshold, same pass rule per fold) to only the folds that start on or after 2022-01-01, in place of the pooled 2016-2026 folds. Nothing in the bar is re-tuned. As a control, the same unchanged bar is also applied to only the folds before 2022-01-01.",
+    "replay": "For each of the 15 strategies held in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json), take its existing step 5 fold results and re-read them under three rules, side by side: today's rule (all folds pooled), the from-2022 rule (only folds from 2022-01-01) and the pre-2022 control (only folds before 2022-01-01). Report one row per strategy with pass or fail under each rule and the bar's measure under each rule. Also report the count of folds behind each cell, the count of failures, and which strategies fail. No backtest is rerun."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "At least 3 of the 15 held strategies fail the bar under the from-2022 rule while passing it under today's pooled rule, AND at least 2/3 of those failing strategies (rounded up) pass the bar under the pre-2022 control.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "At most 1 of the 15 held strategies fails the bar under the from-2022 rule.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Exactly 2 of the 15 fail under the from-2022 rule; OR at least 3 fail under the from-2022 rule but fewer than 2/3 of them (rounded up) pass under the pre-2022 control.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames how step 5 decides: it pools 2016-2026 into one block. The test that separates the two outcomes is therefore that decision rule replayed on the existing fold results. The quantity that separates if_true from if_false is the count of the 15 held strategies that fail the unchanged bar on folds from 2022: 3 or more against at most 1. The pre-2022 control checks the statement's own claim that the effect was strong before and is absent since. Without it, a strategy that fails both halves would only show that a shorter sample cannot pass the bar, not that the effect expired. This is the cheapest test: it re-reads existing fold results, sets no new threshold, and needs no backtest or change. If E1 holds, removing the failing strategies would be a separate remove change, sent to the judge.",
+  "cost": 0.0804,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "e9b25d37aaad",
+    "seconds": 15.9,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -10,3 +10,6 @@
 | 6 | H011 | data drawn | comparison | rejected, keep | 0.39 |
 | 7 | H012 | information | comparison | open, keep | 1.71 |
 | 8 | H019 | portfolio | comparison | supported, keep | 0.39 |
+| 9 | H006 | sizing | rule | awaiting the operator | 0.09 |
+| 10 | H010 | test | rule | awaiting the operator | 0.08 |
+| 11 | H013 | ideas | pipeline | awaiting the pipeline | 0.08 |

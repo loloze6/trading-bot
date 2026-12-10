@@ -1,0 +1,12 @@
+{
+ "id": "H027",
+ "parent": "H001",
+ "aspect": "execution",
+ "statement": "The exits of 018-05.b1 and 067-02.b1.b1.d3 long keep more of the move than a random entry in rising windows but less in falling windows, so their exit does not adapt to falling markets and gives back the move there.",
+ "if_true": "Trades, measure share kept, split by market and period (from 2022), for these two long members, against a random entry: the difference is negative in down windows and zero or positive in up windows, in both periods, with the down-window deficit larger for trades held 6 or more bars than for 1 to 2 bars.",
+ "if_false": "Same comparison: the down-window difference is not negative in the period from 2022, or the deficit is no larger for longer-held trades, so their down-window shortfall comes from entry or window rather than the exit.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H001.2.json: tables.all rows: 018-05.b1 long, down difference −0.0867 vs up +0.0664; 067-02.b1.b1.d3 long, down difference −0.4838 vs up +0.0136",
+ "source": "reading",
+ "status": "open"
+}

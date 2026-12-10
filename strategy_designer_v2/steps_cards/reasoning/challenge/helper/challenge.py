@@ -45,9 +45,12 @@ def inputs(root, campaign, h):
     """The four files of hypothesis h, as {name: (path, text or None)}. The hypothesis, the plan and the reading must
     exist; the result is absent for a `pipeline` plan (not run by the cycle)."""
     run = f"{campaign}_run"
-    hyp = next((p for p in (root / "diagnosis" / run / "hypotheses" / f"{h}.json",
-                            root / "read_test" / run / "hypotheses" / f"{h}.json") if p.exists()), None)
-    plan, read = root / "plan_test" / run / f"{h}.json", root / "read_test" / run / f"{h}.json"
+    base = h.split(".")[0]                       # a retest H001.2 tests hypothesis H001 (reasoning/README.md, a test id)
+    hyp = next((p for p in (root / "diagnosis" / run / "hypotheses" / f"{base}.json",
+                            root / "read_test" / run / "hypotheses" / f"{base}.json") if p.exists()), None)
+    plan = next((p for p in (root / "plan_test" / run / f"{h}.json", root / "cycle" / run / "plans" / f"{h}.json")
+                 if p.exists()), root / "plan_test" / run / f"{h}.json")   # a retest's plan: the cycle's copy of the redo
+    read = root / "read_test" / run / f"{h}.json"
     missing = [n for n, p in (("hypothesis", hyp), ("plan", plan), ("reading", read)) if p is None or not p.exists()]
     if missing:
         sys.exit(f"challenge: {h} of campaign {campaign}: no {', '.join(missing)} file under {root}")

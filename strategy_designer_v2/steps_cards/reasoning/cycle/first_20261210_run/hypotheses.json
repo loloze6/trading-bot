@@ -10,32 +10,7 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/first_20261210_run/hypotheses/H001.json",
-    "redo": {
-      "kind": "comparison",
-      "spec": {
-        "subject": "trades",
-        "portfolio": null,
-        "measure": "kept",
-        "split": [
-          "market",
-          "strategy"
-        ],
-        "filter": {
-          "coins": "all",
-          "sides": "long"
-        },
-        "baseline": "random_entry",
-        "parts": "all",
-        "period_split": "2022-01-01",
-        "test": "sign_across",
-        "seed": 0
-      },
-      "expected": [
-        "In market = down, 7 or fewer of the 13 long strategies keep a lower share than the random entry, or the sign-test p is 0.05 or more: the shortfall is not general across strategies, so the support fails (rejected or open).",
-        "In market = down, at least 10 of the 13 long strategies keep a lower share than the random entry, with p under 0.05, and fewer do so in market = up: the support stands.",
-        "Any other count: open."
-      ]
-    },
+    "redo": null,
     "request": null,
     "brief": null,
     "rule": null,
@@ -47,6 +22,15 @@
         "outcome_met": "E1",
         "reading": "Deficit = random \u2212 trades = \u2212difference. E1 met: D6 = 1.024 > 0; clustered t \u22122.2466 on 640 clusters gives p \u2248 0.025 < 0.05; D12 = (6004\u00d7(\u22120.5035) + 1923\u00d72.2109)/7927 = 0.155, and 1.024 \u2265 2\u00d70.155 = 0.310. E2 not met: D6 1.024 > D12 0.155. E3 not met, because E1 is met.\n\nWhat the result shows: in down windows from 2022, long trades held 6 or more bars (2791 trades, 6 strategies, 640 clusters) keep 1.02 less of their best close than a random entry. 5 of 6 strategies fall below random there. Trades of 1 to 2 bars barely fall below it.\n\nWhat it does not show:\n- The deficit does not rise steadily with time held. 2-bar trades have the largest deficit (2.21, t \u22126.95), and 3\u20135 bar trades sit at 1.01.\n- The 2-bar and 3\u20135 bar deficits are the same in up windows (2.20 and 1.07). Only the 6+ bar cell turns with the market: +2.13 in up windows against \u22121.02 in down windows.\n- 018-05.b1 holds 1818 of the 2791 trades. 001-01.a1.c1 is an exception: its long-held down trades keep 0.56 more than random, and its down-window shortfall sits in its 1-bar trades (\u221247.27).\n- The member rows do not match the test cells. Trade-weighting the rows gives \u22120.50 for down 6+ (test \u22121.02), \u22126.62 for down 1 bar (test +0.50) and \u22120.06 for up 6+ (test +2.13). The ratio measure has extreme member values, so the aggregation should be checked.\n- One period and one split. The test does not cover the period before 2022, the exit rule, or episodes counted separately.",
         "decision": "reopen",
+        "judge": null
+      },
+      {
+        "test": "H001.2",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "1",
+        "reading": "Outcome 1: met. In down windows, 4 of 13 long strategies keep a lower share than the random entry: 001-01.a1.c1 (\u22120.204), 018-05.b1 (\u22120.087), 032-01 (\u22120.174) and 067-02 (\u22120.484). 4 \u2264 7, and the rule's 'or' needs only this condition. A sign test of 4 against 9 gives a two-sided p of about 0.27. The table's per-strategy p of 1.0 has one member each, so it does not test the group. Outcome 2: not met, because 4 < 10. Outcome 3: not met, because outcome 1 holds.\n\nWhat the result shows: the down-window shortfall in share kept is not general. Nine of 13 long members keep more than random, by +0.107 to +0.707. Their random baselines are the more negative ones (\u22120.18 to \u22120.58), against \u22120.09 to \u22120.15 for the four that fall short. In up windows, 6 of 13 fall short of random. Trades per member run from 162 to 3284; episodes run from 81 to 385.\n\nVerdict: open, not rejected. The plan says only 'rejected or open'. The table returned covers the whole history ('all'), not the period from 2022 that the statement names. It also has no split by bars held, which the statement's if_true needs. So the claim from 2022 is neither shown nor refuted.\n\nNot tested: the split before and after 2022, and the split by holding length. The checks show 298 trades without a price bar and 29 strategy-coins without diagnostics.",
+        "decision": null,
         "judge": null
       }
     ],
@@ -196,15 +180,28 @@
     "if_false": "Replayed sizing: those four coins' share of fall 1 losses stays above twice their share of positions and return per unit of fall does not rise (the excess is not a sizing error).",
     "test_kind": "rule",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/first_20261210_run/hypotheses/H006.json",
     "redo": null,
     "request": null,
     "brief": null,
-    "rule": null,
-    "tests": [],
-    "next_test": "H006",
-    "next_kind": "rule"
+    "rule": {
+      "what": "The coin factors in sizing.md are today estimated once, on the history the scale was set on. In the replayed rule, each coin's factor is re-estimated at every rebalance with the same formula, but only on the trailing N days known at the previous close. That is the 'recent window' of the hypothesis, rolled forward so no factor ever uses the days it then sizes. N is a length, so it is read on a band fixed now: 243, 365 and 548 days (2/3, 1 and 3/2 of 365). The correlation factor is kept. The max drawdown factor (the size) is recomputed from each replay's own worst fall, as in the judge's frame. Strategies, signals and costs are unchanged.",
+      "replay": "Replay the live portfolio trading-bot/portfolios/v8_24coins/portfolio.json on its held strategies' existing daily records, all coins, all years. Run today's fixed coin factors side by side with the rolling factors at each of the three N. For each replay, report five things. (a) Fall 1: its dates and depth, plus the depths of the five deepest falls. (b) The share of fall 1's losses from FIL, DOT, SHIB and GRT together, with the same share coin by coin. (c) Those four coins' share of gross positions (the sum of absolute position sizes) over the days of fall 1. (d) The ratio (b)/(c). (e) The portfolio's Calmar on all years and on the judge part (from 2022-01-01), together with the worst fall at the factors and the return at the accepted fall. Fall 1 is identified separately in each replay, because a different sizing can move it."
+    },
+    "tests": [
+      {
+        "test": "H006",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H007",
@@ -306,15 +303,28 @@
     "if_false": "Replayed step 5 on folds from 2022: no more than 1 of the 15 strategies fails.",
     "test_kind": "rule",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/first_20261210_run/hypotheses/H010.json",
     "redo": null,
     "request": null,
     "brief": null,
-    "rule": null,
-    "tests": [],
-    "next_test": "H010",
-    "next_kind": "rule"
+    "rule": {
+      "what": "Step 5's admission bar is applied unchanged (same measure, same threshold, same pass rule per fold) to only the folds that start on or after 2022-01-01, in place of the pooled 2016-2026 folds. Nothing in the bar is re-tuned. As a control, the same unchanged bar is also applied to only the folds before 2022-01-01.",
+      "replay": "For each of the 15 strategies held in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json), take its existing step 5 fold results and re-read them under three rules, side by side: today's rule (all folds pooled), the from-2022 rule (only folds from 2022-01-01) and the pre-2022 control (only folds before 2022-01-01). Report one row per strategy with pass or fail under each rule and the bar's measure under each rule. Also report the count of folds behind each cell, the count of failures, and which strategies fail. No backtest is rerun."
+    },
+    "tests": [
+      {
+        "test": "H010",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H011",
@@ -383,15 +393,31 @@
     "if_false": "No short idea passes steps 5 and 6, or once admitted the portfolio's down-window result from 2022 does not rise.",
     "test_kind": "pipeline",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the pipeline",
     "file": "diagnosis/first_20261210_run/hypotheses/H013.json",
     "redo": null,
     "request": null,
-    "brief": null,
+    "brief": {
+      "theory": "When the crypto market as a whole is falling, the coins that have been weakest keep falling for days to weeks. Holders sell into the decline and buyers wait, so the loser keeps losing until selling is exhausted. Selling those coins short while the broad market falls earns money exactly when holding the market loses it. The idea is wrong if short positions taken during broad declines earn no more than shorts taken at random times on the same coins. It is also wrong if their gains come from a single crash, such as the 2022 collapse, and are absent in the other falling periods before and after it.",
+      "instruments": "the coins with a long price history, each traded on its own",
+      "bar": "daily",
+      "period": "from 2016, choosing on the years before 2022 and judging on the years from 2022",
+      "side": "short"
+    },
     "rule": null,
-    "tests": [],
-    "next_test": "H013",
-    "next_kind": "pipeline"
+    "tests": [
+      {
+        "test": "H013",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H014",
@@ -648,6 +674,25 @@
     "rule": null,
     "tests": [],
     "next_test": "H026",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H027",
+    "parent": "H001",
+    "aspect": "execution",
+    "statement": "The exits of 018-05.b1 and 067-02.b1.b1.d3 long keep more of the move than a random entry in rising windows but less in falling windows, so their exit does not adapt to falling markets and gives back the move there.",
+    "if_true": "Trades, measure share kept, split by market and period (from 2022), for these two long members, against a random entry: the difference is negative in down windows and zero or positive in up windows, in both periods, with the down-window deficit larger for trades held 6 or more bars than for 1 to 2 bars.",
+    "if_false": "Same comparison: the down-window difference is not negative in the period from 2022, or the deficit is no larger for longer-held trades, so their down-window shortfall comes from entry or window rather than the exit.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H027.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H027",
     "next_kind": "comparison"
   }
 ]

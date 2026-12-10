@@ -117,3 +117,17 @@ def test_run_stops_after_two_unreadable_answers(tmp_path):
     with pytest.raises(SystemExit):
         c.run("exercise", "H006", root=FIX, out_root=tmp_path, call=lambda m, s, r: ("nothing", 0.1))
     assert (tmp_path / "exercise_run" / "H006.unreadable_2.txt").exists()
+
+
+def test_a_retest_reads_its_hypothesis_and_the_cycles_plan(tmp_path):
+    """A test id H001.2: the hypothesis is H001's; the plan is the cycle's copy of the redo (reasoning/README.md)."""
+    import json as _json
+    run = tmp_path / "diagnosis" / "c_run" / "hypotheses"; run.mkdir(parents=True)
+    (run / "H001.json").write_text(_json.dumps({"id": "H001"}))
+    plans = tmp_path / "cycle" / "c_run" / "plans"; plans.mkdir(parents=True)
+    (plans / "H001.2.json").write_text(_json.dumps({"kind": "comparison"}))
+    rt = tmp_path / "read_test" / "c_run"; rt.mkdir(parents=True)
+    (rt / "H001.2.json").write_text(_json.dumps({"verdict": "open"}))
+    files = c.inputs(tmp_path, "c", "H001.2")
+    assert files["hypothesis"][0].name == "H001.json" and files["plan"][0] == plans / "H001.2.json"
+    assert files["result"][0] == tmp_path / "comparison" / "c_run" / "H001.2.json"

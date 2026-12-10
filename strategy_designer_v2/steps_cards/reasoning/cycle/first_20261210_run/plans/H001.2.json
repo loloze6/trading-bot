@@ -1,0 +1,29 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "kept",
+    "split": [
+      "market",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "In market = down, 7 or fewer of the 13 long strategies keep a lower share than the random entry, or the sign-test p is 0.05 or more: the shortfall is not general across strategies, so the support fails (rejected or open).",
+    "In market = down, at least 10 of the 13 long strategies keep a lower share than the random entry, with p under 0.05, and fewer do so in market = up: the support stands.",
+    "Any other count: open."
+  ],
+  "hypothesis": "H001.2",
+  "redo_of": "H001",
+  "cost": 0.0
+}
