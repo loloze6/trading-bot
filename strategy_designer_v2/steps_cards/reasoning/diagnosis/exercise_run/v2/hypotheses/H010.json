@@ -1,0 +1,15 @@
+{
+ "id": "H010",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Every strategy reads only its own coin's past. None can see that the whole market is falling, so long forecasts stay on while all coins fall together.",
+ "if_true": "Build and run a component that lowers held long forecasts when the coins' equal-weight index is falling, through steps 1 to 7. Compared with the portfolio without it, it cuts the worst fall per unit of swing and raises return at the accepted fall, in down windows from 2022 and over all years.",
+ "if_false": "With the component, return at the accepted fall is equal or lower. The market's direction adds nothing the coins' own bars do not already carry.",
+ "test_kind": "pipeline",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "by_source_of_return: every strategy reads its own coin's past only, 17 of 17",
+  "falls_by_strategy: fall 1, 24 coins and 12 of 15 strategies lost, market move -60 %"
+ ]
+}

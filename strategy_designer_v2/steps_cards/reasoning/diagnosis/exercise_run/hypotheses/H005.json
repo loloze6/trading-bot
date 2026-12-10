@@ -1,0 +1,16 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Strategies read only their own coin, so they cannot see a market-wide fall and keep buying coin-level setups while the whole market falls together.",
+ "if_true": "Subject: the portfolio. A component that lowers long forecasts when the coins' equal-weight index is in a falling trend, built and run through steps 1-7, raises the portfolio's return at the accepted fall (Calmar after rescaling) from 2022, judged on windows not used to set it.",
+ "if_false": "Same subject and judgement. The component does not raise Calmar after rescaling to the accepted fall, or raises it only at one setting and not across a band of settings.",
+ "test_kind": "pipeline",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: fall 2 on 23 coins, 11 strategies lost, market -35 %",
+  "falls_by_strategy: fall 1, 12 of 15 strategies lost",
+  "information catalogue: no strategy reads another coin or the market"
+ ]
+}

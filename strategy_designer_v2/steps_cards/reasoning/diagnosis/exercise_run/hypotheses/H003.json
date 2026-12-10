@@ -1,0 +1,15 @@
+{
+ "id": "H003",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "The exits of the long strategies give back the move in post-2022 down windows: entries still reach a better close than random, but fixed exits hold through the reversal and close below a random entry.",
+ "if_true": "Subject: long trades of 3 bars or more in down windows from 2022. Measure: share of the best close kept at the exit (sum of realised over sum of best close), per strategy-side, against a random entry. The strategy's kept share is below random's -7 % for a majority of strategy-sides whose best close beats random.",
+ "if_false": "Same subject, measure and baseline. For the strategy-sides whose best close beats random, the kept share is at or above random for a majority, so the shortfall comes from entries, not exits.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_best_gain: daily long 3+ bars down from 2022 best close 5.96 % vs 4.69 %, realised -1.04 % vs -0.86 %",
+  "trades_vs_random_kept: kept 23 % before vs 8 % from 2022"
+ ]
+}

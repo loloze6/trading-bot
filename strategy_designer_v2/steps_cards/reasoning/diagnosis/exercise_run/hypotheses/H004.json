@@ -1,0 +1,14 @@
+{
+ "id": "H004",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "Trades of one or two bars capture nothing: they exit before the move develops, and they carry the bulk of the trade count without return.",
+ "if_true": "Subject: trades of 1-2 bars, per strategy-side. Measure: realised against a random entry held the same bars. A majority of strategy-sides are at or below random (sign test across members not significant for above).",
+ "if_false": "Same subject, measure and baseline. A significant majority of strategy-sides realise above random on 1-2 bar trades (sign test p < 0.05), so the short trades carry an edge that costs do not erase.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: 47 % of trades last one bar; 1-2 bar trades sum -834 points vs +43,312 for 3+ bars"
+ ]
+}

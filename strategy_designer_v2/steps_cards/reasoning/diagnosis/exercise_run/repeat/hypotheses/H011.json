@@ -1,0 +1,16 @@
+{
+ "id": "H011",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Each strategy reads only its own coin, so it keeps buying a coin whose own chart looks fine while the whole market is falling; a market-level reading (the coins' equal-weight index or BTC's trend) would lower long forecasts in market-wide falls.",
+ "if_true": "A component that lowers long forecasts when the coins' index is in a falling regime raises the portfolio's return at the accepted fall from 2022, over a band of settings. The long trades' realised loss against random in down windows from 2022 shrinks.",
+ "if_false": "Across the band of settings the component leaves the return at the accepted fall unchanged or lower, because it cuts the falling-market days where the portfolio still earns +3.9 bps against -0.4 for holding.",
+ "test_kind": "pipeline",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "information catalogue: a strategy cannot read another coin, the market's average or BTC's trend",
+  "falls_by_strategy: all 5 falls 62 % of days in a falling market against 34 % of all days",
+  "market_regime: falling from 2022 portfolio +3.9 against holding -0.4 bps"
+ ]
+}
