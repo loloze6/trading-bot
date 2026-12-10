@@ -32,8 +32,10 @@ conclusion checked against every trading principle, and a decision: `reopen` whe
 named test could reverse the verdict, else `keep`.** Standard practice: the **red team** of a decision review, with the
 discipline of **pre-registration**: a doubt counts only when it names the test that would settle it and what that test
 would have to show.
-- `reopen` is never vague: every reopen carries its **redo**, a comparison specification or a change in the exact
-  vocabulary of `comparison.md` / `change.md`, with the outcome that would reverse the verdict.
+- `reopen` is never vague: every reopen carries its **redo**, a comparison specification, a change or a replay spec in
+  the exact vocabulary of `comparison.md` / `change.md` / `replay.md` (the cheapest that settles it, in that order),
+  with the outcome that would reverse the verdict. A replay's result (its decisions, its check, the judge's rows) is
+  challenged like any other.
 - `keep` does not mean the verdict is certain; it means no named test is likely to reverse it. A different question the
   result raises is a new hypothesis (the reader's job), not a reason to reopen this one.
 - A rejection is reopened only if the redo could make the hypothesis pass; a support only if the redo could make it
@@ -53,8 +55,9 @@ would have to show.
   empty when none.
   - For: what trading practice the verdict contradicts. Used by: the operator (the principles are theirs). Without it:
     a known error is repeated.
-- **`redo`**: null for `keep`; for `reopen`, `{"kind": "comparison", "spec": {...}, "expected": [...]}` or `{"kind":
-  "change", "change": {...}, "expected": [...]}`: the plan_test shape, `expected` saying which outcome reverses the
+- **`redo`**: null for `keep`; for `reopen`, `{"kind": "comparison", "spec": {...}, "expected": [...]}`, `{"kind":
+  "change", "change": {...}, "expected": [...]}` or `{"kind": "replay", "replay": {...}, "expected": [...]}` (checked by
+  plan_test's own spec check): the plan_test shape, `expected` saying which outcome reverses the
   verdict and which confirms it.
   - For: the test that settles the doubt. Used by: the cycle (the reopened hypothesis's next plan). Without it: a doubt
     nobody can act on.
@@ -91,7 +94,7 @@ the earlier one). INDEX.md: one line per file: id, decision, principles named, r
 ## 8. Quality criteria
 1. The right decision: reopen when one named test could reverse the verdict, keep otherwise.
 2. The right reason: the checklist item and the principle that carry the decision are named.
-3. A redo that settles it: in the vocabulary, runnable by `comparison/` or `judge/`, its reversing outcome stated.
+3. A redo that settles it: in the vocabulary, runnable by `comparison/`, `judge/` or `replay/`, its reversing outcome stated.
 4. No vague doubt: a reopen without a test is a fault; a keep is not weakened by listing limits.
 
 ## 9. Fixed inputs (the exercise)

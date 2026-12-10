@@ -17,7 +17,7 @@ the line.
 |---|---|
 | the hypothesis (`../../common/hypothesis.md`) | `diagnosis/C_run/hypotheses/H.json`, or `read_test/C_run/hypotheses/H.json` for a child |
 | its plan: the test and its expected outcomes `[{"id", "rule", "verdict"}]` | `plan_test/C_run/H.json`; for a retest (`H001.2`, `../README.md`, "a test id"), `cycle/C_run/plans/H001.2.json` |
-| its result | `comparison/C_run/H.json` (plan kind `comparison`, `../../common/comparison.md`) or `judge/C_run/H.json` (kind `change`, `../../common/change.md`) |
+| its result | `comparison/C_run/H.json` (plan kind `comparison`, `../../common/comparison.md`), `judge/C_run/H.json` (kind `change`, `../../common/change.md`) or `replay/C_run/H.json` (kind `replay`, `../../common/replay.md`: its decisions today and replayed, its check that today is reproduced, the judge's rows, its verdict) |
 | the campaign's other hypotheses (id, aspect, statement, status) | the hypothesis files of `diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/` |
 | the definitions | `../../common/hypothesis.md`, `../../common/trading_principles.md` |
 H is a test id: the hypothesis's own id (`H001`) or a retest (`H001.2`, the hypothesis `H001`). A `pipeline` plan (not

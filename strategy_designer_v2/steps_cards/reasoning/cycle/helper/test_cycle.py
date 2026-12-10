@@ -52,13 +52,18 @@ def test_choose_cheapest_kind_then_oldest():
     assert C.choose(reg) is None
 
 
-def test_choose_rule_costs_as_pipeline():
-    reg = {e["id"]: e for e in [entry(1, "judge", "pipeline"), entry(2, "judge", "rule"), entry(3, "judge", "change")]}
-    assert C.choose(reg)["id"] == "H003"                                 # change before rule and pipeline
+def test_choose_replay_after_change_before_pipeline():
+    """The cheapest test first (reasoning_cycle.md): comparison, change, replay (a hypothesis's test_kind `rule`), then
+    pipeline."""
+    reg = {e["id"]: e for e in [entry(1, "judge", "pipeline"), entry(2, "judge", "rule"), entry(3, "judge", "change"),
+                                entry(4, "judge", "replay")]}
+    assert C.choose(reg)["id"] == "H003"
     del reg["H003"]
-    assert C.choose(reg)["id"] == "H001"                                 # rule and pipeline equal: the oldest
-    del reg["H001"]
-    assert C.choose(reg)["id"] == "H002"
+    assert C.choose(reg)["id"] == "H002"                                 # replay (or rule) before pipeline, then the oldest
+    del reg["H002"]
+    assert C.choose(reg)["id"] == "H004"
+    del reg["H004"]
+    assert C.choose(reg)["id"] == "H001"
 
 
 def test_choose_reopened_comes_back_with_its_redo(tmp_path):
@@ -121,18 +126,90 @@ def test_budget_and_resume(tmp_path):
     assert "| 1 | H001 | market | comparison | supported, keep | 0.40 |" in index   # the turn's USD across both calls
 
 
-# 4b. A rule plan is the operator's: reported, not run
-def test_rule_plan_awaits_the_operator(tmp_path):
-    camp = campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule"), hyp(2, "market", "comparison")]})
-    reason, _ = C.Cycle(camp).run()
-    assert reason == "no open hypothesis remains"
-    assert calls(tmp_path) == ["diagnosis t", "plan_test H002", "comparison H002", "read_test H002",
-                               "challenge H002", "plan_test H001"]
-    assert camp.register()["H001"]["status"] == "awaiting the operator"
+# 4b. A replay plan is run by the replay frame, then read and challenged; a part not built yet waits, not an error
+FRAME = C.SCRIPTS["replay"]
+STUB_PART = """def replay(spec, settings):
+    return {"inputs": "held only", "check": {"today_reproduced": True},
+            "by_setting": {str(s): {"decisions": [{"strategy": "a", "today": "in", "replayed": "in"}]} for s in settings}}
+"""
+REPLAY = {"kind": "replay", "rule": "a rule replayed",
+          "replay": {"part": "admission", "portfolio": None, "setting": {"bar": "stub"}, "band_on": None,
+                     "setting_kind": "none", "chosen_on": ["2016-01-01", "2021-12-31"]}}
+
+
+def frame_with(tmp_path, parts):
+    """The real replay frame, run from a folder of the test with its own parts/ (stub parts, never the frame's)."""
+    d = tmp_path / "replay_frame"
+    (d / "parts").mkdir(parents=True, exist_ok=True)
+    for name, text in parts.items():
+        (d / "parts" / f"{name}.py").write_text(text)
+    (d / "replay_stub.py").write_text(f"""import importlib.util, os, sys
+from pathlib import Path
+out = sys.argv[sys.argv.index("--out") + 1]
+with open(Path(os.environ["REASONING_ROOT"]) / "calls.log", "a") as fh:
+    fh.write(f"replay {{Path(out).name[:-5]}}\\n")
+spec = importlib.util.spec_from_file_location("replay_frame", r"{FRAME}")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+m.HERE = Path(__file__).resolve().parent
+m.main()
+""")
+    return {"replay": d / "replay_stub.py"}
+
+
+def replay_campaign(tmp_path, fixture, parts):
+    (tmp_path / "fixture.json").write_text(json.dumps(fixture))
+    return C.Campaign("t", root=tmp_path, scripts=dict(STUBS, **frame_with(tmp_path, parts)), python=sys.executable)
+
+
+def test_a_replay_plan_is_run_read_and_challenged(tmp_path):
+    camp = replay_campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule")], "plans": {"H001": REPLAY}},
+                           {"admission": STUB_PART})
+    reason, code = C.Cycle(camp).run()
+    assert (reason, code) == ("no open hypothesis remains", 0)
+    assert calls(tmp_path) == ["diagnosis t", "plan_test H001", "replay H001", "read_test H001", "challenge H001"]
+    given = json.loads((camp.dir / "inputs" / "H001.json").read_text())
+    assert given == REPLAY["replay"]                                    # the plan's spec, as the frame reads it
+    result = json.loads((tmp_path / "replay" / "t_run" / "H001.json").read_text())
+    assert result["verdict"] == "no change" and result["check"] == {"today_reproduced": True}
+    e = camp.register()["H001"]
+    assert e["status"] == "supported" and e["tests"][0]["judge"] == "no change"
     report = (camp.dir / "report.md").read_text()
-    assert "## Rule changes proposed" in report and "- H001 (judge): a rule change for H001" in report
-    assert "| judge | 0 | not tested: H001 awaiting the operator;" in report
-    assert "| 1 | H002 |" in (camp.dir / "INDEX.md").read_text() and "| 2 | H001 | judge | rule | awaiting the operator |" in (camp.dir / "INDEX.md").read_text()
+    assert "## The rules replayed" in report and "the operator's to adopt" in report
+    assert "- H001 (judge): " in report and "replay no change" in report
+
+
+def test_a_replay_whose_part_is_not_built_waits_then_runs(tmp_path):
+    camp = replay_campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule"), hyp(2, "market", "comparison")],
+                                      "plans": {"H001": REPLAY}}, {})
+    reason, code = C.Cycle(camp).run()
+    assert (reason, code) == ("no open hypothesis remains", 0)        # listed, not an error
+    assert "read_test H001" not in calls(tmp_path)
+    assert camp.register()["H001"]["status"] == "awaiting the part"
+    lines = [json.loads(l) for l in (camp.dir / "journal.jsonl").read_text().splitlines()]
+    assert any(l["step"] == "replay" and l["action"].startswith("not run: replay: the part admission is not built yet")
+               for l in lines)
+    assert "| H001 | judge | replay | awaiting the part |" in (camp.dir / "INDEX.md").read_text()
+    report = (camp.dir / "report.md").read_text()
+    assert "## The replays waiting for their part" in report and "- H001 (judge): part admission" in report
+    assert "| judge | 0 | not tested: H001 awaiting the part; next: the replay's part to build |" in report
+    (tmp_path / "replay_frame" / "parts" / "admission.py").write_text(STUB_PART)     # the part is built
+    assert camp.register()["H001"]["status"] == "open"
+    C.Cycle(camp).run()
+    assert calls(tmp_path)[-3:] == ["replay H001", "read_test H001", "challenge H001"]
+    assert calls(tmp_path).count("plan_test H001") == 1                 # the same test, not planned again
+
+
+def test_a_rule_planned_in_words_is_planned_again_as_a_replay(tmp_path):
+    """A plan of kind `rule` (before 2026-12-10, never run) is a finished test without a verdict: the hypothesis's next
+    test is planned again, and runs."""
+    camp = replay_campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule")],
+                                      "plans": {"H001": {"kind": "rule", "rule": {"what": "w", "replay": "r"}},
+                                                "H001.2": REPLAY}}, {"admission": STUB_PART})
+    C.Cycle(camp).run()
+    assert calls(tmp_path) == ["diagnosis t", "plan_test H001", "plan_test H001.2", "replay H001.2", "read_test H001.2",
+                               "challenge H001.2"]
+    assert camp.register()["H001"]["status"] == "supported"
 
 
 # 4. A pipeline plan and an untestable plan are reported, not run
