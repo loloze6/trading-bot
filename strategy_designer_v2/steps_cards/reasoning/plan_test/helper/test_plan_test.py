@@ -108,9 +108,11 @@ def test_the_request_holds_the_hypothesis_modifiers_and_catalogue_and_the_system
     assert "{{" not in s and "sign_across" in s and "P5" in s and "The judge" in s
 
 
-def test_a_replay_plan_is_a_spec_the_frame_can_run():
+def test_a_replay_plan_is_a_spec_the_frame_can_run(monkeypatch, tmp_path):
     """A rule of the workflow is tested by a replay (common/replay.md): the spec's keys, checked by the frame's rules; the
-    band's value read in its unit; an old `rule` answer read as a replay; a kind with no band has no band_on."""
+    band's value read in its unit; an old `rule` answer read as a replay; a kind with no band has no band_on.
+    The parts are taken as not built (an empty parts folder), so the names are free whatever is built."""
+    monkeypatch.setattr(p, "parts_dir", lambda: tmp_path)
     plan, fixed = p.check({"kind": "Rules", "rule": " admission reads Sharpe ",
                            "replay": {"part": "Sizing", "setting": {"window_days": "365 days"}, "setting_kind": "length",
                                       "band_on": "window_days", "chosen_on": ["2016-01-01", "2021-12-31"]},
