@@ -1,0 +1,28 @@
+{
+ "hypothesis": "H005",
+ "kind": "change",
+ "change": {
+  "kind": "modify",
+  "portfolio": null,
+  "strategies": "all",
+  "modifier": {
+   "name": "own_results",
+   "setting": [
+    30,
+    45,
+    60,
+    90,
+    120,
+    180
+   ]
+  },
+  "candidate": null
+ },
+ "expected": [
+  "(1) a horizon: 60, 90, 120 and 180 all help, whatever 30 and 45 do",
+  "(2) a fit: at most one of 90, 120, 180 helps; the protection is dropped",
+  "(3) partial: two of 90, 120, 180 help; the per-strategy breakdown decides"
+ ],
+ "settings": "windows fixed before any reading, read as a curve, never to choose one; the same frame as H001; plus a per-strategy breakdown of the 60-day result",
+ "cost": 0.0
+}
