@@ -20,6 +20,11 @@ record's committed chart file (`chart_bars.csv.gz`, 04_backtest/card.md: the sam
 timestamp, close, forecast, position, value, and the regime columns when the bars held them), as text, unchanged. A
 measure that reads a column the chart file lacks fails there; the book is then not replayed, and the result says why.
 
+Rebuilt bars (`validation/step5_bars.md`): when the environment variable REPLAY_STEP5_BARS names a folder and it holds
+`<key>/<plan id>/` (a record step 4 wrote again, unchanged, on the book's plan: `run_backtest.py PLAN --out-root
+<folder>/<key>`), the book is read from that record in place of its committed one; its bars are then the record's own.
+A book with no rebuilt record is read as before. Today reproduced (below) proves each rebuilt record.
+
 Today reproduced (card rule 2): each book is run first on every window its record holds; its status must equal today's
 (its verdict folder's result.json). A book that does not reproduce is not replayed (listed, with both statuses); the
 check is false.
@@ -48,6 +53,7 @@ for _p in (COMMON, JUDGE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+BARS_ROOT = "REPLAY_STEP5_BARS"   # the environment variable naming the folder of rebuilt records (<key>/<plan id>/)
 MAKE_VERDICT = STEPS / "05_verification" / "helper" / "make_verdict.py"
 COMBINE_VERSIONS = STEPS / "orchestration" / "combine" / "portfolios"
 CONFIRMED = "confirmed"
@@ -79,8 +85,15 @@ def book(key):
     v = STEPS / "05_verification" / run / "verdicts" / pid
     text = (v / "verdict.md").read_text()
     path = lambda name: STEPS / re.search(rf"^{name}: `steps_cards/(.*?)`", text, re.M).group(1)
-    return {"key": key, "id": pid, "verdict": v, "plan": path("Plan"), "record": path("Record"),
+    return {"key": key, "id": pid, "verdict": v, "plan": path("Plan"), "record": rebuilt(key, pid) or path("Record"),
             "measure": v / "measure.py", "today": json.loads((v / "result.json").read_text())}
+
+
+def rebuilt(key, pid):
+    """The book's rebuilt record (REPLAY_STEP5_BARS/<key>/<plan id>, when it holds bars), else None."""
+    root = os.environ.get(BARS_ROOT)
+    r = Path(root) / key / pid if root else None
+    return r if r and any(r.glob("*/w*/bars.csv.gz")) else None
 
 
 # ---- the windows ---------------------------------------------------------------------------------------------------
