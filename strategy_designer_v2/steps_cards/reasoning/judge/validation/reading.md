@@ -1,6 +1,6 @@
 # judge: the proof's reading (2026-12-10, night build, branch `reasoning-judge`)
 
-What was run: `helper/judge.py` on the six change files of `changes/` (results in `results/`, one per file), and
+What was run: `helper/judge.py` on the six change files of `changes/` (results in `results/`, one per file, not committed by the repository's `.gitignore`; every number used is in the tables below), and
 `helper/test_judge.py`. The live file (v8, 24 coins, 15 strategies), 538 USD, accepted fall 40 %, judge part from
 2022-01-01. Venv from `trading-bot/requirements.txt` (pandas 2.3.3). The expected outcomes were committed before any
 proof ran (`../card.md`, "Done when"; commit `dd03bb1826b`).

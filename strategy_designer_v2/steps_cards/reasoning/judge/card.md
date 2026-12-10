@@ -73,7 +73,8 @@ reasoning/judge/
   helper/judge.py          the judge (CLI: VENV judge.py CHANGE.json --out RESULT.json)
   helper/modifiers.py      one function per modifier, its setting, its band, its "why it cannot leak"
   helper/test_judge.py     the fast tests on hand-made books
-  validation/changes/      the proofs' change files;  validation/results/ their results;  validation/reading.md
+  validation/changes/      the proofs' change files;  validation/reading.md their reading, with every number
+  validation/results/      their result files (not committed: `.gitignore`, `**/results/`; rebuilt in 10-30 s each)
   <campaign>_run/H001.json a campaign's results (written by the cycle, `../README.md`)
 ```
 
