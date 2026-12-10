@@ -49,10 +49,16 @@ import update as up  # noqa: E402
 
 KEYS = {"trend_mean": ("trend", "mean"), "trend_hold": ("trend", "hold"), "agitation_swing": ("agitation", "swing"),
         "agitation_year": ("agitation", "year"), "agitation_hold": ("agitation", "hold")}
+SETTINGS = {"trend_mean": "the trend's mean, in days (today 200); length",
+            "trend_hold": "the days a trend's side must hold to count, in days (today 20); length",
+            "agitation_swing": "the agitation's swing (std of one-day returns), in days (today 90); length",
+            "agitation_year": "the past swings the swing is ranked against, in days (today 365); length",
+            "agitation_hold": "the days the agitation's side must hold to count, in days (today 20); length"}
+assert set(SETTINGS) == set(KEYS)
 READ = ["coin", "window", "timestamp", "position", "value"]     # what the readers read of a chart file (lib.coin_days)
 REFUSAL = ("replay part regime: the setting {keys} is not one regime.py takes, so it cannot be replayed with the "
            "step's own code. regime.py's functions (coin_regime, bar_states) take a method's lengths in days "
-           "(" + ", ".join(KEYS) + "); the history a label needs (220 days for the trend, 475 for the agitation, "
+           "(" + ", ".join(SETTINGS) + "); the history a label needs (220 days for the trend, 475 for the agitation, "
            "history_bars) follows from them: every rolling window needs its full length before it gives a value. "
            "A shorter history alone (labelled days kept, the windows capped on a coin's first days) is a rule "
            "regime.py does not hold; it would take an argument such as a minimum history passed to the rolling "
@@ -63,7 +69,7 @@ REFUSAL = ("replay part regime: the setting {keys} is not one regime.py takes, s
 def method_of(setting):
     """The regime method with the setting's lengths (regime.py's own form: `standard_method` with its settings
     changed); refuses any key regime.py does not take."""
-    other = sorted(set(setting or {}) - set(KEYS))
+    other = sorted(set(setting or {}) - set(SETTINGS))
     if other:
         raise SystemExit(REFUSAL.format(keys=", ".join(map(repr, other))))
     m = R.standard_method()
