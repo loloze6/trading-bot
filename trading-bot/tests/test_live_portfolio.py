@@ -575,10 +575,11 @@ def test_records_are_written_as_they_decide_and_the_replay_proof_runs_during_the
     assert running and all(r["running"] and r["identical"] for r in running), [r for r in running if not r["identical"]]
     run.stop()
     final = {r: r.read_text().splitlines() for r in records}
-    from live.proof.portfolio_proof import _without_balances
+    from live.proof.portfolio_proof import _on_our_columns
     for r in records:                       # the stop changes nothing before the last bar written during the run
         n = len(mid[r]) - 1
-        assert _without_balances(final[r])[:n] == _without_balances(mid[r])[:n]
+        a, b = _on_our_columns(mid[r], final[r])
+        assert a[:n] == b[:n]
     stopped = p1_replay(run.run_dir, json.loads((run.run_dir / "portfolio.json").read_text()))
     assert all(not r["running"] and r["identical"] for r in stopped)
 
@@ -787,3 +788,21 @@ def test_a_daily_replay_proof_that_cannot_run_is_broken(tmp_path):
     doc = json.loads((run.run_dir / "alerts_proof.json").read_text())
     assert len(doc["broken"]) == 1 and doc["broken"][0].startswith("replay proof failed to run: FileNotFoundError")
     assert doc["error"] == doc["broken"][0] and doc["max_age_min"] == 1500
+
+
+def test_a_running_record_is_compared_on_the_columns_both_have():
+    """Found live (2026-12-10): the engine's end closes the position, and the closing lays a diagnostic column out
+    differently (one column where a running record has sub-columns); on a running session a column only one record
+    has is not compared, but the decision columns must be in both, and a different value is found. The balance
+    columns are never compared."""
+    from live.proof.portfolio_proof import _on_our_columns
+    head = "timestamp,close,forecast,postRebalance_current_allocation,postRebalance_total_value"
+    ours = [head + ",dbg.controls.passed,balances.USDT.free", "d1,10,0.5,0.2,1000,True,900", "d2,11,0.4,0.2,1001,True,800"]
+    theirs = [head + ",dbg,balances.USDT.free", "d1,10,0.5,0.2,1000,{},1000", "d2,11,0.4,0.2,1001,x,1000"]
+    a, b = _on_our_columns(ours, theirs)
+    assert a == b == [head, "d1,10,0.5,0.2,1000", "d2,11,0.4,0.2,1001"]
+    a, b = _on_our_columns(ours, [theirs[0], "d1,10,0.5,0.3,1000,{},1000", theirs[2]])
+    assert a != b                                                     # a decision differs: found
+    no_forecast = "timestamp,close,postRebalance_current_allocation,postRebalance_total_value,dbg"
+    a, b = _on_our_columns(ours, [no_forecast, "d1,10,0.2,1000,{}", "d2,11,0.2,1001,x"])
+    assert a[0] != b[0] and "<absent>" in b[0]                        # a decision column missing: found

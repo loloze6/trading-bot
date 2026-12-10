@@ -140,10 +140,13 @@ def p1_replay(run_dir, portfolio):
     byte. A `paper` or `live` session still running (no `stopped_utc` in session.json; its records are written as they
     decide, live_preparation/06_live.md, case 5; a session stopped before 2026-12-08 has none either and is read as
     running): every bar but the last, whose position only a stop closes (as the backtest's end closes it); the same
-    number of bars; and without the balance columns (`balances.*`, `postRebalance_balances.*`):
-    the record holds the account's balances by reference, so every row shows them as they are when the file is written
-    (the stopped record and the engine's both at their end; a running record now, the engine's after its closing).
-    They carry no decision: the same value on every row."""
+    number of bars; on the columns both records have, by name (`_on_our_columns`): the engine's end closes the
+    position, and a closing changes how the record's diagnostic columns are laid out (found live, 2026-12-10: its
+    `debug_approve_allocation_change` written as one column where a running record has it in sub-columns), so a
+    column only one of them has is not compared, except the decision columns (DECISION: time, price, forecast,
+    position, value), which must be in both; and without the balance columns (`balances.*`, `postRebalance_balances.*`): the record holds the account's balances by
+    reference, so every row shows them as they are when the file is written (the stopped record and the engine's both
+    at their end; a running record now, the engine's after its closing). They carry no decision."""
     import logging
     from core.backtester import BacktestEngine
     from live.portfolio_run import warmup_start
@@ -181,7 +184,7 @@ def p1_replay(run_dir, portfolio):
             ours = rec.read_text(encoding="utf-8").splitlines()
             running = info.get("mode") in ("paper", "live") and "stopped_utc" not in info   # mock, backtest: run to their end
             if running and len(ours) == len(theirs):
-                ours, theirs = _without_balances(ours[:-1]), _without_balances(theirs[:-1])
+                ours, theirs = _on_our_columns(ours[:-1], theirs[:-1])
             first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
                          None if len(ours) == len(theirs) else min(len(ours), len(theirs)))
             rows.append({"window": "mock", "session": s.name, "strategy": name, "coin": coin, "running": running,
@@ -192,11 +195,25 @@ def p1_replay(run_dir, portfolio):
     return rows
 
 
-def _without_balances(lines):
-    """A record's lines without its balance columns (see p1_replay)."""
-    rows = list(csv.reader(lines))
-    keep = [i for i, c in enumerate(rows[0]) if not c.startswith(("balances.", "postRebalance_balances."))] if rows else []
-    return [",".join(r[i] for i in keep if i < len(r)) for r in rows]
+BALANCES = ("balances.", "postRebalance_balances.")
+DECISION = ("timestamp", "close", "forecast", "postRebalance_current_allocation", "postRebalance_total_value")
+
+
+def _on_our_columns(ours, theirs):
+    """A running record's lines and the engine's, both on the columns both have but the balances, in our order, by
+    name (see p1_replay); a decision column missing from either shows as `<absent>`, a difference."""
+    o, t = list(csv.reader(ours)), list(csv.reader(theirs))
+    if not o or not t:
+        return ours, theirs
+    both = set(o[0]) & set(t[0])
+    cols = [c for c in o[0] if c in both and not c.startswith(BALANCES)] + [c for c in DECISION if c not in both]
+
+    def view(rows):
+        at = {c: i for i, c in enumerate(rows[0])}
+        head = ",".join(c if c in at else "<absent>" for c in cols)
+        return [head] + [",".join(r[at[c]] if c in at and at[c] < len(r) else "<absent>" for c in cols)
+                         for r in rows[1:]]
+    return view(o), view(t)
 
 
 def timing(run_dir):
