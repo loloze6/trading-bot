@@ -6,7 +6,9 @@ What runs again: the step's own functions, called as they are: `orchestration/co
 (the version's books on the common records) and `factors` (coin factors, correlation factor). The setting only
 filters `factors`' inputs to the window's days; the step is not edited.
 
-The setting: {"from": day, "to": day} (the window the factors are measured on; `chosen_on` is that window). For the
+The setting (`SETTINGS`, the only names allowed): {"from": day, "to": day} (the window the factors are measured on;
+every window the band reads must lie inside `chosen_on`, else refused). The factors are measured once on a fixed
+window, as `sizing.factors` measures them: a window rolled forward is not a setting of the step's functions. For the
 band (a length: 2/3, 1 and 3/2), the spec adds "days" (the window's length, to - from + 1) and "band_on": "days": a
 value N of the band is the window of the N days ending on `to`.
 Today: the same functions on the whole history (no filter), as `sizing.for_version` measured the live file; the check
@@ -32,6 +34,25 @@ STEPS = Path(__file__).resolve().parents[4]
 for _p in (STEPS / "common", STEPS / "orchestration" / "combine" / "helper"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
+
+
+SETTINGS = {
+    "from": "the first day of the window the coin and correlation factors are measured on; a day YYYY-MM-DD; kind: none",
+    "to": "the last day of that window; a day YYYY-MM-DD; kind: none",
+    "days": "the window's length (to - from + 1), for the band: a value N is the N days ending on `to`; days; kind: length",
+}
+
+
+def check_spec(spec, settings):
+    """The setting's names are the part's (SETTINGS), and every window the band reads lies inside `chosen_on`."""
+    bad = sorted(set(spec["setting"]) - set(SETTINGS))
+    if bad:
+        raise SystemExit(f"replay sizing: unknown setting {bad}; the allowed names: {', '.join(SETTINGS)}")
+    lo, hi = (pd.Timestamp(d) for d in spec["chosen_on"])
+    for s in settings:
+        frm, to = window(spec["setting"], s)
+        if frm < lo or to > hi:
+            raise SystemExit(f"replay sizing: the window {frm.date()} to {to.date()} (setting {s}) is not inside chosen_on {spec['chosen_on']}")
 
 
 def inputs(spec):
@@ -75,6 +96,7 @@ def same(a, b):
 
 
 def replay(spec, settings):
+    check_spec(spec, settings)
     f, R, P, w = inputs(spec)
     coins = f["coins"]
     today = measured(R, P, w, coins)

@@ -14,7 +14,7 @@ sz_part = rp.part_module("sizing")
 
 def spec(**kw):
     s = {"part": "sizing", "portfolio": None, "setting": {"from": "2022-01-01", "to": "2023-12-31", "days": 730},
-         "band_on": "days", "setting_kind": "length", "chosen_on": ["2022-01-01", "2023-12-31"]}
+         "band_on": "days", "setting_kind": "length", "chosen_on": ["2021-01-01", "2023-12-31"]}
     s.update(kw)
     return s
 
@@ -90,3 +90,13 @@ def test_the_coin_split_of_the_deepest_fall_is_exact(book):
     assert r["split_gap"] < 1e-12
     assert abs(sum(r["position_share"].values()) - 1) < 1e-3
     assert abs(sum(r["loss_share"].values()) - 1) < 1e-3
+
+
+def test_the_spec_is_refused_outside_settings_or_chosen_on():
+    with pytest.raises(SystemExit, match="allowed names"):
+        sz_part.check_spec(spec(setting={"from": "2022-01-01", "to": "2023-12-31", "months": 24}), [None])
+    with pytest.raises(SystemExit, match="not inside chosen_on"):
+        sz_part.check_spec(spec(chosen_on=["2022-01-01", "2023-12-31"]), [1095])
+    with pytest.raises(SystemExit, match="not inside chosen_on"):
+        sz_part.check_spec(spec(chosen_on=["2021-01-01", "2023-06-30"]), [None])
+    sz_part.check_spec(spec(), [487, 730, 1095])
