@@ -8,7 +8,10 @@ body = {"comparison": {"spec": {"subject": "portfolio", "measure": "return", "sp
                                 "parts": "all", "test": "sign_across", "seed": 0}},
         "change": {"change": {"kind": "modify", "portfolio": None, "strategies": "all",
                               "modifier": {"name": "stub", "setting": 1}, "candidate": None}},
-        "pipeline": {"brief": f"a brief for {t}"}, "rule": {"rule": f"a rule change for {t}"}, "untestable": {"request": f"funding for {t}"}}
+        "replay": {"rule": f"a rule replayed for {t}",
+                   "replay": {"part": "admission", "portfolio": None, "setting": {"bar": "stub"}, "band_on": None,
+                              "setting_kind": "none", "chosen_on": ["2016-01-01", "2021-12-31"]}},
+        "pipeline": {"brief": f"a brief for {t}"}, "untestable": {"request": f"funding for {t}"}}
 put(ROOT / "plan_test" / f"{c}_run" / f"{t}.json",
     {"hypothesis": t, "expected": ["if true: ...", "if false: ..."], **body.get(plan["kind"], {}), **plan,
      "cost": COST})

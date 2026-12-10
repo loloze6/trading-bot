@@ -1,0 +1,44 @@
+{
+  "hypothesis": "H006",
+  "kind": "replay",
+  "replay": {
+    "part": "step5",
+    "portfolio": null,
+    "setting": {
+      "from": "2022-01-01"
+    },
+    "band_on": null,
+    "setting_kind": "none",
+    "chosen_on": [
+      "2022-01-01",
+      "2024-12-31"
+    ]
+  },
+  "rule": "Step 5 confirms an idea when its effect is significant on the windows it reads, today 2016 to the end of the data read as one block. The replay runs step 5's own code unchanged except that its windows start on 2022-01-01. Each held strategy's idea then stands or falls on post-2021 evidence alone, so an effect carried only by 2016-2021 is no longer confirmed.",
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Of the 15 held strategies' ideas confirmed by today's step 5, at least 4 are not confirmed by the replay (step 5 reading from 2022-01-01).",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Of the 15 held strategies' ideas confirmed by today's step 5, at most 2 are not confirmed by the replay, so at least 13 of 15 remain confirmed.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Exactly 3 of the 15 held strategies' ideas confirmed today are not confirmed by the replay.",
+      "verdict": "open"
+    }
+  ],
+  "why": "Both `if_true` and `if_false` are counts of step 5's own verdicts, on the same 15 held ideas, when step 5 reads only the post-2021 years. That count is a decision of step 5's significance rule. It is not in the records: a strategy's daily mean before and after 2022 is a nearby quantity, not the significance step 5 grants. No modifier or removal can produce it either. So neither a comparison nor a change separates the two, and a replay of step5 with its windows starting on 2022-01-01 is the cheapest test that does. The verdict is read on the count of held ideas that lose confirmation, not on the replay's helps/no change verdict on the portfolio, which is shown only. The rule reads 2022 to 2024 so the portfolio can be judged on 2025-2026, which uses less of the post-2021 history than `if_true` names. If E1 is met, a second replay ending the windows on 2021-12-31 is needed to confirm that the lost ideas were significant on 2016-2021 alone, as the statement claims.",
+  "cost": 0.1607,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "97acb3a7758e",
+    "seconds": 20.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}

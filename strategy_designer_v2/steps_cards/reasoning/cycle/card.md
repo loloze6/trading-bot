@@ -35,15 +35,20 @@ The diagnosis, once per campaign: `diagnose.py --campaign C [--portfolio P]`, sk
 1. **Rebuild the register** `hypotheses.json` from the steps' files: every hypothesis of
    `diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/`, its tests, its status by the rule below.
 2. **Choose** one open hypothesis by the rule of `reasoning_cycle.md`: the aspect with the fewest verdicts in the
-   campaign (an untested aspect first), then the cheapest test kind (`comparison`, `change`, then `rule` and `pipeline` alike; for a
-   reopened hypothesis, its redo's kind), then the oldest id.
+   campaign (an untested aspect first), then a hypothesis never tested before a retest, then the cheapest test kind
+   (`comparison`, `change`, `replay` (a hypothesis's test kind `rule`), then `pipeline`; for a reopened hypothesis,
+   its redo's kind), then the oldest id.
 3. **Plan:** its current test's plan: the redo (copied), else `plan_test.py --campaign C --hypothesis T`.
 4. **Run:** kind `comparison` → `compare.py SPEC --out comparison/C_run/T.json`; `change` →
-   `judge.py CHANGE --out judge/C_run/T.json` (SPEC and CHANGE: the plan's `spec` or `change`, written to
-   `cycle/C_run/inputs/T.json`). Kind `pipeline`: not run before the operator's switch 3; the hypothesis waits
-   ("awaiting the pipeline") and its brief goes to the report; the turn ends. Kind `rule` (a change to how the workflow
-   decides, `common/hypothesis.md`): never run by the cycle; the hypothesis waits ("awaiting the operator") and its
-   rule goes to the report; the turn ends. Kind `untestable`: not run; the
+   `judge.py CHANGE --out judge/C_run/T.json`; `replay` → `replay.py SPEC --out replay/C_run/T.json` (SPEC and
+   CHANGE: the plan's `spec`, `change` or `replay`, written to `cycle/C_run/inputs/T.json`). Checking a rule is a
+   test like any other; adopting it is the operator's (2026-12-10). A replay whose part is not built yet (the frame
+   stops with "not built yet"): journalled "not run", not a failure; the hypothesis waits ("awaiting the part") and
+   is listed in the report; the turn ends; once the part is built, the hypothesis is open again on the same test and
+   its next turn runs it. Kind `pipeline`: not run before the operator's switch 3; the hypothesis waits
+   ("awaiting the pipeline") and its brief goes to the report; the turn ends. Kind `rule` (a rule planned in words
+   before 2026-12-10): never run; the test is finished without a verdict and the hypothesis's next test is planned
+   again (a replay). Kind `untestable`: not run; the
    hypothesis is untestable, its information request goes to the report; the turn ends.
 5. **Read:** `read_test.py --campaign C --hypothesis T`.
 6. **Challenge:** `challenge.py --campaign C --hypothesis T`.
@@ -55,7 +60,8 @@ From its latest test:
 | none | `open` (or the status its file states, e.g. `untestable`) |
 | a plan of kind `untestable` | `untestable` |
 | a plan of kind `pipeline` | `awaiting the pipeline` |
-| a plan of kind `rule` | `awaiting the operator` |
+| a plan of kind `replay`, no result, its part not built (`replay/helper/parts/<part>.py` absent) | `awaiting the part` |
+| a plan of kind `rule` (before 2026-12-10) | `open`: its next test is planned again |
 | a challenge `reopen` | `open`, with its redo |
 | a challenge `keep` | the verdict (`supported`, `rejected`, `open`) |
 | a plan or a verdict, no challenge yet (a turn stopped midway) | `open`: the next turn finishes that test |
@@ -87,8 +93,8 @@ the step is called again when the campaign is resumed. No retry.
   (the verdict and the challenge's decision, or "awaiting the pipeline", "untestable"), the turn's USD.
 - **The report** (`report.md`, rewritten at each stop): every hypothesis with its aspect, status, verdicts and one
   line; the aspects tested and not tested (with why: no hypothesis, untestable, awaiting the pipeline, open); the
-  information requests; the changes the judge found helpful; the pipeline briefs waiting; the rule changes proposed;
-  the cost by step.
+  information requests; the changes the judge found helpful; the pipeline briefs waiting; the rules replayed, with
+  their verdict (a rule that helps is the operator's to adopt); the replays waiting for their part; the cost by step.
   **An untested aspect is never reported as a dead end** (CLAUDE.md): it is listed as "not tested", with the next
   thing to do.
 
@@ -138,12 +144,18 @@ The proof uses stubs (`helper/stubs/`): no model call, no backtest. Each item na
 4. **Not run** (`test_pipeline_and_untestable`): a `pipeline` plan and an `untestable` plan call no compare, judge,
    read_test or challenge; the first hypothesis is "awaiting the pipeline" with its brief in the report, the second
    `untestable` with its information request in the report.
+4b. **Replays** (2026-12-10, the real frame `replay.py` run from the test's folder with a stub part, never in `parts/`):
+   a `replay` plan is run, read and challenged, its spec given as written, its result in `replay/C_run/`
+   (`test_a_replay_plan_is_run_read_and_challenged`); a part not built yet is "awaiting the part", listed, not a
+   failure, and runs once built (`test_a_replay_whose_part_is_not_built_waits_then_runs`); a `rule` plan of before
+   2026-12-10 is planned again (`test_a_rule_planned_in_words_is_planned_again_as_a_replay`); replay before pipeline
+   (`test_choose_replay_after_change_before_pipeline`).
 5. **The aspects not tested** (`test_report_aspects`): the report lists the aspects with a verdict as tested and every
    other aspect of the fixed list of ten as not tested, with why, and the words "dead end" appear nowhere in it.
 And the proof's campaign (`proof_run/`, read in `validation/reading.md`) runs the stubs end to end on the 2026-12-09
 style hypotheses and is read against items 2 to 5.
 
-Status: **met** with the stubs, 2026-12-10 (`validation/reading.md`): the 11 tests pass (2 for the `rule` kind); the proof's campaign gave the
+Status: **met** with the stubs, 2026-12-10 (`validation/reading.md`): the 11 tests passed; with replays (2026-12-10), 14 tests pass (4 for replays); the proof's campaign gave the
 8 turns, 26 calls and 2.60 USD predicted before it ran. Untested: the real steps (not built yet when this was built).
 
 ## Open (for the designer and the operator)

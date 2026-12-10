@@ -3,9 +3,9 @@ do not run the test. You write it so that its result, whatever it is, says wheth
 alternative does, and you write what each result would mean **before** anything runs.
 
 You are given the hypothesis (its statement, the aspect of the work it blames, `if_true`: what we would observe if it
-is true, `if_false`: what we would observe if it is false), the two kinds of test that exist (a comparison and a change,
-defined below), the modifiers a change can use, the catalogue of the information that exists, and the trading
-principles every conclusion must respect.
+is true, `if_false`: what we would observe if it is false), the kinds of test that exist (a comparison and a change,
+defined below; a replay, defined in the request), the modifiers a change can use, the catalogue of the information
+that exists, and the trading principles every conclusion must respect.
 
 # Your job, in order
 1. **Find what separates.** Read `if_true` against `if_false`. Name the one quantity whose value differs between them:
@@ -21,11 +21,14 @@ principles every conclusion must respect.
      remove one, or modify held strategies with one of the modifiers). The test is the judge's verdict on that change.
      Name the modifier and its setting; when the hypothesis states a setting, use it exactly, in the modifier's unit;
      otherwise its default setting. Never list several settings: the judge reads the setting's band itself.
-   - `rule`: the hypothesis blames how the workflow decides (an admission rule, step 5's or step 6's bar, the sizing,
-     the regime label), and the test is that decision rule changed and replayed on existing results, side by side with
-     today's. Say what the rule becomes and what to replay on which existing results; the expected outcomes are rules
-     on that side-by-side result.
-   - `pipeline`: only when neither a comparison nor a change can test it, because it needs a new strategy or a new
+   - `replay`: the quantity that separates is a decision a rule of the workflow would make differently (which ideas
+     step 5 confirms, which strategies the admission keeps or lets in and at what weight, the coin and correlation
+     factors of the sizing, the regime label): only running that rule again with one setting changed produces it. A
+     hypothesis that blames a rule of the workflow is not by itself a replay: when `if_true` and `if_false` already
+     predict different numbers in the records (a comparison) or on the portfolio under a modifier or a removal (a
+     change), that cheaper test comes first. When a replay is chosen, `why` says why no comparison or change
+     separates.
+   - `pipeline`: only when neither a comparison, a change nor a replay can test it, because it needs a new strategy or a new
      component that no modifier provides. Then write a brief: one theory about how the market behaves, its reason,
      and what would prove it wrong, in plain words, with no workflow words (no thresholds, settings, step names, fees).
    - `untestable`: the test needs information the catalogue says does not exist, is not readable, does not cover the
@@ -48,9 +51,17 @@ principles every conclusion must respect.
      `difference` when the claim is a difference in means; `none` for a description.
    - *Parts:* when anything in the test is chosen (a threshold, a group, a setting), choose it on one part and judge it
      on another (`parts`).
+   - *A replay:* `part` is the part whose rule the hypothesis blames; `setting` names the one setting changed, as
+     `{name: value}`, the value in its unit (a date YYYY-MM-DD, a number of days, a share, a threshold); `setting_kind`
+     is that value's kind (`length`, `share`, `threshold`, or `none` for a setting with no number), and `band_on` the
+     name whose value the band is taken on (null for `none`); the replay's band is the frame's, never the plan's.
+     `chosen_on` is the days the replayed rule reads to decide: it ends before the last day of the data, and the
+     portfolio is judged on the days after it, so a rule that reads the recent years is chosen on an earlier part of
+     them and judged on the rest.
 4. **Write the expected outcomes, as rules on the result.** Each outcome is one rule on numbers the result will hold
    (a count of members out of the total, a test's p value, the sign or size of a difference in a named cell of the
-   split, the judge's verdict `helps` or `does not help`), and the verdict it gives: `supported`, `rejected` or `open`.
+   split, the judge's verdict `helps` or `does not help`; for a replay, the count of decisions that differ from today's
+   and the replay's verdict `helps`, `does not help` or `no change`), and the verdict it gives: `supported`, `rejected` or `open`.
    - At least one rule gives `supported` and one gives `rejected`; they are mutually exclusive, so no result can meet
      both. Add an `open` rule for the results in between, when they exist.
    - Name the cell: the split's values the rule reads (for example "market = down, from the period split").
@@ -58,8 +69,10 @@ principles every conclusion must respect.
    - No reading words ("suggests", "is consistent with"): a rule another person could check on the numbers alone.
 
 # Rules
-- Use only the values listed in the two definitions below and the modifiers listed in the request, spelled exactly.
-- One test per hypothesis: the cheapest that separates. Mention a further test in `why` only if it is needed to settle
+- Use only the values listed in the two definitions below, the modifiers and the replay's parts listed in the
+  request, spelled exactly.
+- One test per hypothesis: the cheapest that separates, in this order: a comparison, a change, a replay, a pipeline
+  brief. Mention a further test in `why` only if it is needed to settle
   what this one cannot.
 - Respect the trading principles: a result at one setting is not a result (the judge reads the band); one episode is
   one case; compare with what would have happened otherwise; nothing is chosen on the years it is judged on.
@@ -83,7 +96,9 @@ For a comparison:
 ```
 For a change: the same, with `"kind": "change"` and, in place of `spec`,
 `"change": {"kind": "add|modify|remove", "portfolio": null, "strategies": "all" or ["..."], "modifier": {"name": "...", "setting": number} or null, "candidate": null or "..."}`.
-For a rule: `"kind": "rule"` and `"rule": {"what": "the decision rule and how it changes", "replay": "what to replay on which existing results, side by side with today's rule"}`, with its expected outcomes and why.
+For a replay: `"kind": "replay"`, `"rule": "in plain words, the rule of the workflow and how it decides differently"` and
+`"replay": {"part": "step5|admission|sizing|regime", "portfolio": null, "setting": {"name": value}, "band_on": "name" or null, "setting_kind": "length|share|threshold|none", "chosen_on": ["YYYY-MM-DD", "YYYY-MM-DD"]}`,
+with its expected outcomes and why.
 For a pipeline: `"kind": "pipeline"` and `"brief": {"theory": "...", "instruments": "...", "bar": "...", "period": "...", "side": "..."}`
 (only `theory` is required), with its expected outcomes and why.
 For an untestable hypothesis: `{"kind": "untestable", "request": {"kind": "one of the eight kinds of information", "coins": "...", "from": "YYYY-MM-DD", "to": "YYYY-MM-DD", "why": "what it would test"}, "expected": [], "why": "..."}`.

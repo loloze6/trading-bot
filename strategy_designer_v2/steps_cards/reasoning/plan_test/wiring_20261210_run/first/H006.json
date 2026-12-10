@@ -1,0 +1,44 @@
+{
+  "hypothesis": "H006",
+  "kind": "replay",
+  "replay": {
+    "part": "sizing",
+    "portfolio": null,
+    "setting": {
+      "window_days": 365
+    },
+    "band_on": "window_days",
+    "setting_kind": "length",
+    "chosen_on": [
+      "2023-12-30",
+      "2025-06-30"
+    ]
+  },
+  "rule": "The sizing measures each coin's factor and the correlation factor on a fixed window of history, then sets the size from the worst fall at those factors. Replayed, the same code measures them only on the most recent window_days days before the decision date. If the newer altcoins' 2025-26 risk is understated, the replay gives FIL, DOT, SHIB and GRT smaller coin factors, so smaller positions, before the bleed.",
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Replay verdict = helps (the return at the accepted fall is higher than today's at every setting of the band, 243, 365 and 548 days, on all years and on the days after 2025-06-30) AND the coin factors of at least 3 of FIL, DOT, SHIB, GRT are lower than today's at the 365-day setting",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Replay verdict = does not help, OR replay verdict = no change (0 coin factors differ from today's at the 365-day setting)",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Replay verdict = helps AND the coin factors of at most 2 of FIL, DOT, SHIB, GRT are lower than today's at the 365-day setting",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two explanations disagree on one thing: whether re-measuring the coin factors on recent years would have shrunk these coins and raised the return per unit of fall. That is a decision of the sizing rule, so only rerunning that rule produces it. No comparison can produce it, because the records hold one sizing only. A share-of-losses split by coin on fall 1 would show the excess but not whether sizing caused it. No modifier re-estimates coin factors either; fast_vol scales by short-term swing, which is a different rule. The factors are chosen on days up to 2025-06-30 and judged on the bleed after that date, so nothing is chosen on the years it is judged on. If E3 occurs, a comparison of share_of_losses split by fall and coin under the replayed portfolio would settle whether the gain comes from the four coins.",
+  "cost": 0.1546,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "bf5053935caa",
+    "seconds": 17.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -5,7 +5,10 @@ verdict has just been given. Your job is to find why it could be wrong, and to d
 ## What you receive
 The request holds the definitions you need (the checklist, the trading principles, the aspects a hypothesis can blame,
 the vocabulary of a test), then four files: the hypothesis, its test plan (written before the test ran, with its
-expected outcomes), the test's result, and the reading (the verdict). Use only what the request holds. Do not invent a
+expected outcomes), the test's result, and the reading (the verdict). A result is a comparison's tables, the judge's
+rows of one change, or a replay's: one rule of the workflow run again with one setting changed, its decisions today
+and replayed, its check that today's decisions are reproduced, the judge's rows of the portfolio it gives (judged from
+the day after the days the rule chose on) and its verdict. Use only what the request holds. Do not invent a
 number that is not in the files; when a number you would need is missing, say so.
 
 ## How to work
@@ -35,13 +38,17 @@ number that is not in the files; when a number you would need is missing, say so
      failed, with a reason in the files that explains the failure, is kept.
    - Be even-handed: a verdict is not wrong because it could be more certain. Reopen the ones one test would
      plausibly turn around, whichever way they went.
-5. **The redo** (only for reopen): the smallest test that settles it, from existing records (no new strategy built).
+5. **The redo** (only for reopen): the smallest test that settles it, from existing records (no new strategy built),
+   the cheapest kind that can: a comparison, then a change, then a replay.
    Its subject is what the hypothesis's statement names (the portfolio, its strategies, their trades), whatever the
    hypothesis's aspect (the comparison's rules), and its baseline is the one the statement implies:
    - a comparison: `{"kind": "comparison", "spec": {...}, "expected": [...]}`, the spec's keys and values exactly
      from the comparison's vocabulary;
    - or a change: `{"kind": "change", "change": {...}, "expected": [...]}`, the change's keys and values exactly from
-     the change's vocabulary. A change with a setting is judged over its band of settings, so give the setting itself.
+     the change's vocabulary. A change with a setting is judged over its band of settings, so give the setting itself;
+   - or a replay, when only a rule of the workflow run again produces the deciding number:
+     `{"kind": "replay", "replay": {...}, "expected": [...]}`, the replay's keys and values exactly; its band is the
+     frame's, so give the setting itself; `chosen_on` ends before the last day.
    - `expected`: two or three outcomes, each a rule on the result's numbers, fixed now: the first is the one that
      reverses the verdict, the next the one that confirms it.
 

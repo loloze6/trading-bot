@@ -19,17 +19,20 @@ One test plan: `reasoning/plan_test/C_run/H.json`. Or, when the test needs infor
 information request (`common/information.md`) in the same file.
 
 ## What a test plan is
-**A test plan is the one test, of the kinds of the cycle (a comparison, a change, a rule replayed, or a brief for the
+**A test plan is the one test, of the kinds of the cycle (a comparison, a change, a replay, or a brief for the
 pipeline),
 that separates the hypothesis's `if_true` from its `if_false` at the least cost, with its expected outcomes written as
 rules on the test's result, each naming the verdict it gives.** Standard practice: a **pre-registered analysis plan**
 (the question, the measure, the comparison and the decision rule fixed before the data), with the **crucial
 experiment**'s aim (the test whose two possible results point to different explanations).
 - Cheapest first: a `comparison` (reads existing records) before a `change` (simulates a component on the portfolio)
-  before a `rule` replayed or a `pipeline` brief (builds and backtests a new strategy). A `pipeline` plan only when neither a comparison nor
-  a change can test the hypothesis.
-- It uses only the vocabulary of `common/comparison.md` and `common/change.md`, and the modifiers the judge has: a
-  plan the comparison or the judge cannot run is no plan.
+  before a `replay` (runs a rule of the workflow again, `common/replay.md`) before a `pipeline` brief (builds and
+  backtests a new strategy). **A hypothesis that blames a rule of the workflow is not by itself a replay** (the
+  operator, 2026-12-10): when its `if_true` and `if_false` predict different numbers in the records or under a change,
+  that test comes first; a replay only when the deciding number is a decision the rule would make differently. A
+  `pipeline` plan only when none of the three can test the hypothesis.
+- It uses only the vocabulary of `common/comparison.md`, `common/change.md` and `common/replay.md` (its parts), and
+  the modifiers the judge has: a plan the comparison, the judge or the replay frame cannot run is no plan.
 - **A change names its modifier and its setting; its band is the judge's** (`change.md`: fixed in the modifier's
   definition), never the plan's.
 - A hypothesis whose test needs information the catalogue says does not exist (a kind, a coin, a history that does not
@@ -38,16 +41,22 @@ experiment**'s aim (the test whose two possible results point to different expla
 ## The fields of a test plan (`H.json`)
 - **`hypothesis`**: the hypothesis's id.
   - For: one name in every file of its test. Used by: the cycle, read_test. Without it: a plan nobody can trace.
-- **`kind`**: `comparison`, `change`, `rule`, `pipeline`, or `untestable`.
+- **`kind`**: `comparison`, `change`, `replay`, `pipeline`, or `untestable` (an answer `rule`, the kind before
+  2026-12-10, is read as `replay`, and listed in `fixed`).
   - For: the route of the test. Used by: the cycle (which runner). Without it: the cycle cannot run the plan.
 - **`spec`** (kind `comparison`): a comparison specification, the README's exact keys (`comparison.md`'s values).
   - For: what `reasoning/comparison/` runs. Used by: compare.py. Without it: nothing to run.
 - **`change`** (kind `change`): a change, the README's exact keys (`change.md`'s kinds, a modifier of the judge's list).
   - For: what `reasoning/judge/` judges. Used by: judge.py. Without it: nothing to judge.
-- **`rule`** (kind `rule`): `{"what": the decision rule and how it changes, "replay": what to replay on which existing
-  results, side by side}` (`hypothesis.md`, test_kind `rule`).
-  - For: the operator's decision on a rule of the workflow (shared code). Used by: the cycle's report (never run by the
-    cycle). Without it: a fault in how the workflow decides has no test.
+- **`replay`** (kind `replay`): a replay spec, the README's exact keys (`common/replay.md`, "The spec": `part`,
+  `portfolio`, `setting`, `band_on`, `setting_kind`, `chosen_on`), checked in code by the frame's own rules
+  (`reasoning/replay/helper/replay.py`: the part is one of its four, the band can be made, `chosen_on` ends before the
+  last day), and by the part's own declaration once it is built: its module-level `SETTINGS = {name: "what it is; its
+  unit; its kind: length|share|threshold|none"}`, read from the file without running it and pasted in the request; a
+  name it does not declare, or a `setting_kind` other than the declared one, is refused; a part not built yet keeps
+  free names, said in `fixed`; and **`rule`**: the rule in plain words, and how it decides differently.
+  - For: what `reasoning/replay/` runs (a rule checked like any test; adopting it stays the operator's). Used by:
+    replay.py, the cycle's report. Without it: a fault in how the workflow decides has no test.
 - **`brief`** (kind `pipeline`): `{"theory": ..., and optional "venue", "instruments", "bar", "period", "side"}`,
   step 1's fields (`01_brief/card.md`).
   - For: a theory for `run_brief`. Used by: the cycle's report (switch 3). Without it: a hypothesis that needs a new
@@ -149,8 +158,9 @@ The exercise runs the helper once on each of the seven fixtures, model `claude-o
    **pass: at least 25 of 30, and no plan below 3 of 5.**
 4. **Rules, not readings:** every outcome of the six scored plans names a number the result holds (a count, a p value,
    a sign, the judge's verdict); counted by hand in the reading.
-Status: **validated (2026-12-10, run 5, the current prompt: the designer's fixes, the judge's modifiers, the `rule`
-kind):** 7 of 7 readable, 7 of 7 kinds, 28 of 30 against the hand-made plans (run 4: 29), 19 of 19 outcomes are rules,
+The replay kind (2026-12-10, the operator's decision): proven on the 9 hypotheses whose plan was a `rule`
+(`validation/replay_wiring.md`). Status: **validated (2026-12-10, run 5, the prompt then: the designer's fixes, the
+judge's modifiers, the `rule` kind):** 7 of 7 readable, 7 of 7 kinds, 28 of 30 against the hand-made plans (run 4: 29), 19 of 19 outcomes are rules,
 0 of 4 comparisons filtered without reason; 3.53 USD for the five runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
 hint at answers in this exercise; untested on hypotheses the principles say nothing about.
 

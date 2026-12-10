@@ -78,6 +78,29 @@ def test_a_bare_change_is_wrapped_and_its_modifier_named():
     assert redo["change"]["candidate"] is None and redo["expected"] == ["x"]
 
 
+def test_a_replay_result_and_a_replay_redo():
+    """A replay plan's result is the replay's file; a redo may be a replay, checked by plan_test's spec check."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for p, v in ((root / "diagnosis/x_run/hypotheses/H001.json", {"id": "H001"}),
+                     (root / "plan_test/x_run/H001.json", {"kind": "replay"}),
+                     (root / "replay/x_run/H001.json", {"verdict": "no change"}),
+                     (root / "read_test/x_run/H001.json", {"verdict": "rejected"})):
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps(v))
+        f = c.inputs(root, "x", "H001")
+        assert f["result"][0].parts[-3] == "replay" and '"no change"' in f["result"][1]
+        r = c.request(f, root)
+        assert "**admission**" in r and '"chosen_on"' in r
+    bare = {"part": "Step5", "setting": {"from": "2021-07-01"}, "chosen_on": ["2016-01-01", "2021-12-31"], "expected": ["x"]}
+    redo = c.check(dict(GOOD, decision="reopen", redo=bare), 10)[3]
+    assert redo["kind"] == "replay" and redo["replay"]["part"] == "step5" and redo["replay"]["setting_kind"] == "none"
+    with pytest.raises(c.Unreadable, match="last day"):
+        c.check(dict(GOOD, decision="reopen", redo={"kind": "replay", "replay": dict(bare, chosen_on=["2022-01-01", "2099-01-01"]),
+                                                    "expected": ["x"]}), 10)
+
+
 @pytest.mark.parametrize("bad", [
     dict(GOOD, decision="maybe"),
     dict(GOOD, checklist={i: "ok" for i in c.ITEMS[:-1]}),

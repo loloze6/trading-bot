@@ -4,8 +4,9 @@
       [--steps STEPS.json] [--root DIR]          (the last two for the proof's stubs only)
 
 The diagnosis once, then turns: rebuild the register from the steps' files, choose one open hypothesis by the rule
-(the aspect with the fewest verdicts, a hypothesis never tested before a retest, the cheapest test kind, the oldest id), plan its test, run it (compare or judge),
-read it, challenge it. A pipeline plan waits for the operator's switch 3, a rule plan for the operator; an untestable plan is reported. Every step
+(the aspect with the fewest verdicts, a hypothesis never tested before a retest, the cheapest test kind, the oldest id), plan its test, run it (compare,
+judge or replay), read it, challenge it. A pipeline plan waits for the operator's switch 3; a replay whose part is not
+built yet waits for the part; an untestable plan is reported. A replay that helps is the operator's to adopt. Every step
 call is one journal line; a step whose output exists is not called again; it stops on the budget, the turns, or no open
 hypothesis left, and writes the report. It decides nothing but which hypothesis comes next.
 """
@@ -25,13 +26,17 @@ SCRIPTS = {"diagnosis": REASONING / "diagnosis" / "helper" / "diagnose.py",
            "plan_test": REASONING / "plan_test" / "helper" / "plan_test.py",
            "comparison": REASONING / "comparison" / "helper" / "compare.py",
            "judge": REASONING / "judge" / "helper" / "judge.py",
+           "replay": REASONING / "replay" / "helper" / "replay.py",
            "read_test": REASONING / "read_test" / "helper" / "read_test.py",
            "challenge": REASONING / "challenge" / "helper" / "challenge.py"}
 # The fixed list of aspects (common/hypothesis.md), in its order.
 ASPECTS = ["market", "data drawn", "information", "regime", "ideas", "test", "judge", "portfolio", "sizing",
            "execution"]
-KIND_RANK = {"comparison": 0, "change": 1, "rule": 2, "pipeline": 2}   # the cheapest test first (reasoning_cycle.md)
-RUN_STEP = {"comparison": "comparison", "change": "judge"}     # a plan's kind -> the code step that runs it
+# The cheapest test first (reasoning_cycle.md); a hypothesis's test_kind `rule` is tested by a replay.
+KIND_RANK = {"comparison": 0, "change": 1, "replay": 2, "rule": 2, "pipeline": 3}
+RUN_STEP = {"comparison": "comparison", "change": "judge", "replay": "replay"}   # a plan's kind -> the code step that runs it
+BODY = {"comparison": "spec", "change": "change", "replay": "replay"}             # a plan's kind -> the key of what is run
+NOT_BUILT = "not built yet"     # the replay frame's words for a part not built (replay.py, `part_module`)
 
 
 class Stop(Exception):
@@ -82,6 +87,11 @@ class Campaign:
     def result_file(self, t, kind):
         return self.step_dir(RUN_STEP[kind]) / f"{t}.json" if kind in RUN_STEP else None
 
+    def part_built(self, part):
+        """The replay frame's rule (replay.py, `part_module`): a part is built when its module parts/<part>.py exists
+        beside the frame."""
+        return (Path(self.scripts["replay"]).parent / "parts" / f"{part}.py").exists()
+
     # -- the hypotheses and their tests, from the steps' files
     def hypotheses(self):
         out = {}
@@ -123,7 +133,9 @@ class Campaign:
                 elif kind == "pipeline":
                     status, brief = "awaiting the pipeline", last["plan"].get("brief")
                 elif kind == "rule":
-                    status, rule = "awaiting the operator", last["plan"].get("rule")
+                    status = "open"       # a rule planned in words (before 2026-12-10): never run; planned again as a replay
+                elif kind == "replay" and last["result"] is None and not self.part_built((last["plan"].get("replay") or {}).get("part")):
+                    status, rule = "awaiting the part", last["plan"].get("replay")
                 elif last["challenge"]:
                     if last["challenge"].get("decision") == "reopen":
                         status, redo = "open", last["challenge"].get("redo")
@@ -140,7 +152,7 @@ class Campaign:
                                      "outcome_met": (t["reading"] or {}).get("outcome_met"),
                                      "reading": (t["reading"] or {}).get("reading"),
                                      "decision": (t["challenge"] or {}).get("decision"),
-                                     "judge": (t["result"] or {}).get("verdict") if t["plan"].get("kind") == "change"
+                                     "judge": (t["result"] or {}).get("verdict") if t["plan"].get("kind") in ("change", "replay")
                                      else None} for t in tests]})
             entry["next_test"], entry["next_kind"] = self.next_test(entry)
             reg[hid] = entry
@@ -153,7 +165,7 @@ class Campaign:
         if entry["status"] != "open":
             return None, None
         tests = entry["tests"]
-        if tests and not tests[-1]["decision"]:
+        if tests and not tests[-1]["decision"] and tests[-1]["kind"] != "rule":
             return tests[-1]["test"], tests[-1]["kind"]
         kind = (entry["redo"] or {}).get("kind") if entry["redo"] else entry.get("test_kind")
         return test_id(entry["id"], len(tests) + 1), kind
@@ -215,9 +227,11 @@ class Cycle:
             return str(p)
 
     # -- one step call
-    def step(self, name, test, args, output, cost_file=None):
+    def step(self, name, test, args, output, cost_file=None, not_run=None):
         """Call a step unless its output exists. The budget is checked before a call; the call that crosses it
-        finishes. Its USD is the `cost` of its file (cost_file, else output). A failure stops the campaign."""
+        finishes. Its USD is the `cost` of its file (cost_file, else output). A failure stops the campaign, except a
+        failure whose output holds `not_run` (the replay frame's part not built yet): journalled "not run", and False
+        returned."""
         if Path(output).exists():
             self.write({"step": name, "hypothesis": test, "action": "skipped: its output exists", "usd": 0.0,
                         "seconds": 0.0, "outputs": [self.rel(output)], "log": None})
@@ -236,10 +250,14 @@ class Cycle:
         action = "called" if not p.returncode else f"called: its helper failed (exit {p.returncode})"
         if not p.returncode and not Path(output).exists():
             action = "called: it wrote nothing"
+        last = ((p.stdout + p.stderr).strip().splitlines() or [""])[-1][:300]
+        if p.returncode and not_run and not_run in p.stdout + p.stderr:
+            action = f"not run: {last}"
         self.write({"step": name, "hypothesis": test, "action": action, "usd": round(float(cost or 0.0), 6),
                     "seconds": secs, "outputs": [self.rel(output)], "log": self.rel(logs / f"{name}.txt")})
+        if action.startswith("not run"):
+            return False
         if action != "called":
-            last = ((p.stdout + p.stderr).strip().splitlines() or [""])[-1][:300]
             raise Stop(f"{name} on {test}: {action[len('called: '):]}" + (f": {last}" if last else ""),
                        SERVICE_REFUSED if p.returncode == SERVICE_REFUSED else 1)
 
@@ -278,9 +296,9 @@ class Cycle:
                         "switch 3", "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
             return kind, "awaiting the pipeline"
         if kind == "rule":
-            self.write({"step": "run", "hypothesis": t, "action": "not run: a rule change is the operator's",
-                        "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
-            return kind, "awaiting the operator"
+            self.write({"step": "run", "hypothesis": t, "action": "not run: a rule planned in words (before 2026-12-10); "
+                        "its next test is planned again, as a replay", "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
+            return kind, "to plan again as a replay"
         if kind == "untestable":
             self.write({"step": "run", "hypothesis": t, "action": "not run: untestable (an information request)",
                         "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
@@ -289,10 +307,12 @@ class Cycle:
             raise Stop(f"plan_test on {t}: a plan of unknown kind {kind!r} ({self.rel(plan_path)})", 1)
         given = c.dir / "inputs" / f"{t}.json"
         given.parent.mkdir(parents=True, exist_ok=True)
-        body = plan.get("spec" if kind == "comparison" else "change")
+        body = plan.get(BODY[kind])
         # Derived from the plan, written every time: a stale input (from a plan since replaced) is never run.
         write_atomic(given, json.dumps(body, indent=2) + "\n")
-        self.step(RUN_STEP[kind], t, [given, "--out", c.result_file(t, kind)], c.result_file(t, kind))
+        if self.step(RUN_STEP[kind], t, [given, "--out", c.result_file(t, kind)], c.result_file(t, kind),
+                     not_run=NOT_BUILT if kind == "replay" else None) is False:
+            return kind, "awaiting the part"
         self.step("read_test", t, ["--campaign", c.name, "--hypothesis", t], c.step_dir("read_test") / f"{t}.json")
         self.step("challenge", t, ["--campaign", c.name, "--hypothesis", t], c.step_dir("challenge") / f"{t}.json")
         verdict = (read(c.step_dir("read_test") / f"{t}.json") or {}).get("verdict")
@@ -385,7 +405,8 @@ def report(camp, lines, reason):
             why = ", ".join(f"{e['id']} {e['status']}" for e in hs) if hs else "no hypothesis yet"
             nxt = ("a hypothesis to write (diagnosis or reading)" if not hs else
                    "its turn" if any(e["status"] == "open" for e in hs) else
-                   "the operator's decision (information request, pipeline brief or rule change)")
+                   "the replay's part to build" if any(e["status"] == "awaiting the part" for e in hs) else
+                   "the operator's decision (information request or pipeline brief)")
             out.append(f"| {a} | 0 | not tested: {why}; next: {nxt} |")
     out += ["", f"Tested: {len(tested)} of {len(ASPECTS)} ({', '.join(tested) or 'none'}). "
                 f"Not tested: {len(untested)} ({', '.join(untested) or 'none'}).", ""]
@@ -393,15 +414,20 @@ def report(camp, lines, reason):
     reqs = [e for e in reg.values() if e["status"] == "untestable"]
     out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['request']) if isinstance(e['request'], (dict, list)) else e['request']) or 'no request written'}" for e in reqs] or ["None."]
     out += ["", "## The changes the judge found helpful (`common/change.md`), for the operator", ""]
-    helps = [(e, t) for e in reg.values() for t in e["tests"] if t["judge"] == "helps"]
+    helps = [(e, t) for e in reg.values() for t in e["tests"] if t["judge"] == "helps" and t["kind"] == "change"]
     out += [f"- {t['test']} ({e.get('aspect')}): {json.dumps((read(camp.plan_file(t['test'])) or {}).get('change'))}; "
             f"verdict {t['verdict']}, challenge {t['decision'] or 'not yet'}" for e, t in helps] or ["None."]
     out += ["", "## The pipeline briefs waiting (the operator's switch 3)", ""]
     waiting = [e for e in reg.values() if e["status"] == "awaiting the pipeline"]
     out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['brief']) if isinstance(e['brief'], (dict, list)) else e['brief'])}" for e in waiting] or ["None."]
-    out += ["", "## Rule changes proposed (the operator's: a change to how the workflow decides)", ""]
-    rules = [e for e in reg.values() if e["status"] == "awaiting the operator"]
-    out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['rule']) if isinstance(e['rule'], (dict, list)) else e['rule'])}" for e in rules] or ["None."]
+    out += ["", "## The rules replayed (`common/replay.md`): a rule that helps is the operator's to adopt", ""]
+    replays = [(e, t) for e in reg.values() for t in e["tests"] if t["kind"] == "replay" and t["judge"]]
+    out += [f"- {t['test']} ({e.get('aspect')}): {json.dumps((read(camp.plan_file(t['test'])) or {}).get('replay'))}; "
+            f"replay {t['judge']}" + (", for the operator to adopt" if t["judge"] == "helps" else "")
+            + f"; verdict {t['verdict'] or 'not read yet'}, challenge {t['decision'] or 'not yet'}" for e, t in replays] or ["None."]
+    out += ["", "## The replays waiting for their part (not built yet: `reasoning/replay/card.md`)", ""]
+    waiting = [e for e in reg.values() if e["status"] == "awaiting the part"]
+    out += [f"- {e['id']} ({e.get('aspect')}): part {(e['rule'] or {}).get('part')}; {one_line(json.dumps(e['rule']))}" for e in waiting] or ["None."]
     out += ["", "## The cost", "", "| Step | Calls | USD | Seconds |", "|---|---|---|---|"]
     for s in list(SCRIPTS):
         ls = [l for l in calls if l["step"] == s]
