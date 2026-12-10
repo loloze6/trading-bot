@@ -53,5 +53,34 @@ same inputs (not with the live file, built under an older rule 2).
 - **C:** E2 changes little (its bar is easy for selected strategies).
 - **D:** E3 helps less than E1 or loses return, as the risk factor did.
 
-## Results
-(to be written from the three sessions' reports)
+## Results (2026-12-10; sessions' write-ups: `reasoning/replay/validation/box_change_e1.md`, `box_change_e2.md`,
+`box_peers_calmar/e3/reading.md`)
+Today's rules on the same 122 candidates (16 strategies) against each change, judge's frame (sized to the 40 %
+accepted fall); each change chosen on 2016-2021.
+| | Strategies | Return at the accepted fall 2016-21 / from 2022 / all | Calmar 2016-21 / from 2022 / all | Sharpe 2016-21 / from 2022 |
+|---|---|---|---|---|
+| today's rules | 16 | 57.4 / 22.4 / 41.0 % | 5.39 / 1.38 / 2.58 | 2.71 / 1.44 |
+| E1 (vs box peers) | 4 | 259.4 / 21.1 / 123.3 % | 4.88 / 0.71 / 2.75 | 2.37 / 0.76 |
+| E2 (vs holding in the box) | 10 | 75.2 / 23.9 / 50.5 % | 5.24 / 1.32 / 2.75 | 2.68 / 1.31 |
+| E3 (box money by gain) | 16 | 60.0 / 21.2 / 41.7 % | 4.95 / 1.30 / 2.54 | 2.67 / 1.30 |
+
+**Reading.**
+1. **No change raises the Calmar or the Sharpe, not even on 2016-2021, the period its measure reads.** The mechanism
+   of the 122-candidate analysis does not hold when applied as a rule.
+2. **The measure does not persist:** a strategy's gain per day held against its box peers on 2016-2021 against
+   2022-2026: rank correlation 0.04 (E1, 58 strategy-box pairs), 0.02 (E3, 60 pairs). The same-period relation of the
+   analysis (0.48) was largely the outcome read twice: a strategy that earned less on a period lowers the Calmar on
+   that same period.
+3. **Every "gain" in the return at the accepted fall comes from the size**, not from more return per unit of fall:
+   fewer or concentrated strategies give a smaller worst fall at the factors, so a larger size (E1: 2.30 against 0.87).
+   E1 on 2016-2021: return at the accepted fall 259 % against 57 % while its Calmar falls (4.88 against 5.39).
+   **This is a weakness of the judge's criterion** adopted this morning: the size follows the worst fall at the factors
+   (19 coins, before the size), which can understate a concentrated portfolio's fall; the criterion should be read with
+   the Calmar and the Sharpe beside it until that is settled.
+4. Expected outcomes: A no; **B yes** (E1 better on all years only, by the size); C no (E2 removed 9); D yes.
+
+**What this means for the portfolio creation logic.** A per-strategy gain read on past years does not rank what a
+strategy will bring later (E1, E2, E3), so no bar or weight built on it carries. The sessions' proposals, for a later
+attempt: (a) a bar "below on evidence" (t ≤ −2), as rule 2 does, not "below a mean"; (b) first check that a measure
+persists across two halves before building a rule on it; (c) compare per unit of position (E2: a 0.2-0.8 position
+was compared with a full one).

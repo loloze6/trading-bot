@@ -29,7 +29,7 @@ helper/parts/step5.py     step 5's verdicts on chosen windows (the saved measure
 helper/parts/admission.py the portfolio's rules 1 to 5 with one rule's setting changed or a bar added
 helper/parts/sizing.py    the coin and correlation factors measured on another window (and their evaluation)
 helper/parts/regime.py    the regime label with another history, then the admission it feeds
-helper/test_replay.py     the frame's tests; helper/test_<part>.py, each part's
+helper/test_replay.py     the frame's tests; helper/test_part_<part>.py, each part's (named apart from common/'s and combine's tests)
 validation/<part>.md      each part's proof: its expected outcomes (written first), what was found
 ```
 A part's function: `replay(spec, settings)`, the return shape in `helper/replay.py`'s docstring.
