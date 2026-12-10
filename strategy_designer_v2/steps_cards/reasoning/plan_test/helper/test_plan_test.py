@@ -101,3 +101,22 @@ def test_a_rule_plan_names_the_rule_and_its_replay():
     plan, _ = p.check({"kind": "Rules", "rule": {"what": " step 6 reads the portfolio ", "replay": "the verdicts of runs X"},
                        "expected": OUT}, V, MODS)
     assert plan["kind"] == "rule" and plan["rule"] == {"what": "step 6 reads the portfolio", "replay": "the verdicts of runs X"}
+
+
+def test_a_retest_reads_its_hypothesis_and_the_earlier_tests(tmp_path):
+    """A test id H001.2: the hypothesis is H001's; the request carries test H001's plan and reading."""
+    import json as _json
+    run = "c_run"
+    (tmp_path / "diagnosis" / run / "hypotheses").mkdir(parents=True)
+    (tmp_path / "diagnosis" / run / "hypotheses" / "H001.json").write_text(_json.dumps({"id": "H001", "statement": "s"}))
+    (tmp_path / "plan_test" / run).mkdir(parents=True)
+    (tmp_path / "plan_test" / run / "H001.json").write_text(_json.dumps({"kind": "comparison", "spec": {"subject": "portfolio"},
+                                                                         "expected": [{"id": "E1", "rule": "r", "verdict": "supported"}]}))
+    (tmp_path / "read_test" / run).mkdir(parents=True)
+    (tmp_path / "read_test" / run / "H001.json").write_text(_json.dumps({"verdict": "open", "reading": "no before-2022 cell"}))
+    assert p.hypothesis_file("c", "H001.2", tmp_path / "diagnosis" / run / "hypotheses").name == "H001.json"
+    e = p.earlier_tests("c", "H001.2", tmp_path)
+    assert len(e) == 1 and e[0]["test"] == "H001" and e[0]["verdict"] == "open" and "before-2022" in e[0]["reading"]
+    assert p.earlier_tests("c", "H001", tmp_path) == []
+    req = p.request_of({"statement": "s"}, [], "cat", e)
+    assert "[THE EARLIER TESTS OF THIS HYPOTHESIS]" in req and "never the same test again" in req

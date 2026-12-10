@@ -242,21 +242,52 @@ def parse(text):
 
 # ---- the call ----
 def hypothesis_file(campaign, hid, source=None):
+    """The hypothesis's file; a test id H001.2 is a new test of hypothesis H001 (reasoning/README.md, a test id)."""
+    base = hid.split(".")[0]
     dirs = [Path(source)] if source else [REASONING / d / f"{campaign}_run" / "hypotheses" for d in ("diagnosis", "read_test")]
     for d in dirs:
-        if (d / f"{hid}.json").exists():
-            return d / f"{hid}.json"
-    raise SystemExit(f"hypothesis {hid} not found in {', '.join(map(str, dirs))}")
+        if (d / f"{base}.json").exists():
+            return d / f"{base}.json"
+    raise SystemExit(f"hypothesis {base} not found in {', '.join(map(str, dirs))}")
 
 
-def request_of(h, mods, catalogue):
+def earlier_tests(campaign, hid, root=None):
+    """The tests this hypothesis already had in the campaign, before test id hid: each one's plan (kind, test,
+    expected) and its reading (verdict, the reader's words, the challenge's decision), so that a new test does not
+    repeat one already run. Empty for a first test."""
+    root = Path(root or REASONING)
+    run, base = f"{campaign}_run", hid.split(".")[0]
+    n = int(hid.split(".")[1]) if "." in hid else 1
+    out = []
+    for k in range(1, n):
+        tid = base if k == 1 else f"{base}.{k}"
+        plan = next((p for p in (root / "plan_test" / run / f"{tid}.json", root / "cycle" / run / "plans" / f"{tid}.json")
+                     if p.exists()), None)
+        if plan is None:
+            continue
+        pj = json.loads(plan.read_text())
+        rd = root / "read_test" / run / f"{tid}.json"
+        ch = root / "challenge" / run / f"{tid}.json"
+        r = json.loads(rd.read_text()) if rd.exists() else {}
+        c = json.loads(ch.read_text()) if ch.exists() else {}
+        out.append({"test": tid, "kind": pj.get("kind"),
+                    "test_run": pj.get("spec") or pj.get("change") or pj.get("brief") or pj.get("rule"),
+                    "expected": pj.get("expected"), "verdict": r.get("verdict"), "reading": (r.get("reading") or "")[:1500],
+                    "challenge": c.get("decision")})
+    return out
+
+
+def request_of(h, mods, catalogue, earlier=()):
     shown = {k: h.get(k) for k in ("statement", "aspect", "if_true", "if_false")}
     ml = "\n".join(f"- `{m['name']}`: {m['does']} Setting: {m['setting']}. Default setting: {m['example']}." for m in mods)
     return (f"[THE HYPOTHESIS]\n{json.dumps(shown, indent=2)}\n"
             f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n\n"
             f"[THE MODIFIERS A CHANGE CAN USE]\n{ml}\nThe kinds `add` and `remove` need no modifier.\n\n"
             f"[THE INFORMATION CATALOGUE]\n{catalogue}\n\n"
-            "Write the test plan of this hypothesis: one JSON object, in the format.")
+            + (f"[THE EARLIER TESTS OF THIS HYPOTHESIS]\n{json.dumps(list(earlier), indent=2)}\n"
+               "They did not settle it. Write a different test that separates if_true from if_false where they could "
+               "not (the reading says what they did not show); never the same test again.\n\n" if earlier else "")
+            + "Write the test plan of this hypothesis: one JSON object, in the format.")
 
 
 def main():
@@ -272,7 +303,7 @@ def main():
     v, mods = vocabulary(), modifiers()
     catalogue = (CATALOGUE if CATALOGUE.exists() else CATALOGUE_FIXTURE).read_text()
     system = with_common((HERE / "system_prompt.md").read_text())
-    request = request_of(h, mods, catalogue)
+    request = request_of(h, mods, catalogue, earlier_tests(args.campaign, args.hypothesis))
     sha = hashlib.sha256((system + "\n" + request).encode()).hexdigest()[:12]
 
     cost, retry, t0 = 0.0, "", time.time()

@@ -55,7 +55,8 @@ reasoning/cycle/C_run/journal.jsonl, report.md, INDEX.md
 ```
 **A test id:** a hypothesis's first test is its id (`H001`); a hypothesis tested again (reopened by its challenge) is
 `H001.2`, `H001.3`: every step accepts `--hypothesis H001.2` and writes `H001.2.json`; the plan of a retest is the
-challenge's redo, copied by the cycle to `reasoning/cycle/C_run/plans/H001.2.json`. An `untestable` plan carries the
+challenge's redo, copied by the cycle to `reasoning/cycle/C_run/plans/H001.2.json`; when the challenge kept an open
+verdict (no redo), `plan_test` writes the new test, given the earlier tests' plans and readings so that it never repeats one. An `untestable` plan carries the
 information request (`common/information.md`) under `request`.
 
 A `pipeline` plan is a brief for `run_brief` (steps 1 to 7); the cycle does not run it before the operator's switch 3:

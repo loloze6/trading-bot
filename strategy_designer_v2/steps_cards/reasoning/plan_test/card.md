@@ -8,6 +8,9 @@ Why: on 2026-12-09 every hand-made run card fixed its question, its words and it
 a plan written first, a test can only confirm (`common/hypothesis.md`).
 
 ## Input
+- **A retest** (test id `H001.2`, after an open verdict the challenge kept): the hypothesis is H001's, and the
+  request carries the earlier tests' plans, verdicts, readings and challenge decisions (`earlier_tests`), with the
+  instruction to write a different test that separates where they could not (2026-12-10, the first campaign).
 One hypothesis (`common/hypothesis.md`), by its id in its campaign: `reasoning/diagnosis/C_run/hypotheses/H.json`, or
 `reasoning/read_test/C_run/hypotheses/H.json` for a child.
 

@@ -1,0 +1,28 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "sharpe",
+    "split": [
+      "market_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses (supported): in both market_regime = rising agitated and rising calm, at least 12 strategies with long days have a lower long-side Sharpe from 2022-01-01, each with a two-sided sign-test p under 0.05. Every non-rising cell has at least 3 fewer lower than the smaller rising count.",
+    "Confirms (rejected): some non-rising cell (choppy agitated or falling agitated) has at least as many strategies lower as the larger rising count, or a rising cell has at most 7 lower.",
+    "Open: anything else, such as rising cells at 8 to 11 lower, a p of 0.05 or above in a rising cell, or non-rising cells 1 or 2 below the rising counts."
+  ],
+  "hypothesis": "H009.2",
+  "redo_of": "H009",
+  "cost": 0.0
+}

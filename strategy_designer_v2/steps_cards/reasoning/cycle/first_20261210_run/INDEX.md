@@ -14,3 +14,5 @@
 | 10 | H010 | test | rule | awaiting the operator | 0.08 |
 | 11 | H013 | ideas | pipeline | awaiting the pipeline | 0.08 |
 | 12 | H001.2 | execution | comparison | open, reopen | 0.48 |
+| 13 | H002.2 | market | comparison | open, keep | 0.44 |
+| 14 | H009.2 | regime | comparison | rejected, keep | 0.41 |

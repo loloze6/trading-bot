@@ -1,0 +1,12 @@
+{
+ "id": "H028",
+ "parent": "H009",
+ "aspect": "market",
+ "statement": "Since 2022 the long strategies' Sharpe fell in rising and in choppy agitated periods because holding the coins fell there by as much, so the drop is a change in what these markets pay a long holder, not a loss of the strategies' capture.",
+ "if_true": "Strategies, measure Sharpe minus holding's Sharpe on the same coins and days, split by market_regime and period (before / from 2022), sign test across strategies: in rising agitated, rising calm and choppy agitated, fewer than 8 of the 12-13 strategies have a lower difference from 2022.",
+ "if_false": "Same comparison: in at least two of those three cells, at least 10 strategies have a lower difference against holding from 2022, so the strategies lost ground on the market itself.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H009.2.json: tests: rising agitated lower 12/13 p=0.0034, rising calm 11/12 p=0.0063, choppy agitated 12/13 p=0.0034, against choppy calm 4/12, falling calm 5/11, unknown 4/13; the result holds no holding baseline per cell (H009 rests_on: holding −0.002755/day in rising agitated from 2022)",
+ "source": "reading",
+ "status": "open"
+}

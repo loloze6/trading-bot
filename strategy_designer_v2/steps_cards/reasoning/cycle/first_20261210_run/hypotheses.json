@@ -73,32 +73,7 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/first_20261210_run/hypotheses/H002.json",
-    "redo": {
-      "kind": "comparison",
-      "spec": {
-        "subject": "trades",
-        "portfolio": null,
-        "measure": "best_gain",
-        "split": [
-          "year",
-          "market"
-        ],
-        "filter": {
-          "coins": "old",
-          "sides": "short"
-        },
-        "baseline": "random_entry",
-        "parts": "all",
-        "period_split": "2022-01-01",
-        "test": "difference",
-        "seed": 0
-      },
-      "expected": [
-        "In market = down, the difference (trades minus random entry) is above 0 in at least 3 of the 5 years 2022 to 2026: the persistence did not fade for shorts, so the verdict becomes rejected (the hypothesis's if_false).",
-        "In market = down, the difference is above 0 in exactly 2 of the 5 years: the verdict stays open.",
-        "In market = down, the difference is at or below 0 in at least 4 of the 5 years: the verdict moves toward supported, pending the same reading with sides long."
-      ]
-    },
+    "redo": null,
     "request": null,
     "brief": null,
     "rule": null,
@@ -111,9 +86,18 @@
         "reading": "E1 not met: down/long difference = \u22120.0533 (\u22640, holds); down/short difference = +0.1758 (>0, fails). E2 not met: down/long is negative; down/short is positive but t = 0.712 on 741 clusters, two-sided p \u2248 0.48, not under 0.05 (p computed from the reported t, which the result gives in place of p). E3 met: one down cell is positive (short +0.176), and no down cell is positive with p < 0.05.\n\nWhat the result shows, from 2022 on old coins: in down windows, long trades reach no further than a random entry (11,136 trades, 929 clusters, t \u22120.33). Within that cell, 6 of 13 long members are below random, led by 018-05.b1 (\u22120.77, 2,112 trades) and 032-01 long (\u22120.70). Short trades sit +0.18 above random, but not significantly (4,790 trades). Four of 7 short members are positive, and the gain rests on 026-04 short (+2.90, 199 trades) and 026-03 short (+0.90). The two short members with the most trades are level with random: 032 short \u22120.024 (1,942 trades) and 074 short \u22120.026 (1,781). In up windows, longs still beat random: +0.834, t 3.19, 12,691 trades. So the effect did not vanish for every coin and side.\n\nWhat it does not show: there is no before-2022 cell, so this test does not measure a fade. There is no year split, so it cannot say whether one year's episode carries the result. The test runs at one seed of the random entry, 298 trades lack a price bar, and the short cells hold few members.",
         "decision": "reopen",
         "judge": null
+      },
+      {
+        "test": "H002.2",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "2",
+        "reading": "Outcome 1 (difference above 0 in at least 3 of 5 down years, 2022-2026): not met. 2 of 5 are above 0: 2022 +0.421, 2024 +0.705. Outcome 2 (exactly 2 of 5 above 0): met, for the same two years. Outcome 3 (at or below 0 in at least 4 of 5): not met. Only 3 of 5 are at or below 0: 2023 -0.024, 2025 -0.055, 2026 -0.348. The verdict is open, as the plan writes.\n\nWhat the result shows. The short trades on old coins, in down windows from 2022, cover 6 to 7 members and 4,790 trades. They show no consistent lead over a random entry. No year's difference is far from zero: |t| is at most 1.11, with 84 to 266 clusters a year. The years before 2022 look much the same. Of 3 down years, 2 are above 0: 2018 +1.034 (t 1.61) and 2021 +0.872 (t 1.06). 2019 is at -0.256. So for shorts there was no clear per-year edge before 2022 that could then have faded.\n\nBy member, the signs change from year to year. 026-04 is above random in 2022, 2024 and 2025 (+2.85, +9.10, +4.63) and below in 2023 and 2026. In 2026, 4 of 6 members are below random.\n\nWhat the result does not show. The long side, which the plan names as still pending, is untested. This is one seed of the random entry. Each year holds few episodes per member, as few as 3. 298 trades have no price bar, and 29 strategy-coins have no trade diagnostics. The pooled years are weighted by trade count, so 032-01 and 074-01 carry most of the trades.",
+        "decision": "keep",
+        "judge": null
       }
     ],
-    "next_test": "H002.2",
+    "next_test": "H002.3",
     "next_kind": "comparison"
   },
   {
@@ -275,33 +259,9 @@
     "if_false": "Same comparison: fewer than 8 of 15 strategies weaken in rising labels from 2022, so the label is not the source of the rising-day losses.",
     "test_kind": "comparison",
     "source": "diagnosis",
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/first_20261210_run/hypotheses/H009.json",
-    "redo": {
-      "kind": "comparison",
-      "spec": {
-        "subject": "strategies",
-        "portfolio": null,
-        "measure": "sharpe",
-        "split": [
-          "market_regime"
-        ],
-        "filter": {
-          "coins": "all",
-          "sides": "long"
-        },
-        "baseline": "other_part",
-        "parts": "all",
-        "period_split": "2022-01-01",
-        "test": "sign_across",
-        "seed": 0
-      },
-      "expected": [
-        "Reverses (supported): in both market_regime = rising agitated and rising calm, at least 12 strategies with long days have a lower long-side Sharpe from 2022-01-01, each with a two-sided sign-test p under 0.05. Every non-rising cell has at least 3 fewer lower than the smaller rising count.",
-        "Confirms (rejected): some non-rising cell (choppy agitated or falling agitated) has at least as many strategies lower as the larger rising count, or a rising cell has at most 7 lower.",
-        "Open: anything else, such as rising cells at 8 to 11 lower, a p of 0.05 or above in a rising cell, or non-rising cells 1 or 2 below the rising counts."
-      ]
-    },
+    "redo": null,
     "request": null,
     "brief": null,
     "rule": null,
@@ -314,10 +274,19 @@
         "reading": "E1 not met. (1) holds: rising agitated has 12 of 15 lower from 2022 (p 0.035) and rising calm 12 of 15 (p 0.035). (2) fails: every non-rising cell needed at most 12 \u2212 3 = 9 lower, but choppy agitated has 13 of 15 and falling agitated 11 of 14. E2 met. (1) fails: neither rising cell is at 7 or fewer (12, 12). (2) holds: choppy agitated's 13 is at least the larger rising count, 12. E3 not met, because E2 is met.\n\nWhat it shows: strategies lost Sharpe from 2022 in rising labels, but no more than in other labels. Choppy agitated is worse: 13 of 15 lower, p 0.0074, 5 episodes and 87 days from 2022. Falling agitated has 11 of 14 lower (p 0.057). The weakening follows agitation, not the rising label: all three agitated cells have 11 to 13 lower. Two calm non-rising cells do not weaken: choppy calm 4 of 14, falling calm 7 of 13. The unknown label has 5 of 15. Rising calm, at 12 of 15, is the one calm exception.\n\nWhat it does not show: holding's mean per day on rising days was not tested, and the plan made it conditional on E1. The from-2022 parts are few episodes: rising agitated 5 episodes and 189 days, rising calm 8 and 215, choppy agitated 5 and 87. The 15 strategies share coins, so they are not independent cases. The test uses one split date. Sharpe on 87 to 225 days is noisy.",
         "decision": "reopen",
         "judge": null
+      },
+      {
+        "test": "H009.2",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "2",
+        "reading": "1, not met. Rising agitated: 12 of 13 strategies lower from 2022 (\u226512 holds), p=0.0034 (<0.05 holds). Rising calm: 11 of 12 lower, which is under 12, so this fails; p=0.0063. The smaller rising count is 11, so every non-rising cell needs at most 8 lower. Choppy agitated has 12 lower (11\u221212 = \u22121, not \u22653), so this fails too. 2, met. Choppy agitated has 12 lower, at least the larger rising count of 12. 3, not met: it is the residual, and outcome 2 is met.\n\nWhat the result shows: the long-side Sharpe from 2022 fell in 12 of 13 strategies in rising agitated (p=0.0034) and 11 of 12 in rising calm (p=0.0063). It fell just as often in choppy agitated, 12 of 13 (p=0.0034), and in 9 of 12 in falling agitated (p=0.146). It did not fall in choppy calm (4 of 12 lower), falling calm (5 of 11) or unknown (4 of 13). So the weakening is not specific to the rising labels, and the label is not shown to be its source. The drop follows agitation, plus calm rising periods.\n\nWhat it does not show: holding's mean per day by cell, which H009's if_true names, is absent, so we cannot tell whether the strategies fell more or less than the market. Several cells rest on few episodes (067-02 rising agitated: 2; choppy agitated: 2 to 20 episodes per member, 10 to 81 days). The test covers one period split, 2022-01-01, and the long side only.",
+        "decision": "keep",
+        "judge": null
       }
     ],
-    "next_test": "H009.2",
-    "next_kind": "comparison"
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H010",
@@ -718,6 +687,25 @@
     "rule": null,
     "tests": [],
     "next_test": "H027",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H028",
+    "parent": "H009",
+    "aspect": "market",
+    "statement": "Since 2022 the long strategies' Sharpe fell in rising and in choppy agitated periods because holding the coins fell there by as much, so the drop is a change in what these markets pay a long holder, not a loss of the strategies' capture.",
+    "if_true": "Strategies, measure Sharpe minus holding's Sharpe on the same coins and days, split by market_regime and period (before / from 2022), sign test across strategies: in rising agitated, rising calm and choppy agitated, fewer than 8 of the 12-13 strategies have a lower difference from 2022.",
+    "if_false": "Same comparison: in at least two of those three cells, at least 10 strategies have a lower difference against holding from 2022, so the strategies lost ground on the market itself.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/first_20261210_run/hypotheses/H028.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H028",
     "next_kind": "comparison"
   }
 ]
