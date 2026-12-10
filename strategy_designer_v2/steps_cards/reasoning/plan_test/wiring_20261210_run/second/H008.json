@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H008",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "share_of_losses",
+    "split": [
+      "fall",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the strategy rows for 001-01.a1.c1 and 018-05.b1. Their combined share_of_losses must exceed their combined share_of_losses on the days outside the five deepest falls (fall = other days). Supported if this holds in at least 4 of the 5 falls (fall = 1 to 5) and each of the two strategies, taken alone, also has a higher share than its own other-days share in at least 3 of the 5 falls.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Rejected if the combined share_of_losses of 001-01.a1.c1 and 018-05.b1 exceeds their combined other-days share in at most 2 of the 5 deepest falls (fall = 1 to 5).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Open in every other case. This means the combined share exceeds the other-days share in 3 of the 5 falls, or it does so in 4 or 5 of them but one of the two strategies alone exceeds its own other-days share in fewer than 3 of the 5.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the hypothesis from its alternative is whether the two strategies lose together in the deepest falls more than their usual share of the portfolio's losses. A share of losses on the days of each fall, set against the same strategy's share on all other days, measures that directly. The other-days share already reflects their weight and their normal swing. Under P4, halving their weights can only raise the return at the accepted fall if they cut the fall per unit of swing, so this concentration is the mechanism. Correlation in the falls is only one route to it. Each of the five falls counts as one case (P6). This comparison reads existing records and is cheaper than any change. No modifier halves a strategy's weight, and `remove` tests a different and stronger change. So if E1 is met, the halving itself must still be confirmed by a change plan through the backtest before anything is adopted.",
+  "cost": 0.1717,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "c7d7329d8bfc",
+    "seconds": 27.0,
+    "attempts": 1,
+    "fixed": []
+  }
+}

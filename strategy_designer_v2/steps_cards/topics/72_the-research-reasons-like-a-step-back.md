@@ -67,7 +67,7 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
 1. ~~**The definitions**~~: **in force 2026-12-10**, with four amendments (Decisions below).
 2. **Switch 1, the judge as the door** (`change.md`): its criterion was changed first (Decisions, 2026-12-10); whether
    it becomes the door is still open.
-3. **The rule proposals** the campaigns wrote (never run; each with its replay): step 5 judged on the 2022+ folds
+3. **The rule proposals** the campaigns wrote (being made checkable: the replay tool, Decisions 2026-12-10): step 5 judged on the 2022+ folds
    (first campaign H010), the correlation rule read inside the falls (H004), rolling coin factors (H006), the unlabelled
    days (H008), and the second campaign's H005, H006, H008, H015.
 4. **The pipeline briefs** (switch 3): short the weakest coins while the market falls (first campaign H013); the
@@ -90,3 +90,4 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
 | 2026-12-09 | Build the layer on top, side by side; no switch without the operator | the operator | "work in autonomy creating this new workflow ... create, identify expected behavior, and test to validate" |
 | 2026-12-10 | The six definitions in force, amended: the 10 aspects each get a business definition and a "Not this" line (`hypothesis.md`); information gets granularity and live availability (`information.md`: five questions, the live bot's table, read by the catalogue's new `live` field), its "why this cannot leak" note kept as "when a value is known"; P3 "Predict when you can; protect when you cannot"; P8 "...not necessarily where it goes" (also in `regime.md`) | the operator | "The list of 10 parts ... business defined?"; "granularity ... real-time (live consideration)?"; "Go for both" |
 | 2026-12-10 | The judge decides on the return at the accepted fall alone (higher on all years and from 2022, at every setting); Calmar, the worst fall at the factors and Sharpe are shown, not tested. Re-run of the 8 changes: numbers identical; keep_gain moves to "does not help" (⅓ short by 0.05 point a year), removing 032-01 to "helps" (+0.04 point) | the operator | the fall test refused a change that pays more for a little more fall (the size already pays for it); "Yes, go" |
+| 2026-12-10 | Checking a rule is a replay, run by the layer like any test (`common/replay.md`, `reasoning/replay/`); adopting it stays the operator's. Before a replay, a comparison or a change when one can separate the hypothesis. Built in 5 sessions (parts step5, admission, sizing, regime; the cycle's wiring) | the operator | the 9 rule hypotheses of the two campaigns could not be checked; "Yes, go, split in sessions" |

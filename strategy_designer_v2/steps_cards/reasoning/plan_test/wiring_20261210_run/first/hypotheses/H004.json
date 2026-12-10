@@ -1,0 +1,17 @@
+{
+ "id": "H004",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "001-01.a1.c1 and 018-05.b1 are both trend-long strategies on the same coins whose losses coincide in the deep falls, but the 0.6 correlation rule is measured over the whole history where calm days dilute it, so the portfolio holds two copies of the same fall risk.",
+ "if_true": "Strategies, measure correlation of 001-01.a1.c1's daily return with 018-05.b1's, split by the deepest falls (inside / outside): the correlation inside the 5 deepest falls exceeds 0.6 while it is under 0.6 outside.",
+ "if_false": "Same comparison: the correlation inside the deepest falls is under 0.6, or no higher than outside, so their joint losses are not a duplicated position.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: fall 1 001-01.a1.c1 share of losses 0.2452 against positions 0.1203",
+  "falls_by_strategy: fall 2 018-05.b1 share of losses 0.3609 against positions 0.2306",
+  "falls_by_strategy: fall 4 001-01.a1.c1 0.2086 and 018-05.b1 0.2906",
+  "market_period_strategies: down 001-01.a1.c1 Sharpe -1.809 from 2022, 018-05.b1 -1.121"
+ ]
+}

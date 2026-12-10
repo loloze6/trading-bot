@@ -50,7 +50,9 @@ aspect whose definition names what it blames.
 - **`test_kind`**: `comparison` (a reading of existing records, `comparison.md`), `change` (a change judged on the
   portfolio, `change.md`), `pipeline` (needs a new strategy or component built: a brief for steps 1 to 7), or `rule`
   (a change to how the workflow decides: an admission rule, step 5's or step 6's bar, the sizing, the regime label; its
-  test is the rule replayed on existing results, side by side, and the rule is the operator's: CLAUDE.md, shared code).
+  test is a replay, `replay.md`: the rule run again with one setting changed, side by side with today's, judged by the
+  judge's rule; checking it changes nothing, adopting it is the operator's: CLAUDE.md, shared code). The kind is the
+  author's guess: the test plan takes a comparison or a change first whenever one separates the hypothesis.
   - For: the cost and route of its test. Used by: the cycle's choice (cheapest first). Without it: a brief is written
     for what a table would answer.
 - **`rests_on`**: the facts the hypothesis cites (a table and row of the diagnosis's facts, or a result file).
