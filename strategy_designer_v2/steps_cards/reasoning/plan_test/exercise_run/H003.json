@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H003",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market",
+      "period"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market = down, comparing period from 2022-01-01 with period before 2022-01-01, at least 2/3 of the held strategies have a lower mean daily return from 2022 than before, with a two-sided sign test p under 0.05. Or the same holds in the cell market = up.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E2",
+      "rule": "In neither market cell (up, down) does the two-sided sign test give p under 0.05 with a majority of strategies lower from 2022. In both cells, at most 60% of the held strategies have a lower mean daily return from 2022 than before.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Examples: more than 60% of strategies are lower in a cell but p is at least 0.05, or a majority is lower with p under 0.05 but the share lower is under 2/3.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the two explanations is whether each held strategy's daily return falls from 2022 on the old coins alone, in the same kind of market. If the newer coins carry the weakening, this filter removes it and the strategies hold their level. If the strategies themselves weakened, most of them still drop. Splitting by market keeps a shift toward down markets after 2022 from passing as a strategy's decay. The independent cases are the strategies, so the sign test counts them, not the days. Nothing is selected, since the old-coin set and the 2022 date are fixed by the hypothesis, so all parts can be read. This test reads existing records only, so it is the cheapest. If the result is E3, run the same specification with coins = all to compare the size of the drop with and without the newer coins.",
+  "cost": 0.0481,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "82e45a3e15a6",
+    "seconds": 15.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

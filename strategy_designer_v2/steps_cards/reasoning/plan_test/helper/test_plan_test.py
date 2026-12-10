@@ -1,0 +1,93 @@
+"""Tests of plan_test's code checks (no model call): the vocabulary read from the definitions, near misses fixed,
+the unreadable refused, the request's contents."""
+import json, sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import plan_test as p  # noqa: E402
+
+V, MODS = p.vocabulary(), p.modifiers()
+OUT = [{"id": "E1", "rule": "at least 12 of 17 lower, p < 0.05", "verdict": "supported"},
+       {"id": "E2", "rule": "p >= 0.05", "verdict": "rejected"}]
+
+
+def test_the_vocabulary_is_the_definitions():
+    # a change to comparison.md or change.md shows here: the plans' lists follow the definitions
+    assert V["subject"] == ["portfolio", "strategies", "trades"]
+    assert V["baseline"] == ["none", "holding", "random_entry", "other_part"]
+    assert V["test"] == ["none", "sign_across", "difference"]
+    assert {"market", "period", "market_regime", "source_of_return", "fall"} <= set(V["split"])
+    assert {"best_gain", "kept", "calmar"} <= set(V["measure"])
+    assert V["coins"] == ["all", "old"] and V["sides"] == ["all", "long", "short"]
+    assert V["change_kind"] == ["add", "modify", "remove"]
+    assert "derivatives" in V["information"] and len(V["information"]) == 8
+    assert [m["name"] for m in MODS] == ["keep_gain", "own_results", "fast_vol", "stretch"]
+
+
+def test_near_misses_are_fixed_and_listed():
+    a = {"kind": "Comparison", "spec": {"subject": "Strategy", "measure": "Sharpe", "split": "Markets",
+                                        "filter": {"coins": "OLD"}, "baseline": "other-part", "period_split": "2022",
+                                        "test": "sign across"},
+         "expected": [dict(OUT[0], verdict="Supported"), OUT[1]], "why": "w"}
+    plan, fixed = p.check(a, V, MODS)
+    s = plan["spec"]
+    assert (plan["kind"], s["subject"], s["measure"], s["split"], s["baseline"], s["test"]) == \
+        ("comparison", "strategies", "sharpe", ["market"], "other_part", "sign_across")
+    assert s["filter"] == {"coins": "old", "sides": "all"} and s["period_split"] == "2022-01-01"
+    assert plan["expected"][0]["verdict"] == "supported" and len(fixed) == 10
+    assert s["parts"] == "all" and s["seed"] == 0 and s["portfolio"] is None
+
+
+def test_the_period_split_takes_the_default_when_a_period_is_read():
+    plan, fixed = p.check({"kind": "comparison", "spec": {"subject": "portfolio", "measure": "mean",
+                                                          "split": ["market", "period"]}, "expected": OUT}, V, MODS)
+    assert plan["spec"]["period_split"] == "2022-01-01" and any("default" in f for f in fixed)
+
+
+@pytest.mark.parametrize("bad, why", [
+    ({"kind": "comparison", "spec": {"subject": "coins", "measure": "mean"}, "expected": OUT}, "spec.subject"),
+    ({"kind": "comparison", "spec": {"subject": "portfolio", "measure": "mean", "split": ["a", "b", "c"]}, "expected": OUT}, "at most two"),
+    ({"kind": "comparison", "spec": {"subject": "portfolio", "measure": "mean"}}, "no expected"),
+    ({"kind": "comparison", "spec": {"subject": "portfolio", "measure": "mean"}, "expected": [{"rule": "x", "verdict": "maybe"}]}, "verdict"),
+    ({"kind": "change", "change": {"kind": "modify", "modifier": {"name": "trailing_stop", "setting": 1}}, "expected": OUT}, "modifier.name"),
+    ({"kind": "change", "change": {"kind": "modify"}, "expected": OUT}, "names its modifier"),
+    ({"kind": "change", "change": {"kind": "remove", "strategies": "all"}, "expected": OUT}, "remove"),
+    ({"kind": "pipeline", "brief": {}, "expected": OUT}, "theory"),
+    ({"kind": "untestable", "request": {"kind": "funding"}}, "request.kind"),
+    ({"kind": "a guess"}, "kind"),
+])
+def test_the_unreadable_is_refused(bad, why):
+    with pytest.raises(ValueError, match=why):
+        p.check(bad, V, MODS)
+
+
+def test_a_change_names_its_modifier_and_setting_in_its_unit():
+    for setting, want in ((0.5, 0.5), ("1/2", 0.5), ("60 days", 60), ("2", 2)):
+        plan, _ = p.check({"kind": "change", "change": {"kind": "Modify", "modifier": {"name": "keep-gain", "setting": setting}},
+                           "expected": OUT}, V, MODS)
+        assert plan["change"]["modifier"] == {"name": "keep_gain", "setting": want}
+        assert plan["change"]["strategies"] == "all" and plan["change"]["candidate"] is None
+
+
+def test_pipeline_and_untestable():
+    plan, fixed = p.check({"kind": "pipeline", "brief": {"theory": "T.", "side": "long only", "threshold": 3}, "expected": OUT}, V, MODS)
+    assert plan["brief"] == {"theory": "T.", "side": "long only"} and "threshold" in fixed[0]
+    plan, _ = p.check({"kind": "untestable", "request": {"kind": "Derivatives", "coins": "all", "from": "2016-01-01"}}, V, MODS)
+    assert plan["request"]["kind"] == "derivatives" and plan["expected"] == []
+
+
+def test_the_answer_is_read_in_a_block_or_bare():
+    assert p.parse('Here:\n```json\n{"kind": "change"}\n```')["kind"] == "change"
+    assert p.parse('{"kind": "comparison", "why": "a {b}"} trailing')["kind"] == "comparison"
+    with pytest.raises(ValueError):
+        p.parse("no plan")
+
+
+def test_the_request_holds_the_hypothesis_modifiers_and_catalogue_and_the_system_its_definitions():
+    h = json.loads((p.HERE / "fixtures" / "hypotheses" / "H005.json").read_text())
+    r = p.request_of(h, MODS, "CATALOGUE TEXT")
+    assert h["if_false"] in r and "`own_results`" in r and "CATALOGUE TEXT" in r and "H005" not in r
+    s = p.with_common((p.HERE / "system_prompt.md").read_text())
+    assert "{{" not in s and "sign_across" in s and "P5" in s and "The judge" in s

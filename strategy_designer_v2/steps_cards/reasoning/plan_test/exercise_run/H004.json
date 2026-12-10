@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "period",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell period = from 2022-01-01, at least two thirds of the held strategies have a mean best_gain per trade above their random_entry baseline's mean best_gain, and the two-sided sign test across strategies (higher against lower) gives p under 0.05 in the direction 'higher'.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell period = from 2022-01-01, fewer than half of the held strategies have a mean best_gain per trade above their random_entry baseline's, or the two-sided sign test across strategies gives p under 0.05 in the direction 'lower'.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell period = from 2022-01-01, half or more of the held strategies have a mean best_gain above their random_entry baseline's, but fewer than two thirds do or the sign test gives p of 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The only quantity on which if_true and if_false disagree is whether, from 2022, a trade's best gain is still above what a random entry on the same coin, side, window and bars held would reach. If it is, the entries still find the move. If it is not, the entry has lost its edge and the exit cannot be blamed. The test counts strategies, not trades or days, as the independent cases, so one prolific strategy cannot carry the result. It keeps only coins with data before 2022, so coins that exist only in the later part (SUI, TAO, ONDO) cannot explain a change. This reads existing trade records, so it is the cheapest test that separates the two. If E1 holds, a second comparison is needed for the exit half of the claim: measure 'kept', baseline 'other_part' with period_split 2022-01-01, split by 'market'.",
+  "cost": 0.0474,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "ae5e034be725",
+    "seconds": 14.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

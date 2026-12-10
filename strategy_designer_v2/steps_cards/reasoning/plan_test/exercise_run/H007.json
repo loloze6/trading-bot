@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H007",
+  "kind": "untestable",
+  "request": {
+    "kind": "derivatives",
+    "coins": "every portfolio coin (24), at minimum the old coins with data before 2022: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE",
+    "from": "2019-09-01",
+    "to": "2026-11-30",
+    "why": "The perpetual futures' funding rate and open interest are needed daily, per coin, readable at each day's previous close. With them, a comparison can test whether both are higher on the days before a rise breaks than on other days. The test would run on the old coins, counting coins with sign_across. It would split by period at 2022-01-01, so the reading is made both before 2022 and from 2022. The days on which the portfolio lost when a rise broke would be compared with the remaining days."
+  },
+  "expected": [],
+  "why": "The quantity that separates the hypothesis from its alternative is the funding rate and the growth of open interest on the days before a rise breaks, compared with other days, on most coins, both before 2022 and from 2022. The catalogue has funding for only 2 coins and only from 2023-11, and it has no open interest at all. Neither 'most coins' nor 'before 2022' can be read, so nothing can be chosen on one part of the history and judged on another. A pipeline would need the same missing information, and the modifiers read price only, so a weaker price-based test would answer a different question. The information request is therefore the only valid step.",
+  "cost": 0.0306,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "52a91bed62eb",
+    "seconds": 7.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

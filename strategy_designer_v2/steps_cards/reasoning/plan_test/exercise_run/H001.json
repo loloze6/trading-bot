@@ -1,0 +1,47 @@
+{
+  "hypothesis": "H001",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market = up and in the cell market = down, each read from the period split 2022-01-01 against before it: more than half of the held strategies have a lower mean daily return from 2022 than before, and the two-sided sign test across strategies gives p under 0.05 in each of the two cells.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In neither cell (market = up, market = down) are more than half of the held strategies lower from 2022 than before with a two-sided sign test p under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Exactly one of the two cells (market = up or market = down) has more than half of the held strategies lower from 2022 than before with a two-sided sign test p under 0.05, and the other cell does not.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The alternative explains the flat years by a different market after 2022. Splitting by market (whether holding the coins rose or fell in the window) holds the kind of market constant. Filtering to the old coins holds the coin set constant, so new coins cannot carry the change. A decline that remains inside both kinds of market, counted on the strategies as independent cases, separates an expired edge from a shift in the market mix. The records already hold each strategy's daily returns and the coins' closes, and the 2022 date is fixed by the hypothesis rather than chosen, so a comparison on all the history is the cheapest test. The result table must show each cell's day, window and strategy counts: a cell with few windows rests on few episodes, and strategies with no days before 2022 in a cell drop out of that cell's count.",
+  "cost": 0.0888,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "9f882593d016",
+    "seconds": 11.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

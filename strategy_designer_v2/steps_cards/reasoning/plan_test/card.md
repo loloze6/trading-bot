@@ -72,7 +72,7 @@ reasoning/plan_test/
     fixtures/              catalogue.md (the information catalogue until reasoning/information/ is merged),
                            hypotheses/H001..H007.json (the exercise's inputs), expected_plans.json (written before)
   validation/reading.md    the reading of the exercise that validates this card
-  exercise_run/            the exercise's plans, its score
+  exercise_run/            the exercise's plans, score.py and score.md, run_log.txt
   C_run/H.json             a campaign's plans, one file per hypothesis
 ```
 JSON, one file per hypothesis, named by its id, as every reasoning step (README). Never edited once read_test has read
@@ -144,7 +144,8 @@ The exercise runs the helper once on each of the seven fixtures, model `claude-o
    is the closest; noted, not scored.
 4. **Rules, not readings:** every outcome of the six scored plans names a number the result holds (a count, a p value,
    a sign, the judge's verdict); counted by hand in the reading.
-Status: **to run.**
+Status: **validated (2026-12-10):** 7 of 7 readable, 7 of 7 kinds, 29 of 30 against the hand-made plans, 17 of 17
+outcomes are rules; 0.3248 USD (`validation/reading.md`, `exercise_run/score.md`).
 
 ## Open (for the operator)
 - `comparison.md` has no **split by coin age** (old against new coins): hypothesis (c) can only be read as "old coins

@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H005",
+  "kind": "change",
+  "change": {
+    "kind": "modify",
+    "portfolio": null,
+    "strategies": "all",
+    "modifier": {
+      "name": "keep_gain",
+      "setting": 0.5
+    },
+    "candidate": null
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The judge's verdict is `helps`. This means that at every setting of the keep_gain band (1/3, 1/2, 2/3), the portfolio with the modifier has a higher Calmar than without it on all years and on the judge part (from 2022), and its worst fall at the factors is not higher.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The judge's verdict is `does not help`. This means that at one or more settings of the band, the Calmar with the modifier is not higher on all years, or not higher from 2022, or the worst fall at the factors is higher.",
+      "verdict": "rejected"
+    }
+  ],
+  "why": "The hypothesis claims that this modification of the held strategies raises the return at the accepted fall. That is exactly what the judge measures: the portfolio's Calmar in the sizing frame, on all years and from 2022, with the worst fall at the factors. The judge also reads the band around 1/2, so a gain at one setting alone cannot pass (P5). The keep_gain modifier simulates this protection directly on the existing records, so this is the cheapest test, and no new component or backtest is needed before the verdict. The verdict does not test the stated cause, that the losses come from moves that paid and were given back. If that cause matters, a separate comparison would settle it: trades by `kept` against a random-entry baseline.",
+  "cost": 0.0311,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "eff938dd19e0",
+    "seconds": 7.0,
+    "attempts": 1,
+    "fixed": []
+  }
+}

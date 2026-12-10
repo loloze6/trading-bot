@@ -1,0 +1,53 @@
+{
+  "hypothesis": "H002",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market",
+      "period"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Compute the mix share from the result table: total drop D = (mean per day before 2022) \u2212 (mean per day from 2022), over all days. Mix part M = (share of days in market = down, from 2022 \u2212 share of days in market = down, before 2022) \u00d7 (mean in market = up, before 2022 \u2212 mean in market = down, before 2022). Mix share = M \u00f7 D. Verdict when D > 0, M \u00f7 D \u2265 0.5, and neither cell (market = up, market = down) has the from-2022 mean below the before-2022 mean with a difference p value under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Verdict when D > 0, M \u00f7 D < 0.5, and at least one cell (market = up or market = down) has the from-2022 mean below the before-2022 mean with a difference p value under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Verdict when D > 0 and the share of days in market = down from 2022 is not higher than before 2022 (M \u2264 0).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E4",
+      "rule": "Verdict for any other result. This covers M \u00f7 D \u2265 0.5 with a cell significantly lower, M \u00f7 D < 0.5 with no cell significantly lower, D \u2264 0, or a cell resting on fewer than 3 windows on either side of 2022.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative disagree on one quantity. The hypothesis says the drop comes from more down windows after 2022, with the result in each kind of window unchanged. The alternative says the result within each kind of window fell. Splitting the portfolio's daily mean by market (up or down window) and by period at 2022 measures both parts of the drop from the existing records. The filter keeps only the old coins, so the newer coins that start in 2022 cannot explain the drop. This is the cheapest test: it reads the version's own daily returns, and the only choice in it is the 2022 date, which the hypothesis fixes itself. With 32 windows, each cell holds only a few episodes. The counts are read for that reason, and a thin cell falls under E4 (open). A daily market_regime split would be the further test if the window split is too coarse to decide.",
+  "cost": 0.0491,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "fdffd790f7f5",
+    "seconds": 15.0,
+    "attempts": 1,
+    "fixed": []
+  }
+}

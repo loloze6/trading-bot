@@ -1,0 +1,288 @@
+"""Reasoning step plan_test (card: ../card.md): one hypothesis's test plan, written before anything runs.
+
+  VENV plan_test.py --campaign C --hypothesis H [--model M] [--from DIR] [--out-dir DIR]
+
+Reads the hypothesis H (reasoning/diagnosis/C_run/hypotheses/H.json, else reasoning/read_test/C_run/hypotheses/H.json;
+--from DIR reads DIR/H.json), makes one closed-book model call (common/lib.py's `call`), checks the answer in code
+(refuses only the unreadable, at most 3 attempts; fixes near misses) and writes reasoning/plan_test/C_run/H.json (or
+DIR/H.json with --out-dir).
+"""
+import argparse, hashlib, json, re, sys, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+STEP = HERE.parent
+REASONING = STEP.parent
+STEPS = REASONING.parent
+COMMON = STEPS / "common"
+sys.path.insert(0, str(COMMON))
+from lib import call, with_common, write_atomic  # noqa: E402  (common/lib.py)
+
+ATTEMPTS = 3
+KINDS = ("comparison", "change", "pipeline", "untestable")
+VERDICTS = ("supported", "rejected", "open")
+BRIEF_KEYS = ("theory", "venue", "instruments", "bar", "period", "side")   # 01_brief/card.md, its closed list
+CATALOGUE = REASONING / "information" / "catalogue.md"                   # once reasoning/information/ is merged
+CATALOGUE_FIXTURE = HERE / "fixtures" / "catalogue.md"
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+# ---- the vocabulary, read from the definitions themselves (one place for each thing) ----
+def _row(text, part):
+    m = re.search(rf"^\|\s*\*\*{part}\*\*\s*\|[^|]*\|([^|]*)\|", text, re.M)
+    if not m:
+        raise SystemExit(f"common/comparison.md: no row '{part}'")
+    return m.group(1)
+
+
+def _ticks(cell):
+    return [v for v in re.findall(r"`([^`]+)`", cell) if re.fullmatch(r"[a-z_]+", v)]
+
+
+def vocabulary(comparison=None, change=None, category=None):
+    """The values a plan may use: comparison.md's lists, change.md's kinds, idea_category.md's kinds of information."""
+    c = comparison if comparison is not None else (COMMON / "comparison.md").read_text()
+    g = change if change is not None else (COMMON / "change.md").read_text()
+    k = category if category is not None else (COMMON / "idea_category.md").read_text()
+    v = {p: _ticks(_row(c, p)) for p in ("subject", "measure", "split", "baseline", "test")}
+    for part in _row(c, "filter").split(";"):
+        key, *vals = _ticks(part)
+        v[key] = vals
+    v["change_kind"] = re.findall(r"^\|\s*\*\*(\w+)\*\*\s*\|", g.split("## The judge")[0], re.M)
+    q1 = k.split("## Question 1")[1].split("## Question 2")[0]
+    v["information"] = re.findall(r"^\|\s*\*\*([^*]+)\*\*\s*\|", q1, re.M)
+    return v
+
+
+def modifiers():
+    """The judge's modifiers today (helper/modifiers.json; replaced by the judge's own list once merged)."""
+    return json.loads((HERE / "modifiers.json").read_text())["modifiers"]
+
+
+# ---- the checks: refuse only the unreadable, fix a near miss ----
+def _canon(s):
+    s = re.sub(r"[\s\-]+", "_", str(s).strip().lower())
+    if s.endswith("ies"):
+        return s[:-3] + "y"
+    return s[:-1] if s.endswith("s") and not s.endswith("ss") else s
+
+
+def fix(value, allowed, where, fixed):
+    """`value` if it is in `allowed`; its allowed spelling if it is a near miss (case, plural, hyphen or space), listed
+    in `fixed`; else ValueError (the comparison or the judge could not run it)."""
+    if value in allowed:
+        return value
+    for a in allowed:
+        if _canon(a) == _canon(value):
+            fixed.append(f"{where}: {value!r} -> {a!r}")
+            return a
+    raise ValueError(f"{where} {value!r} is not one of {', '.join(allowed)}")
+
+
+def fix_date(value, where, fixed):
+    s = str(value).strip()
+    if DATE.match(s):
+        return s
+    if re.fullmatch(r"\d{4}", s):
+        fixed.append(f"{where}: {value!r} -> '{s}-01-01'")
+        return f"{s}-01-01"
+    if re.fullmatch(r"\d{4}-\d{2}", s):
+        fixed.append(f"{where}: {value!r} -> '{s}-01'")
+        return f"{s}-01"
+    raise ValueError(f"{where} {value!r} is not a date YYYY-MM-DD")
+
+
+def check_spec(s, v, fixed):
+    if not isinstance(s, dict):
+        raise ValueError("spec is not an object")
+    out = {"subject": fix(s.get("subject"), v["subject"], "spec.subject", fixed),
+           "portfolio": s.get("portfolio") or None,
+           "measure": fix(s.get("measure"), v["measure"], "spec.measure", fixed)}
+    split = s.get("split") or []
+    if isinstance(split, str):
+        fixed.append(f"spec.split: {split!r} -> [{split!r}]")
+        split = [split]
+    if len(split) > 2:
+        raise ValueError(f"spec.split has {len(split)} dimensions; at most two")
+    out["split"] = [fix(x, v["split"], "spec.split", fixed) for x in split]
+    f = s.get("filter") or {}
+    out["filter"] = {"coins": fix(f.get("coins", "all"), v["coins"], "spec.filter.coins", fixed),
+                     "sides": fix(f.get("sides", "all"), v["sides"], "spec.filter.sides", fixed)}
+    out["baseline"] = fix(s.get("baseline", "none"), v["baseline"], "spec.baseline", fixed)
+    parts = s.get("parts", "all")
+    if parts != "all":
+        if not isinstance(parts, dict) or set(parts) != {"choose", "judge"}:
+            raise ValueError("spec.parts is neither \"all\" nor {\"choose\": [start, end], \"judge\": [start, end]}")
+        parts = {k: [fix_date(d, f"spec.parts.{k}", fixed) for d in parts[k]] for k in ("choose", "judge")}
+    out["parts"] = parts
+    ps = s.get("period_split")
+    if ps is None and (out["baseline"] == "other_part" or "period" in out["split"]):
+        ps = "2022-01-01"   # the README's default (common/data_use.md: the check half from 2022)
+        fixed.append("spec.period_split: missing -> '2022-01-01' (the default)")
+    out["period_split"] = fix_date(ps, "spec.period_split", fixed) if ps is not None else None
+    out["test"] = fix(s.get("test", "none"), v["test"], "spec.test", fixed)
+    out["seed"] = int(s.get("seed") or 0)
+    return out
+
+
+def _number(x, where, fixed):
+    if isinstance(x, (int, float)) and not isinstance(x, bool):
+        return x
+    s = str(x).strip()
+    m = re.fullmatch(r"(\d+)\s*/\s*(\d+)", s)
+    if m:
+        n = round(int(m.group(1)) / int(m.group(2)), 4)
+    else:
+        m = re.match(r"(-?\d+(?:\.\d+)?)", s)
+        if not m:
+            raise ValueError(f"{where} {x!r} is not a number")
+        n = float(m.group(1))
+        n = int(n) if n.is_integer() else n
+    fixed.append(f"{where}: {x!r} -> {n}")
+    return n
+
+
+def check_change(c, v, mods, fixed):
+    if not isinstance(c, dict):
+        raise ValueError("change is not an object")
+    out = {"kind": fix(c.get("kind"), v["change_kind"], "change.kind", fixed), "portfolio": c.get("portfolio") or None}
+    st = c.get("strategies", "all")
+    if isinstance(st, str) and st != "all":
+        fixed.append(f"change.strategies: {st!r} -> [{st!r}]")
+        st = [st]
+    out["strategies"] = st
+    out["modifier"], out["candidate"] = None, c.get("candidate") or None
+    if out["kind"] == "modify":
+        m = c.get("modifier")
+        if not isinstance(m, dict):
+            raise ValueError("a modify change names its modifier: {\"name\": ..., \"setting\": number}")
+        name = fix(m.get("name"), [x["name"] for x in mods], "change.modifier.name", fixed)
+        out["modifier"] = {"name": name, "setting": _number(m.get("setting"), "change.modifier.setting", fixed)}
+    if out["kind"] == "add" and not out["candidate"]:
+        raise ValueError("an add change names its candidate")
+    if out["kind"] == "remove" and (st == "all" or not st):
+        raise ValueError("a remove change names the strategies it removes")
+    return out
+
+
+def check_expected(e, fixed):
+    if not isinstance(e, list) or not e:
+        raise ValueError("no expected outcome: write each as {\"id\", \"rule\", \"verdict\"}")
+    out = []
+    for i, x in enumerate(e, 1):
+        if not isinstance(x, dict) or not str(x.get("rule") or "").strip():
+            raise ValueError(f"expected outcome {i} has no rule")
+        out.append({"id": str(x.get("id") or f"E{i}"),
+                    "rule": x["rule"].strip(),
+                    "verdict": fix(str(x.get("verdict", "")).strip(), VERDICTS, f"expected[{i}].verdict", fixed)})
+    return out
+
+
+def check(answer, v, mods):
+    """The plan from the model's answer: (plan, fixed). ValueError when it is unreadable."""
+    fixed = []
+    kind = fix(answer.get("kind"), KINDS, "kind", fixed)
+    plan = {"kind": kind}
+    if kind == "comparison":
+        plan["spec"] = check_spec(answer.get("spec"), v, fixed)
+    elif kind == "change":
+        plan["change"] = check_change(answer.get("change"), v, mods, fixed)
+    elif kind == "pipeline":
+        b = answer.get("brief") or {}
+        if isinstance(b, str):
+            b = {"theory": b}
+        if not str(b.get("theory") or "").strip():
+            raise ValueError("a pipeline plan writes a brief with its theory")
+        dropped = [k for k in b if k not in BRIEF_KEYS]
+        if dropped:
+            fixed.append(f"brief: dropped {', '.join(dropped)} (not step 1's fields)")
+        plan["brief"] = {k: b[k] for k in BRIEF_KEYS if b.get(k)}
+    else:
+        r = answer.get("request")
+        if not isinstance(r, dict):
+            raise ValueError("an untestable plan writes its information request")
+        plan["request"] = {"kind": fix(r.get("kind"), v["information"], "request.kind", fixed),
+                           **{k: r[k] for k in ("coins", "from", "to", "why") if r.get(k) is not None}}
+    plan["expected"] = [] if kind == "untestable" else check_expected(answer.get("expected"), fixed)
+    plan["why"] = str(answer.get("why") or "").strip()
+    return plan, fixed
+
+
+def parse(text):
+    """The answer's JSON object (in a fenced block or bare); ValueError when there is none."""
+    m = re.search(r"```(?:json)?\s*\n(.*?)```", text, re.S)
+    src = m.group(1) if m else text
+    i = src.find("{")
+    if i < 0:
+        raise ValueError("no JSON object in the answer")
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(src[i:])
+    except ValueError as e:
+        raise ValueError(f"the JSON object cannot be read ({e})")
+    if not isinstance(obj, dict):
+        raise ValueError("the answer is not a JSON object")
+    return obj
+
+
+# ---- the call ----
+def hypothesis_file(campaign, hid, source=None):
+    dirs = [Path(source)] if source else [REASONING / d / f"{campaign}_run" / "hypotheses" for d in ("diagnosis", "read_test")]
+    for d in dirs:
+        if (d / f"{hid}.json").exists():
+            return d / f"{hid}.json"
+    raise SystemExit(f"hypothesis {hid} not found in {', '.join(map(str, dirs))}")
+
+
+def request_of(h, mods, catalogue):
+    shown = {k: h.get(k) for k in ("statement", "aspect", "if_true", "if_false")}
+    ml = "\n".join(f"- `{m['name']}`: {m['does']}. Setting: {m['setting']} (example: {m['example']})." for m in mods)
+    return (f"[THE HYPOTHESIS]\n{json.dumps(shown, indent=2)}\n"
+            f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n\n"
+            f"[THE MODIFIERS A CHANGE CAN USE]\n{ml}\nThe kinds `add` and `remove` need no modifier.\n\n"
+            f"[THE INFORMATION CATALOGUE]\n{catalogue}\n\n"
+            "Write the test plan of this hypothesis: one JSON object, in the format.")
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("--campaign", required=True)
+    a.add_argument("--hypothesis", required=True)
+    a.add_argument("--model", default="claude-opus-5-5")
+    a.add_argument("--from", dest="source", help="the folder holding H.json (default: the campaign's diagnosis, then read_test)")
+    a.add_argument("--out-dir", type=Path, help="default: reasoning/plan_test/C_run")
+    args = a.parse_args()
+
+    h = json.loads(hypothesis_file(args.campaign, args.hypothesis, args.source).read_text())
+    v, mods = vocabulary(), modifiers()
+    catalogue = (CATALOGUE if CATALOGUE.exists() else CATALOGUE_FIXTURE).read_text()
+    system = with_common((HERE / "system_prompt.md").read_text())
+    request = request_of(h, mods, catalogue)
+    sha = hashlib.sha256((system + "\n" + request).encode()).hexdigest()[:12]
+
+    cost, retry, t0 = 0.0, "", time.time()
+    for attempt in range(1, ATTEMPTS + 1):
+        text, c = call(args.model, system, request + retry)
+        cost += c
+        try:
+            plan, fixed = check(parse(text), v, mods)
+            break
+        except ValueError as e:
+            print(f"answer refused: {e}", file=sys.stderr)
+            retry = f"\n\nYour previous answer was refused: {e}. Give your answer again, in the format.\n[YOUR PREVIOUS ANSWER]\n{text}"
+    else:
+        sys.exit(f"no readable plan after {ATTEMPTS} attempts; cost {cost:.4f} USD")
+
+    out = {"hypothesis": args.hypothesis, **plan, "cost": round(cost, 4),
+           "call": {"model": args.model, "prompt_sha": sha, "seconds": round(time.time() - t0, 1),
+                    "attempts": attempt, "fixed": fixed}}
+    d = (args.out_dir or STEP / f"{args.campaign}_run").resolve()
+    d.mkdir(parents=True, exist_ok=True)
+    write_atomic(d / f"{args.hypothesis}.json", json.dumps(out, indent=2) + "\n")
+    print(f"plan_test {args.campaign} {args.hypothesis}: {plan['kind']}, {len(plan['expected'])} outcomes, "
+          f"{len(fixed)} fixed; cost {cost:.4f} USD")
+
+
+if __name__ == "__main__":
+    import pinned   # the pinned environment (common/pinned_environment.md)
+    pinned.ensure()
+    main()
