@@ -2,7 +2,7 @@
 
 (A code-only function of the reasoning layer, `../README.md`; definition `../../common/information.md`. Its card keeps
 the step card's spine and replaces what only a model step needs (prompt, model variants) with its rules, as
-`../../orchestration/README.md` says. **Status: built 2026-12-10 (the night of topic 72), to be validated on the disk:
+`../../orchestration/README.md` says. **Status: built 2026-12-10 (the night of topic 72), validated on the disk:
 `validation/reading.md`.**)
 
 ## 1. Business objective, one question
@@ -55,8 +55,8 @@ One more row says whether a strategy can read **other assets at the same time** 
    the engine (`fear_greed`) has no coin: `all`, no venue. The bar is the name's last part (`1d`, `4h`, `1h`, `8h`, `daily`).
 3. **A file's kinds, from its columns:** each column holding at least one value (not empty, not always 0) is classed by
    `data_available.md`'s table, then by the table below; a column neither classes is listed as `unclassed`, never guessed.
-4. **A file's feed:** `funding_rate` when its columns are classed by the funding rows below, `fear_greed` for the index,
-   else the price bars. **Read by the workflow** when the file's venue is the workflow's (`run_backtest.py`, `VENUE`;
+4. **A file's feed, from its name** (the engine's cache keys): `funding_rate` when the name holds `funding`,
+   `fear_greed` when it holds `fear_greed`, else the price bars. **Read by the workflow** when the file's venue is the workflow's (`run_backtest.py`, `VENUE`;
    a feed with no venue matches any) and its feed is not in that venue's `drop_feeds` (`venue_resolver.resolve`).
 5. **Readable:** a component reads a kind when its `information` or `information_by_setting` names it.
 6. **Other assets at the same time:** no while the engine runs one symbol per backtest (`trading-bot/core/launcher.py`,
@@ -103,7 +103,7 @@ The proof must show, on the disk as it is:
 5. The catalogue's counts (files, coins, files per kind) **equal** those of a plain listing (`ls`, `head -1`).
 6. The tests: a hand-made folder gives the expected rows; the same disk gives the same catalogue twice (same bytes).
 
-**Status: to run.**
+**Status: met** (2026-12-10; `validation/reading.md`: all six points as expected).
 
 ## 13. Open (for the operator)
 1. **Add the three rows above to `data_available.md`'s column table** (funding_rate, mark_price, fear_greed): its table
