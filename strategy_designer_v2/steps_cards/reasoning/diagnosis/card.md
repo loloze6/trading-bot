@@ -130,7 +130,11 @@ The designer, against the 7 findings written below before the run; then the oper
    as facts rather than hypotheses.
 4. Total model cost recorded, under 5 USD.
 
-**Status:** see `validation/reading.md`.
+**Status (2026-12-10): built; exercise run, partly met** (`validation/reading.md`). Code: 8 tests pass. Exercise: 2
+calls, 0.43 USD; readable at once; 14 and 15 hypotheses on 10 of 10 aspects. Score: call 1 **5 of 7** (+1 partial),
+call 2 **4 of 7** (+3 partial); the judge finding (6) is the weakest, as expected. About half the hypotheses are not
+testable as written with today's comparison and change vocabulary (named in the reading). Untested: the diagnosis set
+through the real `compare.py` (not merged).
 
 ## 13. Open (for the operator)
 - **`rests_on` in `common/hypothesis.md`** (proposed): the facts a hypothesis rests on, by name. Without it, a
@@ -139,6 +143,12 @@ The designer, against the 7 findings written below before the run; then the oper
   generically (every list of rows as a table, every value as a line); once `compare.py` is merged, the rendering is to
   be checked on its real files.
 - The diagnosis set is a first version (12 comparisons); adding one is the operator's decision.
+- **The example in `common/hypothesis.md`** ("What a hypothesis is": "the portfolio loses in falling markets because
+  its entries lost their edge there") and its "Example (2026-12-09)" column state the findings of 2026-12-09: this
+  step pastes only the aspects and fields, without the example column. Proposed: remove them from the definition.
+- **The test vocabulary** (`comparison.md`, `change.md`): a `period` filter, a `bars_held` split, a `correlation`
+  measure, and a place for tests that change a workflow rule (admission, step 5 or 6, sizing, the regime label):
+  about half the exercise's hypotheses need one of them (`validation/reading.md`, "Proposals").
 
 ## 14. What this step does not do
 It does not test, choose, or rank hypotheses, and changes nothing that trades.

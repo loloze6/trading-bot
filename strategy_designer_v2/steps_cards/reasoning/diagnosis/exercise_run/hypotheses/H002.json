@@ -1,0 +1,16 @@
+{
+ "id": "H002",
+ "parent": null,
+ "aspect": "market",
+ "statement": "The weaker result from 2022 is mostly a change of mix, with more down windows (57 % against 33 %), rather than a loss of edge inside each kind of window, because the long-biased portfolio earns little whenever the market falls.",
+ "if_true": "Subject: the portfolio. Measure: mean per window, before 2022 against from 2022. If the from-2022 windows are reweighted to the before-2022 share of down windows (33 %), the gap closes by more than half.",
+ "if_false": "Same subject and measure. After reweighting, the from-2022 mean stays below the before-2022 mean by more than half of the raw gap, because the down-window mean itself fell (+2.8 % to -0.3 %) along with the up-window mean (+12.8 % to +8.5 %).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_portfolio: down share 6 of 18 vs 8 of 14",
+  "market_period_portfolio: down mean +2.8 % vs -0.3 %",
+  "market_period_strategies: down lower 16 of 17, p 0.0003"
+ ]
+}

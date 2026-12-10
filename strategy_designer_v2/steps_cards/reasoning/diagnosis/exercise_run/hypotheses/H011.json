@@ -1,0 +1,15 @@
+{
+ "id": "H011",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "The market regime rule's lookback lags the faster post-2022 turns, so days labelled 'rising' are often already falling, and anything judged or filtered by regime is misled.",
+ "if_true": "Subject: holding the coins. Measure: mean per day on days labelled rising, split before and from 2022. From 2022 it is near or below 0 (-5.8 bps against +78.9), and the share of rising-labelled days that fall inside down windows is higher from 2022 than before.",
+ "if_false": "Same subject and split. The share of rising-labelled days inside down windows is no higher from 2022, so the weak rising-day return reflects a fade of the market, not a lag of the label.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_regime: rising from 2022, holding -5.8 bps vs +78.9 before",
+  "market_regime: from 2022 rising calm -2.8, rising agitated -2.1 bps"
+ ]
+}

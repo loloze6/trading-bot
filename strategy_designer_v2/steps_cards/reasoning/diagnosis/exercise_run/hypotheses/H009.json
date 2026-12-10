@@ -1,0 +1,15 @@
+{
+ "id": "H009",
+ "parent": null,
+ "aspect": "judge",
+ "statement": "The admission rule 'not shown to lose in any coin regime and side' cannot see losses on the 41 % of coin-days without a regime, and it has no exit for members whose down-market record turns negative.",
+ "if_true": "Subject: the portfolio. Remove the strategies whose mean per down window is negative on w19-w25 and judge on w26-w32. The portfolio's return at the accepted fall rises against keeping them.",
+ "if_false": "Same change and judgement. The portfolio's return at the accepted fall on w26-w32 is equal or lower without them.",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: 41 % of coin-days have no regime",
+  "market_period_strategies: 028-04 down -2.5 \u2192 -7.4, 001-01 -2.4 \u2192 -5.1, 018-05 -3.6 \u2192 -7.7"
+ ]
+}
