@@ -63,3 +63,14 @@ bottom of the Calmar is predictable, the top is not. (3) It is told mostly by **
 position (0.77 and 0.81, both ways); how much when in adds little. (4) For (b): balancing the falls by giving money in
 proportion to 1 ÷ time in the market is the parked risk factor (2026-12-02: the money went to strategies that rarely
 trade and the return fell); a rule must cap a strategy's predicted share of the falls, not equalise it.
+
+## Step (b): an exposure cap (designed and expected outcomes written before running, 2026-12-10)
+**Rule.** A strategy's exposure share = its weight × its share of days in a position, over the sum of the same for
+all held strategies (the stable predictor of its share of the falls, step a). No strategy may carry more than an equal
+share (1 ÷ the number of strategies) × c; a strategy above has its weight lowered until it sits at the cap (repeated
+until none is above); the others keep their weights (no money given to strategies that rarely trade: the parked risk
+factor's trap); the size then follows the new worst fall, as the judge's frame does. Band: c = ⅔, 1, 3⁄2.
+**Test.** The live 15 at today's weights as the base. Days in a position read on 2016-2021, judged on 2016-2021, from
+2022, all years; and the other way (read on 2022-2026, judged on 2016-2021). `strategy_traits/cap.py`.
+**Expected:** A: falls smaller (worst fall, Calmar better) both ways, the return at the accepted fall equal or higher;
+B: falls smaller, return lower by more: Calmar no better; C: little changes (few above the cap).
