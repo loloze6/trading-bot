@@ -1,0 +1,71 @@
+# judge: the proof's reading (2026-12-10, night build, branch `reasoning-judge`)
+
+What was run: `helper/judge.py` on the six change files of `changes/` (results in `results/`, one per file), and
+`helper/test_judge.py`. The live file (v8, 24 coins, 15 strategies), 538 USD, accepted fall 40 %, judge part from
+2022-01-01. Venv from `trading-bot/requirements.txt` (pandas 2.3.3). The expected outcomes were committed before any
+proof ran (`../card.md`, "Done when"; commit `dd03bb1826b`).
+
+## Summary
+| # | Proof | Expected | Found | Held |
+|---|---|---|---|---|
+| P0 | tests | pass, under 10 s | 11 passed in 0.3 s; a leaky fast_vol (no one-day shift) is caught | yes |
+| P1 | keep_gain ½ | 2.763 / 1.600, 0.2054, 0.9737, 0.4711 / 0.2731 | 2.763 / 1.600, 0.2054, 0.9737, 0.4711 / 0.2731 | **exact** |
+| P4 | keep_gain band ⅓, ½, ⅔ | ⅓: 2.768 / 1.597, 0.2028; ⅔ and verdict: reported | ⅓ exact (and 0.9862, 0.4667 / 0.2679 as the reference); ⅔: 2.815 / 1.631, 0.2033; **helps** (3 of 3) | yes |
+| P2 | own_results 60 | 3.123 / 1.753, 0.1703, 1.1744, 0.5217 / 0.2904 | the same | **exact** |
+| P3 | own_results band 40, 60, 90 | 90: 2.207 / 1.154, 0.2351; "does not help" | 90 exact; 40 fails too (2.582 / 1.456); **does not help, decided by 40** (the first failing setting) | yes |
+| P5 | remove 018-05.b1 | weights = the leave-one-out's; 3.036, 0.1905, 1.0499 | weights identical to `combine.choose` on the 14 (14 of 14); 3.036, 0.1905, 1.0499; **helps** | **exact** |
+| P6 | stretch 2 | 2.460 / 1.264, 0.2230, 0.8969, 0.3576 / 0.1859; does not help | the same; does not help (all 3 settings fail) | **exact** |
+| P7 | fast_vol 10 | Calmar and factors fall as that session; accepted return different (≈ 0.34) | 2.314 / 1.230, 0.2342, 0.854 (same); accepted 0.3317 / 0.1811 (that session 0.3811 / 0.1642); does not help | yes |
+| P8 | add a candidate | runs end to end | runs; does not help (2.484 / 1.350, 0.2327) | runs; no reference |
+| T | time | load ≈ 10 s, a setting ≈ 5 s | load 8 s (modify), 27-30 s (add, remove: rule 1's boxes); **one setting 0.3 to 1.5 s** | faster than expected |
+Same change file twice: identical result (the run times apart).
+
+## The rows (Calmar all / from 2022, worst fall at the factors, size, return at the accepted fall all / from 2022, share of held strategy-coin-days it acts on)
+| Change | Setting | Calmar | Factors fall | Size | Accepted return | Acts | Helps |
+|---|---|---|---|---|---|---|---|
+| none | | 2.711 / 1.521 | 21.38 % | 0.9355 | 46.7 / 26.2 % | | |
+| keep_gain | ⅓ | 2.768 / 1.597 | 20.28 % | 0.9862 | 46.7 / 26.8 % | 18.1 % | yes |
+| | **½** | 2.763 / 1.600 | 20.54 % | 0.9737 | 47.1 / 27.3 % | 13.8 % | yes |
+| | ⅔ | 2.815 / 1.631 | 20.33 % | 0.9838 | 48.4 / 27.8 % | 10.6 % | yes |
+| own_results | 40 | 2.582 / 1.456 | 19.28 % | 1.0373 | 43.4 / 24.3 % | 41.2 % | no |
+| | **60** | 3.123 / 1.753 | 17.03 % | 1.1744 | 52.2 / 29.0 % | 39.8 % | yes |
+| | 90 | 2.207 / 1.154 | 23.51 % | 0.8507 | 35.6 / 18.4 % | 35.5 % | no |
+| stretch | 1.33 | 2.084 / 1.090 | 22.91 % | 0.8730 | 26.3 / 14.0 % | 32.3 % | no |
+| | **2** | 2.460 / 1.264 | 22.30 % | 0.8969 | 35.8 / 18.6 % | 12.6 % | no |
+| | 3 | 2.631 / 1.456 | 21.20 % | 0.9434 | 44.8 / 24.7 % | 1.4 % | no |
+| fast_vol | 7 | 2.325 / 1.250 | 22.98 % | 0.8703 | 31.9 / 17.4 % | 41.2 % | no |
+| | **10** | 2.314 / 1.230 | 23.42 % | 0.8540 | 33.2 / 18.1 % | 43.0 % | no |
+| | 15 | 2.440 / 1.336 | 22.89 % | 0.8737 | 35.6 / 19.7 % | 45.5 % | no |
+| remove 018-05.b1 | | 3.036 / 1.791 | 19.05 % | 1.0499 | 49.0 / 28.5 % | 16.6 % | yes |
+| add 030-03.b1.b1.d2.g1 | | 2.484 / 1.350 | 23.27 % | 0.8595 | 40.0 / 22.3 % | 5.9 % | no |
+
+**Verdicts: 2 changes help (keep_gain, remove 018-05.b1), 4 do not (own_results, stretch, fast_vol, the candidate).**
+own_results is the case the judge was built for: 60 alone looks like the best change of the night (+15 % Calmar), and
+both its neighbours fail; the band says a fit, as `runs/OWN_RESULTS_WINDOW_CURVE_RUN.md` concluded by hand.
+keep_gain helps at all three settings; ⅔ (acting on fewer days) is the best of the three, which no one had measured.
+
+## P7: why fast_vol's return at the accepted fall differs from that session's
+The Calmar (2.314 / 1.230) and the worst fall at the factors (23.42 %) are the same: both read the file's multipliers,
+and both measure the factors fall with the same function (`sizing.factors` on the common records). Only the return at
+the accepted fall differs, because the frames differ:
+| | That session (`runs/PROTECT_FAST_VOL_RUN.md`) | The judge (`change.md`'s frame) |
+|---|---|---|
+| coin and correlation factors | measured again on the scaled records: mean coin factor 1.25 → 1.51 (the smaller positions are scaled back up per coin) | the file's, kept |
+| costs | the engine's (no measured costs, no unit rounding) | measured costs, units rounded |
+| baseline in that frame | 42.7 % / 19.6 % | 46.7 % / 26.2 % |
+| fast_vol 10 | 38.1 % / 16.4 % (-4.6 / -3.2 points) | 33.2 % / 18.1 % (-13.5 / -8.1 points) |
+Both say the same: fast_vol lowers the return at the accepted fall. The judge's loss is larger because the factor's
+smaller positions are not brought back up by the coin factors. See the card's Open 6: which frame the judge should use
+is a definition question for the operator.
+
+## Run time (the cycle will call the judge many times)
+Loading the book: 8 s; with add or remove, 27 to 30 s (rule 1's boxes, `update.cells`, read the 15 or 16 common
+records). One setting: 0.3 to 1.5 s (keep_gain's state loop is the slowest). A whole modify judgement (none + 3
+settings): 9 to 12 s; add or remove: 28 to 31 s.
+
+## Untested
+- `add` against a reference: none exists. The candidate trades on its 19 common-record coins only (`candidate_coins`);
+  it has no record on LINK, SHIB, SOL, UNI, XLM (the final-test coins), where it does not trade.
+- A portfolio other than the live file (the `portfolio` field is passed to `Book`, not exercised).
+- `strategies` other than `"all"` for modify on the real book (tested on the toy book only).
+- Combining modifiers (not built; Open 2).

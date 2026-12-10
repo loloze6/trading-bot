@@ -1,7 +1,7 @@
 # judge: does one change (add, modify, remove) help the live portfolio, whatever its exact setting?
 
-**Status: built 2026-12-10 (topic 72, the night build, branch `reasoning-judge`); proofs P1 to P7 in
-`validation/reading.md`.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`; no model call, so the AI section says why
+**Status: built and proven 2026-12-10 (topic 72, the night build, branch `reasoning-judge`): P0 to P8 held, the
+references of 2026-12-09 reproduced exactly (`validation/reading.md`); for the operator's review.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`; no model call, so the AI section says why
 it has none). Notion C, `../../common/change.md`: this card applies that definition; it adds no rule of its own.
 
 ## Business objective, one question
@@ -141,6 +141,16 @@ Status: see `validation/reading.md`.
 4. **`add` on the 5 final coins:** a candidate has records on the 19 common coins only (the held strategies have
    records on all 24); on the 5 others it does not trade. Said in the result (`candidate_coins`).
 5. **Equal Calmar** counts as not higher (strict); Calmar is compared at 3 decimals, as the references round it.
+6. **The frame keeps the coin factors; `sizing.md` recomputes them for a new version.** `change.md` keeps the coin and
+   correlation factors and moves only the size; but `sizing.md` says the coin factors are "computed again when the
+   portfolio's strategies or weights change", and principle P4 says the sizing scales a calmer portfolio back up. A
+   change built as a version would get new coin factors. For a modifier that shrinks positions on average (fast_vol:
+   mean factor 0.92), the judge's frame reads a larger loss than the version would make (P7: 33.2 % against 38.1 % in
+   the re-measured frame). The verdict's Calmar and factors fall are the same in both on P7, but not in general (coin
+   factors reweight the coins). Proposed for `change.md`, "the frame": *keep it (one frame, comparable, cheap), and
+   say that the return at the accepted fall is a lower bound for a change that shrinks positions; a change that helps
+   is confirmed in the version's own frame (its change plan, the final test).* I recommend keeping it: the verdict
+   should not depend on the re-measurement, and every helpful change goes through the version anyway.
 
 ## What this function does not do
 It does not build a component, write a version, run a backtest or switch the live bot.
