@@ -142,7 +142,7 @@ The exercise runs the helper once on each of the seven fixtures, model `claude-o
 4. **Rules, not readings:** every outcome of the six scored plans names a number the result holds (a count, a p value,
    a sign, the judge's verdict); counted by hand in the reading.
 Status: **validated (2026-12-10, run 4: after the designer's two prompt fixes, the judge's modifiers):** 7 of 7 readable, 7 of 7 kinds, 29 of 30
-against the hand-made plans, 17 of 17 outcomes are rules, 0 of 4 comparisons filtered without reason; 2.71 USD for the
+against the hand-made plans, 18 of 18 outcomes are rules, 0 of 4 comparisons filtered without reason; 2.71 USD for the
 four runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
 hint at answers in this exercise; untested on hypotheses the principles say nothing about.
 

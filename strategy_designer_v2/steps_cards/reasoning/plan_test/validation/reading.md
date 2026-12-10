@@ -51,7 +51,7 @@ The expected plan for (c) was changed accordingly (split includes `market` and `
 | 4 | the modifiers read from the judge's registry (`reasoning/judge/helper/modifiers.py`, merged; `helper/modifiers.json` removed) and `comparison.md`'s new rule "the subject is what the statement names" (merged) | **29 of 30** | 0 of 4 | yes | 0.7428 USD |
 Run 4 is the validated one (`../exercise_run/`; the prompt sha differs per plan only by the hypothesis pasted). The
 same plans as run 3 in kind, subject, baseline, test and modifier; (a) now splits `market` × `period` with `other_part`.
-Run 3 (prompt sha `7b4f52852f43`, commit `7698060a4cd`). Its only miss is still (d): split
+Run 4: 18 of 18 outcomes are rules (counted by hand), 7 of 7 readable at the first attempt, 0 fixes. Run 3 (prompt sha `7b4f52852f43`, commit `7698060a4cd`). Its only miss is still (d): split
 `period` × `strategy`, no `market`. Run 3 also: (b) split `market` × `period` with a written mix-share rule; (f) adds an
 `open` outcome when the judge says `helps` but the worst fall is equal, not lower (the gap between the judge's "not
 higher" and the hypothesis's "lower"). 17 of 17 outcomes are rules; 7 of 7 readable at the first attempt, 0 fixes.
