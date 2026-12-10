@@ -78,6 +78,11 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
    fix" (read_test does it since `cc31cad3f4f`; it made the judge reachable).
 7. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`); nothing in `trading-bot/` changed.
 
+## The operator's review of the layer (2026-12-10, recorded as given; applied after the review)
+| # | Command | Applies to |
+|---|---|---|
+| R1 | **The layer's question is standard: "How can we build a stronger portfolio?"**, not "why has the portfolio been weaker since 2022?". Its expected outcome is **proposals** (ideas, changes), not explanations of a weakening. An explanation is an input to a proposal, never the end. A question tied to the current state (a date, a decline) is a patch; the standard question holds for any portfolio, any time. (Operator: "Standard question - not patch on current state.") | the layer's business objective (`reasoning/README.md`, this card), the diagnosis (its question and prompt), `hypothesis.md` (what a hypothesis is for), the cycle's report |
+
 ## Limits (honest)
 - The operator's challenges are only partly standardizable: the checklist and the principles catch method errors and
   the principles written; knowledge not written as a principle is not caught.
