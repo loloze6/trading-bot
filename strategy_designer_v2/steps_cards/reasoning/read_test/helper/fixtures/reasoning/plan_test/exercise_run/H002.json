@@ -1,0 +1,37 @@
+{
+ "hypothesis": "H002",
+ "kind": "comparison",
+ "spec": {
+  "subject": "strategies",
+  "portfolio": "orchestration/combine/portfolios/v21/portfolio.json",
+  "measure": "sharpe",
+  "split": [
+   "market",
+   "period"
+  ],
+  "filter": {
+   "coins": "old",
+   "sides": "all"
+  },
+  "baseline": "other_part",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "sign_across",
+  "seed": 0
+ },
+ "expected": [
+  {
+   "id": "A",
+   "name": "Not the coins",
+   "rule": "On the old coins, down windows: sign test significant (p < 0.05), most lower from 2022",
+   "means": "the weakening is time, or the one-crash sample of 2018 (next aspect: the kind of fall)"
+  },
+  {
+   "id": "B",
+   "name": "The newer coins",
+   "rule": "On the old coins, down windows: not significant, or signs mixed",
+   "means": "the weakening came from the newer coins; their from-2022 Sharpe should sit below the old coins' in the same windows"
+  }
+ ],
+ "cost": 0
+}
