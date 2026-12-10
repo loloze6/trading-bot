@@ -60,5 +60,49 @@ first could be reached by any history setting).
 - E6: the frame gives a verdict and the judge's rows; no prediction on who leaves.
 - E7: the whole proof under 15 minutes.
 
-## What was found
-(after the runs)
+## What was found (2026-12-10, runs at about 13:20 Paris)
+| Expected | Found | Held |
+|---|---|---|
+| E1a labels at today's lengths = what readers read, 122 records | 0 coin-days differing | yes |
+| E1b `bar_states` = columns step 4 stored | the 15 held books' research records are **not on this machine**; instead 15 records drawn among the 105 on disk whose chart holds the columns (all daily): 371,949 bars, **0 differing** | yes, on a substitute |
+| E2 part's admission = today's code (`update.select`) | same 16 strategies, same weights (exact floats), same left-out lines | yes |
+| E3 against the live file | not equal: 028-04 enters, 12 weights differ (1/10 → 1/11, 1/8 → 1/9, 1/9 → 1/10), none leaves | yes, except I expected 13 weights to differ: the 13th was 028-04's own weight, which has no live weight |
+| Proof 2: H008 stops | `replay.py` exits with the reason (`regime/H008_stop.txt`), no result, no verdict | yes |
+| Proof 2: the 16,172 split | reproduced exactly (the live book's day-coin pairs, the label at the previous close): **6,984 not ready** (history under 475 days; 1,490 of them also lack the trend's 220), **9,188 unknown** (history enough, swing unsettled) | yes: 57 % of H008's days are not about history at all |
+| E4 at 365, replayed = today on the chosen days | no decision differs | yes |
+| E5 unlabelled coin-days of the inputs, 2016-2021 (122 records, every coin-day) | 243: 557,183; 365 (today): 629,095; 548: 760,001. Held 15 only: 73,761 / 83,375 / 101,158 | yes |
+| E6 verdict and rows | **does not help**, decided at 243 (see the reading: the base is confounded) | ran |
+| E7 under 15 min | 326 s for the whole spec (check included) | yes |
+The same spec run twice gives the same file except `seconds` (the second run on the final code, with SETTINGS: 321 s).
+
+**Who changes (decisions chosen on 2016-2021, `regime/agitation_year_result.json`):**
+| Setting (agitation year) | History needed | Admitted | Changes against today on the same days |
+|---|---|---|---|
+| 243 | 353 days | 17 | 067-02 (choppy-month rise) **enters** (1/9); 077-01's weight 0.2 → 0.333; 026-03's 0.0909 → 0.0833 |
+| 365 (today) | 475 | 16 | none |
+| 548 | 658 | 16 | 077-01 0.2 → 0.1; 026-03 0.0909 → 0.0833 |
+No held strategy leaves at any setting.
+
+**The judge's rows** (return at the accepted fall, all years / judge part from 2022):
+| Row | All years | Judge part | Worst fall at the factors |
+|---|---|---|---|
+| none (the live file's weights) | 46.7 % | 26.2 % | 21.4 % |
+| 243 | 37.5 % | 21.8 % | 21.4 % |
+| 365 (= today's decisions on 2016-2021) | 34.9 % | 18.7 % | 21.7 % |
+| 548 | 34.7 % | 18.8 % | 21.7 % |
+
+## Reading
+- **H008 was not replayed.** Its setting (only the days without a label change) is not a setting regime.py takes.
+  And 9,188 of its 16,172 days are "regime unknown" (swing unsettled), which no history would label. What it would
+  take: an argument in regime.py (a minimum history given to the rolling windows of `trend_age` and `swing_rank`,
+  carried through `coin_regime` and `bar_states`): the operator's change.
+- **The verdict "does not help" says nothing about the setting.** The frame's base row is the live file's weights.
+  The 365 row is today's lengths with the decision made on 2016-2021 only, and it already lies 11.8 points under the
+  base. The gap comes from three things, not from the setting: rule 2 changed after v8, the decision is cut to
+  2016-2021 (on those days 005-02 enters and 067-02 leaves), and the judge's book holds only the live 15 columns
+  (028-04's and 005-02's weights are dropped silently, so the weights no longer sum as chosen). Against its own today
+  row (365), 243 is higher on both parts (+2.6 points all years, +3.1 points on the judge part). The rule did not
+  judge that comparison.
+- **For the designer (the frame, not this part):** compare a part's settings with the part's own decisions at today's
+  setting on `chosen_on` (the band's centre), not with the live file. Also say which weighted strategies the judge's
+  book does not hold.
