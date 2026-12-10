@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H006",
+  "kind": "rule",
+  "rule": {
+    "what": "Step 5's confirmation rule today reads an idea's significance once, on 2016-01-01 to 2026-11-26 as one block. The replayed rule reads the same significance test, at the same bar, twice: once on 2016-01-01 to 2021-12-31 and once on 2022-01-01 to 2026-11-26. An idea is confirmed only if it is significant on both parts. Nothing else changes: the same ideas, coins, settings, bars, costs and test.",
+    "replay": "For each of the 15 ideas behind the strategies held in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json), replay step 5's significance test on the idea's existing step-5 records. Run it three ways side by side: whole history (today's rule), 2016-2021 alone, and 2022-2026 alone. For each idea and each reading, report the statistic, its p value, whether it passes step 5's bar, and the counts behind it (days, trades, coins). Then report the count of ideas significant on 2016-2021 and not on 2022-2026, the count significant on 2022-2026, and the count confirmed by today's rule but not by the replayed rule."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "At least 4 of the 15 ideas pass step 5's bar on 2016-2021 and fail it on 2022-2026, in the replay's per-part columns.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "At least 13 of the 15 ideas pass step 5's bar on 2022-2026 alone.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Fewer than 4 of the 15 ideas pass on 2016-2021 and fail on 2022-2026, and fewer than 13 of the 15 pass on 2022-2026 alone.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames how step 5 decides: it reads one block of history. What separates if_true from if_false is a count: how many held ideas pass step 5's own significance test on each part of the history read alone. That count can only come from replaying step 5's test per part. A comparison of daily returns would measure a nearby quantity, the strategies' decline, not the decision rule, so it cannot answer. E1 and E2 cannot both be met: if 13 ideas pass on 2022-2026, at most 2 can fail there. If E1 is met, the shorter second part has less statistical power, and a follow-up comparison is needed to settle whether the effect really shrank: subject `strategies`, measure `sharpe`, baseline `other_part`, period split 2022-01-01, test `sign_across`.",
+  "cost": 0.0781,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "4c366b0b1d4f",
+    "seconds": 14.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

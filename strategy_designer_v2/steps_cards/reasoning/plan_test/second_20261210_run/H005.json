@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H005",
+  "kind": "rule",
+  "rule": {
+    "what": "Step 6's admission bar is today applied once, to each strategy's whole-history results, and a strategy is never demoted. Under the replayed rule, the same step 6 bar, unchanged in its measures and thresholds, is applied again to every strategy held in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json). It is applied only to that strategy's existing results from 2022-01-01 to 2023-12-31 (the choose part). A held strategy that fails the bar there is removed, and the weights of the strategies that remain are given again by the portfolio rules. Nothing is selected on the years from 2024-01-01.",
+    "replay": "Take the held strategies' existing backtest records (their daily returns in the portfolio and their trades). Apply step 6's bar to each strategy's 2022-01-01 to 2023-12-31 results and list the strategies that fail it. Build the replayed portfolio without them, with weights given again by the portfolio rules, in the judge's frame: coin factors and correlation factor kept, size following the new worst fall at the factors. Lay this out side by side with today's portfolio on the judge part, 2024-01-01 to the last day (it holds the 2025-2026 fall). For each portfolio, report the portfolio's Calmar, the return at the accepted fall, the worst fall at the factors, the size, and the five deepest falls, each fall counted as one episode. Also report each portfolio's Calmar from 2022-01-01 to the last day, as a description only. Report the number of strategies removed, their names, and whether 001-01.a1.c1, 018-05.b1, 074-01.b1.d2 and 077-01.b1 are among them."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The replayed rule removes at least 3 strategies on 2022-01-01 to 2023-12-31, AND the replayed portfolio's Calmar on the judge part (2024-01-01 to the last day), at the same accepted fall, is higher than today's portfolio's Calmar on the same part.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The replayed rule removes 0 strategies, OR the replayed portfolio's Calmar on the judge part (2024-01-01 to the last day), at the same accepted fall, is equal to or lower than today's portfolio's.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The replayed rule removes 1 or 2 strategies, AND the replayed portfolio's Calmar on the judge part (2024-01-01 to the last day), at the same accepted fall, is higher than today's portfolio's.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames how admission decides: judged once on the whole history and never demoted. The quantity that separates if_true from if_false is therefore what that decision rule produces when it is replayed on post-2021 results: how many strategies it removes, and the Calmar, at the same accepted fall, of the portfolio it leaves behind. This makes it a rule test on existing records, with no new strategy or modifier. If the bar were read on all from-2022 results, the demotion would be chosen on the very years it is judged on. So the bar is applied on 2022-2023, which is when a vanished edge would first be visible, and the portfolio is judged unchanged from 2024, a span that contains the 2025-2026 fall. Calmar is read in the judge's frame, so a removal that only calms the portfolio is scaled back up and does not count as a gain (P4).",
+  "cost": 0.0901,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "0f327e2f056e",
+    "seconds": 19.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

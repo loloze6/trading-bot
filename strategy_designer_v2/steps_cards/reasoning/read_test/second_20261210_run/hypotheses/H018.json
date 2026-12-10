@@ -1,0 +1,12 @@
+{
+ "id": "H018",
+ "parent": "H003",
+ "aspect": "execution",
+ "statement": "Long positions held 6 or more bars in falling markets from 2022 give back more of their best close than random entries held as long, which costs the portfolio in its falls, and halving a position after it gives back part of its best gain would cut that cost.",
+ "if_true": "Adding keep_gain over a band of settings (0.3 to 0.7) on 092-01.e1.e1.e1, 026-03.d3.d1.d1, 067-02.b1.b1.d3, 032-01.b1.b1.e2.d1.d1.d2 and 018-05.b1 raises the portfolio's Calmar and makes its worst fall shallower across the band, after the sizing rescales to the reference swing.",
+ "if_false": "Across the band, Calmar does not rise and the worst fall is not shallower, or the gain appears at one setting only.",
+ "test_kind": "change",
+ "rests_on": "comparison/second_20261210_run/H003.json: tests: down 6+ −1.0241 t −2.25 against up 6+ +2.1349 t 3.61; rows down 6+: 092-01 −2.97, 026-03 −0.88, 067-02 −0.62, 032-01 −0.46, 018-05.b1 −0.34 (001-01.a1.c1 +0.56 the exception)",
+ "source": "reading",
+ "status": "open"
+}

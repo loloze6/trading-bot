@@ -1,0 +1,39 @@
+{
+  "hypothesis": "H009",
+  "kind": "change",
+  "change": {
+    "kind": "remove",
+    "portfolio": null,
+    "strategies": [
+      "032-01.b1.b1.e2.d1.d1.d2"
+    ],
+    "modifier": null,
+    "candidate": null
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The judge's verdict is `helps`: without 032-01.b1.b1.e2.d1.d1.d2, the portfolio's Calmar is higher than with it on all years AND on the judge part (from 2022-01-01), and the worst fall at the factors is not higher (band of one, the single remove row).",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The judge's verdict is `does not help` AND, in the judge-part row (from 2022-01-01), either the Calmar without the strategy is lower than or equal to the Calmar with it, or the worst fall at the factors without it is higher than with it.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The judge's verdict is `does not help` AND, in the judge-part row (from 2022-01-01), the Calmar without the strategy is higher than with it AND the worst fall at the factors without it is not higher. The removal fails only on the all-years Calmar.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes the hypothesis allows differ in one quantity: the portfolio's return at the accepted fall from 2022 once the strategy is removed. If_true says this return rises because the strategy dilutes the book. If_false says it falls because the strategy buffers the falls, and a buffering effect shows up as a higher worst fall at the factors and a lower Calmar after resizing. A comparison cannot measure this, because it never rescales the size, and the buffering claim only becomes visible through the sizing (P4). The judge's remove verdict is therefore the cheapest test that separates the two. A remove change has a band of one, so the result does not depend on a chosen setting. The judge part starts in 2022, which matches the period the hypothesis names. E3 covers the case where removal helps from 2022 but hurts on the earlier years. In that case the claim about 2022 holds, but no change can go to the operator.",
+  "cost": 0.0754,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "c5eae1dee0a2",
+    "seconds": 12.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "market",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market = down (period from 2022-01-01, long trades only), the difference (best_gain of the trades minus best_gain of the random entry) is zero or negative for at least 8 of the 13 long strategy rows. If the number of long rows is not 13, the threshold is the same share, 8/13 or more of the rows.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell market = down (period from 2022-01-01, long trades only), the difference is positive for at least 11 of the 13 long strategy rows (the same share, 11/13 or more, if the count differs), and the two-sided sign test p is under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell market = down (period from 2022-01-01, long trades only), the result meets neither E1 nor E2. This covers 6 to 10 of 13 rows positive, and 11 or more positive with a sign test p of 0.05 or above.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative disagree on one quantity: whether long entries reached a better best close than a random entry on the same coin, side, window and bars held, in down windows from 2022. Because the random entry keeps the holding length and the exit fixed, the difference measures entry skill alone, and the exit explanation in if_false cannot affect it. The claim is that most long strategies share this problem, so the independent cases are the strategy rows and the test is a sign test across them. The market split also shows the up cell as a contrast, but no verdict is read from it. This uses existing trades and fixed-seed random entries only, so it is the cheapest test. The short rows in if_true are excluded by the long filter because they do not separate entry from exit for the longs; a side split would be a separate follow-up only if E1 is met.",
+  "cost": 0.0873,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "45d430cfb931",
+    "seconds": 18.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

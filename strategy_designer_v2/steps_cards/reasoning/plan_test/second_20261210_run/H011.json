@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H011",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "sharpe",
+    "split": [
+      "strategy",
+      "coin_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "From the period split (2022-01-01 on), at least 5 of the held strategies (15 in v8_24coins; if the count differs, at least one third of them, rounded up) have Sharpe < 0 in the cell coin_regime = unknown and Sharpe > 0 on the labelled coin_regime cells pooled (every value but unknown). A strategy with no days in the unknown cell does not count toward the 5.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "From the period split, at least 11 of the held strategies (15; if the count differs, at least 11/15 of them, rounded up) have Sharpe in coin_regime = unknown greater than or equal to their Sharpe on the labelled cells pooled.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. For example, 4 or fewer strategies are negative on unknown and positive on labelled, and 10 or fewer are no worse on unknown. The sign test's p value across strategies (unknown lower than labelled) is reported but does not change this verdict.",
+      "verdict": "open"
+    }
+  ],
+  "why": "Both if_true and if_false are about each strategy's Sharpe on unknown-regime days set against its Sharpe on labelled days, from 2022. So the subject is strategies, split by strategy and coin_regime, filtered from 2022, and the independent cases are the strategies, not the days. E1 and E2 cannot both be met: if 5 strategies are worse on unknown days, at most 10 can be no worse. The existing daily records carry the coin regime at the previous close, so a comparison can answer this and no change or rerun is needed. If E1 is met, the admission rule's replay (a rule test that counts unknown days as their own regime) would be the next step; that test is not needed to settle this hypothesis.",
+  "cost": 0.0743,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "69781681b3c8",
+    "seconds": 12.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

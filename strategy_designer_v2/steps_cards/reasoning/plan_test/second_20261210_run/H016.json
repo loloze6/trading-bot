@@ -1,0 +1,40 @@
+{
+  "hypothesis": "H016",
+  "kind": "change",
+  "change": {
+    "kind": "modify",
+    "portfolio": null,
+    "strategies": "all",
+    "modifier": {
+      "name": "fast_vol",
+      "setting": 20
+    },
+    "candidate": null
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The judge's verdict is `helps`: at each of the three settings of the band (13, 20, 30 days), the portfolio's Calmar is higher with fast_vol than without, both on all years and on the judge part from 2022-01-01, and its worst fall at the factors is not higher.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The judge's verdict is `does not help`, and at 2 of the 3 settings of the band both conditions hold: Calmar on the judge part from 2022-01-01 is higher than the none row, and the worst fall at the factors is not higher than the none row.",
+      "verdict": "open"
+    },
+    {
+      "id": "E3",
+      "rule": "The judge's verdict is `does not help`, and at no more than 1 of the 3 settings of the band both conditions hold: Calmar on the judge part from 2022-01-01 is higher than the none row, and the worst fall at the factors is not higher than the none row.",
+      "verdict": "rejected"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is a counterfactual. It asks whether scaling positions down on high-swing days raises the portfolio's Calmar from 2022 once the sizing brings the book back to the reference swing (P4). It also asks whether the change cuts the fall per unit of swing rather than only calming the book. That is exactly what the judge measures: Calmar at the accepted fall, the worst fall at the factors, and the 2022 judge part, read across a band of settings (P5). A comparison of loss shares by agitation would test only the mechanism in the statement. It would not test the outcome that if_true and if_false disagree on, so the change is the cheapest test that separates them. The setting is 20 days, the centre of the band the hypothesis gives as an example (10 to 30); the judge's band of 13, 20 and 30 days spans that range.",
+  "cost": 0.0786,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "589f601d567d",
+    "seconds": 14.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H003",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the down, 6-or-more cell rests on 6 strategies, 2,791 trades and 640 day clusters, with member episodes from 24 to 179. 5 of 6 members are negative, but 001-01.a1.c1 is +0.56, against the hypothesis's own prediction. The short-hold deficit is broader: down, 2 bars has 12 members, 1,923 trades and t -6.95. So the count does not favour the 6+ story (P6).",
+  "period": "at risk, but not for this verdict: the hypothesis rests on 'trades_vs_random_kept: down from difference -0.4642' and is tested again on trades from 2022 with parts 'all'. The years that suggested it are the years that judge it. This would weaken a support; it cannot turn an open into a support or a rejection.",
+  "baseline": "ok: random_entry matches coin, side, window and bars held, with seed 0, so holding length is held constant against chance (P7).",
+  "setting": "not applicable: a comparison with no modifier setting. The bars_held buckets (1, 2, 3 to 5, 6 or more) are fixed by the vocabulary (P5).",
+  "lookahead": "ok for a description: the market split is the window's holding return, known only after the window. It is used to attribute results, not to make a decision, so no trade reads the future.",
+  "frame": "not applicable: this is a trade-level measure. No portfolio size or Calmar is read, and nothing is rescaled.",
+  "aspect": "ok: execution (exits and holding) is read on trades by holding length. The causal half ('sized on 2016-2021 volatility') has no before/from comparison. The reading names this gap, and it would be a new test, not a reversal of this one."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep the open verdict. E1 needs the down 1-bar and 2-bar cells within 0.1 of zero, but they are +0.50 (t 2.84) and -2.21 (t -6.95). Their member rows spread from -47 to +1.3 and from -9.0 to +1.7. No plausible recount brings both near zero; a trade-weighted recount of the 1-bar members gives about -6.6. E2 needs the four down cells flat within 0.1, against a spread of 2.715. The pooled cells do not match the member rows: down 6+ weighted by trades gives about -0.50 against -1.02 pooled, and 298 trades lack a price bar. That calls for an audit of the 'kept' measure, which is a new question, not one test that would turn this open verdict into support or rejection.",
+ "cost": 0.203446,
+ "model": "claude-opus-5-5",
+ "seconds": 23.0,
+ "fixed": [],
+ "at": "2026-12-10T01:50:31Z"
+}

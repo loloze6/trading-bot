@@ -1,0 +1,59 @@
+{
+ "hypothesis": "H012",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: 13 strategies, not 15, carry the result. They share the same market days, so the independent cases are the market's rising episodes from 2022, and the files do not count those. Per strategy the cells are thin: 067-02.b1.b1.d3 has 2 rising-agitated episodes, 077-01.b1 has 4 rising-calm days. Two of the negatives are near zero (032-01 at -0.006 agitated, 030-03 at -0.026 calm), and the rising-calm count of 9 sits just over the bar of 8 (P6).",
+  "period": "ok: the split date 2022-01-01 is the team's standard check half. It was not chosen on these numbers, and nothing is selected in the test (parts = all).",
+  "baseline": "at risk: the only baseline is other_part, the same label before 2022. Nothing compares rising-day results with what the market offered on those days (holding), or with the other labels from 2022. The reading itself says: 'it has no holding baseline on those days', and choppy agitated is also 12 of 13 lower (P7).",
+  "setting": "ok: a comparison has no band of settings. The limit is one label setting and one split date, as the reading states.",
+  "lookahead": "ok: market_regime is read at the previous close, by the vocabulary.",
+  "frame": "ok: each strategy's Sharpe is read on the version's own multipliers, and no size is rescaled.",
+  "aspect": "at risk: the statement blames the regime label ('they mark late, exhausted rises'). That is a claim about what the market did after the label. The evidence is what the strategies earned, which is another level. Strategies losing on rising days fits equally well a capture failure (execution) on days the market still rose."
+ },
+ "principles": [
+  {
+   "principle": "P7",
+   "why": "The verdict compares only with the same label before 2022. Without holding on the same rising-labelled days from 2022, it cannot say the market itself turned, not the strategies."
+  },
+  {
+   "principle": "P1",
+   "why": "If holding was positive on rising-labelled days from 2022 while the strategies lost, the capture is at fault before the label, and the blame moves from regime to execution."
+  },
+  {
+   "principle": "P8",
+   "why": "The hypothesis rests on the label being late, but no number in the files shows where the market went after a rising label; a holding baseline reads exactly that."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "sharpe",
+   "split": [
+    "market_regime",
+    "strategy"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses the verdict: in both cells 'rising agitated' and 'rising calm' from 2022-01-01, holding Sharpe is above 0 for at least 8 of 13 strategies, and at least 8 of 13 strategies have long Sharpe lower than holding, with sign test p under 0.05. The market rose on those days, so the losses are capture (execution), not a late label.",
+   "Confirms the verdict: in both rising cells from 2022-01-01, holding Sharpe is at or below 0 for at least 8 of 13 strategies. The market itself fell after rising labels.",
+   "Open: any other result, for example the two rising cells disagree, or holding Sharpe is positive for 5 to 7 of 13 strategies."
+  ]
+ },
+ "why": "E1 was met cleanly (10 of 13 and 9 of 13 negative, sign tests at p 0.0017 and 0.0032), but it only shows the strategies earned less on rising labels from 2022, not that the labels mark late tops. With no holding baseline (P7) the blame could sit on capture (P1), not on the regime aspect the hypothesis names. One comparison against holding on the same days would show whether the market fell after those labels or still rose, and so could turn the verdict around before the team acts on the label.",
+ "cost": 0.317975,
+ "model": "claude-opus-5-5",
+ "seconds": 38.8,
+ "fixed": [],
+ "at": "2026-12-10T02:04:41Z"
+}

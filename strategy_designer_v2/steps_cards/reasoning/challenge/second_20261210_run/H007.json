@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H007",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: 15 strategies carry the count, but they share the same 11 calendar years. The before-against-from gap rests on a few common years: 2022, 2025 and 2026 (2026 only 241 days). 2017 itself is one episode for all 15 (P6). The point that decides the claim does not depend on how many years there are: 2017 raises the pre-2022 mean in only 6 of 15 strategies, and lowers it in 9 (074-01 by 0.40).",
+  "period": "ok: the split is the plan's fixed 2022-01-01, the judge part in data_use.md. Nothing was chosen on the from-2022 years. The pre-2022 means drop 2017 by rule, written in E0 before reading.",
+  "baseline": "ok: the baseline is none, and the reading says so ('there is no holding baseline'). The hypothesis is about 2017 inside the strategies' own history. The with-2017 against without-2017 contrast (condition c) is the counterfactual it needs (P7). Whether the market offered less after 2022 is a different question, sent to H019.",
+  "setting": "ok: the 0.3 margin is one setting, and the E2 count is thin: 11 of 15 against 10 needed, with 031-g1 at 0.365 and 092 at 0.368. A wider margin would turn 'rejected' into 'open', never into 'supported'. E1 also needs (c), and (c) fails at 6 of 15 against 12 needed, at any margin (P5 respected for the direction that matters).",
+  "lookahead": "not applicable: this is a yearly split of realised daily Sharpe, and no decision is made on the data.",
+  "frame": "ok: each strategy's Sharpe in the version's own records, with no rescaling. Sharpe does not depend on the size factor. I checked the numbers again: D_ex is 0.84 for 001, 0.256 for 030-03, -0.38 for 026-04 and -0.89 for 067. They match the reading.",
+  "aspect": "ok: the 'data drawn' claim is that a 2017-dominated history inflated the chosen rules. The test reads directly whether 2017 lifts each strategy's pre-2022 Sharpe. 2017 is above B_ex in only 6 of 15, and the excess stays without 2017 (13 of 15 positive, p = 0.007). The 'three coins' part is not tested on its own, but it stands or falls with 2017 being the lift."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The hypothesis needs 2017 to be what raises the pre-2022 Sharpe, and condition (c) shows it does so in only 6 of 15 strategies. Without 2017, the before-period still exceeds the from-period in 13 of 15. The thin E2 margin (11 of 15, two strategies near 0.3) could at most turn the verdict to 'open', so no single test would plausibly make this hypothesis supported.",
+ "cost": 0.261015,
+ "model": "claude-opus-5-5",
+ "seconds": 25.3,
+ "fixed": [],
+ "at": "2026-12-10T01:52:51Z"
+}

@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H013",
+  "kind": "untestable",
+  "request": {
+    "kind": "macro and other markets",
+    "coins": "BTC's daily close, read at the previous close alongside each altcoin held in v8_24coins (FIL, DOT, SHIB and every other non-BTC coin of the version)",
+    "from": "2016-01-01",
+    "to": "2026-11-26",
+    "why": "The hypothesis's component lowers an altcoin's long forecast while BTC's own trend is down. Building it requires a strategy on one coin to read a second asset (BTC) at the previous close. BTC's prices are on disk from 2013-10-06, so the history covers the choose part (2016-2021) and the judge part (from 2022). The catalogue, however, says the workflow cannot read other assets at the same time: the engine runs one symbol per backtest (trading-bot/core/launcher.py:598), and an idea is about one coin. Once that is readable, the test becomes a `modify` change on the held long-trading altcoin strategies. The judge's verdict separates if_true from if_false: Calmar and return at the accepted fall, on all years and from 2022, with a worst fall at the factors not higher, across the band of the BTC-trend length. Fall 1's depth per unit of swing is read in the judge's five deepest falls."
+  },
+  "expected": [],
+  "why": "Two quantities separate if_true from if_false: the portfolio's return at the accepted fall, and fall 1's depth per unit of swing, both measured with a component that reads BTC's trend. That component needs each altcoin strategy to read BTC at the previous close. None of the four modifiers reads another coin. A pipeline brief would produce a strategy the single-symbol engine cannot run. A comparison of long trades split by `market_regime.trend` would use the coins' equal-weight index rather than BTC, and would measure trades rather than the change's effect at the accepted fall. That is a weaker, nearby quantity, so it is not offered in place of the test.",
+  "cost": 0.1439,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "f7fb537937e2",
+    "seconds": 19.3,
+    "attempts": 2,
+    "fixed": []
+  }
+}

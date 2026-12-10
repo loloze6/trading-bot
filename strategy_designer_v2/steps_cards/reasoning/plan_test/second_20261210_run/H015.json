@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H015",
+  "kind": "rule",
+  "rule": {
+    "what": "Step 6's admission bar for a strategy changes. Today a strategy enters when its Sharpe on its market-kind days beats holding's Sharpe on the same days. In the replay it enters only if it also passes a return bar against holding in up windows: its chained return on the days of up windows (market = up, the window's holding return up) must be at least the chained return of holding its own coins, equal weight, on the same days. The bar has no setting, so its band is one. It is measured only on the choose part (days before 2022-01-01). A held strategy with no up-window days before 2022 keeps today's verdict and is counted apart.",
+    "replay": "Take the held strategies of the live portfolio trading-bot/portfolios/v8_24coins/portfolio.json and their existing daily records. For each one, compute its chained return on up-window days before 2022, and holding's chained return on its coins on the same days. Apply the new bar, list the strategies it removes, and rebuild the version without them using today's portfolio rules for the weights. Keep the judge's frame: the coin factors and the correlation factor are kept, and only the size follows the new worst fall at the factors. Side by side with today's version, report:\n- the number of strategies removed, out of the number held;\n- the return at the accepted fall on up-window days from 2022-01-01 (the judge part) and on all years;\n- the worst fall at the factors, the size, and the Calmar on all years and on the judge part;\n- the counts of up windows and days behind each cell."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The replayed bar removes at least 3 of the held strategies, AND the replayed version's return at the accepted fall on up-window days from 2022-01-01 is strictly higher than today's version's on the same days.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The replayed bar removes 0 strategies, OR the replayed version's return at the accepted fall on up-window days from 2022-01-01 is equal to or lower than today's version's.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The replayed bar removes 1 or 2 strategies, AND the replayed version's return at the accepted fall on up-window days from 2022-01-01 is strictly higher than today's version's.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames step 6's decision rule (a Sharpe bar in place of a return bar). Its if_true and if_false differ on two things: how many strategies a return-against-holding bar in up windows would remove, and whether the portfolio's return at the accepted fall in up windows then rises. Only replaying the changed rule on the existing records gives both. A comparison of each strategy against holding in up windows would only show whether the strategies lag holding, not what the rule's change does to the sized portfolio. Under P4 the sizing scales a calmer portfolio back up, so the return must be read at the accepted fall in the judge's frame. The bar is chosen and applied on the years before 2022 and judged from 2022 only, so nothing is chosen on the years it is judged on.",
+  "cost": 0.0888,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "50c0b58cb4a3",
+    "seconds": 20.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

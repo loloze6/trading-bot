@@ -1,0 +1,54 @@
+{
+ "hypothesis": "H001",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the rising cells pass at the bare minimum, 12 of 15 lower with p = 0.035. A p under 0.05 needs 12 of 15, so one strategy flipping undoes either pass. Falling agitated misses by one: 11 of 14, p = 0.057. The 15 are not independent. Three belong to 031-01.* and two to 011-01.*. In rising agitated all three 031-01 strategies are lower; counted once, that cell is about 10 lower against 3, p near 0.09. The cells also rest on few episodes from 2022: 5 in rising agitated, 8 in rising calm, 9 in falling agitated, 7 in falling calm (P6).",
+  "period": "ok: nothing is chosen, parts = all, and the split date 2022-01-01 is the fixed check half. The idea did come from the same years ('13 of 15 strategies lower in down windows from 2022'), but the test reads a different split (market_regime), not that window count.",
+  "baseline": "ok for the claim 'the same rules earn less within the same kind of market': other_part (before against from 2022, inside each regime) is the baseline that claim implies. The reading itself notes that nothing is compared with holding.",
+  "setting": "ok: one split date and one measure, both fixed in the plan before reading. There is no tunable setting here and no band to sweep (P5 applies to changes).",
+  "lookahead": "ok: market_regime is read on the coins' equal-weight index at the previous close.",
+  "frame": "ok: Sharpe does not depend on size, so no multiplier enters. The check parts_sum_vs_book_daily is 0.0.",
+  "aspect": "at risk: the statement is about 'the trend and continuation effects that the long strategies harvest', but the filter is sides = all, so short legs are mixed into each strategy's Sharpe. The evidence is also on what strategies earned, not on what the market offered. A capture fault cannot be told apart from a market fade here (P1)."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The verdict assumes that an all-sides Sharpe measures the long harvest the statement names; that assumption was not tested. A long-only rerun tests it, and with one-strategy margins in three cells it can move the outcome off E3."
+  },
+  {
+   "principle": "P6",
+   "why": "Both rising passes rest on 12 of 15 strategies that include a three-member 031-01 family, over 5 and 8 episodes, so the E3 split between rising and falling cells hangs on one or two cases."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "sharpe",
+   "split": [
+    "market_regime"
+   ],
+   "filter": {
+    "coins": "old",
+    "sides": "long"
+   },
+   "baseline": "other_part",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses to rejected: neither rising cell (rising agitated, rising calm) and neither falling cell (falling agitated, falling calm) meets all three E1 conditions (share lower of at least 11/15, more lower than higher, two-sided sign test p under 0.05).",
+   "Confirms open: at least one rising or falling cell meets all three E1 conditions and at least one does not.",
+   "Reverses to supported: rising agitated, rising calm, falling agitated and falling calm each meet all three E1 conditions."
+  ]
+ },
+ "why": "Reopen. The open verdict hangs on one-strategy margins (rising cells at 12 of 15, p = 0.035; falling agitated at 11 of 14, p = 0.057), and the test read all sides while the statement names the long strategies' harvest. A long-only rerun of the same plan on the same records could plausibly move the outcome to rejected or to supported, so it settles whether the E3 reading holds.",
+ "cost": 0.254775,
+ "model": "claude-opus-5-5",
+ "seconds": 46.5,
+ "fixed": [],
+ "at": "2026-12-10T01:49:09Z"
+}

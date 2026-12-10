@@ -1,0 +1,26 @@
+{
+ "hypothesis": "H011",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok. The cases are the 15 held strategies, one each, as the plan says (P6). Each unknown cell holds 1425 to 1637 days and 19 to 24 episodes, so no strategy's reading rests on a single fall. The per-cell sign tests have 1 member each and every p is 1.0. That is uninformative, but the plan reads the count across strategies, not those p values. Two strategies are thin on labelled days: 067-02.b1.b1.d3 has no value in 3 labelled cells and 077-01.b1 has none in 4.",
+  "period": "ok. The split at 2022-01-01 was fixed in the plan before the reading, and every rule is read only from that date. Nothing was chosen on the years judged.",
+  "baseline": "at risk. E1 and E2 compare each strategy's unknown-day Sharpe with its Sharpe on labelled days pooled. The result runs with baseline 'none' and gives six separate labelled cells, never the pooled number (P7). So E2 could not be judged. A simple average of the cells puts 9 of 15 at or above it on unknown days. Three strategies sit near that line: 092-01.e1.e1.e1 (0.549 on unknown), 030-03.b1.b2.d1 (0.508) and 026-03.d3.d1.d1 (0.368). If the pooled number moved two of them over, E2 would be met. But the comparison's vocabulary has no 'labelled pooled' value: coin_regime and coin_regime.trend/agitation all keep the labelled days apart. So no test in the vocabulary yields this number.",
+  "setting": "not applicable. No setting was tuned; the coin regime labels are used as they are.",
+  "lookahead": "ok. The coin_regime split is read at the previous close, by definition of the split.",
+  "frame": "ok. Sharpe is read per strategy on its daily return in the portfolio. It does not depend on size, and no size was rescaled.",
+  "aspect": "ok, with a limit named. The hypothesis blames the regime labelling for letting losing coin-side pairs past the admission check. The test reads only the first link: whether held strategies lose on unlabelled days. It does not replay the admission check, and it has no coin split to show the unknown days are newer coins' first years. The reading says both, and moves the open part to H020."
+ },
+ "principles": [
+  {
+   "principle": "P7",
+   "why": "The verdict is open because the pooled labelled-day Sharpe, the baseline the plan's E2 rule names, was never computed. A cell-by-cell table cannot stand in for it."
+  }
+ ],
+ "redo": null,
+ "why": "Keep. E1 (supported) cannot be met: only 4 of 15 strategies are negative on unknown days, against the 5 needed, and 077-01.b1's labelled cells (0.010 and -2.218) make a positive pooled value doubtful, so likely only 3 qualify. The only way the verdict could move is from open to rejected, if the pooled labelled Sharpe put 11 of 15 at or below their unknown-day Sharpe; 9 do by the cell average. That number cannot be produced with any split, filter or baseline in the comparison's vocabulary, so no named test could settle it, and the open verdict stands with the gap stated.",
+ "cost": 0.322419,
+ "model": "claude-opus-5-5",
+ "seconds": 38.3,
+ "fixed": [],
+ "at": "2026-12-10T01:54:35Z"
+}

@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H008",
+  "kind": "rule",
+  "rule": {
+    "what": "Today, the portfolio rules check two strategies' correlation only within one coin regime and one side, and give each its weight from that. The rule becomes: also compute each pair of held strategies' daily-return correlation on the days of the portfolio's 5 deepest peak-to-trough falls. When that correlation exceeds 0.6, multiply both strategies' weights by a factor. The factor's band is fixed now on the share scale: 1/3, 1/2 (the stated halving) and 2/3. The other strategies' weights and the coin and correlation factors are kept, and only the size (the max drawdown factor) follows the new worst fall, as in the judge's frame. The 5 falls, the correlation and the pairs that trip the 0.6 bar are chosen on the choose part (2016-01-01 to 2021-12-31) only.",
+    "replay": "Replay the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json) from the strategies' existing daily records, after measured costs, at each factor of the band and at today's rule (factor 1). Report side by side for each row: the correlation of 001-01.a1.c1 with 018-05.b1 on the 5 deepest-fall days of the choose part, and which pairs tripped the bar. Report the Calmar on all years and on the judge part (from 2022-01-01), the worst fall at the factors, the swing (daily standard deviation), worst fall \u00f7 swing, the size, and the return at the accepted fall on all years and on the judge part. Also report the share of the portfolio's losses on the 5 deepest-fall days carried by each of the two strategies, against their weight share."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The correlation of 001-01.a1.c1 with 018-05.b1 on the 5 deepest-fall days of the choose part is above 0.6. AND at every factor of the band (1/3, 1/2, 2/3), against today's rule: (a) the return at the accepted fall is higher on all years AND on the judge part (from 2022-01-01); (b) worst fall \u00f7 swing is lower; (c) the worst fall at the factors is not higher.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The correlation of 001-01.a1.c1 with 018-05.b1 on the 5 deepest-fall days of the choose part is 0.6 or below. OR, at the factor 1/2, the return at the accepted fall on the judge part (from 2022-01-01) is equal to or lower than today's rule.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result meeting neither E1 nor E2. That is, the correlation is above 0.6 and the factor 1/2 raises the judge-part return at the accepted fall, but at least one factor of the band fails (a), (b) or (c).",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames the workflow's decision: correlation is checked within one coin regime and side, not in falls. Its claim is that reweighting on a falls correlation would raise the return at the accepted fall. The separating quantity is therefore that return, together with the fall per unit of swing (P4), with the two strategies jointly down-weighted against today's weights. A comparison cannot measure it: its correlation measure is a member against the subject, not one strategy against another, and it never rescales sizes. A change cannot either: halving two weights is neither add, remove, nor one of the four modifiers. Replaying the reweighting rule on the existing records is therefore the cheapest test that reads it. The 0.6 bar and the falls are chosen before 2022 and judged from 2022, and the halving is read across the 1/3 to 2/3 band (P5).",
+  "cost": 0.095,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "7cdbe1aa36e1",
+    "seconds": 21.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

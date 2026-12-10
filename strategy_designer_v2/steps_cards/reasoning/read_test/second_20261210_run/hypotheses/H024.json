@@ -1,0 +1,12 @@
+{
+ "id": "H024",
+ "parent": "H004",
+ "aspect": "portfolio",
+ "statement": "Three held long strategies (018-05.b1, 092-01.e1.e1.e1, 031-01.g1.g1.g1.g3) have entries that reach a worse best close than a random entry in both rising and falling markets from 2022, so holding them adds risk with no entry edge and deepens the portfolio's falls.",
+ "if_true": "Removing the three, with the sizing rescaled to the same reference swing, raises the portfolio's Calmar from 2022 and makes its worst fall shallower, across the removal of each one alone as well as all three.",
+ "if_false": "Removing them leaves Calmar from 2022 unchanged or lower and the worst fall no shallower, so their entries' deficit against random does not reach the portfolio's result.",
+ "test_kind": "change",
+ "rests_on": "comparison/second_20261210_run/H004.json: tables.all rows, long, from 2022: 018-05.b1 difference down −0.743 / up −0.326; 092-01.e1.e1.e1 down −0.245 / up −0.156; 031-01.g1.g1.g1.g3 down −0.119 / up −0.038",
+ "source": "reading",
+ "status": "open"
+}

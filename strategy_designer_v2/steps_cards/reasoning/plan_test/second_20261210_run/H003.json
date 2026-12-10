@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H003",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "kept",
+    "split": [
+      "market",
+      "bars_held"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market = down, bars_held = 6 or more (long trades from 2022-01-01), the difference kept minus random-entry kept is below -0.3 with a clustered-t p value under 0.05. In both cells market = down, bars_held = 1 and market = down, bars_held = 2, the absolute difference is under 0.1.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In market = down, the four bars_held cells (1, 2, 3 to 5, 6 or more) have differences (kept minus random-entry kept) whose largest minus smallest is at most 0.1.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result meeting neither E1 nor E2. Examples: the 6 or more cell below -0.3 but p at or above 0.05; a 1 or 2 bar cell at or beyond 0.1 in absolute value; the buckets spread by more than 0.1 without the 6 or more cell below -0.3.",
+      "verdict": "open"
+    }
+  ],
+  "why": "Both if_true and if_false are statements about one quantity: how much of the best close long trades keep, minus what a random entry keeps, in down windows from 2022, compared across holding-length buckets. The random_entry baseline matches coin, side, window and bars held, so holding length is held constant against chance. Splitting by bars_held then shows directly whether the deficit sits in the 6+ bucket or is flat across buckets. The existing trade records hold all of this, so a comparison answers without a backtest. If E1 holds, a strategy split (001-01.a1.c1, 018-05.b1) of the same comparison would attribute the gap, and a keep_gain change at its default 0.5 would test the fix.",
+  "cost": 0.0728,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "14f68219fafa",
+    "seconds": 11.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

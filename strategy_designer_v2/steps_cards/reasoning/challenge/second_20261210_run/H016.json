@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H016",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the result does not rest on one episode. Calmar is lower on all years (2.357, 2.444, 2.388 against 2.711), where many falls count, not only the judge part. The judge part's worst fall is one case (P6): 2025-07-22 to 2026-05-17, 299 days, still open. But Sharpe from 2022 is also lower at all three settings (1.399, 1.395, 1.413 against 1.474), and that measure does not hang on one fall.",
+  "period": "ok: the hypothesis was written from the 2022+ diagnosis in H001 ('lower from 2022 in 13/15 strategies'). That tilts the judge part toward support. It still failed there (1.28–1.32 against 1.521), so the bias points away from the verdict.",
+  "baseline": "ok: each setting is set against the 'none' row, the same portfolio without the change, on the same days and frame (P7).",
+  "setting": "ok: the band is 13, 20 and 30 days, and the judge reads all three (P5). All three fail every condition. No setting comes close: the smallest Calmar shortfall on the judge part is 0.201.",
+  "lookahead": "ok: a modifier is defined as a function of what is known at the previous close (change.md). Nothing in the files suggests otherwise, and lookahead would favour support, not this rejection.",
+  "frame": "ok: the result is read in the judge's frame (P4). The worst fall at the factors rises from 0.2138 to 0.2275–0.2328, the size falls from 0.9355 to 0.8591–0.8791, and the yearly return at the accepted fall falls from 0.2624 to 0.1882–0.2144 on the judge part.",
+  "aspect": "ok: the hypothesis blames sizing, and fast_vol is a sizing-type modifier that scales positions by recent swing. The test answers exactly what if_true and if_false disagree on. The mechanism (the loss share on agitated days) was not measured, as the reading says. That is a different question and could not turn the outcome."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep: every setting of the band (13, 20, 30 days) fails every condition of the judge. Calmar is lower on all years and from 2022, and the worst fall at the factors is higher. The files give a reason: Sharpe is flat, so the change only calms the book and is scaled back up (P4), and the deepest fall is a slow 299-day slide that fast_vol barely touches. No test from these records would plausibly reverse a rejection that clear; whether agitated days carry the losses is a new hypothesis (H022), not a challenge of this one.",
+ "cost": 0.119617,
+ "model": "claude-opus-5-5",
+ "seconds": 16.0,
+ "fixed": [],
+ "at": "2026-12-10T01:57:44Z"
+}

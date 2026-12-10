@@ -1,0 +1,12 @@
+{
+ "id": "H026",
+ "parent": "H012",
+ "aspect": "sizing",
+ "statement": "From 2022 the long strategies lose on rising-labelled days because they keep full size when the coin is stretched above its recent mean, so cutting size while stretched would cut what these rising-day losses cost the portfolio.",
+ "if_true": "Applying the change modify `stretch` to the 8 strategies negative in both rising cells (001-01.a1.c1, 011-01.b2.b1.d1, 030-03.b1.b2.d1, 031-01.g1, 032-01.b1.b1.e2.d1.d1.d2, 067-02.b1.b1.d3, 077-01.b1, 092-01.e1.e1.e1) raises the portfolio's Calmar and makes its worst fall smaller than without the change, at the reference swing, across a band of settings (for example z of 1.5, 2 and 2.5).",
+ "if_false": "Calmar is equal or lower, or the worst fall per unit of swing does not shrink, for most settings of the band.",
+ "test_kind": "change",
+ "rests_on": "comparison/second_20261210_run/H012.json: all table, rising agitated from 2022: 10 of 13 measures below 0, all baselines above 0; rising calm from 2022: 9 of 13 below 0, 8 with positive baselines; the 8 strategies negative in both cells",
+ "source": "reading",
+ "status": "open"
+}

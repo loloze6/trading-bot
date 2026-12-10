@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H012",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "sharpe",
+    "split": [
+      "market_regime",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Let N be the number of held strategies with long days in the cell (expected 15). In both cells 'market_regime = rising agitated, from 2022-01-01' and 'market_regime = rising calm, from 2022-01-01', at least 8 of 15 strategies (share at least 0.53 of N) have long-side Sharpe below 0. Of those strategies, the majority have long-side Sharpe above 0 in the same two labels before 2022-01-01. The sign test across strategies, Sharpe from 2022 lower than before on the rising labels, gives p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell 'market_regime = rising agitated, from 2022-01-01', fewer than 5 of 15 strategies (share under 0.33 of N) have long-side Sharpe below 0. In the cell 'market_regime = rising calm, from 2022-01-01', fewer than 5 of 15 strategies (share under 0.33 of N) also have long-side Sharpe below 0.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. This includes 5 to 7 of 15 negative on a rising label from 2022. It also includes at least 8 negative on both labels where either the before-2022 Sharpe is not positive for the majority or the sign test p is 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative disagree on one thing: how many strategies have negative long-side Sharpe on rising-labelled days from 2022. The hypothesis says most do, because the label itself turned late. The alternative says only a few do. A further condition is that the same strategies were positive on those labels before 2022. The test reads exactly that, strategy by strategy, in both rising cells, against the same subject before 2022 (other_part). The independent cases are the strategies, counted with a sign test, not the days. The existing daily records already hold every number, nothing is chosen (so parts = all), and no rerun is needed, so a comparison is the cheapest test that separates the two.",
+  "cost": 0.0847,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "e256e0671dc4",
+    "seconds": 18.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

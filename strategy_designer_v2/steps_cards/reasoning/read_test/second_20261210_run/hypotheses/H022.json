@@ -1,0 +1,12 @@
+{
+ "id": "H022",
+ "parent": "H016",
+ "aspect": "sizing",
+ "statement": "The portfolio's worst fall (2025-07-22 to 2026-05-17, 299 days, still not recovered) is a slow slide in which strategies keep full money at work while their own recent results stay negative, a loss that volatility scaling cannot see because the days are not agitated.",
+ "if_true": "Adding own_results to all 15 strategies, at a band of settings (e.g. 40, 60, 90 days), raises Calmar from 2022 above 1.521 and keeps the worst fall at the factors at or below 0.2138 at 2 or more of the 3 settings, with the 2025-07-22 fall's depth below 0.1724.",
+ "if_false": "With own_results, Calmar from 2022 is not above 1.521 or the worst fall at the factors is above 0.2138 at 2 or more of the 3 settings, and the 2025-07-22 fall's depth is not below 0.1724.",
+ "test_kind": "change",
+ "rests_on": "judge/second_20261210_run/H016.json: this result, rows[].falls: the 2025-07-22 to 2026-05-17 fall is 0.1724 (none) and 0.1595 / 0.1622 / 0.1733 at settings 13 / 20 / 30, while the 4-day 2022-11-05 fall drops from 0.1339 to 0.106 / 0.116 / 0.127; Sharpe all 2.204 vs 2.183 to 2.209",
+ "source": "reading",
+ "status": "open"
+}

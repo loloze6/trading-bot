@@ -10,12 +10,46 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/second_20261210_run/hypotheses/H001.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "strategies",
+        "portfolio": null,
+        "measure": "sharpe",
+        "split": [
+          "market_regime"
+        ],
+        "filter": {
+          "coins": "old",
+          "sides": "long"
+        },
+        "baseline": "other_part",
+        "parts": "all",
+        "period_split": "2022-01-01",
+        "test": "sign_across",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses to rejected: neither rising cell (rising agitated, rising calm) and neither falling cell (falling agitated, falling calm) meets all three E1 conditions (share lower of at least 11/15, more lower than higher, two-sided sign test p under 0.05).",
+        "Confirms open: at least one rising or falling cell meets all three E1 conditions and at least one does not.",
+        "Reverses to supported: rising agitated, rising calm, falling agitated and falling calm each meet all three E1 conditions."
+      ]
+    },
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H001",
+    "tests": [
+      {
+        "test": "H001",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met: falling agitated has 11 lower of 14 (11/14 = 0.786 \u2265 11/15 = 0.733) and 11 > 3, but p = 0.057, not under 0.05. Falling calm has 7 lower of 13 (0.538 < 0.733) and p = 1.0. E2 not met: rising agitated has 12 lower of 15, 12 > 3, p = 0.035 < 0.05, so it meets all three conditions. Rising calm meets them too: 12 of 15, p = 0.035. E3 met: both rising cells pass, and both falling cells fail.\n\nWhat the result shows: on old coins, Sharpe from 2022 is lower in 12 of 15 strategies in both rising cells. Rising agitated has 5 episodes over 189 days against 683 days before. Rising calm has 8 episodes over 215 days against 517 days before. In falling markets the fade does not hold. Falling calm is split 7 lower and 6 higher over 7 episodes, with 2 strategies having no baseline. Falling agitated leans lower but misses the p bar over 9 episodes.\n\nOutside the rule: choppy agitated has 13 lower of 15 (p = 0.007). Choppy calm has 10 higher of 14 and unknown has 10 higher of 15. Over the agitated cells, 36 of 44 strategy-cells are lower. Over the calm cells, 23 of 42 are lower.\n\nWhat it does not show: each cell holds only 5 to 10 episodes from 2022. The test uses one split date and one measure. The sign test treats the 15 strategies as independent, but several share a family (for example 031-01.*), so they are not. Nothing is compared with holding, so a fade in the strategies cannot be told apart from a change in what the market paid.",
+        "decision": "reopen",
+        "judge": null
+      }
+    ],
+    "next_test": "H001.2",
     "next_kind": "comparison"
   },
   {
@@ -29,12 +63,46 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/second_20261210_run/hypotheses/H002.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "portfolio",
+        "portfolio": null,
+        "measure": "mean",
+        "split": [
+          "market_regime"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "other_part",
+        "parts": "all",
+        "period_split": "2022-01-01",
+        "test": "difference",
+        "seed": 0
+      },
+      "expected": [
+        "At least one market_regime with at least 30 days in each period has the portfolio's mean per day from 2022 lower than before by more than 1 combined SE (day-clustered t): rejected, the book's own return fell inside a regime, so the mix alone does not explain it.",
+        "No regime with at least 30 days in each period drops by more than 1 combined SE, but at least one rises by more than 1 combined SE: open stands.",
+        "Every regime's from-minus-before change is under 1 combined SE in absolute value: supported, since the mix share (trend falling or choppy) rose from 27.4% to 53.5%."
+      ]
+    },
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H002",
+    "tests": [
+      {
+        "test": "H002",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E4",
+        "reading": "Each cell's standard error (SE) is |difference \u00f7 t|. 'Change' is from minus before, in combined-SE units.\nE1 not met. Choppy agitated: \u22120.00481\u2192+0.00270, change +0.00750 against combined SE 0.00553 (1.36 SE). Rising agitated: +0.00827 against 0.00326 (2.53 SE). Rising calm: +0.00271 against 0.00236 (1.15 SE). Each is at least 1 SE, so E1 fails. The other regimes stay under 1 SE: choppy calm 0.89, falling agitated 0.74, falling calm \u22120.41, unknown 0.39. E1's mix condition holds. Falling-or-agitated days are 1137/2174 = 52.3% before and 914/1690 = 54.1% from 2022, or 63.3% and 69.9% without unknown days.\nE2 not met. Every regime has at least 84 days in each period. The only drop is falling calm (\u22120.00121, 0.41 SE).\nE3 not met, because the share rose.\nE4 met: the remaining outcome.\nWhat it shows: the portfolio's margin over holding did not fall inside any regime from 2022. It rose in all regimes but falling calm, by more than 1 SE in three of them (5 to 12 episodes per cell). The rise comes from holding falling more than the book. Rising agitated: the portfolio's own mean went from 0.00195 to \u22120.00021 while holding's went from 0.00767 to \u22120.00275. The hypothesis's cited drop (0.001951\u2192\u22120.0002) is the raw mean, not the difference.\nWhat it does not show: why the book's raw return fell. The sign changes rest on 5 to 12 episodes per cell, the cells are 14 with one cut date, and holding is the only baseline.",
+        "decision": "reopen",
+        "judge": null
+      }
+    ],
+    "next_test": "H002.2",
     "next_kind": "comparison"
   },
   {
@@ -52,8 +120,18 @@
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H003",
+    "tests": [
+      {
+        "test": "H003",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met. In the down, 6-or-more-bar cell the difference is \u22121.024, below \u22120.3, with t \u22122.25 over 640 clusters, so p is about 0.025, under 0.05. But both short cells fail: in the 1-bar cell |0.504| \u2265 0.1, and in the 2-bar cell |\u22122.211| \u2265 0.1. E2 not met. The four down cells are 0.504, \u22122.211, \u22121.007 and \u22121.024, so largest minus smallest is 0.504 \u2212 (\u22122.211) = 2.715, above 0.1. E3 is met as the residual, so the verdict is open.\n\nWhat the result shows: the deficit against random is not confined to long holds. It is largest at 2 bars (\u22122.21, t \u22126.95, 1,923 trades), then 3\u20135 bars (\u22121.01, t \u22123.26). The same cells are as negative in up markets: 2 bars \u22122.20 (t \u22126.89) and 3\u20135 bars \u22121.07 (t \u22123.28). So the short-hold deficit does not depend on falling markets. Only the 6+ bucket differs by market: \u22121.02 in down windows against +2.13 in up windows. In the down 6+ cell, 5 of 6 members are negative (092-01 \u22122.97, 026-03 \u22120.88, 067-02 \u22120.62, 032-01 \u22120.46, 018-05.b1 \u22120.34). 001-01.a1.c1 is +0.56 there, against the hypothesis's own prediction for it.\n\nWhat it does not show: there is no 2016\u20132021 comparison, so the claim that exits were sized on earlier volatility is untested. The 'kept' share is unstable: member rows reach \u221280 and \u221247, and the pooled cells do not follow the member rows (down 1-bar is +0.50 pooled while 001-01 shows \u221247.3 on 928 of its 6,004 trades). Also, 298 trades lack a price bar.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": "H003.2",
     "next_kind": "comparison"
   },
   {
@@ -71,8 +149,18 @@
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H004",
+    "tests": [
+      {
+        "test": "H004",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met: 7 of 13 down-market long rows have a difference \u2264 0 (001-01.a1.c1 \u22120.083, 018-05.b1 \u22120.743, 031-01.g1.g1.g1.g3 \u22120.119, 031-01.g1.g1.g2.g1.d1 \u22120.235, 032-01\u2026d2 \u22120.775, 067-02.b1.b1.d3 \u22120.678, 092-01.e1.e1.e1 \u22120.245). The rule needs 8, and 7 < 8. E2 not met: 6 of 13 are positive, and the rule needs 11. The sign-test p across rows is not in the result (the tests table holds one member per row, p 1.0), but E2 fails on the count alone. E3 met: 6 positive falls in its 6-to-10 range. Verdict open.\n\nWhat it shows: from 2022, long entries in down windows split about evenly against a random entry, 6 above and 7 below. The down cell covers 59 to 246 episodes and 63 to 572 days per row. The up cell, which is contrast only, is 8 of 13 above. Three rows are below random in both markets: 018-05.b1 (up \u22120.326), 092-01.e1.e1.e1 (up \u22120.156) and 031-01.g1.g1.g1.g3 (up \u22120.038). Four rows beat random in up windows but fall below it in down windows: 001-01.a1.c1 (+3.17 to \u22120.08), 032-01\u2026d2 (+0.39 to \u22120.78), 067-02.b1.b1.d3 (+3.05 to \u22120.68) and 031-01.g1.g1.g2.g1.d1 (+0.70 to \u22120.23).\n\nWhat it does not show: there is no pre-2022 down cell, so 'no longer' is untested. The rows share calendar windows, so they are not independent episodes. There is one seed. Best close is not realized return. 298 trades lack a price bar, and 29 strategy-coins lack diagnostics.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": "H004.2",
     "next_kind": "comparison"
   },
   {
@@ -84,15 +172,28 @@
     "if_false": "The replayed admission removes no strategy, or the portfolio without the removed ones has an equal or lower Calmar from 2022 at the same accepted fall.",
     "test_kind": "rule",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/second_20261210_run/hypotheses/H005.json",
     "redo": null,
     "request": null,
     "brief": null,
-    "rule": null,
-    "tests": [],
-    "next_test": "H005",
-    "next_kind": "rule"
+    "rule": {
+      "what": "Step 6's admission bar is today applied once, to each strategy's whole-history results, and a strategy is never demoted. Under the replayed rule, the same step 6 bar, unchanged in its measures and thresholds, is applied again to every strategy held in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json). It is applied only to that strategy's existing results from 2022-01-01 to 2023-12-31 (the choose part). A held strategy that fails the bar there is removed, and the weights of the strategies that remain are given again by the portfolio rules. Nothing is selected on the years from 2024-01-01.",
+      "replay": "Take the held strategies' existing backtest records (their daily returns in the portfolio and their trades). Apply step 6's bar to each strategy's 2022-01-01 to 2023-12-31 results and list the strategies that fail it. Build the replayed portfolio without them, with weights given again by the portfolio rules, in the judge's frame: coin factors and correlation factor kept, size following the new worst fall at the factors. Lay this out side by side with today's portfolio on the judge part, 2024-01-01 to the last day (it holds the 2025-2026 fall). For each portfolio, report the portfolio's Calmar, the return at the accepted fall, the worst fall at the factors, the size, and the five deepest falls, each fall counted as one episode. Also report each portfolio's Calmar from 2022-01-01 to the last day, as a description only. Report the number of strategies removed, their names, and whether 001-01.a1.c1, 018-05.b1, 074-01.b1.d2 and 077-01.b1 are among them."
+    },
+    "tests": [
+      {
+        "test": "H005",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H006",
@@ -103,15 +204,28 @@
     "if_false": "At least 13 of the 15 ideas remain significant on 2022-2026 alone, so the whole-history read does not hide decay.",
     "test_kind": "rule",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/second_20261210_run/hypotheses/H006.json",
     "redo": null,
     "request": null,
     "brief": null,
-    "rule": null,
-    "tests": [],
-    "next_test": "H006",
-    "next_kind": "rule"
+    "rule": {
+      "what": "Step 5's confirmation rule today reads an idea's significance once, on 2016-01-01 to 2026-11-26 as one block. The replayed rule reads the same significance test, at the same bar, twice: once on 2016-01-01 to 2021-12-31 and once on 2022-01-01 to 2026-11-26. An idea is confirmed only if it is significant on both parts. Nothing else changes: the same ideas, coins, settings, bars, costs and test.",
+      "replay": "For each of the 15 ideas behind the strategies held in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json), replay step 5's significance test on the idea's existing step-5 records. Run it three ways side by side: whole history (today's rule), 2016-2021 alone, and 2022-2026 alone. For each idea and each reading, report the statistic, its p value, whether it passes step 5's bar, and the counts behind it (days, trades, coins). Then report the count of ideas significant on 2016-2021 and not on 2022-2026, the count significant on 2022-2026, and the count confirmed by today's rule but not by the replayed rule."
+    },
+    "tests": [
+      {
+        "test": "H006",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H007",
@@ -122,15 +236,25 @@
     "if_false": "Without 2017 the before-2022 Sharpe stays above the from-2022 Sharpe by more than 0.3 in at least 10 of 15 strategies, so the 2017 mania is not what inflated the before period.",
     "test_kind": "comparison",
     "source": "diagnosis",
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/second_20261210_run/hypotheses/H007.json",
     "redo": null,
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H007",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H007",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met: (a) |D_ex| \u2264 0.3 for 2 of 15 (030-03 0.256, 031-\u2026g3 0.253), not 10; (b) D_ex is 13 positive and 2 negative, sign test p = 2\u00d7121/32768 = 0.007, under 0.05; (c) D_with > D_ex for 6 of 15, not 12. E2 met: D_ex > 0.3 for 11 of 15, which is at least 10 (001 0.84, 011-\u2026d1 0.43, 011-\u2026b1 0.59, 018 0.62, 026-03 1.11, 031-g1 0.36, 031-\u2026d1 0.83, 032 1.21, 074 0.81, 077 1.22, 092 0.37). E3 not met because E2 is met. 077-01.b1 has no 2016 value, so its pre-2022 mean uses 4 years.\n\nWithout 2017, the pre-2022 yearly Sharpe still exceeds the from-2022 Sharpe by 0.51 on average across the 15 strategies. Adding 2017 raises the pre-2022 mean in only 6 of 15. In the other 9, 2017 lowers it (074-01 by 0.40, 011-\u2026d1 by 0.29). The 2017 mania is not what makes the before period look better. The 2020 and 2021 Sharpes are above B_ex in 13 of 15. In 2023-2024, 11 of 15 strategies are no more than 0.3 below their B_ex. The from-2022 drop falls mostly in 2022, 2025 and 2026.\n\nNot shown: each year counts as one case, so there are 6 pre-2022 cases and 5 from-2022 cases per strategy, and there is no holding baseline. The margin is one strategy: 031-g1 at 0.365 and 092 at 0.368 sit close to 0.3. The test does not say what does cause the gap.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H008",
@@ -141,15 +265,28 @@
     "if_false": "Their correlation in the falls is under 0.6, or halving them leaves the return at the accepted fall unchanged or lower.",
     "test_kind": "change",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/second_20261210_run/hypotheses/H008.json",
     "redo": null,
     "request": null,
     "brief": null,
-    "rule": null,
-    "tests": [],
-    "next_test": "H008",
-    "next_kind": "change"
+    "rule": {
+      "what": "Today, the portfolio rules check two strategies' correlation only within one coin regime and one side, and give each its weight from that. The rule becomes: also compute each pair of held strategies' daily-return correlation on the days of the portfolio's 5 deepest peak-to-trough falls. When that correlation exceeds 0.6, multiply both strategies' weights by a factor. The factor's band is fixed now on the share scale: 1/3, 1/2 (the stated halving) and 2/3. The other strategies' weights and the coin and correlation factors are kept, and only the size (the max drawdown factor) follows the new worst fall, as in the judge's frame. The 5 falls, the correlation and the pairs that trip the 0.6 bar are chosen on the choose part (2016-01-01 to 2021-12-31) only.",
+      "replay": "Replay the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json) from the strategies' existing daily records, after measured costs, at each factor of the band and at today's rule (factor 1). Report side by side for each row: the correlation of 001-01.a1.c1 with 018-05.b1 on the 5 deepest-fall days of the choose part, and which pairs tripped the bar. Report the Calmar on all years and on the judge part (from 2022-01-01), the worst fall at the factors, the swing (daily standard deviation), worst fall \u00f7 swing, the size, and the return at the accepted fall on all years and on the judge part. Also report the share of the portfolio's losses on the 5 deepest-fall days carried by each of the two strategies, against their weight share."
+    },
+    "tests": [
+      {
+        "test": "H008",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H009",
@@ -166,8 +303,18 @@
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H009",
+    "tests": [
+      {
+        "test": "H009",
+        "kind": "change",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met: the judge's verdict is `does not help`, not `helps`. E2 not met: the verdict is `does not help`, but the judge-part Calmar without the strategy (1.558) is above the Calmar with it (1.521), and the judge-part worst fall at the factors without it (0.2243) is not above the fall with it (0.2291). E3 met: the verdict is `does not help`; judge Calmar 1.558 \u2212 1.521 = +0.037; factors fall 0.2243 \u2264 0.2291. The judge refused the change only on the all-years Calmar (2.54 not above 2.711).\n\nWhat it shows: from 2022, removing 032-01.b1.b1.e2.d1.d1.d2 raises the yearly return from 0.2623 to 0.2798 and Sharpe from 1.474 to 1.582. The deepest fall, starting 2025-07-22, gets deeper (0.1724 \u2192 0.1797), so the yearly return carries the Calmar gain. Over all years the return drops (0.4674 \u2192 0.4563), so the strategy adds return before 2022. It also cushions one 2016 fall (0.1247 \u2192 0.1327 without it) and keeps a 2019 fall off the worst-five list. The strategy drags return from 2022 and helps before.\n\nWhat it does not show: this is one change on one portfolio, a band of one. The judge-part gain is 0.037 Calmar (about 2%), and its worst fall rests on one episode (2025-2026). The test does not say which 2022+ trades of the strategy cost return. The fixed buffering in the 2025-2026 fall is 0.0073 of depth, which is small.",
+        "decision": "keep",
+        "judge": "does not help"
+      }
+    ],
+    "next_test": "H009.2",
     "next_kind": "change"
   },
   {
@@ -204,8 +351,18 @@
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H011",
+    "tests": [
+      {
+        "test": "H011",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "E1 not met. Only 4 of the 15 strategies have Sharpe < 0 on unknown days: 032-01.b1.b1.e2.d1.d1.d2 (\u22120.051), 067-02.b1.b1.d3 (\u22120.686), 074-01.b1.d2 (\u22120.078) and 077-01.b1 (\u22120.501). The rule needs at least 5, so E1 fails whatever the labelled Sharpe is. E2 cannot be judged. The result gives each labelled regime cell separately but never the Sharpe on labelled days pooled, which is the number E2 compares against. One case is settled: 067-02.b1.b1.d3 is negative on unknown days and positive in every labelled cell that has a value, so it fails E2. E3 cannot be judged either, because it requires E2 to be not met. The missing number is each strategy's pooled labelled-day Sharpe from 2022. A simple average of the six labelled cells, which is not the rule's number, would put 9 of 15 at or above it on unknown days. That would give E3, but this estimate cannot settle anything. What the result shows: unknown-day cells cover 1425 to 1637 days and 19 to 24 episodes per strategy. 11 of 15 strategies are positive there, 7 of them above 0.55. Each strategy is one case, and every per-cell p is 1.0. What it does not show: the pooled comparison itself. It also cannot show whether the unknown days are newer coins' first years, since there is no coin split. 067-02.b1.b1.d3 has no value in 3 labelled cells and 077-01.b1 has none in 4, so the admission check had few labelled cells to judge them on.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": "H011.2",
     "next_kind": "comparison"
   },
   {
@@ -219,12 +376,47 @@
     "source": "diagnosis",
     "status": "open",
     "file": "diagnosis/second_20261210_run/hypotheses/H012.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "strategies",
+        "portfolio": null,
+        "measure": "sharpe",
+        "split": [
+          "market_regime",
+          "strategy"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "long"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "period_split": "2022-01-01",
+        "test": "sign_across",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses the verdict: in both cells 'rising agitated' and 'rising calm' from 2022-01-01, holding Sharpe is above 0 for at least 8 of 13 strategies, and at least 8 of 13 strategies have long Sharpe lower than holding, with sign test p under 0.05. The market rose on those days, so the losses are capture (execution), not a late label.",
+        "Confirms the verdict: in both rising cells from 2022-01-01, holding Sharpe is at or below 0 for at least 8 of 13 strategies. The market itself fell after rising labels.",
+        "Open: any other result, for example the two rising cells disagree, or holding Sharpe is positive for 5 to 7 of 13 strategies."
+      ]
+    },
     "request": null,
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H012",
+    "tests": [
+      {
+        "test": "H012",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 met. The result holds 13 strategies, not 15, so N = 13. Rising agitated from 2022: 10 of 13 have Sharpe below 0 (10/13 = 0.77, at least 8 and at least 0.53); all 10 were positive before 2022. Rising calm from 2022: 9 of 13 below 0 (0.69); 8 of those 9 were positive before, and 077-01.b1 has no before-2022 days. Sign test across strategies, Sharpe from 2022 lower than before: rising agitated 12 lower, 1 higher, one-sided p = 14/8192 = 0.0017; rising calm 11 lower, 1 higher, p = 13/4096 = 0.0032. Both are under 0.05. The table's own p = 1.0 values are tests on one strategy per cell, not the test the rule names, so I computed this one from the table's lower and higher counts. E2 not met: 10 and 9 negative, not under 5. E3 not met, because E1 is met.\nWhat it shows: 19 of 26 strategy-cells on rising labels are negative from 2022, against 14 of 65 on the other labels. Some cells are thin: 077-01.b1 has 4 rising-calm days, and 067-02.b1.b1.d3 has 2 rising-agitated episodes. 032-01's -0.006 counts as negative.\nWhat it does not show: the drop is not limited to rising labels. In choppy agitated, 12 of 13 strategies are also lower than before 2022, and in falling agitated 9 of 12. A general fade of the edge (H001) fits these numbers too. The test does not read whether rising labels come late, and it has no holding baseline on those days. It covers one split date and one label setting.",
+        "decision": "reopen",
+        "judge": null
+      }
+    ],
+    "next_test": "H012.2",
     "next_kind": "comparison"
   },
   {
@@ -236,15 +428,31 @@
     "if_false": "The component leaves the return at the accepted fall unchanged or lower, and fall 1's per-unit-swing depth does not shrink.",
     "test_kind": "pipeline",
     "source": "diagnosis",
-    "status": "open",
+    "status": "untestable",
     "file": "diagnosis/second_20261210_run/hypotheses/H013.json",
     "redo": null,
-    "request": null,
+    "request": {
+      "kind": "macro and other markets",
+      "coins": "BTC's daily close, read at the previous close alongside each altcoin held in v8_24coins (FIL, DOT, SHIB and every other non-BTC coin of the version)",
+      "from": "2016-01-01",
+      "to": "2026-11-26",
+      "why": "The hypothesis's component lowers an altcoin's long forecast while BTC's own trend is down. Building it requires a strategy on one coin to read a second asset (BTC) at the previous close. BTC's prices are on disk from 2013-10-06, so the history covers the choose part (2016-2021) and the judge part (from 2022). The catalogue, however, says the workflow cannot read other assets at the same time: the engine runs one symbol per backtest (trading-bot/core/launcher.py:598), and an idea is about one coin. Once that is readable, the test becomes a `modify` change on the held long-trading altcoin strategies. The judge's verdict separates if_true from if_false: Calmar and return at the accepted fall, on all years and from 2022, with a worst fall at the factors not higher, across the band of the BTC-trend length. Fall 1's depth per unit of swing is read in the judge's five deepest falls."
+    },
     "brief": null,
     "rule": null,
-    "tests": [],
-    "next_test": "H013",
-    "next_kind": "pipeline"
+    "tests": [
+      {
+        "test": "H013",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H014",
@@ -255,15 +463,31 @@
     "if_false": "No short-side idea passes steps 5 and 6, or the admitted one leaves down-window return from 2022 at or below 2.118e-05 per day.",
     "test_kind": "pipeline",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the pipeline",
     "file": "diagnosis/second_20261210_run/hypotheses/H014.json",
     "redo": null,
     "request": null,
-    "brief": null,
+    "brief": {
+      "theory": "When the whole crypto market is falling, the coins that are already falling hardest keep falling over the following days. Selling them short at that point earns, rather than waiting on the sidelines for the fall to end.",
+      "instruments": "the coins the portfolio already trades",
+      "bar": "daily",
+      "period": "days to a few weeks",
+      "side": "short"
+    },
     "rule": null,
-    "tests": [],
-    "next_test": "H014",
-    "next_kind": "pipeline"
+    "tests": [
+      {
+        "test": "H014",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H015",
@@ -274,14 +498,265 @@
     "if_false": "The replay removes no strategy, or the replayed portfolio has no higher return at the accepted fall.",
     "test_kind": "rule",
     "source": "diagnosis",
-    "status": "open",
+    "status": "awaiting the operator",
     "file": "diagnosis/second_20261210_run/hypotheses/H015.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": {
+      "what": "Step 6's admission bar for a strategy changes. Today a strategy enters when its Sharpe on its market-kind days beats holding's Sharpe on the same days. In the replay it enters only if it also passes a return bar against holding in up windows: its chained return on the days of up windows (market = up, the window's holding return up) must be at least the chained return of holding its own coins, equal weight, on the same days. The bar has no setting, so its band is one. It is measured only on the choose part (days before 2022-01-01). A held strategy with no up-window days before 2022 keeps today's verdict and is counted apart.",
+      "replay": "Take the held strategies of the live portfolio trading-bot/portfolios/v8_24coins/portfolio.json and their existing daily records. For each one, compute its chained return on up-window days before 2022, and holding's chained return on its coins on the same days. Apply the new bar, list the strategies it removes, and rebuild the version without them using today's portfolio rules for the weights. Keep the judge's frame: the coin factors and the correlation factor are kept, and only the size follows the new worst fall at the factors. Side by side with today's version, report:\n- the number of strategies removed, out of the number held;\n- the return at the accepted fall on up-window days from 2022-01-01 (the judge part) and on all years;\n- the worst fall at the factors, the size, and the Calmar on all years and on the judge part;\n- the counts of up windows and days behind each cell."
+    },
+    "tests": [
+      {
+        "test": "H015",
+        "kind": "rule",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H016",
+    "parent": "H001",
+    "aspect": "sizing",
+    "statement": "Since 2022 the strategies' edge fell mostly on agitated (high-swing) days, and the sizing keeps the same money at work there, so agitated stretches carry a share of the portfolio's losses beyond their share of days.",
+    "if_true": "Adding fast_vol to all 15 strategies, over a band of settings N (for example 10, 20, 30 days), raises the portfolio's Calmar from 2022 and cuts its worst fall per unit of swing after the sizing scales back to the reference swing, at most settings of the band.",
+    "if_false": "With fast_vol, Calmar from 2022 is not higher and the worst fall per unit of swing is not lower at most settings of the band; the change only calms the book and is scaled back up with no gain.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "rejected",
+    "file": "read_test/second_20261210_run/hypotheses/H016.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [
+      {
+        "test": "H016",
+        "kind": "change",
+        "verdict": "rejected",
+        "outcome_met": "E3",
+        "reading": "E1 not met: the judge says `does not help`. Calmar on all years is lower at 13, 20 and 30 days (2.357, 2.444 and 2.388 against 2.711). E2 not met: it needs 2 of 3 settings, and 0 qualify. E3 met: at 0 of 3 settings do both conditions hold. Calmar from 2022 is 1.280, 1.320 and 1.315 against 1.521, so it falls by 0.241, 0.201 and 0.206. The worst fall at the factors is 0.2328, 0.2287 and 0.2275 against 0.2138, so it rises by 0.019, 0.015 and 0.014. The statement is rejected.\n\nWhat it shows: fast_vol cuts about 45 to 50% of days (acts 0.445 to 0.495). Sharpe barely moves (2.183 to 2.209 against 2.204). Once the book is scaled back to the reference swing, the fall per unit of swing is higher, not lower. The change only calms the book (P4).\n\nBy episode, fast_vol cut the 4-day fall of November 2022 from 0.134 to 0.106\u20130.127. It barely touched the worst fall, which ran from 2025-07-22 to 2026-05-17 (299 days, still not recovered): 0.160 and 0.162 at 13 and 20 days, and 0.173 at 30 days, against 0.172 without the change. The deepest fall is a long, slow slide, not an agitated stretch.\n\nWhat it does not show: whether agitated days actually carry the losses (no loss share by agitation was measured), or whether other volatility forms would help. The diagnosis it rests on already showed calm cells lower from 2022 in 23 of 42 cases, so the decay was not specific to agitation.",
+        "decision": "keep",
+        "judge": "does not help"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H017",
+    "parent": "H003",
+    "aspect": "execution",
+    "statement": "Long trades that end after 2 to 5 bars keep much less of their best close than random entries held the same bars in both rising and falling markets from 2022, because quick stop or signal exits cut trades at their low before the move recovers, a cost that does not depend on the market's direction.",
+    "if_true": "The same comparison split by period (before and from 2022-01-01) shows the 2-bar and 3-5-bar differences against random below \u22120.5 with p under 0.05 in both periods and both market kinds, and the deficit is spread across at least half the members of those cells.",
+    "if_false": "Before 2022 the 2-bar and 3-5-bar differences against random are within 0.1 of zero or positive, or the deficit from 2022 is carried by 2 or fewer members (for example 031-01.g1.g1.g1.g3, 030-03.b1.b2.d1).",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H017.json",
     "redo": null,
     "request": null,
     "brief": null,
     "rule": null,
     "tests": [],
-    "next_test": "H015",
-    "next_kind": "rule"
+    "next_test": "H017",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H018",
+    "parent": "H003",
+    "aspect": "execution",
+    "statement": "Long positions held 6 or more bars in falling markets from 2022 give back more of their best close than random entries held as long, which costs the portfolio in its falls, and halving a position after it gives back part of its best gain would cut that cost.",
+    "if_true": "Adding keep_gain over a band of settings (0.3 to 0.7) on 092-01.e1.e1.e1, 026-03.d3.d1.d1, 067-02.b1.b1.d3, 032-01.b1.b1.e2.d1.d1.d2 and 018-05.b1 raises the portfolio's Calmar and makes its worst fall shallower across the band, after the sizing rescales to the reference swing.",
+    "if_false": "Across the band, Calmar does not rise and the worst fall is not shallower, or the gain appears at one setting only.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H018.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H018",
+    "next_kind": "change"
+  },
+  {
+    "id": "H019",
+    "parent": "H007",
+    "aspect": "data drawn",
+    "statement": "The research chose its rules on a history whose best years for the strategies were the 2020-2021 rise, so the selected rules fit that rise and overstate what they earn in the other years.",
+    "if_true": "Each strategy's mean yearly Sharpe over 2016, 2018 and 2019 is within 0.3 of its from-2022 mean for at least 10 of 15 strategies, and adding 2020-2021 raises the pre-2022 mean for at least 12 of 15.",
+    "if_false": "The 2016, 2018 and 2019 mean stays more than 0.3 above the from-2022 mean for at least 10 of 15 strategies, or 2020-2021 raise the pre-2022 mean in fewer than 12 of 15.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H019.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H019",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H020",
+    "parent": "H011",
+    "aspect": "portfolio",
+    "statement": "Two held strategies, 077-01.b1 and 067-02.b1.b1.d3, lose from 2022 on unknown-regime days and have no measure in most labelled cells, so holding them adds losses that the regime check never weighed.",
+    "if_true": "Removing 077-01.b1 and 067-02.b1.b1.d3 from v8_24coins raises the portfolio's Calmar from 2022 and does not deepen its worst fall, with the sizing rescaled to the same reference swing.",
+    "if_false": "Removing them leaves the portfolio's Calmar from 2022 unchanged or lower, or deepens its worst fall at the same reference swing.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H020.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H020",
+    "next_kind": "change"
+  },
+  {
+    "id": "H021",
+    "parent": "H009",
+    "aspect": "sizing",
+    "statement": "032-01.b1.b1.e2.d1.d1.d2 keeps the same money at work from 2022, when its contribution to the portfolio's return turned negative, as before 2022, when it added return and cushioned falls, so a fixed weight cannot keep its early gain without paying its later drag.",
+    "if_true": "Modifying 032-01.b1.b1.e2.d1.d1.d2 with `own_results` gives, across a band of settings, an all-years Calmar above 2.711 and a judge-part Calmar above 1.521, with the worst fall at the factors not above 0.2138 (all years) and 0.2291 (judge part).",
+    "if_false": "Across the band, `own_results` on 032-01.b1.b1.e2.d1.d1.d2 leaves the all-years Calmar at or below 2.711 or the judge-part Calmar at or below 1.521, or raises the worst fall at the factors.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H021.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H021",
+    "next_kind": "change"
+  },
+  {
+    "id": "H022",
+    "parent": "H016",
+    "aspect": "sizing",
+    "statement": "The portfolio's worst fall (2025-07-22 to 2026-05-17, 299 days, still not recovered) is a slow slide in which strategies keep full money at work while their own recent results stay negative, a loss that volatility scaling cannot see because the days are not agitated.",
+    "if_true": "Adding own_results to all 15 strategies, at a band of settings (e.g. 40, 60, 90 days), raises Calmar from 2022 above 1.521 and keeps the worst fall at the factors at or below 0.2138 at 2 or more of the 3 settings, with the 2025-07-22 fall's depth below 0.1724.",
+    "if_false": "With own_results, Calmar from 2022 is not above 1.521 or the worst fall at the factors is above 0.2138 at 2 or more of the 3 settings, and the 2025-07-22 fall's depth is not below 0.1724.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H022.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H022",
+    "next_kind": "change"
+  },
+  {
+    "id": "H023",
+    "parent": "H002",
+    "aspect": "portfolio",
+    "statement": "The held book is mostly a fraction of holding's own move, so its flat result from 2022 is the market's flat years passed through at reduced size, with no own edge before or after.",
+    "if_true": "A regression of the portfolio's daily return on holding's daily return, per period, gives a positive slope. Its intercept is within 2 SE of zero in both periods. Slope \u00d7 (holding's change in mean) accounts for the portfolio's change in mean before vs from 2022 within 1 SE.",
+    "if_false": "The intercept is positive before 2022 and falls from 2022 by more than 1 SE, or the slope-implied change misses the portfolio's actual change in mean by more than 1 SE.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H023.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H023",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H024",
+    "parent": "H004",
+    "aspect": "portfolio",
+    "statement": "Three held long strategies (018-05.b1, 092-01.e1.e1.e1, 031-01.g1.g1.g1.g3) have entries that reach a worse best close than a random entry in both rising and falling markets from 2022, so holding them adds risk with no entry edge and deepens the portfolio's falls.",
+    "if_true": "Removing the three, with the sizing rescaled to the same reference swing, raises the portfolio's Calmar from 2022 and makes its worst fall shallower, across the removal of each one alone as well as all three.",
+    "if_false": "Removing them leaves Calmar from 2022 unchanged or lower and the worst fall no shallower, so their entries' deficit against random does not reach the portfolio's result.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H024.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H024",
+    "next_kind": "change"
+  },
+  {
+    "id": "H025",
+    "parent": "H004",
+    "aspect": "execution",
+    "statement": "Four long strategies (001-01.a1.c1, 032-01.b1.b1.e2.d1.d1.d2, 067-02.b1.b1.d3, 031-01.g1.g1.g2.g1.d1) lost their entry edge in falling markets only after 2022, while the other long strategies never had one there, so the entry failure the diagnosis saw is a decay confined to these four.",
+    "if_true": "In down windows before 2022, these four have best close minus random above 0 in at least 3 of 4 rows, while at most half of the other nine are above 0.",
+    "if_false": "Before 2022 these four are at or below random in down windows in at least 2 of 4 rows, or the other nine are above random as often, so falling-market entries were never a strength of these four.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H025.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H025",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H026",
+    "parent": "H012",
+    "aspect": "sizing",
+    "statement": "From 2022 the long strategies lose on rising-labelled days because they keep full size when the coin is stretched above its recent mean, so cutting size while stretched would cut what these rising-day losses cost the portfolio.",
+    "if_true": "Applying the change modify `stretch` to the 8 strategies negative in both rising cells (001-01.a1.c1, 011-01.b2.b1.d1, 030-03.b1.b2.d1, 031-01.g1, 032-01.b1.b1.e2.d1.d1.d2, 067-02.b1.b1.d3, 077-01.b1, 092-01.e1.e1.e1) raises the portfolio's Calmar and makes its worst fall smaller than without the change, at the reference swing, across a band of settings (for example z of 1.5, 2 and 2.5).",
+    "if_false": "Calmar is equal or lower, or the worst fall per unit of swing does not shrink, for most settings of the band.",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H026.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H026",
+    "next_kind": "change"
+  },
+  {
+    "id": "H027",
+    "parent": "H012",
+    "aspect": "regime",
+    "statement": "The rising labels from 2022 are given later in a rise than before 2022, so a day labelled rising is followed by a smaller move of the coin itself than it was before.",
+    "if_true": "Holding's mean return over the 5 and 20 days after a rising-labelled day is at least 50% lower from 2022 than before 2022. On choppy and falling labels, holding's forward return changes less between the two periods.",
+    "if_false": "Holding's forward return after rising labels drops by about as much as after the other labels, or does not drop. The strategies' decline would then be a general fade of their edge, not a late label.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "status": "open",
+    "file": "read_test/second_20261210_run/hypotheses/H027.json",
+    "redo": null,
+    "request": null,
+    "brief": null,
+    "rule": null,
+    "tests": [],
+    "next_test": "H027",
+    "next_kind": "comparison"
   }
 ]

@@ -1,0 +1,26 @@
+{
+ "hypothesis": "H009",
+ "decision": "keep",
+ "checklist": {
+  "sample": "at risk: the test is one change on one portfolio. The judge-part Calmar gain of +0.037 (1.521 to 1.558) sits on one worst fall, the 2025-07-22 episode, which is still not recovered: 0.1724 with the strategy, 0.1797 without it. That is one case (P6). The return side is broader: yearly from 2022 goes from 0.2623 to 0.2798, and Sharpe from 1.474 to 1.582.",
+  "period": "at risk: the strategy was picked on the years it is judged on. The hypothesis rests on from-2022 readings ('3.824e-05 from', 'up Sharpe 0.3277 from'), and the judge part is also from 2022-01-01. So the 2022+ gain is in-sample. No later years exist in the records to judge it out of sample, and the verdict is only 'open', so nothing is acted on.",
+  "baseline": "ok: the same portfolio with and without the strategy, same frame, same days (P7). The weights are given again by the portfolio rules ('gives_the_files_weights': true).",
+  "setting": "ok: a remove change has no setting, so its band is one by rule ('no setting: a band of one'). P5 is respected.",
+  "lookahead": "ok: the change removes a strategy and makes no decision during the backtest. The selection issue is a period issue, not a lookahead issue.",
+  "frame": "ok: the result is read in the judge's frame. Size goes from 0.9355 to 0.9551 and the factors fall from 0.2138 to 0.2094. The return at the accepted fall from 2022 goes from 0.2624 to 0.2858, so the gain survives resizing (P4).",
+  "aspect": "ok: the hypothesis blames the portfolio (which strategies are held), and a remove change tests exactly that. The if_true clause (Sharpe and Calmar higher from 2022) is met. The 'up markets' wording is not split out, but the if_true clause does not depend on it."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The judge-part Calmar gain rests on one ongoing fall episode (2025-07-22), so the +0.037 is one case. The 'open' verdict already stops short of acting on it."
+  }
+ ],
+ "redo": null,
+ "why": "The verdict is kept. E3 is met exactly as the numbers show: the change gives a higher Calmar from 2022 (1.558 against 1.521) and a lower factors fall (0.2243 against 0.2291), but it fails only on the all-years Calmar (2.54 against 2.711). 'Open' already reflects the weak points: the strategy was chosen on the same from-2022 years, and the gain rests on one fall episode. No existing records give an out-of-sample part that a new test could use, and no other setting exists to try, so no single test would plausibly turn the verdict to supported or rejected.",
+ "cost": 0.126155,
+ "model": "claude-opus-5-5",
+ "seconds": 26.2,
+ "fixed": [],
+ "at": "2026-12-10T01:56:38Z"
+}
