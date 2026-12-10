@@ -1,0 +1,47 @@
+# Change and its judge: one rule for everything that enters, modifies or leaves the portfolio
+
+(Shared definition. **Status: proposed 2026-12-09 (topic 72), for the operator's review; built as `reasoning/judge/`;
+used side by side with today's portfolio rules until the operator switches (topic 72, switch 1).** Notion C.)
+
+## Business objective, one question
+**Does this change make the money the account earns, at the fall it accepts, larger, on years not used to choose it
+and whatever the exact setting?**
+Why: the account's size follows its worst fall (`sizing.md`: size = accepted fall ÷ (2 × worst fall at the factors)), so
+what matters is the return at the accepted fall, and that is the portfolio's Calmar (yearly return ÷ deepest fall). On
+2026-12-09 a strategy that earns nothing alone but cuts the falls could not enter (step 6 judges alone), a strategy
+that expired could not leave, and a protection fitted at 60 days looked like a gain until other windows were read.
+
+## What a change is
+**A change is one modification of what the live portfolio trades, of one of three kinds:**
+| Kind | What it is | Example |
+|---|---|---|
+| **add** | a strategy enters, at the weight the portfolio rules give it | a confirmed book from a research run |
+| **modify** | a component is added to held strategies: it lowers their forecast, and so their position, when its condition holds (never a hard-coded engine rule: the operator, 2026-12-09) | "halve a position once it has given back half its best gain" |
+| **remove** | a held strategy leaves; the others' weights are given again by the portfolio rules | 018-05 |
+- **A change plan** is a change written so the backtest can run it: for `add`, the strategy's plan; for `modify`, each
+  targeted strategy's config with the component added to its forecast; for `remove`, the version without it.
+- **A modifier** is a `modify` change's component as a simulation on the records: a function of what is known at a
+  day's previous close that scales the position (`reasoning/judge/helper/modifiers.py`: one function per modifier, its
+  setting, its band). The simulation is fast and approximate (daily closes); a change that helps there is confirmed by
+  its change plan through the backtest.
+
+## The judge
+**A change helps when, at every setting of its band, the portfolio with it has a higher Calmar than without it on all
+years AND on the judge part, and a worst fall at the factors not higher.** Then, and only then, it may go to the
+operator (and, built as a change plan, to the final test).
+| Word | What it is |
+|---|---|
+| **the portfolio's Calmar** | its yearly return ÷ its deepest fall, after measured costs, on the version's coins and multipliers (`measures.md`) |
+| **the worst fall at the factors** | the deepest fall that sets the size (`sizing.md`, the max drawdown factor) |
+| **the frame** | the coin factors and the correlation factor are kept; only the size (the max drawdown factor) follows the new worst fall. The return at the accepted fall is the portfolio's yearly return with every multiplier scaled by (new size ÷ file size). One frame for every change, so changes compare |
+| **the judge part** | the years not used to choose the change: from 2022 (the check half, `data_use.md`), unless the change's source names another split |
+| **a band** | the change's setting and its neighbours, fixed in the modifier's definition before any reading: for a length (days, bars): ⅔, 1 and 3⁄2 of it; for a share: the setting and one step either side on the scale ⅓, ½, ⅔. A change without a setting (`add`, `remove`) has a band of one |
+| **costs** | the extra trading a change causes is charged at the measured cost (taker fee, half the spread, the slippage at the order size) |
+
+## The result (one file)
+The change, then one row per setting of the band and one for none: Calmar (all years, judge part), worst fall at the
+factors, size, return at the accepted fall (all years, judge part), Sharpe, the share of days the change acts, the five
+deepest falls; the verdict `helps` or `does not help`, and the row that decided it.
+
+## What the judge does not do
+It does not build a component, write a version or switch the live bot; it answers whether a change helps, by one rule.

@@ -26,6 +26,7 @@ their risk than any one alone.
 ## Now, in order (the designer, 2026-12-09; the operator decides)
 | Order | Line | Why |
 |---|---|---|
+| 0 | **Topic 72: the reasoning layer** (`../reasoning/`), built the night of 2026-12-09, side by side; the three switches are the operator's | the step back of 2026-12-09 made standard |
 | 1 | E29 / topic 68: the research's step back, a logical analysis first (the operator, 2026-12-09: "a deep logical thinking before, and assumptions of explanation", not a brute-force measure) | the portfolio has not changed since v18 (4 versions, 3 nights); v8, now live, is flat in 2025-26 |
 | 2 | E28: done (the pin removed, master `003880a898b`) | the alert should close at GitHub's next scan |
 | 3 | E30: the night's 5 built components into master | the operator's go |

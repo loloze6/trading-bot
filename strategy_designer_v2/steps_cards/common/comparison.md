@@ -1,0 +1,47 @@
+# Comparison: one result, taken apart, set against what would have happened otherwise
+
+(Shared definition. **Status: proposed 2026-12-09 (topic 72), for the operator's review; built as
+`reasoning/comparison/`.** Notion B of topic 72. It gives one shape to the twelve measures made by hand on
+2026-12-09: the expiry test, the market regime check, the move kept, the worst falls, the chance of confirmation, the
+precursors.)
+
+## Business objective, one question
+**Is a result different from what would have happened otherwise, where, and is the difference more than chance?**
+
+## What a comparison is
+**A comparison is one measure of a subject, split by fixed dimensions, set against a baseline, on stated parts of the
+history, with its expected outcomes written before it is read.** Standard practice: **performance attribution** (split
+the result) with a **counterfactual baseline** (what the alternative would have earned) and an **out-of-sample
+reading** (choose on one part, judge on another).
+- It reads existing records only (the strategies' common records, their trades, the coins' prices). It runs no
+  backtest and changes nothing; a change to what trades is a `change` (`change.md`).
+- The same specification on the same records gives the same result (no randomness without a fixed seed).
+
+## Its parts (the specification; each value from a fixed list)
+| Part | What it is | Values |
+|---|---|---|
+| **subject** | whose result | `portfolio` (the version's daily return), `strategies` (each held strategy's daily return in the portfolio), `trades` (each strategy's trades) |
+| **portfolio** | which version | a portfolio file (default: the live one, `trading-bot/portfolios/v8_24coins/portfolio.json`) |
+| **measure** | what is measured | `mean` (per day), `sharpe`, `calmar`, `worst_fall`, `return` (chained), `share_of_losses` (a member's share of the subject's losses on the days split), `best_gain` and `kept` (trades: the best close reached in the trade's direction, the share of it kept at the exit) |
+| **split** | how it is taken apart (none, one or two) | `period` (before / from a date), `year`, `window` (w1 to w32), `market` (the window's holding return up or down), `market_regime` (`regime.py` on the coins' equal-weight index, at the previous close), `coin_regime` (the coin's own, at the previous close), `strategy`, `coin`, `side`, `source_of_return` (`idea_category.md`), `fall` (the subject's deepest peak-to-trough falls, by rank) |
+| **filter** | which part of the data | `coins`: `all` or `old` (coins with data before 2022); `sides`: `all`, `long`, `short` |
+| **baseline** | against what | `none` (descriptive), `holding` (the same coins held, equal weight, same days), `random_entry` (trades: the same coin, side, window and bars held, entered at a random bar, fixed seed), `other_part` (the same subject before against after a date) |
+| **parts** | which history decides | `all`, or `choose` and `judge` (two date ranges: anything selected is selected on `choose` and read unchanged on `judge`) |
+| **test** | how "more than chance" is read | `none`, `sign_across` (members of the split lower against higher; two-sided sign test), `difference` (the mean difference with a t clustered by day) |
+| **expected** | the outcomes, fixed before reading | a list of outcomes, each a rule on the result (e.g. "at least 12 of 17 lower, p under 0.05") |
+
+## The result (one file)
+The specification, then one table per split (rows: the split's values; columns: the measure, the baseline's measure,
+their difference, the counts of days, members and episodes behind each cell), the test's value, and which expected
+outcome the numbers meet (by the rule written, not by reading). Counts are always shown: a cell of one episode says
+one episode.
+
+## Rules
+- **Members and episodes are counted, not only days:** a difference resting on one fall says so.
+- **No lookahead:** a split read "at the previous close" uses only data known then.
+- **One frame per measure:** a portfolio measure is read on the version's own multipliers; a comparison never rescales
+  the size (that is the judge's, `change.md`).
+
+## What a comparison does not do
+It does not change what trades, choose a strategy, write an idea, or judge a hypothesis (the reader does, from its
+expected outcomes).

@@ -1,0 +1,67 @@
+# Reasoning: from the portfolio's weakness to tested hypotheses (topic 72)
+
+The layer on top of the research workflow (`../topics/72_the-research-reasons-like-a-step-back.md`). It diagnoses a
+portfolio version, writes hypotheses with what they predict, tests the cheapest one that separates them, reads the
+verdict, challenges it, and chooses the next question. It changes nothing that trades: changes it finds helpful go to
+the operator. It runs **side by side** with the research loop until the operator's switches (topic 72).
+
+The notions are defined once, in `../common/`: `hypothesis.md` (A), `comparison.md` (B), `change.md` (C),
+`reasoning_cycle.md` (D), `information.md` (E), `trading_principles.md`. The live portfolio's arithmetic is one module,
+`../common/portfolio_book.py`.
+
+## The functions and steps (one folder each, the layout of every step: `card.md`, `helper/`, `validation/`, `<campaign>_run/`)
+| Folder | Notion | What it does | AI | Status |
+|---|---|---|---|---|
+| `comparison/` | B | runs one comparison specification on the records | no | to build |
+| `judge/` | C | judges one change (add, modify, remove) on the portfolio, over its band | no | to build |
+| `information/` | E | the catalogue of what a strategy can read, by kind, coin and history | no | to build |
+| `diagnosis/` | D | the fixed diagnosis set of comparisons on a version, then the first hypotheses | one call | to build |
+| `plan_test/` | D | a hypothesis's test: a comparison, a change or a brief, and its expected outcomes | one call | to build |
+| `read_test/` | D | the verdict by the expected outcomes, and the hypotheses the result suggests | one call | to build |
+| `challenge/` | D | the verdict against the checklist and the trading principles: kept or reopened | one call | to build |
+| `cycle/` | D | the campaign: chooses the next hypothesis, calls the steps, keeps the register and the report | no | to build |
+
+## The contracts (how the steps call each other; every helper runs on the pinned venv, `../common/pinned_environment.md`)
+```
+VENV reasoning/comparison/helper/compare.py SPEC.json --out RESULT.json
+VENV reasoning/judge/helper/judge.py CHANGE.json --out RESULT.json
+VENV reasoning/information/helper/catalogue.py                      -> information/catalogue.md, catalogue.json
+VENV reasoning/diagnosis/helper/diagnose.py  --campaign C [--portfolio P] [--model M]
+VENV reasoning/plan_test/helper/plan_test.py --campaign C --hypothesis H [--model M]
+VENV reasoning/read_test/helper/read_test.py --campaign C --hypothesis H [--model M]
+VENV reasoning/challenge/helper/challenge.py --campaign C --hypothesis H [--model M]
+python3 reasoning/cycle/helper/cycle.py --campaign C --python VENV [--portfolio P] [--budget USD] [--turns N]
+```
+Model default: `claude-opus-5-5`, called by `../common/lib.py`'s `call` (closed book, its cost recorded). P defaults to
+the live file `trading-bot/portfolios/v8_24coins/portfolio.json`.
+
+## The files of a campaign C (each step writes in its own folder; one file per hypothesis)
+```
+reasoning/diagnosis/C_run/facts.json, facts.md        the diagnosis set's results (code)
+reasoning/diagnosis/C_run/hypotheses/H001.json ...    the first hypotheses (common/hypothesis.md fields)
+reasoning/diagnosis/C_run/call.json                   the model call: prompt sha, cost, seconds
+reasoning/plan_test/C_run/H001.json                   {"hypothesis", "kind": comparison|change|pipeline,
+                                                       "spec" | "change" | "brief", "expected": [outcomes], "cost"}
+reasoning/comparison/C_run/H001.json                  the comparison's result (common/comparison.md)
+reasoning/judge/C_run/H001.json                       the judge's result (common/change.md)
+reasoning/read_test/C_run/H001.json                   {"hypothesis", "verdict": supported|rejected|open,
+                                                       "outcome_met", "reading", "new_hypotheses": [...], "cost"}
+reasoning/read_test/C_run/hypotheses/H00k.json        the children it wrote
+reasoning/challenge/C_run/H001.json                   {"hypothesis", "decision": keep|reopen, "checklist": {...},
+                                                       "principles": [...], "redo", "cost"}
+reasoning/cycle/C_run/hypotheses.json                 the register, rebuilt from the files above
+reasoning/cycle/C_run/journal.jsonl, report.md, INDEX.md
+```
+A `pipeline` plan is a brief for `run_brief` (steps 1 to 7); the cycle does not run it before the operator's switch 3:
+it lists it in the report.
+
+## The JSON shapes (exact keys)
+- **A comparison specification** (`common/comparison.md`):
+  `{"subject": "portfolio|strategies|trades", "portfolio": path or null, "measure": "...", "split": [...],
+  "filter": {"coins": "all|old", "sides": "all|long|short"}, "baseline": "none|holding|random_entry|other_part",
+  "parts": {"choose": [start, end], "judge": [start, end]} or "all", "period_split": "2022-01-01" (for other_part and
+  period), "test": "none|sign_across|difference", "seed": 0}`
+- **A change** (`common/change.md`): `{"kind": "add|modify|remove", "portfolio": path or null, "strategies":
+  [keys or short names] or "all", "modifier": {"name": "...", "setting": value} or null, "candidate": key or null}`
+- **A hypothesis** (`common/hypothesis.md`): `{"id", "parent", "aspect", "statement", "if_true", "if_false",
+  "test_kind", "source", "status"}`

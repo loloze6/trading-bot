@@ -1,0 +1,68 @@
+# Topic 72: the research reasons like the step back of 2026-12-09
+
+Status: **decided to build (the operator, 2026-12-09: "Yes, write card 72 ... work in autonomy creating this new
+workflow"); built side by side, no switch made.** Where: `../reasoning/` (the layer), `../common/` (its definitions).
+
+## Question
+The step back of 2026-12-09 (topic 68) reached in one day what several research nights had not: the portfolio is weak
+in falling markets, at the entry, not the exit; no regime holds its losses; one strategy expired; one protection helps
+modestly; the next aspect is other information. It did so by diagnosing the portfolio, writing hypotheses with what
+they predict, testing the cheapest one that separates them, letting each verdict choose the next question, and being
+challenged. **What does the research workflow need to reason the same way and reach the same outcome?**
+
+## The root difference
+The workflow asks "is this idea real, and does it pay alone?"; the step back asked "why is the portfolio weak, and what
+fixes it?". The first question cannot lead to the second, however many ideas it tests.
+
+## The five notions (business definitions in `../common/`)
+| Notion | Definition | What it standardizes |
+|---|---|---|
+| A. **Hypothesis** (`hypothesis.md`) | one sentence saying why the portfolio is weak or could be better, the aspect it blames (a fixed list of ten), and what we would see if true and if false | the run cards, the reasons table, the step back |
+| B. **Comparison** (`comparison.md`) | one measure of a subject, split by fixed dimensions, against a baseline, on stated parts of the history, expected outcomes written first | the twelve hand-made measures of 2026-12-09; step 5's and step 6's own comparisons are instances |
+| C. **Change and its judge** (`change.md`) | add, modify (a component lowering held strategies' forecasts) or remove; it helps when, at every setting of its band, the portfolio's Calmar is higher on all years and from 2022 and the worst fall at the factors not higher | step 6 alone, admission rules 2 and 4, the missing exit door, the band check |
+| D. **The cycle** (`reasoning_cycle.md`) | diagnose, choose the next hypothesis (the aspect tested least, the cheapest test, the oldest), plan the test, run it, read the verdict, challenge it | the loop's single score, the box ranking, the step back by hand, the challenger |
+| E. **Information** (`information.md`) | what a strategy can read, by kind, coin and history; the one standard way to add a source | the data aspect that could not be acted on |
+And **trading principles** (`trading_principles.md`), the operator's and the measured ones, which every conclusion is
+checked against.
+
+## How it fits the existing workflow (three switches, each the operator's decision)
+```
+ reasoning layer (new):  information ─► diagnosis ─► hypotheses ─► choose ─► plan_test
+                                            ▲                                   │
+                                            │          comparison (code) ◄──────┤ no new strategy needed
+                                            └── read_test ◄── challenge ◄───────┤
+                                                                                │ needs a strategy/component
+ SWITCH 3: the brief from a hypothesis ─────────────────────────────────────────┘
+ existing pipeline:  1 brief ─► 2 ideas ─► 3 plan (+ change plan) ─► 4 backtest ─► 5 ─► 6 ─► 7
+                                                                         │
+ SWITCH 1: the door   C. the judge (add / modify / remove) ◄──────────────┘ ─► version ─► final test ─► live
+ SWITCH 2: what chooses the next work: the cycle's choice in place of the box score and select_next
+```
+- **Reused unchanged:** steps 2, 4, 7, the components step, common record, similarity check, unseen test, night merge,
+  final test, live. **Extended:** step 3 writes a change plan (later); the portfolio analysis feeds the diagnosis.
+- **Changed only at a switch:** admission rules 2 and 4 (switch 1, changes what trades); the direction and select_next
+  (switch 2); step 1's source (switch 3).
+- **Order:** build the layer beside the workflow, each piece proven by reproducing the measures of 2026-12-09; run it
+  side by side (its verdicts next to today's rules); then switch 1 first, proven by rebuilding the version both ways.
+
+## The build (the night of 2026-12-09)
+| Step | Proof | Status |
+|---|---|---|
+| Definitions A to E, principles, the layer's README | the operator's review | written |
+| `common/portfolio_book.py` (the live portfolio's arithmetic, promoted from the 2026-12-09 scripts) | reproduces the reference daily return on 3,864 days and the 21.38 % worst fall | done (`test_portfolio_book.py`, 2 passed) |
+| `comparison/` | reproduces the expiry test, the market regime table, the move kept, the worst falls | see its card |
+| `judge/` | reproduces keep the gain (helps), own results (a fit, by the band), removing 018-05 | see its card |
+| `information/` | its catalogue matches the data folder | see its card |
+| `diagnosis/`, `plan_test/`, `read_test/`, `challenge/` (the four agent steps) | exercises on the hypotheses and results of 2026-12-09, against what was concluded by hand | see their cards |
+| `cycle/` | a side-by-side campaign on the live portfolio, read against the sequence of 2026-12-09 | see its card |
+
+## Limits (honest)
+- The operator's challenges are only partly standardizable: the checklist and the principles catch method errors and
+  the principles written; knowledge not written as a principle is not caught.
+- Writing hypotheses and plans is an agent's job: its quality is measured on the exercises, not proven in general.
+- Switch 1 changes what the live bot would trade: a final test, as for any new portfolio.
+
+## Decisions
+| Date | Decision | By | Why |
+|---|---|---|---|
+| 2026-12-09 | Build the layer on top, side by side; no switch without the operator | the operator | "work in autonomy creating this new workflow ... create, identify expected behavior, and test to validate" |
