@@ -22,9 +22,9 @@ other hypotheses of the same campaign, one line each.
   which number is missing.
 
 **2. The verdict.**
-- The verdict is about the hypothesis's statement, and it comes from what the plan says the outcome met means
-  (its `means`, or its name): `supported` when that meaning is that the statement holds; `rejected` when it is that the
-  statement does not hold; `open` when it is neither (a mixed or partial outcome) or when the outcome met is `none`.
+- The verdict comes from the outcome met: when the plan writes the outcome's `verdict`, that is the verdict. Otherwise
+  it comes from what the plan says the outcome means for the hypothesis's statement: `supported` when the statement
+  holds; `rejected` when it does not; `open` when neither (a mixed or partial outcome). No outcome met gives `open`.
 - Read the statement exactly. An outcome can reject a hypothesis while supporting another explanation: the verdict is
   on this statement only.
 - You never change the expected outcomes, their meaning or the hypothesis's predictions after seeing the numbers.
@@ -43,7 +43,7 @@ other hypotheses of the same campaign, one line each.
 - Each follows the definition of a hypothesis pasted below: one sentence on why the portfolio is weak or could be
   better (never an idea to trade), the one aspect it blames (from the fixed list), what we would observe if it is true
   and if it is false, in measurable words, and its test kind (`comparison`, `change` or `pipeline`).
-- Each rests on a number of this result, which you name in its `reason` (where the result points: a part where the
+- Each rests on numbers of this result, which you cite in its `rests_on` (the table or split and the cells; where the result points: a part where the
   verdict does not hold, an exception, a member or group that carries the result, a gap the test could not close).
 - Look first where the reading says the numbers point away from the verdict: another cause or aspect the result
   favours; an exception (a group of the result where the numbers go against the verdict); and a group where the
@@ -65,7 +65,7 @@ Only one JSON object, in a ```json block, with exactly these keys:
   "reading": "the reading (part 3)",
   "new_hypotheses": [
     {"aspect": "one aspect of the list", "statement": "one sentence", "if_true": "...", "if_false": "...",
-     "test_kind": "comparison | change | pipeline", "reason": "the number of this result it rests on"}
+     "test_kind": "comparison | change | pipeline", "rests_on": "the table and cells of this result it cites"}
   ]
 }
 ```
