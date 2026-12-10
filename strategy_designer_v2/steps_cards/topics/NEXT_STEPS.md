@@ -26,7 +26,7 @@ their risk than any one alone.
 ## Now, in order (the designer, 2026-12-09; the operator decides)
 | Order | Line | Why |
 |---|---|---|
-| 0 | **Topic 72: the reasoning layer** (`../reasoning/`), built the night of 2026-12-09, side by side; the three switches are the operator's | the step back of 2026-12-09 made standard |
+| 0 | **Topic 72: the reasoning layer** (`../reasoning/`, [card](72_the-research-reasons-like-a-step-back.md)): built the night of 2026-12-09, side by side; its three switches are the operator's | the step back of 2026-12-09 made standard |
 | 1 | E29 / topic 68: the research's step back, a logical analysis first (the operator, 2026-12-09: "a deep logical thinking before, and assumptions of explanation", not a brute-force measure) | the portfolio has not changed since v18 (4 versions, 3 nights); v8, now live, is flat in 2025-26 |
 | 2 | E28: done (the pin removed, master `003880a898b`) | the alert should close at GitHub's next scan |
 | 3 | E30: the night's 5 built components into master | the operator's go |
@@ -82,6 +82,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T56 | [Choppy markets, why no strategy pays](56_choppy-markets-why-no-strategy-pays.md) | the search (line C3) |
 | T67 | [Forecast range analysis, and progressive entry against allocation steps](67_do-weak-forecasts-pay.md) | measured 2026-12-07 (allocation steps: no gain); the designer's proposals (a read-out per version; follow-ups to topic 68) await the operator |
 | T68 | [The research direction](68_the-research-direction.md) | line E29 |
+| T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | being built (2026-12-09 night): `../reasoning/` |
 | T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; reopens now (live start 2026-12-09) |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
