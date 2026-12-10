@@ -35,13 +35,15 @@ The diagnosis, once per campaign: `diagnose.py --campaign C [--portfolio P]`, sk
 1. **Rebuild the register** `hypotheses.json` from the steps' files: every hypothesis of
    `diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/`, its tests, its status by the rule below.
 2. **Choose** one open hypothesis by the rule of `reasoning_cycle.md`: the aspect with the fewest verdicts in the
-   campaign (an untested aspect first), then the cheapest test kind (`comparison`, `change`, `pipeline`; for a
+   campaign (an untested aspect first), then the cheapest test kind (`comparison`, `change`, then `rule` and `pipeline` alike; for a
    reopened hypothesis, its redo's kind), then the oldest id.
 3. **Plan:** its current test's plan: the redo (copied), else `plan_test.py --campaign C --hypothesis T`.
 4. **Run:** kind `comparison` → `compare.py SPEC --out comparison/C_run/T.json`; `change` →
    `judge.py CHANGE --out judge/C_run/T.json` (SPEC and CHANGE: the plan's `spec` or `change`, written to
    `cycle/C_run/inputs/T.json`). Kind `pipeline`: not run before the operator's switch 3; the hypothesis waits
-   ("awaiting the pipeline") and its brief goes to the report; the turn ends. Kind `untestable`: not run; the
+   ("awaiting the pipeline") and its brief goes to the report; the turn ends. Kind `rule` (a change to how the workflow
+   decides, `common/hypothesis.md`): never run by the cycle; the hypothesis waits ("awaiting the operator") and its
+   rule goes to the report; the turn ends. Kind `untestable`: not run; the
    hypothesis is untestable, its information request goes to the report; the turn ends.
 5. **Read:** `read_test.py --campaign C --hypothesis T`.
 6. **Challenge:** `challenge.py --campaign C --hypothesis T`.
@@ -53,6 +55,7 @@ From its latest test:
 | none | `open` (or the status its file states, e.g. `untestable`) |
 | a plan of kind `untestable` | `untestable` |
 | a plan of kind `pipeline` | `awaiting the pipeline` |
+| a plan of kind `rule` | `awaiting the operator` |
 | a challenge `reopen` | `open`, with its redo |
 | a challenge `keep` | the verdict (`supported`, `rejected`, `open`) |
 | a plan or a verdict, no challenge yet (a turn stopped midway) | `open`: the next turn finishes that test |
@@ -84,7 +87,8 @@ the step is called again when the campaign is resumed. No retry.
   (the verdict and the challenge's decision, or "awaiting the pipeline", "untestable"), the turn's USD.
 - **The report** (`report.md`, rewritten at each stop): every hypothesis with its aspect, status, verdicts and one
   line; the aspects tested and not tested (with why: no hypothesis, untestable, awaiting the pipeline, open); the
-  information requests; the changes the judge found helpful; the pipeline briefs waiting; the cost by step.
+  information requests; the changes the judge found helpful; the pipeline briefs waiting; the rule changes proposed;
+  the cost by step.
   **An untested aspect is never reported as a dead end** (CLAUDE.md): it is listed as "not tested", with the next
   thing to do.
 
@@ -139,7 +143,7 @@ The proof uses stubs (`helper/stubs/`): no model call, no backtest. Each item na
 And the proof's campaign (`proof_run/`, read in `validation/reading.md`) runs the stubs end to end on the 2026-12-09
 style hypotheses and is read against items 2 to 5.
 
-Status: **met** with the stubs, 2026-12-10 (`validation/reading.md`): the 9 tests pass; the proof's campaign gave the
+Status: **met** with the stubs, 2026-12-10 (`validation/reading.md`): the 11 tests pass (2 for the `rule` kind); the proof's campaign gave the
 8 turns, 26 calls and 2.60 USD predicted before it ran. Untested: the real steps (not built yet when this was built).
 
 ## Open (for the designer and the operator)
