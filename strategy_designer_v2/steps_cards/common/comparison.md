@@ -37,6 +37,8 @@ outcome the numbers meet (by the rule written, not by reading). Counts are alway
 one episode.
 
 ## Rules
+- **The subject is what the hypothesis's statement names** (the portfolio, its strategies, their trades), whatever its
+  aspect: "the strategies weakened" is read strategy by strategy (a sign test across them), not on the portfolio.
 - **Members and episodes are counted, not only days:** a difference resting on one fall says so.
 - **No lookahead:** a split read "at the previous close" uses only data known then.
 - **One frame per measure:** a portfolio measure is read on the version's own multipliers; a comparison never rescales
