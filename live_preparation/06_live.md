@@ -198,6 +198,8 @@ A position on a coin outside the portfolio is not alerted: the account belongs t
 | 2026-12-09 15:50 to ~16:35 | the warm-up (24 coins, 360 instances): ended before 16:43; the liveness signal paused meanwhile (no summary.md before the warm-up ends) |
 | 2026-12-09 17:00 | **the first live order**: ALGOUSD +3 (target 3.31, step 1), sent 26 s after the hour, filled 3.0 at 0.09676 (about 0.29 USD), Kraken's order id recorded. **Finding:** Kraken's reply to the order carries no fee: `fills.csv`'s fee is empty (the account's total includes it; the report's per-coin fees in `live` need it from Kraken's fills or account log) |
 | 2026-12-09 17:42 | Kraken's app: the position ALGO Perp long 3.00 at 0.09676, the same order id; the trade's fee **0.0001451 USD on 0.2903 USD: 0.05 %, the taker fee assumed** (confirmed); `leveragePreferences: []` with the position open: cross margin on every coin ("10x" in the app is the coin's ceiling, not the leverage used) |
+| 2026-12-09 18:00 | ALGOUSD +10 filled at 0.09425 (19:00 to 23:00: no order) |
+| 2026-12-10 00:00 | **the daily strategies' first decisions: 11 orders sent, 11 filled whole, no refusal**, 22 to 28 s after the hour: ALGO +18, ATOM −7.1, BCH −0.01, DOGE −28, FIL −7.3, **GRT −79 (accepted on the EU account)**, INJ −0.8, LDO −16, NEAR −1, UNI −0.6, LINK −0.5; 32.59 USD traded (fees at 0.05 %: about 0.016 USD); held after: 33.81 USD, **0.063 × the account** (the strategies enter one by one from flat; v8 averages 0.34 ×); account 538.55; 8 cycles, 0 hours missing, no alert |
 
 ## Decisions
 | Date | Decision | By | Why |
