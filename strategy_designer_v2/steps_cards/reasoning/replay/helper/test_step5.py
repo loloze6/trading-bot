@@ -114,3 +114,18 @@ def test_the_windows_read_are_inside_both_the_setting_and_chosen_on():
 def test_a_setting_past_chosen_on_is_refused():
     with pytest.raises(SystemExit, match="after chosen_on"):
         s5.checked({"setting": {"from": "2022-01-01", "to": "2024-12-31"}, "chosen_on": ON})
+
+
+def test_a_rebuilt_record_is_read_when_the_environment_names_it(monkeypatch):
+    committed = s5.book(KEY)["record"]
+    with tempfile.TemporaryDirectory() as t:
+        pid = KEY.split("__", 1)[1]
+        monkeypatch.setenv(s5.BARS_ROOT, t)
+        assert s5.book(KEY)["record"] == committed                     # nothing rebuilt: the committed record
+        w = Path(t) / KEY / pid / "BTCUSD" / "w1"
+        w.mkdir(parents=True)
+        (w / "bars.csv.gz").write_bytes(gzip.compress(b"timestamp,close\n"))
+        assert s5.book(KEY)["record"] == Path(t) / KEY / pid           # rebuilt: read in its place
+        assert s5.book(NEW)["record"] != Path(t) / KEY / pid           # another book: its own
+        src, _ = s5.stage(s5.book(KEY)["record"], Path(t) / "full" / pid)
+        assert src == "the record's bars"
