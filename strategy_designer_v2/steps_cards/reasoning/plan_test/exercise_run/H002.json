@@ -6,12 +6,12 @@
     "portfolio": null,
     "measure": "mean",
     "split": [
-      "market",
-      "period"
+      "market"
     ],
     "filter": {
       "coins": "all",
-      "sides": "all"
+      "sides": "all",
+      "period": "all"
     },
     "baseline": "other_part",
     "parts": "all",
@@ -21,27 +21,32 @@
   },
   "expected": [
     {
+      "id": "E0",
+      "rule": "Definitions, fixed now. For each cell (market = up, market = down): m_b is the portfolio's mean daily return before 2022-01-01 (the baseline column), m_f is the mean from 2022-01-01 (the measure column), s_b and s_f are the cell's share of days in each part. D is the total change in the mean: sum of s_f\u00d7m_f minus sum of s_b\u00d7m_b. MIX is the part from the market's mix: sum of (s_f \u2212 s_b)\u00d7m_b. WITHIN is the part from returns within each kind of market: sum of s_f\u00d7(m_f \u2212 m_b). D = MIX + WITHIN. W is WITHIN \u00f7 D, read only when D < 0.",
+      "verdict": "open"
+    },
+    {
       "id": "E1",
-      "rule": "Let D be the portfolio's mean daily return before 2022 minus its mean from 2022, with D > 0. Let W be the within-kind part of D: the sum, over market = up and market = down, of (the cell's share of days from 2022) \u00d7 (the cell's mean before 2022 \u2212 the cell's mean from 2022). Then: W \u2264 0.5 \u00d7 D, AND the share of days in market = down is higher from 2022 than before 2022, AND in neither cell (market = up, market = down) is the from-2022 mean lower than the before-2022 mean with a difference p value under 0.05.",
+      "rule": "D < 0, AND the share of market = down windows is higher from 2022 than before (s_f > s_b in market = down), AND W \u2264 1/3, AND neither cell (market = up, market = down) has a negative difference m_f \u2212 m_b with p under 0.05.",
       "verdict": "supported"
     },
     {
       "id": "E2",
-      "rule": "D > 0 and W > 0.5 \u00d7 D, AND in at least one cell (market = up or market = down) the from-2022 mean is lower than the before-2022 mean with a difference p value under 0.05.",
+      "rule": "D < 0 AND W \u2265 1/2 AND at least one cell (market = up or market = down) has a negative difference m_f \u2212 m_b with p under 0.05; OR the share of market = down windows is not higher from 2022 than before (s_f \u2264 s_b in market = down).",
       "verdict": "rejected"
     },
     {
       "id": "E3",
-      "rule": "Any other result: D \u2264 0; or W \u2264 0.5 \u00d7 D but the share of market = down days is not higher from 2022; or W \u2264 0.5 \u00d7 D but a cell is lower from 2022 at p under 0.05; or W > 0.5 \u00d7 D with no cell lower from 2022 at p under 0.05.",
+      "rule": "Any other result (D < 0 and 1/3 < W < 1/2; or W \u2264 1/3 with a cell significantly negative; or W \u2265 1/2 with no cell significant), or D \u2265 0 (there is no drop to explain).",
       "verdict": "open"
     }
   ],
-  "why": "The two explanations disagree on one thing: whether the portfolio's drop from 2022 comes from a change in how many falling stretches there were or from lower earnings within each kind of stretch. Splitting the portfolio's daily mean by market (the window's holding return up or down) and by period (before against from 2022) gives both parts. The share of down days gives the mix part, and the within-kind part W says how much of the drop remains with the mix held at its from-2022 shares. Both parts come from records that already exist, and nothing is chosen, so the cheapest test is a comparison over all the history with no choose part. The market cells rest on a few windows each (32 in all), so the result must show the counts of windows behind each cell. A drop carried by one window is one case (P6), and the clustered t on days may then overstate the evidence.",
-  "cost": 0.1278,
+  "why": "The two explanations differ on one quantity: how much of the portfolio's drop from 2022 comes from more falling windows (MIX) and how much comes from lower returns inside each kind of window (WITHIN). If the portfolio is the right subject (the hypothesis speaks of its flat years), split by the window's holding return up or down, and read before and from 2022, then if_true predicts a small WITHIN share and no significant fall in either cell, and if_false predicts the reverse. The existing daily records hold every number this needs. Nothing is chosen, so all parts are used, and each cell's window counts show how many episodes the result rests on (P6).",
+  "cost": 0.1358,
   "call": {
     "model": "claude-opus-5-5",
-    "prompt_sha": "f1ed97033f68",
-    "seconds": 16.1,
+    "prompt_sha": "631fb4a887e8",
+    "seconds": 17.5,
     "attempts": 1,
     "fixed": []
   }

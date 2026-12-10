@@ -16,13 +16,14 @@ One test plan: `reasoning/plan_test/C_run/H.json`. Or, when the test needs infor
 information request (`common/information.md`) in the same file.
 
 ## What a test plan is
-**A test plan is the one test, of the three kinds of the cycle (a comparison, a change, or a brief for the pipeline),
+**A test plan is the one test, of the kinds of the cycle (a comparison, a change, a rule replayed, or a brief for the
+pipeline),
 that separates the hypothesis's `if_true` from its `if_false` at the least cost, with its expected outcomes written as
 rules on the test's result, each naming the verdict it gives.** Standard practice: a **pre-registered analysis plan**
 (the question, the measure, the comparison and the decision rule fixed before the data), with the **crucial
 experiment**'s aim (the test whose two possible results point to different explanations).
 - Cheapest first: a `comparison` (reads existing records) before a `change` (simulates a component on the portfolio)
-  before a `pipeline` brief (builds and backtests a new strategy). A `pipeline` plan only when neither a comparison nor
+  before a `rule` replayed or a `pipeline` brief (builds and backtests a new strategy). A `pipeline` plan only when neither a comparison nor
   a change can test the hypothesis.
 - It uses only the vocabulary of `common/comparison.md` and `common/change.md`, and the modifiers the judge has: a
   plan the comparison or the judge cannot run is no plan.
@@ -34,12 +35,16 @@ experiment**'s aim (the test whose two possible results point to different expla
 ## The fields of a test plan (`H.json`)
 - **`hypothesis`**: the hypothesis's id.
   - For: one name in every file of its test. Used by: the cycle, read_test. Without it: a plan nobody can trace.
-- **`kind`**: `comparison`, `change`, `pipeline`, or `untestable`.
+- **`kind`**: `comparison`, `change`, `rule`, `pipeline`, or `untestable`.
   - For: the route of the test. Used by: the cycle (which runner). Without it: the cycle cannot run the plan.
 - **`spec`** (kind `comparison`): a comparison specification, the README's exact keys (`comparison.md`'s values).
   - For: what `reasoning/comparison/` runs. Used by: compare.py. Without it: nothing to run.
 - **`change`** (kind `change`): a change, the README's exact keys (`change.md`'s kinds, a modifier of the judge's list).
   - For: what `reasoning/judge/` judges. Used by: judge.py. Without it: nothing to judge.
+- **`rule`** (kind `rule`): `{"what": the decision rule and how it changes, "replay": what to replay on which existing
+  results, side by side}` (`hypothesis.md`, test_kind `rule`).
+  - For: the operator's decision on a rule of the workflow (shared code). Used by: the cycle's report (never run by the
+    cycle). Without it: a fault in how the workflow decides has no test.
 - **`brief`** (kind `pipeline`): `{"theory": ..., and optional "venue", "instruments", "bar", "period", "side"}`,
   step 1's fields (`01_brief/card.md`).
   - For: a theory for `run_brief`. Used by: the cycle's report (switch 3). Without it: a hypothesis that needs a new
@@ -67,7 +72,6 @@ reasoning/plan_test/
   helper/
     plan_test.py           one closed-book call; checks; writes C_run/H.json
     system_prompt.md       the model's instructions
-    modifiers.json         the judge's modifiers today (replaced by the judge's own list once merged)
     test_plan_test.py      the checks' tests (no model call)
     fixtures/              catalogue.md (the information catalogue until reasoning/information/ is merged),
                            hypotheses/H001..H007.json (the exercise's inputs), expected_plans.json (written before)
@@ -82,7 +86,7 @@ it: a new plan is a new hypothesis (a reopened one keeps its id; its new plan re
 - **What it does:** reads one hypothesis and writes its test plan.
 - **Closed book:** one call through `common/lib.py`'s `call` (no tools, no files, empty working folder, no settings).
   Pasted into the request: the hypothesis; `common/comparison.md` and `common/change.md` (the exact vocabulary); the
-  modifiers (`helper/modifiers.json`); the information catalogue's summary (`reasoning/information/catalogue.md`, the
+  modifiers (read from the judge's registry, `reasoning/judge/helper/modifiers.py`: each one's rule, its band, its default setting); the information catalogue's summary (`reasoning/information/catalogue.md`, the
   fixture until it exists); `common/trading_principles.md`; the shapes of the plan, the spec and the change (README).
   Nothing about the cycle, the other steps' prompts or the repository.
 - **Checks in code** (refuse only the unreadable; fix near misses):
@@ -142,16 +146,14 @@ The exercise runs the helper once on each of the seven fixtures, model `claude-o
    **pass: at least 25 of 30, and no plan below 3 of 5.**
 4. **Rules, not readings:** every outcome of the six scored plans names a number the result holds (a count, a p value,
    a sign, the judge's verdict); counted by hand in the reading.
-Status: **validated (2026-12-10, run 3 after the designer's two prompt fixes):** 7 of 7 readable, 7 of 7 kinds, 29 of 30
-against the hand-made plans, 17 of 17 outcomes are rules, 0 of 4 comparisons filtered without reason; 1.97 USD for the
-three runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
+Status: **validated (2026-12-10, run 5, the current prompt: the designer's fixes, the judge's modifiers, the `rule`
+kind):** 7 of 7 readable, 7 of 7 kinds, 28 of 30 against the hand-made plans (run 4: 29), 19 of 19 outcomes are rules,
+0 of 4 comparisons filtered without reason; 3.53 USD for the five runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
 hint at answers in this exercise; untested on hypotheses the principles say nothing about.
 
 ## Open (for the operator)
 - `comparison.md`'s expected outcomes live in the plan (`expected`, top level), not in the specification: the comparison
   reads them from the plan to say which outcome the numbers meet. Proposed: say so in `comparison.md` (one place).
-- The modifiers' list is `helper/modifiers.json` until the judge's list is merged; then the helper reads the judge's
-  (`reasoning/judge/helper/modifiers.py`) and the file is removed.
 
 ## What this step does not do
 It runs no test, judges no verdict, and writes no hypothesis.

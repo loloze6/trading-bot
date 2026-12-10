@@ -1,18 +1,20 @@
-# run 3 (prompt sha in the plans' call.prompt_sha; the one validated)
-H001: model call: 10.8 s; tokens: input 2, cache read 0, cache write 11768, output 1076 (thinking 415); 0.1163 USD; stop: end_turn
-H001: plan_test exercise H001: comparison, 3 outcomes, 0 fixed; cost 0.1163 USD
-H002: model call: 16.1 s; tokens: input 2, cache read 0, cache write 11764, output 1655 (thinking 793); 0.1278 USD; stop: end_turn
-H002: plan_test exercise H002: comparison, 3 outcomes, 0 fixed; cost 0.1278 USD
-H003: model call: 18.5 s; tokens: input 2, cache read 0, cache write 11748, output 1914 (thinking 1165); 0.1329 USD; stop: end_turn
-H003: plan_test exercise H003: comparison, 3 outcomes, 0 fixed; cost 0.1329 USD
-H004: model call: 13.9 s; tokens: input 2, cache read 0, cache write 11778, output 1421 (thinking 749); 0.1233 USD; stop: end_turn
-H004: plan_test exercise H004: comparison, 3 outcomes, 0 fixed; cost 0.1233 USD
-H005: model call: 5.7 s; tokens: input 2, cache read 0, cache write 11771, output 520 (thinking 0); 0.1053 USD; stop: end_turn
-H005: plan_test exercise H005: change, 2 outcomes, 0 fixed; cost 0.1053 USD
-H006: model call: 8.5 s; tokens: input 2, cache read 0, cache write 11789, output 856 (thinking 218); 0.1122 USD; stop: end_turn
-H006: plan_test exercise H006: change, 3 outcomes, 0 fixed; cost 0.1122 USD
-H007: model call: 8.8 s; tokens: input 2, cache read 0, cache write 11742, output 876 (thinking 172); 0.1121 USD; stop: end_turn
-H007: plan_test exercise H007: untestable, 0 outcomes, 0 fixed; cost 0.1121 USD
+# run 5 (the last: the rule kind, correlation / bars_held / filter period, the line 'not a comparison'): 28 of 30, 0.8177 USD
+H001: model call: 9.9 s; tokens: input 2, cache read 0, cache write 12516, output 991 (thinking 368); 0.1207 USD; stop: end_turn
+H001: plan_test exercise H001: comparison, 3 outcomes, 0 fixed; cost 0.1207 USD
+H002: model call: 17.5 s; tokens: input 2, cache read 0, cache write 12521, output 1749 (thinking 798); 0.1358 USD; stop: end_turn
+H002: plan_test exercise H002: comparison, 4 outcomes, 0 fixed; cost 0.1358 USD
+H003: model call: 18.6 s; tokens: input 2, cache read 0, cache write 12509, output 1839 (thinking 1175); 0.1375 USD; stop: end_turn
+H003: plan_test exercise H003: comparison, 3 outcomes, 0 fixed; cost 0.1375 USD
+H004: model call: 12.2 s; tokens: input 2, cache read 0, cache write 12529, output 1296 (thinking 623); 0.1269 USD; stop: end_turn
+H004: plan_test exercise H004: comparison, 3 outcomes, 0 fixed; cost 0.1269 USD
+H005: model call: 6.7 s; tokens: input 2, cache read 6771, cache write 5757, output 678 (thinking 0); 0.0616 USD; stop: end_turn
+H005: plan_test exercise H005: change, 3 outcomes, 0 fixed; cost 0.0616 USD
+H006: model call: 8.3 s; tokens: input 2, cache read 0, cache write 12535, output 880 (thinking 274); 0.1185 USD; stop: end_turn
+H006: plan_test exercise H006: change, 3 outcomes, 0 fixed; cost 0.1185 USD
+H007: model call: 7.3 s; tokens: input 2, cache read 0, cache write 12498, output 800 (thinking 160); 0.1167 USD; stop: end_turn
+H007: plan_test exercise H007: untestable, 0 outcomes, 0 fixed; cost 0.1167 USD
 
-# run 2 (fixes 1 and 2, before the hold-constant fix): 27 of 30, 0.8152 USD; plans and logs overwritten by run 3, not kept
-# run 1 (first prompt, sha 9f882593d016): 29 of 30, 0.3248 USD; plans and logs in commit efdbe32e0ea
+# run 4: 29 of 30, 0.7428 USD; plans and logs in commit 8c0fc5a622d
+# run 3: 29 of 30, 0.8299 USD; plans and logs in commit 7698060a4cd
+# run 2: 27 of 30, 0.8152 USD; not kept
+# run 1 (sha 9f882593d016): 29 of 30, 0.3248 USD; commit efdbe32e0ea

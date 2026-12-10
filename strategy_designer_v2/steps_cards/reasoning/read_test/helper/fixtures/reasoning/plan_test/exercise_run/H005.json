@@ -1,0 +1,44 @@
+{
+ "hypothesis": "H005",
+ "kind": "comparison",
+ "spec": {
+  "subject": "strategies",
+  "portfolio": null,
+  "measure": "chance of confirmation (power) at a typical real effect d* = median t/sqrt(cases) of the confirmed verdicts",
+  "split": [
+   "regime of the idea",
+   "side",
+   "data use"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "other_part",
+  "parts": "all",
+  "period_split": null,
+  "test": "none",
+  "seed": 0
+ },
+ "expected": [
+  {
+   "id": "1",
+   "name": "No fair trial",
+   "rule": "The falling group's median chance is under 50 % AND at least 15 points below the rising group's",
+   "means": "falling-market ideas never had a fair trial"
+  },
+  {
+   "id": "2",
+   "name": "Fair trial",
+   "rule": "The gap (rising minus falling) is under 15 points AND the falling group's median chance is at least 50 %",
+   "means": "they had a fair trial; their 'inconclusive' means no effect large enough"
+  },
+  {
+   "id": "3",
+   "name": "Mixed",
+   "rule": "Otherwise, or when long and short, or the two data uses, give different outcomes by the same rule",
+   "means": "mixed"
+  }
+ ],
+ "cost": 0
+}

@@ -1,0 +1,280 @@
+{
+ "spec": {
+  "subject": "strategies",
+  "portfolio": "orchestration/combine/portfolios/v21/portfolio.json",
+  "measure": "sharpe",
+  "split": [
+   "market",
+   "period"
+  ],
+  "filter": {
+   "coins": "old",
+   "sides": "all"
+  },
+  "baseline": "other_part",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "sign_across",
+  "seed": 0
+ },
+ "members": 17,
+ "old_coins": "17 coins have a return before 2022 in at least one record (AAVE, ADA, ALGO, ATOM, BCH, BTC, CRV, DOGE, DOT, ETH, FIL, GRT, LTC, TRX, XMR, XRP, ZEC); per strategy 9 to 17; most enter only in 2020-21, 2018 on the oldest 6-7",
+ "tables": [
+  {
+   "split": "market (sign test across the 17)",
+   "columns": [
+    "coins",
+    "market",
+    "lower_from_2022",
+    "higher",
+    "p_two_sided",
+    "median_change_sharpe",
+    "lower_by_more_than_0.3",
+    "higher_by_more_than_0.3",
+    "coin_days_before",
+    "coin_days_from_2022"
+   ],
+   "rows": [
+    [
+     "old only",
+     "down",
+     14,
+     3,
+     0.013,
+     -0.29,
+     8,
+     1,
+     112495,
+     237735
+    ],
+    [
+     "all (first measure)",
+     "down",
+     16,
+     1,
+     0.0003,
+     -0.45,
+     11,
+     1,
+     null,
+     null
+    ],
+    [
+     "old only",
+     "up",
+     11,
+     6,
+     0.33,
+     -0.39,
+     11,
+     3,
+     152164,
+     180025
+    ],
+    [
+     "all (first measure)",
+     "up",
+     11,
+     6,
+     0.33,
+     -0.27,
+     8,
+     4,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "split": "strategy, down windows, old coins",
+   "columns": [
+    "strategy",
+    "old_coins",
+    "newer_coins",
+    "old_sharpe_before",
+    "old_sharpe_from_2022",
+    "newer_sharpe_from_2022"
+   ],
+   "rows": [
+    [
+     "077-01",
+     12,
+     13,
+     1.57,
+     0.18,
+     -0.45
+    ],
+    [
+     "074-01",
+     17,
+     8,
+     1.56,
+     0.2,
+     0.5
+    ],
+    [
+     "026-04",
+     17,
+     8,
+     0.29,
+     0.74,
+     0.9
+    ],
+    [
+     "031-01 volatile-down-day",
+     12,
+     13,
+     0.78,
+     0.75,
+     0.18
+    ],
+    [
+     "030-03",
+     17,
+     8,
+     1.04,
+     0.58,
+     -0.33
+    ],
+    [
+     "103-02",
+     12,
+     13,
+     -0.2,
+     -0.36,
+     -1.21
+    ],
+    [
+     "092-01",
+     17,
+     8,
+     0.13,
+     0.04,
+     0.13
+    ],
+    [
+     "028-04",
+     10,
+     6,
+     -0.45,
+     -1.45,
+     -1.5
+    ],
+    [
+     "031-01 thursday",
+     17,
+     8,
+     0.94,
+     0.18,
+     0.36
+    ],
+    [
+     "031-01 weekly-gains",
+     17,
+     8,
+     -0.04,
+     0.07,
+     -0.99
+    ],
+    [
+     "032-01",
+     17,
+     8,
+     0.72,
+     0.42,
+     0.29
+    ],
+    [
+     "001-01",
+     17,
+     8,
+     -0.39,
+     -1.24,
+     -1.57
+    ],
+    [
+     "018-05",
+     17,
+     8,
+     -0.46,
+     -1.01,
+     -1.09
+    ],
+    [
+     "067-02",
+     12,
+     13,
+     0.21,
+     0.48,
+     -0.46
+    ],
+    [
+     "011-01 weekend-reversal",
+     17,
+     8,
+     1.17,
+     0.15,
+     0.04
+    ],
+    [
+     "011-01 turbulent-weekend",
+     9,
+     14,
+     0.65,
+     0.36,
+     0.22
+    ],
+    [
+     "026-03",
+     12,
+     13,
+     0.66,
+     0.38,
+     -0.23
+    ]
+   ]
+  },
+  {
+   "split": "from 2022, newer against old coins, same windows",
+   "columns": [
+    "market",
+    "newer_below_old (of 17)",
+    "median_sharpe_old",
+    "median_sharpe_newer",
+    "coin_days_old",
+    "coin_days_newer"
+   ],
+   "rows": [
+    [
+     "down",
+     13,
+     0.18,
+     -0.23,
+     237735,
+     97239
+    ],
+    [
+     "up",
+     6,
+     0.84,
+     1.19,
+     180025,
+     91997
+    ]
+   ]
+  }
+ ],
+ "test": {
+  "kind": "sign_across",
+  "old_down": {
+   "p": 0.013
+  },
+  "old_up": {
+   "p": 0.33
+  }
+ },
+ "notes": [
+  "The 17 were selected on all 32 windows.",
+  "The trials of the sign test are correlated (same days, same coins)."
+ ]
+}

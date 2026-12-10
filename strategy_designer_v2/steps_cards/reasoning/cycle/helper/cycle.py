@@ -5,7 +5,7 @@
 
 The diagnosis once, then turns: rebuild the register from the steps' files, choose one open hypothesis by the rule
 (the aspect with the fewest verdicts, the cheapest test kind, the oldest id), plan its test, run it (compare or judge),
-read it, challenge it. A pipeline plan waits for the operator's switch 3; an untestable plan is reported. Every step
+read it, challenge it. A pipeline plan waits for the operator's switch 3, a rule plan for the operator; an untestable plan is reported. Every step
 call is one journal line; a step whose output exists is not called again; it stops on the budget, the turns, or no open
 hypothesis left, and writes the report. It decides nothing but which hypothesis comes next.
 """
@@ -30,7 +30,7 @@ SCRIPTS = {"diagnosis": REASONING / "diagnosis" / "helper" / "diagnose.py",
 # The fixed list of aspects (common/hypothesis.md), in its order.
 ASPECTS = ["market", "data drawn", "information", "regime", "ideas", "test", "judge", "portfolio", "sizing",
            "execution"]
-KIND_RANK = {"comparison": 0, "change": 1, "pipeline": 2}      # the cheapest test first (reasoning_cycle.md)
+KIND_RANK = {"comparison": 0, "change": 1, "rule": 2, "pipeline": 2}   # the cheapest test first (reasoning_cycle.md)
 RUN_STEP = {"comparison": "comparison", "change": "judge"}     # a plan's kind -> the code step that runs it
 
 
@@ -112,7 +112,7 @@ class Campaign:
         reg = {}
         for hid, h in self.hypotheses().items():
             tests = self.tests(hid)
-            status, redo, request, brief = h.get("status") or "open", None, h.get("request"), None
+            status, redo, request, brief, rule = h.get("status") or "open", None, h.get("request"), None, None
             if status not in ("open", "untestable"):
                 status = "open"           # a file's status other than untestable is the writer's, not a verdict
             if tests:
@@ -122,6 +122,8 @@ class Campaign:
                     status, request = "untestable", last["plan"].get("request") or request
                 elif kind == "pipeline":
                     status, brief = "awaiting the pipeline", last["plan"].get("brief")
+                elif kind == "rule":
+                    status, rule = "awaiting the operator", last["plan"].get("rule")
                 elif last["challenge"]:
                     if last["challenge"].get("decision") == "reopen":
                         status, redo = "open", last["challenge"].get("redo")
@@ -132,7 +134,7 @@ class Campaign:
             entry = {k: h.get(k) for k in ("id", "parent", "aspect", "statement", "if_true", "if_false", "test_kind",
                                            "source")}
             entry.update({"status": status, "file": h["file"], "redo": redo, "request": request,
-                          "brief": brief,
+                          "brief": brief, "rule": rule,
                           "tests": [{"test": t["test"], "kind": t["plan"].get("kind"),
                                      "verdict": (t["reading"] or {}).get("verdict"),
                                      "outcome_met": (t["reading"] or {}).get("outcome_met"),
@@ -275,6 +277,10 @@ class Cycle:
             self.write({"step": "run", "hypothesis": t, "action": "not run: a pipeline plan waits for the operator's "
                         "switch 3", "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
             return kind, "awaiting the pipeline"
+        if kind == "rule":
+            self.write({"step": "run", "hypothesis": t, "action": "not run: a rule change is the operator's",
+                        "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
+            return kind, "awaiting the operator"
         if kind == "untestable":
             self.write({"step": "run", "hypothesis": t, "action": "not run: untestable (an information request)",
                         "usd": 0.0, "seconds": 0.0, "outputs": [], "log": None})
@@ -379,7 +385,7 @@ def report(camp, lines, reason):
             why = ", ".join(f"{e['id']} {e['status']}" for e in hs) if hs else "no hypothesis yet"
             nxt = ("a hypothesis to write (diagnosis or reading)" if not hs else
                    "its turn" if any(e["status"] == "open" for e in hs) else
-                   "the operator's decision (information request or pipeline brief)")
+                   "the operator's decision (information request, pipeline brief or rule change)")
             out.append(f"| {a} | 0 | not tested: {why}; next: {nxt} |")
     out += ["", f"Tested: {len(tested)} of {len(ASPECTS)} ({', '.join(tested) or 'none'}). "
                 f"Not tested: {len(untested)} ({', '.join(untested) or 'none'}).", ""]
@@ -393,6 +399,9 @@ def report(camp, lines, reason):
     out += ["", "## The pipeline briefs waiting (the operator's switch 3)", ""]
     waiting = [e for e in reg.values() if e["status"] == "awaiting the pipeline"]
     out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['brief']) if isinstance(e['brief'], (dict, list)) else e['brief'])}" for e in waiting] or ["None."]
+    out += ["", "## Rule changes proposed (the operator's: a change to how the workflow decides)", ""]
+    rules = [e for e in reg.values() if e["status"] == "awaiting the operator"]
+    out += [f"- {e['id']} ({e.get('aspect')}): {one_line(json.dumps(e['rule']) if isinstance(e['rule'], (dict, list)) else e['rule'])}" for e in rules] or ["None."]
     out += ["", "## The cost", "", "| Step | Calls | USD | Seconds |", "|---|---|---|---|"]
     for s in list(SCRIPTS):
         ls = [l for l in calls if l["step"] == s]

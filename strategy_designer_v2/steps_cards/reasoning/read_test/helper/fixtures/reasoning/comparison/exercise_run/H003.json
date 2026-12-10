@@ -1,0 +1,225 @@
+{
+ "spec": {
+  "subject": "portfolio",
+  "portfolio": "trading-bot/portfolios/v8_24coins/portfolio.json",
+  "measure": "mean",
+  "split": [
+   "market_regime",
+   "fall"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "holding",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "none",
+  "seed": 0
+ },
+ "tables": [
+  {
+   "split": "market trend (at the previous close), all years",
+   "columns": [
+    "market_trend",
+    "days",
+    "share_of_days",
+    "portfolio_bps_per_day",
+    "market_bps_per_day"
+   ],
+   "rows": [
+    [
+     "falling",
+     1326,
+     0.34,
+     5.8,
+     null
+    ],
+    [
+     "rising",
+     1947,
+     null,
+     null,
+     null
+    ],
+    [
+     "choppy",
+     591,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "split": "market trend x period",
+   "columns": [
+    "market_trend",
+    "period",
+    "days",
+    "portfolio_bps_per_day",
+    "market_bps_per_day",
+    "portfolio_sharpe"
+   ],
+   "rows": [
+    [
+     "rising",
+     "2016-2021",
+     1465,
+     16.1,
+     78.9,
+     2.9
+    ],
+    [
+     "rising",
+     "2022-2026",
+     482,
+     3.8,
+     -5.8,
+     0.79
+    ],
+    [
+     "choppy",
+     "2016-2021",
+     264,
+     11.4,
+     28.3,
+     2.13
+    ],
+    [
+     "choppy",
+     "2022-2026",
+     327,
+     18.9,
+     15.0,
+     2.7
+    ],
+    [
+     "falling",
+     "2016-2021",
+     445,
+     9.7,
+     13.6,
+     2.46
+    ],
+    [
+     "falling",
+     "2022-2026",
+     881,
+     3.9,
+     -0.4,
+     1.25
+    ]
+   ]
+  },
+  {
+   "split": "market state, 2022-2026 (selected rows)",
+   "columns": [
+    "market_state",
+    "portfolio_bps_per_day"
+   ],
+   "rows": [
+    [
+     "rising calm",
+     -2.8
+    ],
+    [
+     "rising agitated",
+     -2.1
+    ]
+   ]
+  },
+  {
+   "split": "fall (the 5 deepest, peak to trough)",
+   "columns": [
+    "rank",
+    "dates",
+    "depth_pct",
+    "days",
+    "share_of_days_market_falling",
+    "market_move"
+   ],
+   "rows": [
+    [
+     1,
+     "2025-07-22 to 2026-05-17",
+     -17.2,
+     296,
+     0.66,
+     "-60 %"
+    ],
+    [
+     2,
+     "2016-06 (2-7 days)",
+     "-12 to -13",
+     "2-7",
+     "market choppy or rising",
+     null
+    ],
+    [
+     3,
+     "2017-01 (2-7 days)",
+     "-12 to -13",
+     "2-7",
+     "choppy or rising",
+     null
+    ],
+    [
+     4,
+     "2017-03 (2-7 days)",
+     "-12 to -13",
+     "2-7",
+     "choppy or rising",
+     null
+    ],
+    [
+     5,
+     "2022-11 (2-7 days)",
+     "-12 to -13",
+     "2-7",
+     "choppy or rising",
+     null
+    ]
+   ]
+  },
+  {
+   "split": "all 5 falls together",
+   "columns": [
+    "share_of_fall_days_in_market_falling",
+    "share_of_all_days_market_falling"
+   ],
+   "rows": [
+    [
+     0.62,
+     0.34
+    ]
+   ]
+  },
+  {
+   "split": "year (share of days the market reads falling; portfolio return)",
+   "columns": [
+    "year",
+    "share_falling",
+    "portfolio_return_pct"
+   ],
+   "rows": [
+    [
+     2022,
+     0.87,
+     3.1
+    ],
+    [
+     2026,
+     0.95,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "test": {
+  "kind": "none"
+ },
+ "notes": [
+  "The coins' own regimes (portfolio analysis v21, section 4): in the 8 weak windows the coins fell in every coin regime and the portfolio's loss is spread over every box (-0.1 to -5.1 points each)."
+ ]
+}

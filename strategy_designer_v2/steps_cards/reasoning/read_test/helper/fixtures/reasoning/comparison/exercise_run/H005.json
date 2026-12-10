@@ -1,0 +1,271 @@
+{
+ "spec": {
+  "subject": "strategies",
+  "portfolio": null,
+  "measure": "chance of confirmation (power) at a typical real effect d* = median t/sqrt(cases) of the confirmed verdicts",
+  "split": [
+   "regime of the idea",
+   "side",
+   "data use"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "other_part",
+  "parts": "all",
+  "period_split": null,
+  "test": "none",
+  "seed": 0
+ },
+ "counts": {
+  "verdicts": 2602,
+  "with_t_and_cases": 2581,
+  "confirmed_used_for_d_star": 956,
+  "d_star": 0.0953,
+  "cases_for_80pct_at_t2": 889
+ },
+ "regime_share_of_coin_days": {
+  "falling": "17,816 of 39,162 (45 %)",
+  "rising": "32 %",
+  "choppy": "23 %"
+ },
+ "tables": [
+  {
+   "split": "trend of the idea",
+   "columns": [
+    "trend",
+    "verdicts",
+    "plans",
+    "median_cases",
+    "median_chance",
+    "chance_under_50pct",
+    "confirmed",
+    "inconclusive",
+    "no_effect",
+    "not_observable"
+   ],
+   "rows": [
+    [
+     "falling",
+     440,
+     312,
+     468,
+     0.52,
+     206,
+     90,
+     217,
+     106,
+     27
+    ],
+    [
+     "choppy",
+     286,
+     246,
+     251,
+     0.31,
+     210,
+     52,
+     165,
+     64,
+     5
+    ],
+    [
+     "rising",
+     277,
+     212,
+     258,
+     0.32,
+     196,
+     71,
+     118,
+     74,
+     14
+    ],
+    [
+     "no trend named",
+     1578,
+     956,
+     1094,
+     0.88,
+     508,
+     743,
+     717,
+     31,
+     87
+    ]
+   ]
+  },
+  {
+   "split": "slices",
+   "columns": [
+    "slice",
+    "falling_median_chance (verdicts)",
+    "rising_median_chance (verdicts)"
+   ],
+   "rows": [
+    [
+     "all",
+     "52 % (440)",
+     "32 % (277)"
+    ],
+    [
+     "long",
+     "50 % (149)",
+     "31 % (168)"
+    ],
+    [
+     "short",
+     "52 % (244)",
+     "24 % (56)"
+    ],
+    [
+     "before data use 2",
+     "52 % (298)",
+     "50 % (101)"
+    ],
+    [
+     "from data use 2",
+     "53 % (142)",
+     "26 % (176)"
+    ]
+   ]
+  },
+  {
+   "split": "falling sub-groups",
+   "columns": [
+    "group",
+    "median_chance",
+    "verdicts"
+   ],
+   "rows": [
+    [
+     "falling calm",
+     0.45,
+     103
+    ],
+    [
+     "falling calm long",
+     0.37,
+     19
+    ]
+   ]
+  },
+  {
+   "split": "from data use 2, falling",
+   "columns": [
+    "answer",
+    "verdicts"
+   ],
+   "rows": [
+    [
+     "no effect",
+     100
+    ],
+    [
+     "confirmed",
+     5
+    ],
+    [
+     "all",
+     142
+    ]
+   ]
+  },
+  {
+   "split": "cross-check (same-unit size)",
+   "columns": [
+    "trend",
+    "median_chance",
+    "at_half_d_star"
+   ],
+   "rows": [
+    [
+     "falling",
+     0.21,
+     0.17
+    ],
+    [
+     "rising",
+     0.15,
+     0.11
+    ],
+    [
+     "choppy",
+     0.21,
+     null
+    ],
+    [
+     "no trend named",
+     0.43,
+     null
+    ]
+   ]
+  },
+  {
+   "split": "confirmed verdicts' own median d by trend",
+   "columns": [
+    "trend",
+    "median_d",
+    "confirmed"
+   ],
+   "rows": [
+    [
+     "falling",
+     0.119,
+     90
+    ],
+    [
+     "rising",
+     0.134,
+     71
+    ],
+    [
+     "choppy",
+     0.141,
+     52
+    ],
+    [
+     "no trend named",
+     0.086,
+     743
+    ]
+   ]
+  },
+  {
+   "split": "falling inconclusive",
+   "columns": [
+    "measure",
+    "count"
+   ],
+   "rows": [
+    [
+     "inconclusive",
+     217
+    ],
+    [
+     "t pointing the idea's way",
+     190
+    ],
+    [
+     "with t >= 1",
+     148
+    ],
+    [
+     "chance under 50 %, t the idea's way",
+     74
+    ],
+    [
+     "of these, t >= 1",
+     50
+    ]
+   ]
+  }
+ ],
+ "test": {
+  "kind": "none"
+ },
+ "notes": [
+  "Cases overlap in time; d* from the confirmed is inflated (winner's curse); the chance ignores the supporting and direction checks (an upper bound)."
+ ]
+}

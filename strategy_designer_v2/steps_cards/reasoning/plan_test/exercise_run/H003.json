@@ -11,7 +11,8 @@
     ],
     "filter": {
       "coins": "all",
-      "sides": "all"
+      "sides": "all",
+      "period": "all"
     },
     "baseline": "other_part",
     "parts": "all",
@@ -22,26 +23,26 @@
   "expected": [
     {
       "id": "E1",
-      "rule": "In cell coin_age = old, market = up AND in cell coin_age = old, market = down: the count of held strategies whose mean daily return from 2022-01-01 is lower than before 2022-01-01 is at most half of the strategies with days in both parts, and the two-sided sign test p is 0.05 or higher in both cells",
+      "rule": "In cell coin_age = old, in both cells market = up and market = down: at most half of the held strategies have a lower mean daily return from 2022-01-01 than before it (count lower out of the total, each market cell read separately).",
       "verdict": "supported"
     },
     {
       "id": "E2",
-      "rule": "In cell coin_age = old, market = up AND in cell coin_age = old, market = down: more than half of the held strategies with days in both parts have a lower mean daily return from 2022-01-01 than before, with the two-sided sign test p under 0.05 in both cells",
+      "rule": "In cell coin_age = old, in at least one of the cells market = up or market = down: more than half of the held strategies have a lower mean daily return from 2022-01-01 than before it, with a two-sided sign test p under 0.05.",
       "verdict": "rejected"
     },
     {
       "id": "E3",
-      "rule": "Any result meeting neither E1 nor E2. This includes a sign test p under 0.05 in only one of the two coin_age = old market cells, or more than half lower with p at 0.05 or higher in either cell",
+      "rule": "Any other result. Example: in cell coin_age = old, more than half of the strategies are lower in one market cell, but the sign test p is 0.05 or above and no market cell meets E2.",
       "verdict": "open"
     }
   ],
-  "why": "The hypothesis and its alternative differ on one quantity: whether each held strategy's daily mean, measured on the coins with data before 2022 only, falls from 2022 within the same kind of market. If the coins are to blame, it does not fall. If the strategies are to blame, it falls. The split by market keeps a change in market conditions from passing for a change in the strategies. The cases counted are the strategies, not the days. The coin_age = new cell holds only days from 2022, because those coins have no earlier data. That cell shows how the newer coins compare with the old ones over the same years, but it cannot provide a before-and-after reading by itself, so the verdict rests on the old-coin cells. This is a reading of existing records with nothing chosen and no backtest, so it is the cheapest test that settles the question.",
-  "cost": 0.1329,
+  "why": "The two explanations differ on one quantity: each held strategy's mean daily return on the older coins alone, from 2022 against before it, in the same kind of market. If the newer coins cause the weakening, this quantity does not fall for most strategies. If the strategies themselves weakened, it falls for most of them. Splitting by coin_age isolates the older coins, which are the only ones with a before-2022 part. Splitting by market holds the kind of market constant, as if_true requires. The sign test counts strategies, not days, because the claim is about the held strategies. The existing daily records hold all of this, and nothing in the test is chosen, so a comparison on all the history is the cheapest test that separates the two.",
+  "cost": 0.1375,
   "call": {
     "model": "claude-opus-5-5",
-    "prompt_sha": "56239c86a9fb",
-    "seconds": 18.5,
+    "prompt_sha": "9576300441ba",
+    "seconds": 18.6,
     "attempts": 1,
     "fixed": []
   }

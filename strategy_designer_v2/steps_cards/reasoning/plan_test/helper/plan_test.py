@@ -19,7 +19,7 @@ sys.path.insert(0, str(COMMON))
 from lib import call, with_common, write_atomic  # noqa: E402  (common/lib.py)
 
 ATTEMPTS = 3
-KINDS = ("comparison", "change", "pipeline", "untestable")
+KINDS = ("comparison", "change", "rule", "pipeline", "untestable")
 VERDICTS = ("supported", "rejected", "open")
 BRIEF_KEYS = ("theory", "venue", "instruments", "bar", "period", "side")   # 01_brief/card.md, its closed list
 CATALOGUE = REASONING / "information" / "catalogue.md"                   # once reasoning/information/ is merged
@@ -48,9 +48,10 @@ def vocabulary(comparison=None, change=None, category=None):
     g = change if change is not None else (COMMON / "change.md").read_text()
     k = category if category is not None else (COMMON / "idea_category.md").read_text()
     v = {p: _ticks(_row(c, p)) for p in ("subject", "measure", "split", "baseline", "test")}
+    v["filter"] = {}
     for part in _row(c, "filter").split(";"):
         key, *vals = _ticks(part)
-        v[key] = vals
+        v["filter"][key] = vals
     v["change_kind"] = re.findall(r"^\|\s*\*\*(\w+)\*\*\s*\|", g.split("## The judge")[0], re.M)
     q1 = k.split("## Question 1")[1].split("## Question 2")[0]
     v["information"] = re.findall(r"^\|\s*\*\*([^*]+)\*\*\s*\|", q1, re.M)
@@ -58,8 +59,16 @@ def vocabulary(comparison=None, change=None, category=None):
 
 
 def modifiers():
-    """The judge's modifiers today (helper/modifiers.json; replaced by the judge's own list once merged)."""
-    return json.loads((HERE / "modifiers.json").read_text())["modifiers"]
+    """The judge's modifiers (reasoning/judge/helper/modifiers.py, its registry): name, what it does (its docstring's
+    rule, before its source), its setting's kind and band, its default setting."""
+    sys.path.insert(0, str(REASONING / "judge" / "helper"))
+    import modifiers as m
+    out = []
+    for name, d in m.MODIFIERS.items():
+        doc = " ".join((d["fn"].__doc__ or "").split("Source:")[0].split())
+        out.append({"name": name, "does": doc, "setting": m.RULES[d["kind"]],
+                    "example": d["setting"]})
+    return out
 
 
 # ---- the checks: refuse only the unreadable, fix a near miss ----
@@ -109,8 +118,7 @@ def check_spec(s, v, fixed):
         raise ValueError(f"spec.split has {len(split)} dimensions; at most two")
     out["split"] = [fix(x, v["split"], "spec.split", fixed) for x in split]
     f = s.get("filter") or {}
-    out["filter"] = {"coins": fix(f.get("coins", "all"), v["coins"], "spec.filter.coins", fixed),
-                     "sides": fix(f.get("sides", "all"), v["sides"], "spec.filter.sides", fixed)}
+    out["filter"] = {k: fix(f.get(k, "all"), vals, f"spec.filter.{k}", fixed) for k, vals in v["filter"].items()}
     out["baseline"] = fix(s.get("baseline", "none"), v["baseline"], "spec.baseline", fixed)
     parts = s.get("parts", "all")
     if parts != "all":
@@ -119,7 +127,7 @@ def check_spec(s, v, fixed):
         parts = {k: [fix_date(d, f"spec.parts.{k}", fixed) for d in parts[k]] for k in ("choose", "judge")}
     out["parts"] = parts
     ps = s.get("period_split")
-    if ps is None and (out["baseline"] == "other_part" or "period" in out["split"]):
+    if ps is None and (out["baseline"] == "other_part" or "period" in out["split"] or out["filter"].get("period", "all") != "all"):
         ps = "2022-01-01"   # the README's default (common/data_use.md: the check half from 2022)
         fixed.append("spec.period_split: missing -> '2022-01-01' (the default)")
     out["period_split"] = fix_date(ps, "spec.period_split", fixed) if ps is not None else None
@@ -190,6 +198,11 @@ def check(answer, v, mods):
         plan["spec"] = check_spec(answer.get("spec"), v, fixed)
     elif kind == "change":
         plan["change"] = check_change(answer.get("change"), v, mods, fixed)
+    elif kind == "rule":
+        r = answer.get("rule")
+        if not isinstance(r, dict) or not str(r.get("what") or "").strip() or not str(r.get("replay") or "").strip():
+            raise ValueError("a rule plan writes {\"what\": the rule changed, \"replay\": what to replay on which existing results}")
+        plan["rule"] = {"what": r["what"].strip(), "replay": r["replay"].strip()}
     elif kind == "pipeline":
         b = answer.get("brief") or {}
         if isinstance(b, str):
@@ -238,7 +251,7 @@ def hypothesis_file(campaign, hid, source=None):
 
 def request_of(h, mods, catalogue):
     shown = {k: h.get(k) for k in ("statement", "aspect", "if_true", "if_false")}
-    ml = "\n".join(f"- `{m['name']}`: {m['does']}. Setting: {m['setting']} (example: {m['example']})." for m in mods)
+    ml = "\n".join(f"- `{m['name']}`: {m['does']} Setting: {m['setting']}. Default setting: {m['example']}." for m in mods)
     return (f"[THE HYPOTHESIS]\n{json.dumps(shown, indent=2)}\n"
             f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n\n"
             f"[THE MODIFIERS A CHANGE CAN USE]\n{ml}\nThe kinds `add` and `remove` need no modifier.\n\n"
