@@ -49,11 +49,11 @@ import update as up  # noqa: E402
 
 KEYS = {"trend_mean": ("trend", "mean"), "trend_hold": ("trend", "hold"), "agitation_swing": ("agitation", "swing"),
         "agitation_year": ("agitation", "year"), "agitation_hold": ("agitation", "hold")}
-SETTINGS = {"trend_mean": "the trend's mean, in days (today 200); its kind: length",
-            "trend_hold": "the days a trend's side must hold to count, in days (today 20); its kind: length",
-            "agitation_swing": "the agitation's swing (std of one-day returns), in days (today 90); its kind: length",
-            "agitation_year": "the past swings the swing is ranked against, in days (today 365); its kind: length",
-            "agitation_hold": "the days the agitation's side must hold to count, in days (today 20); its kind: length"}
+SETTINGS = {"trend_mean": "the trend's mean, in days (today 200); days; its kind: length",
+            "trend_hold": "the days a trend's side must hold to count, in days (today 20); days; its kind: length",
+            "agitation_swing": "the agitation's swing (std of one-day returns), in days (today 90); days; its kind: length",
+            "agitation_year": "the past swings the swing is ranked against, in days (today 365); days; its kind: length",
+            "agitation_hold": "the days the agitation's side must hold to count, in days (today 20); days; its kind: length"}
 assert set(SETTINGS) == set(KEYS)
 READ = ["coin", "window", "timestamp", "position", "value"]     # what the readers read of a chart file (lib.coin_days)
 REFUSAL = ("replay part regime: the setting {keys} is not one regime.py takes, so it cannot be replayed with the "
