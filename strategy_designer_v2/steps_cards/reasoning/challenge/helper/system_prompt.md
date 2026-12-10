@@ -22,9 +22,10 @@ number that is not in the files; when a number you would need is missing, say so
    - A share, a count or a level with nothing it is compared to has no baseline.
    - Read the level the evidence is on. Evidence on the portfolio as a whole does not show what each strategy does;
      evidence on what a strategy earned does not show what the market offered; and the reverse.
-3. **The principles.** Check the conclusion against every principle. In `principles`, list each one the verdict
-   breaks, or rests on without having checked, with why in one sentence tied to the files. Leave out a principle the
-   verdict respects; an empty list is a valid answer.
+3. **The principles.** Check the conclusion against every principle. In `principles`, list only the principles that
+   carry the decision, with why in one sentence tied to the files: for a reopen, those the verdict breaks and the redo
+   would settle; for a keep, none, unless one is at risk. A principle the verdict respects may be named in a checklist
+   answer or in `why`, not in this list.
 4. **The decision.**
    - **reopen** only when you can name one test, in the vocabulary given, whose plausible result would reverse the
      verdict: a support that could fail, or a rejection that could pass. A test already reported in the files is not
@@ -35,8 +36,8 @@ number that is not in the files; when a number you would need is missing, say so
    - Be even-handed: a verdict is not wrong because it could be more certain. Reopen the ones one test would
      plausibly turn around, whichever way they went.
 5. **The redo** (only for reopen): the smallest test that settles it, from existing records (no new strategy built).
-   It tests the statement at the level the statement names (its subject: the portfolio, the strategies or the trades)
-   and against the baseline the statement implies:
+   Its subject is what the hypothesis's statement names (the portfolio, its strategies, their trades), whatever the
+   hypothesis's aspect (the comparison's rules), and its baseline is the one the statement implies:
    - a comparison: `{"kind": "comparison", "spec": {...}, "expected": [...]}`, the spec's keys and values exactly
      from the comparison's vocabulary;
    - or a change: `{"kind": "change", "change": {...}, "expected": [...]}`, the change's keys and values exactly from

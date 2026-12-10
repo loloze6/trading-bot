@@ -63,3 +63,16 @@ Use as is in the cycle. Two points for the operator: (1) whether the challenge's
 test when the statement is about "the strategies" but the hypothesis's aspect is the market (case c: the aspect list
 puts "an effect that faded" under market, so the model tests the market); (2) whether to ask for at most the
 principles that carry the decision, to cut the noise.
+
+## Pass 4 (2026-12-10, about 01:30 Paris): the designer's two changes, cases (c) and (f) only
+The designer's changes, after `ccr-6624e33e-aakrpv` was merged in: (1) `comparison.md` "Rules", **the subject is what
+the hypothesis's statement names, whatever its aspect**. That section is now pasted in the request (code), and the
+prompt's redo line points to it. (2) The prompt lists only the principles that carry the decision: for a reopen, those
+the redo would settle; for a keep, none unless one is at risk.
+| Case | Decision | Principles listed | Redo | Against the expected |
+|---|---|---|---|---|
+| (c) H003 | reopen | P6, P7 | `strategies`, `sharpe`, split `strategy`, `market`, filter coins `old`, baseline `other_part` (2022-01-01), test `sign_across`; reverses if at most 12 of 17 are lower in a kind of window | **the redo is now as expected** (per strategy, same kind of market, sign test). **But P9 is no longer named** (nowhere in the file; it was in all 3 earlier passes) |
+| (f) H006 | keep | none | none | as expected; P4 named in `why` ("the files explain the failure in the frame P4 sets") |
+Cost: 0.231 USD (2 calls). Total for the step: **1.798 USD** for 20 calls.
+The trade-off: fewer principles listed means less noise (none on the keep), but (c) lost the principle expected (P9).
+The four other cases were not rerun with these changes.

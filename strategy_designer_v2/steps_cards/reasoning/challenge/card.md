@@ -127,7 +127,8 @@ The exercise gives, per case (score: 6 decisions, and the expected principle nam
 And: every file has the seven checklist items; every reopen has a redo the code accepts; the total cost is under 5 USD.
 **Passed** when at least 5 of 6 decisions match and at least 3 of the 4 principles are named, with no reopen lacking a
 test. **Status: passed (2026-12-10): 6 of 6 decisions and 4 of 4 principles, on 3 passes; (c)'s redo partly
-as expected; 1.57 USD. `validation/reading.md`.**
+as expected; 1.57 USD. Pass 4 (the designer's two changes, (c) and (f) only): (c)'s redo as expected but P9 no longer
+named; (f) kept, P4 named; total 1.80 USD. `validation/reading.md`.**
 
 ## 13. Open
 - The README's contract names five keys; this step adds `why`, `model`, `seconds` and `fixed` (visibility). Proposed

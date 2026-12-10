@@ -2,66 +2,54 @@
  "hypothesis": "H003",
  "decision": "reopen",
  "checklist": {
-  "sample": "at risk: the four cells hold 12, 6, 6 and 8 windows, not independent cases. The 6 down windows before 2022 are about 4 episodes: 2018 is one fall spread over three windows (-38 % to -54 % each), plus 2019-3, 2021-2 and 2021-3 (P6). The down-market drop, 2.8 % to -0.3 % a window, rests on those few episodes. The test is 'none', so nothing is read as more than chance.",
-  "period": "at risk: 'the portfolio's 17 strategies were selected using all 32 windows'. Both periods are in-sample and there is no choose/judge split. 18 of 32 windows fall before 2022, 12 of them up windows. A selection made on that history leans toward what worked in the earlier windows, so a drop from 2022 is partly a selection effect rather than an effect that faded.",
-  "baseline": "at risk: the baseline is 'none'. The 'same kind of market' is only the sign of the window's holding return. Up windows in 2016-21 (2017, 2020-21) may have risen far more than up windows in 2022-26. The holding return per cell is not in the files, so 12.8 % against 8.5 % may simply follow a smaller market move (P7, P1).",
-  "setting": "at risk: one split date (2022-01-01) and one up/down threshold (the sign) were used. No band of dates or thresholds was read (P5).",
-  "lookahead": "ok: this is a descriptive comparison, with no trading decision made from the window labels. Labelling a window by its own holding return is acceptable for describing it.",
-  "frame": "not applicable: this is a comparison of return per window, not a change judged at the factors. It also uses v21, not the live v8_24coins, which the plan names.",
-  "aspect": "at risk: the hypothesis blames the market ('effects faded'), but the evidence is the portfolio's earnings, not what the market offered. A smaller capture of a similar move would point to execution, not to the market (P1). The evidence is also at the portfolio level, so it does not show that the held strategies' effects 'mostly' faded; one or two strategies could carry the drop. The action, 'the research should weigh recent results', concerns the test or data drawn, not the market."
+  "sample": "at risk: the cells are small and the down cell before 2022 is thinner than it looks. It has 6 windows, but 3 of them are 2018, 'one fall of -38 % to -54 % a window', so it holds about 4 episodes (2018, 2019-3, 2021-2, 2021-3) (P6). The other cells hold 12, 6 and 8 windows. The test was 'none', so no p-value backs the 2.8 % to -0.3 % or the 12.8 % to 8.5 % drop. The result is on one portfolio; how many of the 17 strategies carry the drop is not shown.",
+  "period": "at risk: 'The portfolio's 17 strategies were selected using all 32 windows', so the strategies were chosen on the years they are judged on, in both halves. The 18 windows before 2022 outnumber the 14 from 2022, so the fit leans to the early years, and that alone could make the later years look weaker.",
+  "baseline": "at risk: the baseline is 'none' (P7). The only comparison is before against after, within an up or down label. The label is the sign of the holding return, so a -38 % to -54 % window in 2018 counts as the same kind as a mild down window after 2022. No holding return per cell is given to show the market offered the same move in both periods. The '60 % from weaker results in the same kind of market' may simply be smaller moves, which is the market mix again.",
+  "setting": "ok: one split date, 2022-01-01, but it is the date the hypothesis itself names. Two kinds of market are the split, not a tuned setting.",
+  "lookahead": "ok: the up/down label uses the window's own holding return. This is a descriptive split of results, not a trading decision, so no decision uses future data.",
+  "frame": "ok: the measure is the portfolio's return per window on the v21 file's own multipliers, with no rescaling, as a comparison should be.",
+  "aspect": "at risk: the statement blames 'the held strategies' effects' fading, but the subject read was the portfolio. Evidence on the portfolio as a whole does not show that each strategy's effect faded. The reading also jumps to 'the research should weigh recent results', which acts on how the research tests ideas (test or data drawn), not on the market aspect named."
  },
  "principles": [
   {
-   "principle": "P1",
-   "why": "The verdict blames the market without checking whether the portfolio captured less of a move that was as large; capture is at fault before the market."
+   "principle": "P6",
+   "why": "The down windows before 2022 rest on about 4 episodes, 3 of the 6 windows being the single 2018 fall, so the down-market drop from 2.8 % to -0.3 % may hang on one episode."
   },
   {
    "principle": "P7",
-   "why": "The baseline is 'none': no holding return per cell shows what the market offered in up and down windows before and after 2022."
-  },
-  {
-   "principle": "P6",
-   "why": "The pre-2022 down result rests on about 4 episodes, one of them 2018 counted as three windows."
-  },
-  {
-   "principle": "P5",
-   "why": "One split date and one up/down threshold, with no band."
-  },
-  {
-   "principle": "P9",
-   "why": "'The research should weigh recent results' is acted on before the fade is separated from the size of the market's move and from in-sample selection."
+   "why": "With baseline 'none' and test 'none', nothing shows the drop within each kind of market is more than smaller market moves or chance, spread across the strategies."
   }
  ],
  "redo": {
   "kind": "comparison",
   "spec": {
-   "subject": "portfolio",
+   "subject": "strategies",
    "portfolio": "orchestration/combine/portfolios/v21/portfolio.json",
-   "measure": "return",
+   "measure": "sharpe",
    "split": [
-    "period",
+    "strategy",
     "market"
    ],
    "filter": {
-    "coins": "all",
+    "coins": "old",
     "sides": "all"
    },
-   "baseline": "holding",
+   "baseline": "other_part",
    "parts": "all",
    "period_split": "2022-01-01",
-   "test": "difference",
+   "test": "sign_across",
    "seed": 0
   },
   "expected": [
-   "reverses: in both up and down windows, the portfolio's return minus holding's is not lower from 2022 than before (difference not significant, p above 0.10, or of the other sign). The drop then follows a smaller market move inside each kind, not faded effects.",
-   "confirms: in both kinds, the portfolio's return minus holding's is lower from 2022, p under 0.05 for the up windows at least, while holding's return per kind is similar across the two periods.",
-   "mixed: lower from 2022 in one kind only, or the holding return per kind differs strongly between periods. The verdict then goes back to 'not shown'."
+   "reverses (effects not shown to fade): in up windows or in down windows, at most 12 of the 17 strategies have a lower Sharpe from 2022 than before (sign test p at or above 0.05), so the within-kind drop is not broad across strategies",
+   "confirms: in both up and down windows, at least 13 of the 17 strategies have a lower Sharpe from 2022 than before (sign test p under 0.05)",
+   "mixed: significant in one kind of window only; the fade is market-specific and the verdict narrows to that kind"
   ]
  },
- "why": "I reopen because the 'same kind of market' is only the sign of the holding return, with no baseline. Before-2022 up windows (2017, 2020-21) may simply have risen more, so the within-kind drop of 12.8 % to 8.5 % may reflect the market's size, not faded effects (P7, P1). The same split, measured against holding, would plausibly reverse this. The result is also carried by about 4 down episodes (P6) and by strategies selected on all 32 windows.",
- "cost": 0.114817,
+ "why": "The statement says the strategies' effects faded, but the test read only the portfolio, with no baseline and no test, on cells as small as about 4 episodes (the 2018 fall is 3 of the 6 early down windows). Reading each of the 17 strategies before against after 2022 within each kind of market, on the old coins, could plausibly show the drop is not broad. That would reverse a verdict the team would act on by reweighting the research toward recent years.",
+ "cost": 0.130016,
  "model": "claude-opus-5-5",
- "seconds": 29.1,
+ "seconds": 34.9,
  "fixed": [],
- "at": "2026-12-10T00:21:07Z"
+ "at": "2026-12-10T00:24:25Z"
 }

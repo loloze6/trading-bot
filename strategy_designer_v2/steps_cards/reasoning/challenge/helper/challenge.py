@@ -73,7 +73,7 @@ def request(files, root):
              "## The trading principles (common/trading_principles.md, in full)\n" + section(rd("trading_principles.md"), "The principles").split("\n", 1)[1],
              "## The aspects a hypothesis can blame (common/hypothesis.md)\n" + section(rd("hypothesis.md"), "The aspects").split("\n", 1)[1],
              "## The vocabulary of a test: a comparison (common/comparison.md)\n" + section(rd("comparison.md"), "What a comparison is").split("\n", 1)[1]
-             + "\n\n" + section(rd("comparison.md"), "Its parts"),
+             + "\n\n" + section(rd("comparison.md"), "Its parts") + "\n\n" + section(rd("comparison.md"), "Rules"),
              "## The vocabulary of a test: a change and its judge (common/change.md)\n" + section(rd("change.md"), "What a change is").split("\n", 1)[1]
              + "\n\n" + section(rd("change.md"), "The judge"),
              "## The JSON keys of a test\n"
