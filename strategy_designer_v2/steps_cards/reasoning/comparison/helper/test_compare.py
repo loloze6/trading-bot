@@ -12,6 +12,19 @@ import compare as C
 D = pd.Timestamp
 
 
+@pytest.fixture(autouse=True, scope="module")
+def leave_imports_as_found():
+    """common/portfolio_book.py puts live_preparation's helper first on sys.path when imported (the fall tests import
+    it): restored after this module, so a later test's `import backtest` finds what it found before."""
+    import sys
+    path, mods = list(sys.path), set(sys.modules)
+    yield
+    sys.path[:] = path
+    for m in set(sys.modules) - mods:
+        if m in ("backtest", "coin_choice", "portfolio_book", "combine", "sizing", "coins"):
+            del sys.modules[m]
+
+
 def records():
     """Two coins (A old, B new), two strategies, four days across 2022-01-01, two windows."""
     rows = [  # day, coin, strategy, part, position, side
