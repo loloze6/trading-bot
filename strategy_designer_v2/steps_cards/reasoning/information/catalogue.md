@@ -6,16 +6,16 @@ Data: `trading-bot/local_data`, 136 csv files, 48 coins. The workflow's venue: k
 
 ## By kind
 
-| Kind | Coins on disk | Read by the workflow | From | Files | Components that read it |
-|---|---|---|---|---|---|
-| price | 48 | 48 | 2013-10-06 | 134 | 160 |
-| volume | 48 | 48 | 2013-10-06 | 134 | 30 |
-| trades and the order book | 0 | 0 | - | 0 | 1 |
-| derivatives | 2 | 0 | 2023-11-27 | 2 | 2 |
-| on-chain | 0 | 0 | - | 0 | 0 |
-| sentiment and news | 0 | 0 | - | 0 | 2 |
-| calendar | 48 | 48 | 2013-10-06 | 136 | 7 |
-| macro and other markets (other assets at the same time) | - | no | - | - | 0 |
+| Kind | Coins on disk | Read by the workflow | From | Bars on disk | Files | Components that read it | Live (source, bar, known after the close) |
+|---|---|---|---|---|---|---|---|
+| price | 48 | 48 | 2013-10-06 | 1d, 1h, 4h | 134 | 160 | yes: Kraken Futures hourly candles of the coin's perpetual (`PF_<COIN>USD`), built into 4h and 1d bars, 1h, about 2 seconds |
+| volume | 48 | 48 | 2013-10-06 | 1d, 1h, 4h | 134 | 30 | yes: the same candles, 1h, about 2 seconds |
+| trades and the order book | 0 | 0 | - | - | 0 | 1 | no |
+| derivatives | 2 | 0 | 2023-11-27 | 8h | 2 | 2 | no |
+| on-chain | 0 | 0 | - | - | 0 | 0 | no |
+| sentiment and news | 0 | 0 | - | - | 0 | 2 | no |
+| calendar | 48 | 48 | 2013-10-06 | 1d, 1h, 4h, 8h | 136 | 7 | yes: the bot's clock (UTC), any, at once |
+| macro and other markets (other assets at the same time) | - | no | - | - | - | 0 | no |
 
 **Other assets at the same time: no** (the engine runs one symbol per backtest and an idea is about one coin): `trading-bot/core/launcher.py:598` "Wire and run a single-symbol backtest"; `strategy_designer_v2/steps_cards/common/idea_definition.md:8` "is about one coin at a time".
 

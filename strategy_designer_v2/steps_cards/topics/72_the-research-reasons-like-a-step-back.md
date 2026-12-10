@@ -64,9 +64,7 @@ checked against.
 Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53, read_test 2.65, challenge 1.80).
 
 ## Open (for the operator, 2026-12-10)
-1. **The definitions** (`common/hypothesis.md`, `comparison.md`, `change.md`, `reasoning_cycle.md`, `information.md`,
-   `trading_principles.md`): proposed; your review makes them in force. Amended overnight by the builds' and the
-   campaigns' findings (each change says its source).
+1. ~~**The definitions**~~: **in force 2026-12-10**, with four amendments (Decisions below).
 2. **Switch 1, the judge as the door** (`change.md`): its findings to decide on: keeping the gain helps over its band
    (⅓, ½, ⅔; ⅔ best: return at the accepted fall 46.7 % to 48.4 %); removing 018-05 helps (Calmar 2.71 to 3.04); the
    first campaign found 018-05's entries never beat a random entry, even before 2022 (H030).
@@ -91,3 +89,4 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
 | Date | Decision | By | Why |
 |---|---|---|---|
 | 2026-12-09 | Build the layer on top, side by side; no switch without the operator | the operator | "work in autonomy creating this new workflow ... create, identify expected behavior, and test to validate" |
+| 2026-12-10 | The six definitions in force, amended: the 10 aspects each get a business definition and a "Not this" line (`hypothesis.md`); information gets granularity and live availability (`information.md`: five questions, the live bot's table, read by the catalogue's new `live` field), its "why this cannot leak" note kept as "when a value is known"; P3 "Predict when you can; protect when you cannot"; P8 "...not necessarily where it goes" (also in `regime.md`) | the operator | "The list of 10 parts ... business defined?"; "granularity ... real-time (live consideration)?"; "Go for both" |

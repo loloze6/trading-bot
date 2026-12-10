@@ -1,6 +1,6 @@
 # Hypothesis: a stated reason why the portfolio is weak, or could be better
 
-(Shared definition. **Status: proposed 2026-12-09 (topic 72), for the operator's review; used by the reasoning layer
+(Shared definition. **Status: in force 2026-12-10 (the operator: "Go for both"; proposed 2026-12-09, topic 72); used by the reasoning layer
 `reasoning/`.** The operator, 2026-12-09: "think step by step implementation, business definition for each,
 standardization". Notion A of topic 72.)
 
@@ -21,18 +21,20 @@ Standard practice: the **scientific hypothesis** (falsifiable: it says what woul
 
 ## The aspects (a fixed list: the objective taken word by word)
 Every hypothesis blames exactly one aspect. The list is complete and fixed (CLAUDE.md, "a dead end means step back").
-| Aspect | What it covers | Example (2026-12-09) |
-|---|---|---|
-| **market** | what the market did: its mix of rising and falling periods, an effect that faded | "more falling windows since 2022 explain the flat years" |
-| **data drawn** | which coins and years the research reads | "the analysts explore 2016-2021 only" |
-| **information** | what a strategy can read (`information.md`) | "the losses come from crowded rises that only funding shows" |
-| **regime** | how a period's kind is labelled | "no regime holds the portfolio's drawdown" |
-| **ideas** | the briefs and the ideas written from them | "the ideas are textbook patterns, crowded" |
-| **test** | step 5: whether an idea is real | "regime-limited ideas rarely get a fair chance" |
-| **judge** | what decides whether a strategy enters, changes or leaves the portfolio (`change.md`); not a trade's entry, which is execution | "a strategy that cuts falls is refused for not paying alone" |
-| **portfolio** | which strategies are held, their weights | "one held strategy expired" |
-| **sizing** | how a forecast becomes money at work (`sizing.md`) | "the sizing scales a calmer portfolio back up" |
-| **execution** | what a strategy does with a move: a trade's entry, its exit, its holding, its costs | "the strategies give back the move" |
+Each aspect has a business definition and the line where it stops ("Not this"): a hypothesis is filed under the
+aspect whose definition names what it blames.
+| Aspect | Business definition | Not this | Example (2026-12-09) |
+|---|---|---|---|
+| **market** | what the market itself did: its mix of rising, falling and choppy periods, and whether an effect still exists in prices, whatever our work does | how we label periods (regime) | "more falling windows since 2022 explain the flat years" |
+| **data drawn** | which coins and which years the research reads to explore, choose and judge ideas | what kind of information a strategy reads (information) | "the analysts explore 2016-2021 only" |
+| **information** | the kinds of information a strategy can read to decide (price, volume, funding, other coins...), with their history, granularity and live availability (`information.md`) | which coins or years (data drawn) | "the losses come from crowded rises that only funding shows" |
+| **regime** | how a period is labelled (trend and agitation, of a coin or the market), and what the label lets a strategy or a rule do | what the market did (market) | "no regime holds the portfolio's drawdown" |
+| **ideas** | what the research proposes to test: the briefs, their themes, the ideas written from them (steps 1, 2, 7) | how an idea is found real (test) | "the ideas are textbook patterns, crowded" |
+| **test** | how the workflow decides an idea is real (step 5): its measure, its threshold, its years, its chance to confirm | whether it pays (judge) | "regime-limited ideas rarely get a fair chance" |
+| **judge** | how the workflow decides a strategy enters, changes or leaves the portfolio (step 6, the admission rules, the judge of `change.md`) | a trade's entry or exit (execution) | "a strategy that cuts falls is refused for not paying alone" |
+| **portfolio** | which strategies are held together, at what weights, and how they overlap | the money each gets per coin (sizing) | "one held strategy expired" |
+| **sizing** | how a forecast becomes money at work: the multipliers, the size, the cap, the safety stop (`sizing.md`) | which strategies are held (portfolio) | "the sizing scales a calmer portfolio back up" |
+| **execution** | what a strategy does with a move once it decides: its trades' entries, exits and holding, their costs and fills | whether it is admitted (judge) | "the strategies give back the move" |
 
 ## The fields (three lines each)
 - **`id`**: `H` and three digits, in its campaign (`H001`); a child's id is its own number, with `parent` naming the
@@ -61,7 +63,7 @@ Every hypothesis blames exactly one aspect. The list is complete and fixed (CLAU
   - For: the list's state. Used by: the cycle. Without it: a hypothesis tested twice, or never.
 
 ## In prompts
-A prompt pastes the aspects (names and what each covers) and the fields, never the examples column: the examples are
+A prompt pastes the aspects (names, business definitions, "Not this") and the fields, never the examples column: the examples are
 findings of 2026-12-09, for the reader of this card.
 
 ## Storage

@@ -69,7 +69,7 @@ def test_prompt_has_no_example_column():
     assert "Example" in text and "Example" not in clean
     assert "more falling windows since 2022" not in clean                 # an example of the aspect table
     assert len(diagnose.aspects(text)) == 10 and "data drawn" in diagnose.aspects(text)
-    assert "| **market** | what the market did" in clean
+    assert "| **market** | what the market itself did" in clean and "| how we label periods (regime) |" in clean
     pasted = diagnose.hypothesis_definition(text)
     assert pasted.startswith("## The aspects") and "## The fields" in pasted and "Example" not in pasted
     assert "entries lost their edge" not in pasted and "## What a hypothesis is" not in pasted

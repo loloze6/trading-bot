@@ -24,6 +24,7 @@ STEPS = REASONING.parent                # steps_cards
 ROOT = STEPS.parents[1]                 # the repository
 COMMON = STEPS / "common"
 sys.path.insert(0, str(COMMON))
+from lib import without_examples      # noqa: E402  (one place: common/lib.py)
 
 COMPARE = REASONING / "comparison" / "helper" / "compare.py"          # the contract's path (reasoning/README.md)
 CATALOGUE = REASONING / "information" / "catalogue.md"                # the information step's summary, once merged
@@ -133,22 +134,6 @@ def facts_md(facts, portfolio):
 
 # ---------- 2. the hypotheses ----------
 
-def without_examples(text):
-    """A definition without its example columns: in every Markdown table whose header names a column 'Example...',
-    that column is dropped (CLAUDE.md: no case-specific examples in prompts)."""
-    out, drop = [], None
-    for line in text.splitlines():
-        if line.startswith("|"):
-            cells = line.strip().strip("|").split("|")
-            if drop is None:
-                drop = [i for i, c in enumerate(cells) if c.strip().lower().startswith("example")]
-            if drop:
-                cells = [c for i, c in enumerate(cells) if i not in drop]
-                line = "|" + "|".join(cells) + "|"
-        else:
-            drop = None
-        out.append(line)
-    return "\n".join(out) + "\n"
 
 
 def sections(text, starts):

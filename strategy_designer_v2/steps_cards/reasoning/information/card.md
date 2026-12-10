@@ -19,7 +19,8 @@ Only what is on disk, read only:
 - `../../common/idea_category_components.csv` (which components read which kind);
 - the workflow's venue (`04_backtest/helper/run_backtest.py`, `VENUE`) and what that venue drops
   (`trading-bot/backtest/venue_resolver.py`, `resolve`, called read only);
-- `../../common/data_use.md`'s choose part (2016-01-01 to 2021-12-31), for the information requests.
+- `../../common/data_use.md`'s choose part (2016-01-01 to 2021-12-31), for the information requests;
+- `../../common/information.md`'s table "What the live bot reads" (the `live` field).
 
 ## 3. Output
 `catalogue.json` (the rows) and `catalogue.md` (the same, as tables), in this folder. Small, committed, rebuilt by:
@@ -44,6 +45,7 @@ One more row says whether a strategy can read **other assets at the same time** 
 | `bar` | the bars of the kind's files (`1d`, `4h`, `1h`, `8h`) / the same / a plan on a bar with no file |
 | `source` | the files, each with its venue, bar, from, to / the auditor / a row cannot be checked against the disk |
 | `read_by_the_workflow` | yes when one of its files is on the workflow's venue and its feed is not dropped there; else no, with the line that says why / plan_test / a hypothesis is tested on data the engine never hands to a strategy |
+| `live` | what the live bot fetches of the kind today: source, bar, how long after the bar's close it is known; `no` for a kind not in `information.md`'s table / plan_test, the operator / a hypothesis is tested on information that can never be traded |
 | `readable` | the components of `idea_category_components.csv` that read the kind (count here, names in the json's `components`) / plan_test, the components step / a kind looks usable when no component reads it |
 | `request` | for a kind not available (or not read by the workflow): the history needed, from `max(2016-01-01, the coin's first price day)` to its last price day, the choose part being 2016-2021 / the operator (an information request, `information.md`) / a request asks for less than the choose part |
 
@@ -111,9 +113,8 @@ The proof must show, on the disk as it is:
 2. **The funding on disk is Binance's** (AVAXUSDT, SOLUSDT): a Kraken backtest would look for Kraken Futures' file
    (`feed_registry.py`, `_FUNDING_VENUE_MAP`) and the Kraken venue drops the feed anyway. A derivatives hypothesis
    needs both a source (topic 16) and the engine to hand funding to a strategy on Kraken (shared code).
-3. `information.md` says "available when its history exists in the data the backtest reads"; the catalogue separates
-   *on disk* (`available`) from *handed to a strategy* (`read_by_the_workflow`), because the two differ for funding.
-   Proposed: say so in the definition.
+3. ~~Say *on disk* vs *handed to a strategy* in the definition~~: done 2026-12-10 (`information.md`'s five questions,
+   with granularity and live availability, the operator: "Go for both").
 
 ## 14. What this function does not do
 It does not gather data, change the engine, or decide a request.

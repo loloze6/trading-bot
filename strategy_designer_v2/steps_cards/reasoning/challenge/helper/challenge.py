@@ -15,6 +15,7 @@ STEP = HERE.parent                      # reasoning/challenge
 REASONING = STEP.parent                 # reasoning/
 COMMON = REASONING.parent / "common"
 sys.path.insert(0, str(COMMON))
+from lib import without_examples      # noqa: E402  (no examples in prompts: CLAUDE.md)
 
 MODEL = "claude-opus-5-5"
 ITEMS = ["sample", "period", "baseline", "setting", "lookahead", "frame", "aspect"]   # reasoning_cycle.md, the checklist
@@ -74,7 +75,7 @@ def request(files, root, earlier=()):
     parts = ["# The definitions",
              "## The checklist (common/reasoning_cycle.md)\n" + section(rd("reasoning_cycle.md"), "The checklist").split("\n", 1)[1],
              "## The trading principles (common/trading_principles.md, in full)\n" + section(rd("trading_principles.md"), "The principles").split("\n", 1)[1],
-             "## The aspects a hypothesis can blame (common/hypothesis.md)\n" + section(rd("hypothesis.md"), "The aspects").split("\n", 1)[1],
+             "## The aspects a hypothesis can blame (common/hypothesis.md)\n" + without_examples(section(rd("hypothesis.md"), "The aspects").split("\n", 1)[1]),
              "## The vocabulary of a test: a comparison (common/comparison.md)\n" + section(rd("comparison.md"), "What a comparison is").split("\n", 1)[1]
              + "\n\n" + section(rd("comparison.md"), "Its parts") + "\n\n" + section(rd("comparison.md"), "Rules"),
              "## The vocabulary of a test: a change and its judge (common/change.md)\n" + section(rd("change.md"), "What a change is").split("\n", 1)[1]

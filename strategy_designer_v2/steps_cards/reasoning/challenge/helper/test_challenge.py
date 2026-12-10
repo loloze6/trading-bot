@@ -45,6 +45,7 @@ def test_the_request_holds_every_item_principle_and_file():
     for name in ("hypothesis", "plan", "result", "reading"):
         assert f"## The {name} (" in r
     assert "The subject is what the hypothesis's statement names" in r and "random_entry" in r and "sign_across" in r and "a band" in r
+    assert "| **market** | what the market itself did" in r and "Example (" not in r      # no examples in prompts
 
 
 def test_parse_reads_a_fenced_answer_and_refuses_no_json():

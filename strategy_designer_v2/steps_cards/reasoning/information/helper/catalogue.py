@@ -6,7 +6,8 @@ coin and history.
 Reads, read only: every .csv under the data folder (default trading-bot/local_data/, the engine's loader,
 data/data_manager.py), common/data_available.md's column table and the card's own, common/idea_category_components.csv,
 the workflow's venue (04_backtest/helper/run_backtest.py, VENUE) and what it drops (backtest/venue_resolver.resolve),
-the two lines that say whether a strategy reads other assets. Writes catalogue.json and catalogue.md.
+the two lines that say whether a strategy reads other assets, common/information.md's table of what the live bot reads.
+Writes catalogue.json and catalogue.md.
 
 Why this cannot leak: it reads which columns hold values and their first and last dates; no strategy's decision reads it.
 """
@@ -57,6 +58,12 @@ def components():
             for k in kinds:
                 out.setdefault(k, []).append(r["component"])
     return {k: sorted(v) for k, v in out.items()}
+
+
+def live_sources():
+    """Kind -> what the live bot reads of it (common/information.md, "What the live bot reads"); a kind not there: no."""
+    return {r[0]: {"live": "yes", "source": r[1], "bar": r[2], "known_after_close": r[3]}
+            for r in md_table(STEPS / "common" / "information.md", "## What the live bot reads")}
 
 
 def workflow_venue():
@@ -123,7 +130,7 @@ def read_file(path, classes):
 def build(data=DATA):
     import idea_category as IC
     data = Path(data)
-    classes, comps = column_classes(), components()
+    classes, comps, live = column_classes(), components(), live_sources()
     exchange, dropped = workflow_venue()
     files, not_data, by = [], [], {}
     for p in sorted(data.rglob("*")):
@@ -158,7 +165,7 @@ def build(data=DATA):
                    "bar": sorted({s["bar"] for s in src}),
                    "source": [{x: s[x] for x in ("file", "venue", "bar", "from", "to")} for s in src],
                    "read_by_the_workflow": "yes" if read else ("no" if not src else src[0]["why"]),
-                   "readable": len(comps.get(k, [])), "request": None}
+                   "readable": len(comps.get(k, [])), "live": live.get(k, {"live": "no"}), "request": None}
             if not read and c in price_span:
                 row["request"] = {"from": max(CHOOSE[0], price_span[c][0]), "to": price_span[c][1],
                                   "covers_choose_part": price_span[c][0] <= CHOOSE[1] and price_span[c][1] >= CHOOSE[0]}
@@ -168,7 +175,7 @@ def build(data=DATA):
             "counts": {"files": len(files), "coins": len([c for c in coins if c != "all"]),
                        "files_per_kind": {k: sum(k in f["kinds"] for f in files) for k in IC.INFORMATION},
                        "not_data": len(not_data)},
-            "rows": rows, "other_assets": other_assets(), "components": comps,
+            "rows": rows, "other_assets": other_assets(), "components": comps, "live": live,
             "files": files, "not_data": not_data}
 
 
@@ -176,9 +183,10 @@ def summary(cat):
     """Per kind: the coins available, read by the workflow, and the earliest day."""
     out = {}
     for r in cat["rows"]:
-        s = out.setdefault(r["kind"], {"available": [], "read": [], "from": None})
+        s = out.setdefault(r["kind"], {"available": [], "read": [], "from": None, "bar": []})
         if r["available"] == "yes":
             s["available"].append(r["coin"])
+            s["bar"] = sorted(set(s["bar"]) | set(r["bar"]))
             s["from"] = min(filter(None, (s["from"], r["from"])))
         if r["read_by_the_workflow"] == "yes":
             s["read"].append(r["coin"])
@@ -192,14 +200,16 @@ def markdown(cat):
          f"Data: `{cat['data']}`, {cat['counts']['files']} csv files, {cat['counts']['coins']} coins. "
          f"The workflow's venue: {cat['workflow_venue']['exchange']}, feeds dropped: "
          f"{', '.join(cat['workflow_venue']['drop_feeds']) or 'none'}.", "",
-         "## By kind", "", "| Kind | Coins on disk | Read by the workflow | From | Files | Components that read it |",
-         "|---|---|---|---|---|---|"]
+         "## By kind", "", "| Kind | Coins on disk | Read by the workflow | From | Bars on disk | Files | Components that read it | "
+         "Live (source, bar, known after the close) |", "|---|---|---|---|---|---|---|---|"]
     for k, v in s.items():
-        L.append(f"| {k} | {len(v['available'])} | {len(v['read'])} | {v['from'] or '-'} | "
-                 f"{cat['counts']['files_per_kind'][k]} | {len(cat['components'].get(k, []))} |")
+        lv = cat["live"].get(k)
+        L.append(f"| {k} | {len(v['available'])} | {len(v['read'])} | {v['from'] or '-'} | {', '.join(v['bar']) or '-'} | "
+                 f"{cat['counts']['files_per_kind'][k]} | {len(cat['components'].get(k, []))} | "
+                 + (f"yes: {lv['source']}, {lv['bar']}, {lv['known_after_close']}" if lv else "no") + " |")
     o = cat["other_assets"]
-    L += [f"| {o['kind']} (other assets at the same time) | - | {o['read_by_the_workflow']} | - | - | "
-          f"{len(cat['components'].get(o['kind'], []))} |", "",
+    L += [f"| {o['kind']} (other assets at the same time) | - | {o['read_by_the_workflow']} | - | - | - | "
+          f"{len(cat['components'].get(o['kind'], []))} | no |", "",
           f"**Other assets at the same time: {o['available']}** ({o['why']}): " +
           "; ".join(f"`{x['file']}:{x['line']}` \"{x['text']}\"" for x in o["lines"]) + ".", "",
           "## Kinds on disk beyond price, volume and calendar", "", "| Kind | Coin | From | To | Bar | Source (venue) | Read by the workflow |",

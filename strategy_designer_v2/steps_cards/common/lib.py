@@ -167,6 +167,24 @@ def common_text(name):
     return (COMMON / f"{name}.md").read_text(encoding="utf-8")
 
 
+def without_examples(text):
+    """A definition without its example columns: in every Markdown table whose header names a column 'Example...',
+    that column is dropped (CLAUDE.md: no case-specific examples in prompts)."""
+    out, drop = [], None
+    for line in text.splitlines():
+        if line.startswith("|"):
+            cells = line.strip().strip("|").split("|")
+            if drop is None:
+                drop = [i for i, c in enumerate(cells) if c.strip().lower().startswith("example")]
+            if drop:
+                cells = [c for i, c in enumerate(cells) if i not in drop]
+                line = "|" + "|".join(cells) + "|"
+        else:
+            drop = None
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def with_common(text):
     """A prompt with each {{NAME}} replaced by the shared file common/name.md (for example {{IDEA_DEFINITION}})."""
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: common_text(m.group(1).lower()), text)

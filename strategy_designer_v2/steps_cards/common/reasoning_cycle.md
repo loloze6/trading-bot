@@ -1,6 +1,6 @@
 # The reasoning cycle: from the portfolio's weakness to tested hypotheses
 
-(Shared definition. **Status: proposed 2026-12-09 (topic 72), for the operator's review; built as `reasoning/cycle/`;
+(Shared definition. **Status: in force 2026-12-10 (the operator: "Go for both"; proposed 2026-12-09, topic 72); built as `reasoning/cycle/`;
 runs side by side with the research loop until the operator switches (topic 72, switches 2 and 3).** Notion D.)
 
 ## Business objective, one question

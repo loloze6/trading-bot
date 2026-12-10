@@ -39,7 +39,7 @@ How long "lasting" is depends on the trading timeframe: a regime is long against
 months when trading daily bars; it could be a day when trading hourly bars). The definition gives no duration; the
 rule does, for the bar size it is written for. We start with daily bars.
 
-**A regime's name says where the coin has been, never where it goes** (the operator, 2026-12-04; next steps B28).
+**A regime's name says where the coin has been, not necessarily where it goes** (the operator, 2026-12-04, reworded 2026-12-10; next steps B28).
 "Falling" means the coin has been under its long mean for weeks (the rule below); it does not mean the coin will keep
 falling. On the 25 portfolio coins, the 20 days after a "falling" day rose as often as after a "rising" day (47.4 %
 against 46.5 %; mean +1.9 % against +5.0 %; median -1.1 % against -1.5 %). An idea that bets the move goes on needs a

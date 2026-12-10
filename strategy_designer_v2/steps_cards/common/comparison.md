@@ -1,6 +1,6 @@
 # Comparison: one result, taken apart, set against what would have happened otherwise
 
-(Shared definition. **Status: proposed 2026-12-09 (topic 72), for the operator's review; built as
+(Shared definition. **Status: in force 2026-12-10 (the operator: "Go for both"; proposed 2026-12-09, topic 72); built as
 `reasoning/comparison/`.** Notion B of topic 72. It gives one shape to the twelve measures made by hand on
 2026-12-09: the expiry test, the market regime check, the move kept, the worst falls, the chance of confirmation, the
 precursors.)
