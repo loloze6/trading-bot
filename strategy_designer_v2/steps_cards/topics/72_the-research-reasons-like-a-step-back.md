@@ -59,8 +59,27 @@ checked against.
 | `challenge/` | six decisions (three reopens, three keeps) | 6 of 6; the expected principle named 4 of 4 (3 of 4 after narrowing) |
 | `cycle/` | order, choice rule, budget, resume, pipeline and rule plans, on stubs | met; 11 tests |
 | the layer together | all tests in one process | 136 passed |
-| the first campaign | `../runs/REASONING_FIRST_CAMPAIGN_RUN.md` | see its reading |
+| the first campaign (30 turns, 19.0 USD) | `../runs/REASONING_FIRST_CAMPAIGN_RUN.md` | outcome 2, partly: F1, F2 reached, F3 partly; four stops on defects of the layer, fixed; three defects of the reasoning found |
+| the second campaign (15 turns, 6.0 USD), after the three fixes | `../runs/SECOND_REASONING_CAMPAIGN_RUN.md` | outcome 1: no retest crowding, the judge used twice, an information request, no stop; F1 and F5 reached |
 Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53, read_test 2.65, challenge 1.80).
+
+## Open (for the operator, 2026-12-10)
+1. **The definitions** (`common/hypothesis.md`, `comparison.md`, `change.md`, `reasoning_cycle.md`, `information.md`,
+   `trading_principles.md`): proposed; your review makes them in force. Amended overnight by the builds' and the
+   campaigns' findings (each change says its source).
+2. **Switch 1, the judge as the door** (`change.md`): its findings to decide on: keeping the gain helps over its band
+   (⅓, ½, ⅔; ⅔ best: return at the accepted fall 46.7 % to 48.4 %); removing 018-05 helps (Calmar 2.71 to 3.04); the
+   first campaign found 018-05's entries never beat a random entry, even before 2022 (H030).
+3. **The rule proposals** the campaigns wrote (never run; each with its replay): step 5 judged on the 2022+ folds
+   (first campaign H010), the correlation rule read inside the falls (H004), rolling coin factors (H006), the unlabelled
+   days (H008), and the second campaign's H005, H006, H008, H015.
+4. **The pipeline briefs** (switch 3): short the weakest coins while the market falls (first campaign H013); the
+   second campaign's H014.
+5. **The information request** (`information.md`): BTC's trend read beside each altcoin, from 2016 (second campaign
+   H013); the engine runs one coin per strategy: a data and engine decision.
+6. **A principle to accept or not** (`trading_principles.md` is yours): "a supported cause is followed by a candidate
+   fix" (read_test does it since `cc31cad3f4f`; it made the judge reachable).
+7. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`); nothing in `trading-bot/` changed.
 
 ## Limits (honest)
 - The operator's challenges are only partly standardizable: the checklist and the principles catch method errors and
