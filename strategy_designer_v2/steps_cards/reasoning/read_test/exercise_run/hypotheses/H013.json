@@ -1,0 +1,12 @@
+{
+ "id": "H013",
+ "parent": "H004",
+ "aspect": "execution",
+ "statement": "The portfolio's many trades of 1 to 2 bars lose money once fees are paid, because so short a hold captures too little of the move to cover the fees.",
+ "if_true": "Trades of 1-2 bars have a negative summed return after fees. Their realised return per trade is not above a random entry of the same length. Removing them raises the portfolio's return at the same fall.",
+ "if_false": "Trades of 1-2 bars realise above a same-length random entry by more than 0.2 points after fees, or the portfolio's return at the same fall does not rise without them.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/exercise_run/H004.json: table 'trade length': 62% of trades last 1-2 bars, summing -834 points before fees, against +43,312 points for trades of 3+ bars",
+ "source": "reading",
+ "status": "open"
+}
