@@ -43,7 +43,7 @@ result says so (`"inputs": "held only"`: it can show what leaves or is reweighte
  "judge": the judge's rows (none, then one per setting), "verdict": "helps" | "does not help" | "no change",
  "decided_by", "seconds"}
 ```
-**`no change`:** the replayed rule decides the same for every input: nothing to judge.
+**`no change`:** the portfolio the replayed rule gives is today's at every setting (no decision differs, or only decisions on inputs that are not held and cannot enter by this part alone): nothing to judge.
 
 ## The verdict (the judge's rule, `change.md`)
 The portfolio the replayed part gives, at every setting of its band, against today's, in the judge's frame: **helps**

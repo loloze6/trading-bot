@@ -42,3 +42,12 @@ def test_no_change_is_not_judged(monkeypatch):
     monkeypatch.setattr(rp, "part_module", lambda name: Fake)
     r = rp.run(spec())
     assert r["verdict"] == "no change" and "judge" not in r
+
+
+def test_the_same_portfolio_is_no_change():
+    w0 = {"x/001-01.a1": 0.5, "x/018-05.b1": 0.5}
+    short = lambda k: k.split("/")[-1]
+    assert rp.same_portfolio({"decisions": []}, w0, short)
+    assert rp.same_portfolio({"weights": {"001-01.a1": 0.5, "018-05.b1": 0.5}}, w0, short)
+    assert not rp.same_portfolio({"weights": {"001-01.a1": 1.0}}, w0, short)
+    assert not rp.same_portfolio({"coin_factors": {"BTC": 1.0}}, w0, short)
