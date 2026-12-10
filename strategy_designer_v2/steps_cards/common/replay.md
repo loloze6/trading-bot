@@ -46,8 +46,13 @@ result says so (`"inputs": "held only"`: it can show what leaves or is reweighte
 **`no change`:** the portfolio the replayed rule gives is today's at every setting (no decision differs, or only decisions on inputs that are not held and cannot enter by this part alone): nothing to judge.
 
 ## The verdict (the judge's rule, `change.md`)
-The portfolio the replayed part gives, at every setting of its band, against today's, in the judge's frame: **helps**
-when its return at the accepted fall is higher on all years and on the judge part.
+The portfolio the replayed part gives, at every setting of its band, against **the same part at today's setting, on
+the same inputs and the same `chosen_on`** (its `today`; the live file when the part reproduces it), in the judge's
+frame: **helps** when its return at the accepted fall is higher on all years and on the judge part. Why: a setting is
+compared with its own rule at today's setting, never with a portfolio made under other rules or on other days (the
+regime part, 2026-12-10: the live file was built under an older rule 2, so "today's setting" was already 11.8 points
+below it). A strategy a replayed portfolio weights and the live book does not hold is joined from its records (as the
+judge's `add`); when it has none, the result says `not judged` and names it.
 - **The judge part starts after what the setting chose on.** A replay spec names `chosen_on` (the days the replayed
   rule reads to decide); the judge part is the days after it (`judge_from`). A rule that decides on 2022-2023 is judged
   from 2024. A rule that decides on the judge's own days cannot be judged: the result says `"verdict": "chosen on the

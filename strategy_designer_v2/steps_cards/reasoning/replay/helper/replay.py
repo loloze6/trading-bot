@@ -9,6 +9,8 @@ setting or null, "setting_kind": "length|share|threshold|none", "chosen_on": [st
 A part is one module, parts/<part>.py, with one function:
     replay(spec, settings) -> {"inputs": "built from" | "held only",
                                "check": {"today_reproduced": bool, ...},
+                               "today": {"weights": {...}} (optional: the part at today's setting on the same inputs and
+                                        chosen_on; the judge's base when given, else the live file),
                                "by_setting": {str(value): {"decisions": [{"strategy", "today", "replayed"}],
                                                            "weights": {key: w} (optional),
                                                            "coin_factors": {...}, "correlation_factor": x (optional)}}}
@@ -71,27 +73,44 @@ def same_portfolio(p, w0, short=lambda k: k):
     return a.keys() == b.keys() and all(abs(a[k] - b[k]) < 1e-9 for k in a)
 
 
-def judge_rows(spec, by_setting, settings):
-    """The judge's rows: none (today), then each setting's portfolio, in the judge's frame from judge_from."""
+def judge_rows(spec, by_setting, settings, today=None):
+    """The judge's rows: the base, then each setting's portfolio, in the judge's frame from judge_from.
+    The base is the part at today's setting on the same inputs and days (`today`, when the part gives it), else the
+    live file: a setting is compared with its own part at today's setting, never with a portfolio made under other
+    rules or on other days (the regime session's finding, 2026-12-10). A strategy a portfolio weights that the book
+    does not hold is joined to it from its records (the judge's `add`); when it has none, nothing is judged."""
     import judge as jg
     import portfolio_book as pb
     B = pb.Book(jg.ACCOUNT, spec.get("portfolio") or pb.LIVE)
     split = judge_from(spec)
-    w0 = dict(B.weights)
-    if all(same_portfolio(by_setting[str(s)], w0, pb.short) for s in settings):
-        return None, None
-    base = {"setting": "none", **jg.evaluate(B, w0, None, pb, split)}
+    full = {**{pb.short(k): k for k in B.rows}, **{k: k for k in B.rows}}
+    norm = lambda w: {full.get(k, k): v for k, v in (w or {}).items() if v}
+    w_ref = norm((today or {}).get("weights")) or dict(B.weights)
+    if all(same_portfolio(by_setting[str(s)], w_ref, pb.short) for s in settings):
+        return None, None, None
+    wanted = set(w_ref) | {k for s in settings for k in norm(by_setting[str(s)].get("weights"))}
+    joined, missing = [], []
+    for k in sorted(wanted - set(B.R.columns)):
+        try:
+            jg.join_candidate(B, k)
+            joined.append(pb.short(k))
+        except (SystemExit, KeyError) as e:
+            missing.append(f"{k}: {e}")
+    if missing:
+        return None, {"not judged": missing}, joined
+    base = {"setting": "today's setting" if today else "none (the live file)", **jg.evaluate(B, w_ref, None, pb, split),
+            "weights": {pb.short(k): round(v, 4) for k, v in w_ref.items()}}
     rows = []
     for s in settings:
         p = by_setting[str(s)]
         if "coin_factors" in p or "correlation_factor" in p:
-            r = {"setting": s, **part_module("sizing").evaluate(B, p, w0, split)}
+            r = {"setting": s, **part_module("sizing").evaluate(B, p, w_ref, split)}
         else:
-            w = p.get("weights") or w0
+            w = norm(p.get("weights")) or w_ref
             r = {"setting": s, **jg.evaluate(B, w, None, pb, split), "weights": {pb.short(k): round(v, 4) for k, v in w.items()}}
         r["helps"] = not jg.row_helps(r, base)
         rows.append(r)
-    return [base] + rows, jg.verdict(rows, base)
+    return [base] + rows, jg.verdict(rows, base), joined
 
 
 def run(spec):
@@ -106,8 +125,12 @@ def run(spec):
     if not changed and not any("coin_factors" in p for p in out["by_setting"].values()):
         res["verdict"], res["decided_by"] = "no change", "the replayed rule decides the same for every input"
     else:
-        rows, v = judge_rows(spec, out["by_setting"], settings)
-        if rows is None:
+        rows, v, joined = judge_rows(spec, out["by_setting"], settings, out.get("today"))
+        if joined:
+            res["joined"] = joined
+        if rows is None and v:
+            res["verdict"], res["decided_by"] = "not judged", v
+        elif rows is None:
             n = sum(d["today"] != d["replayed"] for p in out["by_setting"].values() for d in p.get("decisions", []))
             res["verdict"] = "no change"
             res["decided_by"] = (f"the portfolio the replayed rule gives is today's at every setting "
