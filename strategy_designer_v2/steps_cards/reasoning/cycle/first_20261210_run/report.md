@@ -1,7 +1,7 @@
 # Reasoning campaign first_20261210: report
 
 - Stopped: comparison on H030.2: its helper failed (exit 2): invalid baseline 'holding': allowed: none, random_entry, other_part.
-- Turns: 19; step calls: 62; cost: 9.92 USD.
+- Turns: 20; step calls: 64; cost: 10.03 USD.
 - Portfolio: the live portfolio (default).
 - It changes nothing that trades: the changes below go to the operator.
 
@@ -87,7 +87,7 @@ None.
 |---|---|---|---|
 | diagnosis | 1 | 0.00 | 267.2 |
 | plan_test | 17 | 1.78 | 378.9 |
-| comparison | 15 | 0.00 | 252.2 |
+| comparison | 16 | 0.00 | 252.6 |
 | read_test | 14 | 3.83 | 367.3 |
-| challenge | 15 | 4.31 | 489.9 |
-| all | 62 | 9.92 | 1755.5 |
+| challenge | 16 | 4.42 | 540.6 |
+| all | 64 | 10.03 | 1806.6 |

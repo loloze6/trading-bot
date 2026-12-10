@@ -1,0 +1,28 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses: in the cell strategy = 018-05.b1, the mean realised return per trade minus random entry is above 0 with |t| \u2265 1.96 (p under 0.05). Its gains are then not market exposure, and H030 is rejected on its gains claim.",
+    "Confirms: in the cell strategy = 018-05.b1, the difference is at or below 0. Its realised trades earn no more than a random entry on the same coin, window and bars held, and H030 stays supported.",
+    "Open: in the cell strategy = 018-05.b1, the difference is above 0 with |t| under 1.96. Its gains are not shown to beat random, but not shown equal either."
+  ],
+  "hypothesis": "H030.2",
+  "redo_of": "H030",
+  "cost": 0.0
+}

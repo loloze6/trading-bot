@@ -1,0 +1,54 @@
+{
+ "hypothesis": "H030",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "ok: 018-05.b1 carries 2,632 long trades over 359 episodes and 656 day-clusters. 12 other admitted long members sit in the same table, and 10 of 12 are above 0. The limit is that the separation is weak: only 2 of 12 clear |t| ≥ 1.96 (001-01.a1.c1 t 6.01, 030-03.b1.b2.d1 t 2.68), and 8 sit between t 0.75 and 1.84 (P6).",
+  "period": "ok: the read is filtered to before 2022, the years used to choose 018-05.b1. That is what step 5 saw, and this comparison selects nothing on them.",
+  "baseline": "ok for entries: the baseline is a random entry on the same coin, side, window and bars held, seed 0 (P7). It gives 7.808 against 8.111.",
+  "setting": "ok: one seed (0) is the only setting. The difference is −0.302 with t −0.65, so another seed could at most give a small positive with p above 0.05. That would be E3, not E2.",
+  "lookahead": "ok: the random entry keeps the trade's window and bars held, and best_gain is read within the holding. No decision uses a later close. 298 trades had no price bar, and baseline_trades is 2,629 against 2,632 trades, which is small.",
+  "frame": "at risk: best_gain is the best close reached after entry, so it shows what the market offered the entry. It does not show what the strategy earned. The statement also claims 'whose gains are market exposure', and no realised return of 018-05.b1 was set against a random entry. A strategy can match random on best_gain and still earn more by what it keeps.",
+  "aspect": "at risk: the aspect is test (step 5's procedure), but the evidence is on 018-05.b1's trades only. The reading says that the other condition of if_true, 'its return over holding in step 5's records is positive', 'is not tested here'. The verdict is supported on half of what the hypothesis states."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "'Supported' would lead to removing 018-05.b1 or changing step 5, but the claim that its gains are market exposure was never measured. Only best_gain, what the market offered the entry, was read, not the realised return against a random entry."
+  },
+  {
+   "principle": "P1",
+   "why": "If the entries match random, the strategy's result could come from its exit and holding, which is the capture. The verdict reads only the entry's opportunity, so it cannot say that the gains are exposure rather than capture."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "strategy"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses: in the cell strategy = 018-05.b1, the mean realised return per trade minus random entry is above 0 with |t| ≥ 1.96 (p under 0.05). Its gains are then not market exposure, and H030 is rejected on its gains claim.",
+   "Confirms: in the cell strategy = 018-05.b1, the difference is at or below 0. Its realised trades earn no more than a random entry on the same coin, window and bars held, and H030 stays supported.",
+   "Open: in the cell strategy = 018-05.b1, the difference is above 0 with |t| under 1.96. Its gains are not shown to beat random, but not shown equal either."
+  ]
+ },
+ "why": "Reopen. The verdict shows only that 018-05.b1's entries reached no better best close than random (−0.302, t −0.65), which is what the market offered. The statement also says its gains are market exposure, and that claim, on what it earned, was not tested (frame, aspect, P9). One comparison of its realised mean return per trade against the same random entry would show a real edge from exits and holding if the difference is positive and significant, and that would reverse 'supported'.",
+ "cost": 0.109809,
+ "model": "claude-opus-5-5",
+ "seconds": 50.6,
+ "fixed": [],
+ "at": "2026-12-10T01:24:30Z"
+}

@@ -15,4 +15,4 @@
 | H018 | keep | - | - | 0.3506 |
 | H019 | keep | - | - | 0.1630 |
 | H026 | reopen | P9, P6 | comparison | 0.1365 |
-| H030 | reopen | P9 | comparison | 0.1852 |
+| H030 | reopen | P9, P1 | comparison | 0.1098 |

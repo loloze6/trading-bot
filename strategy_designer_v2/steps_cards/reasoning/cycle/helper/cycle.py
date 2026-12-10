@@ -290,8 +290,8 @@ class Cycle:
         given = c.dir / "inputs" / f"{t}.json"
         given.parent.mkdir(parents=True, exist_ok=True)
         body = plan.get("spec" if kind == "comparison" else "change")
-        if not given.exists():
-            write_atomic(given, json.dumps(body, indent=2) + "\n")
+        # Derived from the plan, written every time: a stale input (from a plan since replaced) is never run.
+        write_atomic(given, json.dumps(body, indent=2) + "\n")
         self.step(RUN_STEP[kind], t, [given, "--out", c.result_file(t, kind)], c.result_file(t, kind))
         self.step("read_test", t, ["--campaign", c.name, "--hypothesis", t], c.step_dir("read_test") / f"{t}.json")
         self.step("challenge", t, ["--campaign", c.name, "--hypothesis", t], c.step_dir("challenge") / f"{t}.json")

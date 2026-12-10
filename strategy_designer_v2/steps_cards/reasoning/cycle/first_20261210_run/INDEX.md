@@ -21,3 +21,4 @@
 | 17 | H018 | judge | comparison | rejected, keep | 0.84 |
 | 18 | H030 | test | comparison | supported, reopen | 0.40 |
 | 19 | H026 | portfolio | comparison | supported, reopen | 0.36 |
+| 20 | H030 | test | comparison | supported, reopen | 0.11 |
