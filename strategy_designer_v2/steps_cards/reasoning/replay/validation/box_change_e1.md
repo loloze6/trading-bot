@@ -86,6 +86,25 @@ choppy calm long (14.5 against 31.4).
 | E1-3 | at most 3 enter | 2 enter | yes |
 | E1-4 | the gaps are noise; lean B or neither | the gaps are tens of bp, not a few (box returns 20 to 160 bp a day held), but they **do not persist**: over 58 (strategy, box) pairs of today's 16, the gap to the peers on 2016-2021 against the gap on 2022-2026: rank correlation **0.04** (p 0.75); same sign in 59 %; of 34 under their peers before 2022, 21 still under after | yes: the bar reads a gap that does not carry |
 
+## Added after the run: the period the bar chooses on (the designer, for the operator, 2026-12-10)
+Asked after the run, so **no prediction was written for it**. `box_change_e1/periods.py` (`periods.result.json`): the
+judge's own frame (`judge.evaluate`: one size per portfolio, from its all-years factors), cut to 2016-2021; its
+from-2022 and all-years rows equal the frame's above (a check).
+
+| Judge's measures | Today 2016-21 | E1 2016-21 | Today from 2022 | E1 from 2022 | Today all years | E1 all years |
+|---|---|---|---|---|---|---|
+| return at the accepted fall | 57.4 % | 259.4 % | 22.4 % | 21.1 % | 41.0 % | 123.3 % |
+| Calmar | **5.39** | **4.88** | 1.38 | 0.71 | 2.58 | 2.75 |
+| worst fall | 11.8 % | 15.7 % | 17.5 % | 13.1 % | 17.5 % | 15.7 % |
+| Sharpe | 2.71 | 2.37 | 1.44 | 0.76 | 2.20 | 1.82 |
+
+(E1 on all years, the description: 2016-21 141.8 %, Calmar 3.64, fall 14.7 %, Sharpe 2.32.)
+**On its own period the rule does not do what it is meant to:** it was meant to remove what lowers the Calmar, and
+on 2016-2021, the days its measure reads, the Calmar falls (4.88 against 5.39), the Sharpe falls (2.37 against
+2.71) and the worst fall deepens (15.7 % against 11.8 %). Its higher return at the accepted fall there (259 % against
+57 %) comes from the size alone (2.30 against 0.87): with 4 strategies the factors' fall is smaller, so the judge
+scales it up; per unit of fall it earns less. So the all-years gain above is a scaling effect, not the mechanism.
+
 ## Reading
 - **The mechanism is real in-sample, the bar does not carry.** A strategy's place against its box peers in
   2016-2021 says almost nothing of its place in 2022-2026 (rho 0.04). The run card's finding (rho 0.48 with the
