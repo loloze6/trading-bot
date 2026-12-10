@@ -112,6 +112,55 @@ def test_the_proofs_specs_are_taken():
         ad.check_spec(json.loads((V / f).read_text()))
 
 
+def _frame(days, regime, position, value, close, coin="BTCUSD", window="w1"):
+    b = pd.DataFrame({"coin": coin, "window": window, "day": pd.to_datetime(days), "regime": regime,
+                      "position": position, "value": value, "close": close})
+    g = b.groupby(["coin", "window"])
+    b["next_return"] = g.value.shift(-1) / b.value - 1
+    b["next_hold"] = g.close.shift(-1) / b.close - 1
+    b["next_day"] = g.day.shift(-1)
+    return b
+
+
+def test_box_holding_bar_reads_every_day_of_the_regime_and_the_side():
+    """E2: holding in a box is every coin-day of the record in the box's regime (held or not), the coin's next-day
+    return, minus it on the short side; the input's is its return on its days held in that box; days whose next day
+    is not before `before` are not read."""
+    d = ["2021-12-27", "2021-12-28", "2021-12-29", "2021-12-30", "2021-12-31", "2022-01-01"]
+    # the coin rises 10 % a day; the input holds 0.5 on two of the five rising days: +5 % a day held, holding +10 %
+    close = [100 * 1.1 ** i for i in range(6)]
+    value = [1000, 1000, 1050, 1102.5, 1102.5, 1102.5]
+    b = _frame(d, "rising calm", [0, 0.5, 0.5, 0, 0, 0], value, close)
+    r = ad.box_holding_bar({}, [("rising calm", "long")], "2022-01-01", frame=b)
+    x = r["boxes"]["rising calm long"]
+    assert r["passed"] is False and x["days_held"] == 2 and x["market_days"] == 4
+    assert abs(x["return"] - 0.05) < 1e-12 and abs(x["holding"] - 0.10) < 1e-12 and abs(x["mean_position"] - 0.5) < 1e-12
+    # on the short side holding is minus the coin's return: a short book losing 5 % a day beats -10 %
+    b2 = _frame(d, "rising calm", [0, -0.5, -0.5, 0, 0, 0], [1000, 1000, 950, 902.5, 902.5, 902.5], close)
+    r2 = ad.box_holding_bar({}, [("rising calm", "short")], "2022-01-01", frame=b2)
+    assert r2["passed"] is True and abs(r2["boxes"]["rising calm short"]["holding"] + 0.10) < 1e-12
+    # a box with no day held before `before` is not read: the input has no box read
+    r3 = ad.box_holding_bar({}, [("rising calm", "long")], "2021-12-28", frame=b)
+    assert r3["passed"] is None
+
+
+@pytest.mark.skipif(not _records_here(), reason="the held strategies' common records are not on this machine")
+def test_the_bars_return_in_a_box_is_combines():
+    """The input's return per day held in a box, read on every day, equals combine's own (boxes.read_book)."""
+    live, _ = ad.live_weights({})
+    rows = {r["key"]: r for r in json.loads((ad.cb.REG / "books.json").read_text())}
+    k = sorted(live)[0]
+    rec = ad.up.record_dir(rows[k])
+    own = ad.cb.bx.read_book(rec)
+    res = ad.box_holding_bar(rows[k], own["boxes"], "2100-01-01")
+    for (p, s) in own["boxes"]:
+        assert abs(res["boxes"][f"{p} {s}"]["return"] - own["cells"][(p, s)]["return"]) < 1e-12
+
+
+def test_the_e2_spec_is_taken():
+    ad.check_spec(json.loads((HERE.parent / "validation" / "box_change_e2" / "e2.json").read_text()))
+
+
 def test_box_peers_bar_compares_with_todays_chosen_others_in_each_box(monkeypatch):
     """E1: in each box, the input's return at least the mean of today's chosen others placed there (itself left out);
     a box with no peer sets no bar; the pool is today's chosen, so a weak input outside it cannot lower the bar."""

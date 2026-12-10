@@ -23,6 +23,15 @@ The settings (one per spec, `spec["setting"]`; the frame passes the band's value
   having days there before `before` sets no bar (nothing to compare with; rule 2's own test still applies), and a box
   where the input has no day before `before` is not read; both counted. An input below the bar in any box leaves the
   inputs before `update.select` runs.
+- `{"added_bar": "box_holding_gain", "before": day}`: an added bar (the run BOX_PEERS_CALMAR_RUN.md, change E2): in
+  each of its boxes (rule 1's, as today), the input's return per day held there (combine's "return in a box",
+  `boxes.read_book`'s measure: the position held at a day's close earns the next day's return, the regime at that
+  close) at least holding the coin in that box: on the same record's coin-days whose regime is the box's (every such
+  day, whether the input holds a position or not: buy when the coin enters the regime, hold while it stays), the
+  coin's next-day return from the record's closes at the same bars; on the long side holding's return, on the short
+  side minus it. Read on the coin-days whose next day is before `before`. An input that fails in one box leaves the
+  inputs before `update.select` runs; a box with no day held before `before` is not read; an input with no box read
+  keeps today's decision, counted apart.
 - `{"rule4_days": "deepest_falls", "falls": n, "falls_on": [start, end]}`: rule 4's correlation measured on the days
   of the live portfolio's n deepest falls inside `falls_on` (`portfolio_book.falls`, the days from the day after each
   peak to its trough) instead of the days of the shared boxes: `combine.choose` takes the rule 4 test as its
@@ -78,8 +87,9 @@ SETTINGS = {
                 "inside chosen_on; its kind: none",
     "added_bar": "an added bar filtering the inputs before the rules run; one name: up_windows_vs_holding (the input's "
                  "chained return on its regime's days in up windows at least holding's) or box_peers_gain (in each of "
-                 "its boxes, its return in the box at least the mean of the box's peers chosen by today's rules); with "
-                 "before; its kind: none",
+                 "its boxes, its return in the box at least the mean of the box's peers chosen by today's rules) or "
+                 "box_holding_gain (in each of its boxes, its return per day held at least holding the coin in that "
+                 "box); with before; its kind: none",
     "before": "the added bar reads the days before this date only; a date, at most the day after chosen_on ends; "
               "its kind: none",
     "rule4_days": "the days rule 4's correlation is measured on, instead of the shared boxes' days; one name: "
@@ -289,6 +299,55 @@ def box_peers_bar(keys, cells, today, rows, before, cache):
     return res
 
 
+def box_frame(rec, data=None):
+    """The record's coin-days as the box reader reads them (`boxes.read_book`: lib.coin_days, the regime at the day's
+    close by boxes.day_regimes, the next day's return of the value within a coin and window), with the coin's close at
+    the same bar and its next-day return (`next_hold`), and the next coin-day's date (`next_day`)."""
+    from lib import coin_days
+    b = coin_days(rec)
+    if b is None or b.empty:
+        return None
+    ch = pd.read_csv(rec / "chart_bars.csv.gz", usecols=["coin", "window", "timestamp", "close"])
+    b = b.merge(ch.drop_duplicates(["coin", "window", "timestamp"], keep="last"), on=["coin", "window", "timestamp"], how="left")
+    b["regime"] = cb.bx.day_regimes(b, rec, cb.bx.DATA if data is None else data)
+    g = b.groupby(["coin", "window"])
+    b["next_return"] = g.value.shift(-1) / b.value - 1
+    b["next_hold"] = g.close.shift(-1) / b.close - 1
+    b["next_day"] = g.day.shift(-1)
+    return b
+
+
+def box_holding_bar(r, boxes, before, data=None, frame=None):
+    """The added bar E2 (see the module's note): per box of `boxes` [(regime, side)], the input's return per day held
+    there and holding's per day in that box, on the coin-days whose next day is before `before`. Also, shown (no
+    decision reads them): holding on the input's own days held in the box, its mean position there, and the t of the
+    difference (Welch). None when it has no record."""
+    b = box_frame(up.record_dir(r), data) if frame is None else frame
+    if b is None:
+        return None
+    b = b[b.next_day.notna() & (b.next_day < pd.Timestamp(before))]
+    known = b[b.regime.notna()]
+    held = known[known.position.abs() > 1e-9]
+    side = held.position.gt(0).map({True: "long", False: "short"})
+    out, read = {}, []
+    for p, s in boxes:
+        sign = 1.0 if s == "long" else -1.0
+        inbox = held[(held.regime == p) & (side == s)]
+        mkt = known[known.regime == p].next_hold.dropna() * sign
+        x = inbox.next_return.dropna()
+        if not len(x) or not len(mkt):
+            out[f"{p} {s}"] = {"days_held": int(len(x)), "passed": None}
+            continue
+        ms, mh = float(x.mean()), float(mkt.mean())
+        se = (x.var() / len(x) + mkt.var() / len(mkt)) ** 0.5 if len(x) > 1 and len(mkt) > 1 else float("nan")
+        out[f"{p} {s}"] = {"return": ms, "holding": mh, "passed": bool(ms >= mh), "days_held": int(len(x)),
+                           "market_days": int(len(mkt)), "holding_same_days": float((inbox.next_hold * sign).mean()),
+                           "mean_position": float(inbox.position.abs().mean()),
+                           "t_difference": float((ms - mh) / se) if se and se == se else None}
+        read.append(ms >= mh)
+    return {"passed": (all(read) if read else None), "boxes": out}
+
+
 # ---- rule 4 on other days ------------------------------------------------------------------------------------------
 def fall_days(spec, n, on):
     """The days of the live portfolio's n deepest falls inside `on` (portfolio_book: its daily return after measured
@@ -375,6 +434,17 @@ def decide(spec, setting, keys, rows, cells, cache):
         out = {k: "its return in " + "; ".join(f"{b['box']} {b['gain_bp']} bp under its peers' {b['peers_mean_bp']} bp"
                                                for b in v["boxes"] if b["passed"] is False) + f" (before {setting['before']})"
                for k, v in res.items() if v["passed"] is False}
+    elif setting.get("added_bar") == "box_holding_gain":
+        inbox = cells[cells.in_boxes]
+        bxs = {k: list(zip(g.regime, g.box_side)) for k, g in inbox.groupby("key")}
+        res = {k: cache.setdefault(("boxbar", k, setting["before"]), box_holding_bar(rows[k], bxs.get(k, []), setting["before"]))
+               for k in keys}
+        facts["added_bar"] = res
+        facts["kept_without_box_days"] = sorted(k for k, v in res.items() if v is None or v["passed"] is None)
+        out = {k: "its return per day held below holding's before " + setting["before"] + " in " + "; ".join(
+                   f"{b} ({x['return'] * 1e4:.1f} bp against {x['holding'] * 1e4:.1f} bp)"
+                   for b, x in v["boxes"].items() if x["passed"] is False)
+               for k, v in res.items() if v is not None and v["passed"] is False}
     elif setting.get("rule4_days") == "deepest_falls":
         days, fl = cache.setdefault(("falls", setting["falls"], tuple(setting["falls_on"])),
                                     fall_days(spec, setting["falls"], setting["falls_on"]))
