@@ -1,0 +1,604 @@
+{
+ "spec": {
+  "subject": "strategies",
+  "portfolio": null,
+  "measure": "sharpe",
+  "split": [
+   "market"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "other_part",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "sign_across",
+  "seed": 0,
+  "expected": [
+   {
+    "outcome": "E1 a real weakening: in both kinds of window most strategies lower from 2022, p < 0.05",
+    "when": [
+     {
+      "in": "tests",
+      "where": {
+       "market": "down"
+      },
+      "column": "p",
+      "op": "<",
+      "value": 0.05
+     },
+     {
+      "in": "tests",
+      "where": {
+       "market": "down"
+      },
+      "column": "lower",
+      "op": ">=",
+      "value": 12
+     },
+     {
+      "in": "tests",
+      "where": {
+       "market": "up"
+      },
+      "column": "p",
+      "op": "<",
+      "value": 0.05
+     },
+     {
+      "in": "tests",
+      "where": {
+       "market": "up"
+      },
+      "column": "lower",
+      "op": ">=",
+      "value": 12
+     }
+    ]
+   },
+   {
+    "outcome": "E2 chance: neither sign test significant",
+    "when": [
+     {
+      "in": "tests",
+      "where": {
+       "market": "down"
+      },
+      "column": "p",
+      "op": ">=",
+      "value": 0.05
+     },
+     {
+      "in": "tests",
+      "where": {
+       "market": "up"
+      },
+      "column": "p",
+      "op": ">=",
+      "value": 0.05
+     }
+    ]
+   },
+   {
+    "outcome": "E3 mixed, as on v21: down windows at least 12 of 15 lower with p < 0.05, up windows not significant (expected)",
+    "when": [
+     {
+      "in": "tests",
+      "where": {
+       "market": "down"
+      },
+      "column": "p",
+      "op": "<",
+      "value": 0.05
+     },
+     {
+      "in": "tests",
+      "where": {
+       "market": "down"
+      },
+      "column": "lower",
+      "op": ">=",
+      "value": 12
+     },
+     {
+      "in": "tests",
+      "where": {
+       "market": "up"
+      },
+      "column": "p",
+      "op": ">=",
+      "value": 0.05
+     }
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "all": {
+   "rows": [
+    {
+     "market": "down",
+     "member": "001-01.a1.c1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": -1.80869542,
+     "baseline": 0.1656479,
+     "difference": -1.97434332,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "011-01.b2.b1.d1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.04480872,
+     "baseline": 0.8982564,
+     "difference": -0.85344768,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "011-01.b2.b2.b1.d3.b1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.40358147,
+     "baseline": 0.83866856,
+     "difference": -0.43508709,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "018-05.b1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": -1.12113963,
+     "baseline": -0.02210893,
+     "difference": -1.0990307,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "026-03.d3.d1.d1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.20803702,
+     "baseline": 1.35172869,
+     "difference": -1.14369167,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "026-04.b2.d1.d2.d2",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.92147025,
+     "baseline": 0.44172441,
+     "difference": 0.47974584,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "030-03.b1.b2.d1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.74079051,
+     "baseline": 1.15704472,
+     "difference": -0.41625421,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "031-01.g1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.07426873,
+     "baseline": 0.82642115,
+     "difference": -0.75215242,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "031-01.g1.g1.g1.g3",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.54369399,
+     "baseline": 0.76420363,
+     "difference": -0.22050964,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "031-01.g1.g1.g2.g1.d1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.08185885,
+     "baseline": 1.21791742,
+     "difference": -1.13605857,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "032-01.b1.b1.e2.d1.d1.d2",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.30417374,
+     "baseline": 1.12785722,
+     "difference": -0.82368348,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "067-02.b1.b1.d3",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.25361502,
+     "baseline": -0.07375665,
+     "difference": 0.32737168,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "074-01.b1.d2",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": 0.39634338,
+     "baseline": 1.33970249,
+     "difference": -0.94335911,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "077-01.b1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": -0.08629345,
+     "baseline": 1.11946153,
+     "difference": -1.20575498,
+     "members": 15
+    },
+    {
+     "market": "down",
+     "member": "092-01.e1.e1.e1",
+     "days": 965,
+     "episodes": 8,
+     "baseline_days": 848,
+     "measure": -0.1058917,
+     "baseline": 0.44150567,
+     "difference": -0.54739737,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "001-01.a1.c1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 2.60344461,
+     "baseline": 3.08969292,
+     "difference": -0.48624831,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "011-01.b2.b1.d1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 1.0670983,
+     "baseline": 0.11659914,
+     "difference": 0.95049916,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "011-01.b2.b2.b1.d3.b1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 0.78144761,
+     "baseline": 1.59032634,
+     "difference": -0.80887873,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "018-05.b1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 2.46706749,
+     "baseline": 2.60772278,
+     "difference": -0.14065528,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "026-03.d3.d1.d1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1206,
+     "measure": 0.39782679,
+     "baseline": 1.50771652,
+     "difference": -1.10988974,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "026-04.b2.d1.d2.d2",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": -0.20083518,
+     "baseline": 0.31177254,
+     "difference": -0.51260772,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "030-03.b1.b2.d1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 0.89429197,
+     "baseline": 1.08863,
+     "difference": -0.19433804,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "031-01.g1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 1.59876168,
+     "baseline": 0.983358,
+     "difference": 0.61540368,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "031-01.g1.g1.g1.g3",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 0.70496589,
+     "baseline": 0.88822389,
+     "difference": -0.183258,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "031-01.g1.g1.g2.g1.d1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 2.07238612,
+     "baseline": 1.63700399,
+     "difference": 0.43538213,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "032-01.b1.b1.e2.d1.d1.d2",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 0.32770745,
+     "baseline": 1.92436402,
+     "difference": -1.59665658,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "067-02.b1.b1.d3",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 1.71327662,
+     "baseline": 0.77195568,
+     "difference": 0.94132094,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "074-01.b1.d2",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": -1.39159014,
+     "baseline": 0.03501658,
+     "difference": -1.42660672,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "077-01.b1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 0.13479264,
+     "baseline": 0.80593958,
+     "difference": -0.67114694,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "member": "092-01.e1.e1.e1",
+     "days": 725,
+     "episodes": 6,
+     "baseline_days": 1326,
+     "measure": 2.25836872,
+     "baseline": 2.03566305,
+     "difference": 0.22270567,
+     "members": 15
+    }
+   ],
+   "tests": [
+    {
+     "market": "down",
+     "lower": 13,
+     "higher": 2,
+     "ties": 0,
+     "higher_share": 0.1333,
+     "p": 0.007385,
+     "members": 15
+    },
+    {
+     "market": "up",
+     "lower": 10,
+     "higher": 5,
+     "ties": 0,
+     "higher_share": 0.3333,
+     "p": 0.301758,
+     "members": 15
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "outcome": "E1 a real weakening: in both kinds of window most strategies lower from 2022, p < 0.05",
+   "met": false,
+   "conditions": [
+    {
+     "in": "tests",
+     "where": {
+      "market": "down"
+     },
+     "column": "p",
+     "op": "<",
+     "value": 0.05,
+     "actual": 0.007385,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "tests",
+     "where": {
+      "market": "down"
+     },
+     "column": "lower",
+     "op": ">=",
+     "value": 12,
+     "actual": 13,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "tests",
+     "where": {
+      "market": "up"
+     },
+     "column": "p",
+     "op": "<",
+     "value": 0.05,
+     "actual": 0.301758,
+     "rows_matched": 1,
+     "met": false
+    },
+    {
+     "in": "tests",
+     "where": {
+      "market": "up"
+     },
+     "column": "lower",
+     "op": ">=",
+     "value": 12,
+     "actual": 10,
+     "rows_matched": 1,
+     "met": false
+    }
+   ]
+  },
+  {
+   "outcome": "E2 chance: neither sign test significant",
+   "met": false,
+   "conditions": [
+    {
+     "in": "tests",
+     "where": {
+      "market": "down"
+     },
+     "column": "p",
+     "op": ">=",
+     "value": 0.05,
+     "actual": 0.007385,
+     "rows_matched": 1,
+     "met": false
+    },
+    {
+     "in": "tests",
+     "where": {
+      "market": "up"
+     },
+     "column": "p",
+     "op": ">=",
+     "value": 0.05,
+     "actual": 0.301758,
+     "rows_matched": 1,
+     "met": true
+    }
+   ]
+  },
+  {
+   "outcome": "E3 mixed, as on v21: down windows at least 12 of 15 lower with p < 0.05, up windows not significant (expected)",
+   "met": true,
+   "conditions": [
+    {
+     "in": "tests",
+     "where": {
+      "market": "down"
+     },
+     "column": "p",
+     "op": "<",
+     "value": 0.05,
+     "actual": 0.007385,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "tests",
+     "where": {
+      "market": "down"
+     },
+     "column": "lower",
+     "op": ">=",
+     "value": 12,
+     "actual": 13,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "tests",
+     "where": {
+      "market": "up"
+     },
+     "column": "p",
+     "op": ">=",
+     "value": 0.05,
+     "actual": 0.301758,
+     "rows_matched": 1,
+     "met": true
+    }
+   ]
+  }
+ ],
+ "checks": {
+  "parts_sum_vs_book_daily": 0.0
+ }
+}
