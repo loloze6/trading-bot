@@ -2,7 +2,7 @@
 
 **Inputs:** seven hypotheses of 2026-12-09 written as a diagnosis would (`../helper/fixtures/hypotheses/`), the expected
 plans written and committed before the run (`../helper/fixtures/expected_plans.json`, commit `dcf5dbb724e`). One call
-each, `claude-opus-5-5`, prompt sha `9f882593d016`, no prompt change after the run. Outputs: `../exercise_run/`
+each, `claude-opus-5-5`. **The tables below read run 1** (prompt sha `9f882593d016`); the second round (two prompt fixes, runs 2 and 3) is read after them, and run 3 is the validated one. Outputs (run 3): `../exercise_run/`
 (plans, `score.md`, `run_log.txt`).
 
 ## Against "Done when"
@@ -29,7 +29,7 @@ Cost: **0.3248 USD** for the seven calls (0.03 to 0.09 each; 6 to 16 seconds eac
 - **Holds:** it finds the quantity that separates, picks the cheapest kind every time, names the cell each rule reads,
   counts strategies as the cases (P6), leaves the band to the judge (P5), and refuses a weaker test when information
   is missing.
-- **A tendency:** it adds `coins: old` in 4 of the 4 comparisons, also where the hypothesis does not blame coins (H001,
+- **A tendency (run 1; fixed in run 3, below):** it adds `coins: old` in 4 of the 4 comparisons, also where the hypothesis does not blame coins (H001,
   H002, H004). It holds a possible alternative constant; it costs the newer coins' data. Not fixed: one run, and the
   hand-made tests did the same as a second measure. To watch in the first campaign.
 - **One claim beyond its inputs:** H006's why says the 60-day fit "already failed across windows", inferred from P5's
@@ -38,6 +38,29 @@ Cost: **0.3248 USD** for the seven calls (0.03 to 0.09 each; 6 to 16 seconds eac
 - **One miss (H004):** the split by market dropped; the plan answers the hypothesis's main claim (entry or exit), not
   its "mostly in falling markets". A practitioner would keep both splits (period × market) and read strategies across
   them; the vocabulary allows two splits only, so the strategy dimension would go to the test.
+
+## Second round (2026-12-10, the designer's review): two prompt fixes, two reruns
+The designer asked for two fixes: (1) split or filter only by what the hypothesis names or what separates, all coins by
+default; (2) `coin_age` is now a split of `comparison.md` (merged from `ccr-6624e33e-aakrpv`), and (c) should use it.
+The expected plan for (c) was changed accordingly (split includes `market` and `coin_age`; no filter), after run 1.
+| Run | Prompt change | Score | Plans filtered to old coins | (c) uses `coin_age` | Cost |
+|---|---|---|---|---|---|
+| 1 | (the first prompt, sha `9f882593d016`) | 29 of 30 | 4 of 4 | no (not in the vocabulary yet) | 0.3248 USD |
+| 2 | fix 1 in the "split and filter" lines | 27 of 30 | 3 of 4 | no (filter old) | 0.8152 USD |
+| 3 | + step 1's "hold constant" narrowed to what `if_false` names (its list of examples named "a different set of coins": the cause) | **29 of 30** | **0 of 4** | **yes** (split `coin_age` × `market`, verdicts read on the old-coin cells, the right way round) | 0.8299 USD |
+Run 3 is the validated one (prompt sha `7b4f52852f43`, `../exercise_run/`). Its only miss is still (d): split
+`period` × `strategy`, no `market`. Run 3 also: (b) split `market` × `period` with a written mix-share rule; (f) adds an
+`open` outcome when the judge says `helps` but the worst fall is equal, not lower (the gap between the judge's "not
+higher" and the hypothesis's "lower"). 17 of 17 outcomes are rules; 7 of 7 readable at the first attempt, 0 fixes.
+The code also changed: a value list no longer takes the backticked words inside a value's explanation (`coin_age`'s
+`old` and `new`); a test checks it (17 passed).
+Total model cost of the three runs: **1.97 USD** (runs 2 and 3 cost more per call: each changed prompt is written to the
+cache again).
+
+## A limit of the exercise
+The trading principles name their sources, runs of 2026-12-09, so in this exercise they hint at answers (run 1, H006:
+"the 60-day fit already failed", from P5's source). In real use that is knowledge, so the sources stay; the exercise's
+score may be higher than on hypotheses the principles say nothing about.
 
 ## Untested
 - Hypotheses from a real diagnosis or read_test (fixtures only); a child hypothesis (no parent pasted).

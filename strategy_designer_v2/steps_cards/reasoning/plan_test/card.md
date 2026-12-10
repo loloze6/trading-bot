@@ -134,22 +134,20 @@ The exercise runs the helper once on each of the seven fixtures, model `claude-o
    |---|---|---|---|---|---|
    | (a) H001 | comparison | strategies | includes `market` | `other_part`, period split 2022-01-01 | `sign_across` |
    | (b) H002 | comparison | portfolio | includes `market` and `period` | (any: a decomposition) | (any) |
-   | (c) H003 | comparison | strategies | includes `market` | `other_part` 2022-01-01, filter coins `old` | `sign_across` |
+   | (c) H003 | comparison | strategies | includes `market` and `coin_age` (since run 2; run 1: filter coins `old`) | `other_part` 2022-01-01 | `sign_across` |
    | (d) H004 | comparison | trades | includes `market` and `period` | `random_entry` | measure `best_gain` or `kept` |
    | (e) H005 | change | modify | (none) | (none) | `keep_gain`, setting 0.5 |
    | (f) H006 | change | modify | (none) | (none) | `own_results`, setting 60 |
    Each plan scores its five columns (a column marked "any" or "none" scores when the plan does not contradict it);
-   **pass: at least 25 of 30, and no plan below 3 of 5.** (c)'s "old against new" cannot be written in today's
-   vocabulary (a filter, not a split, by coin age): reading the plan on old coins only against the plan on all coins
-   is the closest; noted, not scored.
+   **pass: at least 25 of 30, and no plan below 3 of 5.**
 4. **Rules, not readings:** every outcome of the six scored plans names a number the result holds (a count, a p value,
    a sign, the judge's verdict); counted by hand in the reading.
-Status: **validated (2026-12-10):** 7 of 7 readable, 7 of 7 kinds, 29 of 30 against the hand-made plans, 17 of 17
-outcomes are rules; 0.3248 USD (`validation/reading.md`, `exercise_run/score.md`).
+Status: **validated (2026-12-10, run 3 after the designer's two prompt fixes):** 7 of 7 readable, 7 of 7 kinds, 29 of 30
+against the hand-made plans, 17 of 17 outcomes are rules, 0 of 4 comparisons filtered without reason; 1.97 USD for the
+three runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
+hint at answers in this exercise; untested on hypotheses the principles say nothing about.
 
 ## Open (for the operator)
-- `comparison.md` has no **split by coin age** (old against new coins): hypothesis (c) can only be read as "old coins
-  only against all coins". Proposed: a split value `coin_age` (coins with data before / from the period split).
 - `comparison.md`'s expected outcomes live in the plan (`expected`, top level), not in the specification: the comparison
   reads them from the plan to say which outcome the numbers meet. Proposed: say so in `comparison.md` (one place).
 - The modifiers' list is `helper/modifiers.json` until the judge's list is merged; then the helper reads the judge's

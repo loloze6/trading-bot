@@ -36,6 +36,9 @@ def _row(text, part):
 
 
 def _ticks(cell):
+    """The values of a cell: its backticked words, not those inside a value's explanation in parentheses."""
+    while re.search(r"\([^()]*\)", cell):
+        cell = re.sub(r"\([^()]*\)", "", cell)
     return [v for v in re.findall(r"`([^`]+)`", cell) if re.fullmatch(r"[a-z_]+", v)]
 
 

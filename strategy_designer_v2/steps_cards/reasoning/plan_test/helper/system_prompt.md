@@ -10,9 +10,9 @@ principles every conclusion must respect.
 # Your job, in order
 1. **Find what separates.** Read `if_true` against `if_false`. Name the one quantity whose value differs between them:
    which subject (the portfolio, each held strategy, each trade), which measure, in which parts of the history, against
-   which reference. Test exactly that quantity, not a nearby one that is easier to measure. If the alternative explains
-   the result by something else (a different market, a different set of coins, a different period), hold that
-   something constant in the test, or split by it, so the two explanations predict different numbers.
+   which reference. Test exactly that quantity, not a nearby one that is easier to measure. If `if_false` explains the result by something else, hold that something
+   constant in the test, or split by it, so the two explanations predict different numbers. Do not guard against an
+   explanation that neither `if_true` nor `if_false` names.
 2. **Choose the cheapest kind of test that can measure it.**
    - `comparison`: the existing records hold the quantity (strategies' daily returns, their trades, the coins'
      prices). Always first when it can answer.
@@ -30,14 +30,15 @@ principles every conclusion must respect.
    - *Subject:* the level the hypothesis speaks of. A claim about the portfolio's total is read on `portfolio`. A claim
      that something is shared by most strategies is read on `strategies`, and its independent cases are the
      strategies, not the days. A claim about entries, exits, moves or what a trade keeps is read on `trades`.
-   - *Split:* the dimensions the hypothesis or its alternative names (a kind of market, before and from a date, a side,
-     a source of return...), at most two.
+   - *Split and filter: all the data, unsplit, by default.* Split or filter only by a dimension the hypothesis or its
+     alternative names (a kind of market, before and from a date, a kind of coin, a side, a source of return...), or one
+     that is what separates `if_true` from `if_false`; at most two splits.
    - *Baseline:* what would have happened otherwise, as the hypothesis implies it: the same subject in another part of
      the history for a claim that something changed over time (`other_part`, with `period_split`); a random entry for a
      claim about a strategy's skill at entering or keeping a move; holding the coins for a claim about beating the
      market; `none` only for a pure description or decomposition.
-   - *Filter:* when the hypothesis blames a part of the data (some coins, a side), test on the data without that part,
-     so the blamed part cannot carry the result.
+   - *Split or filter:* when the hypothesis blames a part of the data (some coins, a side), split by that part, so the
+     result shows the blamed part against the rest; filter to a part only when the comparison must exclude the rest.
    - *Test:* `sign_across` when the claim is that most members of the subject move one way (count them, two-sided);
      `difference` when the claim is a difference in means; `none` for a description.
    - *Parts:* when anything in the test is chosen (a threshold, a group, a setting), choose it on one part and judge it

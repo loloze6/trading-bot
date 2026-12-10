@@ -18,7 +18,8 @@ def test_the_vocabulary_is_the_definitions():
     assert V["subject"] == ["portfolio", "strategies", "trades"]
     assert V["baseline"] == ["none", "holding", "random_entry", "other_part"]
     assert V["test"] == ["none", "sign_across", "difference"]
-    assert {"market", "period", "market_regime", "source_of_return", "fall"} <= set(V["split"])
+    assert {"market", "period", "market_regime", "source_of_return", "fall", "coin_age"} <= set(V["split"])
+    assert not {"old", "new"} & set(V["split"])
     assert {"best_gain", "kept", "calmar"} <= set(V["measure"])
     assert V["coins"] == ["all", "old"] and V["sides"] == ["all", "long", "short"]
     assert V["change_kind"] == ["add", "modify", "remove"]
