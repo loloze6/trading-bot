@@ -111,6 +111,12 @@ None: a comparison is arithmetic on records; a model would add cost and drift, n
 | Tests | `helper/test_compare.py` | hand-made records: each split, baseline and test gives the number computed by hand; the same specification gives the same bytes; an invalid value is refused naming the allowed values. Under 10 seconds |
 | Run time | each proof | recorded; any specification over a minute is said (the cycle calls this often) |
 
+**Status (2026-12-10, `validation/reading.md`): met.** P1 reproduced exactly (12 of 12 conditions). P2: positions
+exact, losses 24.5 % and 22.5 % (the run's 26 / 24 when only coin-days held at the previous close count, as
+predicted); its "299 days" condition was mis-copied (299 calendar days, 296 days with a return). P3: E3 met, down
+windows 13 of 15 lower (p 0.0074), up 10 of 15 (p 0.30). P4: down windows 18 of 19 strategy-sides above random
+before 2022, 10 of 20 from 2022. Tests: 43 passed in 0.6 s. Run times 13 to 24 s; same bytes on rerun.
+
 ## Open (for the operator)
 - **The element of a regime split.** `common/comparison.md` lists `market_regime` and `coin_regime` but the 2026-12-09
   table split by trend only. Built: `market_regime.trend` / `.agitation` (and the same for `coin_regime`). Proposed
@@ -122,6 +128,12 @@ None: a comparison is arithmetic on records; a model would add cost and drift, n
 - **`expected` in the specification.** `../README.md`'s specification shape has no `expected` key while
   `comparison.md` says a specification carries its outcomes; built: an optional `expected` key, read by rule (shape
   above). Proposed: add it to the README's specification shape.
+
+- **A day's portfolio coin-days without a trade file.** 29 strategy-coins have returns but no
+  `trade_diagnostics.json.gz` (026-03 on 11 coins): the `trades` subject misses them, counted in `checks`. Rebuilding
+  those diagnostics would need the engine (not done: no backtest tonight).
+- **Each call reads the portfolio's records again (about 10 s).** Fine for a cycle of tens of comparisons; if the cycle
+  runs hundreds, a cache of `Book` per portfolio file is the change (not built: not asked).
 
 ## What this function does not do
 It does not change what trades, choose a strategy, write an idea or judge a hypothesis.
