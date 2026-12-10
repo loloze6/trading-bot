@@ -41,8 +41,9 @@ what the box's other members earn.
 | E2 | **Rule 2, per box: a strategy earns per day held at least holding the coin in that box** (the operator's reference) | absolute: the bar does not depend on the pool | 018-05 passes it (it beats holding in its 4 boxes): it may not catch the mechanism |
 | E3 | **Rule 5, per box: the box's money shared in proportion to each strategy's gain per day held** (none below 0) instead of equally | soft: no cliff, a weaker strategy keeps a smaller share | weights from results: the parked risk factor (2026-12-02) lost return; to be judged on years not used |
 
-**Guard against fitting** (the finding came from all years): each change is chosen on 2016-2021 and judged from
-2022 (`common/replay.md`, `chosen_on`), and also described on all years. Each is compared with today's rules on the
+**Guard against fitting** (the finding came from all years): each change is chosen on 2016-2021 and judged on
+three periods: **2016-2021 alone** (the period it chooses on: does the rule do what it is meant to there; the operator,
+2026-12-10), **from 2022** (years it did not read: not a fit), and all years. Each is compared with today's rules on the
 same inputs (not with the live file, built under an older rule 2).
 
 ## Expected outcomes (written before the tests)
