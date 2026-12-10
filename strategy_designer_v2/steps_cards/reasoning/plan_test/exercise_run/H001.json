@@ -1,0 +1,47 @@
+{
+  "hypothesis": "H001",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In both cells, market = up and market = down, more than half of the held strategies with days on both sides of 2022-01-01 have a lower mean daily return from 2022-01-01 than before it, and the two-sided sign test p is under 0.05 in each of the two cells.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In neither cell, market = up nor market = down, is there both a majority of held strategies lower from 2022-01-01 and a two-sided sign test p under 0.05. This covers a p of 0.05 or more in both cells, or a significant majority higher.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Exactly one of the two cells, market = up or market = down, has a majority of held strategies lower from 2022-01-01 with a two-sided sign test p under 0.05.",
+      "verdict": "open"
+    }
+  ],
+  "why": "Both if_true and if_false name the kind of market as the rival explanation. Splitting by market holds it constant: each strategy's mean daily return from 2022 is compared with its own mean before 2022, inside up-holding windows and inside down-holding windows separately. A different market mix then cannot produce the result. The independent cases are the strategies, so the sign test counts them, not days. A strategy without days on both sides of the date in a cell is left out of that cell's count, and the result shows the counts. The test only reads the existing daily records, and the 2022 date comes from the hypothesis rather than being chosen, so it is the cheapest test that can separate an expired edge from a market shift.",
+  "cost": 0.1163,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "7b4f52852f43",
+    "seconds": 10.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

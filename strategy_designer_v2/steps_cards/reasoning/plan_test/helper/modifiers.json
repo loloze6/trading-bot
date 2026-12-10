@@ -1,0 +1,9 @@
+{
+  "_note": "The judge's modifiers today (reasoning/judge/, built in parallel), as the 2026-12-09 protection runs defined them. Replaced by the judge's own list (reasoning/judge/helper/modifiers.py) once merged. A modify change names one of these and its setting; the band is the judge's.",
+  "modifiers": [
+    {"name": "keep_gain", "does": "halves a position on a coin once it has given back a share of its best gain (its best gain at least the coin's 20-day daily volatility), until the position ends", "setting": "the share of the best gain given back, on the scale 1/3, 1/2, 2/3", "example": 0.5},
+    {"name": "own_results", "does": "halves every position of a strategy while that strategy's own result over its last N days (read at the previous close) is below zero", "setting": "N, in days", "example": 60},
+    {"name": "fast_vol", "does": "sizes positions by a short-window volatility instead of the 60-day one, so the position shrinks as soon as the coin's swing rises", "setting": "the short window, in days", "example": 10},
+    {"name": "stretch", "does": "halves a position while the coin is stretched in the position's direction beyond z standard deviations of its recent moves", "setting": "z, in standard deviations", "example": 2}
+  ]
+}

@@ -22,7 +22,7 @@ the verdict challenged, and adds what it learned to the list.** Standard practic
 | **diagnosis** (once per campaign) | runs the fixed diagnosis set of comparisons on the portfolio (code), then writes the first hypotheses from the facts (one model call) | yes | facts, hypotheses |
 | **choose** (code, inside the cycle) | the next open hypothesis by the rule below | no | its id |
 | **plan_test** | writes the test: a comparison specification (`comparison.md`), a change (`change.md`) or a brief for the pipeline, and its expected outcomes, before anything runs (one model call) | yes | the plan |
-| **run** (code) | `reasoning/comparison/` or `reasoning/judge/`; a `pipeline` plan is handed to `run_brief` (not run by the cycle until the operator's switch 3) | no | the result |
+| **run** (code) | `reasoning/comparison/` or `reasoning/judge/`; a `pipeline` plan is handed to `run_brief` (not run by the cycle until the operator's switch 3); a `rule` plan (a change to how the workflow decides) is listed for the operator, never run by the cycle | no | the result |
 | **read_test** | the verdict, by the expected outcomes, and the new hypotheses the result suggests (one model call) | yes | the verdict |
 | **challenge** | the verdict's assumptions against the checklist and the trading principles; keeps it or reopens it with the test that would settle it (one model call) | yes | the challenge |
 
@@ -30,7 +30,7 @@ the verdict challenged, and adds what it learned to the list.** Standard practic
 Among the open hypotheses:
 1. **the aspect tested least** (counted by verdicts given in this campaign: an untested aspect first). This is the step
    back built in: a line that keeps failing moves the cycle to another aspect;
-2. then **the cheapest test**: `comparison`, then `change`, then `pipeline`;
+2. then **the cheapest test**: `comparison`, then `change`, then `rule` and `pipeline`;
 3. then the **oldest** (by id).
 A hypothesis reopened by its challenge is open again, with the redo its challenge named.
 
