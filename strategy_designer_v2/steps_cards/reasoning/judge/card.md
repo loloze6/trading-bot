@@ -138,8 +138,8 @@ Status: see `validation/reading.md`.
    holds one modifier. Proposed: `modifier` may be a list, the scales multiplied, the band the product of the bands?
    That multiplies the settings (3 × 3 = 9); a simpler rule is each modifier's band with the other at its setting
    (5 settings). Not built: no run asked for it yet.
-3. **The judge part** is from 2022 for every change: `change.md` says "unless the change's source names another
-   split", but the change file has no field for it. Proposed: an optional `"judge_from": "YYYY-MM-DD"`.
+3. ~~**The judge part** from 2022 for every change~~: done 2026-12-10, an optional `"judge_from": "YYYY-MM-DD"` in the
+   change file (used by the replay tool, whose rule may choose on 2022 and after).
 4. **`add` on the 5 final coins:** a candidate has records on the 19 common coins only (the held strategies have
    records on all 24); on the 5 others it does not trade. Said in the result (`candidate_coins`).
 5. **An equal return at the accepted fall** counts as not higher (strict), compared at 4 decimals (0.01 point a year).

@@ -7,7 +7,7 @@ A change file: {"kind": "add|modify|remove", "portfolio": path or null, "strateg
 It computes the portfolio without the change and with it at every setting of its band, in one frame (the file's coin
 and correlation factors kept; the size follows the new worst fall at the factors; the return at the accepted fall with
 every multiplier scaled by new size ÷ file size), and gives the verdict: `helps` only if every setting has a higher
-Calmar on all years and on the judge part (from 2022) and a worst fall at the factors not higher.
+return at the accepted fall on all years and on the judge part (from 2022, or the change's `judge_from`).
 
 Why this cannot leak: it reads finished records and daily closes; a modifier's scale of day d uses data known at day
 d-1's close (`modifiers.py`, each function's note; `test_judge.py`); add and remove change weights for the whole
@@ -110,12 +110,14 @@ def join_candidate(B, key):
 
 
 # ---- one setting ---------------------------------------------------------------------------------------------------
-def evaluate(B, w, K, pb):
-    """The measures of one portfolio (weights w, scales K) in the judge's frame."""
+def evaluate(B, w, K, pb, split=None):
+    """The measures of one portfolio (weights w, scales K) in the judge's frame; the judge part from `split`
+    (default pb.SPLIT, 2022-01-01)."""
+    split = pb.SPLIT if split is None else pd.Timestamp(split)
     m0 = B.m
     day = B.daily(w, K)
     f_all = B.factors_fall(w, K)
-    f_judge = B.factors_fall(w, K, pb.SPLIT)
+    f_judge = B.factors_fall(w, K, split)
     size = pb.ACCEPTED / (2 * f_all)
     B.m = m0 * (size / B.file["size"])
     try:
@@ -123,7 +125,7 @@ def evaluate(B, w, K, pb):
     finally:
         B.m = m0
     row = {"factors_fall": f_all, "factors_fall_judge": f_judge, "size": round(size, 4)}
-    for span, sel_d, sel_a in (("all", day, acc), ("judge", day[day.index >= pb.SPLIT], acc[acc.index >= pb.SPLIT])):
+    for span, sel_d, sel_a in (("all", day, acc), ("judge", day[day.index >= split], acc[acc.index >= split])):
         m = pb.measures(sel_d)
         row[f"calmar_{span}"] = m["calmar"]
         row[f"yearly_{span}"] = m["yearly"]
@@ -148,7 +150,7 @@ def judge(change):
     keys = list(w0)
     kind = change["kind"]
     res = {"change": dict(change), "frame": {"portfolio": str(B.portfolio), "account": ACCOUNT, "accepted_fall": pb.ACCEPTED,
-                                             "file_size": B.file["size"], "judge_from": str(pb.SPLIT.date())}}
+                                             "file_size": B.file["size"], "judge_from": change.get("judge_from") or str(pb.SPLIT.date())}}
     settings, rule = [None], "no setting: a band of one (change.md)"
     if kind == "modify":
         mod = change["modifier"]
@@ -184,17 +186,18 @@ def judge(change):
 
     held = (B.P != 0) & B.R.notna()
     t = time.time()
-    base = {"setting": "none", **evaluate(B, w0, None, pb)}
+    split = change.get("judge_from")
+    base = {"setting": "none", **evaluate(B, w0, None, pb, split)}
     res["seconds"]["none"] = round(time.time() - t, 1)
     rows = []
     for s in settings:
         t = time.time()
         if kind == "modify":
             K = spec["fn"](B, closes, s, targets)
-            r = {"setting": s, **evaluate(B, w0, K, pb)}
+            r = {"setting": s, **evaluate(B, w0, K, pb, split)}
             r["acts"] = share((K < 1) & held, held[keys])
         else:
-            r = {"setting": s, **evaluate(B, w_new, None, pb), "weights": {pb.short(k): round(v, 4) for k, v in w_new.items()}}
+            r = {"setting": s, **evaluate(B, w_new, None, pb, split), "weights": {pb.short(k): round(v, 4) for k, v in w_new.items()}}
             on = [k for k in (leaving if kind == "remove" else [cand]) if k in held.columns]
             r["acts"] = share(held[on], held[keys if kind == "remove" else [k for k in new_keys if k in held.columns]])
         r["helps"] = not row_helps(r, base)

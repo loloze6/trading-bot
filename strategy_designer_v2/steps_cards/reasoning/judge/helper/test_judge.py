@@ -64,7 +64,7 @@ def test_the_band_rule():
     assert md.band("share", 0.5) == [1 / 3, 1 / 2, 2 / 3]
     assert md.band("share", 1 / 3) == [1 / 3, 1 / 2]          # the scale's end: one neighbour
     assert md.band("share", 2 / 3) == [1 / 2, 2 / 3]
-    assert md.band("threshold", 2) == [1.3333, 2.0, 3.0]
+    assert md.band("threshold", 2) == [1.75, 2.0, 2.25]                 # change.md: a quarter of a standard deviation either side
     with pytest.raises(ValueError):
         md.band("share", 0.4)                                 # not on the scale
 

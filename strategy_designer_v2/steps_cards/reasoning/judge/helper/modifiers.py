@@ -156,7 +156,7 @@ MODIFIERS = {
 RULES = {
     "length": "a length: 2/3, 1 and 3/2 of the setting, rounded to whole days (change.md)",
     "share": "a share: the setting and one step either side on the scale 1/3, 1/2, 2/3 (change.md)",
-    "threshold": "a threshold: 2/3, 1 and 3/2 of the setting (not in change.md: used meanwhile, proposed in the card's Open)",
+    "threshold": "a threshold on a standardized measure: the setting and a quarter of a standard deviation either side (change.md)",
 }
 
 
@@ -171,5 +171,5 @@ def band(kind, setting):
         i = SHARES.index(f)
         return [float(x) for x in SHARES[max(i - 1, 0): i + 2]]
     if kind == "threshold":
-        return [round(setting * 2 / 3, 4), float(setting), round(setting * 3 / 2, 4)]
+        return [round(setting - 0.25, 4), float(setting), round(setting + 0.25, 4)]
     raise ValueError(kind)

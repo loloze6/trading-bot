@@ -6,7 +6,7 @@ verdict, challenges it, and chooses the next question. It changes nothing that t
 the operator. It runs **side by side** with the research loop until the operator's switches (topic 72).
 
 The notions are defined once, in `../common/`: `hypothesis.md` (A), `comparison.md` (B), `change.md` (C),
-`reasoning_cycle.md` (D), `information.md` (E), `trading_principles.md`. The live portfolio's arithmetic is one module,
+`reasoning_cycle.md` (D), `information.md` (E), `replay.md` (F), `trading_principles.md`. The live portfolio's arithmetic is one module,
 `../common/portfolio_book.py`.
 
 ## The functions and steps (one folder each, the layout of every step: `card.md`, `helper/`, `validation/`, `<campaign>_run/`)
@@ -20,11 +20,13 @@ The notions are defined once, in `../common/`: `hypothesis.md` (A), `comparison.
 | `read_test/` | D | the verdict by the expected outcomes, and the hypotheses the result suggests | one call | built 2026-12-10: exercise 6 of 6 verdicts, 2 of 3 expected children; 15 tests |
 | `challenge/` | D | the verdict against the checklist and the trading principles: kept or reopened | one call | built 2026-12-10: exercise 6 of 6 decisions; 16 tests |
 | `cycle/` | D | the campaign: chooses the next hypothesis, calls the steps, keeps the register and the report | no | built 2026-12-10: proof on stubs (order, choice rule, budget, resume); 11 tests |
+| `replay/` | F | runs one rule of the workflow again with one setting changed (step 5, admission, sizing, regime), side by side, and judges the portfolio it gives | no | frame built 2026-12-10; the four parts in build |
 
 ## The contracts (how the steps call each other; every helper runs on the pinned venv, `../common/pinned_environment.md`)
 ```
 VENV reasoning/comparison/helper/compare.py SPEC.json --out RESULT.json
 VENV reasoning/judge/helper/judge.py CHANGE.json --out RESULT.json
+VENV reasoning/replay/helper/replay.py SPEC.json --out RESULT.json
 VENV reasoning/information/helper/catalogue.py                      -> information/catalogue.md, catalogue.json
 VENV reasoning/diagnosis/helper/diagnose.py  --campaign C [--portfolio P] [--model M]
 VENV reasoning/plan_test/helper/plan_test.py --campaign C --hypothesis H [--model M]

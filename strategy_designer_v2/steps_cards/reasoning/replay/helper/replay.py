@@ -1,0 +1,112 @@
+"""replay (card: ../card.md; definition: common/replay.md, notion F): one part of the workflow run again with one
+setting changed, side by side with today's run, and the portfolio it gives judged by the judge's rule.
+
+    VENV_PYTHON reasoning/replay/helper/replay.py SPEC.json --out RESULT.json
+
+A spec: {"part": "step5|admission|sizing|regime", "portfolio": path or null, "setting": {...}, "band_on": a key of
+setting or null, "setting_kind": "length|share|threshold|none", "chosen_on": [start, end]}.
+
+A part is one module, parts/<part>.py, with one function:
+    replay(spec, settings) -> {"inputs": "built from" | "held only",
+                               "check": {"today_reproduced": bool, ...},
+                               "by_setting": {str(value): {"decisions": [{"strategy", "today", "replayed"}],
+                                                           "weights": {key: w} (optional),
+                                                           "coin_factors": {...}, "correlation_factor": x (optional)}}}
+This file only gives the band, calls the part, and judges each setting's portfolio in the judge's frame.
+
+Why this cannot leak: the part reads finished records; the replayed rule decides on `chosen_on`, and the judge part
+starts the day after it (`judge_from`).
+"""
+import argparse, importlib.util, json, sys, time
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+STEPS = HERE.parents[2]
+JUDGE = STEPS / "reasoning" / "judge" / "helper"
+for _p in (STEPS / "common", JUDGE, HERE):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+PARTS = ("step5", "admission", "sizing", "regime")
+
+
+def part_module(name):
+    if name not in PARTS:
+        raise SystemExit(f"replay: unknown part {name!r}; the parts: {', '.join(PARTS)}")
+    path = HERE / "parts" / f"{name}.py"
+    if not path.exists():
+        raise SystemExit(f"replay: the part {name} is not built yet ({path})")
+    spec = importlib.util.spec_from_file_location(f"replay_part_{name}", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def settings_of(spec):
+    """The band (change.md): the values of `band_on` judged; one value (the spec's) when its kind is none."""
+    import modifiers as md
+    kind, key = spec.get("setting_kind") or "none", spec.get("band_on")
+    if kind == "none" or not key:
+        return [None], "no band: a band of one (common/replay.md)"
+    return md.band(kind, spec["setting"][key]), md.RULES[kind]
+
+
+def judge_from(spec):
+    """The judge part's first day: the day after `chosen_on` ends (common/replay.md)."""
+    return str((pd.Timestamp(spec["chosen_on"][1]) + pd.Timedelta(days=1)).date())
+
+
+def judge_rows(spec, by_setting, settings):
+    """The judge's rows: none (today), then each setting's portfolio, in the judge's frame from judge_from."""
+    import judge as jg
+    import portfolio_book as pb
+    B = pb.Book(jg.ACCOUNT, spec.get("portfolio") or pb.LIVE)
+    split = judge_from(spec)
+    w0 = dict(B.weights)
+    base = {"setting": "none", **jg.evaluate(B, w0, None, pb, split)}
+    rows = []
+    for s in settings:
+        p = by_setting[str(s)]
+        if "coin_factors" in p or "correlation_factor" in p:
+            raise SystemExit("replay: a portfolio with new factors needs the sizing part's evaluation (not built yet)")
+        w = p.get("weights") or w0
+        r = {"setting": s, **jg.evaluate(B, w, None, pb, split), "weights": {pb.short(k): round(v, 4) for k, v in w.items()}}
+        r["helps"] = not jg.row_helps(r, base)
+        rows.append(r)
+    return [base] + rows, jg.verdict(rows, base)
+
+
+def run(spec):
+    t0 = time.time()
+    if pd.Timestamp(spec["chosen_on"][1]) >= pd.Timestamp.today().normalize():
+        return {"replay": spec, "verdict": "chosen on the judge part", "decided_by": "chosen_on reaches the last day"}
+    settings, rule = settings_of(spec)
+    out = part_module(spec["part"]).replay(spec, settings)
+    res = {"replay": spec, "band": {"settings": settings, "rule": rule}, "judge_from": judge_from(spec),
+           "inputs": out["inputs"], "check": out["check"], "by_setting": out["by_setting"]}
+    changed = any(d["today"] != d["replayed"] for p in out["by_setting"].values() for d in p.get("decisions", []))
+    if not changed and not any("coin_factors" in p for p in out["by_setting"].values()):
+        res["verdict"], res["decided_by"] = "no change", "the replayed rule decides the same for every input"
+    else:
+        res["judge"], (res["verdict"], res["decided_by"]) = judge_rows(spec, out["by_setting"], settings)
+    res["seconds"] = round(time.time() - t0, 1)
+    return res
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    a.add_argument("spec")
+    a.add_argument("--out", required=True)
+    x = a.parse_args()
+    res = run(json.loads(Path(x.spec).read_text()))
+    Path(x.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(x.out).write_text(json.dumps(res, indent=1, default=str) + "\n")
+    print(json.dumps({"verdict": res["verdict"], "decided_by": res["decided_by"], "seconds": res.get("seconds")}))
+
+
+if __name__ == "__main__":
+    import pinned
+    pinned.ensure()
+    main()

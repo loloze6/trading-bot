@@ -82,3 +82,7 @@ identical; only the verdicts below move.**
 | remove 018-05.b1 | 0.4896 / 0.2848 | helps | helps |
 | own_results, stretch, fast_vol, the candidate, H016 | lower at a setting at least | does not help | does not help |
 Both moves are by less than 0.1 point a year.
+
+**The threshold band brought in line with `change.md`** (2026-12-10): ± a quarter of a standard deviation (2: 1.75, 2,
+2.25), no longer ⅔ and 3⁄2 (1.33, 2, 3). stretch again: 1.75: 0.2945 / 0.1533; 2: 0.3576 / 0.1859; 2.25: 0.4006 /
+0.2104 (none 0.4672 / 0.2624): **does not help**, as before.
