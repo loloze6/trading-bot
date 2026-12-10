@@ -45,16 +45,22 @@ checked against.
 - **Order:** build the layer beside the workflow, each piece proven by reproducing the measures of 2026-12-09; run it
   side by side (its verdicts next to today's rules); then switch 1 first, proven by rebuilding the version both ways.
 
-## The build (the night of 2026-12-09)
-| Step | Proof | Status |
+## The build (the night of 2026-12-09 to 10): eight parallel sessions, each reviewed and merged into the working branch
+| Step | Proof (expected outcomes committed before each proof ran) | Result |
 |---|---|---|
-| Definitions A to E, principles, the layer's README | the operator's review | written |
-| `common/portfolio_book.py` (the live portfolio's arithmetic, promoted from the 2026-12-09 scripts) | reproduces the reference daily return on 3,864 days and the 21.38 % worst fall | done (`test_portfolio_book.py`, 2 passed) |
-| `comparison/` | reproduces the expiry test, the market regime table, the move kept, the worst falls | see its card |
-| `judge/` | reproduces keep the gain (helps), own results (a fit, by the band), removing 018-05 | see its card |
-| `information/` | its catalogue matches the data folder | see its card |
-| `diagnosis/`, `plan_test/`, `read_test/`, `challenge/` (the four agent steps) | exercises on the hypotheses and results of 2026-12-09, against what was concluded by hand | see their cards |
-| `cycle/` | a side-by-side campaign on the live portfolio, read against the sequence of 2026-12-09 | see its card |
+| Definitions A to E, principles, README | the operator's review | written; amended by 11 proposals of the builds (vocabulary, test kind `rule`, `rests_on`, the subject rule, bands of a threshold, the frame's lower bound) |
+| `common/portfolio_book.py` | the reference daily return (3,864 days) and the 21.38 % worst fall | reproduced exactly |
+| `comparison/` | the market regime check (12 of 12 conditions), the worst falls (same episode, shares within 1.5 to 2 points, cause named), expiry and move kept on the live 15 | met; 50 tests; 10 to 18 s a comparison |
+| `judge/` | keep the gain, own results, stretch, fast volatility, removing 018-05 | every reference exact; band verdicts: keep the gain helps (⅓ ½ ⅔), own results does not (40 fails), removing 018-05 helps; 11 tests |
+| `information/` | the catalogue against the folders | 136 files, 48 coins; funding on disk for 2 coins from 2023-11, read by none; no order book, on-chain or sentiment; other assets: no |
+| `diagnosis/` | 7 findings of 2026-12-09 expected | 5, 4 and 4 of 7 over three calls (every finding at least partly); 0 of 14 hypotheses untestable after the vocabulary |
+| `plan_test/` | the six hand-made tests of 2026-12-09 | 28 to 29 of 30 elements |
+| `read_test/` | six verdicts of 2026-12-09 | 6 of 6; 2 of 3 expected children |
+| `challenge/` | six decisions (three reopens, three keeps) | 6 of 6; the expected principle named 4 of 4 (3 of 4 after narrowing) |
+| `cycle/` | order, choice rule, budget, resume, pipeline and rule plans, on stubs | met; 11 tests |
+| the layer together | all tests in one process | 136 passed |
+| the first campaign | `../runs/REASONING_FIRST_CAMPAIGN_RUN.md` | see its reading |
+Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53, read_test 2.65, challenge 1.80).
 
 ## Limits (honest)
 - The operator's challenges are only partly standardizable: the checklist and the principles catch method errors and

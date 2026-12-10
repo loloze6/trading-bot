@@ -12,14 +12,14 @@ The notions are defined once, in `../common/`: `hypothesis.md` (A), `comparison.
 ## The functions and steps (one folder each, the layout of every step: `card.md`, `helper/`, `validation/`, `<campaign>_run/`)
 | Folder | Notion | What it does | AI | Status |
 |---|---|---|---|---|
-| `comparison/` | B | runs one comparison specification on the records | no | to build |
-| `judge/` | C | judges one change (add, modify, remove) on the portfolio, over its band | no | to build |
-| `information/` | E | the catalogue of what a strategy can read, by kind, coin and history | no | to build |
-| `diagnosis/` | D | the fixed diagnosis set of comparisons on a version, then the first hypotheses | one call | to build |
-| `plan_test/` | D | a hypothesis's test: a comparison, a change or a brief, and its expected outcomes | one call | to build |
-| `read_test/` | D | the verdict by the expected outcomes, and the hypotheses the result suggests | one call | to build |
-| `challenge/` | D | the verdict against the checklist and the trading principles: kept or reopened | one call | to build |
-| `cycle/` | D | the campaign: chooses the next hypothesis, calls the steps, keeps the register and the report | no | to build |
+| `comparison/` | B | runs one comparison specification on the records | no | built and proven 2026-12-10: reproduces the market regime check and the worst falls; 50 tests |
+| `judge/` | C | judges one change (add, modify, remove) on the portfolio, over its band | no | built and proven 2026-12-10: reproduces every protection of 2026-12-09 exactly; verdicts over the band; 11 tests |
+| `information/` | E | the catalogue of what a strategy can read, by kind, coin and history | no | built 2026-12-10: catalogue of 136 files, 48 coins; 3 tests |
+| `diagnosis/` | D | the fixed diagnosis set of comparisons on a version, then the first hypotheses | one call | built 2026-12-10: 12 comparisons on the live portfolio (2 min 46 s); exercise 4 to 5 of 7 findings; 8 tests |
+| `plan_test/` | D | a hypothesis's test: a comparison, a change or a brief, and its expected outcomes | one call | built 2026-12-10: exercise 28 to 29 of 30; 20 tests |
+| `read_test/` | D | the verdict by the expected outcomes, and the hypotheses the result suggests | one call | built 2026-12-10: exercise 6 of 6 verdicts, 2 of 3 expected children; 15 tests |
+| `challenge/` | D | the verdict against the checklist and the trading principles: kept or reopened | one call | built 2026-12-10: exercise 6 of 6 decisions; 16 tests |
+| `cycle/` | D | the campaign: chooses the next hypothesis, calls the steps, keeps the register and the report | no | built 2026-12-10: proof on stubs (order, choice rule, budget, resume); 11 tests |
 
 ## The contracts (how the steps call each other; every helper runs on the pinned venv, `../common/pinned_environment.md`)
 ```
