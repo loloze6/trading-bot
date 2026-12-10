@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H019",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "short",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the cells with market = down, period from 2022-01-01, sides = short. Three conditions must all hold. (a) In the cells strategy = 032-01 and strategy = 074-01.b1.d2, the difference (mean realised return per trade minus random entry) is not above 0 at p under 0.05. This means each difference is at or below 0, or its clustered t gives p of 0.05 or more. (b) The position-days counted behind these two cells, summed, are more than 50% of the position-days behind all strategy cells of market = down. (c) The position-days behind strategy = 026-03 and strategy = 026-04, summed, are under 15% of that same total.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read the cells with market = down, period from 2022-01-01, sides = short. At least one of two conditions holds. (a) In strategy = 032-01 or in strategy = 074-01.b1.d2, the difference (mean per trade minus random entry) is above 0 with p under 0.05. (b) The position-days behind strategy = 026-03 and strategy = 026-04, summed, are 15% or more of the position-days behind all strategy cells of market = down.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. This happens when 032-01 and 074-01.b1.d2 show no edge over random entry and the 026 shorts hold under 15% of down-window short position-days, but 032-01 and 074-01.b1.d2 together hold 50% or less of them.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative differ on two quantities, both read in down windows from 2022. The first is whether the trades of 032-01 short and 074-01.b1.d2 short earn more per trade than a random entry with the same coin, side, window and bars held. The second is how the short position-days are shared between these two strategies and the 026 shorts. One trades comparison measures both. It filters to short trades from 2022-01-01, splits by market and strategy, and sets each trade against a random-entry baseline, so the 'no further than random' claim is read cell by cell with a clustered t. The cell counts give the position-day shares. This is the cheapest test: it reads existing trade records and prices, runs no backtest, and has no threshold or group to choose, so parts = all.",
+  "cost": 0.0898,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "4d147e37d088",
+    "seconds": 19.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}

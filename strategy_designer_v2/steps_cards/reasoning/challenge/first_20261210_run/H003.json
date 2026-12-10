@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H003",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: The short-down cell has 7 members, 5123 trades and 751 clusters, and gives +0.214 with t 0.86. The long-down cell has 13 members, 11903 trades and 931 clusters, and gives −0.078 with t −0.50. The pooled short mean weights members by trades. Read member by member, the short cell still does not carry the claim: 4 of 7 are above random and 3 are below. Only 3 of 7 are above 0.3 (011-01 +0.32, 026-03 +0.97, 026-04 +3.01). One member stands on 4 trades (031-01 short, −1.00). The two largest books sit at random: 032-01 at +0.04 on 2066 trades and 074-01 at −0.01 on 1910 trades. A sign test across 7 members cannot reach p under 0.05 at 4 of 7 (P6).",
+  "period": "ok: Nothing is chosen. The plan reads all data from 2022-01-01 with parts 'all'. The fade 'since 2022' is untested because there is no pre-2022 cell, as the reading says. That limits the statement's word 'still'. It does not change the from-2022 cells that decide E2.",
+  "baseline": "ok: Each trade is set against a random entry on the same coin, side, window and bars held, with seed 0 (P7). There are 11903 and 5123 baseline trades, matched to the trade counts.",
+  "setting": "not applicable: This is a comparison with no setting. No threshold was tuned. The 0.3 margin was fixed in the plan before reading.",
+  "lookahead": "ok: The 'market' split labels a window by its holding return, so the label is known only after the fact. But it is a split of the reading, not a decision a strategy makes. Trades and their random counterparts share the same window, so the hindsight label cannot favour either side of the difference.",
+  "frame": "ok: best_gain measures how far an entry reaches, not what the trade keeps. That fits a statement that blames when the long rules enter. No portfolio size is involved.",
+  "aspect": "ok: The hypothesis names 'judge', but its statement blames the trades' entry rule, which is 'execution' (entry, exit, holding). The test reads the entry, which is what the statement names, so the rejection follows for the entry claim. The label is wrong, but correcting it would not change the verdict."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "The rejection rests on the short-down cell. It is +0.214 with t 0.86 on 751 clusters, and only 4 of 7 members are above random; the two largest books, 032-01 and 074-01, sit at random. The plan's E2 was fixed beforehand and is clearly met. Neither a member-level sign test nor a re-weighting plausibly lifts shorts above 0.3 with p under 0.05. The missing pre-2022 cell and the 'judge' label are limits or a new question, not a test that would turn this verdict around.",
+ "cost": 0.158431,
+ "model": "claude-opus-5-5",
+ "seconds": 25.2,
+ "fixed": [],
+ "at": "2026-12-10T00:59:45Z"
+}

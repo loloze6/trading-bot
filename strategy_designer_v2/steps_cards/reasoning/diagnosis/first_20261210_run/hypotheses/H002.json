@@ -1,0 +1,17 @@
+{
+ "id": "H002",
+ "parent": null,
+ "aspect": "market",
+ "statement": "Price trends in falling windows stopped persisting after 2022 because falls now come as short liquidation bursts followed by rebounds, so the trend effect the strategies capture in down markets faded for every coin and is not specific to our rules.",
+ "if_true": "Trades, measure best close reached, split by year and market up/down, filtered on old coins, against a random entry: in down windows the difference is at or below zero in at least 4 of the 5 years 2022 to 2026, for long and short trades alike.",
+ "if_false": "Same comparison: in down windows the difference stays positive in at least 3 of the 5 years 2022 to 2026, or stays positive for short trades, so the persistence did not fade market-wide.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_best_gain: down before difference 0.824, t 2.978",
+  "trades_vs_random_best_gain: down from difference 0.009887",
+  "market_period_strategies_old_coins: 13 of 15 strategies lower in down windows from 2022",
+  "market_period_portfolio: down from mean per day 2.118e-05 against 0.0006077 before"
+ ]
+}

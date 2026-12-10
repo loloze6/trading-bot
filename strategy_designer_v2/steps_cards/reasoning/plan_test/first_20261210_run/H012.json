@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H012",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market_regime",
+      "coin_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Both conditions must hold. (1) Per cell, the deficit is the mean realised return per long trade minus the random-entry mean. Each disagreement cell is one where the market_regime trend is down and the coin_regime trend is up, or the market_regime trend is down and the coin_regime trend is sideways or choppy, pooled over the agitation element. In both such cells the deficit is negative and more negative than in the cell where the market_regime trend is down and the coin_regime trend is down. (2) The most negative deficit of all cells is in one of these two disagreement cells, and at least one of them has a difference p value, clustered by day, under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In both cells 'market_regime trend down, coin_regime trend up' and 'market_regime trend down, coin_regime trend sideways or choppy', the deficit (trade mean minus random-entry mean) is not more negative than in the cell 'market_regime trend down, coin_regime trend down': it is equal, higher or positive.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. This covers three cases: only one disagreement cell is more negative than the both-down cell; neither disagreement cell has a p value under 0.05; or another cell holds the most negative deficit.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: how far long trades fall short of a random entry with the same coin, side, window and bars held, compared across two kinds of day. On the first kind, the market's trend is falling while the coin's own trend still reads up or sideways. On the second, both are falling. The hypothesis predicts the larger shortfall where the coin's own chart hides the market's fall. The alternative predicts it is no larger there than where both fall. Splitting by both regimes, read at the previous close, holds the market's fall constant across these cells, so only the coin's own reading differs. The existing trades and prices hold every number and nothing is chosen, so a comparison on long trades from 2022 is the cheapest test. The 'since 2022' part of the claim (before against after) would need a separate other_part reading, and only if this test supports the hypothesis.",
+  "cost": 0.163,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "d298f2a7d394",
+    "seconds": 27.0,
+    "attempts": 2,
+    "fixed": []
+  }
+}

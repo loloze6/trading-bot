@@ -1,0 +1,16 @@
+{
+ "id": "H009",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "Since 2022 the market regime label 'rising' is reached only after a run is mostly spent, so days labelled rising are on average tops (holding loses there), and strategies that lean long in those labels buy late.",
+ "if_true": "Strategies, measure Sharpe, split by the market's regime and period (before / from 2022), sign test across strategies: in 'rising agitated' and 'rising calm' at least 10 of 15 strategies have a lower Sharpe from 2022, and holding's mean per day there is negative.",
+ "if_false": "Same comparison: fewer than 8 of 15 strategies weaken in rising labels from 2022, so the label is not the source of the rising-day losses.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_regime: rising agitated from portfolio -0.0002065, holding -0.002755",
+  "market_regime: rising calm from portfolio -0.0002772, holding -0.001111",
+  "market_regime: rising agitated before portfolio 0.001951"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H002",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "market",
+      "side"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In cell market = down, side = long, and in cell market = down, side = short (trades from 2022-01-01, old coins), the mean best_gain minus the random entry's mean best_gain is at or below 0 in both cells.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In cell market = down, side = short, or in cell market = down, side = long, the mean best_gain minus the random entry's mean best_gain is above 0 with a difference p value under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met: at least one down-market cell has a positive difference, and no down-market cell is positive with p under 0.05.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: from 2022, in down windows, how far trades run in their direction (best close reached) compared with a random entry on the same coin, side, window and bars held. The test splits by side because the alternative says persistence held for shorts. The filter keeps old coins, which is what the author's design does. The existing trade and price records hold this quantity and nothing is selected, so a comparison on all parts is the cheapest test. The split limit of two drops the author's year-by-year count. If E3 is met, a second comparison is needed to settle it: split by year and market, once for each side, which shows whether the result rests on one year's episode.",
+  "cost": 0.0893,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "9a66a557cf3a",
+    "seconds": 21.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+ "hypothesis": "H002",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the down/short cell holds only 7 members. Its +0.176 rests on 026-04 short (+2.90, 199 trades) and 026-03 short (+0.90, 275 trades). The two largest short members are level with random: 032 at −0.024 on 1,942 trades and 074 at −0.026 on 1,781. The down/long cell has 7 of 13 members positive, yet its pooled figure is −0.053, pulled down by 018-05 (−0.77) and 032 long (−0.70). There is no year split, so we cannot tell whether one episode carries either cell (P6).",
+  "period": "ok: nothing is selected (parts all). The window from 2022-01-01 is the period the hypothesis itself names.",
+  "baseline": "ok: each trade is set against a random entry on the same coin, side, window and bars held (P7). The before-2022 comparison sits only in rests_on (down before +0.824, t 2.98; from +0.0099). This test has no before cell.",
+  "setting": "not applicable: no setting is involved. The random entry runs at a single seed (0).",
+  "lookahead": "ok: the market split labels windows by their holding return. Both trades and baseline share that label, and the reading is descriptive. 298 trades lack a price bar.",
+  "frame": "ok: best_gain is a per-trade measure, and no size is rescaled.",
+  "aspect": "at risk: the hypothesis's if_true and if_false are counts of the 5 years 2022 to 2026 ('at or below zero in at least 4 of the 5 years', 'positive in at least 3 of the 5 years'). The plan dropped the year split, so the condition the hypothesis names was never read. The plan's own why says E3 calls for 'split by year and market, once for each side'."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "Both down cells are pooled over 2022 to 2026. The short gain sits on 2 of 7 members, so a year split is needed to show whether the result is one episode or a pattern across years, which is the count the hypothesis's outcomes are written in."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "best_gain",
+   "split": [
+    "year",
+    "market"
+   ],
+   "filter": {
+    "coins": "old",
+    "sides": "short"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "In market = down, the difference (trades minus random entry) is above 0 in at least 3 of the 5 years 2022 to 2026: the persistence did not fade for shorts, so the verdict becomes rejected (the hypothesis's if_false).",
+   "In market = down, the difference is above 0 in exactly 2 of the 5 years: the verdict stays open.",
+   "In market = down, the difference is at or below 0 in at least 4 of the 5 years: the verdict moves toward supported, pending the same reading with sides long."
+  ]
+ },
+ "why": "The verdict is open because the pooled down/short difference (+0.176, t 0.71) is positive but not significant. The plan dropped the year-by-year count that the hypothesis's own if_true and if_false are written in. One comparison split by year and market on short trades, from existing records, would plausibly turn the verdict into rejected (positive in 3 or more of the 5 years) or move it toward supported. That is why the aspect and sample items carry a reopen (P6).",
+ "cost": 0.17054,
+ "model": "claude-opus-5-5",
+ "seconds": 31.0,
+ "fixed": [],
+ "at": "2026-12-10T00:58:22Z"
+}

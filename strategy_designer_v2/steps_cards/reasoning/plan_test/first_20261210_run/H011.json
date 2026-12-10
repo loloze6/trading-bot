@@ -1,0 +1,58 @@
+{
+  "hypothesis": "H011",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "sharpe",
+    "split": [
+      "strategy",
+      "period"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": {
+      "choose": [
+        "2016-01-01",
+        "2017-12-31"
+      ],
+      "judge": [
+        "2018-01-01",
+        "2021-12-31"
+      ]
+    },
+    "period_split": "2018-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the difference (strategy Sharpe minus holding Sharpe) in each strategy's two cells: period = before 2018-01-01 and period = from 2018-01-01 (to 2021-12-31). Count only strategies with days in both cells (N, nominally 15). The hypothesis is supported if two conditions both hold. First, at least 8 of 15 strategies (at least 8/15 of N if N differs) have a difference above 0 in the before cell and at or below 0 in the from cell. Second, the sign test of the from cell lower than the before cell across strategies gives p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "At least 10 of 15 strategies (at least 10/15 of N if N differs) have a difference above 0 in the cell period = from 2018-01-01 (to 2021-12-31).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result meeting neither E1 nor E2. This includes at least 8 of 15 turning from positive to at or below 0 with a sign test p of 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative differ on one quantity: each strategy's Sharpe edge over holding in 2018-2021 compared with its edge in the 2016-2017 bubble. If ideas were picked for the bubble era, the edge is positive before 2018 and gone after; if they generalise, it stays positive. The subject is strategies, because the claim is about what the research picked, so the strategies are the independent cases and are counted with a sign test. The parts limit the reading to the choose years, before 2022, and split them at 2018, so the judge years stay unused. This is the cheapest test: it reads the existing daily records against holding the same coins, with no rerun. The extra p-value condition in E1 makes sure that a count of 8 out of 15, which can happen by chance, does not settle the question alone.",
+  "cost": 0.0891,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "b25181f41059",
+    "seconds": 19.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

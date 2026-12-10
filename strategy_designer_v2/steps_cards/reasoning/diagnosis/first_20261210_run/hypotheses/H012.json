@@ -1,0 +1,16 @@
+{
+ "id": "H012",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Strategies read only their own coin, but since 2022 falls are driven by the whole market (BTC-led liquidations), so a long rule on a coin whose own chart still looks fine cannot see the fall coming.",
+ "if_true": "Long trades, measure return, split by the market's regime and the coin's regime, filtered on period from 2022, against a random entry: the deficit against random is largest where the market's regime is falling while the coin's regime is rising or choppy.",
+ "if_false": "Same comparison: the deficit against random is no larger where market and coin regimes disagree than where both are falling, so the missing market information is not the cause.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_portfolio: down from 2.118e-05 against holding -0.002502",
+  "trades_vs_random_kept: down from difference -0.4642",
+  "market_period_strategies_old_coins: down 018-05.b1 -1.125 from"
+ ]
+}

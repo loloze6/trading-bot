@@ -29,10 +29,10 @@ Every hypothesis blames exactly one aspect. The list is complete and fixed (CLAU
 | **regime** | how a period's kind is labelled | "no regime holds the portfolio's drawdown" |
 | **ideas** | the briefs and the ideas written from them | "the ideas are textbook patterns, crowded" |
 | **test** | step 5: whether an idea is real | "regime-limited ideas rarely get a fair chance" |
-| **judge** | what decides entry, change or exit (`change.md`) | "a strategy that cuts falls is refused for not paying alone" |
+| **judge** | what decides whether a strategy enters, changes or leaves the portfolio (`change.md`); not a trade's entry, which is execution | "a strategy that cuts falls is refused for not paying alone" |
 | **portfolio** | which strategies are held, their weights | "one held strategy expired" |
 | **sizing** | how a forecast becomes money at work (`sizing.md`) | "the sizing scales a calmer portfolio back up" |
-| **execution** | what a strategy does with a move: entry, exit, holding, costs | "the strategies give back the move" |
+| **execution** | what a strategy does with a move: a trade's entry, its exit, its holding, its costs | "the strategies give back the move" |
 
 ## The fields (three lines each)
 - **`id`**: `H` and three digits, in its campaign (`H001`); a child's id is its own number, with `parent` naming the

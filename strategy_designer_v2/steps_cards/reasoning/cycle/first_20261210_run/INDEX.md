@@ -1,0 +1,12 @@
+# Campaign first_20261210: one line per turn
+
+| Turn | Test | Aspect | Kind | What happened | USD |
+|---|---|---|---|---|---|
+| 1 | H001 | execution | comparison | supported, reopen | 0.84 |
+| 2 | H002 | market | comparison | open, reopen | 0.41 |
+| 3 | H003 | judge | comparison | rejected, keep | 0.39 |
+| 4 | H004 | portfolio | rule | awaiting the operator | 0.09 |
+| 5 | H009 | regime | comparison | rejected, reopen | 0.63 |
+| 6 | H011 | data drawn | comparison | rejected, keep | 0.39 |
+| 7 | H012 | information | comparison | open, keep | 1.71 |
+| 8 | H019 | portfolio | comparison | supported, keep | 0.39 |

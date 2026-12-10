@@ -1,0 +1,54 @@
+{
+ "hypothesis": "H009",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the rejection rests on one cell. E2(2) is met only by choppy agitated, at 13 lower against the rising cells' 12, a one-strategy margin. That cell has 5 episodes and 87 days from 2022, with 93 baseline days (P6). The 15 strategies share coins, as the reading itself says, so they are not 15 independent cases.",
+  "period": "ok: the split date 2022-01-01 is the hypothesis's own. The from-2022 rising cells inspired the hypothesis (rests_on), but that would bias toward support, not toward this rejection.",
+  "baseline": "ok: each strategy's before-2022 Sharpe in the same label is the baseline (other_part). The non-rising cells, read in the same run, serve as a control against a general post-2022 weakening (P7).",
+  "setting": "ok: the comparison tunes no setting. There is one split date and one labelling. No result in the files points to a different date.",
+  "lookahead": "ok: market_regime is taken from regime.py on the equal-weight index at the previous close.",
+  "frame": "ok: each strategy's Sharpe is read on its own daily return in the portfolio, with no rescaling. That is the strategy level the statement names.",
+  "aspect": "at risk: the statement blames the rising label for strategies 'that lean long in those labels buy late'. The test read all sides (filter sides 'all'). A choppy-agitated weakening driven by shorts or by other mechanics can beat the rising cells by one strategy and reject a claim that is about long exposure."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The rejection turns on 13 versus 12 strategies in choppy agitated, a cell of 5 episodes and 87 days from 2022, so one episode's mechanics can decide it."
+  },
+  {
+   "principle": "P7",
+   "why": "The control cells must be compared on the exposure the statement names (long), otherwise the 'what would have happened otherwise' mixes in short-side weakening the hypothesis does not claim."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "sharpe",
+   "split": [
+    "market_regime"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "long"
+   },
+   "baseline": "other_part",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses (supported): in both market_regime = rising agitated and rising calm, at least 12 strategies with long days have a lower long-side Sharpe from 2022-01-01, each with a two-sided sign-test p under 0.05. Every non-rising cell has at least 3 fewer lower than the smaller rising count.",
+   "Confirms (rejected): some non-rising cell (choppy agitated or falling agitated) has at least as many strategies lower as the larger rising count, or a rising cell has at most 7 lower.",
+   "Open: anything else, such as rising cells at 8 to 11 lower, a p of 0.05 or above in a rising cell, or non-rising cells 1 or 2 below the rising counts."
+  ]
+ },
+ "why": "Both rising cells met their own bar (12 of 15, p 0.035). The rejection comes only from choppy agitated reaching 13, one strategy more, on 5 episodes and 87 days, with all sides read while the statement is about long exposure. Re-reading the same comparison on the long side only could plausibly drop the agitated non-rising cells below the rising ones and turn the verdict to supported. Dropping the rising-label line, and pivoting to agitation (H021, H022), should wait for that reading.",
+ "cost": 0.228561,
+ "model": "claude-opus-5-5",
+ "seconds": 32.6,
+ "fixed": [],
+ "at": "2026-12-10T01:01:54Z"
+}

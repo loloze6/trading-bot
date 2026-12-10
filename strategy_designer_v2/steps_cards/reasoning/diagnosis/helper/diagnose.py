@@ -300,7 +300,7 @@ def main(argv=None, call=None):
         ask = (request + "\n\nYour previous answer could not be read: it held no JSON object with a list "
                "\"hypotheses\" of objects. Answer again with that JSON object only.")
     write_atomic(run / "answer.txt", answer)
-    record = {"model": a.model, "prompt_sha256": sha, "calls": len(calls), "cost_usd": round(cost, 4),
+    record = {"model": a.model, "prompt_sha256": sha, "calls": len(calls), "cost": round(cost, 4),
               "cost_per_call": calls, "seconds": round(time.time() - t0, 1),
               "catalogue": str(catalogue_path.relative_to(ROOT)), "tested_pasted": len(tested)}
     if hs is None:

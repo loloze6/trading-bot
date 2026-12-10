@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H001",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "kept",
+    "split": [
+      "market",
+      "bars_held"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Let the deficit of a cell be the random entry's mean share kept minus the trades' mean share kept. Let D6 be the deficit in cell market = down, bars_held = 6 or more. Let D12 be the deficit of cells market = down, bars_held = 1 and bars_held = 2 pooled, weighted by their trade counts. E1 is met when D6 > 0, the clustered-t p of the difference in cell market = down, bars_held = 6 or more is under 0.05, and D6 >= 2 x max(D12, 0).",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "D6 <= D12, with D6 and D12 as defined in E1 (market = down cells).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. This covers two cases: D6 > D12 but D6 < 2 x max(D12, 0), or D6 > D12 but the p in cell market = down, bars_held = 6 or more is 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative differ on one quantity: in down windows from 2022, the shortfall in share kept against a random entry, for long trades held 6 or more bars against trades held 1 or 2 bars. The random entry has the same coin, side, window and bars held, so it fixes the move each trade lived through. If holding through the rebounds-then-breaks causes the loss, the shortfall grows with time held. If the entry or the move causes it, the shortfall stays flat. Every needed value is in the comparison's lists (kept, market, bars_held, long, from 2022, random_entry), so it reads the existing trades with no backtest. Nothing is selected, so parts are all. The up-window cells are shown only as context.",
+  "cost": 0.1319,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "b17ccf483cf5",
+    "seconds": 14.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

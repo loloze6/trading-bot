@@ -1,0 +1,17 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "Weights follow crowding (1 / count in the regime-side) not the strategies' recent edge, so 001-01.a1.c1, whose down-window Sharpe turned deeply negative from 2022, keeps a full weight that drags the portfolio's recent years.",
+ "if_true": "Portfolio with and without 001-01.a1.c1, judged from 2022 on: the portfolio without it has a higher Calmar at the accepted fall (by at least 0.1) and a shallower fall 1.",
+ "if_false": "Portfolio without 001-01.a1.c1: Calmar from 2022 equal or lower, because its up-window gains (Sharpe 2.603 from 2022) outweigh its down-window losses.",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: down 001-01.a1.c1 -1.809 from against 0.1656 before",
+  "market_period_strategies: up 001-01.a1.c1 2.603 from",
+  "falls_by_strategy: fall 1 001-01.a1.c1 share of losses 0.2452 against positions 0.1203",
+  "by_year: 2025 measure -0.004599"
+ ]
+}

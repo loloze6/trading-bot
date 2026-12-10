@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H003",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "side",
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Cell side = short, market = down: the mean difference (trades' best_gain minus random entry's) is above 0.3, in best_gain's unit, with p under 0.05. Cell side = long, market = down: it is not significantly above zero (difference at or below 0, or p at or above 0.05).",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Either of these holds. Cell side = short, market = down: the difference is not significantly above zero (difference at or below 0, or p at or above 0.05). Or cell side = long, market = down: the difference is above 0 with p under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Cell side = short, market = down: the difference is above 0 with p under 0.05 but at or below 0.3. Cell side = long, market = down: it is not significantly above zero (difference at or below 0, or p at or above 0.05).",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes agree that long entries in down windows since 2022 are at or below random. They part only on short entries in the same windows. If shorts still beat a random entry by more than 0.3, the market still offers moves that an entry can catch, and the long entry rule is singularly at fault. If shorts also sit at random, the market is at fault (the fade), not the long rule. Reading the trades' best close against a random entry on the same coin, side, window and holding length isolates entry skill, which is what the statement blames. These records already exist, so a comparison is the cheapest test. Nothing in the test is chosen, so it reads all the data from 2022 without choose and judge parts.",
+  "cost": 0.0763,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "53d658b40c0a",
+    "seconds": 13.9,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "H015",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "074-01.b1.d2, a short strategy, loses in up windows from 2022 and its trades reach less than random there, yet it stays admitted because 'not shown to lose' is judged on the whole history where its earlier results mask the recent ones.",
+ "if_true": "Portfolio with and without 074-01.b1.d2, judged from 2022: without it the Sharpe from 2022 is higher and the Calmar at least equal.",
+ "if_false": "Without 074-01.b1.d2 the portfolio's Sharpe from 2022 is equal or lower, because its down-window result (Sharpe 0.3963) hedges the long strategies.",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: up 074-01.b1.d2 -1.392 from against 0.03502 before",
+  "trades_vs_random_best_gain: 074-01.b1.d2 short up from -0.08278",
+  "market_period_strategies: down 074-01.b1.d2 0.3963 from"
+ ]
+}

@@ -1,0 +1,25 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk. The down 6+ cell has 2791 trades and 640 day clusters, but only 6 strategies. 018-05.b1 holds 1818 of the 2791 trades. 5 of 6 strategies are below random. A two-sided sign test on 5 of 6 gives p about 0.22, not under 0.05. 001-01.a1.c1 goes the other way (+0.56). Clusters are days, not episodes or windows. The files do not say how many down windows from 2022 carry the cell (P6).",
+  "period": "ok, with a limit. The 2022-01-01 split comes from the diagnosis that wrote the hypothesis ('down from difference -0.4642', 'down before 0.534'), and it is read on the same years. But the claim is stated only for since 2022, and the bars_held split was not chosen on the result.",
+  "baseline": "ok. random_entry uses the same coin, side, window and bars held, so the trade's move is fixed (P7). Limit: the random trade is held the same number of bars, so the deficit mixes entry timing with exit timing.",
+  "setting": "at risk. The 'holding' reading rests on one grouping: 1-bar and 2-bar trades pooled into D12. The 1-bar trades beat random (+0.50) and the 2-bar trades fall short (-2.21). Against 2-bar trades alone, D6 = 1.02 is below D2 = 2.21. The reading admits the deficit 'does not rise steadily with time held' (P5).",
+  "lookahead": "ok, with a limit. The market up/down split uses the window's whole holding return. That is hindsight. It is fine for a description, but a fix cannot condition on it (P8).",
+  "frame": "ok. The measure is the share kept per trade, at the trade level. It shows no effect on the portfolio's Calmar or its worst fall at the factors. Any exit component must still pass the judge (P3, P4).",
+  "aspect": "at risk. The test cells disagree with their own member rows. Trade-weighting the rows gives -0.50 for down 6+ (test -1.02) and -6.62 for down 1 bar (test +0.50). With the row values, D12 would be large and positive, and E2 (D6 <= D12) would be met. That would reject the execution claim. The reading itself flags that 'the aggregation should be checked'."},
+ "principles": [
+  {"principle": "P6", "why": "The support rests on 6 strategies, one holding 65% of the trades, with day clusters counted as cases; a count across strategies shows 5 of 6, which is not significant."},
+  {"principle": "P9", "why": "The team would build an exit component on a cell mean that the files show to conflict with its own member rows, built from a ratio with extreme values (-47.27, -80.17), so the assumption must be tested before it is acted on."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "trades", "portfolio": null, "measure": "kept", "split": ["market", "bars_held"],
+           "filter": {"coins": "all", "sides": "long", "period": "from"},
+           "baseline": "random_entry", "parts": "all", "period_split": "2022-01-01",
+           "test": "sign_across", "seed": 0},
+  "expected": [
+   "Reverses: in cell market = down, bars_held = 6 or more, the sign test across strategies (trades below random against above) has p of 0.05 or more, or the share of strategies below random there is no higher than in the cells market = down, bars_held = 1 and 2 pooled: the verdict goes to open (E3) or rejected (E2).",
+   "Confirms: in cell market = down, bars_held = 6 or more, all 6 strategies are below random (p under 0.05), and in cells market = down, bars_held = 1 and 2 pooled, at most half the strategies are below random: supported stands.",
+   "Otherwise: open."]},
+ "why": "The verdict is reopened. E1 is met only on test-cell means that the member rows contradict (down 1 bar: +0.50 in the test against -6.62 trade-weighted), and with the row values E2 would hold. The support rests on 6 strategies, one of which holds 1818 of 2791 trades. A sign test across strategies on the same records removes the ratio-mean aggregation; with 5 of 6 below random, it would plausibly turn the verdict from supported to open before an exit component is built."}
+```

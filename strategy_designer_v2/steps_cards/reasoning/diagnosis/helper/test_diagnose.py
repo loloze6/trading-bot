@@ -118,7 +118,7 @@ def test_main_with_given_facts(tmp_path, monkeypatch):
     run = tmp_path / "t_run"
     assert len(out) == 8 and len(list((run / "hypotheses").glob("H*.json"))) == 8
     rec = json.loads((run / "call.json").read_text())
-    assert rec["calls"] == 2 and rec["cost_usd"] == 0.5 and rec["aspects_count"] == 8 and rec["within_8_to_15"]
+    assert rec["calls"] == 2 and rec["cost"] == 0.5 and rec["aspects_count"] == 8 and rec["within_8_to_15"]
     assert "could not be read" in seen[1] and "| 2022 | +3.1 % |" in seen[0] and "Example" not in seen[0]
     assert (run / "facts.md").read_text().startswith("# facts")
 

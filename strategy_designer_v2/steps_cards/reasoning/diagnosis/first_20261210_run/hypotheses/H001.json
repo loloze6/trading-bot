@@ -1,0 +1,17 @@
+{
+ "id": "H001",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "Since 2022 the exits of the long strategies hold through the sharp rebounds-then-breaks of falling windows, so trades give back the move they reach: in down windows from 2022 the share kept fell below a random entry while the best gain reached stayed level with it.",
+ "if_true": "Trades, measure share of best close kept, split by market up/down and bars held, filtered on long trades and period from 2022, against a random entry: in down windows the deficit against random is at least twice as large for trades held 6 or more bars as for trades held 1 or 2 bars.",
+ "if_false": "Same comparison: in down windows from 2022 the deficit against random in share kept is no larger for trades held 6 or more bars than for trades held 1 or 2 bars, so the loss comes from the entry or the move, not the holding.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: down from difference -0.4642, t -3.553",
+  "trades_vs_random_kept: down before difference 0.534",
+  "trades_vs_random_best_gain: down from difference 0.009887, t 0.0846",
+  "trades_vs_random_kept: 001-01.a1.c1 long down from -0.5635 against random -0.2624"
+ ]
+}

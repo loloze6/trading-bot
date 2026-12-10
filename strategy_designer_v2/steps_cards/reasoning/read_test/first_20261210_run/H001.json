@@ -1,0 +1,11 @@
+{
+ "hypothesis": "H001",
+ "verdict": "supported",
+ "outcome_met": "E1",
+ "reading": "Deficit = random − trades = −difference. E1 met: D6 = 1.024 > 0; clustered t −2.2466 on 640 clusters gives p ≈ 0.025 < 0.05; D12 = (6004×(−0.5035) + 1923×2.2109)/7927 = 0.155, and 1.024 ≥ 2×0.155 = 0.310. E2 not met: D6 1.024 > D12 0.155. E3 not met, because E1 is met.\n\nWhat the result shows: in down windows from 2022, long trades held 6 or more bars (2791 trades, 6 strategies, 640 clusters) keep 1.02 less of their best close than a random entry. 5 of 6 strategies fall below random there. Trades of 1 to 2 bars barely fall below it.\n\nWhat it does not show:\n- The deficit does not rise steadily with time held. 2-bar trades have the largest deficit (2.21, t −6.95), and 3–5 bar trades sit at 1.01.\n- The 2-bar and 3–5 bar deficits are the same in up windows (2.20 and 1.07). Only the 6+ bar cell turns with the market: +2.13 in up windows against −1.02 in down windows.\n- 018-05.b1 holds 1818 of the 2791 trades. 001-01.a1.c1 is an exception: its long-held down trades keep 0.56 more than random, and its down-window shortfall sits in its 1-bar trades (−47.27).\n- The member rows do not match the test cells. Trade-weighting the rows gives −0.50 for down 6+ (test −1.02), −6.62 for down 1 bar (test +0.50) and −0.06 for up 6+ (test +2.13). The ratio measure has extreme member values, so the aggregation should be checked.\n- One period and one split. The test does not cover the period before 2022, the exit rule, or episodes counted separately.",
+ "new_hypotheses": [
+  "H016",
+  "H017"
+ ],
+ "cost": 0.2301
+}

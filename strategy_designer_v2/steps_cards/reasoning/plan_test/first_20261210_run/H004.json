@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H004",
+  "kind": "rule",
+  "rule": {
+    "what": "Today's admission rule refuses a strategy whose daily return correlates above 0.6 with a held strategy's, the correlation being measured over the whole common history. The replayed rule measures the same correlation only on the days inside the portfolio's 5 deepest peak-to-trough falls. It reports the pooled value and one value per fall, since each fall is one case (P6). The days outside those falls are read as the contrast.",
+    "replay": "On the existing daily records of the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json), take the pair 001-01.a1.c1 and 018-05.b1, on all their coins and sides. Rank the live portfolio's falls by depth and keep the 5 deepest, each running from its peak to its trough. Compute side by side: (a) today's rule, the correlation of the two strategies' daily returns over the whole common history; (b) that correlation pooled over the days inside the 5 falls; (c) that correlation over the days outside them; (d) that correlation within each of the 5 falls separately, with each fall's dates and number of days. Record whether 018-05.b1 would be admitted next to 001-01.a1.c1 under today's rule and under the replayed rule."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The pooled correlation inside the 5 deepest falls is above 0.6, the correlation outside them is below 0.6, and at least 4 of the 5 falls each have a correlation above 0.6.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The pooled correlation inside the 5 deepest falls is at most 0.6, or it is not higher than the correlation outside them.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The pooled correlation inside the falls is above 0.6 and higher than outside, but fewer than 4 of the 5 falls each have a correlation above 0.6. Or the pooled correlation inside the falls is above 0.6, higher than outside, and the outside correlation is itself 0.6 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis blames how the workflow decides: the 0.6 correlation rule is read on the whole history. So the test replays that rule on the days of the deep falls, beside today's whole-history reading, on records that already exist. Nothing is rerun, and no new strategy or modifier is needed. A pairwise correlation between two named strategies is not in the comparison's measure list, so the comparison tool cannot run this. The quantity that separates the two sides is the pair's correlation inside the falls against outside them; if_true and if_false predict opposite signs for that gap relative to 0.6. Counting the falls one by one keeps a single crash from deciding the result. If E1 holds, the cheapest next step is a `remove` change of 018-05.b1 to see whether the duplication costs Calmar. Even if E1 holds, the falls are defined on the portfolio's own losses, to which both strategies contribute.",
+  "cost": 0.0944,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "b0f034ac81ce",
+    "seconds": 21.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

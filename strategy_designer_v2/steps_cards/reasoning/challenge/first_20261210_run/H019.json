@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H019",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the result rests on two strategies, and each has many separate episodes. 032-01 short has 2,066 trades over 174 episodes and 524 day-clusters. 074-01.b1.d2 short has 1,910 trades over 206 episodes and 365 clusters (P6). The 026 cells are smaller: 75 and 64 episodes. The 031 cells hold only 4 to 5 trades, but they carry nothing in the verdict.",
+  "period": "ok: the strategies were named from H002's all-period down/short table, which overlaps the 2022+ years judged here. Still, the claim is that these trades have no edge, and 032 comes out clearly below random on 2022+ (−1.369, t −3.20). Picking them on 'about zero' could not produce that negative result.",
+  "baseline": "ok: each cell is set against a random entry with the same coin, side, window and bars held, at fixed seed 0 (P7). One seed is a limit. It cannot plausibly lift 032 (t −3.20) or 074 (t −0.41) to 'above 0 at p under 0.05'.",
+  "setting": "not applicable: there is no threshold, length or group to tune, so the band is one (P5). The only fixed choice is seed 0, covered under baseline.",
+  "lookahead": "ok: the 'down' label uses the window's whole holding return, so it is only known after the window ends. Here it describes, as the hypothesis itself asks ('in down windows'), and no decision is drawn from it. A change built on this finding would face the judge's previous-close rule.",
+  "frame": "ok, with a limit named: the measure is mean realised return per trade, not P&L at the portfolio's weights. The result has no position-day column, so the shares were read from trade counts and trading-day counts: 77.1% and 70.4% for 032+074, and 10.0% and 11.0% for 026. Both proxies sit well clear of the 50% and 15% lines. 032's gap to random is −1.37 per trade at t −3.20, large enough that weighting is unlikely to turn the book above random. The reading itself states the position-day limit.",
+  "aspect": "ok: the portfolio claim is about who carries the down-window short exposure and whether that carrier has an entry edge. Both are read directly. The statement's side premise fails: 026-03 does not beat random (−0.034, t −0.11), and 026-04's +2.14 (t 1.57) is not significant. That failure weakens the contrast but not the conclusion, and the reading reports it. Which fix follows belongs to a change and its judge, not to this verdict."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The verdict rests on 032-01 short, which carries about 40% of down-window short trades and sits clearly below random entry from 2022 (0.47 against 1.83, t −3.20, 174 episodes). 074 adds no edge (t −0.41). No re-read of seed, weights or holding length could plausibly put either above random at p under 0.05. The proxy shares (77% and 10%) are well clear of the 50% and 15% lines. The failed 026-03 premise is reported in the reading and leaves the 'no entry edge' conclusion standing.",
+ "cost": 0.16303,
+ "model": "claude-opus-5-5",
+ "seconds": 37.7,
+ "fixed": [],
+ "at": "2026-12-10T01:06:26Z"
+}

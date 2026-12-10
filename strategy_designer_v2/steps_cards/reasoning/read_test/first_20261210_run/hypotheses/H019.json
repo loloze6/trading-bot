@@ -1,0 +1,12 @@
+{
+ "id": "H019",
+ "parent": "H002",
+ "aspect": "portfolio",
+ "statement": "The portfolio's short exposure in down windows since 2022 is carried mostly by 032-01 short and 074-01.b1.d2 short, whose trades reach no further than a random entry, while the shorts that do beat random (026-03, 026-04) trade little, so the down-market short book earns no entry edge.",
+ "if_true": "From 2022, in down windows, 032 short and 074 short hold more than half of the short position-days and their summed P&L there is at or below a random-entry book with the same weights; the 026 shorts hold under 15% of short position-days.",
+ "if_false": "The 026 shorts hold a share of down-window short position-days comparable to 032 and 074, or 032 and 074 short P&L beats random entry in down windows.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H002.json: tables.all down/short rows: 032 short −0.024 (1,942 trades), 074 short −0.026 (1,781); 026-04 short +2.902 (199), 026-03 short +0.901 (275); tests down/short +0.176, t 0.712",
+ "source": "reading",
+ "status": "open"
+}

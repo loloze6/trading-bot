@@ -1,0 +1,12 @@
+{
+ "id": "H017",
+ "parent": "H001",
+ "aspect": "execution",
+ "statement": "001-01.a1.c1's shortfall in falling windows since 2022 comes from the trades it exits after one bar, not from the trades it holds, so its weak capture there is a fault of its immediate exits.",
+ "if_true": "For 001-01.a1.c1, long trades from 2022, share kept and return against random entry, split by market and bars held: the down 1-bar cell's deficit against random exceeds the down 6+ bar cell's, with clustered p < 0.05, and 1-bar trades carry more than half of the strategy's down-window return shortfall against random.",
+ "if_false": "The down 6+ bar cell's deficit against random is equal to or larger than the 1-bar cell's, or 1-bar trades carry half or less of the down-window shortfall, so its losses come from holding.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H001.json: rows 001-01.a1.c1 long: down 1 bar difference −47.27 (928 trades, 234 episodes); down 6+ difference +0.556 (300 trades); down 2 bars −1.408",
+ "source": "reading",
+ "status": "open"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "H016",
+ "parent": "H001",
+ "aspect": "execution",
+ "statement": "Long trades closed on their second bar are cut after a first-bar move reverses, so they keep less of the move than a random entry whatever the market's direction, a capture loss that does not depend on falling windows.",
+ "if_true": "Share kept against random entry, long trades, split by market and bars held, read before 2022 and from 2022: in both periods the 2-bar cell's deficit is above 0 in up and down windows with clustered p < 0.05, and at least 7 of 12 strategies fall below random in each.",
+ "if_false": "Before 2022 the 2-bar cell's deficit is 0 or less, or its p is 0.05 or more, in either market, so the 2-bar shortfall belongs to the post-2022 market and not to how short trades are exited.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/first_20261210_run/H001.json: tests: down bars_held 2 difference −2.2109 t −6.95; up bars_held 2 difference −2.2036 t −6.89; rows down 2: 7 of 12 members negative; rows up 2: 9 of 12 negative",
+ "source": "reading",
+ "status": "open"
+}

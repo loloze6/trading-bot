@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H009",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "sharpe",
+    "split": [
+      "market_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Both of these hold. (1) In the cell market_regime = rising agitated and in the cell market_regime = rising calm, at least 12 of the 15 held strategies have a lower Sharpe from 2022-01-01 than before it, each cell with a two-sided sign-test p under 0.05. (2) Every market_regime cell whose label is not rising has at least 3 fewer strategies lower from 2022 than the smaller of the two rising cells' counts.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Either of these holds. (1) In the cell market_regime = rising agitated or in the cell market_regime = rising calm, at most 7 of the 15 held strategies have a lower Sharpe from 2022-01-01 than before it. (2) Some market_regime cell whose label is not rising has at least as many strategies lower from 2022 as the larger of the two rising cells' counts.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Examples: 8 to 11 of 15 lower in a rising cell, a sign-test p of 0.05 or above in a rising cell, or the non-rising cells sitting 1 or 2 strategies below the rising cells.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative disagree on one quantity: in the market_regime cells rising agitated and rising calm, how many of the 15 strategies lose Sharpe from 2022. This test reads that count strategy by strategy, with the before-2022 part as what would have happened otherwise. The non-rising labels are read in the same run, so a general weakening after 2022 cannot count as a fault of the rising label. With 15 strategies, a two-sided sign test reaches p under 0.05 only at 12 of 15, so the 10-of-15 bar in if_true is raised to 12. This result does not cover the claim that holding loses on rising days from 2022. If E1 is met, a second comparison settles it: the same split, filter period = from, baseline holding and test none. The claim holds there only if holding's mean per day is below 0 in both rising cells.",
+  "cost": 0.1881,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "ef7396994a45",
+    "seconds": 38.6,
+    "attempts": 2,
+    "fixed": []
+  }
+}
