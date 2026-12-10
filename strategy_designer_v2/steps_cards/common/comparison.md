@@ -23,12 +23,12 @@ reading** (choose on one part, judge on another).
 | **subject** | whose result | `portfolio` (the version's daily return), `strategies` (each held strategy's daily return in the portfolio), `trades` (each strategy's trades) |
 | **portfolio** | which version | a portfolio file (default: the live one, `trading-bot/portfolios/v8_24coins/portfolio.json`) |
 | **measure** | what is measured | `mean` (per day), `sharpe`, `calmar`, `worst_fall`, `return` (chained), `share_of_losses` (a member's share of the subject's losses on the days split), `best_gain` and `kept` (trades: the best close reached in the trade's direction, the share of it kept at the exit) |
-| **split** | how it is taken apart (none, one or two) | `period` (before / from a date), `year`, `window` (w1 to w32), `market` (the window's holding return up or down), `market_regime` (`regime.py` on the coins' equal-weight index, at the previous close), `coin_regime` (the coin's own, at the previous close), `strategy`, `coin`, `side`, `source_of_return` (`idea_category.md`), `fall` (the subject's deepest peak-to-trough falls, by rank) |
+| **split** | how it is taken apart (none, one or two) | `period` (before / from a date), `year`, `window` (w1 to w32), `market` (the window's holding return up or down), `market_regime` (`regime.py` on the coins' equal-weight index, at the previous close), `coin_regime` (the coin's own, at the previous close), `strategy`, `coin`, `side`, `source_of_return` (`idea_category.md`), `fall` (the subject's deepest peak-to-trough falls, by rank), `coin_age` (`old`: coins with data before 2022; `new`: the others) |
 | **filter** | which part of the data | `coins`: `all` or `old` (coins with data before 2022); `sides`: `all`, `long`, `short` |
 | **baseline** | against what | `none` (descriptive), `holding` (the same coins held, equal weight, same days), `random_entry` (trades: the same coin, side, window and bars held, entered at a random bar, fixed seed), `other_part` (the same subject before against after a date) |
 | **parts** | which history decides | `all`, or `choose` and `judge` (two date ranges: anything selected is selected on `choose` and read unchanged on `judge`) |
 | **test** | how "more than chance" is read | `none`, `sign_across` (members of the split lower against higher; two-sided sign test), `difference` (the mean difference with a t clustered by day) |
-| **expected** | the outcomes, fixed before reading | a list of outcomes, each a rule on the result (e.g. "at least 12 of 17 lower, p under 0.05") |
+| **expected** | the outcomes, fixed before reading | a list of outcomes, each a rule on the result (e.g. "at least 12 of 17 lower, p under 0.05"); written in the test's plan (`reasoning/plan_test/`, its top-level `expected`), not in the specification the tool runs |
 
 ## The result (one file)
 The specification, then one table per split (rows: the split's values; columns: the measure, the baseline's measure,
@@ -37,6 +37,8 @@ outcome the numbers meet (by the rule written, not by reading). Counts are alway
 one episode.
 
 ## Rules
+- **The subject is what the hypothesis's statement names** (the portfolio, its strategies, their trades), whatever its
+  aspect: "the strategies weakened" is read strategy by strategy (a sign test across them), not on the portfolio.
 - **Members and episodes are counted, not only days:** a difference resting on one fall says so.
 - **No lookahead:** a split read "at the previous close" uses only data known then.
 - **One frame per measure:** a portfolio measure is read on the version's own multipliers; a comparison never rescales
