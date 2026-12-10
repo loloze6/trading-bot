@@ -1,0 +1,85 @@
+{
+ "spec": {
+  "subject": "strategies",
+  "portfolio": null,
+  "measure": "sharpe",
+  "split": [
+   "market",
+   "strategy"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "other_part",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "sign_across",
+  "seed": 0
+ },
+ "tables": [
+  {
+   "split": [
+    "market",
+    "strategy"
+   ],
+   "columns": [
+    "market",
+    "strategy",
+    "sharpe_before",
+    "sharpe_from",
+    "difference",
+    "days_before",
+    "days_from"
+   ],
+   "rows": [
+    [
+     "down",
+     "001-01",
+     -0.39,
+     -1.37,
+     -0.98,
+     720,
+     960
+    ],
+    [
+     "down",
+     "018-05",
+     -0.46,
+     -1.07,
+     -0.61,
+     720,
+     960
+    ],
+    [
+     "up",
+     "001-01",
+     2.82,
+     2.36,
+     -0.46,
+     1440,
+     720
+    ]
+   ]
+  }
+ ],
+ "test": [
+  {
+   "market": "down",
+   "kind": "sign_across",
+   "lower": 16,
+   "higher": 1,
+   "ties": 0,
+   "p": 0.0003
+  },
+  {
+   "market": "up",
+   "kind": "sign_across",
+   "lower": 11,
+   "higher": 6,
+   "ties": 0,
+   "p": 0.33
+  }
+ ],
+ "expected_met": []
+}

@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[2] / "common"))
 import diagnose  # noqa: E402
 
-FIX = HERE / "fixtures" / "results"
+FIX = HERE / "fixtures" / "compared"
 
 
 def fake_compare(tmp_path):
