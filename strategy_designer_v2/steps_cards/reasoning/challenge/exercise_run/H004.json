@@ -1,0 +1,30 @@
+{
+ "hypothesis": "H004",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the rejection rests on the falling-market mean, +5.8 bps a day over 1,326 days. That mean is positive in both periods: +9.7 bps on 445 days in 2016-21 and +3.9 bps on 881 days in 2022-26. The 62 % concentration that would have supported the hypothesis rests on one episode (2025-07 to 2026-05, 296 days, 66 % falling). The other four deepest falls are 2- to 7-day crashes in a choppy or rising market. Five falls give one supporting case at most (P6).",
+  "period": "ok: nothing was chosen. The regime is common/regime.py as defined, the falls are ranked by depth, and parts is 'all', 2016-01-02 to 2026-08-31.",
+  "baseline": "ok: the holding baseline is reported per trend and period. In falling markets the market made +13.6 bps (2016-21) and -0.4 bps (2022-26); the portfolio made +9.7 and +3.9. The 62 % of fall days is set against 34 % of all days.",
+  "setting": "ok: there is one regime definition (regime.py), not a band. Still, the failing condition holds in every cell reported: the portfolio is positive in all three trends in both periods (lowest +3.8 bps). A neighbouring definition is unlikely to make the falling-state mean negative.",
+  "lookahead": "ok: the regime is 'read at the previous close' on the equal-weight index.",
+  "frame": "not applicable: this is a descriptive comparison of daily means and fall days, not a change judged at the factors. No size decision follows from it.",
+  "aspect": "ok: the hypothesis blames the regime, and the test reads the market regime on the index against the portfolio's result and its falls. The coin regime is covered by v21 section 4 ('the loss is spread over every box')."
+ },
+ "principles": [
+  {
+   "principle": "P10",
+   "why": "The reading closes with 'the market regime, like the coins', does not hold the loss' and lists no new hypotheses. It does not list the aspects still untested. One example is its own finding that the decay since 2022 sits in rising days (Sharpe 2.90 to 0.79), which points to execution or ideas."
+  },
+  {
+   "principle": "P5",
+   "why": "The regime is read at one definition of regime.py with no band of neighbouring settings. The verdict does not check this, though every reported cell makes it unlikely to matter."
+  }
+ ],
+ "redo": null,
+ "why": "Keep. Outcome (1) needs the portfolio's result in the falling state to be negative. It is +5.8 bps a day over 1,326 days and positive in both 2016-21 and 2022-26, so no plausible re-split turns it negative. The only support for concentration is a single 296-day episode, which is one case under P6, and the four other deep falls sit in choppy or rising markets.",
+ "cost": 0.095172,
+ "model": "claude-opus-5-5",
+ "seconds": 16.6,
+ "fixed": [],
+ "at": "2026-12-10T00:20:54Z"
+}

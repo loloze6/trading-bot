@@ -1,0 +1,26 @@
+{
+ "hypothesis": "H006",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the result does not rest on a few days. All 5 of the baseline's deepest falls are shallower with the protection (0.7 to 2.3 points), so the fall side is carried by 5 episodes (P6). The return side is a cut over all years and over 2022-26, -19 % and -26 %, and it is larger than the -11 % cut in falls. The files do not say how many strategies or coins carry the lost return.",
+  "period": "ok: the setting (2 standard deviations, scale 1/2) was fixed by the operator before the test. Calmar is lower on all years (2.460 against 2.711) and on the judge part 2022-26 (1.264 against 1.521).",
+  "baseline": "ok: the comparison is the same portfolio without the change (row 'none'). That is the counterfactual the judge asks for (P7).",
+  "setting": "ok: the plan tests one setting, with +/-1.5 reported only as a sensitivity. The full band is not tested: thresholds either side and scales 1/3 and 2/3. But the judge needs every setting of the band to help, and the central setting already fails. The one neighbour tested is worse on every measure (Calmar 2.04 / 1.066), so the trend points away from help (P5).",
+  "lookahead": "ok: change.md defines a modifier as a function of what is known at the previous close. A 20-day mean and standard deviation fit that. The files do not state it for this run explicitly.",
+  "frame": "ok: the judgement is in the frame that decides. The worst fall at the factors is 22.30 % against 21.38 %, and the yearly return at the accepted fall is 35.8 % against 46.7 %. Costs were not charged ('cost': 0.0), but the extra trading from halving could only lower the protected portfolio further (P3, P4).",
+  "aspect": "ok: the hypothesis blames execution, meaning how a position is held. The change modifies the holding of every strategy, so the conclusion is about the aspect it names."
+ },
+ "principles": [
+  {
+   "principle": "P10",
+   "why": "The reading closes the line with 'new_hypotheses': [] and does not list what was not tested: other thresholds and scales, a long-only or short-only stretch, a per-strategy target. A rejection should step back and name these."
+  }
+ ],
+ "redo": null,
+ "why": "Keep: the change fails the judge at its own setting on both spans, with Calmar 2.460 / 1.264 against 2.711 / 1.521 and a higher worst fall at the factors. The nearer setting is worse on every measure. The files explain the failure: the protection cuts swing by 14 % but falls by only 11 %, and the sizing scales the portfolio back up (P4). No single test in the band plausibly makes every setting beat the baseline. The only gap is P10: the reading should list the variants not tested.",
+ "cost": 0.098448,
+ "model": "claude-opus-5-5",
+ "seconds": 19.1,
+ "fixed": [],
+ "at": "2026-12-10T00:20:57Z"
+}

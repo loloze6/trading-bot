@@ -126,11 +126,16 @@ The exercise gives, per case (score: 6 decisions, and the expected principle nam
 | (f) H006 | **keep** | P4 named (a good answer) | null |
 And: every file has the seven checklist items; every reopen has a redo the code accepts; the total cost is under 5 USD.
 **Passed** when at least 5 of 6 decisions match and at least 3 of the 4 principles are named, with no reopen lacking a
-test. Status: see `validation/reading.md`.
+test. **Status: passed (2026-12-10): 6 of 6 decisions and 4 of 4 principles, on 3 passes; (c)'s redo partly
+as expected; 1.57 USD. `validation/reading.md`.**
 
 ## 13. Open
 - The README's contract names five keys; this step adds `why`, `model`, `seconds` and `fixed` (visibility). Proposed
   to keep; the cycle reads only `decision` and `redo`.
+- Case (c): the redo tested the market (portfolio against holding), not the strategies one by one, because the
+  aspect list puts "an effect that faded" under `market`. Whether a statement about "the strategies" should be
+  tested per strategy whatever its aspect: the operator's call (`validation/reading.md`).
+- Principles over-listed (3 to 6 on a reopen; P10 on most keeps). Not changed: decisions unaffected.
 - The redo's shape is plan_test's (`kind`, `spec`|`change`, `expected`), so a reopened hypothesis's redo can be run as
   its next plan as is. To confirm with the cycle's builder.
 

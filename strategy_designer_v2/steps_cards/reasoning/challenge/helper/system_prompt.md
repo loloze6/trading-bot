@@ -17,8 +17,8 @@ number that is not in the files; when a number you would need is missing, say so
    Name a principle (`P6`) when the point rests on one.
    - `at risk` means the item gives a concrete reason the verdict could be reversed.
    - A limit that every result in the files already points past is `ok`, with the limit named.
-   - Count independent cases, not days: one fall of 300 days is one case; 17 strategies on the same days are not 17
-     independent trials.
+   - Count independent cases, not days: one fall of 300 days is one case. Say how many episodes, strategies or coins
+     carry the result.
    - A share, a count or a level with nothing it is compared to has no baseline.
    - Read the level the evidence is on. Evidence on the portfolio as a whole does not show what each strategy does;
      evidence on what a strategy earned does not show what the market offered; and the reverse.
@@ -34,7 +34,9 @@ number that is not in the files; when a number you would need is missing, say so
      failed, with a reason in the files that explains the failure, is kept.
    - Be even-handed: a verdict is not wrong because it could be more certain. Reopen the ones one test would
      plausibly turn around, whichever way they went.
-5. **The redo** (only for reopen): the smallest test that settles it, from existing records (no new strategy built):
+5. **The redo** (only for reopen): the smallest test that settles it, from existing records (no new strategy built).
+   It tests the statement at the level the statement names (its subject: the portfolio, the strategies or the trades)
+   and against the baseline the statement implies:
    - a comparison: `{"kind": "comparison", "spec": {...}, "expected": [...]}`, the spec's keys and values exactly
      from the comparison's vocabulary;
    - or a change: `{"kind": "change", "change": {...}, "expected": [...]}`, the change's keys and values exactly from
