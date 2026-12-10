@@ -14,6 +14,17 @@ The settings (one per spec, `spec["setting"]`; the frame passes the band's value
   to before that day); an input that fails leaves the inputs before `update.select` runs. A window is up when holding
   the input's own coins (step 6's holding, equal weight, every day of the window before `before`) chains above 0. An
   input with no such day keeps today's decision, counted apart.
+- `{"added_bar": "box_holding_gain", "before": day}`: an added bar (the run BOX_PEERS_CALMAR_RUN.md, change E2): in
+  each of its boxes (rule 1's, as today), the input's return per day held there (combine's "return in a box",
+  `boxes.read_book`'s measure: the position held at a day's close earns the next day's return, the regime at that
+  close) at least holding the coin in that box: on the same record's coin-days whose regime is the box's (every such
+  day, whether the input holds a position or not: buy when the coin enters the regime, hold while it stays), the
+  coin's next-day return from the record's closes at the same bars; on the long side holding's return, on the short
+  side minus it. Read on the coin-days whose next day is before `before`. An input that fails in one box leaves the
+  inputs before `update.select` runs; a box with no day held before `before` is not read; an input with no box read
+  keeps today's decision, counted apart.
+- `{"inputs": "built_from"}`: the live version's candidates are the inputs even when today's rules do not rebuild the
+  live file from them; the base the frame judges against is then today's rules on those inputs (`today`).
 - `{"rule4_days": "deepest_falls", "falls": n, "falls_on": [start, end]}`: rule 4's correlation measured on the days
   of the live portfolio's n deepest falls inside `falls_on` (`portfolio_book.falls`, the days from the day after each
   peak to its trough) instead of the days of the shared boxes: `combine.choose` takes the rule 4 test as its
@@ -66,9 +77,12 @@ SETTINGS = {
     "step6_on": "step 6's bar applied again to each input on its results of this period only; [start, end] dates, "
                 "inside chosen_on; its kind: none",
     "added_bar": "an added bar filtering the inputs before the rules run; one name: up_windows_vs_holding (the input's "
-                 "chained return on its regime's days in up windows at least holding's); with before; its kind: none",
+                 "chained return on its regime's days in up windows at least holding's) or box_holding_gain (in each of "
+                 "its boxes, its return per day held at least holding the coin in that box); with before; its kind: none",
     "before": "the added bar reads the days before this date only; a date, at most the day after chosen_on ends; "
               "its kind: none",
+    "inputs": "built_from: the live version's candidates are the inputs even when today's rules do not rebuild the "
+              "live file from them; the frame's base is then today's rules on them; its kind: none",
     "rule4_days": "the days rule 4's correlation is measured on, instead of the shared boxes' days; one name: "
                   "deepest_falls (the live portfolio's deepest falls), with falls and falls_on; its kind: none",
     "falls": "how many of the live portfolio's deepest falls rule4_days reads; a count; its kind: none",
@@ -229,6 +243,55 @@ def up_windows_bar(r, before):
             "windows": len(hold_all), "days": int(len(pd.concat(b))), "regime": reg}
 
 
+def box_frame(rec, data=None):
+    """The record's coin-days as the box reader reads them (`boxes.read_book`: lib.coin_days, the regime at the day's
+    close by boxes.day_regimes, the next day's return of the value within a coin and window), with the coin's close at
+    the same bar and its next-day return (`next_hold`), and the next coin-day's date (`next_day`)."""
+    from lib import coin_days
+    b = coin_days(rec)
+    if b is None or b.empty:
+        return None
+    ch = pd.read_csv(rec / "chart_bars.csv.gz", usecols=["coin", "window", "timestamp", "close"])
+    b = b.merge(ch.drop_duplicates(["coin", "window", "timestamp"], keep="last"), on=["coin", "window", "timestamp"], how="left")
+    b["regime"] = cb.bx.day_regimes(b, rec, cb.bx.DATA if data is None else data)
+    g = b.groupby(["coin", "window"])
+    b["next_return"] = g.value.shift(-1) / b.value - 1
+    b["next_hold"] = g.close.shift(-1) / b.close - 1
+    b["next_day"] = g.day.shift(-1)
+    return b
+
+
+def box_holding_bar(r, boxes, before, data=None, frame=None):
+    """The added bar E2 (see the module's note): per box of `boxes` [(regime, side)], the input's return per day held
+    there and holding's per day in that box, on the coin-days whose next day is before `before`. Also, shown (no
+    decision reads them): holding on the input's own days held in the box, its mean position there, and the t of the
+    difference (Welch). None when it has no record."""
+    b = box_frame(up.record_dir(r), data) if frame is None else frame
+    if b is None:
+        return None
+    b = b[b.next_day.notna() & (b.next_day < pd.Timestamp(before))]
+    known = b[b.regime.notna()]
+    held = known[known.position.abs() > 1e-9]
+    side = held.position.gt(0).map({True: "long", False: "short"})
+    out, read = {}, []
+    for p, s in boxes:
+        sign = 1.0 if s == "long" else -1.0
+        inbox = held[(held.regime == p) & (side == s)]
+        mkt = known[known.regime == p].next_hold.dropna() * sign
+        x = inbox.next_return.dropna()
+        if not len(x) or not len(mkt):
+            out[f"{p} {s}"] = {"days_held": int(len(x)), "passed": None}
+            continue
+        ms, mh = float(x.mean()), float(mkt.mean())
+        se = (x.var() / len(x) + mkt.var() / len(mkt)) ** 0.5 if len(x) > 1 and len(mkt) > 1 else float("nan")
+        out[f"{p} {s}"] = {"return": ms, "holding": mh, "passed": bool(ms >= mh), "days_held": int(len(x)),
+                           "market_days": int(len(mkt)), "holding_same_days": float((inbox.next_hold * sign).mean()),
+                           "mean_position": float(inbox.position.abs().mean()),
+                           "t_difference": float((ms - mh) / se) if se and se == se else None}
+        read.append(ms >= mh)
+    return {"passed": (all(read) if read else None), "boxes": out}
+
+
 # ---- rule 4 on other days ------------------------------------------------------------------------------------------
 def fall_days(spec, n, on):
     """The days of the live portfolio's n deepest falls inside `on` (portfolio_book: its daily return after measured
@@ -306,6 +369,17 @@ def decide(spec, setting, keys, rows, cells, cache):
         facts["kept_without_up_window_days"] = sorted(k for k, v in res.items() if v is None or v["passed"] is None)
         out = {k: f"its return in up windows before {setting['before']} {v['return']} under holding's {v['holding']}"
                for k, v in res.items() if v is not None and v["passed"] is False}
+    elif setting.get("added_bar") == "box_holding_gain":
+        inbox = cells[cells.in_boxes]
+        bxs = {k: list(zip(g.regime, g.box_side)) for k, g in inbox.groupby("key")}
+        res = {k: cache.setdefault(("boxbar", k, setting["before"]), box_holding_bar(rows[k], bxs.get(k, []), setting["before"]))
+               for k in keys}
+        facts["added_bar"] = res
+        facts["kept_without_box_days"] = sorted(k for k, v in res.items() if v is None or v["passed"] is None)
+        out = {k: "its return per day held below holding's before " + setting["before"] + " in " + "; ".join(
+                   f"{b} ({x['return'] * 1e4:.1f} bp against {x['holding'] * 1e4:.1f} bp)"
+                   for b, x in v["boxes"].items() if x["passed"] is False)
+               for k, v in res.items() if v is not None and v["passed"] is False}
     elif setting.get("rule4_days") == "deepest_falls":
         days, fl = cache.setdefault(("falls", setting["falls"], tuple(setting["falls_on"])),
                                     fall_days(spec, setting["falls"], setting["falls_on"]))
@@ -333,13 +407,15 @@ def replay(spec, settings):
     built = json.loads((up.PORTFOLIOS / version / "portfolio.json").read_text()).get("candidates")
     check, cache = {}, {}
     keys, inputs = None, "held only"
+    forced = (spec.get("setting") or {}).get("inputs") == "built_from"
     if built and all(k in rows and up.has_common_record(rows[k]) for k in built):
         cells = up.cells(rows, built)
         w, _ = select(built, rows, cells)
         check["built_from"] = {"version": version, "candidates": len(built), "today_reproduced": same(w, live),
                                "differences": differences(w, live)}
-        if same(w, live):
+        if same(w, live) or forced:
             keys, inputs = built, "built from"
+            check["built_from"]["forced"] = forced and not same(w, live)
     else:
         check["built_from"] = {"version": version, "on_disk": False}
     if keys is None:
@@ -347,6 +423,8 @@ def replay(spec, settings):
         cells = up.cells(rows, keys)
     today, today_log, _ = decide(spec, {}, keys, rows, cells, cache)
     check["today_reproduced"] = same(today, live)
+    if forced:          # the base: today's rules on these inputs (common/replay.md, the verdict), not the live file
+        check["base"] = "today's rules on the inputs (the frame's `today`)"
     check["today_differences"] = differences(today, live)
     base = dict(spec["setting"])
     if base.get("step6_on"):         # step 6 at today's setting: the whole record (what admitted each input)
@@ -372,7 +450,10 @@ def replay(spec, settings):
         by[str(s)] = {"setting": setting, "decisions": dec, "weights": w,
                       "entered": [pb.short(k) for k in w if k not in today],
                       "left": [pb.short(k) for k in today if k not in w], "facts": short_facts(facts, pb.short)}
-    return {"inputs": inputs, "check": check, "by_setting": by}
+    res = {"inputs": inputs, "check": check, "by_setting": by}
+    if forced:
+        res["today"] = {"weights": today}
+    return res
 
 
 def short_facts(facts, short):
