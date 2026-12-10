@@ -1,5 +1,15 @@
 # Step card: diagnosis (the reasoning layer, notion D; topic 72)
 
+**Reframed 2026-12-10 (the operator's R1-R4; `../cycle/validation/r4_frame.md`).** The question of the hypotheses is
+the standard one, **"How can we build a stronger portfolio?"**, asked of the diagnosis set's facts, never "why has it
+weakened since a date". The prompt (`helper/system_prompt.md`) asks for hypotheses on **where new strategies could make
+the portfolio stronger**, in the layer's frame (`../../common/hypothesis.md`, "What the reasoning layer writes": aspects
+market, regime, information, ideas, portfolio; test kind comparison or pipeline), 8 to 15, at least 4 aspects of the
+frame. A hypothesis outside the frame is written with status `out of frame` (recorded in `call.json`, `out_of_frame`),
+never tested. The diagnosis set gains one standard comparison, `gap_by_coin_regime_and_side` (the portfolio's chained
+return against holding, by each coin's regime and the side held, over all years): where money is left. Where this card
+below says otherwise (the four kinds of test, the rule and change kinds), this paragraph rules.
+
 ## 1. Business objective, one question
 **Where, when and in whom does the portfolio lose, against what would have happened otherwise, and which reasons could
 explain it?**

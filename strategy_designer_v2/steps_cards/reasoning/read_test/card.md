@@ -1,5 +1,13 @@
 # read_test: the verdict on a hypothesis, by its expected outcomes, and what the result points to next
 
+**Reframed 2026-12-10 (the operator's R4; `../cycle/validation/r4_frame.md`).** A result is a comparison's. **A
+supported verdict ends in its research direction:** one new hypothesis of test kind `pipeline`, with `gap_points` (the
+gap's size in points of return, read from the result, never estimated; null when the result measures no return) and
+`gap_evidence` (the table and cells); an answer without it is sent back. **A rejected verdict steps back:** new
+hypotheses, if any, on another aspect or market state. New hypotheses are in the frame (`../../common/hypothesis.md`);
+one outside it is written with status `out of frame`. The request no longer lists the changes a fix can be (the
+judge's modifiers): a fix of the portfolio is the operator's. Where this card below says otherwise, this paragraph rules.
+
 (A step of the reasoning layer, `../README.md`; notion D, `../../common/reasoning_cycle.md`. Agent step: one model
 call. Status: **built 2026-12-10 (the night after topic 72's decision), validated on the exercise of 2026-12-09; for the
 operator's review.**)

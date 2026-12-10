@@ -1,5 +1,13 @@
 # Reasoning step card: plan_test (2026-12-10; topic 72, notion D)
 
+**Reframed 2026-12-10 (the operator's R4; `../cycle/validation/r4_frame.md`).** The layer plans **a comparison**
+(evidence on existing records that a gap and an opportunity exist) **or a pipeline plan** (the research direction:
+`"direction": {"theme", "target_box", "information"}`, `../../common/direction.md`), or `untestable` (an information
+request). A `change`, a `replay` or a `rule` answer is refused with the reason and asked again: the judge and the
+replay are the operator's tools. The request carries the hypothesis (and, for a pipeline child, its parent and its
+gap), the twelve boxes (`target_box.py`), the kinds of information and the catalogue; no modifier, no replay frame. A
+box is checked by `target_box.parse_box`. Where this card below speaks of changes and replays, this paragraph rules.
+
 ## Business objective, one question
 **What is the cheapest test that would tell this hypothesis apart from its alternative, and what result would say
 which one holds, written before anything runs?**

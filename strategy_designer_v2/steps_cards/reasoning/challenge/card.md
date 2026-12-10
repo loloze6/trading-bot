@@ -1,5 +1,11 @@
 # Challenge: could this verdict be wrong, and which test would show it?
 
+**Reframed 2026-12-10 (the operator's R4; `../cycle/validation/r4_frame.md`).** Unchanged in spirit: the checklist
+and the principles. It also checks that **a research direction rests on measured evidence**: a gap measured against a
+baseline, carried by several independent cases, not one episode, its size read from the result. **The redo is a
+comparison** (a change or a replay redo is sent back: the operator's tools). The request pastes the layer's frame in
+place of the change's and the replay's vocabulary. Where this card below says otherwise, this paragraph rules.
+
 (Reasoning layer, topic 72: `../README.md`. Notion D, the cycle's last step: `../../common/reasoning_cycle.md`. An agent
 step: one closed-book model call. Built 2026-12-09/10, side by side; it changes nothing that trades.)
 

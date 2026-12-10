@@ -1,5 +1,15 @@
 # Function card: cycle (the reasoning layer, topic 72; notion D, `../../common/reasoning_cycle.md`)
 
+**Reframed 2026-12-10 (the operator's R1-R4; `validation/r4_frame.md`; `../../common/reasoning_cycle.md`).** The
+cycle runs comparisons only (`SCRIPTS`: diagnosis, plan_test, comparison, read_test, challenge). The kinds' order is
+comparison, then pipeline. A hypothesis `out of frame` is never chosen; a pipeline child is `waiting for its parent`
+until its parent is `supported`. A pipeline plan is written as a **research direction**: `C_run/directions/H.json`
+(theme, target_box, information, gap, gap_points, evidence, rank, command) and `H.theme.txt`; its status is `research
+direction`. **The report ends with the ranked research directions** (the gap in points, largest first; unmeasured after,
+oldest first), each with its `run_brief` command (`--theme "$(cat H.theme.txt)" --data-use 2 [--target-box "..."]`), and
+lists the hypotheses out of the frame; its aspects table covers the frame's five aspects. The judge's, the replay's
+and the pipeline-brief sections are gone. Where this card below says otherwise, this paragraph rules.
+
 A function card, not a step card (`../../orchestration/README.md`): no model of its own, so no prompt, no model
 variants. It has what a function needs: its turn, its rule of choice, its stops, its state, its visibility.
 

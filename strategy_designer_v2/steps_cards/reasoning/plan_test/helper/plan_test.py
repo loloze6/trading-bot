@@ -1,4 +1,6 @@
-"""Reasoning step plan_test (card: ../card.md): one hypothesis's test plan, written before anything runs.
+"""Reasoning step plan_test (card: ../card.md): one hypothesis's test plan, written before anything runs: a comparison,
+or a pipeline plan (a research direction, common/direction.md), or an information request (R4: never a change or a
+replay).
 
   VENV plan_test.py --campaign C --hypothesis H [--model M] [--from DIR] [--out-dir DIR]
 
