@@ -58,6 +58,19 @@ def judge_from(spec):
     return str((pd.Timestamp(spec["chosen_on"][1]) + pd.Timedelta(days=1)).date())
 
 
+def same_portfolio(p, w0, short=lambda k: k):
+    """True when a setting's portfolio is today's: no new factors, and no weights or the same weights (keys read by
+    their short names, as the parts may give either)."""
+    if "coin_factors" in p or "correlation_factor" in p:
+        return False
+    w = p.get("weights")
+    if not w:
+        return True
+    a = {short(k): v for k, v in w.items() if v}
+    b = {short(k): v for k, v in w0.items() if v}
+    return a.keys() == b.keys() and all(abs(a[k] - b[k]) < 1e-9 for k in a)
+
+
 def judge_rows(spec, by_setting, settings):
     """The judge's rows: none (today), then each setting's portfolio, in the judge's frame from judge_from."""
     import judge as jg
@@ -65,6 +78,8 @@ def judge_rows(spec, by_setting, settings):
     B = pb.Book(jg.ACCOUNT, spec.get("portfolio") or pb.LIVE)
     split = judge_from(spec)
     w0 = dict(B.weights)
+    if all(same_portfolio(by_setting[str(s)], w0, pb.short) for s in settings):
+        return None, None
     base = {"setting": "none", **jg.evaluate(B, w0, None, pb, split)}
     rows = []
     for s in settings:
@@ -91,7 +106,14 @@ def run(spec):
     if not changed and not any("coin_factors" in p for p in out["by_setting"].values()):
         res["verdict"], res["decided_by"] = "no change", "the replayed rule decides the same for every input"
     else:
-        res["judge"], (res["verdict"], res["decided_by"]) = judge_rows(spec, out["by_setting"], settings)
+        rows, v = judge_rows(spec, out["by_setting"], settings)
+        if rows is None:
+            n = sum(d["today"] != d["replayed"] for p in out["by_setting"].values() for d in p.get("decisions", []))
+            res["verdict"] = "no change"
+            res["decided_by"] = (f"the portfolio the replayed rule gives is today's at every setting "
+                                 f"({n} decisions differ, none changes what is held or its weight)")
+        else:
+            res["judge"], (res["verdict"], res["decided_by"]) = rows, v
     res["seconds"] = round(time.time() - t0, 1)
     return res
 
