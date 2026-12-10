@@ -1,0 +1,44 @@
+# Strategy traits: which measures are stable, and do they tell a strategy's effect on the portfolio? (2026-12-10)
+
+## Purpose (the operator, 2026-12-10)
+Three families of strategy characteristics, general (not one case): **loss potential**, **loss pattern** (frequent
+losses made up by rare large gains), **resistance** (what it does when the market falls). Principle: a measure supports
+a creation rule only if it is stable for a strategy from one period to the next (`BOX_PEERS_CALMAR_RUN.md`, "Next").
+Step 1: stability (2016-2021 against 2022-2026, rank correlation across v8's 122 candidates). Step 2: the link, both
+ways (a measure on one period against the strategy's effect on the live portfolio's Calmar on the other period).
+
+## Files
+`strategy_traits/traits.py` (the measures and effects; 4 processes, about 5 minutes), `traits.csv`,
+`strategy_traits/analyse.py`, `analysis.csv`.
+
+## Results
+| Measure (each strategy alone, at the portfolio's multipliers) | Stability | 2016-21 measure → 2022-26 effect | 2022-26 measure → 2016-21 effect |
+|---|---|---|---|
+| R2 mean return on the portfolio's worst 10 % days | 0.97 | +0.42 | +0.19 |
+| R1 mean return on the market's worst 10 % days | 0.96 | +0.44 | +0.15 |
+| R3 downside capture | 0.96 | −0.44 | −0.11 |
+| L1 expected shortfall (mean of its worst 5 % days) | 0.95 | +0.45 | +0.18 |
+| L3 own worst fall | 0.77 | −0.42 | −0.17 |
+| L2 worst 20-day loss | 0.68 | +0.40 | +0.25 |
+| R4 downside / upside capture | 0.43 | −0.36 | 0.00 |
+| P4 mean gain ÷ mean loss | 0.42 | +0.32 | +0.13 |
+| P5 share of winning days | 0.42 | +0.07 | −0.10 |
+| P1 share of days below its last peak | 0.37 | −0.12 | −0.20 |
+| P2 longest stretch below its peak | 0.35 | −0.11 | +0.12 |
+| P3 share of profit from its best 5 % days | 0.07 | +0.23 | +0.13 |
+| **The effect itself** (a strategy's effect on the Calmar, 2016-21 against 2022-26) | **0.13** | | |
+
+**Check (the risk factor's trap, 2026-12-02):** the stable measures are mostly how often the strategy is in the market:
+rank correlation with its days in the market −0.90 (L1), −0.87 (R2), +0.76 (R3), +0.75 (L3), −0.75 (R1), −0.67 (L2).
+Once the days in the market are known, their link to the 2022-26 effect falls to 0.06 to 0.18. Days in the market alone:
+−0.45.
+
+## Reading
+1. **Loss potential and resistance are stable** (0.68 to 0.97): a strategy keeps them from one period to the next.
+   But they are **mostly one trait: how much of the time the strategy is exposed to the market.**
+2. **That trait tells harm in a falling period (2022-26: 0.40 to 0.45), not in a rising one (2016-21: 0.15 to 0.25).**
+   Exposure hurts when the market falls and pays when it rises; and a strategy's effect on the Calmar is itself not
+   stable between the halves (0.13).
+3. **Loss pattern is weakly stable (0.35 to 0.42), and profit concentration not at all (0.07):** no rule can rest on them.
+4. So: no measure tells which strategy is good in every period. What is stable, and measurable at creation, is **how
+   much market exposure each strategy brings**. That is a risk to spread and size, not a quality to select on.
