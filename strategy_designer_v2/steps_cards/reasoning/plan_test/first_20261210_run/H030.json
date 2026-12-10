@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H030",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "before"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell strategy = 018-05.b1, the trade-weighted mean difference of best_gain (trades minus random entry) is at or below 0, AND among the other admitted long strategies, more than half show a mean difference above 0",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell strategy = 018-05.b1, the trade-weighted mean difference of best_gain (trades minus random entry) is above 0 with the day-clustered t test's p under 0.05",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result meeting neither E1 nor E2: 018-05.b1's difference is above 0 with p at or above 0.05, or it is at or below 0 while half or fewer of the other admitted long strategies show a difference above 0",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two explanations disagree on one number: whether 018-05.b1's long entries reached a larger best close than a random entry on the same coin, side, window and bars held, over the years before 2022 used to choose it. The test reads only that number. Splitting by strategy puts the other admitted long members in the same table. If most of them beat random while 018-05.b1 does not, the baseline is shown to be able to separate skill from exposure. That is why E1 requires it, and E3 covers the case where the baseline separates no one. This is the cheapest test, because the trades and prices exist and nothing is rerun or chosen. The other branch of if_false, whether step 5 already compared against a random entry, is a reading of step 5's own records for 018-05.b1 and is settled there, not by this comparison.",
+  "cost": 0.0776,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "b32b4984e75f",
+    "seconds": 14.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

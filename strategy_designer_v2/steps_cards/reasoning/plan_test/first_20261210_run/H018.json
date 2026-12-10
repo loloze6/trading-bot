@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H018",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "market",
+      "year"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Reading only member 018-05.b1's long trades: (a) in at least 3 of the 5 years 2022, 2023, 2024, 2025, 2026, the best_gain difference against random entry is below 0 in both cells market = up and market = down of that year; (b) across all year cells before 2022, both markets, the mean of the differences weighted by each cell's trade count is above 0; (c) the difference test pooled over all cells from 2022 gives a negative mean difference with p under 0.05. All three hold.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Reading only member 018-05.b1's long trades, either of these holds: (a) the best_gain difference against random entry is above 0 in the cell market = up in at least 3 of the 5 years 2022 to 2026; (b) across all year cells before 2022, both markets, the mean of the differences weighted by each cell's trade count is at or below 0.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Examples: the up cells from 2022 are below 0 in at least 3 years but the down cells are not, or the pooled difference from 2022 has p at or above 0.05.",
+      "verdict": "open"
+    }
+  ],
+  "why": "Whether the loss of edge is in the entry or in the market's falls depends on one thing: how far 018-05.b1's long entries reach compared with a random entry on the same coin, window and holding length. That has to be read in up windows as well as down windows, and before 2022 as well as after. If entries reach less than random in up windows too, after having reached more before 2022, the market's falls cannot explain the weakness. The trade records already hold best_gain and the random-entry baseline, so a comparison answers this without any rerun. A caveat: the specification can hold only two splits, so the member 018-05.b1 is not one of them. The test therefore needs the tool's trade table to be readable per member (its member counts). If it is not, the same specification must be run on a portfolio file holding only 018-05.b1.",
+  "cost": 0.1223,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "1f882e0e0793",
+    "seconds": 38.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

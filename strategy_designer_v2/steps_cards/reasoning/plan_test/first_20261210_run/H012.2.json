@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H012.2",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "market_regime",
+      "coin_regime"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "long",
+      "period": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read only cells where neither label is unknown. Read each cell's difference, from 2022 minus before 2022, in mean realised return per long trade, with its clustered p value. A disagreement cell is any cell whose market_regime trend is falling and whose coin_regime trend is rising or choppy, at any agitation. A both-falling cell is any cell whose market_regime trend is falling and whose coin_regime trend is falling, at any agitation. All three conditions must hold. (1) At least one disagreement cell has a negative difference with p under 0.05. (2) That same cell's difference is lower than the difference of every both-falling cell. (3) No both-falling cell has a negative difference with p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read only cells where neither label is unknown, with the cells defined as in E1. Every disagreement cell meets one of two conditions: (a) its difference has a p value of 0.05 or more, or is positive; or (b) its difference is not lower than the lowest difference among the both-falling cells.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Example: a disagreement cell is significantly negative and lower than every both-falling cell, but some both-falling cell is also significantly negative (p under 0.05).",
+      "verdict": "open"
+    }
+  ],
+  "why": "H012 read the from-2022 cells against random entry and stayed open. The reading names its main gap: there is no before-2022 comparison. The statement's mechanism is 'since 2022 falls are market-driven, so coin-only long rules cannot see them'. That claim separates from its alternative only if long trades taken when the market falls but the coin does not got worse from 2022 than before, while trades taken when both fall did not. This test holds the regime cell constant, so the market and coin state is fixed on both sides of the date. It also restricts to coins with data before 2022, so the same coins sit on both sides. It is still a comparison on existing trade records, so it remains the cheapest test. The split must be the full regime labels, because the tool refused the trend-element split. The rules therefore read the cells by their trend element, at every agitation, and each such cell carries its own p value.",
+  "cost": 0.2281,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "dffd351f17e8",
+    "seconds": 48.8,
+    "attempts": 2,
+    "fixed": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "hypothesis": "H026",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the up-window result rests on 229 trades over 49 day clusters, and these days sit inside a smaller, unreported number of up windows (w1 to w32). The t clusters by day, not by window, so the count of independent cases is below 49 (P6). It is also 1 cell passing out of 16 cells read.",
+  "period": "at risk: H026 rests on H019's result, which gives the same numbers (down −0.034, t −0.11, 75 clusters; up −0.476, t −2.02, 49 clusters). So the hypothesis was written on the same post-2022 records it is judged on. The half that would come from other years, 'before 2022 it was above 0', was deferred and not read.",
+  "baseline": "ok: random entry on the same coin, side, window and bars held (P7). Down cell: 0.026% against 0.060% for random. Up cell: −0.550% against −0.067%. Baseline counts are close to the trade counts (223 against 229).",
+  "setting": "at risk: one seed (0) of the random entry, with an up-window p of about 0.049 against a 0.05 bar (|t| 2.017 against about 2.011). The reading itself notes 'one setting and one seed' (P5).",
+  "lookahead": "ok: the market split uses the window's holding return, which is known only after the window. That is acceptable for attribution, since no decision is made on it. Nothing in the verdict claims the split could be traded.",
+  "frame": "at risk: the measure is the mean return per trade against random. The statement concludes the strategy 'holds weight in the short book without the edge', but no portfolio measure (Calmar, worst fall at the factors) is read.",
+  "aspect": "at risk: the aspect named is portfolio (weight held), but the evidence is entry skill at the trade level, which is execution. The trade-level result does not show what 026-03's weight does to the portfolio."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The statement and if_true both need 026-03 short to have beaten random before 2022. The plan deferred that reading, yet the verdict was given as supported without testing that assumption."
+  },
+  {
+   "principle": "P6",
+   "why": "The up-window support rests on 49 day clusters nested in a few up windows, at p ≈ 0.049. The cases are fewer than the clusters counted."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "strategy",
+    "market"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "short"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "In cell strategy = 026-03.d3.d1.d1, market = down, before 2022: the difference against random entry is at or below 0. Then 026-03 never had the down-window edge it was assumed to bring, if_false is met, and H026 turns to rejected.",
+   "In cell strategy = 026-03.d3.d1.d1, market = down, before 2022: the difference is above 0 with a day-clustered t p under 0.05. Then H026 stays supported.",
+   "Any other result (difference above 0 with p at or above 0.05): H026 is open."
+  ]
+ },
+ "why": "The verdict would lead the team to cut or reweight 026-03 in the short book. But it was declared supported while the half of if_true that needs 'before 2022 it was above 0' was never read, and the reading admits a down-window difference at or below 0 before 2022 would make it rejected (P9). The same comparison with period = before settles it from existing records, and the thin up-window support (p ≈ 0.049, 49 day clusters, one seed) makes the verdict fragile.",
+ "cost": 0.136537,
+ "model": "claude-opus-5-5",
+ "seconds": 23.6,
+ "fixed": [],
+ "at": "2026-12-10T01:22:27Z"
+}

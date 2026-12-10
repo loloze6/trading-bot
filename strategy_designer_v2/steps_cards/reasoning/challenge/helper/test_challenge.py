@@ -131,3 +131,9 @@ def test_a_retest_reads_its_hypothesis_and_the_cycles_plan(tmp_path):
     files = c.inputs(tmp_path, "c", "H001.2")
     assert files["hypothesis"][0].name == "H001.json" and files["plan"][0] == plans / "H001.2.json"
     assert files["result"][0] == tmp_path / "comparison" / "c_run" / "H001.2.json"
+
+
+def test_a_redo_the_comparison_tool_refuses_is_refused():
+    """The redo's spec passes the tool's own check, or the answer is sent back (the first campaign stopped on H030.2)."""
+    assert c.tool_check({"subject": "trades", "measure": "best_gain", "baseline": "holding"}) is not None
+    assert c.tool_check({"subject": "strategies", "measure": "sharpe", "baseline": "holding"}) is None

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H026",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "strategy",
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "short",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In cell strategy = 026-03, market = down: the mean realised return per trade minus the random-entry mean is at or below 0. In cell strategy = 026-03, market = up: that difference is below 0 with a day-clustered t p value under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In cell strategy = 026-03, market = down: the difference against random entry is above 0 with a day-clustered t p value under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. This covers a difference above 0 in market = down with p at or above 0.05, and a difference in market = up that is at or above 0 or has p at or above 0.05.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis is about 026-03 short's skill at entering against a random entry on the same coin, side, window and bars held, from 2022, and it splits that skill by down and up windows. So the separating quantity is the per-trade mean minus the random-entry mean, read in the 026-03 cells by market, on short trades from 2022-01-01. Those records already exist, so a comparison is the cheapest test, and no change or rerun is needed. The format allows two splits, and both are used by strategy and market. This means the second escape in if_false (026-03 short was no better than random before 2022 either) is not read here. If E1 is met, the same specification with filter period = before is the one further reading that settles it: a down-window difference at or below 0 before 2022 turns E1 into rejected, and a positive one confirms supported.",
+  "cost": 0.0884,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "c72809f2fab0",
+    "seconds": 20.1,
+    "attempts": 1,
+    "fixed": []
+  }
+}

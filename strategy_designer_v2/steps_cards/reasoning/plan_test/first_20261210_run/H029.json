@@ -1,0 +1,34 @@
+{
+  "hypothesis": "H029",
+  "kind": "rule",
+  "rule": {
+    "what": "Today's admission reads 032-01.b1.b1.e2.d1.d1.d2 long's before-2022 mean per trade in agitated cells, and its edge over a random entry, on all its trades. The changed rule reads the same before-2022 mean and edge with the strategy's 5 largest before-2022 trades removed, ranked by realised return across all coins and cells. The edge must still beat a random entry by a positive difference with p under 0.05. The trimmed before-2022 mean must also stay above the strategy's from-2022 mean in the same cells. The trades are cut only before 2022. From-2022 trades are never trimmed.",
+    "replay": "Replay both rules on the existing trade records of 032-01.b1.b1.e2.d1.d1.d2 in the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json). Use long trades only, period split at 2022-01-01, and the cell coin_regime.agitation = agitated at the previous close before entry (the agitated cells the admission used). For each rule, report three things in agitated cells: the before-2022 mean realised return per trade; the from-2022 mean; and the mean difference against random_entry (same coin, side, window and bars held, fixed seed 0) with its t clustered by day and its p. Report the before-2022 numbers under today's rule (all trades) and under the changed rule (5 largest before-2022 trades removed). Show the counts of trades, coins and windows behind each cell, and list the 5 removed trades (coin, date, return, cell)."
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Under the changed rule, in cell coin_regime.agitation = agitated: the before-2022 trimmed mean per trade is at most the from-2022 mean, AND the before-2022 trimmed difference against random_entry is not positive or has p of 0.05 or more.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Under the changed rule, in cell coin_regime.agitation = agitated: the before-2022 trimmed mean per trade is above the from-2022 mean, AND the before-2022 trimmed difference against random_entry is positive with p under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any other result in cell coin_regime.agitation = agitated, under the changed rule: exactly one of the two conditions of E1 is met. Either the trimmed mean is at most the from-2022 mean while the edge stays positive with p under 0.05, or the trimmed mean is above the from-2022 mean while the edge is not positive or p is 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is the before-2022 mean in agitated cells, and its edge over a random entry, once the 5 largest trades are removed. Removing a fixed number of top trades is not a filter or split a comparison offers. The hypothesis also blames the admission test itself, so the cheapest test is that test changed to a trimmed reading and replayed on existing trades, side by side with today's untrimmed reading. Nothing is chosen in this replay: the 5 and the cell are fixed by the hypothesis, and the from-2022 side is read untrimmed. The statement's further claim, that this strategy shows the largest from-2022 drop in agitated cells whatever the market's direction, is named by neither if_true nor if_false. It would need a separate comparison of all strategies' trades, split by period and market, if this result is supported.",
+  "cost": 0.088,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "624a78420d3c",
+    "seconds": 17.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -120,3 +120,9 @@ def test_a_retest_reads_its_hypothesis_and_the_earlier_tests(tmp_path):
     assert p.earlier_tests("c", "H001", tmp_path) == []
     req = p.request_of({"statement": "s"}, [], "cat", e)
     assert "[THE EARLIER TESTS OF THIS HYPOTHESIS]" in req and "never the same test again" in req
+
+
+def test_a_spec_the_comparison_tool_refuses_is_refused():
+    """The tool's own check: a trades subject has no holding baseline (reasoning/comparison/helper/compare.py)."""
+    assert p.tool_check({"subject": "trades", "measure": "best_gain", "baseline": "holding"}) is not None
+    assert p.tool_check({"subject": "trades", "measure": "best_gain", "baseline": "random_entry"}) is None

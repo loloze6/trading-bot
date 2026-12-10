@@ -152,7 +152,25 @@ def check_spec(s, fixed):
             fixed.append("redo.spec.period_split missing: 2022-01-01 (the check half)")
     out["test"] = near(s.get("test", "none"), TESTS, "redo.spec.test", fixed)
     out["seed"] = s.get("seed", 0)
+    refused = tool_check(out)
+    if refused:
+        raise Unreadable(f"the comparison tool would refuse the redo's spec: {refused}")
     return out
+
+
+def tool_check(spec):
+    """The comparison tool's own check of a specification (reasoning/comparison/helper/compare.py, `read_spec`): the one
+    place that knows which measures, splits and baselines each subject accepts. Its refusal, as a message, or None."""
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / "comparison" / "helper" / "compare.py"
+    spec_ = importlib.util.spec_from_file_location("reasoning_compare", path)
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    try:
+        mod.read_spec({k: v for k, v in spec.items() if v is not None or k == "portfolio"})
+    except mod.Invalid as e:
+        return str(e)
+    return None
 
 
 def check_change(c, fixed):

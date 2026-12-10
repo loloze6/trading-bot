@@ -16,3 +16,8 @@
 | 12 | H001.2 | execution | comparison | open, reopen | 0.48 |
 | 13 | H002.2 | market | comparison | open, keep | 0.44 |
 | 14 | H009.2 | regime | comparison | rejected, keep | 0.41 |
+| 15 | H012.2 | information | comparison | open, keep | 1.78 |
+| 16 | H029 | test | rule | awaiting the operator | 0.09 |
+| 17 | H018 | judge | comparison | rejected, keep | 0.84 |
+| 18 | H030 | test | comparison | supported, reopen | 0.40 |
+| 19 | H026 | portfolio | comparison | supported, reopen | 0.36 |

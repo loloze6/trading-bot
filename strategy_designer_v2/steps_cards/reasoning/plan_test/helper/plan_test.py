@@ -133,6 +133,9 @@ def check_spec(s, v, fixed):
     out["period_split"] = fix_date(ps, "spec.period_split", fixed) if ps is not None else None
     out["test"] = fix(s.get("test", "none"), v["test"], "spec.test", fixed)
     out["seed"] = int(s.get("seed") or 0)
+    refused = tool_check({k: v_ for k, v_ in out.items() if v_ is not None})
+    if refused:
+        raise ValueError(f"the comparison tool would refuse this spec: {refused}")
     return out
 
 
@@ -151,6 +154,21 @@ def _number(x, where, fixed):
         n = int(n) if n.is_integer() else n
     fixed.append(f"{where}: {x!r} -> {n}")
     return n
+
+
+def tool_check(spec):
+    """The comparison tool's own check of a specification (reasoning/comparison/helper/compare.py, `read_spec`): the one
+    place that knows which measures, splits and baselines each subject accepts. Its refusal, as a message, or None."""
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / "comparison" / "helper" / "compare.py"
+    spec_ = importlib.util.spec_from_file_location("reasoning_compare", path)
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    try:
+        mod.read_spec({k: v for k, v in spec.items() if v is not None or k == "portfolio"})
+    except mod.Invalid as e:
+        return str(e)
+    return None
 
 
 def check_change(c, v, mods, fixed):
