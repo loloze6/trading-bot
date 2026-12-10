@@ -84,3 +84,13 @@ strategy will bring later (E1, E2, E3), so no bar or weight built on it carries.
 attempt: (a) a bar "below on evidence" (t ≤ −2), as rule 2 does, not "below a mean"; (b) first check that a measure
 persists across two halves before building a rule on it; (c) compare per unit of position (E2: a 0.2-0.8 position
 was compared with a full one).
+
+## Next (the operator, 2026-12-10): characteristics of a strategy, general, not one case
+**Principle kept (the operator: "keep this in mind"): a measure supports a creation rule only if it is stable for a
+strategy from one period to the next** (checked first: the same measure on 2016-2021 and 2022-2026, ranked across the
+candidates). A measure that does not persist (gain per day held against peers: 0.02 to 0.04) cannot.
+Three families proposed by the operator, to define and then check for stability:
+1. **Loss potential:** how much a strategy can lose for the money it is given (018-05: 5 % of the weight, 25 % of the
+   worst fall).
+2. **Loss pattern:** frequent, repeated losses made up by rare large gains, which look profitable on average.
+3. **Resistance:** what the strategy does when the market changes and falls (protection, or falling with it).
