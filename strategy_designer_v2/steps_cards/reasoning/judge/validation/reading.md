@@ -86,3 +86,18 @@ Both moves are by less than 0.1 point a year.
 **The threshold band brought in line with `change.md`** (2026-12-10): ± a quarter of a standard deviation (2: 1.75, 2,
 2.25), no longer ⅔ and 3⁄2 (1.33, 2, 3). stretch again: 1.75: 0.2945 / 0.1533; 2: 0.3576 / 0.1859; 2.25: 0.4006 /
 0.2104 (none 0.4672 / 0.2624): **does not help**, as before.
+
+## The frame changed (2026-12-10, the operator: "fix the judge's frame")
+Each portfolio is now sized as a version with its weights would be (coin factors, correlation factor and size measured
+again, `Book.version_factors`; `change.md`, "the frame"); today's weights give the live figures (46.72 % / 26.24 %, a
+test). The 8 changes again (return at the accepted fall, all years / from 2022; none 46.72 / 26.24 %):
+| Change | Settings | Old frame | **New frame** |
+|---|---|---|---|
+| keep_gain | ⅓ 49.67 / 28.88; ½ 49.46 / 28.64; ⅔ 50.11 / 29.04 | does not help (⅓ by 0.05 point) | **helps** (every setting, Calmar 2.85-2.89 against 2.71) |
+| remove 018-05.b1 | 54.77 / 31.95 (Calmar 3.23 / 1.88) | helps | **helps** (by more) |
+| remove 032-01 (H009) | 43.54 / 27.00 | helps (by 0.04 point) | **does not help** |
+| own_results | 40: 48.48 / 26.75; 60: 58.39 / 32.04; 90: 39.84 / 21.06 | does not help | does not help (90) |
+| fast_vol, stretch, the candidate, H016 | all lower | does not help | does not help |
+The old frame understated the changes that lower positions (keep_gain, the removals of a large position) and overstated
+those that raise them. The box changes E1 and E2 (`runs/BOX_PEERS_CALMAR_RUN.md`) were judged in the old frame; the
+exposure cap was measured in the new one (`runs/STRATEGY_TRAITS_RUN.md`, "re-sized as real versions").

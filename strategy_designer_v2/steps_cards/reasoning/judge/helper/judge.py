@@ -4,9 +4,9 @@
 
 A change file: {"kind": "add|modify|remove", "portfolio": path or null, "strategies": [keys or short names] or "all",
 "modifier": {"name": "...", "setting": value} or null, "candidate": key or null}.
-It computes the portfolio without the change and with it at every setting of its band, in one frame (the file's coin
-and correlation factors kept; the size follows the new worst fall at the factors; the return at the accepted fall with
-every multiplier scaled by new size ÷ file size), and gives the verdict: `helps` only if every setting has a higher
+It computes the portfolio without the change and with it at every setting of its band, in one frame (each portfolio
+sized as a version with its weights would be: coin factors, correlation factor and size measured again, `sizing.md`;
+since 2026-12-10), and gives the verdict: `helps` only if every setting has a higher
 return at the accepted fall on all years and on the judge part (from 2022, or the change's `judge_from`).
 
 Why this cannot leak: it reads finished records and daily closes; a modifier's scale of day d uses data known at day
@@ -111,28 +111,28 @@ def join_candidate(B, key):
 
 # ---- one setting ---------------------------------------------------------------------------------------------------
 def evaluate(B, w, K, pb, split=None):
-    """The measures of one portfolio (weights w, scales K) in the judge's frame; the judge part from `split`
-    (default pb.SPLIT, 2022-01-01)."""
+    """The measures of one portfolio (weights w, scales K) in the judge's frame (`change.md`, "the frame", since
+    2026-12-10): sized as a version with these weights would be: its coin factors, correlation factor and worst fall
+    at the factors measured again (`Book.version_factors`, `sizing.md`), its size = the accepted fall ÷ (2 × that
+    fall); every measure is read on that sized portfolio. The judge part from `split` (default pb.SPLIT)."""
     split = pb.SPLIT if split is None else pd.Timestamp(split)
-    m0 = B.m
-    day = B.daily(w, K)
-    f_all = B.factors_fall(w, K)
-    f_judge = B.factors_fall(w, K, split)
+    f = B.version_factors(w, K)
+    f_all = f["worst_fall_at_the_factors"]
+    f_judge = B.version_factors(w, K, split)["worst_fall_at_the_factors"]
     size = pb.ACCEPTED / (2 * f_all)
-    B.m = m0 * (size / B.file["size"])
-    try:
-        acc = B.daily(w, K)
-    finally:
-        B.m = m0
-    row = {"factors_fall": f_all, "factors_fall_judge": f_judge, "size": round(size, 4)}
-    for span, sel_d, sel_a in (("all", day, acc), ("judge", day[day.index >= split], acc[acc.index >= split])):
-        m = pb.measures(sel_d)
+    V = B.at_factors(f["coin_factor"], f["correlation_factor"])
+    V.m = V.m * (size / B.file["size"])
+    acc = V.daily(w, K)
+    row = {"factors_fall": f_all, "factors_fall_judge": f_judge, "size": round(size, 4),
+           "correlation_factor": f["correlation_factor"], "default_coin_factor": f["default_coin_factor"]}
+    for span, sel in (("all", acc), ("judge", acc[acc.index >= split])):
+        m = pb.measures(sel)
         row[f"calmar_{span}"] = m["calmar"]
         row[f"yearly_{span}"] = m["yearly"]
         row[f"worst_fall_{span}"] = m["worst_fall"]
         row[f"sharpe_{span}"] = m["sharpe"]
-        row[f"yearly_accepted_{span}"] = pb.measures(sel_a)["yearly"]
-    row["falls"] = pb.falls(day)
+        row[f"yearly_accepted_{span}"] = m["yearly"]
+    row["falls"] = pb.falls(acc)
     return row
 
 

@@ -102,6 +102,22 @@ class Book:
         net = gross * ratio - turn * ratio.abs() * meas
         return net[keep].groupby(level="day").mean()
 
+    def version_factors(self, w=None, K=None, start=None):
+        """The sizing a version with these weights (and scales K) would get (`sizing.md`: measured again when the
+        weights change): `sizing.factors` on the common records' coins, as the file's sizing_source; its coin factors,
+        correlation factor and worst fall at the factors (added 2026-12-10 for the judge's frame, `change.md`)."""
+        import coins as coin_rules
+        import sizing as sz
+        common = [c + "USD" for c in coin_rules.portfolio_group()]
+        on = self.R.index.get_level_values("coin").isin(common)
+        if start is not None:
+            on &= self.R.index.get_level_values("day") >= start
+        K = self.ones() if K is None else K
+        R, P = (self.R * K)[on], (self.P * K)[on]
+        ww = pd.Series(self.weights if w is None else w).reindex(R.columns).fillna(0.0)
+        cols = R.columns[ww > 0]
+        return sz.factors(R[cols], P[cols], ww[cols], [c + "USD" for c in self.coins])
+
     def factors_fall(self, w=None, K=None, start=None):
         """The worst fall at the factors as the file's sizing_source measured it (common records' coins), with the
         records' returns and positions scaled by K."""

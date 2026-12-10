@@ -95,3 +95,13 @@ def test_remove_gives_the_weights_by_rule_5():
     assert jg.rule5(cells, ["a", "b", "c", "d"]) == {"a": 0.5, "b": 0.5, "c": 0.5}
     assert jg.rule5(cells, ["a", "c"]) == {"a": 1.0, "c": 1.0}          # b removed: its boxes' crowds fall
     assert jg.rule5(cells, ["a", "b"]) == {"a": 0.5, "b": 0.5}          # c removed: b's worst box is still shared
+
+
+def test_the_frame_sizes_today_as_the_live_file():
+    """change.md, the frame (2026-12-10): today's weights, sized as a version, give the live file's figures."""
+    import portfolio_book as pb
+    B = pb.Book(jg.ACCOUNT, pb.LIVE)
+    r = jg.evaluate(B, dict(B.weights), None, pb)
+    assert abs(r["size"] - B.file["size"]) < 1e-3
+    assert abs(r["correlation_factor"] - B.file["coin_scaling"]["correlation_factor"]) < 1e-4
+    assert abs(r["yearly_accepted_all"] - 0.4672) < 5e-4 and abs(r["yearly_accepted_judge"] - 0.2624) < 5e-4

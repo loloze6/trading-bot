@@ -34,10 +34,10 @@ and one per setting, the verdict and the row that decided it, the run time.
 frame, and the verdict of `change.md`'s rule: the change helps only if, at every setting, the return at the accepted
 fall is higher on all years and on the judge part** (the rule since 2026-12-10; before, a higher Calmar and a worst fall
 at the factors not higher).
-- **The frame** (`change.md`): the coin factors and the correlation factor are the file's, kept; the worst fall at the
-  factors is measured on the changed records (`Book.factors_fall`, as the file's `sizing_source`); the size follows it
-  (0.40 ÷ (2 × that fall)); the return at the accepted fall is the same portfolio with every multiplier scaled by new
-  size ÷ file size. The Calmar is read at the file's multipliers (the size moves the return and the fall together).
+- **The frame** (`change.md`, since 2026-12-10): each portfolio sized as a version with its weights would be: its coin
+  factors, correlation factor and worst fall at the factors measured again (`Book.version_factors`, `sizing.factors` on
+  the common records), its size 0.40 ÷ (2 × that fall); every measure read on that sized portfolio. Today's weights give
+  the live file's figures (a test).
 - **What each kind changes in `Book`:** `modify`: a scale per (coin-day, strategy) from the modifier, on the targeted
   strategies (1 elsewhere); a change of scale on a held position is a trade charged at the measured cost (`Book.daily`).
   `remove`: the weights, given again by the portfolio's rule 5 to the strategies that stay. `add`: the candidate's
@@ -143,7 +143,7 @@ Status: see `validation/reading.md`.
 4. **`add` on the 5 final coins:** a candidate has records on the 19 common coins only (the held strategies have
    records on all 24); on the 5 others it does not trade. Said in the result (`candidate_coins`).
 5. **An equal return at the accepted fall** counts as not higher (strict), compared at 4 decimals (0.01 point a year).
-6. **The frame keeps the coin factors; `sizing.md` recomputes them for a new version.** `change.md` keeps the coin and
+6. ~~**The frame keeps the coin factors**~~ **decided 2026-12-10 (the operator: "fix the judge's frame"): the frame measures them again, as a version does.** My recommendation below (keep it) was wrong: it misled twice on 2026-12-10 (`runs/STRATEGY_TRAITS_RUN.md`). Kept for the record: `change.md` keeps the coin and
    correlation factors and moves only the size; but `sizing.md` says the coin factors are "computed again when the
    portfolio's strategies or weights change", and principle P4 says the sizing scales a calmer portfolio back up. A
    change built as a version would get new coin factors. For a modifier that shrinks positions on average (fast_vol:

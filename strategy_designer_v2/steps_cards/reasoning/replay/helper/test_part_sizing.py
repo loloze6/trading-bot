@@ -78,9 +78,7 @@ def test_the_book_at_today_s_factors_is_today_s_book(book):
     assert Bs.factors_fall() == B.factors_fall() == B.file["sizing_source"]["worst_fall_at_the_factors"]
     for split in (None, "2024-01-01"):
         a, b = (jg.evaluate(X, dict(B.weights), None, pb, split) for X in (Bs, B))
-        # the one named difference: on the judge part, the Book measures the factors again; at_factors keeps them
-        assert a.pop("factors_fall_judge") == Bs.factors_fall(None, None, pb.SPLIT if split is None else pd.Timestamp(split))
-        b.pop("factors_fall_judge")
+        # the judge's frame (change.md, 2026-12-10) measures each portfolio's factors again: both books give one result
         assert a == b
 
 
