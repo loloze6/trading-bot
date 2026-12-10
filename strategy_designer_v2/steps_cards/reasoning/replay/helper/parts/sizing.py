@@ -37,9 +37,9 @@ for _p in (STEPS / "common", STEPS / "orchestration" / "combine" / "helper"):
 
 
 SETTINGS = {
-    "from": "the first day of the window the coin and correlation factors are measured on; a day YYYY-MM-DD; kind: none",
-    "to": "the last day of that window; a day YYYY-MM-DD; kind: none",
-    "days": "the window's length (to - from + 1), for the band: a value N is the N days ending on `to`; days; kind: length",
+    "from": "the first day of the window the coin and correlation factors are measured on; a day YYYY-MM-DD; its kind: none",
+    "to": "the last day of that window; a day YYYY-MM-DD; its kind: none",
+    "days": "the window's length (to - from + 1), for the band: a value N is the N days ending on `to`; days; its kind: length",
 }
 
 
