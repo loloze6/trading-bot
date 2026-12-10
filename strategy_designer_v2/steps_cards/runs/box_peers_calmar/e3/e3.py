@@ -198,7 +198,7 @@ def run(out):
                           "gain_bp_all_years": None if allg[k]["boxes"][b]["gain"] is None else round(allg[k]["boxes"][b]["gain"] * 1e4, 2),
                           "held_share": round(g6[k]["held_share"], 3)})
     res["pairs"] = pairs
-    res["weights"] = [{"strategy": pb.short(k), "boxes": len(boxes[k]), "most_crowded_box": max(len(sh[b]) for b in boxes[k]),
+    res["weights"] = [{"strategy": pb.short(k), "key": k, "boxes": len(boxes[k]), "most_crowded_box": max(len(sh[b]) for b in boxes[k]),
                        "today": round(w_today[k], 4), "e3": round(w_e3[k], 4), "variant_min_all": round(w_min[k], 4),
                        "held_share_2016_21": round(g6[k]["held_share"], 3),
                        "every_day_swing_pct": round(g6[k]["every_day_swing"] * 100, 3)}

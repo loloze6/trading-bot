@@ -7,7 +7,9 @@ Expected outcomes: `expected.md` (committed before the run, 63a6002e0a7). Script
 **E3 does not help.** Judge's frame: the return at the accepted fall is a little higher on all years (+41.7 % against
 +41.0 %) and **lower from 2022 (+21.2 % against +22.4 %)**: "does not help". The cause: **a strategy's gain per day held
 in a box on 2016-2021 says nothing about its gain there on 2022-2026** (rank correlation 0.02 over the 60
-strategy-box pairs). E3 shifts the money by a ranking that does not carry over.
+strategy-box pairs). E3 shifts the money by a ranking that does not carry over. Even on 2016-2021, where it reads the gains, its Calmar
+(4.95 against 5.39) and Sharpe (2.67 against 2.71) are lower; only its return at the accepted fall is higher there
+(+60.0 % against +57.4 %), through a larger size.
 
 ## Expected against what happened
 | # | Expected | Happened |
@@ -52,6 +54,24 @@ Judge's frame (`replay.judge_rows`: `judge.evaluate` on the live book, sized to 
 | E3 | +41.7 % | **+21.2 %** | 2.54 / 1.30 | 15.8 % / 15.8 % | 2.11 / 1.30 | 0.969 |
 | Variant (smallest share) | +13.8 % | +7.5 % | 1.77 / 0.96 | 8.0 % / 8.0 % | 1.78 / 1.00 | 0.911 |
 
+**The three periods** (the designer's addition; `chosen_period.py`, `chosen_period.json`: the same calculation as
+`judge.evaluate`, sized on all years, series cut to 2016-2021; sizes equal to `e3.json`'s for today and E3, -0.0005 for
+the variant from e3.json's rounded weights):
+| Measure | 2016-2021 (chosen on) today / E3 | From 2022 today / E3 | All years today / E3 |
+|---|---|---|---|
+| Return at the accepted fall | +57.4 % / **+60.0 %** | +22.4 % / **+21.2 %** | +41.0 % / +41.7 % |
+| Calmar (file size) | 5.39 / 4.95 | 1.38 / 1.30 | 2.58 / 2.54 |
+| Worst fall (file size) | 11.8 % / 11.6 % | 17.5 % / 15.8 % | 17.5 % / 15.8 % |
+| Sharpe | 2.71 / 2.67 | 1.44 / 1.30 | 2.20 / 2.11 |
+**Expected E3-7 (E3 above today on 2016-2021): half.** The return at the accepted fall is higher there (+2.6 points),
+but the Calmar and the Sharpe are lower, even on the days the gains were read on. E3's gain comes from a lower worst
+fall at the factors (20.7 % against 23.1 %, all years), which allows a larger size (0.97 against 0.87). It does not
+come from more return per unit of swing. So, on its own period, E3 does not do what it is meant to (raise what each
+box earns for its risk).
+
+Combine's step 11 on 2016-2021 (each period rescaled on its own fall): Sharpe 2.53 / 2.56, yearly at a 20 % fall
++115.8 % / +118.0 %.
+
 Combine's own measures (step 11, `update.measure`, common records, 25 coins; the same functions from 2022):
 | | Sharpe all (holding 1.06) | Yearly at a 20 % fall, all | Worst fall all | Sharpe from 2022 (holding 0.15) | Yearly at a 20 % fall from 2022 | Ready |
 |---|---|---|---|---|---|---|
@@ -85,6 +105,9 @@ today from 2022 (+25.1 % vs +24.9 %) while its Sharpe is lower (1.12 vs 1.19).
 - For the run card's mechanism (a candidate weaker than its box peers lowers the Calmar), this result says that
   **"weaker", read on 2016-2021, does not stay weaker**. E1's bar reads the same measure, so its session should be
   read with this correlation in mind.
+
+## A trap met while checking (not in the result)
+Short names (`portfolio_book.short`) are not unique among the 122: `001-01.a1.c1` names two books (high-rsi-trend-continuation and high-rsi-uptrend-continuation), as do 002-01.b1 and 013-01.d2.d2.b1 (1d and 1h). A first check script that mapped short names back to keys picked the wrong 001-01 and got other numbers. `e3.py` uses full keys throughout, and `e3.json` now carries each key. The rerun of `e3.py` gives the same `e3.json` numbers.
 
 ## Untested
 The two fixes above; another `chosen_on` split; any of this on the unseen or final coins.
