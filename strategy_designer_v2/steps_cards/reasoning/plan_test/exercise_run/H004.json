@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "period",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell period = from 2022-01-01, more held strategies have a mean best_gain above their random_entry baseline's than below it, and the two-sided sign test across strategies has p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell period = from 2022-01-01, half or fewer of the held strategies have a mean best_gain above their random_entry baseline's. This includes the case where significantly more strategies fall below the baseline than above it.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell period = from 2022-01-01, more held strategies have a mean best_gain above their random_entry baseline's than below it, but the two-sided sign test across strategies has p of 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity. If the hypothesis is true, trades from 2022 still reach a larger best gain than a random entry on the same coin, side, window and holding length. If it is false, they do not. This test reads exactly that quantity, using the strategies as the independent cases, because the claim is about the strategies in general, and the split by period also shows the before-2022 cell for reference. It is a comparison on existing trade records, nothing in it is chosen, and so it is the cheapest test that separates the two. A supported verdict here settles only the entry half of the hypothesis. The other half, that the share kept has fallen and mostly in falling markets, would need a second comparison: measure kept, baseline other_part at 2022-01-01, split by market.",
+  "cost": 0.1233,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "05917741a104",
+    "seconds": 13.9,
+    "attempts": 1,
+    "fixed": []
+  }
+}
