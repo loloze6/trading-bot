@@ -40,10 +40,11 @@ the live file `trading-bot/portfolios/v8_24coins/portfolio.json`.
 reasoning/diagnosis/C_run/facts.json, facts.md        the diagnosis set's results (code)
 reasoning/diagnosis/C_run/hypotheses/H001.json ...    the first hypotheses (common/hypothesis.md fields)
 reasoning/diagnosis/C_run/call.json                   the model call: prompt sha, cost, seconds
-reasoning/plan_test/C_run/H001.json                   {"hypothesis", "kind": comparison|change|pipeline,
-                                                       "spec" | "change" | "brief", "expected": [outcomes], "cost"}
+reasoning/plan_test/C_run/H001.json                   {"hypothesis", "kind": comparison|change|pipeline|untestable,
+                                                       "spec" | "change" | "brief" | "rule" | "request", "expected": [{"id", "rule",
+                                                       "verdict"}], "why", "cost"}
 reasoning/comparison/C_run/H001.json                  the comparison's result (common/comparison.md)
-reasoning/judge/C_run/H001.json                       the judge's result (common/change.md)
+reasoning/judge/C_run/H001.json                       the judge's result (common/change.md): "verdict": "helps" | "does not help", "decided_by"
 reasoning/read_test/C_run/H001.json                   {"hypothesis", "verdict": supported|rejected|open,
                                                        "outcome_met", "reading", "new_hypotheses": [...], "cost"}
 reasoning/read_test/C_run/hypotheses/H00k.json        the children it wrote
@@ -52,6 +53,11 @@ reasoning/challenge/C_run/H001.json                   {"hypothesis", "decision":
 reasoning/cycle/C_run/hypotheses.json                 the register, rebuilt from the files above
 reasoning/cycle/C_run/journal.jsonl, report.md, INDEX.md
 ```
+**A test id:** a hypothesis's first test is its id (`H001`); a hypothesis tested again (reopened by its challenge) is
+`H001.2`, `H001.3`: every step accepts `--hypothesis H001.2` and writes `H001.2.json`; the plan of a retest is the
+challenge's redo, copied by the cycle to `reasoning/cycle/C_run/plans/H001.2.json`. An `untestable` plan carries the
+information request (`common/information.md`) under `request`.
+
 A `pipeline` plan is a brief for `run_brief` (steps 1 to 7); the cycle does not run it before the operator's switch 3:
 it lists it in the report.
 
@@ -64,4 +70,6 @@ it lists it in the report.
 - **A change** (`common/change.md`): `{"kind": "add|modify|remove", "portfolio": path or null, "strategies":
   [keys or short names] or "all", "modifier": {"name": "...", "setting": value} or null, "candidate": key or null}`
 - **A hypothesis** (`common/hypothesis.md`): `{"id", "parent", "aspect", "statement", "if_true", "if_false",
-  "test_kind", "source", "status"}`
+  "test_kind", "rests_on", "source", "status"}`; a child written by `read_test` rests on its parent's result
+  (`rests_on`: the result file and the cells it cites)
+- **A reading:** a baseline or a cut added after the plan feeds the reading and the children, never the verdict

@@ -1,0 +1,16 @@
+{
+ "id": "H009",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "From 2022 the regime rule calls the short rallies of a bear market 'rising'. Long trades taken under that label enter near the end of the rally, so the label, not the idea, is what fails.",
+ "if_true": "Split the long trades' mean realised return by coin regime and period, against a random entry. From 2022, long trades in rising coin regimes realise below random. Before 2022 they realise above random.",
+ "if_false": "From 2022, long trades in rising coin regimes realise at or above random, or fall behind random about as much in every regime. The label then is not what separates them.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_regime: rising from 2022, holding -5.8 bps against +78.9 before",
+  "market_regime: from 2022 rising calm -2.8, rising agitated -2.1 bps for the portfolio",
+  "coin_regime: weak windows, rising calm long -2.3, rising agitated long -1.8"
+ ]
+}

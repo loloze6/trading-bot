@@ -1,0 +1,15 @@
+{
+ "id": "H008",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "The regime rule leaves 41 % of coin-days without a label. The admission check ('not shown to lose in any coin regime and side') therefore cannot see losses made on unlabelled days, which are mostly new coins.",
+ "if_true": "Replay admission with a regime label that also labels the unknown and not-ready days (for example a shorter warm-up), side by side with the current rule. At least one current member is shown to lose in a regime and side and is not admitted. The portfolio's down-window result from 2022 improves.",
+ "if_false": "Under the relabelled rule, no admission decision changes, or the portfolio's result is unchanged.",
+ "test_kind": "rule",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: 41 % of coin-days have no regime (27 % unknown, 14 % not ready)",
+  "coin_regime: weak windows, regime not ready -1.3, unknown -0.6, against +35.9 and +37.0 in the others"
+ ]
+}

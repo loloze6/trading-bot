@@ -1,0 +1,17 @@
+{
+ "id": "H001",
+ "parent": null,
+ "aspect": "market",
+ "statement": "The rebound after a fall that the reversal and dip-buying longs feed on has faded: before 2022 down windows were short, sharp crashes (2018, -38 % to -54 % a window) that snapped back, while from 2022 they are slow, calm grinds where a bought dip keeps falling.",
+ "if_true": "Split by the market's regime, the long strategies' mean per day is clearly lower from 2022 than before in falling calm days, while in falling agitated days the change from before to from 2022 is near zero or positive. The sign test across the 17 strategies shows a majority lower in falling calm days and no majority in falling agitated days.",
+ "if_false": "The drop from before to from 2022 is of similar size in falling agitated and falling calm days: the sign tests give similar counts, and the difference test between the two regimes is not significant.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: down, 16 lower of 17, p 0.0003",
+  "market_regime: falling calm 690 days, holding -5.1 bps",
+  "falls_by_strategy: fall 1 falling calm 38 % of days",
+  "market_period_strategies: down windows before w7-w9 one fall of -38 % to -54 %"
+ ]
+}

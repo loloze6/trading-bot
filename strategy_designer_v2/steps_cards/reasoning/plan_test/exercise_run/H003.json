@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H003",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_age",
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In cell coin_age = old, in both cells market = up and market = down: at most half of the held strategies have a lower mean daily return from 2022-01-01 than before it (count lower out of the total, each market cell read separately).",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In cell coin_age = old, in at least one of the cells market = up or market = down: more than half of the held strategies have a lower mean daily return from 2022-01-01 than before it, with a two-sided sign test p under 0.05.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any other result. Example: in cell coin_age = old, more than half of the strategies are lower in one market cell, but the sign test p is 0.05 or above and no market cell meets E2.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two explanations differ on one quantity: each held strategy's mean daily return on the older coins alone, from 2022 against before it, in the same kind of market. If the newer coins cause the weakening, this quantity does not fall for most strategies. If the strategies themselves weakened, it falls for most of them. Splitting by coin_age isolates the older coins, which are the only ones with a before-2022 part. Splitting by market holds the kind of market constant, as if_true requires. The sign test counts strategies, not days, because the claim is about the held strategies. The existing daily records hold all of this, and nothing in the test is chosen, so a comparison on all the history is the cheapest test that separates the two.",
+  "cost": 0.1375,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "9576300441ba",
+    "seconds": 18.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

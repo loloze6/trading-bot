@@ -1,0 +1,16 @@
+{
+ "id": "H008",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "Exits give the move back: the long trades in down windows from 2022 reach a better peak than random but exit worse than random, because the rule holds past the peak (37-58 % of peaks in the first half) instead of protecting the gain.",
+ "if_true": "A component that lowers a held long forecast once the trade has given back a set share of its best close, judged over a band of settings, raises the portfolio's return at the accepted fall. The from-2022 kept share rises above 8 %.",
+ "if_false": "Across the band of settings the component does not raise the portfolio's return at the accepted fall, or lowers it (it cuts the 3+ bar winners that sum to +43,312 points).",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: share kept 23 % before, 8 % from 2022",
+  "trades_vs_random_kept: daily long 3+ bars, down from 2022: best close 5.96 % against 4.69 %, realised -1.04 % against -0.86 %",
+  "trades_vs_random_kept: 37 % to 58 % of peaks in the first half"
+ ]
+}

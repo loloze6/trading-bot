@@ -1,0 +1,86 @@
+{
+ "change": {
+  "kind": "modify",
+  "strategies": "all",
+  "modifier": {
+   "name": "own_results",
+   "setting": 60
+  }
+ },
+ "portfolio": "trading-bot/portfolios/v8_24coins/portfolio.json, 15 strategies, 24 coins, 3,864 days 2016-01-02 to 2026-08-31, after measured costs at 538 USD; daily-close simulation",
+ "check": "the baseline reproduces the reference daily return on all 3,864 days (largest difference 5e-10) and the 21.38 % worst fall at the factors",
+ "rows": [
+  {
+   "setting": "none",
+   "calmar_all": 2.711,
+   "calmar_2022_26": 1.521,
+   "worst_fall_at_factors": 0.2138,
+   "size": 0.9355,
+   "yearly_at_accepted_fall_all": 0.467,
+   "yearly_at_accepted_fall_2022_26": 0.262,
+   "sharpe_all": 2.204,
+   "sharpe_2022_26": 1.474,
+   "deepest_fall_at_file_size": 0.1724
+  },
+  {
+   "setting": "60 days",
+   "calmar_all": 3.123,
+   "calmar_2022_26": 1.753,
+   "worst_fall_at_factors": 0.1703,
+   "size": 1.1744,
+   "yearly_at_accepted_fall_all": 0.522,
+   "yearly_at_accepted_fall_2022_26": 0.29,
+   "sharpe_all": 2.158,
+   "sharpe_2022_26": 1.462,
+   "deepest_fall_at_file_size": 0.1301,
+   "held_strategy_coin_days_scaled": 0.398,
+   "portfolio_days_with_one_scaled": 0.971
+  },
+  {
+   "setting": "30 days (sensitivity, reported only)",
+   "calmar_all": 2.397,
+   "calmar_2022_26": 1.349,
+   "worst_fall_at_factors": 0.2036,
+   "size": 0.9823,
+   "yearly_at_accepted_fall_all": 0.395,
+   "yearly_at_accepted_fall_2022_26": 0.223,
+   "sharpe_all": 2.034,
+   "sharpe_2022_26": 1.358,
+   "deepest_fall_at_file_size": 0.1568,
+   "held_strategy_coin_days_scaled": 0.421
+  }
+ ],
+ "five_deepest_falls": [
+  {
+   "peak_trough": "2025-07-22 to 2026-05-17 (the bleed)",
+   "none": 0.1724,
+   "60d": 0.1301,
+   "30d": 0.1568
+  },
+  {
+   "peak_trough": "2022-11-05 to 2022-11-09",
+   "none": 0.1339,
+   "60d": 0.1047,
+   "30d": 0.1144
+  },
+  {
+   "peak_trough": "2017-01-04 to 2017-01-11",
+   "none": 0.1251,
+   "60d": 0.1073,
+   "30d": 0.1151
+  },
+  {
+   "peak_trough": "2016-06-16 to 2016-06-22",
+   "none": 0.1247,
+   "60d": 0.1171,
+   "30d": 0.1322
+  },
+  {
+   "peak_trough": "2017-03-16 to 2017-03-18",
+   "none": 0.1233,
+   "60d": 0.1091,
+   "30d": 0.1091
+  }
+ ],
+ "verdict": "outcome (1) at the setting (60 days)"
+}

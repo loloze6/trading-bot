@@ -1,0 +1,17 @@
+{
+ "id": "H001",
+ "parent": null,
+ "aspect": "market",
+ "statement": "From 2022 the falling markets were mostly slow, calm declines rather than the fast crashes of 2018. The reversal and trend edges that paid in fast crashes have no move to work on in a slow grind, so the strategies weakened in down windows.",
+ "if_true": "Split each strategy's Sharpe by the market's regime (falling agitated against falling calm) and by period (before against from 2022), with a sign test across the 17 strategies. Most strategies are lower from 2022 on falling calm days (sign test p < 0.05). On falling agitated days the counts of lower and higher are balanced (p > 0.3).",
+ "if_false": "Most strategies are lower from 2022 on falling agitated days as well, about as often as on falling calm days. The fading does not depend on the kind of fall.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: down windows, 16 of 17 lower from 2022, p 0.0003",
+  "market_regime: falling from 2022 Sharpe 1.25 against 2.46 before",
+  "market_regime: falling calm 690 days, portfolio +5.4 bps against falling agitated holding +30.8",
+  "falls_by_strategy: fall 1 is 38 % falling calm, 299 days"
+ ]
+}

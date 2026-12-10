@@ -1,0 +1,16 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "judge",
+ "statement": "The admission rule 'not shown to lose in any coin regime and side' cannot catch losses that sit in unlabelled coin-days or only in the market's down windows, so long strategies that lose in falls (001-01, 018-05) are admitted and never removed.",
+ "if_true": "Adding a down-window or unknown-regime clause to the rule, chosen on the history to 2021 and judged on 2022-2026, excludes 001-01 and 018-05. The resulting portfolio's Calmar from 2022 is higher than the current one's.",
+ "if_false": "The extended rule, chosen to 2021, keeps the same strategies (001-01 and 018-05 were positive in down windows before 2022 too), or its 2022-2026 Calmar is no higher.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: 41 % of coin-days have no regime",
+  "falls_by_strategy: 001-01 13 and 018-05 12 of 13 episodes in top 4 losers",
+  "market_period_strategies: 018-05 down -0.46 \u2192 -1.07"
+ ]
+}

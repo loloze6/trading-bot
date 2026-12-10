@@ -1,0 +1,14 @@
+{
+ "id": "H015",
+ "parent": null,
+ "aspect": "sizing",
+ "statement": "Each strategy's forecast size does not shrink when its coin's swing widens, so in agitated falls the largest forecasts take an oversized share of the losses.",
+ "if_true": "In the 13 episodes, the share of losses in the largest forecast bin exceeds its share of positions in at least 9 of 13. Scaling forecasts by inverse coin volatility raises the portfolio's return at the accepted fall.",
+ "if_false": "The share of losses follows the share of positions in the largest bin in most episodes, as in falls 1, 2, 4 and 5; the volatility scaling does not raise the return at the accepted fall.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: share of losses follows share of positions in every fall but fall 3 (57/38 at the largest bin)"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "judge",
+ "statement": "Members are admitted on the whole history and never judged again. Strategies whose down-market edge has faded stay in the portfolio, although their recent record would have flagged them.",
+ "if_true": "Choose on windows w19 to w25 and judge on w26 to w32, using each strategy's Sharpe in down windows. Strategies with a negative down-window Sharpe in the first part stay below the others in the second part, for a majority of them.",
+ "if_false": "Rank in the first part does not carry into the second part: the strategies flagged in w19 to w25 are no worse than the others in w26 to w32 (about half above, half below).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: 028-04 down Sharpe -0.45 to -1.71, 001-01 -0.39 to -1.37, 018-05 -0.46 to -1.07",
+  "market_period_portfolio: down windows from 2022, 6 of 8 lost"
+ ]
+}

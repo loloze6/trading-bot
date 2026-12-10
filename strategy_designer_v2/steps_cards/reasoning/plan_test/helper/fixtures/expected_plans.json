@@ -1,0 +1,65 @@
+{
+  "_note": "Written before the exercise (2026-12-10), from the run cards of 2026-12-09 (branches test-expiry-17, measure-move-kept, protect-keep-gain, protect-own-results-strategy) and topic 68. Each plan is scored on five elements; 'any' scores unless contradicted. H003 changed 2026-12-10 after the first run, at the designer's request: coin_age is now a split of comparison.md (old against new coins), in place of the filter coins old.",
+  "H001": {
+    "kind": "comparison",
+    "subject": "strategies",
+    "split_includes": [
+      "market"
+    ],
+    "baseline": "other_part",
+    "period_split": "2022-01-01",
+    "test": "sign_across"
+  },
+  "H002": {
+    "kind": "comparison",
+    "subject": "portfolio",
+    "split_includes": [
+      "market",
+      "period"
+    ],
+    "baseline": "any",
+    "test": "any"
+  },
+  "H003": {
+    "kind": "comparison",
+    "subject": "strategies",
+    "split_includes": [
+      "market",
+      "coin_age"
+    ],
+    "baseline": "other_part",
+    "period_split": "2022-01-01",
+    "test": "sign_across"
+  },
+  "H004": {
+    "kind": "comparison",
+    "subject": "trades",
+    "split_includes": [
+      "market",
+      "period"
+    ],
+    "baseline": "random_entry",
+    "measure_in": [
+      "best_gain",
+      "kept"
+    ]
+  },
+  "H005": {
+    "kind": "change",
+    "change_kind": "modify",
+    "modifier": "keep_gain",
+    "setting": 0.5
+  },
+  "H006": {
+    "kind": "change",
+    "change_kind": "modify",
+    "modifier": "own_results",
+    "setting": 60
+  },
+  "H007": {
+    "kind": "untestable",
+    "request_kind": "derivatives",
+    "from_before": "2022-01-01",
+    "_scored": false
+  }
+}

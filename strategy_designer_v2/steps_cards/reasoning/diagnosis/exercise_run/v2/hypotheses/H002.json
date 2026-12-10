@@ -1,0 +1,15 @@
+{
+ "id": "H002",
+ "parent": null,
+ "aspect": "data drawn",
+ "statement": "The ideas were chosen on coins that traded before 2022. Coins first traded from 2022 behave differently after listing (steady post-listing selling), so long forecasts on them lose in down windows and add to the weakness of the old coins.",
+ "if_true": "Split the portfolio's mean per day by coin age (old against new) and market (up against down), from 2022 only, against holding the same coins, with a difference test. In down windows the new coins' excess over holding is lower than the old coins' (p < 0.05). In up windows there is no such gap.",
+ "if_false": "In down windows from 2022 the new coins' excess over holding equals the old coins' within the test's noise (p > 0.3). The weakness then lies with the strategies, not with the coins drawn.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies_old_coins: from 2022 down windows, newer coins below old for 13 of 17, median Sharpe -0.23 against 0.18",
+  "market_period_strategies_old_coins: old coins only, down windows still 14 of 17 lower, p 0.013"
+ ]
+}

@@ -33,9 +33,9 @@ operator (and, built as a change plan, to the final test).
 |---|---|
 | **the portfolio's Calmar** | its yearly return ÷ its deepest fall, after measured costs, on the version's coins and multipliers (`measures.md`) |
 | **the worst fall at the factors** | the deepest fall that sets the size (`sizing.md`, the max drawdown factor) |
-| **the frame** | the coin factors and the correlation factor are kept; only the size (the max drawdown factor) follows the new worst fall. The return at the accepted fall is the portfolio's yearly return with every multiplier scaled by (new size ÷ file size). One frame for every change, so changes compare |
-| **the judge part** | the years not used to choose the change: from 2022 (the check half, `data_use.md`), unless the change's source names another split |
-| **a band** | the change's setting and its neighbours, fixed in the modifier's definition before any reading: for a length (days, bars): ⅔, 1 and 3⁄2 of it; for a share: the setting and one step either side on the scale ⅓, ½, ⅔. A change without a setting (`add`, `remove`) has a band of one |
+| **the frame** | the coin factors and the correlation factor are kept; only the size (the max drawdown factor) follows the new worst fall. The return at the accepted fall is the portfolio's yearly return with every multiplier scaled by (new size ÷ file size). One frame for every change, so changes compare. For a change that shrinks positions, this return is a lower bound (a new version recomputes the coin factors, `sizing.md`, P4), confirmed in the version's own frame before any switch |
+| **the judge part** | the years not used to choose the change: from 2022 (the check half, `data_use.md`); a change file may name another first day (`judge_from`) when its source chose on other years |
+| **a band** | the change's setting and its neighbours, fixed in the modifier's definition before any reading: for a length (days, bars): ⅔, 1 and 3⁄2 of it; for a share: the setting and one step either side on the scale ⅓, ½, ⅔; for a threshold on a standardized measure (a z): the setting and a quarter of a standard deviation either side (2: 1.75, 2, 2.25). A change without a setting (`add`, `remove`) has a band of one |
 | **costs** | the extra trading a change causes is charged at the measured cost (taker fee, half the spread, the slippage at the order size) |
 
 ## The result (one file)

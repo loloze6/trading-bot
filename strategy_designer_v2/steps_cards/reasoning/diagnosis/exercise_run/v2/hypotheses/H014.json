@@ -1,0 +1,16 @@
+{
+ "id": "H014",
+ "parent": null,
+ "aspect": "sizing",
+ "statement": "Sizing caps the portfolio's worst fall as a whole but does not scale each coin's position by its own swing. A few volatile coins carry the losses in falls.",
+ "if_true": "Replay sizing with each coin's position scaled by the inverse of its recent volatility, side by side with the current sizing. In fall 1 and fall 2, the top 6 coins' share of the losses moves close to their share of the positions. Return at the accepted fall rises.",
+ "if_false": "With volatility-scaled sizing, the top 6 coins' share of the losses stays about double their share of the positions, or return at the accepted fall does not rise.",
+ "test_kind": "rule",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_coin: fall 1, top 6 coins 50 % of losses on 23 % of positions",
+  "falls_by_coin: fall 2, 51 % on 36 %",
+  "falls_by_strategy: fall 3, 57 % of losses on 38 % of positions at the largest forecast bin"
+ ]
+}

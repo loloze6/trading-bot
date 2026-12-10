@@ -1,0 +1,15 @@
+{
+ "id": "H007",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "001-01 and 018-05 both buy strength in an uptrend: they look uncorrelated on all days (under 0.6) but lose together in falls, so the correlation rule lets in one concentrated long bet.",
+ "if_true": "The correlation of 001-01 and 018-05 is above 0.6 on the days of the 13 episodes while it is below 0.6 on all days. Removing 018-05 raises the portfolio's return at the accepted fall.",
+ "if_false": "Their correlation in the episodes stays below 0.6, or removing 018-05 lowers the portfolio's return at the accepted fall (it cuts swing, not the fall per unit of swing).",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: 001-01 and 018-05 each lose about twice their share of positions across the 13 episodes",
+  "falls_by_strategy: fall 1 001-01 26 % on 12 %, 018-05 24 % on 15 %"
+ ]
+}

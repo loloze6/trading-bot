@@ -1,0 +1,15 @@
+{
+ "id": "H011",
+ "parent": null,
+ "aspect": "information",
+ "statement": "The strategies cannot read derivatives data (funding, crowded positioning), so they cannot detect crowded longs before forced selling unwinds them, as in fall 2.",
+ "if_true": "After a funding-rate history is obtained, a component that lowers long forecasts at extreme positive funding cuts the losses in falls (for example fall 2) relative to the portfolio without it. Return at the accepted fall rises.",
+ "if_false": "The funding component leaves the losses in falls and the return at the accepted fall unchanged, or worse.",
+ "test_kind": "pipeline",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: fall 2, 4 days, 13.4 % fall, 98-100 % of losses long",
+  "information catalogue: derivatives on 2 coins from 2023-11-27, read by the workflow 0"
+ ]
+}

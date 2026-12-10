@@ -1,0 +1,353 @@
+{
+ "spec": {
+  "subject": "trades",
+  "portfolio": "orchestration/combine/portfolios/v21/portfolio.json",
+  "measure": "kept",
+  "split": [
+   "coin_regime",
+   "market",
+   "period",
+   "side"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "none",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "none",
+  "seed": 0
+ },
+ "counts": {
+  "trades": 64256,
+  "long": 53964,
+  "short": 10292,
+  "no_price_bar": 312,
+  "no_regime_at_entry": 17241
+ },
+ "tables": [
+  {
+   "split": "the rule's readings (per strategy-side)",
+   "columns": [
+    "reading",
+    "strategy_sides",
+    "share_kept_lower_in_falling_or_down",
+    "median_difference_points",
+    "median_MFE_ratio_falling_over_rising"
+   ],
+   "rows": [
+    [
+     "(i) coin regime at entry, all years",
+     17,
+     11,
+     -3.5,
+     0.85
+    ],
+    [
+     "(i) before 2022",
+     14,
+     5,
+     2.4,
+     0.76
+    ],
+    [
+     "(i) from 2022",
+     17,
+     12,
+     -6.6,
+     0.92
+    ],
+    [
+     "(ii) window down vs up, all years",
+     21,
+     16,
+     -10.4,
+     0.94
+    ],
+    [
+     "(ii) long only",
+     15,
+     15,
+     -12.3,
+     0.91
+    ],
+    [
+     "(ii) long, before 2022",
+     15,
+     11,
+     -18.1,
+     0.98
+    ],
+    [
+     "(ii) long, from 2022",
+     15,
+     11,
+     -14.6,
+     0.9
+    ],
+    [
+     "(ii) short only",
+     6,
+     1,
+     21.6,
+     1.59
+    ]
+   ]
+  },
+  {
+   "split": "level, long trades",
+   "columns": [
+    "measure",
+    "value"
+   ],
+   "rows": [
+    [
+     "median MFE",
+     "2.1 %"
+    ],
+    [
+     "median realised",
+     "0.10 %"
+    ],
+    [
+     "median share kept",
+     "14 % (28 % before 2022, 5 % from 2022)"
+    ],
+    [
+     "sum realised / sum MFE",
+     "23 % before 2022, 8 % from"
+    ],
+    [
+     "median left on the table",
+     "2.4 points"
+    ],
+    [
+     "median MFE before / from 2022",
+     "2.14 % / 2.13 %"
+    ]
+   ]
+  },
+  {
+   "split": "baseline: random long entry (same coin, side, window, bars held; 5 draws), sum realised / sum MFE",
+   "columns": [
+    "window",
+    "before_2022",
+    "from_2022"
+   ],
+   "rows": [
+    [
+     "down",
+     "-3 %",
+     "-7 %"
+    ],
+    [
+     "up",
+     "+26 %",
+     "+21 %"
+    ]
+   ]
+  },
+  {
+   "split": "long trades against a random entry, mean per trade %",
+   "columns": [
+    "group",
+    "trades",
+    "best_close_strategy",
+    "best_close_random",
+    "realised_strategy",
+    "realised_random"
+   ],
+   "rows": [
+    [
+     "down windows, before 2022",
+     6857,
+     2.81,
+     2.24,
+     0.26,
+     -0.16
+    ],
+    [
+     "down windows, from 2022",
+     15978,
+     1.62,
+     1.72,
+     -0.64,
+     -0.28
+    ],
+    [
+     "up windows, before 2022",
+     13238,
+     4.29,
+     3.58,
+     2.04,
+     1.54
+    ],
+    [
+     "up windows, from 2022",
+     17891,
+     3.86,
+     3.33,
+     1.34,
+     1.18
+    ]
+   ]
+  },
+  {
+   "split": "per strategy-side against a random entry (at least 30 trades)",
+   "columns": [
+    "group",
+    "strategy_sides",
+    "best_close_above_random",
+    "median_excess_points",
+    "realised_above_random",
+    "move_above_random_by_0.2_yet_realised_not"
+   ],
+   "rows": [
+    [
+     "down, before 2022",
+     21,
+     16,
+     1.03,
+     16,
+     2
+    ],
+    [
+     "down, from 2022",
+     21,
+     10,
+     -0.04,
+     8,
+     1
+    ],
+    [
+     "up, before 2022",
+     19,
+     12,
+     0.33,
+     15,
+     0
+    ],
+    [
+     "up, from 2022",
+     21,
+     14,
+     0.34,
+     12,
+     1
+    ]
+   ]
+  },
+  {
+   "split": "long, down windows, by source of return (all years), mean %",
+   "columns": [
+    "source",
+    "best_close_strategy",
+    "best_close_random",
+    "realised_strategy",
+    "realised_random"
+   ],
+   "rows": [
+    [
+     "trend",
+     2.88,
+     2.91,
+     -0.75,
+     -0.34
+    ],
+    [
+     "reversal",
+     2.08,
+     2.06,
+     -0.18,
+     -0.2
+    ],
+    [
+     "seasonality",
+     0.8,
+     0.38,
+     0.24,
+     -0.23
+    ]
+   ]
+  },
+  {
+   "split": "by length and bar, long, down windows (mean %)",
+   "columns": [
+    "group",
+    "trades",
+    "best_close_strategy",
+    "best_close_random",
+    "realised_strategy",
+    "realised_random"
+   ],
+   "rows": [
+    [
+     "daily, 3+ bars, from 2022",
+     1764,
+     5.96,
+     4.69,
+     -1.04,
+     -0.86
+    ],
+    [
+     "daily, 3+ bars, before 2022",
+     null,
+     11.5,
+     6.9,
+     1.6,
+     -0.8
+    ],
+    [
+     "hourly, 3+ bars, from 2022",
+     null,
+     3.6,
+     4.49,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "split": "trade length",
+   "columns": [
+    "measure",
+    "value"
+   ],
+   "rows": [
+    [
+     "share of trades of 1 bar",
+     "47 % (56 % of daily trades)"
+    ],
+    [
+     "share of 1-2 bars",
+     "62 %"
+    ],
+    [
+     "sum realised, trades of 1-2 bars",
+     "-834 points"
+    ],
+    [
+     "sum realised, trades of 3+ bars",
+     "+43,312 points"
+    ],
+    [
+     "share of peaks (best close) in the first half of the trade, 3+ bars",
+     "37 % to 58 % by group"
+    ],
+    [
+     "given back after the peak, 3+ bars, MFE >= 1 %",
+     "median 77-111 % of MFE (daily), 52-76 % (hourly long)"
+    ]
+   ]
+  }
+ ],
+ "test": {
+  "kind": "none"
+ },
+ "notes": [
+  "The best close and the random-entry baseline were added after the first tables were seen; the test (A, B) is unchanged.",
+  "Realised gains are before fees; the baseline enters at the close with no slippage: differences under about 0.2 point are within that.",
+  "Selected on all 32 windows."
+ ]
+}

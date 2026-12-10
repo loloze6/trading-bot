@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "From the period split (trades from 2022-01-01), across the held strategies with trades in that part: the number whose mean best_gain is higher than their random_entry baseline's is more than half of them, and the two-sided sign test gives p under 0.05",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "From the period split (trades from 2022-01-01), across the held strategies with trades in that part: the number whose mean best_gain is higher than their random_entry baseline's is half of them or fewer, whatever the p value",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "From the period split (trades from 2022-01-01), across the held strategies with trades in that part: the number whose mean best_gain is higher than their random_entry baseline's is more than half of them, and the two-sided sign test gives p of 0.05 or more",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative agree that something lost its edge from 2022. They disagree on one point: whether the trades' best gain from 2022 still beats a random entry on the same coin, side, window and bars held. This comparison measures exactly that, strategy by strategy, because the claim is about the strategies and so the strategies are the independent cases. It reads existing trades only, so it is the cheapest test that separates the two. If E1 holds, the second half of if_true (the kept share fell from 2022, mostly in falling markets) still has to be settled by a second comparison: trades, measure kept, baseline other_part at 2022-01-01, split by strategy and market, sign_across.",
+  "cost": 0.1269,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "b92e73a7ed11",
+    "seconds": 12.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -46,14 +46,23 @@ Every hypothesis blames exactly one aspect. The list is complete and fixed (CLAU
   difference against a baseline, a portfolio measure with and without a change).
   - For: a test that can say no. Used by: the test plan (its expected outcomes). Without it: every result "supports".
 - **`test_kind`**: `comparison` (a reading of existing records, `comparison.md`), `change` (a change judged on the
-  portfolio, `change.md`), or `pipeline` (needs a new strategy or component built: a brief for steps 1 to 7).
+  portfolio, `change.md`), `pipeline` (needs a new strategy or component built: a brief for steps 1 to 7), or `rule`
+  (a change to how the workflow decides: an admission rule, step 5's or step 6's bar, the sizing, the regime label; its
+  test is the rule replayed on existing results, side by side, and the rule is the operator's: CLAUDE.md, shared code).
   - For: the cost and route of its test. Used by: the cycle's choice (cheapest first). Without it: a brief is written
     for what a table would answer.
+- **`rests_on`**: the facts the hypothesis cites (a table and row of the diagnosis's facts, or a result file).
+  - For: a hypothesis that rests on something measured. Used by: the reader, the challenge. Without it: a hypothesis
+    from nowhere.
 - **`source`**: `diagnosis`, `reading` (written by the reader of another hypothesis's test), `operator`.
   - For: where it came from. Used by: the operator. Without it: no track of the reasoning.
 - **`status`**: `open` (not tested, or reopened), `supported`, `rejected`, `untestable` (needs information that does
   not exist: an information request, `information.md`).
   - For: the list's state. Used by: the cycle. Without it: a hypothesis tested twice, or never.
+
+## In prompts
+A prompt pastes the aspects (names and what each covers) and the fields, never the examples column: the examples are
+findings of 2026-12-09, for the reader of this card.
 
 ## Storage
 One JSON file per hypothesis in the step that wrote it (`reasoning/diagnosis/<campaign>_run/hypotheses/`, or

@@ -1,0 +1,16 @@
+{
+ "id": "H004",
+ "parent": null,
+ "aspect": "test",
+ "statement": "Step 5 reads 2016-2026 as one block, so an effect that was strong in 2016-2021 on 2-6 coins and gone after can still pass as real; the test confirmed effects that had already decayed.",
+ "if_true": "Re-running step 5's significance on the folds from 2022 only, at least half of the 17 strategies are not significant. These are the same ones whose down-window Sharpe fell by more than 0.3, with a positive rank correlation between the loss of significance and the Sharpe drop.",
+ "if_false": "Most strategies (at least 12 of 17) stay significant on the folds from 2022 alone, or the loss of significance is unrelated to the strategies whose Sharpe fell.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: down, lower by more than 0.3: 11 / 1",
+  "by_source_of_return: all +162.9 before against +47.4 from 2022",
+  "market_period_strategies: 001-01 down -0.39 \u2192 -1.37"
+ ]
+}

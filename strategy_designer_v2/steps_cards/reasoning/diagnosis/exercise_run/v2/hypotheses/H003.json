@@ -1,0 +1,15 @@
+{
+ "id": "H003",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "In down windows from 2022 the long trades still reach a better peak than a random entry, but their exits give that peak back. The weakness is in the exit, not in the entry.",
+ "if_true": "Split the long trades' share of the best close kept by bars held and by market (up against down), from 2022 only, against a random entry. For trades of 3 bars or more in down windows, the share kept is below random's. The gap widens with bars held.",
+ "if_false": "For long trades of 3 bars or more in down windows from 2022, the share kept is at or above random's in every bars-held bin.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: daily long trades of 3+ bars, down windows from 2022, best close 5.96 % against 4.69 % random, realised -1.04 % against -0.86 %",
+  "trades_vs_random_kept: share kept by long trades 23 % before against 8 % from 2022"
+ ]
+}

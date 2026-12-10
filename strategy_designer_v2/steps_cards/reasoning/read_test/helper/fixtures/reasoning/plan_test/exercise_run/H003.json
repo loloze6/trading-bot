@@ -1,0 +1,37 @@
+{
+ "hypothesis": "H003",
+ "kind": "comparison",
+ "spec": {
+  "subject": "portfolio",
+  "portfolio": "trading-bot/portfolios/v8_24coins/portfolio.json",
+  "measure": "mean",
+  "split": [
+   "market_regime",
+   "fall"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "holding",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "none",
+  "seed": 0
+ },
+ "expected": [
+  {
+   "id": "1",
+   "name": "The market regime holds the drawdown",
+   "rule": "At least 60 % of the 5 deepest falls' days lie in one market state (or one market trend) that holds at most a third of all days, AND the portfolio's result there is negative while it is positive elsewhere",
+   "means": "the regime is the lever: the market regime goes into the judging and the targeting"
+  },
+  {
+   "id": "2",
+   "name": "It does not",
+   "rule": "The falls' days are spread over the market states in about their share of all days (the rule of outcome 1 fails)",
+   "means": "the regime is not the lever; the next step is the variety test"
+  }
+ ],
+ "cost": 0
+}

@@ -1,0 +1,15 @@
+{
+ "id": "H009",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "Trades of one or two bars pay costs without time for the move to come, so the 47 % of trades that last one bar drag the result regardless of the idea's signal.",
+ "if_true": "The 1-2 bar trades realise below a random entry of the same length in a majority of strategy-sides. Their loss is close to their measured costs (gross of costs near zero or positive), and it is larger from 2022 than before.",
+ "if_false": "The 1-2 bar trades are below random before costs too, so the entry signal, not holding too short, makes the loss; or their loss is the same before and from 2022.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: 47 % of trades last one bar, 1-2 bars sum to -834 points, 3+ bars +43,312",
+  "by_year: 2025 +0.5 %"
+ ]
+}

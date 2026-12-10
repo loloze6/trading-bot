@@ -1,0 +1,15 @@
+{
+ "id": "H014",
+ "parent": null,
+ "aspect": "sizing",
+ "statement": "The portfolio is scaled to a worst fall set by short 2016-17 episodes on 3 coins, while the from-2022 losses are a slow 299-day bleed across 24 coins, so the scale fits the old risk and not the present one.",
+ "if_true": "Scaling the portfolio to its worst fall over a trailing window rather than the whole history cuts fall 1 per unit of swing. It raises the from-2022 return at the accepted fall, with the 2016-2021 return at the accepted fall not lower.",
+ "if_false": "The trailing-window scale leaves the from-2022 return at the accepted fall unchanged or lower, since by P4 any calming is scaled back up.",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: falls 3-5 2017 and 2016, 3 coins, 2-7 days, 12.3-12.5 %",
+  "falls_by_strategy: fall 1 299 days, 17.2 %, 24 coins"
+ ]
+}

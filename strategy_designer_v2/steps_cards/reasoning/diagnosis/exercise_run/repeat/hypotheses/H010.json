@@ -1,0 +1,16 @@
+{
+ "id": "H010",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "The coin regime label lags: in the weak windows coins labelled 'rising' were already falling hard, and 41 % of coin-days carry no label, so the regime rule cannot place a strategy's losses where they occur.",
+ "if_true": "In the weak windows, holding in coin-days labelled rising is below holding in coin-days labelled falling. A label from a shorter lookback, or from the market's index, cuts the unknown and not-ready share below 15 % and puts most weak-window losses in its 'falling' labels.",
+ "if_false": "The shorter or market-based label gives the same ordering of holding returns across regimes in the weak windows, and still leaves the losses spread evenly across regimes in proportion to coin-days.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: holding in weak windows rising agitated -38.8 against falling agitated -0.9 bps",
+  "coin_regime: 27 % unknown, 14 % not ready",
+  "falls_by_strategy: fall 1 34 % of days in unknown market regime"
+ ]
+}

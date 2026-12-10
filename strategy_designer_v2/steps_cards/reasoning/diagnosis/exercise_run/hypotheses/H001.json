@@ -1,0 +1,16 @@
+{
+ "id": "H001",
+ "parent": null,
+ "aspect": "market",
+ "statement": "The short-horizon dip-buying and reversal effects that the long strategies harvest faded after 2021, because post-2022 down markets were slow grinds (one fall over 299 days at -60 %) rather than the 2018-style crashes that rebound, so the entries themselves stopped finding moves in down windows.",
+ "if_true": "Subject: long trades of the reversal and trend + reversal strategy-sides in down windows from 2022. Measure: best close reached, against a random entry. The median excess is at or below 0, and fewer than half of these strategy-sides have a best close above random (before 2022 most were above).",
+ "if_false": "Subject and baseline as above. The best close stays above random for most of these strategy-sides from 2022, with a median excess above +0.2 point, so the move was still found and the loss arises after entry.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: reversal lower in down windows 6 of 6",
+  "trades_vs_random_best_gain: down windows from 2022 best close 1.62 vs random 1.72",
+  "falls_by_strategy: fall 1 299 days, market -60 %"
+ ]
+}
