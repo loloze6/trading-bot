@@ -166,3 +166,28 @@ def test_a_spec_the_comparison_tool_refuses_is_refused():
     """The tool's own check: a trades subject has no holding baseline (reasoning/comparison/helper/compare.py)."""
     assert p.tool_check({"subject": "trades", "measure": "best_gain", "baseline": "holding"}) is not None
     assert p.tool_check({"subject": "trades", "measure": "best_gain", "baseline": "random_entry"}) is None
+
+
+def test_a_built_parts_settings_are_pasted_and_checked(tmp_path, monkeypatch):
+    """A built part declares SETTINGS (read without running it); the check refuses a name it does not declare and a
+    setting_kind other than the declared one; a part not built keeps free names, said in `fixed`."""
+    (tmp_path / "sizing.py").write_text('import nothing_that_exists\n'
+                                        'SETTINGS = {"window_days": "the window the factors are measured on; days; its kind: length",\n'
+                                        '            "method": "how they are measured; a word; its kind: none"}\n')
+    monkeypatch.setattr(p, "parts_dir", lambda: tmp_path)
+    assert p.part_settings("sizing")["window_days"]["kind"] == "length" and p.part_settings("step5") is None
+    r = p.replay_definition()
+    assert "`window_days`: the window the factors are measured on" in r and "**step5**: not built yet" in r
+    base = {"part": "sizing", "setting": {"window_days": 365}, "setting_kind": "length", "band_on": "window_days",
+            "chosen_on": CHOSEN}
+    plan, fixed = p.check({"kind": "replay", "replay": base, "expected": OUT}, V, MODS)
+    assert plan["replay"]["setting"] == {"window_days": 365} and not any("not checked" in f for f in fixed)
+    with pytest.raises(ValueError, match="not a setting of the part sizing"):
+        p.check({"kind": "replay", "replay": dict(base, setting={"window": 365}, band_on="window"), "expected": OUT}, V, MODS)
+    with pytest.raises(ValueError, match="not the kind the part sizing declares"):
+        p.check({"kind": "replay", "replay": dict(base, setting_kind="share", setting={"window_days": 0.5}), "expected": OUT}, V, MODS)
+    with pytest.raises(ValueError, match="not the kind the part sizing declares"):
+        p.check({"kind": "replay", "replay": dict(base, setting_kind="none", band_on=None), "expected": OUT}, V, MODS)
+    plan, fixed = p.check({"kind": "replay", "replay": {"part": "step5", "setting": {"anything": "x"}, "chosen_on": CHOSEN},
+                           "expected": OUT}, V, MODS)
+    assert any("part step5 is not built yet" in f and "not checked" in f for f in fixed)

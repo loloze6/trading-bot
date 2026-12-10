@@ -65,7 +65,8 @@ The 9 plans: `reasoning/plan_test/wiring_20261210_run/{first,second}/H*.json` (t
   `return_vs_holding_in_up_windows`, `correlation_measured_on`): no part is built, so no part says which keys it
   takes. Once the parts are built, a part that does not know a key will stop at run time. Proposed: each part declares
   its setting's names (one line in its module), and plan_test's check and prompt read them, as they read the judge's
-  modifiers. Not built: the parts are other sessions' work.
+  modifiers. **Adopted by the designer (2026-12-10) and built after this proof:** each part declares `SETTINGS`;
+  plan_test pastes them and refuses an undeclared name or a different kind (a test with a fake part; no model run).
 - **A setting with no number gets a band of one** (first H004, H010; second H006, H015: four of seven). The plans say
   so (first H010: "a supported result should be checked again with a second start date").
 - **`setting` and `chosen_on` overlap for step5** (first H010, second H006: windows `from` 2022-01-01, `chosen_on`
