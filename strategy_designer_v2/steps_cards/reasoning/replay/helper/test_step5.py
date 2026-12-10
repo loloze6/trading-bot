@@ -84,8 +84,33 @@ def test_a_held_book_not_confirmed_leaves_and_a_book_not_held_is_only_listed(mon
              {"key": "h3", "today": "confirmed", "replayed": False, "why": "no bars on this disk"}]
     monkeypatch.setattr(s5, "decide", lambda spec, settings: ("built from", ["h1", "h2", "h3"], books))
     monkeypatch.setattr(s5, "weights_after", lambda spec, held, leaving: {k: 0.5 for k in held if k not in leaving})
-    out = s5.replay({"setting": {"from": "2022-01-01", "to": "2023-12-31"}}, [None])
+    out = s5.replay({"setting": {"from": "2022-01-01", "to": "2023-12-31"}, "chosen_on": ["2022-01-01", "2023-12-31"]}, [None])
     p = out["by_setting"]["None"]
     assert p["leaving"] == ["h2"] and p["weights"] == {"h1": 0.5, "h3": 0.5}
     assert p["not_added"]["books"] == ["c1"]
     assert out["check"]["not_replayed"] == [{"strategy": "h3", "held": True, "why": "no bars on this disk"}]
+
+
+ON = ["2022-01-01", "2023-12-31"]
+
+
+def test_the_settings_are_a_literal_dict_each_with_its_kind():
+    import ast, re
+    tree = ast.parse(Path(s5.__file__).read_text())
+    node = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "SETTINGS")
+    d = ast.literal_eval(node.value)
+    assert set(d) == {"from", "to"} and all(re.search(r"its kind: (length|share|threshold|none)$", v) for v in d.values())
+
+
+def test_a_setting_name_not_declared_is_refused():
+    with pytest.raises(SystemExit, match="from, to"):
+        s5.checked({"setting": {"from": "2022-01-01", "months": 24}, "chosen_on": ON})
+
+
+def test_the_windows_read_are_inside_both_the_setting_and_chosen_on():
+    assert s5.checked({"setting": {"from": "2016-01-01", "to": "2023-06-30"}, "chosen_on": ON}) == {"from": "2022-01-01", "to": "2023-06-30"}
+
+
+def test_a_setting_past_chosen_on_is_refused():
+    with pytest.raises(SystemExit, match="after chosen_on"):
+        s5.checked({"setting": {"from": "2022-01-01", "to": "2024-12-31"}, "chosen_on": ON})

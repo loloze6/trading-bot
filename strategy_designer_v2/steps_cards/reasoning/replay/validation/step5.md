@@ -100,3 +100,9 @@ Three runs, each over the 122 books combine read for v8 ("built from"), 4 in par
    (H006 2016-2021). A rule "no change when no held book changes" would say what happened; not changed here (the
    frame is the designer's).
 4. 22 books do not reproduce on the chart file (listed in each result's `check.not_replayed`).
+
+## The designer's convention (2026-12-10, after the runs)
+`SETTINGS` declared (`from`, `to`, kind none); an unknown name or a `to` after chosen_on's end is refused; the windows
+read are inside both the setting and chosen_on. Proof: `h010_2022_2023.spec.json` rerun on the new code gives the same
+file (inputs, check, by_setting, judge, verdict, decided_by equal; the seconds differ). Tests: 182 passed (reasoning +
+common/test_pinned.py, with the designer's branch merged; 11 in test_step5.py: one per rule of the convention).
