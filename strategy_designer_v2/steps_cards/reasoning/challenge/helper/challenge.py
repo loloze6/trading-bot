@@ -28,7 +28,6 @@ SPLITS = ["period", "year", "window", "market", "market_regime", "coin_regime", 
 BASELINES = ["none", "holding", "random_entry", "other_part"]
 TESTS = ["none", "sign_across", "difference"]
 COINS, SIDES = ["all", "old"], ["all", "long", "short"]
-KINDS = ["add", "modify", "remove"]
 ALIASES = {"sign_test": "sign_across", "sign": "sign_across", "binomial": "sign_across", "t_test": "difference",
            "t": "difference", "random": "random_entry", "random_entries": "random_entry", "hold": "holding",
            "buy_and_hold": "holding", "before_after": "other_part", "drawdown": "worst_fall",
@@ -44,8 +43,8 @@ class Unreadable(Exception):
 # ---------- the inputs ----------
 def inputs(root, campaign, h):
     """The four files of hypothesis h, as {name: (path, text or None)}. The hypothesis, the plan and the reading must
-    exist; the result is absent for a `pipeline` plan (not run by the cycle). A plan's kind names its result's step:
-    a comparison's, the judge's (a change) or the replay's."""
+    exist; the result is absent for a `pipeline` plan (not run by the cycle). A plan's kind names its result's step
+    (a comparison's; a judge's or a replay's for a campaign before R4)."""
     run = f"{campaign}_run"
     base = h.split(".")[0]                       # a retest H001.2 tests hypothesis H001 (reasoning/README.md, a test id)
     hyp = next((p for p in (root / "diagnosis" / run / "hypotheses" / f"{base}.json",
@@ -79,18 +78,11 @@ def request(files, root, earlier=()):
              "## The aspects a hypothesis can blame (common/hypothesis.md)\n" + without_examples(section(rd("hypothesis.md"), "The aspects").split("\n", 1)[1]),
              "## The vocabulary of a test: a comparison (common/comparison.md)\n" + section(rd("comparison.md"), "What a comparison is").split("\n", 1)[1]
              + "\n\n" + section(rd("comparison.md"), "Its parts") + "\n\n" + section(rd("comparison.md"), "Rules"),
-             "## The vocabulary of a test: a change and its judge (common/change.md)\n" + section(rd("change.md"), "What a change is").split("\n", 1)[1]
-             + "\n\n" + section(rd("change.md"), "The judge"),
-             "## The vocabulary of a test: a replay (common/replay.md)\n" + plan_test().replay_definition(),
+             "## The layer's frame (common/hypothesis.md)\n" + section(rd("hypothesis.md"), "What the reasoning layer writes").split("\n", 1)[1],
              "## The JSON keys of a test\n"
              '- comparison spec: {"subject", "portfolio" (a path or null), "measure", "split" (a list of 0 to 2), '
              '"filter": {"coins", "sides"}, "baseline", "parts" ("all" or {"choose": [start, end], "judge": [start, end]}), '
-             '"period_split" (a date, for other_part and period), "test", "seed"}\n'
-             '- change: {"kind", "portfolio" (a path or null), "strategies" (a list or "all"), '
-             '"modifier" ({"name", "setting"} or null), "candidate" (a strategy key or null)}\n'
-             '- replay: {"part" (step5, admission, sizing or regime), "portfolio" (a path or null), "setting" '
-             '({name: value}, the one setting changed), "band_on" (the name the band is taken on, or null), '
-             '"setting_kind" (length, share, threshold or none), "chosen_on" ([start, end], ending before the last day)}',
+             '"period_split" (a date, for other_part and period), "test", "seed"}',
              "# The files of the hypothesis challenged"]
     for name, (path, text) in files.items():
         parts.append(f"## The {name} ({path.relative_to(root)})\n" + (text.strip() if text is not None else
@@ -182,69 +174,20 @@ def tool_check(spec):
     return None
 
 
-def check_change(c, fixed):
-    """A change in the vocabulary of common/change.md."""
-    if not isinstance(c, dict):
-        raise Unreadable("redo.change is not an object")
-    out = {"kind": near(c.get("kind"), KINDS, "redo.change.kind", fixed), "portfolio": c.get("portfolio")}
-    st = c.get("strategies", "all")
-    out["strategies"] = st if st == "all" or isinstance(st, list) else [st]
-    m = c.get("modifier")
-    if out["kind"] == "modify":
-        if not (isinstance(m, dict) and m.get("name")):
-            raise Unreadable("redo.change: a modify change has no modifier {name, setting}")
-        name = re.sub(r"[^a-z0-9]+", "_", str(m["name"]).lower()).strip("_")
-        if name != m["name"]:
-            fixed.append(f"redo.change.modifier.name: '{m['name']}' read as '{name}'")
-        m = {"name": name, "setting": m.get("setting")}
-    out["modifier"] = m if out["kind"] == "modify" else None
-    out["candidate"] = c.get("candidate")
-    if out["kind"] == "add" and not out["candidate"]:
-        raise Unreadable("redo.change: an add change names no candidate")
-    return out
-
-
-def plan_test():
-    """plan_test's module (reasoning/plan_test/helper/plan_test.py), loaded from its file: the replay's definition as a
-    prompt pastes it and the check of a replay spec (one place each)."""
-    import importlib.util
-    path = Path(__file__).resolve().parents[2] / "plan_test" / "helper" / "plan_test.py"
-    spec = importlib.util.spec_from_file_location("reasoning_plan_test", path)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-def check_replay(r, fixed):
-    """A replay spec, checked by plan_test's check (the replay frame's rules); its refusal is Unreadable."""
-    try:
-        return plan_test().check_replay(r, fixed)
-    except ValueError as e:
-        raise Unreadable(f"redo.{e}")
-
-
 def check_redo(r, fixed):
-    """The redo in plan_test's shape: {"kind", "spec" | "change" | "replay", "expected"}; a bare spec, change or replay
-    spec is wrapped."""
+    """The redo in plan_test's shape: {"kind": "comparison", "spec", "expected"}; a bare spec is wrapped. The layer's
+    redo is a comparison (R4: a change or a replay is the operator's tool, not the layer's test)."""
     if not isinstance(r, dict):
-        raise Unreadable("a reopen has no redo (a comparison, a change or a replay)")
-    if "part" in r and "kind" not in r:
-        fixed.append("redo: a bare replay spec, wrapped")
-        r = {"kind": "replay", "expected": r.get("expected", []), "replay": {k: v for k, v in r.items() if k != "expected"}}
+        raise Unreadable("a reopen has no redo (a comparison)")
     if "subject" in r and "kind" not in r:
         fixed.append("redo: a bare spec, wrapped")
         r = {"kind": "comparison", "expected": r.get("expected", []), "spec": {k: v for k, v in r.items() if k != "expected"}}
-    elif r.get("kind") in KINDS:
-        fixed.append("redo: a bare change, wrapped")
-        r = {"kind": "change", "expected": r.get("expected", []), "change": {k: v for k, v in r.items() if k != "expected"}}
-    kind = near(r.get("kind"), ["comparison", "change", "replay"], "redo.kind", fixed)
-    out = {"kind": kind}
-    if kind == "comparison":
-        out["spec"] = check_spec(r.get("spec"), fixed)
-    elif kind == "change":
-        out["change"] = check_change(r.get("change"), fixed)
-    else:
-        out["replay"] = check_replay(r.get("replay"), fixed)
+    try:
+        near(r.get("kind") or "comparison", ["comparison"], "redo.kind", fixed)
+    except Unreadable:
+        raise Unreadable(f"redo.kind {r.get('kind')!r}: the redo is a comparison; the reasoning layer never tests a "
+                         "change or a replay (R4)")
+    out = {"kind": "comparison", "spec": check_spec(r.get("spec"), fixed)}
     exp = r.get("expected") or []
     exp = [exp] if isinstance(exp, str) else [str(x) for x in exp]
     if not exp:

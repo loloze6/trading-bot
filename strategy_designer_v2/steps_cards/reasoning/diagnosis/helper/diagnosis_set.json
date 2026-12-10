@@ -261,5 +261,27 @@
    "test": "difference",
    "seed": 0
   }
+ },
+ {
+  "name": "gap_by_coin_regime_and_side",
+  "question": "Where is money left: in each coin's regime at the previous close, by the side the portfolio held (flat, long, short), the portfolio's chained return against holding the same coins on the same days, over all years.",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "coin_regime",
+    "side"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "none",
+   "seed": 0
+  }
  }
 ]

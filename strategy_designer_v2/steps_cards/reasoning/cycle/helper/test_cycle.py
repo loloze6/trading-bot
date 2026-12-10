@@ -39,60 +39,46 @@ def test_choose_untested_aspect_first():
 
 
 def test_choose_cheapest_kind_then_oldest():
-    reg = {e["id"]: e for e in [entry(1, "regime", "change"), entry(2, "regime", "comparison"),
-                                entry(3, "regime", "comparison"), entry(4, "regime", "pipeline")]}
+    """The layer's kinds (R4): a comparison before a pipeline, then the oldest; nothing but open is chosen."""
+    reg = {e["id"]: e for e in [entry(1, "regime", "pipeline"), entry(2, "regime", "comparison"),
+                                entry(3, "regime", "comparison")]}
     assert C.choose(reg)["id"] == "H002"
     del reg["H002"]
     assert C.choose(reg)["id"] == "H003"
     del reg["H003"]
     assert C.choose(reg)["id"] == "H001"
-    reg["H001"]["status"] = "rejected"
-    assert C.choose(reg)["id"] == "H004"
-    reg["H004"]["status"] = "awaiting the pipeline"
-    assert C.choose(reg) is None
-
-
-def test_choose_replay_after_change_before_pipeline():
-    """The cheapest test first (reasoning_cycle.md): comparison, change, replay (a hypothesis's test_kind `rule`), then
-    pipeline."""
-    reg = {e["id"]: e for e in [entry(1, "judge", "pipeline"), entry(2, "judge", "rule"), entry(3, "judge", "change"),
-                                entry(4, "judge", "replay")]}
-    assert C.choose(reg)["id"] == "H003"
-    del reg["H003"]
-    assert C.choose(reg)["id"] == "H002"                                 # replay (or rule) before pipeline, then the oldest
-    del reg["H002"]
-    assert C.choose(reg)["id"] == "H004"
-    del reg["H004"]
-    assert C.choose(reg)["id"] == "H001"
+    for s in ("research direction", "out of frame", "waiting for its parent"):
+        reg["H001"]["status"] = s
+        assert C.choose(reg) is None
 
 
 def test_choose_reopened_comes_back_with_its_redo(tmp_path):
-    redo = {"kind": "change", "change": {"kind": "remove", "portfolio": None, "strategies": ["018-05"],
-                                         "modifier": None, "candidate": None}, "expected": ["helps on all years"]}
+    redo = {"kind": "comparison", "spec": {"subject": "strategies", "measure": "mean", "split": ["coin_regime"],
+                                           "baseline": "holding"}, "expected": ["reverses if below holding"]}
     camp = campaign(tmp_path, {"diagnosis": [hyp(1, "portfolio", "comparison")],
                                "challenges": {"H001": {"decision": "reopen", "redo": redo}}})
     C.Cycle(camp, turns=1).run()
     e = camp.register()["H001"]
-    assert (e["status"], e["redo"], e["next_test"], e["next_kind"]) == ("open", redo, "H001.2", "change")
+    assert (e["status"], e["redo"], e["next_test"], e["next_kind"]) == ("open", redo, "H001.2", "comparison")
     C.Cycle(camp, turns=2).run()
     plan = json.loads((camp.dir / "plans" / "H001.2.json").read_text())
     assert {k: plan[k] for k in redo} == redo
     assert "plan_test H001.2" not in calls(tmp_path)                      # copied, not planned again
-    assert calls(tmp_path)[-3:] == ["judge H001.2", "read_test H001.2", "challenge H001.2"]
+    assert calls(tmp_path)[-3:] == ["comparison H001.2", "read_test H001.2", "challenge H001.2"]
     assert camp.register()["H001"]["status"] == "supported"
 
 
-FOUR = [hyp(1, "market", "comparison"), hyp(2, "regime", "change"), hyp(3, "execution", "comparison"),
-        hyp(4, "portfolio", "change"), hyp(5, "ideas", "comparison")]
+FOUR = [hyp(1, "market", "comparison"), hyp(2, "regime", "comparison"), hyp(3, "information", "comparison"),
+        hyp(4, "portfolio", "comparison"), hyp(5, "ideas", "comparison")]
 
 
 # 2. A campaign of 4 turns
 def test_campaign_four_turns(tmp_path):
-    camp = campaign(tmp_path, {"cost": 0.1, "diagnosis": FOUR, "judge": {"H002": "helps"}})
+    camp = campaign(tmp_path, {"cost": 0.1, "diagnosis": FOUR})
     reason, code = C.Cycle(camp, turns=4).run()
     assert code == 0 and reason.startswith("the turns")
     seq = ["diagnosis t"]
-    for h, run in (("H001", "comparison"), ("H003", "comparison"), ("H005", "comparison"), ("H002", "judge")):
+    for h, run in (("H001", "comparison"), ("H002", "comparison"), ("H003", "comparison"), ("H004", "comparison")):
         seq += [f"plan_test {h}", f"{run} {h}", f"read_test {h}", f"challenge {h}"]
     assert calls(tmp_path) == seq
     lines = [json.loads(l) for l in (camp.dir / "journal.jsonl").read_text().splitlines()]
@@ -101,11 +87,12 @@ def test_campaign_four_turns(tmp_path):
     assert round(sum(l["usd"] for l in lines), 6) == 1.7
     reg = json.loads((camp.dir / "hypotheses.json").read_text())
     assert {e["id"]: e["status"] for e in reg} == {"H001": "supported", "H002": "supported", "H003": "supported",
-                                                   "H004": "open", "H005": "supported"}
+                                                   "H004": "supported", "H005": "open"}
     index = (camp.dir / "INDEX.md").read_text()
     assert sum(1 for l in index.splitlines() if l.startswith("| ") and l[2].isdigit()) == 4
     report = (camp.dir / "report.md").read_text()
-    assert "H002 (regime)" in report and '"name": "stub"' in report        # the judge found it helpful
+    assert report.rstrip().split("\n## ")[-1].startswith("The research directions, ranked")   # the report ends with them
+    assert "None yet: supported H001, H002, H003, H004" in report
 
 
 # 3. The budget, then the resume
@@ -126,104 +113,55 @@ def test_budget_and_resume(tmp_path):
     assert "| 1 | H001 | market | comparison | supported, keep | 0.40 |" in index   # the turn's USD across both calls
 
 
-# 4b. A replay plan is run by the replay frame, then read and challenged; a part not built yet waits, not an error
-FRAME = C.SCRIPTS["replay"]
-STUB_PART = """def replay(spec, settings):
-    return {"inputs": "held only", "check": {"today_reproduced": True},
-            "by_setting": {str(s): {"decisions": [{"strategy": "a", "today": "in", "replayed": "in"}]} for s in settings}}
-"""
-REPLAY = {"kind": "replay", "rule": "a rule replayed",
-          "replay": {"part": "admission", "portfolio": None, "setting": {"bar": "stub"}, "band_on": None,
-                     "setting_kind": "none", "chosen_on": ["2016-01-01", "2021-12-31"]}}
-
-
-def frame_with(tmp_path, parts):
-    """The real replay frame, run from a folder of the test with its own parts/ (stub parts, never the frame's)."""
-    d = tmp_path / "replay_frame"
-    (d / "parts").mkdir(parents=True, exist_ok=True)
-    for name, text in parts.items():
-        (d / "parts" / f"{name}.py").write_text(text)
-    (d / "replay_stub.py").write_text(f"""import importlib.util, os, sys
-from pathlib import Path
-out = sys.argv[sys.argv.index("--out") + 1]
-with open(Path(os.environ["REASONING_ROOT"]) / "calls.log", "a") as fh:
-    fh.write(f"replay {{Path(out).name[:-5]}}\\n")
-spec = importlib.util.spec_from_file_location("replay_frame", r"{FRAME}")
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
-m.HERE = Path(__file__).resolve().parent
-m.main()
-""")
-    return {"replay": d / "replay_stub.py"}
-
-
-def replay_campaign(tmp_path, fixture, parts):
-    (tmp_path / "fixture.json").write_text(json.dumps(fixture))
-    return C.Campaign("t", root=tmp_path, scripts=dict(STUBS, **frame_with(tmp_path, parts)), python=sys.executable)
-
-
-def test_a_replay_plan_is_run_read_and_challenged(tmp_path):
-    camp = replay_campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule")], "plans": {"H001": REPLAY}},
-                           {"admission": STUB_PART})
-    reason, code = C.Cycle(camp).run()
-    assert (reason, code) == ("no open hypothesis remains", 0)
-    assert calls(tmp_path) == ["diagnosis t", "plan_test H001", "replay H001", "read_test H001", "challenge H001"]
-    given = json.loads((camp.dir / "inputs" / "H001.json").read_text())
-    assert given == REPLAY["replay"]                                    # the plan's spec, as the frame reads it
-    result = json.loads((tmp_path / "replay" / "t_run" / "H001.json").read_text())
-    assert result["verdict"] == "no change" and result["check"] == {"today_reproduced": True}
-    e = camp.register()["H001"]
-    assert e["status"] == "supported" and e["tests"][0]["judge"] == "no change"
+# 4. A supported hypothesis ends in its research direction; an untestable plan is reported, not run
+def test_a_supported_hypothesis_ends_in_a_ranked_direction(tmp_path):
+    """R4: read_test writes a pipeline child with its gap; the child waits for its parent's verdict, then its plan is
+    written as a direction file for run_brief; the report ends with the directions ranked by their gap."""
+    child = {"id": "H004", "aspect": "regime", "statement": "a gap in falling calm, short", "if_true": "t",
+             "if_false": "f", "test_kind": "pipeline", "gap_points": 59.8, "gap_evidence": "all: falling calm, flat"}
+    small = dict(child, id="H005", gap_points=12.5, statement="a smaller gap")
+    unmeasured = dict(child, id="H006", gap_points=None, statement="no size")
+    camp = campaign(tmp_path, {"diagnosis": [hyp(1, "regime", "comparison"), hyp(2, "market", "comparison"),
+                                             hyp(3, "ideas", "comparison")],
+                               "readings": {"H001": {"new_hypotheses": [child]}, "H002": {"new_hypotheses": [small, unmeasured]},
+                                            "H003": {"verdict": "rejected"}},
+                               "challenges": {"H002": {"decision": "reopen", "redo": {"kind": "comparison", "spec": {}}}}})
+    C.Cycle(camp, turns=3).run()
+    reg = camp.register()
+    assert reg["H004"]["status"] == "open" and reg["H005"]["status"] == "waiting for its parent"   # H002 reopened
+    C.Cycle(camp, turns=4).run()
+    assert camp.register()["H004"]["status"] == "research direction"
+    d = json.loads((camp.dir / "directions" / "H004.json").read_text())
+    assert d["target_box"] == "falling calm, short" and d["gap_points"] == 59.8 and d["rank"] == 1
+    assert (camp.dir / "directions" / "H004.theme.txt").read_text().startswith("a theme for H004")
+    assert '--target-box "falling calm, short"' in d["command"] and "--theme \"$(cat " in d["command"]
     report = (camp.dir / "report.md").read_text()
-    assert "## The rules replayed" in report and "the operator's to adopt" in report
-    assert "- H001 (judge): " in report and "replay no change" in report
+    assert report.rstrip().split("\n## ")[-1].startswith("The research directions, ranked")
+    assert "| 1 | H004 (from H001) | 59.8 | falling calm, short | price |" in report
+    assert "Directions waiting for their parent's verdict: H005 (parent H002), H006 (parent H002)." in report
 
 
-def test_a_replay_whose_part_is_not_built_waits_then_runs(tmp_path):
-    camp = replay_campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule"), hyp(2, "market", "comparison")],
-                                      "plans": {"H001": REPLAY}}, {})
-    reason, code = C.Cycle(camp).run()
-    assert (reason, code) == ("no open hypothesis remains", 0)        # listed, not an error
-    assert "read_test H001" not in calls(tmp_path)
-    assert camp.register()["H001"]["status"] == "awaiting the part"
-    lines = [json.loads(l) for l in (camp.dir / "journal.jsonl").read_text().splitlines()]
-    assert any(l["step"] == "replay" and l["action"].startswith("not run: replay: the part admission is not built yet")
-               for l in lines)
-    assert "| H001 | judge | replay | awaiting the part |" in (camp.dir / "INDEX.md").read_text()
-    report = (camp.dir / "report.md").read_text()
-    assert "## The replays waiting for their part" in report and "- H001 (judge): part admission" in report
-    assert "| judge | 0 | not tested: H001 awaiting the part; next: the replay's part to build |" in report
-    (tmp_path / "replay_frame" / "parts" / "admission.py").write_text(STUB_PART)     # the part is built
-    assert camp.register()["H001"]["status"] == "open"
-    C.Cycle(camp).run()
-    assert calls(tmp_path)[-3:] == ["replay H001", "read_test H001", "challenge H001"]
-    assert calls(tmp_path).count("plan_test H001") == 1                 # the same test, not planned again
+def test_directions_are_ranked_by_their_gap(tmp_path):
+    camp = campaign(tmp_path, {"diagnosis": []})
+    d = camp.dir / "directions"
+    d.mkdir(parents=True)
+    for h, g in (("H007", None), ("H003", 10.0), ("H009", 40.0), ("H002", 10.0)):
+        (d / f"{h}.json").write_text(json.dumps({"hypothesis": h, "gap_points": g}))
+    assert [r["hypothesis"] for r in C.ranked_directions(camp)] == ["H009", "H002", "H003", "H007"]
+    assert json.loads((d / "H007.json").read_text())["rank"] == 4
 
 
-def test_a_rule_planned_in_words_is_planned_again_as_a_replay(tmp_path):
-    """A plan of kind `rule` (before 2026-12-10, never run) is a finished test without a verdict: the hypothesis's next
-    test is planned again, and runs."""
-    camp = replay_campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule")],
-                                      "plans": {"H001": {"kind": "rule", "rule": {"what": "w", "replay": "r"}},
-                                                "H001.2": REPLAY}}, {"admission": STUB_PART})
-    C.Cycle(camp).run()
-    assert calls(tmp_path) == ["diagnosis t", "plan_test H001", "plan_test H001.2", "replay H001.2", "read_test H001.2",
-                               "challenge H001.2"]
-    assert camp.register()["H001"]["status"] == "supported"
-
-
-# 4. A pipeline plan and an untestable plan are reported, not run
-def test_pipeline_and_untestable(tmp_path):
-    camp = campaign(tmp_path, {"diagnosis": [hyp(1, "ideas", "pipeline"), hyp(2, "information", "comparison")],
+def test_out_of_frame_is_listed_never_tested(tmp_path):
+    camp = campaign(tmp_path, {"diagnosis": [dict(hyp(1, "sizing", "rule"), status="out of frame"),
+                                             hyp(2, "information", "comparison"), hyp(3, "ideas", "comparison")],
                                "plans": {"H002": {"kind": "untestable"}}})
     reason, _ = C.Cycle(camp).run()
     assert reason == "no open hypothesis remains"
-    assert calls(tmp_path) == ["diagnosis t", "plan_test H002", "plan_test H001"]
+    assert "plan_test H001" not in calls(tmp_path)
     reg = camp.register()
-    assert reg["H001"]["status"] == "awaiting the pipeline" and reg["H002"]["status"] == "untestable"
+    assert reg["H001"]["status"] == "out of frame" and reg["H002"]["status"] == "untestable"
     report = (camp.dir / "report.md").read_text()
-    assert "- H001 (ideas): a brief for H001" in report
-    assert "- H002 (information): funding for H002" in report
+    assert "- H001 (sizing, rule): statement 1" in report and "- H002 (information): funding for H002" in report
 
 
 # 5. The report lists the aspects not tested
@@ -231,20 +169,20 @@ def test_report_aspects(tmp_path):
     camp = campaign(tmp_path, {"diagnosis": FOUR})
     C.Cycle(camp, turns=2).run()
     report = (camp.dir / "report.md").read_text()
-    assert "Tested: 2 of 10 (market, execution)" in report
-    for a in ["data drawn", "information", "regime", "ideas", "test", "judge", "portfolio", "sizing"]:
+    assert "Tested: 2 of 5 (market, regime)" in report
+    for a in ["information", "ideas", "portfolio"]:
         assert f"| {a} | 0 | not tested" in report
-    assert "| regime | 0 | not tested: H002 open; next: its turn |" in report
-    assert "| sizing | 0 | not tested: no hypothesis yet; next: a hypothesis to write" in report
+    assert "| information | 0 | not tested: H003 open; next: its turn |" in report
+    assert "| sizing |" not in report
     assert "dead end" not in report.lower()
 
 
 def test_failure_stops(tmp_path):
-    camp = campaign(tmp_path, {"diagnosis": [hyp(1, "regime", "change")], "fail": ["judge"]})
+    camp = campaign(tmp_path, {"diagnosis": [hyp(1, "regime", "comparison")], "fail": ["comparison"]})
     reason, code = C.Cycle(camp).run()
-    assert code == 1 and reason.startswith("judge on H001: its helper failed (exit 1)")
+    assert code == 1 and reason.startswith("comparison on H001: its helper failed (exit 1)")
     reason, code = C.Cycle(camp).run()                                 # resumed: the failed step is called again
-    assert calls(tmp_path).count("judge H001") == 2 and calls(tmp_path).count("plan_test H001") == 1
+    assert calls(tmp_path).count("comparison H001") == 2 and calls(tmp_path).count("plan_test H001") == 1
 
 
 def test_command_line(tmp_path):
@@ -263,5 +201,5 @@ def test_choose_a_never_tested_hypothesis_before_a_retest():
     campaign: retests of a few hypotheses took 12 of 30 turns)."""
     retest = entry(1, "execution", "comparison")
     retest["tests"] = [{"verdict": "open"}]
-    reg = {e["id"]: e for e in [retest, entry(2, "execution", "change"), entry(3, "market", "comparison", verdicts=1, status="supported")]}
+    reg = {e["id"]: e for e in [retest, entry(2, "execution", "pipeline"), entry(3, "market", "comparison", verdicts=1, status="supported")]}
     assert C.choose(reg)["id"] == "H002"

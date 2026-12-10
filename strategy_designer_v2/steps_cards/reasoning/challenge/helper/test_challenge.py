@@ -70,35 +70,27 @@ def test_minor_deviations_are_fixed_and_listed():
     assert redo["expected"] == ["reverses if above random"] and len(fixed) >= 7
 
 
-def test_a_bare_change_is_wrapped_and_its_modifier_named():
-    d = dict(GOOD, decision="reopen", redo={"kind": "modify", "strategies": "all",
-                                            "modifier": {"name": "Own results", "setting": 60}, "expected": ["x"]})
-    redo = c.check(d, 10)[3]
-    assert redo["kind"] == "change" and redo["change"]["modifier"] == {"name": "own_results", "setting": 60}
-    assert redo["change"]["candidate"] is None and redo["expected"] == ["x"]
-
-
-def test_a_replay_result_and_a_replay_redo():
-    """A replay plan's result is the replay's file; a redo may be a replay, checked by plan_test's spec check."""
+def test_a_redo_is_a_comparison_only():
+    """R4: the layer never tests a change of the portfolio or a replay of a rule; the request pastes the frame, not
+    the change's or the replay's vocabulary."""
+    for redo in ({"kind": "modify", "strategies": "all", "modifier": {"name": "own_results", "setting": 60}, "expected": ["x"]},
+                 {"kind": "change", "change": {"kind": "remove", "strategies": ["a"]}, "expected": ["x"]},
+                 {"kind": "replay", "replay": {"part": "step5"}, "expected": ["x"]}):
+        with pytest.raises(c.Unreadable, match="never tests a change or a replay"):
+            c.check(dict(GOOD, decision="reopen", redo=redo), 10)
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         for p, v in ((root / "diagnosis/x_run/hypotheses/H001.json", {"id": "H001"}),
-                     (root / "plan_test/x_run/H001.json", {"kind": "replay"}),
-                     (root / "replay/x_run/H001.json", {"verdict": "no change"}),
-                     (root / "read_test/x_run/H001.json", {"verdict": "rejected"})):
+                     (root / "plan_test/x_run/H001.json", {"kind": "comparison"}),
+                     (root / "comparison/x_run/H001.json", {"tables": {}}),
+                     (root / "read_test/x_run/H001.json", {"verdict": "supported"})):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(v))
-        f = c.inputs(root, "x", "H001")
-        assert f["result"][0].parts[-3] == "replay" and '"no change"' in f["result"][1]
-        r = c.request(f, root)
-        assert "**admission**" in r and '"chosen_on"' in r
-    bare = {"part": "Step5", "setting": {"from": "2021-07-01"}, "chosen_on": ["2016-01-01", "2021-12-31"], "expected": ["x"]}
-    redo = c.check(dict(GOOD, decision="reopen", redo=bare), 10)[3]
-    assert redo["kind"] == "replay" and redo["replay"]["part"] == "step5" and redo["replay"]["setting_kind"] == "none"
-    with pytest.raises(c.Unreadable, match="last day"):
-        c.check(dict(GOOD, decision="reopen", redo={"kind": "replay", "replay": dict(bare, chosen_on=["2022-01-01", "2099-01-01"]),
-                                                    "expected": ["x"]}), 10)
+        r = c.request(c.inputs(root, "x", "H001"), root)
+        assert "The layer's frame" in r and "out of frame" in r and "modifier" not in r and "chosen_on" not in r
+    s = (c.HERE / "system_prompt.md").read_text()
+    assert "stronger portfolio" in s and "measured evidence" in s and "one episode" in s
 
 
 @pytest.mark.parametrize("bad", [

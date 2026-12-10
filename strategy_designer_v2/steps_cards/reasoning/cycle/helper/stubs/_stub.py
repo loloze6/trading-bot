@@ -2,7 +2,7 @@
 its contract's shape (reasoning/README.md), its cost from the fixture, and appends one line to the root's calls.log.
 The fixture is REASONING_ROOT/fixture.json:
   {"cost": USD per call, "diagnosis": [hypotheses], "plans": {test: plan}, "readings": {test: reading},
-   "challenges": {test: challenge}, "judge": {test: "helps" | "does not help"}, "fail": [step names]}
+   "challenges": {test: challenge}, "fail": [step names]}
 Missing entries take defaults: the plan's kind is the hypothesis's test_kind, the verdict "supported", the decision "keep".
 No model call, no data read."""
 import json, os, sys

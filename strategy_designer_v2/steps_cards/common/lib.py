@@ -330,3 +330,21 @@ def coin_days(record):
     b = b.sort_values(["coin", "window", "timestamp"]).groupby(["coin", "window", "day"], as_index=False).last()
     b["position"] = b.position.fillna(0.0)
     return b
+
+
+# The reasoning layer's frame (common/hypothesis.md, "What the reasoning layer writes"; the operator's R4, 2026-12-10).
+LAYER_TEST_KINDS = ("comparison", "pipeline")
+OUT_OF_FRAME = "out of frame"
+
+
+def frame_aspects(text=None):
+    """The aspects the reasoning layer writes hypotheses on: the first column of hypothesis.md's "Aspect in the frame"
+    table, in its order (one place)."""
+    t = text if text is not None else (Path(__file__).resolve().parent / "hypothesis.md").read_text()
+    sec = t.split("| Aspect in the frame |", 1)[1].split("\n\n", 1)[0]
+    return [m.group(1).strip() for m in re.finditer(r"^\|\s*\*\*([^*]+)\*\*", sec, re.M)]
+
+
+def in_frame(aspect, test_kind, aspects=None):
+    """A hypothesis is in the layer's frame when its aspect is in the frame and its test kind is the layer's."""
+    return aspect in (aspects if aspects is not None else frame_aspects()) and test_kind in LAYER_TEST_KINDS

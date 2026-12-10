@@ -119,23 +119,24 @@ def test_a_retest_id_reads_the_cycles_plan_and_an_untestable_plan_stops(tmp_path
         rt.read_inputs(inp, "c", "H001")
 
 
-def test_a_replay_plan_reads_the_replays_result(tmp_path):
-    inp = tmp_path / "in"
-    for d in ("diagnosis/c_run/hypotheses", "plan_test/c_run", "replay/c_run"):
-        (inp / d).mkdir(parents=True)
-    (inp / "diagnosis/c_run/hypotheses/H001.json").write_text(json.dumps({"id": "H001"}))
-    (inp / "plan_test/c_run/H001.json").write_text(json.dumps({"kind": "replay", "expected": [{"id": "E1"}]}))
-    (inp / "replay/c_run/H001.json").write_text(json.dumps({"verdict": "no change"}))
-    hyp, plan, result, hyps, rel = rt.read_inputs(inp, "c", "H001")
-    assert rel == "replay/c_run/H001.json" and result["verdict"] == "no change"
-    assert "today_reproduced" in (rt.HERE / "system_prompt.md").read_text()
+def test_a_supported_verdict_ends_in_its_research_direction():
+    """R4: a supported hypothesis is followed by a child of kind pipeline, its gap read in points (a number)."""
+    child = {"aspect": "regime", "statement": "s", "if_true": "t", "if_false": "f", "test_kind": "pipeline",
+             "rests_on": "all: choppy agitated, flat", "gap_points": "-127.2 points", "gap_evidence": "all: choppy agitated, flat"}
+    with pytest.raises(rt.Unreadable, match="research direction"):
+        rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r", "new_hypotheses": []}, ["E1"])
+    out = rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r", "new_hypotheses": [child]}, ["E1"])
+    assert out["children"][0]["gap_points"] == 127.2 and out["children"][0]["gap_evidence"]
     out = rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r",
-                    "new_hypotheses": [{"aspect": "judge", "statement": "s", "if_true": "t", "if_false": "f",
-                                        "test_kind": "rule", "rests_on": "decisions"}]}, ["E1"])
-    assert out["children"][0]["test_kind"] == "rule"
+                    "new_hypotheses": [dict(child, gap_points=None)]}, ["E1"])
+    assert out["children"][0]["gap_points"] is None
+    assert "change" not in rt.TEST_KINDS or rt.in_frame("regime", "change") is False
 
 
-def test_the_request_lists_the_fixes_a_change_can_be():
-    """The judge's modifiers (one place) and remove / add, for a supported cause's candidate fix."""
-    f = rt.fixes()
-    assert "`keep_gain`" in f and "`own_results`" in f and "remove:" in f and "add:" in f
+def test_the_request_holds_the_frame_and_no_fix():
+    """R4: no change to the portfolio is offered as a fix; the aspects in the frame are listed."""
+    r = rt.request({"id": "H001"}, {"expected": [{"id": "E1", "rule": "x"}]}, {}, [])
+    assert "aspects in the layer's frame" in r and "market, regime, information, ideas, portfolio" in r
+    assert "keep_gain" not in r and "fix can be" not in r
+    s = (rt.HERE / "system_prompt.md").read_text()
+    assert "stronger portfolio" in s and "step back" in s and "gap_points" in s

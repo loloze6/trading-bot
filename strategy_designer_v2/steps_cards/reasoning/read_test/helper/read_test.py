@@ -18,6 +18,7 @@ STEP = HERE.parent                       # reasoning/read_test/
 REASONING = STEP.parent                  # reasoning/
 COMMON = REASONING.parent / "common"
 sys.path.insert(0, str(COMMON))
+from lib import frame_aspects, in_frame, OUT_OF_FRAME  # noqa: E402  (the layer's frame, common/hypothesis.md; R4)
 
 VERDICTS = ("supported", "rejected", "open")
 ASPECTS = ("market", "data drawn", "information", "regime", "ideas", "test", "judge", "portfolio", "sizing", "execution")
@@ -125,18 +126,6 @@ def hypothesis_definition(text):
 
 
 # ---------- the request ----------
-def fixes():
-    """The changes a fix can be (common/change.md): the judge's modifiers (reasoning/judge/helper/modifiers.py, its
-    registry, one place), and the kinds `remove` and `add`."""
-    import importlib.util
-    path = Path(__file__).resolve().parents[2] / "judge" / "helper" / "modifiers.py"
-    spec = importlib.util.spec_from_file_location("reasoning_modifiers", path)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    lines = [f"- modify, `{n}`: " + " ".join((d["fn"].__doc__ or "").split("Source:")[0].split()) for n, d in m.MODIFIERS.items()]
-    return "\n".join(lines + ["- remove: a held strategy leaves the portfolio.", "- add: a candidate strategy enters the portfolio."])
-
-
 def request(hyp, plan, result, others):
     """The request: the definitions, the hypothesis, its plan, its result, the campaign's other hypotheses."""
     def block(title, text):
@@ -146,6 +135,7 @@ def request(hyp, plan, result, others):
     plan_shown["expected"] = [dict(o, id=i) if isinstance(o, dict) else {"id": i, "outcome": o}
                               for i, o in zip(outcome_ids(plan), plan.get("expected") or [])]
     lines = [f"- {h.get('id')} [{h.get('aspect')}; {h.get('status')}] {h.get('statement')}" for h in others]
+    frame = ", ".join(frame_aspects())
     return "\n".join([
         block("The definition of a hypothesis", hypothesis_definition((COMMON / "hypothesis.md").read_text(encoding="utf-8"))),
         block("The trading principles", (COMMON / "trading_principles.md").read_text(encoding="utf-8")),
@@ -153,7 +143,7 @@ def request(hyp, plan, result, others):
         block("Its test plan (the expected outcomes were fixed before the test ran)", json.dumps(plan_shown, indent=1, ensure_ascii=False)),
         block("The test's result", json.dumps(result, indent=1, ensure_ascii=False)),
         block("The campaign's other hypotheses", "\n".join(lines) or "(none)"),
-        block("The changes a fix can be (common/change.md; judged on the portfolio by the judge)", fixes()),
+        block("The aspects in the layer's frame (a new hypothesis names one of them)", frame),
         "Give the verdict, as the system prompt says: one JSON object in a ```json block.",
     ])
 
@@ -228,8 +218,24 @@ def check(answer, ids, given=None):
             raise Unreadable(f"new hypothesis {k}: aspect {c['aspect']!r} is not one of {', '.join(ASPECTS)}")
         if kind not in TEST_KINDS:
             raise Unreadable(f"new hypothesis {k}: test_kind {c['test_kind']!r} is not one of {', '.join(TEST_KINDS)}")
-        kept.append(dict(c, aspect=aspect, test_kind=kind))
+        child = dict(c, aspect=aspect, test_kind=kind)
+        if kind == "pipeline":
+            child["gap_points"] = gap_number(c.get("gap_points"))
+            child["gap_evidence"] = " ".join(str(c.get("gap_evidence") or "").split())
+        kept.append(child)
+    # A supported hypothesis ends in its research direction (common/reasoning_cycle.md; R4): one child of kind pipeline.
+    if verdict == "supported" and not any(c["test_kind"] == "pipeline" for c in kept):
+        raise Unreadable("the verdict is supported: one new hypothesis is its research direction, test_kind pipeline, "
+                         "with gap_points and gap_evidence read from this result")
     return {"verdict": verdict, "outcome_met": outcome, "reading": reading, "children": kept}
+
+
+def gap_number(value):
+    """The gap's size in points of return (common/direction.md), a number, or None when the result measures none."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return round(abs(float(value)), 2)
+    m = re.search(r"-?\d+(?:\.\d+)?", str(value or ""))
+    return round(abs(float(m.group(0))), 2) if m else None
 
 
 # ---------- the step ----------
@@ -271,7 +277,10 @@ def main(argv=None):
         n += 1
         child = {"id": cid, "parent": hid, "aspect": c["aspect"], "statement": c["statement"].strip(),
                  "if_true": c["if_true"].strip(), "if_false": c["if_false"].strip(), "test_kind": c["test_kind"],
-                 "rests_on": f"{result_rel}: {str(c['rests_on']).strip()}", "source": "reading", "status": "open"}
+                 "rests_on": f"{result_rel}: {str(c['rests_on']).strip()}", "source": "reading",
+                 "status": "open" if in_frame(c["aspect"], c["test_kind"]) else OUT_OF_FRAME}
+        if c["test_kind"] == "pipeline":
+            child.update(gap_points=c["gap_points"], gap_evidence=c["gap_evidence"] or result_rel)
         write_atomic(run / "hypotheses" / f"{cid}.json", json.dumps(child, indent=1, ensure_ascii=False) + "\n")
         new.append(cid)
     verdict = {"hypothesis": tid, "verdict": out["verdict"], "outcome_met": out["outcome_met"],

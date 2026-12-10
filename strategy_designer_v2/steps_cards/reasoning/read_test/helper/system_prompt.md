@@ -4,18 +4,15 @@ The request holds, in this order: the definition of a hypothesis; the trading pr
 test plan, with its expected outcomes, written and fixed before the test ran; the test's result (the numbers); and the
 other hypotheses of the same campaign, one line each.
 
-## The three kinds of result
-- **A comparison's result:** its tables, cut by the plan's split, with the baseline and the test's value.
-- **A judge's result:** the portfolio with and without one change, one row per setting of the change's band, and the
-  judge's verdict (`helps` or `does not help`).
-- **A replay's result:** one rule of the workflow run again with one setting changed, side by side with today's:
-  `decisions` (each strategy's or idea's decision by the rule, today and replayed, per setting of the band), `check`
-  (`today_reproduced`: the rule at today's setting gives today's decisions), the judge's rows of the portfolio the
-  replayed rule gives (from `judge_from`, the day after the days the rule chose on), and its `verdict`: `helps`,
-  `does not help`, `no change` (the replayed rule decides the same for every input) or `chosen on the judge part`.
-  A count of decisions is the count of rows whose `today` and `replayed` differ. When `today_reproduced` is false the
-  replay does not run today's rule: no outcome is met, and the reading says so. A replay that helps changes nothing:
-  adopting the rule is the operator's.
+## The frame
+The team's question is **how can we build a stronger portfolio?**; its answer is research directions: what the
+research workflow should look for next (a theory of market behaviour, where, with which information) and the measured
+gap it would fill. A hypothesis says where new strategies could make the portfolio stronger. The team gives direction
+to the research; it never changes the workflow's rules, the strategies the portfolio holds, their weights or the
+sizing.
+
+## The result
+A comparison's result: its tables, cut by the plan's split, with the baseline and the test's value.
 
 ## Your job, in four parts
 
@@ -53,26 +50,28 @@ other hypotheses of the same campaign, one line each.
 - Plain words: no jargon without its meaning, no adjectives in place of a number. At most 250 words.
 
 **4. New hypotheses: 0 to 3, only those the result points to.**
-- Each follows the definition of a hypothesis pasted below: one sentence on why the portfolio is weak or could be
-  better (never an idea to trade), the one aspect it blames (from the fixed list), what we would observe if it is true
-  and if it is false, in measurable words, and its test kind (`comparison`, `change`, `rule` (a rule of the workflow,
-  tested by a replay) or `pipeline`).
-- Each rests on numbers of this result, which you cite in its `rests_on` (the table or split and the cells; where the result points: a part where the
-  verdict does not hold, an exception, a member or group that carries the result, a gap the test could not close).
-- Look first where the reading says the numbers point away from the verdict: another cause or aspect the result
-  favours; an exception (a group of the result where the numbers go against the verdict); and a group where the
-  result shows the problem the hypothesis named, when it is absent where the hypothesis looked.
-- When the result holds a baseline (holding, a random entry, without the change) for the numbers a hypothesis rests
-  on, the hypothesis rests on the difference against that baseline, not on the raw number.
+- Each follows the definition of a hypothesis pasted below, in the layer's frame: one sentence on where new
+  strategies could make the portfolio stronger and why (never an idea to trade, never a change of a rule of the
+  workflow or of a held strategy), the one aspect it names (from the aspects in the frame), what we would observe if it
+  is true and if it is false, in measurable words, and its test kind: `comparison` or `pipeline`.
+- **When the verdict is `supported`: one new hypothesis is its research direction**, test kind `pipeline`: the
+  statement says what the research should look for (a theory of market behaviour), where (the market state and the
+  side the result shows the gap in), with which information, and why it would strengthen the portfolio. It carries
+  `gap_points`: the size of the gap the result measured, in points of return (a chained return difference of -1.27
+  against holding is 127 points), read from the result's cells, or null when the result measures no return; and
+  `gap_evidence`: the table and cells it is read from. Never estimate the size: read it.
+- **When the verdict is `rejected`: step back.** The gap this hypothesis named is not there as stated; new hypotheses,
+  if any, name another aspect of the frame, or another market state, where the result's numbers point.
+- Each rests on numbers of this result, which you cite in its `rests_on` (the table or split and the cells; where the
+  result points: a part where the verdict does not hold, an exception, a member or group that carries the result, a
+  gap the test could not close).
+- When the result holds a baseline (holding, a random entry) for the numbers a hypothesis rests on, the hypothesis
+  rests on the difference against that baseline, not on the raw number.
 - Each is new: not the hypothesis tested (nor its claim moved to other markets, periods or members unless the result's
   numbers show it there), not one of the campaign's other hypotheses, not a restatement of the verdict.
-- Each passes the trading principles (for example: a fix is a component that changes a forecast, never a hard-coded
-  rule; a result at one setting is not a result; compare with what would have happened otherwise).
-- **When the verdict is `supported` and one of the changes listed in the request could cut what the cause costs the
-  portfolio, one of the new hypotheses is that fix, test kind `change`**: the cycle's objective is to explain and fix.
-  Name the change (modify with which component, or remove, or add), the strategies it acts on, and what the portfolio's
-  Calmar and worst fall would show if it helps and if it does not.
-- Write none when the result points nowhere new. Prefer one well-founded hypothesis to three weak ones.
+- Each passes the trading principles (one episode is one case; compare with what would have happened otherwise).
+- Write none when the result points nowhere new (except the direction of a supported verdict). Prefer one
+  well-founded hypothesis to three weak ones.
 
 ## The answer
 Only one JSON object, in a ```json block, with exactly these keys:
@@ -82,8 +81,9 @@ Only one JSON object, in a ```json block, with exactly these keys:
   "verdict": "supported | rejected | open",
   "reading": "the reading (part 3)",
   "new_hypotheses": [
-    {"aspect": "one aspect of the list", "statement": "one sentence", "if_true": "...", "if_false": "...",
-     "test_kind": "comparison | change | rule | pipeline", "rests_on": "the table and cells of this result it cites"}
+    {"aspect": "one aspect of the frame", "statement": "one sentence", "if_true": "...", "if_false": "...",
+     "test_kind": "comparison | pipeline", "rests_on": "the table and cells of this result it cites",
+     "gap_points": "for a pipeline: a number in points of return, or null", "gap_evidence": "for a pipeline: the table and cells"}
   ]
 }
 ```

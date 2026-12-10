@@ -19,10 +19,10 @@ sys.path.insert(0, str(COMMON))
 from lib import call, with_common, write_atomic  # noqa: E402  (common/lib.py)
 
 ATTEMPTS = 3
-KINDS = ("comparison", "change", "replay", "pipeline", "untestable")
-OLD_KINDS = {"rule": "replay"}       # before 2026-12-10 a rule was planned in words; it is now a replay (common/replay.md)
+KINDS = ("comparison", "pipeline", "untestable")   # the layer's plans (common/hypothesis.md, the frame; R4, 2026-12-10)
+NOT_THE_LAYERS = ("change", "replay", "rule", "modify", "remove", "add")   # the operator's tools, never the layer's plan
 VERDICTS = ("supported", "rejected", "open")
-BRIEF_KEYS = ("theory", "venue", "instruments", "bar", "period", "side")   # 01_brief/card.md, its closed list
+DIRECTION_KEYS = ("theme", "target_box", "information")              # common/direction.md, "A research direction"
 CATALOGUE = REASONING / "information" / "catalogue.md"                   # once reasoning/information/ is merged
 CATALOGUE_FIXTURE = HERE / "fixtures" / "catalogue.md"
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -43,104 +43,44 @@ def _ticks(cell):
     return [v for v in re.findall(r"`([^`]+)`", cell) if re.fullmatch(r"[a-z_]+", v)]
 
 
-def vocabulary(comparison=None, change=None, category=None):
-    """The values a plan may use: comparison.md's lists, change.md's kinds, idea_category.md's kinds of information."""
+def vocabulary(comparison=None, category=None):
+    """The values a plan may use: comparison.md's lists, idea_category.md's kinds of information, the twelve boxes."""
     c = comparison if comparison is not None else (COMMON / "comparison.md").read_text()
-    g = change if change is not None else (COMMON / "change.md").read_text()
     k = category if category is not None else (COMMON / "idea_category.md").read_text()
     v = {p: _ticks(_row(c, p)) for p in ("subject", "measure", "split", "baseline", "test")}
     v["filter"] = {}
     for part in _row(c, "filter").split(";"):
         key, *vals = _ticks(part)
         v["filter"][key] = vals
-    v["change_kind"] = re.findall(r"^\|\s*\*\*(\w+)\*\*\s*\|", g.split("## The judge")[0], re.M)
     q1 = k.split("## Question 1")[1].split("## Question 2")[0]
     v["information"] = re.findall(r"^\|\s*\*\*([^*]+)\*\*\s*\|", q1, re.M)
+    import target_box                              # common/target_box.py: the twelve boxes (regime.md x side)
+    v["boxes"] = [f"{r}, {s}" for r, s in target_box.BOXES]
     return v
 
 
-def frame():
-    """The replay frame (reasoning/replay/helper/replay.py), loaded from its file: its parts, its band, its judge part
-    (one place for the rules of a replay spec)."""
-    import importlib.util
-    path = REASONING / "replay" / "helper" / "replay.py"
-    spec = importlib.util.spec_from_file_location("reasoning_replay_frame", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def parts_dir():
-    """Where the frame finds its parts (replay.py, `part_module`: parts/<part>.py beside the frame)."""
-    return REASONING / "replay" / "helper" / "parts"
-
-
-def part_settings(part):
-    """A built part's declared settings: its module-level `SETTINGS = {name: "what it is; its unit; its kind: ..."}`,
-    read from the file without running it (ast), as {name: {"is": text, "kind": length|share|threshold|none}}; None
-    when the part is not built yet (no file) or declares none."""
-    import ast
-    f = parts_dir() / f"{part}.py"
-    if not f.exists():
-        return None
-    for node in ast.parse(f.read_text()).body:
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SETTINGS" for t in node.targets):
-            d = ast.literal_eval(node.value)
-            out = {}
-            for name, text in d.items():
-                m = re.search(r"kind:\s*(length|share|threshold|none)", str(text))
-                out[str(name)] = {"is": str(text), "kind": m.group(1) if m else None}
-            return out
-    return None
-
-
-def settings_text():
-    """The settings each part takes, for the prompt: a built part's declared names, else "not built yet"."""
-    lines = ["## The settings each part takes (`setting`'s names, from the part's own declaration)"]
-    for part in frame().PARTS:
-        d = part_settings(part)
-        if d is None:
-            lines.append(f"- **{part}**: not built yet: no names declared; name the setting in plain words")
-        else:
-            lines += [f"- **{part}**:"] + [f"  - `{n}`: {v['is']}" for n, v in d.items()]
-    return "\n".join(lines)
-
-
-def replay_definition(text=None):
-    """common/replay.md as the prompt pastes it: what a replay is, its parts (the table without its examples, file
-    paths or parentheses giving cases), its inputs; and the band's rules (the judge's modifiers.RULES, one place)."""
-    t = text if text is not None else (COMMON / "replay.md").read_text()
-
-    def sec(title):
-        m = re.search(rf"^## {re.escape(title)}.*?(?=^## |\Z)", t, re.S | re.M)
-        if not m:
-            raise SystemExit(f"common/replay.md: no section '{title}'")
-        return m.group(0).strip()
-
-    rows = []
-    for line in sec("The parts").splitlines():
-        if line.startswith("|"):
-            line = re.sub(r"\s*\((?:e\.g\.|examples)[^()]*\)", "", line)
-            line = re.sub(r"\s*\([^()]*`[^`]*[/.][^`]*`[^()]*\)", "", line)   # a parenthesis naming a file
-            line = re.sub(r"`[^`]*[/.][^`]*`", "", line)
-        rows.append(line)
-    sys.path.insert(0, str(REASONING / "judge" / "helper"))
-    import modifiers as m
-    band = "\n".join(f"- `{k}`: {v}" for k, v in m.RULES.items()) + "\n- `none`: a setting of none of these kinds (an added bar with no number): a band of one"
-    return "\n\n".join([sec("What a replay is"), "\n".join(rows), settings_text(), sec("The inputs"),
-                         "## The band of a replay's setting (`setting_kind`)\n" + band])
-
-
-def modifiers():
-    """The judge's modifiers (reasoning/judge/helper/modifiers.py, its registry): name, what it does (its docstring's
-    rule, before its source), its setting's kind and band, its default setting."""
-    sys.path.insert(0, str(REASONING / "judge" / "helper"))
-    import modifiers as m
-    out = []
-    for name, d in m.MODIFIERS.items():
-        doc = " ".join((d["fn"].__doc__ or "").split("Source:")[0].split())
-        out.append({"name": name, "does": doc, "setting": m.RULES[d["kind"]],
-                    "example": d["setting"]})
+def check_direction(d, v, fixed):
+    """A research direction (common/direction.md): a theme, a box of the twelve or none, a kind of information."""
+    if isinstance(d, str):
+        d = {"theme": d}
+    if not isinstance(d, dict) or not str(d.get("theme") or d.get("theory") or "").strip():
+        raise ValueError("a pipeline plan writes its research direction with its theme")
+    if "theme" not in d:
+        fixed.append("direction: 'theory' read as 'theme'")
+    out = {"theme": " ".join(str(d.get("theme") or d.get("theory")).split())}
+    box = d.get("target_box") or d.get("box")
+    if box in (None, "", "null", "none"):
+        out["target_box"] = None
+    else:
+        import target_box
+        b = target_box.parse_box(str(box))
+        if b is None:
+            raise ValueError(f"direction.target_box {box!r} is not one of the boxes: {'; '.join(v['boxes'])} (or null)")
+        out["target_box"] = f"{b[0]}, {b[1]}"
+        if out["target_box"] != box:
+            fixed.append(f"direction.target_box: {box!r} -> {out['target_box']!r}")
+    info = d.get("information")
+    out["information"] = fix(info, v["information"], "direction.information", fixed) if info else None
     return out
 
 
@@ -247,90 +187,6 @@ def tool_check(spec):
     return None
 
 
-def check_change(c, v, mods, fixed):
-    if not isinstance(c, dict):
-        raise ValueError("change is not an object")
-    out = {"kind": fix(c.get("kind"), v["change_kind"], "change.kind", fixed), "portfolio": c.get("portfolio") or None}
-    st = c.get("strategies", "all")
-    if isinstance(st, str) and st != "all":
-        fixed.append(f"change.strategies: {st!r} -> [{st!r}]")
-        st = [st]
-    out["strategies"] = st
-    out["modifier"], out["candidate"] = None, c.get("candidate") or None
-    if out["kind"] == "modify":
-        m = c.get("modifier")
-        if not isinstance(m, dict):
-            raise ValueError("a modify change names its modifier: {\"name\": ..., \"setting\": number}")
-        name = fix(m.get("name"), [x["name"] for x in mods], "change.modifier.name", fixed)
-        out["modifier"] = {"name": name, "setting": _number(m.get("setting"), "change.modifier.setting", fixed)}
-    if out["kind"] == "add" and not out["candidate"]:
-        raise ValueError("an add change names its candidate")
-    if out["kind"] == "remove" and (st == "all" or not st):
-        raise ValueError("a remove change names the strategies it removes")
-    return out
-
-
-SETTING_KINDS = ("length", "share", "threshold", "none")
-
-
-def check_replay(r, fixed):
-    """A replay spec (common/replay.md, "The spec") checked by the frame's own rules: the part is one of the frame's,
-    the setting an object, `band_on` a key of it holding a number when the kind has a band, `chosen_on` two dates
-    ending before the last day (else the rule would be chosen on the judge part), and a band the frame can make."""
-    if not isinstance(r, dict):
-        raise ValueError("replay is not an object")
-    fr = frame()
-    out = {"part": fix(r.get("part"), list(fr.PARTS), "replay.part", fixed), "portfolio": r.get("portfolio") or None}
-    setting = r.get("setting")
-    if not isinstance(setting, dict) or not setting:
-        raise ValueError("replay.setting is not an object naming the one setting changed, {name: value}")
-    setting = dict(setting)
-    kind = fix(r.get("setting_kind") or "none", SETTING_KINDS, "replay.setting_kind", fixed)
-    band_on = r.get("band_on") or None
-    declared = part_settings(out["part"])
-    if declared is None:
-        fixed.append(f"replay.setting: the part {out['part']} is not built yet (or declares no SETTINGS): its names "
-                     "are not checked")
-    else:
-        unknown = [n for n in setting if n not in declared]
-        if unknown:
-            raise ValueError(f"replay.setting {', '.join(map(repr, unknown))} is not a setting of the part "
-                             f"{out['part']} ({', '.join(declared)})")
-        named = [band_on] if kind != "none" and band_on in declared else list(setting) if kind == "none" else []
-        for n in named:
-            if declared[n]["kind"] and declared[n]["kind"] != kind:
-                raise ValueError(f"replay.setting_kind {kind!r} is not the kind the part {out['part']} declares for "
-                                 f"{n!r} ({declared[n]['kind']!r})")
-    if kind == "none":
-        if band_on:
-            fixed.append(f"replay.band_on: {band_on!r} -> None (a setting of kind none has a band of one)")
-        band_on = None
-    else:
-        if band_on not in setting:
-            raise ValueError(f"replay.band_on {band_on!r} is not a key of replay.setting ({', '.join(setting)}): "
-                             f"a setting of kind {kind} names the value its band is taken on")
-        setting[band_on] = _number(setting[band_on], f"replay.setting.{band_on}", fixed)
-    out.update({"setting": setting, "band_on": band_on, "setting_kind": kind})
-    ch = r.get("chosen_on")
-    if not isinstance(ch, list) or len(ch) != 2:
-        raise ValueError("replay.chosen_on is not [start, end]: the days the replayed rule reads to decide")
-    ch = [fix_date(d, "replay.chosen_on", fixed) for d in ch]
-    if ch[0] > ch[1]:
-        raise ValueError(f"replay.chosen_on {ch}: its start is after its end")
-    out["chosen_on"] = ch
-    # The frame's rule (replay.py, `run`): chosen_on reaching the last day leaves no judge part.
-    import pandas as pd
-    if pd.Timestamp(ch[1]) >= pd.Timestamp.today().normalize():
-        raise ValueError(f"replay.chosen_on ends on {ch[1]}, not before the last day: the replayed rule would be chosen "
-                         "on the judge part (common/replay.md); choose it on an earlier part and leave the days after "
-                         "it to judge")
-    try:
-        fr.settings_of(out)
-    except Exception as e:            # the frame cannot make the band: the spec cannot run
-        raise ValueError(f"the replay frame cannot make the band of this setting: {e}")
-    return out
-
-
 def check_expected(e, fixed):
     if not isinstance(e, list) or not e:
         raise ValueError("no expected outcome: write each as {\"id\", \"rule\", \"verdict\"}")
@@ -344,32 +200,20 @@ def check_expected(e, fixed):
     return out
 
 
-def check(answer, v, mods):
-    """The plan from the model's answer: (plan, fixed). ValueError when it is unreadable."""
+def check(answer, v):
+    """The plan from the model's answer: (plan, fixed). ValueError when it is unreadable, or when it is not one of the
+    layer's kinds (a change, a replay: the operator's tools, R4)."""
     fixed = []
     kind = answer.get("kind")
-    if _canon(kind) in OLD_KINDS:
-        fixed.append(f"kind: {kind!r} -> {OLD_KINDS[_canon(kind)]!r}")
-        kind = OLD_KINDS[_canon(kind)]
+    if _canon(kind) in NOT_THE_LAYERS:
+        raise ValueError(f"kind {kind!r}: the reasoning layer plans a comparison or a pipeline (a research direction), "
+                         "never a change of the portfolio or of a rule of the workflow")
     kind = fix(kind, KINDS, "kind", fixed)
     plan = {"kind": kind}
     if kind == "comparison":
         plan["spec"] = check_spec(answer.get("spec"), v, fixed)
-    elif kind == "change":
-        plan["change"] = check_change(answer.get("change"), v, mods, fixed)
-    elif kind == "replay":
-        plan["replay"] = check_replay(answer.get("replay"), fixed)
-        plan["rule"] = str(answer.get("rule") or "").strip()
     elif kind == "pipeline":
-        b = answer.get("brief") or {}
-        if isinstance(b, str):
-            b = {"theory": b}
-        if not str(b.get("theory") or "").strip():
-            raise ValueError("a pipeline plan writes a brief with its theory")
-        dropped = [k for k in b if k not in BRIEF_KEYS]
-        if dropped:
-            fixed.append(f"brief: dropped {', '.join(dropped)} (not step 1's fields)")
-        plan["brief"] = {k: b[k] for k in BRIEF_KEYS if b.get(k)}
+        plan["direction"] = check_direction(answer.get("direction") or answer.get("brief"), v, fixed)
     else:
         r = answer.get("request")
         if not isinstance(r, dict):
@@ -428,19 +272,22 @@ def earlier_tests(campaign, hid, root=None):
         r = json.loads(rd.read_text()) if rd.exists() else {}
         c = json.loads(ch.read_text()) if ch.exists() else {}
         out.append({"test": tid, "kind": pj.get("kind"),
-                    "test_run": pj.get("spec") or pj.get("change") or pj.get("replay") or pj.get("brief") or pj.get("rule"),
+                    "test_run": pj.get("spec") or pj.get("direction") or pj.get("change") or pj.get("replay") or pj.get("brief"),
                     "expected": pj.get("expected"), "verdict": r.get("verdict"), "reading": (r.get("reading") or "")[:1500],
                     "challenge": c.get("decision")})
     return out
 
 
-def request_of(h, mods, catalogue, earlier=()):
-    shown = {k: h.get(k) for k in ("statement", "aspect", "if_true", "if_false")}
-    ml = "\n".join(f"- `{m['name']}`: {m['does']} Setting: {m['setting']}. Default setting: {m['example']}." for m in mods)
+def request_of(h, catalogue, v, earlier=()):
+    shown = {k: h.get(k) for k in ("statement", "aspect", "if_true", "if_false", "parent", "gap_points", "gap_evidence")
+             if h.get(k) not in (None, "")}
     return (f"[THE HYPOTHESIS]\n{json.dumps(shown, indent=2)}\n"
-            f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n\n"
-            f"[THE MODIFIERS A CHANGE CAN USE]\n{ml}\nThe kinds `add` and `remove` need no modifier.\n\n"
-            f"[THE REPLAY: A RULE OF THE WORKFLOW RUN AGAIN]\n{replay_definition()}\n\n"
+            f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n"
+            + ("It is the research direction of a supported hypothesis (its parent): write the pipeline plan.\n"
+               if h.get("parent") and h.get("test_kind") == "pipeline" else "")
+            + f"\n[THE BOXES A DIRECTION CAN NAME (a market state at the previous close, and a side)]\n"
+            + "; ".join(v["boxes"]) + "\n\n"
+            f"[THE KINDS OF INFORMATION]\n" + "; ".join(v["information"]) + "\n\n"
             f"[THE INFORMATION CATALOGUE]\n{catalogue}\n\n"
             + (f"[THE EARLIER TESTS OF THIS HYPOTHESIS]\n{json.dumps(list(earlier), indent=2)}\n"
                "They did not settle it. Write a different test that separates if_true from if_false where they could "
@@ -458,10 +305,10 @@ def main():
     args = a.parse_args()
 
     h = json.loads(hypothesis_file(args.campaign, args.hypothesis, args.source).read_text())
-    v, mods = vocabulary(), modifiers()
+    v = vocabulary()
     catalogue = (CATALOGUE if CATALOGUE.exists() else CATALOGUE_FIXTURE).read_text()
     system = with_common((HERE / "system_prompt.md").read_text())
-    request = request_of(h, mods, catalogue, earlier_tests(args.campaign, args.hypothesis))
+    request = request_of(h, catalogue, v, earlier_tests(args.campaign, args.hypothesis))
     sha = hashlib.sha256((system + "\n" + request).encode()).hexdigest()[:12]
 
     cost, retry, t0 = 0.0, "", time.time()
@@ -469,7 +316,7 @@ def main():
         text, c = call(args.model, system, request + retry)
         cost += c
         try:
-            plan, fixed = check(parse(text), v, mods)
+            plan, fixed = check(parse(text), v)
             break
         except ValueError as e:
             print(f"answer refused: {e}", file=sys.stderr)

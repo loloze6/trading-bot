@@ -84,11 +84,12 @@ def test_today_reproduced_on_the_held_strategies():
     assert ad.same(w, live), ad.differences(w, live)
 
 
-def test_settings_are_declared_and_read_by_plan_test():
-    sys.path.insert(0, str(HERE.parents[1] / "plan_test" / "helper"))
-    import plan_test as pt
-    s = pt.part_settings("admission")
-    assert set(s) == set(ad.SETTINGS) and all(v["kind"] in ("threshold", "none") for v in s.values())
+def test_settings_are_declared_with_their_kind():
+    """Each setting declares its kind in its text (the replay is the operator's tool since R4, no longer planned by
+    plan_test)."""
+    import re
+    kinds = [re.search(r"kind:\s*(length|share|threshold|none)", str(v)) for v in ad.SETTINGS.values()]
+    assert ad.SETTINGS and all(k and k.group(1) in ("threshold", "none") for k in kinds)
 
 
 def test_a_setting_not_taken_or_reading_past_chosen_on_is_refused():

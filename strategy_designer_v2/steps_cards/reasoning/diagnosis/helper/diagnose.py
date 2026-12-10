@@ -24,7 +24,7 @@ STEPS = REASONING.parent                # steps_cards
 ROOT = STEPS.parents[1]                 # the repository
 COMMON = STEPS / "common"
 sys.path.insert(0, str(COMMON))
-from lib import without_examples      # noqa: E402  (one place: common/lib.py)
+from lib import without_examples, frame_aspects, in_frame, OUT_OF_FRAME, LAYER_TEST_KINDS  # noqa: E402  (common/lib.py)
 
 COMPARE = REASONING / "comparison" / "helper" / "compare.py"          # the contract's path (reasoning/README.md)
 CATALOGUE = REASONING / "information" / "catalogue.md"                # the information step's summary, once merged
@@ -32,6 +32,8 @@ CATALOGUE_FIXTURE = HERE / "fixtures" / "catalogue_20261209.md"       # meanwhil
 LIVE = ROOT / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 SET = HERE / "diagnosis_set.json"
 TEST_KINDS = ("comparison", "change", "rule", "pipeline")                     # common/hypothesis.md, `test_kind`
+# The layer writes only hypotheses in its frame (common/hypothesis.md, "What the reasoning layer writes"; R4): the
+# others are recorded with status "out of frame", never tested by the layer.
 FIELDS = ("aspect", "statement", "if_true", "if_false", "test_kind", "rests_on")
 DEFAULT_MODEL = "claude-opus-5-5"
 
@@ -143,9 +145,10 @@ def sections(text, starts):
 
 
 def hypothesis_definition(hyp_text):
-    """What the model needs of common/hypothesis.md: its aspects and its fields, without the example column (the
-    definition's other sections carry examples from past campaigns; what a good hypothesis is, is in the prompt)."""
-    return without_examples(sections(hyp_text, ("The aspects", "The fields")))
+    """What the model needs of common/hypothesis.md: its aspects, the layer's frame and its fields, without the example
+    column (the definition's other sections carry examples from past campaigns; what a good hypothesis is, is in the
+    prompt)."""
+    return without_examples(sections(hyp_text, ("The aspects", "What the reasoning layer writes", "The fields")))
 
 
 def aspects(hyp_text):
@@ -199,8 +202,10 @@ def norm(value, allowed):
     return next((a for a in allowed if a.lower() == key), None)
 
 
-def clean(hs, allowed_aspects, first_number):
-    """The hypothesis files' contents, and the minor deviations fixed (recorded, never refused)."""
+def clean(hs, allowed_aspects, first_number, frame=None):
+    """The hypothesis files' contents, and the minor deviations fixed (recorded, never refused). A hypothesis out of
+    the layer's frame (its aspect or its test kind) is written with status "out of frame"."""
+    frame = frame if frame is not None else frame_aspects()
     out, fixes = [], []
     for k, h in enumerate(hs):
         hid = f"H{first_number + k:03d}"
@@ -222,7 +227,10 @@ def clean(hs, allowed_aspects, first_number):
                 rec[f] = n
         for f in ("statement", "if_true", "if_false"):
             rec[f] = " ".join(str(rec[f]).split())
-        rec.update(source="diagnosis", status="open")
+        rec.update(source="diagnosis", status="open" if in_frame(rec["aspect"], rec["test_kind"], frame) else OUT_OF_FRAME)
+        if rec["status"] == OUT_OF_FRAME:
+            fixes.append(f"{hid}: out of the layer's frame (aspect {rec['aspect']!r}, test kind {rec['test_kind']!r}): "
+                         "recorded, never tested")
         out.append({k2: rec[k2] for k2 in ("id", "parent", "aspect", "statement", "if_true", "if_false",
                                            "test_kind", "source", "status", "rests_on")})
     return out, fixes
@@ -297,12 +305,14 @@ def main(argv=None, call=None):
     out, fixes = clean(hs, allowed, next_number(a.campaign, hyp_dir))
     for h in out:
         write_atomic(hyp_dir / f"{h['id']}.json", json.dumps(h, indent=1) + "\n")
-    covered = sorted({h["aspect"] for h in out if h["aspect"] in allowed})
-    record.update(hypotheses=len(out), aspects_covered=covered, aspects_count=len(covered),
+    kept = [h for h in out if h["status"] != OUT_OF_FRAME]
+    covered = sorted({h["aspect"] for h in kept})
+    record.update(hypotheses=len(out), in_frame=len(kept), out_of_frame=[h["id"] for h in out if h not in kept],
+                  aspects_covered=covered, aspects_count=len(covered),
                   by_test_kind={k: sum(h["test_kind"] == k for h in out) for k in TEST_KINDS},
-                  within_8_to_15=8 <= len(out) <= 15, at_least_5_aspects=len(covered) >= 5, fixed=fixes)
+                  within_8_to_15=8 <= len(out) <= 15, at_least_4_aspects=len(covered) >= 4, fixed=fixes)
     write_atomic(run / "call.json", json.dumps(record, indent=1) + "\n")
-    print(f"diagnosis {a.campaign}: {len(out)} hypotheses on {len(covered)} aspects; "
+    print(f"diagnosis {a.campaign}: {len(out)} hypotheses, {len(kept)} in the frame, on {len(covered)} aspects; "
           f"{len(calls)} call(s), {cost:.4f} USD, {record['seconds']} s")
     return out
 

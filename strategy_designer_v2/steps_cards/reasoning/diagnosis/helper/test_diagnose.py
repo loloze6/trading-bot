@@ -92,8 +92,21 @@ def test_clean_fixes_minor_deviations():
     assert out[0]["aspect"] == "data drawn" and out[0]["test_kind"] == "comparison" and out[0]["statement"] == "a b"
     assert out[0]["rests_on"] == ["by_year: 2022 +3.1 %"]
     assert out[1]["aspect"] == "luck" and out[1]["if_true"] == "" and out[1]["rests_on"] == []
-    assert all(h["source"] == "diagnosis" and h["status"] == "open" and h["parent"] is None for h in out)
-    assert len(fixes) == 6
+    assert all(h["source"] == "diagnosis" and h["parent"] is None for h in out)
+    # Both out of the layer's frame (R4): "data drawn" is a rule of the workflow; "luck" is no aspect, test kind change.
+    assert [h["status"] for h in out] == ["out of frame", "out of frame"]
+    assert len(fixes) == 8
+
+
+def test_clean_keeps_the_frame():
+    """A hypothesis in the frame (aspect market, regime, information, ideas or portfolio; test kind comparison or
+    pipeline) is open; one on a rule of the workflow, or planned as a change, is out of frame (R4)."""
+    allowed = diagnose.aspects((diagnose.COMMON / "hypothesis.md").read_text())
+    hs = [{"aspect": a, "statement": "s", "if_true": "t", "if_false": "f", "test_kind": k, "rests_on": ["x: 1"]}
+          for a, k in (("regime", "comparison"), ("information", "pipeline"), ("sizing", "comparison"),
+                       ("market", "change"), ("judge", "rule"))]
+    out, _ = diagnose.clean(hs, allowed, 1)
+    assert [h["status"] for h in out] == ["open", "open", "out of frame", "out of frame", "out of frame"]
 
 
 def test_main_with_given_facts(tmp_path, monkeypatch):
@@ -118,7 +131,8 @@ def test_main_with_given_facts(tmp_path, monkeypatch):
     run = tmp_path / "t_run"
     assert len(out) == 8 and len(list((run / "hypotheses").glob("H*.json"))) == 8
     rec = json.loads((run / "call.json").read_text())
-    assert rec["calls"] == 2 and rec["cost"] == 0.5 and rec["aspects_count"] == 8 and rec["within_8_to_15"]
+    assert rec["calls"] == 2 and rec["cost"] == 0.5 and rec["aspects_count"] == 5 and rec["within_8_to_15"]
+    assert rec["in_frame"] == 5 and len(rec["out_of_frame"]) == 3
     assert "could not be read" in seen[1] and "| 2022 | +3.1 % |" in seen[0] and "Example" not in seen[0]
     assert (run / "facts.md").read_text().startswith("# facts")
 
