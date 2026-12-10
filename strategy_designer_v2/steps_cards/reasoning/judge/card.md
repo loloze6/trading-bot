@@ -31,8 +31,9 @@ and one per setting, the verdict and the row that decided it, the run time.
 
 ## What a judgement is
 **A judgement is the portfolio computed with and without the change, at every setting of the change's band, in one
-frame, and the verdict of `change.md`'s rule: the change helps only if, at every setting, the Calmar is higher on all
-years and on the judge part and the worst fall at the factors is not higher.**
+frame, and the verdict of `change.md`'s rule: the change helps only if, at every setting, the return at the accepted
+fall is higher on all years and on the judge part** (the rule since 2026-12-10; before, a higher Calmar and a worst fall
+at the factors not higher).
 - **The frame** (`change.md`): the coin factors and the correlation factor are the file's, kept; the worst fall at the
   factors is measured on the changed records (`Book.factors_fall`, as the file's `sizing_source`); the size follows it
   (0.40 ÷ (2 × that fall)); the return at the accepted fall is the same portfolio with every multiplier scaled by new
@@ -141,7 +142,7 @@ Status: see `validation/reading.md`.
    split", but the change file has no field for it. Proposed: an optional `"judge_from": "YYYY-MM-DD"`.
 4. **`add` on the 5 final coins:** a candidate has records on the 19 common coins only (the held strategies have
    records on all 24); on the 5 others it does not trade. Said in the result (`candidate_coins`).
-5. **Equal Calmar** counts as not higher (strict); Calmar is compared at 3 decimals, as the references round it.
+5. **An equal return at the accepted fall** counts as not higher (strict), compared at 4 decimals (0.01 point a year).
 6. **The frame keeps the coin factors; `sizing.md` recomputes them for a new version.** `change.md` keeps the coin and
    correlation factors and moves only the size; but `sizing.md` says the coin factors are "computed again when the
    portfolio's strategies or weights change", and principle P4 says the sizing scales a calmer portfolio back up. A

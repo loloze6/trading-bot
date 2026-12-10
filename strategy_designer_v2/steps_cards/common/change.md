@@ -7,7 +7,8 @@ used side by side with today's portfolio rules until the operator switches (topi
 **Does this change make the money the account earns, at the fall it accepts, larger, on years not used to choose it
 and whatever the exact setting?**
 Why: the account's size follows its worst fall (`sizing.md`: size = accepted fall ÷ (2 × worst fall at the factors)), so
-what matters is the return at the accepted fall, and that is the portfolio's Calmar (yearly return ÷ deepest fall). On
+what matters is the return at the accepted fall: the yearly return once the size is set from the new worst fall. A
+deeper fall is already paid for there (a smaller size), so it needs no test of its own. On
 2026-12-09 a strategy that earns nothing alone but cuts the falls could not enter (step 6 judges alone), a strategy
 that expired could not leave, and a protection fitted at 60 days looked like a gain until other windows were read.
 
@@ -26,12 +27,14 @@ that expired could not leave, and a protection fitted at 60 days looked like a g
   its change plan through the backtest.
 
 ## The judge
-**A change helps when, at every setting of its band, the portfolio with it has a higher Calmar than without it on all
-years AND on the judge part, and a worst fall at the factors not higher.** Then, and only then, it may go to the
+**A change helps when, at every setting of its band, the portfolio with it has a higher return at the accepted fall
+than without it, on all years AND on the judge part.** (Until 2026-12-10: a higher Calmar and a worst fall at the
+factors not higher; the operator: the fall test refused a change that pays more for a little more fall, and the
+Calmar's fall, the portfolio as traded on its 24 coins, is not the fall that sets the size.) Then, and only then, it may go to the
 operator (and, built as a change plan, to the final test).
 | Word | What it is |
 |---|---|
-| **the portfolio's Calmar** | its yearly return ÷ its deepest fall, after measured costs, on the version's coins and multipliers (`measures.md`) |
+| **the return at the accepted fall** | the portfolio's yearly return, after measured costs, with its size set from its own worst fall at the factors (0.40 ÷ (2 × that fall)); see "the frame" |
 | **the worst fall at the factors** | the deepest fall that sets the size (`sizing.md`, the max drawdown factor) |
 | **the frame** | the coin factors and the correlation factor are kept; only the size (the max drawdown factor) follows the new worst fall. The return at the accepted fall is the portfolio's yearly return with every multiplier scaled by (new size ÷ file size). One frame for every change, so changes compare. For a change that shrinks positions, this return is a lower bound (a new version recomputes the coin factors, `sizing.md`, P4), confirmed in the version's own frame before any switch |
 | **the judge part** | the years not used to choose the change: from 2022 (the check half, `data_use.md`); a change file may name another first day (`judge_from`) when its source chose on other years |
@@ -39,8 +42,9 @@ operator (and, built as a change plan, to the final test).
 | **costs** | the extra trading a change causes is charged at the measured cost (taker fee, half the spread, the slippage at the order size) |
 
 ## The result (one file)
-The change, then one row per setting of the band and one for none: Calmar (all years, judge part), worst fall at the
-factors, size, return at the accepted fall (all years, judge part), Sharpe, the share of days the change acts, the five
+The change, then one row per setting of the band and one for none: the return at the accepted fall (all years, judge
+part; it decides), and, shown only: Calmar (all years, judge part), worst fall at the
+factors, size, Sharpe, the share of days the change acts, the five
 deepest falls; the verdict `helps` or `does not help`, and the row that decided it.
 
 ## What the judge does not do

@@ -19,7 +19,7 @@ fixes it?". The first question cannot lead to the second, however many ideas it 
 |---|---|---|
 | A. **Hypothesis** (`hypothesis.md`) | one sentence saying why the portfolio is weak or could be better, the aspect it blames (a fixed list of ten), and what we would see if true and if false | the run cards, the reasons table, the step back |
 | B. **Comparison** (`comparison.md`) | one measure of a subject, split by fixed dimensions, against a baseline, on stated parts of the history, expected outcomes written first | the twelve hand-made measures of 2026-12-09; step 5's and step 6's own comparisons are instances |
-| C. **Change and its judge** (`change.md`) | add, modify (a component lowering held strategies' forecasts) or remove; it helps when, at every setting of its band, the portfolio's Calmar is higher on all years and from 2022 and the worst fall at the factors not higher | step 6 alone, admission rules 2 and 4, the missing exit door, the band check |
+| C. **Change and its judge** (`change.md`) | add, modify (a component lowering held strategies' forecasts) or remove; it helps when, at every setting of its band, the portfolio's return at the accepted fall is higher on all years and from 2022 (the operator, 2026-12-10; before: Calmar higher and the worst fall at the factors not higher) | step 6 alone, admission rules 2 and 4, the missing exit door, the band check |
 | D. **The cycle** (`reasoning_cycle.md`) | diagnose, choose the next hypothesis (the aspect tested least, the cheapest test, the oldest), plan the test, run it, read the verdict, challenge it | the loop's single score, the box ranking, the step back by hand, the challenger |
 | E. **Information** (`information.md`) | what a strategy can read, by kind, coin and history; the one standard way to add a source | the data aspect that could not be acted on |
 And **trading principles** (`trading_principles.md`), the operator's and the measured ones, which every conclusion is
@@ -65,9 +65,8 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
 
 ## Open (for the operator, 2026-12-10)
 1. ~~**The definitions**~~: **in force 2026-12-10**, with four amendments (Decisions below).
-2. **Switch 1, the judge as the door** (`change.md`): its findings to decide on: keeping the gain helps over its band
-   (⅓, ½, ⅔; ⅔ best: return at the accepted fall 46.7 % to 48.4 %); removing 018-05 helps (Calmar 2.71 to 3.04); the
-   first campaign found 018-05's entries never beat a random entry, even before 2022 (H030).
+2. **Switch 1, the judge as the door** (`change.md`): its criterion was changed first (Decisions, 2026-12-10); whether
+   it becomes the door is still open.
 3. **The rule proposals** the campaigns wrote (never run; each with its replay): step 5 judged on the 2022+ folds
    (first campaign H010), the correlation rule read inside the falls (H004), rolling coin factors (H006), the unlabelled
    days (H008), and the second campaign's H005, H006, H008, H015.
@@ -90,3 +89,4 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
 |---|---|---|---|
 | 2026-12-09 | Build the layer on top, side by side; no switch without the operator | the operator | "work in autonomy creating this new workflow ... create, identify expected behavior, and test to validate" |
 | 2026-12-10 | The six definitions in force, amended: the 10 aspects each get a business definition and a "Not this" line (`hypothesis.md`); information gets granularity and live availability (`information.md`: five questions, the live bot's table, read by the catalogue's new `live` field), its "why this cannot leak" note kept as "when a value is known"; P3 "Predict when you can; protect when you cannot"; P8 "...not necessarily where it goes" (also in `regime.md`) | the operator | "The list of 10 parts ... business defined?"; "granularity ... real-time (live consideration)?"; "Go for both" |
+| 2026-12-10 | The judge decides on the return at the accepted fall alone (higher on all years and from 2022, at every setting); Calmar, the worst fall at the factors and Sharpe are shown, not tested. Re-run of the 8 changes: numbers identical; keep_gain moves to "does not help" (⅓ short by 0.05 point a year), removing 032-01 to "helps" (+0.04 point) | the operator | the fall test refused a change that pays more for a little more fall (the size already pays for it); "Yes, go" |

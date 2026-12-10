@@ -45,14 +45,13 @@ def rule5(cells, keys):
 
 
 def row_helps(row, base):
-    """The tests of one setting against none; [] when it helps."""
+    """The tests of one setting against none; [] when it helps (change.md, the judge: the return at the accepted fall
+    higher on all years and on the judge part; the fall is inside it, through the size)."""
     out = []
-    if not row["calmar_all"] > base["calmar_all"]:
-        out.append(f"Calmar all years {row['calmar_all']} not above {base['calmar_all']}")
-    if not row["calmar_judge"] > base["calmar_judge"]:
-        out.append(f"Calmar judge part {row['calmar_judge']} not above {base['calmar_judge']}")
-    if row["factors_fall"] > base["factors_fall"]:
-        out.append(f"worst fall at the factors {row['factors_fall']} above {base['factors_fall']}")
+    if not row["yearly_accepted_all"] > base["yearly_accepted_all"]:
+        out.append(f"return at the accepted fall, all years {row['yearly_accepted_all']} not above {base['yearly_accepted_all']}")
+    if not row["yearly_accepted_judge"] > base["yearly_accepted_judge"]:
+        out.append(f"return at the accepted fall, judge part {row['yearly_accepted_judge']} not above {base['yearly_accepted_judge']}")
     return out
 
 

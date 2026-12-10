@@ -69,3 +69,16 @@ settings): 9 to 12 s; add or remove: 28 to 31 s.
 - A portfolio other than the live file (the `portfolio` field is passed to `Book`, not exercised).
 - `strategies` other than `"all"` for modify on the real book (tested on the toy book only).
 - Combining modifiers (not built; Open 2).
+
+## The criterion changed (2026-12-10, the operator: "Yes, go")
+The judge now decides on the return at the accepted fall alone (higher on all years and from 2022, at every setting);
+the Calmar and the worst fall at the factors are shown, not tested. The six changes above and the second campaign's
+two (`../second_20261210_run/`, H009 and H016, kept as written under the old rule) were run again: **every number is
+identical; only the verdicts below move.**
+| Change | Return at the accepted fall, all years / from 2022 (none: 0.4672 / 0.2624) | Old verdict | New verdict |
+|---|---|---|---|
+| keep_gain | ⅓: **0.4667** / 0.2679; ½: 0.4711 / 0.2731; ⅔: 0.4842 / 0.2781 | helps | **does not help** (⅓, all years, by 0.0005) |
+| remove 032-01 (H009) | **0.4676** / 0.2858 | does not help | **helps** (all years by 0.0004) |
+| remove 018-05.b1 | 0.4896 / 0.2848 | helps | helps |
+| own_results, stretch, fast_vol, the candidate, H016 | lower at a setting at least | does not help | does not help |
+Both moves are by less than 0.1 point a year.

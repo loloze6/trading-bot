@@ -69,20 +69,19 @@ def test_the_band_rule():
         md.band("share", 0.4)                                 # not on the scale
 
 
-def row(setting, calmar_all, calmar_judge, fall):
-    return {"setting": setting, "calmar_all": calmar_all, "calmar_judge": calmar_judge, "factors_fall": fall}
+def row(setting, acc_all, acc_judge, fall=0.20):
+    return {"setting": setting, "yearly_accepted_all": acc_all, "yearly_accepted_judge": acc_judge, "factors_fall": fall}
 
 
 def test_the_verdict_needs_every_setting():
-    base = row("none", 2.0, 1.5, 0.20)
-    good = [row(40, 2.1, 1.6, 0.20), row(60, 2.5, 1.9, 0.18), row(90, 2.2, 1.7, 0.19)]
+    base = row("none", 0.40, 0.25)
+    good = [row(40, 0.41, 0.26), row(60, 0.45, 0.28), row(90, 0.42, 0.27)]
     assert jg.verdict(good, base) == ("helps", "every setting")
-    one_bad = good[:2] + [row(90, 2.2, 1.4, 0.19)]            # the judge part fails at 90 only
+    one_bad = good[:2] + [row(90, 0.42, 0.24)]               # the judge part fails at 90 only
     v, by = jg.verdict(one_bad, base)
     assert v == "does not help" and by["setting"] == 90 and len(by["failed"]) == 1
-    assert jg.verdict([row(60, 2.0, 1.6, 0.18)], base)[0] == "does not help"     # equal Calmar is not higher
-    assert jg.verdict([row(60, 2.1, 1.6, 0.21)], base)[0] == "does not help"     # a higher fall at the factors
-    assert jg.verdict([row(60, 2.1, 1.6, 0.20)], base)[0] == "helps"             # an equal fall is not higher
+    assert jg.verdict([row(60, 0.40, 0.26)], base)[0] == "does not help"      # an equal return is not higher
+    assert jg.verdict([row(60, 0.45, 0.28, fall=0.23)], base)[0] == "helps"   # a deeper fall that still pays more helps
 
 
 def test_remove_gives_the_weights_by_rule_5():
