@@ -1,0 +1,15 @@
+{
+ "id": "H011",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "Many coin-days carry no coin regime, so the admission check 'not shown to lose in any coin regime and side' never sees losses on unlabelled days, mostly newer coins' first years, and lets losing coin-side pairs through.",
+ "if_true": "On coin-regime 'unknown' days, split by strategy, at least 5 of 15 strategies have negative Sharpe from 2022 while being positive on labelled days.",
+ "if_false": "Strategies' Sharpe on unknown-regime days is no worse than on labelled days for at least 11 of 15 strategies.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: coin_days_without_regime 16172",
+  "coin_regime: unknown before 1943 days, difference -0.003991"
+ ]
+}

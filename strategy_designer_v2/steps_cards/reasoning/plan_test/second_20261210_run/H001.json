@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H001",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "sharpe",
+    "split": [
+      "market_regime"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Every rising-trend cell and every falling-trend cell of the market_regime split must pass, each read separately. A rising-trend cell is one whose regime label has trend = rising; a falling-trend cell is one with trend = falling. To pass, a cell must meet three conditions, comparing from 2022 against before 2022 on old coins: (1) at least 11 of the strategies with days in both parts have a lower Sharpe from 2022, or at least 11/15 of them if the count is not 15; (2) more strategies are lower than higher; (3) the two-sided sign test p is under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "No rising-trend cell and no falling-trend cell of the market_regime split meets all three E1 conditions (share lower of at least 11/15, more lower than higher, and two-sided sign test p under 0.05).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "At least one rising-trend or falling-trend cell meets all three E1 conditions, but at least one other does not.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative separate on one quantity: each strategy's Sharpe from 2022 against before 2022 inside a fixed market trend regime, on old coins. Splitting by the market regime holds the regime mix constant, which is the alternative's explanation. Filtering to old coins removes the newer-coin explanation that the statement sets aside. The independent cases are the strategies, so a two-sided sign test across them decides each cell. The existing daily records hold every input and nothing is chosen, so a comparison over all the history is the cheapest test that can separate the two. With 15 members, a p under 0.05 in fact needs 12 lower; the author's 11-of-15 floor is kept, and p under 0.05 is the binding condition.",
+  "cost": 0.1625,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "5245289000a3",
+    "seconds": 26.6,
+    "attempts": 2,
+    "fixed": []
+  }
+}

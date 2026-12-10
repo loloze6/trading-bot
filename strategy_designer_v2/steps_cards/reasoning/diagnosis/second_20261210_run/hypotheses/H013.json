@@ -1,0 +1,15 @@
+{
+ "id": "H013",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Each strategy reads only its own coin, so it cannot see a market-wide fall led by BTC; altcoins (FIL, DOT, SHIB) kept being bought while the whole market slid through 2025-2026.",
+ "if_true": "A component that lowers long forecasts on an altcoin when BTC's own trend is down, built and run through steps 1 to 7, cuts fall 1's depth per unit of swing and raises the portfolio's return at the accepted fall.",
+ "if_false": "The component leaves the return at the accepted fall unchanged or lower, and fall 1's per-unit-swing depth does not shrink.",
+ "test_kind": "pipeline",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_coin: fall 1 FIL loss share 0.1049 against position 0.03038; DOT 0.09567 against 0.03983; SHIB 0.09346 against 0.03877",
+  "falls_by_coin: fall 1 BTC 0.01595 against 0.08755"
+ ]
+}

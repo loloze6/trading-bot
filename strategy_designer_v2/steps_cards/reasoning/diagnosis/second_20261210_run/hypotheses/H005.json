@@ -1,0 +1,16 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "judge",
+ "statement": "The admission rules judge each strategy on the whole history once and never demote it, so strategies whose edge vanished after 2021 (001-01.a1.c1, 018-05.b1, 074-01.b1.d2, 077-01.b1) keep their full weight through the 2025-2026 fall.",
+ "if_true": "Replaying admission with the step 6 bar applied to from-2022 results removes at least 3 strategies, and the replayed portfolio's Calmar from 2022 at the same accepted fall is higher than the current one's.",
+ "if_false": "The replayed admission removes no strategy, or the portfolio without the removed ones has an equal or lower Calmar from 2022 at the same accepted fall.",
+ "test_kind": "rule",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies: 001-01.a1.c1 down from Sharpe -1.809; 074-01.b1.d2 up from -1.392",
+  "by_source_of_return: 077-01.b1 from -1.7e-07",
+  "falls_by_strategy: fall 1 001-01.a1.c1 loss share 0.2452 against position share 0.1203"
+ ]
+}

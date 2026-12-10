@@ -1,0 +1,16 @@
+{
+ "id": "H014",
+ "parent": null,
+ "aspect": "ideas",
+ "statement": "The briefs produced mostly long trend and reversal ideas and almost no idea that earns in falling markets, so the book sits at zero while the market falls instead of profiting from it.",
+ "if_true": "A short-side idea from a new brief, built and admitted, raises the portfolio's mean per day in down windows from 2022 above zero and its return at the accepted fall.",
+ "if_false": "No short-side idea passes steps 5 and 6, or the admitted one leaves down-window return from 2022 at or below 2.118e-05 per day.",
+ "test_kind": "pipeline",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_portfolio: down from measure 2.118e-05",
+  "by_source_of_return: trend 10 members, reversal 5, seasonality 6",
+  "trades_vs_random_best_gain: short rows few (8 short rows of 39 in down from)"
+ ]
+}

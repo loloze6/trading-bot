@@ -1,0 +1,16 @@
+{
+ "id": "H009",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "The strategy with the largest weight, 032-01.b1.b1.e2.d1.d1.d2, contributes little return from 2022 while it holds about a quarter of all positions, diluting the book's capacity to keep up with holding in up markets.",
+ "if_true": "Removing 032-01.b1.b1.e2.d1.d1.d2 raises the portfolio's return at the accepted fall from 2022 (Sharpe and Calmar higher with the change than without).",
+ "if_false": "Removing it lowers or leaves unchanged the portfolio's return at the accepted fall from 2022, because it buffers the falls (its loss share in fall 1 is far below its position share).",
+ "test_kind": "change",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_strategy: outside 032-01.b1.b1.e2.d1.d1.d2 share of positions 0.2585",
+  "by_source_of_return: trend 032-01.b1.b1.e2.d1.d1.d2 3.824e-05 from",
+  "market_period_strategies: 032 up Sharpe 0.3277 from against 1.924 before"
+ ]
+}

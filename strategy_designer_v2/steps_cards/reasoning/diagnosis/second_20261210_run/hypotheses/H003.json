@@ -1,0 +1,16 @@
+{
+ "id": "H003",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "In falling markets from 2022 the exits of the long strategies hold losers too long (trailing or time exits sized on 2016-2021 volatility), so trades give back more of their best close than a random entry held the same bars.",
+ "if_true": "In down windows from 2022, the share of the best close kept against a random entry is negative for trades held 6 or more bars (difference below -0.3) and near zero for 1-2 bar trades; long 001-01.a1.c1 and 018-05.b1 trades show the gap mainly in the 6+ bar bucket.",
+ "if_false": "The kept-share deficit against random in down windows from 2022 is the same in every bars-held bucket (1, 2, 3-5, 6+) within 0.1, so holding length does not explain it.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_kept: down from difference -0.4642, t -3.553",
+  "trades_vs_random_kept: 001-01.a1.c1 long down from -0.3011, 018-05.b1 long -0.2925",
+  "trades_vs_random_kept: down before difference 0.534"
+ ]
+}

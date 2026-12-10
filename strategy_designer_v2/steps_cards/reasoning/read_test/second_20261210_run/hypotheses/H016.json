@@ -1,0 +1,12 @@
+{
+ "id": "H016",
+ "parent": "H001",
+ "aspect": "sizing",
+ "statement": "Since 2022 the strategies' edge fell mostly on agitated (high-swing) days, and the sizing keeps the same money at work there, so agitated stretches carry a share of the portfolio's losses beyond their share of days.",
+ "if_true": "Adding fast_vol to all 15 strategies, over a band of settings N (for example 10, 20, 30 days), raises the portfolio's Calmar from 2022 and cuts its worst fall per unit of swing after the sizing scales back to the reference swing, at most settings of the band.",
+ "if_false": "With fast_vol, Calmar from 2022 is not higher and the worst fall per unit of swing is not lower at most settings of the band; the change only calms the book and is scaled back up with no gain.",
+ "test_kind": "change",
+ "rests_on": "comparison/second_20261210_run/H001.json: tables.all.tests: lower from 2022 in 13/15 strategies (choppy agitated), 12/15 (rising agitated) and 11/14 (falling agitated), 36 of 44 in total; calm cells 12/15, 7/13 and 4/14, 23 of 42 in total",
+ "source": "reading",
+ "status": "open"
+}

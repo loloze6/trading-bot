@@ -1,0 +1,15 @@
+{
+ "id": "H004",
+ "parent": null,
+ "aspect": "execution",
+ "statement": "In falling markets from 2022 the long entries (breakouts, dip buys) no longer reach better moves than a random entry, because breakouts in a falling market are failed bounces; the loss comes from entering, not from exiting.",
+ "if_true": "In down windows from 2022, the best close reached by long trades minus a random entry is zero or negative for at least 8 of the 13 long strategy rows, while short rows stay positive; the long-only filtered difference test has t below 1.",
+ "if_false": "Long entries in down windows from 2022 still reach a best close above random for a majority of long rows (difference test t above 2 on longs), so entries keep their edge and the loss lies elsewhere (exits or sizing).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_best_gain: down from difference 0.009887, t 0.0846 against down before 0.824, t 2.978",
+  "trades_vs_random_best_gain: 018-05.b1 long down from -0.7428; 032-01.b1.b1.e2.d1.d1.d2 long -0.7755"
+ ]
+}
