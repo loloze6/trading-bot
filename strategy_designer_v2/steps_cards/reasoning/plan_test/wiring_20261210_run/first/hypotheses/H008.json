@@ -1,0 +1,16 @@
+{
+ "id": "H008",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "The coin regime label needs a long history before it names a period, leaving 16172 coin-days unlabelled, so the admission rule 'not shown to lose in any coin regime and side' is blind on those days and lets in strategies that lose there.",
+ "if_true": "Admission replayed with a regime label that names days from a shorter history, side by side with the current: at least one held strategy is shown to lose in a coin regime and side where it trades and is no longer admitted.",
+ "if_false": "Replayed admission: the same 15 strategies are admitted, none shown to lose in the newly labelled days.",
+ "test_kind": "rule",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: coin_days_without_regime 16172",
+  "coin_regime: unknown before 1943 days, difference -0.003991",
+  "coin_regime: unknown from 1637 days"
+ ]
+}

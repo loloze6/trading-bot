@@ -1,0 +1,44 @@
+{
+  "hypothesis": "H004",
+  "kind": "replay",
+  "replay": {
+    "part": "admission",
+    "portfolio": null,
+    "setting": {
+      "correlation_measured_on": "the portfolio's 5 deepest falls"
+    },
+    "band_on": null,
+    "setting_kind": "none",
+    "chosen_on": [
+      "2016-01-01",
+      "2021-12-31"
+    ]
+  },
+  "rule": "The admission refuses a strategy whose daily return correlates above 0.6 with a held strategy, and today it measures that correlation over the whole history. In the replay the admission's own code runs with one bar added: the same 0.6 correlation is measured only on the days inside the portfolio's 5 deepest falls. If 001-01.a1.c1 and 018-05.b1 exceed 0.6 on those days, one of them is refused or reweighted where today both pass. The judge's rule then reads the portfolio that results.",
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Among the replay's decisions that differ from today's, at least one concerns 001-01.a1.c1 or 018-05.b1 (refused, removed or reweighted), AND the replay's verdict is helps",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The replay's decisions for both 001-01.a1.c1 and 018-05.b1 are the same as today's (their correlation inside the 5 deepest falls of 2016-01-01 to 2021-12-31 does not exceed 0.6)",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "At least one decision concerning 001-01.a1.c1 or 018-05.b1 differs from today's, AND the replay's verdict is does not help or no change",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is how strongly the two strategies' daily returns move together on the days of the portfolio's deepest falls, compared with the 0.6 limit. A comparison cannot read this: its correlation measure pairs a member only with the subject or with the baseline, never with another strategy. A change (removing 018-05.b1) does not separate either, because neither if_true nor if_false predicts the judge's verdict on that removal. Only the admission's own rule, run again with its correlation measured inside the falls, gives this pairwise number as a decision. The falls are chosen on 2016 to 2021 and the portfolio is judged from 2022. E3 covers the case where the risk really is duplicated but the sizing already pays for it (P4); there, the open question is whether the removal helps at the accepted fall.",
+  "cost": 0.1755,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "2a66dc0a369f",
+    "seconds": 27.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H029",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "strategy",
+      "market_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "before"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the cells with strategy = 032-01.b1.b1.e2.d1.d1.d2 and a market_regime value whose agitation element is agitated, whatever its trend. These are long trades before 2022-01-01. The rule is met when, in every such cell, the mean difference between the strategy's trades and their random entries is at most 0, or its clustered-t p value is 0.05 or more.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The rule is met when, in at least one of those cells, the mean difference is above 0, its clustered-t p value is under 0.01, and the cell counts at least 30 trades from at least 10 episodes.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The rule is met when neither E1 nor E2 is met. This covers a cell with a mean difference above 0 and p under 0.05 that fails E2: its p is from 0.01 to under 0.05, or it has fewer than 30 trades, or fewer than 10 episodes.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: whether 032-01 long's before-2022 edge over a random entry in agitated regime cells survives without a handful of outsized wins. This test reads that edge from the existing long trades before 2022, split by strategy and by market regime, with the agitated cells named in the rules. The baseline is a random entry at the same coin, side, window and bars held. It is the cheapest test because no rerun is needed. The comparison's lists have no measure that drops the 5 largest trades, so two rules stand in for that trim:\n- If the untrimmed edge already fails (E1), the trimmed edge, which is lower, fails too.\n- If the edge passes at p under 0.01 on at least 10 episodes, five trades are a minority of the episodes (E2), and the claim that a handful of wins carries the edge is rejected.\nTwo cases stay open (E3): a narrower pass, and the hypothesis's second half (before against from 2022, by market direction). Settling them needs a trimmed-mean measure added to the comparison, then the same specification with baseline other_part and a market split.",
+  "cost": 0.281,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "8d173dcbf27c",
+    "seconds": 49.6,
+    "attempts": 2,
+    "fixed": []
+  }
+}

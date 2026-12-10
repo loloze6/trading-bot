@@ -119,6 +119,22 @@ def test_a_retest_id_reads_the_cycles_plan_and_an_untestable_plan_stops(tmp_path
         rt.read_inputs(inp, "c", "H001")
 
 
+def test_a_replay_plan_reads_the_replays_result(tmp_path):
+    inp = tmp_path / "in"
+    for d in ("diagnosis/c_run/hypotheses", "plan_test/c_run", "replay/c_run"):
+        (inp / d).mkdir(parents=True)
+    (inp / "diagnosis/c_run/hypotheses/H001.json").write_text(json.dumps({"id": "H001"}))
+    (inp / "plan_test/c_run/H001.json").write_text(json.dumps({"kind": "replay", "expected": [{"id": "E1"}]}))
+    (inp / "replay/c_run/H001.json").write_text(json.dumps({"verdict": "no change"}))
+    hyp, plan, result, hyps, rel = rt.read_inputs(inp, "c", "H001")
+    assert rel == "replay/c_run/H001.json" and result["verdict"] == "no change"
+    assert "today_reproduced" in (rt.HERE / "system_prompt.md").read_text()
+    out = rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r",
+                    "new_hypotheses": [{"aspect": "judge", "statement": "s", "if_true": "t", "if_false": "f",
+                                        "test_kind": "rule", "rests_on": "decisions"}]}, ["E1"])
+    assert out["children"][0]["test_kind"] == "rule"
+
+
 def test_the_request_lists_the_fixes_a_change_can_be():
     """The judge's modifiers (one place) and remove / add, for a supported cause's candidate fix."""
     f = rt.fixes()

@@ -1,0 +1,44 @@
+{
+  "hypothesis": "H015",
+  "kind": "replay",
+  "replay": {
+    "part": "admission",
+    "portfolio": null,
+    "setting": {
+      "return_vs_holding_in_up_windows": "added"
+    },
+    "band_on": null,
+    "setting_kind": "none",
+    "chosen_on": [
+      "2016-01-01",
+      "2021-12-31"
+    ]
+  },
+  "rule": "Step 6 (the admission) lets an idea in when it beats holding's Sharpe on the days of its market kind. The replay runs the portfolio rules again with one bar added. An idea must also have a mean daily return at least equal to holding's on the up windows of the choose part. The replay then shows which held strategies would leave, which ones from the books combine read would enter, and how the rest are reweighted.",
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Two conditions both hold. (a) The replay removes at least 3 of the live portfolio's held strategies compared with today's admission. (b) The replay's verdict is `helps`: a higher return at the accepted fall on all years and on the judge part from 2022-01-01. The replay at today's setting must reproduce today's decisions exactly.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The replay removes 0 held strategies (verdict `no change`), or its verdict is `does not help`.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The verdict is `helps`, but the replay removes only 1 or 2 held strategies, or its differing decisions are additions or reweightings only.",
+      "verdict": "open"
+    }
+  ],
+  "why": "What separates the hypothesis from its alternative is a decision of the admission rule: which strategies a return bar against holding would remove or let in, and how the portfolio does at the accepted fall once the rest are reweighted. A comparison of held strategies against holding in up windows would show whether they lag holding. It would not show which ones the rule would drop, which books it would admit instead, or whether the reweighted portfolio earns more at the accepted fall. A `remove` change would need the strategies named in advance, and only the rule, chosen on 2016 to 2021, can name them without choosing on the judged years. The judge reads the return at the accepted fall on all years and from 2022, not on up windows alone. If E1 is met, the hypothesis's mechanism (the gain comes from up windows) can then be checked with a comparison: subject portfolio, split market, the replayed portfolio set against the live one.",
+  "cost": 0.1569,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "7fbbf097ab6d",
+    "seconds": 18.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plan_test as p  # noqa: E402
 
 V, MODS = p.vocabulary(), p.modifiers()
+CHOSEN = ["2016-01-01", "2021-12-31"]
 OUT = [{"id": "E1", "rule": "at least 12 of 17 lower, p < 0.05", "verdict": "supported"},
        {"id": "E2", "rule": "p >= 0.05", "verdict": "rejected"}]
 
@@ -57,8 +58,18 @@ def test_the_period_split_takes_the_default_when_a_period_is_read():
     ({"kind": "change", "change": {"kind": "modify"}, "expected": OUT}, "names its modifier"),
     ({"kind": "change", "change": {"kind": "remove", "strategies": "all"}, "expected": OUT}, "remove"),
     ({"kind": "pipeline", "brief": {}, "expected": OUT}, "theory"),
-    ({"kind": "rule", "rule": {"what": "step 6's bar"}, "expected": OUT}, "replay"),
-    ({"kind": "rule", "rule": {"what": "w", "replay": "r"}}, "no expected"),
+    ({"kind": "replay", "replay": {"part": "ideas", "setting": {"from": "2022-01-01"}, "chosen_on": CHOSEN}, "expected": OUT}, "replay.part"),
+    ({"kind": "replay", "replay": {"part": "step5", "setting": {}, "chosen_on": CHOSEN}, "expected": OUT}, "replay.setting"),
+    ({"kind": "replay", "replay": {"part": "sizing", "setting": {"days": 365}, "setting_kind": "length", "band_on": "window",
+                                   "chosen_on": CHOSEN}, "expected": OUT}, "band_on"),
+    ({"kind": "replay", "replay": {"part": "step5", "setting": {"from": "2022-01-01"}, "chosen_on": ["2022-01-01", "2099-12-31"]},
+      "expected": OUT}, "not before the last day"),
+    ({"kind": "replay", "replay": {"part": "step5", "setting": {"from": "2022-01-01"}, "chosen_on": ["2023-12-31", "2022-01-01"]},
+      "expected": OUT}, "start is after its end"),
+    ({"kind": "replay", "replay": {"part": "step5", "setting": {"from": "2022-01-01"}, "chosen_on": "2022"}, "expected": OUT}, "chosen_on"),
+    ({"kind": "replay", "replay": {"part": "admission", "setting": {"z": 2}, "setting_kind": "share", "band_on": "z",
+                                   "chosen_on": CHOSEN}, "expected": OUT}, "cannot make the band"),
+    ({"kind": "replay", "replay": {"part": "step5", "setting": {"from": "2022-01-01"}, "chosen_on": CHOSEN}}, "no expected"),
     ({"kind": "untestable", "request": {"kind": "funding"}}, "request.kind"),
     ({"kind": "a guess"}, "kind"),
 ])
@@ -97,10 +108,39 @@ def test_the_request_holds_the_hypothesis_modifiers_and_catalogue_and_the_system
     assert "{{" not in s and "sign_across" in s and "P5" in s and "The judge" in s
 
 
-def test_a_rule_plan_names_the_rule_and_its_replay():
-    plan, _ = p.check({"kind": "Rules", "rule": {"what": " step 6 reads the portfolio ", "replay": "the verdicts of runs X"},
-                       "expected": OUT}, V, MODS)
-    assert plan["kind"] == "rule" and plan["rule"] == {"what": "step 6 reads the portfolio", "replay": "the verdicts of runs X"}
+def test_a_replay_plan_is_a_spec_the_frame_can_run():
+    """A rule of the workflow is tested by a replay (common/replay.md): the spec's keys, checked by the frame's rules; the
+    band's value read in its unit; an old `rule` answer read as a replay; a kind with no band has no band_on."""
+    plan, fixed = p.check({"kind": "Rules", "rule": " admission reads Sharpe ",
+                           "replay": {"part": "Sizing", "setting": {"window_days": "365 days"}, "setting_kind": "length",
+                                      "band_on": "window_days", "chosen_on": ["2016-01-01", "2021-12-31"]},
+                           "expected": OUT}, V, MODS)
+    assert plan["kind"] == "replay" and plan["rule"] == "admission reads Sharpe"
+    assert plan["replay"] == {"part": "sizing", "portfolio": None, "setting": {"window_days": 365}, "band_on": "window_days",
+                              "setting_kind": "length", "chosen_on": ["2016-01-01", "2021-12-31"]}
+    assert any("'Rules' -> 'replay'" in f for f in fixed) and any("'Sizing'" in f for f in fixed)
+    plan, fixed = p.check({"kind": "replay", "replay": {"part": "admission", "setting": {"bar": "return against holding"},
+                                                        "band_on": "bar", "chosen_on": ["2016", "2021-12-31"]},
+                           "expected": OUT}, V, MODS)
+    assert plan["replay"]["setting_kind"] == "none" and plan["replay"]["band_on"] is None
+    assert plan["replay"]["chosen_on"] == ["2016-01-01", "2021-12-31"]
+    assert p.frame().settings_of(plan["replay"])[0] == [None]
+
+
+def test_a_regime_split_may_name_one_element():
+    """comparison.md: a regime split may name one element; the comparison tool decides which elements exist."""
+    spec = {"subject": "trades", "measure": "mean", "split": ["strategy", "market_regime.agitation"], "baseline": "random_entry"}
+    plan, _ = p.check({"kind": "comparison", "spec": spec, "expected": OUT}, V, MODS)
+    assert plan["spec"]["split"] == ["strategy", "market_regime.agitation"]
+    with pytest.raises(ValueError):
+        p.check({"kind": "comparison", "spec": dict(spec, split=["market_regime.colour"]), "expected": OUT}, V, MODS)
+
+
+def test_the_request_holds_the_replay_without_examples():
+    r = p.replay_definition()
+    for part in ("step5", "admission", "sizing", "regime"):
+        assert f"**{part}**" in r
+    assert "e.g." not in r and "(examples)" not in r and ".py" not in r and "`length`" in r
 
 
 def test_a_retest_reads_its_hypothesis_and_the_earlier_tests(tmp_path):

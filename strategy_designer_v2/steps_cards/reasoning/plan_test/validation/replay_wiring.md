@@ -33,5 +33,54 @@ Tests: plan_test's spec check (the frame's rules), the cycle with a stub part (i
 and with a part not built; read_test and challenge reading a replay result. Run:
 `VENV -m pytest -q strategy_designer_v2/steps_cards/reasoning strategy_designer_v2/steps_cards/common/test_pinned.py`.
 
-## What was found
-(after the run)
+## What was found (2026-12-10, after the run)
+The 9 plans: `reasoning/plan_test/wiring_20261210_run/{first,second}/H*.json` (their hypotheses copied beside them,
+`hypotheses/`; the calls' lines in `run_log.txt`). 9 calls in parallel, 49.6 s for the slowest.
+
+| Campaign, hypothesis (aspect) | Plan today | Kind now | Part, setting kind, `chosen_on` | Why (from the plan's `why`, shortened) | USD |
+|---|---|---|---|---|---|
+| first H004 (portfolio) | rule | **replay** | admission, none, 2016-2021 | the comparison's `correlation` pairs a member with the subject or the baseline, never two strategies; removing one of the pair is predicted by neither if_true nor if_false | 0.18 |
+| first H006 (sizing) | rule | **replay** | sizing, length (window 365 d: 243, 365, 548), 2023-12-30 to 2025-06-30 | the records hold one sizing only; no modifier re-estimates the coin factors | 0.15 |
+| first H008 (regime) | rule | **replay** | regime, length (history 180 d: 120, 180, 270), 2016-2024 | the comparison's `coin_regime` split uses today's label, so the unlabelled days stay blind; no modifier changes the label | 0.16 |
+| first H010 (test) | rule | **replay** | step5, none (windows from 2022-01-01), 2022-2024 | the count of strategies failing step 5's bar is a decision of the rule; a Sharpe before / from 2022 cannot say whether it crosses the bar | 0.16 |
+| first H029 (test) | rule | **comparison** | trades, mean, split strategy and `market_regime.agitation`, against a random entry, before 2022 | the trades' records hold the edge; no measure drops the 5 largest trades, so two rules bound it; a third outcome stays `open` | 0.28 (2 calls) |
+| second H005 (judge) | rule | **replay** | admission, length (last 1096 d: 731, 1096, 1644), 2022-2024 | removing the 4 named strategies would choose and judge on the same years; only the admission's rule can name them on 2022-2024 and be judged from 2025 | 0.17 |
+| second H006 (test) | rule | **replay** | step5, none (windows from 2022-01-01), 2022-2024 | the count of ideas losing step 5's significance is not in the records; a daily mean is a nearby quantity | 0.16 |
+| second H008 (portfolio) | rule | **comparison** | strategies, `share_of_losses`, split fall and strategy | the pair's share of losses inside each of the 5 falls against their share outside measures the concentration directly; no modifier halves a weight | 0.17 |
+| second H015 (judge) | rule | **replay** | admission, none (an added bar: return against holding in up windows), 2016-2021 | which strategies the bar removes or lets in is a decision of the rule; a comparison would show the lag, not the decision | 0.16 |
+
+| # | Expected | Found | Held? |
+|---|---|---|---|
+| E1 | 9 of 9 readable, every replay spec passes the frame's checks | 9 of 9 written; 7 replay specs pass the check (part, band, `chosen_on` before the last day); 1 answer refused once and asked again (first H029: a split `market_regime.agitation` refused by plan_test though `comparison.md` and the comparison tool accept it: a defect of plan_test's check, fixed and tested after the run) | yes |
+| E2 | 0 of 9 of kind `rule` | 0 | yes |
+| E3 | at least 2 of 3 a comparison or a change (first H004, first H029, second H008) | 2 of 3: first H029 and second H008 comparisons; first H004 a replay, with a reason that holds (the comparison has no correlation between two members; `comparison.md`, `correlation`) | yes |
+| E4 | at least 5 of 6 a replay | 6 of 6 | yes |
+| E5 | the part blamed | 6 of 6 (sizing, regime, step5, admission, step5, admission) | yes |
+| E6 | each `why` says why the kind | 9 of 9 (read by hand: each replay's `why` names the comparison or change that does not separate, and why) | yes |
+| E7 | the frame on each replay spec: "not built yet" | 7 of 7: `replay: the part <part> is not built yet` (no part is on this branch); the cycle lists it ("awaiting the part") | yes |
+| E8 | under 5 USD | 1.58 USD | yes |
+
+**What the plans show beyond the outcomes (for the parts' builders and the designer)**
+- **The setting's keys are free text** (`window_days`, `min_history_days`, `from`, `demotion_bar_last_days`,
+  `return_vs_holding_in_up_windows`, `correlation_measured_on`): no part is built, so no part says which keys it
+  takes. Once the parts are built, a part that does not know a key will stop at run time. Proposed: each part declares
+  its setting's names (one line in its module), and plan_test's check and prompt read them, as they read the judge's
+  modifiers. Not built: the parts are other sessions' work.
+- **A setting with no number gets a band of one** (first H004, H010; second H006, H015: four of seven). The plans say
+  so (first H010: "a supported result should be checked again with a second start date").
+- **`setting` and `chosen_on` overlap for step5** (first H010, second H006: windows `from` 2022-01-01, `chosen_on`
+  2022-2024): the replayed rule must read only the windows inside `chosen_on`, else it reads the judge part. The step5
+  part must cut its windows at the end of `chosen_on`; to say in its card.
+- **Expected outcomes name numbers a replay holds** (counts of decisions that differ, the replay's verdict, the coin
+  factors), except a few conditions that name a record the result may not carry (first H008 E1: "its admission
+  record names a coin regime and side where it loses"); read_test then says the number is missing (outcome `none`).
+
+## Tests
+`VENV -m pytest -q strategy_designer_v2/steps_cards/reasoning strategy_designer_v2/steps_cards/common/test_pinned.py`:
+**166 passed** (15 s). New or changed: plan_test 10 (the spec check, the request, a regime element), cycle 4 (a stub
+part with the real frame; a part not built; an old `rule` plan; the choice order), read_test 1, challenge 1.
+
+## Untested
+- No replay result was read by the real read_test or challenge (no part is built: no result exists). Their code reads
+  a replay result in the tests; their prompts' replay paragraphs are untested on a model call.
+- The cycle with the real plan_test and a built part: not run (no part built).
