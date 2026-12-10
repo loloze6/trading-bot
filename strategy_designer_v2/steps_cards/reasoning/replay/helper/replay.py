@@ -12,6 +12,7 @@ A part is one module, parts/<part>.py, with one function:
                                "today": {"weights": {...}} (optional: the part at today's setting on the same inputs and
                                         chosen_on; the judge's base when given, else the live file),
                                "by_setting": {str(value): {"decisions": [{"strategy", "today", "replayed"}],
+                                                           "is_today": true when the value is today's own (optional),
                                                            "weights": {key: w} (optional),
                                                            "coin_factors": {...}, "correlation_factor": x (optional)}}}
 This file only gives the band, calls the part, and judges each setting's portfolio in the judge's frame.
@@ -57,7 +58,8 @@ def settings_of(spec):
 
 def judge_from(spec):
     """The judge part's first day: the day after `chosen_on` ends (common/replay.md)."""
-    return str((pd.Timestamp(spec["chosen_on"][1]) + pd.Timedelta(days=1)).date())
+    import datetime as dt
+    return (dt.date.fromisoformat(str(spec["chosen_on"][1])[:10]) + dt.timedelta(days=1)).isoformat()
 
 
 def same_portfolio(p, w0, short=lambda k: k):
@@ -86,7 +88,8 @@ def judge_rows(spec, by_setting, settings, today=None):
     full = {**{pb.short(k): k for k in B.rows}, **{k: k for k in B.rows}}
     norm = lambda w: {full.get(k, k): v for k, v in (w or {}).items() if v}
     w_ref = norm((today or {}).get("weights")) or dict(B.weights)
-    if all(same_portfolio(by_setting[str(s)], w_ref, pb.short) for s in settings):
+    if all(same_portfolio(by_setting[str(s)], w_ref, pb.short) and not ("weights" in by_setting[str(s)]
+           and not norm(by_setting[str(s)]["weights"])) for s in settings):
         return None, None, None
     wanted = set(w_ref) | {k for s in settings for k in norm(by_setting[str(s)].get("weights"))}
     joined, missing = [], []
@@ -105,12 +108,18 @@ def judge_rows(spec, by_setting, settings, today=None):
         p = by_setting[str(s)]
         if "coin_factors" in p or "correlation_factor" in p:
             r = {"setting": s, **part_module("sizing").evaluate(B, p, w_ref, split)}
+        elif "weights" in p and not norm(p["weights"]):
+            r = {"setting": s, "empty": True, "yearly_accepted_all": 0.0, "yearly_accepted_judge": 0.0, "weights": {},
+                 "note": "the replayed rule holds no strategy: the portfolio earns nothing"}
         else:
             w = norm(p.get("weights")) or w_ref
             r = {"setting": s, **jg.evaluate(B, w, None, pb, split), "weights": {pb.short(k): round(v, 4) for k, v in w.items()}}
-        r["helps"] = not jg.row_helps(r, base)
+        if p.get("is_today"):
+            r["is_today"] = True                     # today's own setting: it is the base, not a candidate
+        else:
+            r["helps"] = not jg.row_helps(r, base)
         rows.append(r)
-    return [base] + rows, jg.verdict(rows, base), joined
+    return [base] + rows, jg.verdict([r for r in rows if not r.get("is_today")], base), joined
 
 
 def run(spec):

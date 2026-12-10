@@ -51,3 +51,10 @@ def test_the_same_portfolio_is_no_change():
     assert rp.same_portfolio({"weights": {"001-01.a1": 0.5, "018-05.b1": 0.5}}, w0, short)
     assert not rp.same_portfolio({"weights": {"001-01.a1": 1.0}}, w0, short)
     assert not rp.same_portfolio({"coin_factors": {"BTC": 1.0}}, w0, short)
+
+
+def test_judge_from_is_the_next_day_without_a_warning():
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert rp.judge_from(spec(chosen_on=["2016-01-01", "2021-12-31"])) == "2022-01-01"

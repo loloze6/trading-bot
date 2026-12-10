@@ -191,7 +191,7 @@ def replay(spec, settings):
             st = dict(base) if s is None else {**base, spec["band_on"]: s}
             m = method_of(st)
             got = today if m == today_m else rec.admission(f"s{s}", m, span)
-            by[str(s)] = {"setting": st, "method": R.method_text(m),
+            by[str(s)] = {"setting": st, "method": R.method_text(m), "is_today": m == today_m,
                           "history_days": {"trend": R.history_bars("rising", 1, m), "agitation": R.history_bars("calm", 1, m)},
                           "decisions": [{"strategy": k, "today": decision(today["weights"], k),
                                          "replayed": decision(got["weights"], k)} for k in keys],

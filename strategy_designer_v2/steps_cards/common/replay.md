@@ -57,6 +57,8 @@ judge's `add`); when it has none, the result says `not judged` and names it.
   rule reads to decide); the judge part is the days after it (`judge_from`). A rule that decides on 2022-2023 is judged
   from 2024. A rule that decides on the judge's own days cannot be judged: the result says `"verdict": "chosen on the
   judge part"`, and it needs a final test on unseen dates.
+- **Today's own setting is the base, never a candidate:** when the band holds today's value, that row is shown and
+  left out of the verdict (it equals the base by construction).
 - **The band** (`change.md`): a length (a window, a history): ⅔, 1 and 3⁄2 of it; a share: one step either side on ⅓,
   ½, ⅔; a threshold on a standardized measure: ± a quarter of a standard deviation; a setting of none of these kinds
   (an added bar with no number): a band of one, said in `decided_by`.
