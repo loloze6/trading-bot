@@ -61,6 +61,12 @@ named; its fourth, 074-01.b1.d2, fails on both). A replay removing only those fo
 engine recorded them), never on the research record it judged; its regime days from `regime.with_columns`, as the box
 reader reads them.
 
+**After the proof (the designer's convention, 2026-12-10):** the part declares `SETTINGS` (8 names, each with its
+kind) and refuses a name it does not declare and a setting that reads past `chosen_on`'s end (`check_spec`); rule 2's
+and rule 4's thresholds read the whole common record, so they need `chosen_on` to reach the last day. The proof's
+three hypothesis specs are taken (a test); their decisions do not depend on the check, so they were not rerun.
+Tests: `test_admission.py` 8.
+
 ## Defects found (for the designer)
 1. **The frame judges an empty portfolio as today's** (`replay.py`, `judge_rows`: `w = p.get("weights") or w0`).
    H015's 15 removals were judged as no change of weights. A portfolio with no strategy should be reported as such

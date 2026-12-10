@@ -82,3 +82,31 @@ def test_today_reproduced_on_the_held_strategies():
     cells = ad.up.cells(rows, keys)
     w, log, _ = ad.decide({}, {}, keys, rows, cells, {})
     assert ad.same(w, live), ad.differences(w, live)
+
+
+def test_settings_are_declared_and_read_by_plan_test():
+    sys.path.insert(0, str(HERE.parents[1] / "plan_test" / "helper"))
+    import plan_test as pt
+    s = pt.part_settings("admission")
+    assert set(s) == set(ad.SETTINGS) and all(v["kind"] in ("threshold", "none") for v in s.values())
+
+
+def test_a_setting_not_taken_or_reading_past_chosen_on_is_refused():
+    spec = lambda setting, end="2021-12-31": {"setting": setting, "chosen_on": ["2016-01-01", end]}
+    with pytest.raises(SystemExit):
+        ad.check_spec(spec({"losing": -2}))
+    with pytest.raises(SystemExit):
+        ad.check_spec(spec({"step6_on": ["2022-01-01", "2023-12-31"]}))
+    with pytest.raises(SystemExit):
+        ad.check_spec(spec({"added_bar": "up_windows_vs_holding", "before": "2022-06-01"}))
+    with pytest.raises(SystemExit):
+        ad.check_spec(spec({"LOSING_T": -2.0}))                     # t reads the whole record
+    ad.check_spec(spec({"added_bar": "up_windows_vs_holding", "before": "2022-01-01"}))
+    ad.check_spec(spec({"rule4_days": "deepest_falls", "falls": 5, "falls_on": ["2016-01-01", "2021-12-31"]}))
+    ad.check_spec(spec({"step6_on": ["2022-01-01", "2023-12-31"]}, "2023-12-31"))
+
+
+def test_the_proofs_specs_are_taken():
+    V = HERE.parent / "validation" / "admission"
+    for f in ("h005.json", "h015.json", "h004_h008.json"):
+        ad.check_spec(json.loads((V / f).read_text()))
