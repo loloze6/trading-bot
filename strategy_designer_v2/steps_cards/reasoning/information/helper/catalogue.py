@@ -64,8 +64,12 @@ def workflow_venue():
     tree = ast.parse((STEPS / "04_backtest" / "helper" / "run_backtest.py").read_text())
     venue = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                  and any(getattr(t, "id", None) == "VENUE" for t in n.targets))
-    sys.path.insert(0, str(BOT))
-    from backtest import venue_resolver
+    # The engine's resolver, loaded from its file: another helper's `backtest` module (live_preparation/coin_choice)
+    # can hold the name in the same process (common/portfolio_book.py), so the package is not imported by name.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("engine_venue_resolver", BOT / "backtest" / "venue_resolver.py")
+    venue_resolver = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(venue_resolver)
     r = venue_resolver.resolve(*venue) or {}
     return r.get("exchange", venue[0]), r.get("drop_feeds", [])
 
