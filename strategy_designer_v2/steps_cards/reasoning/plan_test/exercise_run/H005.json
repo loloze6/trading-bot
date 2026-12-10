@@ -14,21 +14,26 @@
   "expected": [
     {
       "id": "E1",
-      "rule": "The judge's verdict is `helps`. At every setting of the band (1/3, 1/2, 2/3) the portfolio with keep_gain has a higher Calmar than without it on all years and on the judge part (from 2022), and its worst fall at the factors is not higher.",
+      "rule": "The judge's verdict is `helps`: at every setting of the band (1/3, 1/2, 2/3), Calmar with keep_gain is higher than without on all years AND on the judge part (from 2022-01-01), and the worst fall at the factors is not higher.",
       "verdict": "supported"
     },
     {
       "id": "E2",
-      "rule": "The judge's verdict is `does not help`. At least one setting of the band fails at least one of these: Calmar higher on all years, Calmar higher from 2022, worst fall at the factors not higher.",
+      "rule": "The judge's verdict is `does not help`, and at the setting 0.5 at least one of the following holds: Calmar on all years is not higher than without, Calmar on the judge part is not higher than without, or the worst fall at the factors is higher.",
       "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The judge's verdict is `does not help`, and at the setting 0.5 all three hold: Calmar on all years is higher, Calmar on the judge part is higher, and the worst fall at the factors is not higher. The failure comes only from a neighbouring setting (1/3 or 2/3).",
+      "verdict": "open"
     }
   ],
-  "why": "The hypothesis states a modification of every held strategy at a stated setting: halve a position once it has given back half of its best gain. That is exactly the `keep_gain` modifier at setting 0.5, on all strategies. Its `if_true` and `if_false` are the judge's rule word for word: Calmar higher on all years and from 2022, and the worst fall at the factors not higher. So the judge's verdict alone separates them, and no comparison of existing records can produce the portfolio with the protection. The judge reads the band 1/3, 1/2 and 2/3 itself (P5), and the from-2022 judge part keeps the years not used to choose the setting (P9). If the verdict is `helps`, the change plan run through the backtest confirms it before any switch.",
-  "cost": 0.0587,
+  "why": "The hypothesis says that a modification of what every held strategy trades would raise the portfolio's return at the accepted fall. That return is the portfolio's Calmar in the judge's frame, so the judge's verdict on that change is exactly the quantity that separates if_true from if_false. The existing records cannot answer it, because the positions would have to be scaled and the size recomputed. The modifier keep_gain is that protection at the hypothesis's stated setting of 0.5, so a change is the cheapest test. The judge reads the band itself, following P5. P4 is respected because the size is rescaled to the new worst fall. A comparison of the kept share against random entry (trades, measure kept) would only show whether the losses come from given-back gains. It is not needed to settle the claim about the portfolio.",
+  "cost": 0.0616,
   "call": {
     "model": "claude-opus-5-5",
-    "prompt_sha": "03810c5a2c24",
-    "seconds": 5.6,
+    "prompt_sha": "201fe901baf5",
+    "seconds": 6.7,
     "attempts": 1,
     "fixed": []
   }

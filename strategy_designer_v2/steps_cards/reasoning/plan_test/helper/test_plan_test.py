@@ -21,7 +21,8 @@ def test_the_vocabulary_is_the_definitions():
     assert {"market", "period", "market_regime", "source_of_return", "fall", "coin_age"} <= set(V["split"])
     assert not {"old", "new"} & set(V["split"])
     assert {"best_gain", "kept", "calmar"} <= set(V["measure"])
-    assert V["coins"] == ["all", "old"] and V["sides"] == ["all", "long", "short"]
+    assert V["filter"] == {"coins": ["all", "old"], "sides": ["all", "long", "short"], "period": ["all", "before", "from"]}
+    assert {"correlation"} <= set(V["measure"]) and "bars_held" in V["split"]
     assert V["change_kind"] == ["add", "modify", "remove"]
     assert "derivatives" in V["information"] and len(V["information"]) == 8
     assert [m["name"] for m in MODS] == ["keep_gain", "own_results", "fast_vol", "stretch"]
@@ -36,7 +37,7 @@ def test_near_misses_are_fixed_and_listed():
     s = plan["spec"]
     assert (plan["kind"], s["subject"], s["measure"], s["split"], s["baseline"], s["test"]) == \
         ("comparison", "strategies", "sharpe", ["market"], "other_part", "sign_across")
-    assert s["filter"] == {"coins": "old", "sides": "all"} and s["period_split"] == "2022-01-01"
+    assert s["filter"] == {"coins": "old", "sides": "all", "period": "all"} and s["period_split"] == "2022-01-01"
     assert plan["expected"][0]["verdict"] == "supported" and len(fixed) == 10
     assert s["parts"] == "all" and s["seed"] == 0 and s["portfolio"] is None
 
@@ -56,6 +57,8 @@ def test_the_period_split_takes_the_default_when_a_period_is_read():
     ({"kind": "change", "change": {"kind": "modify"}, "expected": OUT}, "names its modifier"),
     ({"kind": "change", "change": {"kind": "remove", "strategies": "all"}, "expected": OUT}, "remove"),
     ({"kind": "pipeline", "brief": {}, "expected": OUT}, "theory"),
+    ({"kind": "rule", "rule": {"what": "step 6's bar"}, "expected": OUT}, "replay"),
+    ({"kind": "rule", "rule": {"what": "w", "replay": "r"}}, "no expected"),
     ({"kind": "untestable", "request": {"kind": "funding"}}, "request.kind"),
     ({"kind": "a guess"}, "kind"),
 ])
@@ -92,3 +95,9 @@ def test_the_request_holds_the_hypothesis_modifiers_and_catalogue_and_the_system
     assert h["if_false"] in r and "`own_results`" in r and "CATALOGUE TEXT" in r and "H005" not in r
     s = p.with_common((p.HERE / "system_prompt.md").read_text())
     assert "{{" not in s and "sign_across" in s and "P5" in s and "The judge" in s
+
+
+def test_a_rule_plan_names_the_rule_and_its_replay():
+    plan, _ = p.check({"kind": "Rules", "rule": {"what": " step 6 reads the portfolio ", "replay": "the verdicts of runs X"},
+                       "expected": OUT}, V, MODS)
+    assert plan["kind"] == "rule" and plan["rule"] == {"what": "step 6 reads the portfolio", "replay": "the verdicts of runs X"}
