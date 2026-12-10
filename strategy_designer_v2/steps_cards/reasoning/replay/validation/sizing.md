@@ -140,3 +140,12 @@ and replayed: the window's median.)
   scale that varies in time can tell its two outcomes apart. So H010 needs the operator: either a rule that varies the
   scale in time is accepted as a new rule to replay (written as a change, `change.md`, kind modify), or the hypothesis
   is restated.
+
+## The designer's convention (2026-12-10, after the first push)
+- `parts/sizing.py` declares `SETTINGS` (`from`, `to`, `days`); `replay()` refuses any other name, and any window of
+  the band that does not lie inside `chosen_on` (test `test_the_spec_is_refused_outside_settings_or_chosen_on`).
+- So the H006 spec's `chosen_on` is now **2021-01-01 to 2023-12-31**: the band's longest window (1095 days) starts
+  2021-01-01. The judge part is unchanged (from 2024-01-01). Rerun: the result file differs only in `chosen_on` and
+  `seconds`; `proof.json` is unchanged. Tests: **161 passed, 0 failed**.
+- A rolling window: not a setting of `sizing.py`'s functions (`factors` measures once on the history it is given), so
+  the part keeps the fixed window `{from, to}`.
