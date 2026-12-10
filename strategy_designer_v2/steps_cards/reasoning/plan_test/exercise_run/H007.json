@@ -3,18 +3,18 @@
   "kind": "untestable",
   "request": {
     "kind": "derivatives",
-    "coins": "the 36 coins with price days in the choose part: AAVE, ADA, ALGO, ATOM, AVAX, AXS, BAT, BCH, BTC, CFX, COMP, CRV, DASH, DOGE, DOT, ETC, ETH, FIL, GRT, INJ, LINK, LTC, OCEAN, PAXG, SHIB, SNX, SOL, STORJ, TRX, UNI, XLM, XMR, XRP, XTZ, YFI, ZEC (perpetual futures funding rate and open interest, each coin from the later of 2016-01-01 and its first price day, per the catalogue's table)",
+    "coins": "the 36 coins with price days in the choose part (AAVE, ADA, ALGO, ATOM, AVAX, AXS, BAT, BCH, BTC, CFX, COMP, CRV, DASH, DOGE, DOT, ETC, ETH, FIL, GRT, INJ, LINK, LTC, OCEAN, PAXG, SHIB, SNX, SOL, STORJ, TRX, UNI, XLM, XMR, XRP, XTZ, YFI, ZEC), each from the later of 2016-01-01 and its first price day, as in the catalogue's table",
     "from": "2016-01-01",
     "to": "2026-11-26",
-    "why": "The test needs the funding rate and open interest for each coin, on the days before a rise breaks and on all other days. The test is read as a sign_across over coins, before 2022 and from 2022. It counts the coins whose funding is higher and whose open interest grew more before a break than on other days. A comparison can only count coins, as the hypothesis requires, if both series exist across most coins in both parts of the history."
+    "why": "Perpetual futures' funding rate and open interest per coin, at 8h or daily bars, covering both parts of the history. With them, a comparison can test the hypothesis: on each coin, are funding and the growth of open interest higher on the days before a rise breaks than on other days? It is read before 2022 and from 2022, counted across coins with a two-sided sign test. The break would be defined from the price on the choose part only."
   },
   "expected": [],
-  "why": "The quantity that separates if_true from if_false is the funding rate and the growth of open interest on the days before a rise breaks, against other days, counted over coins in both parts of the history. The catalogue has no open interest at all. It has a funding rate for only two coins (AVAX and SOL), only from 2023-11-27, and the workflow does not read it, because the feed is dropped on kraken. So nothing before 2022 is covered, and two coins cannot stand for most coins. A price-only comparison or a modifier would test a nearby quantity, not crowding, so no weaker test stands in for it. A pipeline brief would face the same missing input. The request covers the choose part and after. Perpetual funding only exists from mid-2016 on the earliest venues, and later for most altcoins, so the coins actually served before 2022 must be counted when the data arrives.",
-  "cost": 0.1121,
+  "why": "The quantity that separates if_true from if_false is funding and open interest before a rise breaks against other days, on most coins and in both parts of the history. The catalogue holds derivatives for only 2 coins (AVAX, SOL). It holds funding only, with no open interest, from 2023-11-27 only, and the workflow does not read it (the feed is dropped on kraken). No part before 2022 exists, so nothing can be chosen on one part and judged on another, and 2 coins cannot make 'most coins'. A price-only comparison or a modifier would not test this claim, because the claim is that the price does not show the crowding. A pipeline cannot build a strategy on a feed that does not exist. The only answer is the information request.",
+  "cost": 0.1139,
   "call": {
     "model": "claude-opus-5-5",
-    "prompt_sha": "3f5c3ec4baf8",
-    "seconds": 8.8,
+    "prompt_sha": "cab26d752961",
+    "seconds": 8.2,
     "attempts": 1,
     "fixed": []
   }

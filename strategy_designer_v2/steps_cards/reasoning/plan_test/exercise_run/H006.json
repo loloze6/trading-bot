@@ -14,26 +14,26 @@
   "expected": [
     {
       "id": "E1",
-      "rule": "Judge verdict is `helps`, AND at every setting of the band (40, 60 and 90 days) the worst fall at the factors with the modifier is strictly lower than in the row without it.",
+      "rule": "Judge verdict = helps (at every setting of the band, Calmar with the change is above Calmar without it on all years and on the judge part from 2022), and the worst fall at the factors with the change is strictly below the row for none at every setting of the band",
       "verdict": "supported"
     },
     {
       "id": "E2",
-      "rule": "Judge verdict is `does not help`: at one or more settings of the band (40, 60, 90 days), the portfolio's Calmar with the modifier is not higher than without it on all years or on the judge part (from 2022), or its worst fall at the factors is higher.",
+      "rule": "Judge verdict = does not help: at one or more settings of the band, Calmar with the change is not above the row for none on all years or on the judge part, or the worst fall at the factors is above the row for none",
       "verdict": "rejected"
     },
     {
       "id": "E3",
-      "rule": "Judge verdict is `helps`, but at one or more settings of the band the worst fall at the factors with the modifier equals the one without it (not lower).",
+      "rule": "Judge verdict = helps, but at one or more settings of the band the worst fall at the factors equals the row for none (not lower)",
       "verdict": "open"
     }
   ],
-  "why": "The hypothesis claims that a modification of held strategies (halving a strategy while its last 60 days are a loss) raises the portfolio's Calmar on all years and from 2022 and lowers the worst fall at the factors. That is exactly the judge's question about the `own_results` modifier at N = 60, the setting the hypothesis states. No comparison of the existing records can simulate the halved positions and the resized portfolio, so a change is the cheapest test that separates the hypothesis from its alternative. The judge reads the band (\u2154, 1 and 3\u20442 of 60 days) so that a gain fitted at 60 days alone does not pass (P5). The hypothesis demands a lower worst fall where the judge only demands one not higher, so the in-between case is left `open`. A `helps` verdict would still need confirmation by the change plan through the backtest.",
-  "cost": 0.1122,
+  "why": "The hypothesis claims that one modification of every held strategy raises the portfolio's Calmar and lowers its worst fall at the factors. That is a change, and own_results at 60 days is exactly the stated rule, so the test is the judge's verdict on it across its band. No comparison of existing records can measure the Calmar of a portfolio whose positions have been resized. The judge already reads every condition in if_true: Calmar on all years, Calmar from 2022, and the worst fall at the factors. It also reads the neighbouring settings, which guards against a gain that appears only at 60 days. The judge itself only requires the worst fall to be not higher, while if_true requires it to be lower, so E3 keeps open the case where the worst fall is merely unchanged.",
+  "cost": 0.1155,
   "call": {
     "model": "claude-opus-5-5",
-    "prompt_sha": "2aa1b61dd8cc",
-    "seconds": 8.5,
+    "prompt_sha": "f3818dd48f43",
+    "seconds": 8.8,
     "attempts": 1,
     "fixed": []
   }

@@ -67,7 +67,6 @@ reasoning/plan_test/
   helper/
     plan_test.py           one closed-book call; checks; writes C_run/H.json
     system_prompt.md       the model's instructions
-    modifiers.json         the judge's modifiers today (replaced by the judge's own list once merged)
     test_plan_test.py      the checks' tests (no model call)
     fixtures/              catalogue.md (the information catalogue until reasoning/information/ is merged),
                            hypotheses/H001..H007.json (the exercise's inputs), expected_plans.json (written before)
@@ -82,7 +81,7 @@ it: a new plan is a new hypothesis (a reopened one keeps its id; its new plan re
 - **What it does:** reads one hypothesis and writes its test plan.
 - **Closed book:** one call through `common/lib.py`'s `call` (no tools, no files, empty working folder, no settings).
   Pasted into the request: the hypothesis; `common/comparison.md` and `common/change.md` (the exact vocabulary); the
-  modifiers (`helper/modifiers.json`); the information catalogue's summary (`reasoning/information/catalogue.md`, the
+  modifiers (read from the judge's registry, `reasoning/judge/helper/modifiers.py`: each one's rule, its band, its default setting); the information catalogue's summary (`reasoning/information/catalogue.md`, the
   fixture until it exists); `common/trading_principles.md`; the shapes of the plan, the spec and the change (README).
   Nothing about the cycle, the other steps' prompts or the repository.
 - **Checks in code** (refuse only the unreadable; fix near misses):
@@ -142,16 +141,14 @@ The exercise runs the helper once on each of the seven fixtures, model `claude-o
    **pass: at least 25 of 30, and no plan below 3 of 5.**
 4. **Rules, not readings:** every outcome of the six scored plans names a number the result holds (a count, a p value,
    a sign, the judge's verdict); counted by hand in the reading.
-Status: **validated (2026-12-10, run 3 after the designer's two prompt fixes):** 7 of 7 readable, 7 of 7 kinds, 29 of 30
-against the hand-made plans, 17 of 17 outcomes are rules, 0 of 4 comparisons filtered without reason; 1.97 USD for the
-three runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
+Status: **validated (2026-12-10, run 4: after the designer's two prompt fixes, the judge's modifiers):** 7 of 7 readable, 7 of 7 kinds, 29 of 30
+against the hand-made plans, 18 of 18 outcomes are rules, 0 of 4 comparisons filtered without reason; 2.71 USD for the
+four runs (`validation/reading.md`, `exercise_run/score.md`). A limit: the principles' sources (runs of 2026-12-09)
 hint at answers in this exercise; untested on hypotheses the principles say nothing about.
 
 ## Open (for the operator)
 - `comparison.md`'s expected outcomes live in the plan (`expected`, top level), not in the specification: the comparison
   reads them from the plan to say which outcome the numbers meet. Proposed: say so in `comparison.md` (one place).
-- The modifiers' list is `helper/modifiers.json` until the judge's list is merged; then the helper reads the judge's
-  (`reasoning/judge/helper/modifiers.py`) and the file is removed.
 
 ## What this step does not do
 It runs no test, judges no verdict, and writes no hypothesis.
