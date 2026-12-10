@@ -70,7 +70,31 @@ all held strategies (the stable predictor of its share of the falls, step a). No
 share (1 ÷ the number of strategies) × c; a strategy above has its weight lowered until it sits at the cap (repeated
 until none is above); the others keep their weights (no money given to strategies that rarely trade: the parked risk
 factor's trap); the size then follows the new worst fall, as the judge's frame does. Band: c = ⅔, 1, 3⁄2.
+**Corrected before any result** (a design error): the shares add up to 1, so their mean is 1 ÷ n and a cap at or
+below it cannot hold for all at once (the weights collapsed to 0). The cap is above the mean: **no strategy carries
+more than twice an equal share** (c = 2), band 4⁄3, 2, 3. On 2016-2021 three are above 2 ÷ 15: 032-01 (about 25 %),
+001-01 (about 18 %), 018-05 (about 17 %).
 **Test.** The live 15 at today's weights as the base. Days in a position read on 2016-2021, judged on 2016-2021, from
 2022, all years; and the other way (read on 2022-2026, judged on 2016-2021). `strategy_traits/cap.py`.
 **Expected:** A: falls smaller (worst fall, Calmar better) both ways, the return at the accepted fall equal or higher;
 B: falls smaller, return lower by more: Calmar no better; C: little changes (few above the cap).
+
+### Step (b): results (`strategy_traits/cap.py`, `cap.json`)
+| Cap 2 (no strategy above twice an equal share of the exposure), chosen on 2016-21 | today | capped |
+|---|---|---|
+| weights changed | | 032-01 0.10 → 0.035; 001-01 0.10 → 0.048; 018-05 0.10 → 0.053 |
+| 2016-21: worst fall / Calmar / Sharpe | 12.5 % / 5.19 / 2.71 | 10.2 % / 4.06 / 2.65 |
+| from 2022: worst fall / Calmar / Sharpe | 17.2 % / 1.52 / 1.47 | 12.0 % / 1.79 / 1.68 |
+| all years: worst fall / Calmar / Sharpe | 17.2 % / 2.71 / 2.20 | 12.0 % / 2.68 / 2.25 |
+| size (judge's frame) | 0.935 | 0.939 |
+| all years: return at the accepted fall | 46.7 % | 32.4 % |
+The band (4⁄3, 2, 3) and the other direction (chosen on 2022-26) go the same way: the tighter the cap, the smaller
+the falls in both periods, the higher the Calmar from 2022 and the lower in 2016-21.
+
+**Reading.** Outcome **B, as an insurance**: the cap cuts the worst fall in both periods (from 2022: 17.2 % → 12.0 %)
+and raises the Calmar and the Sharpe in the falling years, but costs gain in the rising years (2016-21 Calmar 5.19 →
+4.06); over all years the Calmar is unchanged (2.68 against 2.71) with a worst fall 30 % smaller. **The return at the
+accepted fall falls (46.7 → 32.4 %) because the size does not follow the smaller fall**: the size reads the worst fall
+at the factors (19 coins, before the size), which barely moves (0.935 → 0.939) while the portfolio's own worst fall
+drops by 30 %. That is the sizing measure's weakness already seen with E1 (it moved the other way there): to settle
+before the judge's figure can decide.

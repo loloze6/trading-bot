@@ -30,13 +30,18 @@ if __name__ == "__main__":
     def days_in(k, lo, hi):
         R, P = B.R[k], B.P[k]; day = R.index.get_level_values("day")
         on = R.notna() & ((day >= lo) if lo is not None else True) & ((day < hi) if hi is not None else True)
-        return float(((P != 0) & on)[on].mean())
+        v = float(((P != 0) & on)[on].mean()) if on.any() else 0.0
+        return 0.0 if np.isnan(v) else v
     def row(w, name):
         size = pb.ACCEPTED / (2 * B.factors_fall(w)); m0 = B.m
         B.m = m0 * size / B.file["size"]; acc = B.daily(w); B.m = m0
         d = B.daily(w); out = {"portfolio": name, "size": round(size, 3)}
         for p, (lo, hi) in periods.items():
-            sel = lambda s: s[((s.index >= lo) if lo is not None else True) & ((s.index < hi) if hi is not None else True)]
+            def sel(s):
+                m = np.ones(len(s), bool)
+                if lo is not None: m &= s.index >= lo
+                if hi is not None: m &= s.index < hi
+                return s[m]
             m, ma = pb.measures(sel(d)), pb.measures(sel(acc))
             out[f"{p} | return at accepted fall"] = ma["yearly"]; out[f"{p} | Calmar"] = m["calmar"]
             out[f"{p} | worst fall"] = m["worst_fall"]; out[f"{p} | Sharpe"] = m["sharpe"]
@@ -44,7 +49,7 @@ if __name__ == "__main__":
     res = {"base": row(w0, "today")}; weights = {}
     for chosen, (lo, hi) in (("chosen on 2016-21", (None, CUT)), ("chosen on 2022-26", (CUT, None))):
         d = {k: days_in(k, lo, hi) for k in w0}
-        for c in (2/3, 1.0, 1.5):
+        for c in (4/3, 2.0, 3.0):
             w = capped(w0, d, c); name = f"cap {c:.2f}, {chosen}"
             res[name] = row(w, name)
             weights[name] = {pb.short(k): (round(w0[k], 3), round(w[k], 3), round(d[k] * 100, 1)) for k in w0 if abs(w[k] - w0[k]) > 1e-9}
