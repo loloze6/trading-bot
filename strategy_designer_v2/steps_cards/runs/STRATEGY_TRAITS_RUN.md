@@ -42,3 +42,24 @@ Once the days in the market are known, their link to the 2022-26 effect falls to
 3. **Loss pattern is weakly stable (0.35 to 0.42), and profit concentration not at all (0.07):** no rule can rest on them.
 4. So: no measure tells which strategy is good in every period. What is stable, and measurable at creation, is **how
    much market exposure each strategy brings**. That is a risk to spread and size, not a quality to select on.
+
+## Step (a): how often and how much, and the share of the falls (the operator: "considering their temporality")
+`strategy_traits/exposure.py`, `exposure.csv`, `analyse_exposure.py`. Each loss trait split into **how often** (days in
+a position) and **how much when in** (per day in a position, per unit of position held). The target: the strategy's
+share of the live portfolio's 3 deepest falls of the period, per unit of its weight (the bottom of the Calmar).
+| Measure | Stability 16-21 vs 22-26 | 16-21 → share of 22-26 falls | 22-26 → share of 16-21 falls |
+|---|---|---|---|
+| how often: days in a position | **0.97** | **0.77** | **0.81** |
+| how much: mean of its worst 5 % days held, per unit | 0.70 | −0.32 | −0.13 |
+| how much: mean on the market's worst 10 % days, held, per unit | 0.82 | −0.38 | −0.15 |
+| how much: downside capture when held | 0.82 | 0.31 | 0.08 |
+| how often × how much | 0.94 | 0.73 | 0.72 |
+| **the target itself (share of the falls per unit of weight)** | **0.84** | | |
+How often and how much are nearly independent (rank correlation −0.28).
+
+**Reading.** (1) Both are stable traits, the "how much when in" too (0.70 to 0.82) once time in the market is removed.
+(2) **A strategy's share of the portfolio's falls is stable (0.84)**, unlike its effect on the Calmar (0.13): the
+bottom of the Calmar is predictable, the top is not. (3) It is told mostly by **how often** the strategy is in a
+position (0.77 and 0.81, both ways); how much when in adds little. (4) For (b): balancing the falls by giving money in
+proportion to 1 ÷ time in the market is the parked risk factor (2026-12-02: the money went to strategies that rarely
+trade and the return fell); a rule must cap a strategy's predicted share of the falls, not equalise it.
