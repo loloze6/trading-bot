@@ -70,6 +70,42 @@ def frame():
     return mod
 
 
+def parts_dir():
+    """Where the frame finds its parts (replay.py, `part_module`: parts/<part>.py beside the frame)."""
+    return REASONING / "replay" / "helper" / "parts"
+
+
+def part_settings(part):
+    """A built part's declared settings: its module-level `SETTINGS = {name: "what it is; its unit; its kind: ..."}`,
+    read from the file without running it (ast), as {name: {"is": text, "kind": length|share|threshold|none}}; None
+    when the part is not built yet (no file) or declares none."""
+    import ast
+    f = parts_dir() / f"{part}.py"
+    if not f.exists():
+        return None
+    for node in ast.parse(f.read_text()).body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SETTINGS" for t in node.targets):
+            d = ast.literal_eval(node.value)
+            out = {}
+            for name, text in d.items():
+                m = re.search(r"kind:\s*(length|share|threshold|none)", str(text))
+                out[str(name)] = {"is": str(text), "kind": m.group(1) if m else None}
+            return out
+    return None
+
+
+def settings_text():
+    """The settings each part takes, for the prompt: a built part's declared names, else "not built yet"."""
+    lines = ["## The settings each part takes (`setting`'s names, from the part's own declaration)"]
+    for part in frame().PARTS:
+        d = part_settings(part)
+        if d is None:
+            lines.append(f"- **{part}**: not built yet: no names declared; name the setting in plain words")
+        else:
+            lines += [f"- **{part}**:"] + [f"  - `{n}`: {v['is']}" for n, v in d.items()]
+    return "\n".join(lines)
+
+
 def replay_definition(text=None):
     """common/replay.md as the prompt pastes it: what a replay is, its parts (the table without its examples, file
     paths or parentheses giving cases), its inputs; and the band's rules (the judge's modifiers.RULES, one place)."""
@@ -91,7 +127,7 @@ def replay_definition(text=None):
     sys.path.insert(0, str(REASONING / "judge" / "helper"))
     import modifiers as m
     band = "\n".join(f"- `{k}`: {v}" for k, v in m.RULES.items()) + "\n- `none`: a setting of none of these kinds (an added bar with no number): a band of one"
-    return "\n\n".join([sec("What a replay is"), "\n".join(rows), sec("The inputs"),
+    return "\n\n".join([sec("What a replay is"), "\n".join(rows), settings_text(), sec("The inputs"),
                          "## The band of a replay's setting (`setting_kind`)\n" + band])
 
 
@@ -251,6 +287,20 @@ def check_replay(r, fixed):
     setting = dict(setting)
     kind = fix(r.get("setting_kind") or "none", SETTING_KINDS, "replay.setting_kind", fixed)
     band_on = r.get("band_on") or None
+    declared = part_settings(out["part"])
+    if declared is None:
+        fixed.append(f"replay.setting: the part {out['part']} is not built yet (or declares no SETTINGS): its names "
+                     "are not checked")
+    else:
+        unknown = [n for n in setting if n not in declared]
+        if unknown:
+            raise ValueError(f"replay.setting {', '.join(map(repr, unknown))} is not a setting of the part "
+                             f"{out['part']} ({', '.join(declared)})")
+        named = [band_on] if kind != "none" and band_on in declared else list(setting) if kind == "none" else []
+        for n in named:
+            if declared[n]["kind"] and declared[n]["kind"] != kind:
+                raise ValueError(f"replay.setting_kind {kind!r} is not the kind the part {out['part']} declares for "
+                                 f"{n!r} ({declared[n]['kind']!r})")
     if kind == "none":
         if band_on:
             fixed.append(f"replay.band_on: {band_on!r} -> None (a setting of kind none has a band of one)")

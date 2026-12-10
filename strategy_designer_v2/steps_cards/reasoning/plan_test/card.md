@@ -51,7 +51,10 @@ experiment**'s aim (the test whose two possible results point to different expla
 - **`replay`** (kind `replay`): a replay spec, the README's exact keys (`common/replay.md`, "The spec": `part`,
   `portfolio`, `setting`, `band_on`, `setting_kind`, `chosen_on`), checked in code by the frame's own rules
   (`reasoning/replay/helper/replay.py`: the part is one of its four, the band can be made, `chosen_on` ends before the
-  last day); and **`rule`**: the rule in plain words, and how it decides differently.
+  last day), and by the part's own declaration once it is built: its module-level `SETTINGS = {name: "what it is; its
+  unit; its kind: length|share|threshold|none"}`, read from the file without running it and pasted in the request; a
+  name it does not declare, or a `setting_kind` other than the declared one, is refused; a part not built yet keeps
+  free names, said in `fixed`; and **`rule`**: the rule in plain words, and how it decides differently.
   - For: what `reasoning/replay/` runs (a rule checked like any test; adopting it stays the operator's). Used by:
     replay.py, the cycle's report. Without it: a fault in how the workflow decides has no test.
 - **`brief`** (kind `pipeline`): `{"theory": ..., and optional "venue", "instruments", "bar", "period", "side"}`,
