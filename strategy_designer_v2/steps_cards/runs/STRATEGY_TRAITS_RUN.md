@@ -98,3 +98,25 @@ accepted fall falls (46.7 → 32.4 %) because the size does not follow the small
 at the factors (19 coins, before the size), which barely moves (0.935 → 0.939) while the portfolio's own worst fall
 drops by 30 %. That is the sizing measure's weakness already seen with E1 (it moved the other way there): to settle
 before the judge's figure can decide.
+
+### Step (b) again, each portfolio sized as a real version (the operator: "isn't it because the weight has been capped while others were not readjusted?")
+**Why the first figures were wrong.** The sizing's worst fall is measured after the coin factors, which bring each
+coin to one reference swing from the portfolio's own weighted returns (`combine/helper/sizing.py`, `factors`): it does
+not depend on the weights' level. The judge's frame keeps the live file's coin factors (`change.md`, "the frame"), so a
+change that lowers weights puts less money to work while the size does not move. A real version measures the coin
+factors again when the weights change (`sizing.md`). `strategy_traits/cap_refactored.py`, `cap_refactored.csv`: each
+portfolio with its own coin factors, correlation factor and size (today re-measured gives the live figures exactly).
+| | today | cap 4⁄3 | **cap 2** | cap 3 |
+|---|---|---|---|---|
+| 2016-21: yearly return / worst fall / Calmar | 64.9 % / 12.5 % / 5.19 | 59.9 % / 18.7 % / 3.20 | 63.7 % / 14.2 % / 4.48 | 63.4 % / 12.7 % / 5.01 |
+| from 2022: yearly return / worst fall / Calmar | 26.2 % / 17.2 % / 1.52 | 34.0 % / 15.9 % / 2.14 | 31.2 % / 16.8 % / 1.86 | 26.7 % / 17.1 % / 1.56 |
+| all years: yearly return / worst fall / Calmar | 46.7 % / 17.2 % / 2.71 | 48.0 % / 18.7 % / 2.57 | 48.6 % / 16.8 % / 2.89 | 46.2 % / 17.1 % / 2.70 |
+| all years: Sharpe | 2.20 | 2.22 | 2.25 | 2.21 |
+(chosen on 2016-21; chosen on 2022-26 gives the same picture.)
+
+**Reading.** Sized as a real version, the cap at 2 raises the return from 2022 (26.2 → 31.2 %) and over all years
+(46.7 → 48.6 %), with a higher Calmar from 2022 and over all years, and a lower one on 2016-21 (the worst fall there
+moves from a 7-day crash to a deeper one). **The band is not even:** 4⁄3 lowers the all-years Calmar (2.57), 3 changes
+almost nothing; by the judge's rule (every setting) it does not pass. **The frame** (the judge keeps the live file's
+coin factors) misled twice today (E1 up, the cap down): it should measure the factors again for each changed portfolio,
+as a version does (a change to `change.md`, the operator's).
