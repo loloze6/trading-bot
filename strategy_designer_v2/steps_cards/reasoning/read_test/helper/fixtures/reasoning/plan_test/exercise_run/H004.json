@@ -1,0 +1,46 @@
+{
+ "hypothesis": "H004",
+ "kind": "comparison",
+ "spec": {
+  "subject": "trades",
+  "portfolio": "orchestration/combine/portfolios/v21/portfolio.json",
+  "measure": "kept",
+  "split": [
+   "coin_regime",
+   "market",
+   "period",
+   "side"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "none",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "none",
+  "seed": 0
+ },
+ "comparison_rule": "Primary: per strategy-side, the median share kept and median MFE (best gain reached) of its trades in falling and in rising coin regimes at entry (reading i), each with at least 20 trades with MFE > 0. A = the number of strategy-sides whose median share kept is lower in falling than rising, and the median of (share kept falling - rising) in points; B = the median of (median MFE falling / median MFE rising). The same on reading (ii) (down window against up window), and A and B from 2022 only. Pooled figures are reading, not the test.",
+ "expected": [
+  {
+   "id": "1",
+   "name": "The exit is at fault in falling markets",
+   "rule": "A: at least two thirds of strategy-sides lower in falling, and the median difference at least 10 points lower; and B at least 0.9",
+   "means": "the move is there, the strategy gives it back"
+  },
+  {
+   "id": "2",
+   "name": "Not the exit",
+   "rule": "A: about half lower (at most 60 % of strategy-sides) or the median difference under 5 points; or B under 0.75",
+   "means": "the exit is not at fault"
+  },
+  {
+   "id": "3",
+   "name": "Mixed",
+   "rule": "Anything else, e.g. (1) holds only for one source of return, one side, one reading of the market, or only from 2022",
+   "means": "mixed"
+  }
+ ],
+ "cost": 0
+}

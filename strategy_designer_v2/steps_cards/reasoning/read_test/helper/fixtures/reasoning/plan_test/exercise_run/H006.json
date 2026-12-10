@@ -1,0 +1,36 @@
+{
+ "hypothesis": "H006",
+ "kind": "change",
+ "change": {
+  "kind": "modify",
+  "portfolio": null,
+  "strategies": "all",
+  "modifier": {
+   "name": "own_results_strategy",
+   "setting": 60
+  },
+  "candidate": null
+ },
+ "band": "windows fixed in advance: 30, 45, 60, 90, 120, 180 days, read as a curve, never to choose one",
+ "expected": [
+  {
+   "id": "1",
+   "name": "A horizon",
+   "rule": "60, 90, 120 and 180 all help (4 of 4), whatever 30 and 45 do. 'Helps' for a window = Calmar above the baseline on all years AND on 2022-26, and the worst fall at the factors lower",
+   "means": "'a strategy that has not paid for two to six months holds less' is a candidate component"
+  },
+  {
+   "id": "2",
+   "name": "A fit",
+   "rule": "At most one of 90, 120, 180 helps",
+   "means": "60 was luck; the protection is dropped"
+  },
+  {
+   "id": "3",
+   "name": "Partial",
+   "rule": "Two of 90, 120, 180 help",
+   "means": "the per-strategy breakdown decides whether the effect is carried by a few strategies (fragile) or most of them"
+  }
+ ],
+ "cost": 0
+}
