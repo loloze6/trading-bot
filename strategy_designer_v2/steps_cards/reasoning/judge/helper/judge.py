@@ -208,7 +208,6 @@ def judge(change):
 
 
 def main():
-    pinned.ensure()
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("change")
     a.add_argument("--out", required=True)
@@ -221,4 +220,5 @@ def main():
 
 
 if __name__ == "__main__":
+    pinned.ensure()
     main()
