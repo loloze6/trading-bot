@@ -84,8 +84,17 @@ def test_a_held_book_not_confirmed_leaves_and_a_book_not_held_is_only_listed(mon
              {"key": "h3", "today": "confirmed", "replayed": False, "why": "no bars on this disk"}]
     monkeypatch.setattr(s5, "decide", lambda spec, settings: ("built from", ["h1", "h2", "h3"], books))
     monkeypatch.setattr(s5, "weights_after", lambda spec, held, leaving: {k: 0.5 for k in held if k not in leaving})
-    out = s5.replay({"setting": {"from": "2022-01-01", "to": "2023-12-31"}}, [None])
+    out = s5.replay({"setting": {"from": "2022-01-01", "to": "2023-12-31"}, "chosen_on": ["2022-01-01", "2023-12-31"]}, [None])
     p = out["by_setting"]["None"]
     assert p["leaving"] == ["h2"] and p["weights"] == {"h1": 0.5, "h3": 0.5}
     assert p["not_added"]["books"] == ["c1"]
     assert out["check"]["not_replayed"] == [{"strategy": "h3", "held": True, "why": "no bars on this disk"}]
+
+
+def test_the_setting_names_and_chosen_on_are_checked():
+    on = ["2022-01-01", "2023-12-31"]
+    assert s5.checked({"setting": {"from": "2016-01-01", "to": "2023-12-31"}, "chosen_on": on}) == {"from": "2022-01-01", "to": "2023-12-31"}
+    with pytest.raises(SystemExit):
+        s5.checked({"setting": {"from": "2022-01-01", "months": 24}, "chosen_on": on})
+    with pytest.raises(SystemExit):
+        s5.checked({"setting": {"from": "2022-01-01", "to": "2024-12-31"}, "chosen_on": on})

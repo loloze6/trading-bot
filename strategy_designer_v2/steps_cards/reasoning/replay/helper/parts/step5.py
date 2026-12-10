@@ -2,6 +2,7 @@
 windows a setting names, side by side with today's, and the portfolio the held books that stay give (rule 5).
 
     replay(spec, settings)      the frame's call (../replay.py); spec["setting"] = {"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}
+                                (SETTINGS); the windows read are inside both the setting and spec["chosen_on"]
     VENV_PYTHON reasoning/replay/helper/parts/step5.py SPEC.json --out RESULT.json
                                 the decisions alone, not judged (a description: e.g. a setting that reaches the last day,
                                 which the frame does not judge: "chosen on the judge part")
@@ -50,6 +51,13 @@ for _p in (COMMON, JUDGE):
 MAKE_VERDICT = STEPS / "05_verification" / "helper" / "make_verdict.py"
 COMBINE_VERSIONS = STEPS / "orchestration" / "combine" / "portfolios"
 CONFIRMED = "confirmed"
+
+# The settings this part takes (plan_test reads them, ast): the windows read are those inside both the setting and
+# chosen_on; a setting that reaches past chosen_on's end is refused.
+SETTINGS = {
+    "from": "first day of the windows (folds) step 5 reads; a date YYYY-MM-DD; its kind: none",
+    "to": "last day of the windows (folds) step 5 reads; a date YYYY-MM-DD, not after chosen_on's end; its kind: none",
+}
 
 
 # ---- the inputs ----------------------------------------------------------------------------------------------------
@@ -203,11 +211,24 @@ def one_book(key, setting_list, tmp):
     return out
 
 
+def checked(spec):
+    """The spec's setting, its names the part's (SETTINGS) and its end inside chosen_on; else SystemExit."""
+    bad = sorted(set(spec["setting"]) - set(SETTINGS))
+    if bad:
+        raise SystemExit(f"replay step5: unknown setting {bad}; the allowed names: {', '.join(SETTINGS)}")
+    lo, hi = spec["chosen_on"]
+    s = {"from": spec["setting"].get("from", lo), "to": spec["setting"].get("to", hi)}
+    if s["to"] > hi:
+        raise SystemExit(f"replay step5: the setting ends {s['to']}, after chosen_on's end {hi}: refused")
+    return {"from": max(s["from"], lo), "to": min(s["to"], hi)}
+
+
 def decide(spec, settings, workers=None):
     """Every input book's record (one_book), for each setting: (kind, held, the books' records)."""
     import portfolio_book as pb
     kind, keys, held = inputs(spec.get("portfolio") or pb.LIVE)
-    setting_list = [(str(s), spec["setting"] if s is None else {**spec["setting"], spec["band_on"]: s}) for s in settings]
+    setting_list = [(str(s), checked(spec if s is None else {**spec, "setting": {**spec["setting"], spec["band_on"]: s}}))
+                    for s in settings]
     with tempfile.TemporaryDirectory(prefix="replay_step5_") as tmp:
         with ThreadPoolExecutor(workers or os.cpu_count() or 1) as ex:
             books = list(ex.map(lambda k: one_book(k, setting_list, tmp), keys))
