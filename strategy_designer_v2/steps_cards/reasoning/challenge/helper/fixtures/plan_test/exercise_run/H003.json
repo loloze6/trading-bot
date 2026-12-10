@@ -1,0 +1,27 @@
+{
+ "hypothesis": "H003",
+ "kind": "comparison",
+ "spec": {
+  "subject": "portfolio",
+  "portfolio": "orchestration/combine/portfolios/v21/portfolio.json",
+  "measure": "return",
+  "split": [
+   "period",
+   "market"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "none",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "none",
+  "seed": 0
+ },
+ "expected": [
+  "supported: in each kind of window the portfolio earns less from 2022; most of the drop is from weaker results in the same kind of market, not from the mix",
+  "rejected: the results per kind of window are about the same; the mix explains the drop"
+ ],
+ "cost": 0.0
+}

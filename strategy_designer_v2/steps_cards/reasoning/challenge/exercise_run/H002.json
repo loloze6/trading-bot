@@ -1,0 +1,70 @@
+{
+ "hypothesis": "H002",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the result counts ideas (61 % real; 1 paying among about 123 real ones). The files do not say how many coins, episodes or falling periods those ideas cover, so the independent cases behind the claim about falling markets are unknown (P6).",
+  "period": "ok: parts 'all'. Nothing was chosen on the years it is judged on, because nothing was chosen. Every result is a descriptive census.",
+  "baseline": "at risk: baseline 'none'. '1 in 123' is not compared with ideas held longer, with rising markets, or with what a random entry at the same bars could take. Without that, 'too small' has nothing to be small against except the 0.1 % cost, and no move size is reported (P7).",
+  "setting": "at risk: one cut, 'holding time: under a day'. There is no band of holding times, so the result could belong to that one threshold (P5).",
+  "lookahead": "not applicable: the census reads step 5 and step 6 verdicts that already exist. No decision is simulated.",
+  "frame": "at risk: 'pays at step 6' is a per-idea test after costs, not the portfolio's return at the accepted fall. The claim 'no strategy can earn in falling markets' is never measured in the frame that decides (P3, P4).",
+  "aspect": "at risk: the hypothesis blames the market (falling markets' rebounds are too small). The test never splits by market or market_regime, so it says nothing about falling markets. It never measures the size of the move either. 'Real but does not pay' is evidence on what the ideas captured, which is the execution aspect, not on what the market offered."
+ },
+ "principles": [
+  {
+   "principle": "P1",
+   "why": "The reading concludes 'the moves exist but are too small to pay the fees', which is the exact claim P1 rules out until capture (entry, exit, holding) has been checked, and capture was never measured."
+  },
+  {
+   "principle": "P7",
+   "why": "Baseline 'none': '1 in 123' is not set against longer holdings, against rising markets, or against a random entry's best gain."
+  },
+  {
+   "principle": "P5",
+   "why": "A single holding-time cut ('under a day') carries the whole verdict."
+  },
+  {
+   "principle": "P6",
+   "why": "Ideas are counted, not episodes or coins, so the number of independent falling periods behind the result is unknown."
+  },
+  {
+   "principle": "P9",
+   "why": "The assumption that the moves in falling markets are below the 0.1 % cost is asserted in the reading but never measured, yet it would stop a line of work."
+  },
+  {
+   "principle": "P10",
+   "why": "The verdict closes off 'any strategy earning in falling markets on own-coin price ideas' without listing the aspects left untested (execution, the judge, holding length)."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "trades",
+   "portfolio": null,
+   "measure": "best_gain",
+   "split": [
+    "market",
+    "side"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "random_entry",
+   "parts": "all",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "reverses: in windows where the market is down, the mean best gain of trades (and of their random entries) is at least 3 times the 0.1 % cost, on both sides. The move covers the fee, so capture is at fault, not the market.",
+   "confirms: in down windows, the mean best gain of trades and of random entries is under 0.1 %, on both sides. The market's moves there do not cover a trade's cost.",
+   "mixed: in down windows, the best gain is above 0.1 % on one side only, or between 1 and 3 times the cost. The verdict holds only for that side, or stays open."
+  ]
+ },
+ "why": "The verdict blames the market for falling-market rebounds that are too small for the fees, but the test neither splits by market nor measures the size of the moves. Its '1 in 123 real ideas pay' is evidence on capture, which P1 says must be blamed first. One comparison of trades' best gain in down windows against the 0.1 % cost, with a random-entry baseline, would show whether the move was there. If it plausibly sits well above the cost, the verdict reverses.",
+ "cost": 0.098099,
+ "model": "claude-opus-5-5",
+ "seconds": 21.5,
+ "fixed": [],
+ "at": "2026-12-10T00:20:59Z"
+}

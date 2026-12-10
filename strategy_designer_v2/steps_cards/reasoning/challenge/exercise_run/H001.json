@@ -1,0 +1,51 @@
+{
+ "hypothesis": "H001",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the size is set by one episode, the 2025-07-22 to 2026-05-17 bleed, cut from 17.24 % to 13.01 %. That one case (P6) carries the drop in the worst fall at the factors from 21.38 % to 17.03 % and the rise in size from 0.9355 to 1.1744. The other four deepest falls also shrink at 60 days, so five episodes point the same way, but only the bleed sets the frame.",
+  "period": "at risk: the hypothesis was written about the bleed ('the slow 10-month bleed that sets the size (2025-07 to 2026-05)'), and that bleed lies inside the 2022-26 judge part. The plan says the 60 days were 'not tuned', yet the reading calls it 'the strongest of the protections tested'. So it was picked among several protections, and the files do not show that the choice was made on years outside 2022-26.",
+  "baseline": "ok: the test compares with the same portfolio without the change. The baseline reproduces the reference daily return on all 3,864 days (largest difference 5e-10) and the 21.38 % worst fall at the factors (P7).",
+  "setting": "at risk: one setting only, 60 days. The judge requires every setting of the band, which for a length is 40, 60 and 90 days; 40 and 90 were never run (P5). The only other length run, 30 days, fails: Calmar 2.397 against 2.711 on all years and 1.349 against 1.521 on 2022-26. A nearby setting failing makes a failure at 40 days plausible.",
+  "lookahead": "ok: a modifier is defined as a function of what is known at the previous close, and the files report nothing against that. The result does not state the 60-day window's last day explicitly.",
+  "frame": "ok, with one limit: the measure is Calmar at the factors, with the size following the new worst fall (0.9355 to 1.1744). Sharpe falls slightly (2.204 to 2.158) while Calmar rises, so the change cuts the fall per unit of swing (P4). The limit: the change scales 39.8 % of strategy-coin-days, and the files do not say whether the extra trading it causes is charged in the daily-close simulation.",
+  "aspect": "at risk, mildly: the hypothesis names 'portfolio' (which strategies are held, their weights), but the change is a forecast-lowering modifier on held strategies, which is closer to 'sizing' or 'judge'. This does not reverse the number, only where the finding is filed."
+ },
+ "principles": [
+  {
+   "principle": "P5",
+   "why": "Support rests on the single 60-day setting; the band of 40, 60 and 90 days was not run, and the 30-day reading fails on both spans."
+  },
+  {
+   "principle": "P6",
+   "why": "The gain in size comes mainly from one episode, the 2025-26 bleed, which is one case however many days it holds."
+  },
+  {
+   "principle": "P9",
+   "why": "The verdict 'supported' would send the change toward the operator without checking that it holds across its band, as the judge requires."
+  }
+ ],
+ "redo": {
+  "kind": "change",
+  "change": {
+   "kind": "modify",
+   "portfolio": null,
+   "strategies": "all",
+   "modifier": {
+    "name": "own_results",
+    "setting": 60
+   },
+   "candidate": null
+  },
+  "expected": [
+   "reverses: at 40 or 90 days, Calmar is not higher than without the change (2.711 on all years or 1.521 on 2022-26), or the worst fall at the factors is not lower than 21.38 %",
+   "confirms: at 40, 60 and 90 days alike, Calmar is above 2.711 on all years and above 1.521 on 2022-26, and the worst fall at the factors is below 21.38 %",
+   "mixed: every setting of the band passes on Calmar, but at one of them the worst fall at the factors is not lower"
+  ]
+ },
+ "why": "The judge accepts a change only if it helps at every setting of its band, and only 60 days was run (P5). The one other length tried, 30 days, fails on both spans (Calmar 2.397 and 1.349 against 2.711 and 1.521), so a failure at 40 days is plausible. Running the band of 40, 60 and 90 days on the existing records settles it.",
+ "cost": 0.113191,
+ "model": "claude-opus-5-5",
+ "seconds": 22.6,
+ "fixed": [],
+ "at": "2026-12-10T00:21:00Z"
+}

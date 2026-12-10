@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H006",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the result covers the whole history on both spans (Calmar 2.460 vs 2.711 on all years, 1.264 vs 1.521 on 2022-26). It does not rest on one episode. All 5 of the baseline's deepest falls are shallower (by 0.7 to 2.3 points), yet the result still fails. So the failure is not one fall going the wrong way (P6).",
+  "period": "ok: the setting (2 standard deviations, 20-day mean, scale 1/2) was fixed by the operator before the test. It was not chosen on any years. It is read on all years and on the judge part, 2022-26.",
+  "baseline": "ok: the comparison is with the same portfolio without the change (row 'none'), as the judge requires (P7).",
+  "setting": "ok: the band for a z threshold is 1.75 / 2 / 2.25, and only 2.0 was judged; 1.5 was reported as sensitivity. But a change helps only if it helps at every setting of its band. It already fails at the centre setting (Calmar lower on both spans), so no neighbour could reverse the rejection. The 1.5 setting is worse on every measure (Calmar 2.04 / 1.066), which points the same way (P5).",
+  "lookahead": "ok: the stretch is measured against a 20-day mean and standard deviation. A modifier is by definition a function of what is known at the previous close. Lookahead would also flatter the protection, and it failed anyway.",
+  "frame": "ok: the result is read at the factors. The worst fall rises from 21.38 % to 22.30 % and the return at the accepted fall drops from 46.7 % to 35.8 %. change.md says this return is a lower bound for a change that shrinks positions. However, Calmar is lower in the version's own multipliers, and per unit of swing the fall is deeper (18.7 vs 18.2 swings) and the return lower (46.0 vs 49.2). Recomputing the coin factors would not plausibly close a gap of 9 % (all years) and 17 % (2022-26) (P4).",
+  "aspect": "ok: the hypothesis blames execution, meaning holding a position into a stretch. The change scales held positions on stretched days, and the conclusion is about that holding rule's effect on the portfolio."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The change fails the judge at its centre setting on both spans: Calmar 2.460 vs 2.711 and 1.264 vs 1.521, with the worst fall at the factors higher (22.30 % vs 21.38 %). The neighbouring settings cannot rescue a change that must help at every setting of its band. The files explain the failure in the frame P4 sets: the protection cuts the swing (-14 %) more than the falls (-11 %), so per unit of swing the falls are deeper and the return is lower.",
+ "cost": 0.101443,
+ "model": "claude-opus-5-5",
+ "seconds": 17.1,
+ "fixed": [],
+ "at": "2026-12-10T00:24:07Z"
+}
