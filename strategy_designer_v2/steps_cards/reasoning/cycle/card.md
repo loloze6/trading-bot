@@ -57,6 +57,9 @@ From its latest test:
 | a challenge `keep` | the verdict (`supported`, `rejected`, `open`) |
 | a plan or a verdict, no challenge yet (a turn stopped midway) | `open`: the next turn finishes that test |
 A test whose challenge is written is finished; an open hypothesis whose latest test is finished gets a new test.
+**A turn stopped midway** (the budget, the operator, a failure) **is finished first when the campaign resumes**, before
+the rule chooses again (as the loop finishes a stopped idea first): its hypothesis's latest verdict would otherwise
+move the choice to another aspect and leave the test without its challenge.
 
 ## Stopping
 - **`--budget USD`:** the campaign's spend (the sum of the journal's USD) is checked before each step call; at or over
@@ -72,8 +75,9 @@ and stops, saying which step and test. A refused model call (`common/lib.py`, `S
 the step is called again when the campaign is resumed. No retry.
 
 ## Visibility
-- **The journal** (`journal.jsonl`): one line per step call: `at`, `turn`, `step`, `hypothesis` (the test id),
-  `action` (`called`, `called: its helper failed (exit N)`, `copied: the challenge's redo`, `not run: ...`),
+- **The journal** (`journal.jsonl`): one line per step call: `at`, `campaign`, `turn` (0 for the diagnosis), `step`, `hypothesis` (the test id),
+  `action` (`called`, `called: its helper failed (exit N)`, `called: it wrote nothing`, `skipped: its output exists`,
+  `copied: the challenge's redo`, `not run: ...`),
   `usd` (the step file's `cost`), `seconds`, `outputs`, `log` (the helper's output, `logs/<test>/<step>.txt`).
   One line for each stop (`step: "stop"`, its reason).
 - **The index** (`INDEX.md`): one line per finished turn: the turn, the test, the aspect, the kind, what happened
@@ -135,7 +139,8 @@ The proof uses stubs (`helper/stubs/`): no model call, no backtest. Each item na
 And the proof's campaign (`proof_run/`, read in `validation/reading.md`) runs the stubs end to end on the 2026-12-09
 style hypotheses and is read against items 2 to 5.
 
-Status: **to run** (written before the proof).
+Status: **met** with the stubs, 2026-12-10 (`validation/reading.md`): the 9 tests pass; the proof's campaign gave the
+8 turns, 26 calls and 2.60 USD predicted before it ran. Untested: the real steps (not built yet when this was built).
 
 ## Open (for the designer and the operator)
 - **The test id `H.k`** (a hypothesis tested again): the contracts name files by hypothesis only. Proposed: the agent

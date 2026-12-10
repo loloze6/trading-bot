@@ -1,0 +1,212 @@
+[
+  {
+    "id": "H001",
+    "parent": null,
+    "aspect": "market",
+    "statement": "More falling windows since 2022 explain the flat years.",
+    "if_true": "the portfolio's return by market kind is the same before and after 2022",
+    "if_false": "it is lower after 2022 within the same market kind",
+    "test_kind": "comparison",
+    "source": "diagnosis",
+    "status": "rejected",
+    "file": "diagnosis/proof_run/hypotheses/H001.json",
+    "redo": null,
+    "information_request": null,
+    "brief": null,
+    "tests": [
+      {
+        "test": "H001",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": 0,
+        "reading": "Within each market kind the return fell after 2022: the market mix does not explain it.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H002",
+    "parent": null,
+    "aspect": "execution",
+    "statement": "The strategies give back the move: the loss is at the exit.",
+    "if_true": "the move kept is lower in falling markets",
+    "if_false": "the move kept is the same; the entries lost their edge",
+    "test_kind": "comparison",
+    "source": "diagnosis",
+    "status": "rejected",
+    "file": "diagnosis/proof_run/hypotheses/H002.json",
+    "redo": null,
+    "information_request": null,
+    "brief": null,
+    "tests": [
+      {
+        "test": "H002",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": 0,
+        "reading": "The move kept is the same; the entries lost their edge in falling markets.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H003",
+    "parent": null,
+    "aspect": "regime",
+    "statement": "A regime label holds the portfolio's drawdown.",
+    "if_true": "one regime's days carry most of the worst falls",
+    "if_false": "the falls spread over the regimes",
+    "test_kind": "comparison",
+    "source": "diagnosis",
+    "status": "rejected",
+    "file": "diagnosis/proof_run/hypotheses/H003.json",
+    "redo": null,
+    "information_request": null,
+    "brief": null,
+    "tests": [
+      {
+        "test": "H003",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": 0,
+        "reading": "No regime holds the losses: they spread over all labels.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H004",
+    "parent": null,
+    "aspect": "portfolio",
+    "statement": "One held strategy expired.",
+    "if_true": "removing it helps at every setting",
+    "if_false": "removing it does not help",
+    "test_kind": "change",
+    "source": "diagnosis",
+    "status": "supported",
+    "file": "diagnosis/proof_run/hypotheses/H004.json",
+    "redo": null,
+    "information_request": null,
+    "brief": null,
+    "tests": [
+      {
+        "test": "H004",
+        "kind": "change",
+        "verdict": "supported",
+        "outcome_met": 0,
+        "reading": "Removing 018-05 helps at its one setting.",
+        "decision": "reopen",
+        "judge": "helps"
+      },
+      {
+        "test": "H004.2",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": 0,
+        "reading": "018-05's edge is gone after 2022 on its own trades, against random entries.",
+        "decision": "keep",
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H005",
+    "parent": null,
+    "aspect": "information",
+    "statement": "The losses come from crowded rises that only funding shows.",
+    "if_true": "the losing entries sit on high funding",
+    "if_false": "funding is the same on losing and winning entries",
+    "test_kind": "comparison",
+    "source": "diagnosis",
+    "status": "untestable",
+    "file": "diagnosis/proof_run/hypotheses/H005.json",
+    "redo": null,
+    "information_request": {
+      "kind": "funding",
+      "coins": "all",
+      "history": "from 2019",
+      "hypothesis": "H005"
+    },
+    "brief": null,
+    "tests": [
+      {
+        "test": "H005",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H006",
+    "parent": null,
+    "aspect": "ideas",
+    "statement": "The ideas are textbook patterns, crowded.",
+    "if_true": "ideas off the textbook pay more",
+    "if_false": "they pay the same",
+    "test_kind": "pipeline",
+    "source": "diagnosis",
+    "status": "awaiting the pipeline",
+    "file": "diagnosis/proof_run/hypotheses/H006.json",
+    "redo": null,
+    "information_request": null,
+    "brief": "Ideas off the textbook patterns, in falling markets, for the portfolio's weak box.",
+    "tests": [
+      {
+        "test": "H006",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null,
+        "judge": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H007",
+    "parent": "H002",
+    "aspect": "judge",
+    "statement": "A protection that cuts falls is refused for not paying alone.",
+    "if_true": "the judge finds it helps the portfolio",
+    "if_false": "it does not help",
+    "test_kind": "change",
+    "source": "reading",
+    "status": "supported",
+    "file": "read_test/proof_run/hypotheses/H007.json",
+    "redo": null,
+    "information_request": null,
+    "brief": null,
+    "tests": [
+      {
+        "test": "H007",
+        "kind": "change",
+        "verdict": "supported",
+        "outcome_met": 0,
+        "reading": "Keeping the gain helps modestly at every setting of its band.",
+        "decision": "keep",
+        "judge": "helps"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  }
+]
