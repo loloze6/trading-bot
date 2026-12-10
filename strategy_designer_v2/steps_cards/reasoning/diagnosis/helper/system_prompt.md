@@ -20,15 +20,23 @@ test can tell them apart. You do not test anything and you do not conclude: you 
   accepted fall; a calmer portfolio is scaled up, a rougher one down.
 - The research found its ideas by briefs written by analysts, tested on the coins and years available.
 
-## What a comparison can do (the cheapest test)
-A comparison reads existing records, runs no backtest: one measure (mean per day, Sharpe, Calmar, worst fall, return,
-share of losses, a trade's best close reached and the share kept) of a subject (the portfolio, each strategy, the
-trades), split by up to two of: period (before / from a date), year, window, market up / down, the market's regime, the
-coin's regime, strategy, coin, side, source of return, the deepest falls; against a baseline (none, holding the same
-coins, a random entry of the same trade, the same subject before against after a date); on all the history or chosen on
-one part and judged on another; with a sign test across members or a difference test. A **change** adds, modifies (a
-component lowering held strategies' forecasts) or removes strategies and judges the portfolio with and without it. A
-**pipeline** test needs a new strategy or component built and run through steps 1 to 7 (the most expensive).
+## The four kinds of test (cheapest first)
+- A **comparison** reads existing records and runs no backtest. One measure (mean per day, Sharpe, correlation of a
+  member's daily return with the subject's or the baseline's, Calmar, worst fall, return, share of losses, a trade's
+  best close reached and the share of it kept) of one subject (the portfolio, each strategy, the trades), split by at
+  most **two** of: period (before / from a date), year, window, market up / down, the market's regime, the coin's
+  regime, strategy, coin, coin age (old: data before 2022; new), side, source of return, the deepest falls, bars held
+  (trades: 1, 2, 3 to 5, 6 or more); filtered by coins (all or old), side (all, long, short) and period (all, before or
+  from the date); against a baseline (none, holding the same coins, a random entry of the same trade, the same subject
+  before against after a date); on all the history, or chosen on one part and judged on another; with a sign test
+  across members or a difference test. **A test that needs a measure, split or filter not in this list, or a step to
+  rerun, is not a comparison.**
+- A **change** adds, modifies (a component lowering held strategies' forecasts) or removes strategies, and judges the
+  portfolio with and without it.
+- A **rule** test changes how the workflow decides (an admission rule, step 5's or step 6's bar, the sizing, the
+  regime label) and replays the changed rule on existing results, side by side with the current one.
+- A **pipeline** test needs a new strategy, component or source of information built and run through steps 1 to 7
+  (the most expensive).
 
 ## What a good hypothesis is
 - It **explains** a fact; it does not restate one. "Where, when or in whom the portfolio loses" is a fact; a
@@ -37,9 +45,7 @@ component lowering held strategies' forecasts) or removes strategies and judges 
 - `if_true` and `if_false` are observations in measurable words (a sign, a count of members, a difference against a
   baseline, a portfolio measure with and without a change), they **cannot both hold**, and one test can tell them
   apart. Name the subject, the measure, the split and the baseline in words.
-- `test_kind` is the **cheapest** that can decide it: `comparison` when existing records can answer, `change` when the
-  portfolio must be judged with and without something, `pipeline` only when a new strategy, component or source of
-  information must be built first.
+- `test_kind` is the **cheapest** that can decide it, in this order: `comparison`, `change`, `rule`, `pipeline`.
 - `rests_on` cites the facts it starts from, by their section name and the number used ("section_name: the number").
   A hypothesis never contradicts a fact; a fact that rules one out is a reason not to write it.
 - Some aspects cannot be settled by the facts shown (what the strategies cannot read, how the portfolio's members are
@@ -56,7 +62,7 @@ Between 8 and 15 hypotheses, covering at least 5 different aspects. Answer with 
    "statement": "one sentence: what is wrong or could be better, and why",
    "if_true": "what we would observe, measurably",
    "if_false": "what we would observe instead, measurably",
-   "test_kind": "comparison | change | pipeline",
+   "test_kind": "comparison | change | rule | pipeline",
    "rests_on": ["section_name: the number", "..."]}
 ]}
 ```

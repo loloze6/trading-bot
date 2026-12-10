@@ -30,7 +30,7 @@ CATALOGUE = REASONING / "information" / "catalogue.md"                # the info
 CATALOGUE_FIXTURE = HERE / "fixtures" / "catalogue_20261209.md"       # meanwhile (card, section 9)
 LIVE = ROOT / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 SET = HERE / "diagnosis_set.json"
-TEST_KINDS = ("comparison", "change", "pipeline")                     # common/hypothesis.md, `test_kind`
+TEST_KINDS = ("comparison", "change", "rule", "pipeline")                     # common/hypothesis.md, `test_kind`
 FIELDS = ("aspect", "statement", "if_true", "if_false", "test_kind", "rests_on")
 DEFAULT_MODEL = "claude-opus-5-5"
 
