@@ -57,6 +57,45 @@ import regime as R  # noqa: E402
 
 RULE = STEPS / "06_profitability/helper/rule.yaml"
 THRESHOLDS = ("LOSING_T", "RELATED")
+# The settings this part takes (one rule per spec; plan_test reads this literal): name -> what it is; its unit; its kind.
+SETTINGS = {
+    "LOSING_T": "rule 2's t at or below which a box is losing (combine.LOSING_T, today -2); read on the whole common "
+                "record, so chosen_on must reach the last day; a t value; its kind: threshold",
+    "RELATED": "rule 4's correlation in size at or above which two books are the same bet (combine.RELATED, today 0.6); "
+               "read on the whole common record unless rule4_days names other days; a correlation; its kind: threshold",
+    "step6_on": "step 6's bar applied again to each input on its results of this period only; [start, end] dates, "
+                "inside chosen_on; its kind: none",
+    "added_bar": "an added bar filtering the inputs before the rules run; one name: up_windows_vs_holding (the input's "
+                 "chained return on its regime's days in up windows at least holding's); with before; its kind: none",
+    "before": "the added bar reads the days before this date only; a date, at most the day after chosen_on ends; "
+              "its kind: none",
+    "rule4_days": "the days rule 4's correlation is measured on, instead of the shared boxes' days; one name: "
+                  "deepest_falls (the live portfolio's deepest falls), with falls and falls_on; its kind: none",
+    "falls": "how many of the live portfolio's deepest falls rule4_days reads; a count; its kind: none",
+    "falls_on": "the days the falls are chosen on; [start, end] dates, inside chosen_on; its kind: none",
+}
+
+
+def check_spec(spec):
+    """Refuses a setting this part does not take, and a setting that reads past chosen_on's end (the frame judges from
+    the day after it). A threshold of rules 2 and 4 reads the whole common record: chosen_on must reach the last day
+    (the frame then says "chosen on the judge part")."""
+    s = spec.get("setting") or {}
+    bad = sorted(set(s) - set(SETTINGS))
+    if bad:
+        raise SystemExit(f"admission: setting {bad} not taken; the settings: {', '.join(SETTINGS)}")
+    end = pd.Timestamp(spec["chosen_on"][1])
+    past = []
+    if "step6_on" in s and pd.Timestamp(s["step6_on"][1]) > end:
+        past.append("step6_on")
+    if "before" in s and pd.Timestamp(s["before"]) - pd.Timedelta("1D") > end:
+        past.append("before")
+    if "falls_on" in s and pd.Timestamp(s["falls_on"][1]) > end:
+        past.append("falls_on")
+    if any(k in s for k in THRESHOLDS) and "rule4_days" not in s and end < pd.Timestamp.today().normalize():
+        past.append(" and ".join(k for k in THRESHOLDS if k in s) + " (read on the whole common record)")
+    if past:
+        raise SystemExit(f"admission: {', '.join(past)} reads past chosen_on's end {end.date()}")
 
 
 # ---- the inputs ----------------------------------------------------------------------------------------------------
@@ -288,6 +327,7 @@ def reason(log, k):
 def replay(spec, settings):
     """The part's function for the frame (`replay.py`): see its docstring for the return shape."""
     import portfolio_book as pb
+    check_spec(spec)
     live, version = live_weights(spec)
     rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
     built = json.loads((up.PORTFOLIOS / version / "portfolio.json").read_text()).get("candidates")
