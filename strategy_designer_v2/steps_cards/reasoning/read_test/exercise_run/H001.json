@@ -1,0 +1,17 @@
+{
+ "hypothesis": "H001",
+ "verdict": "open",
+ "outcome_met": "E3",
+ "reading": "E1 not met: it needs both kinds of window significant. Down p = 0.0003 (16 of 17 lower) holds, but up p = 0.33 (11 lower, 6 higher) does not. E2 not met: it needs neither significant, and down p = 0.0003 < 0.05. E3 met: one kind is significant (down) and the other is not (up). The plan reads E3 as expiry supported only in down markets, which is a partial outcome, so the verdict on 'the same kind of market' is open.\n\nWhat the result shows: in down windows, 16 of 17 strategies have a lower Sharpe from 2022. The median change is -0.45, and 11 fall by more than 0.3. One of the 16, 092-01, is a near tie (0.133 to 0.132); without it the count is 15 of 16. The portfolio in down windows went from +2.8 % to -0.3 % a window. In up windows the changes go both ways, median change -0.27.\n\nWhat it does not show: the down windows are few. Before 2022 there are 6 windows, and 3 of them are one episode (2018, -38 to -54 % each), so about 4 episodes. From 2022 there are 8 windows, about 6 episodes, mostly milder falls. The change may therefore reflect the depth of the falls rather than time. The 17 strategies were selected on all 32 windows, 2022-26 included. The coin set grows from 6-7 coins in 2018 to 25 from 2025 (H002). Only Sharpe at one split date was tested, so no band of dates.",
+ "new_hypotheses": [
+  {
+   "id": "H007",
+   "reason": "Down windows before 2022 include 3 windows of one 2018 episode at -38 to -54 % each, against five milder ones of the 8 from 2022; the down-window sign test (16 of 17 lower, p = 0.0003) does not separate depth from date."
+  },
+  {
+   "id": "H008",
+   "reason": "In down windows, 001-01 went from -2.4 to -5.1 % a window, 018-05 from -3.6 to -7.7 % and 028-04 from -2.5 to -7.4 %. Most of the other 14 dropped by 1-3 points (two by about 5), while the portfolio moved from +2.8 % to -0.3 %."
+  }
+ ],
+ "cost": 0.1092
+}
