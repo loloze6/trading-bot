@@ -19,7 +19,8 @@ sys.path.insert(0, str(COMMON))
 from lib import call, with_common, write_atomic  # noqa: E402  (common/lib.py)
 
 ATTEMPTS = 3
-KINDS = ("comparison", "change", "rule", "pipeline", "untestable")
+KINDS = ("comparison", "change", "replay", "pipeline", "untestable")
+OLD_KINDS = {"rule": "replay"}       # before 2026-12-10 a rule was planned in words; it is now a replay (common/replay.md)
 VERDICTS = ("supported", "rejected", "open")
 BRIEF_KEYS = ("theory", "venue", "instruments", "bar", "period", "side")   # 01_brief/card.md, its closed list
 CATALOGUE = REASONING / "information" / "catalogue.md"                   # once reasoning/information/ is merged
@@ -56,6 +57,42 @@ def vocabulary(comparison=None, change=None, category=None):
     q1 = k.split("## Question 1")[1].split("## Question 2")[0]
     v["information"] = re.findall(r"^\|\s*\*\*([^*]+)\*\*\s*\|", q1, re.M)
     return v
+
+
+def frame():
+    """The replay frame (reasoning/replay/helper/replay.py), loaded from its file: its parts, its band, its judge part
+    (one place for the rules of a replay spec)."""
+    import importlib.util
+    path = REASONING / "replay" / "helper" / "replay.py"
+    spec = importlib.util.spec_from_file_location("reasoning_replay_frame", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def replay_definition(text=None):
+    """common/replay.md as the prompt pastes it: what a replay is, its parts (the table without its examples, file
+    paths or parentheses giving cases), its inputs; and the band's rules (the judge's modifiers.RULES, one place)."""
+    t = text if text is not None else (COMMON / "replay.md").read_text()
+
+    def sec(title):
+        m = re.search(rf"^## {re.escape(title)}.*?(?=^## |\Z)", t, re.S | re.M)
+        if not m:
+            raise SystemExit(f"common/replay.md: no section '{title}'")
+        return m.group(0).strip()
+
+    rows = []
+    for line in sec("The parts").splitlines():
+        if line.startswith("|"):
+            line = re.sub(r"\s*\((?:e\.g\.|examples)[^()]*\)", "", line)
+            line = re.sub(r"\s*\([^()]*`[^`]*[/.][^`]*`[^()]*\)", "", line)   # a parenthesis naming a file
+            line = re.sub(r"`[^`]*[/.][^`]*`", "", line)
+        rows.append(line)
+    sys.path.insert(0, str(REASONING / "judge" / "helper"))
+    import modifiers as m
+    band = "\n".join(f"- `{k}`: {v}" for k, v in m.RULES.items()) + "\n- `none`: a setting of none of these kinds (an added bar with no number): a band of one"
+    return "\n\n".join([sec("What a replay is"), "\n".join(rows), sec("The inputs"),
+                         "## The band of a replay's setting (`setting_kind`)\n" + band])
 
 
 def modifiers():
@@ -116,7 +153,10 @@ def check_spec(s, v, fixed):
         split = [split]
     if len(split) > 2:
         raise ValueError(f"spec.split has {len(split)} dimensions; at most two")
-    out["split"] = [fix(x, v["split"], "spec.split", fixed) for x in split]
+    # A regime split may name one element (comparison.md: `market_regime.agitation`): the split, then its element,
+    # checked by the comparison tool below.
+    out["split"] = [fix(x.split(".")[0], v["split"], "spec.split", fixed) + "." + x.split(".", 1)[1]
+                    if isinstance(x, str) and "." in x else fix(x, v["split"], "spec.split", fixed) for x in split]
     f = s.get("filter") or {}
     out["filter"] = {k: fix(f.get(k, "all"), vals, f"spec.filter.{k}", fixed) for k, vals in v["filter"].items()}
     out["baseline"] = fix(s.get("baseline", "none"), v["baseline"], "spec.baseline", fixed)
@@ -194,6 +234,53 @@ def check_change(c, v, mods, fixed):
     return out
 
 
+SETTING_KINDS = ("length", "share", "threshold", "none")
+
+
+def check_replay(r, fixed):
+    """A replay spec (common/replay.md, "The spec") checked by the frame's own rules: the part is one of the frame's,
+    the setting an object, `band_on` a key of it holding a number when the kind has a band, `chosen_on` two dates
+    ending before the last day (else the rule would be chosen on the judge part), and a band the frame can make."""
+    if not isinstance(r, dict):
+        raise ValueError("replay is not an object")
+    fr = frame()
+    out = {"part": fix(r.get("part"), list(fr.PARTS), "replay.part", fixed), "portfolio": r.get("portfolio") or None}
+    setting = r.get("setting")
+    if not isinstance(setting, dict) or not setting:
+        raise ValueError("replay.setting is not an object naming the one setting changed, {name: value}")
+    setting = dict(setting)
+    kind = fix(r.get("setting_kind") or "none", SETTING_KINDS, "replay.setting_kind", fixed)
+    band_on = r.get("band_on") or None
+    if kind == "none":
+        if band_on:
+            fixed.append(f"replay.band_on: {band_on!r} -> None (a setting of kind none has a band of one)")
+        band_on = None
+    else:
+        if band_on not in setting:
+            raise ValueError(f"replay.band_on {band_on!r} is not a key of replay.setting ({', '.join(setting)}): "
+                             f"a setting of kind {kind} names the value its band is taken on")
+        setting[band_on] = _number(setting[band_on], f"replay.setting.{band_on}", fixed)
+    out.update({"setting": setting, "band_on": band_on, "setting_kind": kind})
+    ch = r.get("chosen_on")
+    if not isinstance(ch, list) or len(ch) != 2:
+        raise ValueError("replay.chosen_on is not [start, end]: the days the replayed rule reads to decide")
+    ch = [fix_date(d, "replay.chosen_on", fixed) for d in ch]
+    if ch[0] > ch[1]:
+        raise ValueError(f"replay.chosen_on {ch}: its start is after its end")
+    out["chosen_on"] = ch
+    # The frame's rule (replay.py, `run`): chosen_on reaching the last day leaves no judge part.
+    import pandas as pd
+    if pd.Timestamp(ch[1]) >= pd.Timestamp.today().normalize():
+        raise ValueError(f"replay.chosen_on ends on {ch[1]}, not before the last day: the replayed rule would be chosen "
+                         "on the judge part (common/replay.md); choose it on an earlier part and leave the days after "
+                         "it to judge")
+    try:
+        fr.settings_of(out)
+    except Exception as e:            # the frame cannot make the band: the spec cannot run
+        raise ValueError(f"the replay frame cannot make the band of this setting: {e}")
+    return out
+
+
 def check_expected(e, fixed):
     if not isinstance(e, list) or not e:
         raise ValueError("no expected outcome: write each as {\"id\", \"rule\", \"verdict\"}")
@@ -210,17 +297,19 @@ def check_expected(e, fixed):
 def check(answer, v, mods):
     """The plan from the model's answer: (plan, fixed). ValueError when it is unreadable."""
     fixed = []
-    kind = fix(answer.get("kind"), KINDS, "kind", fixed)
+    kind = answer.get("kind")
+    if _canon(kind) in OLD_KINDS:
+        fixed.append(f"kind: {kind!r} -> {OLD_KINDS[_canon(kind)]!r}")
+        kind = OLD_KINDS[_canon(kind)]
+    kind = fix(kind, KINDS, "kind", fixed)
     plan = {"kind": kind}
     if kind == "comparison":
         plan["spec"] = check_spec(answer.get("spec"), v, fixed)
     elif kind == "change":
         plan["change"] = check_change(answer.get("change"), v, mods, fixed)
-    elif kind == "rule":
-        r = answer.get("rule")
-        if not isinstance(r, dict) or not str(r.get("what") or "").strip() or not str(r.get("replay") or "").strip():
-            raise ValueError("a rule plan writes {\"what\": the rule changed, \"replay\": what to replay on which existing results}")
-        plan["rule"] = {"what": r["what"].strip(), "replay": r["replay"].strip()}
+    elif kind == "replay":
+        plan["replay"] = check_replay(answer.get("replay"), fixed)
+        plan["rule"] = str(answer.get("rule") or "").strip()
     elif kind == "pipeline":
         b = answer.get("brief") or {}
         if isinstance(b, str):
@@ -289,7 +378,7 @@ def earlier_tests(campaign, hid, root=None):
         r = json.loads(rd.read_text()) if rd.exists() else {}
         c = json.loads(ch.read_text()) if ch.exists() else {}
         out.append({"test": tid, "kind": pj.get("kind"),
-                    "test_run": pj.get("spec") or pj.get("change") or pj.get("brief") or pj.get("rule"),
+                    "test_run": pj.get("spec") or pj.get("change") or pj.get("replay") or pj.get("brief") or pj.get("rule"),
                     "expected": pj.get("expected"), "verdict": r.get("verdict"), "reading": (r.get("reading") or "")[:1500],
                     "challenge": c.get("decision")})
     return out
@@ -301,6 +390,7 @@ def request_of(h, mods, catalogue, earlier=()):
     return (f"[THE HYPOTHESIS]\n{json.dumps(shown, indent=2)}\n"
             f"The kind of test its author expected (a guess; you choose): {h.get('test_kind', 'not said')}\n\n"
             f"[THE MODIFIERS A CHANGE CAN USE]\n{ml}\nThe kinds `add` and `remove` need no modifier.\n\n"
+            f"[THE REPLAY: A RULE OF THE WORKFLOW RUN AGAIN]\n{replay_definition()}\n\n"
             f"[THE INFORMATION CATALOGUE]\n{catalogue}\n\n"
             + (f"[THE EARLIER TESTS OF THIS HYPOTHESIS]\n{json.dumps(list(earlier), indent=2)}\n"
                "They did not settle it. Write a different test that separates if_true from if_false where they could "

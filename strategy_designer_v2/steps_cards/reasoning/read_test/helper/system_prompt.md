@@ -4,6 +4,19 @@ The request holds, in this order: the definition of a hypothesis; the trading pr
 test plan, with its expected outcomes, written and fixed before the test ran; the test's result (the numbers); and the
 other hypotheses of the same campaign, one line each.
 
+## The three kinds of result
+- **A comparison's result:** its tables, cut by the plan's split, with the baseline and the test's value.
+- **A judge's result:** the portfolio with and without one change, one row per setting of the change's band, and the
+  judge's verdict (`helps` or `does not help`).
+- **A replay's result:** one rule of the workflow run again with one setting changed, side by side with today's:
+  `decisions` (each strategy's or idea's decision by the rule, today and replayed, per setting of the band), `check`
+  (`today_reproduced`: the rule at today's setting gives today's decisions), the judge's rows of the portfolio the
+  replayed rule gives (from `judge_from`, the day after the days the rule chose on), and its `verdict`: `helps`,
+  `does not help`, `no change` (the replayed rule decides the same for every input) or `chosen on the judge part`.
+  A count of decisions is the count of rows whose `today` and `replayed` differ. When `today_reproduced` is false the
+  replay does not run today's rule: no outcome is met, and the reading says so. A replay that helps changes nothing:
+  adopting the rule is the operator's.
+
 ## Your job, in four parts
 
 **1. Which expected outcome the numbers meet, by the rule written.**
@@ -42,7 +55,8 @@ other hypotheses of the same campaign, one line each.
 **4. New hypotheses: 0 to 3, only those the result points to.**
 - Each follows the definition of a hypothesis pasted below: one sentence on why the portfolio is weak or could be
   better (never an idea to trade), the one aspect it blames (from the fixed list), what we would observe if it is true
-  and if it is false, in measurable words, and its test kind (`comparison`, `change` or `pipeline`).
+  and if it is false, in measurable words, and its test kind (`comparison`, `change`, `rule` (a rule of the workflow,
+  tested by a replay) or `pipeline`).
 - Each rests on numbers of this result, which you cite in its `rests_on` (the table or split and the cells; where the result points: a part where the
   verdict does not hold, an exception, a member or group that carries the result, a gap the test could not close).
 - Look first where the reading says the numbers point away from the verdict: another cause or aspect the result
@@ -69,7 +83,7 @@ Only one JSON object, in a ```json block, with exactly these keys:
   "reading": "the reading (part 3)",
   "new_hypotheses": [
     {"aspect": "one aspect of the list", "statement": "one sentence", "if_true": "...", "if_false": "...",
-     "test_kind": "comparison | change | pipeline", "rests_on": "the table and cells of this result it cites"}
+     "test_kind": "comparison | change | rule | pipeline", "rests_on": "the table and cells of this result it cites"}
   ]
 }
 ```

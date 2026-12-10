@@ -6,7 +6,7 @@ to (card: ../card.md; the layer's contracts: ../../README.md).
 H is a test id: a hypothesis's id (H001), or a retest (H001.2, its plan the challenge's redo copied by the cycle).
 Reads the hypothesis (diagnosis/C_run/hypotheses/H001.json, or read_test/C_run/hypotheses/H001.json for a child), the
 plan (plan_test/C_run/H.json, else cycle/C_run/plans/H.json) and the result (comparison/C_run/H.json for a comparison
-plan, judge/C_run/H.json for a change), all under --inputs (default: reasoning/); writes read_test/C_run/H.json and
+plan, judge/C_run/H.json for a change, replay/C_run/H.json for a replay), all under --inputs (default: reasoning/); writes read_test/C_run/H.json and
 each child read_test/C_run/hypotheses/H00k.json in this step's own folder. One closed-book model call (common/lib.py's call);
 an answer code cannot read is sent back with the reason, up to two times.
 """
@@ -21,7 +21,8 @@ sys.path.insert(0, str(COMMON))
 
 VERDICTS = ("supported", "rejected", "open")
 ASPECTS = ("market", "data drawn", "information", "regime", "ideas", "test", "judge", "portfolio", "sizing", "execution")
-TEST_KINDS = ("comparison", "change", "pipeline")
+TEST_KINDS = ("comparison", "change", "rule", "pipeline")       # common/hypothesis.md, test_kind
+RESULT_FOLDER = {"comparison": "comparison", "change": "judge", "replay": "replay"}   # a plan's kind -> its result's step
 CHILD_FIELDS = ("aspect", "statement", "if_true", "if_false", "test_kind", "rests_on")
 HYPOTHESIS_FIELDS = ("id", "parent", "aspect", "statement", "if_true", "if_false", "test_kind", "rests_on", "source",
                      "status")
@@ -79,7 +80,7 @@ def read_inputs(inputs, campaign, tid):
         sys.exit(f"read_test: no plan for {tid} ({', '.join(map(str, plans))})")
     plan = json.loads(plan_file.read_text(encoding="utf-8"))
     kind = plan.get("kind")
-    folder = {"comparison": "comparison", "change": "judge"}.get(kind)
+    folder = RESULT_FOLDER.get(kind)
     if folder is None:
         sys.exit(f"read_test: {tid}'s plan is of kind {kind!r}: no result to read here (a pipeline plan is run by "
                  "run_brief after the operator's switch 3; an untestable one is an information request)")

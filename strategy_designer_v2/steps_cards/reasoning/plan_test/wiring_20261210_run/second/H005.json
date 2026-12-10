@@ -1,0 +1,44 @@
+{
+  "hypothesis": "H005",
+  "kind": "replay",
+  "replay": {
+    "part": "admission",
+    "portfolio": null,
+    "setting": {
+      "demotion_bar_last_days": 1096
+    },
+    "band_on": "demotion_bar_last_days",
+    "setting_kind": "length",
+    "chosen_on": [
+      "2022-01-01",
+      "2024-12-31"
+    ]
+  },
+  "rule": "Admission (step 6's bar, then the portfolio's rules) judges each strategy once, on its whole history, and never demotes it. The replay runs the admission's own code with one added bar: the step 6 bar is applied again to each strategy's results over its last N days before the decision day, and a strategy that fails it leaves; the portfolio rules then reweight the rest. The hypothesis puts that window at the from-2022 results. Decided on 2024-12-31, that is the last 1096 days.",
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The replay removes at least 3 strategies held today (count of admission decisions that differ from today's run, counting held strategies that leave at the central setting of 1096 days), AND the replay's verdict is 'helps'. 'Helps' means the return at the accepted fall is higher than today's portfolio at every setting of the band (731, 1096, 1644 days), on all years and on the days judged, from 2025-01-01.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "The replay removes no held strategy at the central setting (verdict 'no change'), OR the replay's verdict is 'does not help'.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The replay removes 1 or 2 held strategies at the central setting AND the replay's verdict is 'helps'.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the hypothesis from its alternative is the decision a demotion bar would make: how many held strategies it removes, and whether the portfolio it leaves earns more at the accepted fall on years not used to remove them. A comparison of the strategies' from-2022 against before-2022 results would show their edge faded, but not what the admission would decide or what the portfolio would gain. A 'remove' change of the four named strategies cannot test it either: they were named from their post-2021 results, so it would choose and judge on the same years. Only a replay of the admission can do it: the bar decides on 2022-01-01 to 2024-12-31 and the portfolio is judged from 2025-01-01, through the 2025-2026 fall. The window is read as a length, so the judge reads its band (731, 1096, 1644 days), not one setting (P5). The judge decides on the return at the accepted fall, not on Calmar as the author's if_true has it; Calmar is shown only.",
+  "cost": 0.1675,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "ad00b5e81d3c",
+    "seconds": 24.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}
