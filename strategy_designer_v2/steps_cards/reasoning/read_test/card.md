@@ -99,8 +99,8 @@ brief of 2026-12-09, needed by "each is new"), `hypothesis.md`, `trading_princip
   → `open` (the definition: no outcome met, open); more than 3 children → the first 3; `id`, `parent`, `source` and
   `status` written by code. Each fix prints one line on standard error.
 
-**Model:** `claude-opus-5-5` by default (`--model`). **Cost:** recorded per call in `cost`; about 0.2 to 0.5 USD a
-reading (measured on the exercise, `validation/reading.md`).
+**Model:** `claude-opus-5-5` by default (`--model`). **Cost:** recorded per call in `cost`; measured 0.08 to 0.12 USD and about 20 s a
+reading (18 calls of the exercise, `validation/reading.md`).
 
 **Prompt:** `helper/system_prompt.md`.
 
@@ -150,10 +150,26 @@ reading. A reader that keeps to the rule will say `open` with a child on the ent
 `rejected` strictly, and the reading says which happened. If it says `open`, that is the card's rule working, and the
 point goes to "Open" (should a baseline in the result be allowed to decide a verdict?).
 
-Status: see `validation/reading.md`.
+**Status: passed (2026-12-10), run 3 of prompt v3: 6 of 6 verdicts, 2 of 3 expected new hypotheses (H004's 3+-bar
+exception missed in all 3 runs); 1.90 USD for the 18 calls of 3 runs (`validation/reading.md`).** H004 came out
+`rejected` by outcome 2, not `open` as said before: the plan names reading (i) primary, and on it outcome 2's "or under
+5 points" holds (-3.5); the reading is the closer one.
 
 ## Open
-(filled from the exercise; points for the operator)
+(points for the operator; not ruled on)
+1. **The outcome's shape in a plan.** This step reads each outcome's `id`, `name`, `rule` and `means` when present
+   (the fixtures write them so), else its position. Proposed for `reasoning_cycle.md` (or plan_test's card): an
+   expected outcome is `{"id", "name", "rule", "means"}`, `means` saying whether it supports or rejects the statement
+   or neither. The verdict then traces to words written before the test.
+2. **A plan names its primary reading.** H004 was decided by which reading the plan called the test. Proposed for
+   `comparison.md`: when a specification has several splits, the expected outcomes say which reading the rule is
+   applied to.
+3. **A `reason` field for a child.** `hypothesis.md` has none; the reason is kept in the verdict file's
+   `new_hypotheses` (`{"id", "reason"}`). Proposed: add `reason` to `hypothesis.md` for `source: reading`.
+4. **A baseline added after the plan.** The rule here lets it feed the reading and the children, never the verdict.
+   Confirm, or say it may decide when the challenge accepts it.
+5. **The campaign's other hypotheses are pasted** (one line each), beyond the list given on 2026-12-09, so a child is
+   new. In the exercise all six fixtures were visible from the first case.
 
 ## What this step does not do
 It does not plan or run a test, challenge its own verdict, choose the next hypothesis, or change anything that trades.
