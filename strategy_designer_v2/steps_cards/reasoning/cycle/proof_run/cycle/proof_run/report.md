@@ -25,9 +25,9 @@ An aspect with no verdict is **not tested**: it is a next thing to test, never a
 |---|---|---|
 | market | 1 | tested (1 rejected) |
 | data drawn | 0 | not tested: no hypothesis yet; next: a hypothesis to write (diagnosis or reading) |
-| information | 0 | not tested: H005 untestable; next: the operator's decision (information request or pipeline brief) |
+| information | 0 | not tested: H005 untestable; next: the operator's decision (information request, pipeline brief or rule change) |
 | regime | 1 | tested (1 rejected) |
-| ideas | 0 | not tested: H006 awaiting the pipeline; next: the operator's decision (information request or pipeline brief) |
+| ideas | 0 | not tested: H006 awaiting the pipeline; next: the operator's decision (information request, pipeline brief or rule change) |
 | test | 0 | not tested: no hypothesis yet; next: a hypothesis to write (diagnosis or reading) |
 | judge | 1 | tested (1 supported) |
 | portfolio | 2 | tested (2 supported) |
@@ -48,6 +48,10 @@ Tested: 5 of 10 (market, regime, judge, portfolio, execution). Not tested: 5 (da
 ## The pipeline briefs waiting (the operator's switch 3)
 
 - H006 (ideas): Ideas off the textbook patterns, in falling markets, for the portfolio's weak box.
+
+## Rule changes proposed (the operator's: a change to how the workflow decides)
+
+None.
 
 ## The cost
 

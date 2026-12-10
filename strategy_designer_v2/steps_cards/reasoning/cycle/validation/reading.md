@@ -6,7 +6,7 @@ stops on the budget and resumes without calling a finished step again, reports (
 plans, and lists the aspects not tested. No model call, no backtest: the steps are stubs (`../helper/stubs/`) writing
 files in the contracts' shapes, each costing what the fixture says.
 
-## The tests (`../helper/test_cycle.py`): 9 passed
+## The tests (`../helper/test_cycle.py`): 11 passed (9 at the build; 2 added for the `rule` plan kind, 2026-12-10)
 | Item of "Done when" | Test | Result |
 |---|---|---|
 | 1. untested aspect first | `test_choose_untested_aspect_first` | passed: the `information` pipeline (0 verdicts) before the `market` comparison (1 verdict) |
@@ -16,6 +16,7 @@ files in the contracts' shapes, each costing what the fixture says.
 | 3. budget, then resume | `test_budget_and_resume` | passed: budget 0.35 USD stops before challenge H001 after 4 calls (0.40 USD); rerun at 10 USD: 21 calls in all, each (step, test) once, the stopped turn finished first |
 | 4. pipeline, untestable | `test_pipeline_and_untestable` | passed: only plan_test was called for both; statuses "awaiting the pipeline" and "untestable"; brief and request in the report |
 | 5. aspects not tested | `test_report_aspects` | passed: "Tested: 2 of 10"; the 8 others "not tested" with why; "dead end" absent |
+| (rule plan) | `test_choose_rule_costs_as_pipeline`, `test_rule_plan_awaits_the_operator` | passed: `change` before `rule`; `rule` and `pipeline` equal (the oldest first); a rule plan is not run, the hypothesis "awaiting the operator", listed under "Rule changes proposed" |
 | (failures) | `test_failure_stops` | passed: a failing judge stops with exit 1; on resume it is called again, plan_test not |
 | (command line) | `test_command_line` | passed: `--steps`, `--root`; bad campaign, budget 0, turns 0 refused |
 

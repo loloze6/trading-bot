@@ -52,6 +52,15 @@ def test_choose_cheapest_kind_then_oldest():
     assert C.choose(reg) is None
 
 
+def test_choose_rule_costs_as_pipeline():
+    reg = {e["id"]: e for e in [entry(1, "judge", "pipeline"), entry(2, "judge", "rule"), entry(3, "judge", "change")]}
+    assert C.choose(reg)["id"] == "H003"                                 # change before rule and pipeline
+    del reg["H003"]
+    assert C.choose(reg)["id"] == "H001"                                 # rule and pipeline equal: the oldest
+    del reg["H001"]
+    assert C.choose(reg)["id"] == "H002"
+
+
 def test_choose_reopened_comes_back_with_its_redo(tmp_path):
     redo = {"kind": "change", "change": {"kind": "remove", "portfolio": None, "strategies": ["018-05"],
                                          "modifier": None, "candidate": None}, "expected": ["helps on all years"]}
@@ -110,6 +119,20 @@ def test_budget_and_resume(tmp_path):
     index = (camp.dir / "INDEX.md").read_text()
     assert C.Cycle(camp).finished_turns() == 5
     assert "| 1 | H001 | market | comparison | supported, keep | 0.40 |" in index   # the turn's USD across both calls
+
+
+# 4b. A rule plan is the operator's: reported, not run
+def test_rule_plan_awaits_the_operator(tmp_path):
+    camp = campaign(tmp_path, {"diagnosis": [hyp(1, "judge", "rule"), hyp(2, "market", "comparison")]})
+    reason, _ = C.Cycle(camp).run()
+    assert reason == "no open hypothesis remains"
+    assert calls(tmp_path) == ["diagnosis t", "plan_test H002", "comparison H002", "read_test H002",
+                               "challenge H002", "plan_test H001"]
+    assert camp.register()["H001"]["status"] == "awaiting the operator"
+    report = (camp.dir / "report.md").read_text()
+    assert "## Rule changes proposed" in report and "- H001 (judge): a rule change for H001" in report
+    assert "| judge | 0 | not tested: H001 awaiting the operator;" in report
+    assert "| 1 | H002 |" in (camp.dir / "INDEX.md").read_text() and "| 2 | H001 | judge | rule | awaiting the operator |" in (camp.dir / "INDEX.md").read_text()
 
 
 # 4. A pipeline plan and an untestable plan are reported, not run
