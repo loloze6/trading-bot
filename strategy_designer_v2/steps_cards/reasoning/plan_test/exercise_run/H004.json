@@ -6,12 +6,12 @@
     "portfolio": null,
     "measure": "best_gain",
     "split": [
-      "period",
       "strategy"
     ],
     "filter": {
       "coins": "all",
-      "sides": "all"
+      "sides": "all",
+      "period": "from"
     },
     "baseline": "random_entry",
     "parts": "all",
@@ -22,26 +22,26 @@
   "expected": [
     {
       "id": "E1",
-      "rule": "In the cell period = from 2022-01-01, more than half of the held strategies have a mean best_gain above their random_entry baseline's mean best_gain, and the two-sided sign test across strategies gives p under 0.05",
+      "rule": "From the period split (trades from 2022-01-01), across the held strategies with trades in that part: the number whose mean best_gain is higher than their random_entry baseline's is more than half of them, and the two-sided sign test gives p under 0.05",
       "verdict": "supported"
     },
     {
       "id": "E2",
-      "rule": "In the cell period = from 2022-01-01, at most half of the held strategies have a mean best_gain above their random_entry baseline's mean best_gain (any p value)",
+      "rule": "From the period split (trades from 2022-01-01), across the held strategies with trades in that part: the number whose mean best_gain is higher than their random_entry baseline's is half of them or fewer, whatever the p value",
       "verdict": "rejected"
     },
     {
       "id": "E3",
-      "rule": "In the cell period = from 2022-01-01, more than half of the held strategies have a mean best_gain above their random_entry baseline's mean best_gain, but the two-sided sign test across strategies gives p at or above 0.05",
+      "rule": "From the period split (trades from 2022-01-01), across the held strategies with trades in that part: the number whose mean best_gain is higher than their random_entry baseline's is more than half of them, and the two-sided sign test gives p of 0.05 or more",
       "verdict": "open"
     }
   ],
-  "why": "The quantity that separates the two sides is the best gain that trades reach from 2022, compared with a random entry on the same coin, side, window and bars held. If_true says it is still higher. If_false says it is no higher, so the entry is what lost its edge. Since the claim is shared across strategies, each strategy counts as one case and the sign test runs across strategies, not across days or trades. This needs only existing trade records, so it is the cheapest test. The pre-2022 cell is shown only as context. If the result is E1, one further comparison would settle the hypothesis's second half: measure kept, baseline other_part at 2022-01-01, split by market and strategy, sign_across, to check whether the share kept fell, mostly in down markets.",
-  "cost": 0.1242,
+  "why": "The hypothesis and its alternative agree that something lost its edge from 2022. They disagree on one point: whether the trades' best gain from 2022 still beats a random entry on the same coin, side, window and bars held. This comparison measures exactly that, strategy by strategy, because the claim is about the strategies and so the strategies are the independent cases. It reads existing trades only, so it is the cheapest test that separates the two. If E1 holds, the second half of if_true (the kept share fell from 2022, mostly in falling markets) still has to be settled by a second comparison: trades, measure kept, baseline other_part at 2022-01-01, split by strategy and market, sign_across.",
+  "cost": 0.1269,
   "call": {
     "model": "claude-opus-5-5",
-    "prompt_sha": "68918b3c76cc",
-    "seconds": 12.3,
+    "prompt_sha": "b92e73a7ed11",
+    "seconds": 12.2,
     "attempts": 1,
     "fixed": []
   }

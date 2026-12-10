@@ -15,11 +15,16 @@ principles every conclusion must respect.
    explanation that neither `if_true` nor `if_false` names.
 2. **Choose the cheapest kind of test that can measure it.**
    - `comparison`: the existing records hold the quantity (strategies' daily returns, their trades, the coins'
-     prices). Always first when it can answer.
+     prices). Always first when it can answer. A test needing a measure, split or filter not in the comparison's
+     lists, or a step to rerun, is not a comparison.
    - `change`: the hypothesis says a modification of what the portfolio trades would make it better (add a strategy,
      remove one, or modify held strategies with one of the modifiers). The test is the judge's verdict on that change.
      Name the modifier and its setting; when the hypothesis states a setting, use it exactly, in the modifier's unit;
      otherwise its default setting. Never list several settings: the judge reads the setting's band itself.
+   - `rule`: the hypothesis blames how the workflow decides (an admission rule, step 5's or step 6's bar, the sizing,
+     the regime label), and the test is that decision rule changed and replayed on existing results, side by side with
+     today's. Say what the rule becomes and what to replay on which existing results; the expected outcomes are rules
+     on that side-by-side result.
    - `pipeline`: only when neither a comparison nor a change can test it, because it needs a new strategy or a new
      component that no modifier provides. Then write a brief: one theory about how the market behaves, its reason,
      and what would prove it wrong, in plain words, with no workflow words (no thresholds, settings, step names, fees).
@@ -70,7 +75,7 @@ For a comparison:
 ```
 {"kind": "comparison",
  "spec": {"subject": "portfolio|strategies|trades", "portfolio": null, "measure": "...", "split": ["...", "..."],
-          "filter": {"coins": "all|old", "sides": "all|long|short"}, "baseline": "none|holding|random_entry|other_part",
+          "filter": {"coins": "all|old", "sides": "all|long|short", "period": "all|before|from"}, "baseline": "none|holding|random_entry|other_part",
           "parts": "all" or {"choose": ["YYYY-MM-DD", "YYYY-MM-DD"], "judge": ["YYYY-MM-DD", "YYYY-MM-DD"]},
           "period_split": "YYYY-MM-DD", "test": "none|sign_across|difference", "seed": 0},
  "expected": [{"id": "E1", "rule": "...", "verdict": "supported"}, {"id": "E2", "rule": "...", "verdict": "rejected"}],
@@ -78,6 +83,7 @@ For a comparison:
 ```
 For a change: the same, with `"kind": "change"` and, in place of `spec`,
 `"change": {"kind": "add|modify|remove", "portfolio": null, "strategies": "all" or ["..."], "modifier": {"name": "...", "setting": number} or null, "candidate": null or "..."}`.
+For a rule: `"kind": "rule"` and `"rule": {"what": "the decision rule and how it changes", "replay": "what to replay on which existing results, side by side with today's rule"}`, with its expected outcomes and why.
 For a pipeline: `"kind": "pipeline"` and `"brief": {"theory": "...", "instruments": "...", "bar": "...", "period": "...", "side": "..."}`
 (only `theory` is required), with its expected outcomes and why.
 For an untestable hypothesis: `{"kind": "untestable", "request": {"kind": "one of the eight kinds of information", "coins": "...", "from": "YYYY-MM-DD", "to": "YYYY-MM-DD", "why": "what it would test"}, "expected": [], "why": "..."}`.

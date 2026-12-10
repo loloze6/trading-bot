@@ -19,7 +19,7 @@ sys.path.insert(0, str(COMMON))
 from lib import call, with_common, write_atomic  # noqa: E402  (common/lib.py)
 
 ATTEMPTS = 3
-KINDS = ("comparison", "change", "pipeline", "untestable")
+KINDS = ("comparison", "change", "rule", "pipeline", "untestable")
 VERDICTS = ("supported", "rejected", "open")
 BRIEF_KEYS = ("theory", "venue", "instruments", "bar", "period", "side")   # 01_brief/card.md, its closed list
 CATALOGUE = REASONING / "information" / "catalogue.md"                   # once reasoning/information/ is merged
@@ -48,9 +48,10 @@ def vocabulary(comparison=None, change=None, category=None):
     g = change if change is not None else (COMMON / "change.md").read_text()
     k = category if category is not None else (COMMON / "idea_category.md").read_text()
     v = {p: _ticks(_row(c, p)) for p in ("subject", "measure", "split", "baseline", "test")}
+    v["filter"] = {}
     for part in _row(c, "filter").split(";"):
         key, *vals = _ticks(part)
-        v[key] = vals
+        v["filter"][key] = vals
     v["change_kind"] = re.findall(r"^\|\s*\*\*(\w+)\*\*\s*\|", g.split("## The judge")[0], re.M)
     q1 = k.split("## Question 1")[1].split("## Question 2")[0]
     v["information"] = re.findall(r"^\|\s*\*\*([^*]+)\*\*\s*\|", q1, re.M)
@@ -117,8 +118,7 @@ def check_spec(s, v, fixed):
         raise ValueError(f"spec.split has {len(split)} dimensions; at most two")
     out["split"] = [fix(x, v["split"], "spec.split", fixed) for x in split]
     f = s.get("filter") or {}
-    out["filter"] = {"coins": fix(f.get("coins", "all"), v["coins"], "spec.filter.coins", fixed),
-                     "sides": fix(f.get("sides", "all"), v["sides"], "spec.filter.sides", fixed)}
+    out["filter"] = {k: fix(f.get(k, "all"), vals, f"spec.filter.{k}", fixed) for k, vals in v["filter"].items()}
     out["baseline"] = fix(s.get("baseline", "none"), v["baseline"], "spec.baseline", fixed)
     parts = s.get("parts", "all")
     if parts != "all":
@@ -127,7 +127,7 @@ def check_spec(s, v, fixed):
         parts = {k: [fix_date(d, f"spec.parts.{k}", fixed) for d in parts[k]] for k in ("choose", "judge")}
     out["parts"] = parts
     ps = s.get("period_split")
-    if ps is None and (out["baseline"] == "other_part" or "period" in out["split"]):
+    if ps is None and (out["baseline"] == "other_part" or "period" in out["split"] or out["filter"].get("period", "all") != "all"):
         ps = "2022-01-01"   # the README's default (common/data_use.md: the check half from 2022)
         fixed.append("spec.period_split: missing -> '2022-01-01' (the default)")
     out["period_split"] = fix_date(ps, "spec.period_split", fixed) if ps is not None else None
@@ -198,6 +198,11 @@ def check(answer, v, mods):
         plan["spec"] = check_spec(answer.get("spec"), v, fixed)
     elif kind == "change":
         plan["change"] = check_change(answer.get("change"), v, mods, fixed)
+    elif kind == "rule":
+        r = answer.get("rule")
+        if not isinstance(r, dict) or not str(r.get("what") or "").strip() or not str(r.get("replay") or "").strip():
+            raise ValueError("a rule plan writes {\"what\": the rule changed, \"replay\": what to replay on which existing results}")
+        plan["rule"] = {"what": r["what"].strip(), "replay": r["replay"].strip()}
     elif kind == "pipeline":
         b = answer.get("brief") or {}
         if isinstance(b, str):
