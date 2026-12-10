@@ -1,0 +1,429 @@
+{
+ "spec": {
+  "subject": "portfolio",
+  "portfolio": null,
+  "measure": "mean",
+  "split": [
+   "market_regime.trend",
+   "period"
+  ],
+  "filter": {
+   "coins": "all",
+   "sides": "all"
+  },
+  "baseline": "holding",
+  "parts": "all",
+  "period_split": "2022-01-01",
+  "test": "none",
+  "seed": 0,
+  "expected": [
+   {
+    "outcome": "reproduces MARKET_REGIME_CHECK_RUN.md (bps a day to 0.1, days exactly)",
+    "when": [
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "rising",
+       "period": "before"
+      },
+      "column": "measure",
+      "op": "within",
+      "value": [
+       0.001605,
+       0.001615
+      ]
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "rising",
+       "period": "from"
+      },
+      "column": "measure",
+      "op": "within",
+      "value": [
+       0.000375,
+       0.000385
+      ]
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "choppy",
+       "period": "before"
+      },
+      "column": "measure",
+      "op": "within",
+      "value": [
+       0.001135,
+       0.001145
+      ]
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "choppy",
+       "period": "from"
+      },
+      "column": "measure",
+      "op": "within",
+      "value": [
+       0.001885,
+       0.001895
+      ]
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "falling",
+       "period": "before"
+      },
+      "column": "measure",
+      "op": "within",
+      "value": [
+       0.000965,
+       0.000975
+      ]
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "falling",
+       "period": "from"
+      },
+      "column": "measure",
+      "op": "within",
+      "value": [
+       0.000385,
+       0.000395
+      ]
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "rising",
+       "period": "before"
+      },
+      "column": "days",
+      "op": "==",
+      "value": 1465
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "rising",
+       "period": "from"
+      },
+      "column": "days",
+      "op": "==",
+      "value": 482
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "choppy",
+       "period": "before"
+      },
+      "column": "days",
+      "op": "==",
+      "value": 264
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "choppy",
+       "period": "from"
+      },
+      "column": "days",
+      "op": "==",
+      "value": 327
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "falling",
+       "period": "before"
+      },
+      "column": "days",
+      "op": "==",
+      "value": 445
+     },
+     {
+      "in": "rows",
+      "where": {
+       "market_regime.trend": "falling",
+       "period": "from"
+      },
+      "column": "days",
+      "op": "==",
+      "value": 881
+     }
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "all": {
+   "rows": [
+    {
+     "market_regime.trend": "choppy",
+     "period": "before",
+     "member": "portfolio",
+     "days": 264,
+     "episodes": 14,
+     "baseline_days": 264,
+     "measure": 0.00114251,
+     "baseline": 0.00304412,
+     "difference": -0.00190162,
+     "members": 1
+    },
+    {
+     "market_regime.trend": "choppy",
+     "period": "from",
+     "member": "portfolio",
+     "days": 327,
+     "episodes": 15,
+     "baseline_days": 327,
+     "measure": 0.00189048,
+     "baseline": 0.001576,
+     "difference": 0.00031448,
+     "members": 1
+    },
+    {
+     "market_regime.trend": "falling",
+     "period": "before",
+     "member": "portfolio",
+     "days": 445,
+     "episodes": 8,
+     "baseline_days": 445,
+     "measure": 0.00096997,
+     "baseline": 0.00131365,
+     "difference": -0.00034368,
+     "members": 1
+    },
+    {
+     "market_regime.trend": "falling",
+     "period": "from",
+     "member": "portfolio",
+     "days": 881,
+     "episodes": 14,
+     "baseline_days": 881,
+     "measure": 0.00039048,
+     "baseline": -5.15e-05,
+     "difference": 0.00044198,
+     "members": 1
+    },
+    {
+     "market_regime.trend": "rising",
+     "period": "before",
+     "member": "portfolio",
+     "days": 1465,
+     "episodes": 17,
+     "baseline_days": 1465,
+     "measure": 0.00160956,
+     "baseline": 0.00529591,
+     "difference": -0.00368635,
+     "members": 1
+    },
+    {
+     "market_regime.trend": "rising",
+     "period": "from",
+     "member": "portfolio",
+     "days": 482,
+     "episodes": 11,
+     "baseline_days": 482,
+     "measure": 0.00037547,
+     "baseline": -0.00058343,
+     "difference": 0.00095891,
+     "members": 1
+    }
+   ],
+   "tests": []
+  }
+ },
+ "expected": [
+  {
+   "outcome": "reproduces MARKET_REGIME_CHECK_RUN.md (bps a day to 0.1, days exactly)",
+   "met": true,
+   "conditions": [
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "rising",
+      "period": "before"
+     },
+     "column": "measure",
+     "op": "within",
+     "value": [
+      0.001605,
+      0.001615
+     ],
+     "actual": 0.00160956,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "rising",
+      "period": "from"
+     },
+     "column": "measure",
+     "op": "within",
+     "value": [
+      0.000375,
+      0.000385
+     ],
+     "actual": 0.00037547,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "choppy",
+      "period": "before"
+     },
+     "column": "measure",
+     "op": "within",
+     "value": [
+      0.001135,
+      0.001145
+     ],
+     "actual": 0.00114251,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "choppy",
+      "period": "from"
+     },
+     "column": "measure",
+     "op": "within",
+     "value": [
+      0.001885,
+      0.001895
+     ],
+     "actual": 0.00189048,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "falling",
+      "period": "before"
+     },
+     "column": "measure",
+     "op": "within",
+     "value": [
+      0.000965,
+      0.000975
+     ],
+     "actual": 0.00096997,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "falling",
+      "period": "from"
+     },
+     "column": "measure",
+     "op": "within",
+     "value": [
+      0.000385,
+      0.000395
+     ],
+     "actual": 0.00039048,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "rising",
+      "period": "before"
+     },
+     "column": "days",
+     "op": "==",
+     "value": 1465,
+     "actual": 1465,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "rising",
+      "period": "from"
+     },
+     "column": "days",
+     "op": "==",
+     "value": 482,
+     "actual": 482,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "choppy",
+      "period": "before"
+     },
+     "column": "days",
+     "op": "==",
+     "value": 264,
+     "actual": 264,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "choppy",
+      "period": "from"
+     },
+     "column": "days",
+     "op": "==",
+     "value": 327,
+     "actual": 327,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "falling",
+      "period": "before"
+     },
+     "column": "days",
+     "op": "==",
+     "value": 445,
+     "actual": 445,
+     "rows_matched": 1,
+     "met": true
+    },
+    {
+     "in": "rows",
+     "where": {
+      "market_regime.trend": "falling",
+      "period": "from"
+     },
+     "column": "days",
+     "op": "==",
+     "value": 881,
+     "actual": 881,
+     "rows_matched": 1,
+     "met": true
+    }
+   ]
+  }
+ ],
+ "checks": {
+  "parts_sum_vs_book_daily": 0.0
+ }
+}

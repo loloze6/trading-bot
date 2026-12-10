@@ -1,7 +1,7 @@
 # comparison: the proof's reading (2026-12-10, night build of topic 72)
 
 Specifications: `specs/P1..P4.json`, written and committed (44a512f) before any proof ran, with the card's "Done when".
-Results: `results/P1..P4.json` (each the function's whole output). Venv: `trading-bot/requirements.txt` (pandas 2.3.3).
+Results: `proof/P1..P4.json` (each the function's whole output). Venv: `trading-bot/requirements.txt` (pandas 2.3.3).
 Data: the live portfolio `trading-bot/portfolios/v8_24coins/portfolio.json` (15 strategies, 24 coins, 3,864 days
 2016-01-02 to 2026-08-31, 538 USD, after measured costs). Every result's check: the strategies' parts sum to
 `Book.daily()` exactly (largest difference 0.0).

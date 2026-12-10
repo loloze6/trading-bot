@@ -89,7 +89,7 @@ stated parts of the history, with its expected outcomes written before it is rea
 reasoning/comparison/
   card.md                      this card
   helper/compare.py            the function; helper/test_compare.py its tests (hand-made records, seconds)
-  validation/specs/P1..P4.json the proof's specifications; validation/results/ their results; validation/reading.md
+  validation/specs/P1..P4.json the proof's specifications; validation/proof/ their results; validation/reading.md
   <campaign>_run/H001.json     a campaign's results, one per hypothesis (written by the cycle, ../README.md)
 ```
 
