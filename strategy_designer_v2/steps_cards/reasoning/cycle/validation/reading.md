@@ -35,6 +35,8 @@ python3 reasoning/cycle/helper/cycle.py --campaign proof --python VENV --budget 
 | second run: turns H001, H002, H003, H005 (untestable), H004, H007, H006 (pipeline: `ideas` has no verdict, so before H004.2), H004.2 | the same 8 turns, in that order (`proof_run/cycle/proof_run/INDEX.md`) |
 | 26 calls, 2.60 USD, none repeated | 26 calls, 2.60 USD, 0 repeated (`calls.log`) |
 | tested 5 of 10 aspects; not tested: data drawn, information (untestable), ideas (awaiting the pipeline), test, sizing | the same (`report.md`) |
+Rerun from an empty folder (after the stubs were renamed `*_stub.py`, so pytest does not collect `plan_test.py` and
+`read_test.py` as tests): the same files, the journal's `at` and `seconds` apart.
 The journal has 31 lines: 26 calls, 1 redo copied, 2 "not run", 2 stops. The logs are empty files (the stubs print
 nothing).
 
