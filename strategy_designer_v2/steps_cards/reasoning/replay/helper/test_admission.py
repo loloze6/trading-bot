@@ -1,0 +1,84 @@
+"""The part `admission` (parts/admission.py): its rules on small inputs (no record), and today reproduced on the live
+file's held strategies (the records on this machine; skipped without them)."""
+import json, sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "parts"))
+import admission as ad  # noqa: E402
+
+
+def test_same_reads_the_weights_as_a_file_shows_them():
+    assert ad.same({"a": 1 / 3, "b": 0.2}, {"a": 0.3333, "b": 0.2})
+    assert not ad.same({"a": 1 / 3}, {"a": 0.3333, "b": 0.2})
+    assert ad.differences({"a": 0.25}, {"a": 0.2}) == [{"strategy": "a", "today_rules": 0.25, "live_file": 0.2}]
+
+
+def test_a_threshold_is_set_for_the_call_then_given_back():
+    old = ad.cb.LOSING_T
+    with ad.constants(LOSING_T=-1.75, other=3):
+        assert ad.cb.LOSING_T == -1.75
+    assert ad.cb.LOSING_T == old
+
+
+def test_rule_4_on_other_days_uses_combines_measure_and_bars(monkeypatch):
+    days = pd.date_range("2020-01-01", periods=400)
+    ix = lambda c: pd.MultiIndex.from_product([days, [c]], names=["day", "coin"])
+    x = np.sin(np.arange(400.0))
+    frames = {"a": pd.DataFrame({"ret": x, "regime": "rising calm"}, index=ix("BTCUSD")),
+              "b": pd.DataFrame({"ret": 2 * x, "regime": "falling calm"}, index=ix("BTCUSD"))}
+    monkeypatch.setattr(ad.cb, "coin_day_regimes", lambda r, records="", data=None: frames[r])
+    rows = {"a": "a", "b": "b"}
+    pairs = []
+    # every day kept: 400 days, correlation 1, every regime kept (the boxes' regimes no longer filter)
+    assert ad.related_on_days(rows, days, pairs)("a", "b", {"rising calm"})
+    assert pairs[0]["days"] == 400 and pairs[0]["correlation"] == 1.0
+    # fewer days than MIN_DAYS: not comparable, so not the same bet (combine's own bar)
+    pairs = []
+    assert not ad.related_on_days(rows, days[:100], pairs)("a", "b", {"rising calm"})
+    assert pairs[0]["days"] == 100
+
+
+def test_step6_record_cuts_days_and_trades(tmp_path, monkeypatch):
+    rec = tmp_path / "rec"
+    rec.mkdir()
+    pd.DataFrame({"coin": "BTCUSD", "window": "w1", "timestamp": [f"2021-12-{d:02d}" for d in range(28, 32)] + ["2022-01-01"],
+                  "close": 1.0, "forecast": 0.0, "position": 1.0, "value": [1, 1.1, 1.2, 1.3, 1.4]}).to_csv(rec / "chart_bars.csv.gz", index=False)
+    pd.DataFrame({"coin": "BTCUSD", "window": "w1", "entry_time": ["2021-12-28", "2021-12-30"], "exit_time": ["2021-12-29T00:00:00", "2022-01-01T00:00:00"],
+                  "direction": "LONG", "entry_price": 1, "exit_price": 1, "realized_return": 0}).to_csv(rec / "chart_trades.csv.gz", index=False)
+    monkeypatch.setattr(ad.up, "record_dir", lambda r, records="common": rec)
+    monkeypatch.setattr(ad.R, "with_columns", lambda g, coin, record, data=None: g.assign(regime_trend="rising", regime_agitation="calm"))
+    monkeypatch.setattr(ad.cp, "idea_regime", lambda record: None)
+    out = tmp_path / "out"
+    assert ad.step6_record({}, out, None, "2021-12-31") is None
+    b = pd.read_csv(out / "BTCUSD" / "w1" / "bars.csv.gz")
+    assert list(b.timestamp) == ["2021-12-28", "2021-12-29", "2021-12-30", "2021-12-31"]
+    assert list(b.columns[:4]) == ["timestamp", "close", "postRebalance_total_value", "postRebalance_current_allocation"]
+    import gzip
+    with gzip.open(out / "BTCUSD" / "w1" / "trades.json.gz", "rt") as f:
+        assert json.load(f) == [{"exit_time": "2021-12-29T00:00:00"}]
+    assert ad.step6_record({}, tmp_path / "none", "2023-01-01", None) is False
+
+
+def _records_here():
+    try:
+        live, version = ad.live_weights({})
+        rows = {r["key"]: r for r in json.loads((ad.cb.REG / "books.json").read_text())}
+        return all(k in rows and ad.up.has_common_record(rows[k]) for k in live)
+    except (FileNotFoundError, KeyError):
+        return False
+
+
+@pytest.mark.skipif(not _records_here(), reason="the held strategies' common records are not on this machine")
+def test_today_reproduced_on_the_held_strategies():
+    """Card rule 2: at today's setting, the rules give the live file's strategies and weights (held only)."""
+    live, _ = ad.live_weights({})
+    rows = {r["key"]: r for r in json.loads((ad.cb.REG / "books.json").read_text())}
+    keys = list(live)
+    cells = ad.up.cells(rows, keys)
+    w, log, _ = ad.decide({}, {}, keys, rows, cells, {})
+    assert ad.same(w, live), ad.differences(w, live)
