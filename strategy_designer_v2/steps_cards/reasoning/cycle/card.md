@@ -1,0 +1,152 @@
+# Function card: cycle (the reasoning layer, topic 72; notion D, `../../common/reasoning_cycle.md`)
+
+A function card, not a step card (`../../orchestration/README.md`): no model of its own, so no prompt, no model
+variants. It has what a function needs: its turn, its rule of choice, its stops, its state, its visibility.
+
+## Business objective, one question
+**What should we test next to explain and fix where the portfolio is weak, and what did each test teach us?**
+(The question of `common/reasoning_cycle.md`.) The cycle answers it by running a campaign: one diagnosis, then turns,
+each on the open hypothesis the rule chooses, until a stop.
+
+## Input and output
+- **Input:** a campaign name `C`, the pinned venv, optionally a portfolio file (default: the live portfolio,
+  `trading-bot/portfolios/v8_24coins/portfolio.json`), a budget in USD, a number of turns.
+- **Output** (`reasoning/cycle/C_run/`): the register `hypotheses.json`, the journal `journal.jsonl`, the report
+  `report.md`, the index `INDEX.md`. The steps' own files stay in their folders (`../README.md`).
+
+## What a campaign is
+**A campaign is one diagnosis of a portfolio version, then a sequence of turns; each turn takes the open hypothesis the
+rule chooses, has its test planned with expected outcomes, runs it, has the verdict read and challenged, and adds what
+it learned to the register.** The cycle chooses and calls; the steps judge. Its state is the steps' files: nothing is
+kept anywhere else, so a campaign stopped for any reason resumes.
+
+## A test of a hypothesis (the word the turn needs)
+A hypothesis can be tested more than once (its challenge reopened it, or its verdict was `open`). **Test 1 of `H001`
+has the id `H001`; test k has the id `H001.k`.** Every file of a test is named by the test id, in the step's folder
+(`plan_test/C_run/H001.2.json`, `comparison/C_run/H001.2.json`, ...). The plan of test k (k ≥ 2) is the redo the
+challenge of test k-1 named, copied by the cycle to `cycle/C_run/plans/H001.k.json`; with no redo named, `plan_test`
+writes it. (A proposal to the contracts: "Open" below.)
+
+## The start
+The diagnosis, once per campaign: `diagnose.py --campaign C [--portfolio P]`, skipped when
+`diagnosis/C_run/hypotheses/` exists.
+
+## One turn
+1. **Rebuild the register** `hypotheses.json` from the steps' files: every hypothesis of
+   `diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/`, its tests, its status by the rule below.
+2. **Choose** one open hypothesis by the rule of `reasoning_cycle.md`: the aspect with the fewest verdicts in the
+   campaign (an untested aspect first), then the cheapest test kind (`comparison`, `change`, `pipeline`; for a
+   reopened hypothesis, its redo's kind), then the oldest id.
+3. **Plan:** its current test's plan: the redo (copied), else `plan_test.py --campaign C --hypothesis T`.
+4. **Run:** kind `comparison` → `compare.py SPEC --out comparison/C_run/T.json`; `change` →
+   `judge.py CHANGE --out judge/C_run/T.json` (SPEC and CHANGE: the plan's `spec` or `change`, written to
+   `cycle/C_run/inputs/T.json`). Kind `pipeline`: not run before the operator's switch 3; the hypothesis waits
+   ("awaiting the pipeline") and its brief goes to the report; the turn ends. Kind `untestable`: not run; the
+   hypothesis is untestable, its information request goes to the report; the turn ends.
+5. **Read:** `read_test.py --campaign C --hypothesis T`.
+6. **Challenge:** `challenge.py --campaign C --hypothesis T`.
+
+## The status of a hypothesis (rebuilt every turn, never edited by hand)
+From its latest test:
+| Latest test | Status |
+|---|---|
+| none | `open` (or the status its file states, e.g. `untestable`) |
+| a plan of kind `untestable` | `untestable` |
+| a plan of kind `pipeline` | `awaiting the pipeline` |
+| a challenge `reopen` | `open`, with its redo |
+| a challenge `keep` | the verdict (`supported`, `rejected`, `open`) |
+| a plan or a verdict, no challenge yet (a turn stopped midway) | `open`: the next turn finishes that test |
+A test whose challenge is written is finished; an open hypothesis whose latest test is finished gets a new test.
+
+## Stopping
+- **`--budget USD`:** the campaign's spend (the sum of the journal's USD) is checked before each step call; at or over
+  the budget, the cycle stops and says so. The step that crosses it finishes (as the loop does).
+- **`--turns N`:** the campaign's finished turns (the lines of `INDEX.md`) reach N.
+- **No open hypothesis** remains.
+- The operator stops it at any time. Nothing is lost: a step whose output exists is not called again.
+No default limit.
+
+## Failures
+A step whose helper fails (exit code not 0) or writes nothing: the cycle writes the journal line with the exit code
+and stops, saying which step and test. A refused model call (`common/lib.py`, `SERVICE_REFUSED`) stops it the same way;
+the step is called again when the campaign is resumed. No retry.
+
+## Visibility
+- **The journal** (`journal.jsonl`): one line per step call: `at`, `turn`, `step`, `hypothesis` (the test id),
+  `action` (`called`, `called: its helper failed (exit N)`, `copied: the challenge's redo`, `not run: ...`),
+  `usd` (the step file's `cost`), `seconds`, `outputs`, `log` (the helper's output, `logs/<test>/<step>.txt`).
+  One line for each stop (`step: "stop"`, its reason).
+- **The index** (`INDEX.md`): one line per finished turn: the turn, the test, the aspect, the kind, what happened
+  (the verdict and the challenge's decision, or "awaiting the pipeline", "untestable"), the turn's USD.
+- **The report** (`report.md`, rewritten at each stop): every hypothesis with its aspect, status, verdicts and one
+  line; the aspects tested and not tested (with why: no hypothesis, untestable, awaiting the pipeline, open); the
+  information requests; the changes the judge found helpful; the pipeline briefs waiting; the cost by step.
+  **An untested aspect is never reported as a dead end** (CLAUDE.md): it is listed as "not tested", with the next
+  thing to do.
+
+## Storage
+```
+reasoning/cycle/
+  card.md                         this card
+  helper/cycle.py                 the function
+  helper/test_cycle.py            its tests
+  helper/stubs/                   tiny step scripts writing fixture files in the contracts' shapes (the proof)
+  validation/reading.md           the proof's reading
+  proof_run/                      the proof's campaign (stubs): its steps' folders and its cycle/proof_run/
+  <C>_run/                        a campaign: hypotheses.json, journal.jsonl, report.md, INDEX.md,
+                                  plans/ (copied redos), inputs/ (specs and changes given to the code steps), logs/
+```
+
+## How to call it
+```
+python3 reasoning/cycle/helper/cycle.py --campaign C --python VENV [--portfolio P] [--budget USD] [--turns N]
+```
+- The environment (`common/pinned_environment.md`): started with another Python and `--python VENV`, it starts again
+  on the venv; every step is started with the venv.
+- **For the proof only:** `--steps FILE` (a JSON map `{step: script}` replacing the steps' scripts: `diagnosis`,
+  `plan_test`, `comparison`, `judge`, `read_test`, `challenge`; the scripts get the contracts' arguments) and
+  `--root DIR` (the folder holding the steps' folders, default `reasoning/`; given to the step scripts as the
+  environment variable `REASONING_ROOT`). The real steps ignore both.
+
+## Checks in code
+Refused before any call: a campaign name with a `/` or ending in `_run` (the folder adds it); a budget or a number of
+turns that is not positive.
+
+## Done when (expected results, written before the proof ran)
+The proof uses stubs (`helper/stubs/`): no model call, no backtest. Each item names the test that checks it.
+1. **The choose rule** on a hand-made register (`test_choose_*`):
+   - an aspect with no verdict comes before an aspect with one, even when its test is dearer;
+   - between equal aspects, `comparison` before `change` before `pipeline`;
+   - between equal aspects and kinds, the lower id;
+   - a hypothesis whose challenge said `reopen` is open again and its next test's plan is the redo (kind, spec,
+     expected outcomes), copied, not planned again.
+2. **A campaign of 4 turns** (`test_campaign_four_turns`): the diagnosis once, then per turn the steps in the order
+   plan_test, run (compare or judge by the plan's kind), read_test, challenge; the stubs' call log shows exactly that
+   order; the register, the journal (one line per call), the report and the index (4 lines) are written.
+3. **The budget** (`test_budget_and_resume`): with each step costing 0.10 USD (the diagnosis 0.10) and a budget of
+   0.35 USD, the cycle stops after the 4th call (diagnosis, plan_test, compare, read_test: 0.40 USD; the call that
+   crossed it finished); the journal ends with the stop and its reason. Rerun with a budget of 10 USD: no finished
+   step is called again (the stubs' call log has each (step, test) once), and the campaign goes on to its end.
+4. **Not run** (`test_pipeline_and_untestable`): a `pipeline` plan and an `untestable` plan call no compare, judge,
+   read_test or challenge; the first hypothesis is "awaiting the pipeline" with its brief in the report, the second
+   `untestable` with its information request in the report.
+5. **The aspects not tested** (`test_report_aspects`): the report lists the aspects with a verdict as tested and every
+   other aspect of the fixed list of ten as not tested, with why, and the words "dead end" appear nowhere in it.
+And the proof's campaign (`proof_run/`, read in `validation/reading.md`) runs the stubs end to end on the 2026-12-09
+style hypotheses and is read against items 2 to 5.
+
+Status: **to run** (written before the proof).
+
+## Open (for the designer and the operator)
+- **The test id `H.k`** (a hypothesis tested again): the contracts name files by hypothesis only. Proposed: the agent
+  steps `read_test` and `challenge` (and `plan_test`, for a test with no redo) accept `--hypothesis H001.2`, read the
+  plan from `plan_test/C_run/H001.2.json` or `cycle/C_run/plans/H001.2.json`, and write `H001.2.json`.
+- **An `untestable` plan:** the contract's plan kinds are `comparison|change|pipeline`. Proposed: `plan_test` writes
+  kind `untestable` with `"information_request"` (`information.md`: the kind, the coins, the history, the hypothesis).
+- **The judge's helpful changes** are read as the judge file's `"verdict": "helps"` (`change.md` names the verdict,
+  not its key).
+- **Hypotheses from the operator** (`source: operator`): no folder in the contracts; proposed
+  `reasoning/cycle/C_run/operator/H0xx.json`, read into the register like the others (not built).
+
+## What this function does not do
+It does not judge a verdict, write a hypothesis, run a pipeline brief, or change anything that trades.
