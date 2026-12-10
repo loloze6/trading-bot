@@ -43,3 +43,9 @@ Nothing in `orchestration/`, `trading-bot/`, `common/`, `reasoning/` is changed.
 | E3-5 | **Judge, prior:** E3 is higher on all years (its weights read 2016-2021, which are 6 of the 10 years) and **not higher from 2022** (return at the accepted fall) | B-like: a fit; the verdict "does not help" |
 | E3-5' | (the alternative) higher on both | the gain read on the past carries; said, not explained away |
 | E3-6 | The variant (smallest share over all boxes) puts at least 2 of the 16 at 0 | it acts as an admission bar, not a weight |
+
+## Addendum (the designer's request of 18:02 UTC, written after the main run, before this period is measured)
+Also judged on 2016-01-01 to 2021-12-31 alone (the period E3 chooses on), the same numbers, same frame (size set on all
+years as `judge.evaluate` does). **Expected E3-7:** E3 above today on 2016-2021 (return at the accepted fall and
+Calmar). It reads its gains there, so this is in-sample. If it is not above even there, then reading the gain per day
+held does not by itself raise the Calmar where it is read.
