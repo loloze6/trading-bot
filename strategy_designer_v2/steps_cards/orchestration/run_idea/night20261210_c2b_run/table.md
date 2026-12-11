@@ -26,23 +26,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 122-02.d2_burst-ending-a-long-leg | 122-02_concentrated-fall-share-rebound | plan | mismatch | not profitable enough (failed: Calmar) | - | 7.g: no ideas: Across about 40 groupings on only 79 five-day cases (42 days), no pattern stands out beyond chance. The best readings (F2, F3, F4) are hump-shaped, too thin, or already held on the regime map, so no graded new idea is supported in falling agitated markets for longs. | 0.95 | 14.3 |
 | 036-01.g1.b1_scaled-fall-rebound-more-coins | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | confirmed (+2.32) | profitable enough | - | 7.g: no ideas: In falling agitated markets the explore half shows no pattern beyond the tested idea that stands out from chance. The only gradings seen are the idea's own forecast grading (F3) or effects too thin to count among the ~40 angles looked at (F4, F5), and the regime's drift accounts for the multi-day rise (F1, F2). | 0.86 | 39.1 |
 | 036-02.g1_agitated-fall-next-day-rebound | 036-02_agitated-scaled-fall-delayed-rebound | plan | no effect (-0.22) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 036-02.g1.c1_agitated-fall-two-day-rebound; 7.g: 036-02.g1.g1_agitated-two-day-fall-rebound, 036-02.g1.g2_swing-sized-fall-next-day | 1.12 | 14.6 |
+| 040-01.g1_falling-agitated-fall-rebound | 040-01_agitated-fall-size-next-day-rebound | plan | no effect (+0.74) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 040-01.g1.c1_big-fall-two-day-rebound, 040-01.g1.c2_absolute-scaled-fall-rebound; 7.g: 040-01.g1.g1_agitated-fall-two-day-rebound | 1.27 | 15.2 |
+| 040-02.g1_falling-agitated-fall-rebound | 040-02_agitated-daily-rise-next-day-giveback | plan | no effect (+0.09) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 040-02.g1.c1_swing-scaled-fall-next-day-rebound; 7.g: 040-02.g1.g1_falling-agitated-outsized-fall-rebound | 1.07 | 14.4 |
+| 041-01.g1_falling-agitated-fall-rebound | 041-01_agitated-scaled-rise-next-day-continues | plan | no effect (-0.22) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 041-01.g1.c1_scaled-fall-three-day-rebound, 041-01.g1.c2_fall-closing-at-low-rebounds; 7.g: no ideas: Across about 40 tables, no pattern stood out beyond what the number of looks would produce by chance, and none was graded. The tables covered the scaled one-, five- and twenty-day moves, the drawdown, the volatility ratio, the close location, the weekday, the year and the bars around the book's best and worst days, at horizons of 1 to 10 days. The only robust-looking cell, the deepest falls' next-day rebound (F1), is the tested idea's own tail, which the full-data verdict already found ungraded and too small against costs (F7). | 1.14 | 14.9 |
 
 ## Consumption
-22 ideas, 22.74 USD, 336.4 minutes in all.
+25 ideas, 26.22 USD, 380.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.73 | 10.0 |
-| step4_backtest | 0.00 | 230.3 |
-| step5_verdict | 4.12 | 13.1 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 4.98 | 11.0 |
+| step4_backtest | 0.00 | 265.4 |
+| step5_verdict | 4.69 | 14.9 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 1.03 | 2.5 |
 | step7_7.d | 0.77 | 2.0 |
-| step7_7.b | 1.73 | 4.3 |
+| step7_7.b | 1.73 | 4.4 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.g | 5.13 | 10.8 |
-| step7_7.c | 5.23 | 12.5 |
+| step7_7.g | 6.55 | 14.1 |
+| step7_7.c | 6.46 | 15.5 |
 | similarity_check | 0.00 | 0.3 |
 | common_record | 0.00 | 43.1 |
 | portfolio_update | 0.00 | 6.3 |

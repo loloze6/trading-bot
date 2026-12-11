@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (in-regime, forecast > 0)",
+    "value": -5.88781369405652e-05,
+    "statistic": {
+      "name": "slope t, day-clustered SE",
+      "value": -0.22459211274514254
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean of position x (next-day return - coin drift), in-regime bars with a position",
+    "value": 0.001078990883486951,
+    "passed": true
+  },
+  "counts": {
+    "cases with forecast > 0": 1379,
+    "distinct days": 627
+  },
+  "decided_by": "The slope t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.225 (below 1), 1379 cases (30 needed).",
+  "reading": "The situation is the component's raw value > 0 (a price fall where it is not recorded), long side; cases are in-regime bars (regime_trend 'falling' and regime_agitation 'agitated') with forecast > 0 and a next close in the same window; the slope's t uses OLS with day-clustered standard errors (CR1 small-sample correction); the supporting check uses bars with a nonzero post-rebalance allocation; drift is the mean of all within-window daily returns of the coin; the plan's minimum counts, when not reached, give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.225 (below 1), 1379 cases (30 needed)",
+    "t_in_idea_direction": -0.22459211274514254,
+    "cases": 1379
+  }
+}

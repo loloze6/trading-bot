@@ -1,0 +1,51 @@
+## corr of forecast/pp with fall size (FA down)
+          fall_pct  fall_z30  fall_z90      fcst  pp
+fall_pct  1.000000  0.903032  0.929908  0.797700 NaN
+fall_z90  0.929908  0.909105  1.000000  0.782462 NaN
+
+## FA down: slope of next-day (x1) and day-2 (xd2) excess
+                 slope         t      n   days
+fall_pct x1   0.200862  1.244968  185.0  120.0
+         xd2  0.057707  0.472672  185.0  120.0
+fall_z30 x1   0.015401  1.627554  162.0  106.0
+         xd2  0.017603  1.614071  162.0  106.0
+fall_z90 x1   0.019774  2.001544  115.0   76.0
+         xd2  0.002318  0.216039  115.0   76.0
+fcst     x1   0.001463  2.323480  185.0  120.0
+         xd2  0.000778  1.267561  185.0  120.0
+pp       x1        NaN       NaN    0.0    0.0
+         xd2       NaN       NaN    0.0    0.0
+
+## FA down quartiles of fall / 90d swing
+    n       z90       pct   next_ex        sd        up   day2_ex         t
+q                                                                          
+0  29  0.065938  0.005086 -0.006787  0.037398  0.482759 -0.003607 -0.977324
+1  29  0.189025  0.013154  0.003254  0.058658  0.517241  0.000915  0.298699
+2  28  0.411989  0.031095  0.017560  0.047034  0.571429 -0.002148  1.975555
+3  29  0.865388  0.061491  0.012422  0.046776  0.655172  0.011456  1.430087
+
+## FA down by coin, big (top third of fall/90d swing) vs rest
+            n         next_ex          
+big     False True      False     True 
+coin                                   
+ATOMUSD    15     8 -0.016822  0.024092
+ETHUSD     37     9  0.002713  0.026221
+LTCUSD     63    15  0.000721  0.013868
+XMRUSD     31     7 -0.001139  0.023885
+
+## FA down by year, big vs rest
+         n         next_ex          
+big  False True      False     True 
+year                                
+2018     3     3  0.019908  0.005785
+2019    65    10 -0.003221  0.024420
+2020    34     9  0.008709  0.023053
+2021    44    17 -0.006553  0.019701
+
+## down days by regime: slope on fall/90d swing
+                          slope         t       n   days   mean_ex
+falling agitated       0.019774  2.001544   115.0   76.0  0.003579
+falling calm           0.005618  1.036455   533.0  285.0  0.001428
+not falling, agitated  0.007121  1.243662   633.0  377.0  0.004945
+not falling, calm      0.017174  2.994635   787.0  454.0  0.000786
+all                    0.010897  2.733135  2068.0  942.0  0.002373

@@ -1501,5 +1501,215 @@
         "seconds": 65.1
       }
     }
+  },
+  {
+    "idea": "040-01.g1_falling-agitated-fall-rebound",
+    "backtest": "040-01.g1_falling-agitated-fall-rebound_1d",
+    "parent": "040-01_agitated-fall-size-next-day-rebound",
+    "cost": 1.2667,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.74)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "040-01.g1.c1_big-fall-two-day-rebound, 040-01.g1.c2_absolute-scaled-fall-rebound",
+      "7.g": "040-01.g1.g1_agitated-fall-two-day-rebound"
+    },
+    "finished_at": "2026-12-11T07:02:20Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0792,
+        "seconds": 18.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 709.5
+      },
+      "step5_verdict": {
+        "usd": 0.1821,
+        "seconds": 32.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.4215,
+        "seconds": 65.2
+      },
+      "step7_7.g": {
+        "usd": 0.5839,
+        "seconds": 81.8
+      }
+    }
+  },
+  {
+    "idea": "040-02.g1_falling-agitated-fall-rebound",
+    "backtest": "040-02.g1_falling-agitated-fall-rebound_1d",
+    "parent": "040-02_agitated-daily-rise-next-day-giveback",
+    "cost": 1.075,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.09)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "040-02.g1.c1_swing-scaled-fall-next-day-rebound",
+      "7.g": "040-02.g1.g1_falling-agitated-outsized-fall-rebound"
+    },
+    "finished_at": "2026-12-11T07:15:53Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0814,
+        "seconds": 18.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 691.3
+      },
+      "step5_verdict": {
+        "usd": 0.1959,
+        "seconds": 36.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.3701,
+        "seconds": 49.4
+      },
+      "step7_7.c": {
+        "usd": 0.4276,
+        "seconds": 62.4
+      }
+    }
+  },
+  {
+    "idea": "041-01.g1_falling-agitated-fall-rebound",
+    "backtest": "041-01.g1_falling-agitated-fall-rebound_1d",
+    "parent": "041-01_agitated-scaled-rise-next-day-continues",
+    "cost": 1.1356,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.22)",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "041-01.g1.c1_scaled-fall-three-day-rebound, 041-01.g1.c2_fall-closing-at-low-rebounds",
+      "7.g": "no ideas: Across about 40 tables, no pattern stood out beyond what the number of looks would produce by chance, and none was graded. The tables covered the scaled one-, five- and twenty-day moves, the drawdown, the volatility ratio, the close location, the weekday, the year and the bars around the book's best and worst days, at horizons of 1 to 10 days. The only robust-looking cell, the deepest falls' next-day rebound (F1), is the tested idea's own tail, which the full-data verdict already found ungraded and too small against costs (F7)."
+    },
+    "finished_at": "2026-12-11T07:29:49Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0853,
+        "seconds": 20.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 704.8
+      },
+      "step5_verdict": {
+        "usd": 0.1962,
+        "seconds": 37.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3872,
+        "seconds": 54.6
+      },
+      "step7_7.g": {
+        "usd": 0.4669,
+        "seconds": 68.8
+      }
+    }
   }
 ]
