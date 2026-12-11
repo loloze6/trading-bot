@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of excess 3-day return on forecast",
+    "value": 2.317264887019026,
+    "statistic": {
+      "name": "slope t, cases of a day summed",
+      "value": 2.317264887019026
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess > 0; reject: slope t <= -2; at least 30 cases on distinct days"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-day return > 0",
+    "value": 0.004268395760395234,
+    "passed": true
+  },
+  "counts": {
+    "cases on distinct days": 374,
+    "cases": 718
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess 3-day return is above 0.",
+  "reading": "A case is the first bet (forecast rise of at least 2 points from its lowest positive level since the last bet) in each 3-bar grid cell of a window whose bar is falling and agitated; the slope is OLS of excess return on forecast with a day-clustered standard error (each day's score contributions summed, G/(G-1) correction); the plan's 'fewer than 30 distinct days' is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +2.001 on the check half (2022 onward) against +2.317 on every window",
+    "main": 2.0011117178675817,
+    "statistic": 2.0011117178675817,
+    "counts": {
+      "cases on distinct days": 307,
+      "cases": 617
+    }
+  }
+}

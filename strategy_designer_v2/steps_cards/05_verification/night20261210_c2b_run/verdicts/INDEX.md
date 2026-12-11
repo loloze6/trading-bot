@@ -1,6 +1,7 @@
 032-01.g1_monthly-low-exhaustion-rebound_1d: no effect (fit: exact) [main: 0.00453453; Welch t 0.413318; non-overlapping signal cases 65, non-overlapping other falling-agitated cases 845, active bars 243]
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: inconclusive (fit: exact) [main: 0.000763093; slope t (day-clustered) 1.10882; grid cases with a positive forecast 410, days with cases 196]
 035-01.g1_second-down-day-rebound_1d: no effect (fit: exact) [main: -0.21383; day-clustered OLS slope t -0.21383; forecast > 0 bars 647, distinct days 340]
+036-01.g1.b1_scaled-fall-rebound-more-coins_1d: confirmed (fit: adapted) [main: 2.31726; slope t, cases of a day summed 2.31726; cases on distinct days 374, cases 718]
 036-01.g1.e1_scaled-three-day-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00115338; OLS slope t 1.08599; grid cases with a positive forecast 251]
 036-01.g1.e2_deep-month-fall-ten-day-rebound_1d: no effect (fit: adapted) [main: -0.000434533; OLS slope t -0.337699; grid cases with a forecast above 0 174, regime grid cases 263]
 036-01.g1.e3_aged-agitated-decline-rebound_1d: no effect (fit: exact) [main: 0.129798; OLS slope t (slope 2.02543e-05 per day, 362 cases) 0.129798; cases on the grid in the regime 362, upper-half cases 176]
@@ -11,6 +12,7 @@
 105-02.b1_fresh-low-rebound-more-coins_1d: no effect (fit: exact) [main: 0.991727; OLS slope t 0.991727; non-overlapping in-regime samples 538, top third samples 179, middle third samples 179, bottom third samples 180]
 122-01_young-deep-fall-rebound_1d: no effect (fit: exact) [main: 0.00585045; t of the weighted mean, cases clustered by day 0.733412; distinct case days 200, cases 538]
 122-02.d1_concentrated-fall-of-real-size_1d: confirmed (fit: exact) [main: 0.00244892; OLS slope t, day-clustered 2.71931; grid cases in regime 538, grid cases with forecast above 0 251, distinct days of cases with forecast above 0 122, distinct days in sample 200]
+122-02.d2_burst-ending-a-long-leg_1d: mismatch: the test does not match its plan (agreement 0.486377, regime 1) (fit: adapted)
 122-02_concentrated-fall-share-rebound_1d: confirmed (fit: exact) [main: 0.00246932; OLS slope t 4.62827; grid cases with a forecast above 0 251, regime grid cases 538]
 122-03_fall-speed-rebound_1d: no effect (fit: exact) [main: 0.957588; day-clustered slope t 0.957588; independent cases (distinct days) 200, cases 538]
 124-01_worst-day-share-rebound_1d: no effect (fit: exact) [main: -0.00104563; OLS slope t -1.15221; independent cases 279]

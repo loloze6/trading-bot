@@ -1,6 +1,7 @@
 032-01.g1_monthly-low-exhaustion-rebound_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
 035-01.g1_second-down-day-rebound_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
+036-01.g1.b1_scaled-fall-rebound-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, 1d, folds A, B, C, D]
 036-01.g1.e1.e2_sharp-drop-shallow-decline-rebound_1d: missing-components: The idea's position is a sharp 3-day drop sized up when the 60-day decline is shallow, which is a product [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 036-01.g1.e1_scaled-three-day-fall-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 036-01.g1.e2_deep-month-fall-ten-day-rebound_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]

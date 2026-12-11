@@ -17,29 +17,29 @@ One row per idea run; every status is read from the step's own result file. Each
 | 124-02_two-worst-days-share-rebound | - | plan | no effect (-1.05) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 124-02.c1_two-day-burst-quick-rebound, 124-02.c2_one-day-crash-quick-rebound | 0.70 | 12.5 |
 | 122-03_fall-speed-rebound | - | plan | no effect (+0.96) | not profitable enough (failed: Calmar) | - | 7.c: 122-03.c1_young-deep-leg-rebound, 122-03.c2_recent-high-depth-rebound | 0.78 | 12.9 |
 | 124-03_few-sessions-fall-rebound | - | plan | no effect (-1.05) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 124-03.c1_fresh-burst-rebound, 124-03.c2_violent-session-next-day-bounce; 7.g: no ideas: The burst-concentration signal points the wrong way and no slope across the angles checked (prior-day features, volume, close position, weekday, year, coin, horizons from 1 to 10 days, trade duration, the book's extreme days) stands out from chance; what the book earned is the falling-agitated regime's own rise, which the map already holds in five long rebound strategies. | 1.24 | 13.5 |
-| 122-02.d2_burst-ending-a-long-leg | 122-02_concentrated-fall-share-rebound | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 036-01.g1_falling-agitated-scaled-fall-rebound | 036-01_agitated-scaled-fall-three-day-rebound | plan | inconclusive (+1.40) | profitable enough | - | 7.b: 036-01.g1.b1_scaled-fall-rebound-more-coins; 7.e: 036-01.g1.e1_scaled-three-day-fall-rebound, 036-01.g1.e2_deep-month-fall-ten-day-rebound, 036-01.g1.e3_aged-agitated-decline-rebound; 7.g: no ideas: Across the scaled fall, the multi-day returns, the close location, the range, the distance to the 20-day high and low, the volume, the swing ratio, the weekday and the size of the position, nothing in the falling agitated long box was both graded and clearly beyond chance (F1–F3). The weekday swing (F5) is ungraded and does not survive the number of angles looked at, so no idea is supported. | 1.85 | 15.5 |
 | 036-01.g1.e1_scaled-three-day-fall-rebound | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | inconclusive (+1.09) | profitable enough | - | 7.b: 036-01.g1.e1.b1_scaled-fall-rebound-more-coins; 7.e: 036-01.g1.e1.e2_sharp-drop-shallow-decline-rebound | 1.08 | 13.7 |
 | 036-01.g1.e2_deep-month-fall-ten-day-rebound | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | no effect (-0.34) | not profitable enough (failed: Calmar) | - | 7.c: 036-01.g1.e2.c1_agitated-one-day-fall-rebound, 036-01.g1.e2.c2_ten-day-slide-ten-day-rebound | 1.81 | 12.5 |
 | 036-01.g1.e3_aged-agitated-decline-rebound | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | no effect (+0.13) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 036-01.g1.e3.c1_agitated-fall-next-day-rebound | 0.67 | 11.6 |
 | 036-01.g1.e1.e2_sharp-drop-shallow-decline-rebound | 036-01.g1.e1_scaled-three-day-fall-rebound | missing-components | - | - | - | - | 0.11 | 0.6 |
 | 122-02.d1_concentrated-fall-of-real-size | 122-02_concentrated-fall-share-rebound | plan | confirmed (+2.72) | profitable enough | - | - | 0.40 | 36.8 |
+| 122-02.d2_burst-ending-a-long-leg | 122-02_concentrated-fall-share-rebound | plan | mismatch | not profitable enough (failed: Calmar) | - | 7.g: no ideas: Across about 40 groupings on only 79 five-day cases (42 days), no pattern stands out beyond chance. The best readings (F2, F3, F4) are hump-shaped, too thin, or already held on the regime map, so no graded new idea is supported in falling agitated markets for longs. | 0.95 | 14.3 |
 
 ## Consumption
-20 ideas, 19.91 USD, 268.8 minutes in all.
+20 ideas, 20.76 USD, 282.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.46 | 8.9 |
-| step4_backtest | 0.00 | 195.6 |
-| step5_verdict | 3.48 | 11.0 |
+| step3_plan | 4.56 | 9.4 |
+| step4_backtest | 0.00 | 207.4 |
+| step5_verdict | 3.70 | 11.7 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 1.03 | 2.5 |
 | step7_7.d | 0.77 | 1.9 |
 | step7_7.b | 1.73 | 4.3 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.g | 3.62 | 8.0 |
+| step7_7.g | 4.16 | 8.8 |
 | step7_7.c | 4.81 | 11.5 |
 | similarity_check | 0.00 | 0.2 |
 | common_record | 0.00 | 20.7 |
