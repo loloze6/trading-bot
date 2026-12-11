@@ -17,3 +17,4 @@
 | 13 | H012 | portfolio | comparison | supported, reopen | 2.01 |
 | 14 | H015 | regime | pipeline | research direction | 0.08 |
 | 15 | H016 | market | pipeline | research direction | 0.08 |
+| 16 | H018 | regime | comparison | supported, reopen | 0.49 |

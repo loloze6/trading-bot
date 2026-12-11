@@ -1,0 +1,56 @@
+{
+ "hypothesis": "H018",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the 22, 32 and 23 'episodes' in the market-falling cells are runs of the label, not separate market declines. The files never say how many distinct declines they come from. A few long bear phases could carry all three cells (P6). The reading itself admits that 'a few deep falls could carry a cell'.",
+  "period": "ok: nothing was chosen. The parts are 'all' and the whole history is judged.",
+  "baseline": "ok: holding the same coins on the same days is the baseline, and it is the quantity the hypothesis names (P7).",
+  "setting": "at risk: one labeller setting, as the reading says ('one labeller setting'). The verdict leans on one cell gap of only 11.5 points, so a different labeller setting could plausibly flip it (P5).",
+  "lookahead": "ok: both labels are read at the previous close. Note that 16,172 coin-days carry no regime and fall into the 'unknown' cells.",
+  "frame": "at risk: the measure is a chained return over unequal day counts. The coin-falling gap compares -62.0% over 1,326 days with -50.5% over 713 days. Per day, that is about -0.073% against -0.099%. So per day, coins labelled falling lose faster when the market label is rising, and condition (3) of E1 would fail for that cell.",
+  "aspect": "ok: the hypothesis blames the regime label (the market-wide trend label against the coin's own), and the split crosses exactly those two labels."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The 22 to 32 'episodes' per cell are label runs. They are not shown to be separate declines, so the support may rest on two or three bear markets."
+  },
+  {
+   "principle": "P9",
+   "why": "The claim that the market label marks steeper losses rests on chained returns over 1,326 against 713 days. The per-day rate, which is not yet tested, points the other way for coins labelled falling."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "market_regime",
+    "coin_regime"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses: on the trend readings, holding's mean daily return in (market falling, coin falling) is not lower than in (market rising, coin falling), or not lower than in (market choppy, coin falling). Then the market label does not mark steeper losses per day.",
+   "Confirms: in each of the three market-falling cells (coin rising, choppy, falling), holding's mean daily return is negative and lower than in both cells with the same coin label and the market rising or choppy.",
+   "Open: the coin-falling cell confirms, but the coin-rising cell or the coin-choppy cell fails."
+  ]
+ },
+ "why": "Reopen on the frame. The 'supported' verdict compares chained returns over unequal spans, and its narrowest gap (11.5 points: 1,326 against 713 days) reverses to about -0.073% against -0.099% per day. A per-day mean comparison of the same cells would plausibly fail E1's condition (3). The episode counts are label runs, not shown to be separate declines (P6), which adds to the doubt.",
+ "cost": 0.245775,
+ "model": "claude-opus-5-5",
+ "seconds": 49.5,
+ "fixed": [
+  "answer 1 unreadable: redo.spec.split: 'coin_regime.trend' is not one of ['period', 'year', 'window', 'market', 'market_regime', 'coin_regime', 'strategy', 'coin', 'side', 'source_of_return', 'fall']"
+ ],
+ "at": "2026-12-11T00:34:47Z"
+}
