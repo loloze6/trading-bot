@@ -79,6 +79,7 @@
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0278 % (1.29) |
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-uptrend-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0278 % (1.29) |
 | 031-03.g1.b1.d2.e2.g1.d1_xmr-next-day-fall-rebound_1d | night6_longreversal_run | 1d | 1d | 2897 | 0.07 | same period | + | +0.0281 % (1.30) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.07 | same period | + | +0.0335 % (1.55) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d2_five-day-rise-keeps-going_1d | paying_rerun_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0260 % (1.20) |
 | 002-03_price-cross-above-long-sma.d1_above-average-drift-near-highs.e1_short-horizon-uptrend-momentum-near-highs_1d | paying_rerun_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0301 % (1.39) |
 | 031-03.b1_wide-day-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0292 % (1.35) |
@@ -86,6 +87,7 @@
 | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0315 % (1.45) |
 | 031-03.b1.b1.e2.e2_raw-scaled-rise-continuation_1d | night6_streak_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0287 % (1.32) |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 1d | 2898 | 0.06 | same period | + | +0.0244 % (1.12) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.06 | same period | + | +0.0332 % (1.53) |
 | 031-02.b1.b2_flat-day-after-strong-rise_1d | night6_indecision_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0303 % (1.39) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0227 % (1.04) |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.05 | same period | + | +0.0418 % (1.89) |

@@ -86,6 +86,7 @@
 | 077-01.b1_choppy-agitated-width-graded-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0313 % (1.01) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d2_five-day-rise-keeps-going_1d | paying_rerun_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0301 % (0.97) |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.11 | same period | + | +0.0506 % (1.59) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.11 | same period | + | +0.0451 % (1.45) |
 | N2-04_slow-and-fast-momentum.e1_short-horizon-dual-momentum-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.11 | same period | + | +0.0360 % (1.15) |
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0377 % (1.21) |
 | 031-03.b1_wide-day-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0381 % (1.22) |
@@ -105,6 +106,7 @@
 | 011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d3_large-weekend-fall-rebound.b1_turbulent-weekend-fall-rebound_1d | retest_monday_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0443 % (1.40) |
 | 031-02.b1.b1.b1.d2_width-graded-flat-uprun-day_1d | night6_indecision_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0350 % (1.10) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0478 % (1.51) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0472 % (1.49) |
 | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0532 % (1.68) |
 | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0532 % (1.68) |
 | 058-03.e1_calm-rise-stretch-ten-days_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0497 % (1.57) |

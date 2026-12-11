@@ -71,6 +71,7 @@
 | 003-02_thin-volume-drop-rebounds.g1_heavy-volume-up-moves-continue_1d | volume_run | 1d | 1d | 2898 | 0.36 | same period | + | +0.0736 % (4.43) |
 | 023-03_flatter-range-stronger-reversion.d2_monthly-return-momentum-continuation.d1_momentum-near-the-60-day-high.b1_near-high-momentum-more-coins_1d | night4_range_run | 1d | 1d | 2898 | 0.34 | same period | + | +0.0399 % (2.37) |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | validation_run | 1d | 1d | 2898 | 0.33 | same period | + | +0.0490 % (2.88) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.32 | same period | + | +0.0523 % (3.05) |
 | 006-04_upside-squeeze-break-continuation.g1_volume-surge-precedes-rise_1d | night_006_run | 1d | 1d | 2898 | 0.32 | same period | + | +0.0514 % (2.99) |
 | 018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h | paying_rerun_run | 1h | 1d | 2898 | 0.31 | same period | + | +0.0490 % (2.84) |
 | 035-01.b1_calm-market-nearness-to-high_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.31 | same period | + | +0.0434 % (2.52) |
@@ -85,6 +86,7 @@
 | 028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h | night4_volumehour_run | 1h | 1d | 2898 | 0.24 | same period | + | +0.0489 % (2.71) |
 | 022-02_combination-beats-best-single.d1_combination-only-in-downtrends.d2_momentum-inside-90-day-rises_1d | paying_rerun_run | 1d | 1d | 2898 | 0.24 | same period | + | +0.0433 % (2.39) |
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.24 | same period | + | +0.0484 % (2.67) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.22 | same period | + | +0.0543 % (2.96) |
 | 107-01.e1.e1_calm-rise-near-recent-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.22 | same period | + | +0.0579 % (3.16) |
 | 023-01_flat-range-top-reverts-down.d1_flat-top-reverts-after-rise.b1_range-top-continues-in-risers_1d | night4_range_run | 1d | 1d | 2898 | 0.22 | same period | + | +0.0513 % (2.79) |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.22 | same period | + | +0.0520 % (2.82) |

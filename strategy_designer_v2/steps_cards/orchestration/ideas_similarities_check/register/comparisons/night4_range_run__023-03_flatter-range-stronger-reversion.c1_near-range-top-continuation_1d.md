@@ -73,6 +73,7 @@
 | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0169 % (0.53) |
 | 031-02.b1.b1.b1.d1.g1_wide-day-continues-uptrend_1d | night6_indecision_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0035 % (0.11) |
 | 031-03.b1_wide-day-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0098 % (0.31) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.12 | same period | + | +0.0165 % (0.52) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.11 | same period | + | -0.0064 % (-0.20) |
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.11 | same period | + | +0.0122 % (0.38) |
 | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.e2_pullback-inside-rising-week_4h | paying_rerun_run | 4h | 1d | 2898 | 0.11 | same period | + | +0.0132 % (0.41) |
@@ -81,6 +82,7 @@
 | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0254 % (0.79) |
 | 058-03.e1_calm-rise-stretch-ten-days_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0212 % (0.66) |
 | 031-01.b1.e2_wide-day-in-strong-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0108 % (0.34) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.10 | same period | + | +0.0212 % (0.66) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0218 % (0.68) |
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0230 % (0.71) |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h | paying_rerun_run | 4h | 1d | 2898 | 0.09 | same period | + | -0.0010 % (-0.03) |

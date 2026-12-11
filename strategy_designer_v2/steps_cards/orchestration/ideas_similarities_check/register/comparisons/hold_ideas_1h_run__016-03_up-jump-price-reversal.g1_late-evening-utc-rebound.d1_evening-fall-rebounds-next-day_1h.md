@@ -83,6 +83,7 @@
 | N2-04_slow-and-fast-momentum.e1_short-horizon-dual-momentum-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0092 % (0.36) |
 | 026-03_weekend-reversal-exceeds-weekday.b1_midweek-moves-continue-into-weekend_1h | night4_weekend_run | 1h | 1h | 2918 | 0.07 | same period | - | +0.0017 % (1.50) |
 | 026-02_weekend-drop-reverses-early-week.d2_weekend-break-of-rising-week_1h | night4_weekend_run | 1h | 1h | 2918 | 0.07 | same period | - | +0.0016 % (1.46) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.07 | same period | + | +0.0168 % (0.65) |
 | 031-02.b1.b2_flat-day-after-strong-rise_1d | night6_indecision_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0109 % (0.42) |
 | 076-02.b1_wide-day-low-close-rebound_1d | loop20261203b_r01_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0114 % (0.44) |
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d | paying_rerun_run | 1d | 1d | 2898 | 0.07 | same period | + | +0.0114 % (0.44) |
@@ -104,6 +105,7 @@
 | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0217 % (0.83) |
 | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0217 % (0.83) |
 | 031-02.b1.b1.b1.d2_width-graded-flat-uprun-day_1d | night6_indecision_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0101 % (0.39) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.05 | same period | + | +0.0179 % (0.68) |
 | 011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d3_large-weekend-fall-rebound.b1_turbulent-weekend-fall-rebound_1d | retest_monday_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0165 % (0.63) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0184 % (0.70) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0192 % (0.73) |

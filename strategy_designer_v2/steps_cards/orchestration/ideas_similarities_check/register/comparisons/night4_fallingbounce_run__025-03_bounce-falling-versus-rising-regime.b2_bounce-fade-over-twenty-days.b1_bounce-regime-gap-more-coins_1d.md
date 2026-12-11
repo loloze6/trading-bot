@@ -10,7 +10,9 @@
 | 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.10 | same period | + | +0.0469 % (0.65) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h | paying_rerun_run | 1h | 1d | 2898 | 0.09 | same period | + | +0.0236 % (0.32) |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | validation_run | 1d | 1d | 2898 | 0.09 | same period | + | +0.0377 % (0.52) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.07 | same period | + | +0.0462 % (0.63) |
 | 032-02.b1.e1.e1.e1.e2.e1_tight-ranges-break-out-further_1d | night7c_rangefail_run | 1d | 1d | 2898 | 0.06 | same period | + | +0.0457 % (0.62) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.06 | same period | + | +0.0525 % (0.71) |
 | 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0503 % (0.68) |
 | 021-02_below-falling-cloud-continues-down.b1_slow-cloud-fall-continues.b1_slow-cloud-fall-more-coins_1d | night3_ichimoku_run | 1d | 1d | 2898 | 0.05 | same period | + | +0.0838 % (1.13) |
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0603 % (0.81) |

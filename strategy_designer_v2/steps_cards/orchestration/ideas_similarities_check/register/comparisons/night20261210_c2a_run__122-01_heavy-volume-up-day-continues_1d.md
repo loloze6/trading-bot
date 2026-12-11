@@ -1,13 +1,15 @@
 # 122-01_heavy-volume-up-day-continues_1d (night20261210_c2a_run, 1d, paying): what it shares with the paying books
 
-- Nearest relative: 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h (paying_rerun_run, 1h): share explained 0.66, same period, direction +, what is left -0.0097 % per period (t -0.90), on 1d, 2897 days in common
-- Nearest held book (paying, or in the portfolio): 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h (paying_rerun_run, 1h): share explained 0.66, same period, direction +, what is left -0.0097 % per period (t -0.90), on 1d, 2897 days in common
+- Nearest relative: 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d (night20261210_c2a_run, 1d): share explained 0.78, same period, direction +, what is left +0.0038 % per period (t 0.43), on 1d, 3863 days in common
+- Nearest held book (paying, or in the portfolio): 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d (night20261210_c2a_run, 1d): share explained 0.78, same period, direction +, what is left +0.0038 % per period (t 0.43), on 1d, 3863 days in common
 - Against holding its coins: share explained 0.42, same period, direction +, what is left +0.0385 % per period (t 2.75), on 1d, 3863 days in common
 
 | Other held book | Run | Bar | Timeframe | Days in common | Share explained | Who leads | Direction | What is left per period (t) |
 |---|---|---|---|---|---|---|---|---|
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 3863 | 0.78 | same period | + | +0.0038 % (0.43) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h | paying_rerun_run | 1h | 1d | 2897 | 0.66 | same period | + | -0.0097 % (-0.90) |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | validation_run | 1d | 1d | 2897 | 0.64 | same period | + | -0.0001 % (-0.01) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 3863 | 0.62 | same period | + | +0.0220 % (1.93) |
 | 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.d2_nearness-without-the-short-side.b1_nearness-to-high-more-coins_1d | paying_rerun_run | 1d | 1d | 2897 | 0.49 | same period | + | -0.0095 % (-0.72) |
 | 018-05_hourly-plunge-loss-before-close.d1_sharp-dip-in-uptrend-rebounds.e2_monthly-rise-carries-for-weeks_1h | paying_rerun_run | 1h | 1d | 2897 | 0.43 | same period | + | -0.0087 % (-0.63) |
 | 032-02.b1.e1.e1.e1.e2.e1_tight-ranges-break-out-further_1d | night7c_rangefail_run | 1d | 1d | 2897 | 0.42 | same period | + | +0.0052 % (0.37) |
