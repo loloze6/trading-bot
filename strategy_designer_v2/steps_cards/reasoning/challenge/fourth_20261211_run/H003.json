@@ -1,0 +1,58 @@
+{
+ "hypothesis": "H003",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the support rests on 2 cases (P6). Fall 1 has 242 falling calm short days over 14 episodes. Fall 2 has 4 days in 1 episode (+1.253). Falls 3, 4 and 5 have no falling calm cell at all, so they count as 'below 0 in none' only because they are empty. E1 asked for at least 2 of 5, and exactly 2 met it.",
+  "period": "at risk: the hypothesis was drawn from these same numbers. Its 'rests_on' lists 'fall 1 falling calm short +1.456, fall 2 ... +1.253', and the test re-reads those two cells on the same history. Nothing was chosen on one part and judged on another; parts is 'all'.",
+  "baseline": "at risk: the holding baseline is read only inside the portfolio's 5 deepest falls, where holding is negative in almost every box (fall 1: 19 of 21 cells negative). So 'holding below 0' (-183.226) was close to guaranteed by the selection and does not single out falling calm (P7). Outside the falls, holding on falling calm coin-days earned +249.7 (long days), +149.6 (short days) and +188.9 (flat days). Summed over the whole record, holding on falling calm long days is about +144.9 and on short days about +71.2, so a short held through the state would have lost.",
+  "setting": "at risk: one setting of the regime labels (regime.py), no band (P5). 16,172 coin-days carry no regime label, and the 'unknown' boxes are large in fall 1 (long -4.143 over 269 days).",
+  "lookahead": "at risk: the box is read at the previous close, which is fine. But the fall split is read after the fact, from the portfolio's own peak-to-trough path. A new strategy cannot know it is inside a fall, so the in-fall gain is not a gain it could have aimed at.",
+  "frame": "ok: points are the portfolio's daily returns on its own multipliers, and the cells sum to the book ('parts_sum_vs_book_daily': 0.0). The offset is small against the fall: +2.71 points of shorts against -8.27 of longs, inside a 17.24% depth for fall 1.",
+  "aspect": "at risk: the hypothesis blames the regime (the falling calm state as a place where a short earns). The evidence is what the held shorts earned inside falls that were chosen after the fact. It is not what the state offered: over the whole record, holding on falling calm days is positive, so the state does not foretell a decline (P8)."
+ },
+ "principles": [
+  {
+   "principle": "P8",
+   "why": "The verdict treats 'falling calm' as a state where a decline follows. Yet holding on falling calm coin-days earned +249.7 and +149.6 outside the falls, so the label says where coins have been, not where they go."
+  },
+  {
+   "principle": "P7",
+   "why": "The holding baseline is read only on days selected as the portfolio's falls, where it is negative almost everywhere, so it is not a fair 'otherwise'. Read over the whole history, it is positive."
+  },
+  {
+   "principle": "P6",
+   "why": "The support rests on 2 falls, one of them 4 days in 1 episode. The three other falls hold no falling calm cell and pass E1 only by being empty."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "points",
+   "split": [
+    "year",
+    "box"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  },
+  "expected": [
+   "Rejected: in at least half of the years that have falling calm cells, holding summed over 'falling calm, long', 'falling calm, short' and 'falling calm, flat' is 0 or above. The state does not offer a decline a short could take.",
+   "Supported: in at least two thirds of the years that have falling calm cells, that holding sum is below 0, and the 'falling calm, short' points are above 0 in at least two thirds of those same years.",
+   "Open: neither rule is met. The years split, and the direction waits on a pipeline run."
+  ]
+ },
+ "why": "Reopen. The support rests on 2 falls, one of them 4 days long (P6). Its holding baseline is read only inside falls chosen after the fact, where holding loses in almost every box (P7). Outside the falls, holding on falling calm days earned +249.7 and +149.6, so the state does not foretell a decline (P8). A split by year over the whole record, against holding, would show whether falling calm offers a short in many independent years, and it plausibly would not.",
+ "cost": 0.084942,
+ "model": "claude-opus-5-5",
+ "seconds": 35.1,
+ "fixed": [],
+ "at": "2026-12-11T05:53:56Z"
+}
