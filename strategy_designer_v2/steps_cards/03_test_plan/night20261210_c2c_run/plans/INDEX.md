@@ -1,1 +1,6 @@
 048-01_falling-agitated-wide-rise-giveback_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
+086-01_upper-shadow-further-fall_1d: plan (fit: adapted) [BCH, AVAX, XMR, INJ, GRT, DOGE, FIL, LTC, 1d, folds A, B, C, D]
+086-02_rejected-rise-share-fall_1d: plan (fit: adapted) [BCH, AVAX, XMR, INJ, GRT, DOGE, FIL, LTC, 1d, folds A, B, C, D]
+122-01_depth-below-mean-weekly-drift_1d: plan (fit: exact) [BTC, NEAR, XMR, CRV, GRT, DOGE, AAVE, AVAX, ZEC, ATOM, INJ, ADA, 1d, folds A, B, C, D]
+122-02_bounce-sold-weekly-fall_1d: plan (fit: exact) [BTC, NEAR, XMR, CRV, GRT, DOGE, AAVE, AVAX, ZEC, ATOM, INJ, ADA, 1d, folds A, B, C, D]
+123-01_lower-highs-run-weekly-fall_1d: missing-components: The idea needs the length of the current run of daily highs each below the day before, which can be [BTC, NEAR, XMR, CRV, GRT, DOGE, AAVE, AVAX, ZEC, ATOM, INJ, ADA, 1d, folds A, B, C, D]
