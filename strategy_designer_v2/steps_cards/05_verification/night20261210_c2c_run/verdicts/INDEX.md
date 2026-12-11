@@ -5,3 +5,6 @@
 122-02_bounce-sold-weekly-fall_1d: inconclusive (fit: exact) [main: -0.00171535; OLS slope t -1.31812; grid cases across coins 195]
 122-03_near-cost-basis-weekly-fall_1d: no effect (fit: exact) [main: -0.00100677; OLS slope t -0.758595; independent cases 265]
 122-04_steep-decline-keeps-falling_1d: no effect (fit: exact) [main: -0.00113701; OLS slope t -1.01107; independent grid cases with a forecast below 0 203, regime grid cases in the regression 365]
+123-01_lower-highs-run-weekly-fall_1d: no effect (fit: exact) [main: 0.00179279; OLS slope t 0.468245; grid cases in the regime 365, cases with a run of 2 or more 101]
+123-02_lower-highs-count-weekly-fall_1d: no effect (fit: exact) [main: -0.000669974; OLS slope t -0.289865; non-overlapping in-regime cases 365]
+123-03_lower-highs-delayed-fall_1d: no effect (fit: adapted) [main: 0.000578902; slope t, day-clustered 0.315619; cases 234, distinct days 102]

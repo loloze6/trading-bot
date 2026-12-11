@@ -5,3 +5,6 @@
 122-02_bounce-sold-weekly-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 122-03_near-cost-basis-weekly-fall_1d: no ideas: In falling agitated markets the coins recovered over 1 to 14 days, and none of the measured situations points to a further fall (F1, F2, F4, F5). Nearness to cost basis grades the move upward, not downward (F3), so the theme's short-side effect is not in the data.
 122-04_steep-decline-keeps-falling_1d: 1 ideas (2 explorations)
+123-01_lower-highs-run-weekly-fall_1d: 1 ideas (2 explorations)
+123-02_lower-highs-count-weekly-fall_1d: no ideas: The theme's effect is not in the data for a short trader. In falling agitated markets the coins rose over the next 7 to 14 days after any count or streak of lower highs (F1, F4). More lower highs only made that rise smaller, with no t above about 1 (F2, F3). No coin, year or horizon showed a fall a short position could earn (F5, F6).
+123-03_lower-highs-delayed-fall_1d: no ideas: In falling, agitated markets, runs of lower highs were followed by rises (7-day means of +1.5 % to +5.7 % whatever the run's length, with no graded or delayed decline and no part of the data with a reliable fall, F1-F4, F6), so the theme's short effect is not in the data.

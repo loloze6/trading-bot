@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of 7-bar excess return (vs holding) on run of lower highs, falling agitated grid bars",
+    "value": 0.0017927874623595733,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.46824459077126046
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 (and supporting slope < 0); reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "pooled OLS slope of excess return close[t+1]->close[t+7] on run length",
+    "value": 0.0033524463664423815,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 365,
+    "cases with a run of 2 or more": 101
+  },
+  "decided_by": "The main t is between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -0.468 (below 1), 101 cases (30 needed).",
+  "reading": "Grid bars are positions 0, 7, 14, ... of each window whose regime_trend is falling and regime_agitation agitated and which have a close 7 bars ahead in the same window; the run is the recorded raw value, recomputed from the window's highs (capped at 30) where not recorded; holding is the coin's mean of the same return (7-bar, and close[t+1] to close[t+7] for the supporting check) over all grid bars of all its windows; the t is the ordinary least-squares t of the slope on the pooled cases.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1314,
+    "in_regime": 1314,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.468 (below 1), 101 cases (30 needed)",
+    "t_in_idea_direction": -0.46824459077126046,
+    "cases": 101
+  }
+}

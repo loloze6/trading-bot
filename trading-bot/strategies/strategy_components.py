@@ -9182,112 +9182,124 @@ class MeanAbsScaledReturnTimesVolatilityComponent(SubStrategyComponent):
 
 class UpCloseStreakLengthComponent(SubStrategyComponent):
     """
-    Length of the current streak of closes on one side, optionally against the coin's completed streaks.
+    Length of the current run of bars that moved to one side, on every bar.
 
-        moved(i) = close[i] > close[i-1]   (side "up", default)
-        moved(i) = close[i] < close[i-1]   (side "down")
-        n = number of consecutive bars i ending at t (bar t included) with moved(i), capped at max_bars;
-            n = 0 when bar t did not move to the counted side.
-        A completed streak is a maximal run of moved bars inside bars t-base_window+1 .. t. It counts when
-        the bar before its first bar is inside that window and did not move, and the bar after its last bar
-        is at or before t and did not move, so the open streak ending at t is excluded. K is the number of
-        completed streaks; their lengths are uncapped.
-        base "none" (default):  raw_value = n
-        base "mean_streak":     raw_value = n / mean(completed lengths)
-        base "rank":            raw_value = (number of completed lengths <= n) / K
-        Every base gives 0 when n = 0.
+        e = t - lag   (lag 0, default: bar t itself)
+        X = close (source "close", default) or high (source "high")
+        bar i moves when X[i] > X[i-1] (side "up", default) or X[i] < X[i-1] (side "down")
+        n = number of consecutive moving bars ending at e (bar e included), capped at max_bars;
+            n = 0 when bar e did not move
+        completed streak: a maximal run of moving bars inside bars e-base_window+1 .. e whose
+            preceding bar is in that window and did not move, and whose following bar is at or
+            before e and did not move (the open streak ending at e is excluded); lengths uncapped
+        base "none" (default): raw_value = n
+        base "mean_streak":     raw_value = n / mean(completed streak lengths)
+        base "rank":            raw_value = (number of completed streaks with length <= n) / K
+        every base gives 0 when n = 0
 
-    Range: "none" 0 .. max_bars, integers; "mean_streak" 0 .. max_bars; "rank" 0 .. 1. Never negative, no direction.
-    side "up" with any base is the original output, unchanged. "down" is the run of lower closes.
-    A flat bar ends either streak.
-    Warm-up: max_bars + 1 rows with "none"; max(max_bars, base_window) + 1 rows with "mean_streak" or "rank".
-    NaN: a NaN close in those rows gives NaN. With "mean_streak" or "rank", no completed streak while n > 0
-    gives NaN (never on real bars).
-    Building the component raises for max_bars < 1, an unknown base, base_window < 3, or a side other than
-    "up" or "down".
+    With side "down", source "high", max_bars 30, lag 1: the number of consecutive lower highs
+    ending at t-1, capped at 30.
+    Range: "none" 0 .. max_bars (integers, never negative); "mean_streak" 0 and up, at most
+    max_bars; "rank" 0 to 1. No direction of its own beyond the side counted.
+    Warm-up: max_bars + 1 + lag rows ("none"), max(max_bars, base_window) + 1 + lag rows
+    ("mean_streak", "rank"), bar t included.
+    NaN: a NaN in the source column among the rows read (the last warm-up - lag rows ending at
+    bar e) gives NaN. With "mean_streak" or "rank", no completed streak while n > 0 gives NaN.
+    lag 0 keeps every earlier output exactly.
 
-    WHY THIS CANNOT LEAK: it reads only the `close` column of the last (warm-up) rows of data, the last row
-    being bar t; no row after t exists in the data it is given.
+    WHY THIS CANNOT LEAK: it reads only the `close` (or `high`) column of rows e-W+1 .. e,
+    e = t - lag <= t, W = warm-up - lag; no row after bar t (nor after bar t-lag) is read.
     """
 
-    def __init__(self, name="Close streak length", weight=1.0, parameters=None):
+    def __init__(self, name="UpCloseStreakLength", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
         self.max_bars = int(self.parameters.get("max_bars", 30))
         if self.max_bars < 1:
             raise ValueError(f"UpCloseStreakLengthComponent: max_bars must be >= 1, got {self.max_bars}")
         self.base = self.parameters.get("base", "none")
         if self.base not in ("none", "mean_streak", "rank"):
-            raise ValueError(
-                f"UpCloseStreakLengthComponent: base must be 'none', 'mean_streak' or 'rank', got {self.base!r}")
+            raise ValueError(f"UpCloseStreakLengthComponent: base must be 'none', 'mean_streak' or 'rank', got {self.base!r}")
         self.base_window = int(self.parameters.get("base_window", 365))
         if self.base_window < 3:
             raise ValueError(f"UpCloseStreakLengthComponent: base_window must be >= 3, got {self.base_window}")
         self.side = self.parameters.get("side", "up")
         if self.side not in ("up", "down"):
             raise ValueError(f"UpCloseStreakLengthComponent: side must be 'up' or 'down', got {self.side!r}")
+        self.source = self.parameters.get("source", "close")
+        if self.source not in ("close", "high"):
+            raise ValueError(f"UpCloseStreakLengthComponent: source must be 'close' or 'high', got {self.source!r}")
+        lag = self.parameters.get("lag", 0)
+        if isinstance(lag, bool):
+            lag = int(lag)
+        try:
+            lag_int = int(lag)
+        except (TypeError, ValueError):
+            raise ValueError(f"UpCloseStreakLengthComponent: lag must be an integer >= 0, got {lag!r}")
+        if lag_int != lag or lag_int < 0:
+            raise ValueError(f"UpCloseStreakLengthComponent: lag must be an integer >= 0, got {lag!r}")
+        self.lag = lag_int
         self._raw_value = 0.0
 
-    def update(self, data):
+    def _span(self) -> int:
+        if self.base == "none":
+            return self.max_bars + 1
+        return max(self.max_bars, self.base_window) + 1
+
+    def update(self, data: pd.DataFrame):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        need = self.get_required_periods()
-        c = data['close'].astype(float).to_numpy()[-need:]
+        x = data[self.source].astype(float).to_numpy()
+        w = self._span()
+        end = len(x) - self.lag
+        seg = x[end - w:end]
         self.confidence = 1.0
-        if np.isnan(c).any():
+        if np.isnan(seg).any():
             self._raw_value = float("nan")
             return
         if self.side == "up":
-            moved = c[1:] > c[:-1]
+            mv = seg[1:] > seg[:-1]
         else:
-            moved = c[1:] < c[:-1]
-        # moved[k] is the move of bar (k+1) of c; moved[-1] is bar t
+            mv = seg[1:] < seg[:-1]
+        m = np.concatenate([[False], mv])
+        last = len(seg) - 1
         n = 0
-        k = len(moved) - 1
-        while n < self.max_bars and k >= 0 and moved[k]:
+        k = last
+        while k >= 1 and m[k] and n < self.max_bars:
             n += 1
             k -= 1
-        if self.base == "none":
+        if self.base == "none" or n == 0:
             self._raw_value = float(n)
-            self.debug_info = {'n': n, 'side': self.side}
+            self.debug_info = {'n': n, 'lag': self.lag}
             return
-        if n == 0:
-            self._raw_value = 0.0
-            self.debug_info = {'n': 0, 'side': self.side}
-            return
-        w = moved[-self.base_window:]
-        m = len(w)
+        start = len(seg) - self.base_window
         lengths = []
-        a = 0
-        while a < m:
-            if w[a]:
-                b = a
-                while b + 1 < m and w[b + 1]:
-                    b += 1
-                if a >= 1 and b + 1 <= m - 1:
+        k = start
+        while k <= last:
+            if m[k]:
+                a = k
+                while k <= last and m[k]:
+                    k += 1
+                b = k - 1
+                if a > start and b < last:
                     lengths.append(b - a + 1)
-                a = b + 1
             else:
-                a += 1
+                k += 1
         if len(lengths) == 0:
             self._raw_value = float("nan")
-            return
-        lengths = np.asarray(lengths, dtype=float)
-        if self.base == "mean_streak":
-            self._raw_value = float(n / lengths.mean())
+        elif self.base == "mean_streak":
+            self._raw_value = float(n / (sum(lengths) / len(lengths)))
         else:
-            self._raw_value = float(np.sum(lengths <= n) / len(lengths))
-        self.debug_info = {'n': n, 'side': self.side, 'completed_streaks': int(len(lengths))}
+            self._raw_value = float(sum(1 for L in lengths if L <= n) / len(lengths))
+        self.debug_info = {'n': n, 'completed_streaks': len(lengths), 'lag': self.lag}
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self):
-        if self.base == "none":
-            return self.max_bars + 1
-        return max(self.max_bars, self.base_window) + 1
+    def get_required_periods(self) -> int:
+        return self._span() + self.lag
 
 
 class VolatilityRatioWeightedScaledFallComponent(SubStrategyComponent):
@@ -11323,52 +11335,111 @@ class OpenRiseGivebackShareComponent(SubStrategyComponent):
 
 class UpBarShareOfRiseComponent(SubStrategyComponent):
     """
-    The share of up closes in a rising window, on every bar:
+    Share of the window's bars that moved to one side, on every bar:
 
-        U = number of bars i in t-period+1 .. t with close[i] > close[i-1]
-        raw_value = U / period   when close[t] > close[t-period]
-        raw_value = 0.0          otherwise (the window did not rise)
+        X = close (source "close", default) or high (source "high")
+        bar i moves: X[i] > X[i-1] (side "up", default) or X[i] < X[i-1] (side "down")
+        u = (number of moving bars i in t-period+1 .. t) / period
+        gate "rise" (default): raw_value = u when close[t] > close[t-period], else 0
+        gate "none":           raw_value = u (form "share") or u - 0.5 (form "centred")
+        long_period set (gate "none", form "share" only):
+                               raw_value = u - v, v = (number of moving bars i in t-long_period+1 .. t) / long_period
 
-    Range: 0, or 1/period to 1 (a net rise needs at least one up bar). Never negative, no direction.
-    It grows by 1/period with each further up bar of a rising window and is 1 when every bar closed up.
-    A flat bar (equal close) is not an up bar.
-    Warm-up: period + 1 rows, bar t included.
-    NaN: a NaN close among the last period + 1 rows gives NaN.
-    Building the component raises for a period below 2.
+    With period 10, gate "none", source "high", side "down": the share of the last 10 bars whose high is below the
+    prior bar's high (times 10: the count of lower highs).
+    Range: "rise": 0, or 1/period to 1. "none" "share": 0 to 1. "centred": -0.5 to +0.5. With long_period:
+    -(1 - period/long_period) to +(1 - period/long_period). Never negative except "centred" and long_period; no
+    direction of its own: "up" grows with a rise, "down" with a fall. A flat bar (equal value) is not a move.
+    source "close" with side "up" (the defaults) leaves every earlier output unchanged.
+    Warm-up: period + 1 rows (long_period + 1 with long_period set), bar t included.
+    NaN: a NaN in the source column among the last (warm-up) rows gives NaN.
+    Building the component raises for period < 2, an unknown gate, form, source or side, form "centred" with gate
+    "rise", a long_period that is not an integer > period or that is set with gate other than "none" or form other
+    than "share", and gate "rise" with source other than "close" or side other than "up".
 
-    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows of data, bars
-    t-period .. t, where bar t is the last row; a bar's close is known at that bar's close.
+    WHY THIS CANNOT LEAK: it reads only the `close` (or `high`) column of the last (warm-up) rows up to and including
+    bar t, the last row of data; a bar's close and high are known at that bar's close.
     """
 
     def __init__(self, name="UpBarShareOfRise", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = int(self.parameters.get("period", 6))
-        if self.period < 2:
-            raise ValueError(f"UpBarShareOfRiseComponent: period must be >= 2, got {self.period}")
+        p = self.parameters.get("period", 6)
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"UpBarShareOfRiseComponent: period must be an integer >= 2, got {p!r}")
+        if p_int != p or p_int < 2:
+            raise ValueError(f"UpBarShareOfRiseComponent: period must be an integer >= 2, got {p!r}")
+        self.period = p_int
+        self.gate = self.parameters.get("gate", "rise")
+        if self.gate not in ("rise", "none"):
+            raise ValueError(f"UpBarShareOfRiseComponent: gate must be 'rise' or 'none', got {self.gate!r}")
+        self.form = self.parameters.get("form", "share")
+        if self.form not in ("share", "centred"):
+            raise ValueError(f"UpBarShareOfRiseComponent: form must be 'share' or 'centred', got {self.form!r}")
+        if self.form == "centred" and self.gate == "rise":
+            raise ValueError("UpBarShareOfRiseComponent: form 'centred' needs gate 'none'")
+        lp = self.parameters.get("long_period", None)
+        if lp is not None:
+            if isinstance(lp, bool):
+                raise ValueError(f"UpBarShareOfRiseComponent: long_period must be an integer > period, got {lp!r}")
+            try:
+                lp_int = int(lp)
+            except (TypeError, ValueError):
+                raise ValueError(f"UpBarShareOfRiseComponent: long_period must be an integer > period, got {lp!r}")
+            if lp_int != lp or lp_int <= self.period:
+                raise ValueError(f"UpBarShareOfRiseComponent: long_period must be an integer > period, got {lp!r}")
+            if self.gate != "none" or self.form != "share":
+                raise ValueError("UpBarShareOfRiseComponent: long_period needs gate 'none' and form 'share'")
+            lp = lp_int
+        self.long_period = lp
+        self.source = self.parameters.get("source", "close")
+        if self.source not in ("close", "high"):
+            raise ValueError(f"UpBarShareOfRiseComponent: source must be 'close' or 'high', got {self.source!r}")
+        self.side = self.parameters.get("side", "up")
+        if self.side not in ("up", "down"):
+            raise ValueError(f"UpBarShareOfRiseComponent: side must be 'up' or 'down', got {self.side!r}")
+        if self.gate == "rise" and (self.source != "close" or self.side != "up"):
+            raise ValueError("UpBarShareOfRiseComponent: gate 'rise' needs source 'close' and side 'up'")
         self._raw_value = 0.0
 
-    def update(self, data):
+    def update(self, data: pd.DataFrame):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        c = data["close"].astype(float).iloc[-(self.period + 1):].to_numpy()
-        if np.isnan(c).any():
+        n = self.get_required_periods()
+        x = data[self.source].astype(float).to_numpy()[-n:]
+        if np.isnan(x).any():
             self._raw_value = float("nan")
+            self.confidence = 1.0
+            self.debug_info = {'nan': True}
+            return
+        if self.side == "up":
+            moved = x[1:] > x[:-1]
         else:
-            ups = int(np.sum(c[1:] > c[:-1]))
-            if c[-1] > c[0]:
-                self._raw_value = float(ups / self.period)
-            else:
-                self._raw_value = 0.0
-            self.debug_info = {"up_bars": ups, "net_rise": bool(c[-1] > c[0])}
+            moved = x[1:] < x[:-1]
+        u = float(moved[-self.period:].sum()) / self.period
+        if self.gate == "rise":
+            value = u if x[-1] > x[-1 - self.period] else 0.0
+        elif self.long_period is not None:
+            v = float(moved[-self.long_period:].sum()) / self.long_period
+            value = u - v
+        elif self.form == "centred":
+            value = u - 0.5
+        else:
+            value = u
+        self._raw_value = float(value)
         self.confidence = 1.0
+        self.debug_info = {'share': u, 'source': self.source, 'side': self.side, 'gate': self.gate}
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self):
+    def get_required_periods(self) -> int:
+        if self.long_period is not None:
+            return self.long_period + 1
         return self.period + 1
 
 

@@ -5,3 +5,6 @@
 122-02_bounce-sold-weekly-fall_1d: not profitable enough [Sharpe -0.4353; Sharpe minus holding's Sharpe -1.263; Calmar -0.3932]
 122-03_near-cost-basis-weekly-fall_1d: not profitable enough [Sharpe -0.492; Sharpe minus holding's Sharpe -1.32; Calmar -0.3892]
 122-04_steep-decline-keeps-falling_1d: not profitable enough [Sharpe -0.8976; Sharpe minus holding's Sharpe -1.725; Calmar -0.4548]
+123-01_lower-highs-run-weekly-fall_1d: not profitable enough [Sharpe -1.086; Sharpe minus holding's Sharpe -1.913; Calmar -0.5961]
+123-02_lower-highs-count-weekly-fall_1d: not profitable enough [Sharpe -1.051; Sharpe minus holding's Sharpe -1.879; Calmar -0.51]
+123-03_lower-highs-delayed-fall_1d: not profitable enough [Sharpe -1.299; Sharpe minus holding's Sharpe -2.127; Calmar -0.6056]

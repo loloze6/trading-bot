@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of drift-adjusted 7-day short gain on |forecast|",
+    "value": -0.0006699735492736768,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.28986474942501306
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 over >= 100 cases; reject: slope < 0 with t <= -2 over >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "slope on drift-adjusted short gain close[t+1] to close[t+7] above 0",
+    "value": 0.0009965539802398813,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 365
+  },
+  "decided_by": "The main slope has |t| < 2. No effect (common/verdicts.md): t in the idea's direction -0.290 (below 1), 365 cases (30 needed).",
+  "reading": "Cases are falling-agitated bars at positions 0, 7, 14, ... of each window with a 7-bar return inside the window, flat in-regime bars included with |forecast| = 0; the coin's drift is its mean 7-day return on the same grid over all its windows, and the days-2-to-7 slope is drift-adjusted the same way with the coin's mean close[t+1]-to-close[t+7] return; the t is the ordinary OLS slope t.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2577,
+    "in_regime": 2577,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.290 (below 1), 365 cases (30 needed)",
+    "t_in_idea_direction": -0.28986474942501306,
+    "cases": 365
+  }
+}

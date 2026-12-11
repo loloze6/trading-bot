@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 6-bar excess fall on |forecast| (day-clustered)",
+    "value": 0.0005789023802117192,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.31561910019425343
+    },
+    "threshold": "t >= 2 confirms (with mean excess fall > 0); t <= -2 rejects; at least 30 cases on at least 20 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean excess fall over all cases > 0",
+    "value": -0.006125152383193009,
+    "passed": false
+  },
+  "counts": {
+    "cases": 234,
+    "distinct days": 102
+  },
+  "decided_by": "Slope t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.316 (below 1), 234 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 6, 12, ... of each window) with forecast below 0 and a full 6-bar return inside the window, drift is the coin's mean 6-bar return on the same grid over all its windows, and 'cases on the same day summed together' is read as an OLS slope (with intercept) whose standard error is clustered by UTC day (residual scores summed per day, CR1 correction).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1323,
+    "in_regime": 1323,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.316 (below 1), 234 cases (30 needed)",
+    "t_in_idea_direction": 0.31561910019425343,
+    "cases": 234
+  }
+}

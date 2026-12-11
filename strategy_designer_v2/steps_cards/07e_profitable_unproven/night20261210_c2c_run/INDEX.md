@@ -5,3 +5,6 @@
 122-02_bounce-sold-weekly-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 122-03_near-cost-basis-weekly-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 122-04_steep-decline-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+123-01_lower-highs-run-weekly-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+123-02_lower-highs-count-weekly-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+123-03_lower-highs-delayed-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

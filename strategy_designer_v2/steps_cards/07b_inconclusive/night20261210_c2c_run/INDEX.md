@@ -5,3 +5,6 @@
 122-02_bounce-sold-weekly-fall_1d: no ideas: The theme's effect is not in the data. In falling agitated markets these coins rose over the following week and two weeks (F1, F6), were higher at 7 days than at 1 day (F2), and rose further after bounces (F4). No short-side version of the trapped-supply decline has a finding to rest on (F3, F5).
 122-03_near-cost-basis-weekly-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 122-04_steep-decline-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+123-01_lower-highs-run-weekly-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+123-02_lower-highs-count-weekly-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+123-03_lower-highs-delayed-fall_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
