@@ -310,11 +310,44 @@
     ],
     "status": "open",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H008.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "strategies",
+        "portfolio": null,
+        "measure": "mean",
+        "split": [
+          "source_of_return"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "other_part",
+        "parts": "all",
+        "period_split": "2025-01-01",
+        "test": "sign_across",
+        "seed": 0
+      },
+      "expected": [
+        "Trend cell: the sign_across p of members lower from 2025-01-01 against higher is under 0.05, with the already measured 8 of 10 trend members below half their earlier mean and 2 of 5 non-trend members: E1 is met, and the verdict becomes supported.",
+        "Trend cell: the sign_across p is 0.05 or more, or the cell's member count is not 10: E2 holds, and the verdict stays open.",
+        "Trend cell: fewer than 7 of 10 members are below half their earlier mean in the rerun: E3 is met, and the verdict becomes rejected."
+      ]
+    },
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H008",
+    "tests": [
+      {
+        "test": "H008",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "E1 not met: trend members below half their own mean before 2025 = 8 of 10 (holds, at least 7). 001-01 1.10e-5 vs half 1.55e-4; 018-05, 026-03, 026-04, 031-01.g1, 031-01.g1\u2026d1, 032-01, 074-01 also fall. 067-02 (2.60e-5 vs 2.06e-5) and 092-01 (5.317e-5 vs 5.15e-5) do not. Non-trend members falling by more than half = 2 of 5 (holds, at most 2): 011-01.b2.b2 and 031-01.g1.g1.g1.g3 fall; 077-01, 011-01.b2.b1 and 030-03 do not. The trend cell's sign_across p is missing: the result holds only one-member tests, each with p 1.0. E2 not met: it needs the same missing p. E3 not met: 8 > 6, and 2 < 3. So none is met, because the p value is absent.\n\nWhat it shows: from 2025 (603 days) every one of the 15 members earns less than before (about 3,261 days), trend and non-trend alike. Ten of 10 trend members are lower, but non-trend members are also 5 of 5 lower. The non-trend drop is smaller in 3 of 5. The weakness is broad. Trend falls further only in size.\n\nWhat it does not show: 5 trend members also carry reversal or seasonality labels, so the split between sources is blurred. The period from 2025 is one episode (P6), and 'before' covers each member's whole history before 2025. No outside baseline separates a decay of the trend effect from a market with fewer trends. A rerun with the sign test on the trend cell alone (10 lower, 0 higher) is needed to choose between E1 and E2.",
+        "decision": "reopen"
+      }
+    ],
+    "next_test": "H008.2",
     "next_kind": "comparison"
   },
   {
@@ -580,14 +613,23 @@
     "gap_points": null,
     "gap_evidence": null,
     "rests_on": "comparison/fourth_20261211_run/H005.json: H005 result, table all, split fall x strategy: 074-01.b1.d2 and 077-01.b1 share_of_positions 0.0 in falls 3 and 4; 026-04.b2.d1.d2.d2 0.0 in falls 3 and 5; four-strategy share_of_losses 0.000 on 0.056 positions in fall 4; 074-01.b1.d2 share_of_losses 0.097 on 0.060 positions in fall 1; the measure share_of_losses cannot show gains.",
-    "status": "open",
+    "status": "supported",
     "file": "read_test/fourth_20261211_run/hypotheses/H016.json",
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H016",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H016",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 met. (a) Strategies with points >0 and difference >0, per fall: 030-03 (fall 1, +1.48), 031-01.g1.g1.g1.g3 (fall 1, +0.14), 074-01 (fall 2, +0.24), 011-01.b2.b1.d1 (fall 4, +0.07), 026-04 (fall 4, +0.29). Each has 1 of 5, so none has 3 or more. (b) The four low-correlation strategies summed per fall: 074-01 + 077-01 + 026-04 = -2.25, +0.22, 0.00, +0.29, -0.60. The fourth member is not named in this result. Every other strategy has points \u22640 in falls 3 and 5, and \u22641.48 in fall 1, so falls 1, 3 and 5 sum \u22640 whichever it is. That is 3 of 5. E2 not met: the maximum is 1 of 5. E3 not met: at most 2 of 5 sums are above zero.\n\nOf 75 strategy-fall cells (15 strategies \u00d7 5 falls), 5 are positive and the largest is +1.48. 19 are exactly zero (flat) and 51 are negative. Summed over all members, the portfolio lost -18.2 points in fall 1 (296 days, 4 episodes) and -12.9 in fall 3. 001-01 and 018-05 lose most in every fall.\n\nWhat it does not show: the 'above holding' half of each condition is almost automatic. Holding falls 15-73 points in every fall, so a flat strategy beats it. Outside falls, every strategy trails holding by 860-1100. There are only five episodes, falls 3-5 come from 2016-2017, and there is no p value. The fourth low-correlation member must be read from H005.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H017",
@@ -651,5 +693,26 @@
     "tests": [],
     "next_test": null,
     "next_kind": null
+  },
+  {
+    "id": "H020",
+    "parent": "H016",
+    "aspect": "ideas",
+    "statement": "The portfolio has no member that earns in its deepest falls. Coins fall by different amounts in the same fall, so the research should look for a cross-coin relative-value strategy, read on price across coins: long the coins that hold up and short those that break, market-neutral, active when a market-wide decline is under way. It would earn when the portfolio's trend longs lose and move apart from them, because its return comes from the spread between coins, not from the market's direction.",
+    "if_true": "A built long-short strategy has positive signed points in at least 3 of the portfolio's 5 deepest falls. Its daily correlation with the portfolio is below 0.2. Adding it raises the portfolio's return per unit of fall.",
+    "if_false": "The built strategy's points are at or below zero in 3 or more of the 5 falls, or its correlation with the portfolio is 0.2 or more, or the return per unit of fall does not rise.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": "Result table all, fall cells summed over 15 strategies: fall 1 -18.2 points, fall 3 -12.9 points. 51 of 75 cells are negative and 19 are flat. 001-01.a1.c1 lost -4.87, -1.99, -3.07, -2.80, -1.71 and 018-05.b1 lost -4.46, -5.13, -1.08, -3.90, -2.38 in falls 1-5.",
+    "rests_on": "comparison/fourth_20261211_run/H016.json: Result table all, split strategy x fall. Holding's points differ across strategies' coin sets within the same fall: fall 3 -18.99 (most) vs -22.93 (011-01.b2.b2) vs -33.79 (026-03); fall 2 -39.20 vs -32.95 vs -35.36; fall 4 -29.16 vs -22.63 vs -27.20. That is a 6-15 point spread between coin sets in the same episode, which a long-short across coins could take. Only 5 of 75 member-fall cells are positive (max +1.48).",
+    "status": "open",
+    "file": "read_test/fourth_20261211_run/hypotheses/H020.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H020",
+    "next_kind": "pipeline"
   }
 ]

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H016",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "points",
+    "split": [
+      "strategy",
+      "fall"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cells fall = 1 to 5: no strategy has points above zero and above holding's (difference above zero) in 3 or more of the 5 falls; and the points of the four low-correlation strategies named in H005 (074-01, 077-01 and the two others listed there), summed per fall, are at or below zero in 3 or more of the 5 falls",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cells fall = 1 to 5: at least one strategy has points above zero and above holding's (difference above zero) in 3 or more of the 5 falls",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cells fall = 1 to 5: no strategy has points above zero and above holding's in 3 or more of the 5 falls, but the summed points of the four low-correlation strategies named in H005 are above zero in 3 or more of the 5 falls",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: each held strategy's signed return, in points of the portfolio, in each of the 5 deepest falls, against holding the same coins. The hypothesis says no member is positive in at least 3 of the falls. Its alternative says one is positive and above holding in at least 3. The split by strategy and fall reads that quantity directly. Each fall counts as one case (P6), so there is no p value on five episodes: the verdict comes from the count. The falls are ranked by definition and nothing is selected, so parts is all. This is the cheapest test because it reads the existing daily records of the live portfolio without running anything. If E1 holds, the next step is a pipeline direction for a side that earns in these falls.",
+  "cost": 0.0786,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "93de33f5bf46",
+    "seconds": 14.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

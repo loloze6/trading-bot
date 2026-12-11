@@ -15,3 +15,5 @@
 | 11 | H014 | ideas | pipeline | research direction | 0.09 |
 | 12 | H004 | regime | comparison | rejected, keep | 0.70 |
 | 13 | H006 | portfolio | comparison | supported, reopen | 0.31 |
+| 14 | H008 | market | comparison | open, reopen | 0.43 |
+| 15 | H016 | portfolio | comparison | supported, keep | 0.55 |

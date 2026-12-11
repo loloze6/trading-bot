@@ -1,0 +1,54 @@
+{
+ "hypothesis": "H008",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: 15 strategies carry the result, but the period from 2025 is one episode (603 days, P6). Within it, 10 of 10 trend members are lower and 8 of 10 fall by more than half, against 2 of 5 non-trend members (077-01, 011-01.b2.b1, 030-03 do not). The non-trend members are also 5 of 5 lower, so the weakness is broad.",
+  "period": "ok: the split date 2025-01-01 and the rules E1 to E3 were fixed in the plan before the reading. Nothing was selected on the years judged.",
+  "baseline": "at risk: the only baseline is each member's own record before 2025 ('other_part', about 3,261 days). No 'holding' baseline shows whether the market offered fewer trends or whether trend capture decayed (P7). The reading says so: 'No outside baseline separates a decay of the trend effect from a market with fewer trends.'",
+  "setting": "at risk: one split date (2025-01-01) and one threshold (half of the earlier mean). No band of dates was read (P5). The trend counts are not all far from the threshold: 067-02 (2.60e-5 vs half 2.06e-5) and 092-01 (5.317e-5 vs 5.15e-5) sit near it.",
+  "lookahead": "ok: the split is by calendar date and by a fixed source label, both known before each day. No regime is read after the fact.",
+  "frame": "ok: means are read on the version's own multipliers, and nothing is rescaled. The check 'parts_sum_vs_book_daily' is 0.0.",
+  "aspect": "at risk: the statement blames the market ('the trend effect has weakened in recent prices'), but the evidence is what the strategies earned, not what prices offered (P1). Labels also overlap. 5 trend members (018-05, 026-03, 026-04, 031-01.g1, 031-01.g1…d1) also sit in the reversal or seasonality cells, which blurs the source split."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The verdict stays 'open' only because the trend cell's sign_across p is missing: the tool split by strategy and returned one-member tests with p 1.0. The deciding quantity (10 lower, 0 higher) is already in the records and can be tested by a rerun instead of left open."
+  },
+  {
+   "principle": "P6",
+   "why": "Whatever the p, the result rests on a single episode from 2025. A supported reading must say it is one case and must not size the gap as if it held several."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "source_of_return"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "other_part",
+   "parts": "all",
+   "period_split": "2025-01-01",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Trend cell: the sign_across p of members lower from 2025-01-01 against higher is under 0.05, with the already measured 8 of 10 trend members below half their earlier mean and 2 of 5 non-trend members: E1 is met, and the verdict becomes supported.",
+   "Trend cell: the sign_across p is 0.05 or more, or the cell's member count is not 10: E2 holds, and the verdict stays open.",
+   "Trend cell: fewer than 7 of 10 members are below half their earlier mean in the rerun: E3 is met, and the verdict becomes rejected."
+  ]
+ },
+ "why": "The 'open' verdict rests only on a missing number: the trend cell's sign test was never computed because the split also ran by strategy. The counts in the result already give 10 lower and 0 higher, so one rerun split by source_of_return alone would very likely meet E1 and turn 'open' into 'supported' (P9). If it does, the support still rests on one episode (P6), on earnings rather than prices (aspect), and on no holding baseline (P7). A non-trend drop of 5 of 5 lower shows a broad weakness, and any research direction must carry these limits.",
+ "cost": 0.181631,
+ "model": "claude-opus-5-5",
+ "seconds": 38.5,
+ "fixed": [],
+ "at": "2026-12-11T06:02:50Z"
+}
