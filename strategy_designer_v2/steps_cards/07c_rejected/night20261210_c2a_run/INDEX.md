@@ -7,6 +7,7 @@
 126-02.e3.e1_heavy-day-move-size-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 126-02.e3_single-heavy-up-day-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 126-02_calm-uptrend-repeated-heavy-up-days_1d: not run: entry condition not met (step 5: mismatch; step 6: profitable enough)
+127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 127-01.e1.e1_stretched-heavy-volume-next-day_1d: 2 ideas (2 explorations)
 127-01.e1_stretched-heavy-volume-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 127-01_early-rise-heavy-volume-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)

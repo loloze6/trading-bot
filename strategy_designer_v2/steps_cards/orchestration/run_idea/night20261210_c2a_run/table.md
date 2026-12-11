@@ -21,23 +21,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 126-02.e3.e1_heavy-day-move-size-continues | 126-02.e3_single-heavy-up-day-continues | plan | inconclusive (+1.22) | profitable enough | - | 7.b: 126-02.e3.e1.b1_heavy-day-move-more-coins; 7.e: 126-02.e3.e1.e1_light-volume-rise-fades, 126-02.e3.e1.e2_up-day-volume-graded-continuation | 1.00 | 12.6 |
 | 127-01.e1.e1_stretched-heavy-volume-next-day | 127-01.e1_stretched-heavy-volume-continues | plan | no effect (+0.97) | profitable enough | - | 7.c: 127-01.e1.e1.c1_rising-heavy-volume-continuation, 127-01.e1.e1.c2_volume-graded-next-day-continuation; 7.e: 127-01.e1.e1.e1_rising-above-mean-volume-continuation | 1.17 | 13.0 |
 | 126-02.e3.e1.e1_light-volume-rise-fades | 126-02.e3.e1_heavy-day-move-size-continues | untestable | - | - | - | - | 0.07 | 0.2 |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation | 127-01.e1.e1_stretched-heavy-volume-next-day | plan | confirmed (+3.17) | profitable enough | - | - | 0.28 | 31.3 |
 
 ## Consumption
-17 ideas, 14.68 USD, 272.6 minutes in all.
+18 ideas, 14.96 USD, 303.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.67 | 7.6 |
-| step4_backtest | 0.00 | 165.5 |
-| step5_verdict | 3.05 | 10.0 |
-| step6_check | 0.00 | 0.8 |
+| step3_plan | 1.76 | 8.0 |
+| step4_backtest | 0.00 | 175.3 |
+| step5_verdict | 3.24 | 10.6 |
+| step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.3 |
-| common_record | 0.00 | 54.5 |
-| similarity_check | 0.00 | 0.4 |
+| common_record | 0.00 | 71.7 |
+| similarity_check | 0.00 | 0.5 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.a | 0.00 | 0.1 |
+| step7_7.a | 0.00 | 0.2 |
 | step7_7.c | 2.08 | 5.0 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.b | 2.30 | 5.4 |
 | step7_7.e | 5.58 | 13.0 |
-| portfolio_update | 0.00 | 9.9 |
+| portfolio_update | 0.00 | 13.0 |
