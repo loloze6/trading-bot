@@ -27,21 +27,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 036-02.g2_falling-agitated-rally-fade | 036-02_range-scaled-rally-continuation | plan | no effect (+0.37) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets, range-scaled rallies of every size, coin and year were followed by flat or higher prices (F1, F4, F5), and even the best subgroups only reached flat (F2, F3, F6). The theme's short effect is not in the data. What the market did instead is a long-side continuation, which lies outside this research's short-only box.; 7.g: no ideas: Every angle I looked at (rally size, 1/10/20/60-day returns, close location, day width, volume, distance from 20- and 60-day highs and lows, regime age, up-day streaks, weekday, year, coin, window, horizon, and the trades by forecast size) shows coins in falling agitated markets rebounding more than their drift. That rebound is a long pattern the regime map already holds five times, e.g. "stretch age ten day rebound" and "agitated falling selloffs rebound". No slice gave a short gain I could tell from chance: the best were +2.3 % (t 0.88) after the deepest 60-day falls and +0.7 % (t 0.39) in the regime's first days, so there is no short idea in this box to propose. | 1.08 | 11.7 |
 | 060-01.d1.b1_wide-day-upper-close-next-day-fade | 060-01.d1_wide-day-high-close-next-day-fade | plan | no effect (+0.19) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 060-01.d1.b1.c1_bounce-in-falling-week-high-close-fade; 7.g: no ideas: In falling agitated markets the next days rose on average (F1). Neither close location nor any of the other features read gives a short-side fall distinguishable from chance (F2, F3, F5), and the few cells near t 2 point long and fall within what many looks would produce (F4). | 1.13 | 13.0 |
 | 071-01.b1_post-plunge-up-day-next-fade | 071-01_falling-agitated-swing-rise-next-fade | plan | no effect (-0.27) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 071-01.b1.c1_post-slide-rebound-two-day-fade, 071-01.b1.c2_post-plunge-up-day-two-day-fade; 7.g: no ideas: Nothing in falling agitated markets favours a short: the next day's drift is up (F1), neither the up day's size nor the prior drop grades a fall (F2, F3), and the only patterns that stand out are long-side continuation that also fails the many-looks bar (F5, F6), so the brief's effect is not in this data. | 1.12 | 12.5 |
+| 060-01.d1.b2_wide-up-day-high-close-fade | 060-01.d1_wide-day-high-close-next-day-fade | plan | no effect (+0.24) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect is not in the data. A falling agitated coin's wide, high-closing up-day was followed by a further rise (F1, F2, F3), and the short-only box admits no idea that bets on it. No graded short in the theme's situation shows a next move its way that could be told from noise or that covers a 0.31 % trade (F5).; 7.g: no ideas: Across ten features, two horizons, weekdays and years in falling agitated markets, no short-side pattern stands out from noise (the strongest negative cell has t −1.18 among about 100 cells, against a positive excess drift on 81 of them), and the patterns that do stand out (rebounds after sharp down days) are on the long side, outside this research's box. | 0.94 | 12.6 |
+| 062-01_falling-agitated-wide-high-close-fade | - | plan | no effect (-0.51) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets the coins rose after high closes on wide days, and after every other situation measured (F1–F6), so the theme's short-side give-back is not in the data and no short idea on the theme has a finding to rest on.; 7.g: no ideas: Across 11 graded bar features, weekday, year and coin, no pattern in falling agitated bars points to a next-day fall that stands out from chance (every |t| ≤ 1.5 on the short side). The regime's own next-day drift is upward (+0.43 %, t 1.96), so no short idea in this box is supported. | 0.88 | 11.5 |
+| 087-01_near-month-high-close-falls | - | plan | confirmed (-2.45) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: no ideas: In this half the falling agitated data is thin: 120 three-day cases, across 4 coins and 5 windows. Within it the coins rose (F1), the tested gradient is absent (F2), and none of the angles examined (the gap to the high, past returns at 1 to 20 days, volatility level and its change, range, close location, volume, weekday, the context of the book's best and worst days, at 1 and 3 days on three grid offsets) gives a short-side pattern that stands out from chance after that many looks (F4, F5). | 0.63 | 10.9 |
+| 062-02_falling-agitated-swing-scaled-close-fade | - | plan | no effect (+0.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect is not in the data. In falling agitated markets, high closes on wide days were followed by further rises rather than a give-back, at 1, 3 and 5 days (F1–F5), and no coin, year or horizon shows a short-side fade a trader could act on (F6, F7).; 7.g: no ideas: Across the close-in-range, width, recent returns, gap, volume, swing-ratio, drawdown and weekday angles, at 1 to 10 days, nothing in the 364 falling-agitated coin-days pays a short position beyond chance. The one ordered pattern (F5) bets on a rise, which is outside this research's short-only side. The idea's measured size (0.013 of a usual move) sits far below the 0.31 % cost of a trade, and no angle found a larger short-side move. | 0.90 | 11.4 |
 
 ## Consumption
-23 ideas, 19.60 USD, 253.1 minutes in all.
+27 ideas, 22.95 USD, 299.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.51 | 9.9 |
-| step4_backtest | 0.00 | 201.2 |
-| step5_verdict | 4.23 | 12.5 |
-| step6_check | 0.00 | 0.8 |
+| step3_plan | 3.87 | 11.4 |
+| step4_backtest | 0.00 | 238.2 |
+| step5_verdict | 4.95 | 14.7 |
+| step6_check | 0.00 | 1.0 |
 | chart_files | 0.00 | 0.4 |
-| step7_7.g | 3.33 | 7.3 |
-| step7_7.d | 0.00 | 0.2 |
-| step7_7.e | 0.00 | 0.2 |
+| step7_7.g | 4.40 | 9.6 |
+| step7_7.d | 0.00 | 0.3 |
+| step7_7.e | 0.00 | 0.3 |
 | step7_7.a | 0.00 | 0.3 |
 | step7_7.b | 1.34 | 3.4 |
-| step7_7.c | 7.19 | 16.8 |
-| similarity_check | 0.00 | 0.1 |
+| step7_7.c | 8.39 | 19.7 |
+| similarity_check | 0.00 | 0.2 |
