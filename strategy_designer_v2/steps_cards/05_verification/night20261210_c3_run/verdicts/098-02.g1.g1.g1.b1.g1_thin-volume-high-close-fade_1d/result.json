@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed excess 2-bar fall after short bets (minus coin's mean 2-bar return)",
+    "value": 0.0075337796089701495,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.830309066935049
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean signed excess fall, lighter-volume half (|forecast| above median) minus heavier half",
+    "value": 0.0003434126530466493,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 534,
+    "cases": 854,
+    "lighter-half cases": 427,
+    "heavier-half cases": 427
+  },
+  "decided_by": "Main mean above 0 with t >= 2 and the lighter-volume half falls more than the heavier half.",
+  "reading": "A grid cell with several bets is read at its first bet bar (return from that bar's close, dropped if t+2 leaves the window), the coin's mean 2-bar return is over non-overlapping grid returns of all its windows, and the lighter half is cases with |forecast| strictly above the median, the heavier half the rest.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1342,
+    "in_regime": 1342,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.007541 on the check half (2022 onward) against +0.007534 on every window",
+    "main": 0.007540725505816076,
+    "statistic": 2.0956377505292463,
+    "counts": {
+      "distinct case days": 292,
+      "cases": 515,
+      "lighter-half cases": 257,
+      "heavier-half cases": 258
+    }
+  }
+}
