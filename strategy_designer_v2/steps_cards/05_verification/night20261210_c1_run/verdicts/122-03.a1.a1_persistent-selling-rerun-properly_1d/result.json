@@ -1,0 +1,27 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.0,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "abs(forecast)-weighted mean 10-bar short excess gain vs the coin's mean 10-bar return",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: mean > 0 with t >= 2 and upper half beats lower half; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 0,
+    "agreeing bars": 0
+  },
+  "decided_by": "Only 0.0% of the bars with a non-zero forecast are bars where more than half of the last 20 days closed down with a short forecast, below the 90% required.",
+  "reading": "Situation is the recorded raw value (up-close share minus 0.5) below 0 with a short forecast, recomputed from closes where missing; cases are grid bars (positions 0,10,20,... per window) with forecast < 0 and a full 10-bar return inside the window; the coin's mean 10-bar return is taken over all its grid bars in all windows; t clusters cases by calendar day (weighted deviations summed per day); the median split puts abs(forecast) above the median in the upper half and the rest in the lower half, with unweighted half means; fewer than 30 case-days is reported as not observable.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 0,
+    "in_regime": 0,
+    "share": null,
+    "passed": true
+  }
+}

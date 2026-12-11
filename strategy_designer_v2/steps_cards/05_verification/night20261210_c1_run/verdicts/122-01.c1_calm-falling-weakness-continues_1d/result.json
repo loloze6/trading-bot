@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "weighted mean excess short gain over 20 bars (|forecast|-weighted, minus normal drift)",
+    "value": -0.021144724397617436,
+    "statistic": {
+      "name": "t of the weighted mean (days clustered)",
+      "value": -0.5800337887326557
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and every leave-one-window-out mean > 0; reject: mean < 0 with t <= -2; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "every leave-one-window-out weighted mean > 0",
+    "value": -0.03516887511151247,
+    "passed": false
+  },
+  "counts": {
+    "cases": 203,
+    "days": 71
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.580 (below 1), 203 cases (30 needed).",
+  "reading": "Cases are the grid start bars (positions 0, 20, 40, ... of each window, with a full 20-bar forward return) whose forecast is below 0; each coin's normal drift is its mean 20-bar return on that grid over all its windows; the t uses a day-clustered standard error of the weighted mean (weighted deviations summed per day); leave-one-window-out drops one window label across all coins with the drift kept fixed; the plan's under-30-cases rule is reported as not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 4387,
+    "in_regime": 4387,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.580 (below 1), 203 cases (30 needed)",
+    "t_in_idea_direction": -0.5800337887326557,
+    "cases": 203
+  }
+}

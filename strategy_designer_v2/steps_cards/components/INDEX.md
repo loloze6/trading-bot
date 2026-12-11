@@ -322,3 +322,6 @@ night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndC
 night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261210_c1_run | 123-01_weakness-without-climax-continues_1d | ClimaxWindowMax | built: LargestVolumeTimesRangeRatioInWindowComponent {"base_period": 90, "window": 20}
+night20261210_c1_run | 123-01_weakness-without-climax-continues_1d | ClimaxModeratedFall | built: FallDiscountedByLargestVolumeRangeMultipleComponent {"base_period": 90, "fall_period": 20, "window": 20}
+night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | ClimaxDayAgeComponent | built: BarsSinceLargestVolumeRangeMultipleComponent {"base_period": 90, "window": 60}

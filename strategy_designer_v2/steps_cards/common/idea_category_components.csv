@@ -174,3 +174,7 @@ EfficiencyWeightedReturnComponent,0,0,price,,move,by sign,+1,,,,several rules co
 DaysToMonthEndComponent,0,0,calendar,,time,seasonality,0,,,,one rule,days from the coming bar's UTC date to the next first day of a month (0 when the coming bar opens a month)
 SameWeekdayVolumeRatioComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"today's volume over the mean volume of the same weekday over the last weeks, bar t excluded from the base"
 DayOfMonthComponent,0,0,calendar,,time,seasonality,0,,,,one rule,the UTC day of the month (1 to 31) of the current bar's timestamp
+LargestVolumeTimesRangeRatioInWindowComponent,0,0,price + volume,,volume,none (no direction),0,,,,several rules combined,the 20-day window's largest product of a day's volume over its prior 90-day mean and its range over its prior 90-day mean range
+FallDiscountedByLargestVolumeRangeMultipleComponent,0,0,price + volume,,move,by sign,-1,,,,several rules combined,"the fall_period-bar fall in percent, divided by 1 + the excess over 1 of the window's largest volume-multiple x range-multiple bar"
+BarsSinceLargestVolumeRangeMultipleComponent,0,0,price + volume,,time,none (no direction),0,,,,several rules combined,bars since the window's largest volume multiple x range multiple (each over its 90-bar mean including the bar)
+FallTimesClimaxAgeComponent,0,0,price + volume,,move,by sign,-1,,,,several rules combined,the fall_period-bar fall in percent times (1 + bars since the window's largest volume-times-range multiple bar)
