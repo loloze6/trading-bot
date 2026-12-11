@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on the forecast (in-regime down days)",
+    "value": 2.4390641812339164e-05,
+    "statistic": {
+      "name": "slope t, SE clustered by day",
+      "value": 0.09114139254557847
+    },
+    "threshold": "t >= 2 confirms (with weighted mean excess > 0); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return > 0",
+    "value": 0.002791138201140393,
+    "passed": true
+  },
+  "counts": {
+    "in-regime down days": 1379,
+    "distinct dates": 627
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.091 (below 1), 627 cases (30 needed).",
+  "reading": "Situation = bars with the raw day_fall above 0 (recomputed from closes where not recorded) on the long side, regime left out of the check; cases = in-regime (falling, agitated) bars with forecast > 0 and a next close in the same window, x = day_fall post_pipeline_value (forecast where missing), OLS with intercept and a day-clustered sandwich SE without small-sample correction, and the plan's 'fewer than the minimum' rule mapped to 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.091 (below 1), 627 cases (30 needed)",
+    "t_in_idea_direction": 0.09114139254557847,
+    "cases": 627
+  }
+}

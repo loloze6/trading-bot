@@ -1,0 +1,62 @@
+## down days: n, mean f1, mean f13, mean fwd
+n 47 f1 0.0023 f13 0.0174 fwd 0.0096
+
+## up days: n, mean f1, mean f13, mean fwd
+n 64 f1 0.0018 f13 0.0236 fwd 0.0157
+
+## sdr rho all
+rho -0.094 p 0.399 n 83
+
+## sdr low minus high half
+diff 0.0065 welch t 0.43 n 41/42
+
+## by down run length
+         size      mean
+downrun                
+0          64  0.015683
+1          27  0.028221
+2          10 -0.017460
+3          10 -0.013700
+
+## s2 quintile
+   size      mean
+b                
+0    23  0.028122
+1    22 -0.014972
+2    22  0.022593
+3    22  0.019112
+4    22  0.009963
+
+## gain by alloc>0
+       size      mean
+alloc                
+False   105  0.000000
+True    289  0.003428
+
+## coin f1 in FA by held
+       size      mean       std
+alloc                          
+False   105  0.006402  0.045641
+True    289  0.005960  0.044333
+
+## trades n, mean net, share win
+n 196 net 1.810 win 0.622 median dur 3.0
+
+## trades by entry forecast quartile
+        fc_lo      fc_hi   n       net
+fq                                    
+0    2.013386   7.329166  49  0.445395
+1    7.938387  11.938561  49  1.518349
+2   11.938561  18.408651  49  3.387655
+3   18.408651  20.000000  49  1.890198
+
+## trades by duration
+                     size      mean
+dq                                 
+(0.0, 2.5]             65  2.284134
+(2.5, 4.5]             66  2.314158
+(4.5, 8.0]             36  3.038336
+(8.0, 1000000000.0]    28 -1.982754
+
+## prev coin return before worst 5% / best 5% book days
+worst -0.0051 n 18 best -0.0203 all 0.0019

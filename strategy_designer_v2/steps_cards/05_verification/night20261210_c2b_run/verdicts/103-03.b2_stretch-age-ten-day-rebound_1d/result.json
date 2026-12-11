@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return (vs coin mean 10-bar return) on forecast, grid bars with forecast > 0, cases of one day pooled",
+    "value": 0.0014482451042232385,
+    "statistic": {
+      "name": "OLS slope t (day-pooled cases)",
+      "value": 0.44253642343976746
+    },
+    "threshold": "confirm: slope t >= 2 and book beats holding; reject: slope t <= -2; fewer than 40 independent 10-bar cases: not observable"
+  },
+  "supporting_check": {
+    "name": "book mean daily return minus holding, regime days",
+    "value": -0.00020493815037909817,
+    "passed": false
+  },
+  "counts": {
+    "independent 10-bar cases (days, cases of one day pooled)": 92,
+    "10-bar cases (coin-bars)": 190,
+    "regime days of the book": 964
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.443 (below 1), 92 cases (30 needed).",
+  "reading": "Situation = bars where the recorded stretch_age raw value is > 0 (close below the 200-day mean and high swing for at least 20 days), long side; cases of one day pooled by averaging forecast and excess return per calendar day and regressing the day means (OLS t), the independent cases being those days; the book's coin-day return is postRebalance_total_value[t+1]/postRebalance_total_value[t]-1 on regime days (regime_trend falling and regime_agitation agitated), holding is close[t+1]/close[t]-1 on the same coin-days.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2031,
+    "in_regime": 2031,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.443 (below 1), 92 cases (30 needed)",
+    "t_in_idea_direction": 0.44253642343976746,
+    "cases": 92
+  }
+}

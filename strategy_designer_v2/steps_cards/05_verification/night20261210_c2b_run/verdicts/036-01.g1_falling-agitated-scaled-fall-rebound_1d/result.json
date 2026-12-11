@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the coin-demeaned 3-bar return on the forecast, on grid bars with forecast > 0",
+    "value": 0.000937569210106468,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3964600295478256
+    },
+    "threshold": "confirm: slope t >= 2 and mean excess 3-bar return > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return on case bars > 0",
+    "value": 0.0075171222615667225,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases with a forecast above 0": 410
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Cases are the bars at positions 0, 3, 6, ... of each window with forecast > 0 and a close 3 bars later in the same window, the coin's mean 3-bar return is taken on that same grid over all its windows, the slope's t is the ordinary OLS t of scipy linregress, and the plan's 'fewer than 30 cases' rule is applied as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.396 (not below 1), 410 cases (30 needed)",
+    "t_in_idea_direction": 1.3964600295478256,
+    "cases": 410
+  }
+}

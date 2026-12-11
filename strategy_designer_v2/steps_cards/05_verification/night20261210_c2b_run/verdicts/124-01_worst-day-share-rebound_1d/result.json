@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return over holding on the forecast",
+    "value": -0.0010456303642782038,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.152205277707084
+    },
+    "threshold": "slope t of 2 or more confirms (with weighted excess above 0), -2 or less rejects, on at least 100 independent cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean 5-bar excess return above 0",
+    "value": 0.004511768783412389,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 279
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.152 (below 1), 279 cases (30 needed).",
+  "reading": "Situation bars are those where the raw burst_share value is above 0 (10-day close fell), falling back to close[t] < close[t-10] inside the window when the raw value is not recorded, expected side long; the criterion pools all coins and windows, uses grid positions 0,5,10,... from each window's first row with the 5-bar return inside the window, holding as each coin's mean 5-bar return on that grid over all its windows, and counts each kept grid bar as one independent case.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1416,
+    "in_regime": 1416,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.152 (below 1), 279 cases (30 needed)",
+    "t_in_idea_direction": -1.152205277707084,
+    "cases": 279
+  }
+}

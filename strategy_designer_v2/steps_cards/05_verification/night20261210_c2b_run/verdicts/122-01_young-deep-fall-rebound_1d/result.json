@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 5-bar return",
+    "value": 0.005850446767993081,
+    "statistic": {
+      "name": "t of the weighted mean, cases clustered by day",
+      "value": 0.7334116640703059
+    },
+    "threshold": "confirm: positive with t >= 2 (and upper-minus-lower > 0); reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half forecast mean excess return",
+    "value": 0.015142679698692067,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 200,
+    "cases": 538
+  },
+  "decided_by": "The main t lies between -2 and 2 (or is undefined), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.733 (below 1), 200 cases (30 needed).",
+  "reading": "Cases are bars at positions 0,5,10,... of each window with forecast > 0 and a 5-bar return inside the window, the coin's drift is its mean 5-bar return on that grid over all its windows, the t of the weighted mean uses per-day sums of weight x (excess - weighted mean) with a G/(G-1) correction, a day is the bar's UTC date, and the halves are the top and bottom n//2 cases by forecast (the middle case left out when odd), compared by unweighted mean excess.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2790,
+    "in_regime": 2790,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.733 (below 1), 200 cases (30 needed)",
+    "t_in_idea_direction": 0.7334116640703059,
+    "cases": 200
+  }
+}

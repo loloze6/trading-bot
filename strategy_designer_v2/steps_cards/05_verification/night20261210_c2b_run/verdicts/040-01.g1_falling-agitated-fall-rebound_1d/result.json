@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean daily sum across coins of long position x (next-day return - coin mean daily return)",
+    "value": 0.002158631128819984,
+    "statistic": {
+      "name": "t of the mean of day sums",
+      "value": 0.7363327954183576
+    },
+    "threshold": "confirm t >= 2 over >= 30 days with slope > 0; reject t <= -2 over >= 30 days"
+  },
+  "supporting_check": {
+    "name": "slope of next-day excess return on forecast, long bars",
+    "value": -1.0141099214587882e-05,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with a position": 604,
+    "bars with a long position": 1323
+  },
+  "decided_by": "The main t is between -2 and 2 (or cannot be computed) over at least 30 days. No effect (common/verdicts.md): t in the idea's direction +0.736 (below 1), 604 cases (30 needed).",
+  "reading": "Bars with a long position are those where postRebalance_current_allocation > 0, with no extra regime filter. Days are UTC calendar days of the bar's timestamp. The slope is an OLS of the per-bar excess return on that bar's forecast.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.736 (below 1), 604 cases (30 needed)",
+    "t_in_idea_direction": 0.7363327954183576,
+    "cases": 604
+  }
+}

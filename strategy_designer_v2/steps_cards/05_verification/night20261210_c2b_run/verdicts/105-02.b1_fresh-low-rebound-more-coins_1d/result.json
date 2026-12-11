@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of coin-demeaned 5-bar excess return on forecast",
+    "value": 0.9917267391543315,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.9917267391543315
+    },
+    "threshold": "confirm if slope t >= 2 with supporting check passing; reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "top minus bottom third mean excess 5-bar return (Welch t = 1.597)",
+    "value": 0.016601529410116417,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime samples": 538,
+    "top third samples": 179,
+    "middle third samples": 179,
+    "bottom third samples": 180
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.992 (below 1), 179 cases (30 needed).",
+  "reading": "Samples are grid bars (positions 0,5,10,... of each window) with regime_trend falling and regime_agitation agitated and forecast > 0, the coin mean is over all its grid 5-bar returns in all windows, thirds are equal-count splits of the samples sorted by forecast (ties broken by coin, window, time), and a sample count under the plan's minimums is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2793,
+    "in_regime": 2793,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.992 (below 1), 179 cases (30 needed)",
+    "t_in_idea_direction": 0.9917267391543315,
+    "cases": 179
+  }
+}

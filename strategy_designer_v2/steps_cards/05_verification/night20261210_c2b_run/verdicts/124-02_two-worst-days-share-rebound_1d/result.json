@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar forward excess return on forecast, pooled over coins, forecast>0 grid cases",
+    "value": -0.0009636387520719468,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.052801935068109
+    },
+    "threshold": "t >= 2 confirms (with supporting check passing), t <= -2 rejects, at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of forecast>0 cases minus regime bars with forecast 0",
+    "value": 0.010802192581332002,
+    "passed": true
+  },
+  "counts": {
+    "cases with forecast > 0 on the grid": 279,
+    "regime bars with forecast 0 on the grid": 259
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.053 (below 1), 279 cases (30 needed).",
+  "reading": "Situation is close[t] < close[t-10] inside the window (the recorded raw share > 0 on the first 10 bars of a window), long side; the coin's mean 5-bar return is taken over its non-overlapping grid bars of all windows; the slope is an OLS with intercept; 'regime bars' are bars with regime_trend 'falling' and regime_agitation 'agitated'; fewer than 30 cases is reported as 'not observable' per the minimum-count rule.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1416,
+    "in_regime": 1416,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.053 (below 1), 279 cases (30 needed)",
+    "t_in_idea_direction": -1.052801935068109,
+    "cases": 279
+  }
+}

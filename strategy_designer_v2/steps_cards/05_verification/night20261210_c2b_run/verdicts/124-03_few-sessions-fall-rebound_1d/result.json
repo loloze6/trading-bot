@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of excess 5-day return on forecast (regime grid, forecast > 0)",
+    "value": -0.0009636387520719468,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.052801935068109
+    },
+    "threshold": "confirm if slope t >= +2 (with supporting check), reject if slope t <= -2, else inconclusive; at least 60 cases"
+  },
+  "supporting_check": {
+    "name": "top-third mean excess 5-day return minus all regime grid points' mean (> 0)",
+    "value": 0.0028489631240379183,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 279,
+    "regime grid points": 538,
+    "top-third cases": 93
+  },
+  "decided_by": "Slope t between -2 and +2: the plan's inconclusive rule. No effect (common/verdicts.md): t in the idea's direction -1.053 (below 1), 93 cases (30 needed).",
+  "reading": "Top third = cases whose forecast is at or above the 2/3 quantile of the forecasts of the regime grid cases with forecast > 0; the coin's mean 5-day return is taken on the non-overlapping grid of all its windows; the plan's 'fewer than 60 cases' rule is reported as not observable, per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1416,
+    "in_regime": 1416,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.053 (below 1), 93 cases (30 needed)",
+    "t_in_idea_direction": -1.052801935068109,
+    "cases": 93
+  }
+}
