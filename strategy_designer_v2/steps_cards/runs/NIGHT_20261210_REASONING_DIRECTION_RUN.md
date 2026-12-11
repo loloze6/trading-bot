@@ -58,16 +58,16 @@ Also read: whether it finds on its own the portfolio's measured weak spots (fall
 |---|---|---|---|---|---|
 | c1 | the first two campaigns' H013/H014: short the weakest coins while the market falls | earlier campaigns | none | 35 | 23:41 |
 | c2a | H007 (information): rises confirmed by heavy volume carry on | diagnosis (no tested parent); gap: rising calm long −20 against holding | none | 32 | 00:22 |
-| c2b | H015 (regime): early in a sharp, short fall, a long position catches the rebound | its parent H003 supported | falling agitated, long | 32 | 00:34 |
-| c2c | H016 (market): in agitated falls the short drift grows with the holding (3 days and more) | its parent H004 supported | falling agitated, short | 32 | 00:34 |
+| c2b | H015 (regime): early in a sharp, short fall, a long position catches the rebound | its parent H003 rejected (corrected 2026-12-11: H015 refines it; the comparison tool cannot split by a fall's age) | falling agitated, long | 32 | 00:34 |
+| c2c | H016 (market): in agitated falls the short drift grows with the holding (3 days and more) | its parent H004 open (corrected 2026-12-11) | falling agitated, short | 32 | 00:34 |
 Not launched: H010 (choppy agitated long, no tested parent; a box the research already tried many times). **Finding
 for the layer:** it does not read what the research already tried per box (the analysis's `direction.json`: tried,
 confirmed, paying per kind), so it can point to boxes long tried without success.
 
 ## Phase B: result (campaign ended 01:5x Paris)
 31 turns, 100 step calls, 32.00 USD (stopped on its 30 USD budget). **5 research directions**: H007 (volume confirms
-rises, from the diagnosis), H010 (choppy agitated long, from the diagnosis), H015 (from H003, supported), H016 (from
-H004, supported), H033 (falling calm short: slow market drifts down continue, from H005, supported). Outcome 1 (at least
+rises, from the diagnosis), H010 (choppy agitated long, from the diagnosis), H015 (from H003, rejected), H016 (from
+H004, open; parents' states corrected 2026-12-11), H033 (falling calm short: slow market drifts down continue, from H005, supported). Outcome 1 (at least
 3) met. **Defect found:** every direction says "size not measured": read_test writes no gap in points, so the ranking
 falls back to the hypothesis id; the launches above were chosen by evidence (a supported parent) and the box history,
 not by the ranking. H033 not launched (the night's budget). Report: `reasoning/cycle/third_20261211_run/report.md`.
@@ -165,8 +165,9 @@ USD, 0 strengthening). **Strengthening:** 1.
 in these figures.
 
 **What the night showed about the layer.**
-1. A direction resting on a supported test (c2b's H015 from H003) gave the strengthening strategy; the diagnosis-only
-   direction (c2a's H007) gave real and paying strategies that repeat a held bet.
+1. (Corrected 2026-12-11: H015's parent H003 was rejected, not supported.) The strengthening strategy came from a
+   direction the layer could not test itself (H015, a refinement of a rejected claim); the diagnosis-only direction
+   (c2a's H007) gave real and paying strategies that repeat a held bet.
 2. The gap must be where the portfolio's falls come from, not "beating holding in a box" (fixed, phase E): on v8 the
    largest loss state is rising calm, on the long side; the night's first direction named that state on the wrong side.
 3. The short side paid nothing in three runs (c1, c2c, and 2026-12-08's r01).
@@ -182,3 +183,39 @@ in these figures.
 | a direction does not know which bets the portfolio already holds | partly fixed (the gap reads how held strategies move with the portfolio) |
 
 **Continues during the day:** c3 (rising calm short, 30 USD, the fixed layer's top direction).
+
+## Step back (2026-12-11, after the night; measured from the five runs' journals and files)
+**A correction.** The night's directions were not resting on supported tests: H015's parent H003 was rejected (holding
+beat its usual day in 5 of 10 windows), H016's parent H004 open. No direction run tonight had been tested by the layer;
+the research run was its test.
+
+**Where the research money went** (five runs, 118.5 USD; turns, distinct real-and-paying strategies):
+| Source of the tested idea | Turns | USD (steps 3-7) | Real and paying |
+|---|---|---|---|
+| the direction's own brief and the follow-ups of its ideas | 71 | ~79 (with steps 1-2 and components) | 5 (c2a 4, c2b `122-02.d1`) |
+| ideas waiting in the box from earlier runs (`loop` takes them when the brief's are used up) | 40 | 39.8 | 0 directly; 1 follow-up (`036-01.g1.b1`, repeats `122-02.d1`, rule 4) |
+c2c: 23 of its 36 turns were earlier runs' ideas; c2b 12 of 30; c3 5 of 12.
+
+**Step 7, by line** (all five runs): 57.2 USD, about half the research money.
+| Line | USD | Ideas written | Tested | Real and paying |
+|---|---|---|---|---|
+| 7.c (after "no effect") | 23.98 | ~105 | 1 | 0 |
+| 7.g (patterns; already called only when its idea would come next) | 17.73 | ~93 | 12 | 0 |
+| 7.b (after "inconclusive") | 6.93 | ~63 | 23 | 1 |
+| 7.e (paying, not confirmed) | 6.61 | 18 | 15 | 3 |
+| 7.d (confirmed, not paying) | 0.77 | 15 | 3 | 1 (`122-02.d1`) |
+| step 2 (a brief's ideas) | - | 92 | 42 | 1 |
+("Written" counts the idea files in the runs' folders, copies of taken ideas included.)
+
+**The layer.**
+1. The gap as fixed mid-night (where the portfolio's falls come from) ranks the box of the night's one success,
+   falling agitated, **last** (0.09 points; rising calm 24.11). `122-02.d1` helps by adding return (+2.1 points a year)
+   in a box the portfolio barely trades (2.5 % of coin-days), its worst fall nearly unchanged (17.23 to 17.05 %). The
+   judge rewards both ways (less fall, or more return at the same fall); the gap counts only the first. One case.
+2. The ranking is by box: two directions in one box tie (fourth campaign: H001 and H013, both 24.38).
+3. Cost: the third campaign spent 28.9 of its 32 USD reading and challenging tests (1.03 USD a turn; one turn 5.8 USD);
+   the fourth 0.30 USD a turn. Not investigated.
+4. Still open: the layer does not read what the research already tried per box.
+
+**Also seen.** `122-02.d1` on the common record (25 coins) misses step 6's Calmar bar (0.63, bar 0.75; 0.88 on the
+run's 12 coins); the portfolio's rules admitted it. Its unseen test is not run.
