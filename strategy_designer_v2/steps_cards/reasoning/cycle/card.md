@@ -46,20 +46,16 @@ The diagnosis, once per campaign: `diagnose.py --campaign C [--portfolio P]`, sk
    `diagnosis/C_run/hypotheses/` and `read_test/C_run/hypotheses/`, its tests, its status by the rule below.
 2. **Choose** one open hypothesis by the rule of `reasoning_cycle.md`: the aspect with the fewest verdicts in the
    campaign (an untested aspect first), then a hypothesis never tested before a retest, then the cheapest test kind
-   (`comparison`, `change`, `replay` (a hypothesis's test kind `rule`), then `pipeline`; for a reopened hypothesis,
-   its redo's kind), then the oldest id.
+   (`comparison`, then `pipeline`; for a reopened hypothesis, its redo's kind), then the oldest id. A hypothesis
+   written as `pipeline` waits while its parent is not supported.
 3. **Plan:** its current test's plan: the redo (copied), else `plan_test.py --campaign C --hypothesis T`.
-4. **Run:** kind `comparison` → `compare.py SPEC --out comparison/C_run/T.json`; `change` →
-   `judge.py CHANGE --out judge/C_run/T.json`; `replay` → `replay.py SPEC --out replay/C_run/T.json` (SPEC and
-   CHANGE: the plan's `spec`, `change` or `replay`, written to `cycle/C_run/inputs/T.json`). Checking a rule is a
-   test like any other; adopting it is the operator's (2026-12-10). A replay whose part is not built yet (the frame
-   stops with "not built yet"): journalled "not run", not a failure; the hypothesis waits ("awaiting the part") and
-   is listed in the report; the turn ends; once the part is built, the hypothesis is open again on the same test and
-   its next turn runs it. Kind `pipeline`: not run before the operator's switch 3; the hypothesis waits
-   ("awaiting the pipeline") and its brief goes to the report; the turn ends. Kind `rule` (a rule planned in words
-   before 2026-12-10): never run; the test is finished without a verdict and the hypothesis's next test is planned
-   again (a replay). Kind `untestable`: not run; the
-   hypothesis is untestable, its information request goes to the report; the turn ends.
+4. **Run:** kind `comparison` → `compare.py SPEC --out comparison/C_run/T.json` (SPEC: the plan's `spec`, written to
+   `cycle/C_run/inputs/T.json`). Kind `pipeline`: the research direction is written (`directions/T.json` and
+   `T.theme.txt`, `../../common/direction.md`), not run by the cycle; the hypothesis's status is "research direction";
+   the turn ends. Note (2026-12-11, topic 72, open 1): a plan whose kind is `pipeline` writes its direction whatever
+   its parent's verdict; the wait above holds only for a hypothesis written as `pipeline`. Kind `untestable`: not run;
+   the hypothesis is untestable, its information request goes to the report; the turn ends. The layer plans no
+   change and no replay (R4): the judge and the replay are the operator's tools.
 5. **Read:** `read_test.py --campaign C --hypothesis T`.
 6. **Challenge:** `challenge.py --campaign C --hypothesis T`.
 

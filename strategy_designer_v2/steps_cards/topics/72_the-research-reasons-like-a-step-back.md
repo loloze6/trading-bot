@@ -1,7 +1,7 @@
 # Topic 72: the research reasons like the step back of 2026-12-09
 
 Status: **decided to build (the operator, 2026-12-09: "Yes, write card 72 ... work in autonomy creating this new
-workflow"); built side by side, no switch made.** Where: `../reasoning/` (the layer), `../common/` (its definitions).
+workflow"); built; reframed to research directions only (R4, 2026-12-10); its directions are launched by hand.** Where: `../reasoning/` (the layer), `../common/` (its definitions).
 
 ## Question
 The step back of 2026-12-09 (topic 68) reached in one day what several research nights had not: the portfolio is weak
@@ -25,25 +25,19 @@ fixes it?". The first question cannot lead to the second, however many ideas it 
 And **trading principles** (`trading_principles.md`), the operator's and the measured ones, which every conclusion is
 checked against.
 
-## How it fits the existing workflow (three switches, each the operator's decision)
+## How it fits the existing workflow (three levels, R3; the layer's frame, R4)
 ```
- reasoning layer (new):  information ─► diagnosis ─► hypotheses ─► choose ─► plan_test
-                                            ▲                                   │
-                                            │          comparison (code) ◄──────┤ no new strategy needed
-                                            └── read_test ◄── challenge ◄───────┤
-                                                                                │ needs a strategy/component
- SWITCH 3: the brief from a hypothesis ─────────────────────────────────────────┘
- existing pipeline:  1 brief ─► 2 ideas ─► 3 plan (+ change plan) ─► 4 backtest ─► 5 ─► 6 ─► 7
-                                                                         │
- SWITCH 1: the door   C. the judge (add / modify / remove) ◄──────────────┘ ─► version ─► final test ─► live
- SWITCH 2: what chooses the next work: the cycle's choice in place of the box score and select_next
+ 3. direction (the layer):  diagnosis ─► hypotheses ─► choose ─► plan_test ─► comparison ─► read_test ─► challenge
+                                                                        │ (a claim only research can test)
+                                                                        ▼
+                            ranked research directions (a theme, a box) ── launched by hand ──┐
+ 1. research workflow:     run_brief: 1 brief ─► 2 ideas ─► 3 plan ─► 4 backtest ─► 5 ─► 6 ─► 7 ─► loop (select_next)
+ 2. portfolio creation:    combine: rules 1 to 5 ─► a version ─► unseen test, final test ─► live (the operator)
+ the operator's tools:     the judge (add / remove / modify on a portfolio), the replay (a rule with one setting changed)
 ```
-- **Reused unchanged:** steps 2, 4, 7, the components step, common record, similarity check, unseen test, night merge,
-  final test, live. **Extended:** step 3 writes a change plan (later); the portfolio analysis feeds the diagnosis.
-- **Changed only at a switch:** admission rules 2 and 4 (switch 1, changes what trades); the direction and select_next
-  (switch 2); step 1's source (switch 3).
-- **Order:** build the layer beside the workflow, each piece proven by reproducing the measures of 2026-12-09; run it
-  side by side (its verdicts next to today's rules); then switch 1 first, proven by rebuilding the version both ways.
+- The layer changes nothing in levels 1 and 2: their rules, the admission and the sizing stay as they are (R4).
+- Its directions reach the research by hand today; whether the research loop takes them by itself is the operator's
+  decision.
 
 ## The build (the night of 2026-12-09 to 10): eight parallel sessions, each reviewed and merged into the working branch
 | Step | Proof (expected outcomes committed before each proof ran) | Result |
@@ -63,20 +57,23 @@ checked against.
 | the second campaign (15 turns, 6.0 USD), after the three fixes | `../runs/SECOND_REASONING_CAMPAIGN_RUN.md` | outcome 1: no retest crowding, the judge used twice, an information request, no stop; F1 and F5 reached |
 Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53, read_test 2.65, challenge 1.80).
 
-## Open (for the operator, 2026-12-10)
-1. ~~**The definitions**~~: **in force 2026-12-10**, with four amendments (Decisions below).
-2. **Switch 1, the judge as the door** (`change.md`): its criterion was changed first (Decisions, 2026-12-10); whether
-   it becomes the door is still open.
-3. **The rule proposals** the campaigns wrote (being made checkable: the replay tool, Decisions 2026-12-10): step 5 judged on the 2022+ folds
-   (first campaign H010), the correlation rule read inside the falls (H004), rolling coin factors (H006), the unlabelled
-   days (H008), and the second campaign's H005, H006, H008, H015.
-4. **The pipeline briefs** (switch 3): short the weakest coins while the market falls (first campaign H013); the
-   second campaign's H014.
-5. **The information request** (`information.md`): BTC's trend read beside each altcoin, from 2016 (second campaign
-   H013); the engine runs one coin per strategy: a data and engine decision.
-6. **A principle to accept or not** (`trading_principles.md` is yours): "a supported cause is followed by a candidate
-   fix" (read_test does it since `cc31cad3f4f`; it made the judge reachable).
-7. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`); nothing in `trading-bot/` changed.
+## Open (for the operator; brought up to date 2026-12-11, after the night run)
+Under R4 the layer gives research directions only; the earlier items on switches, rule proposals and the judge as the
+door left the layer's frame (the judge and the replay stay the operator's tools). Open now:
+1. **A direction without a supported test.** `direction.md` says a direction is written only from a supported
+   hypothesis; the cycle waits only for a hypothesis written as `pipeline` from the start. When `plan_test` finds that
+   a comparison cannot test a claim, it writes the direction at once. All 5 directions of the third campaign came that
+   way (H015, the night's success, refines the rejected H003). Keep the path and say it in the definition, or enforce
+   the rule: the operator's choice.
+2. **The gap counts only the losses a strategy could offset** (`portfolio_gap.md`). The night's one success added
+   return in a box the portfolio barely trades; the gap ranks that box last (0.09 points). One case.
+3. **Directions in one box tie** (the gap is per box: fourth campaign, H001 and H013 at 24.38).
+4. **The layer does not read what the research already tried per box.**
+5. **The judge reuses the portfolio creation's own code** (the operator, 2026-12-10: "I would have expected the judge
+   is reusing the portfolio creation rule existing"): its weights since the frame fix come from `sizing.factors`; its
+   copy of rule 5 and the Book's own fall at given factors are being replaced by calls to `combine` and `sizing`
+   (2026-12-11, proof by identical outputs).
+6. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`).
 
 ## The operator's review of the layer (2026-12-10, recorded as given; applied after the review)
 | # | Command | Applies to |
@@ -90,7 +87,8 @@ Model cost of the build's exercises: about 9 USD (diagnosis 0.76, plan_test 3.53
 - The operator's challenges are only partly standardizable: the checklist and the principles catch method errors and
   the principles written; knowledge not written as a principle is not caught.
 - Writing hypotheses and plans is an agent's job: its quality is measured on the exercises, not proven in general.
-- Switch 1 changes what the live bot would trade: a final test, as for any new portfolio.
+- A direction is judged by what its research run finds: a strategy real, paying, and that the judge says strengthens
+  the portfolio. One direction of five did so on the night of 2026-12-10 (`../runs/NIGHT_20261210_REASONING_DIRECTION_RUN.md`).
 
 ## Decisions
 | Date | Decision | By | Why |

@@ -14,7 +14,7 @@ The layer (`../topics/72_the-research-reasons-like-a-step-back.md`) diagnoses a 
 on where new strategies could make it stronger (`../common/hypothesis.md`, "What the reasoning layer writes"), tests
 the cheapest one that separates them (a comparison), reads the verdict, challenges it, and chooses the next question; a
 supported hypothesis ends in a research direction, a rejected one sends it to another aspect. It changes nothing that
-trades. It runs **side by side** with the research loop until the operator's switches (topic 72).
+trades. Its directions are launched by hand (`run_brief --theme ... --target-box ...`); the research loop does not read them by itself (topic 72).
 
 The notions are defined once, in `../common/`: `hypothesis.md` (A), `comparison.md` (B), `change.md` (C),
 `reasoning_cycle.md` (D), `information.md` (E), `replay.md` (F), `trading_principles.md`. The live portfolio's arithmetic is one module,

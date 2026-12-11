@@ -1,7 +1,7 @@
 # The reasoning cycle: from the portfolio's gaps to ranked research directions
 
 (Shared definition. **Status: in force 2026-12-10 (the operator: "Go for both"; proposed 2026-12-09, topic 72); built as `reasoning/cycle/`;
-runs side by side with the research loop until the operator switches (topic 72, switches 2 and 3).** Notion D.
+its directions are launched by hand with `run_brief` (topic 72).** Notion D.
 **Reframed 2026-12-10 (the operator's review, R1 to R4, topic 72):** the question is standard, the output is research
 directions; the layer gives direction to the research and does not challenge the workflow's rules or the portfolio
 creation logic.)
