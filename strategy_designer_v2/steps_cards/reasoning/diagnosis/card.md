@@ -61,17 +61,23 @@ otherwise":
 | Name | Where / when / in whom | Against |
 |---|---|---|
 | `by_year` | when: each year | holding the coins |
-| `market_period_portfolio` | when: windows market up / down, before / from 2022 | holding |
-| `market_period_strategies` | in whom: each strategy, the same four cells, sign test across strategies | before against after 2022 |
-| `market_period_strategies_old_coins` | the same, on the coins that traded before 2022 only | before against after 2022 |
-| `market_regime` | where: the market's regime at the previous close, before / from 2022 | holding |
-| `coin_regime` | where: the coin's own regime at the previous close, before / from 2022 | holding |
+| `market_portfolio` | when: windows market up / down | holding |
+| `market_strategies` | in whom: each strategy in up and down windows, sign test across strategies | holding |
+| `coin_age_strategies` | in whom: each strategy on old coins (data before 2022) and new ones, sign test across strategies | holding |
+| `market_regime` | where: the market's regime at the previous close | holding |
+| `coin_regime` | where: the coin's own regime at the previous close | holding |
 | `falls_by_strategy` | in whom: each strategy's share of the losses in the 5 deepest falls | none (its share of the positions is in the counts) |
 | `falls_by_coin` | where: each coin's share of the losses in the 5 deepest falls | none |
-| `by_coin` | where: each coin, before / from 2022 | holding |
-| `by_source_of_return` | in whom: by source of return, before / from 2022 | none |
-| `trades_vs_random_best_gain` | how: the trades' best close reached, by market and period | a random entry |
-| `trades_vs_random_kept` | how: the share of it kept at the exit, by market and period | a random entry |
+| `by_coin` | where: each coin | holding |
+| `by_source_of_return` | in whom: by source of return | none |
+| `trades_vs_random_best_gain` | how: the trades' best close reached, by market up / down | a random entry |
+| `trades_vs_random_kept` | how: the share of it kept at the exit, by market up / down | a random entry |
+| `gap_by_coin_regime_and_side` | where money is left: each coin's regime, by the side held (flat, long, short) | holding |
+**Standard since 2026-12-11 (R1; the designer's request):** every comparison reads all years; none splits before /
+from a date or compares one part with another (`other_part`), and none is a choose / judge check (all `parts: "all"`):
+the set describes where, when and in whom the portfolio takes or leaves money, for any portfolio at any time. Changed:
+the `period` split dropped from 8 comparisons; the two "before against from 2022" strategy comparisons now read each
+strategy against holding (by market up / down; by coin age). `by_year` keeps its year split (every year shown alike).
 
 ### A hypothesis: the fields of `common/hypothesis.md`
 `id`, `parent` (null), `aspect`, `statement`, `if_true`, `if_false`, `test_kind`, `source` ("diagnosis"), `status`
@@ -152,7 +158,7 @@ Untested: the diagnosis set through the real `compare.py` (not merged; the desig
 - **The result's JSON shape is not fixed** in `common/comparison.md` (only its content). facts.md renders any result
   generically (every list of rows as a table, every value as a line); once `compare.py` is merged, the rendering is to
   be checked on its real files.
-- The diagnosis set is a first version (12 comparisons); adding one is the operator's decision.
+- The diagnosis set: 13 comparisons since 2026-12-11 (standard, all years); adding one is the operator's decision.
 - **The example in `common/hypothesis.md`** ("What a hypothesis is": "the portfolio loses in falling markets because
   its entries lost their edge there") and its "Example (2026-12-09)" column state the findings of 2026-12-09: this
   step pastes only the aspects and fields, without the example column. Proposed: remove them from the definition.

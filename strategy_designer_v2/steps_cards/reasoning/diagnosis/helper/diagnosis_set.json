@@ -15,21 +15,19 @@
    },
    "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
  },
  {
-  "name": "market_period_portfolio",
-  "question": "When: the portfolio's result in windows where the market rose or fell, before and from 2022, against holding.",
+  "name": "market_portfolio",
+  "question": "When: the portfolio's result in windows where the market rose or fell, against holding, over all years.",
   "spec": {
    "subject": "portfolio",
    "portfolio": null,
    "measure": "mean",
    "split": [
-    "market",
-    "period"
+    "market"
    ],
    "filter": {
     "coins": "all",
@@ -37,14 +35,13 @@
    },
    "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
  },
  {
-  "name": "market_period_strategies",
-  "question": "In whom: each strategy's Sharpe in up and down windows, before against from 2022; how many weaken (sign test across strategies).",
+  "name": "market_strategies",
+  "question": "In whom: each strategy's Sharpe in up and down windows against holding the same coins, over all years; how many beat holding (sign test across strategies).",
   "spec": {
    "subject": "strategies",
    "portfolio": null,
@@ -57,45 +54,42 @@
     "coins": "all",
     "sides": "all"
    },
-   "baseline": "other_part",
+   "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "sign_across",
    "seed": 0
   }
  },
  {
-  "name": "market_period_strategies_old_coins",
-  "question": "The same on the coins that traded before 2022 only: is the weakening the time or the newer coins?",
+  "name": "coin_age_strategies",
+  "question": "In whom: each strategy's Sharpe on the coins with data before 2022 (old) and the others (new), against holding the same coins, over all years; how many beat holding (sign test across strategies).",
   "spec": {
    "subject": "strategies",
    "portfolio": null,
    "measure": "sharpe",
    "split": [
-    "market",
+    "coin_age",
     "strategy"
    ],
    "filter": {
     "coins": "old",
     "sides": "all"
    },
-   "baseline": "other_part",
+   "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "sign_across",
    "seed": 0
   }
  },
  {
   "name": "market_regime",
-  "question": "Where: the portfolio's result by the market's regime at the previous close, before and from 2022, against holding.",
+  "question": "Where: the portfolio's result by the market's regime at the previous close, against holding, over all years.",
   "spec": {
    "subject": "portfolio",
    "portfolio": null,
    "measure": "mean",
    "split": [
-    "market_regime",
-    "period"
+    "market_regime"
    ],
    "filter": {
     "coins": "all",
@@ -103,21 +97,19 @@
    },
    "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
  },
  {
   "name": "coin_regime",
-  "question": "Where: the portfolio's result by each coin's own regime at the previous close, before and from 2022, against holding.",
+  "question": "Where: the portfolio's result by each coin's own regime at the previous close, against holding, over all years.",
   "spec": {
    "subject": "portfolio",
    "portfolio": null,
    "measure": "mean",
    "split": [
-    "coin_regime",
-    "period"
+    "coin_regime"
    ],
    "filter": {
     "coins": "all",
@@ -125,7 +117,6 @@
    },
    "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
@@ -147,7 +138,6 @@
    },
    "baseline": "none",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
@@ -169,21 +159,19 @@
    },
    "baseline": "none",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
  },
  {
   "name": "by_coin",
-  "question": "Where: the portfolio's result on each coin, before and from 2022, against holding it.",
+  "question": "Where: the portfolio's result on each coin, against holding it, over all years.",
   "spec": {
    "subject": "portfolio",
    "portfolio": null,
    "measure": "mean",
    "split": [
-    "coin",
-    "period"
+    "coin"
    ],
    "filter": {
     "coins": "all",
@@ -191,21 +179,19 @@
    },
    "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
  },
  {
   "name": "by_source_of_return",
-  "question": "In whom: the result by source of return (trend, reversal, seasonality...), before and from 2022.",
+  "question": "In whom: the result by source of return (trend, reversal, seasonality...), over all years.",
   "spec": {
    "subject": "strategies",
    "portfolio": null,
    "measure": "mean",
    "split": [
-    "source_of_return",
-    "period"
+    "source_of_return"
    ],
    "filter": {
     "coins": "all",
@@ -213,21 +199,19 @@
    },
    "baseline": "none",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }
  },
  {
   "name": "trades_vs_random_best_gain",
-  "question": "How: the trades' best close reached, by window market up / down and period, against a random entry (same coin, side, window, bars held).",
+  "question": "How: the trades' best close reached, by window market up / down, against a random entry (same coin, side, window, bars held), over all years.",
   "spec": {
    "subject": "trades",
    "portfolio": null,
    "measure": "best_gain",
    "split": [
-    "market",
-    "period"
+    "market"
    ],
    "filter": {
     "coins": "all",
@@ -235,21 +219,19 @@
    },
    "baseline": "random_entry",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "difference",
    "seed": 0
   }
  },
  {
   "name": "trades_vs_random_kept",
-  "question": "How: the share of that move kept at the exit, by window market and period, against a random entry.",
+  "question": "How: the share of that move kept at the exit, by window market up / down, against a random entry, over all years.",
   "spec": {
    "subject": "trades",
    "portfolio": null,
    "measure": "kept",
    "split": [
-    "market",
-    "period"
+    "market"
    ],
    "filter": {
     "coins": "all",
@@ -257,7 +239,6 @@
    },
    "baseline": "random_entry",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "difference",
    "seed": 0
   }
@@ -279,7 +260,6 @@
    },
    "baseline": "holding",
    "parts": "all",
-   "period_split": "2022-01-01",
    "test": "none",
    "seed": 0
   }

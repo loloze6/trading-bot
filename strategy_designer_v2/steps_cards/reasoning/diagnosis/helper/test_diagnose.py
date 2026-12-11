@@ -33,9 +33,11 @@ def test_set_shape():
     entries = json.loads(diagnosis_set().read_text())
     names = [e["name"] for e in entries]
     assert len(names) == len(set(names)) >= 7
-    keys = {"subject", "portfolio", "measure", "split", "filter", "baseline", "parts", "period_split", "test", "seed"}
+    keys = {"subject", "portfolio", "measure", "split", "filter", "baseline", "parts", "test", "seed"}
     for e in entries:
         assert set(e["spec"]) == keys and e["question"]
+        # R1: standard, no question tied to a date: every comparison reads all years, nothing chosen on one part
+        assert "period" not in e["spec"]["split"] and e["spec"]["baseline"] != "other_part" and e["spec"]["parts"] == "all"
     splits = {s for e in entries for s in e["spec"]["split"]}
     assert {"year", "market", "market_regime", "coin_regime", "fall", "coin", "source_of_return"} <= splits
     assert any(e["spec"]["baseline"] == "random_entry" for e in entries)
@@ -47,12 +49,12 @@ def diagnosis_set():
 
 
 def test_run_set_and_facts_md(tmp_path):
-    entries = json.loads(diagnosis_set().read_text())[:3]       # by_year, market_period_portfolio (no fixture), strategies
+    entries = json.loads(diagnosis_set().read_text())[:3]       # by_year, market_portfolio (no fixture), market_strategies
     comps = diagnose.run_set(entries, "P.json", compare=fake_compare(tmp_path))
     assert [("result" in c, "error" in c) for c in comps] == [(True, False), (False, True), (True, False)]
     assert all(c["spec"]["portfolio"] == "P.json" for c in comps)
     md = diagnose.facts_md(comps, "P.json")
-    assert "## by_year" in md and "Failed: no fixture for market_period_portfolio" in md
+    assert "## by_year" in md and "Failed: no fixture for market_portfolio" in md
     assert "| 2022 | 0.0314 | -1.169 | 1.201 | 365 | 15 |" in md           # every row, its counts shown
     assert "| down | sign_across | 16 | 1 | 0 | 0.0003 |" in md              # the sign test's counts
     assert md.count("| down | 001-01 |") == 1 and "| up | 001-01 | 2.82 |" in md
