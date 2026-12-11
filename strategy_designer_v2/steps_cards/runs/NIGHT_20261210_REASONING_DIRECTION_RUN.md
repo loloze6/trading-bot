@@ -72,5 +72,17 @@ H004, supported), H033 (falling calm short: slow market drifts down continue, fr
 falls back to the hypothesis id; the launches above were chosen by evidence (a supported parent) and the box history,
 not by the ranking. H033 not launched (the night's budget). Report: `reasoning/cycle/third_20261211_run/report.md`.
 
+## Mid-night check (04:30 Paris) and one decision
+| Run | Ideas finished | Real (step 5) | Paying (step 6) | Spent |
+|---|---|---|---|---|
+| c1 (short weakest in falls) | 7 | 0 | 0 of 7 | ~9 USD |
+| c2a (volume confirms rises) | 4 | 1 (+2.86) | 4 of 4 | ~6 USD |
+| c2b (early sharp falls, long rebound) | 6 | 0 (2 inconclusive) | 0 of 6 | ~8 USD |
+| c2c (multi-day shorts in agitated falls) | 4 | 1 (the wrong way, −3.10) | 0 of 4 | ~3 USD |
+**Decision (the operator: "if mid-night you see that results are not usable, feel free to step back"):** c1 stopped
+after its idea in progress (its results kept); its remaining ~25 USD moved to c2a (budget 32 → 57), the one direction
+with a real and paying strategy, so its follow-ups can be explored. c2b and c2c go on (their directions rest on a
+supported parent; still early). The short side, on 2026-12-08 and tonight, has not paid so far.
+
 ## Results
 (the morning report)
