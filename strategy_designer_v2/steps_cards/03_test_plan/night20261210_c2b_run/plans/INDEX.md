@@ -8,3 +8,4 @@
 122-01_young-deep-fall-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 122-02_concentrated-fall-share-rebound_1d: missing-components: Every input is in the coin's own closes, and a graded one-sided component fits the config, inside the regime the [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 122-03_fall-speed-rebound_1d: missing-components: The idea's strength is the leg's fall speed: its depth below the most recent closing high, divided by the days [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
+124-01_worst-day-share-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]

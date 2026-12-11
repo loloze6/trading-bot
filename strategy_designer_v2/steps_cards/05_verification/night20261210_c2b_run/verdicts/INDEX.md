@@ -5,3 +5,4 @@
 077-02.b2_deep-close-ten-day-rebound_1d: inconclusive (fit: exact) [main: 0.00265628; t, errors clustered by day 1.25063; grid cases in regime 263, distinct days 99]
 103-03.b2_stretch-age-ten-day-rebound_1d: no effect (fit: adapted) [main: 0.00144825; OLS slope t (day-pooled cases) 0.442536; independent 10-bar cases (days, cases of one day pooled) 92, 10-bar cases (coin-bars) 190, regime days of the book 964]
 105-02.b1_fresh-low-rebound-more-coins_1d: no effect (fit: exact) [main: 0.991727; OLS slope t 0.991727; non-overlapping in-regime samples 538, top third samples 179, middle third samples 179, bottom third samples 180]
+122-01_young-deep-fall-rebound_1d: no effect (fit: exact) [main: 0.00585045; t of the weighted mean, cases clustered by day 0.733412; distinct case days 200, cases 538]
