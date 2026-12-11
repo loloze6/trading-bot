@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean next-day short excess return (vs coin's mean daily return)",
+    "value": 0.0011602753046590431,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 0.18927726385465687
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting difference > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "short excess, |forecast|>=10 minus |forecast|<10 (Welch t 0.919)",
+    "value": 0.0067141002534429435,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 146,
+    "case bars": 263,
+    "cases |forecast| >= 10": 187,
+    "cases |forecast| < 10": 76
+  },
+  "decided_by": "Neither the confirm nor the reject rule is met (t between -2 and 2 or the sign does not match). No effect (common/verdicts.md): t in the idea's direction +0.189 (below 1), 76 cases (30 needed).",
+  "reading": "Situation computed from prices as (high-low)/close over the 20-bar std of daily returns >= 2 (accepting either previous or current close as the range's base, 1% tolerance, and the detector's recorded regime on a window's first 20 bars) and close position >= 0 (location >= 0.5); the weighted t uses a day-clustered standard error of the weighted mean; the supporting check uses unweighted group means; the plan's 30-case-day minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 264,
+    "in_regime": 264,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.189 (below 1), 76 cases (30 needed)",
+    "t_in_idea_direction": 0.18927726385465687,
+    "cases": 76
+  }
+}

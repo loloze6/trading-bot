@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "drift-adjusted next-day gain of the position (pos x (next return - coin mean daily return))",
+    "value": 0.00046950752232908344,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.4378161056150089
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted next-day return, larger |forecast| half minus smaller half (negative, Welch t <= -1)",
+    "value": -0.003765284501317969,
+    "passed": true,
+    "welch_t": -1.4276855147104843
+  },
+  "counts": {
+    "in-regime up-day cases": 1215,
+    "days the cases fall on": 525
+  },
+  "decided_by": "The main t = 0.44 lies between -2 and 2 on 1215 cases. No effect (common/verdicts.md): t in the idea's direction +0.438 (below 1), 525 cases (30 needed).",
+  "reading": "Up day = close above the prior close inside the same window (a window's first bar, with no prior close, is left out of the situation check and the cases); cases = bars with regime_trend 'falling' and regime_agitation 'agitated', an up day, a nonzero position held after the bar and a next close in the window; the minimum of 30 is applied to these cases; the main t clusters cases by UTC day (deviations summed per day); the supporting split puts |forecast| above the median in the larger half and the rest in the smaller half.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.438 (below 1), 525 cases (30 needed)",
+    "t_in_idea_direction": 0.4378161056150089,
+    "cases": 525
+  }
+}
