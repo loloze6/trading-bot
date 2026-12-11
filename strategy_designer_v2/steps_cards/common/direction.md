@@ -195,8 +195,8 @@ sizing or the portfolio's composition (the operator, R4).
 | **theme** | the theory, in the operator's words for a brief (`run_brief --theme`): how the market behaves, why, and what would prove it wrong; no workflow words (no threshold, setting, step name) |
 | **box** | the run's target box when the evidence names one (`run_brief --target-box "falling calm, long"`, this card's "How a run is given it"); none otherwise |
 | **information** | the kind of information the theory reads (`idea_category.md`, question 1); said in the theme |
-| **gap** | the portfolio's weakness or missing money the direction targets, as its evidence measured it: the measure, the cells, the number, the result file |
-| **gap size** | the gap in **points of return** (percentage points: a chained return difference of -1.27 against holding is 127 points), read from the evidence's result; none when the evidence measures no return |
+| **gap** | where the portfolio's falls come from and what it lacks there (`portfolio_gap.md`, since 2026-12-11): the market state where it loses over its deepest falls, the side that carried the loss; the direction looks for strategies that earn when the portfolio loses there, or move apart from what it holds (not "against holding", which describes the market) |
+| **gap size** | the portfolio's loss in **points of return** over its deepest falls in the market state the direction's box names, carried by the sides other than the box's own (`portfolio_gap.md`), written by code from the campaign's diagnosis; none when the direction names no box |
 - **One direction = one `run_brief` call:** a theme, and a box when there is one. Written by the reasoning cycle as
   `reasoning/cycle/<campaign>_run/directions/<H>.json` (`theme`, `target_box`, `information`, `gap`, `gap_points`,
   `evidence`, `rank`, `command`) and `<H>.theme.txt` (the theme alone, for `--theme "$(cat ...)"`).

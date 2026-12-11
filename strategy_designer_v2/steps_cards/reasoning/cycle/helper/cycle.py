@@ -21,6 +21,7 @@ STEPS_CARDS = REASONING.parent
 REPO = STEPS_CARDS.parents[1]
 sys.path.insert(0, str(STEPS_CARDS / "common"))
 from lib import utc_now, write_atomic, SERVICE_REFUSED, frame_aspects  # noqa: E402  (common/lib.py)
+import portfolio_gap  # noqa: E402  (the portfolio's gap, common/portfolio_gap.md: a direction's gap size)
 
 DEFAULT_PORTFOLIO = REPO / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 # The steps' scripts (reasoning/README.md, the contracts); --steps replaces them (the proof's stubs).
@@ -362,11 +363,22 @@ class Cycle:
             return s.reason, s.code
 
 
-def theme_text(direction):
-    """The theme given to run_brief (common/direction.md): the direction's theme, and the information it reads."""
+def theme_text(direction, gap=None):
+    """The theme given to run_brief (common/direction.md): the direction's theme, the information it reads, and the
+    gap it targets as measured (common/portfolio_gap.md), so that steps 1 and 2 aim where the portfolio loses."""
     theme = " ".join(str((direction or {}).get("theme") or (direction or {}).get("theory") or "").split())
     info = (direction or {}).get("information")
-    return theme + (f" The information it reads: {info}." if info and info.lower() not in theme.lower() else "")
+    theme += f" The information it reads: {info}." if info and info.lower() not in theme.lower() else ""
+    if gap:
+        theme += (f" Why it would strengthen the portfolio: {gap} A strategy found here helps only if it earns when "
+                  "the portfolio loses, or moves apart from the strategies it holds; one that falls with them does not.")
+    return theme
+
+
+def diagnosis_facts(camp):
+    """The campaign's diagnosis facts (diagnosis/C_run/facts.json), {} when absent."""
+    f = camp.step_dir("diagnosis") / "facts.json"
+    return read(f) or {} if f.exists() else {}
 
 
 def write_direction(camp, e, plan):
@@ -376,11 +388,15 @@ def write_direction(camp, e, plan):
     d.mkdir(parents=True, exist_ok=True)
     direction = plan.get("direction") or plan.get("brief") or {}
     hid = e["id"]
-    theme = theme_text(direction)
+    facts = diagnosis_facts(camp)
+    box = direction.get("target_box")
+    gap_line = portfolio_gap.gap_line(facts, box)       # the gap, written by code from the diagnosis (common/portfolio_gap.md)
+    theme = theme_text(direction, gap_line)
     write_atomic(d / f"{hid}.theme.txt", theme + "\n")
     rec = {"hypothesis": hid, "parent": e.get("parent"), "aspect": e.get("aspect"), "statement": e.get("statement"),
            "theme": theme, "target_box": direction.get("target_box"), "information": direction.get("information"),
-           "gap": e.get("gap_evidence") or one_line(e.get("rests_on")), "gap_points": e.get("gap_points"),
+           "gap": gap_line or e.get("gap_evidence") or one_line(e.get("rests_on")),
+           "gap_points": portfolio_gap.gap_points(facts, box), "gap_reading": e.get("gap_evidence"),
            "evidence": {"hypothesis": e.get("file"), "parent": e.get("parent"), "plan": str(camp.plan_file(e["next_test"]).relative_to(camp.root))
                         if camp.plan_file(e["next_test"]).is_relative_to(camp.root) else str(camp.plan_file(e["next_test"]))},
            "expected": plan.get("expected"), "why": plan.get("why"), "rank": None,
@@ -476,8 +492,9 @@ def report(camp, lines, reason):
             out.append(f"| {s} | {len(ls)} | {sum(l['usd'] for l in ls):.2f} | {sum(l['seconds'] for l in ls):.1f} |")
     out.append(f"| all | {len(calls)} | {usd:.2f} | {sum(l.get('seconds') or 0 for l in calls):.1f} |")
     out += ["", "## The research directions, ranked (`common/direction.md`; the rule: `common/reasoning_cycle.md`)", "",
-            "Ranked by the gap size in points of return its evidence measured, largest first; a direction with no "
-            "measured size after them. Each is one `run_brief` call (its file in `directions/`).", ""]
+            "Ranked by the gap size (`common/portfolio_gap.md`): the portfolio's loss in points over its deepest falls "
+            "in the direction's market state, carried by the sides other than the direction's own, written by code from "
+            "the diagnosis; largest first; a direction with no box after them, \"size not measured\". Each is one `run_brief` call (its file in `directions/`).", ""]
     ranked = ranked_directions(camp)
     waiting = [e for e in reg.values() if e["status"] == WAITING]
     if ranked:

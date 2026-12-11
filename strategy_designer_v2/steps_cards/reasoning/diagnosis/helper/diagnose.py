@@ -25,6 +25,7 @@ ROOT = STEPS.parents[1]                 # the repository
 COMMON = STEPS / "common"
 sys.path.insert(0, str(COMMON))
 from lib import without_examples, frame_aspects, in_frame, OUT_OF_FRAME, LAYER_TEST_KINDS  # noqa: E402  (common/lib.py)
+import portfolio_gap  # noqa: E402  (the portfolio's gap, common/portfolio_gap.md)
 
 COMPARE = REASONING / "comparison" / "helper" / "compare.py"          # the contract's path (reasoning/README.md)
 CATALOGUE = REASONING / "information" / "catalogue.md"                # the information step's summary, once merged
@@ -122,6 +123,12 @@ def facts_md(facts, portfolio):
     """The facts as a reader takes them in: one section per comparison, its question, then its result's tables."""
     out = [f"# The diagnosis set's facts", "", f"Portfolio: `{portfolio}`. Each section: one comparison of the "
            f"diagnosis set (`reasoning/diagnosis/helper/diagnosis_set.json`); counts always shown.", ""]
+    falls, days = portfolio_gap.facts_results({"comparisons": facts})
+    if falls is not None:
+        out += ["## the_portfolio_gap", "*The gap (common/portfolio_gap.md), written by code from falls_by_box and "
+                "loss_days_by_box: where the portfolio's falls come from, by market state (the coin's regime at the "
+                "previous close), its loss in points of return over its deepest falls (each fall one case), the largest "
+                "first.*", "", *portfolio_gap.table_md(falls, days), ""]
     for f in facts:
         out += [f"## {f['name']}", f"*{f['question']}*", ""]
         res = f.get("result")

@@ -33,4 +33,31 @@ The change (session night20261210_layer_gap):
 Not run here: a campaign (the designer runs a short one on the branch).
 
 ## Results
-(written after the build)
+(written after the build, 2026-12-11; live portfolio v8, all years, `compare.py` on the venv)
+
+| # | Happened? | Numbers |
+|---|---|---|
+| E1 | **yes** | the third campaign's `gap_by_coin_regime_and_side` rerun: tables and checks identical to its stored result; the 50 comparison tests pass |
+| E2 | **yes** | the 5 deepest falls (17.24, 13.39, 12.51, 12.47, 12.33 %): their cells sum to −18.23, −13.96, −12.88, −13.06, −12.71 points; by side over the 5: long −71.12, flat −3.75, short +4.02 points: the falls are the longs' |
+| E3 | **no: my expectation was wrong** | "rising calm" **is** the largest loss state: 24.11 points, lost in 5 of 5 falls, long −22.63. The night's direction named the right state and the **wrong side**: long strategies there fall with the longs held. Hence the gap size counts the sides other than the direction's own (`common/portfolio_gap.md`): rising calm, short 24.38 points; rising calm, long 1.49 |
+| E4 | **yes** | `gap_points` written by code in `cycle.write_direction` from `diagnosis/C_run/facts.json`; test `test_a_supported_hypothesis_ends_in_a_ranked_direction` (59.8, rank 1, the gap sentence in the theme) |
+| E5 | **yes** | no box: `None`, ranked after ("size not measured"); `test_portfolio_gap.py` |
+| E6 | **yes** | tiny case, step 1 stubbed, the real journal: before the fix, the same theme twice: 2 step 1 calls, briefs 131 and 132; after: 1 call, 131 both times; another theme: its own brief; `test_the_same_theme_resumes_with_its_brief` |
+| E7 | **yes** | 207 passed (`reasoning`, `orchestration/run_brief`, `common/test_pinned.py`, `common/test_portfolio_gap.py`) |
+
+The portfolio's gap by market state (live v8, the 5 deepest falls, points of return; the diagnosis's facts open with it):
+
+| market state | loss over the deepest falls (points) | falls lost in | points by side held | points on days of loss |
+|---|---|---|---|---|
+| rising calm | 24.11 | 5 of 5 | flat -1.75, long -22.63, short +0.26 | -100.09 |
+| choppy calm | 17.52 | 3 of 5 | flat -0.25, long -17.57, short +0.31 | -146.88 |
+| unknown | 15.12 | 3 of 5 | flat -0.95, long -14.06, short -0.11 | -212.59 |
+| falling calm | 6.49 | 2 of 5 | flat -0.93, long -8.27, short +2.71 | -111.30 |
+| rising agitated | 4.13 | 2 of 5 | flat -0.01, long -4.16, short +0.04 | -116.07 |
+| choppy agitated | 3.38 | 2 of 5 | flat -0.04, long -4.00, short +0.66 | -34.36 |
+| falling agitated | 0.09 | 1 of 5 | flat +0.18, long -0.43, short +0.16 | -40.19 |
+
+Reading: the portfolio's falls start while the coins are still labelled rising or choppy calm (the label is the
+previous close's), and are carried by its long positions. A direction that strengthens it looks for strategies that
+earn in those states when the longs lose (another side, or staying out), or that move apart from the long-heavy book
+(`strategies_with_portfolio`: 001-01 0.82, 018-05 0.74 correlation with the portfolio). Not run: a campaign (the designer's).

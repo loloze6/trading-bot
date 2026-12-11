@@ -26,9 +26,13 @@ portfolio already holds. Those belong to the operator, not to you.
   to one accepted fall.
 
 ## What a good hypothesis is
-- It names a **gap**: where the portfolio does not take money that is there, a market state or side it does not cover,
-  a source of return or a kind of information none of its strategies uses, losses that no held strategy offsets. And
-  it says why a new strategy could fill it: what in the market would make such a strategy earn there.
+- It names a **gap**: where the portfolio's falls come from and what it lacks there. The portfolio is judged on its return per unit of fall. A new strategy makes it stronger when it **earns when the portfolio loses**, or **moves apart from the strategies it holds**; one that earns where the portfolio already earns, and falls with it, adds fall with its return. The facts
+  measure it: `the_portfolio_gap` (its loss in points by market state over its deepest falls, the side that carried
+  it, its loss on its days of loss), `falls_by_box`, `loss_days_by_box`, `falls_by_strategy` and
+  `strategies_with_portfolio` (what moves together). A state where the portfolio's longs lose calls for a strategy
+  on another side or one that stays out there, never more of the same side. Holding the same coins is a description
+  of the market, not the gap. And it says why a new strategy could fill it: what in the market would make such a
+  strategy earn there, when the portfolio loses.
 - It rests on the facts: `rests_on` cites them by section name and the number used ("section_name: the number"). It
   never contradicts a fact; a fact that rules one out is a reason not to write it. Prefer gaps measured against a
   baseline (holding the same coins, a random entry) and carried by many independent cases (episodes, coins,
@@ -37,7 +41,7 @@ portfolio already holds. Those belong to the operator, not to you.
 - `if_true` and `if_false` are observations in measurable words (a sign, a count of members, a difference against a
   baseline, a return in points), they **cannot both hold**, and one comparison of existing records can tell them
   apart. Name the subject, the measure, the split and the baseline in words. Where you can, say the gap's size in
-  points of return.
+  points of return (the portfolio's loss in the state, from `the_portfolio_gap`).
 - `test_kind`: `comparison` (existing records and market data can show the gap and the opportunity) or `pipeline` (only
   a new strategy built and tested could show it: the direction itself). Prefer `comparison`.
 - Competing hypotheses are welcome: say how they differ in what they predict.

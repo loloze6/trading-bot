@@ -27,7 +27,12 @@ changes a rule of the workflow, the strategies the portfolio holds, their weight
      a new strategy built and tested could show it. Then write the **research direction**: the theme for a brief (one
      theory about how the market behaves there, why it would earn, and what would prove it wrong, in plain words, with
      no workflow words: no thresholds, settings, step names, fees), the box (a market state and a side, from the list
-     given, when the evidence names one; null otherwise), and the kind of information the theory reads.
+     given, when the evidence names one; null otherwise), and the kind of information the theory reads. The portfolio is judged on its return per unit of fall. A new strategy makes it stronger when it **earns when the portfolio loses**, or **moves apart from the strategies it holds**; one that earns where the portfolio already earns, and falls with it, adds fall with its return.
+     So the box is the market state where the portfolio loses (its deepest falls, its days of loss) and a side that
+     earns there while the portfolio's held side loses; the theme says so: the strategy is wanted for the times the
+     portfolio loses, or for moving apart from what it holds. The gap's size is computed by code from the box (the
+     portfolio's loss in that state over its deepest falls, on the sides other than the box's): a direction with no
+     box has no size.
    - `untestable`: the test needs information the catalogue says does not exist, is not readable, does not cover the
      coins, or does not start early enough to choose on one part of the history and judge on another (the part before
      2022 must be covered). Then write an information request, and no weaker test in its place.
@@ -47,8 +52,9 @@ changes a rule of the workflow, the strategies the portfolio holds, their weight
      `difference` when the claim is a difference in means; `none` for a description.
    - *Parts:* when anything in the test is chosen (a threshold, a group), choose it on one part and judge it on
      another (`parts`).
-   - Prefer a measure in **points of return** (`return`, against holding) where the hypothesis names a gap: its size
-     then ranks the direction it may lead to.
+   - Prefer a measure in **points of return** where the hypothesis names a gap: `points` (the portfolio's return
+     added, its cells sum to the whole) by `fall` or `portfolio_day` and `box`, for where the portfolio loses;
+     `return` against holding only to describe the market.
 4. **Write the expected outcomes, as rules on the result.** Each outcome is one rule on numbers the result will hold
    (a count of members out of the total, a test's p value, the sign or size of a difference in a named cell of the
    split), and the verdict it gives: `supported`, `rejected` or `open`.

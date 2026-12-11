@@ -293,3 +293,16 @@ def test_share_of_losses_is_taken_on_the_days_split():
     assert one(r, window="w2", coin="A")["measure"] == 1.0
     r = run({"subject": "strategies", "measure": "share_of_losses", "baseline": "other_part"})
     assert one(r, member="s1")["measure"] == 1.0 and one(r, member="s1")["baseline"] == 0.0
+
+
+def test_points_by_box_and_portfolio_day():
+    """The gap's measure (common/portfolio_gap.md): points of return added, by the coin's regime at the previous close
+    and the side held (box), on the portfolio's days of loss and of gain; the cells sum to the portfolio's points."""
+    res = run({"subject": "portfolio", "measure": "points", "split": ["portfolio_day", "box"]})
+    rows = {(r["portfolio_day"], r["box"]): r["measure"] for r in res["tables"]["all"]["rows"]}
+    assert rows[("loss day", "choppy agitated, long")] == pytest.approx(-4.0)        # 12-30 (0.01 - 0.02), 01-01 (-0.03)
+    assert rows[("loss day", "falling agitated, short")] == pytest.approx(1.0)
+    assert rows[("gain day", "choppy agitated, flat")] == pytest.approx(1.0)
+    assert sum(rows.values()) == pytest.approx(100 * records()[0].value.sum())
+    whole = run({"subject": "portfolio", "measure": "points", "split": []})["tables"]["all"]["rows"][0]["measure"]
+    assert whole == pytest.approx(100 * records()[0].value.sum())

@@ -49,11 +49,13 @@ A hypothesis reopened by its challenge is open again, with the redo its challeng
 reopens it. A verdict is never changed by hand; a new test makes a new verdict.
 
 ## The research directions, ranked (one rule)
-**Each research direction is ranked by its gap size: the points of return of the portfolio's weakness or gap it
-targets, as measured by its evidence (`direction.md`, "gap size"); the largest first.** Ties: the oldest hypothesis id.
-A direction whose evidence measures no return in points is listed after the measured ones, oldest first, with "size
-not measured". Why this rule: the layer's question is a stronger portfolio; the more return a gap holds, the more a
-strategy filling it can add; the size is read from the measured result, never estimated.
+**Each research direction is ranked by its gap size (`portfolio_gap.md`): the portfolio's loss in points of return
+over its deepest falls in the market state the direction's box names, carried by the sides other than the box's own;
+the largest first.** Written by code from the campaign's diagnosis (since 2026-12-11; before, read by the model, and
+every direction of the third campaign had none). Ties: the oldest hypothesis id. A direction with no box is listed
+after, oldest first, with "size not measured". Why this rule: the portfolio is judged on return per unit of fall; the
+more of its falls a strategy can offset, the more it can strengthen it; a strategy on the side that carries the loss
+falls with it (the night of 2026-12-10).
 
 ## The checklist (the challenge reads every verdict against it)
 | Item | The question |

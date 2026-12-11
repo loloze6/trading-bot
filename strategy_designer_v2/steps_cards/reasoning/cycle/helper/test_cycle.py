@@ -129,11 +129,21 @@ def test_a_supported_hypothesis_ends_in_a_ranked_direction(tmp_path):
     C.Cycle(camp, turns=3).run()
     reg = camp.register()
     assert reg["H004"]["status"] == "open" and reg["H005"]["status"] == "waiting for its parent"   # H002 reopened
+    # the gap size is written by code from the diagnosis (common/portfolio_gap.md), not taken from the reading: the
+    # portfolio's loss in the box's market state over its falls, carried by the sides other than the box's own
+    facts = {"comparisons": [{"name": "falls_by_box", "result": {"tables": {"all": {"rows": [
+        {"fall": "fall 1", "box": "falling calm, long", "measure": -50.0},
+        {"fall": "fall 2", "box": "falling calm, long", "measure": -9.8},
+        {"fall": "fall 1", "box": "falling calm, short", "measure": -3.0},
+        {"fall": "outside", "box": "falling calm, long", "measure": -100.0}]}}}}]}
+    (camp.step_dir("diagnosis") / "facts.json").write_text(json.dumps(facts))
     C.Cycle(camp, turns=4).run()
     assert camp.register()["H004"]["status"] == "research direction"
     d = json.loads((camp.dir / "directions" / "H004.json").read_text())
     assert d["target_box"] == "falling calm, short" and d["gap_points"] == 59.8 and d["rank"] == 1
-    assert (camp.dir / "directions" / "H004.theme.txt").read_text().startswith("a theme for H004")
+    theme = (camp.dir / "directions" / "H004.theme.txt").read_text()
+    assert theme.startswith("a theme for H004") and "lost 62.80 points of return in falling calm markets" in theme
+    assert "earns when the portfolio loses" in theme and d["gap_reading"] == "all: falling calm, flat"
     assert '--target-box "falling calm, short"' in d["command"] and "--theme \"$(cat " in d["command"]
     report = (camp.dir / "report.md").read_text()
     assert report.rstrip().split("\n## ")[-1].startswith("The research directions, ranked")

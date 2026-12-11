@@ -158,7 +158,11 @@ Untested: the diagnosis set through the real `compare.py` (not merged; the desig
 - **The result's JSON shape is not fixed** in `common/comparison.md` (only its content). facts.md renders any result
   generically (every list of rows as a table, every value as a line); once `compare.py` is merged, the rendering is to
   be checked on its real files.
-- The diagnosis set: 13 comparisons since 2026-12-11 (standard, all years); adding one is the operator's decision.
+- The diagnosis set: 16 comparisons since 2026-12-11 (standard, all years); adding one is the operator's decision.
+  **The gap (2026-12-11, `../../common/portfolio_gap.md`):** `falls_by_box`, `loss_days_by_box`,
+  `strategies_with_portfolio` added; `facts.md` opens with `the_portfolio_gap` (code: the portfolio's loss in points by
+  market state over its 5 deepest falls); `gap_by_coin_regime_and_side` kept as a description of the market, no longer
+  the gap; the prompt's gap: where the portfolio loses, and a strategy that earns then or moves apart from it.
 - **The example in `common/hypothesis.md`** ("What a hypothesis is": "the portfolio loses in falling markets because
   its entries lost their edge there") and its "Example (2026-12-09)" column state the findings of 2026-12-09: this
   step pastes only the aspects and fields, without the example column. Proposed: remove them from the definition.

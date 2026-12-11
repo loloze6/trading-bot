@@ -219,23 +219,15 @@ def check(answer, ids, given=None):
         if kind not in TEST_KINDS:
             raise Unreadable(f"new hypothesis {k}: test_kind {c['test_kind']!r} is not one of {', '.join(TEST_KINDS)}")
         child = dict(c, aspect=aspect, test_kind=kind)
+        child.pop("gap_points", None)          # the gap's size is code's, from the diagnosis (common/portfolio_gap.md)
         if kind == "pipeline":
-            child["gap_points"] = gap_number(c.get("gap_points"))
             child["gap_evidence"] = " ".join(str(c.get("gap_evidence") or "").split())
         kept.append(child)
     # A supported hypothesis ends in its research direction (common/reasoning_cycle.md; R4): one child of kind pipeline.
     if verdict == "supported" and not any(c["test_kind"] == "pipeline" for c in kept):
         raise Unreadable("the verdict is supported: one new hypothesis is its research direction, test_kind pipeline, "
-                         "with gap_points and gap_evidence read from this result")
+                         "with gap_evidence read from this result")
     return {"verdict": verdict, "outcome_met": outcome, "reading": reading, "children": kept}
-
-
-def gap_number(value):
-    """The gap's size in points of return (common/direction.md), a number, or None when the result measures none."""
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return round(abs(float(value)), 2)
-    m = re.search(r"-?\d+(?:\.\d+)?", str(value or ""))
-    return round(abs(float(m.group(0))), 2) if m else None
 
 
 # ---------- the step ----------
@@ -280,7 +272,7 @@ def main(argv=None):
                  "rests_on": f"{result_rel}: {str(c['rests_on']).strip()}", "source": "reading",
                  "status": "open" if in_frame(c["aspect"], c["test_kind"]) else OUT_OF_FRAME}
         if c["test_kind"] == "pipeline":
-            child.update(gap_points=c["gap_points"], gap_evidence=c["gap_evidence"] or result_rel)
+            child.update(gap_evidence=c["gap_evidence"] or result_rel)   # its size: code, the cycle (common/portfolio_gap.md)
         write_atomic(run / "hypotheses" / f"{cid}.json", json.dumps(child, indent=1, ensure_ascii=False) + "\n")
         new.append(cid)
     verdict = {"hypothesis": tid, "verdict": out["verdict"], "outcome_met": out["outcome_met"],

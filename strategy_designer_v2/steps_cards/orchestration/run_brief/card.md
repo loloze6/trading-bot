@@ -26,6 +26,10 @@ lines propose from them, until a stop rule is met.**
 - **One run can hold several briefs.** Called again on the same run with another brief, it adds that brief's ideas
   to the same queue; the loop goes on with all of them.
 - **Its state is the run's files.** Stopped for any reason, it resumes: a step whose output exists is not called again.
+  Step 1's output is the brief written for the run's input: the theme (or the source) is recorded in the run's journal
+  with its brief (a `step1_input` line); called again with the same theme (spaces aside) or source, step 1 is not
+  called and the run resumes with that brief; another theme gets its own (2026-12-11: before, a resumed `--theme` call
+  wrote a new brief each time, 4 times on the night of 2026-12-10).
 
 ## The sequence
 1. **Step 1** (theme or source only): `01_brief/helper/make_brief.py`, writing in step 1's list of briefs
