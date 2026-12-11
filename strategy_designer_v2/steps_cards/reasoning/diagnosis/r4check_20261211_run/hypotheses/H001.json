@@ -1,0 +1,16 @@
+{
+ "id": "H001",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "A long strategy that is active when a coin is labelled rising calm at the previous close could strengthen the portfolio: on those days the portfolio is mostly flat while holding the same coins compounded strongly, so money is left on the table that no held strategy takes.",
+ "if_true": "Take coin-days labelled rising calm on which the portfolio was flat. Holding the coin to the next close has a positive mean daily return in both periods, before and from 2022. The mean is positive in at least 2/3 of the 41 flat episodes.",
+ "if_false": "On the same coin-days, the mean next-day return from 2022 is zero or negative, or the positive mean comes from fewer than half of the 41 episodes. The 35.24 gap is then a few runs, not a market state.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "gap_by_coin_regime_and_side: rising calm flat measure -0.004846 vs baseline 35.24 (difference -35.24, 1739 days, 41 episodes)",
+  "gap_by_coin_regime_and_side: rising calm long 1.138 vs 21.21 (difference -20.07)",
+  "market_period_portfolio: up before difference -0.005925 per day, up from -0.002043 per day"
+ ]
+}

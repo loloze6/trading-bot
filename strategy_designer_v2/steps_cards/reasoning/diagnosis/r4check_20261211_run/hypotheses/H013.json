@@ -1,0 +1,16 @@
+{
+ "id": "H013",
+ "parent": null,
+ "aspect": "information",
+ "statement": "A strategy that could read the market's state (BTC or the coin basket) beside a coin's own bars would add information no held strategy has. Market-wide falls and coin-level losses do not line up, so a coin's own regime misses a part of what moves it.",
+ "if_true": "From 2022, on coin-days where the coin's own regime is rising but the market's regime is falling, the next-day return of the 23 non-BTC coins is below their return on rising-own and rising-market days by at least 0.2 points per day. This holds on at least 15 of the 23 coins.",
+ "if_false": "The difference is below 0.2 points per day, or it holds on fewer than 12 of the 23 coins.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "coin_regime: rising calm from portfolio 4.065e-05 vs baseline 0.0006601 per day; market_regime: rising calm from baseline -0.001111 per day (coin and market labels disagree in sign)",
+  "information catalogue: other assets at the same time: no (one symbol per backtest)",
+  "falls_by_coin: fall 1 alt losses (FIL 0.1049, DOT 0.09567) vs BTC 0.01595"
+ ]
+}

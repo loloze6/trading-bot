@@ -1,0 +1,16 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "market",
+ "statement": "Held strategies weakened in falling markets from 2022 on the old coins as well as the new ones, so the change is in the market itself, and a new strategy must fit how falls behave now: rebounds inside falling-labelled states, rather than lasting declines.",
+ "if_true": "From 2022, on days the market is labelled falling agitated, holding the coins to the next close has a positive mean. That mean is higher than on the same label before 2022 in at least 6 of the 9 from-2022 episodes, measured against the before-2022 mean of 0.005862 per day on the 3 earlier episodes, scaled per episode.",
+ "if_false": "The from-2022 mean next-day holding return on falling agitated days is zero or negative in at least 5 of the 9 episodes. The opportunity is then continued decline, not rebound, which competes with the short-side hypothesis above.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_period_strategies_old_coins: down, 13 of 15 strategies have a lower Sharpe from 2022 (e.g. 001-01.a1.c1 -1.692 vs 0.1656)",
+  "market_period_strategies: down, 13 of 15 lower",
+  "market_regime: falling agitated from portfolio 0.0004037 vs baseline 0.001751 per day (225 days, 9 episodes)"
+ ]
+}

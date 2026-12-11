@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H001",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the cases are years, not days. Rising calm has 11 years and 41 episodes: 6 years and 22 episodes before 2022, 5 years and 19 episodes from 2022. Years are a coarse stand-in for episodes, and the reading says so. Still, from 2022 holding is negative in 3 of 5 years (2022 −0.540, 2025 −0.274, 2026 −0.166). The years after 2022 that are positive rest mainly on 2023 (+2.58, 353 days, 4 episodes), so the 'a few runs' clause of if_false is met at the level the tool can read (P6).",
+  "period": "ok: nothing was chosen on the years judged. The split at 2022 is the one the hypothesis itself names ('before and from 2022'). The rules were fixed in the plan before the result.",
+  "baseline": "ok: the baseline is 'holding', the same coins at equal weight on the same days. That is the baseline the statement implies ('holding the same coins compounded strongly'). There is no random-entry baseline, but the statement makes no claim about entries (P7 respected).",
+  "setting": "ok: this is one labelling setting of coin_regime, as the reading notes. The comparison vocabulary cannot vary the regime's settings, so no test in the vocabulary could change this limit (P5 noted, not actionable here).",
+  "lookahead": "ok: coin_regime is read 'at the previous close' per the vocabulary. The yearly chained returns use no later data to label a day.",
+  "frame": "ok: the measure is chained return on the live version's own multipliers, against holding, with no rescaling. The hypothesis asks whether the market offered money on those coin-days, and holding's own return answers that; the portfolio's return is near zero in every year (−0.045 to +0.41). The hypothesis's if_true names a next-day mean, not a chained return, but the yearly signs of holding answer the same question of recurrence.",
+  "aspect": "ok: the hypothesis blames the regime (the rising calm box). The result reads what holding earned inside that box, year by year, which is the aspect's question: does the box carry a recurring opportunity? From 2022 it does not in 3 of 5 years."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep: the reading matches the numbers. From 2022, the rising calm cells show the portfolio below holding in 2 of 5 years, and holding negative in 3 of 5 years, so E2 is met as fixed in the plan. A redo on the mean per period could turn up a small positive mean from 2022, but it would still rest on 2023 alone, which the hypothesis's own if_false counts as 'a few runs, not a market state' (P6). No test in the vocabulary would plausibly reverse the rejection; the untested flat-day filter and episode count are tool limits, and the reading lists them as such (P10).",
+ "cost": 0.251167,
+ "model": "claude-opus-5-5",
+ "seconds": 27.7,
+ "fixed": [],
+ "at": "2026-12-10T23:57:43Z"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "H003",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "When the whole market is labelled rising from 2022, holding the coins lost money and so did the portfolio, so a strategy that fades rises already labelled at the previous close (exhaustion, short or flat) could earn where the portfolio now loses.",
+ "if_true": "From 2022, on days labelled market rising (calm or agitated), holding the coins to the next close has a negative mean. The mean is negative in at least 8 of the 13 episodes (8 rising calm, 5 rising agitated).",
+ "if_false": "The mean next-day holding return on those days is positive in at least 7 of the 13 episodes. The negative average then comes from one or two reversals.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_regime: rising calm from portfolio -0.0002772 vs baseline -0.001111 per day (215 days, 8 episodes)",
+  "market_regime: rising agitated from portfolio -0.0002065 vs baseline -0.002755 per day (189 days, 5 episodes)",
+  "market_regime: rising agitated before baseline 0.007668 per day (the sign flipped after 2022)"
+ ]
+}

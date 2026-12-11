@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H007",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "source_of_return",
+      "market"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market = down, source_of_return = reversal, the mean best_gain difference (trades minus random entry) is above 0 with t above 2. In the cell market = down, source_of_return = seasonality, the difference is above 0. In the cell market = down, source_of_return = trend, the difference is 0 or below.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Either of two conditions holds. (a) In the market = down cells for reversal, seasonality and trend, every difference lies within plus or minus 0.2 points and every |t| is under 2. (b) In the market = down cells, the trend difference is higher than both the reversal difference and the seasonality difference.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result in the market = down cells that meets neither E1 nor E2. Examples: reversal is positive with t of 2 or less while trend is not above it; or reversal has t above 2 but trend is above 0 and not above both other groups.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is entry skill per trade. It is measured as the best gain reached after entry against a random entry with the same coin, side, window and bars held, read in falling windows from 2022 and split by source of return. if_true predicts a positive, significant gap for reversal and seasonality trades and none for trend trades. if_false predicts no gap in any group, or trend on top. Splitting by source_of_return directly tests the alternative's claim that source of return does not explain where the edge survives. The groups are fixed by their existing tags, so nothing is chosen on the judged years. The existing trade records and prices hold every number needed, so this comparison costs nothing to run. Episode counts per cell must be read: a reversal or seasonality cell built on a few falling windows is a few cases (P6), however many trades it holds.",
+  "cost": 0.0831,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "290cd2778a66",
+    "seconds": 16.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "H002",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "When a coin is labelled rising agitated, the portfolio is often flat and captures only a fraction of the rise when long, so a strategy built for agitated uptrends (volatility breakouts that ride the move) could fill a gap the calm-trend strategies leave.",
+ "if_true": "On coin-days labelled rising agitated with the portfolio flat or long, holding the coin to the next close beats the portfolio's return on those days by more than 0. The gap holds in at least 60% of the 38 flat episodes and 96 long episodes, and in the from-2022 half on its own.",
+ "if_false": "The holding advantage on rising agitated days is confined to before 2022, or to fewer than 40% of those episodes.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "gap_by_coin_regime_and_side: rising agitated flat difference -5.662 (1926 days, 38 episodes)",
+  "gap_by_coin_regime_and_side: rising agitated long 1.287 vs 5.073 (difference -3.786, 96 episodes)",
+  "trades_vs_random_best_gain: up from difference 0.7198, t 3.363 (entries in up windows have edge, so the gap is coverage, not entry)"
+ ]
+}

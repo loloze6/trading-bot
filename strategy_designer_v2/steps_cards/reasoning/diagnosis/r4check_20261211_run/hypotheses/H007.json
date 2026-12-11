@@ -1,0 +1,16 @@
+{
+ "id": "H007",
+ "parent": null,
+ "aspect": "ideas",
+ "statement": "From 2022, in falling windows, the portfolio's trade entries do no better than random entries overall, but the reversal and seasonality ideas keep an edge while the large trend ideas lose theirs, so briefs for reversal-type ideas in falling markets are where new strategies would add.",
+ "if_true": "In falling windows from 2022, take the trade-weighted best-gain difference against a random entry. For strategy-sides tagged reversal or seasonality only (011, 030, 031-01.g1, 026-04 short), it is positive with t > 2. For the trend-only sides (001, 032, 067, 074, 092), it is 0 or below.",
+ "if_false": "Both groups show a best-gain difference within \u00b10.2 of zero with |t| < 2, or the trend group is the higher one. Source of return then does not explain where entry edge survives.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "trades_vs_random_best_gain: down from difference 0.009887, t 0.0846 (17026 trades, 969 clusters)",
+  "trades_vs_random_best_gain: down from 030-03.b1.b2.d1 long +0.7771, 031-01.g1 long +0.5214, 026-04 short +3.009",
+  "trades_vs_random_best_gain: down from 001-01.a1.c1 long -0.08289, 018-05.b1 long -0.7428, 032 long -0.7755"
+ ]
+}

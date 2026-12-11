@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H001",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "coin_regime",
+      "year"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read only the cells where coin_regime = rising calm. In those cells, both conditions hold for at least 2/3 of the years before 2022, and also for at least 2/3 of the years from 2022 (2022 included): the holding baseline's chained return is above 0, and the portfolio's return is below holding's (the difference, portfolio minus holding, is negative). Across all years, the two-sided sign test of portfolio below holding has p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read only the cells where coin_regime = rising calm. In at least one of the two groups of years (before 2022, or from 2022), one of these holds: the portfolio's return is below holding's in at most half of the years, or holding's chained return is 0 or negative in at least half of the years.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result in the coin_regime = rising calm cells that meets neither E1 nor E2. This includes the case where both groups of years pass the 2/3 counts but the sign test across all years has p of 0.05 or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two explanations disagree on one point: does the money that holding makes and the portfolio does not take on rising calm coin-days recur, in both parts of the history, or does it come from a few runs? This plan reads the gap in points of return (portfolio against holding the same coins, on the rising calm coin-days at the previous close) year by year. It counts the years as separate cases, and it reads the years before and from 2022 separately. A gap spread over at least 2/3 of the years in each part supports the hypothesis. A gap that is absent or concentrated from 2022 rejects it. The comparison tool cannot filter on 'the portfolio was flat', so the plan reads the gap itself (holding minus portfolio): this is the money left on the table that the hypothesis is about, and when the portfolio is flat it equals holding's return. It is the cheapest test because it reads existing records only. A count of signs over the 41 flat episodes themselves would need an episode-level filter that the tool does not have, so years stand in for the 'a few runs' check.",
+  "cost": 0.1573,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "26e3d4801ea7",
+    "seconds": 33.1,
+    "attempts": 1,
+    "fixed": []
+  }
+}

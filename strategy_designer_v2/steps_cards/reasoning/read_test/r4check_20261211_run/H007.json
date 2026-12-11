@@ -1,0 +1,10 @@
+{
+ "hypothesis": "H007",
+ "verdict": "open",
+ "outcome_met": "E3",
+ "reading": "E1 not met. The rule needs reversal-down above 0 with t above 2: it is -0.0353, t -0.153, so it fails. Seasonality-down is +0.5105, above 0, so that condition holds. Trend-down is -0.1046, at or below 0, so that condition holds. One condition fails.\nE2 not met. (a) needs every down difference within ±0.2 and every |t| under 2: seasonality is 0.5105 with t 2.17, so it fails. (b) needs trend above both other groups: trend -0.1046 is below reversal -0.0353, so it fails.\nE3 met. It is the residual.\n\nWhat the result shows, in falling windows from 2022, with the difference measured against a random entry:\n- Seasonality is ahead: +0.51, t 2.17, 9 members, 4,282 trades, 379 clusters.\n- Trend is slightly behind: -0.10, t -0.83, 14 members, 13,461 trades, 963 clusters.\n- Reversal is flat: -0.04, t -0.15, 6 members, 5,672 trades, 737 clusters.\n- Trend's edge is specific to rising windows: +0.81 there (t 3.24) against -0.10 in falls.\n- Seasonality's edge is not specific to falls: +0.66 (t 2.65) in rising windows.\n\nWhat it does not show:\n- The groups share members. The 011 sides sit in both reversal and seasonality, 018-05 in reversal and trend, and 026-03, 026-04 and 031-01.g1 in seasonality and trend. The cells are not independent.\n- The seasonality-down mean leans on 026-04 short (+3.01, 64 episodes).\n- The t is computed by trade cluster, not by falling window, so the number of separate falls behind each cell is not tested (P6).\n- There is one setting and one seed.\n- 298 trades have no price bar.",
+ "new_hypotheses": [
+  "H016"
+ ],
+ "cost": 0.1897
+}

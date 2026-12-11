@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "year",
+      "window"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read each cell (year, window) for year = 2022, 2025 and 2026. Supported if both hold. First, in each of the three years, at least 3 window cells have a holding return of -10% or less. Second, in at least 2 of the three years, the portfolio's chained return summed over those down cells is higher than the holding return summed over the same cells by at least 15 points.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read each cell (year, window) for year = 2022, 2025 and 2026. Rejected if at least 2 of the three years have 2 or fewer window cells with a holding return of -10% or less.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Open for any result that meets neither E1 nor E2. Examples: exactly one of the three years has 2 or fewer cells at -10% or less; or every year has at least 3 such cells, but the portfolio-minus-holding gap over those cells is under 15 points in 2 or more years.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The alternative explains the basket's yearly losses as one or two crashes. A short-side direction needs the opposite: many separate falling episodes, each one case (P6). The test therefore counts the down windows of at least 10% on the equal-weight holding baseline, year by year, from 2022. It also reads, in those same cells, how much of the fall the long-heavy portfolio avoided. That gap, in points of return, is the money a short side could take, and its size will rank the direction. This is the cheapest test because it reads existing records only, and every threshold comes from the hypothesis itself, so nothing needs a choose/judge split. One thing it cannot settle is the breadth condition (2/3 of the 24 coins negative per year). If E1 is met, a companion description split by ['year', 'coin'] with the holding baseline must confirm that breadth before a pipeline direction (falling, short, price) is written.",
+  "cost": 0.1082,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "091462ff9286",
+    "seconds": 31.1,
+    "attempts": 1,
+    "fixed": []
+  }
+}

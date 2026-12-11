@@ -1,0 +1,57 @@
+{
+ "hypothesis": "H004",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the rule asks for at least 3 down cells per year, but a year holds at most 3 windows. 2026 holds only 2 (w31, w32), so it could never reach 3, and E2 then needed only one more failing year. 2025 failed with 2 heavy falls (w28 -35.0%, w30 -41.3%) split by a rise (w29 +26.0%). That is two separate falls, not one crash. Across 2022 to 2026, 8 of 14 windows fell by 10% or more, spread over all 5 years.",
+  "period": "ok: every threshold (-10%, 3 cells, 15 points) comes from the hypothesis, and nothing was chosen on the years judged. 2026 is a part year with 2 windows, and the reading says so.",
+  "baseline": "ok: the same 24 coins held at equal weight on the same days. The gap in the down cells is large: 121 points in 2022, 68 in 2025, 23 in 2026.",
+  "setting": "at risk: one window grid of about 120 days sets the count. The verdict turns on how many windows a year holds, not on how many falls the market made (P5).",
+  "lookahead": "ok: the windows and years are calendar splits, and no decision is taken on them.",
+  "frame": "ok: the portfolio's chained return on its own multipliers against holding. Nothing is rescaled, and the verdict rests on counts of down cells.",
+  "aspect": "at risk: the aspect is market, meaning whether the market offered many separate declines. The reading admits 'the rule counts windows, not separate falls'. The rejection therefore describes the window grid, not the market."
+ },
+ "principles": [
+  {
+   "principle": "P5",
+   "why": "The rejection rests on one window length, which caps each year at 3 cells and 2026 at 2. A split that counts falls, not windows, would change the count."
+  },
+  {
+   "principle": "P6",
+   "why": "Cases should be falling episodes. Here a 120-day window stands in for an episode, so separate falls inside one window count as one, and 2025's two falls separated by a rise fail a 3-window bar."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "year",
+    "market_regime"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "period_split": "2022-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "Supported (reverses): for year = 2022, 2025 and 2026, the falling-trend cell holds at least 3 episodes and a negative holding return in each year. In at least 2 of the 3 years, the portfolio minus holding in that cell is at least 15 points.",
+   "Rejected (confirms): in at least 2 of the 3 years, the falling-trend cell holds 2 or fewer episodes.",
+   "Open: any other result, for example at least 3 episodes each year but a gap under 15 points in 2 or more years."
+  ]
+ },
+ "why": "The rejection comes from the window grid, not the market. 2026 has only 2 windows, so it fails the 3-cell bar by construction. 2025 fails with two separate falls of -35% and -41%. Overall, 8 of 14 windows fell by at least 10%, and the portfolio stayed between -9% and +4% in them. One split that counts falling-regime episodes per year, against holding, would plausibly show the many separate declines the hypothesis needs and reverse the verdict (P5, P6).",
+ "cost": 0.142736,
+ "model": "claude-opus-5-5",
+ "seconds": 33.7,
+ "fixed": [
+  "redo.spec.split: 'market_regime.trend' read as 'market_regime'"
+ ],
+ "at": "2026-12-10T23:59:20Z"
+}

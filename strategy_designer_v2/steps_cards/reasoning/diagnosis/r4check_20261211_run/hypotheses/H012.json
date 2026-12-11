@@ -1,0 +1,15 @@
+{
+ "id": "H012",
+ "parent": null,
+ "aspect": "information",
+ "statement": "A strategy reading funding rates could find rebounds or continuations in falling-agitated markets that price alone misses, since no held strategy reads derivatives data and the portfolio lags holding in exactly those states from 2022.",
+ "if_true": "On AVAX and SOL, 2023-11-27 to 2025-10-28, days in the bottom decile of 8h funding (summed per day) are followed by next-3-day returns at least 1 point above the coin's other days. The sign is the same for both coins.",
+ "if_false": "The next-3-day return after bottom-decile funding days is within \u00b11 point of the other days, or its sign differs between AVAX and SOL.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "information catalogue: derivatives on disk for AVAX and SOL from 2023-11-27, 8h, not read by the workflow",
+  "market_regime: falling agitated from portfolio 0.0004037 vs baseline 0.001751 per day (225 days, 9 episodes)"
+ ]
+}
