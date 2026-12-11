@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-direction next-bar return minus coin mean daily return",
+    "value": 0.00045370338615945626,
+    "statistic": {
+      "name": "t of the weighted mean, cases of a day summed into one",
+      "value": 0.1898476573327763
+    },
+    "threshold": "weighted mean short-direction excess next-bar return > 0 with t >= 2 (confirm), < 0 with t <= -2 (reject), plus Spearman rho > 0 for confirm; at least 100 distinct case-days"
+  },
+  "supporting_check": {
+    "name": "Spearman rho between |forecast| and short-direction excess next-bar return over cases",
+    "value": 0.034109696914863444,
+    "passed": true
+  },
+  "counts": {
+    "distinct case-days": 541,
+    "cases": 1292
+  },
+  "decided_by": "t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.190 (below 1), 541 cases (30 needed).",
+  "reading": "Cases are bars with regime_trend 'falling', regime_agitation 'agitated' and forecast < 0 whose next close is in the same window; the weighted mean is sum(|f|*x)/sum(|f|) over all cases and its t uses a day-clustered standard error (each day's weighted deviations summed into one), while the Spearman correlation is taken over individual cases.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.190 (below 1), 541 cases (30 needed)",
+    "t_in_idea_direction": 0.1898476573327763,
+    "cases": 541
+  }
+}

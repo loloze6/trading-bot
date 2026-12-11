@@ -36,21 +36,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 087-02.b1_near-high-fade-ten-days | 087-02_swing-scaled-month-high-gap | plan | no effect (-0.86) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets, closes near the 30-day closing high are followed by no graded fall at any horizon from 1 to 20 days (F2, F3, F4). The only effect present is a broad rebound that hurts every short in the regime, largest far below the month's high (F1, F2, F5), and acting on it would mean a long position, outside this research's short-only side, so the theme's effect is not in the data.; 7.g: no ideas: In these falling agitated coin-days, every short-side angle examined shows no graded fall that stands out from chance; the only clear pattern is a rise (F1), which this short-only research cannot use. The angles were nearness to the month's high, distance from the low, recent moves, volatility, range, close location, volume, weekday and the book's own trades. | 1.11 | 12.4 |
 | 087-03_down-day-near-month-high | - | plan | no effect (-0.57) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets the coins rose after closes near their month's high, on both up and down days, at every horizon, on every coin and in every window (F1–F6). What the market did instead is a long-side continuation, outside this research's short-only box. On the short side, the theme's effect is not in the data.; 7.g: no ideas: Over about 20 angles (nearness to the 30-day and 10-day highs, past returns, body, range, wick, volume, volatility, streaks and weekday, at 1, 3 and 5 days), no short-side pattern in falling agitated markets stood out from chance. The one consistent feature is an upward adjusted drift (F1), which is off this research's short side, and the long rebound in this regime is already held by five strategies on the regime map. | 0.92 | 11.2 |
 | 058-01.g2.g1.g1.d1.d3_wide-range-small-gain-fade | 058-01.g2.g1.g1.d1_agitated-decline-first-up-day-fade | plan | no effect (+0.06) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets, rises of 1 to 5 days were followed by further gains above the coin's usual drift (F1, F2). The give-back did not grow with the rise's size (F3). The only short-side dips were small, short-lived and changed sign across years and coins (F4, F5). So the brief's effect, a short-side give-back after rises, is not in the data. The brief itself counts further rises as evidence that its theory is wrong. | 0.71 | 11.1 |
+| 058-01.g2.b1.d3.b1_one-day-rise-fades-next-day | 058-01.g2.b1.d3_one-day-rise-fades-over-5-days | plan | no effect (+0.19) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets, few-day rises were followed by further rises (F1 to F3), not a give-back that grows with the rise (F4). No narrower case of the rise gave the short side a positive return (F5), so the theme's effect, a short after a rise in a falling agitated market, is not in the data.; 7.g: no ideas: Across the forecast, the book's positions, multi-day rises, bar shape, volume, drawdown, weekday and regime, nothing points to a short edge in falling agitated markets. Every result that stood out points the other way, a continued rise above drift (F1–F5), so no idea fits this research's short-only side. | 1.04 | 12.1 |
 
 ## Consumption
-32 ideas, 27.61 USD, 358.3 minutes in all.
+33 ideas, 28.66 USD, 370.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.42 | 14.1 |
-| step4_backtest | 0.00 | 283.4 |
-| step5_verdict | 5.91 | 17.6 |
+| step3_plan | 4.50 | 14.5 |
+| step4_backtest | 0.00 | 292.7 |
+| step5_verdict | 6.09 | 18.1 |
 | step6_check | 0.00 | 1.2 |
 | chart_files | 0.00 | 0.5 |
-| step7_7.g | 5.92 | 12.8 |
+| step7_7.g | 6.29 | 13.6 |
 | step7_7.d | 0.00 | 0.4 |
 | step7_7.e | 0.00 | 0.4 |
 | step7_7.a | 0.00 | 0.4 |
 | step7_7.b | 1.56 | 4.5 |
-| step7_7.c | 9.81 | 22.9 |
+| step7_7.c | 10.22 | 23.9 |
 | similarity_check | 0.00 | 0.2 |

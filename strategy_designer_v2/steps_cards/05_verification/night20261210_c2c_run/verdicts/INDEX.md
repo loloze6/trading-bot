@@ -8,6 +8,7 @@
 047-03.c1.b2_large-rise-fades-three-days_1d: no effect (fit: exact) [main: -0.533996; t of the mean, cases of one day summed -0.644485; cases 299, distinct days 128]
 048-01_falling-agitated-wide-rise-giveback_1d: no effect (fit: exact) [main: 0.000981366; t of the mean over case days 0.374704; case days 541, cases 1292]
 049-02.b2_falling-agitated-wide-day-giveback_1d: no effect (fit: adapted) [main: 9.04328e-06; slope t, same-day cases summed (clustered by day) 0.0353812; bars in the regime with a nonzero forecast 2523, distinct days 859]
+058-01.g2.b1.d3.b1_one-day-rise-fades-next-day_1d: no effect (fit: exact) [main: 0.000453703; t of the weighted mean, cases of a day summed into one 0.189848; distinct case-days 541, cases 1292]
 058-01.g2.g1.g1.d1.d3_wide-range-small-gain-fade_1d: no effect (fit: adapted) [main: 0.000152915; t of the mean, same-day cases summed 0.0556297; case days 311, cases 650]
 060-01.d1.b1_wide-day-upper-close-next-day-fade_1d: no effect (fit: adapted) [main: 0.00116028; t of weighted mean, cases summed per day 0.189277; distinct case days 146, case bars 263, cases |forecast| >= 10 187, cases |forecast| < 10 76]
 060-01.d1.b2_wide-up-day-high-close-fade_1d: no effect (fit: exact) [main: 0.00136224; t of the weighted mean, cases of one day summed 0.240553; active bars (distinct days) 152, active bars 267]

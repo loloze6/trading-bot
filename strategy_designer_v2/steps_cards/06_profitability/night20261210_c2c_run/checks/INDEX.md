@@ -8,6 +8,7 @@
 047-03.c1.b2_large-rise-fades-three-days_1d: not profitable enough [Sharpe -0.9947; Sharpe minus holding's Sharpe -1.823; Calmar -0.5247]
 048-01_falling-agitated-wide-rise-giveback_1d: not profitable enough [Sharpe -0.4824; Sharpe minus holding's Sharpe -1.31; Calmar -0.3434]
 049-02.b2_falling-agitated-wide-day-giveback_1d: not profitable enough [Sharpe -0.98; Sharpe minus holding's Sharpe -1.808; Calmar -0.5041]
+058-01.g2.b1.d3.b1_one-day-rise-fades-next-day_1d: not profitable enough [Sharpe -0.7689; Sharpe minus holding's Sharpe -1.597; Calmar -0.4724]
 058-01.g2.g1.g1.d1.d3_wide-range-small-gain-fade_1d: not profitable enough [Sharpe -0.9736; Sharpe minus holding's Sharpe -1.801; Calmar -0.46]
 060-01.d1.b1_wide-day-upper-close-next-day-fade_1d: not profitable enough [Sharpe -0.02131; Sharpe minus holding's Sharpe -0.8491; Calmar -0.04867]
 060-01.d1.b2_wide-up-day-high-close-fade_1d: not profitable enough [Sharpe -0.1757; Sharpe minus holding's Sharpe -1.004; Calmar -0.1357]
