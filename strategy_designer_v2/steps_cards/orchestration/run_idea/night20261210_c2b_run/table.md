@@ -24,23 +24,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 036-01.g1.e1.e2_sharp-drop-shallow-decline-rebound | 036-01.g1.e1_scaled-three-day-fall-rebound | missing-components | - | - | - | - | 0.11 | 0.6 |
 | 122-02.d1_concentrated-fall-of-real-size | 122-02_concentrated-fall-share-rebound | plan | confirmed (+2.72) | profitable enough | - | - | 0.40 | 36.8 |
 | 122-02.d2_burst-ending-a-long-leg | 122-02_concentrated-fall-share-rebound | plan | mismatch | not profitable enough (failed: Calmar) | - | 7.g: no ideas: Across about 40 groupings on only 79 five-day cases (42 days), no pattern stands out beyond chance. The best readings (F2, F3, F4) are hump-shaped, too thin, or already held on the regime map, so no graded new idea is supported in falling agitated markets for longs. | 0.95 | 14.3 |
+| 036-01.g1.b1_scaled-fall-rebound-more-coins | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | confirmed (+2.32) | profitable enough | - | 7.g: no ideas: In falling agitated markets the explore half shows no pattern beyond the tested idea that stands out from chance. The only gradings seen are the idea's own forecast grading (F3) or effects too thin to count among the ~40 angles looked at (F4, F5), and the regime's drift accounts for the multi-day rise (F1, F2). | 0.86 | 39.1 |
+| 036-02.g1_agitated-fall-next-day-rebound | 036-02_agitated-scaled-fall-delayed-rebound | plan | no effect (-0.22) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 036-02.g1.c1_agitated-fall-two-day-rebound; 7.g: 036-02.g1.g1_agitated-two-day-fall-rebound, 036-02.g1.g2_swing-sized-fall-next-day | 1.12 | 14.6 |
 
 ## Consumption
-20 ideas, 20.76 USD, 282.7 minutes in all.
+22 ideas, 22.74 USD, 336.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.56 | 9.4 |
-| step4_backtest | 0.00 | 207.4 |
-| step5_verdict | 3.70 | 11.7 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 4.73 | 10.0 |
+| step4_backtest | 0.00 | 230.3 |
+| step5_verdict | 4.12 | 13.1 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.e | 1.03 | 2.5 |
-| step7_7.d | 0.77 | 1.9 |
+| step7_7.d | 0.77 | 2.0 |
 | step7_7.b | 1.73 | 4.3 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.g | 4.16 | 8.8 |
-| step7_7.c | 4.81 | 11.5 |
-| similarity_check | 0.00 | 0.2 |
-| common_record | 0.00 | 20.7 |
-| portfolio_update | 0.00 | 3.3 |
+| step7_7.g | 5.13 | 10.8 |
+| step7_7.c | 5.23 | 12.5 |
+| similarity_check | 0.00 | 0.3 |
+| common_record | 0.00 | 43.1 |
+| portfolio_update | 0.00 | 6.3 |

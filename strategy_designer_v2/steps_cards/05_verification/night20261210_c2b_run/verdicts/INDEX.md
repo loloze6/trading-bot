@@ -6,6 +6,7 @@
 036-01.g1.e2_deep-month-fall-ten-day-rebound_1d: no effect (fit: adapted) [main: -0.000434533; OLS slope t -0.337699; grid cases with a forecast above 0 174, regime grid cases 263]
 036-01.g1.e3_aged-agitated-decline-rebound_1d: no effect (fit: exact) [main: 0.129798; OLS slope t (slope 2.02543e-05 per day, 362 cases) 0.129798; cases on the grid in the regime 362, upper-half cases 176]
 036-01.g1_falling-agitated-scaled-fall-rebound_1d: inconclusive (fit: adapted) [main: 0.000937569; OLS slope t 1.39646; independent grid cases with a forecast above 0 410]
+036-02.g1_agitated-fall-next-day-rebound_1d: no effect (fit: exact) [main: -5.88781e-05; slope t, clustered by day -0.224674; distinct days of forecast > 0 in the regime 634, days with a measured case 627, cases (coin-bars) 1379]
 037-02.d2.b2_wide-day-fall-rebound_1d: no effect (fit: exact) [main: 0.000125864; day-clustered OLS slope t 0.46316; case bars 1379, distinct days 627]
 077-02.b2_deep-close-ten-day-rebound_1d: inconclusive (fit: exact) [main: 0.00265628; t, errors clustered by day 1.25063; grid cases in regime 263, distinct days 99]
 103-03.b2_stretch-age-ten-day-rebound_1d: no effect (fit: adapted) [main: 0.00144825; OLS slope t (day-pooled cases) 0.442536; independent 10-bar cases (days, cases of one day pooled) 92, 10-bar cases (coin-bars) 190, regime days of the book 964]

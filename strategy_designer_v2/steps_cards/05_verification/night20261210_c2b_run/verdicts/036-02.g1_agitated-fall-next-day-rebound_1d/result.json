@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (post_pipeline_value), in regime, forecast > 0",
+    "value": -5.8878136940566066e-05,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": -0.22467364918375454
+    },
+    "threshold": "confirm: slope t >= 2 and forecast-weighted mean excess > 0; reject: slope t <= -2; at least 30 distinct days of forecast > 0 in the regime"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return > 0",
+    "value": 0.002476061269293305,
+    "passed": true
+  },
+  "counts": {
+    "distinct days of forecast > 0 in the regime": 634,
+    "days with a measured case": 627,
+    "cases (coin-bars)": 1379
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.225 (below 1), 627 cases (30 needed).",
+  "reading": "Situation checked as a down day (raw scaled_fall > 0, from the day's close-to-close fall when the raw value is not recorded) with a long forecast, regime left to code; the slope's t uses OLS of excess next-day return on post_pipeline_value with standard errors clustered by UTC day (score contributions summed per day, G/(G-1) correction); the coin's mean is over all its within-window next-day returns; the 30-day minimum counts distinct UTC days with forecast > 0 in the falling agitated regime and, being a minimum count, yields 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.225 (below 1), 627 cases (30 needed)",
+    "t_in_idea_direction": -0.22467364918375454,
+    "cases": 627
+  }
+}
