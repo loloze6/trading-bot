@@ -1,0 +1,37 @@
+{
+  "line": "7.b",
+  "backtest": "087-02_swing-scaled-month-high-gap_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 0,
+  "cost": 0.2170456,
+  "findings": {
+    "F1": "The test's result points the way the idea predicts, but the book loses. The nearest tercile's 3-day excess return minus the farthest tercile's is \u22121.46 % (Welch t \u22122.02, 272 cases per tercile). The supporting mean gain is \u22120.27 %, because the short is held on every case and the cases as a whole rose. Their unusual move was +0.21 % against the short (t 0.41, 281 days).",
+    "F2": "The difference is driven by the far cases rebounding, not by the near cases falling. On the explore half's 3-day grid (377 in-regime cases), the 3-day excess return is +1.09 % for the farthest tercile, +0.44 % for the middle and \u22120.42 % for the nearest. The nearest tercile on its own has t \u22120.61.",
+    "F3": "The ordering is graded and monotonic over the gap quintiles (75\u201376 cases each). The 3-day excess return runs +1.40 %, +0.62 %, +0.39 %, \u22120.20 %, \u22120.59 % from farthest to nearest. The 10-day total move runs +2.08 %, +0.89 %, +0.48 %, \u22120.58 %, \u22121.90 %. Only the two nearest quintiles carry a fall the short can earn.",
+    "F4": "The near\u2013far difference grows with the horizon. Its Welch t is \u22121.69 at 1 day, \u22121.87 at 3, \u22121.90 at 5 and \u22122.34 at 10 (excess near \u22120.43 % against far +2.47 % at 10 days). The plan's 3-day horizon reads the effect where it is weakest.",
+    "F5": "Closes within about one 30-day swing of the month's closing high (124 cases) fall 0.85 % over 3 days and 1.61 % over 10 days in total. The 3-day fall is 2.7 times one trade's cost of 0.31 %, the 10-day fall 5 times. Neither can yet be told from noise: the unusual-move t, read by day, is \u22120.65 and \u22120.79.",
+    "F6": "The near cases fall on most coins. The nearest tercile's 3-day excess return is \u22120.61 % on BTC, \u22122.18 % on DOGE, \u22121.20 % on XMR and \u22121.29 % on ZEC, but +1.04 % on ADA and +1.07 % on ATOM (10\u201329 cases each)."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, agitated market, among closes that sit close to the coin's highest close of the past 30 days, the smaller the gap between the close and that high, measured in units of its 30-day daily swing, the larger its fall over the next 10 days.",
+      "consequence": "Shorts belong only on closes pressing against the month's high, held about ten days, and not on closes far below it, which tend to rebound.",
+      "name": "near-high fade, ten days",
+      "from": "F2, F3, F4, F5",
+      "side": "short",
+      "regime": "falling agitated",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "087-02.b1_near-high-fade-ten-days"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

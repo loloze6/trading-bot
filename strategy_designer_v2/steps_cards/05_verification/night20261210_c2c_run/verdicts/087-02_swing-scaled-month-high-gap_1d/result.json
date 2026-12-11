@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.987266215678472,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Welch t of excess 3-day return, nearest-to-high forecast tercile minus farthest",
+    "value": -0.014603095048352015,
+    "statistic": {
+      "name": "Welch t",
+      "value": -2.0192932679145605
+    },
+    "threshold": "confirm t <= -2 with mean gain > 0; reject t >= +2; else inconclusive; at least 30 grid cases per tercile (90 in all)"
+  },
+  "supporting_check": {
+    "name": "mean gain (forecast/10) x excess 3-day return > 0",
+    "value": -0.0027069593361067202,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in all": 818,
+    "grid cases in nearest tercile": 272,
+    "grid cases in farthest tercile": 272
+  },
+  "decided_by": "The main t is <= -2 but the mean gain is <= 0.",
+  "reading": "Situation rebuilt from the raw gap standardised over its last 60 recorded values (bar t left out, at least 20, else any gap <= 0 counts); terciles are the pooled cases sorted by forecast (stable sort) split into thirds of floor(n/3), the coin's mean 3-day return is taken on the 0,3,6,... grid of all its windows, and too few cases are reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2513,
+    "in_regime": 2513,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.019 (not below 1), 272 cases (30 needed)",
+    "t_in_idea_direction": 2.0192932679145605,
+    "cases": 272
+  }
+}
