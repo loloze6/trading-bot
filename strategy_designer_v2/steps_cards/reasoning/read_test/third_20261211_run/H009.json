@@ -1,0 +1,8 @@
+{
+ "hypothesis": "H009",
+ "verdict": "rejected",
+ "outcome_met": "E2",
+ "reading": "E1 not met. Cell down, 6 or more bars: difference is +0.0934, not -0.20 or lower. t is 0.214, so p is about 0.83, not under 0.05. E2 met. The difference +0.0934 is above -0.10, and p of about 0.83 is 0.05 or higher. E3 not met: +0.0934 is not at most -0.10, and p is not under 0.05.\n\nShows: the held longs that stay in 6 or more bars in down windows do not keep less of the move than a random entry. The test covers 4036 trades from 6 members across 987 clusters. Per member, 5 of 6 differences are negative (-0.13 to -3.56) and one is positive (001-01 at +0.55). The pooled test is still not significant. The clear shortfalls sit in short holds: 2 bars at -2.36 (t -8.75) and 3 to 5 bars at -1.06 (t -4.20). Up windows show the same shortfalls: 2 bars at -2.30 (t -9.02) and 3 to 5 bars at -1.02 (t -3.19). So the shortfall is not specific to falls, and it is not in the trend horizons.\n\nDoes not show: the plan's comparison of 1-to-3-day random holds against long random holds was not run. 'Kept' is a ratio with extreme values (-94.05 and -55.50 in single member cells), so means are unstable. The trade-weighted mean of the member rows (about -0.35 in down 6+, about -0.05 in up 6+) does not match the test rows (+0.09 and +2.34). The aggregation should be checked. Counts by the 15 down episodes are not given. There is one seed and one setting.",
+ "new_hypotheses": [],
+ "cost": 0.1928
+}

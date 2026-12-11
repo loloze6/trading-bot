@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H009",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok. The 6-or-more cell in down windows holds 6 strategies, 4036 trades and 987 day clusters. 5 of 6 member differences are negative, which gives a two-sided sign test p of about 0.22. 6 members can only reach p under 0.05 at 6 of 6 (P6). Weighted by trades, the member rows average about -0.35, but 092-01 alone gives -3.56 over 322 trades. Without it the average is about -0.08, so any gap rests on one strategy. Counts by the 15 down episodes are not given.",
+  "period": "ok. Parts are 'all' and no split date is used, so nothing was chosen on the years judged.",
+  "baseline": "ok. The baseline is random_entry: the same coin, side, window and bars held, with seed 0 (P7).",
+  "setting": "ok, with one seed and one bar split as the limit (P5). The same pattern shows in every band and on both market sides: 2 bars at -2.36 and -2.30, 3 to 5 bars at -1.06 and -1.02. So the reading does not hang on one setting.",
+  "lookahead": "ok. The market split labels the whole window by its holding return, but the held trades and the random entries share that label. It sorts the comparison; it makes no trading decision.",
+  "frame": "at risk. 'Kept' is a ratio with extreme values: -94.05 and -55.50 in single member cells. The pooled test rows do not match the trade-weighted member rows: down 6+ gives +0.09 against about -0.35, and up 6+ gives +2.34 against about -0.05. The tool's aggregation is unverified. A corrected -0.35 would pass E1's size, but its p is unknown and it is carried by one strategy.",
+  "aspect": "ok. The hypothesis blames ideas: a short-horizon rebound idea that keeps more in falls. The files contradict both parts. The held 2-bar and 3-to-5-bar longs already keep far less than random (t -8.75 and -4.20). The same shortfall appears in up windows. So the gap is neither specific to falls nor closed by short holds. Note the level: this is what strategies kept, not what the market offered."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep the rejection. The pooled aggregation looks inconsistent: +0.09 pooled against about -0.35 trade-weighted, and +2.34 against -0.05. Even corrected, the down 6+ shortfall rests on one strategy, 092-01 at -3.56, and drops to about -0.08 without it. A sign test across the 6 members cannot be significant at 5 of 6, so no comparison in the vocabulary would plausibly turn this into a direction carried by several cases. The aggregation should be checked as a tool defect. Short holds show the same shortfall in up and down windows, which undercuts the statement's short-horizon remedy.",
+ "cost": 0.2254,
+ "model": "claude-opus-5-5",
+ "seconds": 34.9,
+ "fixed": [],
+ "at": "2026-12-11T00:22:44Z"
+}
