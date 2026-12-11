@@ -14,21 +14,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 123-01_lower-highs-run-weekly-fall | - | plan | no effect (+0.47) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 123-01.c1_count-of-lower-highs | 1.89 | 11.2 |
 | 123-02_lower-highs-count-weekly-fall | - | plan | no effect (-0.29) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect is not in the data for a short trader. In falling agitated markets the coins rose over the next 7 to 14 days after any count or streak of lower highs (F1, F4). More lower highs only made that rise smaller, with no t above about 1 (F2, F3). No coin, year or horizon showed a fall a short position could earn (F5, F6). | 0.73 | 11.9 |
 | 123-03_lower-highs-delayed-fall | - | plan | no effect (+0.32) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling, agitated markets, runs of lower highs were followed by rises (7-day means of +1.5 % to +5.7 % whatever the run's length, with no graded or delayed decline and no part of the data with a reliable fall, F1-F4, F6), so the theme's short effect is not in the data. | 0.82 | 11.5 |
+| 123-04_lower-highs-two-week-fall | - | plan | no effect (-0.31) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: the theme's effect is not in the data. In the falling agitated regime the coins rebounded over 3 to 14 days (F1). Neither the length of the run of lower highs nor any other measure of overhead supply graded a fall (F2, F3, F4). That leaves nothing on the short side of this theme a trader could act on, and the rebound itself belongs to the long side, outside this research's box. | 0.65 | 10.4 |
+| 122-05_wider-swings-longer-decline | - | plan | inconclusive (-1.39) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. In falling agitated markets the coins rise over the following 1 to 14 days (F2), and wider swings only shrink that rebound to about zero rather than turning it into a decline (F3, F4). The one declining pocket rests on 10 cases (F5), and a short loses to both the drift and the cost (F1, F6).; 7.g: no ideas: In falling agitated markets the coins rose over 7 to 14 days (F1, F2), and none of eleven bar measures picked out a situation followed by a fall (F3, F4). This was checked over returns at 1, 3, 7 and 14 days, terciles of past returns and distance from the mean, weekdays and the book's own result, so the brief's short-side effect is not in the data and no short idea in this regime is supported. | 1.03 | 11.5 |
+| 034-01.b1_agitated-downtrend-rally-fade | 034-01_falling-market-rally-fade | plan | no effect (-0.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 034-01.b1.c1_rejected-rally-next-day-fade | 0.64 | 10.6 |
+| 034-01.b2_next-day-agitated-rally-fade | 034-01_falling-market-rally-fade | plan | no effect (+0.19) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets, up days of every size, on every coin and in every year were followed by flat-to-rising prices, not declines (F1 to F4), and no part of the theme's situation points to a fall a short could take (F5, F6), so the theme's effect is not in the data. | 0.64 | 10.6 |
+| 041-01.b2_falling-agitated-rise-given-back | 041-01_agitated-scaled-rise-next-day-continues | plan | no effect (+0.19) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In falling agitated markets, the theme's situations (scaled rises, and falls of any size) were followed by rebounds or continuation upward at the 1-, 2- and 3-day horizons, never by a fall a short could capture (F1–F5). So the theme's effect is not in the data on the short side this research is limited to. | 0.66 | 10.9 |
 
 ## Consumption
-10 ideas, 7.29 USD, 104.4 minutes in all.
+15 ideas, 10.92 USD, 158.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.25 | 4.2 |
-| step4_backtest | 0.00 | 86.3 |
-| step5_verdict | 1.77 | 5.0 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 2.68 | 6.0 |
+| step4_backtest | 0.00 | 130.0 |
+| step5_verdict | 2.70 | 7.8 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 0.00 | 0.0 |
+| step7_7.g | 0.38 | 1.0 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 0.57 | 1.4 |
-| step7_7.c | 2.71 | 6.5 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.b | 0.95 | 2.4 |
+| step7_7.c | 4.20 | 9.9 |
 | similarity_check | 0.00 | 0.1 |

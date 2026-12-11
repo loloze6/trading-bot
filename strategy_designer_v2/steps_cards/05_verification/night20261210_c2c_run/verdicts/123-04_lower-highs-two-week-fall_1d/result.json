@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 14-bar forward excess return on forecast (falling agitated grid bars)",
+    "value": -0.000525846628687322,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": -0.3051928346623353
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check passes); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "|forecast|-weighted mean of return t+1..t+14 minus drift, forecast < 0 grid bars",
+    "value": 0.03945513517592242,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in regime": 174,
+    "grid cases with forecast below 0": 82,
+    "distinct days of grid cases with forecast below 0": 42
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.305 (below 1), 42 cases (30 needed).",
+  "reading": "Cases on the same day are summed into one by a day-clustered standard error for the slope (OLS with intercept). The drift is each coin's mean non-overlapping 14-bar return over all its windows and all regimes, and the same 14-bar drift is removed from the t+1..t+14 return. The weights are |forecast|, and the plan's minimum counts, if not met, give 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1314,
+    "in_regime": 1314,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.305 (below 1), 42 cases (30 needed)",
+    "t_in_idea_direction": -0.3051928346623353,
+    "cases": 42
+  }
+}

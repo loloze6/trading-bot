@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean next-day short-direction excess return",
+    "value": 0.00045370338615945626,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 0.18984765733277628
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess of |forecast| above median minus below median",
+    "value": 0.004980292058193506,
+    "passed": true
+  },
+  "counts": {
+    "rise bars in the regime": 1292,
+    "days": 541,
+    "bars with forecast below 0 (any regime)": 1298
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.190 (below 1), 541 cases (30 needed).",
+  "reading": "Cases are the bars with forecast below 0 that lie in the falling agitated regime by the record's regime_trend/regime_agitation columns, with a next close in the same window; the coin's mean daily return is the mean of all its in-window close-to-close returns over every window; the weighted mean's t sums the weighted deviations per UTC day (clustered standard error with a K/(K-1) factor); the median split of |forecast| leaves out bars equal to the median and uses unweighted means; the minimum of 50 counts these cases.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.190 (below 1), 541 cases (30 needed)",
+    "t_in_idea_direction": 0.18984765733277628,
+    "cases": 541
+  }
+}

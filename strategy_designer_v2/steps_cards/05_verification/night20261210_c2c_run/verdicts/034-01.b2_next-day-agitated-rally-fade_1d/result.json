@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short gain before costs against holding: (-forecast/10) x next-day excess return x (-1)",
+    "value": 0.0006224077107686483,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.19000573843790486
+    },
+    "threshold": "confirm: > 0 with t >= 2 and Spearman > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(|forecast|, next-day excess decline)",
+    "value": 0.034109696914863444,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1292,
+    "distinct days": 541
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.190 (below 1), 1292 cases (30 needed).",
+  "reading": "Cases are the bars with forecast < 0 that lie in the header's falling agitated regime (regime_trend == 'falling' and regime_agitation == 'agitated') and have a next close in the same window, the coin's mean daily return is pooled over all its windows, and the t is the mean over the day-clustered standard error sqrt(sum over days of (summed deviations)^2) / N.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.190 (below 1), 1292 cases (30 needed)",
+    "t_in_idea_direction": 0.19000573843790486,
+    "cases": 1292
+  }
+}
