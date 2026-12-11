@@ -1,0 +1,3 @@
+122-01_floor-break-after-long-quiet: Rising calm market: close under the 20-day low precedes a 5-day fall, larger after a longer stretch without such a break. [instruments: BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, regime: rising calm, side: short]
+122-02_floor-break-small-swings: Rising calm market: close under the 20-day low precedes a 5-day fall, larger when the prior 20-day swings were smaller. [instruments: BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, regime: rising calm, side: short]
+122-03_floor-break-after-many-tests: Rising calm market: close under a 20-day low tested many times precedes a larger 5-day fall. [instruments: BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, regime: rising calm, side: short]
