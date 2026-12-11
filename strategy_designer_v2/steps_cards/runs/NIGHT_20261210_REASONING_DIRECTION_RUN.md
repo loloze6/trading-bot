@@ -112,5 +112,16 @@ over 2,905 days and 0.72 over 1,748, bar 0.6). The portfolio's own rules and the
 portfolio holds. The direction did not know what the portfolio already holds in that box: the gap fix (session
 night20261210_layer_gap) adds "move apart from what it holds".
 
+## Phase E: the gap fixed, and a fourth campaign (expected outcomes written before launch, 06:50 Paris)
+Merged `night20261210_layer_gap` (1b4cf8ec249): the gap = where the portfolio's falls come from (`common/portfolio_gap.md`,
+proposed); on live v8 the largest loss state is **rising calm**, lost in 5 of the 5 deepest falls, **on the long side**
+(−22.63 points; short +0.26): the night's first direction named the right state and the wrong side. Directions now
+target the side that earns while the held side loses, or moves apart from what is held; the gap size is written by
+code; run_brief resumes a theme with its brief (fix, tested).
+**Fourth campaign** `fourth_20261211`, 15 turns, 15 USD. Expected: (1) its top directions target the portfolio's loss
+states on the other side (e.g. rising calm short) or apart from what it holds, each with a gap size in points; (2)
+otherwise, read why (diagnosis, prompts) for the report. Its top direction, if any, goes to one research run
+(30 USD) that continues during the day.
+
 ## Results
 (the morning report)
