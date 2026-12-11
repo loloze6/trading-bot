@@ -83,3 +83,35 @@ of the two new ones on v8.
    strategy trades); then the judge's verdict is read against the admission.
 3. **The judge helps for one** while the rules leave it out (or the reverse): a disagreement to report, both numbers given.
 4. **The merge stops** or the judge cannot take a candidate: said exactly.
+
+### Findings (2026-12-11, about 08:00 Paris)
+**Outcome 1 happened: none of the four admitted; the judge says "does not help" for both new ones**, one of them
+narrowly (127-03.e1 helps on all years, fails from 2022).
+- Merge of 0be50d6c85e: 4 conflicts resolved by rule (two `INDEX.md`, the register's `MATRIX.md` and `matrix.csv`),
+  2a83ffac06e; register rebuilt over 458 books (0aa8fbad1bb); `update.py` built **v23** (600884621e8; the list of
+  candidates, 146): **the same 17 held as v21 and v22**. The helper ran to the end this time (no tool limit).
+- All four c2a strategies are left out by rule 4, each "related to `paying_rerun_run__001-01_..._high-rsi-trend-continuation_1d` in a shared box":
+  | Strategy | Shared boxes with 001-01.a1.c1 | Days | Correlation (bar 0.6) |
+  |---|---|---|---|
+  | 122-01 | rising agitated long, rising calm long | 2,905 | 0.78 |
+  | 122-03.e3 | rising calm long | 1,748 | 0.72 |
+  | 127-03.e1 | rising agitated long, rising calm long | 2,905 | 0.85 |
+  | 127-01.e1.e1.e1 | rising agitated long, rising calm long | 2,905 | 0.89 |
+- The judge's `add` on v8 (run during and after the rebuild: identical rows):
+  | | none (v8) | + 127-03.e1 (weight 0.111) | + 127-01.e1.e1.e1 (weight 0.111) |
+  |---|---|---|---|
+  | Return at the accepted fall, all years | 0.4672 | **0.4774** (higher) | 0.4575 |
+  | Same, from 2022 | 0.2624 | 0.2555 | 0.2419 |
+  | Calmar, all / from 2022 | 2.712 / 1.523 | 2.770 / 1.483 | 2.654 / 1.403 |
+  | Worst fall | 17.23 % | 17.23 % | 17.24 % |
+  | Sharpe, all / from 2022 | 2.204 / 1.475 | 2.169 / 1.442 | 2.191 / 1.425 |
+  | Size | 0.9355 | 0.9775 | 0.9324 |
+  | Share of held coin-days it trades | | 3.4 % | 6.0 % |
+  | **Verdict** | | **does not help** (from 2022: 0.2555 not above 0.2624) | **does not help** (both fail) |
+
+### Reading
+Four real and paying strategies from one direction, all the same bet as one held strategy (correlations 0.72 to 0.89
+on the days of the shared rising boxes). The rules and the judge agree on all four. 127-03.e1 is the one near miss:
++1.0 point a year on all years, −0.7 from 2022, so its gain sits before 2022. For the morning (an aspect, not a
+conclusion): the direction should name the held strategies already in its target box, so that the ideas aim at what
+they do not trade.
