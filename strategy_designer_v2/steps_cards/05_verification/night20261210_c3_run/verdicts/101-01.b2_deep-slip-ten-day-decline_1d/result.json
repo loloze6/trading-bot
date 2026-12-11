@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-removed 10-bar return on |forecast| (rising calm cases, 10-bar grid)",
+    "value": -0.0006651745944370866,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": -0.6378828312311926
+    },
+    "threshold": "confirm: slope < 0 with t <= -2; reject: slope > 0 with t >= +2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "deepest third mean short-side drift-removed 10-bar return",
+    "value": 0.02223559093575704,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 313,
+    "distinct days": 130,
+    "deepest third cases": 122
+  },
+  "decided_by": "The slope's t lies between -2 and +2 (or cannot be computed): inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.638 (below 1), 122 cases (30 needed).",
+  "reading": "The situation is the raw slip below 0 (close under its 20-day high) with a negative forecast; the slope's t is the OLS slope over a standard error clustered by day (each day's score contributions summed, G/(G-1) correction); the deepest third is the cases with |forecast| at or above its 2/3 quantile (ties included); the coin's drift is the mean of its 10-bar grid returns over all its windows; below the plan's minimum counts the status is 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3342,
+    "in_regime": 3342,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.638 (below 1), 122 cases (30 needed)",
+    "t_in_idea_direction": 0.6378828312311926,
+    "cases": 122
+  }
+}
