@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 2-day fall after short cases (coin's 2-day return minus its mean, short direction)",
+    "value": 0.00597446254703677,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.095031721944872
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess fall on |forecast|",
+    "value": -0.0008191732379796068,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (days)": 457,
+    "cases": 872
+  },
+  "decided_by": "t >= 2 but the slope on |forecast| is not positive (inconclusive rule).",
+  "reading": "Raw run length is read from the recorded run_length last_history_value and recomputed from volume (20-day mean including the current bar) where not recorded; the t sums case deviations per calendar day (UTC) with a G/(G-1) correction; the slope is ordinary least squares of excess fall on |forecast| over all cases; the 30-case minimum is counted in distinct days.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1774,
+    "in_regime": 1774,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.095 (not below 1), 457 cases (30 needed)",
+    "t_in_idea_direction": 2.095031721944872,
+    "cases": 457
+  }
+}

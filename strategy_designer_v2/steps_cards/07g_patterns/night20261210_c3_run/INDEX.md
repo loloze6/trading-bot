@@ -16,3 +16,4 @@
 101-02_slip-from-high-staged-slide_1d: 1 ideas (2 explorations)
 122-03_floor-break-after-many-tests_1d: no ideas: The one pattern that stands out (F1–F3: the deeper a coin sits under its recent high in a calm rise, the more it falls) is the short half of the nearness-to-high books the regime map already holds in rising calm on both sides (034-01, 034-01.b1, 035-01.b1, 058-02.b1.b2.b1.b2.b1). The brief's floor break shows no fall to build on (F4), and no other angle stands clear of chance (F5).
 126-01_calm-uptrend-thin-week-fade_1d: 1 ideas (2 explorations)
+126-02_calm-uptrend-quiet-run-fade_1d: 2 ideas (2 explorations)

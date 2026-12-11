@@ -18,3 +18,4 @@
 122-02_floor-break-small-swings_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 122-03_floor-break-after-many-tests_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 126-01_calm-uptrend-thin-week-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+126-02_calm-uptrend-quiet-run-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

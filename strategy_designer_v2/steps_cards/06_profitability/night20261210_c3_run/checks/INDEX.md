@@ -18,3 +18,4 @@
 122-02_floor-break-small-swings_1d: not profitable enough [Sharpe 0.1888; Sharpe minus holding's Sharpe -1.175; Calmar 0.06375]
 122-03_floor-break-after-many-tests_1d: not profitable enough [Sharpe -0.1591; Sharpe minus holding's Sharpe -1.712; Calmar -0.0861]
 126-01_calm-uptrend-thin-week-fade_1d: not profitable enough [Sharpe -0.588; Sharpe minus holding's Sharpe -2.141; Calmar -0.2562]
+126-02_calm-uptrend-quiet-run-fade_1d: not profitable enough [Sharpe -0.7454; Sharpe minus holding's Sharpe -2.299; Calmar -0.357]

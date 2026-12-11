@@ -18,3 +18,4 @@
 122-02_floor-break-small-swings_1d: no effect (fit: adapted) [main: -0.00783596; Welch t -0.733524; break cases 56, other rising calm grid bars 640]
 122-03_floor-break-after-many-tests_1d: no effect (fit: exact) [main: -0.00991149; t of the mean, cases of one day summed -0.802188; cases 65, distinct days 49]
 126-01_calm-uptrend-thin-week-fade_1d: no effect (fit: exact) [main: -0.00191566; t of the mean, cases on the same day summed (day-clustered) -0.669753; distinct case days 528, cases 1129]
+126-02_calm-uptrend-quiet-run-fade_1d: inconclusive (fit: adapted) [main: 0.00597446; t of the mean, cases of one day taken together 2.09503; independent cases (days) 457, cases 872]
