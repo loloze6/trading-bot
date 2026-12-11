@@ -38,5 +38,20 @@ Session costs come on top of the research budgets; all within 200 USD.
    which aspect (the direction, the ideas, the test) for the morning.
 Also read: real-and-paying per USD against the baseline (1 per 75 USD).
 
+## Phase A (done 01:10 Paris)
+The layer rebuilt to R1-R4 (session night20261210_layer_r4, merged at 13887d7554f): one output, research directions
+(`common/direction.md`, "A research direction"), ranked by the size of the gap they target (`reasoning_cycle.md`);
+test kinds comparison and pipeline; hypotheses only whose remedy is a direction (out-of-frame recorded, never tested);
+the diagnosis set standard (all years, no date split). 3-turn check: 13 hypotheses, all in the frame, 0 rule or sizing
+proposals; no direction yet (none supported in 3 turns). 194 tests pass.
+
+## Phase B: the third campaign (expected outcomes written before launch, 01:12 Paris)
+`cycle.py --campaign third_20261211 --turns 40 --budget 30`.
+1. At least 3 research directions, each resting on measured evidence (a gap in points), ranked: phase C2 takes the top 3.
+2. Fewer than 3: the campaign is continued (more turns) until 02:30 UTC, then C2 takes what exists, with the research
+   budget shared among them.
+3. None: step back on why (the layer's reading too strict, or no gap the evidence supports) before spending C2.
+Also read: whether it finds on its own the portfolio's measured weak spots (falls, exposure moving with the market).
+
 ## Results
 (the morning report)
