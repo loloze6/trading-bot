@@ -21,21 +21,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 122-02.d2_burst-ending-a-long-leg | 122-02_concentrated-fall-share-rebound | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 036-01.g1_falling-agitated-scaled-fall-rebound | 036-01_agitated-scaled-fall-three-day-rebound | plan | inconclusive (+1.40) | profitable enough | - | 7.b: 036-01.g1.b1_scaled-fall-rebound-more-coins; 7.e: 036-01.g1.e1_scaled-three-day-fall-rebound, 036-01.g1.e2_deep-month-fall-ten-day-rebound, 036-01.g1.e3_aged-agitated-decline-rebound; 7.g: no ideas: Across the scaled fall, the multi-day returns, the close location, the range, the distance to the 20-day high and low, the volume, the swing ratio, the weekday and the size of the position, nothing in the falling agitated long box was both graded and clearly beyond chance (F1–F3). The weekday swing (F5) is ungraded and does not survive the number of angles looked at, so no idea is supported. | 1.85 | 15.5 |
 | 036-01.g1.e1_scaled-three-day-fall-rebound | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | inconclusive (+1.09) | profitable enough | - | 7.b: 036-01.g1.e1.b1_scaled-fall-rebound-more-coins; 7.e: 036-01.g1.e1.e2_sharp-drop-shallow-decline-rebound | 1.08 | 13.7 |
+| 036-01.g1.e2_deep-month-fall-ten-day-rebound | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | no effect (-0.34) | not profitable enough (failed: Calmar) | - | 7.c: 036-01.g1.e2.c1_agitated-one-day-fall-rebound, 036-01.g1.e2.c2_ten-day-slide-ten-day-rebound | 1.81 | 12.5 |
+| 036-01.g1.e3_aged-agitated-decline-rebound | 036-01.g1_falling-agitated-scaled-fall-rebound | plan | no effect (+0.13) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 036-01.g1.e3.c1_agitated-fall-next-day-rebound | 0.67 | 11.6 |
+| 036-01.g1.e1.e2_sharp-drop-shallow-decline-rebound | 036-01.g1.e1_scaled-three-day-fall-rebound | missing-components | - | - | - | - | 0.11 | 0.6 |
 
 ## Consumption
-17 ideas, 17.02 USD, 207.9 minutes in all.
+20 ideas, 19.61 USD, 232.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.92 | 7.3 |
-| step4_backtest | 0.00 | 164.3 |
-| step5_verdict | 2.91 | 9.1 |
+| step3_plan | 4.38 | 8.6 |
+| step4_backtest | 0.00 | 184.5 |
+| step5_verdict | 3.27 | 10.2 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.e | 1.03 | 2.4 |
+| step7_7.e | 1.03 | 2.5 |
 | step7_7.d | 0.77 | 1.9 |
 | step7_7.b | 1.73 | 4.3 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.g | 3.62 | 8.0 |
-| step7_7.c | 4.04 | 9.6 |
+| step7_7.c | 4.81 | 11.4 |
 | similarity_check | 0.00 | 0.1 |

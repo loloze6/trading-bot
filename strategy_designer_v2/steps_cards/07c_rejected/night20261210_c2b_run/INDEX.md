@@ -2,6 +2,8 @@
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 035-01.g1_second-down-day-rebound_1d: 2 ideas (2 explorations)
 036-01.g1.e1_scaled-three-day-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+036-01.g1.e2_deep-month-fall-ten-day-rebound_1d: 2 ideas (2 explorations)
+036-01.g1.e3_aged-agitated-decline-rebound_1d: 1 ideas (2 explorations)
 036-01.g1_falling-agitated-scaled-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 037-02.d2.b2_wide-day-fall-rebound_1d: 2 ideas (2 explorations)
 077-02.b2_deep-close-ten-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

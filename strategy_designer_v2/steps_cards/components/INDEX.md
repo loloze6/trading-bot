@@ -325,3 +325,5 @@ night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVo
 night20261210_c2b_run | 122-01_young-deep-fall-rebound_1d | YoungLegDepthInUsualMovesComponent | built: YouthWeightedDepthBelowHighComponent {"max_bars": 20, "period": 20, "vol_period": 30}
 night20261210_c2b_run | 122-02_concentrated-fall-share-rebound_1d | LegRecentFallShareComponent | built: LegRecentFallShareComponent {"period": 60, "recent": 3}
 night20261210_c2b_run | 122-03_fall-speed-rebound_1d | LegFallSpeedInUsualMovesComponent | built: LegFallSpeedInUsualMovesComponent {"period": 90, "vol_period": 30}
+night20261210_c2b_run | 122-02.d1_concentrated-fall-of-real-size_1d | LegRecentFallTimesDepthInUsual3DayMoves | built: LegRecentFallDepthInUsualMovesComponent {"period": 60, "recent": 3, "window": 60}
+night20261210_c2b_run | 122-02.d2_burst-ending-a-long-leg_1d | LegAgeBeforeRecentFallComponent | built: BarsSinceLowComponent {"extreme": "high", "form": "age", "max_bars": 3, "period": 60, "source": "close"}

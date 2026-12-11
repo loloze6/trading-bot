@@ -2,6 +2,8 @@
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: inconclusive (fit: exact) [main: 0.000763093; slope t (day-clustered) 1.10882; grid cases with a positive forecast 410, days with cases 196]
 035-01.g1_second-down-day-rebound_1d: no effect (fit: exact) [main: -0.21383; day-clustered OLS slope t -0.21383; forecast > 0 bars 647, distinct days 340]
 036-01.g1.e1_scaled-three-day-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00115338; OLS slope t 1.08599; grid cases with a positive forecast 251]
+036-01.g1.e2_deep-month-fall-ten-day-rebound_1d: no effect (fit: adapted) [main: -0.000434533; OLS slope t -0.337699; grid cases with a forecast above 0 174, regime grid cases 263]
+036-01.g1.e3_aged-agitated-decline-rebound_1d: no effect (fit: exact) [main: 0.129798; OLS slope t (slope 2.02543e-05 per day, 362 cases) 0.129798; cases on the grid in the regime 362, upper-half cases 176]
 036-01.g1_falling-agitated-scaled-fall-rebound_1d: inconclusive (fit: adapted) [main: 0.000937569; OLS slope t 1.39646; independent grid cases with a forecast above 0 410]
 037-02.d2.b2_wide-day-fall-rebound_1d: no effect (fit: exact) [main: 0.000125864; day-clustered OLS slope t 0.46316; case bars 1379, distinct days 627]
 077-02.b2_deep-close-ten-day-rebound_1d: inconclusive (fit: exact) [main: 0.00265628; t, errors clustered by day 1.25063; grid cases in regime 263, distinct days 99]

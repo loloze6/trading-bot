@@ -12997,32 +12997,36 @@ class ClimaxVolumeNormalisationSpeedComponent(SubStrategyComponent):
 
 class BarsSinceLowComponent(SubStrategyComponent):
     """
-    How recent the window's lowest value is, on every bar:
+    Bars since the window's extreme, on every bar:
 
-        X = low  (source "low", default)  or  close  (source "close")
-        j = the bar of the lowest X among X[t-period+1 .. t] (bar t included); on a tie, the most recent such bar
-        k = t - j                   (0 when bar t holds the low)
-        raw_value = max(0, max_bars - k)
+        X = low[i] (source "low", default), high[i] (source "high") or close[i] (source "close")
+        window = X[t - period + 1 .. t]                                   (bar t included)
+        extreme "low" (default): j = the bar of the lowest X of the window
+        extreme "high":          j = the bar of the highest X of the window
+        (on a tie, j is the most recent such bar)
+        k = t - j                                                         (k = 0 when bar t holds the extreme)
+        form "countdown" (default): raw_value = max(0, max_bars - k)
+        form "age":                 raw_value = max(0, k - max_bars)
 
-    With period 30, max_bars 30, source "close": 30 - k, k being the bars since the most recent lowest of the
-    last 30 closes (30 on the day of a fresh 30-day closing low, one less each day after it).
-    Range: integers from min(max_bars, max(0, max_bars - period + 1)) to max_bars, never negative, no direction;
-    1 to 30 at the defaults (a low inside a 30-bar window is at most 29 bars old). It reaches 0 only when
-    max_bars < period.
-    source "low" (default) is the original output, unchanged.
+    With period 60, max_bars 3, source "close", extreme "high" and form "age", the output is max(0, t - j - 3),
+    where j is the most recent highest of the last 60 closes.
+    extreme "low" with form "countdown" (the defaults) gives the original output, unchanged, with every source.
+    Range: "countdown" is min(max_bars, max(0, max_bars - period + 1)) to max_bars. "age" is 0 to
+    max(0, period - 1 - max_bars). Both are integers, never negative, with no direction.
     Warm-up: period rows, bar t included.
-    NaN: a NaN in the X values of the last period rows gives NaN. A missing column raises.
-    Building the component raises for a period or max_bars that is not an integer >= 1, or a source other than
-    "low" or "close".
+    NaN: a NaN X in the window gives NaN.
+    Building the component raises for a period or max_bars that is not an integer >= 1, a source other than
+    "low", "high" or "close", source "low" with extreme "high", source "high" with extreme "low", an extreme
+    other than "low" or "high", or a form other than "countdown" or "age".
 
-    WHY THIS CANNOT LEAK: it reads only the `low` (or `close`) column of the last `period` rows of data, the last
-    one being bar t; each bar's low and close are known at that bar's close.
+    WHY THIS CANNOT LEAK: it reads only the column of `source` over the last period rows of data, up to and
+    including bar t (the last row); each value is known at its bar's close.
     """
 
-    def __init__(self, name="Bars since low", weight=1.0, parameters=None):
+    def __init__(self, name="BarsSinceLow", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
 
-        def _int_ge1(key, default):
+        def _int_at_least_one(key, default):
             v = self.parameters.get(key, default)
             if isinstance(v, bool):
                 raise ValueError(f"BarsSinceLowComponent: {key} must be an integer >= 1, got {v!r}")
@@ -13034,14 +13038,25 @@ class BarsSinceLowComponent(SubStrategyComponent):
                 raise ValueError(f"BarsSinceLowComponent: {key} must be an integer >= 1, got {v!r}")
             return iv
 
-        self.period = _int_ge1("period", 30)
-        self.max_bars = _int_ge1("max_bars", 30)
+        self.period = _int_at_least_one("period", 30)
+        self.max_bars = _int_at_least_one("max_bars", 30)
         self.source = self.parameters.get("source", "low")
-        if self.source not in ("low", "close"):
-            raise ValueError(f"BarsSinceLowComponent: source must be 'low' or 'close', got {self.source!r}")
+        if self.source not in ("low", "high", "close"):
+            raise ValueError(
+                f"BarsSinceLowComponent: source must be 'low', 'high' or 'close', got {self.source!r}")
+        self.extreme = self.parameters.get("extreme", "low")
+        if self.extreme not in ("low", "high"):
+            raise ValueError(f"BarsSinceLowComponent: extreme must be 'low' or 'high', got {self.extreme!r}")
+        if self.source == "low" and self.extreme == "high":
+            raise ValueError("BarsSinceLowComponent: source 'low' cannot be used with extreme 'high'")
+        if self.source == "high" and self.extreme == "low":
+            raise ValueError("BarsSinceLowComponent: source 'high' cannot be used with extreme 'low'")
+        self.form = self.parameters.get("form", "countdown")
+        if self.form not in ("countdown", "age"):
+            raise ValueError(f"BarsSinceLowComponent: form must be 'countdown' or 'age', got {self.form!r}")
         self._raw_value = 0.0
 
-    def update(self, data):
+    def update(self, data: pd.DataFrame):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
@@ -13051,19 +13066,24 @@ class BarsSinceLowComponent(SubStrategyComponent):
         if np.isnan(x).any():
             self._raw_value = float("nan")
             self.confidence = 1.0
-            self.debug_info = {'source': self.source, 'bars_since_low': None}
+            self.debug_info = {'bars_since': float("nan")}
             return
-        m = x.min()
-        idx = int(np.flatnonzero(x == m)[-1])
-        k = self.period - 1 - idx
-        self._raw_value = float(max(0, self.max_bars - k))
+        target = x.min() if self.extreme == "low" else x.max()
+        idx = int(np.flatnonzero(x == target)[-1])
+        k = (self.period - 1) - idx
+        if self.form == "age":
+            value = max(0, k - self.max_bars)
+        else:
+            value = max(0, self.max_bars - k)
+        self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = {'source': self.source, 'bars_since_low': k, 'lowest': float(m)}
+        self.debug_info = {'bars_since': k, 'extreme_value': float(target), 'extreme': self.extreme,
+                           'form': self.form}
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self):
+    def get_required_periods(self) -> int:
         return self.period
 
 
