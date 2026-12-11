@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H012",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "strategy",
+      "window"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The up windows are the window rows where the holding return is above 0 (17 expected). The lagging strategies are those whose mean difference against holding over the up windows is below 0 (14 expected). Over all pairs of lagging strategies (91 pairs if 14), the Pearson correlation of their up-window differences is computed and averaged. E1 is met when all three hold: the mean pairwise correlation is above 0.5; at least 10 of the 14 lagging strategies have a mean correlation with the other lagging strategies above 0.5; and the mean pairwise correlation, recomputed without the up window with the largest holding return, is still above 0.5.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Using the same up windows and the same lagging strategies, the mean pairwise Pearson correlation of their up-window differences against holding is 0.5 or below.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The mean pairwise correlation is above 0.5, but at least one of these holds: fewer than 10 of the 14 lagging strategies have a mean correlation with the others above 0.5, or the mean pairwise correlation without the up window with the largest holding return is 0.5 or below.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: whether the held strategies' shortfalls against holding move together across the up-window episodes. The strategy \u00d7 window table, set against holding, gives each strategy's difference in each window. The 0.5 threshold that if_true and if_false both state is then fixed arithmetic on that table, read with one window as one case. The open rule covers the case where an apparent common shortfall rests on a cluster of strategies or on a single large rise rather than on most strategies (P6). The test reads the existing records and runs nothing. The comparison's correlation measure only correlates a member with the subject or with the baseline, so the pairwise correlation is computed from the table it returns, not from a ready-made pairwise measure.",
+  "cost": 0.0975,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "64a1bcfaf884",
+    "seconds": 25.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

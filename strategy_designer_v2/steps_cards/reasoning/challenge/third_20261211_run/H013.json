@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H013",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: 16 coins have an unlabelled cell of 30 days or more, and each cell is 1 or 2 episodes, so there are 16 independent cases (P6). The difference is above +0.001 on 8 of 16 coins. Without BTC, ETH and LTC it is 7 of 15. A support needed 9 of 16. The three coins under 30 days that were left out are FIL (-0.031), SOL (-0.028) and UNI (-0.026). Adding them would lower the share, not raise it. NEAR (+0.033) is the only one that would add.",
+  "period": "ok: nothing was chosen on the years judged. The 0.1 points per day threshold and the 'more than half' rule come from the hypothesis itself. The 30-day floor is fixed in the plan, before the result was read.",
+  "baseline": "ok: each coin's unlabelled holding mean is set against the same coin's day-weighted holding mean on its labelled days (P7). I checked a few values. ETH: 0.0376 against about 0.0025. DOT: 0.0191 against about -0.0009. DOGE: 0.0054 against about 0.0041, which gives +0.0013. These match the reading.",
+  "setting": "ok: the result is one threshold and one 30-day floor, but no nearby setting would flip it. The 8 negative coins sit far below the threshold, with unlabelled means from -0.0026 to -0.0082 per day. Moving the floor to 20 days gives 9 of 20, still half or fewer. Only DOGE (+0.0013) sits near the line, and losing it would strengthen the rejection (P5).",
+  "lookahead": "ok: coin_regime is read at the previous close. The unlabelled days are the warm-up at the start of each coin's data, and the holding returns are realised returns, so nothing is read ahead.",
+  "frame": "ok: the measure is the raw holding mean per day, not a return at the accepted fall. Risk-scaling would not rescue the hypothesis. Half the coins lose heavily in their early stretch, so a young-coin long idea has no edge in the sign before any sizing is applied.",
+  "aspect": "ok: the hypothesis (aspect ideas) rests on what holding offered in coins' early days. The test reads exactly that market-level evidence, the holding baseline by coin and regime cell. Its limit is that the cells are 39 to 123 days at the start of the data, not the first 365 days after listing. The tool has no days-since-listing split, so no comparison in the vocabulary can read the first 365 days. The plan states this, and so does the reading."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep the rejection. The early unlabelled stretch beat later holding by more than 0.1 points per day on 8 of 16 coins, and on 7 of 15 without BTC, ETH and LTC. The other 8 fell sharply, so the split is even and not close to flipping (sample, setting). The gap between 'unlabelled cells' and 'the first 365 days' is a limit that no comparison in the vocabulary can close, not a reason to reopen.",
+ "cost": 1.543348,
+ "model": "claude-opus-5-5",
+ "seconds": 24.8,
+ "fixed": [],
+ "at": "2026-12-11T00:29:54Z"
+}

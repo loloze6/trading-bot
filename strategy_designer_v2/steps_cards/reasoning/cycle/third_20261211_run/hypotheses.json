@@ -176,11 +176,44 @@
     ],
     "status": "open",
     "file": "diagnosis/third_20261211_run/hypotheses/H005.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "portfolio",
+        "portfolio": null,
+        "measure": "return",
+        "split": [
+          "year",
+          "coin_regime"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "test": "sign_across",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses: in fewer than two thirds of the years with a falling coin_regime cell, the holding return of the falling cell is below 0% and lower than the same year's rising cell. The short gap is then not recurrent, and the verdict becomes open or rejected.",
+        "Confirms: in at least two thirds of the years with a falling cell, the falling cell's holding return is below 0% and lower than the rising cell's, with the sign test p under 0.05.",
+        "Open: two thirds or more of the years meet the rule, but the sign test p is 0.05 or higher."
+      ]
+    },
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H005",
+    "tests": [
+      {
+        "test": "H005",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 met. In the cell fall 1 \u00d7 falling, holding's chained return is -0.6570, which is -65.7%. That is at or below -10%, so a short of those coins earns at least +10 points. It is also lower than the fall 1 \u00d7 rising holding return of -0.2926 (-0.6570 < -0.2926). E2 not met: -65.7% is not 0% or higher. E3 not met: the return is not between 0% and -10%, and it is lower than the rising cell.\n\nWhat the result shows: in fall 1 (2025-07-22 to 2026-05-17, depth 17.2%, not recovered), the coins whose own trend read falling at the previous close lost 65.7% held equal-weight. This covers 296 days in 4 episodes. The portfolio lost 5.7% on those days (difference +0.600 against holding), so it was not short enough to profit there. The coin selection used only the previous close, not the four coins picked after the fact.\n\nWhat it does not show: fall 1 is one case. Fall 2's falling cell (-33.3%) has 1 episode of 4 days. Falls 3 to 5 have no falling cell at all. The coin's falling label barely separates coins inside fall 1: the choppy cell lost 59.1% and the rising cell 29.3%. Outside the falls, holding falling-labelled coins earned +127.8% over 2,308 days and 31 episodes, so a short on the label alone would have lost there. The test reads no costs, no short fills and no other setting. 16,172 coin-days carry no regime label.",
+        "decision": "reopen"
+      }
+    ],
+    "next_test": "H005.2",
     "next_kind": "comparison"
   },
   {
@@ -348,14 +381,27 @@
       "gap_by_coin_regime_and_side: choppy agitated long difference -0.9694 (0.3072 vs 1.277)",
       "coin_regime: choppy agitated difference -0.001824 over 42 episodes"
     ],
-    "status": "open",
+    "status": "research direction",
     "file": "diagnosis/third_20261211_run/hypotheses/H010.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H010",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "When a coin swings hard but goes nowhere, a sharp drop inside that range is mostly noise: the sellers behind it have pushed too far, and the price tends to come back toward the middle of the range within a few days. So a long bought just after an unusually large fall, on days when the coin is choppy and agitated, should earn more than a long bought at any moment on the same kind of days, and should take part of the money that holding earns there and the portfolio leaves on the table. The theory is wrong if longs bought after such falls earn no more than longs bought at random on the same choppy, agitated days. It is also wrong if, in that state, large falls more often carry on into a new decline than reverse.",
+      "target_box": "choppy agitated, long",
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H010",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H011",
@@ -374,11 +420,44 @@
     ],
     "status": "open",
     "file": "diagnosis/third_20261211_run/hypotheses/H011.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "portfolio",
+        "portfolio": null,
+        "measure": "return",
+        "split": [
+          "window",
+          "year"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "test": "none",
+        "seed": 0
+      },
+      "expected": [
+        "Each window's start year is the earliest year with days in its window \u00d7 year cells. The 13 trailing up windows from H011 (w1, w2, w4, w5, w6, w10, w14, w15, w16, w22, w24, w27, w29) start in 3 or fewer distinct calendar years other than 2017. The verdict is rejected (E2): the gap is mostly one boom.",
+        "The 13 trailing up windows start in at least 4 distinct calendar years other than 2017. With 13 of 17 trailing and p = 0.049, the verdict is supported (E1).",
+        "A trailing up window's start year cannot be assigned (it has no cell in its earliest year, or several windows have unclear starts) in a way that changes the year count across the 4 threshold. The verdict stays open."
+      ]
+    },
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H011",
+    "tests": [
+      {
+        "test": "H011",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "E1 not determined. 13 of 17 up windows have portfolio minus holding below zero (w1, w2, w4, w5, w6, w10, w14, w15, w16, w22, w24, w27, w29), so 13 \u2265 13 holds. The result gives no sign test across windows: each window's test has one member and p = 1.0. From the counts, the two-sided sign test is 2 \u00d7 (C(17,13)+C(17,14)+C(17,15)+C(17,16)+C(17,17))/2^17 = 2 \u00d7 3214/131072 = 0.049, under 0.05. The years condition cannot be read: the result gives window labels, not start dates. E2 not determined. 13 > 11 fails its first branch, and its years branch needs the same missing start dates. E3 not met: 13 is not exactly 12. Missing number: each up window's start year. Without it, neither E1 nor E2 can be met, so the verdict is open.\n\nWhat the result shows: 17 up windows, each about 120 days and each one episode. The portfolio trails holding in 13. In the 15 down windows it beats holding in all 15 (differences +0.10 to +0.58). The shortfall comes from the strongest rises. In the 9 up windows where holding gained over 0.6, the portfolio trails in all 9, summing -18.21 (w16 -5.55, w5 -3.58, w4 -2.88). In the 8 milder up windows it trails in 4, and the sum is -0.25.\n\nWhat it does not show: which years the trailing windows fall in, so whether the gap is one boom or many. Rerun with window start dates to decide H011.",
+        "decision": "reopen"
+      }
+    ],
+    "next_test": "H011.2",
     "next_kind": "comparison"
   },
   {
@@ -422,14 +501,23 @@
       "coin_regime: coin_days_without_regime 16172",
       "by_year: 2017 difference -76"
     ],
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/third_20261211_run/hypotheses/H013.json",
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H013",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H013",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E3 not met: 16 of 24 coins have an unlabelled cell of 30 days or more (AAVE 82, ADA 123, ALGO 119, ATOM 87, AVAX 88, BCH 66, CRV 113, DOGE 85, DOT 83, ETH 77, GRT 85, INJ 75, LDO 100, SHIB 67, TRX 39, XRP 113). BTC, LTC, FIL, NEAR, SOL and UNI have under 30 days; LINK and XLM have none. E1 not met. Its rule asks for the holding mean in the unlabelled cell minus the day-weighted labelled holding mean to be above +0.1 points/day (+0.001) on more than half of these coins. I took the baselines of the full-history member 001-01.a1.c1. The difference is above the threshold on 8 of 16 coins: ETH +0.0352, DOT +0.0199, CRV +0.0172, XRP +0.0163, ALGO +0.0094, ATOM +0.0069, ADA +0.0034, DOGE +0.0013. It is negative on the other 8: AAVE, AVAX, BCH, GRT, INJ, LDO, SHIB, TRX, whose unlabelled holding means run from -0.0026 to -0.0082 per day. 8 of 16 is not more than half. Without BTC, ETH and LTC it is 7 of 15, also not more than half. E2 met on both counts, so the hypothesis is rejected. The early unlabelled stretch does not beat later holding on most coins: it rose sharply on half of them and fell sharply on the other half. Each coin's unlabelled cell is 1 or 2 episodes, so there are 16 cases in all, each 39 to 123 days long. What is not shown: the cells are where each coin's data starts, not its listing date, and nobody checked the first 365 days. DOGE (+0.0013) sits near the threshold. Other members' baselines, which cover shorter windows, could shift single coins. Survivor coins only.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H014",
@@ -492,6 +580,69 @@
     "direction": null,
     "tests": [],
     "next_test": "H016",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H017",
+    "parent": "H005",
+    "aspect": "regime",
+    "statement": "Research should look for a short strategy on alt coins whose own trend reads falling at the previous close, taken only while the whole market is in a drawn-out decline (theory: in a broad, lasting bear phase alt declines persist and deepen, while in other times falling-labelled coins rebound). It would read price trend of the coin and of the market (breadth or the market's drawdown from its peak) at the previous close, and would add a counterweight in the portfolio's deepest falls, where no held strategy offsets the trend longs' losses.",
+    "if_true": "A strategy built on this brief earns more than zero, net of costs, in fall 1's falling-labelled days and in at least half of the market-decline episodes outside fall 1. It also cuts the portfolio's fall 1 depth (17.2%) when added, while its return over the rest of the history is zero or better.",
+    "if_false": "The strategy earns zero or less over fall 1's 4 falling episodes after costs, or its losses outside the market-decline state erase its fall 1 gain.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": 65.7,
+    "gap_evidence": "Table all, row fall 1 \u00d7 coin_regime.trend falling: baseline (holding) chained return -0.6569564, i.e. a short of those coins would earn about 65.7 points that the portfolio (-0.0568) did not take",
+    "rests_on": "comparison/third_20261211_run/H005.json: Table all: fall 1 \u00d7 falling baseline -0.6570 (296 days, 4 episodes), portfolio -0.0568, difference +0.6002; fall 1 \u00d7 rising baseline -0.2926; outside \u00d7 falling baseline +1.2777 (2,308 days, 31 episodes)",
+    "status": "waiting for its parent",
+    "file": "read_test/third_20261211_run/hypotheses/H017.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H018",
+    "parent": "H005",
+    "aspect": "regime",
+    "statement": "A market-wide decline label, rather than the coin's own trend label, could mark the state where shorting alts pays. In fall 1 even coins labelled choppy lost 59.1% held, while outside the falls falling-labelled coins gained 127.8%, so the coin's own label alone does not separate where a new short strategy would earn.",
+    "if_true": "Split by a market-decline label read at the previous close, holding's chained return on alt coins is below -10% in the market-decline cell across at least 3 separate decline episodes. It is also at least 10 points lower than in the other cells, whatever the coin's own trend label.",
+    "if_false": "Holding's return in the market-decline cell is above -10%, or is below -10% in fewer than 3 episodes. Or it is not 10 points lower than the coin-falling cell outside that state.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H005.json: Table all: fall 1 \u00d7 choppy baseline -0.5914 (227 days, 5 episodes) vs fall 1 \u00d7 falling -0.6570; outside \u00d7 falling baseline +1.2777 (2,308 days, 31 episodes)",
+    "status": "open",
+    "file": "read_test/third_20261211_run/hypotheses/H018.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H018",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H019",
+    "parent": "H011",
+    "aspect": "market",
+    "statement": "The up-market gap against holding lies in the strong rises, not the mild ones: when the market's rise over a window is large, the portfolio stays near its usual return while holding compounds, so a new long strategy that scales exposure with the strength of a rise could take money the portfolio leaves only there.",
+    "if_true": "Splitting up windows by holding's return (above vs below 0.6), the portfolio trails holding in at least 8 of the 9 strong windows, these windows fall in at least 3 distinct start years, and the summed difference there is at least 10 times larger in absolute value than in the mild windows.",
+    "if_false": "The strong up windows fall in 2 or fewer start years (one boom), or the portfolio trails in the mild windows as often and by a similar summed difference as in the strong ones.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H011.json: table all, market = up. Strong windows (holding > 0.6): w1, w4, w5, w6, w14, w16, w22, w24, w27, all 9 negative, summed difference -18.21. Mild windows (holding < 0.37): w2, w3, w10, w13, w15, w25, w29, w32, 4 negative and 4 positive, summed difference -0.25. Portfolio return in strong windows 0.10 to 0.49 against holding 0.61 to 5.95.",
+    "status": "open",
+    "file": "read_test/third_20261211_run/hypotheses/H019.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H019",
     "next_kind": "comparison"
   }
 ]

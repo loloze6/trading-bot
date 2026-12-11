@@ -1,0 +1,50 @@
+{
+ "hypothesis": "H011",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the result has 17 up windows, each one episode (P6), and the portfolio trails holding in 13. The two-sided sign test from those counts is p = 0.049. But the second condition, at least 4 distinct start years besides 2017, cannot be read, because the result gives window labels and not start dates. So the number of years carrying the gap is unknown. The count is also fragile. w15 trails by only -0.00095, and if it flipped the count would be 12, which is E3. Nine strong up windows carry -18.21 of the shortfall. The 8 milder ones carry -0.25.",
+  "period": "ok: nothing is chosen and parts = all, so no setting was picked on the years it is judged on.",
+  "baseline": "ok: every window compares the portfolio with holding the same coins on the same days. The baseline_days equal the days in all 32 rows (P7).",
+  "setting": "ok: no tuned setting. The up/down label is the sign of the window's holding return over fixed windows w1 to w32. The thresholds 13 and 4 were fixed in the plan before the result.",
+  "lookahead": "ok: the up/down label is known only after the window ends. Here it is used to describe where the gap lies, not as a decision rule. A direction built on it would need a label known at the previous close (P8).",
+  "frame": "at risk: the measure is chained return on the portfolio's own multipliers against holding at full exposure. The portfolio beats holding in all 15 down windows (+0.10 to +0.58) and trails in the large rises. That is the profile of a lower-swing book. So the -18.21 shortfall is not a gap measured at the accepted fall (P3, P4). This does not change the open verdict. It would bear on the size of any direction drawn from a support.",
+  "aspect": "ok: the hypothesis blames the market (upside drift on offer). Holding's return in the up windows is what the market offered, and the portfolio's return is what it took. Both are read on the right levels."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The hypothesis turns on whether the 13 trailing up windows are spread over at least 4 years besides 2017 or sit in one boom. The result cannot count those independent years, and a split by year can."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "window",
+    "year"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  },
+  "expected": [
+   "Each window's start year is the earliest year with days in its window × year cells. The 13 trailing up windows from H011 (w1, w2, w4, w5, w6, w10, w14, w15, w16, w22, w24, w27, w29) start in 3 or fewer distinct calendar years other than 2017. The verdict is rejected (E2): the gap is mostly one boom.",
+   "The 13 trailing up windows start in at least 4 distinct calendar years other than 2017. With 13 of 17 trailing and p = 0.049, the verdict is supported (E1).",
+   "A trailing up window's start year cannot be assigned (it has no cell in its earliest year, or several windows have unclear starts) in a way that changes the year count across the 4 threshold. The verdict stays open."
+  ]
+ },
+ "why": "The verdict is open only because a number is missing: each up window's start year. The sample condition, years as independent cases (P6), is the one left unread. A window × year split of the same portfolio against holding gives those start years from existing records and would turn the verdict into supported or rejected. If it comes out supported, the frame point should be carried into the direction: the gap is measured against full-exposure holding, not at the accepted fall (P4).",
+ "cost": 0.1727,
+ "model": "claude-opus-5-5",
+ "seconds": 32.6,
+ "fixed": [],
+ "at": "2026-12-11T00:28:12Z"
+}

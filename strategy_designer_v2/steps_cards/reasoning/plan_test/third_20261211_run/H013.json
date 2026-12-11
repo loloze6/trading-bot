@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H013",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin",
+      "coin_regime.trend"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E3",
+      "rule": "Fewer than 13 of the portfolio's 24 coins have an unlabelled cell (coin, coin_regime.trend = no label) with at least 30 days.",
+      "verdict": "open"
+    },
+    {
+      "id": "E1",
+      "rule": "At least 13 of the 24 coins have an unlabelled cell with at least 30 days. Per coin, compute the holding-baseline mean per day in the unlabelled cell minus the day-weighted holding-baseline mean over that coin's labelled cells (rising, choppy, falling), weighting by the day counts shown. This difference is above +0.1 points per day on more than half of the coins that have an unlabelled cell. It is also above +0.1 on more than half of those coins once BTC, ETH and LTC are left out.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "At least 13 of the 24 coins have an unlabelled cell with at least 30 days. The same per-coin difference (holding mean in the unlabelled cell minus the day-weighted holding mean over the labelled cells) is above +0.1 points per day on half or fewer of the coins that have an unlabelled cell, or on half or fewer of them once BTC, ETH and LTC are left out.",
+      "verdict": "rejected"
+    }
+  ],
+  "why": "The quantity that separates the two accounts is per coin: what holding earns on the coin's early, unlabelled days against what it earns on its later, labelled days. It is counted coin by coin, so each coin is one case. If the true explanation is the 2016-2017 boom in BTC, ETH and LTC, the excess shows on those three coins and not on the other 21. The rule therefore has to hold both with and without them. The comparison tool has no days-since-listing split, so the first 365 days that if_true names cannot be read directly. The unlabelled coin_regime cell is the coin-days the statement itself names, it is read from existing records with no rerun, and the threshold (0.1 points per day, more than half) is fixed by the hypothesis, so nothing is chosen and the whole history can be used. If this test supports the hypothesis, a pipeline direction on young-coin momentum would follow. Its judgement should rest on coins listed from 2022 onwards (APT, ARB, SUI, PEPE, ONDO, TAO), because the coins on disk are survivors and their early gains may be inflated.",
+  "cost": 0.1087,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "266b96aef992",
+    "seconds": 30.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

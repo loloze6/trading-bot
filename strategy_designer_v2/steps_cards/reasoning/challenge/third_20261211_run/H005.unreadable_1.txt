@@ -1,0 +1,27 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the support rests on one fall (P6). Fall 1's falling cell holds 296 days in 4 episodes, but those episodes all sit inside one fall. Fall 2's falling cell is 1 episode of 4 days. Falls 3 to 5 have no falling cell. The plan itself says a follow-up 'over the other ranked falls would be needed to show it recurs'.",
+  "period": "at risk: fall 1 was picked because it is the deepest and still unrecovered fall, and it is judged on that same fall. Only the coin label is held to the previous close; the fall itself is chosen after the fact.",
+  "baseline": "ok: holding is the baseline (P7), and the coins are held on the days their own label read falling. The short's +65.7 points is read from it, not estimated. Costs and short fills are not read, as the reading says.",
+  "setting": "at risk: one regime setting only (regime.py's label), no band (P5). The label barely separates coins inside fall 1: falling -65.7%, choppy -59.1%, rising -29.3%.",
+  "lookahead": "ok: the coin_regime split is read at the previous close.",
+  "frame": "at risk: the measure is the holding cell's chained return, not what a short would do to the portfolio's return at the accepted fall (P3, P4). Outside the falls, falling-labelled coins held earned +127.8% over 2,308 days and 31 episodes, so the short costs money between falls. That cost is not weighed.",
+  "aspect": "at risk: the hypothesis blames the portfolio for lacking a counterweight in drawn-out alt declines. The result shows mostly that fall 1 was a broad fall: the choppy cell lost 59.1%, close to the falling cell's 65.7%. It does not show a box that recurs where a short on alts in decline pays."
+ },
+ "principles": [
+  {"principle": "P6", "why": "The supported verdict, and the direction it would send, rest on one fall of 296 days; no other drawn-out decline is read."},
+  {"principle": "P8", "why": "The falling label separates little inside fall 1 (-65.7% against -59.1% choppy), and outside the falls falling-labelled coins rose +127.8%, so the label may say where coins have been, not where they go."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "portfolio", "portfolio": null, "measure": "return",
+   "split": ["market_regime.trend", "coin_regime.trend"],
+   "filter": {"coins": "all", "sides": "all", "period": "all"},
+   "baseline": "holding", "parts": "all", "period_split": null, "test": "none", "seed": 0},
+  "expected": [
+   "Reverses: in the cell market_regime.trend = falling and coin_regime.trend = falling, holding's chained return over all history is above -10%, or it is not lower than the cell market_regime.trend = falling and coin_regime.trend = rising. Then the short has no recurring gap in drawn-out declines, and fall 1 stays one case.",
+   "Confirms: that cell's holding return is -10% or lower and lower than the market falling × coin rising cell, over more episodes than fall 1's 4. Then the gap recurs across market declines.",
+   "Open: the cell is -10% or lower, but fall 1's days alone carry it (the cell's episode count barely exceeds fall 1's 4)."
+  ]},
+ "why": "The verdict would send research to build a short-alts counterweight on the evidence of one fall, chosen after the fact (P6, period). It also rests on a coin label that hardly separates coins inside that fall and that pointed the wrong way outside the falls (+127.8%, P8). Reading the same holding baseline across all market-falling periods by coin label would show whether the gap recurs. A cell near zero, or no lower than the coin-rising cell, would turn the support into one case."}
+```

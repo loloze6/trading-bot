@@ -1,0 +1,36 @@
+{
+  "hypothesis": "H010",
+  "parent": null,
+  "aspect": "regime",
+  "statement": "When a coin is choppy and agitated, holding earns well (about 1.26) while the portfolio is flat or long with little gain, so a new range mean-reversion long strategy for agitated chop could take that money.",
+  "theme": "When a coin swings hard but goes nowhere, a sharp drop inside that range is mostly noise: the sellers behind it have pushed too far, and the price tends to come back toward the middle of the range within a few days. So a long bought just after an unusually large fall, on days when the coin is choppy and agitated, should earn more than a long bought at any moment on the same kind of days, and should take part of the money that holding earns there and the portfolio leaves on the table. The theory is wrong if longs bought after such falls earn no more than longs bought at random on the same choppy, agitated days. It is also wrong if, in that state, large falls more often carry on into a new decline than reverse.",
+  "target_box": "choppy agitated, long",
+  "information": "price",
+  "gap": "['gap_by_coin_regime_and_side: choppy agitated flat difference -1.272 (holding 1.261)', 'gap_by_coin_regime_and_side: choppy agitated long difference -0.9694 (0.3072 vs 1.277)', 'coin_regime: choppy agitated difference -0.001824 over 42 episodes']",
+  "gap_points": null,
+  "evidence": {
+    "hypothesis": "diagnosis/third_20261211_run/hypotheses/H010.json",
+    "parent": null,
+    "plan": "plan_test/third_20261211_run/H010.json"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run gives at least one strategy that acts in the box 'choppy agitated, long', buys after a fall, and is found real and paying.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the run tests in the box 'choppy agitated, long' that buys after a fall is found not real or not paying.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The run tests no idea of buying after a fall in the box 'choppy agitated, long', or a strategy found real and paying comes out of it but acts mainly outside that box.",
+      "verdict": "open"
+    }
+  ],
+  "why": "What separates the two outcomes is the extra return of longs bought after a fall of more than one daily range, held 1 to 3 days, over random longs on the same choppy, agitated coin-days, counted across the 42 episodes. A comparison cannot express that entry condition. Its trades subject reads only the trades the held strategies already made, and 'after a fall larger than the daily range' is not one of its measures, splits or filters, so only a new strategy built and tested can show it. The measured gap is that holding earns about 1.26 on choppy, agitated coin-days while the portfolio is flat or long with little gain, so a real, paying dip-buying long in that box would fill a gap the portfolio does not take today. If that 1.26 figure has not been measured on the live portfolio's records, a comparison should confirm the gap first: subject portfolio, measure return, split coin_regime, baseline holding.",
+  "rank": null,
+  "command": "python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run third_20261211_h010_run --python VENV_PYTHON --theme \"$(cat strategy_designer_v2/steps_cards/reasoning/cycle/third_20261211_run/directions/H010.theme.txt)\" --data-use 2 --target-box \"choppy agitated, long\""
+}

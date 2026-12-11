@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H011",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "market",
+      "window"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cells market = up (one cell per up window, 17 expected): at least 13 of the 17 up windows have the portfolio's chained return minus holding's below zero, and the two-sided sign test across them has p under 0.05. The trailing up windows also fall in at least 4 distinct calendar years other than 2017, each window counted in the year of its start date.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cells market = up: 11 or fewer of the 17 up windows have the portfolio's return minus holding's below zero, or the trailing up windows fall in 3 or fewer distinct calendar years other than 2017, each window counted in the year of its start date.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cells market = up: exactly 12 of the 17 up windows have the portfolio's return minus holding's below zero (two-sided sign test p of 0.05 or more), and the trailing up windows fall in at least 4 distinct calendar years other than 2017.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative disagree on two numbers. The first is how many of the 17 up-window episodes the portfolio trails holding in. The second is whether those episodes are spread over at least 4 years besides 2017 or concentrated in one boom. Splitting the portfolio's chained return against holding by market and by window makes each up window one case (P6), so both numbers can be read directly. The sign test across windows says whether the trailing count is more than chance. Nothing is chosen, so the whole history is read. The summed shortfall over the trailing up windows sizes the gap a long-biased direction could take. This is the cheapest test because it reads the existing daily returns and prices only.",
+  "cost": 0.0776,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "2f017b234e7c",
+    "seconds": 15.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

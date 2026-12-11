@@ -1,0 +1,56 @@
+{
+ "hypothesis": "H005",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the support rests on one fall (P6). Fall 1's falling cell has 4 episodes, but they are all inside one 296-day decline. Fall 2's falling cell is 1 episode of 4 days, and falls 3 to 5 have no falling cell at all. One case carries the result, not several.",
+  "period": "at risk: fall 1 was picked as the portfolio's deepest fall, and the test judges the short on that same fall. The plan itself says 'a follow-up reading the same split over the other ranked falls would be needed to show it recurs'. Outside the falls, holding falling-labelled coins earned +127.8% over 2,308 days and 31 episodes, so the gap may exist only in the period it was chosen on.",
+  "baseline": "ok: holding the same coins on the same days is the baseline (P7). The falling cell lost 65.7% against the portfolio's -5.7%. But the label barely separates coins inside fall 1: the choppy cell lost 59.1% and the rising cell 29.3%.",
+  "setting": "at risk: one trend label at one setting (P5). No band of settings is read, and the vocabulary offers none, so this alone would not reverse the verdict.",
+  "lookahead": "at risk: each coin's label is read at the previous close, which is fine. The fall itself, though, is known only after the trough (2026-05-17). 'Short falling-labelled alts' pays only inside the fall, and the fall cannot be seen in advance.",
+  "frame": "at risk: -65.7% is a chained equal-weight holding return, not a short sized to the portfolio's accepted fall. The same short would have faced +127.8% against it outside the falls, and its size would follow that worst fall (P4). The +10-point gain is not in the frame that decides.",
+  "aspect": "ok: the hypothesis blames the portfolio for lacking a counterweight. The portfolio lost 5.7% in the falling cell, so it took no short gain there. That is the portfolio-level gap the statement names."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The supported gap rests on one fall (fall 1). The only other falling cell is 1 episode of 4 days, so no independent cases carry it."
+  },
+  {
+   "principle": "P8",
+   "why": "The falling label lost 65.7% inside fall 1 but gained 127.8% outside the falls. The label says where coins have been, not where they go, so a direction built on it is not yet shown to pay across cases."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "year",
+    "coin_regime"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses: in fewer than two thirds of the years with a falling coin_regime cell, the holding return of the falling cell is below 0% and lower than the same year's rising cell. The short gap is then not recurrent, and the verdict becomes open or rejected.",
+   "Confirms: in at least two thirds of the years with a falling cell, the falling cell's holding return is below 0% and lower than the rising cell's, with the sign test p under 0.05.",
+   "Open: two thirds or more of the years meet the rule, but the sign test p is 0.05 or higher."
+  ]
+ },
+ "why": "Reopen. The supported direction rests on one fall (P6), chosen on the history it is judged on. The same falling-labelled coins earned +127.8% outside the falls (P8). Reading the falling label year by year against holding, with a sign test, would show whether the short gap recurs across independent cases or belongs only to fall 1.",
+ "cost": 0.292412,
+ "model": "claude-opus-5-5",
+ "seconds": 67.4,
+ "fixed": [
+  "answer 1 unreadable: redo.spec.split: 'coin_regime.trend' is not one of ['period', 'year', 'window', 'market', 'market_regime', 'coin_regime', 'strategy', 'coin', 'side', 'source_of_return', 'fall']"
+ ],
+ "at": "2026-12-11T00:26:47Z"
+}
