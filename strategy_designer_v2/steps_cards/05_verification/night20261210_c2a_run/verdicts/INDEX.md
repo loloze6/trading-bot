@@ -8,4 +8,5 @@
 127-01.e1_stretched-heavy-volume-continues_1d: inconclusive (fit: adapted) [main: 0.0138348; day-clustered t of the mean 2.4913; cases 676, signal days 499]
 127-01_early-rise-heavy-volume-continues_1d: inconclusive (fit: exact) [main: 0.0199855; t of the mean, cases of one day together 1.81586; independent cases (grid cells in the situation) 719, days the cases fall on 336]
 127-02_heavy-volume-less-stretch-rises_1d: no effect (fit: exact) [main: -0.00132868; OLS slope t -0.900332; cases 719, days 336, active bars checked 2733]
+127-03.e1_stretched-rise-volume-burst-continues_1d: confirmed (fit: adapted) [main: 0.085794; t of the mean, cases of one day taken together 2.65821; independent cases (days) 87, cases (coin-grid bars) 169]
 127-03_early-rise-volume-spell-continues_1d: no effect (fit: adapted) [main: -0.00380631; OLS slope t -2.10599; grid cases with a forecast above 0 796]

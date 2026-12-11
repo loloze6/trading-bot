@@ -93,6 +93,7 @@ An idea's latest record counts once.
 | 117-01_heavy-volume-low-close-rebound_1d | confirmed | night20261208_r03_run | 1d | 12 | 672e59d08 | 2026-12-09T01:41:02 |
 | 122-01_heavy-volume-up-day-continues_1d | paying | night20261210_c2a_run | 1d | 12 | 0d53cbb6c | 2026-12-11T00:36:56 |
 | 122-03.e3_calm-uptrend-volume-surge-continues_1d | paying | night20261210_c2a_run | 1d | 12 | 937ab7365 | 2026-12-11T02:06:07 |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | paying | night20261210_c2a_run | 1d | 12 | 4b07d7691 | 2026-12-11T04:27:47 |
 | 018-06_hourly-plunge-multiday-continuation.b1_hourly-plunge-two-day-rebound.b1_hourly-plunge-rebound-19-coins_1h | confirmed | night3_1h_run | 1h | 19 | a0eaa494f | 2026-11-21T01:56:41 |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e1_weekly-momentum-three-day-continuation_4h | confirmed | night3_4h_run | 4h | 19 | 1172c9814 | 2026-11-21T01:06:54 |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.e2_breakout-in-falling-week-fails_4h | confirmed | night3_4h_run | 4h | 19 | 6a34a7710 | 2026-11-21T01:15:49 |

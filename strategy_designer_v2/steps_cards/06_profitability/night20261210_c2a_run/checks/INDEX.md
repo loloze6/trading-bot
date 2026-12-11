@@ -8,4 +8,5 @@
 127-01.e1_stretched-heavy-volume-continues_1d: profitable enough [Sharpe 1.602; Sharpe minus holding's Sharpe 0.485; Calmar 2.518]
 127-01_early-rise-heavy-volume-continues_1d: profitable enough [Sharpe 1.191; Sharpe minus holding's Sharpe 0.07367; Calmar 0.895]
 127-02_heavy-volume-less-stretch-rises_1d: not profitable enough [Sharpe 0.7827; Sharpe minus holding's Sharpe -0.3345; Calmar 0.4176]
+127-03.e1_stretched-rise-volume-burst-continues_1d: profitable enough [Sharpe 1.48; Sharpe minus holding's Sharpe 0.3629; Calmar 1.75]
 127-03_early-rise-volume-spell-continues_1d: profitable enough [Sharpe 1.165; Sharpe minus holding's Sharpe 0.0474; Calmar 0.9252]

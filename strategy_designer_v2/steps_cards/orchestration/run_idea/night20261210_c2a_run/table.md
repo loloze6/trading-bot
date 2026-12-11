@@ -15,23 +15,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 127-02_heavy-volume-less-stretch-rises | - | plan | no effect (-0.90) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 127-02.c1_stretched-volume-burst-extends, 127-02.c2_stretched-burst-short-continuation | 0.68 | 11.8 |
 | 127-03_early-rise-volume-spell-continues | - | plan | no effect (-2.11) | profitable enough | - | 7.c: 127-03.c1_stretched-quiet-rise-continues, 127-03.c2_stretched-burst-rise-continues; 7.e: 127-03.e1_stretched-rise-volume-burst-continues | 1.15 | 13.1 |
 | 127-01.e1_stretched-heavy-volume-continues | 127-01_early-rise-heavy-volume-continues | plan | inconclusive (+2.49) | profitable enough | - | 7.b: 127-01.e1.b1_heavy-volume-stretch-grades-continuation, 127-01.e1.b2_stretched-heavy-volume-five-days; 7.e: 127-01.e1.e1_stretched-heavy-volume-next-day | 1.23 | 13.4 |
+| 127-03.e1_stretched-rise-volume-burst-continues | 127-03_early-rise-volume-spell-continues | plan | confirmed (+2.66) | profitable enough | - | - | 0.30 | 31.4 |
 
 ## Consumption
-11 ideas, 10.73 USD, 201.5 minutes in all.
+12 ideas, 11.04 USD, 232.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.10 | 5.0 |
-| step4_backtest | 0.00 | 125.8 |
-| step5_verdict | 2.18 | 7.0 |
+| step3_plan | 1.20 | 5.6 |
+| step4_backtest | 0.00 | 136.1 |
+| step5_verdict | 2.38 | 7.6 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| common_record | 0.00 | 37.9 |
-| similarity_check | 0.00 | 0.3 |
+| common_record | 0.00 | 54.5 |
+| similarity_check | 0.00 | 0.4 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.c | 1.66 | 4.0 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 1.70 | 3.9 |
+| step7_7.b | 1.70 | 4.0 |
 | step7_7.e | 4.09 | 9.7 |
-| portfolio_update | 0.00 | 6.8 |
+| portfolio_update | 0.00 | 9.9 |
