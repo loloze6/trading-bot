@@ -18,3 +18,5 @@
 | 14 | H015 | regime | pipeline | research direction | 0.08 |
 | 15 | H016 | market | pipeline | research direction | 0.08 |
 | 16 | H018 | regime | comparison | supported, reopen | 0.49 |
+| 17 | H019 | market | comparison | open, reopen | 0.42 |
+| 18 | H022 | regime | comparison | open, keep | 0.71 |

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H022",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "market_regime.trend",
+      "coin_regime.trend"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market_regime.trend = choppy x coin_regime.trend = falling, holding's chained return minus the strategies' chained return is at least +100 points, the cell rests on at least 3 episodes, and the difference test gives p under 0.05",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell market_regime.trend = choppy x coin_regime.trend = falling, holding's chained return minus the strategies' chained return is under +100 points, or the cell rests on fewer than 3 episodes",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell market_regime.trend = choppy x coin_regime.trend = falling, holding's chained return minus the strategies' chained return is at least +100 points and the cell rests on at least 3 episodes, but the difference test gives p of 0.05 or more",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative disagree on one number: how many points of return holding takes over what the portfolio's strategies take on the same coins and days, in the market choppy x coin falling cell, and how many episodes carry that gap. A coin's own regime only exists coin by coin. So the test is read on `strategies`, the held strategies' returns in the portfolio, whose sum is the portfolio's take. It is split by the market's trend and the coin's trend at the previous close, against holding, which gives the gap directly in points. The gap's size ranks the direction. Nothing is chosen in this test (the 100-point threshold comes from the hypothesis), so all the history is read. This uses existing records only, so it is the cheapest test. The result shows the episode count but not the largest episode's share. If E1 is met, a further comparison of the same cell split by `window` is needed to confirm that no single episode carries more than half of the gap. The hypothesis needs that before it can move to a pipeline direction (choppy calm/agitated, long, price).",
+  "cost": 0.0915,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "526a2c8e6842",
+    "seconds": 21.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

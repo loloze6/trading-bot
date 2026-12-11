@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H019",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "market",
+      "window"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market=up, take the windows whose holding return (the baseline column) is above 0.6. Call these the strong windows. Call the other up windows, with holding return from 0 to 0.6, the mild windows. All four conditions must hold. (a) The portfolio's chained return is lower than holding's in at least 8 of the strong windows, and in at least 89% of them if their count is not 9. (b) The start dates of the strong windows fall in at least 3 distinct calendar years. (c) The summed difference (portfolio minus holding) over the strong windows is negative. (d) The absolute value of that strong-window sum is at least 10 times the absolute value of the summed difference over the mild windows.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell market=up, at least one of these holds. (a) The start dates of the strong windows (holding return above 0.6) fall in 2 or fewer distinct calendar years. (b) The share of mild up windows (holding return 0 to 0.6) in which the portfolio's return is below holding's is at least the share of strong windows in which it is below. In addition, the absolute value of the summed difference (portfolio minus holding) over the mild windows is at least 0.5 times the absolute value of that sum over the strong windows.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. This includes the case where the strong windows span 3 or more start years but the portfolio trails in fewer than 8 of them. It also includes the case where the absolute mild-window summed difference lies between 0.1 and 0.5 times the absolute strong-window sum.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the two sides is the portfolio's chained return minus holding's, window by window, in up windows grouped by how strongly holding rose. If the hypothesis is true, the shortfall sits in strong windows spread over several years. If the alternative is true, the strong windows are one boom, or mild windows carry a comparable shortfall. Splitting by market and window, against holding, puts each up window's two returns and its dates in one table, so every rule can be checked on the numbers. The result is in points of return, so its size ranks the long, scale-with-strength direction this could open. The 0.6 cut is fixed by the hypothesis and is not tuned here. It was set on the whole history in the parent, so the start-year condition is what stands in for the one-boom explanation. If the hypothesis is supported, a pipeline run on a long box in rising markets would be needed to show whether the money can actually be taken.",
+  "cost": 0.0899,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "20d3b74e3c65",
+    "seconds": 20.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

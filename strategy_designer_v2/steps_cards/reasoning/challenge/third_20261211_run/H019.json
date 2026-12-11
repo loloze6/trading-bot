@@ -1,0 +1,50 @@
+{
+ "hypothesis": "H019",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the gap rests on 9 strong up windows, one episode each, and the number of distinct start years is unknown. The reading itself notes w1 to w6 hold 10.28 of the 18.21 points (56%), so one early boom could carry most of it (P6). Condition E1(b), at least 3 start years, is the one left unchecked, and it decides between supported and rejected.",
+  "period": "at risk: the 0.6 cut was set on the whole history in the parent H011 and is read again on the same history (parts all). The plan admits this and makes the start-year condition stand in for a held-out check.",
+  "baseline": "ok: every window is set against holding the same coins, equal weight, on the same days (baseline_days equal days in all 32 rows) (P7).",
+  "setting": "ok, limit named: the cut is one value, 0.6, but no up window has a holding return between 0.366 (w10) and 0.612 (w22). Any cut in that band gives the same 9 strong and 8 mild windows, so the split holds across a band (P5).",
+  "lookahead": "ok, limit named: the strong/mild split uses each window's full holding return, known only after the window ends. That is fine for measuring a gap, but it does not show the rise can be detected in time to scale with it. The plan defers that to a pipeline run.",
+  "frame": "at risk: raw chained returns are compared. The portfolio (0.10 to 0.49) is sized to one reference swing, while holding (0.61 to 5.95) carries a far larger swing, so part of the 18.21 points may be swing, not missed opportunity (P4). This does not block reading the gap's location, which is the hypothesis's claim.",
+  "aspect": "ok: the hypothesis blames the market (what rises offered against what the portfolio took). Holding is the market's offer, and the portfolio's return is what was taken, so the evidence is on the level the statement names."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The 9 strong windows may sit in one or two booms (w1 to w6 carry 56% of the -18.21 sum), so the gap's count of independent cases is unknown until the start years are read."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "year",
+    "window"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  },
+  "expected": [
+   "Take each of the strong up windows from H019's result (w1, w4, w5, w6, w14, w16, w22, w24, w27). Its start year is the earliest year in which the window has rows. If these start years cover at least 3 distinct calendar years, then E1(b) holds. With E1(a), (c) and (d) already met (9 of 9 trailing, sum -18.206, ratio 72.7), the verdict becomes supported.",
+   "If the 9 strong windows' start years cover 2 or fewer distinct calendar years, E2(a) holds and the verdict becomes rejected: the gap is one or two booms.",
+   "If a strong window's start year cannot be read from the rows (for example, no year row for the window), E1(b) stays undetermined and the verdict stays open."
+  ]
+ },
+ "why": "The verdict is open only because E1(b), the start years of the 9 strong windows, was missing. Every other condition of E1 is already met (9 of 9 trailing, sum -18.206, ratio 72.7 against 10). A year-by-window split of the same comparison gives each window's start year. It turns the verdict to supported if the windows span 3 or more years, or to rejected if they span 2 or fewer (P6). The frame caveat (P4, raw returns against a far more volatile holding) should be carried into any direction written from a supported verdict.",
+ "cost": 0.174144,
+ "model": "claude-opus-5-5",
+ "seconds": 31.4,
+ "fixed": [],
+ "at": "2026-12-11T00:36:10Z"
+}
