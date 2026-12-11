@@ -93,7 +93,31 @@
     ],
     "status": "open",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H003.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "portfolio",
+        "portfolio": null,
+        "measure": "points",
+        "split": [
+          "year",
+          "box"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "test": "none",
+        "seed": 0
+      },
+      "expected": [
+        "Rejected: in at least half of the years that have falling calm cells, holding summed over 'falling calm, long', 'falling calm, short' and 'falling calm, flat' is 0 or above. The state does not offer a decline a short could take.",
+        "Supported: in at least two thirds of the years that have falling calm cells, that holding sum is below 0, and the 'falling calm, short' points are above 0 in at least two thirds of those same years.",
+        "Open: neither rule is met. The years split, and the direction waits on a pipeline run."
+      ]
+    },
     "request": null,
     "direction": null,
     "tests": [
@@ -103,10 +127,10 @@
         "verdict": "supported",
         "outcome_met": "E1",
         "reading": "E1 met. Falling calm, short: fall 1 +1.456, fall 2 +1.253. Falls 3, 4 and 5 have no falling calm cell. So 2 of 5 falls are above 0 (at least 2 needed) and none is below 0. Holding summed over the falling calm cells is \u221266.231 \u2212 44.164 \u2212 38.601 \u2212 34.230 = \u2212183.226, which is below 0. E2 not met: no short cell is below 0, and the holding sum is not 0 or above. E3 not met, because E1 is met.\n\nWhat the result shows: on falling calm days inside the falls, the held shorts earned while holding lost. Fall 1 had 242 short days over 14 episodes; fall 2 had 4 days in 1 episode. The shorts offset only part of the longs: +1.456 against \u22123.031 in fall 1, and +1.253 against \u22125.238 in fall 2. In net points, held shorts made about 2.7 against the longs' 8.3 lost there.\n\nWhat it does not show: the state appears in only 2 of the 5 falls, so this is 2 cases, and fall 2 holds just 4 days. Falls 3 to 5 are short breaks labelled rising calm, choppy or unknown, so this direction cannot cover them. Outside the falls, holding on falling calm days earned +249.7 on long days and +149.6 on short days. The label alone does not foretell a decline (P8): a short held through every falling calm day would have lost there, although the held shorts made +12.84. No significance test was run. There is one setting, and 16,172 coin-days carry no regime label.",
-        "decision": null
+        "decision": "reopen"
       }
     ],
-    "next_test": "H003",
+    "next_test": "H003.2",
     "next_kind": "comparison"
   },
   {

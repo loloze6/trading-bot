@@ -123,5 +123,11 @@ states on the other side (e.g. rising calm short) or apart from what it holds, e
 otherwise, read why (diagnosis, prompts) for the report. Its top direction, if any, goes to one research run
 (30 USD) that continues during the day.
 
+**Fourth campaign** stopped after 2 turns on a defect: `challenge` kept its own copy of the comparison vocabulary,
+without the new measure `points` and split `box` (fixed: it reads the comparison tool's own lists; 27 tests pass); resumed.
+Its two first directions, gap measured by code: H001 **rising calm, short** (24.38 points), H002 choppy calm, short
+(17.82). **c3** launched on H001 (30 USD, 06:53 Paris), continuing during the day. **c2a stopped** (its strategies
+repeat a held bet; the money goes to the corrected direction).
+
 ## Results
 (the morning report)
