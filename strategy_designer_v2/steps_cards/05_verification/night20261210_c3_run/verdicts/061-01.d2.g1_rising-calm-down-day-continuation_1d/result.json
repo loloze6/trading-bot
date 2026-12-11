@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the clustered OLS slope of 5-bar excess return on forecast",
+    "value": 0.0006885583157924421,
+    "statistic": {
+      "name": "day-clustered OLS t of the slope",
+      "value": 1.205962539705829
+    },
+    "threshold": "confirm: t >= 2 with supporting check passing; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean short-direction excess 5-bar return on grid bars with forecast <= -10",
+    "value": 0.008131182100166253,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast < 0": 363,
+    "distinct days among them": 180,
+    "grid cases with forecast <= 0 (regression sample)": 768,
+    "grid cases with forecast <= -10": 257
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule).",
+  "reading": "Grid bars are positions 0,5,10,... of each window with a full 5-bar forward return; in-regime means regime_trend 'rising' and regime_agitation 'calm'; the drift is the coin's mean 5-bar return over all its windows' grid bars; the slope's t uses a day-clustered sandwich error with the usual G/(G-1)*(N-1)/(N-K) correction; a supporting check with no case counts as failed.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1876,
+    "in_regime": 1876,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.206 (not below 1), 257 cases (30 needed)",
+    "t_in_idea_direction": 1.205962539705829,
+    "cases": 257
+  }
+}

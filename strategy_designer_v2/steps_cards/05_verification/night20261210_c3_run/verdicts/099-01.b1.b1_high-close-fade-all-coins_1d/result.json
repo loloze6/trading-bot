@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 2-bar return on close_loc post_pipeline_value",
+    "value": 0.00032526253339618333,
+    "statistic": {
+      "name": "slope t, SEs clustered by day",
+      "value": 0.9241703094138766
+    },
+    "threshold": "slope > 0 with t >= 2 confirms (with top-minus-bottom < 0); t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return, top third minus bottom third of raw close location",
+    "value": -0.004892140201750181,
+    "passed": true
+  },
+  "counts": {
+    "independent 2-bar cases in the regime": 1957,
+    "days of the cases": 806
+  },
+  "decided_by": "The slope t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.924 (below 1), 806 cases (30 needed).",
+  "reading": "Cases are rising-calm bars on each window's 0,2,4,... grid with a 2-bar return inside the window; the forecast is the recorded close_loc post_pipeline_value, recomputed from prices only where not recorded; the mean is the coin's mean 2-bar return on the same grid over all its windows; day-clustered SEs use the CR1 small-sample factor; thirds are equal-count rank terciles of the raw close location; the plan's minimum of 100 cases is applied as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3955,
+    "in_regime": 3955,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.924 (below 1), 806 cases (30 needed)",
+    "t_in_idea_direction": 0.9241703094138766,
+    "cases": 806
+  }
+}

@@ -1,5 +1,7 @@
+061-01.d2.g1_rising-calm-down-day-continuation_1d: inconclusive (fit: exact) [main: 0.000688558; day-clustered OLS t of the slope 1.20596; grid cases with forecast < 0 363, distinct days among them 180, grid cases with forecast <= 0 (regression sample) 768, grid cases with forecast <= -10 257]
 096-02.c2.g2_calm-uptrend-wide-day-decline_1d: no effect (fit: adapted) [main: -0.00153511; OLS slope t, clustered by day -0.697497; independent grid cases 257, days with cases 107]
 096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: no effect (fit: exact) [main: -0.001442; OLS slope t -0.756863; rising calm grid bars 257, grid cases with forecast <= -2 109]
+099-01.b1.b1_high-close-fade-all-coins_1d: no effect (fit: exact) [main: 0.000325263; slope t, SEs clustered by day 0.92417; independent 2-bar cases in the regime 1957, days of the cases 806]
 101-01.b1.b1_slip-from-high-ten-days_1d: no effect (fit: adapted) [main: -0.00103961; OLS slope t -0.860938; independent grid cases 313, cases with x above median 156]
 101-01.b1_slip-from-high-more-coins_1d: inconclusive (fit: adapted) [main: 0.00307482; slope t (day-clustered) 1.31831; independent grid cases in the regime 188, days 77]
 101-01.b2_deep-slip-ten-day-decline_1d: no effect (fit: adapted) [main: -0.000665175; slope t, clustered by day -0.637883; grid cases 313, distinct days 130, deepest third cases 122]
@@ -7,3 +9,4 @@
 101-02_slip-from-high-staged-slide_1d: inconclusive (fit: exact) [main: 0.00253452; OLS slope t 1.32289; grid cases 188]
 122-01_floor-break-after-long-quiet_1d: no effect (fit: adapted) [main: -0.00930258; t of the mean, cases clustered by day -0.676119; cases 58, distinct days 44, cases with quiet_age 58]
 122-02_floor-break-small-swings_1d: no effect (fit: adapted) [main: -0.00783596; Welch t -0.733524; break cases 56, other rising calm grid bars 640]
+122-03_floor-break-after-many-tests_1d: no effect (fit: exact) [main: -0.00991149; t of the mean, cases of one day summed -0.802188; cases 65, distinct days 49]
