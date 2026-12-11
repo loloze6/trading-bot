@@ -130,3 +130,40 @@ new specs and one changed spec (`BarsSinceLowComponent`). The same procedure.
    with its numbers.
 3. **The merge stops** on the components file (an existing class, `BarsSinceLowComponent`, changed on this side and
    the branch: rule 8) or another conflict: reported exactly, nothing judged until solved.
+
+### Findings (2026-12-11, about 09:45 Paris)
+**Outcome 1 happened, and the night's success criterion is met: `122-02.d1_concentrated-fall-of-real-size` is real
+(step 5), paying (step 6), admitted by the portfolio's rules (v24), and the judge says it makes the live portfolio
+stronger (`add`: higher return at the accepted fall on all years and from 2022).**
+- Merge of fc73e5a6429: 27 conflicts resolved by rule (0fbf9fff5ec). They were mostly the branch's own v22/v23
+  version and analysis folders (rule 7: the merge's, not the branch's) and the register's files. Register rebuilt over
+  461 books (52cf91cd694). `update.py` built **v24** (8e51c10805d). The helper ran to the end.
+- **The `trading-bot/` code:** the merge brings c2b's components (`strategy_components.py` +370 −51 lines, four new
+  specs, `BarsSinceLowComponent`'s spec changed). Git merged it with no conflict, and no class needed rule 8. Checked
+  after the merge: the file parses, with 179 classes, each defined once. `tests/test_built_components.py`:
+  154 passed. The full suites were not run (`--no-tests`, as asked).
+- **v24** (built because: the list of candidates, 148): **18 strategies: v23's 17, unchanged weights, plus 122-02.d1,
+  weight 0.1111, box falling agitated long.** Sharpe 2.006 against 1.986; +58.5 % a year against +57.3 % (INDEX line).
+- **036-01.g1.b1 left out by rule 4:** `related to night20261210_c2b_run__122-02.d1_concentrated-fall-of-real-size_1d
+  in a shared box`, with a correlation of 0.74 over 1,191 days of falling agitated long (bar 0.6). It is the same bet as
+  its sibling, and the sibling came first in brief order.
+- The judge's `add` on v8 (run during and after the rebuild: identical rows):
+  | | none (v8) | + 122-02.d1 (weight 0.125) | + 036-01.g1.b1 (weight 0.125) |
+  |---|---|---|---|
+  | Return at the accepted fall, all years | 0.4672 | **0.4886** | 0.4637 |
+  | Same, from 2022 | 0.2624 | **0.2749** | 0.2625 |
+  | Calmar, all / from 2022 | 2.712 / 1.523 | 2.865 / 1.612 | 2.690 / 1.523 |
+  | Worst fall | 17.23 % | 17.05 % | 17.24 % |
+  | Sharpe, all / from 2022 | 2.204 / 1.475 | 2.217 / 1.485 | 2.213 / 1.482 |
+  | Size | 0.9355 | 0.9662 | 0.9242 |
+  | Share of held coin-days it trades | | 2.5 % | 2.6 % |
+  | **Verdict** | | **helps** (every setting) | does not help (all years 0.4637 not above 0.4672) |
+  The weight differs (judge 0.125 on v8's 15, version 0.111 on v24's 18) because rule 5 counts the strategies
+  sharing its box in each set.
+
+### Reading
+The direction that worked is the one aimed at a box the portfolio holds little of (falling agitated, long): +2.1 points
+a year at the accepted fall on all years, +1.3 from 2022, a slightly smaller worst fall. The rising-box direction
+(c2a) gave four real and paying strategies, all the same bet as one held strategy. What is untested: 122-02.d1 on the
+unseen dates (`unseen_test`) and the final coins, before it goes anywhere near live; the full test suites on the merged
+branch.
