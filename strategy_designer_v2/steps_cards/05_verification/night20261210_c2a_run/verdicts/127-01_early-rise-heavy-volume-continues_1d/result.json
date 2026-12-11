@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return over the coin's mean 5-bar return, cells with forecast > 0",
+    "value": 0.019985546755981243,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 1.8158550061410934
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2.0 and check passes; reject: mean < 0 with t <= -2.0"
+  },
+  "supporting_check": {
+    "name": "mean excess, forecast >= median minus below median",
+    "value": -0.023277809287590413,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (grid cells in the situation)": 719,
+    "days the cases fall on": 336
+  },
+  "reading": "Situation = raw volume ratio > 1 with a positive forecast (regime excluded from the check); coin's mean 5-bar return taken on the same non-overlapping grid over all its windows; t clusters cases by UTC day with a G/(G-1) correction; the median split puts cases equal to the median in the high group, and an empty low group counts as a failed check.",
+  "status": "inconclusive",
+  "decided_by": "The t lies between -2.0 and 2.0 (inconclusive rule).",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 3704,
+    "in_regime": 3704,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.816 (not below 1), 336 cases (30 needed)",
+    "t_in_idea_direction": 1.8158550061410934,
+    "cases": 336
+  }
+}

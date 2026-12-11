@@ -3,3 +3,6 @@
 122-02_heavy-volume-multiday-rise-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 122-03.e3_calm-uptrend-volume-surge-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 122-03_up-day-volume-share-continues_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
+126-01_calm-uptrend-heavy-up-day-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
+126-02_calm-uptrend-repeated-heavy-up-days_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
+127-01_early-rise-heavy-volume-continues_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]

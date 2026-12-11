@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return of the cases over the coin's mean 5-bar return, before costs",
+    "value": 0.009316715336727474,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.078904986229439
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return (median forecast split)",
+    "value": -0.004077325519246339,
+    "passed": false
+  },
+  "counts": {
+    "cases": 286,
+    "distinct days": 238
+  },
+  "decided_by": "The t-statistic lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "A case is the first bet (forecast rise of >= 2 points from its low since the last bet, reset at flat) in each 5-bar grid cell of its window, cases without 5 bars left in the window are dropped, the median split ranks cases by forecast (ties by time) into equal lower and upper halves leaving the middle case out when odd, the day-clustered t uses per-day sums of deviations with a D/(D-1) correction, and situation bars whose prior close or 30-bar volume mean is not in the record are left out of the agreement.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 581,
+    "in_regime": 581,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.079 (not below 1), 286 cases (30 needed)",
+    "t_in_idea_direction": 1.078904986229439,
+    "cases": 286
+  }
+}

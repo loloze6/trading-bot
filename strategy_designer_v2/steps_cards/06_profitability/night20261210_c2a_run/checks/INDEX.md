@@ -3,3 +3,5 @@
 122-02_heavy-volume-multiday-rise-continues_1d: profitable enough [Sharpe 1.266; Sharpe minus holding's Sharpe 0.1492; Calmar 1.267]
 122-03.e3_calm-uptrend-volume-surge-continues_1d: profitable enough [Sharpe 1.421; Sharpe minus holding's Sharpe 0.09245; Calmar 3.13]
 122-03_up-day-volume-share-continues_1d: profitable enough [Sharpe 1.472; Sharpe minus holding's Sharpe 0.3546; Calmar 1.158]
+126-01_calm-uptrend-heavy-up-day-continues_1d: profitable enough [Sharpe 1.865; Sharpe minus holding's Sharpe 0.5362; Calmar 4.597]
+127-01_early-rise-heavy-volume-continues_1d: profitable enough [Sharpe 1.191; Sharpe minus holding's Sharpe 0.07367; Calmar 0.895]
