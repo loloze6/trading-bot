@@ -16,20 +16,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 122-03_floor-break-after-many-tests | - | plan | no effect (-0.80) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 122-03.c1_floor-break-slides-later; 7.g: no ideas: The one pattern that stands out (F1–F3: the deeper a coin sits under its recent high in a calm rise, the more it falls) is the short half of the nearness-to-high books the regime map already holds in rising calm on both sides (034-01, 034-01.b1, 035-01.b1, 058-02.b1.b2.b1.b2.b1). The brief's floor break shows no fall to build on (F4), and no other angle stands clear of chance (F5). | 1.27 | 17.5 |
 | 099-01.b1.b1_high-close-fade-all-coins | 099-01.b1_high-close-fade-more-coins | plan | no effect (+0.92) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 099-01.b1.b1.c1_raw-high-close-fades-briefly; 7.g: no ideas: Across the close location (several horizons and grid offsets), range, volume, wicks, distance to highs, recent returns, streaks, weekday, window and coin, nothing gives rising calm coins a reliably lower return for a short: the brief's signal flips sign with the grid offset (F1), it is below a trade's cost (F2), and every other pattern sits near |t| 2 among 12+ angles and points long (F4, F5). | 1.10 | 15.7 |
 | 061-01.d2.g1_rising-calm-down-day-continuation | 061-01.d2_rising-calm-up-day-continuation | plan | inconclusive (+1.21) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: the theme's effect is not in the data: in rising calm markets a large down day is followed by no graded fall at 1, 3, 5 or 10 days and leans toward a rebound (F1, F2), its size is indistinguishable from zero and below cost (F3), and the only clear follow-through is on up days, a long that falls outside this research's short side (F5).; 7.g: no ideas: The only short-side pattern in rising calm that stands out is continuation of the distance below the 30-day mean (F2). It is not specific to that regime (F3), weakens in the later years (F4), and repeats an idea the map already holds there (058-03.b1.d2.e1, calm rise signed average distance, both sides). The brief's own situation, a large down day, shows no follow-through (F1). | 1.11 | 16.0 |
+| 098-02.g1.g1_narrow-day-high-close-fade | 098-02.g1_calm-uptrend-high-close-fade | plan | confirmed (+2.22) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 098-02.g1.g1.g1_thin-volume-high-close-fade | 0.78 | 16.5 |
+| 098-02.g1.g1.g1_thin-volume-high-close-fade | 098-02.g1.g1_narrow-day-high-close-fade | plan | inconclusive (+2.45) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 098-02.g1.g1.g1.b1_thin-volume-rise-day-fade; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.12 | 16.6 |
 
 ## Consumption
-12 ideas, 14.28 USD, 185.4 minutes in all.
+14 ideas, 16.19 USD, 218.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.51 | 6.2 |
-| step4_backtest | 0.00 | 146.8 |
-| step5_verdict | 2.47 | 8.3 |
+| step3_plan | 2.76 | 7.5 |
+| step4_backtest | 0.00 | 174.2 |
+| step5_verdict | 2.86 | 9.5 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.21 | 10.8 |
-| step7_7.a | 0.00 | 0.1 |
+| step7_7.g | 5.07 | 12.9 |
+| step7_7.a | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 1.35 | 2.9 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.b | 1.75 | 3.7 |
 | step7_7.c | 3.75 | 9.4 |
+| similarity_check | 0.00 | 0.2 |

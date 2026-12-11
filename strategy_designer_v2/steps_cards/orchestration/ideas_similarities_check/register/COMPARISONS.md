@@ -195,6 +195,7 @@
 | 016-02_down-grind-price-continuation.g2_evening-rebound-after-daily-drop_1h | hold_confirmed_1h_run | 1h | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.e2_pullback-inside-rising-week_4h (4h) | 0.12 | same period | -0.0043 % (-3.28) | 0.17 |
 | 026-01_weekend-rise-reverses-early-week.d2_weekend-reversal-in-turbulent-weeks.b2_calm-weekend-falls-continue_1h | night4_weekend_run | 1h | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.12 | same period | +0.0056 % (0.83) | 0.08 |
 | 016-05_up-even-volume-continuation.g1_evening-utc-hour-drift.d2_four-hour-volatile-evening-rise_1h | step7ab_bp_run | 1h | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d3_weekly-rise-keeps-running_1h (1h) | 0.13 | same period | -0.0022 % (-3.72) | 0.16 |
+| 098-02.g1.g1_narrow-day-high-close-fade_1d | night20261210_c3_run | 1d | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d (1d) | 0.13 | same period | +0.0011 % (0.26) | 0.04 |
 | 031-03.g1.b1.d2.e2_volume-swell-predicts-rise_1d | night6_longreversal_run | 1d | 031-03.g1.b1.g2_swelling-volume-after-rises_1d (1d) | 0.15 | same period | +0.0104 % (0.42) | 0.00 |
 | 031-03.g1.b1_volume-surge-more-coins_1d | night6_longreversal_run | 1d | 031-03.g1.b1.g2_swelling-volume-after-rises_1d (1d) | 0.15 | same period | +0.0104 % (0.42) | 0.00 |
 | 017-04_postsettle-decline-after-downtrend.g1_us-open-rebound-after-falls_1h | hold_confirmed_1h_run | 1h | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.15 | same period | -0.0330 % (-4.12) | 0.15 |

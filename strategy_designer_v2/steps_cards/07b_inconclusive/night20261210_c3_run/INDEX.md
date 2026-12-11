@@ -1,6 +1,8 @@
 061-01.d2.g1_rising-calm-down-day-continuation_1d: no ideas: the theme's effect is not in the data: in rising calm markets a large down day is followed by no graded fall at 1, 3, 5 or 10 days and leans toward a rebound (F1, F2), its size is indistinguishable from zero and below cost (F3), and the only clear follow-through is on up days, a long that falls outside this research's short side (F5).
 096-02.c2.g2_calm-uptrend-wide-day-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+098-02.g1.g1.g1_thin-volume-high-close-fade_1d: 1 ideas (2 explorations)
+098-02.g1.g1_narrow-day-high-close-fade_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 099-01.b1.b1_high-close-fade-all-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 101-01.b1.b1_slip-from-high-ten-days_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 101-01.b1_slip-from-high-more-coins_1d: 1 ideas (2 explorations)

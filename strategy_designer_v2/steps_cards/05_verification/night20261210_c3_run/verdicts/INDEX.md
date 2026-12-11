@@ -1,6 +1,8 @@
 061-01.d2.g1_rising-calm-down-day-continuation_1d: inconclusive (fit: exact) [main: 0.000688558; day-clustered OLS t of the slope 1.20596; grid cases with forecast < 0 363, distinct days among them 180, grid cases with forecast <= 0 (regression sample) 768, grid cases with forecast <= -10 257]
 096-02.c2.g2_calm-uptrend-wide-day-decline_1d: no effect (fit: adapted) [main: -0.00153511; OLS slope t, clustered by day -0.697497; independent grid cases 257, days with cases 107]
 096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: no effect (fit: exact) [main: -0.001442; OLS slope t -0.756863; rising calm grid bars 257, grid cases with forecast <= -2 109]
+098-02.g1.g1.g1_thin-volume-high-close-fade_1d: inconclusive (fit: exact) [main: 0.00758621; t of the mean, cases of one day pooled (day-clustered) 2.44933; case-days 376, cases 659]
+098-02.g1.g1_narrow-day-high-close-fade_1d: confirmed (fit: adapted) [main: 0.00651788; t of the mean, same-day cases summed 2.2197; cases 446, days 312]
 099-01.b1.b1_high-close-fade-all-coins_1d: no effect (fit: exact) [main: 0.000325263; slope t, SEs clustered by day 0.92417; independent 2-bar cases in the regime 1957, days of the cases 806]
 101-01.b1.b1_slip-from-high-ten-days_1d: no effect (fit: adapted) [main: -0.00103961; OLS slope t -0.860938; independent grid cases 313, cases with x above median 156]
 101-01.b1_slip-from-high-more-coins_1d: inconclusive (fit: adapted) [main: 0.00307482; slope t (day-clustered) 1.31831; independent grid cases in the regime 188, days 77]
