@@ -24,5 +24,48 @@ confirmed by step 5 and paying by step 6: `122-01_heavy-volume-up-day-continues`
    portfolio's coins; said exactly.
 4. **The merge stops** on a conflict no rule covers: reported, nothing judged until solved.
 
-## Findings
-(after the runs)
+## Findings (2026-12-11, about 07:00 Paris)
+**Outcome 2 happened: both strategies are real and paying, but the rules leave them out and the judge says they do
+not help.** The night's success criterion is not met by these two.
+
+### 1. The merge and the version
+- `night_merge origin/night20261210_c2a_run --no-tests` (the run's branch at 4b07d7691a4, still running): merged with
+  0 conflicts (e384b0b5c65); register rebuilt over 456 books (1c4644f1b29, about 45 min).
+- **What failed:** the helper was started as a background command with a 30 min limit and was killed during
+  `update.py`, after it had written `v22/portfolio.json` and its INDEX line but before the version's analysis. The
+  partial v22 was removed and `update.py` run again alone (the helper's last step, the same call); see the commit after
+  this one for the version as built.
+- **v22** (built because: the list of candidates; 144 candidates, 17 held): **the same 17 strategies as v21**, same
+  measures (Sharpe 1.986, +57.3 % a year). Neither strategy admitted. Both `left_out` lines are rule 4:
+  - `related to paying_rerun_run__001-01_..._high-rsi-trend-continuation_1d in a shared box: night20261210_c2a_run__122-01_heavy-volume-up-day-continues_1d`
+  - `related to paying_rerun_run__001-01_..._high-rsi-trend-continuation_1d in a shared box: night20261210_c2a_run__122-03.e3_calm-uptrend-volume-surge-continues_1d`
+  - The numbers (computed again here with `combine.shared_days_correlation` on the common records, the rule's own
+    function; bar 0.6, at least 365 days):
+    | Strategy | Boxes shared with 001-01.a1.c1 | Days | Correlation |
+    |---|---|---|---|
+    | 122-01 | rising agitated long, rising calm long | 2,905 | 0.78 |
+    | 122-03.e3 | rising calm long | 1,748 | 0.72 |
+  In plain words: "a heavy-volume rise carries on" is, on the days it trades, nearly the same bet as the portfolio's
+  "high RSI trend continuation" (001-01.a1.c1), which is already held.
+
+### 2. The judge's `add` on the live portfolio (v8, 24 coins, 538 USD, accepted fall 40 %)
+Change files: `{"kind": "add", ..., "candidate": "night20261210_c2a_run__<id>"}`. Both candidates in the register, with
+common records on the 19 common coins (not on the 5 final coins, as the card says); rule 5 on the 15 held gives the
+file's weights (check true). Run twice (during and after the register's rebuild): identical rows.
+| | none (v8) | + 122-01 (weight 0.111) | + 122-03.e3 (weight 0.143) |
+|---|---|---|---|
+| Return at the accepted fall, all years | 0.4672 | 0.4574 | 0.4560 |
+| Same, from 2022 | 0.2624 | 0.2403 | 0.2533 |
+| Calmar, all / from 2022 | 2.712 / 1.523 | 2.693 / 1.415 | 2.627 / 1.460 |
+| Worst fall (all years) | 17.23 % | 16.99 % | 17.35 % |
+| Sharpe, all / from 2022 | 2.204 / 1.475 | 2.175 / 1.415 | 2.168 / 1.461 |
+| Size | 0.9355 | 0.9403 | 0.9350 |
+| Share of held coin-days it trades | | 9.2 % | 1.3 % |
+| **Verdict** | | **does not help** (both return tests fail) | **does not help** (both fail) |
+
+### Reading
+The judge and the rules agree: the effect is real and pays on its own, but the portfolio already holds it
+(001-01.a1.c1, rising boxes, long). Adding it lowers the return at the accepted fall by 1.0 to 2.2 points a year.
+The direction H007 aimed at the gap "rising calm long −20 against holding" and found a strategy in that box, but one
+that repeats a held bet. Aspect for the morning (step back, not a conclusion): the direction does not say which held
+strategies already trade the box it targets, so the research cannot aim at what is *not* yet held there.
