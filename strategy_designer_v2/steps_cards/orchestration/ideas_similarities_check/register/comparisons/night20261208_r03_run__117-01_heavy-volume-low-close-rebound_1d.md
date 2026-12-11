@@ -62,6 +62,7 @@
 | 031-02.b1.b1.b1.d1.g1_wide-day-continues-uptrend_1d | night6_indecision_run | 1d | 1d | 2898 | 0.18 | same period | + | -0.0041 % (-0.15) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d1_one-day-reversal-against-trend_1d | paying_rerun_run | 1d | 1d | 2898 | 0.17 | same period | + | +0.0108 % (0.40) |
 | 031-01.b1.e1_strong-run-continues-three-days_1d | night6_indecision_run | 1d | 1d | 2898 | 0.17 | same period | + | +0.0043 % (0.16) |
+| 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 3863 | 0.17 | same period | + | +0.0037 % (0.15) |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | validation_run | 1d | 1d | 2898 | 0.16 | same period | + | +0.0105 % (0.39) |
 | 024-03_uprun-volume-fade-depth-giveback.d2_stretch-above-average-continues_4h | night4_exhaustion_run | 4h | 1d | 2898 | 0.16 | same period | + | -0.0038 % (-0.14) |
 | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.b1_break-size-in-ranges_4h | paying_rerun_run | 4h | 1d | 2898 | 0.16 | same period | + | +0.0021 % (0.08) |
@@ -121,6 +122,7 @@
 | 107-03.e1.e2_smooth-rise-ten-day-continuation_1d | loop20261206_r02_run | 1d | 1d | 3864 | 0.03 | same period | + | +0.0303 % (1.13) |
 | 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 1d | 3864 | 0.03 | same period | + | +0.0304 % (1.13) |
 | 031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0186 % (0.64) |
+| 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 1d | 3862 | 0.03 | same period | + | +0.0377 % (1.40) |
 | 107-03.e1.e1.e1_swing-scaled-climb-above-own-range_1d | loop20261206_r02_run | 1d | 1d | 3864 | 0.03 | same period | + | +0.0324 % (1.20) |
 | 013-03_breakout-above-high-continues.g1_near-30-day-high-continuation_1d | night_013_run | 1d | 1d | 2898 | 0.03 | same period | - | +0.0427 % (1.46) |
 | 031-01.g1.g1.g2.g1.d2_uptrend-thursday-weekend-momentum_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0215 % (0.74) |

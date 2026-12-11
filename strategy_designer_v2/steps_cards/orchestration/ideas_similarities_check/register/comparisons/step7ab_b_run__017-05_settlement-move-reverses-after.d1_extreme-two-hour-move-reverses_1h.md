@@ -89,6 +89,7 @@
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.09 | same period | - | -0.0309 % (-0.90) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.09 | same period | - | -0.0320 % (-0.93) |
 | 028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h | night4_volumehour_run | 1h | 1h | 2918 | 0.09 | same period | - | -0.0015 % (-0.92) |
+| 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.09 | same period | - | -0.0557 % (-1.62) |
 | 031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.09 | same period | - | -0.0370 % (-1.07) |
 | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.09 | same period | - | -0.0470 % (-1.37) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1h | 2918 | 0.08 | same period | + | -0.0032 % (-2.04) |
@@ -117,6 +118,7 @@
 | 029-05_failed-breakout-multiday-drift.b1_volatility-scaled-failed-breakout-depth_1d | short_1d_run | 1d | 1d | 2898 | 0.05 | same period | + | -0.0844 % (-2.41) |
 | 026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h | retest_weekend_run | 1h | 1h | 2918 | 0.05 | same period | - | -0.0018 % (-1.11) |
 | 045-01_rising-market-late-week-gain_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.05 | same period | - | -0.0550 % (-1.57) |
+| 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.04 | same period | - | -0.0653 % (-1.86) |
 | 031-01.g1.g1.d1_midweek-gain-lifts-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.04 | same period | - | -0.0525 % (-1.49) |
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2898 | 0.04 | same period | - | -0.0654 % (-1.86) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue_1h | retest_weekend_run | 1h | 1h | 2918 | 0.03 | same period | - | -0.0022 % (-1.33) |

@@ -58,6 +58,7 @@
 | 031-01.b1.e2_wide-day-in-strong-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.49 | same period | + | +0.0547 % (2.00) |
 | 022-02_combination-beats-best-single.d1_combination-only-in-downtrends.d2_momentum-inside-90-day-rises_1d | paying_rerun_run | 1d | 1d | 2898 | 0.48 | same period | + | +0.0484 % (1.77) |
 | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h | paying_rerun_run | 4h | 4h | 2916 | 0.47 | same period | + | +0.0047 % (1.02) |
+| 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.43 | same period | + | +0.0897 % (3.12) |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 4h | 2916 | 0.42 | same period | + | +0.0062 % (1.29) |
 | 031-01.b1.b2.b1_wide-day-strong-run-more-coins_1d | night6_indecision_run | 1d | 1d | 2898 | 0.42 | same period | + | +0.0610 % (2.10) |
 | 031-02.b1.b1.b1.g3_heavy-volume-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.42 | same period | + | +0.0450 % (1.54) |
@@ -108,6 +109,7 @@
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 1d | 2779 | 0.16 | same period | + | +0.1116 % (3.08) |
 | 011-01_weekend-rise-reverses-monday.g1_volatile-day-selloffs-bounce-next_1d | night_run | 1d | 1d | 2898 | 0.15 | same period | + | +0.1067 % (3.03) |
 | 031-03.g1.b1.d2.e2.g1.g1.d1_xmr-rebound-after-volatility-scaled-falls_1d | night6_longreversal_run | 1d | 1d | 2897 | 0.14 | same period | + | +0.0978 % (2.76) |
+| 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.14 | same period | + | +0.1179 % (3.32) |
 | 107-02.b1.e1_steady-rise-five-day-continuation_1d | loop20261203b_r08_run | 1d | 1d | 2897 | 0.13 | same period | + | +0.1123 % (3.16) |
 | 058-02.b1.b2.b1.b2.b1_calm-rising-range-position_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0957 % (2.69) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0822 % (2.30) |

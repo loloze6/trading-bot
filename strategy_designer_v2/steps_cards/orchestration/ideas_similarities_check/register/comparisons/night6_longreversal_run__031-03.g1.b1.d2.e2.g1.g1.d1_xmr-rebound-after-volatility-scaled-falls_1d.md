@@ -51,6 +51,7 @@
 | 077-01.b1_choppy-agitated-width-graded-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2897 | 0.09 | same period | + | +0.0581 % (1.88) |
 | 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.d2_nearness-without-the-short-side.b1_nearness-to-high-more-coins_1d | paying_rerun_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0569 % (1.84) |
 | 031-02.b1.b1.b1.g1_wide-day-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0587 % (1.89) |
+| 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0718 % (2.32) |
 | 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.d2_nearness-without-the-short-side.e1_heavy-volume-rising-follow-through_1d | paying_rerun_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0647 % (2.08) |
 | 022-03_combined-extremes-larger-moves.d1_strong-monthly-rises-continue_1d | paying_rerun_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0624 % (2.01) |
 | 031-01.b1.b1_wide-day-extends-run-more-coins_1d | night6_indecision_run | 1d | 1d | 2897 | 0.08 | same period | + | +0.0616 % (1.98) |
@@ -111,6 +112,7 @@
 | 001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-uptrend-continuation_1d | paying_rerun_run | 1d | 1d | 2897 | 0.03 | same period | + | +0.0734 % (2.30) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0677 % (2.11) |
 | 025-03_bounce-falling-versus-rising-regime.d2_sharp-rises-follow-monthly-trend_1d | night4_fallingbounce_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0722 % (2.25) |
+| 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0827 % (2.59) |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0770 % (2.40) |
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0764 % (2.38) |
 | 022-02_combination-beats-best-single.d1_combination-only-in-downtrends.d2_momentum-inside-90-day-rises_1d | paying_rerun_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0742 % (2.31) |

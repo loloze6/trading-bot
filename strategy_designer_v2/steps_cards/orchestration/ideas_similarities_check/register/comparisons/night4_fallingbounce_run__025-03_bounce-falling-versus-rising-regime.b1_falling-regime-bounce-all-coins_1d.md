@@ -1,11 +1,12 @@
 # 025-03_bounce-falling-versus-rising-regime.b1_falling-regime-bounce-all-coins_1d (night4_fallingbounce_run, 1d, confirmed): what it shares with the paying books
 
-- Nearest relative: 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h (paying_rerun_run, 1h): share explained 0.21, same period, direction +, what is left +0.0261 % per period (t 1.05), on 1d, 2898 days in common
-- Nearest held book (paying, or in the portfolio): 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d (validation_run, 1d): share explained 0.25, same period, direction +, what is left +0.0308 % per period (t 1.27), on 1d, 2898 days in common
+- Nearest relative: 122-01_heavy-volume-up-day-continues_1d (night20261210_c2a_run, 1d): share explained 0.26, same period, direction +, what is left +0.0368 % per period (t 1.53), on 1d, 2897 days in common
+- Nearest held book (paying, or in the portfolio): 122-01_heavy-volume-up-day-continues_1d (night20261210_c2a_run, 1d): share explained 0.26, same period, direction +, what is left +0.0368 % per period (t 1.53), on 1d, 2897 days in common
 - Against holding its coins: share explained 0.01, same period, direction +, what is left +0.0593 % per period (t 2.13), on 1d, 2898 days in common
 
 | Other held book | Run | Bar | Timeframe | Days in common | Share explained | Who leads | Direction | What is left per period (t) |
 |---|---|---|---|---|---|---|---|---|
+| 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.26 | same period | + | +0.0368 % (1.53) |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | validation_run | 1d | 1d | 2898 | 0.25 | same period | + | +0.0308 % (1.27) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h | paying_rerun_run | 1h | 1d | 2898 | 0.21 | same period | + | +0.0261 % (1.05) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.19 | same period | + | +0.0107 % (0.42) |
@@ -37,6 +38,7 @@
 | 110-02.e1_aged-ninety-day-high-clearance_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0431 % (1.63) |
 | 107-03.e2_straight-climb-continues_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0513 % (1.93) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0458 % (1.72) |
+| 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.09 | same period | + | +0.0521 % (1.96) |
 | 023-01_flat-range-top-reverts-down.d1_flat-top-reverts-after-rise.b1_range-top-continues-in-risers_1d | night4_range_run | 1d | 1d | 2898 | 0.09 | same period | + | +0.0412 % (1.55) |
 | 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0406 % (1.52) |
 | 031-03.b1.b1.e1_volatility-scaled-monthly-trend-continuation_1d | night6_streak_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0401 % (1.50) |
