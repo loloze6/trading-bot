@@ -1,0 +1,7 @@
+033-01.d2.b2_outsized-fall-three-day-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+037-02.d2.b2_wide-day-fall-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+077-02.b2_deep-close-ten-day-rebound_1d: plan (fit: exact) [XRP, ALGO, ZEC, INJ, GRT, DOGE, XMR, BCH, DOT, TRX, ADA, LTC, 1d, folds A, B, C, D]
+105-02.b1_fresh-low-rebound-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+122-01_young-deep-fall-rebound_1d: missing-components: The leg's depth in usual daily swings exists (`VolatilityScaledDistanceFromHighComponent`), but its age exists only as `BarsSinceHighComponent`. That is a regime [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
+122-02_concentrated-fall-share-rebound_1d: missing-components: Every input is in the coin's own closes, and a graded one-sided component fits the config, inside the regime the [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
+122-03_fall-speed-rebound_1d: missing-components: The idea's strength is the leg's fall speed: its depth below the most recent closing high, divided by the days [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
