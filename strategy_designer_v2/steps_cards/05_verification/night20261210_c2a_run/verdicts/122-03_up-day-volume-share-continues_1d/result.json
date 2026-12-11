@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return on up_vol_share post_pipeline_value",
+    "value": 0.0018102871730624646,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.4696748649688895
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and top-minus-bottom third > 0); reject: slope < 0 with t <= -2; at least 100 grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third of forecasts minus bottom third",
+    "value": 0.015802653257897724,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases": 2014
+  },
+  "decided_by": "The slope's |t| is below 2, which the plan calls inconclusive.",
+  "reading": "Grid = positions 0,5,10,... of each window with a full 5-bar forward return; coin mean = mean of all its grid 5-bar returns over all windows; regressor = post_pipeline_value (forecast where missing); thirds = the floor(n/3) lowest and highest forecasts after a stable sort.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 10330,
+    "in_regime": 10330,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.470 (not below 1), 2014 cases (30 needed)",
+    "t_in_idea_direction": 1.4696748649688895,
+    "cases": 2014
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar return on forecast (grid bars, forecast > 0)",
+    "value": -0.0038063069011351714,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -2.105991940892579
+    },
+    "threshold": "t >= 2 confirms (with the supporting check), t <= -2 rejects, otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on grid bars with forecast > 0 above 0",
+    "value": 0.017175095524562818,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 796
+  },
+  "decided_by": "The slope's t is -2 or less. No effect (common/verdicts.md): the plan's reject rule is met.",
+  "reading": "The coin's mean 5-bar return is the mean of all its non-overlapping grid returns (positions 0,5,10,... of each window) over all windows; the slope is an OLS fit with intercept of excess return on forecast, pooled over coins; the situation is the log volume ratio above 0 on the long side; the plan's minimum of 100 cases, if unmet, gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 4155,
+    "in_regime": 4155,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "the plan's reject rule is met"
+  }
+}

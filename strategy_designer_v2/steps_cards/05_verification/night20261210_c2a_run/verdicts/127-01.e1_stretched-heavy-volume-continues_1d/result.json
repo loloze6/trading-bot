@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of signals over the coin's mean 3-bar return",
+    "value": 0.013834842543910713,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 2.4913023386211437
+    },
+    "threshold": "confirm t >= 2 with positive forecast slope; reject t <= -2; else inconclusive; < 30 signal days not observable"
+  },
+  "supporting_check": {
+    "name": "slope of excess return on signal-bar forecast",
+    "value": -0.00027590099053979134,
+    "passed": false
+  },
+  "counts": {
+    "cases": 676,
+    "signal days": 499
+  },
+  "decided_by": "t >= 2 but the forecast slope is at or below 0 (inconclusive rule).",
+  "reading": "Cases are long bets (forecast rise >= 2 from its lowest positive level since the last bet, reset at flat), the first per 3-bar grid cell of each window with a full 3-bar return inside it; the coin's mean 3-bar return is on the non-overlapping grid of all its windows; the t is the day-clustered t (deviations summed per UTC day, G/(G-1) correction); the 30-case minimum is counted as distinct signal days; missing raw components are recomputed as (close/SMA20-1)/std of 20 daily returns and volume/mean of prior 30.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 1532,
+    "in_regime": 1532,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.491 (not below 1), 676 cases (30 needed)",
+    "t_in_idea_direction": 2.4913023386211437,
+    "cases": 676
+  }
+}
