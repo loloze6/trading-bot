@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H004",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the cells hold 281 + 68 + 60 clusters, well over the 15 the plan asks. Each cell's random mean leans on one strategy: 074 gives 480 of 682 trades at 1 bar, and 032 gives 75 of 80 trades at 3 to 5 bars (P6). That concentration counts against a support, not against an open verdict. The '28 episodes' clause is not counted, as the reading says.",
+  "period": "ok: parts 'all'. The falling-agitated box and the +0.1 threshold come from the hypothesis, so nothing is chosen on the years it is judged on.",
+  "baseline": "ok, with a limit named: the baseline is random_entry (seed 0), against the held shorts. The reading notes the random bars are drawn inside the held shorts' windows, so they 'inherit those strategies' timing and may fall outside the falling-agitated state'. This limit makes the result less certain. It does not point to support or to rejection.",
+  "setting": "ok: one seed and one threshold. The 1-bar cell is 0.004 short of +0.1 (0.096). Even if it crossed, E1 would still fail, because the 2-bar cell is -0.031 and E1 needs at least 0 in the third cell. E2 would need the 1-bar cell to fall from +0.096 to 0 or below. A seed change on 682 trades is not a plausible reason for either move (P5).",
+  "lookahead": "ok: coin_regime is read at the previous close.",
+  "frame": "ok: the measure is the mean per trade, with no rescaling. I recomputed the trade-weighted cells: 65.41/682 = +0.096, -3.47/111 = -0.031, 74.75/80 = +0.934. The rows are in percent points (for example -4.39 and 24.77), so the +0.1-point threshold is read correctly.",
+  "aspect": "ok, with a limit named: the aspect is portfolio, a short side that does not pay in falling agitated. The test reads what a random short earns inside the held windows. That is close to 'what the market offered', but it is not the whole market state. The result stays open and sends no direction, so this level gap does not reverse anything."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The verdict is open (E3) and sends no research direction. My recomputation confirms that E1 fails on two cells: the 1-bar cell is +0.096, under +0.1, and the 2-bar cell is -0.031, under 0. E2 fails because only the 2-bar cell is at or below 0. No single comparison in the vocabulary would plausibly move both small cells enough to turn this into a support or a rejection.",
+ "cost": 0.291512,
+ "model": "claude-opus-5-5",
+ "seconds": 26.1,
+ "fixed": [],
+ "at": "2026-12-11T00:20:21Z"
+}

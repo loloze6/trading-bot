@@ -1,0 +1,12 @@
+{
+ "id": "H016",
+ "parent": "H004",
+ "aspect": "market",
+ "statement": "On coins labelled falling agitated, the short drift grows with the holding horizon (about zero at 1 to 2 days, positive at 3 days and more), so the market offers short capture there mainly at multi-day horizons, which a new short strategy built for that horizon could take beyond what the held 1-to-2-day shorts get.",
+ "if_true": "A random short entered on any falling-agitated coin-day (not inside held-short windows), held a fixed 3, 5 and 10 days, earns a mean per trade of at least +0.5 points at 5 and 10 days, positive in more than half of the episodes, while the same entry held 1 day earns under +0.1.",
+ "if_false": "Random shorts entered on all falling-agitated coin-days earn ≤ 0 at 5 and 10 days, or are positive in at most half of the episodes, so the drift seen here came from the held strategies' entry windows and not from the state.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/third_20261211_run/H004.json: Table 'all', falling agitated random-entry (baseline) trade-weighted means: 1 bar +0.096 (682 trades), 2 bars −0.031 (111), 3-5 bars +0.934 (80 trades, 60 clusters), 6 or more +3.38 (208 trades, 114 clusters; 186 of them member 032-01, baseline 3.79); held minus random at 6 or more is −0.05 (t −0.04).",
+ "source": "reading",
+ "status": "open"
+}

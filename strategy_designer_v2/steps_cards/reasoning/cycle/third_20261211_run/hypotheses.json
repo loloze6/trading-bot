@@ -136,8 +136,17 @@
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H004",
+    "tests": [
+      {
+        "test": "H004",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "Cell means are trade-weighted over the member rows; each recomputed difference matches the tests table. E1 not met. Random-entry mean per trade, falling agitated: 1 bar 65.41/682 = +0.096; 2 bars \u22123.47/111 = \u22120.031; 3-5 bars 74.75/80 = +0.934. Only one cell is \u2265 +0.1 (the 1-bar cell is 0.004 short), and the 2-bar cell is below 0. Differences \u22121.21, \u22121.25 and \u22125.16 are all below 0. Episodes are well over 15 (281+68+60 clusters). E2 not met: only one cell (2 bars) is \u2264 0, and the rule needs two. E3 is met as the residual, so the verdict is open.\n\nWhat the result shows: a random short held 1 to 5 days on falling-agitated coin-days earns about zero per trade at 1 to 2 days and +0.93 at 3 to 5 days (80 trades, 60 clusters). The held shorts lose against random in all three cells (t \u22123.8, \u22121.5, \u22125.6). The 3-5-day loss sits mostly in member 032: 75 trades, 45 episodes, \u22124.45 against +0.98. At 6 or more days, random earns +3.38 (208 trades, 114 clusters) and the held shorts earn the same (difference \u22120.05).\n\nWhat it does not show: the clause 'more than half of the 28 episodes' is not counted. Random entries are drawn inside the held shorts' windows, so they inherit those strategies' timing and may fall outside the falling-agitated state. The holding length is the held trade's own, not chosen. The 6+ cell is 89% one member (186 of 208 trades). 298 trades have no price bar.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": "H004.2",
     "next_kind": "comparison"
   },
   {
@@ -180,14 +189,29 @@
       "falls_by_coin: fall 1 BTC losses 0.01595 vs positions 0.08755, while FIL 0.1049 and DOT 0.09567 exceed their positions",
       "information catalogue: other assets at the same time: no"
     ],
-    "status": "open",
+    "status": "untestable",
     "file": "diagnosis/third_20261211_run/hypotheses/H006.json",
     "redo": null,
-    "request": null,
+    "request": {
+      "kind": "macro and other markets",
+      "coins": "BTC's daily price and its own regime at the previous close, readable as information by a strategy or a comparison on each of the 22 alt coins of the live portfolio (v8_24coins)",
+      "from": "2016-01-01",
+      "to": "2026-11-26",
+      "why": "It would test whether, across the 22 alts, the next 5-day holding return after days when BTC's own regime is falling is lower than after other days by more than 0.5 points, with the same sign on more than two-thirds of them. BTC's state would be chosen on 2016-2021 and judged on 2022 onwards. If the hypothesis holds, a strategy on an alt could cut longs or go short from BTC's state."
+    },
     "direction": null,
-    "tests": [],
-    "next_test": "H006",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H006",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H007",
@@ -204,14 +228,27 @@
       "information catalogue: volume read by 30 components vs price 160",
       "gap_by_coin_regime_and_side: rising agitated long difference -3.786, rising calm long difference -20.07"
     ],
-    "status": "open",
+    "status": "research direction",
     "file": "diagnosis/third_20261211_run/hypotheses/H007.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H007",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "When a coin is already rising, a burst of unusually heavy trading shows that new buyers are joining the rise. Such a rise should carry on over the following days, while a rise on thin trading is more likely to stall. A long strategy that stays in rises confirmed by heavy trading, and stays out of rises without it, would earn the part of the rising markets that the portfolio now misses. The theory is wrong if, among rising coins, the days after heavy trading do no better than the days after ordinary trading. It is also wrong if heavy trading marks the end of a rise, with buyers exhausted and the move fading, rather than its continuation.",
+      "target_box": null,
+      "information": "volume"
+    },
+    "tests": [
+      {
+        "test": "H007",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H008",
@@ -228,14 +265,29 @@
       "information catalogue: derivatives on 2 coins (AVAX, SOL), 2023-11-27 to 2025-10-28, read by the workflow: no",
       "market_strategies: up windows, 14 of 15 strategies below holding"
     ],
-    "status": "open",
+    "status": "untestable",
     "file": "diagnosis/third_20261211_run/hypotheses/H008.json",
     "redo": null,
-    "request": null,
+    "request": {
+      "kind": "derivatives",
+      "coins": "the 36 coins with price days before 2022: AAVE, ADA, ALGO, ATOM, AVAX, AXS, BAT, BCH, BTC, CFX, COMP, CRV, DASH, DOGE, DOT, ETC, ETH, FIL, GRT, INJ, LINK, LTC, OCEAN, PAXG, SHIB, SNX, SOL, STORJ, TRX, UNI, XLM, XMR, XRP, XTZ, YFI, ZEC (perpetual funding rate, 8h or finer, each coin from the later of 2016-01-01 and its first price day, as in the catalogue's need table)",
+      "from": "2016-01-01",
+      "to": "2026-11-26",
+      "why": "Tests whether the coin's return over the next 3 days is lower after its top 10% of funding readings than after its other readings. The 10% cut is chosen per coin on the part before 2022 and judged unchanged on 2022 onwards. The test counts episodes of extreme funding, not 8h readings, and reads the result coin by coin as a sign test across coins against holding the coin over the same days."
+    },
     "direction": null,
-    "tests": [],
-    "next_test": "H008",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H008",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H009",
@@ -401,6 +453,27 @@
     "direction": null,
     "tests": [],
     "next_test": "H015",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H016",
+    "parent": "H004",
+    "aspect": "market",
+    "statement": "On coins labelled falling agitated, the short drift grows with the holding horizon (about zero at 1 to 2 days, positive at 3 days and more), so the market offers short capture there mainly at multi-day horizons, which a new short strategy built for that horizon could take beyond what the held 1-to-2-day shorts get.",
+    "if_true": "A random short entered on any falling-agitated coin-day (not inside held-short windows), held a fixed 3, 5 and 10 days, earns a mean per trade of at least +0.5 points at 5 and 10 days, positive in more than half of the episodes, while the same entry held 1 day earns under +0.1.",
+    "if_false": "Random shorts entered on all falling-agitated coin-days earn \u2264 0 at 5 and 10 days, or are positive in at most half of the episodes, so the drift seen here came from the held strategies' entry windows and not from the state.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H004.json: Table 'all', falling agitated random-entry (baseline) trade-weighted means: 1 bar +0.096 (682 trades), 2 bars \u22120.031 (111), 3-5 bars +0.934 (80 trades, 60 clusters), 6 or more +3.38 (208 trades, 114 clusters; 186 of them member 032-01, baseline 3.79); held minus random at 6 or more is \u22120.05 (t \u22120.04).",
+    "status": "open",
+    "file": "read_test/third_20261211_run/hypotheses/H016.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H016",
     "next_kind": "comparison"
   }
 ]

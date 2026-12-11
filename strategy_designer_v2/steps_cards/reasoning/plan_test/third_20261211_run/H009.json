@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H009",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "kept",
+    "split": [
+      "market",
+      "bars_held"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "long",
+      "period": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": null,
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market = down, bars_held = 6 or more: the held trades' mean kept minus the random entries' mean kept is -0.20 or lower, with p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell market = down, bars_held = 6 or more: the held trades' mean kept minus the random entries' mean kept is above -0.10, or p is 0.05 or higher.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell market = down, bars_held = 6 or more: the difference is above -0.20 and at most -0.10, with p under 0.05.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity in `if_true` and `if_false` compares random entries held 1 to 3 days with random entries held longer. That comparison is mechanical: a shorter hold reaches a smaller best gain, closer to its exit, so it keeps a larger share by construction. It cannot separate the two outcomes. What does separate them is the statement's own claim: in down windows, the held long trades keep less of the move than a random entry on the same coin, side, window and bars held. If the gap shows up in the longer holds (6 or more bars), the trend horizons give gains back in falls, and a short-horizon rebound idea has room to take them. This is the cheapest test because it reads existing trades against a fixed-seed random entry and chooses nothing, so the whole history is used. The table shows the counts of trades, days and windows behind each cell, so a difference resting on few of the 15 down windows will be visible. The cells for 1 and 2 bars show whether short holds avoid the gap. If E1 holds, a pipeline direction (falling agitated or falling calm, long, price) would be the follow-up.",
+  "cost": 0.0956,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "e7882d397ff3",
+    "seconds": 24.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

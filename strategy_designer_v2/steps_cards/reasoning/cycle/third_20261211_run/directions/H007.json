@@ -1,0 +1,36 @@
+{
+  "hypothesis": "H007",
+  "parent": null,
+  "aspect": "information",
+  "statement": "Volume is read by only 30 of 160 components, yet the largest gaps lie in rising regimes where volume could confirm a rise, so a new long strategy that reads volume surges could tell which rises to stay in.",
+  "theme": "When a coin is already rising, a burst of unusually heavy trading shows that new buyers are joining the rise. Such a rise should carry on over the following days, while a rise on thin trading is more likely to stall. A long strategy that stays in rises confirmed by heavy trading, and stays out of rises without it, would earn the part of the rising markets that the portfolio now misses. The theory is wrong if, among rising coins, the days after heavy trading do no better than the days after ordinary trading. It is also wrong if heavy trading marks the end of a rise, with buyers exhausted and the move fading, rather than its continuation. The information it reads: volume.",
+  "target_box": null,
+  "information": "volume",
+  "gap": "['information catalogue: volume read by 30 components vs price 160', 'gap_by_coin_regime_and_side: rising agitated long difference -3.786, rising calm long difference -20.07']",
+  "gap_points": null,
+  "evidence": {
+    "hypothesis": "diagnosis/third_20261211_run/hypotheses/H007.json",
+    "parent": null,
+    "plan": "plan_test/third_20261211_run/H007.json"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run gives at least one strategy that is long only, reads volume, takes its entries or holds only on coin-days whose market state at the previous close is rising (calm or agitated), and is found real and paying by the workflow's own checks.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests that is long, reads volume surges and acts on rising coin-days is found not real or not paying by the workflow's own checks.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The research run gives a strategy found real and paying that reads volume, but it acts outside rising coin-days, takes short positions, or its gain does not depend on the volume reading (the same strategy without the volume reading is found equally real and paying).",
+      "verdict": "open"
+    }
+  ],
+  "why": "This cannot be a comparison. The quantity that separates if_true from if_false is holding's forward 5-day return on rising coin-days with a volume surge against those without one, counted coin by coin. The comparison tool has no split by volume surge and no forward-return measure, so a comparison would only read a nearby quantity. The hypothesis is not untestable: volume is on disk and read by the workflow for all 48 coins, from 2013, covering the choose part before 2022. That leaves a new long strategy that reads volume surges and is built and tested as the only test this framework allows. The box is left null because the evidence names rising regimes and the long side but not calm or agitated; the outcomes therefore require the strategy to act on rising coin-days of either kind. If the run is rejected, a cheaper follow-up is to add a volume-surge split and a forward-holding-return measure to the comparison tool, then read the coin-by-coin count named in if_true. That would tell apart 'no edge in the market' from 'the edge was not captured' (P1).",
+  "rank": null,
+  "command": "python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run third_20261211_h007_run --python VENV_PYTHON --theme \"$(cat strategy_designer_v2/steps_cards/reasoning/cycle/third_20261211_run/directions/H007.theme.txt)\" --data-use 2"
+}

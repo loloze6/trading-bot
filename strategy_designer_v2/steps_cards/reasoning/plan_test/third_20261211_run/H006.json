@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H006",
+  "kind": "untestable",
+  "request": {
+    "kind": "macro and other markets",
+    "coins": "BTC's daily price and its own regime at the previous close, readable as information by a strategy or a comparison on each of the 22 alt coins of the live portfolio (v8_24coins)",
+    "from": "2016-01-01",
+    "to": "2026-11-26",
+    "why": "It would test whether, across the 22 alts, the next 5-day holding return after days when BTC's own regime is falling is lower than after other days by more than 0.5 points, with the same sign on more than two-thirds of them. BTC's state would be chosen on 2016-2021 and judged on 2022 onwards. If the hypothesis holds, a strategy on an alt could cut longs or go short from BTC's state."
+  },
+  "expected": [],
+  "why": "The quantity that separates if_true from if_false is each alt's forward 5-day holding return, split by BTC's own regime at the previous close, with the alts counted one by one across the 22. The comparison's lists cannot produce it: their regime splits are only the coin's own regime (`coin_regime`) or the equal-weight index (`market_regime`), never BTC's, and they have no forward-return measure of the coins. Using the index regime would be a weaker and different test, because the hypothesis rests on BTC behaving differently from the alts. A pipeline cannot build it either, because the catalogue states that other assets at the same time are not read (one symbol per backtest, and an idea is about one coin), even though BTC's price is on disk from 2013. The test therefore needs this cross-asset information made readable back to 2016, so that the choose part before 2022 is covered.",
+  "cost": 0.1364,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "5a1eb0220ab5",
+    "seconds": 18.3,
+    "attempts": 2,
+    "fixed": []
+  }
+}

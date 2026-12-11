@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H008",
+  "kind": "untestable",
+  "request": {
+    "kind": "derivatives",
+    "coins": "the 36 coins with price days before 2022: AAVE, ADA, ALGO, ATOM, AVAX, AXS, BAT, BCH, BTC, CFX, COMP, CRV, DASH, DOGE, DOT, ETC, ETH, FIL, GRT, INJ, LINK, LTC, OCEAN, PAXG, SHIB, SNX, SOL, STORJ, TRX, UNI, XLM, XMR, XRP, XTZ, YFI, ZEC (perpetual funding rate, 8h or finer, each coin from the later of 2016-01-01 and its first price day, as in the catalogue's need table)",
+    "from": "2016-01-01",
+    "to": "2026-11-26",
+    "why": "Tests whether the coin's return over the next 3 days is lower after its top 10% of funding readings than after its other readings. The 10% cut is chosen per coin on the part before 2022 and judged unchanged on 2022 onwards. The test counts episodes of extreme funding, not 8h readings, and reads the result coin by coin as a sign test across coins against holding the coin over the same days."
+  },
+  "expected": [],
+  "why": "Two things separate if_true from if_false: the gap in the next 3-day return after the top-decile funding readings, and whether its sign agrees across coins. Measuring that gap needs the funding rate as a split. No comparison split or measure reads derivatives data, so a comparison cannot hold this quantity. The only funding history on disk covers AVAX and SOL from 2023-11-27, which gives two coins, no history before 2022, and no way to choose the 10% cut on one part and judge it on another. A two-coin, two-year reading would rest on a handful of crowded-position episodes and would choose and judge on the same years, so no weaker test is run in its place. Once the requested history exists, a pipeline direction on derivatives information becomes the follow-up if the comparison supports the hypothesis.",
+  "cost": 0.0644,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "3dbf64bbce9d",
+    "seconds": 9.1,
+    "attempts": 1,
+    "fixed": []
+  }
+}

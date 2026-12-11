@@ -4,3 +4,7 @@
 |---|---|---|---|---|---|
 | 1 | H001 | regime | comparison | supported, reopen | 0.53 |
 | 2 | H003 | market | comparison | rejected, keep | 0.78 |
+| 3 | H004 | portfolio | comparison | open, keep | 0.71 |
+| 4 | H006 | information | untestable | untestable | 0.14 |
+| 5 | H007 | information | pipeline | research direction | 0.08 |
+| 6 | H008 | information | untestable | untestable | 0.06 |
