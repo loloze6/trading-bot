@@ -6,4 +6,5 @@
 122-03.a1_persistent-selling-forecast-rebuilt_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
 122-03_falling-market-persistent-selling_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough)
 123-01_weakness-without-climax-continues_1d: 2 ideas (2 explorations)
+123-02.b1_calm-bear-weakness-continues_1d: 1 ideas (2 explorations)
 123-02_weakness-far-from-climax-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

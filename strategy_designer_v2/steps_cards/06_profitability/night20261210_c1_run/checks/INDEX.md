@@ -6,4 +6,5 @@
 122-03.a1_persistent-selling-forecast-rebuilt_1d: not profitable enough [Sharpe 0; Sharpe minus holding's Sharpe -0.2467; Calmar 0]
 122-03_falling-market-persistent-selling_1d: not profitable enough [Sharpe 0; Sharpe minus holding's Sharpe -0.2467; Calmar 0]
 123-01_weakness-without-climax-continues_1d: not profitable enough [Sharpe -0.291; Sharpe minus holding's Sharpe -0.5377; Calmar -0.2315]
+123-02.b1_calm-bear-weakness-continues_1d: not profitable enough [Sharpe 0.06182; Sharpe minus holding's Sharpe 0.03518; Calmar -0.07837]
 123-02_weakness-far-from-climax-continues_1d: not profitable enough [Sharpe -0.2672; Sharpe minus holding's Sharpe -0.5032; Calmar -0.2099]

@@ -14,20 +14,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 123-01_weakness-without-climax-continues | - | plan | no effect (+0.47) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 123-01.c1_calm-bear-no-climax-falls, 123-01.c2_agitated-bear-deep-fall-rebound | 1.95 | 12.1 |
 | 123-02_weakness-far-from-climax-continues | - | plan | inconclusive (+0.21) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 123-02.b1_calm-bear-weakness-continues, 123-02.b2_fresh-climax-extends-decline | 0.82 | 12.4 |
 | 123-03_drawdown-without-climax-extends | - | missing-components | - | - | - | - | 0.15 | 0.6 |
+| 123-02.b1_calm-bear-weakness-continues | 123-02_weakness-far-from-climax-continues | plan | no effect (+0.78) | not profitable enough (failed: Lowest Sharpe, one window left out, Calmar) | - | 7.c: 123-02.b1.c1_no-climax-weakness-continues | 0.71 | 11.6 |
 
 ## Consumption
-10 ideas, 11.29 USD, 114.1 minutes in all.
+11 ideas, 12.01 USD, 125.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.47 | 4.7 |
-| step4_backtest | 0.00 | 88.9 |
-| step5_verdict | 2.51 | 7.5 |
+| step3_plan | 3.55 | 5.0 |
+| step4_backtest | 0.00 | 98.4 |
+| step5_verdict | 2.70 | 8.0 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.g | 1.90 | 4.7 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.a | 1.13 | 2.4 |
+| step7_7.a | 1.13 | 2.5 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.b | 0.39 | 1.1 |
-| step7_7.c | 1.89 | 4.0 |
+| step7_7.c | 2.34 | 5.2 |
