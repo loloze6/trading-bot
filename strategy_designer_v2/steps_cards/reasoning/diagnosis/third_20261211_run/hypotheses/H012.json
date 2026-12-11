@@ -1,0 +1,16 @@
+{
+ "id": "H012",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "The held strategies trail holding in up windows together (14 of 15), so they share one shortfall in rises, and a new strategy whose up-window returns move unlike theirs would add exposure the portfolio cannot get from what it holds.",
+ "if_true": "Across the 17 up-window episodes, the 14 lagging strategies' differences against holding have a mean pairwise correlation above 0.5.",
+ "if_false": "The mean pairwise correlation of the 14 strategies' up-window differences against holding is 0.5 or below, so each lags for its own reasons.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_strategies: up, 14 of 15 strategies below holding (only 001-01.a1.c1 above, difference +0.08493)",
+  "market_strategies: down, 15 of 15 strategies above holding",
+  "by_source_of_return: trend 10 strategies, seasonality 6, reversal 5"
+ ]
+}

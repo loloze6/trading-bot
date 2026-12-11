@@ -1,0 +1,15 @@
+{
+ "id": "H008",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Funding rates are dropped by the venue and read by no strategy, yet funding extremes can mark crowded positions before reversals, so a strategy reading derivatives data could add a source of information the portfolio lacks.",
+ "if_true": "On AVAX and SOL (2023-11 to 2025-10, the only funding history on disk), the next 3-day return after the top 10% of funding readings is lower than after the other readings by more than 0.5 points on both coins.",
+ "if_false": "On AVAX and SOL, the next 3-day return after funding extremes differs from the other readings by less than 0.5 points, or the sign differs between the two coins.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "information catalogue: derivatives on 2 coins (AVAX, SOL), 2023-11-27 to 2025-10-28, read by the workflow: no",
+  "market_strategies: up windows, 14 of 15 strategies below holding"
+ ]
+}

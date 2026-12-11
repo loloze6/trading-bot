@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H003",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the count is by window, not by day. N = 10 falling-agitated windows hold about 12 episodes. Holding is above its all-days mean in 5 of 10 (w13, w17, w27, w29, w30). The pooled 0.0029 rests on four cells of 26 days or fewer, holding 0.0109, 0.0169, 0.0223 and 0.0138. The long cells sit at or under the average: w10 0.00085, w20 0.00202, w26 -0.0010, w28 0.00083 (P6).",
+  "period": "ok: parts 'all' and nothing is selected. The plan reads existing daily records cell by cell and chooses nothing.",
+  "baseline": "ok: holding in the cell is set against holding's mean over all days, 0.00242. That is the 'random days' the if_true names. The reader derived it as 9.3355/3864, and it reproduces the diagnosis's 0.00287 (0.8864/309), which I re-added from the cells. The gap against holding is also counted: the portfolio is below holding in 8 of 10 (P7).",
+  "setting": "ok: one threshold, but the margin is not near support. w20 is 0.0004 under the mean (0.00202 against 0.00242). If it counted, the result would be 6 of 10, which is E4 (open), still short of the 7 that E1 needs. w30 counts as above on 1 day; without it the count is 4 of 9.",
+  "lookahead": "ok: market_regime is read at the previous close, so each cell's return is the day after a falling-agitated label. The limit: this covers only the 1-day horizon, not the 1-to-10-day forward window in if_true. The comparison vocabulary has no forward-horizon measure.",
+  "frame": "ok: mean per day, on the version's own multipliers for the portfolio and equal-weight holding for the baseline. No rescaling. The decisive count is on holding alone, so the frame of the portfolio does not move it.",
+  "aspect": "ok: the hypothesis blames the market, meaning what holding offers after an agitated fall. The test reads holding's return in those cells against ordinary days, at the level of what the market offered, not what a strategy earned."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. E2 is met on a count I re-checked: holding beats its all-days mean in only 5 of 10 falling-agitated windows. The 0.0029 per day comes from four short cells, which is the 'one or two rebounds' alternative the hypothesis named (sample, P6). Flipping the closest cell (w20) would give 6 of 10, which is open, not supported. No test in the vocabulary could plausibly reach the 7 of 10 that support needs, and the missing 1-to-10-day horizon is a new hypothesis, not a redo.",
+ "cost": 0.28236,
+ "model": "claude-opus-5-5",
+ "seconds": 23.9,
+ "fixed": [],
+ "at": "2026-12-11T00:18:30Z"
+}

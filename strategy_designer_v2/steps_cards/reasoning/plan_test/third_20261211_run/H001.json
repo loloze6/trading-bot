@@ -1,0 +1,48 @@
+{
+  "hypothesis": "H001",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "coin_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell coin_regime = rising calm: holding's chained return is above 0, the strategies whose chained return is below holding's on their coin's rising-calm days number at least two thirds of the strategies that have such days, and the two-sided sign test gives p under 0.05",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell coin_regime = rising calm: holding's chained return is at most 0, or the strategies whose chained return is below holding's number at most half of the strategies that have such days",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result meeting neither E1 nor E2 (holding above 0, more than half but fewer than two thirds of the strategies below holding, or at least two thirds below with sign-test p of 0.05 or more)",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on whether the held strategies leave the return of holding untaken on their coin's rising-calm days, and on whether that gap is broad or rests on a few cases. Each strategy trades one coin, so it is read against holding that coin on the days its coin is labelled rising calm at the previous close. Counting strategies with a sign test makes the independent cases the strategies and coins, not the days. That answers the alternative's claim that the gap is 'carried by a few'. A strategy that is already at least half long through these rises would keep a large share of holding's return, so the alternative's exposure explanation also predicts a different count. This is the cheapest test because it reads existing daily returns and prices only. The table's episode counts in the cell show whether the 41 episodes are spread out or concentrated, but they are not part of the verdict. If the result is E1, a pipeline direction in the box rising calm, long follows, sized by the cell's mean gap in points of return.",
+  "cost": 0.09,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "42be163abda3",
+    "seconds": 20.9,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "H002",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "When a coin is in a rising agitated regime, holding still pays while the portfolio is flat or barely long, so a new long strategy built for volatile up-moves (breakout or volatility expansion) could take money the current trend strategies leave.",
+ "if_true": "On coin-days labelled rising agitated, holding's mean daily return is positive in more than half of the 38 episodes. A random long entry held 1 to 5 days on those days beats a random long entry on all other coin-days by more than 0.1 points per day.",
+ "if_false": "On rising-agitated coin-days, holding's return is positive in at most half of the 38 episodes, or random long entries there do not beat random long entries elsewhere (difference of 0 or less).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "gap_by_coin_regime_and_side: rising agitated flat difference -5.662",
+  "gap_by_coin_regime_and_side: rising agitated long difference -3.786 (1.287 vs 5.073)",
+  "coin_regime: rising agitated difference -0.001767 over 38 episodes"
+ ]
+}

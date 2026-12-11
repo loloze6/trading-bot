@@ -1,0 +1,16 @@
+{
+ "id": "H004",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "The portfolio's short side earns nothing when a coin is in a falling agitated regime (-0.000479) although the coin falls, so a new short strategy aimed at agitated declines would add a side the portfolio holds but does not profit from.",
+ "if_true": "On coin-days labelled falling agitated, a random short entry held 1 to 5 days earns a mean return above zero by at least 0.1 points per trade, and this holds in more than half of the 28 episodes.",
+ "if_false": "Random shorts on falling-agitated coin-days earn 0 or less per trade, or earn more than zero in at most half of the 28 episodes, so the falling coin offers no short capture beyond what is held.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "gap_by_coin_regime_and_side: falling agitated short measure -0.000479 vs holding -0.6",
+  "gap_by_coin_regime_and_side: falling calm short measure 0.1626 (the short side does earn in calm falls)",
+  "market_portfolio: down portfolio 0.0002955 per day"
+ ]
+}

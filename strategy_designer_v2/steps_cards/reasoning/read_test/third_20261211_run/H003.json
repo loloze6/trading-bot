@@ -1,0 +1,10 @@
+{
+ "hypothesis": "H003",
+ "verdict": "rejected",
+ "outcome_met": "E2",
+ "reading": "N = 10 falling-agitated windows (w10, w13, w17, w20, w21, w26, w27, w28, w29, w30). The result does not print holding's all-days mean, so I derived it from all 108 cells as Σ(days×holding mean)/Σdays = 9.3355/3864 = 0.00242. That figure reproduces the diagnosis's 0.00287 for falling agitated (0.8864/309) and 0.00211 for choppy agitated.\nE1 not met. Holding is above 0.00242 in 5 of 10 cells (w13, w17, w27, w29, w30), short of the ceil(20/3) = 7 needed. The portfolio is below holding in 8 of 10 cells (≥ 7 holds), but every condition must hold.\nE2 met. 5 ≤ floor(70/12) = 5.\nE3 not met. The portfolio is below holding in 8 cells, more than N/2 = 5.\nE4 not met, because E2 is met. The line is close: w20 (holding 0.00202, 79 days) is 0.0004 under the mean. If it counted, the result would be 6 cells and E4.\nWhat the result shows: the pooled 0.0029 per day over 309 days and 12 episodes rests on short cells. Four cells of 26 days or fewer carry it: w13 0.0109, w17 0.0169, w29 0.0223, w30 0.0138. The long cells sit at or under the average: w10 48 days 0.00085, w20 79 days 0.00202, w26 37 days −0.0010, w28 39 days 0.00083. The portfolio still trails holding in 8 of 10, but holding there is not a rebound above ordinary days.\nWhat it does not show: there is no random-entry baseline, and no 1-to-10-day forward horizon (same-day returns only). Per-coin breadth is untested. Windows stand in for episodes, and several cells hold 2 episodes.",
+ "new_hypotheses": [
+  "H015"
+ ],
+ "cost": 0.3837
+}

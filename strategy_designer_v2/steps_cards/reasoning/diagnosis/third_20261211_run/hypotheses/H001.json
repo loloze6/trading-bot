@@ -1,0 +1,16 @@
+{
+ "id": "H001",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "When a coin is in a rising calm regime, the portfolio is mostly flat or lightly long while holding compounds strongly, so a new low-turnover long strategy that stays exposed through calm rises could capture a large source of return no held strategy takes.",
+ "if_true": "Over coin-days labelled rising calm at the previous close, holding the coin earns a positive chained return in more than half of the 41 episodes and on more than half of the coins that have such days. The portfolio's average net long exposure on those days is below half of full exposure.",
+ "if_false": "Holding's positive return on rising-calm coin-days comes from fewer than half of the 41 episodes, or from fewer than half of the coins, so the 35-point gap is carried by a few cases; or the portfolio is already at least half long on those days.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "gap_by_coin_regime_and_side: rising calm flat difference -35.24 (portfolio -0.004846 vs holding 35.24)",
+  "gap_by_coin_regime_and_side: rising calm long difference -20.07 (1.138 vs 21.21)",
+  "coin_regime: rising calm difference -0.002495 per day over 41 episodes"
+ ]
+}

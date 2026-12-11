@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "bars_held"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "short",
+      "period": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": null,
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the cells where coin_regime = falling agitated and bars_held is 1, 2 or 3 to 5. The random_entry mean per trade is at least +0.1 points (0.001) in at least two of these three cells and at least 0 in the third. The difference (the held strategies' short trades minus random_entry) is below 0 in at least two of the three cells. The cells hold at least 15 episodes in total.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read the cells where coin_regime = falling agitated and bars_held is 1, 2 or 3 to 5. The random_entry mean per trade is at or below 0 in at least two of the three cells.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. This includes a random_entry mean between 0 and +0.1 points in two or more of the three cells, and fewer than 15 episodes behind the cells.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: what a random short entered on a falling-agitated coin and held 1 to 5 days earns per trade. That figure is the random_entry baseline column in the falling-agitated cells of a coin_regime \u00d7 bars_held split of the short trades, and the existing trade records and prices already hold it, so this is the cheapest test. Nothing in it is chosen, because the box and the +0.1-point threshold come from the hypothesis, so it is read on all the history. The tool counts episodes per cell but does not count how many of the 28 episodes are positive, so too few episodes sends the result to open rather than to a verdict. The random entry is drawn in the window of an existing short, so a random bar may fall outside the falling-agitated state. If E1 holds, a second comparison on a split by episode would be needed to settle the 'more than half of 28 episodes' clause before a pipeline direction (falling agitated, short; price) is opened.",
+  "cost": 0.1076,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "5684bf489330",
+    "seconds": 30.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "H010",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "When a coin is choppy and agitated, holding earns well (about 1.26) while the portfolio is flat or long with little gain, so a new range mean-reversion long strategy for agitated chop could take that money.",
+ "if_true": "On choppy-agitated coin-days, random long entries that buy after a fall of more than one daily range, held 1 to 3 days, beat random long entries on the same days by more than 0.2 points per trade, in more than half of the 42 episodes.",
+ "if_false": "On choppy-agitated coin-days, dip-bought longs beat random longs by 0.2 points or less, or do so in at most half of the 42 episodes.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "gap_by_coin_regime_and_side: choppy agitated flat difference -1.272 (holding 1.261)",
+  "gap_by_coin_regime_and_side: choppy agitated long difference -0.9694 (0.3072 vs 1.277)",
+  "coin_regime: choppy agitated difference -0.001824 over 42 episodes"
+ ]
+}
