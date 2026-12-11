@@ -12,7 +12,7 @@
 105-02.b1_fresh-low-rebound-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 122-01_young-deep-fall-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 122-02.d1_concentrated-fall-of-real-size_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
-122-02.d2_burst-ending-a-long-leg_1d: missing-components: The leg's age is the number of days since the highest close of the last 60, before the last 3 [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
+122-02.d2_burst-ending-a-long-leg_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 122-02_concentrated-fall-share-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 122-03_fall-speed-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]
 124-01_worst-day-share-rebound_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, GRT, DOGE, LDO, DOT, ATOM, TRX, ETH, AVAX, 1d, folds A, B, C, D]

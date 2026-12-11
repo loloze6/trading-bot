@@ -28,6 +28,7 @@
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b2_thirty-day-trend-continues_4h (4h) | 0.82 | same period | -0.0166 % (-1.47) | 0.34 |
+| 122-02.d1_concentrated-fall-of-real-size_1d | night20261210_c2b_run | 1d | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d (1d) | 0.50 | same period | -0.0007 % (-0.15) | 0.08 |
 | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h | night4_exhaustion_run | 4h | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.b1_break-size-in-ranges_4h (4h) | 0.79 | same period | -0.0003 % (-0.13) | 0.58 |
 | 024-02_fading-volume-downrun-rebound-size.d1_fading-dip-in-uptrend_4h | night4_exhaustion_run | 4h | 024-04_downrun-volume-fade-depth-rebound.d2_dip-rebound-in-uptrend_4h (4h) | 0.86 | same period | +0.0005 % (0.29) | 0.42 |
 | 024-02_fading-volume-downrun-rebound-size.d3_trend-strength-lifts-pullback-rebound.e1_thirty-day-trend-continuation-graded_4h | night4_exhaustion_run | 4h | 022-03_combined-extremes-larger-moves.d1_strong-monthly-rises-continue_1d (1d) | 0.91 | same period | +0.0186 % (2.09) | 0.42 |

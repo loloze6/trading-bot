@@ -10,6 +10,7 @@
 103-03.b2_stretch-age-ten-day-rebound_1d: no effect (fit: adapted) [main: 0.00144825; OLS slope t (day-pooled cases) 0.442536; independent 10-bar cases (days, cases of one day pooled) 92, 10-bar cases (coin-bars) 190, regime days of the book 964]
 105-02.b1_fresh-low-rebound-more-coins_1d: no effect (fit: exact) [main: 0.991727; OLS slope t 0.991727; non-overlapping in-regime samples 538, top third samples 179, middle third samples 179, bottom third samples 180]
 122-01_young-deep-fall-rebound_1d: no effect (fit: exact) [main: 0.00585045; t of the weighted mean, cases clustered by day 0.733412; distinct case days 200, cases 538]
+122-02.d1_concentrated-fall-of-real-size_1d: confirmed (fit: exact) [main: 0.00244892; OLS slope t, day-clustered 2.71931; grid cases in regime 538, grid cases with forecast above 0 251, distinct days of cases with forecast above 0 122, distinct days in sample 200]
 122-02_concentrated-fall-share-rebound_1d: confirmed (fit: exact) [main: 0.00246932; OLS slope t 4.62827; grid cases with a forecast above 0 251, regime grid cases 538]
 122-03_fall-speed-rebound_1d: no effect (fit: exact) [main: 0.957588; day-clustered slope t 0.957588; independent cases (distinct days) 200, cases 538]
 124-01_worst-day-share-rebound_1d: no effect (fit: exact) [main: -0.00104563; OLS slope t -1.15221; independent cases 279]

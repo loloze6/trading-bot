@@ -1,0 +1,1 @@
+122-02.d1_concentrated-fall-of-real-size_1d: confirmed (fit: exact) [main: 0.00258355; OLS slope t, day-clustered 2.65872; grid cases in regime 1016, grid cases with forecast above 0 485, distinct days of cases with forecast above 0 161, distinct days in sample 234]
