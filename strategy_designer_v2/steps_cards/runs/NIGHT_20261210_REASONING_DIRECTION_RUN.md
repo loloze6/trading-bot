@@ -129,5 +129,10 @@ Its two first directions, gap measured by code: H001 **rising calm, short** (24.
 (17.82). **c3** launched on H001 (30 USD, 06:53 Paris), continuing during the day. **c2a stopped** (its strategies
 repeat a held bet; the money goes to the corrected direction).
 
+**c2a final** (stopped 07:00 Paris, 20.38 USD): 16 ideas tested, 4 real and paying, all "heavy volume in rises".
+**Phase D on all four** (branch `night20261210_phase_d`, 3ae4784f538; version v23 built, same 17 strategies): none
+admitted, all by rule 4, related to the held 001-01 (correlation 0.72 to 0.89); the judge: none helps (127-03.e1 the
+near miss: 47.74 % against 46.72 % on all years, but 25.55 % against 26.24 % from 2022).
+
 ## Results
 (the morning report)
