@@ -1,0 +1,1 @@
+122-01_heavy-volume-up-day-continues_1d: confirmed (fit: adapted) [main: 0.0450962; Welch t 4.11445; cases in total 1683, cases in the bottom third 561, cases in the middle third 561, cases in the top third 561]
