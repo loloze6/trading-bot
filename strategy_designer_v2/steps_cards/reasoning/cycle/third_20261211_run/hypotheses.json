@@ -854,13 +854,22 @@
     "gap_points": null,
     "gap_evidence": null,
     "rests_on": "comparison/third_20261211_run/H022.json: Table all, market rising \u00d7 coin falling: holding \u22120.5054 for 11 of 15 members, strategies +0.002 to +0.014, 713 days, 23 episodes. Contrast with market choppy \u00d7 coin falling: holding +1.7747, 569 days, 29 episodes.",
-    "status": "open",
+    "status": "rejected",
     "file": "read_test/third_20261211_run/hypotheses/H023.json",
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H023",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H023",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met. In the cell market rising \u00d7 coin falling, holding is \u22120.5054, or \u221250.5 points, which is at most \u221230 (holds). Episodes are 23, at least 3 (holds). The portfolio is +0.1227, or +12.3 points, outside \u221210 to +10 (fails). The day-clustered test gives t = 0.2435 on 713 days, so p \u2248 0.81, not under 0.05 (fails). In the cell choppy \u00d7 falling, holding is +177.5 points, above 0 (holds). E2 met: p \u2248 0.81 is 0.05 or more. E3 not met: p fails, though the portfolio's +12.3 points is above +10. E4 not met: p fails.\n\nWhat the result shows: over 713 coin-days and 23 episodes, holding falling-labelled coins in a rising market lost 50.5 points chained. The portfolio gained 12.3 points on the same days, 62.8 points above holding. The daily mean difference is +0.00036, with t = 0.24, which is indistinguishable from zero day by day. The chained loss does not show up as a steady daily edge for not holding. The contrast cell, choppy \u00d7 falling, does rebound (holding +177.5 points over 29 episodes), as the statement said. The gap the hypothesis named, a loss no held strategy avoids, is not there as stated: the portfolio already sits above holding, though not significantly.\n\nWhat the result does not show: whether one episode carries the loss (no split by fall), and whether a short beats a random-entry short (no trades exist for it). The result rests on one regime setting, read at the previous close, and on 23 episodes. A short is not tested directly.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   }
 ]

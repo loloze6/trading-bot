@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H023",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the cell market rising × coin falling holds 23 episodes over 713 days, well above the 3 the plan required (P6). Nobody checked whether one episode carries the loss, because there is no split by fall. That check could only undo a support, not this rejection.",
+  "period": "ok: parts 'all', and nothing was chosen. The -30 point threshold and the cells were fixed in the plan before the result was read.",
+  "baseline": "ok: holding the same coins on the same 713 days (P7), with the portfolio set against it: +12.3 against -50.5 points. The random-entry short in if_true was not run, as the reading says. The rejection does not rest on it.",
+  "setting": "ok, with the limit named: one regime setting (P5), as the reading says ('rests on one regime setting'). The daily t of 0.2435 is far from any threshold. A neighbouring setting is unlikely to turn it significant.",
+  "lookahead": "ok: both regimes are read at the previous close. The check parts_sum_vs_book_daily is 0.0.",
+  "frame": "ok: chained returns are on the version's own multipliers, and nothing is rescaled. The day-level difference (+0.00036 per day, t = 0.24) is the frame a short would earn in. With the portfolio near flat, it shows holding's daily mean loss is close to zero. The -50.5 point chain is then mostly compounding over swings, which a short would not collect.",
+  "aspect": "ok: the aspect is market, what the market offers. Holding's return in the cell is that offer. Because the portfolio is roughly flat (+12.3 points), the portfolio-minus-holding difference is mostly minus holding's own daily return. So the test reads the market's offer, not only the portfolio."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep the rejection. Over 23 episodes, holding falling coins in a rising market lost 50.5 points chained, but the daily difference against a near-flat portfolio is +0.00036 per day with t = 0.24 on 713 days. That is no steady daily loss a short could harvest; the chain loss is mostly a compounding effect. No comparison in the vocabulary can isolate this cell by fall, and a random-entry test on held trades would read the strategies, not the market's offer. So no single test would plausibly turn this rejection into a support.",
+ "cost": 0.138675,
+ "model": "claude-opus-5-5",
+ "seconds": 27.8,
+ "fixed": [],
+ "at": "2026-12-11T00:39:03Z"
+}

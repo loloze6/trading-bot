@@ -1,0 +1,54 @@
+{
+  "hypothesis": "H023",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "market_regime.trend",
+      "coin_regime.trend"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell market_regime.trend = rising \u00d7 coin_regime.trend = falling, all of these hold: holding's chained return is at most -30 points; the cell counts at least 3 episodes; the portfolio's chained return is between -10 and +10 points; the difference test (portfolio minus holding, t clustered by day) has p under 0.05. In addition, in the cell market_regime.trend = choppy \u00d7 coin_regime.trend = falling, holding's chained return is above 0 points.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell market_regime.trend = rising \u00d7 coin_regime.trend = falling, at least one of these holds: holding's chained return is above -30 points; the cell counts fewer than 3 episodes; the difference test has p of 0.05 or more.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell market_regime.trend = rising \u00d7 coin_regime.trend = falling, holding's chained return is at most -30 points, the cell counts at least 3 episodes, the difference test has p under 0.05, and the portfolio's chained return is above +10 points (the held strategies already take the move).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E4",
+      "rule": "In the cell market_regime.trend = rising \u00d7 coin_regime.trend = falling, holding's chained return is at most -30 points, the cell counts at least 3 episodes, the difference test has p under 0.05, and the portfolio's chained return is at most +10 points. In addition, either the portfolio's chained return in that cell is below -10 points, or holding's chained return in the cell market_regime.trend = choppy \u00d7 coin_regime.trend = falling is at most 0 points.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative differ on one quantity: what holding the coins earns on the coin-days where the market reads rising and the coin reads falling. This test reads it in points against the portfolio on the same days. Holding at or below -30 points while the portfolio sits near flat is the money a short could take and no held strategy takes. The choppy \u00d7 falling cell is the contrast the statement names, where the same coins should rebound. The test reads existing records only and chooses nothing, so it is the cheapest one that can answer, with a fixed -30 point threshold and the regime read at the previous close. It cannot check two conditions of if_true. First, whether a single episode carries more than half of the loss. Second, whether a short beats a random-entry short, which needs trades the portfolio does not make. If E1 is met, a second comparison should read holding in that cell split by fall to settle the concentration before a pipeline direction (rising, short, price) is written.",
+  "cost": 0.1035,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "65d759ca05db",
+    "seconds": 25.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

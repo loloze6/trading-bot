@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H004.2",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "coin"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the rows where coin_regime = falling agitated, one per coin. First, the holding mean per day, weighted by days across those coin rows, is at or below -0.001. This means a 1-day short entered at the previous close earns at least +0.1 points. Second, the holding mean per day is below 0 in more than half of the coin rows that have at least one episode. Third, the rows hold at least 15 episodes in total.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read the rows where coin_regime = falling agitated. Either the holding mean per day, weighted by days across the coin rows, is at or above 0, or the holding mean per day is below 0 in at most half of the coin rows that have at least one episode.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. This includes a weighted holding mean between -0.001 and 0 with more than half of the coin rows below 0, and fewer than 15 episodes behind the rows.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is what a short earns on falling-agitated coin-days whatever its timing: minus the coin's own held return on the day after a falling-agitated close. H004 could not read it cleanly because its random entries were drawn inside the held shorts' windows and lengths, so they inherited those strategies' timing and drifted out of the state. Here the holding baseline is the coin itself on every falling-agitated day, with the regime read at the previous close. That removes the timing inheritance. Splitting by coin gives independent cases, so the 'more than half' clause is counted on coins rather than on days, and the episode counts are shown. The test reads existing records only and needs no new measure, so it is the cheapest test that settles what H004 left open.",
+  "cost": 0.1138,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "6060dbd0691f",
+    "seconds": 28.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}
