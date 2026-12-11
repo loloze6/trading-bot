@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope t of excess 3-day return on vol_ratio post_pipeline_value",
+    "value": 3.1676454184161456,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.1676454184161456
+    },
+    "threshold": "confirm if t >= 2 (with top-minus-bottom third > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return top third minus bottom third by forecast",
+    "value": 0.02247853829747052,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 1849
+  },
+  "decided_by": "The slope's t is 2 or more and the top-minus-bottom third difference is positive.",
+  "reading": "The situation is rebuilt as close > SMA(20) of closes within each window (the detector's ma20 is not recorded), long side = forecast > 0, and active bars whose SMA(20) cannot be computed (first 19 bars of a window) are left out of the agreement. Cases are grid bars (positions 0,3,6,... of each window) with forecast > 0 and a recorded vol_ratio post_pipeline_value; the coin's mean 3-day return is over all its grid bars in all windows; thirds are floor(n/3) cases at each end sorted by post_pipeline_value; the plan's 100-case minimum gives 'not observable' when unmet.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 5709,
+    "in_regime": 5709,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +1.719 on the check half (2022 onward) against +3.168 on every window",
+    "main": 1.71916475408856,
+    "statistic": 1.71916475408856,
+    "counts": {
+      "independent cases": 943
+    }
+  }
+}
