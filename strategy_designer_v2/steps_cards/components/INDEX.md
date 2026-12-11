@@ -322,3 +322,4 @@ night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndC
 night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261210_c2c_run | 123-01_lower-highs-run-weekly-fall_1d | LowerHighStreakLength | built: UpCloseStreakLengthComponent {"side": "down", "source": "high"}

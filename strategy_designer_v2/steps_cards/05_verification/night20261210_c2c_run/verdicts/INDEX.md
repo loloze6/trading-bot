@@ -2,3 +2,6 @@
 086-01_upper-shadow-further-fall_1d: confirmed (fit: adapted) [main: -0.00146816; OLS slope t -3.10386; non-overlapping cases 809]
 086-02_rejected-rise-share-fall_1d: no effect (fit: adapted) [main: 0.00135945; OLS slope t 2.03322; independent case-days 278, cases (coin-bars) 809]
 122-01_depth-below-mean-weekly-drift_1d: inconclusive (fit: exact) [main: 0.00107804; OLS slope t 1.11135; non-overlapping cases 365]
+122-02_bounce-sold-weekly-fall_1d: inconclusive (fit: exact) [main: -0.00171535; OLS slope t -1.31812; grid cases across coins 195]
+122-03_near-cost-basis-weekly-fall_1d: no effect (fit: exact) [main: -0.00100677; OLS slope t -0.758595; independent cases 265]
+122-04_steep-decline-keeps-falling_1d: no effect (fit: exact) [main: -0.00113701; OLS slope t -1.01107; independent grid cases with a forecast below 0 203, regime grid cases in the regression 365]

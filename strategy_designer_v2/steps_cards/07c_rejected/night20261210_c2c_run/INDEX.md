@@ -2,3 +2,6 @@
 086-01_upper-shadow-further-fall_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 086-02_rejected-rise-share-fall_1d: no ideas: In falling agitated markets the coins tested rebounded over 1 to 10 days whatever share of the day's rise was given back or however long the upper shadow (F1 to F5). The rejected-rise share showed no consistent gradient across the data (F4), and no part of it gave a short-side fall a trader could act on, so the theme's effect is not in the data.
 122-01_depth-below-mean-weekly-drift_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+122-02_bounce-sold-weekly-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+122-03_near-cost-basis-weekly-fall_1d: no ideas: In falling agitated markets the coins recovered over 1 to 14 days, and none of the measured situations points to a further fall (F1, F2, F4, F5). Nearness to cost basis grades the move upward, not downward (F3), so the theme's short-side effect is not in the data.
+122-04_steep-decline-keeps-falling_1d: 1 ideas (2 explorations)

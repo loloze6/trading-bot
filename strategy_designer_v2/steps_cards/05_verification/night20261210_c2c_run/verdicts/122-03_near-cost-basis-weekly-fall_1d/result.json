@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 7-bar forward return minus coin mean 7-bar return, on the forecast",
+    "value": -0.00100676766941849,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.7585946502498897
+    },
+    "threshold": "slope t >= 2 (with check and >= 30 cases) confirms; slope t <= -2 (>= 30 cases) rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual 7-bar move of the cases, short direction, above 0",
+    "value": -0.009428651969819011,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 265
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.759 (below 1), 265 cases (30 needed).",
+  "reading": "Cases are the bars at positions 0, 7, 14, ... of each window with regime_trend falling, regime_agitation agitated, a non-zero forecast and a close 7 bars later in the same window; the coin's mean 7-bar return (also its normal drift for the check) is taken on the same grid over all its windows, and the situation check reads a positive raw vwap_near value as close below the VWAP (recomputed from prices where not recorded).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1884,
+    "in_regime": 1884,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.759 (below 1), 265 cases (30 needed)",
+    "t_in_idea_direction": -0.7585946502498897,
+    "cases": 265
+  }
+}

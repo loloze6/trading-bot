@@ -2,3 +2,6 @@
 086-01_upper-shadow-further-fall_1d: not profitable enough [Sharpe -1.051; Sharpe minus holding's Sharpe -1.879; Calmar -0.547]
 086-02_rejected-rise-share-fall_1d: not profitable enough [Sharpe -1.03; Sharpe minus holding's Sharpe -1.858; Calmar -0.5387]
 122-01_depth-below-mean-weekly-drift_1d: not profitable enough [Sharpe -0.4596; Sharpe minus holding's Sharpe -1.287; Calmar -0.4349]
+122-02_bounce-sold-weekly-fall_1d: not profitable enough [Sharpe -0.4353; Sharpe minus holding's Sharpe -1.263; Calmar -0.3932]
+122-03_near-cost-basis-weekly-fall_1d: not profitable enough [Sharpe -0.492; Sharpe minus holding's Sharpe -1.32; Calmar -0.3892]
+122-04_steep-decline-keeps-falling_1d: not profitable enough [Sharpe -0.8976; Sharpe minus holding's Sharpe -1.725; Calmar -0.4548]

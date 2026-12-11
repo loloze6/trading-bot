@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 7-bar forward return minus normal drift on |forecast|",
+    "value": -0.0017153542905245195,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.318123996550113
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and supporting check > 0; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "|forecast|-weighted mean short-side excess return, -(fwd - drift)",
+    "value": -0.006697150449928056,
+    "passed": false
+  },
+  "counts": {
+    "grid cases across coins": 195
+  },
+  "decided_by": "The slope's t lies between -2 and +2, which the plan calls inconclusive.",
+  "reading": "Cases are grid bars (positions 0,7,14,... of each window) with forecast < 0, regime_trend 'falling' and regime_agitation 'agitated' and a 7-bar forward return inside the window; each coin's drift is its mean 7-bar return on the same grid over all its windows; the slope t is the OLS t (slope/stderr).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1360,
+    "in_regime": 1360,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.318 (not below 1), 195 cases (30 needed)",
+    "t_in_idea_direction": 1.318123996550113,
+    "cases": 195
+  }
+}
