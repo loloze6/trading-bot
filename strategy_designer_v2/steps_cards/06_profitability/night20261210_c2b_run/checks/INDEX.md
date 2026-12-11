@@ -7,5 +7,6 @@
 105-02.b1_fresh-low-rebound-more-coins_1d: not profitable enough [Sharpe 0.3707; Sharpe minus holding's Sharpe -0.1518; Calmar 0.2006]
 122-01_young-deep-fall-rebound_1d: not profitable enough [Sharpe 0.6437; Sharpe minus holding's Sharpe 0.1212; Calmar 0.5945]
 122-02_concentrated-fall-share-rebound_1d: not profitable enough [Sharpe 0.853; Sharpe minus holding's Sharpe 0.3305; Calmar 0.7297]
+122-03_fall-speed-rebound_1d: not profitable enough [Sharpe 0.6437; Sharpe minus holding's Sharpe 0.1212; Calmar 0.5945]
 124-01_worst-day-share-rebound_1d: not profitable enough [Sharpe 0.2718; Sharpe minus holding's Sharpe -0.2507; Calmar 0.09075]
 124-02_two-worst-days-share-rebound_1d: not profitable enough [Sharpe 0.3052; Sharpe minus holding's Sharpe -0.2173; Calmar 0.1205]

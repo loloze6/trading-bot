@@ -7,5 +7,6 @@
 105-02.b1_fresh-low-rebound-more-coins_1d: no effect (fit: exact) [main: 0.991727; OLS slope t 0.991727; non-overlapping in-regime samples 538, top third samples 179, middle third samples 179, bottom third samples 180]
 122-01_young-deep-fall-rebound_1d: no effect (fit: exact) [main: 0.00585045; t of the weighted mean, cases clustered by day 0.733412; distinct case days 200, cases 538]
 122-02_concentrated-fall-share-rebound_1d: confirmed (fit: exact) [main: 0.00246932; OLS slope t 4.62827; grid cases with a forecast above 0 251, regime grid cases 538]
+122-03_fall-speed-rebound_1d: no effect (fit: exact) [main: 0.957588; day-clustered slope t 0.957588; independent cases (distinct days) 200, cases 538]
 124-01_worst-day-share-rebound_1d: no effect (fit: exact) [main: -0.00104563; OLS slope t -1.15221; independent cases 279]
 124-02_two-worst-days-share-rebound_1d: no effect (fit: exact) [main: -0.000963639; OLS slope t -1.0528; cases with forecast > 0 on the grid 279, regime bars with forecast 0 on the grid 259]

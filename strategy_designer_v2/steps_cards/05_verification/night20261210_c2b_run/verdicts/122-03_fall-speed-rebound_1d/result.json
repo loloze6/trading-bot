@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 5-day excess return on forecast (deviations summed per day)",
+    "value": 0.9575878697384951,
+    "statistic": {
+      "name": "day-clustered slope t",
+      "value": 0.9575878697384951
+    },
+    "threshold": "confirm t >= 2 with top-third mean excess > 0; reject t <= -2; at least 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-day return of top-third forecast cases above 0",
+    "value": 0.005483922971709515,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (distinct days)": 200,
+    "cases": 538
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.958 (below 1), 200 cases (30 needed).",
+  "reading": "Situation = raw leg_speed value > 0 (a leg below its 90-day closing high, fallback recomputed from closes where unrecorded) with forecast > 0, regime left to the regime columns; cases = grid bars (positions 0,5,10,... per window) with regime_trend 'falling', regime_agitation 'agitated' and forecast > 0 and a full 5-bar return in the window; coin mean = mean of its grid 5-bar returns over all windows; slope t uses a day-clustered sandwich error with G/(G-1) correction; top third = cases with forecast at or above the 2/3 quantile of the cases' forecasts; the plan's 60-distinct-day minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2790,
+    "in_regime": 2790,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.958 (below 1), 200 cases (30 needed)",
+    "t_in_idea_direction": 0.9575878697384951,
+    "cases": 200
+  }
+}

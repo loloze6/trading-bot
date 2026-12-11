@@ -7,5 +7,6 @@
 105-02.b1_fresh-low-rebound-more-coins_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 122-01_young-deep-fall-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 122-02_concentrated-fall-share-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+122-03_fall-speed-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 124-01_worst-day-share-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 124-02_two-worst-days-share-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
