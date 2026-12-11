@@ -1,0 +1,28 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "coin_regime",
+      "year"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses (rejected): in the readings coin_regime = rising calm, holding's chained return is above 0 and at least two thirds of the strategies with such days are below holding with sign-test p under 0.05 in at most half of the years that have rising-calm days, or in no year from 2022 on.",
+    "Confirms (supported): in coin_regime = rising calm, holding is above 0 and at least two thirds of the strategies are below holding with p under 0.05 in more than half of the years with rising-calm days, including at least two years from 2022 on.",
+    "Open: any other result."
+  ],
+  "hypothesis": "H001.2",
+  "redo_of": "H001",
+  "cost": 0.0
+}

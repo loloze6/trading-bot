@@ -1,0 +1,58 @@
+{
+ "hypothesis": "H001.2",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the verdict passes by one year (6 of 11 rising-calm years against a bar of 5.5). The 15 strategies trade only 6 coins (H001's reading), so the 15-of-15 sign counts are not 15 independent cases (P6). Each year holds 2 to 6 episodes, and after 2022 only 2023 carries a large gap (-2.56 to -2.69). The 2024 gap is about -0.12.",
+  "period": "ok: the plan fixed its thresholds before the reading, and nothing was selected on the years judged. The read is on parts 'all', with no choose/judge split.",
+  "baseline": "at risk: holding is the only baseline, and it is the bound of a fully exposed long. The verdict is never compared with the other regimes, where the same pattern appears. Falling calm has 6 of 11 years with holding above 0 and at least 2/3 of strategies below it at p under 0.05 (2016, 2017, 2020, 2021, 2023, 2024). Choppy calm has 6 of 11 (2016, 2017, 2020, 2023, 2024, 2025). Rising calm also has 6 of 11. So the 'gap' marks years when holding rose, not the rising-calm box (P7).",
+  "setting": "ok: the result is read at one rule (2/3 below, p<0.05, more than half the years). It hinges on the year count, not on a tunable setting.",
+  "lookahead": "ok: coin_regime is labelled at the previous close.",
+  "frame": "at risk: the strategies' measure is their return in the portfolio at their own weights. Holding is the coin at full exposure. A near-zero strategy (e.g. 077-01.b1 at 0.0 in every rising-calm year) falls 'below holding' whenever holding is positive, so the gap's size reflects exposure, not a missed opportunity. The if_true condition on net long exposure was never measured.",
+  "aspect": "at risk: the hypothesis blames regime, saying the rising-calm box is where holding compounds. In 5 of 11 years holding lost on rising-calm days (-0.08 to -0.54), and falling calm and choppy calm show the same 6-of-11 pattern. The result supports a market reading (the held strategies stay flat in up years), not a regime gap (P8)."
+ },
+ "principles": [
+  {
+   "principle": "P8",
+   "why": "The rising-calm label does not mark days where holding pays: holding lost in 2018, 2019, 2022, 2025 and 2026. Falling calm meets the same 6-of-11 rule, so the box does not carry the gap."
+  },
+  {
+   "principle": "P6",
+   "why": "The verdict rests on a one-year margin, measured over 15 strategies on 6 coins and 2 to 6 episodes per year. A finer count of cases (windows) could tip it."
+  },
+  {
+   "principle": "P7",
+   "why": "The verdict was never compared with the regime-free alternative. The same strategies fall below holding in every regime whenever holding rises."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "coin_regime",
+    "window"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses (rejected): in coin_regime = rising calm, the windows where holding's return is above 0 and at least two thirds of the strategies are below holding with sign-test p under 0.05 number at most half of the windows with rising-calm days. Or that share is not higher than the same share in falling calm and in choppy calm.",
+   "Confirms (supported): in coin_regime = rising calm, such windows are more than half of the windows with rising-calm days. That share is higher than in every other coin_regime, and at least two such windows fall from 2022 on.",
+   "Open: any other result."
+  ]
+ },
+ "why": "Reopen. The supported verdict passes its rule by one year. The same rule passes just as well in falling calm and choppy calm, so the result does not show that the rising-calm box carries the gap (P8, aspect). A split by window, read across all regimes, counts more cases (P6). It would plausibly show rising calm is not distinct, or that holding pays there in at most half of the windows, and so reverse the verdict.",
+ "cost": 1.365446,
+ "model": "claude-opus-5-5",
+ "seconds": 32.2,
+ "fixed": [],
+ "at": "2026-12-11T00:48:09Z"
+}

@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H005.3",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "fall",
+      "coin"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cells fall = 1 and coin = FIL, coin = DOT, coin = SHIB and coin = GRT, the baseline's chained return (the coin held, same days) is below 0% in all four cells, and is -10% or lower in at least 3 of the four. Also, among all coin cells of fall = 1 with at least one day, at least 75% (rounded up) have a baseline chained return below 0%.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cells fall = 1 and coin = FIL, coin = DOT, coin = SHIB and coin = GRT, the baseline's chained return is 0% or higher in 2 or more of the four cells.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. This covers three cases: (a) exactly 1 of the four named coin cells in fall = 1 has a baseline chained return of 0% or higher; (b) all four are below 0% but fewer than 3 are at -10% or lower; (c) the four named cells meet E1 but fewer than 75% of all coin cells of fall = 1 are below 0%.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The earlier tests read regime-labelled baskets: falling-labelled coins in H005 and years in H005.2. Neither read the statement's own prediction, which is whether each named alt fell when held across fall 1 and so whether a short of it would have paid. This test splits fall 1 coin by coin against holding. A negative holding return is a short's gain before costs, so `if_true` (all four fall, deeply) and `if_false` (two or more do not) predict different signs in the named cells. Because FIL, DOT, SHIB and GRT were chosen after the fact by their share of losses, E1 also asks that the decline was broad across all coins, so a counterweight did not depend on that hindsight. The tool splits by fall rank, not by the 4 regime episodes inside fall 1, so each coin over the whole fall is the case read here. A per-episode reading of a built short strategy belongs to the pipeline that would follow a supported verdict.",
+  "cost": 0.115,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "4843a0ea6dbc",
+    "seconds": 25.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

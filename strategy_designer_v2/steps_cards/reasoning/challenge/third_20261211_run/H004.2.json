@@ -1,0 +1,26 @@
+{
+ "hypothesis": "H004.2",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: 24 coins, 181 episodes and 5,483 coin-days carry the result, well over the 15-episode floor. The coins share calendar periods, as the reading says, so they are not fully independent. Even so, the sign is not close: 15 of 24 coins rose the next day, including BTC (+0.0044), ETH (+0.0035) and SOL (+0.0058).",
+  "period": "ok: parts 'all', and no threshold or coin was chosen on the judged years. The newer coins' falling-agitated days sit in their early years. But the old large caps (BTC, ETH, LTC, XRP, BCH) all have a positive next-day holding mean, so an old-coin filter would strengthen the rejection, not reverse it.",
+  "baseline": "ok: the measure is the holding baseline itself, the coin held on every falling-agitated day (P7). That is exactly what a timing-free short is set against. The day-weighted mean is +0.00176, against the -0.001 needed. The held strategies' own measure sits near 0 on every row.",
+  "setting": "at risk: only one horizon was measured, the next day. The statement names 1 to 5 days. H004's random entries earned +0.934 per trade at 3 to 5 bars (80 trades, 60 clusters), so a longer hold could differ (P5). But the only multi-day comparison the vocabulary offers is random_entry by bars_held. That test was already run in H004 and found confounded by inherited timing. The reading carries the horizon question to new hypotheses (H016, H024, H025).",
+  "lookahead": "ok: coin_regime is read at the previous close, and the holding return is the next day's. 16,172 coin-days without a regime are left out, not guessed.",
+  "frame": "ok: the measure is an unscaled per-day holding mean at market level. No sizing is involved, and none is needed for a question about what the market offered.",
+  "aspect": "ok: the portfolio-aspect claim needs the falling coin to offer a short capture. The holding baseline shows the market did not offer one at 1 day (+0.00176 for the coin, so a short loses). The held strategies barely trade this state either way, so there is no missed side to fill there."
+ },
+ "principles": [
+  {
+   "principle": "P5",
+   "why": "The rejection rests on one horizon (1 day) while the statement names 1 to 5 days. No new comparison in the vocabulary can read a timing-free 2-to-5-day short, so this is a known limit, not a reopen."
+  }
+ ],
+ "redo": null,
+ "why": "Keep. Two outcomes are far from the support threshold: the day-weighted next-day holding mean on falling-agitated coin-days is +0.00176 against the -0.001 needed, and only 9 of 24 coins fell. The large old coins that would matter most all rose. The one live doubt is the single 1-day horizon (P5). The only multi-day test in the vocabulary, random_entry by bars_held, is H004's, already run and confounded, so no new test could plausibly reverse this rejection.",
+ "cost": 2.882512,
+ "model": "claude-opus-5-5",
+ "seconds": 35.2,
+ "fixed": [],
+ "at": "2026-12-11T00:41:03Z"
+}

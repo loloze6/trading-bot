@@ -1,0 +1,58 @@
+{
+  "hypothesis": "H024",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "coin"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": {
+      "choose": [
+        "2022-06-16",
+        "2024-08-31"
+      ],
+      "judge": [
+        "2024-09-01",
+        "2026-11-26"
+      ]
+    },
+    "period_split": "2022-06-16",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Use the falling-agitated cells of the coin_regime split for the nine alts AVAX, DOT, FIL, GRT, INJ, LDO, NEAR, SHIB and ALGO. Read the holding baseline's mean and weight it by the days shown in each cell. The supported result needs both of these: (a) the day-weighted holding mean is at or below -0.001 in the choose part (2022-06-16 to 2024-08-31) and also in the judge part (2024-09-01 to 2026-11-26); (b) in the judge part, at least 8 of the 9 alts have a negative holding mean, which gives a two-sided sign test p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Use the same nine falling-agitated alt cells in the judge part (2024-09-01 to 2026-11-26). The rejected result needs either of these: the day-weighted holding mean is above -0.001, or at most 4 of the 9 alts have a negative holding mean.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any other result. Examples: the judge-part day-weighted mean is at or below -0.001 with 5 to 7 of 9 alts negative; or the judge part meets E1 but the choose-part day-weighted mean is above -0.001.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The alternative explains the alt group's falling-agitated drift by listing dates. So the whole test is held to the years when all nine alts are listed: it starts 2022-06-16, NEAR's first day. Within those years the drift must appear in each calendar half, which here are the choose and judge parts, so the result cannot rest on one stretch. The coins, not the days, are the independent cases for the sign count, and the episode counts in each cell show whether a coin's mean rests on one fall (P6). It reads only the coins' prices against holding, so it is the cheapest test. The rebound of the large caps can be read in the same table, but it is not needed to decide: the hypothesis's short capture lives on the alt group alone.",
+  "cost": 0.1047,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "23dd19b5c7c8",
+    "seconds": 27.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

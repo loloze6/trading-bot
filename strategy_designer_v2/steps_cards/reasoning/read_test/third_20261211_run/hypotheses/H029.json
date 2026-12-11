@@ -1,0 +1,14 @@
+{
+ "id": "H029",
+ "parent": "H001",
+ "aspect": "regime",
+ "statement": "Research should look for a low-turnover long strategy that stays exposed on a coin labelled rising calm at the previous close only while the whole market's trend also reads rising (theory: calm coin uptrends compound when the broad market lifts them, and fade into losses when it does not). It would read the coin's trend and agitation plus the market-wide trend and breadth. It would strengthen the portfolio by taking the gap all 15 held strategies leave in rising-calm days of up years, while avoiding the down years where holding those days lost.",
+ "if_true": "On rising-calm coin-days with a rising market label at the previous close, the new strategy's chained return beats a random-entry long of the same exposure and stays positive in more than half of the years with such days, including at least two from 2022 on. On rising-calm days with a non-rising market label, holding's chained return is at or below 0 in most years.",
+ "if_false": "The market filter does not separate the years. Holding still loses on rising-calm days under a rising market label in about as many years as without the filter (5 of 11), or the strategy does not beat a random entry.",
+ "test_kind": "pipeline",
+ "rests_on": "comparison/third_20261211_run/H001.2.json: Table all, tests, coin_regime = rising calm. Strategies sit below holding, 14 or 15 of 15 with p < 0.001, in 2016, 2017, 2020, 2021, 2023 and 2024, where holding is +0.12 to +4.51. Strategies sit above holding, 14 or 15 of 15, in 2018, 2019, 2022, 2025 and 2026, where holding is -0.08 to -0.54.",
+ "source": "reading",
+ "status": "open",
+ "gap_points": 258.0,
+ "gap_evidence": "Table all, rows coin_regime = rising calm, year 2023: difference against holding is -2.56 to -2.69 for 14 of 15 members, for example 031-01.g1 at -2.576, so about 258 points. This is the largest gap from 2022 on. The 2024 gap is only about 12 points (-0.12), and the 2017 gap is about 451 points (-4.51)."
+}

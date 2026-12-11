@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H026",
+  "kind": "untestable",
+  "request": {
+    "kind": "macro and other markets",
+    "coins": "the 24 coins of the live portfolio (trading-bot/portfolios/v8_24coins), the nine alts and the other 15: each coin's daily close and its regime at the previous close, readable by a strategy on another coin at the same bar",
+    "from": "2016-01-01",
+    "to": "2026-11-26",
+    "why": "It would test whether, on dates where at least one alt and at least one other coin are labelled falling agitated, the next-day return of the alts minus that of the other coins is at or below -0.001 in both the choose part (to 2021-12-31) and the judge part. It would also test whether that spread is negative in more than half of the separate stretches of such dates. A relative idea built on it reads the other coins at the same time. The catalogue marks this kind as not read by the workflow: one symbol per backtest, and an idea is about one coin."
+  },
+  "expected": [],
+  "why": "The quantity that separates if_true from if_false is the alt-minus-others next-day spread on shared falling-agitated dates, measured per part and counted per episode. A comparison cannot hold it. Its subjects are the portfolio, the held strategies or their trades, not coin groups, and its lists have no alt-versus-others group split and no filter for dates where both groups share a regime. A test that needs a split or filter outside those lists is not a comparison. A pipeline cannot test it either. The engine runs one coin per backtest, so an idea cannot read the other coins at the same time, and a single-coin short of alts after agitated falls would be a different, direction-dependent idea, not the relative one claimed. So no weaker test is put in its place, and the request asks for cross-coin information to be made readable, from 2016 so that the choose part is covered.",
+  "cost": 0.0761,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "832d9be18491",
+    "seconds": 14.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

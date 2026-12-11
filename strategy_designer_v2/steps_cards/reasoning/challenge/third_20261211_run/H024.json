@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H024",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the cases are counted, not days. Judge part: 9 alts, 33 episodes, 1,046 days, 8 of 9 negative (p = 0.039). Choose part: 8 alts (NEAR has no cell), 17 episodes, 573 days. Two limits remain. Each coin has 1 to 5 episodes, and the reading says the judge drift may be one common market fall (2025-07 to 2026-05). In the choose part, LDO's single 122-day episode gives -0.381 of the -0.322 sum (P6). Both limits weaken a support, and the verdict is already open.",
+  "period": "ok: the choose and judge dates were fixed in the plan before the test ran. One limit: the nine alts were picked from H004.2, which covered both halves (1,693 days). That selection would push the result toward support, and support was still not reached.",
+  "baseline": "ok: the measure is the holding mean of the same coins on the same days. The large caps are also shown as a contrast: the reading gives the 15 other coins at +0.00314 and +0.00263 against the alts at -0.00056 and -0.00180.",
+  "setting": "ok: there is one threshold (-0.001) and one split date, but both halves sit far from it. The judge mean is -0.00180 and the choose mean is -0.00056, so a nearby setting would not flip either half.",
+  "lookahead": "ok: coin_regime is read at the previous close, and the next-day holding return comes after it.",
+  "frame": "not applicable: the claim is the market's raw next-day drift, not a sized portfolio return. No size or worst fall is read.",
+  "aspect": "ok: the aspect is market, and the test reads only the coins' prices against holding. The reading notes that the held strategies' measure is near zero in every alt cell, so this tests the market only, not a capture."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "The plan required the drift in each half. The judge half meets it (-0.00180, 8 of 9 alts negative), but the choose half fails (-0.00056 over 573 days). This is the plan's own example of E3, so open is the right verdict. My recomputation matches the reading's numbers, except that 5 of 8 alts are negative in the choose part, not 4; this does not change the outcome. No new comparison on these records could change the choose half's level. Whether the judge drift is one market fall is a new question (H026), not a challenge of this verdict.",
+ "cost": 0.677366,
+ "model": "claude-opus-5-5",
+ "seconds": 26.6,
+ "fixed": [],
+ "at": "2026-12-11T00:42:48Z"
+}

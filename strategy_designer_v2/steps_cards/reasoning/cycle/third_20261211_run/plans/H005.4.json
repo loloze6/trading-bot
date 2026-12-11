@@ -1,0 +1,28 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "window",
+      "market_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses: among the windows that have a market_regime.trend = falling cell, fewer than two thirds have a holding return below 0% in that cell that is also lower than the same window's rising cell. The decline read at the previous close does not recur as a short opportunity, and the verdict becomes open or rejected.",
+    "Confirms: at least two thirds of the windows with a falling cell have a holding return below 0% that is lower than the same window's rising cell, with a sign test p under 0.05.",
+    "Open: two thirds or more of those windows meet the rule, but the sign test p is 0.05 or higher."
+  ],
+  "hypothesis": "H005.4",
+  "redo_of": "H005.3",
+  "cost": 0.0
+}

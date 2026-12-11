@@ -1,0 +1,28 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "coin_regime",
+      "window"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses (rejected): in coin_regime = rising calm, the windows where holding's return is above 0 and at least two thirds of the strategies are below holding with sign-test p under 0.05 number at most half of the windows with rising-calm days. Or that share is not higher than the same share in falling calm and in choppy calm.",
+    "Confirms (supported): in coin_regime = rising calm, such windows are more than half of the windows with rising-calm days. That share is higher than in every other coin_regime, and at least two such windows fall from 2022 on.",
+    "Open: any other result."
+  ],
+  "hypothesis": "H001.3",
+  "redo_of": "H001.2",
+  "cost": 0.0
+}

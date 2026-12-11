@@ -1,0 +1,28 @@
+{
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "year",
+      "coin_regime"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    "Reverses: in fewer than two thirds of the years with a falling coin_regime cell, the holding return of the falling cell is below 0% and lower than the same year's rising cell. The short gap is then not recurrent, and the verdict becomes open or rejected.",
+    "Confirms: in at least two thirds of the years with a falling cell, the falling cell's holding return is below 0% and lower than the rising cell's, with the sign test p under 0.05.",
+    "Open: two thirds or more of the years meet the rule, but the sign test p is 0.05 or higher."
+  ],
+  "hypothesis": "H005.2",
+  "redo_of": "H005",
+  "cost": 0.0
+}

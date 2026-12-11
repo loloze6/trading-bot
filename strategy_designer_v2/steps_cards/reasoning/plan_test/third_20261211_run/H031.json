@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H031",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "market_regime.trend"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In cell (coin_regime = rising agitated, market_regime.trend = falling): holding's next-day mean <= -0.0005 with at least 5 episodes. AND in cell (coin_regime = rising agitated, market_regime.trend = rising): holding's next-day mean >= 0 with at least 5 episodes. AND the held strategies' mean lies within [-0.0002, +0.0002] in both of those cells.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In cell (coin_regime = rising agitated, market_regime.trend = falling): holding's next-day mean > -0.0005, OR fewer than 5 episodes. OR in cell (coin_regime = rising agitated, market_regime.trend = rising): holding's next-day mean < 0, which means the sign does not differ from the falling cell.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. This covers two cases: the (rising agitated, market rising) cell has fewer than 5 episodes while every condition of E2 fails, or the held strategies' mean lies outside [-0.0002, +0.0002] in either cell while every condition of E2 fails.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis rests on one quantity: holding's next-day mean on old coins whose own label is rising agitated, and whether its sign changes with the market's trend label. Splitting by the coin's full label and by market_regime.trend at the previous close puts that number in named cells, and the episode counts sit beside it. Using the strategies as the subject with a holding baseline puts both numbers in the same table: the gap (holding's drift) and the check that the held strategies do not already take it (inside \u00b10.0002). This is the cheapest test because it reads existing prices and records, and the thresholds are fixed by the hypothesis, not chosen here. The choppy market cell is shown but not ruled on, because if_true and if_false do not name it.",
+  "cost": 0.0887,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "20a688a63e20",
+    "seconds": 19.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

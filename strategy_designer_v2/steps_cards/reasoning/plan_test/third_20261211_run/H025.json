@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H025",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "period"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": "2021-07-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell coin_regime = falling agitated, the baseline (holding) minus the strategies' mean daily return is at least +0.10 points per day in BOTH period cells (before 2021-07-01 and from 2021-07-01). In each of those two cells, more than half of the strategies are lower than holding, with a sign_across p value under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell coin_regime = falling agitated, the baseline (holding) minus the strategies' mean daily return is under +0.10 points per day in at least one of the two period cells (before or from 2021-07-01). Or, in at least one of those two cells, half or fewer of the strategies are lower than holding.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell coin_regime = falling agitated, the difference is at least +0.10 points per day in both period cells and more than half of the strategies are lower than holding in both. But the sign_across p value is 0.05 or above in at least one period cell.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis turns on one quantity: on old coins' own falling-agitated days, read at the previous close, does the next-day long (holding) beat the held strategies by at least 0.1 points per day? It must also hold across strategies and in both calendar halves. The alternative says the edge sits in one half, and the period split is there to test exactly that. Splitting by coin_regime and period and reading holding against the strategies in that cell, member by member, separates the two at no cost from existing records. 'Large caps' is not a dimension in the comparison's lists, so the old-coin filter is its nearest available stand-in. The episode counts shown per cell flag a rebound that rests on a few falls. If the gap is confirmed, the next step is a pipeline direction in the box 'falling agitated, long', reading price.",
+  "cost": 0.0827,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "73b4396ec2a4",
+    "seconds": 17.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -64,5 +64,13 @@ Not launched: H010 (choppy agitated long, no tested parent; a box the research a
 for the layer:** it does not read what the research already tried per box (the analysis's `direction.json`: tried,
 confirmed, paying per kind), so it can point to boxes long tried without success.
 
+## Phase B: result (campaign ended 01:5x Paris)
+31 turns, 100 step calls, 32.00 USD (stopped on its 30 USD budget). **5 research directions**: H007 (volume confirms
+rises, from the diagnosis), H010 (choppy agitated long, from the diagnosis), H015 (from H003, supported), H016 (from
+H004, supported), H033 (falling calm short: slow market drifts down continue, from H005, supported). Outcome 1 (at least
+3) met. **Defect found:** every direction says "size not measured": read_test writes no gap in points, so the ranking
+falls back to the hypothesis id; the launches above were chosen by evidence (a supported parent) and the box history,
+not by the ranking. H033 not launched (the night's budget). Report: `reasoning/cycle/third_20261211_run/report.md`.
+
 ## Results
 (the morning report)

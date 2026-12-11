@@ -1,0 +1,60 @@
+{
+ "hypothesis": "H005.3",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: one fall carries the whole support. The 23 of 24 coins that fell in fall 1 are not 23 cases, because they share one market move over the same 296 days. The if_true prediction of 3 of 4 episodes was never read; the reading says so ('The 3-of-4-episodes prediction in if_true is untested'). Falls 2 to 5 last 2 to 7 days each, so they say nothing about drawn-out declines. One episode is one case (P6).",
+  "period": "at risk: the fall was chosen as the deepest one, from its peak and trough, and is judged on those same days. The four coins were picked by their share of the losses in that fall. The broad 23/24 check removes the coin hindsight, but not the hindsight on which period was chosen.",
+  "baseline": "ok: each coin is set against holding it on the same days. FIL -72.0%, DOT -75.0%, SHIB -65.6% and GRT -79.6% held, while the portfolio's per-coin returns ran from -2.1% to +0.8%. The limit is that a holding loss is not a short's return: costs, funding and the compounding path are not counted, as the reading says.",
+  "setting": "at risk: one definition of falls (peak-to-trough rank) is read, with no band. The earlier tests that used labels gave mixed answers. In H005.2 only 6 of 11 years had a falling cell that lost (P5).",
+  "lookahead": "at risk: the split 'fall' uses peak and trough dates, which are known only after the fact. A short held 'over fall 1' therefore enters at the peak with hindsight. The direction, 'short alts in drawn-out alt declines', needs a decline that can be recognised at the previous close. Nothing in H005.3 reads such a decline. In H005, the coin label at the previous close lost +127.8% for a short outside the falls.",
+  "frame": "at risk: the support rests on holding returns, not on a counterweight's effect on the portfolio's return at the accepted fall (P3, P4). A short sized to the same reference swing is not measured. This limit holds for any comparison, so it alone would not reopen the verdict.",
+  "aspect": "ok: the aspect is portfolio, a missing counterweight in its falls. The portfolio beat holding in 23 of 24 coin cells 'but took no gain from the fall', and the market offered a large fall. Both levels are read, though on one case only."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The support for a direction about 'such falls' rests on fall 1 alone, one case of 296 days; falls 2 to 5 are 2 to 7 days and do not count as drawn-out declines."
+  },
+  {
+   "principle": "P8",
+   "why": "The decline is identified from its own peak and trough after the fact, and H005 and H005.2 showed that labels known at the previous close do not separate losing periods recurrently (5 of 11 years falling-labelled coins gained)."
+  },
+  {
+   "principle": "P9",
+   "why": "The assumption that a drawn-out alt decline is recognisable and recurrent, which the direction acts on, is untested; only one hindsight-dated fall was read."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "window",
+    "market_regime"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "sign_across",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses: among the windows that have a market_regime.trend = falling cell, fewer than two thirds have a holding return below 0% in that cell that is also lower than the same window's rising cell. The decline read at the previous close does not recur as a short opportunity, and the verdict becomes open or rejected.",
+   "Confirms: at least two thirds of the windows with a falling cell have a holding return below 0% that is lower than the same window's rising cell, with a sign test p under 0.05.",
+   "Open: two thirds or more of those windows meet the rule, but the sign test p is 0.05 or higher."
+  ]
+ },
+ "why": "The supported verdict would send research toward short-alt strategies. It rests on one fall, the deepest one, whose peak-to-trough span is dated with hindsight: one case (P6), with nothing a strategy could know at the previous close (lookahead). H005.2 already found coin-level falling labels lost in only 6 of 11 years. A window-by-window reading of the market-wide falling label against holding, a test not yet run, could plausibly show that the opportunity does not recur, and that would reverse the verdict.",
+ "cost": 0.214747,
+ "model": "claude-opus-5-5",
+ "seconds": 29.8,
+ "fixed": [
+  "redo.spec.split: 'market_regime.trend' read as 'market_regime'"
+ ],
+ "at": "2026-12-11T00:49:43Z"
+}

@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H027",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the rejection does not rest on one case. It rests on the 2021-2024 choppy agitated cell, where holding rose: +0.00035011 over 342 days and 16 episodes (P6). The four cells hold 14, 16, 10 and 12 episodes, and all 15 held strategies were read in each. The episode signs are missing, but the cell mean alone already fails the size rule.",
+  "period": "ok: the two states were named on these same years in H025. That bias favours a support, not a rejection. The cells failed even on years where they were chosen.",
+  "baseline": "ok: holding on the same old coins and the same days is set against every member. The reading checked the other members' baseline rows (369/309 days and 399/309 days); the first half is -0.0000038 and +0.000254, both above -0.0005.",
+  "setting": "ok: one threshold (-0.05 points/day) and one split date (2024-03-14), both fixed by the hypothesis's own if_true before the test ran. The first half misses by a margin (-0.030 points/day). One of its two cells has the opposite sign (+0.035), so no nearby threshold makes 'agitated but not falling' negative in both halves on both cells.",
+  "lookahead": "ok: coin_regime is read at the previous close, and the choose/judge parts are fixed dates.",
+  "frame": "ok: the measure is the strategies' mean per day on the version's own multipliers, against holding's raw mean, with no rescaling. The claim is about the market's drift, so holding's mean is the deciding number.",
+  "aspect": "ok: the aspect is market, and holding's next-day drift per coin state is market-level evidence. The strategies near 0 (largest +0.0143 points/day) only confirm the portfolio does not take this move. They do not decide the drift."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The pre-set rule E2 is met. In 2021-2024 the day-weighted holding mean over the two states is -0.030 points/day, above -0.05, and choppy agitated was positive (+0.035 over 16 episodes). So the 'since mid-2021' drift sits in 2024-2026 alone, and none of the differences is significant (largest t=1.47). The one sub-case that stays negative in both halves, rising agitated (-0.085 then -0.153 points/day), is a different question for a new hypothesis, not a challenge to this one.",
+ "cost": 0.323131,
+ "model": "claude-opus-5-5",
+ "seconds": 19.4,
+ "fixed": [],
+ "at": "2026-12-11T00:46:54Z"
+}

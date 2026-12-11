@@ -1,0 +1,14 @@
+{
+ "id": "H032",
+ "parent": "H031",
+ "aspect": "regime",
+ "statement": "Research should look for a short strategy on old coins whose own label reads rising agitated at the previous close, taken only while the whole market's trend label reads falling (theory: agitated rises of single coins against a falling market are squeezes or bounces that fade the next day), reading the coin's trend and agitation plus the market-wide trend label, because holding falls there while all 15 held strategies sit flat, so a strategy that takes this drift would add a short source of return the portfolio lacks.",
+ "if_true": "A strategy built from this brief, tested on old coins, earns a positive next-day mean on (rising agitated, market falling) days, net of costs, against a random-entry short. The positive mean is spread over at least 5 of the 13-14 episodes rather than one, and the strategy is admitted by the workflow's test and judge.",
+ "if_false": "The built strategy's net mean in that box is at or below a random-entry short, or its gain comes from one or two episodes, or it fails the workflow's test.",
+ "test_kind": "pipeline",
+ "rests_on": "comparison/third_20261211_run/H031.json: Table all, coin_regime = rising agitated, market_regime.trend = falling: holding baseline -0.00309963 (14 episodes, 249 days), members' measures between -0.00000139 and +0.00002193. Test row difference +0.00298919, t = 1.19, 249 clusters. Contrast cell market_regime.trend = rising: baseline +0.00341225, 26 episodes.",
+ "source": "reading",
+ "status": "open",
+ "gap_points": 0.3,
+ "gap_evidence": "Table all, tests row (rising agitated, falling): difference +0.00298919 per day (members minus holding), which is about 0.30 points per day over 249 days. This is a daily mean, not a chained return."
+}

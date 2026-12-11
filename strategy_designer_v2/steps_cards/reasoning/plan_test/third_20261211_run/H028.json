@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H028",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "year"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "from"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": "2021-07-01",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Cell coin_regime = rising agitated. In every year cell from 2021 (from 2021-07-01) to 2026, all three hold: (a) the holding baseline's mean is at or below -0.05 points/day; (b) at least 5 episodes lie behind the cell; (c) the mean of every held strategy is inside -0.02 to +0.02 points/day.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Cell coin_regime = rising agitated. In at least one year cell from 2021 (from 2021-07-01) to 2026, the holding baseline's mean is above -0.05 points/day.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Cell coin_regime = rising agitated. The holding baseline's mean is at or below -0.05 points/day in every year cell from 2021 to 2026, and at least one of these is also true: (a) some year cell has fewer than 5 episodes behind it; (b) some held strategy's mean in some year cell is outside -0.02 to +0.02 points/day.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: holding's next-day mean on old coins in their own rising-agitated state, year by year from 2021-07. If_true says it is at or below -0.05 in every year. If_false says at least one year breaks this, or the result rests on a few episodes. The year split together with the episode counts tests exactly that, and the strategies' means in the same cells show whether a held strategy already takes the move. The existing records hold all of these numbers, so no backtest is needed. The per-episode sign share named in if_true is not a comparison measure, so the episode floor in E1 and E3 stands in for it. Nothing is chosen inside this test, but the cell was found by the parent on these same years. If E1 is met, an out-of-sample check on old coins before 2021-07 (period filter `before`) would be needed before a research direction is built on it (P9).",
+  "cost": 0.0934,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "d82afea0bea4",
+    "seconds": 21.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

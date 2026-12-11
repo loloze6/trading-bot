@@ -1,0 +1,58 @@
+{
+  "hypothesis": "H027",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "period"
+    ],
+    "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": {
+      "choose": [
+        "2021-07-01",
+        "2024-03-13"
+      ],
+      "judge": [
+        "2024-03-14",
+        "2026-11-26"
+      ]
+    },
+    "period_split": "2024-03-14",
+    "test": "difference",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Holding's mean daily return is at or below -0.05 points/day in both halves. The first half is the cells (coin_regime = rising agitated, period = before) and (coin_regime = choppy agitated, period = before), on the choose part. The second half is the same two regimes with period = from, on the judge part. Each half's mean is the day-weighted mean of its two cells, using the day counts shown. Each of the four cells rests on at least 10 episodes. In every one of the four cells the held strategies' mean is between -0.02 and +0.02 points/day.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Holding's day-weighted mean over the rising agitated and choppy agitated cells is above -0.05 points/day in at least one half (period = before on the choose part, or period = from on the judge part).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Holding's day-weighted mean over the rising agitated and choppy agitated cells is at or below -0.05 points/day in both halves. At least one of the four cells rests on fewer than 10 episodes, or the held strategies' mean lies outside [-0.02, +0.02] points/day in at least one of the four cells.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the two readings is holding's mean next-day drift on old coins at the previous close in the rising-agitated and choppy-agitated states, read separately in each half of the period from 2021-07-01. If the hypothesis holds, the drift is at or below -0.05 in both halves. If it fails, one half carries the drift, which is the one-stretch explanation; the episode counts per cell flag a mean resting on a few falls (P6). The strategies' own mean in the same cells checks that no held strategy already takes this move, so the gap is real, and the holding baseline puts the gap in points of return so it can rank the direction. The result's tables show episode counts but not each episode's sign, so the 'negative in more than half of the episodes' part is guarded only through the 10-episode floor. The cell was named on these same years, so if E1 is met, the pipeline run that follows must judge the fade-the-agitation short on years it did not choose on.",
+  "cost": 0.111,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "e8a6123d3851",
+    "seconds": 31.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

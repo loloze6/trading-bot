@@ -1,0 +1,56 @@
+{
+ "hypothesis": "H031",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the cell (rising agitated, market falling) holds 249 days in 13-14 episodes. The parent H028 shows that 2022 alone had a holding mean of -0.024841 on 3 episodes (t=2.58). In 2023 (+0.000249) and 2024 (+0.001723) the sign was positive. The result gives no split by year inside the cell, so the cell's -0.00309963 may rest on the 2022 fall's few episodes (P6).",
+  "period": "at risk: H031 was written after reading H028's per-year means on these same years. The test then used parts = all and filter period = all, so the box is judged on the years it was drawn from. The reading itself says 'The H028 years overlap these days'.",
+  "baseline": "ok: holding (same old coins, same days) is set against the 15 held strategies. In the falling cell the strategies lie between -0.00000139 and +0.00002193 against holding's -0.00309963, so the gap is measured. Other coin labels under a falling market serve as a check on 'not the coin label alone': falling agitated under a falling market is +0.000525 for holding.",
+  "setting": "at risk: one regime-label setting and a next-day horizon only, as the reading says (P5). No comparison value varies the label setting, so this limit cannot be settled here and does not drive the redo.",
+  "lookahead": "ok: coin_regime and market_regime.trend are read at the previous close and the drift is the next day's. 16172 coin-days carry no label and fall in 'unknown'.",
+  "frame": "ok: the claim is a market drift (holding's next-day mean) and its non-capture by held strategies. It is not a portfolio return at the accepted fall, so no rescaling is involved.",
+  "aspect": "ok: regime. The statement names a box (coin label crossed with market label), and the result is read in exactly those cells."
+ },
+ "principles": [
+  {
+   "principle": "P6",
+   "why": "The falling-market cell's 13-14 episodes may be carried by the 2022 fall, which H028 shows at -0.024841 on 3 episodes. One fall then makes the direction, and dropping those years would show it."
+  },
+  {
+   "principle": "P9",
+   "why": "The box was drawn from H028's per-year means and judged on the same years. Its sign under a falling market has not been tested on years that did not suggest it."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "mean",
+   "split": [
+    "coin_regime",
+    "market_regime"
+   ],
+   "filter": {
+    "coins": "old",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "period_split": "2023-01-01",
+   "test": "difference",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses (rejected): in cell (rising agitated, market falling) from 2023-01-01, holding's mean > -0.0005, or fewer than 5 episodes; or in cell (rising agitated, market rising) holding's mean < 0.",
+   "Confirms (supported): in cell (rising agitated, market falling) from 2023-01-01, holding's mean <= -0.0005 on at least 5 episodes, and in cell (rising agitated, market rising) holding's mean >= 0 on at least 5 episodes, with all held strategies within [-0.0002, +0.0002] in both cells."
+  ]
+ },
+ "why": "Reopen, because the support may rest on one fall. The falling-market cell (-0.00309963, 13-14 episodes) was drawn from H028's years, where 2022 alone gave -0.024841 on 3 episodes, and it was judged on those same years (period, P6, P9). Rerunning the same comparison from 2023-01-01, without the 2021-2022 falls, would plausibly push the cell above -0.0005 or under 5 episodes, which would reverse the verdict.",
+ "cost": 0.484192,
+ "model": "claude-opus-5-5",
+ "seconds": 32.5,
+ "fixed": [
+  "redo.spec.split: 'market_regime.trend' read as 'market_regime'"
+ ],
+ "at": "2026-12-11T00:52:22Z"
+}

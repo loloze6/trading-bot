@@ -17,31 +17,7 @@
     ],
     "status": "open",
     "file": "diagnosis/third_20261211_run/hypotheses/H001.json",
-    "redo": {
-      "kind": "comparison",
-      "spec": {
-        "subject": "strategies",
-        "portfolio": null,
-        "measure": "return",
-        "split": [
-          "coin_regime",
-          "year"
-        ],
-        "filter": {
-          "coins": "all",
-          "sides": "all"
-        },
-        "baseline": "holding",
-        "parts": "all",
-        "test": "sign_across",
-        "seed": 0
-      },
-      "expected": [
-        "Reverses (rejected): in the readings coin_regime = rising calm, holding's chained return is above 0 and at least two thirds of the strategies with such days are below holding with sign-test p under 0.05 in at most half of the years that have rising-calm days, or in no year from 2022 on.",
-        "Confirms (supported): in coin_regime = rising calm, holding is above 0 and at least two thirds of the strategies are below holding with p under 0.05 in more than half of the years with rising-calm days, including at least two years from 2022 on.",
-        "Open: any other result."
-      ]
-    },
+    "redo": null,
     "request": null,
     "direction": null,
     "tests": [
@@ -52,9 +28,25 @@
         "outcome_met": "E1",
         "reading": "E1 met: in rising calm, holding's chained return is above 0 on every coin (lowest 6.82, highest 51.80). 15 of 15 strategies are below holding, and 15 \u2265 10 (two thirds of 15). Sign test p = 6.1e-05 < 0.05. E2 not met: holding is above 0 and 15 is more than half of 15. E3 not met, since E1 is met. What the result shows: on their coin's rising-calm days (1,550 to 1,739 days, 36 to 41 episodes per strategy), the held strategies earn between -0.014 and 0.28 chained, while holding earns 6.82 to 51.80. The difference runs from -6.82 to -51.80; the mean over the 15 is -34.79. The same 15-of-15 shortfall appears in rising agitated and choppy agitated. In falling calm, falling agitated and choppy calm, most strategies are above holding because holding loses there. What it does not show: the 15 strategies trade only 6 coins (6 distinct holding values), and 7 strategies share one coin at 35.24, so the cases independent by coin are 6, not 15. Chained returns over scattered days compound large numbers, and the early years may weigh heavily. No period split was run. The if_true condition on exposure (the portfolio's net long below half) was not measured. Holding is the bound of a fully exposed long; no random-entry long or low-turnover rule was tested, so how much a real strategy could keep, after its exits and fees, is untested. 16,172 coin-days have no regime label.",
         "decision": "reopen"
+      },
+      {
+        "test": "H001.2",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "2",
+        "reading": "Outcome 1 (Reverses): not met. It needs the qualifying years to be at most half of the 11 rising-calm years (2016-2026), or none from 2022 on. 6 years qualify, and 6 > 5.5. Two of them are from 2022 on (2023, 2024).\nOutcome 2 (Confirms): met. In the rising-calm rows, holding is above 0, the share of strategies below holding is at least 2/3, and p < 0.05 in 6 of 11 years:\n- 2016: 15/15 below, holding 0.85, p 6.1e-05\n- 2017: 14/15 below, holding 4.51, p 0.00098\n- 2020: 15/15 below, holding 2.23\n- 2021: 15/15 below, holding 0.22\n- 2023: 15/15 below, holding 2.58\n- 2024: 15/15 below, holding 0.12\n6 > 5.5, and 2 of these years are from 2022 on.\nOutcome 3 (Open): not met, since outcome 2 is met.\n\nWhat it shows: in those 6 years, all 15 held strategies earned close to zero on rising-calm coin-days while holding gained. The gap per strategy was about 0.12 to 4.5 per year. Each year holds 2 to 6 episodes.\n\nWhat it does not show: the margin is one year. In the other 5 years (2018, 2019, 2022, 2025, 2026), holding lost on rising-calm days (-0.08 to -0.54) and 14 or 15 of 15 strategies beat it. The rising-calm label alone does not mark days where staying long pays (P8). The result gives no pooled return, no random-entry baseline and no measure of exposure. The years after 2022 carry only one sizeable gap: 2023, at -2.56 to -2.69 per strategy. The 2024 gap is about -0.12.",
+        "decision": "reopen"
+      },
+      {
+        "test": "H001.3",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "1",
+        "reading": "Outcome 1 (reverses): met. Rising calm has 28 windows with rising-calm days. Qualifying windows need holding above 0, at least 2/3 of members below holding, and p under 0.05. Fourteen qualify: w1, w2, w3, w4, w6, w14, w15, w16, w22, w23, w24, w25, w27, w29. The share is 14/28 = 0.50, which is at most half, so the first clause holds. The alternative clause also holds: falling calm has 14/27 = 0.519, higher than rising calm. Choppy calm has 12/30 = 0.40; w32 fails on p = 0.118.\nOutcome 2 (confirms): not met. It needs more than half (0.50 is not), and a share higher than every other regime (falling calm is higher).\nOutcome 3: not met, because outcome 1 is met.\nWhat the result shows: in rising calm, all 15 members end within about \u00b10.06 of zero per window, while holding swings from -0.52 (w19) to +1.68 (w6). The members trail holding in the 14 windows where holding rose and beat it in the other 14, each time by 13 to 15 of 15 members. The same split by holding's sign appears in falling calm, choppy calm and the agitated labels. The shortfall follows the window's direction, not the rising-calm label: that label at the previous close does not mark a box where holding reliably rises.\nWhat it does not show: the window-to-year mapping, so the 2022-on condition cannot be checked. It also cannot say whether a strategy with long exposure would keep holding's gains net of its losses. Holding is only one baseline. Each window holds 1 to 3 episodes, and the windows overlap the same years that built the hypothesis.",
+        "decision": null
       }
     ],
-    "next_test": "H001.2",
+    "next_test": "H001.3",
     "next_kind": "comparison"
   },
   {
@@ -140,7 +132,7 @@
       "gap_by_coin_regime_and_side: falling calm short measure 0.1626 (the short side does earn in calm falls)",
       "market_portfolio: down portfolio 0.0002955 per day"
     ],
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/third_20261211_run/hypotheses/H004.json",
     "redo": null,
     "request": null,
@@ -153,10 +145,18 @@
         "outcome_met": "E3",
         "reading": "Cell means are trade-weighted over the member rows; each recomputed difference matches the tests table. E1 not met. Random-entry mean per trade, falling agitated: 1 bar 65.41/682 = +0.096; 2 bars \u22123.47/111 = \u22120.031; 3-5 bars 74.75/80 = +0.934. Only one cell is \u2265 +0.1 (the 1-bar cell is 0.004 short), and the 2-bar cell is below 0. Differences \u22121.21, \u22121.25 and \u22125.16 are all below 0. Episodes are well over 15 (281+68+60 clusters). E2 not met: only one cell (2 bars) is \u2264 0, and the rule needs two. E3 is met as the residual, so the verdict is open.\n\nWhat the result shows: a random short held 1 to 5 days on falling-agitated coin-days earns about zero per trade at 1 to 2 days and +0.93 at 3 to 5 days (80 trades, 60 clusters). The held shorts lose against random in all three cells (t \u22123.8, \u22121.5, \u22125.6). The 3-5-day loss sits mostly in member 032: 75 trades, 45 episodes, \u22124.45 against +0.98. At 6 or more days, random earns +3.38 (208 trades, 114 clusters) and the held shorts earn the same (difference \u22120.05).\n\nWhat it does not show: the clause 'more than half of the 28 episodes' is not counted. Random entries are drawn inside the held shorts' windows, so they inherit those strategies' timing and may fall outside the falling-agitated state. The holding length is the held trade's own, not chosen. The 6+ cell is 89% one member (186 of 208 trades). 298 trades have no price bar.",
         "decision": "keep"
+      },
+      {
+        "test": "H004.2",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met. The day-weighted holding mean on falling-agitated coin rows is +0.00176 per day (net 9.657 over 5,483 days, one row per coin taking the coin's widest coverage), which is not at or below -0.001. Only 9 of 24 coins have a negative holding mean, which is not more than half. There are 181 episodes, so that condition holds. E2 met: the weighted holding mean is above 0, and 9 of 24 coins with episodes are below 0, which is at most half. Either clause is enough. E3 not met.\n\nWhat the result shows: a short opened at the previous close on a falling-agitated day loses about 0.18 points per day on average. Across 24 coins, 181 episodes and 5,483 coin-days, the coin rose on the next day in 15 coins. These were the large caps: BTC +0.0044, ETH +0.0035, SOL +0.0058, LINK +0.0051, UNI +0.0055. The 9 coins that kept falling are smaller or newer alts: AVAX, DOT, FIL, GRT, INJ, LDO, NEAR, SHIB, ALGO. Their day-weighted mean is -0.00156 over 1,693 days. The held strategies' measure sits near 0 on every row, so they barely trade this state either way.\n\nWhat it does not show: only the 1-day horizon was measured, not 2 to 5 days (H016 points there). No statistical test was run. Per-coin coverage differs, and the newer coins' falling-agitated days come mostly from their early years, so the coin split may reflect the period rather than the coin. The rows share calendar periods, so coins are not fully independent cases.",
+        "decision": "keep"
       }
     ],
-    "next_test": "H004.2",
-    "next_kind": "comparison"
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H005",
@@ -174,33 +174,9 @@
       "falls_by_strategy: fall 1 001-01.a1.c1 losses 0.2452 vs positions 0.1203, 018-05.b1 0.2248 vs 0.1502",
       "falls_by_strategy: fall 1 depth 0.1724, 296 days, not recovered"
     ],
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/third_20261211_run/hypotheses/H005.json",
-    "redo": {
-      "kind": "comparison",
-      "spec": {
-        "subject": "portfolio",
-        "portfolio": null,
-        "measure": "return",
-        "split": [
-          "year",
-          "coin_regime"
-        ],
-        "filter": {
-          "coins": "all",
-          "sides": "all"
-        },
-        "baseline": "holding",
-        "parts": "all",
-        "test": "sign_across",
-        "seed": 0
-      },
-      "expected": [
-        "Reverses: in fewer than two thirds of the years with a falling coin_regime cell, the holding return of the falling cell is below 0% and lower than the same year's rising cell. The short gap is then not recurrent, and the verdict becomes open or rejected.",
-        "Confirms: in at least two thirds of the years with a falling cell, the falling cell's holding return is below 0% and lower than the rising cell's, with the sign test p under 0.05.",
-        "Open: two thirds or more of the years meet the rule, but the sign test p is 0.05 or higher."
-      ]
-    },
+    "redo": null,
     "request": null,
     "direction": null,
     "tests": [
@@ -211,10 +187,34 @@
         "outcome_met": "E1",
         "reading": "E1 met. In the cell fall 1 \u00d7 falling, holding's chained return is -0.6570, which is -65.7%. That is at or below -10%, so a short of those coins earns at least +10 points. It is also lower than the fall 1 \u00d7 rising holding return of -0.2926 (-0.6570 < -0.2926). E2 not met: -65.7% is not 0% or higher. E3 not met: the return is not between 0% and -10%, and it is lower than the rising cell.\n\nWhat the result shows: in fall 1 (2025-07-22 to 2026-05-17, depth 17.2%, not recovered), the coins whose own trend read falling at the previous close lost 65.7% held equal-weight. This covers 296 days in 4 episodes. The portfolio lost 5.7% on those days (difference +0.600 against holding), so it was not short enough to profit there. The coin selection used only the previous close, not the four coins picked after the fact.\n\nWhat it does not show: fall 1 is one case. Fall 2's falling cell (-33.3%) has 1 episode of 4 days. Falls 3 to 5 have no falling cell at all. The coin's falling label barely separates coins inside fall 1: the choppy cell lost 59.1% and the rising cell 29.3%. Outside the falls, holding falling-labelled coins earned +127.8% over 2,308 days and 31 episodes, so a short on the label alone would have lost there. The test reads no costs, no short fills and no other setting. 16,172 coin-days carry no regime label.",
         "decision": "reopen"
+      },
+      {
+        "test": "H005.2",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "1",
+        "reading": "Outcome 1 is met. All 11 years (2016-2026) have a falling cell. A year meets the rule if a falling cell's holding return is below 0% and lower than that year's rising cells. Read generously (any falling cell qualifies), 6 of 11 years meet it: 2018 (falling calm -0.669 vs rising -0.119/-0.330), 2019, 2022 (falling calm -0.724), 2024 (falling agitated -0.150), 2025 (falling calm -0.515) and 2026. 6/11 = 0.55, under 2/3. Five years fail because their falling cells gained under holding: 2016 +0.338, 2017 +0.344, 2020 (+0.420, +1.577), 2021 (+0.411, +0.330), 2023 (+0.875, +0.536). Matching falling and rising cells by agitation gives fewer: calm 5/11, agitated 3/9. Outcome 2 is not met: the share is under 2/3, and every sign-test p is 1.0 because each cell holds one member. Outcome 3 is not met: the share is under 2/3. The plan writes the verdict for outcome 1 as 'open or rejected'. It is open here because this test never measured the statement's own prediction: shorts of FIL, DOT, SHIB and GRT over fall 1's 4 episodes. What the result shows: falling-labelled coins lost under holding mainly in falling-market years (2018, 2022, 2025, 2026). In rising years they gained, by up to 158 points (2020 falling calm). There the portfolio stayed near flat, between -0.009 and +0.147. What it does not show: alts versus large caps, fall 1 by episode, or a market-wide decline label. Each cell is one portfolio. Years mix several episodes, and the episode counts per cell are small (1 to 7).",
+        "decision": "keep"
+      },
+      {
+        "test": "H005.3",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 met. Holding in fall 1 (296 days, 4 episodes): FIL -72.0%, DOT -75.0%, SHIB -65.6%, GRT -79.6%. All four are below 0%, and all 4 are at -10% or lower (rule asks for 3 or more). Of the 24 coin cells in fall 1, 23 are below 0%; only TRX is above, at +12.5%. That is 23/24 = 96%, against the 18 of 24 the rule needs (75%, rounded up). E2 not met: 0 of the four named cells are at 0% or higher, and the rule needs 2. E3 not met, because E1 is met.\n\nWhat it shows: across fall 1, every named alt lost 66 to 80% when held, so a short of them gained before costs. The decline was broad, so this does not rest on the coins picked after the fact. The portfolio's own per-coin return stayed small and mostly negative, from -2.1% (FIL) to +0.8% (ETH). It beat holding in 23 of 24 cells but took no gain from the fall. The large caps fell less than most alts: BTC -38.5%, ETH -43.8%.\n\nWhat it does not show: this is one fall, read as one case over its whole span, not episode by episode. The 3-of-4-episodes prediction in if_true is untested. Holding's loss is not a short's return: compounding path, costs and funding are not counted. The fall was chosen as the deepest, and its end is not known. Falls 2 to 5 are each 2 to 7 days, so they say nothing about drawn-out declines. No built short strategy was tested.",
+        "decision": "reopen"
+      },
+      {
+        "test": "H005.4",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "1",
+        "reading": "Outcome 1 is met. 18 windows have a falling cell. A window counts when its falling cell's holding return is below 0 and below the same window's rising cell. Only w26 qualifies: \u22120.057 < 0 and < 0.010, so 1 of 18. Even if the 7 windows with a below-zero falling cell but no rising cell were counted, the share is 8 of 18 = 0.44, under 2/3. Outcome 2 is not met: 0.44 < 0.67. Outcome 3 is not met for the same reason. The plan gives 'open or rejected' for outcome 1, and its meaning is that the decline does not recur as a short opportunity, so the statement does not hold: rejected.\n\nWhat the result shows: across 23 falling-labelled cells (one portfolio member), holding lost in only 9. In all 9 the portfolio beat holding, by +0.07 to +0.53. In the other 14, holding gained, and the portfolio trailed holding in 12. Market-wide falling labels were followed more often by rises than by further falls.\n\nThe split by spell length is clearer. All 5 falling-calm cells of 84 days or more lost under holding (w9 \u22120.478, w12 \u22120.284, w19 \u22120.143, w31 \u22120.238, w32 \u22120.053). Of 8 shorter falling-calm cells, 6 gained.\n\nWhat it does not show: there is no coin split, so alts (FIL, DOT, SHIB, GRT) and fall 1's own episodes are untested. Every per-cell p is 1.0 (one member) and no pooled sign test is given. Spell length is read after the fact, not at the previous close. Each cell is one setting of the labels.",
+        "decision": "keep"
       }
     ],
-    "next_test": "H005.2",
-    "next_kind": "comparison"
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H006",
@@ -867,6 +867,313 @@
         "outcome_met": "E2",
         "reading": "E1 not met. In the cell market rising \u00d7 coin falling, holding is \u22120.5054, or \u221250.5 points, which is at most \u221230 (holds). Episodes are 23, at least 3 (holds). The portfolio is +0.1227, or +12.3 points, outside \u221210 to +10 (fails). The day-clustered test gives t = 0.2435 on 713 days, so p \u2248 0.81, not under 0.05 (fails). In the cell choppy \u00d7 falling, holding is +177.5 points, above 0 (holds). E2 met: p \u2248 0.81 is 0.05 or more. E3 not met: p fails, though the portfolio's +12.3 points is above +10. E4 not met: p fails.\n\nWhat the result shows: over 713 coin-days and 23 episodes, holding falling-labelled coins in a rising market lost 50.5 points chained. The portfolio gained 12.3 points on the same days, 62.8 points above holding. The daily mean difference is +0.00036, with t = 0.24, which is indistinguishable from zero day by day. The chained loss does not show up as a steady daily edge for not holding. The contrast cell, choppy \u00d7 falling, does rebound (holding +177.5 points over 29 episodes), as the statement said. The gap the hypothesis named, a loss no held strategy avoids, is not there as stated: the portfolio already sits above holding, though not significantly.\n\nWhat the result does not show: whether one episode carries the loss (no split by fall), and whether a short beats a random-entry short (no trades exist for it). The result rests on one regime setting, read at the previous close, and on 23 episodes. A short is not tested directly.",
         "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H024",
+    "parent": "H004",
+    "aspect": "market",
+    "statement": "On falling-agitated days the next-day drift splits by coin group: newer and smaller alts keep falling while large caps rebound, so the short capture H004 sought may exist only on the alt group, where a new short strategy could add a side the portfolio does not profit from.",
+    "if_true": "On falling-agitated days of the newer and smaller alts (AVAX, DOT, FIL, GRT, INJ, LDO, NEAR, SHIB, ALGO), the day-weighted holding mean is at or below -0.001 in each calendar half and in more than half of their episodes. This would also hold when the comparison is restricted to the years when both groups were listed.",
+    "if_false": "Restricted to common years, the alt group's falling-agitated holding mean is above -0.001, or it is negative in at most half of its episodes. That would mean the split comes from listing dates and not from the coin group.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H004.2.json: Table all, coin_regime = falling agitated. Baselines are negative for the 9 alts (day-weighted -0.00156 over 1,693 days: AVAX -0.0031, DOT -0.0024, LDO -0.0021, SHIB -0.0023) and positive for the 15 other coins (BTC +0.0044, ETH +0.0035, SOL +0.0058).",
+    "status": "open",
+    "file": "read_test/third_20261211_run/hypotheses/H024.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [
+      {
+        "test": "H024",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met. (b) holds: in the judge part 8 of 9 alts have a negative holding mean (FIL +0.00101 is the exception); a two-sided sign test gives p = 20/512 = 0.039. (a) holds in the judge part: \u03a3(days\u00d7baseline) = -1.8826 over 1,046 days, a mean of -0.00180, which is at or below -0.001. (a) fails in the choose part: -0.3216 over 573 days, a mean of -0.00056, which is above -0.001. NEAR has no falling-agitated cell in the choose part. E2 not met: the judge mean of -0.00180 is not above -0.001, and 8 negative alts is more than 4. E3 met: the judge part meets E1 but the choose-part mean is above -0.001, which is the plan's own example of E3.\n\nWhat the result shows: the alts' next-day drift on falling-agitated days was negative in 2024-09 to 2026-11 (33 episodes, 1,046 days, 8 of 9 coins). In 2022-06 to 2024-08 it was weak and split: 4 of 8 alts were negative, over 17 episodes. LDO's single episode of 122 days carries most of that half's negative sum. The 15 other coins drifted up in both halves (+0.00314 and +0.00263 day-weighted).\n\nWhat it does not show: whether the judge-half drift comes from the 2025-07 to 2026-05 market fall rather than from the coin group. The sign test is on coins, but each coin has 1 to 5 episodes. The held strategies' measure is near zero in every alt cell, so this tests the market only, not a capture.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": "H024.2",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H025",
+    "parent": "H004",
+    "aspect": "regime",
+    "statement": "On large-cap coins a falling-agitated label at the previous close is followed by a next-day rise that holding takes and the portfolio does not, so a new coin-level rebound long in that box could take money the portfolio leaves.",
+    "if_true": "On the large caps' falling-agitated days, a long entered at the previous close earns at least +0.1 points per day more than the held strategies (which sit near 0). This holds in more than half of those coins' episodes and in both calendar halves.",
+    "if_false": "The large-cap rebound is carried by a few episodes or one period: the long earns under +0.1 points per day in more than half of the episodes, or in one calendar half.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H004.2.json: Table all, coin_regime = falling agitated. The 15 coins with positive baseline have a day-weighted holding mean of +0.0032 over 3,790 days. Differences against holding run from -0.0009 (BCH) to -0.0058 (SOL), with held-strategy measures near 0 on every row.",
+    "status": "rejected",
+    "file": "read_test/third_20261211_run/hypotheses/H025.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [
+      {
+        "test": "H025",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met. Falling agitated, before: holding minus the strategies' mean is 0.00207, or +0.21 points/day (\u22650.10, holds); 15 of 15 lower, p=6.1e-05. From 2021-07-01: holding minus the mean is 0.000448, or +0.045 points/day (<0.10, fails). E2 met: in the from cell the difference is under +0.10 points/day; the largest single member is +0.058. E3 not met: it needs \u22650.10 in both cells.\n\nWhat the result shows: on old coins, all 15 held strategies sit near 0 on falling-agitated days in both halves, and holding beats every one of them (15 of 15, p=6.1e-05 in each half). The size of that gap does not hold up. Before mid-2021 it is +0.21 points/day (225\u2013284 days, 8\u201311 episodes). After, it is +0.045 points/day (868\u2013876 days, 18 episodes). The rebound the hypothesis named is mostly in the early half, which is the alternative the plan set out to catch.\n\nWhat the result does not show: old coins stand in for large caps, and they are not the same set. Only 8\u201311 episodes carry the early edge. Costs are not in the holding baseline. Other numbers outside the rule show the same drop in every state: holding's lead shrinks after mid-2021. On rising-agitated and choppy-agitated days, holding turns negative after mid-2021 (\u22120.12 and \u22120.14 points/day), so all 15 strategies beat it there.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H026",
+    "parent": "H024",
+    "aspect": "ideas",
+    "statement": "On falling-agitated days the next-day drift of the alt group stays below that of the other coins in both calendar halves, so a relative idea (alts weak against the rest of the market after agitated falls) could be a source of return the research has not proposed, one that does not depend on the market's overall direction the way the single-coin shorts the portfolio holds do.",
+    "if_true": "On dates where at least one of the nine alts and at least one of the other 15 coins is labelled falling agitated, the next-day holding return of the alts minus that of the other coins, averaged over days, is at or below -0.001 in both the choose and judge parts. It is also negative in more than half of the episodes, counted as separate stretches of such dates.",
+    "if_false": "On the shared dates, the alt-minus-others spread is above -0.001 in either part, or it is negative in at most half of the episodes. That would mean the gap between the groups comes from different calendar dates, not from the same falls.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H024.json: This result, falling-agitated cells, holding baseline, day-weighted. Alts: choose -0.00056 (573 days), judge -0.00180 (1,046 days). The 15 other coins: choose +0.00314 (1,370 days, 11 of 15 positive), judge +0.00263 (1,307 days, 13 of 14 positive). The spread is -0.0037 in the choose part and -0.0044 in the judge part, but the groups' days are not matched by date.",
+    "status": "untestable",
+    "file": "read_test/third_20261211_run/hypotheses/H026.json",
+    "redo": null,
+    "request": {
+      "kind": "macro and other markets",
+      "coins": "the 24 coins of the live portfolio (trading-bot/portfolios/v8_24coins), the nine alts and the other 15: each coin's daily close and its regime at the previous close, readable by a strategy on another coin at the same bar",
+      "from": "2016-01-01",
+      "to": "2026-11-26",
+      "why": "It would test whether, on dates where at least one alt and at least one other coin are labelled falling agitated, the next-day return of the alts minus that of the other coins is at or below -0.001 in both the choose part (to 2021-12-31) and the judge part. It would also test whether that spread is negative in more than half of the separate stretches of such dates. A relative idea built on it reads the other coins at the same time. The catalogue marks this kind as not read by the workflow: one symbol per backtest, and an idea is about one coin."
+    },
+    "direction": null,
+    "tests": [
+      {
+        "test": "H026",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H027",
+    "parent": "H025",
+    "aspect": "market",
+    "statement": "Since mid-2021, on old coins labelled agitated but not falling (rising agitated or choppy agitated) at the previous close, the next day's drift has been negative while every held strategy sits near flat, so the market may offer a fade-the-agitation short there that no held strategy takes.",
+    "if_true": "Splitting the from-2021-07-01 period into two halves, holding's mean daily return on old coins' rising-agitated and choppy-agitated days is at or below \u22120.05 points/day in both sub-halves, and negative in more than half of those cells' episodes; the held strategies stay near 0 there.",
+    "if_false": "Holding's mean on those days is above \u22120.05 points/day in one sub-half, or negative in half or fewer of the episodes, so the negative drift rests on a few falls or one stretch of time.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H025.json: Table all, period = from: rising agitated baseline \u22120.00120346 (836 days, 23 episodes) against member measures \u22120.0000028 to +0.0000566, 15 of 15 above holding, p=6.1e-05; choppy agitated baseline \u22120.00135985 (858 days, 28 episodes), 15 of 15 above holding, p=6.1e-05. In the before period both states show holding strongly positive (+0.00495 and +0.00879), so the effect is confined to the recent half and needs its own split.",
+    "status": "rejected",
+    "file": "read_test/third_20261211_run/hypotheses/H027.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [
+      {
+        "test": "H027",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "Units: 1 point = 0.01, so -0.05 points/day = -0.0005. E1 not met: the first half's day-weighted holding mean is (401\u00d7-0.00084665 + 342\u00d70.00035011)/743 = -0.000296, which is -0.030 points/day, above -0.05. The other baseline rows give -0.0000038 (369/309 days) and +0.000254 (399/309 days), also above. The second half meets its condition: (435\u00d7-0.00153238 + 516\u00d7-0.00249319)/951 = -0.00205, or -0.205 points/day. Episodes are 14, 16, 10 and 12. Every member lies inside \u00b10.02 points/day, the largest being +0.0143. E2 met: the first half is above -0.05. E3 not met: it needs both halves at or below -0.05.\n\nWhat the result shows: the negative drift holds in 2024-2026 but not in 2021-2024. In 2021-2024, choppy agitated days rose under holding (+0.035 points/day, 342 days, 16 episodes). Rising agitated days fell in both halves: -0.085 points/day (401 days, 14 episodes) and -0.153 points/day (435 days, 10 episodes). All 15 held strategies stay near 0 in both states.\n\nWhat it does not show: no state's difference against holding is significant. The largest is choppy agitated 2024-2026, t=1.47 over 516 day-clusters. The tables give no sign per episode, so the 'more than half of episodes negative' part is untested. Both cells were named on these same years. Holding's sign moves between halves in most states; for example, choppy calm goes from -0.028 to +0.305 points/day. This fits time-varying drift more than a stable effect.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H028",
+    "parent": "H027",
+    "aspect": "market",
+    "statement": "On old coins labelled rising agitated at the previous close, the next-day drift has been negative in both halves since mid-2021 while all held strategies sit near flat, so the market may offer a short against agitated rises (as distinct from agitated chop) that no held strategy takes.",
+    "if_true": "On old coins' rising-agitated days, holding's mean is at or below -0.05 points/day in each year from 2021-07 taken separately. In each half, more than half of the episodes have a negative mean next-day return. The held strategies stay inside \u00b10.02 points/day.",
+    "if_false": "Holding's mean on rising-agitated days is above -0.05 points/day in at least one year, or half or fewer of the episodes are negative. The two-half result would then rest on a few episodes.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H027.json: Table choose, coin_regime = rising agitated, period = before: baseline -0.00084665 (401 days, 14 episodes), member measures -0.0000009 to +0.00014283. Table judge, coin_regime = rising agitated, period = from: baseline -0.00153238 (435 days, 10 episodes), members -0.0000297 to +0.0000173. Against these, choppy agitated before is +0.00035011 (342 days, 16 episodes), the cell that broke the pooled rule. Test differences: rising agitated before +0.00087942 (t=0.417), from +0.00152496 (t=0.787).",
+    "status": "rejected",
+    "file": "read_test/third_20261211_run/hypotheses/H028.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [
+      {
+        "test": "H028",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met: (a) fails in 2023 and 2024. Taking 1 point as 0.01, the threshold of -0.05 points/day is -0.0005. Holding's mean in the rising-agitated cell was 2021 -0.002689, 2022 -0.024841, 2023 +0.000249, 2024 +0.001723, 2025 -0.002868 and 2026 -0.006276. (b) also fails: the cells hold 3, 3, 7, 4, 4 and 2 episodes, under the floor of 5 in five years. (c) holds: the widest member mean is +0.000165, from 001-01.a1.c1 in 2024, inside \u00b10.0002. E2 met: holding's mean is above -0.0005 in 2023 (+0.000249 on 13 of 15 rows) and in 2024 (+0.001466 to +0.001723 on every row). If -0.05 were read as a raw return, every year would be above it, so E2 holds either way. E3 not met: it needs every year at or below the threshold. What the result shows: the negative next-day drift in rising-agitated days is not steady. Over 836 days and 23 episodes, 4 years are negative (12 episodes, 322 days) and 2 years are positive (11 episodes, 514 days). The 2022 cell carries most of the pooled negative mean: -0.0248 on 26 days and 3 episodes, the only year with |t| above 2 (t=2.58). The 15 held strategies stay flat in every year. What it does not show: the cell was found by the parent test on these same years. No year has 5 or more episodes except 2023. The year is a crude stand-in for the market's state, and no market-wide label was split here. Per-episode signs were not measured.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H029",
+    "parent": "H001",
+    "aspect": "regime",
+    "statement": "Research should look for a low-turnover long strategy that stays exposed on a coin labelled rising calm at the previous close only while the whole market's trend also reads rising (theory: calm coin uptrends compound when the broad market lifts them, and fade into losses when it does not). It would read the coin's trend and agitation plus the market-wide trend and breadth. It would strengthen the portfolio by taking the gap all 15 held strategies leave in rising-calm days of up years, while avoiding the down years where holding those days lost.",
+    "if_true": "On rising-calm coin-days with a rising market label at the previous close, the new strategy's chained return beats a random-entry long of the same exposure and stays positive in more than half of the years with such days, including at least two from 2022 on. On rising-calm days with a non-rising market label, holding's chained return is at or below 0 in most years.",
+    "if_false": "The market filter does not separate the years. Holding still loses on rising-calm days under a rising market label in about as many years as without the filter (5 of 11), or the strategy does not beat a random entry.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": 258.0,
+    "gap_evidence": "Table all, rows coin_regime = rising calm, year 2023: difference against holding is -2.56 to -2.69 for 14 of 15 members, for example 031-01.g1 at -2.576, so about 258 points. This is the largest gap from 2022 on. The 2024 gap is only about 12 points (-0.12), and the 2017 gap is about 451 points (-4.51).",
+    "rests_on": "comparison/third_20261211_run/H001.2.json: Table all, tests, coin_regime = rising calm. Strategies sit below holding, 14 or 15 of 15 with p < 0.001, in 2016, 2017, 2020, 2021, 2023 and 2024, where holding is +0.12 to +4.51. Strategies sit above holding, 14 or 15 of 15, in 2018, 2019, 2022, 2025 and 2026, where holding is -0.08 to -0.54.",
+    "status": "waiting for its parent",
+    "file": "read_test/third_20261211_run/hypotheses/H029.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H030",
+    "parent": "H005",
+    "aspect": "portfolio",
+    "statement": "Research should look for a low-turnover short strategy on a basket of alt coins, held for months while the whole market stays in a drawn-out decline from its peak at the previous close (theory: in a broad, lasting bear phase alts fall together and further than the large caps, so a short held through the decline keeps the move). It would read market-wide drawdown and breadth plus each alt's price relative to BTC, and would add the counterweight the portfolio lacked in fall 1, where it took about nothing per coin while held alts lost 52 to 80%.",
+    "if_true": "A built short of this kind earns more than zero after costs in at least 3 of fall 1's 4 episodes and in the other drawn-out market declines of the record, and the portfolio with it has a smaller fall 1 depth than 0.1724 at the same swing.",
+    "if_false": "The built short earns zero or less after costs in 2 or more of fall 1's episodes, or it loses outside falls enough that the portfolio's return at the accepted fall does not improve.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": 72.0,
+    "gap_evidence": "Table all, fall = fall 1, coin = FIL (the coin with the largest share of losses): baseline -0.72013472 against portfolio measure -0.02109748, so the portfolio did not take the 72 points a short would have earned before costs. The other named coins: DOT -0.750, SHIB -0.656, GRT -0.796 (66 to 80 points).",
+    "rests_on": "comparison/third_20261211_run/H005.3.json: Table all, fall 1: holding below 0% in 23 of 24 coin cells. FIL -0.720, DOT -0.750, SHIB -0.656, GRT -0.796, against portfolio measures -0.021, -0.019, -0.019, -0.016. BTC -0.385 and ETH -0.438 fell less than most alts. TRX +0.125 is the one exception.",
+    "status": "waiting for its parent",
+    "file": "read_test/third_20261211_run/hypotheses/H030.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H031",
+    "parent": "H028",
+    "aspect": "regime",
+    "statement": "On old coins labelled rising agitated at the previous close, the sign of the next-day drift against flat may follow the whole market's trend label (negative when the market reads falling or choppy, positive when it reads rising), so a coin-label box crossed with the market's label, not the coin label alone, would mark where a new short on agitated rises could earn.",
+    "if_true": "Splitting rising-agitated days on old coins by market trend label, holding's next-day mean is at or below -0.0005 when the market reads falling, with at least 5 episodes, and at or above 0 when it reads rising, with at least 5 episodes; held strategies stay inside \u00b10.0002 in both.",
+    "if_false": "Holding's mean on rising-agitated days under a falling market label is above -0.0005, or fewer than 5 episodes lie behind it, or the sign does not differ between the market-rising and market-falling splits.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H028.json: Table all, coin_regime = rising agitated: holding baseline negative in 2021 (-0.002689, 3 episodes), 2022 (-0.024841, 3 episodes, t=2.58), 2025 (-0.002868, 4 episodes) and 2026 (-0.006276, 2 episodes), and positive in 2023 (+0.000249, 7 episodes) and 2024 (+0.001723, 4 episodes); all 15 member means within \u00b10.000165.",
+    "status": "open",
+    "file": "read_test/third_20261211_run/hypotheses/H031.json",
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "strategies",
+        "portfolio": null,
+        "measure": "mean",
+        "split": [
+          "coin_regime",
+          "market_regime"
+        ],
+        "filter": {
+          "coins": "old",
+          "sides": "all"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "period_split": "2023-01-01",
+        "test": "difference",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses (rejected): in cell (rising agitated, market falling) from 2023-01-01, holding's mean > -0.0005, or fewer than 5 episodes; or in cell (rising agitated, market rising) holding's mean < 0.",
+        "Confirms (supported): in cell (rising agitated, market falling) from 2023-01-01, holding's mean <= -0.0005 on at least 5 episodes, and in cell (rising agitated, market rising) holding's mean >= 0 on at least 5 episodes, with all held strategies within [-0.0002, +0.0002] in both cells."
+      ]
+    },
+    "request": null,
+    "direction": null,
+    "tests": [
+      {
+        "test": "H031",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 met. Cell (rising agitated, market falling): holding's mean is -0.00309963 (-0.00275564 for 5 members), which is \u2264 -0.0005, on 14 episodes (13 for some members), which is \u2265 5. Cell (rising agitated, market rising): holding's mean is +0.00341225 (0.00311298 to 0.00348378), which is \u2265 0, on 26 episodes (25 for some). Held strategies: in the falling cell all 15 lie between -0.00000139 and +0.00002193; in the rising cell they lie between -0.00001504 and +0.00017928 (001-01.a1.c1). All are inside \u00b10.0002. E2 not met: the falling-cell mean is not above -0.0005, its episodes are not fewer than 5, and the rising-cell mean is not below 0. E3 not met, because E1 is met.\n\nWhat it shows: on old coins labelled rising agitated, the sign of next-day drift follows the market's label. It is negative under a falling market (249 days, 13-14 episodes) and positive under a rising market (1380 days, 26 episodes). Under a choppy market it is +0.00111575 (18 episodes; not ruled on). The 15 held strategies sit near flat in all three cells. The members-minus-holding difference in the falling cell is +0.00298919 per day, but t = 1.19 over 249 day clusters, so it is not separated from noise.\n\nWhat it does not show: whether the falling-market drift holds out of sample. The H028 years overlap these days, and 13-14 episodes is few. Costs and a short's capture are untested. The test used one label setting and next-day horizon only, and 16172 coin-days carry no label.",
+        "decision": "reopen"
+      }
+    ],
+    "next_test": "H031.2",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H032",
+    "parent": "H031",
+    "aspect": "regime",
+    "statement": "Research should look for a short strategy on old coins whose own label reads rising agitated at the previous close, taken only while the whole market's trend label reads falling (theory: agitated rises of single coins against a falling market are squeezes or bounces that fade the next day), reading the coin's trend and agitation plus the market-wide trend label, because holding falls there while all 15 held strategies sit flat, so a strategy that takes this drift would add a short source of return the portfolio lacks.",
+    "if_true": "A strategy built from this brief, tested on old coins, earns a positive next-day mean on (rising agitated, market falling) days, net of costs, against a random-entry short. The positive mean is spread over at least 5 of the 13-14 episodes rather than one, and the strategy is admitted by the workflow's test and judge.",
+    "if_false": "The built strategy's net mean in that box is at or below a random-entry short, or its gain comes from one or two episodes, or it fails the workflow's test.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": 0.3,
+    "gap_evidence": "Table all, tests row (rising agitated, falling): difference +0.00298919 per day (members minus holding), which is about 0.30 points per day over 249 days. This is a daily mean, not a chained return.",
+    "rests_on": "comparison/third_20261211_run/H031.json: Table all, coin_regime = rising agitated, market_regime.trend = falling: holding baseline -0.00309963 (14 episodes, 249 days), members' measures between -0.00000139 and +0.00002193. Test row difference +0.00298919, t = 1.19, 249 clusters. Contrast cell market_regime.trend = rising: baseline +0.00341225, 26 episodes.",
+    "status": "waiting for its parent",
+    "file": "read_test/third_20261211_run/hypotheses/H032.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H033",
+    "parent": "H005",
+    "aspect": "regime",
+    "statement": "A market falling-calm spell that has already lasted long (an age of about 80+ days counted at the previous close) could mark the state where holding keeps losing while the portfolio sits near flat, unlike younger falling-calm spells that mostly rebound, so a label by spell age could define the box where a new short strategy adds a counterweight.",
+    "if_true": "Splitting market falling-calm days by spell age at the previous close, holding minus flat is negative in the old-age part in at least 4 of 5 separate spells, and positive in most young-age spells, while the portfolio's return in the old-age part stays within \u00b10.05 per spell.",
+    "if_false": "With age measured at the previous close, old-age falling-calm days show holding minus flat \u2265 0 in 2 or more of the long spells, or show no sign difference from young-age days, so spell age does not separate a short box.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/third_20261211_run/H005.4.json: Table all, falling calm cells. Spells of 84+ days, holding (portfolio, difference): w9 84d \u22120.478 (0.053, +0.531); w12 100d \u22120.284 (\u22120.074, +0.210); w19 96d \u22120.143 (\u22120.014, +0.128); w31 97d \u22120.238 (0.004, +0.242); w32 111d \u22120.053 (0.015, +0.068). Shorter spells: w3 +0.089, w10 +0.318, w13 +0.360, w21 +0.171, w24 +0.173, w27 +0.051 gained; w8 \u22120.139 and w20 \u22120.181 lost.",
+    "status": "research direction",
+    "file": "read_test/third_20261211_run/hypotheses/H033.json",
+    "redo": null,
+    "request": null,
+    "direction": {
+      "theme": "When the whole crypto market has been drifting down quietly for a long time, the slide tends to keep going rather than snap back. Buyers stay away, sellers keep releasing coins without hurry, and no shock arrives to turn the mood. A young quiet decline is different: it is often just a pause that recovers. So the age of a calm decline is information. A strategy that sells coins short only once a calm decline has run for a long time, and stays out while the decline is still young, would earn on the continued slide. It would also add a counterweight to a portfolio that currently sits near flat in those spells while the coins keep losing. The theory is wrong if long-running calm declines rebound as often as young ones. It is also wrong if shorting them earns no more than shorting any calm decline, or if the gains come from one or two long spells rather than most of them.",
+      "target_box": "falling calm, short",
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H033",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
       }
     ],
     "next_test": null,

@@ -21,3 +21,15 @@
 | 17 | H019 | market | comparison | open, reopen | 0.42 |
 | 18 | H022 | regime | comparison | open, keep | 0.71 |
 | 19 | H023 | market | comparison | rejected, keep | 0.37 |
+| 20 | H004.2 | portfolio | comparison | rejected, keep | 5.90 |
+| 21 | H024 | market | comparison | open, keep | 1.51 |
+| 22 | H026 | ideas | untestable | untestable | 0.08 |
+| 23 | H025 | regime | comparison | rejected, keep | 0.75 |
+| 24 | H005.2 | portfolio | comparison | open, keep | 0.50 |
+| 25 | H027 | market | comparison | rejected, keep | 0.80 |
+| 26 | H001.2 | regime | comparison | supported, reopen | 2.73 |
+| 27 | H005.3 | portfolio | comparison | supported, reopen | 0.54 |
+| 28 | H028 | market | comparison | rejected, keep | 1.66 |
+| 29 | H031 | regime | comparison | supported, reopen | 1.05 |
+| 30 | H005.4 | portfolio | comparison | rejected, keep | 0.67 |
+| 31 | H033 | regime | pipeline | research direction | 0.08 |
