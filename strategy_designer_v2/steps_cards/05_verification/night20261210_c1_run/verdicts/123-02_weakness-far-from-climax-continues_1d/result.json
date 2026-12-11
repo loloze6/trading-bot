@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short excess 10-bar gain (minus coin's mean 10-bar return, sign flipped)",
+    "value": 0.0025946619717751407,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 0.20528612517488512
+    },
+    "threshold": "confirm t >= 2 with supporting difference > 0; reject t <= -2; t by day-summed cases"
+  },
+  "supporting_check": {
+    "name": "mean short excess gain, |forecast| above median minus below",
+    "value": -0.0015264527044189244,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases": 795,
+    "windows with cases": 27,
+    "days with cases": 184
+  },
+  "decided_by": "t is between -2 and 2.",
+  "reading": "Situation = 20-day fall (raw component > 0, and 20-bar price return < 0 where computable inside the window) on short side; 'independent grid cases' read as the number of grid cases with forecast < 0 and a full 10-bar return inside the window; windows counted as distinct window labels with cases; supporting halves are plain means of cases strictly above/below the median |forecast|, cases at the median left out; coin mean 10-bar return from all its grid bars over all windows.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 8269,
+    "in_regime": 8269,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +0.205 (below 1), 27 cases (30 needed)",
+    "t_in_idea_direction": 0.20528612517488512,
+    "cases": 27
+  }
+}

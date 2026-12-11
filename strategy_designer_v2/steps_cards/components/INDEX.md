@@ -325,3 +325,6 @@ night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVo
 night20261210_c1_run | 123-01_weakness-without-climax-continues_1d | ClimaxWindowMax | built: LargestVolumeTimesRangeRatioInWindowComponent {"base_period": 90, "window": 20}
 night20261210_c1_run | 123-01_weakness-without-climax-continues_1d | ClimaxModeratedFall | built: FallDiscountedByLargestVolumeRangeMultipleComponent {"base_period": 90, "fall_period": 20, "window": 20}
 night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | ClimaxDayAgeComponent | built: BarsSinceLargestVolumeRangeMultipleComponent {"base_period": 90, "window": 60}
+night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | FallTimesClimaxAgeComponent | built: FallTimesClimaxAgeComponent {"base_period": 90, "fall_period": 20, "window": 60}
+night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | LargestVolumeRangeMultipleInWindow | built: LargestVolumeTimesRangeRatioInWindowComponent {"bars": "down", "base_period": 90, "window": 20}
+night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | DepthBelowHighPerClimaxSize | built: FallDiscountedByLargestVolumeRangeMultipleComponent {"base_period": 90, "fall_period": 60, "reference": "high", "window": 20}

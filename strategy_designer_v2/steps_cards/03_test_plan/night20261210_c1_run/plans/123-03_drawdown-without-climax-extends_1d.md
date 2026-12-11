@@ -5,12 +5,12 @@ data-instruments: XRP, ADA, ZEC, INJ, FIL, DOGE, BTC, AVAX, TRX, BCH, LTC, ETH
 data-bar: 1d
 data-period: folds A, B, C, D
 outcome: missing-components
-catalogue: 250681c88407
+catalogue: 1f915a44dd21
 regime-method: standard {"trend": {"mean": 200, "hold": 20}, "agitation": {"swing": 90, "year": 365, "hold": 20}}
 ---
 Fidelity:
-- Situation: in a falling market, a deeper close fall below its 60-day high -> kept: the falling regime plus `DistanceFromHighComponent` (60, close, percent), graded by depth.
-- Comparison: stronger the smaller the past 20 days' biggest selling day (volume over 90-day mean times range over 90-day mean range) -> replaced: no catalogue component gives that 20-day maximum, or depth scaled by it.
-- Outcome: a larger further fall over the next 20 days -> kept: a short held 20 bars, judged against holding the coin.
-- Verdict transfer: no: without the climax-size modulation, a test of depth alone cannot confirm or reject the idea's claim that the fall is stronger when no climax has happened.
-Reason: The idea needs, from one coin's own bars, the largest daily volume-times-range multiple of the last 20 days, and depth scaled down as that multiple grows. No component computes either. `LargestVolumeRatioInWindowComponent` reads volume only. `FallVolumeVolatilityWeightedComponent` reads one bar and uses return volatility, not range. The config's weighted mean can add components but cannot multiply them.
+- Situation: in a falling market, the close's depth below its 60-day high -> kept: a falling-trend regime added by code, with the depth below the 60-day closing high graded inside it.
+- Comparison: the effect is stronger the smaller the biggest selling day of 20 days (volume over its 90-day mean x range over its 90-day mean range) -> replaced: the only component that discounts depth by this size counts the largest day of any direction, not selling days only.
+- Outcome: a larger further fall over the next 20 days -> kept: a short held 20 bars.
+- Verdict transfer: no: a big up day, such as a short squeeze, would count as a climax, so the result would not test the selling-climax condition.
+Reason: The idea needs the depth below the 60-day closing high, discounted by the largest down-close day's volume-times-range multiple over 20 days. `FallDiscountedByLargestVolumeRangeMultipleComponent` picks its climax from every day, and the config cannot multiply two components to combine the depth with `LargestVolumeTimesRangeRatioInWindowComponent` (`bars` "down"). All the data is in the coin's own bars, so only the component is missing.

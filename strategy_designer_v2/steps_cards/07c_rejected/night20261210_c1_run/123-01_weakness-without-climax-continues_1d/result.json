@@ -1,0 +1,49 @@
+{
+  "line": "7.c",
+  "backtest": "123-01_weakness-without-climax-continues_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.41217149999999997,
+  "findings": {
+    "F1": "The falling regime splits by agitation. In falling calm, coins that fell over 20 days ended the next 10 days 4.92 % below their normal drift (t \u22122.84, 107 cases on 43 days, total move \u22121.90 %). In falling agitated, the same situation ended 4.87 % above drift (45 cases on 17 days, total +7.23 %). The two opposite moves cancel, which is why the plan's pooled measure read +0.46 % per case with t 0.47.",
+    "F2": "In falling agitated, the deeper the 20-day drop, the larger the rebound over the next 10 days. The rank correlation of the 20-day return with the next 10-day excess return is \u22120.47. The deepest third rose 15.8 % above drift (t 2.53, 15 cases on 9 days), the middle third 1.7 %, and the shallowest third fell 3.2 %. The case count is small.",
+    "F3": "In falling calm, the smaller the biggest selling day of the past 20 days, the larger the further fall, as the brief claims. By third of that day's size (volume over its 90-day mean times range over its 90-day mean), the next 10 days ran \u22128.84 % against drift for the smallest (t \u22122.77, 34 cases on 16 days), \u22121.74 % for the middle and \u22124.17 % for the largest. Over 5 days the smallest third ran \u22124.85 % (t \u22123.07, 68 cases on 35 days).",
+    "F4": "In falling calm, the depth of the 20-day drop barely grades the continuation. The rank correlation over 10 days is only +0.13, and the thirds ran \u22124.99 % (deep), \u22126.36 % (mid) and \u22123.64 % (shallow). The idea's \"larger drop, larger fall\" part does not hold, while its climax part does (F3).",
+    "F5": "The calm continuation is not one episode, but it is not everywhere either. Over 10 days it was negative in w8 (\u22125.8 %, t \u22121.92), w9 (\u22127.5 %), w12 (\u22125.1 %, t \u22122.06) and w18 (\u22126.1 %). It was flat or positive in w3 (\u22120.4 %) and w10 (+0.4 %).",
+    "F6": "Across every quintile of the 20-day return in the falling regime, the next 10 days showed no grading. The deepest quintile ran +0.84 % against drift (t 0.37) while the middle quintiles ran \u22123.9 % and \u22123.3 %, and the overall rank correlation was +0.02. Over 5 days, though, the three deepest quintiles were all negative (\u22123.0 %, \u22123.3 %, \u22122.7 %, t \u22122.4 to \u22123.2). The continuation shows on shorter horizons than the plan's 10 days."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling calm market, after a coin has fallen over the past 20 days, the smaller its biggest selling day of those 20 days (a day's volume against its 90-day average volume times its high-low range against its 90-day average range), the larger its further fall over the next 5 to 10 days.",
+      "consequence": "In a quiet bear market, a weak coin that has not yet had a heavy-volume, wide-range day is the one to short, and the short is weaker once such a day has come.",
+      "name": "calm bear, no climax, falls",
+      "from": "F1, F3, F5",
+      "side": "short",
+      "regime": "falling calm",
+      "refs": [
+        "F1",
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a falling agitated market, the larger a coin's 20-day drop, the larger its rise over the next 10 days.",
+      "consequence": "In a volatile bear market, a deep 20-day fall marks spent selling, so a trader refuses the short and leans long.",
+      "name": "agitated bear deep-fall rebound",
+      "from": "F1, F2",
+      "side": "long",
+      "regime": "falling agitated",
+      "refs": [
+        "F1",
+        "F2"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "123-01.c1_calm-bear-no-climax-falls",
+    "123-01.c2_agitated-bear-deep-fall-rebound"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
