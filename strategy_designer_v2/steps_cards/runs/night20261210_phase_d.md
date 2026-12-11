@@ -115,3 +115,18 @@ on the days of the shared rising boxes). The rules and the judge agree on all fo
 +1.0 point a year on all years, −0.7 from 2022, so its gain sits before 2022. For the morning (an aspect, not a
 conclusion): the direction should name the held strategies already in its target box, so that the ideas aim at what
 they do not trade.
+
+## Second follow-up: c2b's final state (asked by the designer, 2026-12-11 ~08:30 Paris)
+`night20261210_c2b_run` (box falling agitated, long) finished (fc73e5a6429) with two real and paying strategies:
+`122-02.d1_concentrated-fall-of-real-size` and `036-01.g1.b1_scaled-fall-rebound-more-coins`. Its components step
+changed `trading-bot/` on its branch (standing go): `strategy_components.py` (+370 −51 lines against this branch), four
+new specs and one changed spec (`BarsSinceLowComponent`). The same procedure.
+
+### Expected outcomes (written before)
+1. **One or both admitted** (the likeliest of the night): a long in falling agitated markets is a box the portfolio
+   holds little of, so rule 4 has fewer held strategies to clash with; a new version adds it with a weight by rule 5.
+   Then the judge's `add` decides whether it strengthens v8.
+2. **Left out**: by rule 2 (a box shown losing on the common record) or rule 4 (related to a held rebound strategy),
+   with its numbers.
+3. **The merge stops** on the components file (an existing class, `BarsSinceLowComponent`, changed on this side and
+   the branch: rule 8) or another conflict: reported exactly, nothing judged until solved.
