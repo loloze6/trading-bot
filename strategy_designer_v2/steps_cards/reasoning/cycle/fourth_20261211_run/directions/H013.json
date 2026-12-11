@@ -1,0 +1,37 @@
+{
+  "hypothesis": "H013",
+  "parent": null,
+  "aspect": "ideas",
+  "statement": "No held idea uses volume as its source (volume read by 30 components against 160 for price); a volume-exhaustion idea, shorting a rise made on fading volume, could earn in the rising calm state where the longs lose.",
+  "theme": "When a coin keeps drifting up calmly but fewer and fewer people trade it, the rise is running out of buyers. Late buyers are not replaced, and the price slips back once the drift stops being fed. A strategy that sells such fading rises would earn on the calm rising stretches where the portfolio's long strategies give back money. It is wanted for the times the portfolio loses there, and for moving apart from the longs it holds. The theory is wrong if calm rises on thinning trading carry on as far as calm rises on growing trading do. It is also wrong if selling them loses money across most coins. The information it reads: volume. Why it would strengthen the portfolio: Over its 5 deepest falls the portfolio lost 24.11 points of return in rising calm markets (lost in 5 of 5 falls; points by the side it held: flat -1.75, long -22.63, short +0.26); a short strategy there could offset 24.38 of them (the sides other than its own). A strategy found here helps only if it earns when the portfolio loses, or moves apart from the strategies it holds; one that falls with them does not.",
+  "target_box": "rising calm, short",
+  "information": "volume",
+  "gap": "Over its 5 deepest falls the portfolio lost 24.11 points of return in rising calm markets (lost in 5 of 5 falls; points by the side it held: flat -1.75, long -22.63, short +0.26); a short strategy there could offset 24.38 of them (the sides other than its own).",
+  "gap_points": 24.38,
+  "gap_reading": null,
+  "evidence": {
+    "hypothesis": "diagnosis/fourth_20261211_run/hypotheses/H013.json",
+    "parent": null,
+    "plan": "plan_test/fourth_20261211_run/H013.json"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy that reads volume and acts short in the box 'rising calm, short', and that strategy is found real and paying by the workflow's own verdicts.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests that reads volume and acts short in the box 'rising calm, short' is found not real or not paying, and at least one such idea was tested.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "No idea acting short in the box 'rising calm, short' and reading volume is tested to a verdict, or the only strategies found real and paying act outside that box.",
+      "verdict": "open"
+    }
+  ],
+  "why": "What separates if_true from if_false is the coin-day forward return split by whether 5-day volume is below its 30-day mean, inside rising calm, counted coin by coin. A volume-level split and a forward return per coin-day are not in the comparison's lists (its subjects are the portfolio, its strategies and their trades), so no comparison can read it. Volume exists for all 48 coins from 2013, so the test is not untestable, and only a strategy built and judged on separate parts of the history can show it. The direction fills two gaps: no held idea takes its source from volume, and the hypothesis says the held longs lose in rising calm. A short there would earn while those longs lose, and would move apart from a portfolio built almost wholly on price. The gap's size is computed by code from the box 'rising calm, short': the portfolio's loss in rising calm on its long side, over its deepest falls.",
+  "rank": null,
+  "command": "python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run fourth_20261211_h013_run --python VENV_PYTHON --theme \"$(cat strategy_designer_v2/steps_cards/reasoning/cycle/fourth_20261211_run/directions/H013.theme.txt)\" --data-use 2 --target-box \"rising calm, short\""
+}

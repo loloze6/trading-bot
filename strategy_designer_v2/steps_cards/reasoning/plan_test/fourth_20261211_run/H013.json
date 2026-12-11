@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H013",
+  "kind": "pipeline",
+  "direction": {
+    "theme": "When a coin keeps drifting up calmly but fewer and fewer people trade it, the rise is running out of buyers. Late buyers are not replaced, and the price slips back once the drift stops being fed. A strategy that sells such fading rises would earn on the calm rising stretches where the portfolio's long strategies give back money. It is wanted for the times the portfolio loses there, and for moving apart from the longs it holds. The theory is wrong if calm rises on thinning trading carry on as far as calm rises on growing trading do. It is also wrong if selling them loses money across most coins.",
+    "target_box": "rising calm, short",
+    "information": "volume"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy that reads volume and acts short in the box 'rising calm, short', and that strategy is found real and paying by the workflow's own verdicts.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests that reads volume and acts short in the box 'rising calm, short' is found not real or not paying, and at least one such idea was tested.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "No idea acting short in the box 'rising calm, short' and reading volume is tested to a verdict, or the only strategies found real and paying act outside that box.",
+      "verdict": "open"
+    }
+  ],
+  "why": "What separates if_true from if_false is the coin-day forward return split by whether 5-day volume is below its 30-day mean, inside rising calm, counted coin by coin. A volume-level split and a forward return per coin-day are not in the comparison's lists (its subjects are the portfolio, its strategies and their trades), so no comparison can read it. Volume exists for all 48 coins from 2013, so the test is not untestable, and only a strategy built and judged on separate parts of the history can show it. The direction fills two gaps: no held idea takes its source from volume, and the hypothesis says the held longs lose in rising calm. A short there would earn while those longs lose, and would move apart from a portfolio built almost wholly on price. The gap's size is computed by code from the box 'rising calm, short': the portfolio's loss in rising calm on its long side, over its deepest falls.",
+  "cost": 0.073,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "f8e6f188d91c",
+    "seconds": 12.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

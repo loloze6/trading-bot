@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H007",
+  "kind": "comparison",
+  "spec": {
+    "subject": "trades",
+    "portfolio": null,
+    "measure": "best_gain",
+    "split": [
+      "market",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "short",
+      "period": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "period_split": null,
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cells market = down: at least 3 strategy members have short trades, more than half of them have best_gain minus random_entry best_gain > 0, and the two-sided sign test across those members gives p < 0.05",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cells market = down: at least 3 strategy members have short trades, and fewer than half of them have best_gain minus random_entry best_gain > 0 (more than half at or below 0)",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result meeting neither E1 nor E2. This covers three cases in the cells market = down: fewer than 3 strategy members with short trades; exactly half of the members above 0; or more than half above 0 with sign test p >= 0.05",
+      "verdict": "open"
+    }
+  ],
+  "why": "The second clause of if_true (holding negative in at least 10 of the 15 down episodes) cannot separate the hypothesis from its alternative. A down window is defined by the holding return being down, so it holds by construction. What separates is whether a short in those windows has a move to take beyond chance: for each strategy that holds shorts, the best close reached by its short trades in down windows, compared with a random short on the same coin, window and bars held, counted strategy by strategy (the members are the independent cases). This test reads the existing trades and prices with no run, so it is the cheapest. If it is supported, a pipeline direction for a short strategy in the falling boxes, wanted for the days the portfolio's longs lose, would be the next step. It would be sized by the portfolio's points on its loss days.",
+  "cost": 0.0829,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "2656f0b02d35",
+    "seconds": 17.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

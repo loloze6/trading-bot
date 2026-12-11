@@ -1,0 +1,43 @@
+{
+  "hypothesis": "H006",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "fall"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the table split by fall (ranks 1 to 5, the portfolio's five deepest peak-to-trough falls), the holding baseline's chained return is below 0 in at least 4 of the 5 fall cells, so a short on the same coins on the same days earns more than 0 in at least 4 of the 5 falls.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the table split by fall (ranks 1 to 5), the holding baseline's chained return is 0 or above in at least 2 of the 5 fall cells, so a short on the same coins on the same days earns 0 or less in at least 2 of the 5 falls.",
+      "verdict": "rejected"
+    }
+  ],
+  "why": "The two outcomes differ on one quantity: whether a short on the portfolio's coins, on the days of each of its five deepest falls, earns more than 0. An equal-weight short on the same coins over the same days earns the opposite of the holding baseline. So the sign of the holding return in each fall cell gives the count of falls a random short would offset, with each fall counted as one episode (P6). The count is read directly, because five cases are too few for a sign test to reach significance. This reuses existing records, makes no choice that would need separate choose and judge parts, and E1 and E2 cover every count from 0 to 5 with no overlap. If E1 holds, the next step is a pipeline direction for a short-only strategy in the falling boxes. The long-versus-short points by box are then the measure that sizes that gap. This test does not settle it, because if_false names only the random-short reliability.",
+  "cost": 0.0732,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "7091a4cf81c9",
+    "seconds": 13.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

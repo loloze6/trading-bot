@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H008",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "source_of_return",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "other_part",
+    "parts": "all",
+    "period_split": "2025-01-01",
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the source_of_return = trend cell, split by strategy: at least 7 of the 10 trend members have a mean daily return from 2025-01-01 below half of their own mean before 2025-01-01. A member whose mean before 2025-01-01 is zero or negative counts as not having fallen by more than half. In the source_of_return = non-trend cells together: at most 2 of the 5 members fall by more than half on the same rule. And the sign_across p value of the trend cell (members lower from 2025-01-01 against higher) is under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the trend cell at least 7 of the 10 trend members fall by more than half, and at most 2 of the 5 non-trend members do, but the sign_across p value of the trend cell is 0.05 or more.",
+      "verdict": "open"
+    },
+    {
+      "id": "E3",
+      "rule": "At most 6 of the 10 trend members have a mean from 2025-01-01 below half of their mean before 2025-01-01, which means at least 4 are within half. Or at least 3 of the 5 non-trend members fall by more than half on the same rule.",
+      "verdict": "rejected"
+    }
+  ],
+  "why": "Both if_true and if_false turn on the same quantity. It is each held strategy's mean daily return from 2025 set against its own mean before 2025, taken strategy by strategy. It is split by source of return so that a trend-specific decay is separated from a weakness shared by every source. Each strategy is one member, so the sign test counts strategies, not days. This makes the test the cheapest reading the existing records already allow. Two limits apply: the period from 2025 is one episode (P6), and 'before' covers each strategy's whole record before 2025, not only 2018-2024. A pipeline direction toward a persisting non-trend source is warranted only if E1 is met.",
+  "cost": 0.0815,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "41ed4add0f93",
+    "seconds": 16.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "hypothesis": "H004",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "coin"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read only the baseline (holding) column, in the coin_regime = unlabelled cells. The coin list is fixed now: the 31 coins whose price starts after 2019-12-31 (ALGO, TRX, COMP, STORJ, DOT, CRV, SNX, AXS, FIL, UNI, YFI, AAVE, GRT, OCEAN, CFX, SOL, INJ, SHIB, AVAX, ALICE, ICP, QNT, LDO, FET, NEAR, APT, ARB, SUI, PEPE, ONDO, TAO). A coin with no unlabelled cell counts as not below 0. Holding's mean daily return is below 0 on at least 21 of the 31 coins, AND the plain average across the 31 coins of those per-coin means is below 0.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Same cells, same 31 coins, same counting. Holding's mean daily return is below 0 on at most 20 of the 31 coins, OR the plain average across the 31 coins of those per-coin means is 0 or above.",
+      "verdict": "rejected"
+    }
+  ],
+  "why": "A short held over the same days earns minus holding's daily return. So 'a short beats holding' on a coin is the same as holding's mean daily return being below 0 on that coin's unlabelled days. The one quantity that separates if_true from if_false is therefore the sign of holding's mean on those days, counted coin by coin, with each coin one case (P6), plus the sign of its average across coins. Splitting by coin_regime and coin with the holding baseline puts that number in each cell from existing prices alone, so it is the cheapest test. No threshold is chosen on the data: the coin list and the 2/3 bar come from the hypothesis. 21 of 31 is the hypothesis's own 2/3 bar, but even met it is only near chance (two-sided sign test p about 0.07). A supported result would warrant a pipeline direction for a short or flat strategy on young coins. Whether the portfolio's own losses sit in that state is a separate points-by-box reading, not needed to settle this claim.",
+  "cost": 0.1244,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "0a3fad3ff530",
+    "seconds": 36.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

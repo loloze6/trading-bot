@@ -149,14 +149,23 @@
       "the_portfolio_gap: unknown 15.12 points, long -14.06",
       "coin_regime: coin_days_without_regime 16172"
     ],
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H004.json",
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H004",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H004",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "I read the rule's 'unlabelled' as the result's 'unknown' cells. E1 is not met. Holding's mean is below 0 on 8 of the 31 listed coins (FIL, UNI, AAVE, GRT, SOL, SHIB, AVAX, NEAR); the rule needs at least 21. The average is positive: the 14 coins with a cell sum to +0.00797, which is +0.00057 over 14 coins, or +0.00026 over 31 with absent coins at 0. E2 is met: 8 \u2264 20, and the average is 0 or above. Above zero, holding beat a short on 6 of the 14 coins present (ALGO, TRX, DOT, CRV, INJ, LDO). 17 of the 31 coins have no row at all (COMP, STORJ, SNX, AXS, YFI, OCEAN, CFX, ALICE, ICP, QNT, FET, APT, ARB, SUI, PEPE, ONDO, TAO), so they count as not below 0. The result also does not fit the premise that the unknown state is mostly young coins' early history. Of its 16172 coin-days, 7750 fall on 10 old coins (ETH 1010 days, BCH 929, ADA 848, XRP 846). On those old coins, holding is positive on 8 of 10 and about zero on BTC (+0.0000034). What the test does not show: it averages all unknown days, not only the first 250 trading days. It does not cut by episode. It does not show where the portfolio's -196 on loss days in this box comes from. With 14 coins at one setting, the drift-down claim is simply not found here.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H005",
@@ -179,8 +188,17 @@
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H005",
+    "tests": [
+      {
+        "test": "H005",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "none",
+        "reading": "E1: cannot be scored. S, the four strategies' summed weight over all held weights in portfolio.json, is not in the result. E2: cannot be scored, for the same reason. E3: not met. All 5 falls count days for all four cells (296, 4, 7, 6 and 2 days).\n\nWhat the result shows: the four cells' summed share of losses against their summed share of positions in each fall.\n- Fall 1: 0.147 vs 0.108 (above)\n- Fall 2: 0.099 vs 0.135 (below)\n- Fall 3: 0.026 vs 0.037 (below)\n- Fall 4: 0.000 vs 0.056 (below)\n- Fall 5: 0.047 vs 0.149 (below)\nTheir share of positions outside falls is 0.092. Against that figure, fall 1 (0.147) and fall 2 (0.099) are at or above it, and falls 3 to 5 are below it. Both readings lean toward E1, but neither is S. The verdict stays open until S is read.\n\nThe low share has two causes. First, the four often held nothing: 074-01 and 077-01 had no positions in falls 3 and 4, and 026-04 had none in falls 3 and 5. Second, 011-01.b2.b1.d1, the largest of the four, carried positions with no loss in fall 4 (0.035) and took its share in fall 2 (0.097 on 0.102). In fall 1, the longest fall (296 days, unrecovered), 074-01 lost above its share (0.097 on 0.060).\n\nWhat the result does not show: whether any strategy earned in a fall. A share of losses floors at zero, so absence and gain look the same. There is no baseline such as holding. There are only 5 falls, and the four strategies were chosen on all-days correlation over the same years.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": "H005.2",
     "next_kind": "comparison"
   },
   {
@@ -200,11 +218,44 @@
     ],
     "status": "open",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H006.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "portfolio",
+        "portfolio": null,
+        "measure": "return",
+        "split": [
+          "market_regime.trend",
+          "year"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "test": "none",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses: in the falling market_regime.trend cells, holding's chained return is 0 or above in at least half of the years that have falling days. A short entered on a state known at the previous close would then not earn reliably, so the verdict is rejected.",
+        "Confirms: in the falling market_regime.trend cells, holding's chained return is below 0 in at least 3 of every 4 years that have falling days, and the portfolio's return is also below 0 in a majority of those years. The short gap is then real ex ante and carried by several years, so the verdict is supported.",
+        "Neither: holding is below 0 in more than half but fewer than 3 of every 4 such years, or the portfolio is not negative there. The verdict stays open, with the count reported."
+      ]
+    },
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H006",
+    "tests": [
+      {
+        "test": "H006",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 is met. In the fall table, holding's chained return is below 0 in 5 of 5 falls, against a rule of at least 4: fall 1 -0.602, fall 2 -0.348, fall 3 -0.186, fall 4 -0.263, fall 5 -0.179. E2 is not met: holding is at 0 or above in 0 of 5 falls, against a rule of at least 2. An equal-weight short on the same coins over the same days would have earned in every one of the portfolio's five deepest falls. Those falls hold 8 episodes over 315 days; fall 1 alone holds 4 episodes and 296 days, from 2025-07-22 to 2026-05-17, still unrecovered. The portfolio also lost far less than holding in every fall. Portfolio minus holding is +0.429, +0.214, +0.061, +0.139 and +0.056. So the portfolio's long side loses there, and holding loses more. What the result does not show: the short's return is taken as the opposite of holding's, with no fees, funding or borrow cost, and a chained short is not exactly the negative of a chained long. There are five cases. Three of them (falls 3 to 5) are 2-to-7-day breaks in 2016-2017, when fewer coins traded. The falls are dated after the fact, so the test says nothing about spotting them as they start. Outside the falls (3549 days, 34 episodes), holding gained +1919.0 against the portfolio's +119.4. A short that is always on would lose heavily there, so the gap exists only if a strategy shorts in the fall states and stays out otherwise.",
+        "decision": "reopen"
+      }
+    ],
+    "next_test": "H006.2",
     "next_kind": "comparison"
   },
   {
@@ -228,8 +279,17 @@
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H007",
+    "tests": [
+      {
+        "test": "H007",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met. 7 members have short trades in market = down (at least 3 holds). 6 of 7 have a positive difference, which is more than half. The result's p rows are per strategy (1 member each, p = 1.0), so the test across members was computed from the signs: two-sided sign test, 6 of 7, p = 2\u00d78/128 = 0.125, which is not below 0.05. E2 not met: 1 of 7 at or below 0 is not more than half. E3 met: more than half above 0 with p >= 0.05.\n\nWhat the result shows: in down windows, the shorts' best gain beats a random short for 6 of 7 members. Three members carry the size: 026-04 +2.80, 026-03 +1.11 and 011-01 +0.84 (89, 93 and 140 episodes). Three are near chance: 032-01 +0.09 on a baseline of 5.29, 067-02 +0.01 on 4.59, and 074-01 +0.09 on 0.21. 031-01 is -1.00 on only 4 episodes. Up windows show much the same: 6 of 9 members above random. So the edge is not shown to be specific to falling markets.\n\nWhat it does not show: best gain is the best close reached during a trade, not its realized close. It is not tested whether these shorts earn on the portfolio's loss days. Seven members is too few for the sign test to reach p < 0.05 unless all 7 agree. 298 trades lack a price bar and 29 strategy-coins lack diagnostics.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": "H007.2",
     "next_kind": "comparison"
   },
   {
@@ -273,14 +333,29 @@
       "falls_by_strategy: fall 2 4 days, fall 5 2 days",
       "information catalogue: other assets at the same time: no"
     ],
-    "status": "open",
+    "status": "untestable",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H009.json",
     "redo": null,
-    "request": null,
+    "request": {
+      "kind": "macro and other markets",
+      "coins": "BTC's daily close (and its prior 3-day low) read at the previous close alongside each of the 24 coins of the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json); BTC's own price is on disk from 2013-10-06, but the workflow cannot read it for another coin",
+      "from": "2016-01-01",
+      "to": "2026-11-26",
+      "why": "The hypothesis rests on one quantity: for each altcoin, its next-day return after a daily BTC close below BTC's prior 3-day low, minus its next-day return on other days. True if the difference is below zero by more than its standard error on at least 12 coins. False if it is at or above zero on most coins. Reading BTC beside each coin would let one test split every held coin's next-day return by BTC's break, known at the previous close. The break rule would be fixed on 2016-01-01 to 2021-12-31 and judged unchanged from 2022-01-01. Each coin is one case, counted with a two-sided sign test. The same reading would also count, on the days of the portfolio's falls 2 and 5, how many of the 24 coins lost, to check whether those falls hit nearly all coins at once."
+    },
     "direction": null,
-    "tests": [],
-    "next_test": "H009",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H009",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H010",
@@ -298,14 +373,29 @@
       "falls_by_coin: fall 1 AVAX 0.04754 of losses",
       "the_portfolio_gap: long side carries every state's loss"
     ],
-    "status": "open",
+    "status": "untestable",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H010.json",
     "redo": null,
-    "request": null,
+    "request": {
+      "kind": "derivatives",
+      "coins": "the 36 coins with price days in the choose part (AAVE, ADA, ALGO, ATOM, AVAX, AXS, BAT, BCH, BTC, CFX, COMP, CRV, DASH, DOGE, DOT, ETC, ETH, FIL, GRT, INJ, LINK, LTC, OCEAN, PAXG, SHIB, SNX, SOL, STORJ, TRX, UNI, XLM, XMR, XRP, XTZ, YFI, ZEC). For each coin: perpetual funding rate at 8h or finer, from the later of 2016-01-01 and its first price day (catalogue table), and readable by the workflow on the kraken venue (not dropped by venue_resolver drop_feeds)",
+      "from": "2016-01-01",
+      "to": "2026-11-26",
+      "why": "The quantity that separates the two outcomes is the 1-to-5-day return after days of top-fifth funding, against holding on all days, read inside fall 1 and outside it. The top-fifth threshold must be set on the choose part (to 2021-12-31) and judged unchanged on the later part. Funding with that history across many coins would give a test across coins (sign_across) that separates if_true (gap negative on most coins, and inside fall 1) from if_false (gap at or above zero)."
+    },
     "direction": null,
-    "tests": [],
-    "next_test": "H010",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H010",
+        "kind": "untestable",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H011",
@@ -323,14 +413,27 @@
       "falls_by_coin: fall 3 BTC 0.6034, fall 4 ETH 0.5316 of losses",
       "information catalogue: price 1h and 4h bars, live yes"
     ],
-    "status": "open",
+    "status": "research direction",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H011.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H011",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "The falls that hurt the portfolio most often begin with a break inside a single day: the price drops through the previous day's low in the first hours, sellers take control, and the fall carries on through the day and into the next ones. Strategies that decide only at the daily close see this too late, after their long holdings have taken the day's loss. A strategy that reads the hourly and four-hour bars could sell short, or step aside, within the first hours of such a break. It is wanted for the times the portfolio loses: the first days of its deepest falls. There it would earn, or at least not lose, while the portfolio's long side loses, and so it would move apart from what the portfolio holds. The theory is wrong if a break below the previous day's low inside the day is followed by a recovery about as often as by a continued fall. Acting early would then lose as often as it saves, and it would add no gain on the portfolio's days of loss.",
+      "target_box": null,
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H011",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H012",
@@ -347,14 +450,27 @@
       "by_source_of_return: only trend, reversal, seasonality named",
       "the_portfolio_gap: calm states 48.1 points against agitated 7.6 points over the deepest falls"
     ],
-    "status": "open",
+    "status": "research direction",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H012.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H012",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "When a coin has been quiet for a while and then makes its first large move, traders who had settled into the quiet are pushed out together, and their forced buying or selling carries the price further the same way for a few days. A strategy that waits for that first break out of calm and follows its direction, up or down, would earn on the very moves where the portfolio's longs held through calm periods are caught and lose. It is wanted for the times the portfolio loses, and for moving apart from the trend, reversal and seasonal strategies it already holds. The theory is wrong if, after the first large move out of calm, prices go on in that direction no more often or no further than after any other day picked at random on the same coins.",
+      "target_box": null,
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H012",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H013",
@@ -372,14 +488,27 @@
       "the_portfolio_gap: rising calm long -22.63",
       "by_source_of_return: no volume source named"
     ],
-    "status": "open",
+    "status": "research direction",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H013.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H013",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "When a coin keeps drifting up calmly but fewer and fewer people trade it, the rise is running out of buyers. Late buyers are not replaced, and the price slips back once the drift stops being fed. A strategy that sells such fading rises would earn on the calm rising stretches where the portfolio's long strategies give back money. It is wanted for the times the portfolio loses there, and for moving apart from the longs it holds. The theory is wrong if calm rises on thinning trading carry on as far as calm rises on growing trading do. It is also wrong if selling them loses money across most coins.",
+      "target_box": "rising calm, short",
+      "information": "volume"
+    },
+    "tests": [
+      {
+        "test": "H013",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H014",
@@ -396,14 +525,27 @@
       "falls_by_strategy: falls 2 to 5 last 2 to 7 days",
       "strategies_with_portfolio: 001-01.a1.c1 0.8179, 018-05.b1 0.7416"
     ],
-    "status": "open",
+    "status": "research direction",
     "file": "diagnosis/fourth_20261211_run/hypotheses/H014.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H014",
-    "next_kind": "pipeline"
+    "direction": {
+      "theme": "When a coin that has been quiet suddenly falls far more in one day than it usually moves, the selling tends to go on for a few days. Holders who were caught long give up one after another, and forced sellers follow them. A strategy that sells after such a break and holds for some days is wanted for the short, sharp falls where the portfolio's trend-following longs all lose together. It would earn in those falls and move apart from what the portfolio holds. The theory is wrong if, after such breaks, the price recovers as often as it keeps falling. It is also wrong if the falls it catches are not the ones where the portfolio loses, so that its gains come on days the portfolio already does well.",
+      "target_box": null,
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H014",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H015",
@@ -419,6 +561,90 @@
     "rests_on": "comparison/fourth_20261211_run/H003.json: table all: fall 1 'falling calm, short' measure +1.456 (242 days, 14 episodes), baseline \u221244.16; fall 2 'falling calm, short' +1.253, baseline \u221234.23; fall 1 'falling calm, long' \u22123.031, baseline \u221266.23; fall 2 'falling calm, long' \u22125.238, baseline \u221238.60; outside 'falling calm, long' baseline +249.75, 'falling calm, short' baseline +149.58, measure +12.84",
     "status": "waiting for its parent",
     "file": "read_test/fourth_20261211_run/hypotheses/H015.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": null,
+    "next_kind": null
+  },
+  {
+    "id": "H016",
+    "parent": "H005",
+    "aspect": "portfolio",
+    "statement": "No held strategy is shown to earn in the portfolio's 5 deepest falls: the low-correlation members lower their share of the losses mostly by holding nothing (zero positions in falls 3 and 4 for 074-01 and 077-01), so the portfolio lacks a member that gains while its trend longs lose, which a new strategy earning in those falls would add.",
+    "if_true": "Measured as signed return per fall against holding the same coins, no held strategy has a positive return in at least 3 of the 5 deepest falls, and the four low-correlation strategies' summed return in those falls is at or below zero in at least 3 of 5.",
+    "if_false": "At least one held strategy has a positive signed return in at least 3 of the 5 falls, above holding the same coins, so a counterweight already exists in the portfolio.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/fourth_20261211_run/H005.json: H005 result, table all, split fall x strategy: 074-01.b1.d2 and 077-01.b1 share_of_positions 0.0 in falls 3 and 4; 026-04.b2.d1.d2.d2 0.0 in falls 3 and 5; four-strategy share_of_losses 0.000 on 0.056 positions in fall 4; 074-01.b1.d2 share_of_losses 0.097 on 0.060 positions in fall 1; the measure share_of_losses cannot show gains.",
+    "status": "open",
+    "file": "read_test/fourth_20261211_run/hypotheses/H016.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H016",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H017",
+    "parent": "H007",
+    "aspect": "portfolio",
+    "statement": "Three held short sides (026-04, 026-03, 011-01) reach moves well beyond a random short in down windows, but none is shown to earn on the portfolio's loss days. If their short trades still lose or sit flat on those days, the portfolio lacks a short that actually offsets its long losses, and a new strategy built to hold shorts through those days would fill that gap.",
+    "if_true": "On the portfolio's loss days within down windows, the daily return of the short sides of 026-04, 026-03 and 011-01, minus a random short on the same coins and days, is at or below 0 for at least 2 of the 3, counted by episode.",
+    "if_false": "On those days, at least 2 of the 3 short sides earn above a random short (difference > 0), so the counterweight already exists among held shorts.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/fourth_20261211_run/H007.json: tables.all, market = down: difference 026-04.b2.d1.d2.d2 short +2.797 (89 episodes), 026-03.d3.d1.d1 short +1.110 (93), 011-01.b2.b1.d1 short +0.837 (140); against near-chance 032-01 +0.094, 067-02 +0.011, 074-01 +0.092",
+    "status": "open",
+    "file": "read_test/fourth_20261211_run/hypotheses/H017.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H017",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H018",
+    "parent": "H004",
+    "aspect": "regime",
+    "statement": "The unknown box is not a young-coin state but a mix of market states spread over old and young coins (7750 of 16172 days on 10 old coins, where holding rises on 8 of 10), so the portfolio's long losses on unknown days likely sit in one market state (such as a market-wide fall) that new strategies could target once it is named.",
+    "if_true": "Splitting the portfolio's unknown-box days by the market's own regime (BTC's trend and agitation), the long side's loss on days of loss concentrates in one market state: at least 2/3 of its points in one state, spread across at least 5 separate episodes, and holding is below 0 in that state.",
+    "if_false": "No single market state holds 2/3 of the unknown-box long loss, or that loss comes from fewer than 5 episodes.",
+    "test_kind": "comparison",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": null,
+    "rests_on": "comparison/fourth_20261211_run/H004.json: tables.all, coin_regime=unknown: days by coin (old coins ADA 848, ATOM 758, BCH 929, BTC 625, DOGE 701, ETH 1010, LINK 683, LTC 657, XLM 693, XRP 846 = 7750 of 16172); holding baseline positive on 8 of 10 old coins; checks.coin_days_without_regime 16172",
+    "status": "open",
+    "file": "read_test/fourth_20261211_run/hypotheses/H018.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": "H018",
+    "next_kind": "comparison"
+  },
+  {
+    "id": "H019",
+    "parent": "H006",
+    "aspect": "portfolio",
+    "statement": "The portfolio lacks a short side that is on during its deepest falls; the research should look for a short-only strategy, read on price and the market's own trend (the leading coin's decline confirmed across coins), that goes short when a market-wide decline is under way and stays flat otherwise, because holding the portfolio's coins fell in all 5 of its deepest falls while its long side lost, so such a short would earn when the portfolio loses and move apart from its trend longs.",
+    "if_true": "A new short-only strategy built from this brief passes step 5. In the portfolio's 5 deepest falls its return is above 0 in at least 4 of 5, and above the portfolio's own return in those falls. Outside the falls its return is at least 0 net of costs, and its daily correlation with the portfolio is below 0.2.",
+    "if_false": "The built strategy earns 0 or less in at least 2 of the 5 falls, or it loses outside the falls by more than it earns inside them, net of costs, so it adds fall rather than offsetting it.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": null,
+    "gap_evidence": "Fall table, falls 1-5: a short would earn about +0.602, +0.348, +0.186, +0.263 and +0.179 while the portfolio lost 0.172, 0.134, 0.125, 0.125 and 0.123. That is 315 days and 8 episodes, with fall 1 (296 days, 4 episodes, unrecovered) the largest.",
+    "rests_on": "comparison/fourth_20261211_run/H006.json: Fall table, holding baseline per fall: -0.602, -0.348, -0.186, -0.263, -0.179 (5 of 5 below 0). Portfolio in the same falls: -0.172, -0.134, -0.125, -0.125, -0.123. Outside row: holding +1919.0 over 3549 days, which is why the short must be off outside the fall states.",
+    "status": "waiting for its parent",
+    "file": "read_test/fourth_20261211_run/hypotheses/H019.json",
     "redo": null,
     "request": null,
     "direction": null,

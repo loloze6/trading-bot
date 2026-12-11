@@ -1,0 +1,13 @@
+{
+ "id": "H019",
+ "parent": "H006",
+ "aspect": "portfolio",
+ "statement": "The portfolio lacks a short side that is on during its deepest falls; the research should look for a short-only strategy, read on price and the market's own trend (the leading coin's decline confirmed across coins), that goes short when a market-wide decline is under way and stays flat otherwise, because holding the portfolio's coins fell in all 5 of its deepest falls while its long side lost, so such a short would earn when the portfolio loses and move apart from its trend longs.",
+ "if_true": "A new short-only strategy built from this brief passes step 5. In the portfolio's 5 deepest falls its return is above 0 in at least 4 of 5, and above the portfolio's own return in those falls. Outside the falls its return is at least 0 net of costs, and its daily correlation with the portfolio is below 0.2.",
+ "if_false": "The built strategy earns 0 or less in at least 2 of the 5 falls, or it loses outside the falls by more than it earns inside them, net of costs, so it adds fall rather than offsetting it.",
+ "test_kind": "pipeline",
+ "rests_on": "comparison/fourth_20261211_run/H006.json: Fall table, holding baseline per fall: -0.602, -0.348, -0.186, -0.263, -0.179 (5 of 5 below 0). Portfolio in the same falls: -0.172, -0.134, -0.125, -0.125, -0.123. Outside row: holding +1919.0 over 3549 days, which is why the short must be off outside the fall states.",
+ "source": "reading",
+ "status": "open",
+ "gap_evidence": "Fall table, falls 1-5: a short would earn about +0.602, +0.348, +0.186, +0.263 and +0.179 while the portfolio lost 0.172, 0.134, 0.125, 0.125 and 0.123. That is 315 days and 8 episodes, with fall 1 (296 days, 4 episodes, unrecovered) the largest."
+}

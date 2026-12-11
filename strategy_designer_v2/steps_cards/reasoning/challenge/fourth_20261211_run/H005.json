@@ -1,0 +1,26 @@
+{
+ "hypothesis": "H005",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: five falls are five cases (P6), and the open verdict claims nothing from them. Limits for any later support: the lean toward E1 rests on falls 3, 4 and 5, which last only 7, 6 and 2 days. All three are in 2016-2017, and falls 3 and 5 are two months apart. Fall 1 (296 days, unrecovered) and fall 2 go the other way against the 0.092 outside share (0.147 and 0.099).",
+  "period": "ok: the four strategies were picked on all-days correlation over the same years the falls come from. The plan's own why says this ('chosen on all-days correlation over the same years'). It would weigh against a support. It does not weigh against an open verdict.",
+  "baseline": "ok: the baseline is none. The only reference is S, the share of positions from portfolio.json, and the result does not hold it. The reading refuses to put the outside share (0.092) in place of S. That is the plan's rule, read as written (P7 respected by not scoring).",
+  "setting": "ok: one cut (the 5 deepest falls, a correlation bound of 0.2). Every scored fall already shows its own figure, and the open verdict does not depend on the cut.",
+  "lookahead": "ok: the fall split is read after the fact as a diagnosis. Strategy membership is fixed by the plan. No decision here is a trading decision.",
+  "frame": "ok: share_of_losses is read on the version's own multipliers, and the check parts_sum_vs_book_daily is 0.0.",
+  "aspect": "ok: the aspect is portfolio, a missing counterweight. The statement asks for a strategy 'that earns in its falls'. The reading says share_of_losses 'floors at zero, so absence and gain look the same'. Examples: 074-01 and 077-01 hold 0.0 positions in falls 3 and 4, and 011-01.b2.b1.d1 has 0.0 loss on 0.035 of positions in fall 4. The open verdict does not overstate what the measure can show."
+ },
+ "principles": [
+  {
+   "principle": "P7",
+   "why": "At risk only if the verdict later turns to supported on S. Falls 3 to 5 score below S mainly because the four held nothing (0.0 positions), not because they earned. So a support would rest on absence, with no holding baseline. Settling this belongs to the follow-up H016, not to this reading."
+  }
+ ],
+ "redo": null,
+ "why": "The verdict is open because E1 and E2 need S, which is not in the result. The reading correctly declines to swap in the 0.092 outside share. Reading S is a lookup in portfolio.json, not a new comparison, and an open verdict sends no research anywhere. So no test reverses a verdict that is acted on. The real weakness: share_of_losses cannot tell absence from gain (aspect, P7). That bears on any future support and belongs to H016.",
+ "cost": 0.214729,
+ "model": "claude-opus-5-5",
+ "seconds": 29.7,
+ "fixed": [],
+ "at": "2026-12-11T05:55:25Z"
+}

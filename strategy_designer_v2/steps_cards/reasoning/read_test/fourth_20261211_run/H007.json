@@ -1,0 +1,10 @@
+{
+ "hypothesis": "H007",
+ "verdict": "open",
+ "outcome_met": "E3",
+ "reading": "E1 not met. 7 members have short trades in market = down (at least 3 holds). 6 of 7 have a positive difference, which is more than half. The result's p rows are per strategy (1 member each, p = 1.0), so the test across members was computed from the signs: two-sided sign test, 6 of 7, p = 2×8/128 = 0.125, which is not below 0.05. E2 not met: 1 of 7 at or below 0 is not more than half. E3 met: more than half above 0 with p >= 0.05.\n\nWhat the result shows: in down windows, the shorts' best gain beats a random short for 6 of 7 members. Three members carry the size: 026-04 +2.80, 026-03 +1.11 and 011-01 +0.84 (89, 93 and 140 episodes). Three are near chance: 032-01 +0.09 on a baseline of 5.29, 067-02 +0.01 on 4.59, and 074-01 +0.09 on 0.21. 031-01 is -1.00 on only 4 episodes. Up windows show much the same: 6 of 9 members above random. So the edge is not shown to be specific to falling markets.\n\nWhat it does not show: best gain is the best close reached during a trade, not its realized close. It is not tested whether these shorts earn on the portfolio's loss days. Seven members is too few for the sign test to reach p < 0.05 unless all 7 agree. 298 trades lack a price bar and 29 strategy-coins lack diagnostics.",
+ "new_hypotheses": [
+  "H017"
+ ],
+ "cost": 0.1433
+}

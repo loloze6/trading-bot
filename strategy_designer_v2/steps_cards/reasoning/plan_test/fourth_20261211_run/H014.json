@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H014",
+  "kind": "pipeline",
+  "direction": {
+    "theme": "When a coin that has been quiet suddenly falls far more in one day than it usually moves, the selling tends to go on for a few days. Holders who were caught long give up one after another, and forced sellers follow them. A strategy that sells after such a break and holds for some days is wanted for the short, sharp falls where the portfolio's trend-following longs all lose together. It would earn in those falls and move apart from what the portfolio holds. The theory is wrong if, after such breaks, the price recovers as often as it keeps falling. It is also wrong if the falls it catches are not the ones where the portfolio loses, so that its gains come on days the portfolio already does well.",
+    "target_box": null,
+    "information": "price"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The run gives at least one strategy found real and paying that sells after a sudden break from a calm state. That strategy, read on the live portfolio's 5 deepest peak-to-trough falls, has a positive return in at least 3 of the 5. Its daily correlation with the live portfolio's daily return is below 0.2 over the judge part.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Either every idea the run tests in this direction is found not real or not paying, or every strategy found real and paying in this direction meets one of two conditions: it has a negative return in at least 3 of the portfolio's 5 deepest falls, or its daily correlation with the portfolio is 0.2 or above over the judge part.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any other result is open. This includes a strategy found real and paying with correlation below 0.2 that is positive in fewer than 3 and negative in fewer than 3 of the 5 deepest falls. It also includes a run that tests no idea in this direction.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis is about a strategy that does not exist yet. Its return in the portfolio's deepest falls and its correlation with the portfolio can only be read once it is built and tested, so the existing records cannot answer and a comparison is not possible. The direction is meant to fill the portfolio's weakest place: the short falls where all its held trend strategies lose together. A short side that earns there would lift the portfolio's return per unit of fall instead of adding fall alongside its return. The box is left null. No measured evidence names the coin's regime at the previous close where these falls hit. The trigger day itself would likely change a 'calm' reading to 'agitated' (P8), so naming one box would be a guess, and the direction therefore has no computed gap size. A comparison of the portfolio's `points` split by `fall` and `box` would settle which box the gap sits in before a second brief.",
+  "cost": 0.094,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "47de2211273f",
+    "seconds": 23.5,
+    "attempts": 1,
+    "fixed": []
+  }
+}

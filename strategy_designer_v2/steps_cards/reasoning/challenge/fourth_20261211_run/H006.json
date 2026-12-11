@@ -1,0 +1,58 @@
+{
+ "hypothesis": "H006",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: there are 5 falls holding 8 episodes, but fall 1 alone has 4 episodes and 296 of the 315 days, and is still unrecovered. Falls 3 to 5 are 2-to-7-day breaks in 2016-2017, when fewer coins traded. So 5 of 5 rests on one long recent fall and a few short early ones (P6).",
+  "period": "at risk: the five cells are the portfolio's own deepest falls, picked on the same history they are judged on. Holding loses there partly because those are the days the mostly-long book lost. Nothing is chosen on one part and judged on another.",
+  "baseline": "at risk: the if_true asked for a random short entry, but the test used the negative of holding, with no fees, funding or borrow. The reading itself says 'a chained short is not exactly the negative of a chained long'. Outside the falls, holding gained +1919.0 against the portfolio's +119.4, and that is never set against the short's gain inside the falls.",
+  "setting": "at risk: one setting, the top 5 falls. No band (top 3, top 10) shows the sign holds beyond this cut (P5).",
+  "lookahead": "at risk: the falls are dated after the fact, from peak to trough. The reading admits 'the test says nothing about spotting them as they start'. The direction needs a short that acts on a state known at the previous close.",
+  "frame": "at risk: holding is read at full equal weight on chained return. The portfolio is read on its own multipliers. A short's size would follow its worst fall, and that is unmeasured: one always-on short loses heavily outside the falls.",
+  "aspect": "at risk: the hypothesis blames the portfolio (it lacks a short side where it loses). The test reads only the market (holding's sign). The first clause of if_true, that the short side sums positive while the long side is negative in every state, was not tested."
+ },
+ "principles": [
+  {
+   "principle": "P9",
+   "why": "The direction assumes a short can find the fall states as they happen, but the test only shows that holding fell on days picked after the fact. That assumption has not been tested before being acted on."
+  },
+  {
+   "principle": "P6",
+   "why": "Fall 1 is one episode-cluster of 296 days and falls 3 to 5 are tiny 2016-2017 breaks, so the 5-of-5 count overstates the independent evidence."
+  },
+  {
+   "principle": "P8",
+   "why": "A falling label at the previous close says where the coins have been. Whether holding keeps falling in that state, year after year, is exactly what the redo must show."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "market_regime.trend",
+    "year"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses: in the falling market_regime.trend cells, holding's chained return is 0 or above in at least half of the years that have falling days. A short entered on a state known at the previous close would then not earn reliably, so the verdict is rejected.",
+   "Confirms: in the falling market_regime.trend cells, holding's chained return is below 0 in at least 3 of every 4 years that have falling days, and the portfolio's return is also below 0 in a majority of those years. The short gap is then real ex ante and carried by several years, so the verdict is supported.",
+   "Neither: holding is below 0 in more than half but fewer than 3 of every 4 such years, or the portfolio is not negative there. The verdict stays open, with the count reported."
+  ]
+ },
+ "why": "The support rests on holding being negative in the portfolio's five deepest falls. Those falls were picked after the fact on the same history, and one of them (296 days, 4 episodes) carries almost all the days, so the result is close to circular and cannot be acted on in real time. One comparison settles it: holding's return in the falling trend state known at the previous close, read year by year. It could plausibly show that the short does not earn once the state must be known beforehand, which would reverse the verdict.",
+ "cost": 0.121617,
+ "model": "claude-opus-5-5",
+ "seconds": 28.0,
+ "fixed": [],
+ "at": "2026-12-11T06:01:18Z"
+}

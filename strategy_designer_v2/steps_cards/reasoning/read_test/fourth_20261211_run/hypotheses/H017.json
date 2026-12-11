@@ -1,0 +1,12 @@
+{
+ "id": "H017",
+ "parent": "H007",
+ "aspect": "portfolio",
+ "statement": "Three held short sides (026-04, 026-03, 011-01) reach moves well beyond a random short in down windows, but none is shown to earn on the portfolio's loss days. If their short trades still lose or sit flat on those days, the portfolio lacks a short that actually offsets its long losses, and a new strategy built to hold shorts through those days would fill that gap.",
+ "if_true": "On the portfolio's loss days within down windows, the daily return of the short sides of 026-04, 026-03 and 011-01, minus a random short on the same coins and days, is at or below 0 for at least 2 of the 3, counted by episode.",
+ "if_false": "On those days, at least 2 of the 3 short sides earn above a random short (difference > 0), so the counterweight already exists among held shorts.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/fourth_20261211_run/H007.json: tables.all, market = down: difference 026-04.b2.d1.d2.d2 short +2.797 (89 episodes), 026-03.d3.d1.d1 short +1.110 (93), 011-01.b2.b1.d1 short +0.837 (140); against near-chance 032-01 +0.094, 067-02 +0.011, 074-01 +0.092",
+ "source": "reading",
+ "status": "open"
+}

@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H009",
+  "kind": "untestable",
+  "request": {
+    "kind": "macro and other markets",
+    "coins": "BTC's daily close (and its prior 3-day low) read at the previous close alongside each of the 24 coins of the live portfolio (trading-bot/portfolios/v8_24coins/portfolio.json); BTC's own price is on disk from 2013-10-06, but the workflow cannot read it for another coin",
+    "from": "2016-01-01",
+    "to": "2026-11-26",
+    "why": "The hypothesis rests on one quantity: for each altcoin, its next-day return after a daily BTC close below BTC's prior 3-day low, minus its next-day return on other days. True if the difference is below zero by more than its standard error on at least 12 coins. False if it is at or above zero on most coins. Reading BTC beside each coin would let one test split every held coin's next-day return by BTC's break, known at the previous close. The break rule would be fixed on 2016-01-01 to 2021-12-31 and judged unchanged from 2022-01-01. Each coin is one case, counted with a two-sided sign test. The same reading would also count, on the days of the portfolio's falls 2 and 5, how many of the 24 coins lost, to check whether those falls hit nearly all coins at once."
+  },
+  "expected": [],
+  "why": "What separates if_true from if_false is whether another coin's state (BTC breaking its 3-day low) lowers each altcoin's next-day return. The comparison has no split on another coin's price. Its only market-wide split, market_regime, reads the equal-weight index of the coins, not BTC leading them. The catalogue says other assets at the same time are not read: the engine runs one symbol per backtest, and an idea is about one coin. Testing the index regime instead would measure a nearby quantity, not BTC's lead, so it would not separate the two outcomes. The rules forbid putting such a weaker test in its place.",
+  "cost": 0.0776,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "fcfeca10a8f6",
+    "seconds": 14.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

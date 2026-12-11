@@ -1,0 +1,37 @@
+{
+  "hypothesis": "H012",
+  "parent": null,
+  "aspect": "ideas",
+  "statement": "The research has proposed only trend, reversal and seasonality ideas; a volatility-expansion idea, trading the break out of a calm state in either direction, would earn on the moves where the calm-state longs lose.",
+  "theme": "When a coin has been quiet for a while and then makes its first large move, traders who had settled into the quiet are pushed out together, and their forced buying or selling carries the price further the same way for a few days. A strategy that waits for that first break out of calm and follows its direction, up or down, would earn on the very moves where the portfolio's longs held through calm periods are caught and lose. It is wanted for the times the portfolio loses, and for moving apart from the trend, reversal and seasonal strategies it already holds. The theory is wrong if, after the first large move out of calm, prices go on in that direction no more often or no further than after any other day picked at random on the same coins.",
+  "target_box": null,
+  "information": "price",
+  "gap": "['by_source_of_return: only trend, reversal, seasonality named', 'the_portfolio_gap: calm states 48.1 points against agitated 7.6 points over the deepest falls']",
+  "gap_points": null,
+  "gap_reading": null,
+  "evidence": {
+    "hypothesis": "diagnosis/fourth_20261211_run/hypotheses/H012.json",
+    "parent": null,
+    "plan": "plan_test/fourth_20261211_run/H012.json"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy found real and paying whose entries are on the side of the first day's move when a coin's label turns from calm to agitated, and whose 1-to-5-day return per trade is above 0 and above random entries on the same coins and days in at least 3 of the portfolio's 5 deepest falls",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every breakout-from-calm idea the research run tests is found not real or not paying; or the best one found real and paying beats random entries in at most 2 of the portfolio's 5 deepest falls (difference at or below 0 in at least 3 of them)",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "A breakout-from-calm strategy is found real and paying, but it has trades in fewer than 3 of the portfolio's 5 deepest falls, so the 3-of-5 count cannot be made",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is the 1-to-5-day return of positions taken on the side of the first agitated day, measured against random entries and counted over the 5 deepest falls. No strategy the portfolio holds takes those positions, and calm-to-agitated transitions are not among the comparison's splits or filters, so the existing records cannot hold that quantity and only a strategy built and tested can show it. The box is null because there is no measured parent: the hypothesis names calm-state longs losing but neither a trend state nor a side for the breakout, which can go either way. A comparison on the live portfolio (measure points, split by fall and box) is needed to size the gap and name the box: it would find which calm and agitated states the long losses sit in during the 5 deepest falls.",
+  "rank": null,
+  "command": "python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run fourth_20261211_h012_run --python VENV_PYTHON --theme \"$(cat strategy_designer_v2/steps_cards/reasoning/cycle/fourth_20261211_run/directions/H012.theme.txt)\" --data-use 2"
+}

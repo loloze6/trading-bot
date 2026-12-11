@@ -1,0 +1,12 @@
+{
+ "id": "H016",
+ "parent": "H005",
+ "aspect": "portfolio",
+ "statement": "No held strategy is shown to earn in the portfolio's 5 deepest falls: the low-correlation members lower their share of the losses mostly by holding nothing (zero positions in falls 3 and 4 for 074-01 and 077-01), so the portfolio lacks a member that gains while its trend longs lose, which a new strategy earning in those falls would add.",
+ "if_true": "Measured as signed return per fall against holding the same coins, no held strategy has a positive return in at least 3 of the 5 deepest falls, and the four low-correlation strategies' summed return in those falls is at or below zero in at least 3 of 5.",
+ "if_false": "At least one held strategy has a positive signed return in at least 3 of the 5 falls, above holding the same coins, so a counterweight already exists in the portfolio.",
+ "test_kind": "comparison",
+ "rests_on": "comparison/fourth_20261211_run/H005.json: H005 result, table all, split fall x strategy: 074-01.b1.d2 and 077-01.b1 share_of_positions 0.0 in falls 3 and 4; 026-04.b2.d1.d2.d2 0.0 in falls 3 and 5; four-strategy share_of_losses 0.000 on 0.056 positions in fall 4; 074-01.b1.d2 share_of_losses 0.097 on 0.060 positions in fall 1; the measure share_of_losses cannot show gains.",
+ "source": "reading",
+ "status": "open"
+}

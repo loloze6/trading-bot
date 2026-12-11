@@ -1,0 +1,21 @@
+{
+  "hypothesis": "H010",
+  "kind": "untestable",
+  "request": {
+    "kind": "derivatives",
+    "coins": "the 36 coins with price days in the choose part (AAVE, ADA, ALGO, ATOM, AVAX, AXS, BAT, BCH, BTC, CFX, COMP, CRV, DASH, DOGE, DOT, ETC, ETH, FIL, GRT, INJ, LINK, LTC, OCEAN, PAXG, SHIB, SNX, SOL, STORJ, TRX, UNI, XLM, XMR, XRP, XTZ, YFI, ZEC). For each coin: perpetual funding rate at 8h or finer, from the later of 2016-01-01 and its first price day (catalogue table), and readable by the workflow on the kraken venue (not dropped by venue_resolver drop_feeds)",
+    "from": "2016-01-01",
+    "to": "2026-11-26",
+    "why": "The quantity that separates the two outcomes is the 1-to-5-day return after days of top-fifth funding, against holding on all days, read inside fall 1 and outside it. The top-fifth threshold must be set on the choose part (to 2021-12-31) and judged unchanged on the later part. Funding with that history across many coins would give a test across coins (sign_across) that separates if_true (gap negative on most coins, and inside fall 1) from if_false (gap at or above zero)."
+  },
+  "expected": [],
+  "why": "Funding is not a split in the comparison's fixed list, and the workflow drops the funding feed, so no comparison can split days by funding. The funding on disk covers 2 coins (AVAX, SOL) and starts on 2023-11-27. That leaves no part before 2022 on which to set the top-fifth threshold and then judge it elsewhere. Two coins also give two independent cases, so a test across coins cannot separate either outcome from chance. The hypothesis's own window (2023-11 to 2025-10) would set and judge the threshold on the same years, which breaks the out-of-sample rule, so no weaker test is put in its place.",
+  "cost": 0.0664,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "7fa18bc06065",
+    "seconds": 9.6,
+    "attempts": 1,
+    "fixed": []
+  }
+}

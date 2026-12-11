@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H005",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "share_of_losses",
+    "split": [
+      "fall",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "period_split": "2022-01-01",
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The reference value is S, the four strategies' share of positions: the sum of the weights of 026-04, 074-01, 077-01 and 011-01.b2.b1.d1 divided by the sum of all held weights in trading-bot/portfolios/v8_24coins/portfolio.json, read before the result. For each of fall ranks 1 to 5, add the share_of_losses of the four strategy cells. Supported: this sum is below S in at least 3 of the 5 falls.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Rejected: in at least 3 of fall ranks 1 to 5, the sum of the share_of_losses of the cells 026-04, 074-01, 077-01 and 011-01.b2.b1.d1 is at or above S, where S is the same share of positions as in E1.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Open: fewer than 3 of the 5 deepest falls have days counted for at least one of the four strategies (their cells hold zero days). A fall with no such days is not scored for E1 or E2, and neither E1 nor E2 can then be met.",
+      "verdict": "open"
+    }
+  ],
+  "why": "if_true and if_false differ on one quantity, counted fall by fall: the four low-correlation strategies' share of the losses in each of the 5 deepest falls, set against their share of positions. Splitting the strategies' share_of_losses by fall and by strategy reads that quantity directly from the existing daily records, with each fall counted as one case (P6), so a comparison is the cheapest test. The four were picked for low correlation measured over all days, falls included, and only 5 falls exist, so a supported result only shows that a counterweight exists in these episodes. A pipeline direction (earning in the portfolio's falls, in the box where it loses) is the step that would show such a strategy can be built and holds out of sample.",
+  "cost": 0.0902,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "1c54be50edfc",
+    "seconds": 21.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

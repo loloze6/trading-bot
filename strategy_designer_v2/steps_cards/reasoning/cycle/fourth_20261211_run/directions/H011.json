@@ -1,0 +1,37 @@
+{
+  "hypothesis": "H011",
+  "parent": null,
+  "aspect": "information",
+  "statement": "The breaks that open the short falls happen within a day, and the strategies decide on daily bars; a new strategy reading the hourly or 4-hour bars (on disk, live) could exit or short within the first hours of a break, before the daily long side takes the loss.",
+  "theme": "The falls that hurt the portfolio most often begin with a break inside a single day: the price drops through the previous day's low in the first hours, sellers take control, and the fall carries on through the day and into the next ones. Strategies that decide only at the daily close see this too late, after their long holdings have taken the day's loss. A strategy that reads the hourly and four-hour bars could sell short, or step aside, within the first hours of such a break. It is wanted for the times the portfolio loses: the first days of its deepest falls. There it would earn, or at least not lose, while the portfolio's long side loses, and so it would move apart from what the portfolio holds. The theory is wrong if a break below the previous day's low inside the day is followed by a recovery about as often as by a continued fall. Acting early would then lose as often as it saves, and it would add no gain on the portfolio's days of loss.",
+  "target_box": null,
+  "information": "price",
+  "gap": "['falls_by_strategy: fall 2 4 days, fall 3 7 days, fall 4 6 days, fall 5 2 days', 'falls_by_coin: fall 3 BTC 0.6034, fall 4 ETH 0.5316 of losses', 'information catalogue: price 1h and 4h bars, live yes']",
+  "gap_points": null,
+  "gap_reading": null,
+  "evidence": {
+    "hypothesis": "diagnosis/fourth_20261211_run/hypotheses/H011.json",
+    "parent": null,
+    "plan": "plan_test/fourth_20261211_run/H011.json"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy that acts on the hourly or four-hour bars, is found real and paying, and has positive points on the portfolio's loss days (portfolio_day = loss day) when it is added to the portfolio.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the run tests on breaks below the previous day's low inside the day, read on hourly or four-hour bars, is found not real or not paying.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The run yields a strategy on hourly or four-hour breaks that is found real and paying, but whose points on the portfolio's loss days (portfolio_day = loss day) are zero or negative.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is the share of each first fall-day's loss on BTC and ETH that comes after a four-hour close below the prior day's low. The comparison cannot read it: it has no intraday measure, no filter on a four-hour break, and its finest subject is the daily return. So it is not a comparison. It is not untestable either: the hourly and four-hour bars are on disk from before 2022 and read live. Only a strategy built on those bars and tested on the choose and judge parts can show whether acting early pays. The box is null because the evidence names the side (short against the daily long side) but not the coin's regime at the previous close of a break day. If a sized direction is wanted, a later comparison of points by fall and box on the portfolio, split on the deepest falls, would name the state that opens them.",
+  "rank": null,
+  "command": "python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run fourth_20261211_h011_run --python VENV_PYTHON --theme \"$(cat strategy_designer_v2/steps_cards/reasoning/cycle/fourth_20261211_run/directions/H011.theme.txt)\" --data-use 2"
+}

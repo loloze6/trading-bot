@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H004",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the cases are coins, one per coin (P6). 14 of the 31 listed young coins have an unknown cell. Holding's mean is below 0 on 8 of them (FIL, UNI, AAVE, GRT, SOL, SHIB, AVAX, NEAR). Even on the 14 present coins alone, 8/14 is under the hypothesis's own 2/3 bar, which would need 10. The other 17 listed coins have no row because the live portfolio does not trade them. That absence cannot be what decides the rejection, since the present coins already fail.",
+  "period": "ok: nothing was chosen on the data. The coin list (price starting after 2019-12-31) and the 2/3 bar were fixed in the plan before the reading, and parts is 'all'.",
+  "baseline": "ok: holding is the baseline the statement names. A short held over the same days earns minus holding, so 'short beats holding' is the same as holding's mean being below 0. The plan states this, and the reading counts that sign coin by coin, with the average +0.00797 summed over 14 coins (+0.00057 each).",
+  "setting": "ok, with the limit named: the 250-day window of if_true is not applied. The test averages all unknown days, as the reading says. No comparison in the vocabulary cuts a coin's own first 250 days. The unknown cells hold 625 to 1010 days even on BTC and ETH, so 'unknown' is not 'early history' anyway. Every cell points the same way: no drift down is found.",
+  "lookahead": "ok: coin_regime is read at the previous close, and the holding return is the same day's price. 'Unknown' is the lack of a label, not a future fact.",
+  "frame": "ok: the measure is holding's mean daily return per coin. The claim is about its sign, which does not depend on the portfolio's size. No rescaling is involved, and parts_sum_vs_book_daily is 0.0.",
+  "aspect": "ok: the statement blames the unlabelled state (regime) and rests its opportunity on 'young coins drift down after listing'. The test reads exactly that drift in the unknown cells. The premise also fails: 7750 of the 16172 unknown coin-days sit on 10 old coins, and holding is positive on 8 of those 10. The portfolio's -196 on loss days in this box is untested. That is a separate question, which the reading carries into H018."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "Keep. The young coins the records hold do not drift down in the unknown state: holding is below 0 on 8 of 14 coins, and the average is +0.00057 per coin. Both the count and the sign rule fail on present coins alone, so neither the 17 absent coins nor the unapplied 250-day window gives a test in the vocabulary that would plausibly turn the verdict. The premise that the unknown state is mostly young coins is also contradicted: 7750 of 16172 days fall on old coins.",
+ "cost": 0.278764,
+ "model": "claude-opus-5-5",
+ "seconds": 26.2,
+ "fixed": [],
+ "at": "2026-12-11T06:00:05Z"
+}
