@@ -1,0 +1,3 @@
+122-01_heavy-volume-up-day-continues: In a rising market, an up day on heavier volume than the coin's 30-day average is followed by a larger 5-day rise. [instruments: LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, regime: rising, side: long]
+122-02_heavy-volume-multiday-rise-continues: In a rising market, a 5-day rise on heavier volume than the prior 30-day average is followed by a larger 5-day rise. [instruments: LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, regime: rising, side: long]
+122-03_up-day-volume-share-continues: In a rising market, a larger share of 10-day volume traded on up days is followed by a larger 5-day rise. [instruments: LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, regime: rising, side: long]
