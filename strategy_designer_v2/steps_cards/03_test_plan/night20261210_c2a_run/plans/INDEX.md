@@ -8,4 +8,5 @@
 127-01.e1_stretched-heavy-volume-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 127-01_early-rise-heavy-volume-continues_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 127-02_heavy-volume-less-stretch-rises_1d: plan (fit: exact) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
+127-03.e1_stretched-rise-volume-burst-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 127-03_early-rise-volume-spell-continues_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
