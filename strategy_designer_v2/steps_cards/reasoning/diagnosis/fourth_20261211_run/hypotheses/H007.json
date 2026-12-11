@@ -1,0 +1,16 @@
+{
+ "id": "H007",
+ "parent": null,
+ "aspect": "market",
+ "statement": "In down windows the market falls (holding -0.002041 a day) while the portfolio barely earns (0.0002955 a day); the down move is an opportunity a dedicated short strategy could take, earning when the portfolio's longs lose.",
+ "if_true": "In down windows, the short trades of held strategies reach a best gain above a random short (difference > 0) for most short members. Holding the same coins over the 15 down episodes is negative in at least 10 of them.",
+ "if_false": "Holding is negative in fewer than 10 of the 15 down episodes, or held shorts do no better than random shorts in down windows (difference at or below 0 for most short members).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "market_portfolio: down measure 0.0002955, baseline -0.002041, 15 episodes",
+  "market_strategies: down 15 of 15 strategies beat holding",
+  "trades_vs_random_best_gain: down 011-01.b2.b1.d1 short +0.8375, 026-04 short +2.797"
+ ]
+}

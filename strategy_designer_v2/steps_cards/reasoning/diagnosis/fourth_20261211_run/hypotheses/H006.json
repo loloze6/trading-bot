@@ -1,0 +1,15 @@
+{
+ "id": "H006",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "The portfolio's side in its deepest falls is almost all long (the long side carries every state's loss), and it holds few strategies that are short by nature; a new short-only strategy would add the side it lacks where it loses.",
+ "if_true": "Across the 5 falls the short side sums to a positive number of points while the long side is negative in every state. A random short entry on the fall days (same coins, same days) earns more than 0 in at least 4 of the 5 falls.",
+ "if_false": "Random shorts on the fall days earn 0 or less in at least 2 of the 5 falls, so a short side would not offset the longs reliably.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "the_portfolio_gap: long side negative in all 7 states (rising calm -22.63, choppy calm -17.57, unknown -14.06), short side mostly small and positive (falling calm +2.71)",
+  "trades_vs_random_best_gain: down 026-04.b2.d1.d2.d2 short +2.797, 026-03.d3.d1.d1 short +1.11 against random"
+ ]
+}

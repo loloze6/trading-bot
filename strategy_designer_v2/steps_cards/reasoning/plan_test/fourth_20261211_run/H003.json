@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H003",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "points",
+    "split": [
+      "fall",
+      "box"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cells (fall rank 1 to 5, box 'falling calm, short'): the measure (points) is above 0 in at least 2 of the 5 falls and below 0 in none of them; and the baseline's measure (holding) summed over the five cells (fall rank 1 to 5, box 'falling calm, long' and 'falling calm, short') is below 0",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cells (fall rank 1 to 5, box 'falling calm, short'): the measure (points) is below 0 in at least 1 of the 5 falls; or the baseline's measure (holding) summed over the five cells (fall rank 1 to 5, box 'falling calm, long' and 'falling calm, short') is 0 or above",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met: in the cells (fall rank 1 to 5, box 'falling calm, short') the measure (points) is below 0 in none of the 5 falls but above 0 in fewer than 2 of them, and the baseline's measure (holding) summed over the five falling calm cells is below 0",
+      "verdict": "open"
+    }
+  ],
+  "why": "The two outcomes disagree on two things. One is whether short positions held in falling calm earned in the portfolio's 5 deepest falls without losing in any of them. The other is whether simply holding the coins lost money on those same falling calm coin-days. The portfolio's points, split by fall and by box against holding, give both numbers for each fall, which treats each fall as one case (P6) and compares against holding (P7). The split also shows the episode counts, so a 2.71-point gain resting on one or two falls is visible. The test uses only the existing records and no backtest, so it is the cheapest one that can answer. With only 5 falls, no sign test can reach significance, so the verdict comes from fixed counts. If E1 is met, the next step is a pipeline direction in the 'falling calm, short' box, read on price; if E3 is met because shorts were barely held there, only such a pipeline run can settle the question.",
+  "cost": 0.0794,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "c09071e92645",
+    "seconds": 15.8,
+    "attempts": 1,
+    "fixed": []
+  }
+}

@@ -1,0 +1,25 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the support rests on 2 of the 5 falls (P6). Fall 1 has 242 short days and fall 2 has 4 days in 1 episode. Falls 3 to 5 have no falling calm cell at all. That is two cases, one of them four days long.",
+  "period": "at risk: the falls are the portfolio's five deepest, picked on the same history they judge. Holding on falling calm days was read only inside them: -183.2 summed over the long and short cells. On the same box outside the falls, holding made +249.7 (long days), +149.6 (short days) and +188.9 (flat days).",
+  "baseline": "at risk: holding is the baseline, as P7 asks, but only on the days the portfolio was falling. Over the whole history, the falling calm cells of holding add up to about +588 outside the falls against about -309 inside. So the statement's premise, 'Holding the same coins on falling calm coin-days has a negative chained return', is not shown, and the files point to the reverse.",
+  "setting": "at risk: one regime setting, one fall ranking (top 5), one box. There is no band of settings (P5), and 16,172 coin-days carry no regime label.",
+  "lookahead": "at risk: the box is read at the previous close, but the fall split is known only after the fact. A strategy cannot know it is inside one of the portfolio's deepest falls, so the measured gap is conditioned on future information.",
+  "frame": "ok: points are read on the version's own multipliers and the cells sum to the book ('parts_sum_vs_book_daily': 0.0). No rescaling is done.",
+  "aspect": "at risk: the aspect is regime (a box where the portfolio is weak), and the direction is a short in 'falling calm'. The reading itself says the label does not foretell a decline (P8): 'a short held through every falling calm day would have lost there'. The box alone does not carry the opportunity the direction names."},
+ "principles": [
+  {"principle": "P6", "why": "The supported gap rests on 2 falls, one of them 4 days in 1 episode. That is not several independent cases."},
+  {"principle": "P7", "why": "Holding is compared only on fall days chosen after the fact. Over all falling calm days, holding was positive (+249.7 and +149.6 outside the falls), so 'what would have happened otherwise' favours longs, not shorts."},
+  {"principle": "P8", "why": "The direction treats 'falling calm' as a state where coins keep falling. The result shows that outside the portfolio's falls the same label was followed by gains in holding."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "portfolio", "portfolio": null, "measure": "points", "split": ["period", "box"],
+           "filter": {"coins": "all", "sides": "all", "period": "all"}, "baseline": "holding", "parts": "all",
+           "period_split": "2022-01-01", "test": "none", "seed": 0},
+  "expected": [
+   "Reverses (rejected): in at least one of the two periods, the holding measure summed over the cells 'falling calm, long' and 'falling calm, short' is 0 or above, or the points of 'falling calm, short' are below 0.",
+   "Confirms (supported): in both periods, the holding measure summed over 'falling calm, long' and 'falling calm, short' is below 0, and the points of 'falling calm, short' are above 0.",
+   "Neither (open): holding summed over the two falling calm cells is below 0 in both periods, but the points of 'falling calm, short' are 0 in a period because shorts were barely held there."]},
+ "why": "The gap was measured only inside the portfolio's five deepest falls, which are chosen after the fact. It rests on 2 of them, and the falling calm state appears in fall 2 for only 4 days (P6). Outside the falls, holding on falling calm days earned +249.7 and +149.6, so the statement's premise that holding loses in this state is unshown and likely false (P7, P8). The redo splits by box over all days, before and from 2022, without the fall split: if holding is positive on falling calm days in either period, a short strategy built for that box has no gap to fill."}
+```

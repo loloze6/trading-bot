@@ -1,0 +1,16 @@
+{
+ "id": "H009",
+ "parent": null,
+ "aspect": "information",
+ "statement": "The short falls (2 to 7 days) hit nearly all coins at once, yet every strategy reads only its own coin; reading the leading coin (BTC) would let a new strategy step aside or go short on an altcoin as a market-wide break starts, when the portfolio's longs lose.",
+ "if_true": "On the days of falls 2 and 5, at least 18 of the 24 coins lose. A daily BTC close below its prior 3-day low is followed by a next-day altcoin return lower than on other days, by more than its standard error, across at least 12 coins.",
+ "if_false": "Fewer than 18 coins lose on those fall days, or BTC's break does not lower the next-day altcoin return (difference at or above 0 on most coins).",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "falls_by_coin: fall 2 losses spread over 22 coins with share > 0",
+  "falls_by_strategy: fall 2 4 days, fall 5 2 days",
+  "information catalogue: other assets at the same time: no"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H002",
+  "kind": "pipeline",
+  "direction": {
+    "theme": "When a coin has no trend and moves quietly, its price wanders inside a range and returns from the edges more often than it breaks out. Selling a coin after it has risen to the top of such a quiet range should earn as the price falls back toward the middle. This matters because these quiet, trendless days are where the portfolio's longs lose most, in its deepest falls and on its days of loss. A strategy that sells strength there would earn when the portfolio loses, and would move apart from the long-holding strategies it already holds. The theory is wrong if selling near the top of a quiet range earns no more than selling at any other moment on the same coins and days. It is also wrong if the price tends to keep climbing past the edge, so that the quiet range breaks upward more often than it holds.",
+    "target_box": "choppy calm, short",
+    "information": "price"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy found real and paying on the judge part. At least half of its trades are taken in the box 'choppy calm, short'. Its points in that box are above zero on the judge part.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests that acts in the box 'choppy calm, short' is found not real, or not paying, on the judge part.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The research run yields a strategy found real and paying on the judge part, but fewer than half of its trades are in the box 'choppy calm, short', or its points in that box are at or below zero.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The gap is already measured. The portfolio's longs in the choppy calm state lose -17.57 points over its deepest falls and -136.2 points on its days of loss, and its shorts there already beat holding. A short side that earns in that state would earn exactly when the portfolio's held side loses. The claim that fading the top of a quiet range pays cannot be read from existing records. No held strategy enters on a close in the top of its 20-day range, the comparison has no filter on range position, and its random-entry baseline only re-enters trades that already exist. So only a strategy built and tested on this idea can show it. The if_true marks (above a random short, positive in at least 3 of the 5 deepest falls, across at least 12 coins) are the checks the research run's own validation should apply on the judge part.",
+  "cost": 0.0741,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "6dd3e7bbfd8b",
+    "seconds": 13.3,
+    "attempts": 1,
+    "fixed": []
+  }
+}

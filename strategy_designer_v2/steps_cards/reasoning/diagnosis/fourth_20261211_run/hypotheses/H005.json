@@ -1,0 +1,16 @@
+{
+ "id": "H005",
+ "parent": null,
+ "aspect": "portfolio",
+ "statement": "The portfolio's falls are carried by two trend strategies that move with it (correlation 0.82 and 0.74) and lead the loss in every one of the 5 deepest falls; it lacks a counterweight, and a new strategy whose daily correlation with the portfolio stays below 0.2 and that earns in its falls would cut the fall more than it cuts the return.",
+ "if_true": "The held strategies with correlation below 0.2 (026-04, 074-01, 077-01, 011-01.b2.b1.d1) together take a share of the fall losses below their share of positions in at least 3 of the 5 falls. This would show that low-correlation return exists in this market.",
+ "if_false": "The low-correlation held strategies take a share of the fall losses at or above their share of positions in at least 3 of the 5 falls, so low correlation over all days does not mean a counterweight in the falls.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "strategies_with_portfolio: 001-01.a1.c1 0.8179, 018-05.b1 0.7416, 026-04 0.06046, 074-01 0.1609, 077-01 0.1628",
+  "falls_by_strategy: fall 2 018-05.b1 0.3609 of losses on 0.2306 of positions; fall 1 001-01.a1.c1 0.2452 on 0.1203",
+  "falls_by_strategy: fall 1 074-01.b1.d2 0.09721 on 0.0601"
+ ]
+}

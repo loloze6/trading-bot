@@ -1,0 +1,16 @@
+{
+ "id": "H003",
+ "parent": null,
+ "aspect": "regime",
+ "statement": "In the falling calm state the portfolio's longs lost 8.27 points in its falls while its shorts gained 2.71; a new short-side strategy built for slow calm declines would earn when those longs lose, because a calm decline is an orderly trend that a short can hold.",
+ "if_true": "Holding the same coins on falling calm coin-days has a negative chained return; the held shorts in that state beat holding (difference > 0). Over the 5 falls, short positions in falling calm earn a positive sum in at least 2 falls and lose in none.",
+ "if_false": "Holding on falling calm coin-days is flat or positive, or shorts in falling calm lose in at least one of the 5 deepest falls, so a short there would not offset the longs.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "the_portfolio_gap: falling calm long -8.27, short +2.71",
+  "falls_by_box: fall 1 falling calm short +1.456, fall 2 falling calm short +1.253",
+  "gap_by_coin_regime_and_side: falling calm short difference +0.5913, baseline -0.4286"
+ ]
+}

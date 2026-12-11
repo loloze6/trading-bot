@@ -1,0 +1,27 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the support rests on 2 of 5 falls, the bare minimum E1 asked for. Fall 2 is 1 episode of 4 days (+1.253). Fall 1 is one case, even with 242 days and 14 episodes (P6). Falls 3, 4 and 5 have no falling calm cell at all.",
+  "period": "at risk: the five falls are the portfolio's deepest drops, picked after the fact on the same history the verdict is judged on. The falling calm loss of holding (-183.226) is measured only inside those picked windows.",
+  "baseline": "at risk: holding is the baseline only inside the falls. Outside the falls, holding on falling calm days earned +249.7 on long days, +149.6 on short days and +188.9 on flat days. Summed over all history, holding on falling calm coin-days is positive in points. That goes against the hypothesis's own if_true, which asks for a negative chained return on falling calm coin-days (P7).",
+  "setting": "at risk: there is one regime definition and one fall ranking, with no band (P5). This is noted in the reading ('There is one setting').",
+  "lookahead": "ok: the box is read at the previous close. The fall split is a diagnosis read after the fact, and its effect is covered under period.",
+  "frame": "ok: points are read on the version's own multipliers, and 'parts_sum_vs_book_daily' is 0.0.",
+  "aspect": "at risk: the hypothesis blames the regime (falling calm as a state a short can hold). The evidence is what the held shorts earned in two falls, not what the state offers a new short over all history. The reading itself says 'a short held through every falling calm day would have lost there' (P8)."
+ },
+ "principles": [
+  {"principle": "P6", "why": "The support stands on 2 falls, one of them a single 4-day episode, so it is 2 cases, not a pattern."},
+  {"principle": "P7", "why": "Holding is compared only inside after-the-fact falls. Outside them, holding on falling calm days gained (+249.7, +149.6), so the measured gap may not exist over the whole history."},
+  {"principle": "P8", "why": "The falling calm label did not foretell declines outside the falls, so a short-side direction built on the label is not shown to earn there."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "portfolio", "portfolio": null, "measure": "return", "split": ["year", "box"],
+   "filter": {"coins": "all", "sides": "all", "period": "all"},
+   "baseline": "holding", "parts": "all", "period_split": null, "test": "none", "seed": 0},
+  "expected": [
+   "Rejected: in the box 'falling calm, short', holding's chained return (baseline) is 0 or above in at least half of the years that have that box.",
+   "Supported: in the box 'falling calm, short', holding's chained return is below 0 in at least two thirds of the years that have that box, and the portfolio's return there is above holding's (difference > 0) in each of those years.",
+   "Open: neither rule is met."
+  ]},
+ "why": "The verdict is reopened. It rests on 2 falls, the minimum E1 allowed, and one of them is a 4-day episode (P6). Its baseline gap exists only inside falls picked after the fact, while holding on falling calm days gained outside them (P7, P8). Reading the chained holding return in that box year by year, over the whole history, would show whether a calm decline is a real opportunity for a short. A positive holding return in most years would reverse the support."}
+```

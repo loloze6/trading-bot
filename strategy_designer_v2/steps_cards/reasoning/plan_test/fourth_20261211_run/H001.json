@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H001",
+  "kind": "pipeline",
+  "direction": {
+    "theme": "When a coin has been rising quietly and then closes below its recent lows, the quiet rise is over. The buyers who rode the calm trend sell together, and the price drops fast over the next few days, faster than a slow trend-follower can leave. This strategy is wanted for the times the portfolio loses: its longs carried the largest loss in rising calm days in every one of its deepest falls. A short taken at that break would earn while those longs give back. The theory is wrong if, after such breaks in a calm rise, prices fall no more than on any other calm rising day, or recover as often as they keep falling, or the drop shows on only a few coins or a few episodes.",
+    "target_box": "rising calm, short",
+    "information": "price"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run gives at least one strategy found real and paying that trades short in the box 'rising calm, short', and its points in that box are positive in at least 4 of the portfolio's 5 deepest falls.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests in the box 'rising calm, short' is found not real or not paying.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The research run gives a strategy found real and paying in the box 'rising calm, short', but its points in that box are positive in at most 3 of the portfolio's 5 deepest falls.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false cannot be read as a comparison. It is the forward return on rising calm coin-days after a close below the prior lows, against all rising calm days, and the comparison's lists have no break filter and no forward return per coin-day. Only a strategy built on that break and tested can measure it. The gap is already measured: rising calm longs carried the largest loss in 5 of 5 of the portfolio's deepest falls, mostly in short 2-to-7-day breaks. So the box is that state on the opposite side, short, where a strategy would earn while the held longs lose. The 4-of-5 falls rule carries the hypothesis's own condition, and it separates a short that pays in general from one that pays where the portfolio loses.",
+  "cost": 0.1228,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "d7b45c3e1af5",
+    "seconds": 14.4,
+    "attempts": 1,
+    "fixed": []
+  }
+}

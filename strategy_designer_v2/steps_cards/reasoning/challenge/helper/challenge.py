@@ -20,13 +20,24 @@ from lib import without_examples      # noqa: E402  (no examples in prompts: CLA
 MODEL = "claude-opus-5-5"
 ITEMS = ["sample", "period", "baseline", "setting", "lookahead", "frame", "aspect"]   # reasoning_cycle.md, the checklist
 
-# The test vocabulary (common/comparison.md, common/change.md): the values a redo may use.
-SUBJECTS = ["portfolio", "strategies", "trades"]
-MEASURES = ["mean", "sharpe", "calmar", "worst_fall", "return", "share_of_losses", "best_gain", "kept"]
-SPLITS = ["period", "year", "window", "market", "market_regime", "coin_regime", "strategy", "coin", "side",
-          "source_of_return", "fall"]
-BASELINES = ["none", "holding", "random_entry", "other_part"]
-TESTS = ["none", "sign_across", "difference"]
+# The test vocabulary: read from the comparison tool itself (reasoning/comparison/helper/compare.py), the one place
+# that defines it, so a measure or split added there is known here (a duplicated list stopped the fourth campaign,
+# 2026-12-11).
+def _compare():
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / "comparison" / "helper" / "compare.py"
+    spec_ = importlib.util.spec_from_file_location("reasoning_compare", path)
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    return mod
+
+
+_C = _compare()
+SUBJECTS = list(_C.SUBJECTS)
+MEASURES = sorted({m for ms in _C.MEASURES.values() for m in ms})
+SPLITS = list(_C.SPLITS)
+BASELINES = sorted({b for bs in _C.BASELINES.values() for b in bs})
+TESTS = list(_C.TESTS)
 COINS, SIDES = ["all", "old"], ["all", "long", "short"]
 ALIASES = {"sign_test": "sign_across", "sign": "sign_across", "binomial": "sign_across", "t_test": "difference",
            "t": "difference", "random": "random_entry", "random_entries": "random_entry", "hold": "holding",
@@ -162,11 +173,7 @@ def check_spec(s, fixed):
 def tool_check(spec):
     """The comparison tool's own check of a specification (reasoning/comparison/helper/compare.py, `read_spec`): the one
     place that knows which measures, splits and baselines each subject accepts. Its refusal, as a message, or None."""
-    import importlib.util
-    path = Path(__file__).resolve().parents[2] / "comparison" / "helper" / "compare.py"
-    spec_ = importlib.util.spec_from_file_location("reasoning_compare", path)
-    mod = importlib.util.module_from_spec(spec_)
-    spec_.loader.exec_module(mod)
+    mod = _C
     try:
         mod.read_spec({k: v for k, v in spec.items() if v is not None or k == "portfolio"})
     except mod.Invalid as e:

@@ -1,0 +1,7581 @@
+{
+ "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+ "comparisons": [
+  {
+   "name": "by_year",
+   "question": "When: the portfolio's result each year, against holding the same coins.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "return",
+    "split": [
+     "year"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "return",
+     "split": [
+      "year"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "year": "2016",
+        "member": "portfolio",
+        "days": 363,
+        "episodes": 3,
+        "baseline_days": 363,
+        "measure": 0.47440529,
+        "baseline": 2.64189713,
+        "difference": -2.16749183,
+        "members": 1
+       },
+       {
+        "year": "2017",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": 1.45858829,
+        "baseline": 77.45526907,
+        "difference": -75.99668078,
+        "members": 1
+       },
+       {
+        "year": "2018",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": 0.22375859,
+        "baseline": -0.84820102,
+        "difference": 1.07195962,
+        "members": 1
+       },
+       {
+        "year": "2019",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": 0.2973157,
+        "baseline": 0.10821959,
+        "difference": 0.18909611,
+        "members": 1
+       },
+       {
+        "year": "2020",
+        "member": "portfolio",
+        "days": 363,
+        "episodes": 3,
+        "baseline_days": 363,
+        "measure": 1.05605194,
+        "baseline": 1.86639685,
+        "difference": -0.81034491,
+        "members": 1
+       },
+       {
+        "year": "2021",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": 0.66550995,
+        "baseline": 3.83945169,
+        "difference": -3.17394174,
+        "members": 1
+       },
+       {
+        "year": "2022",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": 0.01965864,
+        "baseline": -0.784271,
+        "difference": 0.80392964,
+        "members": 1
+       },
+       {
+        "year": "2023",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": 0.629013,
+        "baseline": 1.73161684,
+        "difference": -1.10260383,
+        "members": 1
+       },
+       {
+        "year": "2024",
+        "member": "portfolio",
+        "days": 363,
+        "episodes": 3,
+        "baseline_days": 363,
+        "measure": 0.78570091,
+        "baseline": 0.7288799,
+        "difference": 0.05682102,
+        "members": 1
+       },
+       {
+        "year": "2025",
+        "member": "portfolio",
+        "days": 362,
+        "episodes": 3,
+        "baseline_days": 362,
+        "measure": -0.00459875,
+        "baseline": -0.51957109,
+        "difference": 0.51497235,
+        "members": 1
+       },
+       {
+        "year": "2026",
+        "member": "portfolio",
+        "days": 241,
+        "episodes": 2,
+        "baseline_days": 241,
+        "measure": -0.0041583,
+        "baseline": -0.24805928,
+        "difference": 0.24390098,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "market_portfolio",
+   "question": "When: the portfolio's result in windows where the market rose or fell, against holding, over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "mean",
+    "split": [
+     "market"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "mean",
+     "split": [
+      "market"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "market": "down",
+        "member": "portfolio",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.00029552,
+        "baseline": -0.002041,
+        "difference": 0.00233652,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "member": "portfolio",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 0.00180335,
+        "baseline": 0.00635584,
+        "difference": -0.00455249,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "market_strategies",
+   "question": "In whom: each strategy's Sharpe in up and down windows against holding the same coins, over all years; how many beat holding (sign test across strategies).",
+   "spec": {
+    "subject": "strategies",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "sharpe",
+    "split": [
+     "market",
+     "strategy"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "sign_across",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "strategies",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "sharpe",
+     "split": [
+      "market",
+      "strategy"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "sign_across",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "market": "down",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": -0.62078049,
+        "baseline": -0.8542058,
+        "difference": 0.23342531,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.46370414,
+        "baseline": -0.8542058,
+        "difference": 1.31790993,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.5900964,
+        "baseline": -0.78661286,
+        "difference": 1.37670925,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": -0.57990791,
+        "baseline": -0.85150406,
+        "difference": 0.27159614,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.77024105,
+        "baseline": -0.8044874,
+        "difference": 1.57472845,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.72765213,
+        "baseline": -0.85150406,
+        "difference": 1.57915619,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.91536056,
+        "baseline": -0.8542058,
+        "difference": 1.76956636,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.44325208,
+        "baseline": -0.8542058,
+        "difference": 1.29745788,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.6268427,
+        "baseline": -0.83129328,
+        "difference": 1.45813599,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.6565025,
+        "baseline": -0.8542058,
+        "difference": 1.5107083,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.68014394,
+        "baseline": -0.89619832,
+        "difference": 1.57634226,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.11410086,
+        "baseline": -0.81931107,
+        "difference": 0.93341193,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.83134603,
+        "baseline": -0.8542058,
+        "difference": 1.68555183,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.33255325,
+        "baseline": -0.81931107,
+        "difference": 1.15186432,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "days": 1813,
+        "episodes": 15,
+        "baseline_days": 1813,
+        "measure": 0.16287465,
+        "baseline": -0.85150406,
+        "difference": 1.0143787,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 2.92677546,
+        "baseline": 2.84184947,
+        "difference": 0.08492598,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 0.38137004,
+        "baseline": 2.84184947,
+        "difference": -2.46047943,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 1.3386395,
+        "baseline": 2.32440709,
+        "difference": -0.98576759,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 2.55704077,
+        "baseline": 2.64418592,
+        "difference": -0.08714515,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "days": 1931,
+        "episodes": 16,
+        "baseline_days": 1931,
+        "measure": 0.93385979,
+        "baseline": 2.42419979,
+        "difference": -1.49034,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 0.21672217,
+        "baseline": 2.64418592,
+        "difference": -2.42746375,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 0.99816137,
+        "baseline": 2.84184947,
+        "difference": -1.8436881,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 1.18102669,
+        "baseline": 2.84184947,
+        "difference": -1.66082279,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 0.82779968,
+        "baseline": 2.4878883,
+        "difference": -1.66008863,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 1.80082261,
+        "baseline": 2.84184947,
+        "difference": -1.04102687,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 1.39876874,
+        "baseline": 2.54257608,
+        "difference": -1.14380734,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 1.18714957,
+        "baseline": 2.51581283,
+        "difference": -1.32866325,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": -0.44965081,
+        "baseline": 2.84184947,
+        "difference": -3.29150028,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 0.61668101,
+        "baseline": 2.51581283,
+        "difference": -1.89913181,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "days": 2051,
+        "episodes": 17,
+        "baseline_days": 2051,
+        "measure": 2.08856497,
+        "baseline": 2.82973216,
+        "difference": -0.74116718,
+        "members": 1
+       }
+      ],
+      "tests": [
+       {
+        "market": "down",
+        "strategy": "001-01.a1.c1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "011-01.b2.b1.d1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "018-05.b1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "026-03.d3.d1.d1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "030-03.b1.b2.d1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "031-01.g1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "067-02.b1.b1.d3",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "074-01.b1.d2",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "077-01.b1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "down",
+        "strategy": "092-01.e1.e1.e1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "001-01.a1.c1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "011-01.b2.b1.d1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "018-05.b1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "026-03.d3.d1.d1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "030-03.b1.b2.d1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "031-01.g1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "067-02.b1.b1.d3",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "074-01.b1.d2",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "077-01.b1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "market": "up",
+        "strategy": "092-01.e1.e1.e1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       }
+      ]
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "coin_age_strategies",
+   "question": "In whom: each strategy's Sharpe on the coins with data before 2022 (old) and the others (new), against holding the same coins, over all years; how many beat holding (sign test across strategies).",
+   "spec": {
+    "subject": "strategies",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "sharpe",
+    "split": [
+     "coin_age",
+     "strategy"
+    ],
+    "filter": {
+     "coins": "old",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "sign_across",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "strategies",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "sharpe",
+     "split": [
+      "coin_age",
+      "strategy"
+     ],
+     "filter": {
+      "coins": "old",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "sign_across",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "coin_age": "old",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 1.85749288,
+        "baseline": 1.04601572,
+        "difference": 0.81147715,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.3726969,
+        "baseline": 1.04601572,
+        "difference": -0.67331882,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 1.03062212,
+        "baseline": 0.86253849,
+        "difference": 0.16808363,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 1.3291164,
+        "baseline": 0.94277145,
+        "difference": 0.38634495,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "days": 3744,
+        "episodes": 31,
+        "baseline_days": 3744,
+        "measure": 0.86403264,
+        "baseline": 0.8229888,
+        "difference": 0.04104384,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.51694479,
+        "baseline": 0.94277145,
+        "difference": -0.42582666,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.9301205,
+        "baseline": 1.04601572,
+        "difference": -0.11589522,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.91866527,
+        "baseline": 1.04601572,
+        "difference": -0.12735045,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.75872404,
+        "baseline": 0.88031744,
+        "difference": -0.1215934,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 1.37428735,
+        "baseline": 1.04601572,
+        "difference": 0.32827163,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 1.07635102,
+        "baseline": 0.87447066,
+        "difference": 0.20188036,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.81303986,
+        "baseline": 0.91393829,
+        "difference": -0.10089843,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.46324543,
+        "baseline": 1.04601572,
+        "difference": -0.58277029,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 0.44413491,
+        "baseline": 0.91393829,
+        "difference": -0.46980338,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3864,
+        "measure": 1.34434317,
+        "baseline": 1.04051881,
+        "difference": 0.30382436,
+        "members": 1
+       }
+      ],
+      "tests": [
+       {
+        "coin_age": "old",
+        "strategy": "001-01.a1.c1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "011-01.b2.b1.d1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "018-05.b1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "026-03.d3.d1.d1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "030-03.b1.b2.d1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "031-01.g1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "067-02.b1.b1.d3",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "074-01.b1.d2",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "077-01.b1",
+        "lower": 1,
+        "higher": 0,
+        "ties": 0,
+        "higher_share": 0.0,
+        "p": 1.0,
+        "members": 1
+       },
+       {
+        "coin_age": "old",
+        "strategy": "092-01.e1.e1.e1",
+        "lower": 0,
+        "higher": 1,
+        "ties": 0,
+        "higher_share": 1.0,
+        "p": 1.0,
+        "members": 1
+       }
+      ]
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "market_regime",
+   "question": "Where: the portfolio's result by the market's regime at the previous close, against holding, over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "mean",
+    "split": [
+     "market_regime"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "mean",
+     "split": [
+      "market_regime"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "market_regime": "choppy agitated",
+        "member": "portfolio",
+        "days": 180,
+        "episodes": 10,
+        "baseline_days": 180,
+        "measure": 0.00092964,
+        "baseline": 0.00211011,
+        "difference": -0.00118048,
+        "members": 1
+       },
+       {
+        "market_regime": "choppy calm",
+        "member": "portfolio",
+        "days": 320,
+        "episodes": 19,
+        "baseline_days": 320,
+        "measure": 0.00118969,
+        "baseline": 0.00165961,
+        "difference": -0.00046992,
+        "members": 1
+       },
+       {
+        "market_regime": "falling agitated",
+        "member": "portfolio",
+        "days": 309,
+        "episodes": 12,
+        "baseline_days": 309,
+        "measure": 0.0005629,
+        "baseline": 0.0028687,
+        "difference": -0.0023058,
+        "members": 1
+       },
+       {
+        "market_regime": "falling calm",
+        "member": "portfolio",
+        "days": 690,
+        "episodes": 14,
+        "baseline_days": 690,
+        "measure": 0.00053894,
+        "baseline": -0.00042673,
+        "difference": 0.00096568,
+        "members": 1
+       },
+       {
+        "market_regime": "rising agitated",
+        "member": "portfolio",
+        "days": 872,
+        "episodes": 17,
+        "baseline_days": 872,
+        "measure": 0.00148312,
+        "baseline": 0.00540915,
+        "difference": -0.00392603,
+        "members": 1
+       },
+       {
+        "market_regime": "rising calm",
+        "member": "portfolio",
+        "days": 732,
+        "episodes": 20,
+        "baseline_days": 732,
+        "measure": 0.00114165,
+        "baseline": 0.00222322,
+        "difference": -0.00108157,
+        "members": 1
+       },
+       {
+        "market_regime": "unknown",
+        "member": "portfolio",
+        "days": 761,
+        "episodes": 35,
+        "baseline_days": 761,
+        "measure": 0.00132934,
+        "baseline": 0.00195589,
+        "difference": -0.00062655,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "coin_regime",
+   "question": "Where: the portfolio's result by each coin's own regime at the previous close, against holding, over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "mean",
+    "split": [
+     "coin_regime"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "mean",
+     "split": [
+      "coin_regime"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "coin_regime": "choppy agitated",
+        "member": "portfolio",
+        "days": 1278,
+        "episodes": 42,
+        "baseline_days": 1278,
+        "measure": 0.0002156,
+        "baseline": 0.00203917,
+        "difference": -0.00182357,
+        "members": 1
+       },
+       {
+        "coin_regime": "choppy calm",
+        "member": "portfolio",
+        "days": 1876,
+        "episodes": 50,
+        "baseline_days": 1876,
+        "measure": 0.00029023,
+        "baseline": 0.00057453,
+        "difference": -0.0002843,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling agitated",
+        "member": "portfolio",
+        "days": 1160,
+        "episodes": 28,
+        "baseline_days": 1160,
+        "measure": 0.00013409,
+        "baseline": 0.00078041,
+        "difference": -0.00064631,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling calm",
+        "member": "portfolio",
+        "days": 2141,
+        "episodes": 32,
+        "baseline_days": 2141,
+        "measure": 0.00023729,
+        "baseline": 0.00029662,
+        "difference": -5.933e-05,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising agitated",
+        "member": "portfolio",
+        "days": 1926,
+        "episodes": 38,
+        "baseline_days": 1926,
+        "measure": 0.00043124,
+        "baseline": 0.00219821,
+        "difference": -0.00176697,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising calm",
+        "member": "portfolio",
+        "days": 1739,
+        "episodes": 41,
+        "baseline_days": 1739,
+        "measure": 0.00043827,
+        "baseline": 0.00293287,
+        "difference": -0.0024946,
+        "members": 1
+       },
+       {
+        "coin_regime": "unknown",
+        "member": "portfolio",
+        "days": 3580,
+        "episodes": 37,
+        "baseline_days": 3580,
+        "measure": 0.0003235,
+        "baseline": 0.00244914,
+        "difference": -0.00212564,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "coin_days_without_regime": 16172,
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "falls_by_strategy",
+   "question": "In whom: each strategy's share of the losses in the 5 deepest falls, beside its share of the positions.",
+   "spec": {
+    "subject": "strategies",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "share_of_losses",
+    "split": [
+     "fall",
+     "strategy"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "strategies",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "share_of_losses",
+     "split": [
+      "fall",
+      "strategy"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "none",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "fall": "fall 1",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "share_of_positions": 0.12025655,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.24524539,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "share_of_positions": 0.03516263,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.03358722,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "share_of_positions": 0.01484413,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.00109844,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "share_of_positions": 0.15018409,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.22478448,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "share_of_positions": 0.03621451,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.03761962,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "share_of_positions": 0.00837201,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.01458972,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "share_of_positions": 0.01388918,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "share_of_positions": 0.02029297,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.04019813,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "share_of_positions": 0.01773464,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "share_of_positions": 0.04077346,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.13958861,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "share_of_positions": 0.30646407,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.06202286,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "share_of_positions": 0.07281373,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0768272,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "share_of_positions": 0.0600954,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.09720886,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "share_of_positions": 0.00458784,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0015952,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "share_of_positions": 0.09831481,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.02563425,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "share_of_positions": 0.1603145,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.13985075,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "share_of_positions": 0.10184568,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.09704293,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "share_of_positions": 0.00404203,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.00708425,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "share_of_positions": 0.23060255,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.36093282,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "share_of_positions": 0.03217782,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.01662068,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "share_of_positions": 0.02848104,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.00168049,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "share_of_positions": 0.04378837,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.08128869,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "share_of_positions": 0.0,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "share_of_positions": 0.01539275,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0407504,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "share_of_positions": 0.0,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "share_of_positions": 0.22113066,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.10871226,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "share_of_positions": 0.07429134,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.09638428,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "share_of_positions": 0.00468958,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "share_of_positions": 0.0,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "share_of_positions": 0.08324367,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.04965245,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "share_of_positions": 0.11763622,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.23822164,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "share_of_positions": 0.03712898,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.02573954,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "share_of_positions": 0.0,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "share_of_positions": 0.18317124,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.08403851,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "share_of_positions": 0.0,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "share_of_positions": 0.0,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "share_of_positions": 0.04067479,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.04759711,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "share_of_positions": 0.01382254,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.01219477,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "share_of_positions": 0.0960666,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.1225067,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "share_of_positions": 0.10672693,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.11978383,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "share_of_positions": 0.1078787,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.04968319,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "share_of_positions": 0.16711735,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.10440858,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "share_of_positions": 0.0,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "share_of_positions": 0.0,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "share_of_positions": 0.12977666,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.19582613,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "share_of_positions": 0.23742223,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.20855183,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "share_of_positions": 0.034785,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "share_of_positions": 0.0,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "share_of_positions": 0.25523051,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.29063904,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "share_of_positions": 0.0,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "share_of_positions": 0.02095869,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "share_of_positions": 0.05427915,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.10483017,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "share_of_positions": 0.05146777,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.01685856,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "share_of_positions": 0.03496141,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.07619514,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "share_of_positions": 0.13310936,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.17699667,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "share_of_positions": 0.01615371,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.02651331,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "share_of_positions": 0.0,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "share_of_positions": 0.0,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "share_of_positions": 0.0,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "share_of_positions": 0.16163216,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.09941528,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "share_of_positions": 0.10296877,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.13445873,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "share_of_positions": 0.0,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "share_of_positions": 0.0,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "share_of_positions": 0.13766473,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.18715941,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "share_of_positions": 0.0,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "share_of_positions": 0.0,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "share_of_positions": 0.08130313,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.07754609,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "share_of_positions": 0.05040739,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.07590651,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "share_of_positions": 0.2055473,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.20458776,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "share_of_positions": 0.12098359,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.12844934,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "share_of_positions": 0.10458485,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.06684714,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "share_of_positions": 0.0,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "share_of_positions": 0.0,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "share_of_positions": 0.14909726,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.04693128,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "share_of_positions": 0.04744297,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.07811375,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "share_of_positions": 0.18345329,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "share_of_positions": 0.03883968,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "share_of_positions": 0.01548373,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "share_of_positions": 0.17767968,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "share_of_positions": 0.02417151,
+        "days": 3429,
+        "episodes": 33,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "share_of_positions": 0.0075013,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "share_of_positions": 0.0164986,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "share_of_positions": 0.02548686,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "share_of_positions": 0.01933112,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "share_of_positions": 0.05190759,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "share_of_positions": 0.25854796,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "share_of_positions": 0.04230788,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "share_of_positions": 0.03310626,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "share_of_positions": 0.01260416,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "share_of_positions": 0.09308036,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       }
+      ],
+      "tests": [],
+      "falls": [
+       {
+        "fall": "fall 1",
+        "peak": "2025-07-22",
+        "trough": "2026-05-17",
+        "recovered": null,
+        "depth": 0.1724
+       },
+       {
+        "fall": "fall 2",
+        "peak": "2022-11-05",
+        "trough": "2022-11-09",
+        "recovered": "2023-01-14",
+        "depth": 0.1339
+       },
+       {
+        "fall": "fall 3",
+        "peak": "2017-01-04",
+        "trough": "2017-01-11",
+        "recovered": "2017-03-15",
+        "depth": 0.1251
+       },
+       {
+        "fall": "fall 4",
+        "peak": "2016-06-16",
+        "trough": "2016-06-22",
+        "recovered": "2016-12-22",
+        "depth": 0.1247
+       },
+       {
+        "fall": "fall 5",
+        "peak": "2017-03-16",
+        "trough": "2017-03-18",
+        "recovered": "2017-03-30",
+        "depth": 0.1233
+       }
+      ]
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "falls_by_coin",
+   "question": "Where: each coin's share of the losses in the 5 deepest falls, beside its share of the positions.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "share_of_losses",
+    "split": [
+     "fall",
+     "coin"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "share_of_losses",
+     "split": [
+      "fall",
+      "coin"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "none",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "fall": "fall 1",
+        "coin": "AAVE",
+        "member": "portfolio",
+        "share_of_positions": 0.03351945,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.06175656,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "ADA",
+        "member": "portfolio",
+        "share_of_positions": 0.04152572,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.05629406,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "ALGO",
+        "member": "portfolio",
+        "share_of_positions": 0.03155777,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.03945115,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "ATOM",
+        "member": "portfolio",
+        "share_of_positions": 0.04580592,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.03998096,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "AVAX",
+        "member": "portfolio",
+        "share_of_positions": 0.04094238,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.04754094,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "BCH",
+        "member": "portfolio",
+        "share_of_positions": 0.04557021,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.04989714,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "BTC",
+        "member": "portfolio",
+        "share_of_positions": 0.08755387,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.01595206,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "CRV",
+        "member": "portfolio",
+        "share_of_positions": 0.03026604,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.03836806,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "DOGE",
+        "member": "portfolio",
+        "share_of_positions": 0.02361041,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.01561865,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "DOT",
+        "member": "portfolio",
+        "share_of_positions": 0.03982955,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.09567489,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "ETH",
+        "member": "portfolio",
+        "share_of_positions": 0.04801797,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "FIL",
+        "member": "portfolio",
+        "share_of_positions": 0.03037596,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.1048716,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "GRT",
+        "member": "portfolio",
+        "share_of_positions": 0.04001504,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0770211,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "INJ",
+        "member": "portfolio",
+        "share_of_positions": 0.0398445,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "LDO",
+        "member": "portfolio",
+        "share_of_positions": 0.03475078,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "LINK",
+        "member": "portfolio",
+        "share_of_positions": 0.03395373,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "LTC",
+        "member": "portfolio",
+        "share_of_positions": 0.04221905,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.05880288,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "NEAR",
+        "member": "portfolio",
+        "share_of_positions": 0.03621222,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.05235101,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "SHIB",
+        "member": "portfolio",
+        "share_of_positions": 0.03877121,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.09346247,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "SOL",
+        "member": "portfolio",
+        "share_of_positions": 0.03803528,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.02965685,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "TRX",
+        "member": "portfolio",
+        "share_of_positions": 0.10986257,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "UNI",
+        "member": "portfolio",
+        "share_of_positions": 0.02292645,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.02308363,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "XLM",
+        "member": "portfolio",
+        "share_of_positions": 0.03119899,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.05195232,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "coin": "XRP",
+        "member": "portfolio",
+        "share_of_positions": 0.03363492,
+        "days": 296,
+        "episodes": 4,
+        "measure": 0.04826367,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "AAVE",
+        "member": "portfolio",
+        "share_of_positions": 0.06629237,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.09869659,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "ADA",
+        "member": "portfolio",
+        "share_of_positions": 0.02129596,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.00303623,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "ALGO",
+        "member": "portfolio",
+        "share_of_positions": 0.06954869,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.09555812,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "ATOM",
+        "member": "portfolio",
+        "share_of_positions": 0.04136742,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.04858033,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "AVAX",
+        "member": "portfolio",
+        "share_of_positions": 0.04444971,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.04805244,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "BCH",
+        "member": "portfolio",
+        "share_of_positions": 0.05632481,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.04671084,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "BTC",
+        "member": "portfolio",
+        "share_of_positions": 0.04630468,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.02114161,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "CRV",
+        "member": "portfolio",
+        "share_of_positions": 0.04475225,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0158691,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "DOGE",
+        "member": "portfolio",
+        "share_of_positions": 0.0226422,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.03457779,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "DOT",
+        "member": "portfolio",
+        "share_of_positions": 0.05094951,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.03915877,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "ETH",
+        "member": "portfolio",
+        "share_of_positions": 0.04278776,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.05201266,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "FIL",
+        "member": "portfolio",
+        "share_of_positions": 0.04291823,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.03847442,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "GRT",
+        "member": "portfolio",
+        "share_of_positions": 0.02668604,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.02229223,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "INJ",
+        "member": "portfolio",
+        "share_of_positions": 0.0296211,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.06081329,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "LDO",
+        "member": "portfolio",
+        "share_of_positions": 0.01954104,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.02436675,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "LINK",
+        "member": "portfolio",
+        "share_of_positions": 0.06526624,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.06163733,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "LTC",
+        "member": "portfolio",
+        "share_of_positions": 0.06888711,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.06959497,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "SHIB",
+        "member": "portfolio",
+        "share_of_positions": 0.02362355,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.02569062,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "SOL",
+        "member": "portfolio",
+        "share_of_positions": 0.05585767,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.12423636,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "TRX",
+        "member": "portfolio",
+        "share_of_positions": 0.07239666,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.01511627,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "UNI",
+        "member": "portfolio",
+        "share_of_positions": 0.04511516,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.05438328,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "XLM",
+        "member": "portfolio",
+        "share_of_positions": 0.02634092,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "coin": "XRP",
+        "member": "portfolio",
+        "share_of_positions": 0.01703092,
+        "days": 4,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "coin": "BTC",
+        "member": "portfolio",
+        "share_of_positions": 0.41287812,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.60335336,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "coin": "ETH",
+        "member": "portfolio",
+        "share_of_positions": 0.40165999,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.15416776,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "coin": "LTC",
+        "member": "portfolio",
+        "share_of_positions": 0.18546189,
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.24247888,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "coin": "BTC",
+        "member": "portfolio",
+        "share_of_positions": 0.5909951,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.31487885,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "coin": "ETH",
+        "member": "portfolio",
+        "share_of_positions": 0.17904381,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.53156136,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "coin": "LTC",
+        "member": "portfolio",
+        "share_of_positions": 0.22996109,
+        "days": 6,
+        "episodes": 1,
+        "measure": 0.15355978,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "coin": "BTC",
+        "member": "portfolio",
+        "share_of_positions": 0.28823492,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.32110439,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "coin": "ETH",
+        "member": "portfolio",
+        "share_of_positions": 0.21005851,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.42172287,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "coin": "LTC",
+        "member": "portfolio",
+        "share_of_positions": 0.50170657,
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.25717274,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "AAVE",
+        "member": "portfolio",
+        "share_of_positions": 0.02164858,
+        "days": 1633,
+        "episodes": 15,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "ADA",
+        "member": "portfolio",
+        "share_of_positions": 0.04835916,
+        "days": 2477,
+        "episodes": 22,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "ALGO",
+        "member": "portfolio",
+        "share_of_positions": 0.02240027,
+        "days": 1995,
+        "episodes": 18,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "ATOM",
+        "member": "portfolio",
+        "share_of_positions": 0.03635413,
+        "days": 2236,
+        "episodes": 20,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "AVAX",
+        "member": "portfolio",
+        "share_of_positions": 0.01599867,
+        "days": 1271,
+        "episodes": 12,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "BCH",
+        "member": "portfolio",
+        "share_of_positions": 0.04733119,
+        "days": 2839,
+        "episodes": 25,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "BTC",
+        "member": "portfolio",
+        "share_of_positions": 0.21209653,
+        "days": 3549,
+        "episodes": 34,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "CRV",
+        "member": "portfolio",
+        "share_of_positions": 0.01722368,
+        "days": 1752,
+        "episodes": 16,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "DOGE",
+        "member": "portfolio",
+        "share_of_positions": 0.01658788,
+        "days": 1995,
+        "episodes": 18,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "DOT",
+        "member": "portfolio",
+        "share_of_positions": 0.02293858,
+        "days": 1752,
+        "episodes": 16,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "ETH",
+        "member": "portfolio",
+        "share_of_positions": 0.1250662,
+        "days": 3548,
+        "episodes": 35,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "FIL",
+        "member": "portfolio",
+        "share_of_positions": 0.01768549,
+        "days": 1633,
+        "episodes": 15,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "GRT",
+        "member": "portfolio",
+        "share_of_positions": 0.01882834,
+        "days": 1633,
+        "episodes": 15,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "INJ",
+        "member": "portfolio",
+        "share_of_positions": 0.01460583,
+        "days": 1390,
+        "episodes": 13,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "LDO",
+        "member": "portfolio",
+        "share_of_positions": 0.01181355,
+        "days": 1149,
+        "episodes": 11,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "LINK",
+        "member": "portfolio",
+        "share_of_positions": 0.02900356,
+        "days": 1995,
+        "episodes": 18,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "LTC",
+        "member": "portfolio",
+        "share_of_positions": 0.11449405,
+        "days": 3547,
+        "episodes": 36,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "NEAR",
+        "member": "portfolio",
+        "share_of_positions": 0.01068619,
+        "days": 1032,
+        "episodes": 9,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "SHIB",
+        "member": "portfolio",
+        "share_of_positions": 0.01429883,
+        "days": 1271,
+        "episodes": 12,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "SOL",
+        "member": "portfolio",
+        "share_of_positions": 0.0151988,
+        "days": 1390,
+        "episodes": 13,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "TRX",
+        "member": "portfolio",
+        "share_of_positions": 0.04405996,
+        "days": 1873,
+        "episodes": 17,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "UNI",
+        "member": "portfolio",
+        "share_of_positions": 0.01880778,
+        "days": 1633,
+        "episodes": 15,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "XLM",
+        "member": "portfolio",
+        "share_of_positions": 0.05640622,
+        "days": 2720,
+        "episodes": 24,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "coin": "XRP",
+        "member": "portfolio",
+        "share_of_positions": 0.04810651,
+        "days": 2837,
+        "episodes": 26,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       }
+      ],
+      "tests": [],
+      "falls": [
+       {
+        "fall": "fall 1",
+        "peak": "2025-07-22",
+        "trough": "2026-05-17",
+        "recovered": null,
+        "depth": 0.1724
+       },
+       {
+        "fall": "fall 2",
+        "peak": "2022-11-05",
+        "trough": "2022-11-09",
+        "recovered": "2023-01-14",
+        "depth": 0.1339
+       },
+       {
+        "fall": "fall 3",
+        "peak": "2017-01-04",
+        "trough": "2017-01-11",
+        "recovered": "2017-03-15",
+        "depth": 0.1251
+       },
+       {
+        "fall": "fall 4",
+        "peak": "2016-06-16",
+        "trough": "2016-06-22",
+        "recovered": "2016-12-22",
+        "depth": 0.1247
+       },
+       {
+        "fall": "fall 5",
+        "peak": "2017-03-16",
+        "trough": "2017-03-18",
+        "recovered": "2017-03-30",
+        "depth": 0.1233
+       }
+      ]
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "by_coin",
+   "question": "Where: the portfolio's result on each coin, against holding it, over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "mean",
+    "split": [
+     "coin"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "mean",
+     "split": [
+      "coin"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "coin": "AAVE",
+        "member": "portfolio",
+        "days": 1933,
+        "episodes": 16,
+        "baseline_days": 1933,
+        "measure": 1.242e-05,
+        "baseline": 0.00065636,
+        "difference": -0.00064395,
+        "members": 1
+       },
+       {
+        "coin": "ADA",
+        "member": "portfolio",
+        "days": 2777,
+        "episodes": 23,
+        "baseline_days": 2777,
+        "measure": 9.836e-05,
+        "baseline": 0.00172624,
+        "difference": -0.00162788,
+        "members": 1
+       },
+       {
+        "coin": "ALGO",
+        "member": "portfolio",
+        "days": 2295,
+        "episodes": 19,
+        "baseline_days": 2295,
+        "measure": 3.444e-05,
+        "baseline": 0.00081738,
+        "difference": -0.00078294,
+        "members": 1
+       },
+       {
+        "coin": "ATOM",
+        "member": "portfolio",
+        "days": 2536,
+        "episodes": 21,
+        "baseline_days": 2536,
+        "measure": 2.317e-05,
+        "baseline": 0.00120694,
+        "difference": -0.00118377,
+        "members": 1
+       },
+       {
+        "coin": "AVAX",
+        "member": "portfolio",
+        "days": 1571,
+        "episodes": 13,
+        "baseline_days": 1571,
+        "measure": 3.71e-05,
+        "baseline": -0.00030378,
+        "difference": 0.00034088,
+        "members": 1
+       },
+       {
+        "coin": "BCH",
+        "member": "portfolio",
+        "days": 3139,
+        "episodes": 26,
+        "baseline_days": 3139,
+        "measure": 4.593e-05,
+        "baseline": 0.00063165,
+        "difference": -0.00058572,
+        "members": 1
+       },
+       {
+        "coin": "BTC",
+        "member": "portfolio",
+        "days": 3864,
+        "episodes": 32,
+        "baseline_days": 3862,
+        "measure": 0.00022014,
+        "baseline": 0.00188673,
+        "difference": -0.0016666,
+        "members": 1
+       },
+       {
+        "coin": "CRV",
+        "member": "portfolio",
+        "days": 2052,
+        "episodes": 17,
+        "baseline_days": 2052,
+        "measure": 3.499e-05,
+        "baseline": 0.00168669,
+        "difference": -0.0016517,
+        "members": 1
+       },
+       {
+        "coin": "DOGE",
+        "member": "portfolio",
+        "days": 2295,
+        "episodes": 19,
+        "baseline_days": 2295,
+        "measure": 5.917e-05,
+        "baseline": 0.00417492,
+        "difference": -0.00411575,
+        "members": 1
+       },
+       {
+        "coin": "DOT",
+        "member": "portfolio",
+        "days": 2052,
+        "episodes": 17,
+        "baseline_days": 2052,
+        "measure": 3.097e-05,
+        "baseline": -5.705e-05,
+        "difference": 8.802e-05,
+        "members": 1
+       },
+       {
+        "coin": "ETH",
+        "member": "portfolio",
+        "days": 3863,
+        "episodes": 33,
+        "baseline_days": 3862,
+        "measure": 0.00022139,
+        "baseline": 0.00315604,
+        "difference": -0.00293465,
+        "members": 1
+       },
+       {
+        "coin": "FIL",
+        "member": "portfolio",
+        "days": 1933,
+        "episodes": 16,
+        "baseline_days": 1933,
+        "measure": 2.031e-05,
+        "baseline": -0.00150853,
+        "difference": 0.00152884,
+        "members": 1
+       },
+       {
+        "coin": "GRT",
+        "member": "portfolio",
+        "days": 1933,
+        "episodes": 16,
+        "baseline_days": 1933,
+        "measure": 2.468e-05,
+        "baseline": -0.00100408,
+        "difference": 0.00102875,
+        "members": 1
+       },
+       {
+        "coin": "INJ",
+        "member": "portfolio",
+        "days": 1690,
+        "episodes": 14,
+        "baseline_days": 1690,
+        "measure": 2.842e-05,
+        "baseline": 0.00130366,
+        "difference": -0.00127524,
+        "members": 1
+       },
+       {
+        "coin": "LDO",
+        "member": "portfolio",
+        "days": 1449,
+        "episodes": 12,
+        "baseline_days": 1449,
+        "measure": 1.533e-05,
+        "baseline": 0.00025101,
+        "difference": -0.00023568,
+        "members": 1
+       },
+       {
+        "coin": "LINK",
+        "member": "portfolio",
+        "days": 2295,
+        "episodes": 19,
+        "baseline_days": 2295,
+        "measure": 4.906e-05,
+        "baseline": 0.00164563,
+        "difference": -0.00159658,
+        "members": 1
+       },
+       {
+        "coin": "LTC",
+        "member": "portfolio",
+        "days": 3862,
+        "episodes": 34,
+        "baseline_days": 3860,
+        "measure": 0.00012011,
+        "baseline": 0.00176046,
+        "difference": -0.00164036,
+        "members": 1
+       },
+       {
+        "coin": "NEAR",
+        "member": "portfolio",
+        "days": 1328,
+        "episodes": 11,
+        "baseline_days": 1328,
+        "measure": 5.344e-05,
+        "baseline": 0.00160279,
+        "difference": -0.00154935,
+        "members": 1
+       },
+       {
+        "coin": "SHIB",
+        "member": "portfolio",
+        "days": 1571,
+        "episodes": 13,
+        "baseline_days": 1571,
+        "measure": 4.795e-05,
+        "baseline": 0.00010329,
+        "difference": -5.533e-05,
+        "members": 1
+       },
+       {
+        "coin": "SOL",
+        "member": "portfolio",
+        "days": 1690,
+        "episodes": 14,
+        "baseline_days": 1690,
+        "measure": 2.25e-05,
+        "baseline": 0.00080208,
+        "difference": -0.00077958,
+        "members": 1
+       },
+       {
+        "coin": "TRX",
+        "member": "portfolio",
+        "days": 2173,
+        "episodes": 18,
+        "baseline_days": 2173,
+        "measure": 3.876e-05,
+        "baseline": 0.00176233,
+        "difference": -0.00172357,
+        "members": 1
+       },
+       {
+        "coin": "UNI",
+        "member": "portfolio",
+        "days": 1933,
+        "episodes": 16,
+        "baseline_days": 1933,
+        "measure": 2.376e-05,
+        "baseline": 0.00034117,
+        "difference": -0.00031741,
+        "members": 1
+       },
+       {
+        "coin": "XLM",
+        "member": "portfolio",
+        "days": 3020,
+        "episodes": 25,
+        "baseline_days": 3020,
+        "measure": 8.317e-05,
+        "baseline": 0.000813,
+        "difference": -0.00072983,
+        "members": 1
+       },
+       {
+        "coin": "XRP",
+        "member": "portfolio",
+        "days": 3137,
+        "episodes": 27,
+        "baseline_days": 3136,
+        "measure": 0.00010224,
+        "baseline": 0.00212252,
+        "difference": -0.00202029,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "by_source_of_return",
+   "question": "In whom: the result by source of return (trend, reversal, seasonality...), over all years.",
+   "spec": {
+    "subject": "strategies",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "mean",
+    "split": [
+     "source_of_return"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "strategies",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "mean",
+     "split": [
+      "source_of_return"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "none",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "source_of_return": "none named",
+        "member": "077-01.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 1.614e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "source_of_return": "reversal",
+        "member": "011-01.b2.b1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 2.546e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 5
+       },
+       {
+        "source_of_return": "reversal",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 3.321e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 5
+       },
+       {
+        "source_of_return": "reversal",
+        "member": "018-05.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.00017786,
+        "baseline": null,
+        "difference": null,
+        "members": 5
+       },
+       {
+        "source_of_return": "reversal",
+        "member": "030-03.b1.b2.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 3.916e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 5
+       },
+       {
+        "source_of_return": "reversal",
+        "member": "031-01.g1.g1.g1.g3",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 4.279e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 5
+       },
+       {
+        "source_of_return": "seasonality",
+        "member": "011-01.b2.b1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 2.546e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 6
+       },
+       {
+        "source_of_return": "seasonality",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 3.321e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 6
+       },
+       {
+        "source_of_return": "seasonality",
+        "member": "026-03.d3.d1.d1",
+        "days": 3744,
+        "episodes": 31,
+        "measure": 3.189e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 6
+       },
+       {
+        "source_of_return": "seasonality",
+        "member": "026-04.b2.d1.d2.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 2.254e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 6
+       },
+       {
+        "source_of_return": "seasonality",
+        "member": "031-01.g1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 4.343e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 6
+       },
+       {
+        "source_of_return": "seasonality",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 9.98e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 6
+       },
+       {
+        "source_of_return": "trend",
+        "member": "001-01.a1.c1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.00026366,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "018-05.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.00017786,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "026-03.d3.d1.d1",
+        "days": 3744,
+        "episodes": 31,
+        "measure": 3.189e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "026-04.b2.d1.d2.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 2.254e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "031-01.g1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 4.343e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 9.98e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.00013459,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "067-02.b1.b1.d3",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 3.885e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "074-01.b1.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 3.226e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       },
+       {
+        "source_of_return": "trend",
+        "member": "092-01.e1.e1.e1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 9.523e-05,
+        "baseline": null,
+        "difference": null,
+        "members": 10
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "trades_vs_random_best_gain",
+   "question": "How: the trades' best close reached, by window market up / down, against a random entry (same coin, side, window, bars held), over all years.",
+   "spec": {
+    "subject": "trades",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "best_gain",
+    "split": [
+     "market"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "test": "difference",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "trades",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "best_gain",
+     "split": [
+      "market"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "random_entry",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "difference",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "market": "down",
+        "member": "001-01.a1.c1 long",
+        "baseline_trades": 3265,
+        "trades": 3284,
+        "days": 906,
+        "episodes": 321,
+        "measure": 2.71245012,
+        "baseline": 2.3645923,
+        "difference": 0.34785782,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "011-01.b2.b1.d1 long",
+        "baseline_trades": 818,
+        "trades": 818,
+        "days": 147,
+        "episodes": 147,
+        "measure": 1.12520448,
+        "baseline": 0.60750495,
+        "difference": 0.51769952,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "011-01.b2.b1.d1 short",
+        "baseline_trades": 628,
+        "trades": 628,
+        "days": 140,
+        "episodes": 140,
+        "measure": 2.11849161,
+        "baseline": 1.28100226,
+        "difference": 0.83748934,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "011-01.b2.b2.b1.d3.b1 long",
+        "baseline_trades": 412,
+        "trades": 412,
+        "days": 85,
+        "episodes": 85,
+        "measure": 2.41736064,
+        "baseline": 0.80628227,
+        "difference": 1.61107837,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "018-05.b1 long",
+        "baseline_trades": 3293,
+        "trades": 3293,
+        "days": 679,
+        "episodes": 305,
+        "measure": 5.00588424,
+        "baseline": 5.49488707,
+        "difference": -0.48900283,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "026-03.d3.d1.d1 long",
+        "baseline_trades": 228,
+        "trades": 228,
+        "days": 82,
+        "episodes": 82,
+        "measure": 0.56654097,
+        "baseline": 0.61963289,
+        "difference": -0.05309192,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "026-03.d3.d1.d1 short",
+        "baseline_trades": 329,
+        "trades": 329,
+        "days": 93,
+        "episodes": 93,
+        "measure": 2.34016933,
+        "baseline": 1.23026378,
+        "difference": 1.10990555,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "026-04.b2.d1.d2.d2 short",
+        "baseline_trades": 271,
+        "trades": 271,
+        "days": 89,
+        "episodes": 89,
+        "measure": 3.67416476,
+        "baseline": 0.8767046,
+        "difference": 2.79746016,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "030-03.b1.b2.d1 long",
+        "baseline_trades": 1352,
+        "trades": 1363,
+        "days": 532,
+        "episodes": 338,
+        "measure": 1.06762025,
+        "baseline": -0.03689066,
+        "difference": 1.10451091,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1 long",
+        "baseline_trades": 1625,
+        "trades": 1632,
+        "days": 200,
+        "episodes": 200,
+        "measure": 0.2066894,
+        "baseline": -0.27149897,
+        "difference": 0.47818836,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1.g1.g1.g3 long",
+        "baseline_trades": 1264,
+        "trades": 1268,
+        "days": 409,
+        "episodes": 255,
+        "measure": 0.58294235,
+        "baseline": 0.36415477,
+        "difference": 0.21878758,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1.g1.g2.g1.d1 long",
+        "baseline_trades": 1387,
+        "trades": 1394,
+        "days": 193,
+        "episodes": 193,
+        "measure": 0.81126767,
+        "baseline": 0.59966904,
+        "difference": 0.21159863,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1.g1.g2.g1.d1 short",
+        "baseline_trades": 4,
+        "trades": 4,
+        "days": 4,
+        "episodes": 4,
+        "measure": 5.50975732,
+        "baseline": 6.51310752,
+        "difference": -1.00335019,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 long",
+        "baseline_trades": 1017,
+        "trades": 1022,
+        "days": 478,
+        "episodes": 231,
+        "measure": 4.15873083,
+        "baseline": 4.53477306,
+        "difference": -0.37604223,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 short",
+        "baseline_trades": 2594,
+        "trades": 2625,
+        "days": 780,
+        "episodes": 307,
+        "measure": 5.3831197,
+        "baseline": 5.28927049,
+        "difference": 0.0938492,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "067-02.b1.b1.d3 long",
+        "baseline_trades": 161,
+        "trades": 162,
+        "days": 117,
+        "episodes": 89,
+        "measure": 4.6798222,
+        "baseline": 4.51577416,
+        "difference": 0.16404804,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "067-02.b1.b1.d3 short",
+        "baseline_trades": 341,
+        "trades": 345,
+        "days": 205,
+        "episodes": 126,
+        "measure": 4.6010294,
+        "baseline": 4.59028105,
+        "difference": 0.01074834,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "074-01.b1.d2 short",
+        "baseline_trades": 2458,
+        "trades": 2465,
+        "days": 554,
+        "episodes": 348,
+        "measure": 0.3061209,
+        "baseline": 0.21374774,
+        "difference": 0.09237316,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "077-01.b1 long",
+        "baseline_trades": 207,
+        "trades": 207,
+        "days": 112,
+        "episodes": 81,
+        "measure": 0.62641334,
+        "baseline": -0.12722227,
+        "difference": 0.75363561,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "092-01.e1.e1.e1 long",
+        "baseline_trades": 1468,
+        "trades": 1469,
+        "days": 628,
+        "episodes": 385,
+        "measure": 0.92436411,
+        "baseline": 1.03931383,
+        "difference": -0.11494972,
+        "members": 20
+       },
+       {
+        "market": "up",
+        "member": "001-01.a1.c1 long",
+        "baseline_trades": 4519,
+        "trades": 4545,
+        "days": 1187,
+        "episodes": 403,
+        "measure": 9.03713343,
+        "baseline": 5.61866777,
+        "difference": 3.41846566,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "001-01.a1.c1 short",
+        "baseline_trades": 8,
+        "trades": 8,
+        "days": 8,
+        "episodes": 8,
+        "measure": 6.42848259,
+        "baseline": 4.20031556,
+        "difference": 2.22816702,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "011-01.b2.b1.d1 long",
+        "baseline_trades": 699,
+        "trades": 728,
+        "days": 167,
+        "episodes": 167,
+        "measure": 2.08683781,
+        "baseline": 1.3053465,
+        "difference": 0.78149131,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "011-01.b2.b1.d1 short",
+        "baseline_trades": 759,
+        "trades": 765,
+        "days": 172,
+        "episodes": 172,
+        "measure": 1.00996421,
+        "baseline": 0.35189187,
+        "difference": 0.65807234,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "011-01.b2.b2.b1.d3.b1 long",
+        "baseline_trades": 348,
+        "trades": 356,
+        "days": 102,
+        "episodes": 102,
+        "measure": 2.90683834,
+        "baseline": 1.68030444,
+        "difference": 1.2265339,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "018-05.b1 long",
+        "baseline_trades": 4874,
+        "trades": 4878,
+        "days": 880,
+        "episodes": 376,
+        "measure": 7.02607034,
+        "baseline": 7.42426173,
+        "difference": -0.3981914,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "026-03.d3.d1.d1 long",
+        "baseline_trades": 273,
+        "trades": 274,
+        "days": 77,
+        "episodes": 77,
+        "measure": 0.4292619,
+        "baseline": 0.67369604,
+        "difference": -0.24443414,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "026-03.d3.d1.d1 short",
+        "baseline_trades": 235,
+        "trades": 241,
+        "days": 61,
+        "episodes": 61,
+        "measure": 0.62946731,
+        "baseline": 0.80035836,
+        "difference": -0.17089105,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "026-04.b2.d1.d2.d2 short",
+        "baseline_trades": 150,
+        "trades": 151,
+        "days": 67,
+        "episodes": 67,
+        "measure": 0.653537,
+        "baseline": 0.51085998,
+        "difference": 0.14267702,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "030-03.b1.b2.d1 long",
+        "baseline_trades": 1272,
+        "trades": 1280,
+        "days": 521,
+        "episodes": 340,
+        "measure": 1.07215769,
+        "baseline": 0.64220581,
+        "difference": 0.42995188,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1 long",
+        "baseline_trades": 1721,
+        "trades": 1735,
+        "days": 257,
+        "episodes": 257,
+        "measure": 1.23537958,
+        "baseline": 0.55416868,
+        "difference": 0.68121089,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g1.g3 long",
+        "baseline_trades": 1564,
+        "trades": 1591,
+        "days": 496,
+        "episodes": 313,
+        "measure": 1.30701572,
+        "baseline": 1.12715511,
+        "difference": 0.17986061,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g1.g3 short",
+        "baseline_trades": 4,
+        "trades": 4,
+        "days": 4,
+        "episodes": 4,
+        "measure": 0.94518277,
+        "baseline": 5.21362544,
+        "difference": -4.26844267,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g2.g1.d1 long",
+        "baseline_trades": 1903,
+        "trades": 1921,
+        "days": 268,
+        "episodes": 268,
+        "measure": 2.05185874,
+        "baseline": 1.45972298,
+        "difference": 0.59213576,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g2.g1.d1 short",
+        "baseline_trades": 5,
+        "trades": 5,
+        "days": 5,
+        "episodes": 5,
+        "measure": 7.89511336,
+        "baseline": 2.90698306,
+        "difference": 4.9881303,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 long",
+        "baseline_trades": 1659,
+        "trades": 1668,
+        "days": 680,
+        "episodes": 308,
+        "measure": 7.9495398,
+        "baseline": 7.15209842,
+        "difference": 0.79744138,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 short",
+        "baseline_trades": 1192,
+        "trades": 1215,
+        "days": 453,
+        "episodes": 220,
+        "measure": 2.16478597,
+        "baseline": 2.52164433,
+        "difference": -0.35685836,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "067-02.b1.b1.d3 long",
+        "baseline_trades": 393,
+        "trades": 396,
+        "days": 220,
+        "episodes": 115,
+        "measure": 10.93690914,
+        "baseline": 7.95155501,
+        "difference": 2.98535412,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "067-02.b1.b1.d3 short",
+        "baseline_trades": 130,
+        "trades": 134,
+        "days": 82,
+        "episodes": 54,
+        "measure": 4.89693575,
+        "baseline": 3.19736338,
+        "difference": 1.69957237,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "074-01.b1.d2 short",
+        "baseline_trades": 695,
+        "trades": 697,
+        "days": 222,
+        "episodes": 153,
+        "measure": -0.36244507,
+        "baseline": -0.40633874,
+        "difference": 0.04389367,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "077-01.b1 long",
+        "baseline_trades": 175,
+        "trades": 184,
+        "days": 121,
+        "episodes": 99,
+        "measure": 0.96699099,
+        "baseline": 0.81895074,
+        "difference": 0.14804026,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "092-01.e1.e1.e1 long",
+        "baseline_trades": 1488,
+        "trades": 1491,
+        "days": 718,
+        "episodes": 438,
+        "measure": 1.16994005,
+        "baseline": 1.4573922,
+        "difference": -0.28745215,
+        "members": 22
+       }
+      ],
+      "tests": [
+       {
+        "market": "down",
+        "difference": 0.22453047,
+        "t": 1.9756,
+        "n": 23122,
+        "baseline_n": 23122,
+        "clusters": 1742
+       },
+       {
+        "market": "up",
+        "difference": 0.82971373,
+        "t": 4.839,
+        "n": 24066,
+        "baseline_n": 24066,
+        "clusters": 1937
+       }
+      ]
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0,
+     "strategy_coins_without_trade_diagnostics": 29,
+     "trades_without_price_bar": 298
+    }
+   }
+  },
+  {
+   "name": "trades_vs_random_kept",
+   "question": "How: the share of that move kept at the exit, by window market up / down, against a random entry, over all years.",
+   "spec": {
+    "subject": "trades",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "kept",
+    "split": [
+     "market"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "random_entry",
+    "parts": "all",
+    "test": "difference",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "trades",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "kept",
+     "split": [
+      "market"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "random_entry",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "difference",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "market": "down",
+        "member": "001-01.a1.c1 long",
+        "baseline_trades": 3265,
+        "trades": 3284,
+        "days": 906,
+        "episodes": 321,
+        "measure": -0.33049245,
+        "baseline": -0.12620786,
+        "difference": -0.2042846,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "011-01.b2.b1.d1 long",
+        "baseline_trades": 818,
+        "trades": 818,
+        "days": 147,
+        "episodes": 147,
+        "measure": 0.01025566,
+        "baseline": -0.22473622,
+        "difference": 0.23499187,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "011-01.b2.b1.d1 short",
+        "baseline_trades": 628,
+        "trades": 628,
+        "days": 140,
+        "episodes": 140,
+        "measure": 0.26772338,
+        "baseline": 0.1443263,
+        "difference": 0.12339708,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "011-01.b2.b2.b1.d3.b1 long",
+        "baseline_trades": 412,
+        "trades": 412,
+        "days": 85,
+        "episodes": 85,
+        "measure": 0.41308817,
+        "baseline": -0.25870105,
+        "difference": 0.67178922,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "018-05.b1 long",
+        "baseline_trades": 3293,
+        "trades": 3293,
+        "days": 679,
+        "episodes": 305,
+        "measure": -0.17315347,
+        "baseline": -0.08649886,
+        "difference": -0.08665461,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "026-03.d3.d1.d1 long",
+        "baseline_trades": 228,
+        "trades": 228,
+        "days": 82,
+        "episodes": 82,
+        "measure": 0.15228931,
+        "baseline": -0.1957098,
+        "difference": 0.34799912,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "026-03.d3.d1.d1 short",
+        "baseline_trades": 329,
+        "trades": 329,
+        "days": 93,
+        "episodes": 93,
+        "measure": 0.0676879,
+        "baseline": 0.03474882,
+        "difference": 0.03293908,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "026-04.b2.d1.d2.d2 short",
+        "baseline_trades": 271,
+        "trades": 271,
+        "days": 89,
+        "episodes": 89,
+        "measure": 0.48165213,
+        "baseline": -0.04167449,
+        "difference": 0.52332662,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "030-03.b1.b2.d1 long",
+        "baseline_trades": 1352,
+        "trades": 1363,
+        "days": 532,
+        "episodes": 338,
+        "measure": 0.26975045,
+        "baseline": -0.25395233,
+        "difference": 0.52370278,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1 long",
+        "baseline_trades": 1625,
+        "trades": 1632,
+        "days": 200,
+        "episodes": 200,
+        "measure": 0.07433426,
+        "baseline": -0.36846201,
+        "difference": 0.44279627,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1.g1.g1.g3 long",
+        "baseline_trades": 1264,
+        "trades": 1268,
+        "days": 409,
+        "episodes": 255,
+        "measure": 0.04333196,
+        "baseline": -0.18207265,
+        "difference": 0.22540462,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1.g1.g2.g1.d1 long",
+        "baseline_trades": 1387,
+        "trades": 1394,
+        "days": 193,
+        "episodes": 193,
+        "measure": 0.06220721,
+        "baseline": -0.22664685,
+        "difference": 0.28885406,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "031-01.g1.g1.g2.g1.d1 short",
+        "baseline_trades": 4,
+        "trades": 4,
+        "days": 4,
+        "episodes": 4,
+        "measure": -0.32782751,
+        "baseline": 0.13177822,
+        "difference": -0.45960573,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 long",
+        "baseline_trades": 1017,
+        "trades": 1022,
+        "days": 478,
+        "episodes": 231,
+        "measure": -0.31955075,
+        "baseline": -0.14533919,
+        "difference": -0.17421157,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 short",
+        "baseline_trades": 2594,
+        "trades": 2625,
+        "days": 780,
+        "episodes": 307,
+        "measure": 0.06857448,
+        "baseline": 0.3017323,
+        "difference": -0.23315782,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "067-02.b1.b1.d3 long",
+        "baseline_trades": 161,
+        "trades": 162,
+        "days": 117,
+        "episodes": 89,
+        "measure": -0.59196491,
+        "baseline": -0.10815005,
+        "difference": -0.48381485,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "067-02.b1.b1.d3 short",
+        "baseline_trades": 341,
+        "trades": 345,
+        "days": 205,
+        "episodes": 126,
+        "measure": 0.08366279,
+        "baseline": 0.25464129,
+        "difference": -0.1709785,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "074-01.b1.d2 short",
+        "baseline_trades": 2458,
+        "trades": 2465,
+        "days": 554,
+        "episodes": 348,
+        "measure": 0.09971484,
+        "baseline": 0.22031808,
+        "difference": -0.12060323,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "077-01.b1 long",
+        "baseline_trades": 207,
+        "trades": 207,
+        "days": 112,
+        "episodes": 81,
+        "measure": 0.12967612,
+        "baseline": -0.57684644,
+        "difference": 0.70652256,
+        "members": 20
+       },
+       {
+        "market": "down",
+        "member": "092-01.e1.e1.e1 long",
+        "baseline_trades": 1468,
+        "trades": 1469,
+        "days": 628,
+        "episodes": 385,
+        "measure": 0.01722741,
+        "baseline": -0.08956051,
+        "difference": 0.10678792,
+        "members": 20
+       },
+       {
+        "market": "up",
+        "member": "001-01.a1.c1 long",
+        "baseline_trades": 4519,
+        "trades": 4545,
+        "days": 1187,
+        "episodes": 403,
+        "measure": 0.37469813,
+        "baseline": 0.49282013,
+        "difference": -0.118122,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "001-01.a1.c1 short",
+        "baseline_trades": 8,
+        "trades": 8,
+        "days": 8,
+        "episodes": 8,
+        "measure": -0.05278409,
+        "baseline": -0.23896279,
+        "difference": 0.1861787,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "011-01.b2.b1.d1 long",
+        "baseline_trades": 699,
+        "trades": 728,
+        "days": 167,
+        "episodes": 167,
+        "measure": 0.44090798,
+        "baseline": 0.38909149,
+        "difference": 0.0518165,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "011-01.b2.b1.d1 short",
+        "baseline_trades": 759,
+        "trades": 765,
+        "days": 172,
+        "episodes": 172,
+        "measure": 0.03053329,
+        "baseline": -0.57358309,
+        "difference": 0.60411638,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "011-01.b2.b2.b1.d3.b1 long",
+        "baseline_trades": 348,
+        "trades": 356,
+        "days": 102,
+        "episodes": 102,
+        "measure": 0.52397713,
+        "baseline": 0.4640388,
+        "difference": 0.05993833,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "018-05.b1 long",
+        "baseline_trades": 4874,
+        "trades": 4878,
+        "days": 880,
+        "episodes": 376,
+        "measure": 0.36245455,
+        "baseline": 0.29609289,
+        "difference": 0.06636166,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "026-03.d3.d1.d1 long",
+        "baseline_trades": 273,
+        "trades": 274,
+        "days": 77,
+        "episodes": 77,
+        "measure": -0.24341227,
+        "baseline": 0.1220509,
+        "difference": -0.36546317,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "026-03.d3.d1.d1 short",
+        "baseline_trades": 235,
+        "trades": 241,
+        "days": 61,
+        "episodes": 61,
+        "measure": -0.45526142,
+        "baseline": -0.07916568,
+        "difference": -0.37609574,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "026-04.b2.d1.d2.d2 short",
+        "baseline_trades": 150,
+        "trades": 151,
+        "days": 67,
+        "episodes": 67,
+        "measure": -0.31345437,
+        "baseline": -0.14353721,
+        "difference": -0.16991716,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "030-03.b1.b2.d1 long",
+        "baseline_trades": 1272,
+        "trades": 1280,
+        "days": 521,
+        "episodes": 340,
+        "measure": 0.30836737,
+        "baseline": 0.41071834,
+        "difference": -0.10235096,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1 long",
+        "baseline_trades": 1721,
+        "trades": 1735,
+        "days": 257,
+        "episodes": 257,
+        "measure": 0.4831919,
+        "baseline": 0.46125738,
+        "difference": 0.02193452,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g1.g3 long",
+        "baseline_trades": 1564,
+        "trades": 1591,
+        "days": 496,
+        "episodes": 313,
+        "measure": 0.28923256,
+        "baseline": 0.38082714,
+        "difference": -0.09159459,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g1.g3 short",
+        "baseline_trades": 4,
+        "trades": 4,
+        "days": 4,
+        "episodes": 4,
+        "measure": -4.62441155,
+        "baseline": 0.85264195,
+        "difference": -5.4770535,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g2.g1.d1 long",
+        "baseline_trades": 1903,
+        "trades": 1921,
+        "days": 268,
+        "episodes": 268,
+        "measure": 0.46003255,
+        "baseline": 0.41242549,
+        "difference": 0.04760707,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "031-01.g1.g1.g2.g1.d1 short",
+        "baseline_trades": 5,
+        "trades": 5,
+        "days": 5,
+        "episodes": 5,
+        "measure": 0.1012981,
+        "baseline": -0.91683876,
+        "difference": 1.01813687,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 long",
+        "baseline_trades": 1659,
+        "trades": 1668,
+        "days": 680,
+        "episodes": 308,
+        "measure": 0.33574718,
+        "baseline": 0.40008962,
+        "difference": -0.06434244,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "032-01.b1.b1.e2.d1.d1.d2 short",
+        "baseline_trades": 1192,
+        "trades": 1215,
+        "days": 453,
+        "episodes": 220,
+        "measure": -0.64989382,
+        "baseline": -0.45353622,
+        "difference": -0.19635761,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "067-02.b1.b1.d3 long",
+        "baseline_trades": 393,
+        "trades": 396,
+        "days": 220,
+        "episodes": 115,
+        "measure": 0.44184468,
+        "baseline": 0.42823524,
+        "difference": 0.01360945,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "067-02.b1.b1.d3 short",
+        "baseline_trades": 130,
+        "trades": 134,
+        "days": 82,
+        "episodes": 54,
+        "measure": 0.14050388,
+        "baseline": -0.38209359,
+        "difference": 0.52259747,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "074-01.b1.d2 short",
+        "baseline_trades": 695,
+        "trades": 697,
+        "days": 222,
+        "episodes": 153,
+        "measure": -0.47797969,
+        "baseline": -0.70234656,
+        "difference": 0.22436687,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "077-01.b1 long",
+        "baseline_trades": 175,
+        "trades": 184,
+        "days": 121,
+        "episodes": 99,
+        "measure": 0.3509435,
+        "baseline": 0.43856257,
+        "difference": -0.08761907,
+        "members": 22
+       },
+       {
+        "market": "up",
+        "member": "092-01.e1.e1.e1 long",
+        "baseline_trades": 1488,
+        "trades": 1491,
+        "days": 718,
+        "episodes": 438,
+        "measure": 0.26484675,
+        "baseline": 0.25809894,
+        "difference": 0.00674781,
+        "members": 22
+       }
+      ],
+      "tests": [
+       {
+        "market": "down",
+        "difference": -0.20036116,
+        "t": -1.585,
+        "n": 23219,
+        "baseline_n": 23122,
+        "clusters": 1750
+       },
+       {
+        "market": "up",
+        "difference": 0.41038122,
+        "t": 2.4513,
+        "n": 24267,
+        "baseline_n": 24066,
+        "clusters": 1944
+       }
+      ]
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0,
+     "strategy_coins_without_trade_diagnostics": 29,
+     "trades_without_price_bar": 298
+    }
+   }
+  },
+  {
+   "name": "gap_by_coin_regime_and_side",
+   "question": "A description of the market, not the gap: in each coin's regime at the previous close, by the side the portfolio held (flat, long, short), the portfolio's chained return beside holding the same coins on the same days, over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "return",
+    "split": [
+     "coin_regime",
+     "side"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "return",
+     "split": [
+      "coin_regime",
+      "side"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "holding",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "coin_regime": "choppy agitated",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 1278,
+        "episodes": 42,
+        "baseline_days": 1278,
+        "measure": -0.01165336,
+        "baseline": 1.26074093,
+        "difference": -1.27239428,
+        "members": 1
+       },
+       {
+        "coin_regime": "choppy agitated",
+        "side": "long",
+        "member": "portfolio",
+        "days": 1003,
+        "episodes": 120,
+        "baseline_days": 1003,
+        "measure": 0.30718193,
+        "baseline": 1.27654386,
+        "difference": -0.96936193,
+        "members": 1
+       },
+       {
+        "coin_regime": "choppy agitated",
+        "side": "short",
+        "member": "portfolio",
+        "days": 756,
+        "episodes": 85,
+        "baseline_days": 756,
+        "measure": 0.01100454,
+        "baseline": -0.49374283,
+        "difference": 0.50474737,
+        "members": 1
+       },
+       {
+        "coin_regime": "choppy calm",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 1876,
+        "episodes": 50,
+        "baseline_days": 1876,
+        "measure": 0.00439028,
+        "baseline": -0.47529527,
+        "difference": 0.47968555,
+        "members": 1
+       },
+       {
+        "coin_regime": "choppy calm",
+        "side": "long",
+        "member": "portfolio",
+        "days": 1634,
+        "episodes": 108,
+        "baseline_days": 1634,
+        "measure": 0.58716066,
+        "baseline": -0.36850184,
+        "difference": 0.95566251,
+        "members": 1
+       },
+       {
+        "coin_regime": "choppy calm",
+        "side": "short",
+        "member": "portfolio",
+        "days": 1213,
+        "episodes": 124,
+        "baseline_days": 1213,
+        "measure": 0.06043129,
+        "baseline": -0.95712031,
+        "difference": 1.0175516,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling agitated",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 1160,
+        "episodes": 28,
+        "baseline_days": 1160,
+        "measure": -0.00248645,
+        "baseline": -0.07532273,
+        "difference": 0.07283628,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling agitated",
+        "side": "long",
+        "member": "portfolio",
+        "days": 999,
+        "episodes": 72,
+        "baseline_days": 999,
+        "measure": 0.16858736,
+        "baseline": 0.29903531,
+        "difference": -0.13044795,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling agitated",
+        "side": "short",
+        "member": "portfolio",
+        "days": 795,
+        "episodes": 94,
+        "baseline_days": 795,
+        "measure": -0.00047899,
+        "baseline": -0.60003559,
+        "difference": 0.59955661,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling calm",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 2141,
+        "episodes": 32,
+        "baseline_days": 2141,
+        "measure": -0.03021571,
+        "baseline": -0.6282047,
+        "difference": 0.59798898,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling calm",
+        "side": "long",
+        "member": "portfolio",
+        "days": 1796,
+        "episodes": 144,
+        "baseline_days": 1796,
+        "measure": 0.4529786,
+        "baseline": -0.01387021,
+        "difference": 0.4668488,
+        "members": 1
+       },
+       {
+        "coin_regime": "falling calm",
+        "side": "short",
+        "member": "portfolio",
+        "days": 1698,
+        "episodes": 129,
+        "baseline_days": 1698,
+        "measure": 0.162649,
+        "baseline": -0.42862184,
+        "difference": 0.59127084,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising agitated",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 1926,
+        "episodes": 38,
+        "baseline_days": 1926,
+        "measure": 0.02141838,
+        "baseline": 5.6832758,
+        "difference": -5.66185742,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising agitated",
+        "side": "long",
+        "member": "portfolio",
+        "days": 1732,
+        "episodes": 96,
+        "baseline_days": 1732,
+        "measure": 1.28668818,
+        "baseline": 5.07296508,
+        "difference": -3.7862769,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising agitated",
+        "side": "short",
+        "member": "portfolio",
+        "days": 1043,
+        "episodes": 123,
+        "baseline_days": 1043,
+        "measure": -0.03530031,
+        "baseline": -0.7301392,
+        "difference": 0.69483889,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising calm",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 1739,
+        "episodes": 41,
+        "baseline_days": 1739,
+        "measure": -0.0048464,
+        "baseline": 35.23937217,
+        "difference": -35.24421857,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising calm",
+        "side": "long",
+        "member": "portfolio",
+        "days": 1621,
+        "episodes": 74,
+        "baseline_days": 1621,
+        "measure": 1.1379363,
+        "baseline": 21.20674519,
+        "difference": -20.06880888,
+        "members": 1
+       },
+       {
+        "coin_regime": "rising calm",
+        "side": "short",
+        "member": "portfolio",
+        "days": 823,
+        "episodes": 118,
+        "baseline_days": 823,
+        "measure": -0.01253556,
+        "baseline": -0.38627635,
+        "difference": 0.37374079,
+        "members": 1
+       },
+       {
+        "coin_regime": "unknown",
+        "side": "flat",
+        "member": "portfolio",
+        "days": 3580,
+        "episodes": 37,
+        "baseline_days": 3580,
+        "measure": -0.00711293,
+        "baseline": 31.78917764,
+        "difference": -31.79629057,
+        "members": 1
+       },
+       {
+        "coin_regime": "unknown",
+        "side": "long",
+        "member": "portfolio",
+        "days": 3170,
+        "episodes": 158,
+        "baseline_days": 3170,
+        "measure": 1.79885915,
+        "baseline": 59.10503438,
+        "difference": -57.30617524,
+        "members": 1
+       },
+       {
+        "coin_regime": "unknown",
+        "side": "short",
+        "member": "portfolio",
+        "days": 2337,
+        "episodes": 236,
+        "baseline_days": 2337,
+        "measure": 0.11044987,
+        "baseline": -0.99777433,
+        "difference": 1.10822421,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "coin_days_without_regime": 16172,
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "falls_by_box",
+   "question": "Where the falls come from (the gap, common/portfolio_gap.md): the portfolio's points of return by each of its 5 deepest falls (each fall one case), by box (the coin's regime at the previous close and the side held), over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "points",
+    "split": [
+     "fall",
+     "box"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "points",
+     "split": [
+      "fall",
+      "box"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "none",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "fall": "fall 1",
+        "box": "choppy agitated, flat",
+        "member": "portfolio",
+        "days": 57,
+        "episodes": 3,
+        "measure": -0.00784821,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "choppy agitated, long",
+        "member": "portfolio",
+        "days": 35,
+        "episodes": 9,
+        "measure": -0.7626489,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "choppy agitated, short",
+        "member": "portfolio",
+        "days": 48,
+        "episodes": 3,
+        "measure": 0.65600442,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "choppy calm, flat",
+        "member": "portfolio",
+        "days": 191,
+        "episodes": 5,
+        "measure": -0.20718359,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "choppy calm, long",
+        "member": "portfolio",
+        "days": 185,
+        "episodes": 9,
+        "measure": -6.30202844,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "choppy calm, short",
+        "member": "portfolio",
+        "days": 138,
+        "episodes": 9,
+        "measure": 0.32611703,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "falling agitated, flat",
+        "member": "portfolio",
+        "days": 181,
+        "episodes": 4,
+        "measure": 0.17880737,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "falling agitated, long",
+        "member": "portfolio",
+        "days": 167,
+        "episodes": 12,
+        "measure": -0.4332905,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "falling agitated, short",
+        "member": "portfolio",
+        "days": 145,
+        "episodes": 14,
+        "measure": 0.15954592,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "falling calm, flat",
+        "member": "portfolio",
+        "days": 296,
+        "episodes": 4,
+        "measure": -0.85293522,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "falling calm, long",
+        "member": "portfolio",
+        "days": 278,
+        "episodes": 14,
+        "measure": -3.03087319,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "falling calm, short",
+        "member": "portfolio",
+        "days": 242,
+        "episodes": 14,
+        "measure": 1.455512,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "rising agitated, flat",
+        "member": "portfolio",
+        "days": 29,
+        "episodes": 3,
+        "measure": -0.00811007,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "rising agitated, long",
+        "member": "portfolio",
+        "days": 27,
+        "episodes": 3,
+        "measure": -0.07839922,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "rising agitated, short",
+        "member": "portfolio",
+        "days": 9,
+        "episodes": 3,
+        "measure": 0.03541839,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 142,
+        "episodes": 6,
+        "measure": -0.18356738,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 137,
+        "episodes": 5,
+        "measure": -4.46895348,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 83,
+        "episodes": 9,
+        "measure": -0.20630793,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 283,
+        "episodes": 5,
+        "measure": -0.41935222,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 269,
+        "episodes": 12,
+        "measure": -4.14339195,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 1",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 244,
+        "episodes": 15,
+        "measure": 0.06208159,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "choppy calm, flat",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": -0.07233222,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "choppy calm, long",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": -6.04359347,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "choppy calm, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 2,
+        "measure": 0.0555441,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "falling calm, flat",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": -0.07772131,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "falling calm, long",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": -5.2379149,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "falling calm, short",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": 1.25278735,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 3,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 3,
+        "episodes": 1,
+        "measure": -0.05193351,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 3,
+        "episodes": 1,
+        "measure": 0.05129481,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": -0.03904085,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 1,
+        "measure": -3.93349021,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 2",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.13274405,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "choppy calm, flat",
+        "member": "portfolio",
+        "days": 7,
+        "episodes": 1,
+        "measure": 0.02554658,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "choppy calm, long",
+        "member": "portfolio",
+        "days": 7,
+        "episodes": 1,
+        "measure": -5.22697586,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "choppy calm, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -0.07269803,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 7,
+        "episodes": 1,
+        "measure": -0.70173863,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 7,
+        "episodes": 1,
+        "measure": -7.08527443,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.01784223,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 5,
+        "episodes": 1,
+        "measure": -0.00936729,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 4,
+        "episodes": 2,
+        "measure": 0.44832405,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 3",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -0.27231,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 6,
+        "episodes": 1,
+        "measure": -0.01563347,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 6,
+        "episodes": 1,
+        "measure": -6.50376137,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": 0.39948431,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 6,
+        "episodes": 1,
+        "measure": -0.4786698,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 6,
+        "episodes": 1,
+        "measure": -6.42891739,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 4",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -0.03698934,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "box": "choppy agitated, flat",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -0.03053061,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "box": "choppy agitated, long",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -3.23936636,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "box": "rising agitated, flat",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -0.00262718,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "box": "rising agitated, long",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -4.08014712,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -0.84512233,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "fall 5",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 1,
+        "measure": -4.51699468,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "choppy agitated, flat",
+        "member": "portfolio",
+        "days": 1219,
+        "episodes": 41,
+        "measure": -1.13280885,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "choppy agitated, long",
+        "member": "portfolio",
+        "days": 966,
+        "episodes": 113,
+        "measure": 31.57621749,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "choppy agitated, short",
+        "member": "portfolio",
+        "days": 708,
+        "episodes": 82,
+        "measure": 0.49408482,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "choppy calm, flat",
+        "member": "portfolio",
+        "days": 1674,
+        "episodes": 49,
+        "measure": 0.6950044,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "choppy calm, long",
+        "member": "portfolio",
+        "days": 1438,
+        "episodes": 103,
+        "measure": 65.55931132,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "choppy calm, short",
+        "member": "portfolio",
+        "days": 1071,
+        "episodes": 112,
+        "measure": 5.71128317,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "falling agitated, flat",
+        "member": "portfolio",
+        "days": 979,
+        "episodes": 24,
+        "measure": -0.42607207,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "falling agitated, long",
+        "member": "portfolio",
+        "days": 832,
+        "episodes": 60,
+        "measure": 16.2315792,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "falling agitated, short",
+        "member": "portfolio",
+        "days": 650,
+        "episodes": 80,
+        "measure": -0.1559399,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "falling calm, flat",
+        "member": "portfolio",
+        "days": 1841,
+        "episodes": 31,
+        "measure": -2.13365852,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "falling calm, long",
+        "member": "portfolio",
+        "days": 1514,
+        "episodes": 133,
+        "measure": 46.5924376,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "falling calm, short",
+        "member": "portfolio",
+        "days": 1452,
+        "episodes": 116,
+        "measure": 12.83656924,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "rising agitated, flat",
+        "member": "portfolio",
+        "days": 1895,
+        "episodes": 36,
+        "measure": 2.13509454,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "rising agitated, long",
+        "member": "portfolio",
+        "days": 1703,
+        "episodes": 94,
+        "measure": 88.56802641,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "rising agitated, short",
+        "member": "portfolio",
+        "days": 1034,
+        "episodes": 120,
+        "measure": -3.51328015,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 1579,
+        "episodes": 38,
+        "measure": 1.27055585,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 1466,
+        "episodes": 72,
+        "measure": 100.54881427,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 733,
+        "episodes": 107,
+        "measure": -1.49387714,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 3282,
+        "episodes": 36,
+        "measure": 0.24194898,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 2887,
+        "episodes": 149,
+        "measure": 119.85391904,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "fall": "outside",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 2087,
+        "episodes": 219,
+        "measure": 10.83539991,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       }
+      ],
+      "tests": [],
+      "falls": [
+       {
+        "fall": "fall 1",
+        "peak": "2025-07-22",
+        "trough": "2026-05-17",
+        "recovered": null,
+        "depth": 0.1724
+       },
+       {
+        "fall": "fall 2",
+        "peak": "2022-11-05",
+        "trough": "2022-11-09",
+        "recovered": "2023-01-14",
+        "depth": 0.1339
+       },
+       {
+        "fall": "fall 3",
+        "peak": "2017-01-04",
+        "trough": "2017-01-11",
+        "recovered": "2017-03-15",
+        "depth": 0.1251
+       },
+       {
+        "fall": "fall 4",
+        "peak": "2016-06-16",
+        "trough": "2016-06-22",
+        "recovered": "2016-12-22",
+        "depth": 0.1247
+       },
+       {
+        "fall": "fall 5",
+        "peak": "2017-03-16",
+        "trough": "2017-03-18",
+        "recovered": "2017-03-30",
+        "depth": 0.1233
+       }
+      ]
+     }
+    },
+    "checks": {
+     "coin_days_without_regime": 16172,
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "loss_days_by_box",
+   "question": "Where the days of loss come from: the portfolio's points of return on its days of loss and of gain, by box (the coin's regime at the previous close and the side held), over all years.",
+   "spec": {
+    "subject": "portfolio",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "points",
+    "split": [
+     "portfolio_day",
+     "box"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "portfolio",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "points",
+     "split": [
+      "portfolio_day",
+      "box"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "none",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "portfolio_day": "flat day",
+        "box": "choppy agitated, flat",
+        "member": "portfolio",
+        "days": 1,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "falling agitated, flat",
+        "member": "portfolio",
+        "days": 2,
+        "episodes": 2,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "falling calm, flat",
+        "member": "portfolio",
+        "days": 3,
+        "episodes": 3,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "rising agitated, flat",
+        "member": "portfolio",
+        "days": 3,
+        "episodes": 3,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "rising agitated, long",
+        "member": "portfolio",
+        "days": 1,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "rising agitated, short",
+        "member": "portfolio",
+        "days": 1,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 1,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 8,
+        "episodes": 8,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "flat day",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 1,
+        "episodes": 1,
+        "measure": 0.0,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "choppy agitated, flat",
+        "member": "portfolio",
+        "days": 665,
+        "episodes": 328,
+        "measure": -0.3031788,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "choppy agitated, long",
+        "member": "portfolio",
+        "days": 530,
+        "episodes": 274,
+        "measure": 55.73950164,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "choppy agitated, short",
+        "member": "portfolio",
+        "days": 371,
+        "episodes": 209,
+        "measure": 6.47531854,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "choppy calm, flat",
+        "member": "portfolio",
+        "days": 984,
+        "episodes": 479,
+        "measure": 2.52960498,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "choppy calm, long",
+        "member": "portfolio",
+        "days": 872,
+        "episodes": 444,
+        "measure": 184.21697646,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "choppy calm, short",
+        "member": "portfolio",
+        "days": 606,
+        "episodes": 331,
+        "measure": 14.58557834,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "falling agitated, flat",
+        "member": "portfolio",
+        "days": 599,
+        "episodes": 301,
+        "measure": 1.27306279,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "falling agitated, long",
+        "member": "portfolio",
+        "days": 509,
+        "episodes": 265,
+        "measure": 49.22602552,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "falling agitated, short",
+        "member": "portfolio",
+        "days": 399,
+        "episodes": 228,
+        "measure": 5.24473767,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "falling calm, flat",
+        "member": "portfolio",
+        "days": 1114,
+        "episodes": 552,
+        "measure": 0.87229382,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "falling calm, long",
+        "member": "portfolio",
+        "days": 930,
+        "episodes": 493,
+        "measure": 126.32889781,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "falling calm, short",
+        "member": "portfolio",
+        "days": 880,
+        "episodes": 470,
+        "measure": 34.90378789,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "rising agitated, flat",
+        "member": "portfolio",
+        "days": 1042,
+        "episodes": 496,
+        "measure": 2.686639,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "rising agitated, long",
+        "member": "portfolio",
+        "days": 954,
+        "episodes": 461,
+        "measure": 201.35955908,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "rising agitated, short",
+        "member": "portfolio",
+        "days": 535,
+        "episodes": 298,
+        "measure": -4.92183911,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 954,
+        "episodes": 445,
+        "measure": 3.22783142,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 902,
+        "episodes": 430,
+        "measure": 175.28653202,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 428,
+        "episodes": 242,
+        "measure": -2.21430892,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 1888,
+        "episodes": 923,
+        "measure": 4.1988169,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 1680,
+        "episodes": 857,
+        "measure": 301.78386344,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "gain day",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 1209,
+        "episodes": 668,
+        "measure": 22.42133274,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "choppy agitated, flat",
+        "member": "portfolio",
+        "days": 612,
+        "episodes": 335,
+        "measure": -0.86800887,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "choppy agitated, long",
+        "member": "portfolio",
+        "days": 473,
+        "episodes": 282,
+        "measure": -28.16529941,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "choppy agitated, short",
+        "member": "portfolio",
+        "days": 385,
+        "episodes": 210,
+        "measure": -5.3252293,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "choppy calm, flat",
+        "member": "portfolio",
+        "days": 892,
+        "episodes": 478,
+        "measure": -2.08856981,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "choppy calm, long",
+        "member": "portfolio",
+        "days": 762,
+        "episodes": 434,
+        "measure": -136.2302629,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "choppy calm, short",
+        "member": "portfolio",
+        "days": 607,
+        "episodes": 334,
+        "measure": -8.56533208,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "falling agitated, flat",
+        "member": "portfolio",
+        "days": 559,
+        "episodes": 301,
+        "measure": -1.52032749,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "falling agitated, long",
+        "member": "portfolio",
+        "days": 490,
+        "episodes": 279,
+        "measure": -33.42773681,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "falling agitated, short",
+        "member": "portfolio",
+        "days": 396,
+        "episodes": 218,
+        "measure": -5.24113165,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "falling calm, flat",
+        "member": "portfolio",
+        "days": 1024,
+        "episodes": 548,
+        "measure": -3.93660887,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "falling calm, long",
+        "member": "portfolio",
+        "days": 866,
+        "episodes": 482,
+        "measure": -88.00524831,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "falling calm, short",
+        "member": "portfolio",
+        "days": 818,
+        "episodes": 460,
+        "measure": -19.3589193,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "rising agitated, flat",
+        "member": "portfolio",
+        "days": 881,
+        "episodes": 494,
+        "measure": -0.5622817,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "rising agitated, long",
+        "member": "portfolio",
+        "days": 777,
+        "episodes": 464,
+        "measure": -116.95007901,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "rising agitated, short",
+        "member": "portfolio",
+        "days": 507,
+        "episodes": 276,
+        "measure": 1.44397735,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "rising calm, flat",
+        "member": "portfolio",
+        "days": 784,
+        "episodes": 447,
+        "measure": -3.70333739,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "rising calm, long",
+        "member": "portfolio",
+        "days": 719,
+        "episodes": 423,
+        "measure": -97.36463521,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "rising calm, short",
+        "member": "portfolio",
+        "days": 395,
+        "episodes": 246,
+        "measure": 0.9827452,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "unknown, flat",
+        "member": "portfolio",
+        "days": 1684,
+        "episodes": 925,
+        "measure": -4.90329807,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "unknown, long",
+        "member": "portfolio",
+        "days": 1489,
+        "episodes": 855,
+        "measure": -195.9874199,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "portfolio_day": "loss day",
+        "box": "unknown, short",
+        "member": "portfolio",
+        "days": 1128,
+        "episodes": 657,
+        "measure": -11.70040652,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "coin_days_without_regime": 16172,
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  },
+  {
+   "name": "strategies_with_portfolio",
+   "question": "What moves together: each held strategy's daily correlation with the portfolio's return, over all years (read beside falls_by_strategy: its share of the losses in the deepest falls).",
+   "spec": {
+    "subject": "strategies",
+    "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+    "measure": "correlation",
+    "split": [
+     "strategy"
+    ],
+    "filter": {
+     "coins": "all",
+     "sides": "all"
+    },
+    "baseline": "none",
+    "parts": "all",
+    "test": "none",
+    "seed": 0
+   },
+   "result": {
+    "spec": {
+     "subject": "strategies",
+     "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+     "measure": "correlation",
+     "split": [
+      "strategy"
+     ],
+     "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+     },
+     "baseline": "none",
+     "parts": "all",
+     "period_split": "2022-01-01",
+     "test": "none",
+     "seed": 0
+    },
+    "tables": {
+     "all": {
+      "rows": [
+       {
+        "strategy": "001-01.a1.c1",
+        "member": "001-01.a1.c1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.81785293,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "011-01.b2.b1.d1",
+        "member": "011-01.b2.b1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.18237982,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "011-01.b2.b2.b1.d3.b1",
+        "member": "011-01.b2.b2.b1.d3.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.25088558,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "018-05.b1",
+        "member": "018-05.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.74160029,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "026-03.d3.d1.d1",
+        "member": "026-03.d3.d1.d1",
+        "days": 3744,
+        "episodes": 31,
+        "measure": 0.28410244,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "026-04.b2.d1.d2.d2",
+        "member": "026-04.b2.d1.d2.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.06046339,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "030-03.b1.b2.d1",
+        "member": "030-03.b1.b2.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.34011227,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "031-01.g1",
+        "member": "031-01.g1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.39006142,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "031-01.g1.g1.g1.g3",
+        "member": "031-01.g1.g1.g1.g3",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.3613954,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "031-01.g1.g1.g2.g1.d1",
+        "member": "031-01.g1.g1.g2.g1.d1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.56975853,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+        "member": "032-01.b1.b1.e2.d1.d1.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.57716234,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "067-02.b1.b1.d3",
+        "member": "067-02.b1.b1.d3",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.49927005,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "074-01.b1.d2",
+        "member": "074-01.b1.d2",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.16088746,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "077-01.b1",
+        "member": "077-01.b1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.16283198,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       },
+       {
+        "strategy": "092-01.e1.e1.e1",
+        "member": "092-01.e1.e1.e1",
+        "days": 3864,
+        "episodes": 32,
+        "measure": 0.57936164,
+        "baseline": null,
+        "difference": null,
+        "members": 1
+       }
+      ],
+      "tests": []
+     }
+    },
+    "checks": {
+     "parts_sum_vs_book_daily": 0.0
+    }
+   }
+  }
+ ]
+}

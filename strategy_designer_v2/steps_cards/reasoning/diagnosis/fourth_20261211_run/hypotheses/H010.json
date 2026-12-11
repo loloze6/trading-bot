@@ -1,0 +1,16 @@
+{
+ "id": "H010",
+ "parent": null,
+ "aspect": "information",
+ "statement": "Funding rates on disk (AVAX, SOL, from 2023-11) are dropped, yet crowded longs show up in funding before sharp drops; a new strategy reading funding could short or stay out of crowded longs during the portfolio's longest fall.",
+ "if_true": "On AVAX and SOL from 2023-11 to 2025-10, days with funding in its top fifth are followed by a 1-to-5-day return below holding on all days. That gap is negative inside fall 1 (2025-07-22 on) as well.",
+ "if_false": "Days of top-fifth funding are followed by a return at or above holding on all days, on either coin.",
+ "test_kind": "comparison",
+ "source": "diagnosis",
+ "status": "open",
+ "rests_on": [
+  "information catalogue: derivatives AVAX, SOL 2023-11-27 to 2025-10-28, read by the workflow: no",
+  "falls_by_coin: fall 1 AVAX 0.04754 of losses",
+  "the_portfolio_gap: long side carries every state's loss"
+ ]
+}
