@@ -4,7 +4,11 @@
 122-03.e3_calm-uptrend-volume-surge-continues_1d: confirmed (fit: adapted) [main: 0.0188851; OLS slope t 2.76839; regime grid cases 975, regime grid cases at forecast > 0 449]
 122-03_up-day-volume-share-continues_1d: inconclusive (fit: exact) [main: 0.00181029; OLS slope t 1.46967; independent grid cases 2014]
 126-01_calm-uptrend-heavy-up-day-continues_1d: inconclusive (fit: adapted) [main: 0.00931672; t of the mean, cases of one day summed 1.0789; cases 286, distinct days 238]
+126-02.e3.e1_heavy-day-move-size-continues_1d: inconclusive (fit: adapted) [main: 0.00326823; slope t (day-clustered) 1.21946; cases 112, distinct days 104]
+126-02.e3_single-heavy-up-day-continues_1d: inconclusive (fit: adapted) [main: 0.0279433; t of the mean, cases summed per day 1.7987; case-days 107, cases 117, ordinary up-day cells 448, active bars 168]
 126-02_calm-uptrend-repeated-heavy-up-days_1d: mismatch: the test does not match its plan (agreement 0.281855, regime 1) (fit: adapted)
+127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d: confirmed (fit: exact) [main: 3.16765; OLS slope t 3.16765; independent cases 1849]
+127-01.e1.e1_stretched-heavy-volume-next-day_1d: no effect (fit: exact) [main: 0.000260216; slope t, day-clustered 0.972417; cases with a forecast above 0 2518, days 1277]
 127-01.e1_stretched-heavy-volume-continues_1d: inconclusive (fit: adapted) [main: 0.0138348; day-clustered t of the mean 2.4913; cases 676, signal days 499]
 127-01_early-rise-heavy-volume-continues_1d: inconclusive (fit: exact) [main: 0.0199855; t of the mean, cases of one day together 1.81586; independent cases (grid cells in the situation) 719, days the cases fall on 336]
 127-02_heavy-volume-less-stretch-rises_1d: no effect (fit: exact) [main: -0.00132868; OLS slope t -0.900332; cases 719, days 336, active bars checked 2733]

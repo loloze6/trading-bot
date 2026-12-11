@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (forecast > 0 bars)",
+    "value": 0.0002602162854590179,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.9724173519633404
+    },
+    "threshold": "confirm t >= 2, reject t <= -2, on at least 100 cases"
+  },
+  "supporting_check": {
+    "name": "position-weighted mean next-day excess return",
+    "value": 0.005864711281010548,
+    "passed": true
+  },
+  "counts": {
+    "cases with a forecast above 0": 2518,
+    "days": 1277
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.972 (below 1), 2518 cases (30 needed).",
+  "reading": "Situation check: heavy volume recomputed as volume over its 30-bar mean (current bar included, inside each window; first 29 bars of a window not checkable and left out) above 1, and close above its 20-day mean read from the recorded raw stretch > 0; cases are bars with forecast > 0 and regime_trend 'rising' with a next close in the window; the slope's t uses a day-clustered standard error (score terms summed per UTC day, G/(G-1) correction); the supporting check weights by postRebalance_current_allocation.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 2531,
+    "in_regime": 2531,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.972 (below 1), 2518 cases (30 needed)",
+    "t_in_idea_direction": 0.9724173519633404,
+    "cases": 2518
+  }
+}
