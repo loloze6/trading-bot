@@ -84,5 +84,11 @@ after its idea in progress (its results kept); its remaining ~25 USD moved to c2
 with a real and paying strategy, so its follow-ups can be explored. c2b and c2c go on (their directions rest on a
 supported parent; still early). The short side, on 2026-12-08 and tonight, has not paid so far.
 
+**c1, final** (stopped 03:42 Paris, branch `night20261210_c1_run` ccb4c2725f5): 11 ideas, 10 backtested; step 5:
+0 confirmed, 1 inconclusive, 5 no effect, 3 not observable, 1 mismatch; step 6: 0 of 10 paying; 19.98 USD (components
+step 6.60: 4 components built on its branch). Defects for the morning: (1) on a resume after a container restart,
+`run_brief --theme` wrote a second brief (123) on the same theme (the card says a resumed call makes no model call for
+steps 1 and 2); (2) a step 5 "mismatch"; (3) one idea still lacks a component after the components step.
+
 ## Results
 (the morning report)
