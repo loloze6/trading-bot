@@ -322,3 +322,5 @@ night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndC
 night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261210_c3_run | 122-01_floor-break-after-long-quiet_1d | QuietSinceLowBreakAgeComponent | built: BarsSinceLowBreakComponent {"max_bars": 120, "period": 20}
+night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountComponent | built: FloorTouchCountComponent {"band": 1.0, "gate": "none", "period": 20}

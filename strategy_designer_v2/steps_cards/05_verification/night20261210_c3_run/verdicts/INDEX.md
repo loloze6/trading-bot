@@ -5,4 +5,5 @@
 101-01.b2_deep-slip-ten-day-decline_1d: no effect (fit: adapted) [main: -0.000665175; slope t, clustered by day -0.637883; grid cases 313, distinct days 130, deepest third cases 122]
 101-02.b1_peak-slip-all-coins_1d: no effect (fit: adapted) [main: 0.000913588; OLS slope t, cases of the same day summed (clustered) 0.48376; cases 188, distinct days 77]
 101-02_slip-from-high-staged-slide_1d: inconclusive (fit: exact) [main: 0.00253452; OLS slope t 1.32289; grid cases 188]
+122-01_floor-break-after-long-quiet_1d: no effect (fit: adapted) [main: -0.00930258; t of the mean, cases clustered by day -0.676119; cases 58, distinct days 44, cases with quiet_age 58]
 122-02_floor-break-small-swings_1d: no effect (fit: adapted) [main: -0.00783596; Welch t -0.733524; break cases 56, other rising calm grid bars 640]

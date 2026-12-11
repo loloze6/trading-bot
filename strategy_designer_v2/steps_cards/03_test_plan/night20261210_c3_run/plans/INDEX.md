@@ -5,6 +5,6 @@
 101-01.b2_deep-slip-ten-day-decline_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 101-02.b1_peak-slip-all-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 101-02_slip-from-high-staged-slide_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
-122-01_floor-break-after-long-quiet_1d: missing-components: The idea's strength is how long the coin went without closing below its prior 20-day low, and no catalogue component [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
+122-01_floor-break-after-long-quiet_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 122-02_floor-break-small-swings_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
-122-03_floor-break-after-many-tests_1d: missing-components: The idea's strength is a count of past days whose low came within a band of the prior 20-day lowest [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
+122-03_floor-break-after-many-tests_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
