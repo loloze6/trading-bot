@@ -158,7 +158,7 @@ merged branch (the merge ran with `--no-tests`; the built components' 154 tests 
 | c2a (volume confirms rises, H007) | 20.38 | 16 | 4 | 15 | 4 | 0 of 4 (rule 4: all repeat the held 001-01) |
 | **c2b (early sharp falls, long rebound, H015)** | 32.80 | 24 | 3 | 4 | **2** | **1 of 2** |
 | c2c (multi-day shorts in agitated falls, H016) | 32.11 | 33 | 2 (both from other runs) | 0 | 0 | none to judge; H016's own 5 ideas: 3 inconclusive, 2 no effect |
-| c3 (rising calm short, fixed layer H001) | 7.4 so far (30) | 6 | 0 | 0 | 0 | continues during the day |
+| c3 (rising calm short, fixed layer H001) | 31.54 | 21 | 5 (all one line, 098-02 thin-volume high-close fade) | 0 | 0 | none to judge; ended 13:12 Paris |
 **Real and paying per USD:** 6 in about 113 USD of research (1 per 19 USD) against the 2026-12-08 baseline (1 per 75
 USD, 0 strengthening). **Strengthening:** 1.
 **Reasoning cost:** campaigns 39.5 USD (r4check 2.10, third 32.00, fourth 5.43). The sessions' own model use is not
@@ -182,7 +182,7 @@ in these figures.
 | the layer does not read what the research already tried per box | open |
 | a direction does not know which bets the portfolio already holds | partly fixed (the gap reads how held strategies move with the portfolio) |
 
-**Continues during the day:** c3 (rising calm short, 30 USD, the fixed layer's top direction).
+**c3, final** (branch `night20261210_c3_run` dc034a5a41d, 05:58 to 12:12 UTC): 21 ideas in its box; step 5: 5 confirmed (t +2.22 to +2.83, all one line of follow-ups, a short fade of thin-volume, high-close days in calm rises), 5 inconclusive, 11 no effect; step 6: 0 of 21 paying (each confirmed one fails Sharpe, Sharpe minus holding's, lowest Sharpe one window out, and Calmar). Components: 3 built on its branch (2.54 USD). The fixed gap's top direction found a real short effect that does not pay.
 
 ## Step back (2026-12-11, after the night; measured from the five runs' journals and files)
 **A correction.** The night's directions were not resting on supported tests: H015's parent H003 was rejected (holding
