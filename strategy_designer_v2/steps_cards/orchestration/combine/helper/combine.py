@@ -79,6 +79,25 @@ def common_step5(r):
     return (json.loads(f.read_text()).get("step5") or {}).get("status") if f.exists() else None
 
 
+def boxes_of(cells):
+    """Rule 1's placement as rule 5 reads it: {key: [(regime, box side), ...]}, the boxes each book is placed in, from
+    rule 1's rows (`boxes.table`: key, regime, box_side, in_boxes; a row with no regime, a book with no record, is
+    not a box). The one place this is read (`choose`; the judge, `reasoning/judge/helper/judge.py`)."""
+    c = cells[cells.regime.notna() & cells.in_boxes.astype(bool)]
+    return {k: list(zip(g.regime, g.box_side)) for k, g in c.groupby("key")}
+
+
+def rule5(boxes):
+    """Rule 5, the weights: each book's weight is 1 / the largest number of the books sharing one of its boxes.
+    `boxes`: {key: [box, ...]} of the books held (a box: (regime, box side)); the weights follow its order. Returns
+    (weights, crowd: the number of books in each box). The one place of the rule: `choose` and the judge call it."""
+    crowd = {}
+    for k in boxes:
+        for b in boxes[k]:
+            crowd[b] = crowd.get(b, 0) + 1
+    return {k: 1 / max(crowd[b] for b in boxes[k]) for k in boxes}, crowd
+
+
 def choose(books, cells, related=None, step5=None):
     """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, not shown to lose in any box it is
     placed in: t > LOSING_T), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
@@ -89,7 +108,7 @@ def choose(books, cells, related=None, step5=None):
     related = related_on(rows) if related is None else related
     step5 = common_step5 if step5 is None else step5
     inbox = cells[cells.in_boxes]
-    boxes = inbox.groupby("key").apply(lambda g: list(zip(g.regime, g.box_side)), include_groups=False).to_dict()
+    boxes = boxes_of(cells)
     losing = inbox[inbox["t"].astype(float) <= LOSING_T].groupby("key").apply(
         lambda g: [f"{p} {s} {bx.shown(x)} (t {bx.shown(t)})" for p, s, x, t in zip(g.regime, g.box_side, g["return"], g["t"])],
         include_groups=False).to_dict()
@@ -113,11 +132,7 @@ def choose(books, cells, related=None, step5=None):
             log.append(f"related to {clash} in a shared box: {k}")
         else:
             chosen.append(k)
-    crowd = {}
-    for k in chosen:
-        for b in boxes[k]:
-            crowd[b] = crowd.get(b, 0) + 1
-    weights = {k: 1 / max(crowd[b] for b in boxes[k]) for k in chosen}
+    weights, crowd = rule5({k: boxes[k] for k in chosen})
     return weights, {k: boxes[k] for k in chosen}, crowd, log
 
 

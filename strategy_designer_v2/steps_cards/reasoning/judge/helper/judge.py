@@ -21,7 +21,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
-for _p in (STEPS / "common", HERE):
+for _p in (STEPS / "common", STEPS / "orchestration" / "combine" / "helper", HERE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -32,16 +32,13 @@ ACCOUNT = 538.0
 
 # ---- the rules (no data needed: tested by hand) ------------------------------------------------------------------
 def rule5(cells, keys):
-    """The portfolio's rule 5 (`orchestration/combine/helper/combine.py`, `choose`, its last lines): each strategy's
-    weight is 1 ÷ the largest number of the strategies sharing one of its boxes. `cells`: rule 1's rows (key, regime,
-    box_side, in_boxes), as `update.cells` gives them. A strategy with no box gets no weight (it is left out)."""
-    c = cells[cells.key.isin(set(keys)) & cells.regime.notna() & cells.in_boxes.astype(bool)]
-    boxes = {k: list(zip(g.regime, g.box_side)) for k, g in c.groupby("key")}
-    crowd = {}
-    for k in boxes:
-        for b in boxes[k]:
-            crowd[b] = crowd.get(b, 0) + 1
-    return {k: 1 / max(crowd[b] for b in boxes[k]) for k in keys if k in boxes}
+    """The portfolio's rule 5 on the strategies `keys`, as the portfolio's creation computes it: `combine.boxes_of`
+    (each strategy's boxes from rule 1's rows, `update.cells`) then `combine.rule5` (weight = 1 ÷ the largest number of
+    the strategies sharing one of its boxes); no copy of the rule here (since 2026-12-11). A strategy with no box gets
+    no weight (it is left out); the weights follow the order of `keys`."""
+    import combine as cb
+    boxes = cb.boxes_of(cells[cells.key.isin(set(keys))])
+    return cb.rule5({k: boxes[k] for k in keys if k in boxes})[0]
 
 
 def row_helps(row, base):

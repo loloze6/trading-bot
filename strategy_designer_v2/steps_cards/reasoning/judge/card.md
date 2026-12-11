@@ -42,7 +42,8 @@ at the factors not higher).
   strategies (1 elsewhere); a change of scale on a held position is a trade charged at the measured cost (`Book.daily`).
   `remove`: the weights, given again by the portfolio's rule 5 to the strategies that stay. `add`: the candidate's
   coin-days joined to the book, and the weights given again by rule 5 to the held strategies and the candidate.
-- **Rule 5** (`orchestration/combine/helper/combine.py`, `choose`, its last lines): each strategy's weight is 1 ÷ the
+- **Rule 5** (`orchestration/combine/helper/combine.py`, `rule5`, the function `choose` itself calls; the boxes read by
+  `combine.boxes_of`; the judge keeps no copy since 2026-12-11, `validation/reading.md`): each strategy's weight is 1 ÷ the
   largest number of chosen strategies sharing one of its boxes (rule 1's boxes, `update.cells`). Only rule 5: the
   admission rules (2 and 4) are not applied, since the judge replaces them for a change (`change.md`; topic 72, switch
   1). As the leave-one-out of `runs/WORST_FALLS_RUN.md` (branch `measure-worst-falls`) did; checked: rule 5 on the 15

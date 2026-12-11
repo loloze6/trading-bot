@@ -91,6 +91,10 @@ day (20 % a year). It is a unit, not the risk taken: factor 4 sets the risk from
 | Nothing changes but time | none (the factors are fixed numbers of the version) | none | none |
 
 **A coin with no research history** (e.g. a final coin): its coin factor is the median of the others.
+**Where it is computed** (one place): `orchestration/combine/helper/sizing.py`: `factors` measures the three factors;
+the worst fall at given factors is its `fall_at_factors` (the same `combined`, `at_coin_factors` and `worst_fall` that
+`factors` uses), which `common/portfolio_book.py` (`Book.at_factors`) calls for the judge and the replay (since
+2026-12-11; before, the Book kept a copy).
 **Why this cannot leak:** each factor reads only volatilities, never whether a strategy or a coin earned; in the live
 bot they are fixed numbers measured on past records.
 

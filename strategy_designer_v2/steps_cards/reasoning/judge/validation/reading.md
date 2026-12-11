@@ -101,3 +101,31 @@ test). The 8 changes again (return at the accepted fall, all years / from 2022; 
 The old frame understated the changes that lower positions (keep_gain, the removals of a large position) and overstated
 those that raise them. The box changes E1 and E2 (`runs/BOX_PEERS_CALMAR_RUN.md`) were judged in the old frame; the
 exposure cap was measured in the new one (`runs/STRATEGY_TRAITS_RUN.md`, "re-sized as real versions").
+
+## The judge reuses the portfolio creation's code (2026-12-11, branch `judge_reuses_creation_code`)
+Why: the operator (2026-12-10): "I would have expected the judge is reusing the portfolio creation rule existing - the
+bug is created because we duplicated the logic?". Two copies are removed: rule 5 (`judge.rule5` copied the last lines
+of `combine.choose`) and the worst fall at given factors (`Book.at_factors`'s inner `factors_fall` re-measured what
+`sizing.factors` measures; `Book.factors_fall` repeated `Book.version_factors`). Behaviour must not change.
+
+Expected (written before the change ran; the proof: `reuse_proof.py`, run before and after, outputs compared file by file):
+| # | Fixed input | Expected after the change |
+|---|---|---|
+| R1 | the judge on the six change files of `changes/` (P1 to P8; the run times apart) | identical results, every row and verdict |
+| R2 | `combine.choose` on v21's candidates (its `boxes.csv`, the register's rows, `update`'s `related`) | identical weights, boxes, crowds and log |
+| R3 | `sizing.factors` on v21 (`sizing.for_version`, commit and time apart) | identical |
+| R4 | the live Book: `version_factors`, `factors_fall` (all years, from 2022, with the 15 weights and with one left out) and `at_factors(...).factors_fall` at the file's factors and at v21's sizing factors | identical numbers |
+| R5 | the replay's `step5.weights_after` (018-05.b1 leaving) | identical weights |
+| R6 | the cards' tests (`pytest -q strategy_designer_v2/steps_cards`) | the same counts as before (pass and fail) |
+Not run: the judge's `add` of night20261210_c2b_run 122-02.d1: its records are not on this branch.
+
+Found (2026-12-11; `reuse_proof.py` before the change, on commit 47041693b7e, and after it; venv from
+`trading-bot/requirements.txt`): **the 10 output files are identical** (`diff -r`: no difference): R1 the six judge
+results (verdicts 2 helps / 4 do not, every row as the table above; `rule5_check` true for add and remove), R2 `choose`
+on v21 (17 weights, 125 log lines), R3 `sizing.factors` on v21 (worst fall 0.1696, correlation factor 1.6149), R4 the
+Book's 24 numbers (factors fall 0.2138 all years / 0.2291 from 2022; at_factors at the file's and at the measured
+factors), R5 `weights_after` (14 weights). R6: the cards' tests 584 passed, 2 skipped, before and after. **Held.**
+Where each rule lives now: rule 5 in `combine.rule5` (on `combine.boxes_of`), called by `choose`, `judge.rule5` (which
+only picks the keys) and so the replay's `step5`; the worst fall at given factors in `sizing.fall_at_factors` (with
+`combined`, `at_coin_factors`, `worst_fall`, which `sizing.factors` itself uses), called by `Book.at_factors`;
+`Book.factors_fall` is `Book.version_factors`'s fall (both read `Book.common_records`).

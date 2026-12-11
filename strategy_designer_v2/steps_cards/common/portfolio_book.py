@@ -102,66 +102,54 @@ class Book:
         net = gross * ratio - turn * ratio.abs() * meas
         return net[keep].groupby(level="day").mean()
 
+    def common_records(self, w=None, K=None, start=None):
+        """What the sizing measures (`sizing.md`, as the file's sizing_source): the books' returns R and positions P
+        on the common records' coins (from `start` when given), scaled by K, and the weights w of the books held
+        (weight above 0). Returns (R, P, w), one column a book held."""
+        import coins as coin_rules
+        common = [c + "USD" for c in coin_rules.portfolio_group()]
+        on = self.R.index.get_level_values("coin").isin(common)
+        if start is not None:
+            on &= self.R.index.get_level_values("day") >= start
+        K = self.ones() if K is None else K
+        R, P = (self.R * K)[on], (self.P * K)[on]
+        ww = pd.Series(self.weights if w is None else w).reindex(R.columns).fillna(0.0)
+        cols = R.columns[ww > 0]
+        return R[cols], P[cols], ww[cols]
+
     def version_factors(self, w=None, K=None, start=None):
         """The sizing a version with these weights (and scales K) would get (`sizing.md`: measured again when the
         weights change): `sizing.factors` on the common records' coins, as the file's sizing_source; its coin factors,
         correlation factor and worst fall at the factors (added 2026-12-10 for the judge's frame, `change.md`)."""
-        import coins as coin_rules
         import sizing as sz
-        common = [c + "USD" for c in coin_rules.portfolio_group()]
-        on = self.R.index.get_level_values("coin").isin(common)
-        if start is not None:
-            on &= self.R.index.get_level_values("day") >= start
-        K = self.ones() if K is None else K
-        R, P = (self.R * K)[on], (self.P * K)[on]
-        ww = pd.Series(self.weights if w is None else w).reindex(R.columns).fillna(0.0)
-        cols = R.columns[ww > 0]
-        return sz.factors(R[cols], P[cols], ww[cols], [c + "USD" for c in self.coins])
+        return sz.factors(*self.common_records(w, K, start), [c + "USD" for c in self.coins])
 
     def factors_fall(self, w=None, K=None, start=None):
         """The worst fall at the factors as the file's sizing_source measured it (common records' coins), with the
-        records' returns and positions scaled by K."""
-        import coins as coin_rules
-        import sizing as sz
-        common = [c + "USD" for c in coin_rules.portfolio_group()]
-        on = self.R.index.get_level_values("coin").isin(common)
-        if start is not None:
-            on &= self.R.index.get_level_values("day") >= start
-        K = self.ones() if K is None else K
-        R, P = (self.R * K)[on], (self.P * K)[on]
-        ww = pd.Series(self.weights if w is None else w).reindex(R.columns).fillna(0.0)
-        cols = R.columns[ww > 0]
-        return sz.factors(R[cols], P[cols], ww[cols], [c + "USD" for c in self.coins])["worst_fall_at_the_factors"]
+        records' returns and positions scaled by K: `version_factors`'s (one measure, since 2026-12-11)."""
+        return self.version_factors(w, K, start)["worst_fall_at_the_factors"]
 
     def at_factors(self, coin_factors, correlation_factor):
         """A copy of the book sized at other coin factors and another correlation factor (added 2026-12-10 for the
         replay of the sizing, `common/replay.md`; the other methods are unchanged): every row's multiplier is the
         file's size x the given coin factor x the given correlation factor, and its `factors_fall` is the worst fall
-        at those factors, measured as `sizing.factors` measures it (the common records' coins: the books' weighted
-        return summed per coin-day, x the coin factor, averaged over the coins day by day, x the correlation factor),
-        on the days from `start` when given (the factors kept: `factors_fall` with a start measures them again on
-        those days, the copy does not; the judge shows that fall only). `coin_factors`: {coin with or without "USD": factor}, every coin of
-        the book. At the file's own factors the copy gives the book's measures (`test_sizing.py`)."""
+        at those factors, measured by `sizing.fall_at_factors` (the function `sizing.factors` measures it with, since
+        2026-12-11: the common records' coins, the books' weighted return summed per coin-day, x the coin factor,
+        averaged over the coins day by day, x the correlation factor), on the days from `start` when given (the
+        factors kept: `factors_fall` with a start measures them again on those days, the copy does not; the judge
+        shows that fall only). `coin_factors`: {coin with or without "USD": factor}, every coin of the book. At the
+        file's own factors the copy gives the book's measures (`test_sizing.py`)."""
         import copy
-        import coins as coin_rules
+        import sizing as sz
         cf = {(c[:-3] if c.endswith("USD") else c): float(v) for c, v in coin_factors.items()}
         new = copy.copy(self)
         new.m = np.array([self.file["size"] * cf[c] * correlation_factor for c in self.coin])
-        common = [c + "USD" for c in coin_rules.portfolio_group()]
 
         def factors_fall(w=None, K=None, start=None):
-            on = self.R.index.get_level_values("coin").isin(common)
-            if start is not None:
-                on &= self.R.index.get_level_values("day") >= start
-            K = self.ones() if K is None else K
-            R = (self.R * K)[on]
-            ww = pd.Series(self.weights if w is None else w).reindex(R.columns).fillna(0.0)
-            cols = R.columns[ww > 0]
-            ret = (R[cols] * ww[cols]).sum(axis=1, min_count=1).dropna()
-            ret = ret[ret.index.get_level_values("coin").str[:-3].isin(self.coins)]
-            scaled = ret * np.array([cf[c[:-3]] for c in ret.index.get_level_values("coin")])
-            eq = (1 + scaled.groupby(level="day").mean() * correlation_factor).cumprod()
-            return round(float((1 - eq / eq.cummax()).max()), 4)
+            R, _, ww = self.common_records(w, K, start)
+            fall = sz.fall_at_factors(R, ww, {c + "USD": f for c, f in cf.items()}, correlation_factor,
+                                      [c + "USD" for c in self.coins])
+            return round(fall, 4)
 
         new.factors_fall = factors_fall
         return new

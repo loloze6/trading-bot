@@ -41,6 +41,12 @@ before any portfolio is built; rule 4's 0.5 was too, and its 0.6 was read on res
 until the unseen coins confirm it); no strategy is weighted or dropped by its result beyond step 5's and step 6's answers and the sign of its return in each box ; the
 comparison with (a) and (b) is made once and recorded whatever it shows; the holdout is opened once.
 
+**Where each rule lives in the code** (`helper/combine.py`): rules 2 and 4 in `choose`; rule 5 in `rule5`, on the boxes
+of `boxes_of` (rule 1's placement read from boxes.csv's rows), called by `choose` and by the judge
+(`../../reasoning/judge/helper/judge.py`) and the replay through it: one copy of the rule (since 2026-12-11). The
+worst fall at the factors (`../../common/sizing.md`) is `helper/sizing.py`'s `fall_at_factors` / `worst_fall`, called by
+`sizing.factors` and by the reasoning layer's `common/portfolio_book.py`.
+
 **Shown, not ruled** (visibility): how often, coin-day by coin-day, the strategies' positions add up to more than one
 full position (strategies in a wider regime, such as "agitated", overlap with a narrower one, such as "falling
 agitated").

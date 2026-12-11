@@ -43,23 +43,52 @@ def frames(weights, rows, records=COMMON):
     return R, pd.DataFrame(P).reindex(index=R.index, columns=R.columns).fillna(0), pd.Series(W)[R.columns]
 
 
+def combined(R, w):
+    """Each coin's combined return per (day, coin): the books' returns x their weights, summed (a coin-day with no
+    book's return is left out)."""
+    return (R * w).sum(axis=1, min_count=1).dropna()
+
+
+def at_coin_factors(ret, coin_factor):
+    """The combined returns `ret` (per (day, coin)) x each coin's coin factor (`coin_factor`: {coin with "USD": factor};
+    a coin without one is left out of the day's mean), and the portfolio's daily return: the coins averaged day by day
+    (rule 6). Returns (scaled, day)."""
+    scaled = ret * pd.Series(coin_factor).reindex(ret.index.get_level_values("coin")).to_numpy()
+    return scaled, scaled.groupby(level="day").mean()
+
+
+def worst_fall(day, correlation_factor):
+    """The worst fall at the factors: the deepest fall of the daily return `day` (at the coin factors) x the
+    correlation factor, unrounded. The one place of this measure: `factors` and `portfolio_book.Book` call it."""
+    eq = (1 + day * correlation_factor).cumprod()
+    return float((1 - eq / eq.cummax()).max())
+
+
+def fall_at_factors(R, w, coin_factor, correlation_factor, coins=None):
+    """The worst fall at given factors (unrounded) of the books' returns R (per (day, coin), one column a book) with
+    weights w, on `coins` (with "USD"; default every coin of R): what `factors` measures at the factors it found, here
+    at the factors given (the judge's and the replay's portfolio at other factors, `portfolio_book.Book.at_factors`)."""
+    ret = combined(R, w)
+    if coins is not None:
+        ret = ret[ret.index.get_level_values("coin").isin(list(coins))]
+    return worst_fall(at_coin_factors(ret, coin_factor)[1], correlation_factor)
+
+
 def factors(R, P, w, coins=None, accepted_fall=ACCEPTED_FALL, reference=REFERENCE):
     """The three factors from the books' returns R and previous-close positions P (per (day, coin), one column a
     book) and their weights w (common/sizing.md)."""
     have = sorted(set(R.index.get_level_values("coin")))
     coins = list(coins) if coins else have
-    ret = (R * w).sum(axis=1, min_count=1).dropna()
+    ret = combined(R, w)
     active = (P.abs() > 1e-9).any(axis=1).reindex(ret.index).fillna(False)
     ret = ret[ret.index.get_level_values("coin").isin(coins)]
     active = active.reindex(ret.index)
     vol = {c: r[active.loc[r.index]].std() for c, r in ret.groupby(level="coin")}
     coin_factor = {c: reference / v for c, v in vol.items() if v and v > 0}
     default = float(pd.Series(coin_factor).median())
-    scaled = ret * pd.Series(coin_factor).reindex(ret.index.get_level_values("coin")).to_numpy()
-    day = scaled.groupby(level="day").mean()
+    scaled, day = at_coin_factors(ret, coin_factor)
     corr = float(scaled.groupby(level="coin").std().mean() / day.std())
-    eq = (1 + day * corr).cumprod()
-    worst = float((1 - eq / eq.cummax()).max())
+    worst = worst_fall(day, corr)
     return {"coin_factor": {c: round(coin_factor.get(c, default), 4) for c in coins},
             "coins_without_record": [c for c in coins if c not in coin_factor],
             "default_coin_factor": round(default, 4), "correlation_factor": round(corr, 4),
