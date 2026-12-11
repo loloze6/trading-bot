@@ -144,8 +144,13 @@ a long position catches the rebound", box falling agitated long). Judge `add` on
 | Calmar all / from 2022 | 2.712 / 1.523 | **2.865 / 1.612** |
 | worst fall | 17.23 % | 17.05 % |
 | Sharpe all / from 2022 | 2.204 / 1.475 | 2.217 / 1.485 |
-It trades 2.5 % of the held coin-days. Admission by the portfolio's own rules: being computed (phase D, register rebuild).
-Not yet: its unseen test, a version, its final test (nothing changes for the live bot).
+It trades 2.5 % of the held coin-days. **Admitted by the portfolio's own rules** (phase D, branch
+`night20261210_phase_d` 9fbec04ef8c, register rebuilt over 461 books): v24 (148 candidates) holds v23's 17 strategies,
+weights unchanged, plus `122-02.d1` at weight 0.111 in the box falling agitated long; Sharpe 2.006 (v23 1.986), +58.5 %
+a year (v23 +57.3 %). `036-01.g1.b1` is left out by rule 4, related to `122-02.d1` itself (correlation 0.74 over 1,191
+days, bar 0.6): the same bet, found second. The judge's `add` gave the same figures before and after the rebuild.
+Not yet: its unseen test (the dates no fold covers), its final test on the final coins, the full test suites on the
+merged branch (the merge ran with `--no-tests`; the built components' 154 tests passed). Nothing changes for the live bot.
 
 | Run (direction) | Research USD | Ideas to a verdict | Real | Paying | Real and paying | Strengthens (judge) |
 |---|---|---|---|---|---|---|
