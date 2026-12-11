@@ -17,7 +17,7 @@ STEPS = ORCH.parent
 sys.path.insert(0, str(ORCH / "run_idea" / "helper"))
 sys.path.insert(0, str(STEPS / "common"))
 from run_idea import Journal, copy_into  # noqa: E402  (one journal for every orchestration function)
-from lib import with_header_field, write_atomic, header_fields  # noqa: E402
+from lib import with_header_field, write_atomic, header_fields, utc_now  # noqa: E402
 import coins  # noqa: E402  (the run's data use, common/coins.py and common/data_use.md)
 import target_box  # noqa: E402  (the run's target box, common/target_box.md)
 
@@ -50,11 +50,54 @@ def spent(table_dir):
     return round(sum(json.loads(l).get("usd", 0.0) for l in p.read_text().splitlines()), 4) if p.exists() else 0.0
 
 
+def step1_input(theme=None, source=None):
+    """What step 1 is given, as the run's journal records it: the theme (spaces normalised) or the source's path."""
+    return {"theme": " ".join(theme.split())} if theme else {"source": str(Path(source).resolve())}
+
+
+def recorded_brief(run, theme=None, source=None):
+    """The brief step 1 already wrote on this run for the same theme (or source), read from the run's journal (its
+    "step1_input" lines); None when there is none, or when its file is gone."""
+    p = ORCH / "run_brief" / run / "journal.jsonl"
+    want = step1_input(theme, source)
+    for line in reversed(p.read_text().splitlines() if p.exists() else []):
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("step") == "step1_input" and e.get("input") == want and e.get("brief") and (STEPS / e["brief"]).exists():
+            return STEPS / e["brief"]
+    return None
+
+
+def rel_to_steps(path):
+    p = Path(path).resolve()
+    return str(p.relative_to(STEPS)) if p.is_relative_to(STEPS) else str(p)
+
+
+def record_input(run, rid, theme, source, brief):
+    """One journal line: the theme (or source) the run was given and the brief step 1 wrote for it (no cost)."""
+    entry = {"at": utc_now(), "run": run, "backtest": rid, "step": "step1_input",
+             "action": "recorded: the brief step 1 wrote for this input", "input": step1_input(theme, source),
+             "brief": rel_to_steps(brief), "usd": 0.0, "seconds": 0.0, "model_calls": 0,
+             "longest_call_seconds": 0.0, "outputs": [], "log": None}
+    with open(ORCH / "run_brief" / run / "journal.jsonl", "a") as fh:
+        fh.write(json.dumps(entry) + "\n")
+
+
 def write_brief(run, theme=None, source=None, model=None):
     """Step 1: a theme or a source (an operator's text, or a discovery a line wrote: common/theme.md) becomes a brief in
-    step 1's list. The brief's path, or None and why (not researchable, or no brief written)."""
+    step 1's list. The brief's path, or None and why (not researchable, or no brief written). A run that already has a
+    brief from the same theme (or source), recorded in its journal, resumes with it: step 1 is not called again (the
+    card: a step whose output exists is not called again)."""
     what = ["--theme", theme] if theme else ["--source", source]
-    j = Journal(ORCH / "run_brief" / run, run, "step1_" + re.sub(r"\W+", "-", (theme or Path(source).stem))[:40].strip("-"))
+    rid = "step1_" + re.sub(r"\W+", "-", (theme or Path(source).stem))[:40].strip("-")
+    j = Journal(ORCH / "run_brief" / run, run, rid)
+    had = recorded_brief(run, theme, source)
+    if had is not None:
+        j.step("step1_brief", [], [had], done=True)        # journal: "skipped: its output exists"
+        print(f"{run}: step 1: resumed with {had.name} (the brief already written for this theme)")
+        return had, None
     out, _ = j.step("step1_brief", [STEPS / "01_brief/helper/make_brief.py", *what, "--briefs-dir", BRIEFS]
                     + (["--model", model] if model else [])
                     # a run given a direction: it in its theme; a run in the new data use: its coins as the brief's instruments
@@ -68,6 +111,7 @@ def write_brief(run, theme=None, source=None, model=None):
     if not b:
         return None, f"step 1 wrote no brief: {' '.join(out.split())[-300:]}"
     brief = Path(b.group(1))
+    record_input(run, rid, theme, source, brief)
     if source and Path(source).parent.name == "discoveries":
         # a discovery's brief names its discovery, written by code: select_next ranks its ideas as follow-ups of the
         # idea the discovery was found in (next steps 1n, the operator 2026-11-25)

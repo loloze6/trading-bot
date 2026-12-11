@@ -55,11 +55,11 @@ A comparison's result: its tables, cut by the plan's split, with the baseline an
   workflow or of a held strategy), the one aspect it names (from the aspects in the frame), what we would observe if it
   is true and if it is false, in measurable words, and its test kind: `comparison` or `pipeline`.
 - **When the verdict is `supported`: one new hypothesis is its research direction**, test kind `pipeline`: the
-  statement says what the research should look for (a theory of market behaviour), where (the market state and the
-  side the result shows the gap in), with which information, and why it would strengthen the portfolio. It carries
-  `gap_points`: the size of the gap the result measured, in points of return (a chained return difference of -1.27
-  against holding is 127 points), read from the result's cells, or null when the result measures no return; and
-  `gap_evidence`: the table and cells it is read from. Never estimate the size: read it.
+  statement says what the research should look for (a theory of market behaviour), where (the market state where the
+  portfolio loses, and a side that would earn there while the portfolio's held side loses), with which information,
+  and why it would strengthen the portfolio. The portfolio is judged on its return per unit of fall. A new strategy makes it stronger when it **earns when the portfolio loses**, or **moves apart from the strategies it holds**; one that earns where the portfolio already earns, and falls with it, adds fall with its return. It carries `gap_evidence`: the table and cells of
+  this result it rests on. Its size is not yours to write: code computes it from the diagnosis (the portfolio's loss
+  in points over its deepest falls in the direction's market state, on the sides other than its own).
 - **When the verdict is `rejected`: step back.** The gap this hypothesis named is not there as stated; new hypotheses,
   if any, name another aspect of the frame, or another market state, where the result's numbers point.
 - Each rests on numbers of this result, which you cite in its `rests_on` (the table or split and the cells; where the
@@ -83,7 +83,7 @@ Only one JSON object, in a ```json block, with exactly these keys:
   "new_hypotheses": [
     {"aspect": "one aspect of the frame", "statement": "one sentence", "if_true": "...", "if_false": "...",
      "test_kind": "comparison | pipeline", "rests_on": "the table and cells of this result it cites",
-     "gap_points": "for a pipeline: a number in points of return, or null", "gap_evidence": "for a pipeline: the table and cells"}
+     "gap_evidence": "for a pipeline: the table and cells"}
   ]
 }
 ```

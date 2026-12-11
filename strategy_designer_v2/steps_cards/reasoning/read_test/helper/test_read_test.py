@@ -120,16 +120,14 @@ def test_a_retest_id_reads_the_cycles_plan_and_an_untestable_plan_stops(tmp_path
 
 
 def test_a_supported_verdict_ends_in_its_research_direction():
-    """R4: a supported hypothesis is followed by a child of kind pipeline, its gap read in points (a number)."""
+    """R4: a supported hypothesis is followed by a child of kind pipeline, with the evidence of its gap."""
     child = {"aspect": "regime", "statement": "s", "if_true": "t", "if_false": "f", "test_kind": "pipeline",
              "rests_on": "all: choppy agitated, flat", "gap_points": "-127.2 points", "gap_evidence": "all: choppy agitated, flat"}
     with pytest.raises(rt.Unreadable, match="research direction"):
         rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r", "new_hypotheses": []}, ["E1"])
     out = rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r", "new_hypotheses": [child]}, ["E1"])
-    assert out["children"][0]["gap_points"] == 127.2 and out["children"][0]["gap_evidence"]
-    out = rt.check({"verdict": "supported", "outcome_met": "E1", "reading": "r",
-                    "new_hypotheses": [dict(child, gap_points=None)]}, ["E1"])
-    assert out["children"][0]["gap_points"] is None
+    # the gap's size is not the model's: code computes it from the diagnosis (common/portfolio_gap.md, the cycle)
+    assert "gap_points" not in out["children"][0] and out["children"][0]["gap_evidence"]
     assert "change" not in rt.TEST_KINDS or rt.in_frame("regime", "change") is False
 
 
@@ -139,4 +137,4 @@ def test_the_request_holds_the_frame_and_no_fix():
     assert "aspects in the layer's frame" in r and "market, regime, information, ideas, portfolio" in r
     assert "keep_gain" not in r and "fix can be" not in r
     s = (rt.HERE / "system_prompt.md").read_text()
-    assert "stronger portfolio" in s and "step back" in s and "gap_points" in s
+    assert "stronger portfolio" in s and "step back" in s and "earns when the portfolio loses" in s

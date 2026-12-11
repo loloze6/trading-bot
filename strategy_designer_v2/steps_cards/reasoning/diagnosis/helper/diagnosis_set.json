@@ -245,7 +245,7 @@
  },
  {
   "name": "gap_by_coin_regime_and_side",
-  "question": "Where is money left: in each coin's regime at the previous close, by the side the portfolio held (flat, long, short), the portfolio's chained return against holding the same coins on the same days, over all years.",
+  "question": "A description of the market, not the gap: in each coin's regime at the previous close, by the side the portfolio held (flat, long, short), the portfolio's chained return beside holding the same coins on the same days, over all years.",
   "spec": {
    "subject": "portfolio",
    "portfolio": null,
@@ -259,6 +259,68 @@
     "sides": "all"
    },
    "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  }
+ },
+ {
+  "name": "falls_by_box",
+  "question": "Where the falls come from (the gap, common/portfolio_gap.md): the portfolio's points of return by each of its 5 deepest falls (each fall one case), by box (the coin's regime at the previous close and the side held), over all years.",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "points",
+   "split": [
+    "fall",
+    "box"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "none",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  }
+ },
+ {
+  "name": "loss_days_by_box",
+  "question": "Where the days of loss come from: the portfolio's points of return on its days of loss and of gain, by box (the coin's regime at the previous close and the side held), over all years.",
+  "spec": {
+   "subject": "portfolio",
+   "portfolio": null,
+   "measure": "points",
+   "split": [
+    "portfolio_day",
+    "box"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "none",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  }
+ },
+ {
+  "name": "strategies_with_portfolio",
+  "question": "What moves together: each held strategy's daily correlation with the portfolio's return, over all years (read beside falls_by_strategy: its share of the losses in the deepest falls).",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "correlation",
+   "split": [
+    "strategy"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "none",
    "parts": "all",
    "test": "none",
    "seed": 0

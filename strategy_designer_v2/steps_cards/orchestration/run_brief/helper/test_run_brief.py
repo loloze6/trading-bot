@@ -118,3 +118,39 @@ def test_a_brief_s_ideas_name_it_in_their_header(tmp_path):
     (tmp_path / "060-01_own.md").write_text("---\nbrief: 060_mine\n---\nIdea: a.\n")
     (tmp_path / "060-01_taken.md").write_text("---\nbrief: 060_theirs\ntaken-from: x_run\n---\nIdea: b.\n")
     assert [p.stem for p in rb.ideas_of(Path("060_mine.md"), tmp_path)] == ["060-01_own"]
+
+
+def test_the_same_theme_resumes_with_its_brief(tmp_path, monkeypatch):
+    """Called again with the same theme on a run that has its brief, step 1 is not called again: the run resumes with
+    the brief recorded in its journal (the card: a step whose output exists is not called again). Another theme on the
+    same run gets its own brief. The real journal; step 1's helper replaced by a stub that writes a numbered brief."""
+    import run_idea
+    briefs = tmp_path / "briefs"
+    briefs.mkdir()
+    calls = []
+
+    def step1(cmd):
+        calls.append(cmd)
+        b = briefs / f"{130 + len(calls)}_theory.md"
+        b.write_text("---\n---\nA theory.\n")
+        return f"brief: {b}\ncost: 0.40 USD\n", 0.4, 0
+
+    monkeypatch.setattr(run_idea, "call", step1)
+    monkeypatch.setattr(run_idea, "STEPS", tmp_path)            # the journal's paths, relative to the tmp folder
+    monkeypatch.setattr(rb, "ORCH", tmp_path / "orch")
+    monkeypatch.setattr(rb, "BRIEFS", briefs)
+    theme = "When the market falls hard and fast, prices recover part of it within days."
+    first, why = rb.write_brief("t_run", theme=theme)
+    assert why is None and first.name == "131_theory.md" and len(calls) == 1
+    again, why = rb.write_brief("t_run", theme="  " + theme.replace(" ", "  ") + "\n")   # the same theme, spaced otherwise
+    assert again == first and len(calls) == 1                                           # resumed: no step 1 call
+    other, _ = rb.write_brief("t_run", theme="Another theory.")
+    assert other.name == "132_theory.md" and len(calls) == 2
+    assert rb.write_brief("u_run", theme=theme)[0].name == "133_theory.md"                # another run: its own brief
+    lines = [json.loads(l) for l in (tmp_path / "orch/run_brief/t_run/journal.jsonl").read_text().splitlines()]
+    assert [(l["step"], l["action"].split(":")[0]) for l in lines] == [
+        ("step1_brief", "called"), ("step1_input", "recorded"), ("step1_brief", "skipped"),
+        ("step1_brief", "called"), ("step1_input", "recorded")]
+    assert rb.spent(tmp_path / "orch/run_brief/t_run") == 0.8                          # the resume costs nothing
+    first.unlink()                                                                     # its brief gone: step 1 again
+    assert rb.write_brief("t_run", theme=theme)[0].name == "134_theory.md"

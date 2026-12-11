@@ -42,14 +42,14 @@ OLD_BEFORE = pd.Timestamp("2022-01-01")   # `coins: old`: data before 2022 (comm
 
 # ---- the fixed lists (common/comparison.md) ------------------------------------------------------------------------
 SUBJECTS = ("portfolio", "strategies", "trades")
-DAY_MEASURES = ("mean", "sharpe", "correlation", "calmar", "worst_fall", "return", "share_of_losses")
+DAY_MEASURES = ("mean", "sharpe", "correlation", "calmar", "worst_fall", "return", "share_of_losses", "points")
 MEASURES = {"portfolio": DAY_MEASURES, "strategies": DAY_MEASURES, "trades": ("mean", "best_gain", "kept")}
 SPLITS = ("period", "year", "window", "market", "market_regime", "market_regime.trend", "market_regime.agitation",
           "coin_regime", "coin_regime.trend", "coin_regime.agitation", "strategy", "coin", "side", "source_of_return",
-          "fall", "coin_age", "bars_held")
+          "fall", "coin_age", "bars_held", "box", "portfolio_day")
 TRADES_ONLY = ("bars_held",)                                   # trades: 1, 2, 3 to 5, 6 or more bars
 DAY_DIMS = ("period", "year", "window", "market", "market_regime", "market_regime.trend", "market_regime.agitation",
-            "fall")                                            # the splits that name days (the others name coins, sides, ...)
+            "fall", "portfolio_day")                           # the splits that name days (the others name coins, sides, ...)
 PERIOD_FILTERS = ("all", "before", "from")
 COIN_FILTERS = ("all", "old")
 SIDE_FILTERS = ("all", "long", "short")
@@ -137,6 +137,8 @@ def day_measure(series, name):
     x = series.sort_index().to_numpy(float)
     if len(x) == 0:
         return None
+    if name == "points":
+        return float(100 * x.sum())        # points of return, added (common/portfolio_gap.md): the cells sum to the whole
     if name == "mean":
         return float(x.mean())
     if name == "sharpe":
@@ -379,7 +381,7 @@ def load(s):
     dims = {d.split(".")[0] for d in s["split"]}
     if "market_regime" in dims:
         data.market_regime = market_regime_prev([c[:-3] for c in B.file["coins"]])
-    if "coin_regime" in dims:
+    if dims & {"coin_regime", "box"}:
         data.coin_regime = coin_regime_prev(obs[["day", "coin"]].drop_duplicates())
         data.checks["coin_days_without_regime"] = int((data.coin_regime.regime == "unknown").sum())
     if "source_of_return" in dims:
@@ -424,6 +426,12 @@ def label(obs, data, dim, s, falls):
     if dim.startswith("market_regime"):
         el = dim.split(".")[1] if "." in dim else "regime"
         return data.market_regime[el].reindex(pd.DatetimeIndex(day)).fillna("unknown").to_numpy()
+    if dim == "box":                                                # the coin's regime at the previous close, the side held
+        m = obs[["day", "coin"]].merge(data.coin_regime, on=["day", "coin"], how="left")
+        return (m.regime.fillna("unknown") + ", " + obs.side.to_numpy()).to_numpy()
+    if dim == "portfolio_day":                                      # the portfolio's own day: a day of loss or of gain
+        r = data.portfolio_day.reindex(pd.DatetimeIndex(day)).to_numpy(float)
+        return np.where(r < 0, "loss day", np.where(r > 0, "gain day", "flat day"))
     if dim.startswith("coin_regime"):
         el = dim.split(".")[1] if "." in dim else "regime"
         m = obs[["day", "coin"]].merge(data.coin_regime, on=["day", "coin"], how="left")
