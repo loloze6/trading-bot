@@ -69,3 +69,17 @@ The judge and the rules agree: the effect is real and pays on its own, but the p
 The direction H007 aimed at the gap "rising calm long −20 against holding" and found a strategy in that box, but one
 that repeats a held bet. Aspect for the morning (step back, not a conclusion): the direction does not say which held
 strategies already trade the box it targets, so the research cannot aim at what is *not* yet held there.
+
+## Follow-up: the run's final state (asked by the designer, 2026-12-11 ~07:00 Paris)
+`night20261210_c2a_run` finished (0be50d6c85e) with two more real and paying strategies:
+`127-03.e1_stretched-rise-volume-burst-continues` and `127-01.e1.e1.e1_rising-above-mean-volume-continuation`. The same
+procedure: `night_merge` of the final state (`--no-tests`), whether the rules admit any of the four, the judge's `add`
+of the two new ones on v8.
+
+### Expected outcomes (written before)
+1. **The most likely:** both new ones are again long in rising boxes on volume, so rule 4 leaves them out (related to
+   001-01.a1.c1 or to 122-01's family), and the judge says "does not help".
+2. **One admitted:** a new version holds one of the four (e.g. 127-03.e1 if "stretched" places it in a box no held
+   strategy trades); then the judge's verdict is read against the admission.
+3. **The judge helps for one** while the rules leave it out (or the reverse): a disagreement to report, both numbers given.
+4. **The merge stops** or the judge cannot take a candidate: said exactly.
