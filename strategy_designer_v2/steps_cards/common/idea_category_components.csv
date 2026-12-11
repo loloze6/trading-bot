@@ -174,3 +174,6 @@ EfficiencyWeightedReturnComponent,0,0,price,,move,by sign,+1,,,,several rules co
 DaysToMonthEndComponent,0,0,calendar,,time,seasonality,0,,,,one rule,days from the coming bar's UTC date to the next first day of a month (0 when the coming bar opens a month)
 SameWeekdayVolumeRatioComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"today's volume over the mean volume of the same weekday over the last weeks, bar t excluded from the base"
 DayOfMonthComponent,0,0,calendar,,time,seasonality,0,,,,one rule,the UTC day of the month (1 to 31) of the current bar's timestamp
+YouthWeightedDepthBelowHighComponent,0,0,price,,level,by sign,-1,,,,several rules combined,"depth of the close below its period-bar closing high in usual one-bar moves, times the youth of that high (1 on its bar, 0 at max_bars bars old)"
+LegRecentFallShareComponent,0,0,price,,move,by sign,-1,,,,one rule,share of the fall from the window's highest close that came in the last `recent` bars
+LegFallSpeedInUsualMovesComponent,0,0,price,,move,by sign,-1,,,,one rule,"the fall from the window's closing high, in usual daily moves, per bar since that high: how fast the leg down came"

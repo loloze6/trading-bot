@@ -1,5 +1,6 @@
 032-01.g1_monthly-low-exhaustion-rebound_1d: not profitable enough [Sharpe 0.1722; Sharpe minus holding's Sharpe -0.3503; Calmar 0.1227]
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: not profitable enough [Sharpe 0.6982; Sharpe minus holding's Sharpe 0.1757; Calmar 0.569]
+035-01.g1_second-down-day-rebound_1d: not profitable enough [Sharpe 0.2726; Sharpe minus holding's Sharpe -0.2499; Calmar 0.1418]
 037-02.d2.b2_wide-day-fall-rebound_1d: not profitable enough [Sharpe 0.6102; Sharpe minus holding's Sharpe 0.08771; Calmar 0.4611]
 077-02.b2_deep-close-ten-day-rebound_1d: not profitable enough [Sharpe 0.7169; Sharpe minus holding's Sharpe 0.1944; Calmar 0.7129]
 103-03.b2_stretch-age-ten-day-rebound_1d: not profitable enough [Sharpe 0.5492; Sharpe minus holding's Sharpe 0.04282; Calmar 0.2992]

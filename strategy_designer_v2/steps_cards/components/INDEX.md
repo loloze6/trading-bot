@@ -322,3 +322,6 @@ night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndC
 night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261210_c2b_run | 122-01_young-deep-fall-rebound_1d | YoungLegDepthInUsualMovesComponent | built: YouthWeightedDepthBelowHighComponent {"max_bars": 20, "period": 20, "vol_period": 30}
+night20261210_c2b_run | 122-02_concentrated-fall-share-rebound_1d | LegRecentFallShareComponent | built: LegRecentFallShareComponent {"period": 60, "recent": 3}
+night20261210_c2b_run | 122-03_fall-speed-rebound_1d | LegFallSpeedInUsualMovesComponent | built: LegFallSpeedInUsualMovesComponent {"period": 90, "vol_period": 30}

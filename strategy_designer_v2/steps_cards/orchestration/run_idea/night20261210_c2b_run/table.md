@@ -13,20 +13,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 077-02.b2_deep-close-ten-day-rebound | 077-02_falling-agitated-deep-close-rebound | plan | inconclusive (+1.25) | not profitable enough (failed: Calmar) | - | 7.b: 077-02.b2.b1_deep-close-rebound-all-coins; 7.g: 0 ideas, 1 discoveries (2 explorations) | 0.91 | 14.9 |
 | 103-03.b2_stretch-age-ten-day-rebound | 103-03_aged-agitation-decline-rise | plan | no effect (+0.44) | not profitable enough (failed: Calmar) | - | 7.c: 103-03.b2.c1_young-stretch-age-rebound; 7.g: no ideas: Across about 35 angles (age, recent returns, close location, range, volume, volatility, distance to recent high and low, weekday, coin, year and window) in falling agitated bars of only 3 coins and 91 three-day cases, no pattern stands out beyond what that many looks produce by chance. The tested age effect itself is flat (F1), and the book's gain is the regime's drift (F3). | 1.07 | 14.1 |
 | 032-01.g1_monthly-low-exhaustion-rebound | 032-01_monthly-low-break-cascade | plan | no effect (+0.41) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 032-01.g1.c1_monthly-low-ten-day-rebound, 032-01.g1.c2_repeated-monthly-lows-exhaustion; 7.g: no ideas: Across returns, depth below the 30-day low and high, range placement, width, volume, volatility, weekday, coin and year, nothing inside the falling agitated regime stands out from chance after this many comparisons. The one reading near |t| 2 repeats an already held rebound idea, and the regime's own drift is already held. | 1.04 | 14.3 |
+| 035-01.g1_second-down-day-rebound | 035-01_falling-agitated-scaled-fall-rebound | plan | no effect (-0.21) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 035-01.g1.c1_second-down-day-two-day-rebound, 035-01.g1.c2_two-day-fall-rebound; 7.g: no ideas: Nothing graded and specific to falling agitated markets stood out beyond chance. The scaled-fall rebound (F2) appears equally in rising and choppy regimes and is the brief's original idea rather than a new pattern. The Friday effect (F5) is a single slice found among about 90 examined, on 30 days, and cannot be written as a graded idea. The size (+0.00 % unusual move per case against a 0.34 % trade cost) leaves nothing for a variant of the tested idea. | 1.05 | 14.4 |
 
 ## Consumption
-9 ideas, 6.63 USD, 84.9 minutes in all.
+10 ideas, 7.68 USD, 99.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.78 | 3.2 |
-| step4_backtest | 0.00 | 66.9 |
-| step5_verdict | 1.19 | 3.8 |
+| step3_plan | 0.87 | 3.5 |
+| step4_backtest | 0.00 | 78.4 |
+| step5_verdict | 1.38 | 4.4 |
 | step6_check | 0.00 | 0.2 |
 | chart_files | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.b | 0.74 | 1.4 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.g | 2.32 | 5.4 |
-| step7_7.c | 1.59 | 3.8 |
+| step7_7.g | 2.71 | 6.3 |
+| step7_7.c | 1.98 | 4.7 |
