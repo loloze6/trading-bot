@@ -8,6 +8,7 @@
 047-03.c1.b2_large-rise-fades-three-days_1d: plan (fit: exact) [BCH, AVAX, XMR, INJ, GRT, DOGE, FIL, LTC, 1d, folds A, B, C, D]
 048-01_falling-agitated-wide-rise-giveback_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 049-02.b2_falling-agitated-wide-day-giveback_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
+058-01.g2.b1.d3.b1_one-day-rise-fades-next-day_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 058-01.g2.g1.g1.d1.d3_wide-range-small-gain-fade_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 060-01.d1.b1_wide-day-upper-close-next-day-fade_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 060-01.d1.b2_wide-up-day-high-close-fade_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]

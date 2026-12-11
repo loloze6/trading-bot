@@ -8,6 +8,7 @@
 047-03.c1.b2_large-rise-fades-three-days_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 048-01_falling-agitated-wide-rise-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 049-02.b2_falling-agitated-wide-day-giveback_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+058-01.g2.g1.g1.d1.d3_wide-range-small-gain-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 060-01.d1.b1_wide-day-upper-close-next-day-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 060-01.d1.b2_wide-up-day-high-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 062-01_falling-agitated-wide-high-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
