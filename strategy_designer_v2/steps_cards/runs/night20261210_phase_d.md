@@ -33,8 +33,8 @@ not help.** The night's success criterion is not met by these two.
   0 conflicts (e384b0b5c65); register rebuilt over 456 books (1c4644f1b29, about 45 min).
 - **What failed:** the helper was started as a background command with a 30 min limit and was killed during
   `update.py`, after it had written `v22/portfolio.json` and its INDEX line but before the version's analysis. The
-  partial v22 was removed and `update.py` run again alone (the helper's last step, the same call); see the commit after
-  this one for the version as built.
+  partial v22 was removed and `update.py` run again alone (the helper's last step, the same call, 3 min): its v22 equals the
+  partial one (same held strategies, same `left_out` lines), committed with its analysis.
 - **v22** (built because: the list of candidates; 144 candidates, 17 held): **the same 17 strategies as v21**, same
   measures (Sharpe 1.986, +57.3 % a year). Neither strategy admitted. Both `left_out` lines are rule 4:
   - `related to paying_rerun_run__001-01_..._high-rsi-trend-continuation_1d in a shared box: night20261210_c2a_run__122-01_heavy-volume-up-day-continues_1d`
