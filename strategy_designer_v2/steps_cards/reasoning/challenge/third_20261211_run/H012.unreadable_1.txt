@@ -1,0 +1,25 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk: there are 17 up windows, but the correlation rests on a few large rises. These are w16 (holding 5.95), w5 (3.92), w4 (3.11) and w6 (2.88). w4 to w6 are consecutive windows and may be one bull episode (P6). The reading's leave-one-out drops only w16 and says 'w4, w5 and w6 still dominate'.",
+  "period": "ok: nothing was chosen on the years judged. The plan fixes the up windows and lagging strategies by rule, and 'parts' is 'all'. This is descriptive, not a selection.",
+  "baseline": "at risk: each difference is almost exactly minus holding's return. The largest strategy return in an up window is 0.134 (001-01.a1.c1, w4), while holding earns up to 5.95. Many strategies also share the same holding row (e.g. 1.53468327 in w1, 3.91979686 in w5). So the 'mean pairwise correlation about 0.9' mostly correlates holding with itself. The reading admits this: 'the high correlation is largely mechanical' (P7).",
+  "setting": "ok: one threshold of 0.5 was fixed in the plan, and the estimated correlation of about 0.9 is far past it. The limit is that 0.9 is 'an estimate, not an exact figure'.",
+  "lookahead": "ok: 'up' is the window's own holding return, used to describe a gap, not to trade. Note that 'up' is set per row, so w11, w25 and w32 differ between strategies.",
+  "frame": "at risk: each strategy's return is its daily return inside the portfolio, a small weighted share. It is set against holding all coins at full equal weight. A gap of -5.9 in w16 is mostly this difference of scale, not a measured shortfall in the frame that decides.",
+  "aspect": "at risk: the statement says the strategies 'share one shortfall in rises', so a new strategy moving unlike them would add exposure. That claim is about the strategies' own up-window returns moving together. The test measured how holding moves across their coin sets. Whether the strategies co-move is not shown."},
+ "principles": [
+  {"principle": "P7", "why": "The difference against holding is about minus holding's return (strategy returns at most 0.134 against holding up to 5.95), so the baseline creates the correlation instead of measuring a shared shortfall."},
+  {"principle": "P9", "why": "The key number, mean pairwise correlation 'about 0.9', is a hand estimate the tool never computed, yet it is the basis of a supported verdict and a research direction."},
+  {"principle": "P6", "why": "The correlation is carried by a few large rises, w16 and the consecutive w4 to w6, which may be only two or three independent episodes, not 17."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "strategies", "portfolio": null, "measure": "correlation", "split": ["strategy", "market"],
+           "filter": {"coins": "all", "sides": "all", "period": "all"}, "baseline": "none", "parts": "all",
+           "period_split": null, "test": "none", "seed": 0},
+  "expected": [
+   "Reverses (rejected): in the market = up rows, fewer than 10 of the 15 strategies have a correlation of their daily return with the subject's above 0.5.",
+   "Confirms (supported): in the market = up rows, at least 10 of the 15 strategies have a correlation with the subject above 0.5.",
+   "Open: at least 10 of 15 are above 0.5 in up rows, but the same count holds in down rows, so the co-movement is not specific to rises."]},
+ "why": "Reopen. The support rests on a correlation of differences that are almost exactly minus holding's return, so it measures holding's co-movement, not a shortfall the strategies share (baseline, frame, aspect; P7). The number is also a hand estimate (P9). Correlating each strategy's own daily return with the subject's in up windows tests whether they move together in rises, and a low count would reverse the verdict."}
+```

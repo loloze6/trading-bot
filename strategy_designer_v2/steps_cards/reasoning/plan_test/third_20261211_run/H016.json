@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H016",
+  "kind": "pipeline",
+  "direction": {
+    "theme": "When a coin has been falling with wide daily swings, the decline tends to continue over several days rather than the next day: each bounce is sold and the selling spreads out over a week or more, so a short held for several days keeps a move that a one- or two-day short leaves behind. It would earn because sellers who are still trapped keep supplying the coin through the bounces. It is wrong if shorts opened in that state and held for several days earn no more than those closed after a day, or lose, across coins and across parts of the history.",
+    "target_box": "falling agitated, short",
+    "information": "price"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy found real and paying that opens shorts in the falling agitated state and whose median trade is held 3 days or more.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests in the falling agitated, short box is found not real or not paying, whatever its holding length.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The research run yields a strategy found real and paying in the falling agitated, short box only with a median trade held 1 to 2 days, and none held 3 days or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the hypothesis from its alternative is the mean return of a short opened on any falling-agitated coin-day outside the held shorts' windows and held a fixed 3, 5 or 10 days. The comparison tool cannot read it. Its trade measures and its random_entry baseline only cover the held strategies' own trades and windows, which is exactly the source the alternative blames. A fixed-horizon forward return on all state days is not one of its measures. Because the parent H004 already measured a short drift in this state and the price history covers the choose part, the cheapest test that can tell a drift in the state from a drift in the held strategies' entries is a new short strategy, built for a multi-day hold in that box and judged on the later years. If it is found real and paying beyond what the held 1-to-2-day shorts take, it fills that gap.",
+  "cost": 0.0804,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "9209be0dfc33",
+    "seconds": 16.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

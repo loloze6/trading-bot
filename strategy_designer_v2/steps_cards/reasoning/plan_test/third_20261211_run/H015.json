@@ -1,0 +1,35 @@
+{
+  "hypothesis": "H015",
+  "kind": "pipeline",
+  "direction": {
+    "theme": "When the whole coin market drops hard and fast, much of the fall comes from forced and panicked selling that overshoots, and prices tend to recover part of it within days. A long position taken early in such a sharp, short fall would earn from that recovery. Once the decline drags on, the selling more likely reflects real repricing and the recovery does not come. The theory therefore reads how long the current fall has lasted, not only that the market is falling and agitated. It is proven wrong if positions taken early in sharp falls earn no more than holding does on ordinary days, or no more than positions taken later in long declines.",
+    "target_box": "falling agitated, long",
+    "information": "price"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run finds at least one strategy that is real and paying, trades long in the falling agitated box, and takes most of its box entries in the early days of a falling agitated stretch rather than in its later days.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests in the falling agitated, long box is found not real or not paying.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The research run finds a strategy that is real and paying in the falling agitated, long box, but most of its box entries fall in the later days of falling agitated stretches, or its box gain rests on a single falling agitated episode.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates if_true from if_false is holding's excess over its all-days mean, per falling-agitated episode, split by how long the episode had lasted on that day. The comparison tool has no split by regime age: bars_held counts a trade's length, not the regime's. So a comparison cannot read this quantity, and a nearby split such as window or year would test something else. The parent H003 already measured the gap: holding earns above its ordinary days in falling agitated states while the portfolio sits below holding. The cheapest step that can show whether the early stretch holds the money is therefore a research direction aimed at the falling agitated, long box using price alone. Adding a regime-age split to the comparison would settle the descriptive part directly, but that is a change to the tool, not a test this plan can run.",
+  "cost": 0.0751,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "dc07a3a6208a",
+    "seconds": 13.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}

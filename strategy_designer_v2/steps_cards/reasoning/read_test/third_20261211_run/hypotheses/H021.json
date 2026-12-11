@@ -1,0 +1,14 @@
+{
+ "id": "H021",
+ "parent": "H018",
+ "aspect": "regime",
+ "statement": "Research should look for a short strategy on alt coins taken while the market-wide trend label reads falling at the previous close, whatever the coin's own trend label (theory: in a broad market decline most alts fall together, even those whose own trend still reads rising or choppy). It would read the market's trend label and breadth plus each coin's price, and would add a counterweight to the trend longs in market falls, which the coin-label shorts the portfolio holds do not cover.",
+ "if_true": "A strategy built from this brief passes the workflow's test, earns a positive return in the market-falling cells across at least 3 separate decline episodes, including on coins labelled rising or choppy, and adds to the portfolio's return at the accepted fall.",
+ "if_false": "The built strategy does not pass the test, or its market-falling returns are at or below zero in most decline episodes, or it does not improve the portfolio's return at the accepted fall.",
+ "test_kind": "pipeline",
+ "rests_on": "comparison/third_20261211_run/H018.json: Table all, holding baseline: falling×falling -0.6203 (22 episodes), falling×choppy -0.5685 (32), falling×rising -0.2948 (23), against same-coin-label cells with the market rising or choppy (-0.5054/+1.7747, +2.6412/+1.0895, +37.8676/-0.1091).",
+ "source": "reading",
+ "status": "open",
+ "gap_points": 62.0,
+ "gap_evidence": "Table all, market falling × coin falling, holding baseline -0.62032112 (62 points a short of holding would take). Also falling×choppy -0.56846026 (57 points) and falling×rising -0.29481999 (29 points). The portfolio's own measure in these cells is +0.6228, +0.1229 and +0.1024."
+}

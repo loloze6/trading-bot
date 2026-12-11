@@ -1,0 +1,11 @@
+{
+ "hypothesis": "H018",
+ "verdict": "supported",
+ "outcome_met": "E1",
+ "reading": "E1 met. (1) Episodes per cell when the market is falling: coin rising 23, choppy 32, falling 22, all at least 3. (2) Holding returns: -29.5%, -56.8%, -62.0%, all below -10%. (3) Same coin label with the market rising or choppy, gaps in points: coin rising 37.868-(-0.295)=3816 and -0.109-(-0.295)=18.6; coin choppy 2.641-(-0.568)=321 and 1.090-(-0.568)=166; coin falling -0.505-(-0.620)=11.5 and 1.775-(-0.620)=240. All are at least 10. E2 not met: 22 episodes, -62.0% is below -10%, and both gaps (11.5, 240) are at least 10. E3 not met because E1 is met.\n\nWhat it shows: in 2,938 coin-days (77 episode-cells) where the market label is falling, holding loses under every coin label. That includes coins labelled rising. The market-wide label separates losing states better than the coin's own label. The held portfolio already earns there: +62.3%, +12.3% and +10.2%, which is 124, 69 and 40 points above holding.\n\nWhat it does not show: the margin for coin-falling against market-rising is only 11.5 points. Returns are chained over unequal day counts (1,326 vs 713 days), so they are not per-day rates. Episodes are counted but carry no return of their own, so a few deep falls could carry a cell. The index is all coins equal-weighted, BTC included. The test uses one labeller setting and no test of significance. It also does not show that a short strategy would capture holding's losses after costs.",
+ "new_hypotheses": [
+  "H021",
+  "H022"
+ ],
+ "cost": 0.1421
+}

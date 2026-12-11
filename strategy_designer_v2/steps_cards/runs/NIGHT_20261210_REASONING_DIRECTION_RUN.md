@@ -53,5 +53,16 @@ proposals; no direction yet (none supported in 3 turns). 194 tests pass.
 3. None: step back on why (the layer's reading too strict, or no gap the evidence supports) before spending C2.
 Also read: whether it finds on its own the portfolio's measured weak spots (falls, exposure moving with the market).
 
+## Phase C launches (as the campaign wrote its directions, so each run has the night)
+| Run | Direction (campaign third_20261211) | Evidence | Box | Budget | Launched (UTC) |
+|---|---|---|---|---|---|
+| c1 | the first two campaigns' H013/H014: short the weakest coins while the market falls | earlier campaigns | none | 35 | 23:41 |
+| c2a | H007 (information): rises confirmed by heavy volume carry on | diagnosis (no tested parent); gap: rising calm long −20 against holding | none | 32 | 00:22 |
+| c2b | H015 (regime): early in a sharp, short fall, a long position catches the rebound | its parent H003 supported | falling agitated, long | 32 | 00:34 |
+| c2c | H016 (market): in agitated falls the short drift grows with the holding (3 days and more) | its parent H004 supported | falling agitated, short | 32 | 00:34 |
+Not launched: H010 (choppy agitated long, no tested parent; a box the research already tried many times). **Finding
+for the layer:** it does not read what the research already tried per box (the analysis's `direction.json`: tried,
+confirmed, paying per kind), so it can point to boxes long tried without success.
+
 ## Results
 (the morning report)

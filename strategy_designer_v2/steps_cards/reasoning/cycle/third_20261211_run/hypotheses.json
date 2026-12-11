@@ -478,11 +478,44 @@
     ],
     "status": "open",
     "file": "diagnosis/third_20261211_run/hypotheses/H012.json",
-    "redo": null,
+    "redo": {
+      "kind": "comparison",
+      "spec": {
+        "subject": "strategies",
+        "portfolio": null,
+        "measure": "return",
+        "split": [
+          "strategy",
+          "window"
+        ],
+        "filter": {
+          "coins": "all",
+          "sides": "all"
+        },
+        "baseline": "holding",
+        "parts": "all",
+        "test": "none",
+        "seed": 0
+      },
+      "expected": [
+        "Reverses: the up windows are the rows with baseline above 0 (17 expected) and the strategies are all 15. Compute the Pearson correlation of the measure column (each strategy's own return, not the difference) for every pair of strategies over their common up windows (105 pairs), then average. The verdict is reversed if this mean pairwise correlation is 0.5 or below: the strategies do not share one shortfall, and the earlier correlation came from holding.",
+        "Confirms: the same mean pairwise correlation of the strategies' own up-window returns is above 0.5, at least 10 of the 15 strategies have a mean correlation with the others above 0.5, and the mean stays above 0.5 without w16.",
+        "Open: the mean is above 0.5, but fewer than 10 of the 15 strategies have a mean correlation with the others above 0.5, or the mean falls to 0.5 or below without w16."
+      ]
+    },
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H012",
+    "tests": [
+      {
+        "test": "H012",
+        "kind": "comparison",
+        "verdict": "supported",
+        "outcome_met": "E1",
+        "reading": "E1 met. Up windows: 15 windows have holding above 0 in every row (w1-w6, w10, w13-w16, w22, w24, w27, w29), plus w25 and w32 in most rows: 17 for most strategies. Lagging strategies: all 15, not 14, because every mean up-window difference is below 0 (001-01.a1.c1: sum -21.39 over 17 windows, mean -1.26). Pairwise correlation was computed from the rows, since the result gives no pairwise number. It is about 0.9 on average (estimate, not an exact figure), so condition 1 (above 0.5) holds. Each strategy's mean correlation is above 0.5, so 15 of 15 clear the bar of 10 (condition 2). Without w16, the largest holding return (5.95), w4, w5 and w6 still dominate, and the mean stays above 0.5 (condition 3). E2 not met: the mean is above 0.5. E3 not met: both of its escape conditions fail. What it shows: in up windows the strategies earn almost nothing (the largest is 0.134, 001-01.a1.c1 in w4), while holding earns up to 5.95. So each difference is close to minus holding's return, and the shared shortfall is plain absence from the rises. What it does not show: the high correlation is largely mechanical. It is the correlation of holding returns across the strategies' coin sets, not evidence of a shared cause. 'Up' is set per row, so w11, w25 and w32 differ between strategies. The correlations here are estimated by hand, not computed by the tool. The result has 17 windows of about 120 days each. It is one setting, with no chained portfolio return.",
+        "decision": "reopen"
+      }
+    ],
+    "next_test": "H012.2",
     "next_kind": "comparison"
   },
   {
@@ -552,14 +585,27 @@
     "gap_points": null,
     "gap_evidence": null,
     "rests_on": "comparison/third_20261211_run/H003.json: all table, market_regime = falling agitated: holding minus derived all-days mean 0.00242 is positive in w13 (26 days, +0.0084), w17 (10 days, +0.0145), w29 (10 days, 2 episodes, +0.0199), w30 (1 day, +0.0113), and at or below zero in w10 (48 days, \u22120.0016), w20 (79 days, \u22120.0004), w26 (37 days, \u22120.0034), w28 (39 days, \u22120.0016). The portfolio is below holding in all four short cells (differences \u22120.0100, \u22120.0134, \u22120.0162, \u22120.0165). Only about 5 episodes are short, so few cases.",
-    "status": "open",
+    "status": "research direction",
     "file": "read_test/third_20261211_run/hypotheses/H015.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H015",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "When the whole coin market drops hard and fast, much of the fall comes from forced and panicked selling that overshoots, and prices tend to recover part of it within days. A long position taken early in such a sharp, short fall would earn from that recovery. Once the decline drags on, the selling more likely reflects real repricing and the recovery does not come. The theory therefore reads how long the current fall has lasted, not only that the market is falling and agitated. It is proven wrong if positions taken early in sharp falls earn no more than holding does on ordinary days, or no more than positions taken later in long declines.",
+      "target_box": "falling agitated, long",
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H015",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H016",
@@ -573,14 +619,27 @@
     "gap_points": null,
     "gap_evidence": null,
     "rests_on": "comparison/third_20261211_run/H004.json: Table 'all', falling agitated random-entry (baseline) trade-weighted means: 1 bar +0.096 (682 trades), 2 bars \u22120.031 (111), 3-5 bars +0.934 (80 trades, 60 clusters), 6 or more +3.38 (208 trades, 114 clusters; 186 of them member 032-01, baseline 3.79); held minus random at 6 or more is \u22120.05 (t \u22120.04).",
-    "status": "open",
+    "status": "research direction",
     "file": "read_test/third_20261211_run/hypotheses/H016.json",
     "redo": null,
     "request": null,
-    "direction": null,
-    "tests": [],
-    "next_test": "H016",
-    "next_kind": "comparison"
+    "direction": {
+      "theme": "When a coin has been falling with wide daily swings, the decline tends to continue over several days rather than the next day: each bounce is sold and the selling spreads out over a week or more, so a short held for several days keeps a move that a one- or two-day short leaves behind. It would earn because sellers who are still trapped keep supplying the coin through the bounces. It is wrong if shorts opened in that state and held for several days earn no more than those closed after a day, or lose, across coins and across parts of the history.",
+      "target_box": "falling agitated, short",
+      "information": "price"
+    },
+    "tests": [
+      {
+        "test": "H016",
+        "kind": "pipeline",
+        "verdict": null,
+        "outcome_met": null,
+        "reading": null,
+        "decision": null
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H017",
@@ -644,5 +703,26 @@
     "tests": [],
     "next_test": "H019",
     "next_kind": "comparison"
+  },
+  {
+    "id": "H020",
+    "parent": "H012",
+    "aspect": "portfolio",
+    "statement": "Research should look for a long strategy on a basket of the market's coins that is exposed while the whole market is rising at the previous close (theory: broad crypto rises are carried by most coins together and persist over months). It would read market-wide price trend and breadth, not each coin's own label, and it would add the exposure to rises that all 15 held strategies lack together, where their up-window returns stay near zero while holding compounds.",
+    "if_true": "Across the 17 up windows, such a strategy's mean difference against holding is above the held strategies' mean (-1.26 per window for 001-01.a1.c1). Its up-window differences have a correlation below 0.5 with the held strategies' differences, and in the 15 down windows it loses less than holding.",
+    "if_false": "Its up-window mean difference against holding is no better than the held strategies' (-1.26 or below). Or it only matches holding by giving the same amount back in the down windows (w7-w9, w19-w21, w28, w30), so it adds no return over holding across all 32 windows.",
+    "test_kind": "pipeline",
+    "source": "reading",
+    "gap_points": 126.0,
+    "gap_evidence": "tables.all, 001-01.a1.c1 (the strategy with the largest up-window returns), difference cells of the 17 up windows (w1 -1.465, w2 -0.220, w3 -0.091, w4 -2.973, w5 -3.788, w6 -2.749, w10 -0.325, w13 -0.184, w14 -0.819, w15 -0.206, w16 -5.870, w22 -0.580, w24 -0.953, w25 +0.031, w27 -0.978, w29 -0.241, w32 +0.020): sum -21.39, mean -1.26 per up window = 126 points",
+    "rests_on": "comparison/third_20261211_run/H012.json: tables.all, up-window rows: strategy measures at most 0.134 (001-01.a1.c1 w4) against holding up to 5.95 (w16). Differences are near minus holding in every lagging strategy, and all 15 strategies have a negative up-window mean.",
+    "status": "waiting for its parent",
+    "file": "read_test/third_20261211_run/hypotheses/H020.json",
+    "redo": null,
+    "request": null,
+    "direction": null,
+    "tests": [],
+    "next_test": null,
+    "next_kind": null
   }
 ]

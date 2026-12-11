@@ -9,4 +9,5 @@
 | H005 | reopen | P6, P8 | comparison | 0.2924 |
 | H009 | keep | - | - | 0.2254 |
 | H011 | reopen | P6 | comparison | 0.1727 |
+| H012 | reopen | P7, P9, P4 | comparison | 1.2587 |
 | H013 | keep | - | - | 1.5433 |

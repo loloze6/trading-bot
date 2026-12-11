@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H018",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "market_regime.trend",
+      "coin_regime.trend"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "Read the holding column. All three of these must be true. (1) Each of the three cells (market falling, coin rising), (market falling, coin choppy) and (market falling, coin falling) counts at least 3 episodes. (2) Each of those three cells shows a chained holding return below -10%. (3) In each of those three cells, the holding return is at least 10 points lower than in both cells with the same coin label and market rising or market choppy.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Read the holding column. At least one of these is true. (a) The cell (market falling, coin falling) counts fewer than 3 episodes. (b) Holding's chained return in (market falling, coin falling) is -10% or higher. (c) Holding's chained return in (market falling, coin falling) is less than 10 points below its value in (market rising, coin falling), or less than 10 points below its value in (market choppy, coin falling).",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Neither E1 nor E2 is met. The cell (market falling, coin falling) meets all of E1's conditions, but at least one of (market falling, coin rising) and (market falling, coin choppy) fails one of them: fewer than 3 episodes, holding at -10% or higher, or less than 10 points below a same-coin-label cell with market rising or choppy.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis and its alternative differ on one quantity: what holding the coins returns when the market-wide trend label at the previous close is falling, compared with the same coin label outside that state. Crossing the market label with the coin's own label keeps the coin's label fixed, so the two explanations predict different numbers in the same named cells. The holding baseline reads this from existing prices with no backtest, so this is the cheapest test, and nothing is chosen, so the whole history is judged. Two limits: the coin filter cannot remove BTC, so the index is all coins equal-weighted, mostly alts; and the result counts episodes per cell rather than giving each episode its own return, so a cell resting on few falls shows that in its count.",
+  "cost": 0.1009,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "bbe3fc00b3fa",
+    "seconds": 25.0,
+    "attempts": 1,
+    "fixed": []
+  }
+}

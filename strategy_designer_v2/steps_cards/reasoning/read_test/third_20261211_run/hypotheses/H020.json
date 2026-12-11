@@ -1,0 +1,14 @@
+{
+ "id": "H020",
+ "parent": "H012",
+ "aspect": "portfolio",
+ "statement": "Research should look for a long strategy on a basket of the market's coins that is exposed while the whole market is rising at the previous close (theory: broad crypto rises are carried by most coins together and persist over months). It would read market-wide price trend and breadth, not each coin's own label, and it would add the exposure to rises that all 15 held strategies lack together, where their up-window returns stay near zero while holding compounds.",
+ "if_true": "Across the 17 up windows, such a strategy's mean difference against holding is above the held strategies' mean (-1.26 per window for 001-01.a1.c1). Its up-window differences have a correlation below 0.5 with the held strategies' differences, and in the 15 down windows it loses less than holding.",
+ "if_false": "Its up-window mean difference against holding is no better than the held strategies' (-1.26 or below). Or it only matches holding by giving the same amount back in the down windows (w7-w9, w19-w21, w28, w30), so it adds no return over holding across all 32 windows.",
+ "test_kind": "pipeline",
+ "rests_on": "comparison/third_20261211_run/H012.json: tables.all, up-window rows: strategy measures at most 0.134 (001-01.a1.c1 w4) against holding up to 5.95 (w16). Differences are near minus holding in every lagging strategy, and all 15 strategies have a negative up-window mean.",
+ "source": "reading",
+ "status": "open",
+ "gap_points": 126.0,
+ "gap_evidence": "tables.all, 001-01.a1.c1 (the strategy with the largest up-window returns), difference cells of the 17 up windows (w1 -1.465, w2 -0.220, w3 -0.091, w4 -2.973, w5 -3.788, w6 -2.749, w10 -0.325, w13 -0.184, w14 -0.819, w15 -0.206, w16 -5.870, w22 -0.580, w24 -0.953, w25 +0.031, w27 -0.978, w29 -0.241, w32 +0.020): sum -21.39, mean -1.26 per up window = 126 points"
+}

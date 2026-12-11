@@ -1,0 +1,25 @@
+```json
+{"decision": "reopen",
+ "checklist": {
+  "sample": "at risk: the three market-falling cells count 23, 32 and 22 episodes, but these are runs of a label, not separate market declines. Per P6, a 300-day fall whose label flickers between coin labels gives many episodes. The files give no count of distinct market declines and no return per episode, and the reading itself says 'a few deep falls could carry a cell'.",
+  "period": "ok: parts 'all', nothing chosen, and the labeller and cells were fixed before reading.",
+  "baseline": "ok: the claim is about holding, and the holding column is read in every cell (P7). The market-falling cells (-29.5%, -56.8%, -62.0%) are set against the same coin label with the market rising or choppy.",
+  "setting": "at risk but not testable here: one labeller setting (P5), as the reading says. No comparison in the vocabulary varies the labeller.",
+  "lookahead": "ok: both labels are read 'at the previous close' (market_regime, coin_regime).",
+  "frame": "at risk: condition (3) compares chained returns over unequal day counts. Market falling with coin falling is -62.0% over 1,326 days. Market rising with coin falling is -50.5% over 713 days. Per day that is about -0.073% against -0.099% (from ln(0.380)/1326 and ln(0.495)/713), so the market-rising cell loses faster. The 11.5-point margin comes from the longer cell having more days to chain, not from a deeper state. The reading notes 'they are not per-day rates' but still keeps E1.",
+  "aspect": "ok in kind: the hypothesis blames regime (a market-wide label as the box), and the evidence is on what holding offered per box. Two limits: the index includes BTC, not alts only, and holding's loss is not a short strategy's capture after costs. Those are new questions, not this challenge."},
+ "principles": [
+  {"principle": "P6", "why": "The 22 to 32 'episodes' per market-falling cell are label runs that may come from a few market declines, so the support may rest on far fewer independent cases than it shows."},
+  {"principle": "P9", "why": "The research direction assumes the market-falling label marks a deeper loss state than coin-falling alone. On a per-day rate the (rising, falling) cell (-50.5% in 713 days) loses faster than (falling, falling) (-62.0% in 1,326 days), so this must be tested before it is acted on."}
+ ],
+ "redo": {"kind": "comparison",
+  "spec": {"subject": "portfolio", "portfolio": null, "measure": "mean",
+   "split": ["market_regime.trend", "coin_regime.trend"],
+   "filter": {"coins": "all", "sides": "all", "period": "all"},
+   "baseline": "holding", "parts": "all", "period_split": null, "test": "none", "seed": 0},
+  "expected": [
+   "Reverses (rejected): holding's mean per day in (market falling, coin falling) is not lower than in (market rising, coin falling), or not lower than in (market choppy, coin falling).",
+   "Confirms (supported): in each of (market falling, coin rising), (market falling, coin choppy) and (market falling, coin falling), holding's mean per day is negative and lower than in both cells with the same coin label and market rising or market choppy.",
+   "Open: (market falling, coin falling) is the lowest of its coin label, but (market falling, coin rising) or (market falling, coin choppy) is not negative, or is not lower than a same-coin-label cell."]},
+ "why": "Reopen on the frame. The decisive condition (3) for coin-falling passes by 11.5 points only because the chained returns run over 1,326 days against 713. Per day, holding loses faster when the market is rising and the coin is falling, which would remove the claim that the market-wide label marks the losing state better than the coin's own label. A per-day mean on the same split and baseline settles it from existing records, and the label-run episode counts (P6) make a reversal plausible."}
+```

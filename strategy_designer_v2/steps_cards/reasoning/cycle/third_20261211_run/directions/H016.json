@@ -1,0 +1,36 @@
+{
+  "hypothesis": "H016",
+  "parent": "H004",
+  "aspect": "market",
+  "statement": "On coins labelled falling agitated, the short drift grows with the holding horizon (about zero at 1 to 2 days, positive at 3 days and more), so the market offers short capture there mainly at multi-day horizons, which a new short strategy built for that horizon could take beyond what the held 1-to-2-day shorts get.",
+  "theme": "When a coin has been falling with wide daily swings, the decline tends to continue over several days rather than the next day: each bounce is sold and the selling spreads out over a week or more, so a short held for several days keeps a move that a one- or two-day short leaves behind. It would earn because sellers who are still trapped keep supplying the coin through the bounces. It is wrong if shorts opened in that state and held for several days earn no more than those closed after a day, or lose, across coins and across parts of the history. The information it reads: price.",
+  "target_box": "falling agitated, short",
+  "information": "price",
+  "gap": "comparison/third_20261211_run/H004.json: Table 'all', falling agitated random-entry (baseline) trade-weighted means: 1 bar +0.096 (682 trades), 2 bars −0.031 (111), 3-5 bars +0.934 (80 trades, 60 clusters), 6 or more +3.38 (208 trades, 114 clusters; 186 of them member 032-01, baseline 3.79); held minus random at 6 or more is −0.05 (t −0.04).",
+  "gap_points": null,
+  "evidence": {
+    "hypothesis": "read_test/third_20261211_run/hypotheses/H016.json",
+    "parent": "H004",
+    "plan": "plan_test/third_20261211_run/H016.json"
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "The research run yields at least one strategy found real and paying that opens shorts in the falling agitated state and whose median trade is held 3 days or more.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "Every idea the research run tests in the falling agitated, short box is found not real or not paying, whatever its holding length.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "The research run yields a strategy found real and paying in the falling agitated, short box only with a median trade held 1 to 2 days, and none held 3 days or more.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The quantity that separates the hypothesis from its alternative is the mean return of a short opened on any falling-agitated coin-day outside the held shorts' windows and held a fixed 3, 5 or 10 days. The comparison tool cannot read it. Its trade measures and its random_entry baseline only cover the held strategies' own trades and windows, which is exactly the source the alternative blames. A fixed-horizon forward return on all state days is not one of its measures. Because the parent H004 already measured a short drift in this state and the price history covers the choose part, the cheapest test that can tell a drift in the state from a drift in the held strategies' entries is a new short strategy, built for a multi-day hold in that box and judged on the later years. If it is found real and paying beyond what the held 1-to-2-day shorts take, it fills that gap.",
+  "rank": null,
+  "command": "python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run third_20261211_h016_run --python VENV_PYTHON --theme \"$(cat strategy_designer_v2/steps_cards/reasoning/cycle/third_20261211_run/directions/H016.theme.txt)\" --data-use 2 --target-box \"falling agitated, short\""
+}

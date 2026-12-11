@@ -1,0 +1,60 @@
+{
+ "hypothesis": "H012",
+ "decision": "reopen",
+ "checklist": {
+  "sample": "at risk: 15 strategies over 17 up windows, but the same few rises carry the result. The four windows with holding above 2.8 are w4 (3.11), w5 (3.92), w6 (2.88) and w16 (5.95). Condition 3 removes only w16; with three large rises left, a high correlation follows from the rises themselves (P6).",
+  "period": "ok: parts 'all', and nothing was chosen on the years judged. The windows and strategies come from the rule fixed in the plan.",
+  "baseline": "at risk: the strategies earn almost nothing in up windows (largest 0.134, 001-01.a1.c1 in w4) while holding earns up to 5.95. So each difference is close to minus holding's return. The reading says so itself: 'the high correlation is largely mechanical... the correlation of holding returns across the strategies' coin sets'. The baseline swamps the measure, so the test could hardly fail (P7).",
+  "setting": "ok: one threshold, 0.5, fixed in both if_true and if_false. The estimated mean of about 0.9 is far from it, so another threshold would not change the reading.",
+  "lookahead": "ok: a window is labelled up by its own holding return. This is a descriptive split that drives no decision.",
+  "frame": "at risk: each strategy's return is read at its portfolio weight (single-digit percents per window), while holding is the full equal-weight basket. The 'shortfall' is mostly a difference of scale, not of behaviour (P4).",
+  "aspect": "at risk: the portfolio aspect needs the held strategies to share one shortfall, and a strategy that moves unlike them to add exposure. The evidence shows the holding baselines co-move, not the strategies. Their own up-window returns look unalike: 001-01.a1.c1 earns +0.07 to +0.13 in w1, w4, w5 and w6, while 011-01.b2.b1.d1 earns -0.02, -0.05, -0.02 and +0.035, and 077-01.b1 earns 0 in most up windows."
+ },
+ "principles": [
+  {
+   "principle": "P7",
+   "why": "The verdict's correlation of differences is driven by holding's own returns (up to 5.95 against strategy returns of at most 0.134), so the comparison measures the baseline, not what the strategies share."
+  },
+  {
+   "principle": "P9",
+   "why": "The decisive number is 'about 0.9 on average (estimate, not an exact figure)', computed by hand. A direction must rest on a measured figure, and the redo computes it on the strategies' own returns."
+  },
+  {
+   "principle": "P4",
+   "why": "Weighted strategy returns are set against full-exposure holding, so the shortfall's size reflects scale rather than a gap the strategies share."
+  }
+ ],
+ "redo": {
+  "kind": "comparison",
+  "spec": {
+   "subject": "strategies",
+   "portfolio": null,
+   "measure": "return",
+   "split": [
+    "strategy",
+    "window"
+   ],
+   "filter": {
+    "coins": "all",
+    "sides": "all"
+   },
+   "baseline": "holding",
+   "parts": "all",
+   "test": "none",
+   "seed": 0
+  },
+  "expected": [
+   "Reverses: the up windows are the rows with baseline above 0 (17 expected) and the strategies are all 15. Compute the Pearson correlation of the measure column (each strategy's own return, not the difference) for every pair of strategies over their common up windows (105 pairs), then average. The verdict is reversed if this mean pairwise correlation is 0.5 or below: the strategies do not share one shortfall, and the earlier correlation came from holding.",
+   "Confirms: the same mean pairwise correlation of the strategies' own up-window returns is above 0.5, at least 10 of the 15 strategies have a mean correlation with the others above 0.5, and the mean stays above 0.5 without w16.",
+   "Open: the mean is above 0.5, but fewer than 10 of the 15 strategies have a mean correlation with the others above 0.5, or the mean falls to 0.5 or below without w16."
+  ]
+ },
+ "why": "Reopen. The supported verdict rests on correlating differences against holding, and these are almost exactly minus holding's return, since the strategies earn at most 0.134 against rises up to 5.95. The test could hardly fail, and its figure is a hand estimate (P7, P9). Correlating the strategies' own up-window returns, already visibly unalike across 001-01.a1.c1, 011-01.b2.b1.d1 and 077-01.b1, would plausibly give 0.5 or below and reverse the claim of one shared shortfall.",
+ "cost": 1.258652,
+ "model": "claude-opus-5-5",
+ "seconds": 56.3,
+ "fixed": [
+  "answer 1 unreadable: redo.spec.measure: 'correlation' is not one of ['mean', 'sharpe', 'calmar', 'worst_fall', 'return', 'share_of_losses', 'best_gain', 'kept']"
+ ],
+ "at": "2026-12-11T00:32:23Z"
+}
