@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 10-bar excess return (over coin's mean) on forecast",
+    "value": 0.0026562762116080895,
+    "statistic": {
+      "name": "t, errors clustered by day",
+      "value": 1.2506337149711457
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and top-third check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of top third of cases by forecast",
+    "value": 0.019636978317405296,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 263,
+    "distinct days": 99
+  },
+  "decided_by": "Inconclusive rule: the slope's |t| is below 2.",
+  "reading": "Situation = raw depth (last_history_value, recomputed from prices only where not recorded) strictly below 0 with a positive (long) forecast; grid = rows 0,10,20,... of each window with a 10-bar forward close inside the window; the coin's mean 10-bar return is the mean over all its grid returns in all windows; slope from pooled OLS with intercept, t with CR1 errors clustered by UTC day; the top third is the ceil(n/3) cases with the largest forecast (stable sort).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2792,
+    "in_regime": 2792,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.251 (not below 1), 263 cases (30 needed)",
+    "t_in_idea_direction": 1.2506337149711457,
+    "cases": 263
+  }
+}

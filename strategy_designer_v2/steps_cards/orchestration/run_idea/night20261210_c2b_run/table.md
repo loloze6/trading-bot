@@ -10,20 +10,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 105-02.b1_fresh-low-rebound-more-coins | 105-02_fresh-lowest-close-rebound | plan | no effect (+0.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 105-02.b1.c1_fresh-low-ten-day-rebound, 105-02.b1.c2_fresh-low-still-pinned; 7.g: no ideas: Across the low's recency, depth from the low, bounce size, recent returns, volatility, close location, range, volume, down-day runs, weekday and next-day returns in falling agitated markets (79 independent cases), no pattern beyond the tested idea's own weak lean (t at most -1.73) stands apart from chance. | 1.07 | 13.6 |
 | 033-01.d2.b2_outsized-fall-three-day-rebound | 033-01.d2_falling-agitated-fall-rebound | plan | inconclusive (+1.11) | not profitable enough (failed: Calmar) | - | 7.b: 033-01.d2.b2.b1_outsized-fall-rebound-more-coins, 033-01.d2.b2.b2_outsized-fall-next-day-rebound; 7.g: no ideas: In falling agitated, long, on the explore half (130 grid cases, 43 on down days), none of the features I tested stands out from chance across about 30 tables. That covered the scaled fall, 1-, 5- and 20-day returns, close location, range, distance from recent highs and lows, run length, volume, volatility ratio, weekday, window, coin, entry forecast and trade duration; the only monotone gradings (F5, F6) are the tested idea's own forecast and its exit. | 1.21 | 13.4 |
 | 037-02.d2.b2_wide-day-fall-rebound | 037-02.d2_falling-agitated-sweep-rebound | plan | no effect (+0.46) | not profitable enough (failed: Calmar) | - | 7.c: 037-02.d2.b2.c1_swing-scaled-fall-rebounds, 037-02.d2.b2.c2_large-fall-rebounds-two-days; 7.g: no ideas: The width effect the brief claims is not in the data (F3), and the one pattern that stands out over chance, a next-day rebound after the largest falls (F2, F4), is already held in falling agitated by 041-03 and 047-01.b1. Nothing else across the regime, fall size, width, close location, body, run length, 5- and 20-day returns, drawdown, volume, swing level, weekday, year, coin and the book's extreme days stands out beyond the many angles looked at (F1, F5, F6). | 1.09 | 13.7 |
+| 077-02.b2_deep-close-ten-day-rebound | 077-02_falling-agitated-deep-close-rebound | plan | inconclusive (+1.25) | not profitable enough (failed: Calmar) | - | 7.b: 077-02.b2.b1_deep-close-rebound-all-coins; 7.g: 0 ideas, 1 discoveries (2 explorations) | 0.91 | 14.9 |
+| 103-03.b2_stretch-age-ten-day-rebound | 103-03_aged-agitation-decline-rise | plan | no effect (+0.44) | not profitable enough (failed: Calmar) | - | 7.c: 103-03.b2.c1_young-stretch-age-rebound; 7.g: no ideas: Across about 35 angles (age, recent returns, close location, range, volume, volatility, distance to recent high and low, weekday, coin, year and window) in falling agitated bars of only 3 coins and 91 three-day cases, no pattern stands out beyond what that many looks produce by chance. The tested age effect itself is flat (F1), and the book's gain is the regime's drift (F3). | 1.07 | 14.1 |
+| 032-01.g1_monthly-low-exhaustion-rebound | 032-01_monthly-low-break-cascade | plan | no effect (+0.41) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 032-01.g1.c1_monthly-low-ten-day-rebound, 032-01.g1.c2_repeated-monthly-lows-exhaustion; 7.g: no ideas: Across returns, depth below the 30-day low and high, range placement, width, volume, volatility, weekday, coin and year, nothing inside the falling agitated regime stands out from chance after this many comparisons. The one reading near |t| 2 repeats an already held rebound idea, and the regime's own drift is already held. | 1.04 | 14.3 |
 
 ## Consumption
-6 ideas, 3.61 USD, 41.7 minutes in all.
+9 ideas, 6.63 USD, 84.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.50 | 1.9 |
-| step4_backtest | 0.00 | 32.0 |
-| step5_verdict | 0.62 | 2.1 |
-| step6_check | 0.00 | 0.1 |
-| chart_files | 0.00 | 0.0 |
-| step7_7.e | 0.00 | 0.0 |
-| step7_7.d | 0.00 | 0.0 |
-| step7_7.b | 0.53 | 0.9 |
-| step7_7.a | 0.00 | 0.0 |
-| step7_7.g | 1.20 | 2.8 |
-| step7_7.c | 0.77 | 1.7 |
+| step3_plan | 0.78 | 3.2 |
+| step4_backtest | 0.00 | 66.9 |
+| step5_verdict | 1.19 | 3.8 |
+| step6_check | 0.00 | 0.2 |
+| chart_files | 0.00 | 0.1 |
+| step7_7.e | 0.00 | 0.1 |
+| step7_7.d | 0.00 | 0.1 |
+| step7_7.b | 0.74 | 1.4 |
+| step7_7.a | 0.00 | 0.1 |
+| step7_7.g | 2.32 | 5.4 |
+| step7_7.c | 1.59 | 3.8 |
