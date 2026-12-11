@@ -105,5 +105,12 @@ fall. **Change launched (session night20261210_layer_gap):** the layer's gap = w
 and what it lacks there; directions target strategies that earn when the portfolio loses or move apart from it; the
 ranking defect and the run_brief resume defect fixed. Then a short campaign on it before the report.
 
+**Phase D, final** (branch `night20261210_phase_d`, 4d434c1bb7f; `runs/night20261210_phase_d.md`): merged c2a's
+state (0 conflicts), register rebuilt (456 books), a version built (v22, the same 17 strategies as v21): **neither
+strategy admitted: both left out by rule 4, related to the held 001-01 high-RSI trend continuation** (correlation 0.78
+over 2,905 days and 0.72 over 1,748, bar 0.6). The portfolio's own rules and the judge agree: they repeat a bet the
+portfolio holds. The direction did not know what the portfolio already holds in that box: the gap fix (session
+night20261210_layer_gap) adds "move apart from what it holds".
+
 ## Results
 (the morning report)
