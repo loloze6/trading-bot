@@ -4,4 +4,7 @@
 122-03.e3_calm-uptrend-volume-surge-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 122-03_up-day-volume-share-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 126-01_calm-uptrend-heavy-up-day-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+126-02_calm-uptrend-repeated-heavy-up-days_1d: not run: entry condition not met (step 5: mismatch; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 127-01_early-rise-heavy-volume-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+127-02_heavy-volume-less-stretch-rises_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+127-03_early-rise-volume-spell-continues_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
