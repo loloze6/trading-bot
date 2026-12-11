@@ -90,5 +90,20 @@ step 6.60: 4 components built on its branch). Defects for the morning: (1) on a 
 `run_brief --theme` wrote a second brief (123) on the same theme (the card says a resumed call makes no model call for
 steps 1 and 2); (2) a step 5 "mismatch"; (3) one idea still lacks a component after the components step.
 
+## Phase D (first answer, 06:30 Paris; session night20261210_phase_d)
+c2a's two real and paying strategies, added to the live portfolio (judge `add`, corrected frame):
+| | v8 | + 122-01 | + 122-03.e3 |
+|---|---|---|---|
+| return at the accepted fall, all years / from 2022 | 46.72 / 26.24 % | 45.74 / 24.03 % | 45.60 / 25.33 % |
+| Calmar all / from 2022 | 2.712 / 1.523 | 2.693 / 1.415 | 2.627 / 1.460 |
+Both: does not help. **Outcome 2** (real and paying, not strengthening) so far.
+
+**Step back.** The direction aimed at "the portfolio earns less than holding in rising markets"; the research found
+long strategies that earn in rises; the portfolio is already long-heavy and they fall with what it holds
+(`STRATEGY_TRAITS_RUN.md`). Beating holding in a box is the wrong gap for a portfolio judged on return per unit of
+fall. **Change launched (session night20261210_layer_gap):** the layer's gap = where the portfolio's falls come from
+and what it lacks there; directions target strategies that earn when the portfolio loses or move apart from it; the
+ranking defect and the run_brief resume defect fixed. Then a short campaign on it before the report.
+
 ## Results
 (the morning report)
