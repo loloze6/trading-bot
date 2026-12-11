@@ -152,7 +152,7 @@ Not yet: its unseen test, a version, its final test (nothing changes for the liv
 | c1 (short weakest in falls; earlier campaigns) | 19.98 | 10 | 0 | 0 | 0 | |
 | c2a (volume confirms rises, H007) | 20.38 | 16 | 4 | 15 | 4 | 0 of 4 (rule 4: all repeat the held 001-01) |
 | **c2b (early sharp falls, long rebound, H015)** | 32.80 | 24 | 3 | 4 | **2** | **1 of 2** |
-| c2c (multi-day shorts in agitated falls, H016) | ~32 (ending) | 31 | 2 | 0 | 0 | |
+| c2c (multi-day shorts in agitated falls, H016) | 32.11 | 33 | 2 (both from other runs) | 0 | 0 | none to judge; H016's own 5 ideas: 3 inconclusive, 2 no effect |
 | c3 (rising calm short, fixed layer H001) | 7.4 so far (30) | 6 | 0 | 0 | 0 | continues during the day |
 **Real and paying per USD:** 6 in about 113 USD of research (1 per 19 USD) against the 2026-12-08 baseline (1 per 75
 USD, 0 strengthening). **Strengthening:** 1.
