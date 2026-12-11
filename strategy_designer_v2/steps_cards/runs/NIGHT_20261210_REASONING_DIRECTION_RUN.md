@@ -134,5 +134,46 @@ repeat a held bet; the money goes to the corrected direction).
 admitted, all by rule 4, related to the held 001-01 (correlation 0.72 to 0.89); the judge: none helps (127-03.e1 the
 near miss: 47.74 % against 46.72 % on all years, but 25.55 % against 26.24 % from 2022).
 
-## Results
-(the morning report)
+## Results (the morning report, 09:00 Paris)
+**Expected outcome 1 met: a direction of the layer gave a strategy real, paying, and that the judge says makes the
+live portfolio stronger:** `122-02.d1_concentrated-fall-of-real-size` (run c2b, direction H015 "early in a sharp fall,
+a long position catches the rebound", box falling agitated long). Judge `add` on live v8 (corrected frame):
+| | v8 | + 122-02.d1 (weight 0.125) |
+|---|---|---|
+| return at the accepted fall, all years / from 2022 | 46.72 / 26.24 % | **48.86 / 27.49 %** |
+| Calmar all / from 2022 | 2.712 / 1.523 | **2.865 / 1.612** |
+| worst fall | 17.23 % | 17.05 % |
+| Sharpe all / from 2022 | 2.204 / 1.475 | 2.217 / 1.485 |
+It trades 2.5 % of the held coin-days. Admission by the portfolio's own rules: being computed (phase D, register rebuild).
+Not yet: its unseen test, a version, its final test (nothing changes for the live bot).
+
+| Run (direction) | Research USD | Ideas to a verdict | Real | Paying | Real and paying | Strengthens (judge) |
+|---|---|---|---|---|---|---|
+| c1 (short weakest in falls; earlier campaigns) | 19.98 | 10 | 0 | 0 | 0 | |
+| c2a (volume confirms rises, H007) | 20.38 | 16 | 4 | 15 | 4 | 0 of 4 (rule 4: all repeat the held 001-01) |
+| **c2b (early sharp falls, long rebound, H015)** | 32.80 | 24 | 3 | 4 | **2** | **1 of 2** |
+| c2c (multi-day shorts in agitated falls, H016) | ~32 (ending) | 31 | 2 | 0 | 0 | |
+| c3 (rising calm short, fixed layer H001) | 7.4 so far (30) | 6 | 0 | 0 | 0 | continues during the day |
+**Real and paying per USD:** 6 in about 113 USD of research (1 per 19 USD) against the 2026-12-08 baseline (1 per 75
+USD, 0 strengthening). **Strengthening:** 1.
+**Reasoning cost:** campaigns 39.5 USD (r4check 2.10, third 32.00, fourth 5.43). The sessions' own model use is not
+in these figures.
+
+**What the night showed about the layer.**
+1. A direction resting on a supported test (c2b's H015 from H003) gave the strengthening strategy; the diagnosis-only
+   direction (c2a's H007) gave real and paying strategies that repeat a held bet.
+2. The gap must be where the portfolio's falls come from, not "beating holding in a box" (fixed, phase E): on v8 the
+   largest loss state is rising calm, on the long side; the night's first direction named that state on the wrong side.
+3. The short side paid nothing in three runs (c1, c2c, and 2026-12-08's r01).
+
+**Defects found and their state.**
+| Defect | State |
+|---|---|
+| directions ranked "size not measured" (read_test wrote no gap) | fixed (gap written by code, phase E) |
+| `run_brief --theme` on a resume wrote a new brief each time | fixed (phase E, tested) |
+| `challenge` kept its own copy of the comparison vocabulary | fixed (reads the tool's lists) |
+| containers restart when a session is idle, killing detached processes | worked around (runs as session tasks, restarted at checks); a note for `research_loop` |
+| the layer does not read what the research already tried per box | open |
+| a direction does not know which bets the portfolio already holds | partly fixed (the gap reads how held strategies move with the portfolio) |
+
+**Continues during the day:** c3 (rising calm short, 30 USD, the fixed layer's top direction).
