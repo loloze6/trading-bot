@@ -137,6 +137,7 @@
 | 031-03.g1.b1.d2.e2.g1.d1_xmr-next-day-fall-rebound_1d | night6_longreversal_run | 1d | 1d | 2897 | 0.04 | same period | + | +0.0641 % (3.15) |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d1_one-day-reversal-against-trend_1d | paying_rerun_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0672 % (3.31) |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 2898 | 0.04 | same period | + | +0.0697 % (3.43) |
+| 036-01.g1.b1_scaled-fall-rebound-more-coins_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.03 | same period | + | +0.0719 % (3.52) |
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2898 | 0.03 | same period | - | +0.0791 % (3.87) |
 | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0680 % (3.32) |
 | 031-01.g1.d1_rebound-grows-with-volatility_1d | night6_indecision_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0668 % (3.26) |
@@ -145,6 +146,7 @@
 | 025-02_deeper-fall-bigger-giveback.b1_deeper-fall-bigger-giveback-more-coins.b1_bounce-fades-in-monthly-fall_1d | night4_fallingbounce_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.0824 % (4.02) |
 | 031-01.g1.d2_wide-low-close-in-volatile-coins_1d | night6_indecision_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0680 % (3.31) |
 | 077-03.d1_choppy-agitated-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0673 % (3.28) |
+| 122-02.d1_concentrated-fall-of-real-size_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0727 % (3.54) |
 | 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0713 % (3.47) |
 | 026-01_weekend-rise-reverses-early-week.d1_calm-regime-weekend-move-continues_1h | night4_weekend_run | 1h | 1d | 2898 | 0.02 | same period | + | +0.0732 % (3.56) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0705 % (3.43) |

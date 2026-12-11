@@ -149,8 +149,10 @@
 | 077-01_choppy-agitated-wide-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0234 % (2.24) |
 | 022-04_signal-weights-carry-forward.b2_volatility-power-turns-around_1d | night3_learned_run | 1d | 1d | 2898 | 0.01 | same period | + | +0.0242 % (2.31) |
 | 026-01_weekend-rise-reverses-early-week.d1_calm-regime-weekend-move-continues_1h | night4_weekend_run | 1h | 1d | 2898 | 0.01 | same period | + | +0.0247 % (2.36) |
+| 122-02.d1_concentrated-fall-of-real-size_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.01 | same period | + | +0.0248 % (2.36) |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal.g2_volatile-reversal-completes-quickly_1d | paying_rerun_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0281 % (2.67) |
 | 017-05_settlement-move-reverses-after.d3_midnight-settlement-daily-reversal_1h | step7ab_b_run | 1h | 1d | 2898 | 0.00 | same period | - | +0.0263 % (2.51) |
+| 036-01.g1.b1_scaled-fall-rebound-more-coins_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.00 | same period | + | +0.0249 % (2.37) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h | retest_weekend_run | 1h | 1d | 2898 | 0.00 | same period | - | +0.0271 % (2.59) |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal_1d | night_005_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0263 % (2.50) |
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0245 % (2.34) |

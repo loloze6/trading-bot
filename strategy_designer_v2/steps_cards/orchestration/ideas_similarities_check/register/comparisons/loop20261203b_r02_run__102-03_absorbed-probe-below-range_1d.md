@@ -166,6 +166,8 @@
 | 077-01_choppy-agitated-wide-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2779 | 0.00 | new one period ahead | - | +0.0009 % (1.50) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h | retest_weekend_run | 1h | 1d | 2779 | 0.00 | same period | - | +0.0009 % (1.50) |
 | 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 3020 | 0.00 | new one period behind | - | +0.0009 % (1.64) |
+| 122-02.d1_concentrated-fall-of-real-size_1d | night20261210_c2b_run | 1d | 1d | 3020 | 0.00 | new one period ahead | - | +0.0009 % (1.62) |
+| 036-01.g1.b1_scaled-fall-rebound-more-coins_1d | night20261210_c2b_run | 1d | 1d | 3020 | 0.00 | new one period behind | - | +0.0009 % (1.63) |
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 3020 | 0.00 | new one period ahead | - | +0.0009 % (1.62) |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 1d | 3020 | 0.00 | same period | - | +0.0009 % (1.62) |
 | 041-03_agitated-fall-drop-vs-range-rebound_1d | replay_night7_steadydecline_run | 1d | 1d | 2779 | 0.00 | new one period ahead | - | +0.0009 % (1.49) |

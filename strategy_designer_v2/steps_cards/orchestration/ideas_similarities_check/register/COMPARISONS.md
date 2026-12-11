@@ -32,6 +32,8 @@
 | 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 058-03.e1_calm-rise-stretch-ten-days_1d (1d) | 0.32 | same period | +0.0013 % (0.21) | 0.07 |
 | 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 122-01_heavy-volume-up-day-continues_1d (1d) | 0.78 | same period | +0.0112 % (1.68) | 0.27 |
 | 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d (1d) | 0.67 | same period | +0.0010 % (0.11) | 0.22 |
+| 036-01.g1.b1_scaled-fall-rebound-more-coins_1d | night20261210_c2b_run | 1d | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d (1d) | 0.75 | same period | -0.0029 % (-1.03) | 0.07 |
+| 122-02.d1_concentrated-fall-of-real-size_1d | night20261210_c2b_run | 1d | 036-01.g1.b1_scaled-fall-rebound-more-coins_1d (1d) | 0.72 | same period | +0.0016 % (0.50) | 0.08 |
 | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h | night4_exhaustion_run | 4h | 019-03_upward-breakout-quiet-continuation.b2_large-breakout-in-rising-week.b1_break-size-in-ranges_4h (4h) | 0.79 | same period | -0.0003 % (-0.13) | 0.58 |
 | 024-02_fading-volume-downrun-rebound-size.d1_fading-dip-in-uptrend_4h | night4_exhaustion_run | 4h | 024-04_downrun-volume-fade-depth-rebound.d2_dip-rebound-in-uptrend_4h (4h) | 0.86 | same period | +0.0005 % (0.29) | 0.42 |
 | 024-02_fading-volume-downrun-rebound-size.d3_trend-strength-lifts-pullback-rebound.e1_thirty-day-trend-continuation-graded_4h | night4_exhaustion_run | 4h | 022-03_combined-extremes-larger-moves.d1_strong-monthly-rises-continue_1d (1d) | 0.91 | same period | +0.0186 % (2.09) | 0.42 |
@@ -461,6 +463,7 @@
 | 037-01_wide-day-fall-next-day-rebound_1d | night7_steadydecline_run | 1d | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.93 | same period | +0.0032 % (0.38) | 0.41 |
 | 037-02_fall-range-beyond-loss-rebound_1d | night7_steadydecline_run | 1d | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.93 | same period | +0.0093 % (1.11) | 0.45 |
 | 002-03_price-cross-above-long-sma.d1_above-average-drift-near-highs.e2_short-drift-after-strong-highs_1d | demo_run | 1d | 002-03_price-cross-above-long-sma.d1_above-average-drift-near-highs.e1_short-horizon-uptrend-momentum-near-highs_1d (1d) | 0.94 | same period | -0.0043 % (-0.90) | 0.27 |
+| 122-02_concentrated-fall-share-rebound_1d | night20261210_c2b_run | 1d | 122-02.d1_concentrated-fall-of-real-size_1d (1d) | 0.95 | same period | -0.0014 % (-1.00) | 0.07 |
 | 022-02_combination-beats-best-single.g1_weekend-continuation-after-strong-week_1d | night3_learned_run | 1d | 031-01.g1_weekly-gains-carry-into-saturday_1d (1d) | 0.96 | same period | +0.0020 % (1.00) | 0.03 |
 | 031-01.g1_wide-day-low-close-rebounds_1d | night6_indecision_run | 1d | 031-01.g1.d3_deeper-wide-day-fall-rebounds-more_1d (1d) | 0.96 | same period | +0.0009 % (0.40) | 0.08 |
 | 032-01.b1.b1.e2.d1.d1_chop-continuation-with-monthly-lean_1d | night7c_chopreversal_run | 1d | 032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-lean_1d (1d) | 0.97 | same period | -0.0092 % (-1.75) | 0.00 |
