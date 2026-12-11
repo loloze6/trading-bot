@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H002",
+  "kind": "comparison",
+  "spec": {
+    "subject": "strategies",
+    "portfolio": null,
+    "measure": "mean",
+    "split": [
+      "coin_regime",
+      "strategy"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "sign_across",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell coin_regime = rising agitated, all three hold. (a) Holding's mean daily return is above 0. (b) It exceeds holding's mean daily return over all other coin_regime cells, weighted by their day counts, by more than 0.10 points per day. (c) Taken strategy by strategy, at least two thirds of the strategies with days in that cell have a mean daily return below holding's, with a two-sided sign test p under 0.05.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell coin_regime = rising agitated, at least one of these holds. (a) Holding's mean daily return is 0 or below. (b) It exceeds holding's day-weighted mean daily return over all other coin_regime cells by 0 or less. (c) At most half of the strategies with days in that cell have a mean daily return below holding's.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "Any result that meets neither E1 nor E2. Examples: holding's excess over the other cells is above 0 but at most 0.10 points per day; or more than half but fewer than two thirds of the strategies are below holding there; or the sign test p is 0.05 or above.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis has two parts. First, a long held on rising-agitated coin-days earns more than a long held on other coin-days. Second, the held strategies leave that money untaken. This comparison measures both on the same records. Holding's mean daily return in the rising-agitated cell against the other cells is the expected return of a random long held for any number of days there against elsewhere, because a random long's mean per day is holding's mean per day. The sign count of strategies below holding in that cell measures the gap, with strategies, not days, as the independent cases. The tool's random_entry baseline only re-enters the existing trades, so it cannot build 'random long on rising-agitated days against random long elsewhere'. The holding baseline split by the coin's own regime is the cheapest exact substitute, and it reads in points of return, which ranks the gap. The regime labels and thresholds are fixed in advance and nothing is selected, so the whole history is read. The tool shows the episode count behind the rising-agitated cell, about 38. The per-episode share with positive holding returns is not a measure the comparison offers. If E1 is met but the cell rests on a few episodes, a pipeline direction in the box 'rising agitated, long' is the next test, not this one.",
+  "cost": 0.1087,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "3ca664ccfe9a",
+    "seconds": 30.2,
+    "attempts": 1,
+    "fixed": []
+  }
+}

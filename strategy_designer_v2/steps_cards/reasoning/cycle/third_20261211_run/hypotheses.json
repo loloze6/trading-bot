@@ -78,8 +78,17 @@
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H002",
+    "tests": [
+      {
+        "test": "H002",
+        "kind": "comparison",
+        "verdict": "open",
+        "outcome_met": "E3",
+        "reading": "E1 not met. (a) holding in rising agitated is 0.00219821 per day, above 0: holds. (b) Day-weighted holding over the other cells, using the full-coverage baseline of 001-01.a1.c1 (11,774 days, including unknown) is 0.0016216; 0.0021982 \u2212 0.0016216 = 0.000577 per day, or 0.058 points. Without unknown (8,194 days) it is 0.00126, an excess of 0.094 points. Both are at most 0.10, so (b) fails. (c) 15 of 15 strategies are below holding, two-sided sign p = 2\u00d70.5^15 \u2248 0.00006: holds. E2 not met: (a) 0.0022 > 0; (b) the excess of 0.058 is above 0; (c) 15 of 15 below is more than half. E3 met because neither E1 nor E2 is met.\n\nWhat it shows. In the rising-agitated cell (about 1,926 days, 36 to 38 episodes), every held strategy earns near zero, between \u22120.00001 and 0.00013 per day, against holding's 0.0021. That shortfall is not specific to this cell. All 15 strategies trail holding in all 7 cells by 0.0004 to 0.0031 per day. Rising calm pays holding more (0.00293). Choppy agitated pays about the same (0.00204 to 0.00253). The agitated rising label adds under 0.10 points per day over the other days.\n\nWhat it does not show. The tool's sign tests are per strategy (1 member each, p = 1.0), so the cross-strategy p is computed here from the counts. The per-episode share of positive holding was not measured. Random entries held 1 to 5 days were not built. The result rests on one regime setting. Holding is also positive in falling agitated (0.00078), which weakens the premise that coins fall there (H004).",
+        "decision": "keep"
+      }
+    ],
+    "next_test": "H002.2",
     "next_kind": "comparison"
   },
   {
@@ -305,14 +314,23 @@
       "trades_vs_random_kept: down 067-02.b1.b1.d3 long kept -0.592 vs random -0.1082, 001-01.a1.c1 long -0.3305 vs -0.1262",
       "trades_vs_random_best_gain: down difference 0.2245 (t 1.976)"
     ],
-    "status": "open",
+    "status": "rejected",
     "file": "diagnosis/third_20261211_run/hypotheses/H009.json",
     "redo": null,
     "request": null,
     "direction": null,
-    "tests": [],
-    "next_test": "H009",
-    "next_kind": "comparison"
+    "tests": [
+      {
+        "test": "H009",
+        "kind": "comparison",
+        "verdict": "rejected",
+        "outcome_met": "E2",
+        "reading": "E1 not met. Cell down, 6 or more bars: difference is +0.0934, not -0.20 or lower. t is 0.214, so p is about 0.83, not under 0.05. E2 met. The difference +0.0934 is above -0.10, and p of about 0.83 is 0.05 or higher. E3 not met: +0.0934 is not at most -0.10, and p is not under 0.05.\n\nShows: the held longs that stay in 6 or more bars in down windows do not keep less of the move than a random entry. The test covers 4036 trades from 6 members across 987 clusters. Per member, 5 of 6 differences are negative (-0.13 to -3.56) and one is positive (001-01 at +0.55). The pooled test is still not significant. The clear shortfalls sit in short holds: 2 bars at -2.36 (t -8.75) and 3 to 5 bars at -1.06 (t -4.20). Up windows show the same shortfalls: 2 bars at -2.30 (t -9.02) and 3 to 5 bars at -1.02 (t -3.19). So the shortfall is not specific to falls, and it is not in the trend horizons.\n\nDoes not show: the plan's comparison of 1-to-3-day random holds against long random holds was not run. 'Kept' is a ratio with extreme values (-94.05 and -55.50 in single member cells), so means are unstable. The trade-weighted mean of the member rows (about -0.35 in down 6+, about -0.05 in up 6+) does not match the test rows (+0.09 and +2.34). The aggregation should be checked. Counts by the 15 down episodes are not given. There is one seed and one setting.",
+        "decision": "keep"
+      }
+    ],
+    "next_test": null,
+    "next_kind": null
   },
   {
     "id": "H010",

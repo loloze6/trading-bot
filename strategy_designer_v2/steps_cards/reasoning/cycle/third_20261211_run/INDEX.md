@@ -8,3 +8,5 @@
 | 4 | H006 | information | untestable | untestable | 0.14 |
 | 5 | H007 | information | pipeline | research direction | 0.08 |
 | 6 | H008 | information | untestable | untestable | 0.06 |
+| 7 | H009 | ideas | comparison | rejected, keep | 0.51 |
+| 8 | H002 | regime | comparison | open, keep | 0.77 |

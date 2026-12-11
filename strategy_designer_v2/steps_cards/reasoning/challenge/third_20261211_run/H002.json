@@ -1,0 +1,21 @@
+{
+ "hypothesis": "H002",
+ "decision": "keep",
+ "checklist": {
+  "sample": "ok: the rising-agitated cell holds 1,824 to 1,926 coin-days in 36 to 38 episodes (P6), read across 15 strategies. Every strategy-specific holding baseline gives the same answer. The per-episode share with positive holding, which `if_true` asks for, was not measured. The reading says so, and the comparison offers no such measure.",
+  "period": "ok: nothing was selected. The regime labels and thresholds were fixed in advance, and the whole history was read (`parts: all`).",
+  "baseline": "ok: holding is compared with holding on the other coin_regime cells, weighted by days. I redid the sums from each strategy's own coverage. The excess of rising agitated is 0.058 points (001-01, with unknown), 0.094 (001-01, without unknown), 0.097 (026-03), 0.092 (018-05), 0.091 (011-01.b2.b2), 0.076 (031-01.g1.g1.g1.g3) and 0.060 (067-02). All are under the plan's 0.10. Rising calm pays more on every baseline (0.00293 against 0.00220).",
+  "setting": "ok, limit named: one regime setting (P5). Rising calm beats rising agitated, and choppy agitated is close (0.00204 to 0.00253). So the 'agitated' part of the box adds nothing whatever the setting, and the comparison's vocabulary has no setting to vary.",
+  "lookahead": "ok: coin_regime is read 'at the previous close'. 16,172 coin-days without a regime are kept as 'unknown', and the reading shows (b) fails with or without them.",
+  "frame": "ok, limit named: strategy means are their daily returns inside the portfolio, at portfolio weight (0.0000 to 0.00013), set against holding at full size. That mismatch makes part (c) (15 of 15 below) nearly automatic in every cell. But the verdict turns on (b), which is holding against holding in one frame.",
+  "aspect": "ok: the hypothesis blames the regime box 'rising agitated'. The result shows the strategies' shortfall against holding is the same in all 7 cells (0.0004 to 0.0031 per day). So it is not a property of that box, and the box adds under 0.10 points per day."
+ },
+ "principles": [],
+ "redo": null,
+ "why": "The verdict is open (E3) because holding's excess on rising-agitated coin-days over the other cells is at most 0.10 points per day. I recomputed it on every strategy's coverage and it ranges from 0.058 to 0.097. Rising calm pays more than rising agitated, so no regime box test in the vocabulary would plausibly turn this into a support for a volatility-specific long direction. The shortfall against holding is uniform across cells, which is a different question, not a challenge of this one.",
+ "cost": 0.330838,
+ "model": "claude-opus-5-5",
+ "seconds": 31.0,
+ "fixed": [],
+ "at": "2026-12-11T00:24:27Z"
+}

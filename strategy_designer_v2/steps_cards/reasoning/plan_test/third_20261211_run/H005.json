@@ -1,0 +1,49 @@
+{
+  "hypothesis": "H005",
+  "kind": "comparison",
+  "spec": {
+    "subject": "portfolio",
+    "portfolio": null,
+    "measure": "return",
+    "split": [
+      "fall",
+      "coin_regime.trend"
+    ],
+    "filter": {
+      "coins": "all",
+      "sides": "all",
+      "period": "all"
+    },
+    "baseline": "holding",
+    "parts": "all",
+    "period_split": null,
+    "test": "none",
+    "seed": 0
+  },
+  "expected": [
+    {
+      "id": "E1",
+      "rule": "In the cell fall = 1 (2025-07 to 2026-05) and coin_regime.trend = falling, the baseline's chained return (the coins held, equal weight, on the days each coin's own trend read falling at the previous close) is -10% or lower, so a short of them earns at least +10 points. It is also lower than the baseline's return in the cell fall = 1 and coin_regime.trend = rising.",
+      "verdict": "supported"
+    },
+    {
+      "id": "E2",
+      "rule": "In the cell fall = 1 and coin_regime.trend = falling, the baseline's chained return is 0% or higher, so a short of the coins in their own declines earns zero or less over the fall.",
+      "verdict": "rejected"
+    },
+    {
+      "id": "E3",
+      "rule": "In the cell fall = 1 and coin_regime.trend = falling, the baseline's chained return is below 0% and above -10%. Or it is -10% or lower but not lower than the baseline's return in the cell fall = 1 and coin_regime.trend = rising.",
+      "verdict": "open"
+    }
+  ],
+  "why": "The hypothesis names FIL, DOT, SHIB and GRT, but those four were picked because they carried the losses in fall 1, so judging a short of them on fall 1 would pass almost by construction. That would break the rule that nothing is chosen on the history it is judged on. The counterweight a new strategy could actually take is a short of coins whose own trend already reads falling at the previous close, so this test holds the selection to what was known then (P8). It splits fall 1's return by the coin's own regime, and the baseline in the falling cell is exactly what such a short would have earned, in points of return, which ranks the direction. Fall 1 is one case (P6), and the table shows its days and episode counts. A supported result shows only that the gap existed there; a follow-up reading the same split over the other ranked falls would be needed to show it recurs.",
+  "cost": 0.1066,
+  "call": {
+    "model": "claude-opus-5-5",
+    "prompt_sha": "c9f3494fb5ec",
+    "seconds": 31.7,
+    "attempts": 1,
+    "fixed": []
+  }
+}
