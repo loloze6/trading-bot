@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar forward excess return (minus coin's normal 3-bar drift) on forecast",
+    "value": 0.0008762182134880408,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.074845705481067
+    },
+    "threshold": "day-clustered slope t >= +2 with supporting mean > 0 confirms; t <= -2 rejects; else inconclusive; at least 100 cases over at least 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return in the short direction",
+    "value": -0.0006334028886354783,
+    "passed": false
+  },
+  "counts": {
+    "cases": 448,
+    "distinct days": 178
+  },
+  "decided_by": "Slope t lies between -2 and +2 (inconclusive rule).",
+  "reading": "Situation bars are bars whose close is above the prior close in the same window, with a negative forecast; a window's first bar (no prior close in the window) is left out of the agreement share; the slope t is an OLS slope with day-clustered (CR1) standard errors; the normal drift is the coin's mean non-overlapping 3-bar return over all its windows; the plan's minimum counts, if not reached, give 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.075 (not below 1), 448 cases (30 needed)",
+    "t_in_idea_direction": 1.074845705481067,
+    "cases": 448
+  }
+}

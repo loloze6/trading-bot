@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day unusual move of short-forecast bars, short direction (drift removed)",
+    "value": -0.0005759152413431944,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed into one",
+      "value": -0.2601467275660026
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 100 cases on at least 60 days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day unusual move (short direction) on |forecast|",
+    "value": 0.00034285569813775375,
+    "passed": true
+  },
+  "counts": {
+    "cases": 958,
+    "days with a case": 472
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed): inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.260 (below 1), 472 cases (30 needed).",
+  "reading": "A case is every bar with forecast < 0 that has a next close in its window (the plan's 'bar with a short forecast' on the 1-bar grid, with no extra regime filter since the forecast is already regime-gated); the drift is the coin's mean 1-bar return over all its windows; t uses a day-clustered standard error (deviations summed per UTC day, with G/(G-1) correction); the slope is positive when strictly > 0.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 962,
+    "in_regime": 962,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.260 (below 1), 472 cases (30 needed)",
+    "t_in_idea_direction": -0.2601467275660026,
+    "cases": 472
+  }
+}
