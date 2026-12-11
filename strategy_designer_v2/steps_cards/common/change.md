@@ -1,7 +1,8 @@
 # Change and its judge: one rule for everything that enters, modifies or leaves the portfolio
 
 (Shared definition. **Status: in force 2026-12-10 (the operator: "Go for both"; proposed 2026-12-09, topic 72); built as `reasoning/judge/`;
-used side by side with today's portfolio rules until the operator switches (topic 72, switch 1).** Notion C.)
+the operator's tool since R4 (2026-12-10): the reasoning layer does not plan it; it answers "does this change make the
+portfolio stronger?" for the operator and the designer.** Notion C.)
 
 ## Business objective, one question
 **Does this change make the money the account earns, at the fall it accepts, larger, on years not used to choose it
