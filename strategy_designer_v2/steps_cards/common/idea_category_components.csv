@@ -22,7 +22,7 @@ PriorDownRunLossOnUpCloseComponent,16,5,price,,move,by sign,-1,side=down|below:-
 VolumeWeightedCloseLocationComponent,16,0,price + volume,,level,by sign,+1,reference=high:-1,,,several rules combined,where the close sits in the bar times the bar's volume
 ExcessPredictivePowerZComponent,14,0,price,,learned,by setting,0,,signal=momentum|high:trend; signal=reversal:reversal; signal=volatility:none,,a statistical model,a signal times its recent predictive power above its average
 RSIPullbackComponent,14,0,price,,move,by sign,-1,,,,one rule,50 minus the RSI: grows after falls
-UpCloseStreakLengthComponent,13,4,price,,move,by sign,+1,side=down|below:-1;side=up|above:+1;source=high:-1,,,one rule,the length of the current up (or down) streak
+UpCloseStreakLengthComponent,13,4,price,,move,by sign,+1,side=down|below:-1;side=up|above:+1;source=high:-1;lag=1:-1,,,one rule,the length of the current up (or down) streak
 SwingHighClusterCountComponent,12,3,price,,level_nodir,none (no direction),0,,,support and resistance,one rule,how many swing points cluster near the price
 RecentToPriorVolatilityWeightedReturnComponent,12,0,price,,move,by sign,+1,,,,several rules combined,a return times the recent swing against the earlier one
 ThinVolumeScaledReturnComponent,12,0,price + volume,,move,by sign,+1,,,,several rules combined,a return in usual moves times how thin the recent volume is
