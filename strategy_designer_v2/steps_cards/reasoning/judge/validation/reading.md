@@ -118,3 +118,14 @@ Expected (written before the change ran; the proof: `reuse_proof.py`, run before
 | R5 | the replay's `step5.weights_after` (018-05.b1 leaving) | identical weights |
 | R6 | the cards' tests (`pytest -q strategy_designer_v2/steps_cards`) | the same counts as before (pass and fail) |
 Not run: the judge's `add` of night20261210_c2b_run 122-02.d1: its records are not on this branch.
+
+Found (2026-12-11; `reuse_proof.py` before the change, on commit 47041693b7e, and after it; venv from
+`trading-bot/requirements.txt`): **the 10 output files are identical** (`diff -r`: no difference): R1 the six judge
+results (verdicts 2 helps / 4 do not, every row as the table above; `rule5_check` true for add and remove), R2 `choose`
+on v21 (17 weights, 125 log lines), R3 `sizing.factors` on v21 (worst fall 0.1696, correlation factor 1.6149), R4 the
+Book's 24 numbers (factors fall 0.2138 all years / 0.2291 from 2022; at_factors at the file's and at the measured
+factors), R5 `weights_after` (14 weights). R6: the cards' tests 584 passed, 2 skipped, before and after. **Held.**
+Where each rule lives now: rule 5 in `combine.rule5` (on `combine.boxes_of`), called by `choose`, `judge.rule5` (which
+only picks the keys) and so the replay's `step5`; the worst fall at given factors in `sizing.fall_at_factors` (with
+`combined`, `at_coin_factors`, `worst_fall`, which `sizing.factors` itself uses), called by `Book.at_factors`;
+`Book.factors_fall` is `Book.version_factors`'s fall (both read `Book.common_records`).

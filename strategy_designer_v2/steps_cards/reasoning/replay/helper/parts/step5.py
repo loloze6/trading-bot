@@ -35,7 +35,8 @@ The inputs (common/replay.md): every book combine read when the portfolio was bu
 
 The decision: confirmed or not. A held book whose replayed status is not confirmed leaves; a setting with no window of a
 book gives step 5's own answer, no verdict (not confirmed). The weights of the held books that stay: the portfolio's rule
-5 (`reasoning/judge/helper/judge.py`, `rule5`, on `update.cells`, as the judge's `remove`). A book not held that the
+5 (`reasoning/judge/helper/judge.py`, `rule5`, on `update.cells`, as the judge's `remove`; the rule itself:
+`orchestration/combine/helper/combine.py`, `rule5`). A book not held that the
 replay confirms is listed, never added (entering needs step 6 and the admission).
 
 Why this cannot leak: the part reads finished records and runs step 5's code on a subset of their windows; it adds no
@@ -249,7 +250,7 @@ def decide(spec, settings, workers=None):
 
 
 def weights_after(spec, held, leaving):
-    """Rule 5 on the held books that stay (judge.rule5 on update.cells, as the judge's remove)."""
+    """Rule 5 on the held books that stay (judge.rule5 on update.cells, as the judge's remove: combine.rule5)."""
     import judge as jg
     import portfolio_book as pb
     import update as up
