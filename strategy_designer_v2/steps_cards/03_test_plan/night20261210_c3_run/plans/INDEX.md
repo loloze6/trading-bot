@@ -3,6 +3,7 @@
 096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 098-02.g1.g1.g1.b1.g1.g1_thin-top-close-two-day-fade_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 098-02.g1.g1.g1.b1.g1_thin-volume-high-close-fade_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
+098-02.g1.g1.g1.b1.g2.g1_thin-volume-strong-close-fade_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 098-02.g1.g1.g1.b1.g2_calm-uptrend-thin-volume-fade_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 098-02.g1.g1.g1.b1_thin-volume-rise-day-fade_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 098-02.g1.g1.g1_thin-volume-high-close-fade_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
@@ -16,3 +17,4 @@
 122-01_floor-break-after-long-quiet_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 122-02_floor-break-small-swings_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 122-03_floor-break-after-many-tests_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
+126-01_calm-uptrend-thin-week-fade_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]

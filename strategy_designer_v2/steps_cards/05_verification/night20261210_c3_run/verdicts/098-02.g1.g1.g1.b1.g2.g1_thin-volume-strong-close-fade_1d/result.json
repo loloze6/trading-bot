@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-bar move in the short direction against the coin's normal drift",
+    "value": 0.007208862510615394,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 2.323362855745324
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases and gradient passes; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "gradient: mean unusual move above median |forecast| minus below median",
+    "value": 0.005115447958035291,
+    "passed": true
+  },
+  "counts": {
+    "cases": 537,
+    "days": 349
+  },
+  "decided_by": "The mean unusual move is positive with t >= 2 over at least 30 cases, and the gradient check passes.",
+  "reading": "Situation bars use the recorded lightness/near_high raw values (price recomputation where missing) and the day move from closes, bars whose prior close is not in the window being left out of the check; a case is the first short bet (rise of the short forecast by >=2 from its lowest level since the last bet, reset at flat or side change) in each 2-bar grid cell, its return taken from that bet bar's close over 2 bars within the window; the drift is the coin's mean 2-bar return on the grid over all its windows; the t clusters cases by UTC day with a D/(D-1) correction; the gradient splits cases strictly above and strictly below the median absolute forecast.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 649,
+    "in_regime": 649,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0071 on the check half (2022 onward) against +0.007209 on every window",
+    "main": 0.007100155860185817,
+    "statistic": 1.898623332587166,
+    "counts": {
+      "cases": 315,
+      "days": 194
+    }
+  }
+}

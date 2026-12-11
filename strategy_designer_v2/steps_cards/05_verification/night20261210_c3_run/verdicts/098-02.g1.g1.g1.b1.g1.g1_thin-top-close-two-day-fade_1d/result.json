@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 2-bar move over the cases, t by day",
+    "value": 0.003801179582905247,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 0.8156255886399837
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: mean < 0 with t <= -2; at least 30 days carrying cases"
+  },
+  "supporting_check": {
+    "name": "stronger half (|forecast| > median) mean unusual move minus weaker half's",
+    "value": 0.017354752979851572,
+    "passed": true
+  },
+  "counts": {
+    "days carrying cases": 166,
+    "cases": 217
+  },
+  "decided_by": "The t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.816 (below 1), 166 cases (30 needed).",
+  "reading": "Situation checked from recorded close_top and light_vol raw values (prices where missing) without the regime; a case is the first short bet (rise of -forecast by >= 2 from its lowest short level since the last bet, reset on flat/long) in each 2-bar grid cell from the window's first row; stronger half is |forecast| strictly above the median, weaker half the rest; fewer than 30 case days gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 248,
+    "in_regime": 248,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.816 (below 1), 166 cases (30 needed)",
+    "t_in_idea_direction": 0.8156255886399837,
+    "cases": 166
+  }
+}

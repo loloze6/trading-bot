@@ -1,7 +1,9 @@
 061-01.d2.g1_rising-calm-down-day-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 096-02.c2.g2_calm-uptrend-wide-day-decline_1d: no ideas: The theme's effect is not in the data. In rising calm markets, wider low-closing down days are followed by a rebound that grows with the width (F2, F3), the same holds in rising agitated markets (F4), and the short side loses to the drift (F6), so nothing on the theme supports a short position.
 096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: no ideas: In rising calm markets the brief's shock days and swing expansions are followed by a rebound that grows with the shock (F4, F5), and the same holds in agitated uptrends (F6). Nothing in the data supports a short on this theme (F1, F2, F7), so the theme's effect is not in the data for the short side this research is limited to.
+098-02.g1.g1.g1.b1.g1.g1_thin-top-close-two-day-fade_1d: 2 ideas (2 explorations)
 098-02.g1.g1.g1.b1.g1_thin-volume-high-close-fade_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+098-02.g1.g1.g1.b1.g2.g1_thin-volume-strong-close-fade_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 098-02.g1.g1.g1.b1.g2_calm-uptrend-thin-volume-fade_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 098-02.g1.g1.g1.b1_thin-volume-rise-day-fade_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 098-02.g1.g1.g1_thin-volume-high-close-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

@@ -92,6 +92,7 @@ An idea's latest record counts once.
 | 114-01.b1.e1_smooth-rise-five-day-continuation_1d | paying | night20261208_r02_run | 1d | 12 | 94bfd6dbf | 2026-12-09T01:31:51 |
 | 117-01_heavy-volume-low-close-rebound_1d | confirmed | night20261208_r03_run | 1d | 12 | 672e59d08 | 2026-12-09T01:41:02 |
 | 098-02.g1.g1.g1.b1.g1_thin-volume-high-close-fade_1d | confirmed | night20261210_c3_run | 1d | 12 | 86d36a5f1 | 2026-12-11T10:16:29 |
+| 098-02.g1.g1.g1.b1.g2.g1_thin-volume-strong-close-fade_1d | confirmed | night20261210_c3_run | 1d | 12 | f1a093d1c | 2026-12-11T11:06:13 |
 | 098-02.g1.g1.g1.b1.g2_calm-uptrend-thin-volume-fade_1d | confirmed | night20261210_c3_run | 1d | 12 | 86d36a5f1 | 2026-12-11T10:31:50 |
 | 098-02.g1.g1.g1.b1_thin-volume-rise-day-fade_1d | confirmed | night20261210_c3_run | 1d | 12 | 86d36a5f1 | 2026-12-11T10:01:07 |
 | 098-02.g1.g1_narrow-day-high-close-fade_1d | confirmed | night20261210_c3_run | 1d | 12 | b708b5791 | 2026-12-11T09:26:36 |
