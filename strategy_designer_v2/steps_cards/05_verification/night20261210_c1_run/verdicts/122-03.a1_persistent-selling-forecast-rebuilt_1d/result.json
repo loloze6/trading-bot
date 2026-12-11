@@ -1,0 +1,31 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 10-bar excess return regressed on forecast (falling regime, forecast < 0, day-clustered)",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm if t >= +2 with mean short excess > 0; reject if t <= -2; else inconclusive; minimum 100 cases on 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean excess return in the short direction",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 0,
+    "distinct days": 0
+  },
+  "decided_by": "The plan's minimum is not reached: 0 cases (minimum 100) on 0 distinct days (minimum 60).",
+  "reading": "The situation is the raw up-close share minus 0.5 below 0 (down days the majority) with a short forecast, recomputed from closes where the raw value is not recorded, the regime being left to code; 'cases on the same day summed together' is read as a regression t with residual-score contributions summed per UTC day (day-clustered standard error); the coin's mean 10-bar return is taken over every grid bar of all its windows; 'fewer than 100 cases on fewer than 60 distinct days' is read as two minimum counts, either one unmet giving not observable.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 0,
+    "in_regime": 0,
+    "share": null,
+    "passed": true
+  }
+}

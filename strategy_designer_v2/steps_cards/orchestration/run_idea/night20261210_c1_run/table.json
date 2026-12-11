@@ -206,5 +206,145 @@
         "seconds": 68.6
       }
     }
+  },
+  {
+    "idea": "122-03.a1_persistent-selling-forecast-rebuilt",
+    "backtest": "122-03.a1_persistent-selling-forecast-rebuilt_1d",
+    "parent": "122-03_falling-market-persistent-selling",
+    "cost": 1.2266,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 240,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day)",
+    "step7": {
+      "7.a": "122-03.a1.a1_persistent-selling-rerun-properly",
+      "7.g": "122-03.a1.g1_calm-falling-persistent-selling"
+    },
+    "finished_at": "2026-12-11T00:34:13Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0868,
+        "seconds": 22.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 609.7
+      },
+      "step5_verdict": {
+        "usd": 0.3851,
+        "seconds": 67.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.3196,
+        "seconds": 42.1
+      },
+      "step7_7.g": {
+        "usd": 0.4351,
+        "seconds": 69.6
+      }
+    }
+  },
+  {
+    "idea": "122-03.a1.g1_calm-falling-persistent-selling",
+    "backtest": "122-03.a1.g1_calm-falling-persistent-selling_1d",
+    "parent": "122-03.a1_persistent-selling-forecast-rebuilt",
+    "cost": 1.2127,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 240,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "not observable",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar, Trades per day)",
+    "step7": {
+      "7.a": "122-03.a1.g1.a1_calm-falling-persistent-selling-all-coins",
+      "7.g": "no ideas: Over the 14 angles read in round 2 (7 measures in 2 falling regimes), plus quartiles, terciles, years, windows and coins, no pattern stood out from chance once cases are clustered by day; the only one past t 2 (F5) is already held on the map, and the tested idea itself was never traded because its forecast stayed at 0 (F1), so it should be re-run once its down-share component is repaired rather than replaced."
+    },
+    "finished_at": "2026-12-11T00:45:42Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0936,
+        "seconds": 25.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 525.9
+      },
+      "step5_verdict": {
+        "usd": 0.4017,
+        "seconds": 75.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.3198,
+        "seconds": 46.0
+      },
+      "step7_7.g": {
+        "usd": 0.3976,
+        "seconds": 57.2
+      }
+    }
   }
 ]
