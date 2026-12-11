@@ -1,4 +1,5 @@
 096-02.c2.g2_calm-uptrend-wide-day-decline_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 101-01.b1.b1_slip-from-high-ten-days_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 101-01.b1_slip-from-high-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 101-01.b2_deep-slip-ten-day-decline_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]

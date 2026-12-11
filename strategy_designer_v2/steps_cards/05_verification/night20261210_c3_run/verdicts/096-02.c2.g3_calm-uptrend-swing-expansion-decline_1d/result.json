@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 15-day excess return on the forecast's size (-forecast), rising calm 15-bar grid",
+    "value": -0.0014419986363035807,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.7568625679549547
+    },
+    "threshold": "confirm: slope negative with t <= -2 and supporting check passes; reject: slope positive with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean 15-day excess return on grid bars with forecast <= -2 is below 0",
+    "value": -0.004020390219699398,
+    "passed": true
+  },
+  "counts": {
+    "rising calm grid bars": 257,
+    "grid cases with forecast <= -2": 109
+  },
+  "decided_by": "The slope's t lies between -2 and +2: inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.757 (below 1), 109 cases (30 needed).",
+  "reading": "Pooled OLS over all coins of the rising calm grid bars (grid at positions 0, 15, 30... of each window, forward return inside the window), with each coin's mean 15-day return taken over its full grid of all windows; the plan's minimum counts are read as 'not observable' when unmet; the situation check uses the recorded raw value (recomputed from in-window prices where not recorded) > 0 with a negative forecast.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1796,
+    "in_regime": 1796,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.757 (below 1), 109 cases (30 needed)",
+    "t_in_idea_direction": 0.7568625679549547,
+    "cases": 109
+  }
+}

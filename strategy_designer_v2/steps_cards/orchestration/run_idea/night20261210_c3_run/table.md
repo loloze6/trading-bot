@@ -12,20 +12,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 101-02_slip-from-high-staged-slide | - | plan | inconclusive (+1.32) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 101-02.b1_peak-slip-all-coins; 7.g: 101-02.g1_deep-slip-ten-day-slide | 1.12 | 15.9 |
 | 101-02.b1_peak-slip-all-coins | 101-02_slip-from-high-staged-slide | plan | no effect (+0.48) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 101-02.b1.c1_calm-uptrend-slip-next-ten-days, 101-02.b1.c2_calm-uptrend-slip-twenty-days; 7.g: 101-02.b1.g1_calm-uptrend-raw-slip-continuation | 1.14 | 14.8 |
 | 101-01.b1.b1_slip-from-high-ten-days | 101-01.b1_slip-from-high-more-coins | plan | no effect (-0.86) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 101-01.b1.b1.c1_weak-month-keeps-falling, 101-01.b1.b1.c2_slip-from-high-twenty-days; 7.g: 101-01.b1.b1.g1_calm-uptrend-low-range-position, 101-01.b1.b1.g2_absolute-usual-move-slip, 101-01.b1.b1.g3_calm-uptrend-weak-month-fades | 1.13 | 14.7 |
+| 096-02.c2.g2_calm-uptrend-wide-day-decline | 096-02.c2_calm-uptrend-ten-day-slide-continues | plan | no effect (-0.70) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect is not in the data. In rising calm markets, wider low-closing down days are followed by a rebound that grows with the width (F2, F3), the same holds in rising agitated markets (F4), and the short side loses to the drift (F6), so nothing on the theme supports a short position.; 7.g: no ideas: The brief's situation (a wide down day closing near its low in a rising calm market) is followed by no graded decline at any horizon (F4, F5), so its effect is not in the data. The one pattern that stands out, that deeper pullbacks below the 20-day high do worse (F1, F2), is mostly carried by near-high coins rising, is weak on the short side, and only repeats nearness-to-high ideas the map already holds on both sides in rising calm (034-01, 034-01.b1, 035-01.b1, 058-02.b1.b2.b1.b2.b1). | 1.17 | 15.7 |
+| 096-02.c2.g3_calm-uptrend-swing-expansion-decline | 096-02.c2_calm-uptrend-ten-day-slide-continues | plan | no effect (-0.76) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In rising calm markets the brief's shock days and swing expansions are followed by a rebound that grows with the shock (F4, F5), and the same holds in agitated uptrends (F6). Nothing in the data supports a short on this theme (F1, F2, F7), so the theme's effect is not in the data for the short side this research is limited to.; 7.g: no ideas: The brief's effect is not in the data (F1, F2). The only pattern that clearly stands out, decline graded by depth under the 20-day high (F3, F4), repeats the nearness-to-high and range-position ideas already held in rising calm on the short side (034-01, 035-01.b1, 058-02.b1.b2.b1.b2.b1), so it is not a discovery. | 1.10 | 15.8 |
 
 ## Consumption
-8 ideas, 6.73 USD, 89.7 minutes in all.
+10 ideas, 9.00 USD, 121.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.78 | 3.6 |
-| step4_backtest | 0.00 | 69.6 |
-| step5_verdict | 1.24 | 4.2 |
-| step6_check | 0.00 | 0.2 |
+| step3_plan | 0.98 | 4.5 |
+| step4_backtest | 0.00 | 94.6 |
+| step5_verdict | 1.64 | 5.4 |
+| step6_check | 0.00 | 0.3 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 2.15 | 5.7 |
+| step7_7.g | 2.99 | 7.8 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 0.94 | 2.0 |
-| step7_7.c | 1.61 | 4.1 |
+| step7_7.b | 0.94 | 2.1 |
+| step7_7.c | 2.45 | 6.1 |

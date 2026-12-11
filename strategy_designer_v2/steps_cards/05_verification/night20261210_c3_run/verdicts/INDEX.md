@@ -1,3 +1,5 @@
+096-02.c2.g2_calm-uptrend-wide-day-decline_1d: no effect (fit: adapted) [main: -0.00153511; OLS slope t, clustered by day -0.697497; independent grid cases 257, days with cases 107]
+096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: no effect (fit: exact) [main: -0.001442; OLS slope t -0.756863; rising calm grid bars 257, grid cases with forecast <= -2 109]
 101-01.b1.b1_slip-from-high-ten-days_1d: no effect (fit: adapted) [main: -0.00103961; OLS slope t -0.860938; independent grid cases 313, cases with x above median 156]
 101-01.b1_slip-from-high-more-coins_1d: inconclusive (fit: adapted) [main: 0.00307482; slope t (day-clustered) 1.31831; independent grid cases in the regime 188, days 77]
 101-01.b2_deep-slip-ten-day-decline_1d: no effect (fit: adapted) [main: -0.000665175; slope t, clustered by day -0.637883; grid cases 313, distinct days 130, deepest third cases 122]

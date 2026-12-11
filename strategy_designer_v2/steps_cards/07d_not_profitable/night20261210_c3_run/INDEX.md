@@ -1,3 +1,5 @@
+096-02.c2.g2_calm-uptrend-wide-day-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+096-02.c2.g3_calm-uptrend-swing-expansion-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 101-01.b1.b1_slip-from-high-ten-days_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 101-01.b1_slip-from-high-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 101-01.b2_deep-slip-ten-day-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
