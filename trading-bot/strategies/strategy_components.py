@@ -13955,3 +13955,80 @@ class LegFallSpeedInUsualMovesComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return max(self.period, self.vol_period + 1)
+
+
+class LegRecentFallDepthInUsualMovesComponent(SubStrategyComponent):
+    """
+    The recent share of the leg down from the closing high, times the leg's depth in usual `recent`-bar moves:
+
+        H     = max(close[t-period+1 .. t])                       (bar t included)
+        m     = mean_{i = t-window+1 .. t} abs(close[i] / close[i-recent] - 1)
+        when close[t] < H:
+            share = min(1, max(0, close[t-recent] - close[t]) / (H - close[t]))
+            depth = (H - close[t]) / H
+            raw_value = share x depth / m         (0 when m = 0)
+        otherwise raw_value = 0
+
+    Range: 0 and up, never negative, and it grows with a fall. With recent < period it is at most `window`.
+    It is 0 at the window's closing high and 0 when the last `recent` bars did not fall.
+    Warm-up: max(period, recent + 1, window + recent) rows, bar t included (63 at the defaults).
+    NaN: a NaN close among those rows gives NaN, and so does a close not above 0 there (never on real bars).
+    m = 0 gives 0.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last max(period, recent + 1, window + recent)
+    rows of data, which end at bar t (the last row); a close is known at its bar's close.
+    """
+
+    def __init__(self, name="LegRecentFallDepthInUsualMoves", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def as_int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"LegRecentFallDepthInUsualMovesComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"LegRecentFallDepthInUsualMovesComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"LegRecentFallDepthInUsualMovesComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.period = as_int("period", 60, 2)
+        self.recent = as_int("recent", 3, 1)
+        self.window = as_int("window", 60, 1)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.get_required_periods()
+        c = data["close"].astype(float).to_numpy()[-n:]
+        self.confidence = 1.0
+        if np.isnan(c).any() or not (c > 0).all():
+            self._raw_value = float("nan")
+            return
+        t = len(c) - 1
+        H = float(c[t - self.period + 1:].max())
+        ct = float(c[t])
+        a = c[t - self.window + 1:t + 1]
+        b = c[t - self.window + 1 - self.recent:t + 1 - self.recent]
+        m = float(np.mean(np.abs(a / b - 1.0)))
+        if not ct < H or not m > 0:
+            self._raw_value = 0.0
+            self.debug_info = {"high": H, "usual_move": m}
+            return
+        fall = max(0.0, float(c[t - self.recent]) - ct)
+        share = min(1.0, fall / (H - ct))
+        depth = (H - ct) / H
+        self._raw_value = float(share * depth / m)
+        self.debug_info = {"high": H, "share": share, "depth": depth, "usual_move": m}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.period, self.recent + 1, self.window + self.recent)

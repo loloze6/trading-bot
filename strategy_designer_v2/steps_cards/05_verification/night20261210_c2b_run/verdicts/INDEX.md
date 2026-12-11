@@ -1,6 +1,8 @@
 032-01.g1_monthly-low-exhaustion-rebound_1d: no effect (fit: exact) [main: 0.00453453; Welch t 0.413318; non-overlapping signal cases 65, non-overlapping other falling-agitated cases 845, active bars 243]
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: inconclusive (fit: exact) [main: 0.000763093; slope t (day-clustered) 1.10882; grid cases with a positive forecast 410, days with cases 196]
 035-01.g1_second-down-day-rebound_1d: no effect (fit: exact) [main: -0.21383; day-clustered OLS slope t -0.21383; forecast > 0 bars 647, distinct days 340]
+036-01.g1.e1_scaled-three-day-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00115338; OLS slope t 1.08599; grid cases with a positive forecast 251]
+036-01.g1_falling-agitated-scaled-fall-rebound_1d: inconclusive (fit: adapted) [main: 0.000937569; OLS slope t 1.39646; independent grid cases with a forecast above 0 410]
 037-02.d2.b2_wide-day-fall-rebound_1d: no effect (fit: exact) [main: 0.000125864; day-clustered OLS slope t 0.46316; case bars 1379, distinct days 627]
 077-02.b2_deep-close-ten-day-rebound_1d: inconclusive (fit: exact) [main: 0.00265628; t, errors clustered by day 1.25063; grid cases in regime 263, distinct days 99]
 103-03.b2_stretch-age-ten-day-rebound_1d: no effect (fit: adapted) [main: 0.00144825; OLS slope t (day-pooled cases) 0.442536; independent 10-bar cases (days, cases of one day pooled) 92, 10-bar cases (coin-bars) 190, regime days of the book 964]
@@ -10,3 +12,4 @@
 122-03_fall-speed-rebound_1d: no effect (fit: exact) [main: 0.957588; day-clustered slope t 0.957588; independent cases (distinct days) 200, cases 538]
 124-01_worst-day-share-rebound_1d: no effect (fit: exact) [main: -0.00104563; OLS slope t -1.15221; independent cases 279]
 124-02_two-worst-days-share-rebound_1d: no effect (fit: exact) [main: -0.000963639; OLS slope t -1.0528; cases with forecast > 0 on the grid 279, regime bars with forecast 0 on the grid 259]
+124-03_few-sessions-fall-rebound_1d: no effect (fit: adapted) [main: -0.000963639; OLS slope t -1.0528; grid cases with a forecast above 0 279, regime grid points 538, top-third cases 93]

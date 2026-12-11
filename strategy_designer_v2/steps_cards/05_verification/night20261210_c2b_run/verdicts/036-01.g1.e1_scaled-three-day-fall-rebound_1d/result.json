@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar return on forecast (grid, regime, forecast > 0)",
+    "value": 0.0011533793222894535,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.0859862280913541
+    },
+    "threshold": "slope t >= 2 (with forecast-weighted mean excess > 0) confirms; t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 5-bar return > 0",
+    "value": 0.022065875718937332,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a positive forecast": 251
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Cases pool all coins and windows on each window's 5-bar grid from its first row, keeping grid bars with regime_trend 'falling', regime_agitation 'agitated', forecast > 0 and a close 5 bars later in the window; each coin's mean 5-bar return is over its grid bars in all windows; the slope's t is the OLS slope over its standard error; the plan's 'fewer than 30 cases' rule is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1359,
+    "in_regime": 1359,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.086 (not below 1), 251 cases (30 needed)",
+    "t_in_idea_direction": 1.0859862280913541,
+    "cases": 251
+  }
+}

@@ -1,6 +1,8 @@
 032-01.g1_monthly-low-exhaustion-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 033-01.d2.b2_outsized-fall-three-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 035-01.g1_second-down-day-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+036-01.g1.e1_scaled-three-day-fall-rebound_1d: 1 ideas, 1 discoveries (2 explorations)
+036-01.g1_falling-agitated-scaled-fall-rebound_1d: 3 ideas (2 explorations)
 037-02.d2.b2_wide-day-fall-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 077-02.b2_deep-close-ten-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 103-03.b2_stretch-age-ten-day-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
@@ -10,3 +12,4 @@
 122-03_fall-speed-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 124-01_worst-day-share-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 124-02_two-worst-days-share-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+124-03_few-sessions-fall-rebound_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
