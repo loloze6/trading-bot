@@ -17,3 +17,4 @@
 122-01_floor-break-after-long-quiet_1d: 1 ideas (2 explorations)
 122-02_floor-break-small-swings_1d: 2 ideas (2 explorations)
 122-03_floor-break-after-many-tests_1d: 1 ideas (2 explorations)
+126-01_calm-uptrend-thin-week-fade_1d: 2 ideas (2 explorations)

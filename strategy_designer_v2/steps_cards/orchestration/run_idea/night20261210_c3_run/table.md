@@ -23,21 +23,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 098-02.g1.g1.g1.b1.g2_calm-uptrend-thin-volume-fade | 098-02.g1.g1.g1.b1_thin-volume-rise-day-fade | plan | confirmed (+2.55) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 098-02.g1.g1.g1.b1.g2.g1_thin-volume-strong-close-fade | 0.69 | 15.1 |
 | 098-02.g1.g1.g1.b1.g1.g1_thin-top-close-two-day-fade | 098-02.g1.g1.g1.b1.g1_thin-volume-high-close-fade | plan | no effect (+0.82) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-02.g1.g1.g1.b1.g1.g1.c1_thin-volume-high-close-fade, 098-02.g1.g1.g1.b1.g1.g1.c2_upper-range-close-two-day-fade; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.37 | 18.5 |
 | 098-02.g1.g1.g1.b1.g2.g1_thin-volume-strong-close-fade | 098-02.g1.g1.g1.b1.g2_calm-uptrend-thin-volume-fade | plan | confirmed (+2.32) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.85 | 17.4 |
+| 126-01_calm-uptrend-thin-week-fade | - | plan | no effect (-0.67) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 126-01.c1_calm-uptrend-thin-three-day-fade, 126-01.c2_calm-uptrend-thinnest-days-fade; 7.g: 126-01.g1_calm-uptrend-quiet-day-fade | 1.12 | 16.9 |
+| 126-02_calm-uptrend-quiet-run-fade | - | missing-components | - | - | - | - | 0.07 | 0.2 |
 
 ## Consumption
-19 ideas, 20.60 USD, 300.9 minutes in all.
+21 ideas, 21.79 USD, 317.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.33 | 10.3 |
-| step4_backtest | 0.00 | 242.9 |
-| step5_verdict | 3.90 | 12.9 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 3.49 | 11.0 |
+| step4_backtest | 0.00 | 256.6 |
+| step5_verdict | 4.10 | 13.5 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 7.29 | 18.2 |
+| step7_7.g | 7.70 | 19.3 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 1.75 | 3.7 |
-| step7_7.c | 4.34 | 10.6 |
+| step7_7.b | 1.75 | 3.8 |
+| step7_7.c | 4.75 | 11.6 |
 | similarity_check | 0.00 | 0.5 |

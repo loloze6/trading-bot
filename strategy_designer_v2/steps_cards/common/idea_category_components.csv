@@ -176,3 +176,4 @@ SameWeekdayVolumeRatioComponent,0,0,volume,,volume,none (no direction),0,,,,one 
 DayOfMonthComponent,0,0,calendar,,time,seasonality,0,,,,one rule,the UTC day of the month (1 to 31) of the current bar's timestamp
 BarsSinceLowBreakComponent,0,0,price,,level_nodir,none (no direction),0,,,breakout,one rule,"bars since the last close below the prior period-bar low, looking past the current run of such breaks, capped at max_bars"
 FloorTouchCountComponent,0,0,price,,level_nodir,none (no direction),0,,,support and resistance,one rule,"counts the prior-window days whose low came within band percent of the window's lowest low and closed above it (gate=break: reading break, direction -1, method several rules combined, only when close[t] is under that low)"
+VolumeBelowAverageStreakComponent,0,0,volume,,volume,none (no direction),0,,,,one rule,"the number of consecutive bars, bar t included, whose volume is under its own rolling mean, capped at max_bars"

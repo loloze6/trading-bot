@@ -324,3 +324,4 @@ night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthCom
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
 night20261210_c3_run | 122-01_floor-break-after-long-quiet_1d | QuietSinceLowBreakAgeComponent | built: BarsSinceLowBreakComponent {"max_bars": 120, "period": 20}
 night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountComponent | built: FloorTouchCountComponent {"band": 1.0, "gate": "none", "period": 20}
+night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}

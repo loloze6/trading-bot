@@ -18,3 +18,4 @@
 122-02_floor-break-small-swings_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 122-03_floor-break-after-many-tests_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
 126-01_calm-uptrend-thin-week-fade_1d: plan (fit: exact) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
+126-02_calm-uptrend-quiet-run-fade_1d: plan (fit: adapted) [BTC, ADA, XMR, LDO, GRT, DOGE, NEAR, INJ, BCH, ETH, TRX, XRP, 1d, folds A, B, C, D]
