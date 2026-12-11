@@ -69,10 +69,10 @@ door left the layer's frame (the judge and the replay stay the operator's tools)
    return in a box the portfolio barely trades; the gap ranks that box last (0.09 points). One case.
 3. **Directions in one box tie** (the gap is per box: fourth campaign, H001 and H013 at 24.38).
 4. **The layer does not read what the research already tried per box.**
-5. **The judge reuses the portfolio creation's own code** (the operator, 2026-12-10: "I would have expected the judge
-   is reusing the portfolio creation rule existing"): its weights since the frame fix come from `sizing.factors`; its
-   copy of rule 5 and the Book's own fall at given factors are being replaced by calls to `combine` and `sizing`
-   (2026-12-11, proof by identical outputs).
+5. ~~**The judge reuses the portfolio creation's own code**~~ (the operator, 2026-12-10): **done 2026-12-11**
+   (merged `826b0119a5c`): rule 5 lives in `combine.rule5` (with `combine.boxes_of`), the worst fall at given factors in
+   `sizing.fall_at_factors`; `choose`, the judge, the replay and the Book call them. Proof: 10 output files identical
+   before and after (`../reasoning/judge/validation/reading.md`); 584 tests passed before and after.
 6. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`).
 
 ## The operator's review of the layer (2026-12-10, recorded as given; applied after the review)
