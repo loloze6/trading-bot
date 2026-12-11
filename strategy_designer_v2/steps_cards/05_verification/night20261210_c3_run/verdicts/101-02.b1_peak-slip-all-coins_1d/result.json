@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the day-5-to-20 excess return on the forecast (20-bar grid, rising calm bars)",
+    "value": 0.0009135875315170865,
+    "statistic": {
+      "name": "OLS slope t, cases of the same day summed (clustered)",
+      "value": 0.48376014903953
+    },
+    "threshold": "slope > 0 with t >= 2 confirms (with the supporting check); slope < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess return (days 5-20) on the third with the most negative forecast",
+    "value": -0.038248913241124824,
+    "passed": true
+  },
+  "counts": {
+    "cases": 188,
+    "distinct days": 77
+  },
+  "decided_by": "The slope's t lies between -2 and 2: inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.484 (below 1), 188 cases (30 needed).",
+  "reading": "Situation = raw slip value below 0 (close below its 20-day closing high, recomputed from closes where not recorded) with a negative forecast; the coin's mean 15-bar return is taken on a non-overlapping 15-bar grid of all its windows; the regression includes an intercept and every rising-calm grid bar (forecast 0 included), with a day-clustered (CR1) t; the 'third' is the floor(n/3) cases with the lowest forecast; the plan's minimum of 40 cases on 20 days gives 'not observable' when not reached.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3342,
+    "in_regime": 3342,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.484 (below 1), 188 cases (30 needed)",
+    "t_in_idea_direction": 0.48376014903953,
+    "cases": 188
+  }
+}

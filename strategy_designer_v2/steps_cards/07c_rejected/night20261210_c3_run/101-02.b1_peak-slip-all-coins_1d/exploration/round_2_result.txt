@@ -1,0 +1,44 @@
+## day-clustered slopes, rising calm
+             h                          x    n  days     slope         t
+0            5                   raw slip  233   132  0.014008  2.401788
+1            5  raw slip, below high only  194   111  0.007007  1.474129
+2            5          standardised slip  198   110  0.023779  2.825348
+3            5          recorded forecast  233   132  0.002612  2.602024
+4            5                 20d return  233   132  0.064457  1.120932
+5           10                   raw slip  115    64  0.026607  2.398127
+6           10  raw slip, below high only   96    51  0.017119  1.741827
+7           10          standardised slip   97    53  0.041868  2.524349
+8           10          recorded forecast  115    64  0.004376  2.013628
+9           10                 20d return  115    64  0.192398  1.640127
+10          20                   raw slip   56    31  0.055619  2.671757
+11          20  raw slip, below high only   47    24  0.042258  2.060216
+12          20          standardised slip   46    26  0.085265  2.284179
+13          20          recorded forecast   56    31  0.008382  1.789752
+14          20                 20d return   56    31  0.312423  1.214975
+15   0-5 of 20                   raw slip   56    31  0.013633  1.256214
+16  5-20 of 20                   raw slip   56    31  0.037872  1.761957
+
+## corr raw slip vs standardised vs forecast (rc)
+          slip        zs        fc      r20p
+slip  1.000000  0.882144  0.836939  0.532209
+zs    0.882144  1.000000  0.897810  0.321872
+fc    0.836939  0.897810  1.000000  0.391856
+r20p  0.532209  0.321872  0.391856  1.000000
+
+## rc h10 by window half and bin
+                  n   mean_ex  mean_ret
+half    bin                            
+w1-w12  deep<-2  15 -0.037434 -0.006013
+        below    22  0.027009  0.061860
+        at high   9  0.116100  0.150850
+w13-w18 deep<-2  28 -0.056461 -0.018508
+        below    31  0.022880  0.053739
+        at high  10  0.105586  0.137261
+
+## h5 slope BTC/ETH vs others
+   group    n  days     slope         t
+0  False   86    63  0.011476  1.111421
+1   True  147   123  0.015128  2.394559
+
+## deep slip (<-2) h10 total return t
+n=43 mean=-0.0141 t=-0.83; ex mean=-0.0498 t=-2.89
