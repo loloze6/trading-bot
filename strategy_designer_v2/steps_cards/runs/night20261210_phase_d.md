@@ -167,3 +167,18 @@ a year at the accepted fall on all years, +1.3 from 2022, a slightly smaller wor
 (c2a) gave four real and paying strategies, all the same bet as one held strategy. What is untested: 122-02.d1 on the
 unseen dates (`unseen_test`) and the final coins, before it goes anywhere near live; the full test suites on the merged
 branch.
+
+## Measure (asked by the designer, 2026-12-13): what each strategy does in v8's 5 deepest falls
+In the judge's frame (`judge.py`'s sizing and `Book.daily`'s arithmetic, split per strategy; the parts sum to the
+day's return, checked; the add frame reproduces the judge's row: 0.4886, Calmar 2.865). Points = the strategy's
+weighted, sized daily contribution summed over the fall's days (peak exclusive, trough inclusive), in % of the account.
+"In position" = the share of the fall's coin-days (every coin-day of the book) where it holds a position.
+Falls of v8 (sized, "none"): 1) 2025-07-22 to 2026-05-17, 17.2 %; 2) 2022-11-05 to 11-09, 13.4 %; 3) 2017-01-04 to
+01-11, 12.5 %; 4) 2016-06-16 to 06-22, 12.5 %; 5) 2017-03-16 to 03-18, 12.3 %. Portfolio points: −18.2, −14.0, −12.9,
+−13.1, −12.7; outside: +494.1.
+- **122-02.d1** (add frame, weight 0.125): +0.45 in fall 1 (in position on 8.1 % of its coin-days), absent in falls 2
+  to 5 (0 %); +5.31 outside (5.9 %). It **earns** in the one fall where it trades, and is absent from the four others.
+- v8's 15 in the "none" frame: **none earns over the 5 falls taken together.** The worst: 018-05.b1 −16.9 and
+  001-01.a1.c1 −14.4 (both in position on 62 to 89 % of the coin-days of falls 2 to 5). Nearly flat or absent:
+  026-04 −0.02, 011-01.b2.b2.b1.d3.b1 −0.12, 077-01.b1 −0.63. The full table, with every number, is in the reply to
+  the designer. Script not committed (a measure, no code change).
