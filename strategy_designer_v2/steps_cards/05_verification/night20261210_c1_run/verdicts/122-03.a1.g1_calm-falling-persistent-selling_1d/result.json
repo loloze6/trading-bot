@@ -1,0 +1,31 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return on abs(forecast), falling calm short cases",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: slope < 0 with t <= -2 and mean excess < 0, >= 30 cases; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return over cases below 0",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 0,
+    "days": 0
+  },
+  "decided_by": "Fewer than 30 cases (0) on the 10-bar grid in falling calm with a short forecast.",
+  "reading": "Cases are grid bars (positions 0,10,20,... per window) with a full 10-bar forward return inside the window, the coin's mean 10-bar return is taken on the same grid over all its windows, and 'one day at a time' is read as a day-clustered standard error of the slope.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 0,
+    "in_regime": 0,
+    "share": null,
+    "passed": true
+  }
+}

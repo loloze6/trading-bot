@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of next-10-bar excess return (over holding) regressed on forecast, short-forecast grid bars",
+    "value": 0.00016765638266144406,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.18568879004837843
+    },
+    "threshold": "confirm: t >= 2 with the supporting check passing; reject: t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 10-bar return, short direction",
+    "value": 0.004304715861519514,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases with a forecast below 0": 818
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.186 (below 1), 818 cases (30 needed).",
+  "reading": "The situation check counts an active bar as agreeing when its forecast is below 0 and its raw 20-bar return (last_history_value, recomputed from closes where missing) is below 0; holding is the mean of the coin's non-overlapping 10-bar grid returns over all its windows; the supporting check weights each case by the forecast's absolute value and takes the excess return with its sign flipped (short direction); the plan's minimum of 30 cases is applied as 'not observable' when it is not reached.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 8523,
+    "in_regime": 8523,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.186 (below 1), 818 cases (30 needed)",
+    "t_in_idea_direction": 0.18568879004837843,
+    "cases": 818
+  }
+}

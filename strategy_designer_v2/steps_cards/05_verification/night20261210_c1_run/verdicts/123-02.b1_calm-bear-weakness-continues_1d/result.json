@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the 10-bar short-side excess return on |forecast|",
+    "value": 0.0014689978550615252,
+    "statistic": {
+      "name": "day-clustered t of the OLS slope",
+      "value": 0.7761623807920425
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and weighted mean > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "|forecast|-weighted mean short-side excess return > 0",
+    "value": 0.009127593004925402,
+    "passed": true
+  },
+  "counts": {
+    "cases": 420,
+    "distinct days": 142
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.776 (below 1), 420 cases (30 needed).",
+  "reading": "Situation = a recorded (or price-recomputed) 20-day return below 0 with a negative forecast; the coin's mean 10-bar return is taken on the non-overlapping grid (positions 0,10,20,...) of all its windows pooled; the slope is OLS with intercept and its t uses a day-clustered standard error (per-day sums of x-deviation times residual, G/(G-1) correction); a day is the UTC date of the case bar; below the plan's minimum counts the status is 'not observable' as the workflow prescribes.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 4387,
+    "in_regime": 4387,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.776 (below 1), 420 cases (30 needed)",
+    "t_in_idea_direction": 0.7761623807920425,
+    "cases": 420
+  }
+}

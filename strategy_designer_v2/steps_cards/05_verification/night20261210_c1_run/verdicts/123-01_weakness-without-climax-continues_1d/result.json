@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean 10-bar short-side excess return over the coin's normal drift",
+    "value": 0.005643909193297952,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 0.4730178628912544
+    },
+    "threshold": "confirm: above 0 with t >= 2 and the check passing; reject: below 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "lowest weighted mean with one window left out (must stay above 0)",
+    "value": -0.0010436753298124154,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases with a non-zero forecast": 818,
+    "distinct days": 185
+  },
+  "decided_by": "Inconclusive: t is between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction +0.473 (below 1), 818 cases (30 needed).",
+  "reading": "The situation is a 20-day fall, read as the raw component value above 0 (from closes when the raw value is missing), with the expected side short and the regime left out of the check; the drift is each coin's mean 10-bar return on the non-overlapping grid of all its windows, kept fixed when windows are left out; 'each window' in the supporting check is a window label (w1..wN) removed across all coins at once; the t clusters the weighted deviations by calendar day (UTC); the minimum counts lead to 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 8523,
+    "in_regime": 8523,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.473 (below 1), 818 cases (30 needed)",
+    "t_in_idea_direction": 0.4730178628912544,
+    "cases": 818
+  }
+}

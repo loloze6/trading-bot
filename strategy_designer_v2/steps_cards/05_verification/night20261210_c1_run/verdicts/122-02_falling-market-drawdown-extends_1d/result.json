@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 20-day excess return on the forecast, falling-regime grid, days pooled",
+    "value": -0.5395262729979621,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": -0.5395262729979621
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check); reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 20-day excess return on grid cases with forecast <= -10",
+    "value": -0.0006614969007601407,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the falling regime": 642,
+    "windows": 27,
+    "days": 122,
+    "grid cases with forecast at or below -10": 289
+  },
+  "decided_by": "|t| < 2: the slope meets neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -0.540 (below 1), 289 cases (30 needed).",
+  "reading": "grid cases are rows 0, 20, 40, ... of each window with a 20-bar forward close inside it, kept when regime_trend is 'falling' and post_pipeline_value is recorded; the coin's mean is the mean of its grid 20-day returns over all windows and regimes; 'pooled by day' is a least-squares slope with standard errors clustered by calendar day; '10 windows' counts distinct window labels across coins; a minimum not reached gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 13515,
+    "in_regime": 13515,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.540 (below 1), 289 cases (30 needed)",
+    "t_in_idea_direction": -0.5395262729979621,
+    "cases": 289
+  }
+}
