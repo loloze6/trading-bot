@@ -73,7 +73,11 @@ door left the layer's frame (the judge and the replay stay the operator's tools)
    (merged `826b0119a5c`): rule 5 lives in `combine.rule5` (with `combine.boxes_of`), the worst fall at given factors in
    `sizing.fall_at_factors`; `choose`, the judge, the replay and the Book call them. Proof: 10 output files identical
    before and after (`../reasoning/judge/validation/reading.md`); 584 tests passed before and after.
-6. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`).
+6. **Two rules choose a box** (found in the review, 2026-12-13): level 1's box chooser (`direction.md`, the money left
+   against a full position, divided by the failed tries; `--target-box auto`) and the layer's gap (`portfolio_gap.md`,
+   the portfolio's losses over its deepest falls) answer "where to search" by different rules; a research direction's
+   box is given by hand, so it overrides the chooser. One rule, or each its own use: the operator's choice.
+7. **Master:** the layer lives on the working branch (`../reasoning/`, `common/`).
 
 ## The operator's review of the layer (2026-12-10, recorded as given; applied after the review)
 | # | Command | Applies to |
