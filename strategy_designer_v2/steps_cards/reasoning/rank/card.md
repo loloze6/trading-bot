@@ -1,0 +1,70 @@
+# Function card: rank (the reasoning layer's step 4; built 2026-12-13 on the decided rule)
+
+(Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: no model call. The rule is `../../common/reasoning_cycle.md`,
+"The research directions, ranked"; this card applies it and adds no rule of its own, except where "Choices made in the
+build" says so.)
+
+## 1. Business objective, one question
+**Several directions have room and each research run costs about the same: which should the research run first?**
+
+## 2. Input
+- The directions: step 3's verdicts with room (`reasoning/room/C_run/H*.json`).
+- **Every idea ever tried** (a step 5 verdict and a config), placed in its box by the one existing placement
+  (`orchestration/portfolio_analysis` `tried_ideas`, as `common/target_box.py` `failed_tries` places it: the plan
+  names the box's regime exactly; the side is the box's, or both, counted on each side).
+- **The finds**: a tried idea confirmed by step 5 whose book is a candidate of the last version (`update.last_list`: the
+  register's candidates, as `failed_tries` reads them).
+- **What a find adds**: the judge (`../judge/helper/judge.py`) on the live portfolio.
+
+## 3. Output
+```
+reasoning/rank/gains/<portfolio folder>_<sha12>.json   what each placed find adds to that portfolio (once per live
+                                                       portfolio; reused after): kind (add / remove), the gain, its two
+                                                       parts, the judge's numbers and verdict, the seconds; errors kept
+reasoning/rank/gains/results/                          the judge's raw files (not committed: **/results/)
+reasoning/rank/C_run/ranking.json                      the inputs (history by box, gains by box, the gains file), the
+                                                       seed, the draw per box, the boxes ranked, the directions ranked
+reasoning/rank/C_run/mean_ranks.json                   each box's mean rank over N draws (seeds 0 .. N-1): reading only
+```
+
+## 4. What the ranking is (`reasoning_cycle.md`)
+**Expected gain = the chance × what a find adds, drawn from what we know (Thompson sampling).**
+- **the overall rate** = finds ÷ tried, over every box (a both-sides idea counts in each of its two boxes).
+- **the chance** of a box: one draw of Beta(finds + the overall rate, tried − finds + 1 − the overall rate).
+- **what a find adds**: the smaller of its two gains in the return at the accepted fall, all years and from 2022, in
+  points (`yearly_accepted_all` with minus without, `yearly_accepted_judge` with minus without, × 100). One drawn at
+  random among the box's finds; a box with none draws among every box's finds (each find once).
+- The draws are made box by box in the map's fixed order with one seed (`numpy.random.default_rng(seed)`), recorded:
+  the same seed and inputs give the same ranking. Directions are ordered by their box's draw, highest first; ties
+  (two directions in one box) to the oldest hypothesis.
+
+## 5. Choices made in the build (the operator to confirm)
+- **A find the live portfolio already holds** cannot be "added" (the judge refuses a held candidate). Its gain is read
+  with the same measure, with minus without: the judge's `remove`, read the other way (with = `none`, without = the
+  portfolio without it).
+- **The overall rate** counts box placements (a both-sides idea twice), so that it is the mean of the per-box rates the
+  Beta uses.
+
+## 6. Storage and naming
+As in 3; the gains file is named by the portfolio's folder and the first 12 hex digits of its file's SHA-256, so a new
+live portfolio gets new gains.
+
+## 7. The AI
+None.
+
+## 8. Quality criteria
+A ranking reproduced exactly by its seed; every input kept; the four rising-volume finds of 2026-12-11 give their
+known gains.
+
+## 11. Who judges the output
+The operator; the research's results, run after run, correct the history the draw reads.
+
+## 12. Done when
+Tests pass (`helper/test_rank.py`) and the validation meets `validation/expected.md` (`validation/reading.md`).
+
+## 13. Limits (`reasoning_cycle.md`)
+Few finds per box make the gain uncertain (the draw carries it); the history reflects past briefs. A find's gain is
+measured on today's live portfolio, again when it changes.
+
+## 14. What this function does not do
+It does not choose the box of a run started without a direction (the box chooser, `--target-box auto`, unchanged).
