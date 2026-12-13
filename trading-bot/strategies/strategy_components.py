@@ -14514,3 +14514,242 @@ class FallTimesClimaxAgeComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return max(self.fall_period + 1, self.window + self.base_period - 1)
+
+
+class BarsSinceLowBreakComponent(SubStrategyComponent):
+    """
+    Bars since the last break of the floor, looking past the current run of breaks:
+
+        break(j) = close[j] < min(low[j-period] .. low[j-1])      (bar j's own low excluded)
+        r = the first bar of the run of consecutive break bars ending at t (r = t + 1 when bar t is no break)
+        i = the most recent break bar before r
+        raw_value = min(t - i, max_bars); max_bars when no such i lies in t-max_bars+1 .. t-1
+
+    Range: 1 to max_bars, integers, never negative, no direction. It grows by one for each further bar the
+    floor holds and keeps growing through a run of breaks. It drops to 1 on the first non-break bar after a
+    break, so it is a regime measure, not a forecast source.
+    Warm-up: max_bars + period rows, bar t included.
+    NaN: a NaN close among the last max_bars rows, or a NaN low among bars t-max_bars-period+1 .. t-1, gives
+    NaN. Building raises for a period or max_bars that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads close[t-max_bars+1 .. t] and low[t-max_bars-period+1 .. t-1], all rows up to
+    and including bar t (the last row of data); no later row exists in data.
+    """
+
+    def __init__(self, name="BarsSinceLowBreak", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = self._read_int("period", 20)
+        self.max_bars = self._read_int("max_bars", 120)
+        self._raw_value = 0.0
+
+    def _read_int(self, key, default):
+        v = self.parameters.get(key, default)
+        if isinstance(v, bool):
+            raise ValueError(f"BarsSinceLowBreakComponent: {key} must be an integer >= 1, got {v!r}")
+        try:
+            iv = int(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"BarsSinceLowBreakComponent: {key} must be an integer >= 1, got {v!r}")
+        if iv != v or iv < 1:
+            raise ValueError(f"BarsSinceLowBreakComponent: {key} must be an integer >= 1, got {v!r}")
+        return iv
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        c = data["close"].astype(float).to_numpy()
+        lo = data["low"].astype(float).to_numpy()
+        t = len(c) - 1
+        p = self.period
+        m = self.max_bars
+        if np.isnan(c[t - m + 1:t + 1]).any() or np.isnan(lo[t - m - p + 1:t]).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        n = m
+        in_run = True
+        for k in range(m):
+            i = t - k
+            is_break = c[i] < lo[i - p:i].min()
+            if in_run:
+                if is_break:
+                    continue
+                in_run = False
+                continue
+            if is_break:
+                n = k
+                break
+        self._raw_value = float(n)
+        self.confidence = 1.0
+        self.debug_info = {"bars_since_break": n, "period": p, "max_bars": m}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.max_bars + self.period
+
+
+class FloorTouchCountComponent(SubStrategyComponent):
+    """
+    How many days of the prior window tested the window's floor and held it:
+
+        L = min(low[t-period] .. low[t-1])                       (bar t excluded)
+        N = #{ i in t-period .. t-1 : (low[i] - L) / L x 100 <= band  and  close[i] > L }
+        gate = "none" (default):  raw_value = N
+        gate = "break":           raw_value = N if close[t] < L else 0
+
+    Range: integers 0 to period, never negative, with no direction. The bar that set L counts when it closed
+    above its own low. With "break" the value is 0 unless bar t closes under the floor.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: a NaN low or close in bars t-period .. t-1 gives NaN. With "break", a NaN close[t] also gives NaN.
+    An L not above 0 gives NaN (never on real bars).
+    Building raises for a period that is not an integer >= 1, a band that is not a finite number >= 0, or a
+    gate other than "none" or "break".
+
+    WHY THIS CANNOT LEAK: it reads the low and close of bars t-period .. t-1 and, with gate "break", close[t].
+    All of these are rows up to and including the last row of data (bar t); no later row is read.
+    """
+
+    def __init__(self, name="FloorTouchCount", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool):
+            raise ValueError(f"FloorTouchCountComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"FloorTouchCountComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"FloorTouchCountComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        b = self.parameters.get("band", 1.0)
+        try:
+            b_f = float(b)
+        except (TypeError, ValueError):
+            raise ValueError(f"FloorTouchCountComponent: band must be a finite number >= 0, got {b!r}")
+        if isinstance(b, bool) or not np.isfinite(b_f) or b_f < 0:
+            raise ValueError(f"FloorTouchCountComponent: band must be a finite number >= 0, got {b!r}")
+        self.band = b_f
+        g = self.parameters.get("gate", "none")
+        if g not in ("none", "break"):
+            raise ValueError(f"FloorTouchCountComponent: gate must be 'none' or 'break', got {g!r}")
+        self.gate = g
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        low = data['low'].astype(float).to_numpy()
+        close = data['close'].astype(float).to_numpy()
+        n = len(low)
+        w_low = low[n - 1 - self.period:n - 1]
+        w_close = close[n - 1 - self.period:n - 1]
+        if np.isnan(w_low).any() or np.isnan(w_close).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        floor = float(w_low.min())
+        if not floor > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        near = (w_low - floor) / floor * 100.0 <= self.band
+        held = w_close > floor
+        count = float(np.sum(near & held))
+        if self.gate == "break":
+            c = float(close[-1])
+            if np.isnan(c):
+                self._raw_value = float("nan")
+                self.confidence = 1.0
+                return
+            value = count if c < floor else 0.0
+        else:
+            value = count
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {'floor': floor, 'touches': count, 'gate': self.gate}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.period + 1
+
+
+class VolumeBelowAverageStreakComponent(SubStrategyComponent):
+    """
+    The length of the current run of quiet-volume bars:
+
+        B(i) = volume[i - period + 1 .. i]   (exclude_current = 0, default: bar i in its own base)
+        B(i) = volume[i - period .. i - 1]   (exclude_current = 1: bar i excluded)
+        quiet(i) = volume[i] < mean(B(i))
+        raw_value = n, the number of consecutive bars i = t, t-1, ... with quiet(i), capped at max_bars
+
+    Range: 0 to max_bars, integers, never negative, no direction. It is 0 when volume[t] >= mean(B(t)),
+    and it grows by one for each further quiet bar. A tie (volume equal to its mean) is not quiet.
+    Warm-up: max_bars + period - 1 + exclude_current rows, bar t included.
+    NaN: a NaN volume in the last (warm-up) rows gives NaN. A missing `volume` column raises.
+    Building raises for a period not an integer >= 2, an exclude_current not 0 or 1, or a max_bars
+    not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the `volume` column of the last max_bars + period - 1 +
+    exclude_current rows up to and including bar t (the last row of data); each bar's test uses
+    that bar and earlier bars only.
+    """
+
+    def __init__(self, name="VolumeBelowAverageStreak", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool) or not isinstance(p, (int, np.integer)) or int(p) < 2:
+            raise ValueError(f"VolumeBelowAverageStreakComponent: period must be an integer >= 2, got {p!r}")
+        self.period = int(p)
+        ex = self.parameters.get("exclude_current", 0)
+        if isinstance(ex, bool) or ex not in (0, 1):
+            raise ValueError(f"VolumeBelowAverageStreakComponent: exclude_current must be 0 or 1, got {ex!r}")
+        self.exclude_current = int(ex)
+        mb = self.parameters.get("max_bars", 60)
+        if isinstance(mb, bool) or not isinstance(mb, (int, np.integer)) or int(mb) < 1:
+            raise ValueError(f"VolumeBelowAverageStreakComponent: max_bars must be an integer >= 1, got {mb!r}")
+        self.max_bars = int(mb)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        vol = data['volume'].astype(float).to_numpy()
+        L = len(vol)
+        need = self.get_required_periods()
+        if np.isnan(vol[L - need:]).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        n = 0
+        for k in range(self.max_bars):
+            i = L - 1 - k
+            if self.exclude_current == 0:
+                base = vol[i - self.period + 1:i + 1]
+            else:
+                base = vol[i - self.period:i]
+            if vol[i] < float(base.mean()):
+                n += 1
+            else:
+                break
+        self._raw_value = float(n)
+        self.confidence = 1.0
+        self.debug_info = {'run': n, 'period': self.period, 'exclude_current': self.exclude_current}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.max_bars + self.period - 1 + self.exclude_current

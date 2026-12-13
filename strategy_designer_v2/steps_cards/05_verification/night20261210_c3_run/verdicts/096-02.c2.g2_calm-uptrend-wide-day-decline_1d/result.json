@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 15-day forward excess return (minus coin's normal 15-day drift) on |forecast|",
+    "value": -0.001535111500416064,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": -0.6974965923877295
+    },
+    "threshold": "confirm: slope < 0 with day-clustered t <= -2 and supporting check passes; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "position-weighted mean 15-day short-side excess return",
+    "value": -0.009779620389622132,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases": 257,
+    "days with cases": 107
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.697 (below 1), 107 cases (30 needed).",
+  "reading": "Situation check counts an active bar as agreeing when the width component's raw value (recorded, else rebuilt from prices) is positive and the forecast is negative; the drift is the coin's mean 15-bar return on the non-overlapping grid of all its windows; the slope is OLS with intercept and its t uses standard errors clustered by calendar day (cases of one day pooled, G/(G-1) correction); 'position-weighted' uses |postRebalance_current_allocation| on the grid bar as the weight; the plan's 'fewer than 30 independent grid cases' is applied as the minimum count.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3974,
+    "in_regime": 3974,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.697 (below 1), 107 cases (30 needed)",
+    "t_in_idea_direction": 0.6974965923877295,
+    "cases": 107
+  }
+}

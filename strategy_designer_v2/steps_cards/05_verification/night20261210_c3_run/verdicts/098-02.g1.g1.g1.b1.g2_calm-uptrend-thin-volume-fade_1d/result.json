@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 2-bar fall after short forecasts (vs coin's mean 2-bar return)",
+    "value": 0.006226706587808375,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 2.5498424183051567
+    },
+    "threshold": "confirm t >= 2 (with thinner-minus-thicker > 0); reject t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess fall, thinner half minus thicker half (split at median |forecast|)",
+    "value": 0.004527679652109796,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1171,
+    "distinct days": 559
+  },
+  "decided_by": "Mean excess fall has t >= 2 and the thinner-minus-thicker difference is positive.",
+  "reading": "Cases are all grid bars (positions 0,2,4,... of each window) with forecast < 0, not further filtered by regime; the day-clustered SE is sqrt(G/(G-1) * sum over days of (summed deviations)^2) / n; the thinner half is |forecast| strictly above the median, the thicker half at or below it; the plan's 'fewer than 30 cases or 30 days' rule is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2429,
+    "in_regime": 2429,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.005639 on the check half (2022 onward) against +0.006227 on every window",
+    "main": 0.005639411123484623,
+    "statistic": 1.9313683063050304,
+    "counts": {
+      "cases": 760,
+      "distinct days": 307
+    }
+  }
+}

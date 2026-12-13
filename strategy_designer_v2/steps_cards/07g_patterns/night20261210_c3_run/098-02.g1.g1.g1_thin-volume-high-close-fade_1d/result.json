@@ -1,0 +1,37 @@
+{
+  "line": "7.g",
+  "backtest": "098-02.g1.g1.g1_thin-volume-high-close-fade_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.41132749999999996,
+  "findings": {
+    "F1": "Among rising-calm grid bars closing in the upper half of their range (375 cases), the weaker the coin's past 5-day return scaled by its 20-day daily swing, the larger the 2-day short-side unusual move: the lowest quartile gives +2.03 % (t 2.80, 94 cases on 70 days), the highest gives \u22121.77 % (t \u22121.78, 94 cases on 75 days), and the rank correlation is \u22120.15 over 375 cases (about t \u22122.9). This was the steepest gradient of the roughly 15 angles examined.",
+    "F2": "Across all rising-calm grid bars (587 cases on 333 days) the 2-day short-side unusual move is \u22120.02 % (t \u22120.05). The edge is not the regime itself, and after the strongest 5-day scaled runs the coin keeps rising: the top quintile gives \u22121.64 % (t \u22121.89) and the bottom quintile +0.81 %.",
+    "F3": "The brief's own situation is reversed in these bars: the largest scaled one-day rises (top zret quintile) give +0.09 % (t 0.12). High closes on the largest rises (zret top two quintiles \u00d7 location top two quintiles) give +1.10 % (t 1.86, 172 cases). So the give-back does not grow with the size of the rise.",
+    "F4": "The tested thin-volume grading is weak in the explore half. Among high closes, the volume-ratio quartiles run +1.16 %, \u22120.03 %, +1.13 %, \u22121.38 % (rank correlation \u22120.07, about t \u22121.4). The backtest's |forecast| quartiles are not monotone (+1.04 %, +0.75 %, +1.91 %, +0.08 %), in line with step 5's failed supporting check (\u22120.16 %).",
+    "F5": "Among high closes, narrow-range days fade more than wide ones: the range-expansion quartiles give +0.69 %, +1.44 % (t 2.41), \u22120.29 % and \u22120.99 % (t \u22121.32), with rank correlation \u22120.11 (about t \u22122.1). This is weaker than F1 and could be chance given the number of angles examined.",
+    "F6": "The effect is uneven across coins and windows. By coin, ADA gives +2.34 % (t 3.10, 28 cases) while BTC gives \u22120.36 % (192 cases) and ETH \u22120.42 % (183 cases). By window, w15 gives \u22122.07 % (t \u22122.82) against w18 at +1.25 % (t 1.63). The book lost \u221215.3 % a year (Sharpe \u22120.45), even though the measured unusual move per case is 2.4 times the 0.29 % trade cost, because the coins' normal drift works against the short (\u22120.33 % per case)."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, a day that closes near its high after a weak past five days, measured against the coin's usual daily swing, is followed by a fall over the next two days. The weaker the five-day return before that high close, the larger the fall.",
+      "consequence": "In a calm uptrend, a trader should short a strong close that comes as a bounce inside a weak week, sizing the short by how weak the week was, and should not fade strong closes that cap a strong run.",
+      "name": "calm uptrend relief close fade",
+      "from": "F1, F2, F3",
+      "side": "short",
+      "regime": "rising calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "098-02.g1.g1.g1.g1_calm-uptrend-relief-close-fade"
+  ],
+  "no_ideas": null
+}

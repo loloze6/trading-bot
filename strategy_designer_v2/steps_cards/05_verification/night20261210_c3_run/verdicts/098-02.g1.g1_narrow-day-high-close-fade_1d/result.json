@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-bar move in the short direction (minus return less drift)",
+    "value": 0.006517879898164705,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 2.219702742420375
+    },
+    "threshold": "t >= 2 confirms (with >= 50 cases on >= 40 days and the supporting check), t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above-median |forecast| minus below-median",
+    "value": 0.0015838123586597499,
+    "passed": true
+  },
+  "counts": {
+    "cases": 446,
+    "days": 312
+  },
+  "decided_by": "Confirm rule: t >= 2 with at least 50 cases on at least 40 days, and the supporting check passes.",
+  "reading": "Cases are short bets (a rise of the short forecast of at least 2 points, per the holding-period rule), the first per non-overlapping 2-bar grid cell of each window, measured from the signal close over 2 bars against the coin's mean 2-bar grid return over all its windows; all coins present in the record are used (even those not in the plan's list); the supporting check compares cases strictly above vs strictly below the median |forecast|.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 510,
+    "in_regime": 510,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.005149 on the check half (2022 onward) against +0.006518 on every window",
+    "main": 0.0051493835278796155,
+    "statistic": 1.409901074512444,
+    "counts": {
+      "cases": 279,
+      "days": 184
+    }
+  }
+}

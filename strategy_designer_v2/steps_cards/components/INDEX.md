@@ -336,3 +336,6 @@ night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | DepthBelowHig
 night20261210_c2c_run | 123-01_lower-highs-run-weekly-fall_1d | LowerHighStreakLength | built: UpCloseStreakLengthComponent {"side": "down", "source": "high"}
 night20261210_c2c_run | 123-02_lower-highs-count-weekly-fall_1d | LowerHighCountComponent | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "period": 10, "side": "down", "source": "high"}
 night20261210_c2c_run | 123-03_lower-highs-delayed-fall_1d | LowerHighStreakLengthComponent | built: UpCloseStreakLengthComponent {"lag": 1, "max_bars": 30, "side": "down", "source": "high"}
+night20261210_c3_run | 122-01_floor-break-after-long-quiet_1d | QuietSinceLowBreakAgeComponent | built: BarsSinceLowBreakComponent {"max_bars": 120, "period": 20}
+night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountComponent | built: FloorTouchCountComponent {"band": 1.0, "gate": "none", "period": 20}
+night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}

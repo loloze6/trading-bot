@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar unusual move in the short direction (vs normal drift), before costs",
+    "value": -0.009302575624801362,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": -0.6761191687385946
+    },
+    "threshold": "mean unusual move > 0 with t >= 2 confirms (with slope t >= 1); mean < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on raw quiet_age (positive, t >= 1)",
+    "value": -8.689852353956425e-06,
+    "passed": false
+  },
+  "counts": {
+    "cases": 58,
+    "distinct days": 44,
+    "cases with quiet_age": 58
+  },
+  "decided_by": "The main t lies between -2 and 2 (or cannot be computed), meeting neither confirm nor reject. No effect (common/verdicts.md): t in the idea's direction -0.676 (below 1), 58 cases (30 needed).",
+  "reading": "Bars without 20 prior bars inside their window cannot show the floor break and are left out of the situation check; a case is the first short bet (forecast rise of >= 2 points on the short side) in each 5-bar grid cell from each window's first row, its return taken from that bet bar's close over 5 bars inside the window (cases without 5 bars left are dropped), not filtered further by regime; the t clusters cases by UTC day (deviations summed per day); the plan's 'fewer than 30 cases or fewer than 20 distinct days' is applied as the minimum counts, giving 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 91,
+    "in_regime": 91,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.676 (below 1), 58 cases (30 needed)",
+    "t_in_idea_direction": -0.6761191687385946,
+    "cases": 58
+  }
+}

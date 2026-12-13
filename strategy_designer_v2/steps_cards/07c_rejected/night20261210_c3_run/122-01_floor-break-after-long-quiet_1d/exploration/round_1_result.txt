@@ -1,0 +1,77 @@
+## breaks_in_rising_calm_by_horizon(long direction)
+    h  drift_all  drift_rc_grid  n_breaks  brk_mean_minus_drift         t  brk_up_share
+0   1   0.003108       0.002976        21              0.016424  1.344126      0.761905
+1   2   0.005954       0.005537        20              0.019417  1.210032      0.761905
+2   3   0.008734       0.010960        18              0.012491  0.787974      0.619048
+3   5   0.014567       0.021147        16              0.004694  0.200440      0.523810
+4  10   0.029456       0.038806        15             -0.045311 -1.686450      0.238095
+5  20   0.061348       0.085000        15             -0.114392 -2.187965      0.238095
+
+## breaks_f5_by_regime
+                  count      mean  <lambda_0>
+reg                                          
+choppy_agitated      18  0.086687    0.777778
+choppy_calm          27 -0.019887    0.500000
+choppy_unknown       17 -0.012181    0.526316
+falling_agitated     13  0.084200    0.923077
+falling_calm         75 -0.001425    0.506667
+falling_unknown      15  0.000692    0.600000
+rising_agitated      24  0.087862    0.520000
+rising_calm          16  0.019261    0.523810
+rising_unknown       12 -0.016959    0.500000
+
+## rc_breaks_by_depth
+           f1              f3              f5             f10          
+        count      mean count      mean count      mean count      mean
+depth_q                                                                
+deep        7  0.040286     6  0.013617     6  0.027667     6  0.013729
+mid         7  0.024999     7  0.043000     6  0.050656     5 -0.028081
+shallow     7 -0.006689     5 -0.000132     4 -0.040439     4 -0.044951
+
+## rc_breaks_by_age
+             age        f3        f5       f10
+age_q                                         
+short   2.000000  0.013404  0.038510 -0.046488
+mid    20.333333  0.041613  0.029352 -0.011567
+long   69.166667  0.045726  0.050524  0.040887
+
+## rc_breaks_by_dayret
+            day_ret        f1        f3        f5       f10
+dr_q                                                       
+bigdrop   -0.097525  0.017472  0.040345  0.044805  0.003435
+mid       -0.067626  0.046337  0.001693 -0.010644  0.008699
+smalldrop -0.038771 -0.005214  0.017894  0.019470 -0.103544
+
+## rc_breaks_by_coin
+          f5             f10          
+       count      mean count      mean
+coin                                  
+BCHUSD     0       NaN     0       NaN
+BTCUSD     3  0.013852     3 -0.023561
+ETHUSD     7  0.008474     6  0.014865
+TRXUSD     4  0.042598     4 -0.007078
+XMRUSD     2  0.018455     2 -0.114013
+XRPUSD     0       NaN     0       NaN
+
+## rc_breaks_by_window
+       f5          
+    count      mean
+w                  
+w10     1  0.054306
+w11     4 -0.046988
+w13     2  0.018455
+w14     0       NaN
+w18     9  0.044991
+
+## rc_first_vs_repeat
+         f1              f3              f5             f10          
+      count      mean count      mean count      mean count      mean
+first                                                                
+False     9  0.026002     8 -0.006832     8  0.001231     8 -0.032721
+True     12  0.014679    10  0.043670     8  0.037291     7  0.003420
+
+## rc_nonbreak_grid_f5_mean
+0.020741443743679
+
+## rc_all_grid_f5_mean
+0.02114713443174969
