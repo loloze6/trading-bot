@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 10-bar forward return over holding on grid bars with forecast > 0",
+    "value": 0.07358539281574038,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 3.074236936395637
+    },
+    "threshold": "positive with t >= 2 to confirm, negative with t <= -2 to reject, at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean excess above median forecast minus at or below median",
+    "value": 0.08200425166324801,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (days)": 116,
+    "cases (coin-grid bars)": 271
+  },
+  "decided_by": "mean excess positive with t >= 2 over at least 30 independent cases, and the supporting check passes.",
+  "reading": "situation check: the 5-bar volume ratio is recomputed from volumes within each window (mean of last 5 bars over the mean of the 30 before), the stretch is read from the recorded last_history_value (recomputed only where missing), and active bars whose values cannot be computed for lack of in-window history (690) are left out of the share; independent cases are the distinct days the cases fall on (cases of one day taken together, as the t), the t uses deviations summed per day, and holding is each coin's mean 10-bar return on the same non-overlapping grid of all its windows.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 2862,
+    "in_regime": 2862,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

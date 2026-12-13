@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move per case (return minus coin's mean 5-bar return), before costs",
+    "value": 0.027943270458780155,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.7986959737941766
+    },
+    "threshold": "mean > 0 with t >= 2 confirms (with supporting check); mean < 0 with t <= -2 rejects; at least 30 case-days"
+  },
+  "supporting_check": {
+    "name": "cases' mean excess 5-day return minus ordinary up days'",
+    "value": 0.028613265860224914,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 107,
+    "cases": 117,
+    "ordinary up-day cells": 448,
+    "active bars": 168
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2.",
+  "reading": "Situation check on active bars whose 1-day return and 30-day volume ratio can be evaluated (recorded 'burst' raw value, else recomputed from prices; bars without enough in-window history left out); cases are forecast rises of at least 2 points from the lowest long level since the last bet (reset at 0), kept only on rising calm bars per the plan's regime, first case per 5-bar grid cell, return from the signal bar's close; ordinary up days are likewise the first qualifying bar per grid cell; the plan's 'fewer than 30 case-days' is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 169,
+    "in_regime": 169,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.799 (not below 1), 107 cases (30 needed)",
+    "t_in_idea_direction": 1.7986959737941766,
+    "cases": 107
+  }
+}
