@@ -90,6 +90,10 @@ the operator's matters, with the judge (`change.md`) and the replay (`replay.md`
 2026-12-10 and 2026-12-11 (1 strengthening strategy among them: a weak test), then read on each new campaign's
 directions. The ranking of the directions across the four positions (and "rise with cost" among them) is the ranking's
 matter (`reasoning_cycle.md`, "The research directions, ranked"; topic 72).
+**The room rules can be challenged later** (the operator, 2026-12-13): a "no room" verdict is never researched, so its
+error would stay invisible. Every room verdict is therefore kept with its numbers (box, position, the portfolio's
+points and shares), rejected ones included, so the rules can be replayed with one setting changed (`replay.md`) and
+compared on records; changing them stays the operator's decision, proven by a rerun.
 Noted: adding a strategy to a shared box lowers the weights of the strategies there (rule 5); only the judge counts it.
 
 # Read by the code until the rebuild (the frame of 2026-12-10; replaced by the design above when the layer is rebuilt)
