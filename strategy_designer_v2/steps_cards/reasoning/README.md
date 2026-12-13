@@ -4,7 +4,7 @@
 any time; never a question tied to a date or a decline. **Its one output: research directions** (`../common/direction.md`,
 "A research direction"): what the research workflow should look for next, where (a box), with which information, and
 the measured gap it would fill, each ready for `run_brief` (a theme, a target box), ranked by the gap's size.
-**Why it exists (R2):** the research's own direction (step 7, `select_next`) is not deep enough. **Where it sits (R3):**
+**Why it exists (R2):** the main workflow runs a brief and builds the portfolio; the layer answers the third move, what's next: the next brief, and its box, that would let the runs find a stronger portfolio. **Where it sits (R3):**
 on top of the research loop (steps 1 to 7) and the portfolio creation logic (`combine`). **What it does not do (R4):**
 "resoning is supposed to give direction to research workflow. Not challenging the whole workflow or the portfolio
 creation logic": no hypothesis on the workflow's rules, the judge, the admission, the sizing or the portfolio's

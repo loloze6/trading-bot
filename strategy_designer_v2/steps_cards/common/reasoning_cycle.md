@@ -10,9 +10,11 @@ creation logic.)
 **How can we build a stronger portfolio?** (R1: the standard question, for any portfolio, any time; never a question
 tied to a date or a decline.) The answer is **research directions** (`direction.md`, "A research direction"): what the
 research workflow should look for next, where, with which information, and the measured gap it would fill, ranked.
-Why (R2): the research's own direction (step 7's next ideas from one idea's result, `select_next`'s one score) is not
-deep enough: finding where to go next needed a step back by hand. The cycle is that deeper direction mechanism, on top
-of the research loop (steps 1 to 7) and the portfolio creation logic (`combine`) (R3: three levels).
+Why (R2; worded by the operator, 2026-12-13): the main workflow has three moves: run a brief (the research loop, steps
+1 to 7), build the portfolio (`combine`), and **what's next: define the next brief, and its box, so that the next runs
+find a stronger portfolio**. The first two are out of the layer's scope (R3, R4); the third is its purpose. Until now
+the next brief was written by hand (the box chooser, `--target-box auto`, gives a box, no brief), and finding where to
+go next needed a step back by hand. The cycle is that step back made standard.
 
 ## What the cycle is
 **The cycle is a campaign's sequence of turns. A campaign starts with one diagnosis of a portfolio version; each turn
