@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 7-bar excess return (vs holding) on |forecast|",
+    "value": -0.003336909206972909,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.3879072454325219
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and weighted mean excess < 0; reject: slope > 0 with t >= +2; else inconclusive; fewer than 30 grid cases in regime: not enough"
+  },
+  "supporting_check": {
+    "name": "|forecast|-weighted mean excess 7-bar return below 0",
+    "value": 0.005843650788120173,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases in the regime": 365
+  },
+  "decided_by": "The slope's |t| is below 2: inconclusive.",
+  "reading": "Cases are the bars at positions 0, 7, 14, ... of each window with a non-zero forecast, the regime columns showing falling agitated and a 7-bar forward return inside the window; holding is the coin's mean 7-bar return on the same grid over all its windows; the slope's t is the OLS t (slope / its standard error); the plan's minimum of 30 cases is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2578,
+    "in_regime": 2578,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.388 (not below 1), 365 cases (30 needed)",
+    "t_in_idea_direction": 1.3879072454325219,
+    "cases": 365
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 7-day excess return on forecast",
+    "value": 0.0010780424680973196,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.1113475270118391
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and check passes); reject: slope < 0 with t <= -2; otherwise inconclusive; at least 30 non-overlapping cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 7-day return x short sign (-1) > 0",
+    "value": -0.008263183716787227,
+    "passed": false
+  },
+  "counts": {
+    "non-overlapping cases": 365
+  },
+  "decided_by": "The slope's t lies between -2 and 2: inconclusive.",
+  "reading": "Cases are grid bars (positions 0, 7, 14, ... of each window, with the 7-bar return inside the window) where regime_trend is 'falling', regime_agitation is 'agitated' and forecast < 0; the coin's mean 7-day return is taken over the same non-overlapping grid of all its windows; the slope's t is the ordinary OLS t; the plan's minimum of 30 cases is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2578,
+    "in_regime": 2578,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.111 (not below 1), 365 cases (30 needed)",
+    "t_in_idea_direction": 1.1113475270118391,
+    "cases": 365
+  }
+}

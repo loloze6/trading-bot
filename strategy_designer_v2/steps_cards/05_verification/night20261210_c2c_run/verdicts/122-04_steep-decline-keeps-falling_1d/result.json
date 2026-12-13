@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 7-bar forward excess return (r7 minus coin drift) on recorded forecast, regime grid bars pooled",
+    "value": -0.0011370053408365952,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.011069898454352
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "|forecast|-weighted mean of -(r7 - drift) over grid cases with forecast < 0",
+    "value": -0.015823212903484995,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases with a forecast below 0": 203,
+    "regime grid cases in the regression": 365
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.011 (below 1), 203 cases (30 needed).",
+  "reading": "Regime bars are grid bars (positions 0, 7, 14, ... of each window with a full 7-bar forward return) whose regime_trend is 'falling' and regime_agitation 'agitated', including those with forecast 0 in the regression; the drift is each coin's mean 7-bar return on that grid over all its windows; the slope's t is the ordinary least-squares t; the minimum of 30 counts grid cases with a forecast below 0.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1427,
+    "in_regime": 1427,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.011 (below 1), 203 cases (30 needed)",
+    "t_in_idea_direction": -1.011069898454352,
+    "cases": 203
+  }
+}

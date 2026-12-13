@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-day move after short bets (short direction, beyond holding drift)",
+    "value": -0.5339961665687848,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.6444846236379783
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2; at least 30 cases on at least 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on |forecast| at signal",
+    "value": 0.07427207116863024,
+    "passed": true
+  },
+  "counts": {
+    "cases": 299,
+    "distinct days": 128
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.644 (below 1), 299 cases (30 needed).",
+  "reading": "A case is a grid bar (positions 0, 3, 6, ... of each window) on which a short bet occurs (forecast deepening by >= 2 points from its shallowest short level since the last bet, from 0 after flat or a side change) with a close 3 bars later in the same window; drift is the coin's mean 3-bar return on the same grid over all its windows; t uses per-day summed deviations (day-clustered standard error); the slope regresses the unusual move on |forecast| at the signal; minimum counts unmet give 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.644 (below 1), 299 cases (30 needed)",
+    "t_in_idea_direction": -0.6444846236379783,
+    "cases": 299
+  }
+}

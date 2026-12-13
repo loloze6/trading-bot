@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of position x (next-day return - coin mean daily return) over regime short cases, day-summed",
+    "value": 0.0009813664299068569,
+    "statistic": {
+      "name": "t of the mean over case days",
+      "value": 0.37470400727809205
+    },
+    "threshold": "t >= 2 confirms (with negative slope); t <= -2 rejects; otherwise inconclusive; at least 30 case days"
+  },
+  "supporting_check": {
+    "name": "slope of (next-day return - coin mean) on |forecast| over cases",
+    "value": -0.00022836109998237248,
+    "passed": true
+  },
+  "counts": {
+    "case days": 541,
+    "cases": 1292
+  },
+  "decided_by": "The main measure's t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.375 (below 1), 541 cases (30 needed).",
+  "reading": "Cases are bars with regime_trend 'falling' and regime_agitation 'agitated' and forecast below 0 that have a next close in the same window; the coin's mean daily return is the mean of all its in-window next-day returns over all windows; case days are UTC calendar days with values summed across coins; the supporting regression is run per case (not per day); fewer than 30 case days is reported as 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1298,
+    "in_regime": 1298,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.375 (below 1), 541 cases (30 needed)",
+    "t_in_idea_direction": 0.37470400727809205,
+    "cases": 541
+  }
+}

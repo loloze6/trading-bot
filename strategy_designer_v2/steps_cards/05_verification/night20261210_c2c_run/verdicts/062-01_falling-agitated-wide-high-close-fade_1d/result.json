@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-bar excess gain of the short position over the coin's drift",
+    "value": -0.0003545719638140362,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.5122729769004276
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and the check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-minus-bottom third of the product, next-day return minus coin mean (Welch t <= -1)",
+    "value": 0.9481619877033722,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with a short position in the regime": 857,
+    "cases": 2514,
+    "top third bars": 838,
+    "bottom third bars": 838
+  },
+  "decided_by": "The t of the mean excess gain lies between -2 and 2 (or could not be computed). No effect (common/verdicts.md): t in the idea's direction -0.512 (below 1), 2514 cases (30 needed).",
+  "reading": "The plan's situation is read as every bar where the raw product (close - low) / 20-day mean range is above 0 (the plan sizes the short continuously by the product, with no cut-off), on the short side; the main measure's mean is the mean over all (coin, bar) cases with its t from the deviations summed per day; thirds are cut by rank over all pooled measured bars; and the plan's 'fewer than 100 distinct days' is applied as a minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2544,
+    "in_regime": 2544,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.512 (below 1), 2514 cases (30 needed)",
+    "t_in_idea_direction": -0.5122729769004276,
+    "cases": 2514
+  }
+}

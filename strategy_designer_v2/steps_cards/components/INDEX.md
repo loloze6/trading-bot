@@ -333,3 +333,6 @@ night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | ClimaxDayA
 night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | FallTimesClimaxAgeComponent | built: FallTimesClimaxAgeComponent {"base_period": 90, "fall_period": 20, "window": 60}
 night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | LargestVolumeRangeMultipleInWindow | built: LargestVolumeTimesRangeRatioInWindowComponent {"bars": "down", "base_period": 90, "window": 20}
 night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | DepthBelowHighPerClimaxSize | built: FallDiscountedByLargestVolumeRangeMultipleComponent {"base_period": 90, "fall_period": 60, "reference": "high", "window": 20}
+night20261210_c2c_run | 123-01_lower-highs-run-weekly-fall_1d | LowerHighStreakLength | built: UpCloseStreakLengthComponent {"side": "down", "source": "high"}
+night20261210_c2c_run | 123-02_lower-highs-count-weekly-fall_1d | LowerHighCountComponent | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "period": 10, "side": "down", "source": "high"}
+night20261210_c2c_run | 123-03_lower-highs-delayed-fall_1d | LowerHighStreakLengthComponent | built: UpCloseStreakLengthComponent {"lag": 1, "max_bars": 30, "side": "down", "source": "high"}

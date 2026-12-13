@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Top-third minus bottom-third mean excess 3-bar return, thirds of |forecast|",
+    "value": -0.017405602996618353,
+    "statistic": {
+      "name": "Welch t",
+      "value": -2.4534777207472
+    },
+    "threshold": "confirm: difference < 0 with Welch t <= -2 (and top-third mean excess < 0); reject: difference > 0 with Welch t >= +2"
+  },
+  "supporting_check": {
+    "name": "top-third mean excess 3-bar return < 0",
+    "value": -0.003260642866241292,
+    "passed": true
+  },
+  "counts": {
+    "cases in the top third": 279,
+    "cases in the bottom third": 279,
+    "cases (non-zero forecast, 3-bar grid)": 837
+  },
+  "decided_by": "The difference (top minus bottom) is negative with Welch t <= -2 and the top third's mean excess return is below 0.",
+  "reading": "Thirds are formed by sorting the pooled grid cases by |forecast| (stable order) and splitting into three near-equal groups; each coin's mean 3-bar return is the mean over all non-overlapping 3-bar grid returns of all its windows; the minimum of 30 cases per third is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2578,
+    "in_regime": 2578,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure -0.01667 on the check half (2022 onward) against -0.01741 on every window",
+    "main": -0.016665100855333098,
+    "statistic": -2.1451769502934623,
+    "counts": {
+      "cases in the top third": 239,
+      "cases in the bottom third": 239,
+      "cases (non-zero forecast, 3-bar grid)": 717
+    }
+  }
+}

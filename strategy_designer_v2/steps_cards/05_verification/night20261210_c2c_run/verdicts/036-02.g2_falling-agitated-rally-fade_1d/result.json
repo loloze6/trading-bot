@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual short gain over 3 bars (forward return minus coin drift, sign flipped), before costs",
+    "value": 0.003123227271976859,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.3702390441198077
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual short gain, larger-|forecast| half minus smaller half",
+    "value": -0.001902352581536787,
+    "passed": false
+  },
+  "counts": {
+    "cases": 185,
+    "distinct days": 98
+  },
+  "decided_by": "Inconclusive: the t of the mean unusual short gain lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.370 (below 1), 185 cases (30 needed).",
+  "reading": "Situation is a positive raw scaled 3-day return with a short forecast; regime cases are bars with regime_trend 'falling' and regime_agitation 'agitated' on each window's 3-bar grid from its first row; the coin's drift is the mean of its non-overlapping 3-bar grid returns over all its windows; the supporting check splits cases into |forecast| strictly above the median versus at or below it (an empty half fails the check); the plan's 'fewer than 30 cases or 20 distinct days' is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1357,
+    "in_regime": 1357,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.370 (below 1), 185 cases (30 needed)",
+    "t_in_idea_direction": 0.3702390441198077,
+    "cases": 185
+  }
+}

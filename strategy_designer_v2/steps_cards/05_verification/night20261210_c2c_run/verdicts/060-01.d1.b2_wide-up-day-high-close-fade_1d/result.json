@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean excess next-bar gain of the short",
+    "value": 0.0013622437419757607,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 0.24055315178639686
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(|forecast|, excess next-day fall) > 0",
+    "value": -0.009547114709442807,
+    "passed": false
+  },
+  "counts": {
+    "active bars (distinct days)": 152,
+    "active bars": 267
+  },
+  "decided_by": "t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.241 (below 1), 152 cases (30 needed).",
+  "reading": "The situation is rebuilt per window as close > prior close and ((high-low)/close) / std(ddof=1) of the last 20 one-bar returns including bar t >= 2, active bars whose situation cannot be computed (first bars of a window) are left out of the agreement; the day-clustered t uses per-day sums of w*(x-mean) over sum(w) with a G/(G-1) correction, and the plan's 'fewer than 30 distinct days' minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 267,
+    "in_regime": 267,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.241 (below 1), 152 cases (30 needed)",
+    "t_in_idea_direction": 0.24055315178639686,
+    "cases": 152
+  }
+}
