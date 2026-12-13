@@ -21,11 +21,11 @@ Standard practice: the **scientific hypothesis** (it says what would prove it wr
 ## The words of this card (each defined once)
 | Word | What it is |
 |---|---|
-| **the portfolio's falls** | its deepest falls, peak to trough, read on the portfolio sized as the judge sizes it (open point 1) |
+| **the portfolio's falls** | its 5 deepest falls, peak to trough, read on the portfolio sized as the judge sizes it; the same falls as the diagnosis set (one definition, one place; one fall alone is one case, P6); the worst is shown beside |
 | **the rest of the time** | every day outside those falls |
 | **points** | percentage points of the account's return, summed over the days read (the judge's frame) |
 | **earns / loses** (during the falls, or the rest of the time) | its points there are above / below zero |
-| **stays out** (during the falls) | it holds no position there, or its points there are about zero (open point 5) |
+| **stays out** (during the falls) | it holds no position there, or its points there are about zero; no number: the position is the hypothesis's aim, and the judge's verdict on the strategy found decides |
 | **the place** | what the portfolio itself does in a box, measured on its records: the portfolio's side only, never the market's |
 | **room** | the place allows the position (the rule by position, below) |
 
@@ -67,33 +67,30 @@ The address is not a category of hypotheses: every hypothesis gives one.
 | `status` | open, supported (room), rejected (no room), needs information (a kind no data provides: an information request), research direction | the list's state |
 
 ## The one check before research: is there room? (a comparison on the portfolio's records, `comparison.md`)
+Each rule is a sign or a comparison, with no number fitted to one portfolio, so it holds for any portfolio; the verdict
+is given by code.
 | Position | There is room when |
 |---|---|
-| **hedge, both ways** | the portfolio loses in that box during its falls: there is a loss to cut |
-| **rise without cost** | the box's coin-days lie little inside the portfolio's falls: a strategy there stays out of them by nature |
-| **rise with cost** | always measured, never refused by itself: what the held strategies earn in that box against their loss in the falls is the bar a new one must beat, written into the research direction |
+| **hedge, both ways** | the portfolio's points in that box during its falls are below zero: there is a loss to cut |
+| **rise without cost** | the box is rarer inside the falls than the rest of the time: its share of the portfolio's coin-days during the falls is below its share of the portfolio's coin-days the rest of the time, so a strategy there stays out of the falls by nature |
+| **rise with cost** | never refused by itself: what the held strategies earn in that box the rest of the time and lose there during the falls is measured and written into the research direction, as the bar a new one must beat |
 - Room: **supported**, followed by its research direction (`direction.md`: theme, box, position).
 - No room: **rejected**; the next hypothesis is taken from another position or another address (the step back).
 - **Not checked by the layer:** whether the market behaviour exists and pays: the research run's steps 5 and 6 (one
   place for each thing). A whole box's market money (what a full position on its side earns there) is no check: an
   idea is a condition inside the box, and a condition can earn where the box's average does not (a conditional mean is
-  not the unconditional one); it may be shown beside the ranking.
+  not the unconditional one).
 
 ## Out of the step (R4)
 Removing, re-weighting or protecting held strategies, and changing a rule of the workflow or of the portfolio creation:
 the operator's matters, with the judge (`change.md`) and the replay (`replay.md`) as tools.
 
-## Open points (doubts; the designer's suggestion; the operator decides)
-| # | Doubt | Suggestion |
-|---|---|---|
-| 1 | Which falls: only the single worst fall sets the size, but one fall is one case | the 5 deepest falls (as the diagnosis set defines them), with the worst shown beside (P6: one case supports nothing) |
-| 2 | One ranking across positions: a hedge removes fall, a rise without cost adds return; today two rules choose a box (the gap, the box chooser) | both converted into the judge's unit, the gain in return at the accepted fall; one ranking; the doubt: rough estimates |
-| 3 | "Rise with cost": rule 4 refuses a strategy related to a held one | allowed, ranked last; its direction carries the bar to beat |
-| 4 | The room thresholds: how much loss is "a loss to cut", how little is "little inside the falls" | a definition that does not come from one portfolio's numbers (e.g. against the box's share of all coin-days); not written yet |
-| 5 | Where "stays out" ends | no number in the definition: the position is the hypothesis's aim; the judge's verdict on the strategy found decides |
-| 6 | Whether reading the room needs AI: with one rule per position, code could give the verdict | try code first at the rebuild; keep AI for writing hypotheses and themes |
-Noted, not a doubt: adding a strategy to a shared box lowers the weights of the strategies there (rule 5); only the
-judge counts it.
+## Limit (measured next, not a decision)
+**Whether room predicts success is not shown yet.** The check is applied first to the 11 research directions of
+2026-12-10 and 2026-12-11 (1 strengthening strategy among them: a weak test), then read on each new campaign's
+directions. The ranking of the directions across the four positions (and "rise with cost" among them) is the ranking's
+matter (`reasoning_cycle.md`, "The research directions, ranked"; topic 72).
+Noted: adding a strategy to a shared box lowers the weights of the strategies there (rule 5); only the judge counts it.
 
 # Read by the code until the rebuild (the frame of 2026-12-10; replaced by the design above when the layer is rebuilt)
 

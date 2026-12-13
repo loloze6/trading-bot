@@ -55,7 +55,9 @@ reopens it. A verdict is never changed by hand; a new test makes a new verdict.
 over its deepest falls in the market state the direction's box names, carried by the sides other than the box's own;
 the largest first.** Written by code from the campaign's diagnosis (since 2026-12-11; before, read by the model, and
 every direction of the third campaign had none). Ties: the oldest hypothesis id. A direction with no box is listed
-after, oldest first, with "size not measured". Why this rule: the portfolio is judged on return per unit of fall; the
+after, oldest first, with "size not measured". **To review (topic 72, the operator's review, section 5):** one ranking across the four
+positions of `hypothesis.md` (the gap above measures the room of a hedge or a both-ways strategy only); "rise with
+cost" ranked last (rule 4 refuses a strategy related to a held one). Why this rule: the portfolio is judged on return per unit of fall; the
 more of its falls a strategy can offset, the more it can strengthen it; a strategy on the side that carries the loss
 falls with it (the night of 2026-12-10).
 
