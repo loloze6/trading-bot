@@ -50,16 +50,37 @@ A hypothesis reopened by its challenge is open again, with the redo its challeng
 `supported` or `rejected` by the expected outcome the result meets; `open` when it meets none, or when the challenge
 reopens it. A verdict is never changed by hand; a new test makes a new verdict.
 
-## The research directions, ranked (one rule)
-**Each research direction is ranked by its gap size (`portfolio_gap.md`): the portfolio's loss in points of return
-over its deepest falls in the market state the direction's box names, carried by the sides other than the box's own;
-the largest first.** Written by code from the campaign's diagnosis (since 2026-12-11; before, read by the model, and
-every direction of the third campaign had none). Ties: the oldest hypothesis id. A direction with no box is listed
-after, oldest first, with "size not measured". **To review (topic 72, the operator's review, section 5):** one ranking across the four
-positions of `hypothesis.md` (the gap above measures the room of a hedge or a both-ways strategy only); "rise with
-cost" ranked last (rule 4 refuses a strategy related to a held one). Why this rule: the portfolio is judged on return per unit of fall; the
-more of its falls a strategy can offset, the more it can strengthen it; a strategy on the side that carries the loss
-falls with it (the night of 2026-12-10).
+## The research directions, ranked (one rule; decided 2026-12-13, the operator's review, section 5; built: not yet)
+**Business question:** several hypotheses have room (`hypothesis.md`); each research run costs about the same; which
+direction should the research run first?
+**The rule: rank by expected gain, drawn from what we know.** The standard way to choose between projects of equal cost
+while learning about them (Thompson sampling): each campaign, every box draws one plausible value of its expected gain;
+the highest draw goes first.
+| Word | What it is | How it is measured |
+|---|---|---|
+| **expected gain** | the chance × what a find adds | in the judge's unit, points of return at the accepted fall |
+| **an idea tried** | an idea of the box with a step 5 verdict | the research's records (every run's verdicts) |
+| **a find** | a tried idea found real (step 5) and paying (step 6) | the same records |
+| **the overall rate** | finds ÷ ideas tried, over every box | the same records |
+| **the chance** | how often the research succeeds in this box | a range from (finds + the overall rate) and (tried − finds + 1 − the overall rate): an untried box has the overall rate, a box tried often has its own; one value drawn per campaign |
+| **what a find adds** | how much a strategy found in this box strengthens the live portfolio | the judge's `add` of each past find of the box on the live portfolio, the smaller of its two gains (all years, from 2022; both must improve); one of them drawn at random; a box with none draws from every box's finds |
+- **Why a draw, not the best guess** (the operator, 2026-12-13: a rule defined once may be challenged later): a box
+  ranked low by its best guess would never be researched again, so its estimate could never be corrected. A box we
+  know little about has a wide range of plausible values and sometimes comes first; a box we know well moves little.
+  Nothing to tune; the more a box is tried, the less it moves.
+- **"Rise with cost" needs no rule of its own:** if the finds of a box usually weaken the portfolio, their measured gain
+  ranks it low by itself. One ranking for the four positions (`hypothesis.md`).
+- **Kept:** every ranking with its inputs (tried, finds, gains) and its draw (the random seed), so it can be reproduced
+  exactly and replayed with one setting changed.
+- **Not here:** the gap (`portfolio_gap.md`) is the room data of a hedge or a both-ways hypothesis (`hypothesis.md`), not
+  a ranking; the box chooser (`direction.md`, `--target-box auto`) is level 1's and unchanged (R4): a run started from a
+  direction uses the direction's box.
+- **Limits:** few finds per box make "what a find adds" uncertain (the draw carries that); the history reflects past
+  briefs, and no standard fix corrects a box judged on poor briefs, except that the draw retries it now and then.
+- **Needs:** the judge's `add` of every past find on the live portfolio (code, about 1 to 2 hours), again when the live
+  portfolio changes.
+**Until the rebuild** the code ranks by the gap size (`portfolio_gap.md`, written by code from the diagnosis), the
+largest first; ties to the oldest id; a direction with no box after, "size not measured".
 
 ## The checklist (the challenge reads every verdict against it)
 | Item | The question |
