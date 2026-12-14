@@ -1,0 +1,65 @@
+## diag
+            n  falling  slot_unknown  fc_nonzero  ppv_notna  ppv_neg  lhv_notna
+coin                                                                           
+ADAUSD    853      192           192           0        192        0        192
+BCHUSD   1341      652           652           0        652        0        652
+BTCUSD   2192      532           532           0        532        0        532
+DOGEUSD   487       92            92           0         92        0         92
+ETHUSD   2070      491           491           0        491        0        491
+FILUSD    122       97            97           0         97        0         97
+LTCUSD   2190      718           718           0        718        0        718
+TRXUSD    365       28            28           0         28        0         28
+XRPUSD   1460      648           648           0        648        0        648
+ZECUSD   1582      629           629           0        629        0        629
+
+## slopes_zex_on_x
+      trend      agit    x      beta         t    n  days
+0   falling       all   ds  0.240309  0.288779  332    90
+1   falling      calm   ds -0.625089 -0.825709  167    62
+2   falling  agitated   ds  1.933094  1.423573   78    27
+3   falling       all  r20 -0.112289 -0.172651  332    90
+4   falling      calm  r20  0.309715  0.535263  167    62
+5   falling  agitated  r20 -0.659078 -0.862345   78    27
+6    rising       all   ds -0.670530 -1.087561  448   133
+7    rising      calm   ds -1.380905 -1.358361  124    67
+8    rising  agitated   ds -0.445334 -0.521860  203    93
+9    rising       all  r20  0.131304  0.942863  448   133
+10   rising      calm  r20  0.971859  1.618479  124    67
+11   rising  agitated  r20  0.283880  1.054289  203    93
+12   choppy       all   ds -0.638527 -1.041283  237   111
+13   choppy      calm   ds -0.615173 -1.002941  105    55
+14   choppy  agitated   ds -0.512002 -0.668260   77    50
+15   choppy       all  r20  0.378192  1.687643  237   111
+16   choppy      calm  r20  0.596215  1.726096  105    55
+17   choppy  agitated  r20  0.541796  2.303412   77    50
+
+## falling_ds_quintiles
+         ds       fwd        ex       zex   n
+q                                            
+0  0.397761  0.009295 -0.026737 -0.122827  67
+1  0.477273  0.006957 -0.016851 -0.064341  66
+2  0.537121  0.009208 -0.017159 -0.037061  66
+3  0.584091  0.000159 -0.021357 -0.101204  66
+4  0.652985  0.018939 -0.000658 -0.018414  67
+
+## falling_r20_quintiles
+        r20       fwd        ex       zex   n
+q                                            
+0 -0.282790  0.039309  0.013281  0.084141  67
+1 -0.154336 -0.014869 -0.037484 -0.130929  66
+2 -0.067563 -0.009516 -0.034607 -0.185134  66
+3  0.024497  0.021255 -0.005061 -0.025971  66
+4  0.188285  0.008088 -0.019217 -0.088035  67
+
+## by_regime
+                       fwd       zex    n
+trend   agit                             
+choppy  agitated  0.033142 -0.004629   86
+        calm      0.007594 -0.102823  123
+        unknown  -0.011044 -0.173195   69
+falling agitated  0.054580  0.162581   90
+        calm      0.012750 -0.070337  201
+        unknown  -0.008348 -0.133034  104
+rising  agitated  0.064269  0.123221  246
+        calm      0.031485  0.025011  151
+        unknown   0.060946  0.027404  155

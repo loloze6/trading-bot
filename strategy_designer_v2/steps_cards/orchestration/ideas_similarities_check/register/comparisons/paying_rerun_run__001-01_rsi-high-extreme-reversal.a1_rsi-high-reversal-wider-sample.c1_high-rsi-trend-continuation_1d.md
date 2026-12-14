@@ -77,12 +77,15 @@
 | 034-01.b1_nearness-to-high-10-days_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.36 | same period | + | +0.0232 % (1.09) |
 | 034-02_rising-break-swings-continues_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.36 | same period | + | +0.0078 % (0.36) |
 | 031-02.b1.b1.b1.d1_small-body-wide-uprun-day_1d | night6_indecision_run | 1d | 1d | 2898 | 0.36 | same period | + | +0.0211 % (0.99) |
+| 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.35 | same period | + | +0.0439 % (2.06) |
 | 058-03.b1_calm-rise-continuation-all-coins_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.34 | same period | + | +0.0336 % (1.56) |
+| 127-03.e1_stretched-rise-volume-burst-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.34 | same period | + | +0.0411 % (1.90) |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 1d | 2898 | 0.34 | same period | + | +0.0148 % (0.68) |
 | 034-01_rising-nearness-to-high-rises_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.33 | same period | + | +0.0159 % (0.73) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.32 | same period | + | +0.0462 % (2.11) |
 | 058-03.e1_calm-rise-stretch-ten-days_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.32 | same period | + | +0.0461 % (2.10) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.31 | same period | + | +0.0161 % (0.73) |
+| 122-01_heavy-volume-up-day-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.31 | same period | + | +0.0495 % (2.25) |
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 1d | 2898 | 0.31 | same period | + | +0.0483 % (2.18) |
 | 006-04_upside-squeeze-break-continuation.g1_volume-surge-precedes-rise_1d | night_006_run | 1d | 1d | 2898 | 0.31 | same period | + | +0.0450 % (2.03) |
 | 013-03_breakout-above-high-continues.g1_near-30-day-high-continuation_1d | night_013_run | 1d | 1d | 2898 | 0.30 | same period | + | +0.0657 % (2.96) |
@@ -115,6 +118,7 @@
 | 034-01.d1_wide-range-low-close-rebound_1d | night7_steadydecline_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0543 % (2.19) |
 | 031-01.g1_weekly-gains-carry-into-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0508 % (2.05) |
 | 045-01_rising-market-late-week-gain_1d | replay_night7_panic_run | 1d | 1d | 2898 | 0.12 | same period | + | +0.0528 % (2.12) |
+| 122-03.e3_calm-uptrend-volume-surge-continues_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.12 | same period | + | +0.0650 % (2.61) |
 | 021-02_below-falling-cloud-continues-down.b1_slow-cloud-fall-continues.b1_slow-cloud-fall-more-coins_1d | night3_ichimoku_run | 1d | 1d | 2898 | 0.11 | same period | - | +0.0816 % (3.26) |
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.11 | same period | + | +0.0649 % (2.51) |
 | 031-01.g1.g1.d1_midweek-gain-lifts-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.11 | same period | + | +0.0504 % (2.01) |
@@ -136,6 +140,8 @@
 | 011-01_weekend-rise-reverses-monday.g1_volatile-day-selloffs-bounce-next_1d | night_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0685 % (2.62) |
 | 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d | brief_absorption_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0659 % (2.52) |
 | 031-03.g1.b1.d2.e2.g1.d1_xmr-next-day-fall-rebound_1d | night6_longreversal_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0656 % (2.50) |
+| 036-01.g1.b1_scaled-fall-rebound-more-coins_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0716 % (2.73) |
+| 122-02.d1_concentrated-fall-of-real-size_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.02 | same period | + | +0.0718 % (2.73) |
 | 026-03_weekend-reversal-exceeds-weekday.b1_midweek-moves-continue-into-weekend_1h | night4_weekend_run | 1h | 1d | 2898 | 0.02 | same period | + | +0.0746 % (2.84) |
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.02 | same period | + | +0.0692 % (2.63) |
 | 029-03_close-below-breakout-bar-low.d1_failed-breakout-after-small-run-up_1d | short_1d_run | 1d | 1d | 2898 | 0.02 | same period | - | +0.0822 % (3.12) |

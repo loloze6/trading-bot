@@ -1,0 +1,18 @@
+{
+ "id": "H014",
+ "parent": null,
+ "statement": "The portfolio lacks a calendar-timed short in calm choppy markets that holds only in the hours and weekdays when such ranges drift down; adding it would raise the return the rest of the time by more than it adds to the falls, against a bar of +4.32 points outside the falls and +0.81 in them.",
+ "position": "rise with cost",
+ "box": "choppy calm, short",
+ "behaviour": "In quiet ranges, flows that repeat by the clock can leave a small, regular downward drift at given hours or days, for example selling ahead of weekends or at session closes. Money is there because these flows do not depend on price. It is wrong if hour-of-day and day-of-week returns in calm chop are not reliably below zero across years.",
+ "information": "price + calendar",
+ "if_true": "With the strategy, its points in choppy calm short the rest of the time outweigh what it adds to the falls, and the portfolio's return at the accepted fall is higher than without it.",
+ "if_false": "What it adds to the falls outweighs its points the rest of the time, and the portfolio's return at the accepted fall is not higher than without it.",
+ "rests_on": [
+  "falls_by_box: outside choppy calm short +4.319",
+  "the_portfolio_gap: choppy calm short +0.81",
+  "loss_days_by_box: gain day choppy calm short +9.133, loss day -4.004"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

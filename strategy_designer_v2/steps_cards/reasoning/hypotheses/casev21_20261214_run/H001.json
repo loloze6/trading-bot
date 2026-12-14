@@ -1,0 +1,19 @@
+{
+ "id": "H001",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that buys the lower edge of quiet sideways ranges and sells into the middle of the range; it would earn in the ranges of the rest of the time and in the range days inside the falls, which raises the return at the accepted fall.",
+ "position": "both ways",
+ "box": "choppy calm, long",
+ "behaviour": "In quiet sideways markets, price swings between levels that buyers and sellers defend, and dips toward the lower edge tend to come back toward the middle. The money is paid by sellers who sell into dull markets and by traders whose stops are clustered under recent lows. It is proved wrong if buys made after a move to the lower part of a quiet range do no better over the next days than random buys in the same state, or if the range breaks down more often than it holds.",
+ "information": "price + volume",
+ "if_true": "the portfolio's points in choppy calm, long, summed over its 5 deepest falls, are below zero, so there is a loss to cut",
+ "if_false": "those points summed over the 5 deepest falls are zero or above",
+ "rests_on": [
+  "falls_by_box: choppy calm, long fall 1 -5.893, fall 2 -6.076, fall 5 -4.799",
+  "the_portfolio_gap: choppy calm long -16.77 over 3 of 5 falls",
+  "loss_days_by_box: choppy calm, long loss days -131.7",
+  "falls_by_box: outside choppy calm, long +65.04"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

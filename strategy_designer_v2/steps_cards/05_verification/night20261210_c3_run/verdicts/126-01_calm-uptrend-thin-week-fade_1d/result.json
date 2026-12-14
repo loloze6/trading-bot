@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "position-weighted excess 2-bar return, -(forecast/10) x (r2 - coin mean r2)",
+    "value": -0.0019156613151154011,
+    "statistic": {
+      "name": "t of the mean, cases on the same day summed (day-clustered)",
+      "value": -0.6697534044807604
+    },
+    "threshold": "confirm: day-clustered t >= 2 with correlation < 0; reject: t <= -2; at least 30 distinct case days"
+  },
+  "supporting_check": {
+    "name": "Pearson correlation of |forecast| with coin excess 2-bar return",
+    "value": -0.0028619413081334725,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 528,
+    "cases": 1129
+  },
+  "decided_by": "The main measure's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -0.670 (below 1), 528 cases (30 needed).",
+  "reading": "The coin's mean 2-day return is taken on the same non-overlapping 2-bar grid of all its windows, the correlation is Pearson's, the day-clustered standard error uses a G/(G-1) small-sample factor, and the plan's fewer-than-30-case-days rule is reported as not observable as the workflow requires.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2314,
+    "in_regime": 2314,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.670 (below 1), 528 cases (30 needed)",
+    "t_in_idea_direction": -0.6697534044807604,
+    "cases": 528
+  }
+}

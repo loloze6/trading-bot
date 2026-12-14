@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return on forecast (regime grid cases)",
+    "value": 0.0024693219617205305,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 4.6282655946295375
+    },
+    "threshold": "slope > 0 with t >= 2 confirms (with supporting check); slope < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "regime-day book Sharpe minus holding Sharpe, before costs",
+    "value": 0.49931137042314655,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 251,
+    "regime grid cases": 538
+  },
+  "decided_by": "The slope is positive with t >= 2 and the supporting check passes.",
+  "reading": "The regression pools all regime grid cases of all coins (forecast 0 included), the excess is over the coin's mean 5-bar return on the non-overlapping grid of all its windows, regime bars are regime_trend == 'falling' and regime_agitation == 'agitated', the supporting check's book is the position held x the coin's next-close return (before costs) on regime coin-days, and the plan's 100-case minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1359,
+    "in_regime": 1359,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002699 on the check half (2022 onward) against +0.002469 on every window",
+    "main": 0.0026986255999049157,
+    "statistic": 4.730372194220378,
+    "counts": {
+      "grid cases with a forecast above 0": 218,
+      "regime grid cases": 459
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 2-day excess return over coin mean, per case day",
+    "value": 0.013967223649366837,
+    "statistic": {
+      "name": "t of the mean over case days",
+      "value": 2.504340742800741
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 30 case days"
+  },
+  "supporting_check": {
+    "name": "slope of short excess 2-day return on |forecast|",
+    "value": 0.0004947807922081132,
+    "passed": true
+  },
+  "counts": {
+    "independent case days": 308,
+    "cases": 510
+  },
+  "decided_by": "Mean short-direction excess 2-day return above 0 with t >= 2 and a positive slope on forecast size.",
+  "reading": "Detector components rebuilt from prices inside each window (day return, close location (close-low)/(high-low), volume over the mean of the 20 prior bars), active bars whose values cannot be computed (window start) left out of the agreement; cases are grid bars with forecast < 0, the coin mean is over all its grid 2-bar returns, the slope is the least-squares slope of per-case excess on |forecast|, and the plan's 30 case days minimum is treated as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1078,
+    "in_regime": 1078,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.009892 on the check half (2022 onward) against +0.01397 on every window",
+    "main": 0.009891514934728023,
+    "statistic": 1.4142909449619845,
+    "counts": {
+      "independent case days": 162,
+      "cases": 295
+    }
+  }
+}

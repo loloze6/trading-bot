@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of next-day excess return on forecast (forecast > 0 bars, clustered by day)",
+    "value": -0.2138301782202229,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": -0.2138301782202229
+    },
+    "threshold": "slope t >= 2 with positive mean excess confirms; slope t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return over coin mean on forecast > 0 bars",
+    "value": 0.0008937539240780383,
+    "passed": true
+  },
+  "counts": {
+    "forecast > 0 bars": 647,
+    "distinct days": 340
+  },
+  "decided_by": "Inconclusive: the slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.214 (below 1), 340 cases (30 needed).",
+  "reading": "The down-close streak (a regime-detector component, not recorded) is recomputed from closes as strictly lower closes on bar t and t-1 inside each window, with each window's first two bars left out of the agreement; the regression uses every forecast > 0 bar with a next close in its window, without filtering on the regime columns, with day-clustered errors (CR1 small-sample correction), and the minimum counts are taken on those bars.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 657,
+    "in_regime": 657,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.214 (below 1), 340 cases (30 needed)",
+    "t_in_idea_direction": -0.2138301782202229,
+    "cases": 340
+  }
+}

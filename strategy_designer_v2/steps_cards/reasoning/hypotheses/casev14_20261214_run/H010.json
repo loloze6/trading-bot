@@ -1,0 +1,21 @@
+{
+ "id": "H010",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that buys capitulation bounces in agitated falling coins; the bounces earn well the rest of the time, and it helps if those earnings exceed what failed bounces cost during the falls.",
+ "position": "rise with cost",
+ "box": "falling agitated, long",
+ "behaviour": "After a violent, high-volume washout, sellers are exhausted and price snaps back sharply for a few days. Money is there because forced sellers sell at any price. In real bear phases the bounces fail and the decline resumes; the strategy is wrong if washouts in agitated declines are followed by further losses as often as by rebounds.",
+ "information": "price + volume (derivatives such as liquidations would mark the washout directly; the workflow does not read them today)",
+ "if_true": "The room check measures what the held strategies earn in falling agitated, long the rest of the time and lose there during the falls, and writes both into the direction as the bar to beat.",
+ "if_false": "The measure cannot be taken: the held strategies have no positions in falling agitated, long, so there is no bar to write.",
+ "rests_on": [
+  "falls_by_box: outside falling agitated, long 21.51",
+  "falls_by_box: fall 1 falling agitated, long -0.4864",
+  "loss_days_by_box: gain day falling agitated, long 69.68"
+ ],
+ "source": "diagnosis",
+ "status": "needs information",
+ "information_request": [
+  "derivatives"
+ ]
+}

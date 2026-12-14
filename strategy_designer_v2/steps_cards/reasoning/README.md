@@ -16,6 +16,20 @@ the cheapest one that separates them (a comparison), reads the verdict, challeng
 supported hypothesis ends in a research direction, a rejected one sends it to another aspect. It changes nothing that
 trades. Its directions are launched by hand (`run_brief --theme ... --target-box ...`); the research loop does not read them by itself (topic 72).
 
+## The layer in four steps (the operator's design, 2026-12-13; built 2026-12-13, branch `reasoning_layer_v2`)
+| Step | Folder | What it does | AI |
+|---|---|---|---|
+| 1. Diagnosis | `diagnosis/` (`helper/facts.py`: the facts alone, the same functions as `diagnose.py`) | the 16 comparisons of the diagnosis set: the facts | no |
+| 2. Hypotheses | `hypotheses/` | strategies the portfolio lacks, each with a position and an address (`../common/hypothesis.md`, decided part); a step back writes others for the rejected | one call |
+| 3. Room | `room/` | keeps the hypotheses whose position has room in their box, every verdict with its numbers | no |
+| 4. Rank | `rank/` | expected gain = the chance × what a find adds, drawn (Thompson), seed kept (`../common/reasoning_cycle.md`) | no |
+| the chain | `directions/` | 1 → 2 → 3 (→ 2 step back, bounded by turns and USD) → 4; writes the ranked research directions (theme, box, position, bar, `run_brief` command) | no |
+```
+python3 reasoning/directions/helper/directions.py --campaign C --python VENV [--budget USD] [--turns N] [--seed S]
+```
+The steps `plan_test/`, `read_test/`, `challenge/` and `cycle/` below belong to the earlier design (2026-12-10); they
+stay until the operator's clean-up list.
+
 The notions are defined once, in `../common/`: `hypothesis.md` (A), `comparison.md` (B), `change.md` (C),
 `reasoning_cycle.md` (D), `information.md` (E), `replay.md` (F), `trading_principles.md`. The live portfolio's arithmetic is one module,
 `../common/portfolio_book.py`.

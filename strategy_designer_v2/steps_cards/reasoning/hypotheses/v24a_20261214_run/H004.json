@@ -1,0 +1,19 @@
+{
+ "id": "H004",
+ "parent": null,
+ "statement": "The portfolio lacks a short that fades overstretched spikes on high volume inside calm rising markets; adding it would raise the return the rest of the time by more than it adds to the falls, against a bar of -1.46 points earned outside the falls by the held shorts.",
+ "position": "rise with cost",
+ "box": "rising calm, short",
+ "behaviour": "In calm uptrends, a sudden spike well above the steady trend on unusually high volume tends to pull back to the trend, because late buyers chase and then leave. Money is there for whoever sells to them. The held shorts in this box lose the rest of the time (-1.46) and are near zero in the falls. It is wrong if such spikes start new legs up more often than they pull back.",
+ "information": "price + volume",
+ "if_true": "With the strategy, its points in rising calm short the rest of the time outweigh what it adds to the falls, and the portfolio's return at the accepted fall is higher than without it.",
+ "if_false": "What it adds to the falls outweighs its points the rest of the time, and the portfolio's return at the accepted fall is not higher than without it.",
+ "rests_on": [
+  "falls_by_box: outside rising calm short -1.457",
+  "falls_by_box: rising calm short fall 4 +0.3532",
+  "gap_by_coin_regime_and_side: rising calm short -0.01116 against holding -0.3863",
+  "loss_days_by_box: gain day rising calm short -2.557"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

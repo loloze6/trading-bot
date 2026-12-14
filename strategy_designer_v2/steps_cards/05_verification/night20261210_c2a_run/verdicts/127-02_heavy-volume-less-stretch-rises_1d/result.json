@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-day return on forecast (same-day cases averaged)",
+    "value": -0.00132867899626684,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.9003321452321981
+    },
+    "threshold": "confirm: t >= 2 with supporting check passed and >= 100 cases; reject: t <= -2 with >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 5-day return > 0",
+    "value": 0.011287651786950697,
+    "passed": true
+  },
+  "counts": {
+    "cases": 719,
+    "days": 336,
+    "active bars checked": 2733
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.900 (below 1), 719 cases (30 needed).",
+  "reading": "Situation recomputed from prices as volume over the mean of the 30 prior bars of the same window (the detector's vr is not recorded), active bars without 30 prior bars in the window left out of the check; 'cases' are the coin grid bars (positions 0, 5, 10, ... of each window) with forecast above 0 and a full 5-bar return in the window, the coin's mean is over all its grid bars in all windows, the slope's t is the OLS t on the day-averaged cases, and the supporting check weights each case by its forecast.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 3704,
+    "in_regime": 3704,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.900 (below 1), 719 cases (30 needed)",
+    "t_in_idea_direction": -0.9003321452321981,
+    "cases": 719
+  }
+}

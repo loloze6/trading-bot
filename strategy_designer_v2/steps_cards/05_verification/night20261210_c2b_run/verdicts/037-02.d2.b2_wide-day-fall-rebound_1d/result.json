@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (day-clustered)",
+    "value": 0.00012586387709800985,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 0.4631601511132409
+    },
+    "threshold": "slope t >= 2 confirms (with positive weighted mean); slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean next-day excess return",
+    "value": 0.003430543242463475,
+    "passed": true
+  },
+  "counts": {
+    "case bars": 1379,
+    "distinct days": 627
+  },
+  "decided_by": "Inconclusive rule met: the slope's t (0.46) is between -2 and 2 and the weighted mean's t is above -2. No effect (common/verdicts.md): t in the idea's direction +0.463 (below 1), 1379 cases (30 needed).",
+  "reading": "Situation = raw component > 0 (a down day) with forecast > 0; case bars = forecast > 0 with regime_trend 'falling' and regime_agitation 'agitated' and a next-day close in the same window; excess = next-day return minus the coin's mean 1-day return over all its windows; slope t uses CR1 day-clustered OLS SEs, and the weighted mean's t uses day-summed weighted deviations with a G/(G-1) correction; the plan's 'fewer cases -> inconclusive' is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.463 (below 1), 1379 cases (30 needed)",
+    "t_in_idea_direction": 0.4631601511132409,
+    "cases": 1379
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual 10-bar move (return minus coin's normal 10-bar drift, short side)",
+    "value": -0.016670539337149216,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -0.8642986706067703
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and nearer-minus-farther > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "nearer-half minus farther-half mean unusual move (split at median gap)",
+    "value": -0.004750046048980586,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 97,
+    "days": 70
+  },
+  "decided_by": "The t of the mean short-side unusual move lies between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction -0.864 (below 1), 97 cases (30 needed).",
+  "reading": "The situation checked is the plan's near-high rule only (gap >= -1 swing, short side), from the recorded gap or recomputed from closes where missing; a case is the first short bet (a rise of the short forecast of at least 2 points) in each 10-bar grid cell with a full 10-bar return in its window; the minimum of 30 independent cases counts these cases; the day-pooled t uses per-day summed deviations with a D/(D-1) correction; the nearer half is the cases with gap at or above the median gap, the farther half those below.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 503,
+    "in_regime": 503,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.864 (below 1), 97 cases (30 needed)",
+    "t_in_idea_direction": -0.8642986706067703,
+    "cases": 97
+  }
+}

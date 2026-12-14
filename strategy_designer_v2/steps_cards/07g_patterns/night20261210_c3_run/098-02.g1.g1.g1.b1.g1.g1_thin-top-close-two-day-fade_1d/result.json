@@ -1,0 +1,54 @@
+{
+  "line": "7.g",
+  "backtest": "098-02.g1.g1.g1.b1.g1.g1_thin-top-close-two-day-fade_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4313925,
+  "findings": {
+    "F1": "On all rising calm coin-days, a combined quietness score (light volume and narrow range, each against its prior 20 days) ranks the next moves inversely: Spearman r \u22120.099 (p 0.001, n 1203) over 1 day and r \u22120.108 (p 0.009, n 597) over 2 days on the non-overlapping grid.",
+    "F2": "By quietness quintile, the 2-day unusual move runs from +1.82 % (t by day 2.32) on the loudest fifth through +0.15 %, \u22120.25 % and \u22120.54 % to \u22120.85 % (t \u22121.50) on the quietest fifth. The 1-day move runs from +1.05 % (t 2.61) to \u22120.49 % (t \u22121.81), so most of the gradient comes from the loud end.",
+    "F3": "Volume alone, with no close-location condition, carries the same gradient. The lightest fifth of days gives \u22120.70 % over 1 day (t \u22122.52) and \u22121.25 % over 2 days (t \u22122.06). The heaviest fifth gives +0.98 % (t 2.44) and +1.42 % (t 1.94). Rank correlation of the 5-day volume ratio with the next 2 days: r +0.094 (p 0.023).",
+    "F4": "Close location is not graded at its top, which is why the tested idea's \u2265 0.9 gate added nothing. The 2-day unusual move is \u22121.68 % (t \u22122.82) for closes around 0.77 of the range, but only \u22120.96 % (t \u22121.55) for closes around 0.93. The tested book's cases moved +0.38 % (t 0.82, 166 days), its total move was 0.3 times the cost of a trade, and its Sharpe was \u22120.80.",
+    "F5": "The quietest third of days is followed by a lower 2-day move than the rest on 6 of 8 coins (ETH \u22121.05 % vs +1.19 %, TRX \u22123.21 % vs +1.12 %, XRP \u22120.64 % vs +0.83 %; BTC and BCH go the other way). By year it is lower in 2017 and 2021, about equal in 2019 and 2020, and higher in 2016, so the pattern is spread but uneven.",
+    "F6": "The quietest fifth's 2-day give-back (\u22120.85 % unusual) is about three times the 0.29 % cost of a trade, unlike the tested idea's +0.08 % total move. Its own t is under 2, so the size is suggestive, not established."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, a quiet day, one whose volume is light against its past 20 days and whose high-low range is narrow against its past 20 days, is followed by a fall over the next two days. The fall is larger the lighter the volume and the narrower the range, the two together.",
+      "consequence": "In a calm uptrend, a trader would short a coin in proportion to how quiet its last day was and close the short after two days, rather than waiting for a top-of-range close.",
+      "name": "calm uptrend quiet day fade",
+      "from": "F1, F2, F3, F5, F6",
+      "side": "short",
+      "regime": "rising calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, the lighter a day's volume against the coin's average volume of the past 20 days, the larger the coin's fall over the next day, whatever the day's close location.",
+      "consequence": "In a calm uptrend, a trader would scale a one-day short on how thin the last day's volume was and drop the close-at-the-high condition that added nothing.",
+      "name": "calm uptrend thin volume fade",
+      "from": "F3, F4, F1",
+      "side": "short",
+      "regime": "rising calm",
+      "theme": "discovery",
+      "refs": [
+        "F3",
+        "F4",
+        "F1"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "098-02.g1.g1.g1.b1.g1.g1.g1_calm-uptrend-quiet-day-fade",
+    "098-02.g1.g1.g1.b1.g1.g1.g2_calm-uptrend-thin-volume-fade"
+  ],
+  "no_ideas": null
+}

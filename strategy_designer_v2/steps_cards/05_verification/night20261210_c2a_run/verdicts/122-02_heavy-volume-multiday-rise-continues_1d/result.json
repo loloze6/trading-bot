@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar return on forecast (situation cases, 5-bar grid)",
+    "value": 0.001030162520421187,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.9727920253146556
+    },
+    "threshold": "slope t >= 2 with supporting check to confirm; slope t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of cases with forecast > 0",
+    "value": 0.024166671859848686,
+    "passed": true
+  },
+  "counts": {
+    "situation cases on the grid": 1041,
+    "cases with forecast > 0": 475
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.973 (below 1), 475 cases (30 needed).",
+  "reading": "Situation check: the situation is close[t] > close[t-5] inside the window with the raw log 5-vs-30 volume ratio above 0 on the long side, active bars whose close 5 bars earlier is not in the window are left out; criterion: grid cases at positions 0,5,10,... of each window need close[t-5] in the same window, the coin's mean 5-bar return is the mean of its non-overlapping grid 5-bar returns over all its windows, the slope t is the OLS t of excess return on forecast, and the plan's minimum counts, when unmet, give 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 2515,
+    "in_regime": 2515,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.973 (below 1), 475 cases (30 needed)",
+    "t_in_idea_direction": 0.9727920253146556,
+    "cases": 475
+  }
+}

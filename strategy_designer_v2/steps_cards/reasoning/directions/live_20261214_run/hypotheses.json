@@ -1,0 +1,454 @@
+{
+ "hypotheses": [
+  {
+   "id": "H001",
+   "parent": null,
+   "statement": "The portfolio lacks a rising-calm long that enters on pullbacks inside a quiet uptrend instead of holding at extensions; it would earn both the rest of the time and in the short sharp shakeouts that make up the falls, because it buys the flush that the held trend longs suffer, so it adds return and cuts the fall that sets the size.",
+   "position": "both ways",
+   "box": "rising calm, long",
+   "behaviour": "In a coin rising quietly, short sharp drops (a few days) often shake out late buyers and are then bought back as the uptrend resumes. Money is there because forced sellers and stopped-out holders sell below value and patient buyers are paid to take the other side. This is proven wrong if, after a pullback in a quiet uptrend, the price goes on falling more often than it recovers over the next days, so a buy on the pullback loses on average.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in rising calm long are higher than without it in at least 3 of the 5 falls and higher the rest of the time, and the yearly return at the accepted fall is higher over all years and from 2022.",
+   "if_false": "With it, the portfolio's points in rising calm long are not higher in at least 3 of the 5 falls, or the yearly return at the accepted fall is not higher over all years and from 2022.",
+   "rests_on": [
+    "falls_by_box: rising calm, long fall 3 -7.085, fall 4 -6.504, fall 5 -4.517, fall 1 -4.469",
+    "falls_by_box: outside rising calm, long +100.5",
+    "the_portfolio_gap: rising calm 24.11 points lost, 5 of 5 falls",
+    "falls_by_strategy: fall 4 018-05.b1 0.2906 of losses, 001-01.a1.c1 0.2086"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H002",
+   "parent": null,
+   "statement": "The portfolio lacks a rising-calm long that captures more of each quiet uptrend's move before it exits; it would raise the return at the accepted fall if it earns more in the rest of the time than the held longs there (+100.55 points), and loses less than they do in the falls (-22.63 points).",
+   "position": "rise with cost",
+   "box": "rising calm, long",
+   "behaviour": "Quiet uptrends in crypto tend to persist, because news and buyers arrive slowly and late buyers keep pushing the price up. The held trend longs give back more of the move at the exit than a random entry would. A long that holds the trend longer and exits only when the quiet rise breaks would keep more of it. This is proven wrong if, in quiet uptrends, the part of the move that comes after the usual exit is on average zero or negative.",
+   "information": "price",
+   "if_true": "With it, the portfolio's points in rising calm long the rest of the time rise by more than its points in that box fall during the 5 falls, and the yearly return at the accepted fall is higher over all years and from 2022.",
+   "if_false": "With it, what it adds the rest of the time in rising calm long is smaller than what it adds to the losses in the falls, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside rising calm, long +100.5",
+    "the_portfolio_gap: rising calm long -22.63",
+    "trades_vs_random_kept: up 001-01.a1.c1 long 0.3747 against random 0.4928",
+    "gap_by_coin_regime_and_side: rising calm long 1.138 against holding 21.21"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H003",
+   "parent": null,
+   "statement": "The portfolio lacks a rising-calm long that only acts after a sudden capitulation flush and holds for the snap-back; it would stay flat almost all the time but earn in the few-day shakeouts that cost the portfolio in all 5 falls, so it cuts the fall that sets the size at small cost.",
+   "position": "hedge",
+   "box": "rising calm, long",
+   "behaviour": "When a coin in a quiet uptrend suddenly drops hard on a burst of volume, the drop is often forced selling, not a change of trend, and part of it comes back within days. Money is there because whoever must sell now pays whoever can wait. This is proven wrong if, after such flushes in quiet uptrends, the following days on average fall further instead of recovering part of the drop.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in rising calm long are higher in at least 3 of the 5 falls, its worst fall is shallower, and the yearly return at the accepted fall is higher over all years and from 2022, even though it adds little the rest of the time.",
+   "if_false": "With it, the portfolio's points in rising calm long are not higher in at least 3 of the 5 falls, or the shallower fall does not outweigh its cost the rest of the time, so the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: rising calm, long negative in 5 of 5 falls (fall 3 -7.085, fall 4 -6.504)",
+    "falls_by_strategy: falls 3, 4, 5 last 7, 6 and 2 days",
+    "falls_by_coin: fall 3 BTC 0.6034 of losses",
+    "loss_days_by_box: rising calm, long -97.36 on days of loss"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H004",
+   "parent": null,
+   "statement": "The portfolio lacks a rising-calm short that fades exhausted spikes inside quiet uptrends; it would raise the return at the accepted fall if it earns the rest of the time where the held shorts lose (-1.49 points), more than anything it loses in the falls.",
+   "position": "rise with cost",
+   "box": "rising calm, short",
+   "behaviour": "In quiet uptrends, a sudden stretch far above the recent path, without volume to back it, often gives part of the rise back over the next days, as short-term buyers take profit. This is proven wrong if, after such stretched closes in quiet uptrends, the price on average keeps rising.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in rising calm short the rest of the time rise above the held -1.49, by more than it adds to the losses in the falls, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points in rising calm short the rest of the time do not exceed what it adds to the losses in the falls, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside rising calm, short -1.494",
+    "loss_days_by_box: gain day rising calm, short -2.214",
+    "gap_by_coin_regime_and_side: rising calm short -0.01254 against holding -0.3863"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H005",
+   "parent": null,
+   "statement": "The portfolio lacks a long that rides strong agitated uptrends after a burst of volume; the box is rare in the falls (0 in falls 2 to 4, 0.0052 in fall 1 against 0.1240 the rest of the time), so any return it earns is added at almost no cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "rising agitated, long",
+   "behaviour": "When a coin breaks up on high volume and wide ranges, the news or demand behind it often keeps arriving for days, and the trend carries on. Money is there because new buyers chase the move. This is proven wrong if, after such volume-led breakouts in agitated uptrends, the following days on average give the move back.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in rising agitated long the rest of the time are higher, its points in the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher over all years and from 2022.",
+   "if_false": "With it, its points in rising agitated long the rest of the time are not higher, or its losses in the falls grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside rising agitated, long +88.57",
+    "gap_by_coin_regime_and_side: rising agitated long 1.287 against holding 5.073",
+    "market_strategies: up windows 14 of 15 strategies below holding"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H006",
+   "parent": null,
+   "statement": "The portfolio lacks a rising-agitated long that keeps more of strong uptrends; it would raise the return at the accepted fall if it earns more the rest of the time than the held longs there (+88.57 points) and loses less in the falls than their -4.16 points.",
+   "position": "rise with cost",
+   "box": "rising agitated, long",
+   "behaviour": "Agitated uptrends move fast and far; the portfolio keeps only a small part of what holding earns there. A long that stays in until the agitated rise breaks would collect more of it. This is proven wrong if, in agitated uptrends, the later part of the move is on average zero or negative after costs.",
+   "information": "price",
+   "if_true": "With it, its points in rising agitated long the rest of the time rise by more than its points in that box fall during the 5 falls, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside rising agitated, long +88.57",
+    "the_portfolio_gap: rising agitated long -4.16",
+    "falls_by_box: fall 5 rising agitated, long -4.08",
+    "gap_by_coin_regime_and_side: rising agitated long 1.287 against holding 5.073"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H007",
+   "parent": null,
+   "statement": "The portfolio lacks a short that fades blow-off tops in agitated uptrends; the box is almost absent from the falls (0.0018 in fall 1 and 0 in falls 2 to 5, against 0.0564 the rest of the time), so any return it earns adds to the yearly return at no cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "rising agitated, short",
+   "behaviour": "After a near-vertical rise on climax volume and long upper wicks, the last buyers are exhausted and the price often drops sharply over the next days. Money is there because overstretched buyers are forced out. This is proven wrong if, after such climax days, the price on average keeps rising over the next days.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in rising agitated short the rest of the time turn above the held -3.51, its points in the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points in rising agitated short the rest of the time are not higher, or the falls' losses grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside rising agitated, short -3.513",
+    "loss_days_by_box: gain day rising agitated, short -4.922",
+    "gap_by_coin_regime_and_side: rising agitated short -0.0353 against holding -0.7301"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H008",
+   "parent": null,
+   "statement": "The portfolio lacks a rising-agitated short that earns on the sharp pullbacks after spikes; it would raise the return at the accepted fall if it earns the rest of the time, above the held shorts' -3.51 points, more than it adds to the losses in the falls.",
+   "position": "rise with cost",
+   "box": "rising agitated, short",
+   "behaviour": "Agitated uptrends are interrupted by fast pullbacks when leveraged buyers are flushed out; a short timed on failed new highs with fading volume would capture them. This is proven wrong if failed new highs in agitated uptrends are on average followed by further rises.",
+   "information": "price + volume",
+   "if_true": "With it, its points in rising agitated short the rest of the time are above zero by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time do not exceed what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside rising agitated, short -3.513",
+    "falls_by_box: fall 1 rising agitated, short +0.03542",
+    "loss_days_by_box: loss day rising agitated, short +1.444"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H009",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-calm long that buys failed breakdowns back into a quiet range; it would earn the rest of the time and during the falls, when range breaks hit the held longs, so it adds return and cuts the fall that sets the size.",
+   "position": "both ways",
+   "box": "choppy calm, long",
+   "behaviour": "In a quiet sideways coin, breaks below the range often fail: stops are run, then buyers take the price back inside. Money is there because stop-loss selling below the range is forced and is bought back. This is proven wrong if closes back inside the range after a break below are on average followed by further falls.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in choppy calm long are higher in at least 3 of the 5 falls and higher the rest of the time, and the yearly return at the accepted fall is higher over all years and from 2022.",
+   "if_false": "With it, its points in choppy calm long are not higher in at least 3 of the 5 falls, or the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: choppy calm, long fall 1 -6.302, fall 2 -6.044, fall 3 -5.227",
+    "falls_by_box: outside choppy calm, long +65.56",
+    "the_portfolio_gap: choppy calm 17.52 points, 3 of 5 falls",
+    "loss_days_by_box: loss day choppy calm, long -136.2"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H010",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-calm long that buys the lower edge of quiet ranges and sells the upper edge; it would raise the return at the accepted fall if it earns more the rest of the time than the held longs there (+65.56 points) and loses less in the falls than their -17.57 points.",
+   "position": "rise with cost",
+   "box": "choppy calm, long",
+   "behaviour": "Quiet ranges are held by buyers at the low and sellers at the high, so the price swings between them. A long at the floor with an exit near the top collects that swing. This is proven wrong if buys near the lower edge of quiet ranges do not on average reach the middle before breaking down.",
+   "information": "price + volume",
+   "if_true": "With it, its points in choppy calm long the rest of the time rise by more than its points in that box fall during the 5 falls, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy calm, long +65.56",
+    "the_portfolio_gap: choppy calm long -17.57",
+    "gap_by_coin_regime_and_side: choppy calm long 0.5872 against holding -0.3685"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H011",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-calm long that fires only on a panic down day with extreme volume in a quiet range and holds a few days; it would be flat most of the time but earn during the falls, where this box lost in 3 of 5, so it cuts the fall that sets the size.",
+   "position": "hedge",
+   "box": "choppy calm, long",
+   "behaviour": "A coin that has been quiet and sideways rarely has reason for a sudden huge drop. When it happens on extreme volume, it is usually a cascade of forced selling that partly reverts once the selling ends. This is proven wrong if such panic days in quiet ranges are on average followed by further falls over the next days.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in choppy calm long are higher in at least 3 of the 5 falls, the worst fall is shallower, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points in choppy calm long are not higher in at least 3 of the 5 falls, or the cut in the fall does not outweigh its cost the rest of the time.",
+   "rests_on": [
+    "falls_by_box: choppy calm, long fall 2 -6.044 over 4 days",
+    "falls_by_strategy: fall 2 from 2022-11-05 to 2022-11-09, depth 0.1339",
+    "the_portfolio_gap: choppy calm, lost in 3 of 5 falls"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H012",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-calm short that sells rallies to the top of quiet ranges on fading volume; the box is rarer in the falls than the rest of the time (0.0326, 0, 0 in falls 2, 4, 5 against 0.0544), so its return is added at little cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "choppy calm, short",
+   "behaviour": "In quiet ranges, rallies to the upper edge without new volume tend to stall and fall back as sellers holding there sell again. This is proven wrong if rallies to the top of quiet ranges on fading volume break out more often than they fall back.",
+   "information": "price + volume",
+   "if_true": "With it, the portfolio's points in choppy calm short the rest of the time are higher than the held +5.71, the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls' losses grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy calm, short +5.711",
+    "gap_by_coin_regime_and_side: choppy calm short 0.06043 against holding -0.9571"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H013",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-calm short that sells range breakdowns; it would raise the return at the accepted fall if it earns more the rest of the time than the held shorts (+5.71 points), net of anything it adds to the losses in the falls.",
+   "position": "rise with cost",
+   "box": "choppy calm, short",
+   "behaviour": "When a quiet range breaks down on rising volume, the stops of the range buyers add to the selling and the move often continues. This is proven wrong if breakdowns of quiet ranges on rising volume are on average bought back into the range.",
+   "information": "price + volume",
+   "if_true": "With it, its points in choppy calm short the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy calm, short +5.711",
+    "the_portfolio_gap: choppy calm short +0.31",
+    "loss_days_by_box: loss day choppy calm, short -8.565"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H014",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-agitated long that buys deep oversold swings in wide ranges; the box is rare in the falls (0 in falls 2 to 4 and 0.0082 in fall 1, against 0.0377 the rest of the time), so its return is added at little cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "choppy agitated, long",
+   "behaviour": "In wide, agitated sideways markets, sharp down swings overshoot and are bought back as the range holds. This is proven wrong if, after deep down swings in agitated ranges, the price on average does not recover part of the swing.",
+   "information": "price",
+   "if_true": "With it, its points in choppy agitated long the rest of the time are higher than the held +31.58, the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls' losses grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy agitated, long +31.58",
+    "gap_by_coin_regime_and_side: choppy agitated long 0.3072 against holding 1.277"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H015",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-agitated long that catches the up swings of wide ranges; it would raise the return at the accepted fall if it earns more the rest of the time than the held longs there (+31.58 points) and loses less in the falls than their -4.00 points.",
+   "position": "rise with cost",
+   "box": "choppy agitated, long",
+   "behaviour": "Agitated ranges swing widely; a long that enters after a confirmed turn up from the low and exits at the opposite edge collects the swing. This is proven wrong if confirmed turns up in agitated ranges are on average not followed by a move toward the top.",
+   "information": "price",
+   "if_true": "With it, its points in choppy agitated long the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy agitated, long +31.58",
+    "the_portfolio_gap: choppy agitated long -4.00",
+    "falls_by_box: fall 5 choppy agitated, long -3.239"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H016",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-agitated short that fades spikes up in wide ranges; the box is almost absent from the falls (0.0124 in fall 1 and 0 in falls 2 to 5, against 0.0306 the rest of the time), so its return adds at almost no cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "choppy agitated, short",
+   "behaviour": "In agitated sideways markets, sharp rallies are often short-covering bursts that fade once the covering ends. This is proven wrong if sharp rallies in agitated ranges are on average followed by further rises.",
+   "information": "price + volume",
+   "if_true": "With it, its points in choppy agitated short the rest of the time are higher than the held +0.49, the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls' losses grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy agitated, short +0.4941",
+    "gap_by_coin_regime_and_side: choppy agitated short 0.011 against holding -0.4937"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H017",
+   "parent": null,
+   "statement": "The portfolio lacks a choppy-agitated short that sells breakdowns from wide ranges; it would raise the return at the accepted fall if it earns more the rest of the time than the held shorts (+0.49 points), net of what it adds to the falls.",
+   "position": "rise with cost",
+   "box": "choppy agitated, short",
+   "behaviour": "When an agitated range fails at its low on heavy volume, the move often turns into a fast decline as range buyers give up. This is proven wrong if such breakdowns are on average bought back within days.",
+   "information": "price + volume",
+   "if_true": "With it, its points in choppy agitated short the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside choppy agitated, short +0.4941",
+    "falls_by_box: fall 1 choppy agitated, short +0.656",
+    "loss_days_by_box: loss day choppy agitated, short -5.325"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H018",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-calm long that buys only after a slow decline has confirmed a base (higher low on drying volume); the box is absent in falls 3 to 5, so a long that waits for the turn earns the rest of the time at little cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "falling calm, long",
+   "behaviour": "Slow declines end when sellers run out: volume dries up, a low holds, and the price turns. Buying after the turn, not during the decline, catches the recovery. This is proven wrong if confirmed bases after quiet declines are on average followed by new lows.",
+   "information": "price + volume",
+   "if_true": "With it, its points in falling calm long the rest of the time are higher than the held +46.59, the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls' losses grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling calm, long +46.59",
+    "falls_by_box: falling calm, long fall 1 -3.031, fall 2 -5.238",
+    "gap_by_coin_regime_and_side: falling calm long 0.453 against holding -0.01387"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H019",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-calm long that catches the end of slow declines; it would raise the return at the accepted fall if it earns more the rest of the time than the held longs there (+46.59 points) and loses less in the falls than their -8.27 points.",
+   "position": "rise with cost",
+   "box": "falling calm, long",
+   "behaviour": "Quiet declines often end in a turn when sellers are exhausted; a long entering at the first sign of the turn collects the recovery. This is proven wrong if first turns up after quiet declines are on average followed by further falls.",
+   "information": "price + volume",
+   "if_true": "With it, its points in falling calm long the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling calm, long +46.59",
+    "the_portfolio_gap: falling calm long -8.27",
+    "loss_days_by_box: loss day falling calm, long -88.01"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H020",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-calm short that sells failed relief rallies in quiet declines; the box is absent in falls 3 to 5, so its return is added at little cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "falling calm, short",
+   "behaviour": "In a slow decline, rallies toward the recent path often fail as holders sell into them, and the decline resumes. This is proven wrong if relief rallies in quiet declines are on average followed by further rises.",
+   "information": "price",
+   "if_true": "With it, its points in falling calm short the rest of the time are higher than the held +12.84, the falls' points do not worsen in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls worsen in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling calm, short +12.84",
+    "gap_by_coin_regime_and_side: falling calm short 0.1626 against holding -0.4286"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H021",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-calm short that follows slow declines; it would raise the return at the accepted fall if it earns more the rest of the time than the held shorts (+12.84 points), net of anything it costs in the falls, where held shorts here earned +2.71.",
+   "position": "rise with cost",
+   "box": "falling calm, short",
+   "behaviour": "Quiet declines tend to persist, as holders sell slowly and buyers wait. A short held along the decline collects it. This is proven wrong if quiet declines are on average reversed soon after they are seen.",
+   "information": "price",
+   "if_true": "With it, its points in falling calm short the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it costs in the falls, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling calm, short +12.84",
+    "the_portfolio_gap: falling calm short +2.71",
+    "falls_by_box: fall 1 falling calm, short +1.456, fall 2 +1.253"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H022",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-agitated long that buys capitulation lows after a crash; the box is absent in falls 2 to 5, so its return is added at little cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "falling agitated, long",
+   "behaviour": "Fast, agitated crashes end in capitulation: a huge-volume day, then a sharp bounce as forced selling stops. This is proven wrong if capitulation days in agitated declines are on average followed by further falls.",
+   "information": "price + volume",
+   "if_true": "With it, its points in falling agitated long the rest of the time are higher than the held +16.23, the falls barely change in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls' losses grow in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling agitated, long +16.23",
+    "falls_by_box: fall 1 falling agitated, long -0.4333",
+    "gap_by_coin_regime_and_side: falling agitated long 0.1686 against holding 0.299"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H023",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-agitated long that catches the bounce after crashes; it would raise the return at the accepted fall if it earns more the rest of the time than the held longs (+16.23 points) and loses less in the falls than their -0.43 points.",
+   "position": "rise with cost",
+   "box": "falling agitated, long",
+   "behaviour": "After agitated declines, bounces are fast and large because short sellers cover and bargain buyers step in. This is proven wrong if the days after agitated declines are on average down.",
+   "information": "price + volume",
+   "if_true": "With it, its points in falling agitated long the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it adds to the falls' losses, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling agitated, long +16.23",
+    "the_portfolio_gap: falling agitated long -0.43",
+    "loss_days_by_box: loss day falling agitated, long -33.43"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H024",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-agitated short that rides crash continuations below the prior low on expanding volume; the box is absent in falls 2 to 5, so its return is added at little cost to the fall that sets the size.",
+   "position": "rise without cost",
+   "box": "falling agitated, short",
+   "behaviour": "In agitated declines, breaks below the recent low on expanding volume trigger stops and forced selling, so the crash often continues for days. This is proven wrong if such breaks are on average followed by a rise.",
+   "information": "price + volume",
+   "if_true": "With it, its points in falling agitated short the rest of the time are higher than the held -0.16, the falls do not worsen in at least 3 of the 5, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, its points the rest of the time are not higher, or the falls worsen in at least 3 of the 5, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling agitated, short -0.1559",
+    "gap_by_coin_regime_and_side: falling agitated short -0.000479 against holding -0.6"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  },
+  {
+   "id": "H025",
+   "parent": null,
+   "statement": "The portfolio lacks a falling-agitated short that sells failed bounces in crashes; it would raise the return at the accepted fall if it earns the rest of the time, above the held shorts' -0.16 points, more than it costs in the falls.",
+   "position": "rise with cost",
+   "box": "falling agitated, short",
+   "behaviour": "In agitated declines, early bounces often fail as trapped buyers sell into them, and the decline resumes. This is proven wrong if bounces in agitated declines are on average followed by further rises.",
+   "information": "price",
+   "if_true": "With it, its points in falling agitated short the rest of the time rise by more than it adds to the falls' losses, and the yearly return at the accepted fall is higher.",
+   "if_false": "With it, what it adds the rest of the time is smaller than what it costs in the falls, and the yearly return at the accepted fall is not higher.",
+   "rests_on": [
+    "falls_by_box: outside falling agitated, short -0.1559",
+    "falls_by_box: fall 1 falling agitated, short +0.1595",
+    "loss_days_by_box: loss day falling agitated, short -5.241"
+   ],
+   "source": "diagnosis",
+   "status": "research direction"
+  }
+ ]
+}

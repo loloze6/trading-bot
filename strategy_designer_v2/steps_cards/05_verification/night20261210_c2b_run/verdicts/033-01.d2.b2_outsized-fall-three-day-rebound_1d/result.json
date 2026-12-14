@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 3-bar excess forward return on forecast (grid cases, forecast > 0, day-clustered)",
+    "value": 0.0007630926442254013,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.108820147777607
+    },
+    "threshold": "confirm if slope t >= 2 and mean excess > 0; reject if slope t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 3-bar forward return in excess of coin drift > 0",
+    "value": 0.007517122261566722,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a positive forecast": 410,
+    "days with cases": 196
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0,3,6,... per window) with forecast > 0 and a 3-bar forward return inside the window, excess over the coin's mean 3-bar grid return over all its windows; 'cases of the same day summed together' is read as an OLS slope with day-clustered standard errors (residual scores summed per day, small-sample factor G/(G-1)*(n-1)/(n-2)); the plan's 'fewer than 30 cases' is applied as the minimum count (not observable); the situation is a raw scaled fall > 0 (a down day), long side.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1396,
+    "in_regime": 1396,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.109 (not below 1), 196 cases (30 needed)",
+    "t_in_idea_direction": 1.108820147777607,
+    "cases": 196
+  }
+}

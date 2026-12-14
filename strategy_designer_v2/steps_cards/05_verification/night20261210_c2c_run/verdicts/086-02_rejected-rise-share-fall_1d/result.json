@@ -1,0 +1,38 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-day forward return minus drift on short-forecast size",
+    "value": 0.0013594505153506423,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.0332166935077898
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and supporting mean > 0; reject: slope > 0 with t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean 3-day excess return in the short direction",
+    "value": -0.01435291316967502,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 278,
+    "cases (coin-bars)": 809
+  },
+  "decided_by": "The slope is positive with t >= +2: larger shares given back are followed by larger rises against the drift. No effect (common/verdicts.md): the plan's reject rule is met.",
+  "reading": "Cases are regime bars (falling and agitated) with forecast < 0 on each window's 3-bar grid from its first row; drift is the coin's mean grid 3-bar return over all its windows; cases on the same UTC day have both their excess returns and their short-forecast sizes (-forecast) summed into one case, and the supporting mean is taken over these day cases; fewer than 30 case-days is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2483,
+    "in_regime": 2483,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "the plan's reject rule is met"
+  }
+}

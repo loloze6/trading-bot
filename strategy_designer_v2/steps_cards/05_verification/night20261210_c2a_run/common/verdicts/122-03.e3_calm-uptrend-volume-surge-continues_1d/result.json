@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess return on raw vol_excess (regime grid bars)",
+    "value": 0.01528098083855474,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 3.0931896081610177
+    },
+    "threshold": "t >= 2 with positive check confirms; t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return on grid bars with forecast > 0",
+    "value": 0.008323428495574799,
+    "passed": true
+  },
+  "counts": {
+    "regime grid cases": 1641,
+    "regime grid cases at forecast > 0": 729
+  },
+  "decided_by": "The slope's t is 2 or more and the forecast-weighted excess return is above 0 (confirm rule).",
+  "reading": "Regime bars are regime_trend 'rising' and regime_agitation 'calm' at the grid bar; the coin's mean 3-bar return is taken on the non-overlapping grid of all its windows; cases need the recorded vol_excess and a 3-bar return inside the window; the plan's minimum counts, if unmet, give 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2219,
+    "in_regime": 2219,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-5-bar excess return on the recorded forecast (grid cases, forecast > 0), before costs",
+    "value": 0.001111345770835192,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 0.9266553537887967
+    },
+    "threshold": "confirm: t >= 2 with top-third mean excess > 0; reject: t <= -2; inconclusive otherwise or with fewer than 30 independent days"
+  },
+  "supporting_check": {
+    "name": "top-third mean excess 5-bar return above 0",
+    "value": 0.02251693724587356,
+    "passed": true
+  },
+  "counts": {
+    "independent days of cases": 400,
+    "cases": 1097,
+    "top-third cases": 366
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.927 (below 1), 366 cases (30 needed).",
+  "reading": "The situation is the recorded raw swing-scaled 5-day rise above 0 (recomputed from prices only where not recorded) on long bars; the slope is ordinary least squares over the cases with a standard error clustered by day (each day's score contributions summed into one piece of evidence), the top third is the cases with a forecast at or above the 2/3 quantile of the cases' forecasts, and 'fewer than 30 independent days' is treated as the plan's minimum count, giving 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 5507,
+    "in_regime": 5507,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.927 (below 1), 366 cases (30 needed)",
+    "t_in_idea_direction": 0.9266553537887967,
+    "cases": 366
+  }
+}

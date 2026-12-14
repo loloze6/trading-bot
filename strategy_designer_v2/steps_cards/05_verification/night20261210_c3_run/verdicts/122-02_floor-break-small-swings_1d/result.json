@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-day return, break cases minus other rising calm grid bars (before costs)",
+    "value": -0.007835964429539568,
+    "statistic": {
+      "name": "Welch t",
+      "value": -0.7335239807537577
+    },
+    "threshold": "confirm at Welch t <= -2 with slope < 0; reject at Welch t >= +2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "slope of 5-day return on |post_pipeline_value| across break cases",
+    "value": -0.00017844407223337674,
+    "passed": true
+  },
+  "counts": {
+    "break cases": 56,
+    "other rising calm grid bars": 640
+  },
+  "decided_by": "The Welch t lies between -2 and +2 (plan's inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.734 (below 1), 56 cases (30 needed).",
+  "reading": "A break case is a grid cell (non-overlapping 5-bar grid from each window's first row) holding a short bet (a rise of the short forecast of at least 2 points), its return taken from the first bet bar's close over 5 bars with that bar in rising calm, the other group is the rising-calm grid bars whose cell holds no bet, and the situation check leaves out each window's first 20 bars where the prior 20-bar low cannot be computed from the record; the plan's 'fewer than 30 break cases' minimum is applied as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 78,
+    "in_regime": 78,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.734 (below 1), 56 cases (30 needed)",
+    "t_in_idea_direction": 0.7335239807537577,
+    "cases": 56
+  }
+}

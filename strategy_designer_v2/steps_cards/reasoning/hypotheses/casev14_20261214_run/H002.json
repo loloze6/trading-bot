@@ -1,0 +1,21 @@
+{
+ "id": "H002",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that buys calm range-bound coins only after a sudden forced sell-off below their range; it would earn in the short crashes where the held longs in this box lose, and stay out otherwise.",
+ "position": "hedge",
+ "box": "choppy calm, long",
+ "behaviour": "In a quiet range, a sudden collapse through the bottom of the range is often forced selling (stops, liquidations) rather than new information, and price snaps back into the range within days. Money is there because forced sellers pay for immediacy. It is wrong if such breaks below a calm range more often keep falling than snap back, meaning they start a new downtrend.",
+ "information": "price + volume (derivatives such as open interest and liquidations would show the forced selling directly; the workflow does not read them today)",
+ "if_true": "The portfolio's points in choppy calm, long summed over its 5 deepest falls are below zero.",
+ "if_false": "The portfolio's points in choppy calm, long summed over its 5 deepest falls are at or above zero.",
+ "rests_on": [
+  "the_portfolio_gap: choppy calm long -19.22 over the falls, lost in 3 of 5",
+  "falls_by_box: fall 2 choppy calm, long -6.651 in 4 days",
+  "loss_days_by_box: loss day choppy calm, long -145.2"
+ ],
+ "source": "diagnosis",
+ "status": "needs information",
+ "information_request": [
+  "derivatives"
+ ]
+}

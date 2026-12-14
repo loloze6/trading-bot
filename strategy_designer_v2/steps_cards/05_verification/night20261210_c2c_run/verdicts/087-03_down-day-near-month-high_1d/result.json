@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of drift-adjusted 3-bar forward return on |forecast| (short bars, non-overlapping grid)",
+    "value": -0.0006141181634069442,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": -0.5744565874158661
+    },
+    "threshold": "confirm: slope < 0 with t <= -2 and supporting check passes; reject: slope > 0 with t >= +2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 3-bar return in the short's direction > 0",
+    "value": -0.00904782915416321,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 388,
+    "days": 169
+  },
+  "decided_by": "Inconclusive: the slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.574 (below 1), 388 cases (30 needed).",
+  "reading": "Situation bars are bars closing below their open with the near_high proximity recorded, on the short side (regime left to code); the coin's normal drift is its mean 3-bar return on the non-overlapping grids of all its windows; 'cases of one day taken together' is read as a day-clustered (CR1) standard error for the slope; independent cases are short-forecast grid bars with a 3-bar forward return inside the window, and days are their distinct UTC dates.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1287,
+    "in_regime": 1287,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.574 (below 1), 388 cases (30 needed)",
+    "t_in_idea_direction": 0.5744565874158661,
+    "cases": 388
+  }
+}

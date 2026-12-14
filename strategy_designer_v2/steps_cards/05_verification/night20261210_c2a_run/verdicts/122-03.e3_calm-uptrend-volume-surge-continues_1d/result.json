@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess return on raw vol_excess (regime grid bars)",
+    "value": 0.01888513457929677,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.7683949931002236
+    },
+    "threshold": "t >= 2 with positive check confirms; t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 3-bar return on grid bars with forecast > 0",
+    "value": 0.009047614047521935,
+    "passed": true
+  },
+  "counts": {
+    "regime grid cases": 975,
+    "regime grid cases at forecast > 0": 449
+  },
+  "decided_by": "The slope's t is 2 or more and the forecast-weighted excess return is above 0 (confirm rule).",
+  "reading": "Regime bars are regime_trend 'rising' and regime_agitation 'calm' at the grid bar; the coin's mean 3-bar return is taken on the non-overlapping grid of all its windows; cases need the recorded vol_excess and a 3-bar return inside the window; the plan's minimum counts, if unmet, give 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1367,
+    "in_regime": 1367,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.007468 on the check half (2022 onward) against +0.01889 on every window",
+    "main": 0.007468128125874318,
+    "statistic": 0.8288792374546441,
+    "counts": {
+      "regime grid cases": 611,
+      "regime grid cases at forecast > 0": 255
+    }
+  }
+}

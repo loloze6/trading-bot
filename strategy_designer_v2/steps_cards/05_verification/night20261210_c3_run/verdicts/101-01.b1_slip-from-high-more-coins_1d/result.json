@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 20-day excess return on post_pipeline forecast, rising calm, 20-bar grid, day-clustered",
+    "value": 0.0030748178391436457,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.3183064184913629
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check > 0; reject: slope < 0 with t <= -2; else inconclusive; fewer than 30 grid cases: not observable"
+  },
+  "supporting_check": {
+    "name": "short book's mean excess gain (forecast/10 x excess 20-day return)",
+    "value": 0.01036306862560577,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases in the regime": 188,
+    "days": 77
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule).",
+  "reading": "Cases are rising-calm bars (regime_trend 'rising', regime_agitation 'calm') at positions 0, 20, 40... of each window with a full 20-bar forward return; drift is the coin's mean 20-bar return on that grid over all its windows; rows with no recorded post_pipeline_value are left out; the slope's t uses day-clustered (CR1) standard errors; the supporting gain is taken as the short position's gain forecast/10 x excess return (the plan's words 'the short book's gain'), since -forecast/10 x excess would be the long side's gain.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3342,
+    "in_regime": 3342,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.318 (not below 1), 188 cases (30 needed)",
+    "t_in_idea_direction": 1.3183064184913629,
+    "cases": 188
+  }
+}

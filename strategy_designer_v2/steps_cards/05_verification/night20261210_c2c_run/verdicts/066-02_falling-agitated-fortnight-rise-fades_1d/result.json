@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of drift-adjusted 5-bar forward return on |forecast|, regime bars with forecast < 0",
+    "value": -0.00014048508936421412,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.12898203157355956
+    },
+    "threshold": "confirm: slope t <= -2 with mean drift-adjusted return < 0; reject: slope t >= +2 or mean drift-adjusted return t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 5-bar return below 0",
+    "value": 0.004240541559194183,
+    "passed": false
+  },
+  "counts": {
+    "non-overlapping cases": 240,
+    "active bars": 1263
+  },
+  "decided_by": "Inconclusive: slope t = -0.13 lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.129 (below 1), 240 cases (30 needed).",
+  "reading": "Regime bars are those with regime_trend 'falling' and regime_agitation 'agitated' at grid positions 0,5,10,... of each window, the drift is the coin's mean 5-bar return on that grid over all its windows, the slope t is the ordinary OLS t, and a reject rule met takes precedence over the confirm rule.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1263,
+    "in_regime": 1263,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.129 (below 1), 240 cases (30 needed)",
+    "t_in_idea_direction": 0.12898203157355956,
+    "cases": 240
+  }
+}

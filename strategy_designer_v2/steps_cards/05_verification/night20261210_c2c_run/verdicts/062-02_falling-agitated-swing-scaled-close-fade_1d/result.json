@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t over days of the |forecast|-weighted, per-day summed short next-day excess return (regime bars, forecast < 0)",
+    "value": 0.0182702457158717,
+    "statistic": {
+      "name": "t of the mean over days",
+      "value": 0.32788843788120037
+    },
+    "threshold": "confirm: t >= 2 with larger-minus-smaller half > 0 and >= 100 short bars; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean short excess return, |forecast| above median minus at or below median",
+    "value": 0.005803100853349415,
+    "passed": true
+  },
+  "counts": {
+    "short bars in the regime": 1277,
+    "days": 551
+  },
+  "decided_by": "Main t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.328 (below 1), 551 cases (30 needed).",
+  "reading": "Per-day value = sum over coins of |forecast| x short next-day excess return (coin mean over all its windows), t of its mean over days with a short bar; larger half = |forecast| strictly above the median, smaller half = at or below it, unweighted means; the plan's 'fewer than 100 short bars' is treated as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1285,
+    "in_regime": 1285,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.328 (below 1), 551 cases (30 needed)",
+    "t_in_idea_direction": 0.32788843788120037,
+    "cases": 551
+  }
+}

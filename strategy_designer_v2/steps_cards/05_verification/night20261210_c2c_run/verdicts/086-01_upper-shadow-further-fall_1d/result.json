@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-day return on abs forecast",
+    "value": -0.0014681581812612254,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -3.103857419065232
+    },
+    "threshold": "slope t <= -2 confirms (with supporting mean > 0); t >= +2 rejects; at least 50 non-overlapping cases"
+  },
+  "supporting_check": {
+    "name": "mean excess gain of the short",
+    "value": 0.0011257679903372514,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping cases": 809
+  },
+  "decided_by": "The slope's t is -2 or less and the short's mean excess gain is above 0.",
+  "reading": "All coins and windows present in the record are used; the size is abs(post_pipeline_value), falling back to abs(forecast) where it is missing; the coin's mean 3-day return is taken on every window's non-overlapping 3-bar grid over all its bars; a regime bar is regime_trend 'falling' and regime_agitation 'agitated'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2483,
+    "in_regime": 2483,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure -0.001788 on the check half (2022 onward) against -0.001468 on every window",
+    "main": -0.0017883370341191234,
+    "statistic": -3.3507637264080485,
+    "counts": {
+      "non-overlapping cases": 695
+    }
+  }
+}

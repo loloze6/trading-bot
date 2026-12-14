@@ -1,0 +1,26 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.48637702503681884,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "pooled slope of excess 5-bar return on forecast",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: slope > 0 with t >= 2 (and top-third mean excess > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 2716
+  },
+  "decided_by": "Only 48.6% of the bars with a nonzero forecast are long bars of a 60-day leg down with part of the fall in the last 3 days and an age beyond 3 days (below 90 %).",
+  "reading": "The situation is a bar whose raw burst share is above 0 and whose raw leg age is above 0 (a fall from the 60-day closing high, partly in the last 3 days, after the leg ran beyond 3 days), on the long side; cases are falling-agitated grid bars including forecast 0, the slope is OLS of excess return on forecast with a day-clustered standard error (G/(G-1) correction), the top third is the nonzero-forecast cases at or above the 2/3 quantile of nonzero forecasts, and distinct days are counted on the nonzero-forecast cases.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2716,
+    "in_regime": 2716,
+    "share": 1.0,
+    "passed": true
+  }
+}

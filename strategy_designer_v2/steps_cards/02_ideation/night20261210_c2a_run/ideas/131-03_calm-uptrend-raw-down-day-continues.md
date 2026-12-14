@@ -1,0 +1,11 @@
+---
+brief: 131_rising-calm-raw-day-return-carries
+instruments: LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO
+bar: 1d
+source: line 7.e pattern (profitable but not proven), backtest 126-02_calm-uptrend-repeated-heavy-up-days_1d (idea 126-02_calm-uptrend-repeated-heavy-up-days, brief 126_rising-calm-volume-burst-continues)
+discovery: 126-02.e2_calm-uptrend-strong-day-continues
+regime: rising calm
+side: short
+---
+Idea: In a rising calm market, a larger one-day percentage fall is followed by a larger fall over the next 7 days.
+Consequence: A down day in a calm uptrend shows interest cooling, and the drift that follows goes the day's way.

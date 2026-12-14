@@ -322,3 +322,20 @@ night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | DaysToMonthEndC
 night20261208_r03_run | 114-01_month-end-volume-lifts-start_1d | SameWeekdayVolumeRatioComponent | built: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | DayOfMonthComponent | built: DayOfMonthComponent {}
 night20261208_r03_run | 114-02_month-start-volume-lifts-price_1d | SameWeekdayVolumeRatioComponent | exists: SameWeekdayVolumeRatioComponent {"step": 7, "weeks": 12}
+night20261210_c2b_run | 122-01_young-deep-fall-rebound_1d | YoungLegDepthInUsualMovesComponent | built: YouthWeightedDepthBelowHighComponent {"max_bars": 20, "period": 20, "vol_period": 30}
+night20261210_c2b_run | 122-02_concentrated-fall-share-rebound_1d | LegRecentFallShareComponent | built: LegRecentFallShareComponent {"period": 60, "recent": 3}
+night20261210_c2b_run | 122-03_fall-speed-rebound_1d | LegFallSpeedInUsualMovesComponent | built: LegFallSpeedInUsualMovesComponent {"period": 90, "vol_period": 30}
+night20261210_c2b_run | 122-02.d1_concentrated-fall-of-real-size_1d | LegRecentFallTimesDepthInUsual3DayMoves | built: LegRecentFallDepthInUsualMovesComponent {"period": 60, "recent": 3, "window": 60}
+night20261210_c2b_run | 122-02.d2_burst-ending-a-long-leg_1d | LegAgeBeforeRecentFallComponent | built: BarsSinceLowComponent {"extreme": "high", "form": "age", "max_bars": 3, "period": 60, "source": "close"}
+night20261210_c1_run | 123-01_weakness-without-climax-continues_1d | ClimaxWindowMax | built: LargestVolumeTimesRangeRatioInWindowComponent {"base_period": 90, "window": 20}
+night20261210_c1_run | 123-01_weakness-without-climax-continues_1d | ClimaxModeratedFall | built: FallDiscountedByLargestVolumeRangeMultipleComponent {"base_period": 90, "fall_period": 20, "window": 20}
+night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | ClimaxDayAgeComponent | built: BarsSinceLargestVolumeRangeMultipleComponent {"base_period": 90, "window": 60}
+night20261210_c1_run | 123-02_weakness-far-from-climax-continues_1d | FallTimesClimaxAgeComponent | built: FallTimesClimaxAgeComponent {"base_period": 90, "fall_period": 20, "window": 60}
+night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | LargestVolumeRangeMultipleInWindow | built: LargestVolumeTimesRangeRatioInWindowComponent {"bars": "down", "base_period": 90, "window": 20}
+night20261210_c1_run | 123-03_drawdown-without-climax-extends_1d | DepthBelowHighPerClimaxSize | built: FallDiscountedByLargestVolumeRangeMultipleComponent {"base_period": 90, "fall_period": 60, "reference": "high", "window": 20}
+night20261210_c2c_run | 123-01_lower-highs-run-weekly-fall_1d | LowerHighStreakLength | built: UpCloseStreakLengthComponent {"side": "down", "source": "high"}
+night20261210_c2c_run | 123-02_lower-highs-count-weekly-fall_1d | LowerHighCountComponent | built: UpBarShareOfRiseComponent {"form": "share", "gate": "none", "period": 10, "side": "down", "source": "high"}
+night20261210_c2c_run | 123-03_lower-highs-delayed-fall_1d | LowerHighStreakLengthComponent | built: UpCloseStreakLengthComponent {"lag": 1, "max_bars": 30, "side": "down", "source": "high"}
+night20261210_c3_run | 122-01_floor-break-after-long-quiet_1d | QuietSinceLowBreakAgeComponent | built: BarsSinceLowBreakComponent {"max_bars": 120, "period": 20}
+night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountComponent | built: FloorTouchCountComponent {"band": 1.0, "gate": "none", "period": 20}
+night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}

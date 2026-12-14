@@ -1,0 +1,44 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar excess return on forecast, regime bars, day-combined",
+    "value": 0.0025835530366628023,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 2.658718993942169
+    },
+    "threshold": "confirm t >= 2 with supporting check; reject t <= -2; else inconclusive; needs >= 30 positive-forecast grid cases on >= 20 days"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of positive-forecast grid cases above 0",
+    "value": 0.018754592098416775,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 1016,
+    "grid cases with forecast above 0": 485,
+    "distinct days of cases with forecast above 0": 161,
+    "distinct days in sample": 234
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return of positive-forecast cases is above 0.",
+  "reading": "Situation = raw component value > 0 (below the 60-day high with a fall over the last 3 bars; price-rebuilt where the raw value is missing) on the long side; regime bars = regime_trend 'falling' and regime_agitation 'agitated'; the coin's mean 5-bar return is taken on the same non-overlapping grid over all its windows; 'cases on the same day combined into one' is read as an OLS slope with standard errors clustered by calendar day (deviations summed per day); minimum counts not reached give 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2542,
+    "in_regime": 2542,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

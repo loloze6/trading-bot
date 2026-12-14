@@ -1,0 +1,80 @@
+## ibs_hi x vlow
+                          mean      n   days   t_day
+(np.False_, np.False_)  0.0096  200.0  129.0  1.4780
+(np.False_, np.True_)   0.0025  148.0  109.0  0.4287
+(np.True_, np.False_)  -0.0082  151.0  114.0 -1.3488
+(np.True_, np.True_)   -0.0066   98.0   76.0 -1.0160
+
+## up x vlow
+                          mean      n   days   t_day
+(np.False_, np.False_)  0.0043  157.0   91.0  0.6505
+(np.False_, np.True_)   0.0027  103.0   76.0  0.3941
+(np.True_, np.False_)   0.0000  194.0  146.0  0.0020
+(np.True_, np.True_)   -0.0039  143.0  108.0 -0.6886
+
+## ibs_hi x wide
+                          mean      n   days   t_day
+(np.False_, np.False_)  0.0007  272.0  177.0  0.1490
+(np.False_, np.True_)   0.0276   76.0   53.0  2.4308
+(np.True_, np.False_)  -0.0104  204.0  142.0 -2.1208
+(np.True_, np.True_)    0.0051   45.0   41.0  0.3826
+
+## up days: u2 by vr quartile
+                  mean     n  days   t_day
+vb                                        
+(0.149, 0.605] -0.0110  85.0  64.0 -1.3515
+(0.605, 0.871] -0.0058  84.0  75.0 -0.8901
+(0.871, 1.308] -0.0043  84.0  66.0 -0.4259
+(1.308, 3.397]  0.0145  84.0  76.0  1.6549
+
+## ibs_hi: u2 by vr quartile
+                  mean     n  days   t_day
+vb                                        
+(0.216, 0.624] -0.0133  63.0  54.0 -1.6103
+(0.624, 0.876] -0.0088  62.0  55.0 -1.1642
+(0.876, 1.308] -0.0203  62.0  52.0 -2.7484
+(1.308, 3.367]  0.0123  62.0  58.0  1.1778
+
+## up&vlow by coin
+           mean  count
+coin                  
+ADAUSD  -0.0118      9
+BCHUSD  -0.0189     13
+BTCUSD   0.0051     45
+DOGEUSD -0.0381      3
+ETHUSD  -0.0004     40
+TRXUSD  -0.0273      7
+XMRUSD   0.0046     17
+XRPUSD  -0.0216      9
+
+## up&vlow by year
+             mean  count
+timestamp               
+2016       0.0080     20
+2017       0.0313      7
+2019      -0.0105     37
+2020       0.0061     37
+2021      -0.0186     42
+
+## u4 up&vlow vs rest
+          mean      n   days   t_day
+up&vlow -0.009   73.0   55.0 -0.7556
+rest     0.008  221.0  135.0  0.8513
+
+## book active by vr<0.8
+          mean  count
+vr                   
+False  0.00177    162
+True  -0.00188    175
+
+## trades by entry_regime x short
+                       mean  count
+entry_regime   dur_d              
+mean_reversion False  0.052    166
+               True  -2.742     68
+
+## trades exit_forecast zero share by dur
+       exitf0     pl
+dur_d               
+False   0.946  0.152
+True    0.824 -2.641

@@ -1,0 +1,50 @@
+{
+  "line": "7.e",
+  "backtest": "126-02.e3.e1_heavy-day-move-size-continues_1d",
+  "step5": "inconclusive",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.44234609999999996,
+  "findings": {
+    "F1": "The book's gain rests on one coin and one year. ETH carries 1.83 of the 2.22 summed daily book return on regime days, and 2017 carries 1.32 of it (window w4 alone: 1.02 on 17 days in a position). The 10 best days sum to 1.79, which is 81 % of the total.",
+    "F2": "Holding the coin explains about half the gain: the position times the coin's mean daily return makes up 50 % of the book's summed return (0.498).",
+    "F3": "The book does not beat holding the same coins on the same regime days once ETH or 2017 is removed:",
+    "F4": "Away from ETH and 2017, the heavy-volume up days that the book trades do not continue:",
+    "F5": "The tested grading by the size of the day's move does not show on all heavy days. Across rising calm up days with volume at least 2 times the mean, the 5-day unusual move by scaled-rise tercile is -2.1 %, +9.0 % and +3.5 % (21 cases each), which does not rise in order.",
+    "F6": "Volume level, the brief's own variable, grades the 5-day move on rising calm up days, but the evidence is weak:",
+    "F7": "Light-volume up days in rising calm are followed by a fall:"
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, an up day traded on volume below the coin's own 30-day average is followed by a fall over the next 5 days, the larger the lighter that day's volume is against that average.",
+      "consequence": "A trader in a calm uptrend should not buy a light-volume up day, and could fade it more the thinner its volume.",
+      "name": "light volume rise fades",
+      "from": "F7, F6",
+      "side": "short",
+      "regime": "rising calm",
+      "refs": [
+        "F7",
+        "F6"
+      ]
+    },
+    {
+      "idea": "In a rising, calm market, the heavier an up day's volume against the coin's own 30-day average, the larger the coin's rise over the next 5 days.",
+      "consequence": "A trader in a calm uptrend should weight a purchase on an up day by how unusual its volume is, not by the size of the day's move.",
+      "name": "up day volume graded continuation",
+      "from": "F6, F5, F4",
+      "side": "long",
+      "regime": "rising calm",
+      "refs": [
+        "F6",
+        "F5",
+        "F4"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "126-02.e3.e1.e1_light-volume-rise-fades",
+    "126-02.e3.e1.e2_up-day-volume-graded-continuation"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

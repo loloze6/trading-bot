@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope t of 5-bar excess return on forecast, regime bars, day-combined",
+    "value": 0.002448917740818019,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 2.719310477442586
+    },
+    "threshold": "confirm t >= 2 with supporting check; reject t <= -2; else inconclusive; needs >= 30 positive-forecast grid cases on >= 20 days"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return of positive-forecast grid cases above 0",
+    "value": 0.017407917458483056,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 538,
+    "grid cases with forecast above 0": 251,
+    "distinct days of cases with forecast above 0": 122,
+    "distinct days in sample": 200
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return of positive-forecast cases is above 0.",
+  "reading": "Situation = raw component value > 0 (below the 60-day high with a fall over the last 3 bars; price-rebuilt where the raw value is missing) on the long side; regime bars = regime_trend 'falling' and regime_agitation 'agitated'; the coin's mean 5-bar return is taken on the same non-overlapping grid over all its windows; 'cases on the same day combined into one' is read as an OLS slope with standard errors clustered by calendar day (deviations summed per day); minimum counts not reached give 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1359,
+    "in_regime": 1359,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002761 on the check half (2022 onward) against +0.002449 on every window",
+    "main": 0.0027610532036051894,
+    "statistic": 2.8035025338204926,
+    "counts": {
+      "grid cases in regime": 459,
+      "grid cases with forecast above 0": 218,
+      "distinct days of cases with forecast above 0": 100,
+      "distinct days in sample": 158
+    }
+  }
+}

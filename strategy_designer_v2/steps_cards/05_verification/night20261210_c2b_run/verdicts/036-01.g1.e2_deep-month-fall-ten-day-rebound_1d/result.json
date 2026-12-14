@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-day return on forecast (regime bars, 10-bar grid, coins pooled)",
+    "value": -0.0004345329357106243,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.3376985945094083
+    },
+    "threshold": "confirm: slope t >= 2 with mean excess return of forecast>0 cases > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-day return of grid cases with forecast > 0",
+    "value": 0.01328901300599157,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 174,
+    "regime grid cases": 263
+  },
+  "decided_by": "The slope's t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.338 (below 1), 174 cases (30 needed).",
+  "reading": "Regime bars are those with regime_trend 'falling' and regime_agitation 'agitated' on the 0,10,20,... grid of each window. Each coin's mean 10-day return is taken over that same grid across all its windows and all its bars. The slope is a pooled OLS fit of excess return on forecast that includes the zero-forecast regime cases. Fewer than 30 forecast>0 cases gives 'not observable', per the workflow's rule on minimum counts.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 1831,
+    "in_regime": 1831,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.338 (below 1), 174 cases (30 needed)",
+    "t_in_idea_direction": -0.3376985945094083,
+    "cases": 174
+  }
+}

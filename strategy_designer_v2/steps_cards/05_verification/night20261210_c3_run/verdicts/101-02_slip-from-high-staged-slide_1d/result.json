@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess day-5-to-day-20 return on the slip forecast",
+    "value": 0.00253451602250162,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3228939959802364
+    },
+    "threshold": "slope > 0 with t >= 2 confirms (with check); slope < 0 with t <= -2 rejects; |t| < 2 inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess return, deepest third minus shallowest third of slips",
+    "value": -0.06067576920850617,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 188
+  },
+  "decided_by": "Slope with |t| < 2: inconclusive rule met.",
+  "reading": "Situation for the check = raw slip (last_history_value, or its sign recomputed from in-window closes where missing) strictly below 0 with a negative forecast, regime left to the record's columns; the coin's mean 15-day return is taken on a non-overlapping 15-bar grid over all its windows; cases are rising+calm bars at positions 0,20,40,... of each window with close[t+20] inside the window; a missing post_pipeline_value is rebuilt from in-window prices; thirds are the n//3 lowest and n//3 highest forecasts by stable sort; the plan's 'fewer than 40 grid cases' is applied as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3342,
+    "in_regime": 3342,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.323 (not below 1), 188 cases (30 needed)",
+    "t_in_idea_direction": 1.3228939959802364,
+    "cases": 188
+  }
+}

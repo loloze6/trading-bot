@@ -1,0 +1,18 @@
+{
+ "id": "H009",
+ "parent": null,
+ "statement": "A short strategy that sells failed rallies in quiet sideways markets would add return the rest of the time, and it helps if what it earns exceeds what it adds to the falls.",
+ "position": "rise with cost",
+ "box": "choppy calm, short",
+ "behaviour": "In quiet ranges, rallies on thin volume that fail to hold above the prior day's high tend to drift back down, as no new buyers come in. The money comes from holders using the rally to sell. It is wrong if low-volume failed rallies in calm ranges are not followed by lower closes more often than chance.",
+ "information": "price + volume",
+ "if_true": "the check measures what the held strategies earn in choppy calm, short the rest of the time (positive) and during the falls, and writes both into the direction as the bar",
+ "if_false": "the measured bar shows the held strategies losing in choppy calm, short the rest of the time, so no earnings exist there for a new strategy to exceed",
+ "rests_on": [
+  "falls_by_box: outside choppy calm, short 5.711",
+  "the_portfolio_gap: choppy calm short +0.31",
+  "loss_days_by_box: loss day choppy calm, short -8.565"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

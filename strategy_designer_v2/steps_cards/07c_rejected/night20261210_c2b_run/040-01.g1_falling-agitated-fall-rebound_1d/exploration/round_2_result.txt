@@ -1,0 +1,67 @@
+## regime x fall size, h1 and h2 (grid), day-t
+                 reg       z     n1   ex1%     t1     n2   ex2%     t2
+0   falling agitated    z<-1   32.0  1.806  1.956   14.0  6.044  1.724
+1   falling agitated  -1<z<0  130.0  0.301  0.615   62.0 -0.030 -0.032
+2   falling agitated    z>=0  196.0  0.284  0.668  100.0  0.745  0.981
+3       falling calm    z<-1  139.0  0.351  0.594   84.0 -0.216 -0.232
+4       falling calm  -1<z<0  399.0 -0.309 -1.103  177.0 -0.867 -1.301
+5       falling calm    z>=0  468.0 -0.778 -2.670  234.0 -1.019 -1.909
+6    choppy agitated    z<-1   37.0  3.321  2.210   15.0  5.462  2.248
+7    choppy agitated  -1<z<0  150.0  1.005  1.955   73.0  1.370  1.317
+8    choppy agitated    z>=0  222.0 -0.230 -0.419  116.0  0.445  0.405
+9    rising agitated    z<-1  152.0  1.542  2.372   84.0  0.026  0.019
+10   rising agitated  -1<z<0  498.0 -0.109 -0.313  251.0 -0.330 -0.453
+11   rising agitated    z>=0  669.0 -0.034 -0.105  312.0  0.860  1.554
+12       rising calm    z<-1  103.0  0.620  0.989   58.0  1.284  0.930
+13       rising calm  -1<z<0  263.0 -0.530 -1.359  130.0 -0.837 -1.019
+14       rising calm    z>=0  426.0 -0.177 -0.587  202.0 -0.389 -0.557
+15       choppy calm    z<-1   75.0 -0.006 -0.008   34.0  1.250  0.825
+16       choppy calm  -1<z<0  254.0  0.210  0.672  129.0  0.105  0.150
+17       choppy calm    z>=0  341.0 -0.526 -2.012  162.0 -1.184 -2.398
+
+## FA down days: slope ex1% on fall size (-z)
+n 162 slope 1.228% t 1.75
+
+## FA down days by close location
+                cases  days  mean%  t_day
+locb                                     
+(-0.001, 0.33]   83.0  58.0  0.735  1.284
+(0.33, 0.67]     66.0  55.0  0.746  1.128
+(0.67, 1.0]      13.0  12.0 -1.031 -1.043
+
+## FA in position vs not, h1
+       cases   days  mean%  t_day
+inpos                            
+False  204.0  119.0  0.334  0.810
+True   154.0   99.0  0.548  1.119
+
+## FA position share by state
+             n  share_pos  mean_pos  mean_fc
+state                                       
+bigfall     32      1.000     0.640   20.000
+smallfall  130      0.938     0.319    9.677
+up         196      0.000     0.000    0.000
+
+## FA corr forecast vs -z on down days
+0.8531808714028983
+
+## FA z<-1 by coin h1
+         cases  days  mean%  t_day
+coin                              
+ATOMUSD    6.0   6.0  2.346  0.805
+ETHUSD     4.0   4.0  0.261  0.205
+LTCUSD    16.0  16.0  1.956  1.729
+XMRUSD     6.0   6.0  1.895  1.161
+
+## FA z<-1.5 h1
+cases    8.000
+days     6.000
+mean%    0.516
+t_day    0.218
+
+## FA z<-1 by year h1
+      cases  days  mean%  t_day
+year                           
+2019   11.0   7.0  1.025  1.741
+2020    6.0   6.0  3.097  2.525
+2021   15.0  12.0  1.861  0.976

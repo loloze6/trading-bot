@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 10-bar forward return over holding on grid bars with forecast > 0",
+    "value": 0.08579398714946042,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.6582134403184834
+    },
+    "threshold": "positive with t >= 2 to confirm, negative with t <= -2 to reject, at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean excess above median forecast minus at or below median",
+    "value": 0.08958925080903679,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (days)": 87,
+    "cases (coin-grid bars)": 169
+  },
+  "decided_by": "mean excess positive with t >= 2 over at least 30 independent cases, and the supporting check passes.",
+  "reading": "situation check: the 5-bar volume ratio is recomputed from volumes within each window (mean of last 5 bars over the mean of the 30 before), the stretch is read from the recorded last_history_value (recomputed only where missing), and active bars whose values cannot be computed for lack of in-window history (452) are left out of the share; independent cases are the distinct days the cases fall on (cases of one day taken together, as the t), the t uses deviations summed per day, and holding is each coin's mean 10-bar return on the same non-overlapping grid of all its windows.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 1768,
+    "in_regime": 1768,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (44 cases, 44 days)",
+    "main": 0.03933546746998008,
+    "statistic": 1.2392257306976056,
+    "counts": {
+      "independent cases (days)": 44,
+      "cases (coin-grid bars)": 85
+    }
+  }
+}

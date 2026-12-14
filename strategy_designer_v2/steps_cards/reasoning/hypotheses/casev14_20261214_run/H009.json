@@ -1,0 +1,21 @@
+{
+ "id": "H009",
+ "parent": null,
+ "statement": "The portfolio lacks a short strategy that follows agitated declines; it would earn the continuation of violent downtrends the rest of the time and helps if what it earns exceeds what it loses on sharp short-covering rallies during the falls.",
+ "position": "rise with cost",
+ "box": "falling agitated, short",
+ "behaviour": "Violent declines feed on themselves: forced selling and liquidations push price lower, and each bounce is sold. A short that joins after a failed bounce earns the next leg down. The money comes from forced sellers and from holders who give up. It is wrong if agitated declines bounce back as often as they continue after a failed bounce.",
+ "information": "price + volume (derivatives such as funding and liquidations would mark forced selling; the workflow does not read them today)",
+ "if_true": "The room check measures what the held strategies earn in falling agitated, short the rest of the time and what they lose there during the falls, and writes both into the direction as the bar to beat.",
+ "if_false": "The measure cannot be taken: the held strategies have no positions in falling agitated, short, so there is no bar to write.",
+ "rests_on": [
+  "falls_by_box: outside falling agitated, short 0.3242",
+  "the_portfolio_gap: falling agitated short +0.13 over the falls",
+  "gap_by_coin_regime_and_side: falling agitated short difference 0.6041"
+ ],
+ "source": "diagnosis",
+ "status": "needs information",
+ "information_request": [
+  "derivatives"
+ ]
+}

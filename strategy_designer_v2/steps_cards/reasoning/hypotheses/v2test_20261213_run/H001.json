@@ -1,0 +1,18 @@
+{
+ "id": "H001",
+ "parent": null,
+ "statement": "A long strategy for calm uptrends that buys shallow pullbacks which hold and exits quickly when they fail would earn in rising calm markets and lose far less than the held longs during the portfolio's falls, so it adds return on both terms.",
+ "position": "both ways",
+ "box": "rising calm, long",
+ "behaviour": "In calm uptrends, buyers step in on small, low-volume dips, and the trend resumes because holders are not forced to sell. The money comes from late buyers absorbing those dips. The portfolio's falls in this state came as abrupt reversals after quiet advances. A strategy that only buys dips that hold, and leaves at once when a dip extends on rising volume, would sidestep those reversals. It is wrong if, in calm uptrends, dips that hold are not followed by higher closes more often than dips that extend, or if the exit on a widening dip still leaves the strategy caught in the reversals.",
+ "information": "price + volume",
+ "if_true": "the portfolio's summed points in rising calm, long over its 5 deepest falls are below zero (a loss to cut)",
+ "if_false": "the portfolio's summed points in rising calm, long over its 5 deepest falls are zero or above",
+ "rests_on": [
+  "falls_by_box: rising calm, long -4.469 (fall 1), -7.085 (fall 3), -6.504 (fall 4), -4.517 (fall 5)",
+  "the_portfolio_gap: rising calm 24.11 points lost, 5 of 5 falls, long -22.63",
+  "falls_by_box: outside rising calm, long 100.5"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

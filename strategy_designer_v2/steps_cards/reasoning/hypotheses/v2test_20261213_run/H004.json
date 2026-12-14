@@ -1,0 +1,17 @@
+{
+ "id": "H004",
+ "parent": null,
+ "statement": "A long strategy that buys sharp panic wicks inside agitated ranges would earn on the snap-back during the portfolio's falls and rarely trade otherwise, hedging the long losses taken in choppy agitated markets.",
+ "position": "hedge",
+ "box": "choppy agitated, long",
+ "behaviour": "In agitated sideways markets, intraday flushes far below the range, which close well off their lows on heavy volume, mark exhausted selling. The money comes from stops and forced sellers being filled by patient buyers. It is wrong if closes that recover from a deep intraday low in agitated ranges are not followed by higher closes over the next days more often than chance.",
+ "information": "price + volume",
+ "if_true": "the portfolio's summed points in choppy agitated, long over its 5 deepest falls are below zero",
+ "if_false": "the portfolio's summed points in choppy agitated, long over its 5 deepest falls are zero or above",
+ "rests_on": [
+  "falls_by_box: choppy agitated, long -3.239 (fall 5), -0.7626 (fall 1)",
+  "the_portfolio_gap: choppy agitated 3.38 points lost, long -4.00"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

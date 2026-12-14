@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9740853658536586,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-side excess return per case (vs coin's all-window mean)",
+    "value": 0.00015291546504146768,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 0.05562968375395841
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half |forecast| mean excess return",
+    "value": 0.004631953593638101,
+    "passed": true
+  },
+  "counts": {
+    "case days": 311,
+    "cases": 650
+  },
+  "decided_by": "The main t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.056 (below 1), 311 cases (30 needed).",
+  "reading": "Cases are forecast<0 bars that are also falling-agitated in the record's regime columns (the plan's Regime line), the coin's mean is over all next-day returns of all its windows, the t uses per-day summed deviations while the reported mean is per case, the top half of |forecast| is cases strictly above the median |forecast| (the rest is the bottom half), and the plan's '<40 case days' is applied as a minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 656,
+    "in_regime": 656,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.056 (below 1), 311 cases (30 needed)",
+    "t_in_idea_direction": 0.05562968375395841,
+    "cases": 311
+  }
+}

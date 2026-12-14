@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-bar unusual forward return on forecast at signal bar",
+    "value": 0.003268227056167574,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.2194618411000406
+    },
+    "threshold": "slope t >= 2 (with mean unusual move > 0) confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean unusual 5-bar move of cases",
+    "value": 0.03334426095665063,
+    "passed": true
+  },
+  "counts": {
+    "cases": 112,
+    "distinct days": 104
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Volume ratio recomputed inside each window as volume over the mean of the prior 30 bars' volume, falling back to the detector's 'trending' regime on the first 30 bars of a window; up day from the scaled_rise raw value (> 0), else the close-to-close return; a case is the first long bet (forecast rise >= 2 from its lowest level since the last bet, reset at flat) in each 5-bar grid cell from the window's first row; slope t is OLS with standard errors clustered by UTC day (CR1 factor G/(G-1)).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 169,
+    "in_regime": 169,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.219 (not below 1), 112 cases (30 needed)",
+    "t_in_idea_direction": 1.2194618411000406,
+    "cases": 112
+  }
+}

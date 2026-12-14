@@ -1,0 +1,21 @@
+{
+ "id": "H003",
+ "parent": null,
+ "statement": "A long strategy that buys only after a sudden liquidation crash inside a calm downtrend would earn on the rebound during the portfolio's falls and stay out the rest of the time, hedging the long losses taken in falling calm markets.",
+ "position": "hedge",
+ "box": "falling calm, long",
+ "behaviour": "When a quiet decline is broken by a one- or two-day crash on extreme volume, forced sellers dump at any price and price snaps back partially within days. The money comes from liquidated holders selling below fair value. Such crashes cluster in the portfolio's falls; the November 2022 fall lost in this state. It is wrong if crash days with extreme volume in calm downtrends are not followed by positive returns over the next few days, or if they keep falling as often as they rebound. Open-interest and funding data would sharpen the signal of a liquidation; that kind of information is not read by the workflow today.",
+ "information": "price + volume (derivatives would help, but no data the workflow reads provides them today)",
+ "if_true": "the portfolio's summed points in falling calm, long over its 5 deepest falls are below zero",
+ "if_false": "the portfolio's summed points in falling calm, long over its 5 deepest falls are zero or above",
+ "rests_on": [
+  "falls_by_box: falling calm, long -5.238 (fall 2), -3.031 (fall 1)",
+  "the_portfolio_gap: falling calm 6.49 points lost, long -8.27",
+  "falls_by_strategy: fall 2 depth 0.1339 over 4 days"
+ ],
+ "source": "diagnosis",
+ "status": "needs information",
+ "information_request": [
+  "derivatives"
+ ]
+}
