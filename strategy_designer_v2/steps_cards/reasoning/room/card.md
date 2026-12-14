@@ -10,6 +10,29 @@ ways have room when the portfolio's points in the box are below zero in more fal
 without cost when, in more falls than not, the box's share of the portfolio's coin-days in the fall is below its share
 the rest of the time; never on the falls' days pooled. Where the table below says otherwise, this paragraph rules.**
 
+## 0. In plain words (the operator's summary, 2026-12-14; steps 1 to 3 of the layer)
+**The objective: a research direction focused by a need: "I need a strategy that ...".** The layer enriches the
+portfolio with a new strategy; it never removes or re-weights the strategies it holds (R4).
+1. **The loss periods:** the portfolio's 5 worst falls, each one vote.
+2. **Each market type is sorted by the votes** (at least 3 of 5):
+   - **a loss place**: the portfolio loses there during the loss periods;
+   - **away from the losses**: the market type is rarer than usual during the loss periods.
+   A type can be both, or neither (then dropped).
+3. **The need, one sentence per market type kept:**
+   - a loss place: **"I need: a strategy that earns in <market type> markets while the portfolio is falling"**
+     (a remedy: the falls get smaller, so the account can be sized bigger and everything earns more);
+   - away from the losses: **"I need: a strategy that earns in <market type> markets, while staying out of the
+     portfolio's loss periods"** (an extra gain without extra loss).
+Nothing guarantees the need is met in advance: the judge measures the strategy found inside the real portfolio
+(today after the research run, by hand on 2026-12-10).
+On the live v8 (2026-12-14): rising calm is a loss place (the portfolio lost there in 5 of 5 periods, −22.63 points);
+falling agitated, long is away from the losses (rarer than usual in 4 of 5 periods; our one success, `122-02.d1`, is
+there).
+**Open (2026-12-14, the designer's review):** (a) the need is not yet written as a structured sentence: today the
+direction's theme ends with a generic line ("What the portfolio needs: ..."); (b) the hedge rule reads the loss on the
+same side as the box (a long strategy proposed where the longs lose): the loss to cut is the portfolio's in that
+market type, and the remedy is the side that earns when it falls (to correct, on the operator's go).
+
 ## 1. Business objective, one question
 **Does the portfolio leave room, in this box, for a new strategy in this position?** (`hypothesis.md`: the one check
 before research; the portfolio's side only, never the market's.)
