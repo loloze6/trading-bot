@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of excess 7-bar return on forecast (in-regime grid cells, forecast < 0)",
+    "value": -1.5658269817025625,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.5658269817025625
+    },
+    "threshold": "confirm if t >= 2 and supporting check passes; reject if t <= -2; else inconclusive; fewer than 30 cells: not observable"
+  },
+  "supporting_check": {
+    "name": "mean excess 7-bar return in the short's direction > 0",
+    "value": -0.006556269890723437,
+    "passed": false
+  },
+  "counts": {
+    "cells": 117
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.566 (below 1), 117 cases (30 needed).",
+  "reading": "Cells are rows at positions 0, 7, 14, ... of each window with regime_trend 'choppy' and regime_agitation 'agitated' and forecast < 0 and a 7-bar forward return inside the window; the drift is the coin's mean non-overlapping 7-bar return over all its windows; the slope's t is the OLS slope over its standard error; the plan's minimum of 30 cells is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 813,
+    "in_regime": 813,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.566 (below 1), 117 cases (30 needed)",
+    "t_in_idea_direction": -1.5658269817025625,
+    "cases": 117
+  }
+}
