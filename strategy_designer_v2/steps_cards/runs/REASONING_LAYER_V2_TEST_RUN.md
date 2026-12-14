@@ -123,4 +123,64 @@ A1 and A2 are the ones that change a direction's box; A3 and A4 change which cas
 choice: every case rerun (seeds fixed), before and after compared.
 
 ## Results, after the adjustments
-(to come)
+(Branch `reasoning_layer_v2`, 2026-12-14 ~01:00-03:40 UTC. A1 to A5 applied as decided, nothing else; every case rerun
+with seed 20261214; campaigns `v8a_20261214` (live v8; `v8b_20261214`: a second step 2 call on the same facts),
+`v24a_20261214`, `v14a_20261214`, `v21a_20261214`, `oota_20261214` (v8 out of time). Step 1's facts were not rerun:
+A1 to A5 do not touch it; the proven facts were copied in. One defect of the chain fixed before reading (it computed
+the finds' gains only when no gains file existed, so the first v8a ranking used the 21 old finds): the chain now judges
+every placed find not judged yet; the rankings below use all 113. Model spend: 2.98 USD of the 4 (five step 2 calls:
+v8a 0.6606, v8b 0.3088, v24a 0.7161, v14a 0.6428, v21a 0.6491; steps 3 and 4: none); the whole session 5.10 USD.)
+
+### The cases
+| Case | Ran? |
+|---|---|
+| live v8, v24, v14, v21 | yes, steps 2 to 4 |
+| v6 | **no**, as before: its book `night8_risingagitated_run__060-01.g1.d2.d1_own-range-close-height-fade_1d` is not in the rebuilt register |
+| v8 out of time (history cut at 2026-12-02T13:31:06Z for tries **and** finds; candidates of v8, 122; 175 undated tries left out) | **yes now** (A3) |
+
+### Step by step, before and after, per case (counts)
+| Step | Criterion | Before | After: v8 | v24 | v14 | v21 | Reached? |
+|---|---|---|---|---|---|---|---|
+| 1 | identical facts | 16/16 on every case | unchanged (not rerun) | | | | yes |
+| 2 | in the frame; no two (box, position); facts cited exist | 47 written, 0 aside, 0 bad citation | 25 written (and 25 on v8b), 0 aside, 0 number not in the facts | 26, 0 aside, 0 bad | 25, 0, 0 | 25, 0, 0 | **yes** |
+| 2 | reproducible: same facts, same pairs | 5 of 14 pairs shared | **25 of 25** (v8a vs v8b; `pairs.json` equal) | | | | **yes** (A1, by construction) |
+| 2 | not generic: pairs move with the portfolio | cannot be shown | — | 25 shared with v8, +1 (choppy calm long, rise without cost) | 25 = v8's 25 | 25 = v8's 25 | **weak**: the pairs barely move between versions (below, reading 2); the behaviour's words were not compared |
+| 2 | needs information | 8 of 47 | 0 of 25 (and 0 of 25) | 0 of 26 | 0 of 25 | 0 of 25 | yes (A4) |
+| 3 | hand check agrees | yes | choppy calm long, hedge: points by fall −6.30, −6.04, −5.23, 0, 0, lost in 3 of 5, room; rise without cost: share 10.8 %, 27.2 %, 42.9 %, 0, 0 against 8.2 % the rest, rarer in 2 of 5, no room: the code agrees | | | | **yes** |
+| 3 | keeps some, rejects some | 38 of 38 kept | **25 of 48** kept, 23 refused | 26 / 22 | 25 / 23 | 25 / 23 | **yes** (A1) |
+| 3 | by position (v8; same on v14, v21) | — | both ways 2 kept / 10 refused; rise without cost 9 / 3; rise with cost 12 / 0; hedge 2 / 10 | rise without cost 10 / 2 | | | |
+| 3 | falling agitated long, rise without cost, has room on v8 | no (6.84 % vs 6.49 %, pooled) | **room**: rarer in 4 of 5 falls | room | room | room | **yes** (A2) |
+| 4 | same seed, same order | identical | identical (twice) | identical | identical | identical | **yes** |
+| 4 | finds placed (A5) | 21 of 113 | **113 of 113**, in 352 placements; tries placed: 787 placements of 224 ideas | | | | yes |
+| 4 | the chance differs between boxes | about 4 % everywhere | overall rate (352+1)/(787+2) = 0.447; box rates from 17/58 = 0.29 (falling calm short) to 7/7 (rising calm short) | | | | yes |
+| 4 | finds the judge says strengthen | v8 3 of 21 | **17 of 113** (15 held, read by remove) | 16 of 113 (18 held) | 16 (17 held) | 15 (17 held) | |
+| 4 | 1,000-draw mean rank, first and last box | rising calm long last, 11.97 | first choppy agitated long 3.92; last rising calm short 10.60 (7 finds of 7 tries, all negative); rising calm long 8.10 | first choppy calm short 3.73; last rising calm short 10.84 | choppy agitated long 4.03; rising calm short 10.75 | choppy calm short 3.86; rising calm short 10.96 | the order follows the gains, not the rates |
+| 4 | top direction (seed 20261214) | v8 choppy calm long hedge; v24, v21 choppy calm long both ways; v14 rising agitated long hedge | H016 choppy agitated short, rise without cost (+0.54) | H017 the same box (+0.64) | H016 the same (+0.64) | H016 the same (+0.27) | the same box on every case |
+| 4 | out of time: ranks at all | **no** (0 finds, Beta(0, ...)) | **yes**: 696 placements of 170 ideas, 273 find placements, rate 0.393; same seed identical (twice) | | | | yes (A3) |
+| 4 | out of time: boxes where later research found a strengthening find rank in the upper half | not testable | **2 of 5** (choppy agitated long 2nd, falling calm short 3rd; rising agitated long 8th, falling agitated long 9th, choppy calm long 10th of 12, 1,000-draw means) | | | | **no better than chance**, as expected (outcome 4) |
+
+### What the readings show
+1. **A1 and A2 did what they were written for:** the same facts give the same pairs (25 of 25), room refuses about half
+   of the grid on every case, and the night's success box has room on v8.
+2. **The pairs hardly move between versions (25 shared of 25-26):** the room rules decide mostly by which falls a box is
+   present in, and falls 2 to 5 are short (6 to 92 coin-days): a box absent from a short fall counts as rarer there
+   (share 0 below its share the rest of the time), so rise without cost passes for 9-10 of 12 boxes; hedge and both
+   ways pass only where the held strategies lost in 3 of the 5 falls (choppy calm long and rising calm long, on every case). The rule is
+   the one decided; what "rarer" means when the box is absent from a fall that lasts a few days is a question for the
+   designer (noted, not changed).
+3. **A5 places every find but biases the rate:** a try is placed only if its book is in the register, and books are
+   mostly made for confirmed ideas: of 2,039 tried ideas, 1,606 have no book (not placed) and 209 have one with no box
+   at the PLACE presence; finds have a book far more often than failures, so the overall rate reads 0.447 (before: 0.04). The chances
+   are therefore high everywhere and the order is set by the gain draws, as the 1,000-draw means show (the box with
+   7 finds of 7 tries ranks last, its finds all lose). Placing the failed tries needs where they held positions, which
+   only their own runs record (the fold records), not the register.
+4. **One book counts in several boxes** (787 placements for 224 ideas, 3.5 each): a find adds its gain to every box
+   where its record holds positions, as rule 1 says.
+5. **The single draw and the means differ:** with seed 20261214 the top box is choppy agitated short on all four
+   cases; over 1,000 draws it is choppy agitated long (v8, v14) or choppy calm short (v24, v21): the gains of a box with
+   2 to 4 finds swing the draw.
+
+### Against the designer's bar ("good enough")
+Steps 1 and 4 reproducible on every case: yes. Step 2 inside its frame on every case: yes; not generic: weak (reading 2).
+Step 3 discriminating: yes, on every case. Open defect that changes a direction's box or theme: none known; reading 3
+(the rate's bias) changes the chances, not the order the gains set; the designer's call.
