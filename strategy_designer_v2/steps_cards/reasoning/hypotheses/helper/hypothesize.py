@@ -1,25 +1,25 @@
 """Write hypotheses (the reasoning layer's step 2; card: ../card.md; definition: common/hypothesis.md, decided
-2026-12-13). One closed-book model call per turn:
+2026-12-13, its order of steps decided 2026-12-14, A1). One closed-book model call per turn:
 
-  VENV reasoning/hypotheses/helper/hypothesize.py --campaign C [--step-back] [--model M]
+  VENV reasoning/hypotheses/helper/hypothesize.py --campaign C [--model M] [--max-places N]
 
-- Turn 1 (no --step-back): reads the campaign's diagnosis facts (reasoning/diagnosis/C_run/facts.md, step 1's output,
-  unchanged) and writes hypotheses: strategies the portfolio lacks, each with one position and a full address.
-- A step back (--step-back): also given the hypotheses step 3 found without room (reasoning/room/C_run/H*.json, their
-  numbers), writes others from another position or another address.
-The prompt pastes the decided definition (common/hypothesis.md, the part above "Read by the code until the rebuild"),
-without its examples (lines naming a date or a strategy: findings of past campaigns), the information catalogue's
-summary, and every hypothesis the campaign already wrote.
+Step 3 has checked the room of every (box, position) pair first (reasoning/room/C_run/pairs.json, `room.py --pairs`).
+This step writes one hypothesis for each pair with room that has none yet in the campaign (at most N per call, default
+30; the chain calls again for the rest): the statement, behaviour, information, if_true, if_false and rests_on, from
+the campaign's diagnosis facts (reasoning/diagnosis/C_run/facts.md, step 1's output, unchanged). The box and the
+position are set by code from the pair. The prompt pastes the decided definition (common/hypothesis.md, the part above
+"Read by the code until the rebuild"), without its examples (sentences naming a date or a strategy), the information
+catalogue's summary, and the pairs given, each with its room numbers.
 
 Code checks the answer (minor deviations fixed and recorded in call_<turn>.json, never refused; only an unreadable
 answer is sent back once):
-- exactly one of the four positions; a box among the twelve (common/target_box.py `parse_box`); a behaviour and an
-  information; else the hypothesis is set aside (`incomplete`);
-- no two hypotheses of the campaign share (box, position): the later one is set aside (`same box and position`);
+- each answer names a pair given (by its number, else by its box and position); one hypothesis per pair; a statement,
+  a behaviour and an information; else set aside (`incomplete`, `not a pair given`, `pair already written`);
 - nothing proposes removing, re-weighting or protecting held strategies, or changing a rule (R4): set aside
   (`out of the step`), its words recorded;
-- information: each kind named is read against the catalogue (reasoning/information/catalogue.json); a kind no data
-  read by the workflow provides gives status `needs information` (an information request); else `open`.
+- information (only the kinds the strategy needs, A4): each kind named is read against the catalogue
+  (reasoning/information/catalogue.json); a kind no data read by the workflow provides gives status
+  `needs information` (an information request); else `open`.
 Writes reasoning/hypotheses/C_run/H<nnn>.json (the fields of common/hypothesis.md), call_<turn>.json, answer_<turn>.txt.
 """
 import argparse, hashlib, json, re, sys, time
@@ -115,33 +115,25 @@ def catalogue_summary(text):
     return head.strip() + "\n\n## By kind" + by_kind.rstrip() + "\n"
 
 
-def written_lines(hs):
-    return "\n".join(f"- {h['id']} ({h['position']}; {h['box']}; {h['status']}): {h['statement']}" for h in hs) or "None."
-
-
-def rejected_lines(rejected):
-    """Each rejected hypothesis with its room numbers (step 3's verdict file)."""
+def place_lines(places):
+    """Each pair given, numbered, with its room numbers (step 3's pairs.json)."""
     out = []
-    for v in rejected:
-        n = v.get("numbers", {})
-        out.append(f"- {v['hypothesis']} ({v['position']}; {v['box']}): no room. Rule: {v['rule']}. Numbers: "
-                   + json.dumps({k: n[k] for k in sorted(n) if not isinstance(n[k], (list, dict))}, separators=(", ", ": "))
-                   + f". Statement: {v.get('statement', '')}")
+    for k, x in enumerate(places, 1):
+        pts = ", ".join(f"{f}: {v:+.2f}" for f, v in x["points_by_fall"].items())
+        shr = ", ".join(f"{f}: {v:.4f}" for f, v in x["share_by_fall"].items() if v is not None)
+        out.append(f"{k}. box \"{x['box']}\", position \"{x['position']}\". Room: {x['rule']}. The portfolio's points in "
+                   f"this box by fall: {pts}; the rest of the time: {x['points_rest']:+.2f}. The box's share of the "
+                   f"portfolio's coin-days by fall: {shr}; the rest of the time: {x['share_rest'] or 0:.4f}.")
     return "\n".join(out)
 
 
-def request_text(facts_text, definition, catalogue, written, rejected=None):
-    parts = ["# The facts (the diagnosis set's results)\n\n" + facts_text,
-             "# A hypothesis: the definition\n\n" + definition,
-             "# The information catalogue (what a strategy can read today)\n\n" + catalogue,
-             "# Hypotheses already written in this campaign\n\n" + written_lines(written)]
-    if rejected:
-        parts.append("# A step back: these hypotheses have no room in their box (the room check on the portfolio's "
-                     "records, with its numbers)\n\n" + rejected_lines(rejected) + "\n\nWrite others from another "
-                     "position or another address (box, behaviour, information); each new one names in `parent` the "
-                     "rejected hypothesis it replaces.")
-    parts.append("Write the hypotheses now: one JSON object, nothing else.")
-    return "\n\n".join(parts)
+def request_text(facts_text, definition, catalogue, places):
+    return "\n\n".join([
+        "# The facts (the diagnosis set's results)\n\n" + facts_text,
+        "# A hypothesis: the definition\n\n" + definition,
+        "# The information catalogue (what a strategy can read today)\n\n" + catalogue,
+        "# The places with room (checked by code on the portfolio's records): one hypothesis for each\n\n" + place_lines(places),
+        "Write the hypotheses now: one JSON object, nothing else."])
 
 
 # ---------- the answer ----------
@@ -197,54 +189,52 @@ def out_of_step(statement):
     return None
 
 
-def clean(hs, first_number, earlier, available, source, parents=()):
-    """(the hypotheses kept, the ones set aside with their reason, the minor deviations fixed). `earlier`: the
-    campaign's hypotheses already written (their (box, position) taken)."""
-    taken = {(h["box"], h["position"]) for h in earlier}
-    kept, aside, fixes = [], [], []
+def clean(hs, places, first_number, available, source="diagnosis"):
+    """(the hypotheses kept, the answers set aside with their reason, the minor deviations fixed). `places`: the pairs
+    given, in their order (box and position set from them)."""
+    kept, aside, fixes, done = [], [], [], set()
     n = first_number
     for k, h in enumerate(hs):
+        idx = h.get("place")
+        place = places[idx - 1] if isinstance(idx, int) and 1 <= idx <= len(places) else None
+        if place is None:                                   # by its box and position
+            box = TB.parse_box(str(h.get("box") or ""))
+            boxn = TB.box_name({"regime": box[0], "side": box[1]}) if box else None
+            pos = norm_position(h.get("position"))
+            place = next((x for x in places if x["box"] == boxn and x["position"] == pos), None)
+            if place is not None:
+                fixes.append(f"answer {k + 1}: place '{idx}' read from its box and position")
         stmt = " ".join(str(h.get("statement") or "").split())
-        pos = norm_position(h.get("position"))
-        if pos and pos != h.get("position"):
-            fixes.append(f"answer {k + 1}: position '{h.get('position')}' written '{pos}'")
-        box = TB.parse_box(str(h.get("box") or ""))
-        boxn = TB.box_name({"regime": box[0], "side": box[1]}) if box else None
-        if boxn and boxn != h.get("box"):
-            fixes.append(f"answer {k + 1}: box '{h.get('box')}' written '{boxn}'")
         info = " ".join(str(h.get("information") or "").split())
-        missing = [f for f, v in (("statement", stmt), ("position", pos), ("box", boxn),
-                                  ("behaviour", str(h.get("behaviour") or "").strip()), ("information", info)) if not v]
+        missing = [f for f, v in (("statement", stmt), ("behaviour", str(h.get("behaviour") or "").strip()),
+                                  ("information", info)) if not v]
         why = None
-        if missing:
-            why = "incomplete: " + ", ".join(missing) + " missing or not one of the allowed values"
-        elif (boxn, pos) in taken:
-            why = "same box and position as an earlier hypothesis"
+        if place is None:
+            why = "not a pair given"
+        elif (place["box"], place["position"]) in done:
+            why = "pair already written"
+        elif missing:
+            why = "incomplete: " + ", ".join(missing) + " missing"
         elif out_of_step(stmt):
             why = f"out of the step (R4): '{out_of_step(stmt)}'"
         if why:
-            aside.append({"answer": k + 1, "why": why, **{f: h.get(f) for f in ("statement", "position", "box")}})
+            aside.append({"answer": k + 1, "why": why, "place": idx, "statement": h.get("statement")})
             continue
-        taken.add((boxn, pos))
+        done.add((place["box"], place["position"]))
         rests = h.get("rests_on") or []
         rests = [rests] if isinstance(rests, str) else [str(x) for x in rests]
         kinds = kinds_of(info)
         lacking = [x for x in kinds if x not in available]
-        parent = h.get("parent") if h.get("parent") in parents else None
-        if h.get("parent") and parent is None:
-            fixes.append(f"answer {k + 1}: parent '{h.get('parent')}' is not a rejected hypothesis, left empty")
-        rec = {"id": f"H{n:03d}", "parent": parent, "statement": stmt, "position": pos, "box": boxn,
+        rec = {"id": f"H{n:03d}", "parent": None, "statement": stmt, "position": place["position"], "box": place["box"],
                "behaviour": " ".join(str(h["behaviour"]).split()), "information": info,
                "if_true": " ".join(str(h.get("if_true") or "").split()),
                "if_false": " ".join(str(h.get("if_false") or "").split()),
                "rests_on": rests, "source": source,
                "status": "needs information" if lacking or not kinds else "open"}
-        if lacking:
-            rec["information_request"] = lacking
-        if not kinds:
-            rec["information_request"] = ["no kind of the catalogue named: " + info]
-        kept.append({f: rec[f] for f in FIELDS} | ({"information_request": rec["information_request"]}
-                                                   if "information_request" in rec else {}))
+        out = {f: rec[f] for f in FIELDS}
+        if lacking or not kinds:
+            out["information_request"] = lacking or ["no kind of the catalogue named: " + info]
+        kept.append(out)
         n += 1
     return kept, aside, fixes
 
@@ -254,23 +244,20 @@ def campaign_hypotheses(campaign):
     return [json.loads(p.read_text()) for p in sorted(d.glob("H[0-9]*.json"))] if d.exists() else []
 
 
-def rejected_verdicts(campaign, written):
-    """Step 3's verdicts with no room, not yet answered by a step back (no hypothesis names them as parent)."""
-    d = ROOM / f"{campaign}_run"
-    answered = {h.get("parent") for h in written}
-    out = []
-    for p in sorted(d.glob("H[0-9]*.json")) if d.exists() else []:
-        v = json.loads(p.read_text())
-        if v.get("verdict") == "rejected" and v["hypothesis"] not in answered:
-            out.append(v)
-    return out
+def places_to_write(campaign, written):
+    """The pairs with room (room/C_run/pairs.json) that have no hypothesis yet in the campaign, in the grid's order."""
+    f = ROOM / f"{campaign}_run" / "pairs.json"
+    if not f.exists():
+        sys.exit(f"{f} not found: run step 3's pairs first (room.py --campaign {campaign} --pairs)")
+    taken = {(h["box"], h["position"]) for h in written}
+    return [x for x in json.loads(f.read_text())["pairs"] if x["room"] and (x["box"], x["position"]) not in taken]
 
 
 def main(argv=None, call=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--campaign", required=True)
-    ap.add_argument("--step-back", action="store_true")
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--max-places", type=int, default=30)
     a = ap.parse_args(argv)
     if call is None:
         from lib import call
@@ -281,13 +268,13 @@ def main(argv=None, call=None):
     if not facts.exists():
         sys.exit(f"{facts} not found: run step 1 (the diagnosis's facts) first")
     written = campaign_hypotheses(a.campaign)
-    rejected = rejected_verdicts(a.campaign, written) if a.step_back else []
-    if a.step_back and not rejected:
-        sys.exit("step back: no rejected hypothesis left to answer")
+    places = places_to_write(a.campaign, written)[:a.max_places]
+    if not places:
+        sys.exit("hypotheses: every pair with room already has its hypothesis")
     turn = 1 + len(list(run.glob("call_*.json")))
     system = (HERE / "system_prompt.md").read_text()
     request = request_text(facts.read_text(), definition_text((COMMON / "hypothesis.md").read_text()),
-                           catalogue_summary(CATALOGUE_MD.read_text()), written, rejected)
+                           catalogue_summary(CATALOGUE_MD.read_text()), places)
     sha = hashlib.sha256((system + "\n" + request).encode()).hexdigest()
     t0, cost, calls, answer, hs = time.time(), 0.0, [], "", None
     ask = request
@@ -301,24 +288,24 @@ def main(argv=None, call=None):
         ask = (request + "\n\nYour previous answer could not be read: it held no JSON object with a list "
                "\"hypotheses\" of objects. Answer again with that JSON object only.")
     write_atomic(run / f"answer_{turn}.txt", answer)
-    record = {"turn": turn, "kind": "step back" if a.step_back else "first", "model": a.model, "prompt_sha256": sha,
-              "calls": len(calls), "cost": round(cost, 4), "cost_per_call": calls, "seconds": round(time.time() - t0, 1),
-              "rejected_given": [v["hypothesis"] for v in rejected], "written_before": len(written)}
+    record = {"turn": turn, "model": a.model, "prompt_sha256": sha, "calls": len(calls), "cost": round(cost, 4),
+              "cost_per_call": calls, "seconds": round(time.time() - t0, 1),
+              "places_given": [f"{x['box']} / {x['position']}" for x in places], "written_before": len(written)}
     if hs is None:
         record["refused"] = "no readable JSON list of hypotheses, twice"
         write_atomic(run / f"call_{turn}.json", json.dumps(record, indent=1) + "\n")
         sys.exit("hypotheses: the answer could not be read (answer kept)")
     nums = [int(h["id"][1:]) for h in written]
-    kept, aside, fixes = clean(hs, max(nums, default=0) + 1, written, available_kinds(),
-                               "reading" if a.step_back else "diagnosis", {v["hypothesis"] for v in rejected})
+    kept, aside, fixes = clean(hs, places, max(nums, default=0) + 1, available_kinds())
     for h in kept:
         write_atomic(run / f"{h['id']}.json", json.dumps(h, indent=1, ensure_ascii=False) + "\n")
     record.update(answers=len(hs), written=[h["id"] for h in kept], set_aside=aside, fixed=fixes,
+                  places_left=len(places) - len(kept),
                   by_position={p: sum(h["position"] == p for h in kept) for p in POSITIONS},
                   needs_information=[h["id"] for h in kept if h["status"] == "needs information"])
     write_atomic(run / f"call_{turn}.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
-    print(f"hypotheses {a.campaign} turn {turn}: {len(hs)} answers, {len(kept)} written, {len(aside)} set aside; "
-          f"{len(calls)} call(s), {cost:.4f} USD, {record['seconds']} s")
+    print(f"hypotheses {a.campaign} turn {turn}: {len(places)} places given, {len(hs)} answers, {len(kept)} written, "
+          f"{len(aside)} set aside; {len(calls)} call(s), {cost:.4f} USD, {record['seconds']} s")
     return kept, record
 
 

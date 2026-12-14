@@ -5,11 +5,11 @@
 
 1. Diagnosis (code part of reasoning/diagnosis: its comparisons, `diagnose.run_set` and `facts_md`, unchanged): the
    facts, written in reasoning/diagnosis/C_run/facts.json and facts.md as step 1 writes them; skipped when they exist.
-2. Hypotheses (reasoning/hypotheses, one model call): strategies the portfolio lacks, each with a position and an address.
-3. Room (reasoning/room, code): the verdict of each open hypothesis. Rejected ones go back to step 2 (a step back,
-   `--step-back`), which writes others; then step 3 again. Bounded by `--turns` (calls of step 2, the first included;
-   default 3) and `--budget` (USD of model calls; a call is not started when the spent USD plus the dearest call so far
-   would pass it).
+3. Room first (reasoning/room, code; the order of A1, 2026-12-14): the room of every (box, position) pair, pairs.json.
+2. Hypotheses (reasoning/hypotheses, one model call): one hypothesis for each pair with room (box and position set by
+   code). Called again for the pairs left unwritten. Bounded by `--turns` (calls of step 2; default 3) and `--budget`
+   (USD of model calls; a call is not started when the spent USD plus the dearest call so far would pass it).
+3. Room (code): the verdict of each open hypothesis, by the same rules and numbers (kept with them).
 4. Rank (reasoning/rank, code): what each past find adds (computed once per live portfolio, reused after), the draw
    with seed S (recorded), the directions ranked.
 Writes reasoning/directions/C_run/: <H>.json and <H>.theme.txt per research direction (common/direction.md: theme,
@@ -79,15 +79,22 @@ class Chain:
         self.run([REASONING / "diagnosis" / "helper" / "facts.py", "--campaign", self.c, "--portfolio", self.portfolio])
         self.log("1 diagnosis", "facts written (16 comparisons, code)", seconds=time.time() - t0)
 
-    # 2. hypotheses
-    def hypotheses(self, step_back):
+    # 3 first: the room of every pair (A1)
+    def pairs(self):
         t0 = time.time()
-        cmd = [HYPOTHESIZE, "--campaign", self.c] + (["--step-back"] if step_back else []) + (["--model", self.model] if self.model else [])
-        self.run(cmd)
+        self.run([ROOM, "--campaign", self.c, "--portfolio", self.portfolio, "--pairs"])
+        ps = json.loads((REASONING / "room" / f"{self.c}_run" / "pairs.json").read_text())["pairs"]
+        self.log("3 room (pairs)", f"{sum(x['room'] for x in ps)} of {len(ps)} pairs with room", seconds=time.time() - t0)
+        return ps
+
+    # 2. hypotheses
+    def hypotheses(self):
+        t0 = time.time()
+        self.run([HYPOTHESIZE, "--campaign", self.c] + (["--model", self.model] if self.model else []))
         calls = sorted((REASONING / "hypotheses" / f"{self.c}_run").glob("call_*.json"), key=lambda p: int(p.stem.split("_")[1]))
         rec = json.loads(calls[-1].read_text())
-        self.log("2 hypotheses", f"turn {rec['turn']} ({rec['kind']}): {len(rec['written'])} written, "
-                 f"{len(rec['set_aside'])} set aside", rec["cost"], time.time() - t0, written=rec["written"])
+        self.log("2 hypotheses", f"turn {rec['turn']}: {len(rec['places_given'])} places given, {len(rec['written'])} "
+                 f"written, {len(rec['set_aside'])} set aside", rec["cost"], time.time() - t0, written=rec["written"])
         return rec
 
     # 3. room
@@ -111,9 +118,11 @@ class Chain:
         d = REASONING / "hypotheses" / f"{self.c}_run"
         return [json.loads(p.read_text()) for p in sorted(d.glob("H[0-9]*.json"))]
 
-    def unanswered(self):
-        parents = {h.get("parent") for h in self.hypotheses_written()}
-        return [v for v in self.verdicts() if not v["room"] and v["hypothesis"] not in parents]
+    def places_left(self):
+        """The pairs with room with no hypothesis yet."""
+        f = REASONING / "room" / f"{self.c}_run" / "pairs.json"
+        taken = {(h["box"], h["position"]) for h in self.hypotheses_written()}
+        return [x for x in json.loads(f.read_text())["pairs"] if x["room"] and (x["box"], x["position"]) not in taken]
 
     # 4. rank
     def rank(self, seed):
@@ -215,25 +224,30 @@ def spent(ch):
     return sum(json.loads(x)["usd"] for x in ch.journal.read_text().splitlines()) if ch.journal.exists() else 0.0
 
 
-def steps_2_and_3(ch, turns, budget):
-    """Step 2, step 3, and the step back until no rejected hypothesis is left to answer, the turn count (calls of
-    step 2, the first included) or the budget (a call is not started when the USD spent plus the dearest call so far
-    would pass it). Returns why it stopped."""
+def steps_3_2_3(ch, turns, budget):
+    """Step 3 on every pair first (A1), then step 2 until every pair with room has its hypothesis, the turn count
+    (calls of step 2) or the budget (a call is not started when the USD spent plus the dearest call so far would pass
+    it); then step 3's verdict of each hypothesis. Returns why step 2 stopped."""
+    ch.pairs()
     calls = ch.calls()
     dearest = max([c["cost"] for c in calls], default=0.0)
     turn = len(calls)
+    reason = ""
     while True:
-        first = turn == 0
-        if not first and not ch.unanswered():
-            return "no rejected hypothesis left to answer"
+        if not ch.places_left():
+            reason = "every pair with room has its hypothesis"
+            break
         if turn >= turns:
-            return f"turn count reached ({turns})"
+            reason = f"turn count reached ({turns}); {len(ch.places_left())} pairs with room left unwritten"
+            break
         if budget is not None and spent(ch) + dearest > budget:
-            return f"budget: {spent(ch):.4f} USD spent, the next call could pass {budget} USD"
-        rec = ch.hypotheses(step_back=not first)
+            reason = f"budget: {spent(ch):.4f} USD spent, the next call could pass {budget} USD"
+            break
+        rec = ch.hypotheses()
         dearest = max(dearest, rec["cost"])
         turn += 1
-        ch.room()
+    ch.room()
+    return reason
 
 
 def main(argv=None):
@@ -248,7 +262,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     ch = Chain(a.campaign, sys.executable, a.portfolio, a.model)
     ch.facts()
-    reason = steps_2_and_3(ch, a.turns, a.budget)
+    reason = steps_3_2_3(ch, a.turns, a.budget)
     ranking = ch.rank(a.seed) if any(v["room"] for v in ch.verdicts()) else None
     dirs = write_directions(ch, ranking) if ranking else []
     rows = register(ch)

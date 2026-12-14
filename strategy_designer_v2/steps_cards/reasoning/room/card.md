@@ -3,6 +3,13 @@
 (Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: no model call, so no prompt, model or variants. The rules are
 `../../common/hypothesis.md`, "The one check before research: is there room?"; this card applies them and adds no rule.)
 
+
+**Since 2026-12-14 (adjustments A1 and A2, `../../runs/REASONING_LAYER_V2_TEST_RUN.md`): `--pairs` checks every
+(box, position) pair first (`C_run/pairs.json`, all 48 kept with their numbers); each fall is one case: hedge / both
+ways have room when the portfolio's points in the box are below zero in more falls than not (at least 3 of 5); rise
+without cost when, in more falls than not, the box's share of the portfolio's coin-days in the fall is below its share
+the rest of the time; never on the falls' days pooled. Where the table below says otherwise, this paragraph rules.**
+
 ## 1. Business objective, one question
 **Does the portfolio leave room, in this box, for a new strategy in this position?** (`hypothesis.md`: the one check
 before research; the portfolio's side only, never the market's.)

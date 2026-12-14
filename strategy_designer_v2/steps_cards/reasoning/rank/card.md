@@ -4,6 +4,14 @@
 "The research directions, ranked"; this card applies it and adds no rule of its own, except where "Choices made in the
 build" says so.)
 
+
+**Since 2026-12-14 (adjustments A3 and A5, `../../runs/REASONING_LAYER_V2_TEST_RUN.md`): the overall rate is
+(finds + 1) / (tried + 2) (Laplace); tries and finds are placed by rule 1 of the portfolio creation (`combine.boxes_of`
+on `update.cells`: the boxes where the book's common record holds positions), not by the regime the plan names; ideas
+not in the register, or with no box, stay unplaced (counted). `--until` reads the history as it stood at a date
+(verdicts dated by their run's journal; the candidates of the last version made by then). Where the sections below say
+otherwise, this paragraph rules.**
+
 ## 1. Business objective, one question
 **Several directions have room and each research run costs about the same: which should the research run first?**
 

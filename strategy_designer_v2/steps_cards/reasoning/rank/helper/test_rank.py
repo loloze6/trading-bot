@@ -27,24 +27,30 @@ TRIED = [idea("r1", "a_1d", "rising calm", "long"),
 CANDS = {"r1__a_1d", "r1__c_1d", "r2__e_1d", "r1__b_1d"}   # b is a candidate but not confirmed: not a find
 
 
-def test_the_placement_is_failed_tries_s():
-    by_box, apart = rk.placed(TRIED)
+PLACEMENT = {"r1__a_1d": ["rising calm, long"], "r1__b_1d": ["rising calm, long"],
+             "r1__c_1d": ["falling agitated, long", "falling agitated, short"], "r2__d_1d": ["falling agitated, long"],
+             "r2__e_1d": [], "r2__f_1d": ["rising agitated, long"]}          # g: not in the register
+NOT_IN_REGISTER = ["r2__g_1d"]
+
+
+def test_the_placement_is_rule_1_s_whatever_the_plan_names():
+    by_box, apart = rk.placed(TRIED, PLACEMENT)
     assert [x["id"] for x in by_box["rising calm, long"]] == ["a_1d", "b_1d"]
     assert [x["id"] for x in by_box["falling agitated, long"]] == ["c_1d", "d_1d"]
     assert [x["id"] for x in by_box["falling agitated, short"]] == ["c_1d"]
-    assert len(apart) == 3
-    # the same count of ideas per box as failed_tries, with no candidate
-    ft = TB.failed_tries(tried=TRIED, candidates=set())
-    assert all(ft[(b.split(", ")[0], b.split(", ")[1])] == len(v) for b, v in by_box.items())
+    assert [x["id"] for x in by_box["rising agitated, long"]] == ["f_1d"]       # its plan names "rising": rule 1 places it
+    assert [x["id"] for x in apart] == ["e_1d", "g_1d"]                           # no box; not in the register
 
 
-def test_the_history_counts_tried_and_finds():
-    h = rk.history(TRIED, CANDS)
+def test_the_history_counts_tried_and_finds_and_the_laplace_rate():
+    h = rk.history(TRIED, CANDS, PLACEMENT, NOT_IN_REGISTER)
     assert h["boxes"]["rising calm, long"] == {"tried": 2, "finds": ["r1__a_1d"]}
     assert h["boxes"]["falling agitated, long"]["finds"] == ["r1__c_1d"] and h["boxes"]["falling agitated, short"]["finds"] == ["r1__c_1d"]
-    assert h["tried"] == 5 and h["finds"] == 3 and h["overall_rate"] == pytest.approx(0.6)
-    assert h["not_placed"] == 3 and h["not_placed_finds"] == 1          # e: confirmed and a candidate, but no regime: not placed
+    assert h["tried"] == 6 and h["finds"] == 3 and h["overall_rate"] == pytest.approx(4 / 8)
+    assert h["not_placed"] == 2 and h["not_placed_finds"] == 1 and h["not_in_register"] == 1 and h["in_register_no_box"] == 1
     assert len(h["boxes"]) == 12
+    empty = rk.history([], set(), {})
+    assert empty["overall_rate"] == 0.5                                           # defined before any find (A3)
 
 
 def test_a_find_adds_with_minus_without_the_smaller_of_its_two_gains():
@@ -57,7 +63,7 @@ def test_a_find_adds_with_minus_without_the_smaller_of_its_two_gains():
 
 
 def history_and_gains():
-    h = rk.history(TRIED, CANDS)
+    h = rk.history(TRIED, CANDS, PLACEMENT, NOT_IN_REGISTER)
     gains = {"finds": {"r1__a_1d": {"gain": -2.0}, "r1__c_1d": {"gain": 3.0}}}
     return h, gains
 
@@ -70,10 +76,10 @@ def test_the_draw_is_reproduced_by_its_seed_and_follows_the_ranges():
     b = rk.draw(h, per, every, np.random.default_rng(7))
     assert a == b
     rc = a["rising calm, long"]
-    assert rc["beta"] == [pytest.approx(1.6), pytest.approx(1.4)]       # finds + rate, tried - finds + 1 - rate
+    assert rc["beta"] == [pytest.approx(1.5), pytest.approx(1.5)]       # finds + rate, tried - finds + 1 - rate (rate 0.5)
     assert rc["gain"] == -2.0 and rc["gain_from"] == "the box's finds" and rc["expected"] < 0
     untried = a["choppy agitated, short"]
-    assert untried["beta"] == [pytest.approx(0.6), pytest.approx(0.4)]  # an untried box has the overall rate
+    assert untried["beta"] == [pytest.approx(0.5), pytest.approx(0.5)]  # an untried box has the overall rate
     assert untried["gain_from"] == "every box's finds" and untried["gain"] in (-2.0, 3.0)
     assert rk.draw(h, per, every, np.random.default_rng(8)) != a
 

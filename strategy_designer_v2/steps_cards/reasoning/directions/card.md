@@ -5,6 +5,10 @@ name:** the folder is named after what it writes, the layer's one output, resear
 the old chain, `cycle/`, chose one hypothesis per turn and tested it by comparison and challenge, a different design
 kept until the operator's clean-up list.)
 
+
+**Since 2026-12-14 (A1): the chain runs 1, then 3 on every pair, then 2 for the pairs with room (again for pairs left
+unwritten, bounded by turns and budget), then 3's verdicts, then 4. No step back.**
+
 ## 1. Business objective, one question
 **What's next: the next briefs and their boxes, ranked, so that the research runs find a stronger portfolio?**
 (`reasoning_cycle.md`, R2.)

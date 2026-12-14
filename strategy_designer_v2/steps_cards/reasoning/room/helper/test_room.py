@@ -51,34 +51,62 @@ def test_the_place_by_hand():
 
 
 def numbers(**kw):
-    n = {"share_falls": 0.1, "share_rest": 0.2, "points_falls": -1.0, "points_rest": 2.0}
+    n = {"falls_count": 5, "falls_lost_in": 3, "falls_rarer": 3, "points_falls": -1.0, "points_rest": 2.0}
     n.update(kw)
     return n
 
 
 @pytest.mark.parametrize("position", ["hedge", "both ways"])
-def test_hedge_and_both_ways_need_a_loss_in_the_falls(position):
-    assert room.verdict(position, numbers(points_falls=-0.01))[0] is True
-    assert room.verdict(position, numbers(points_falls=0.0))[0] is False
-    assert room.verdict(position, numbers(points_falls=3.0))[0] is False
+def test_hedge_and_both_ways_need_a_loss_in_more_falls_than_not(position):
+    assert room.verdict(position, numbers(falls_lost_in=3))[0] is True
+    assert room.verdict(position, numbers(falls_lost_in=2, points_falls=-50.0))[0] is False   # pooled loss does not count
+    assert room.verdict(position, numbers(falls_lost_in=0))[0] is False
 
 
-def test_rise_without_cost_needs_the_box_rarer_in_the_falls():
-    assert room.verdict("rise without cost", numbers(share_falls=0.05, share_rest=0.06))[0] is True
-    assert room.verdict("rise without cost", numbers(share_falls=0.06, share_rest=0.06))[0] is False
-    assert room.verdict("rise without cost", numbers(share_falls=0.2, share_rest=0.1))[0] is False
+def test_rise_without_cost_needs_the_box_rarer_in_more_falls_than_not():
+    assert room.verdict("rise without cost", numbers(falls_rarer=3))[0] is True
+    assert room.verdict("rise without cost", numbers(falls_rarer=2))[0] is False
+    assert room.more_than_not(2, 3) and not room.more_than_not(1, 2) and not room.more_than_not(0, 0)
+
+
+def test_one_long_fall_does_not_decide_alone():
+    """Fall 1 long and crowded with the box, falls 2 to 5 short and without it: rarer in 4 of 5 falls -> room, though
+    the pooled share of the falls is above the rest of the time's (the night's success box on v8, 2026-12-14)."""
+    rows = []
+    D0 = pd.Timestamp("2024-01-01")
+    def add(d, coin, fall, box):
+        rows.append({"day": D0 + pd.Timedelta(days=d), "coin": coin, "strategy": "s1", "value": 0.0, "fall": fall,
+                     "box": box, "regime": box.rsplit(", ", 1)[0]})
+    for d in range(10):                                  # fall 1: 10 coin-days, 5 in the box (50 %)
+        add(d, "A", "fall 1", "falling agitated, long" if d % 2 else "rising calm, long")
+    for k, d in enumerate((20, 30, 40, 50), 2):          # falls 2 to 5: one coin-day each, not in the box
+        add(d, "A", f"fall {k}", "rising calm, long")
+    for d in range(60, 70):                              # the rest: 10 coin-days, 3 in the box (30 %)
+        add(d, "A", "outside", "falling agitated, long" if d < 63 else "rising calm, long")
+    p = {"portfolio": "P", **room.place(pd.DataFrame(rows))}
+    n = room.numbers_of("falling agitated, long", p)
+    assert n["share_falls"] == pytest.approx(5 / 14, abs=1e-6) and n["share_rest"] == pytest.approx(0.3)
+    assert n["share_by_fall"]["fall 1"] == 0.5 and n["falls_rarer"] == 4 and n["falls_count"] == 5
+    assert room.verdict("rise without cost", n)[0] is True
+
+
+def test_the_pairs_are_every_box_by_every_position():
+    p = {"portfolio": "P", **room.place(obs())}
+    ps = room.pairs(p)
+    assert len(ps) == 48 and len({(x["box"], x["position"]) for x in ps}) == 48
+    assert all(x["room"] for x in ps if x["position"] == "rise with cost")
 
 
 def test_rise_with_cost_is_never_refused_and_carries_its_bar():
     assert room.verdict("rise with cost", numbers(points_falls=-50, points_rest=-3))[0] is True
-    p = {"portfolio": "P", "coin_days_falls": 6, "coin_days_rest": 7, "boxes": room.place(obs())["boxes"]}
+    p = {"portfolio": "P", **room.place(obs())}
     v = room.judge_hypothesis({"id": "H001", "box": "falling calm, long", "position": "rise with cost"}, p)
-    assert v["verdict"] == "supported" and "+0.30 points the rest of the time" in v["bar"] and "-4.50 points" in v["bar"]
+    assert v["verdict"] == "supported" and "+0.30 points the rest of the time" in v["bar"] and "-4.50 points in its 1 deepest" in v["bar"]
     assert v["numbers"]["coin_days_falls_all_boxes"] == 6
 
 
 def test_a_box_the_portfolio_never_had_has_no_loss_and_no_share():
-    p = {"portfolio": "P", "coin_days_falls": 6, "coin_days_rest": 6, "boxes": {}}
+    p = {"portfolio": "P", "coin_days_falls": 6, "coin_days_rest": 6, "fall_names": ["fall 1"], "boxes": {}}
     assert room.judge_hypothesis({"id": "H1", "box": "choppy agitated, short", "position": "hedge"}, p)["verdict"] == "rejected"
     assert room.judge_hypothesis({"id": "H1", "box": "choppy agitated, short", "position": "rise without cost"}, p)["verdict"] == "rejected"
 

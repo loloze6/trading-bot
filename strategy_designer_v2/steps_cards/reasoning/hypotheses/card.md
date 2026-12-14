@@ -4,6 +4,14 @@
 "Read by the code until the rebuild"); this card applies it and adds no rule of its own. Variants compared: none yet,
 one model; said, not skipped.)
 
+
+**Since 2026-12-14 (adjustments A1 and A4, `../../runs/REASONING_LAYER_V2_TEST_RUN.md`, decided by the designer): step
+3 checks the room of every (box, position) pair first (`../room/C_run/pairs.json`); this step writes one hypothesis for
+each pair with room, its box and position set by code (the model writes statement, behaviour, information, if_true,
+if_false, rests_on); `information` lists only the kinds the strategy needs. No step back: a pair without room is never
+given; the chain calls again for pairs left unwritten. Where the sections below say the model chooses the position or
+the box, or describe the step back, this paragraph rules.**
+
 ## 1. Business objective, one question
 **What new strategy should the research look for next, so that adding it raises the portfolio's return at the accepted
 fall?** (`hypothesis.md`, word for word.)

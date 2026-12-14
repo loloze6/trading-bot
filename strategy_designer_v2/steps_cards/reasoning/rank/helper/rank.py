@@ -5,18 +5,17 @@ ranked"). Code only, no model call.
   VENV reasoning/rank/helper/rank.py rank --campaign C [--seed S] [--portfolio P]
   VENV reasoning/rank/helper/rank.py mean-ranks --campaign C [--draws 1000] [--seed S]
 
-- **An idea tried**: an idea with a step 5 verdict and a config, placed in its box by the one existing placement
-  (orchestration/portfolio_analysis `tried_ideas`, as common/target_box.py `failed_tries` reads it: its plan names the
-  box's regime exactly; its side is the box's, or both: counted on each side). Ideas whose plan names no regime, or
-  whose side is unknown, are not placed (counted apart).
+- **An idea tried**: an idea with a step 5 verdict and a config (orchestration/portfolio_analysis `tried_ideas`),
+  placed by rule 1 of the portfolio creation (A5, 2026-12-14): `combine.boxes_of` on `update.cells`, the boxes where
+  its book's common record holds positions. Ideas not in the register, or with no box, are not placed (counted apart).
 - **A find**: a tried idea found real (verdict `confirmed`) and paying: its book is a candidate of the last portfolio
   version (`update.last_list`, the register's candidates, as `failed_tries` reads them).
 - **What a find adds**: the judge (reasoning/judge/helper/judge.py) on the live portfolio, the portfolio with the find
   against without it: the smaller of its two gains in the return at the accepted fall (all years, from 2022), in
   points. A find not held: the judge's `add` (with = its row, without = `none`). A find the live portfolio already
   holds: the judge's `remove` read the other way (with = `none`, without = its row): the same measure, with and without.
-- **The chance**: Beta(finds + the overall rate, tried - finds + 1 - the overall rate); the overall rate = finds / tried
-  over every box.
+- **The chance**: Beta(finds + the overall rate, tried - finds + 1 - the overall rate); the overall rate =
+  (finds + 1) / (tried + 2) over every box (A3, Laplace).
 - **The draw** (Thompson sampling): for each box, in the twelve boxes' fixed order, one chance drawn and one past gain
   of the box drawn at random (a box with none: of every box's finds); expected gain = chance x gain. The directions
   (step 3's verdicts with room) are ranked by their box's draw, highest first; ties to the oldest hypothesis.
@@ -57,18 +56,30 @@ def boxes():
 
 # ---------- the history: tried, finds ----------
 
-def placed(tried):
-    """{box: [tried ideas placed in it]} by the one placement (target_box.failed_tries's): the plan names the box's
-    regime exactly; the idea's side is the box's, or both. And the ideas not placed."""
-    import target_box as TB
+def rule1_placement(keys):
+    """{key: [box names]} by rule 1 of the portfolio creation (A5, 2026-12-14): `combine.boxes_of` on `update.cells`
+    (boxes.table on the book's common record: the boxes where it holds positions, presence >= boxes.PLACE). Keys not
+    in the register (books.json) are left out; a book with no record or no box gets []. Returns (placement, the keys
+    not in the register)."""
+    import combine as cb
+    import update
+    rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
+    keys = sorted(set(keys))
+    in_reg = [k for k in keys if k in rows]
+    got = cb.boxes_of(update.cells(rows, in_reg)) if in_reg else {}
+    return {k: [f"{p}, {s}" for p, s in got.get(k, [])] for k in in_reg}, [k for k in keys if k not in rows]
+
+
+def placed(tried, placement):
+    """{box: [tried ideas placed in it]} by rule 1 (`placement`: {key: [box names]}, `rule1_placement`); and the ideas
+    not placed (not in the register, or no box)."""
     out = {b: [] for b in boxes()}
     apart = []
     for x in tried:
-        sides = [s for s in TB.SIDES if x.get("side") in (s, "both")]
-        if x.get("regime") in TB.REGIMES and sides:
-            for s in sides:
-                out[f"{x['regime']}, {s}"].append(x)
-        else:
+        bs = placement.get(key_of(x)) or []
+        for b in bs:
+            out[b].append(x)
+        if not bs:
             apart.append(x)
     return out, apart
 
@@ -81,14 +92,19 @@ def is_find(x, candidates):
     return x.get("verdict") == "confirmed" and key_of(x) in candidates
 
 
-def history(tried, candidates):
-    """Per box: tried, finds (their keys); the overall rate; the ideas not placed."""
-    by_box, apart = placed(tried)
+def history(tried, candidates, placement, not_in_register=()):
+    """Per box: tried, finds (their keys); the overall rate, (finds + 1) / (tried + 2) over every box (Laplace's rule
+    of succession, A3: defined before any find); the ideas not placed, and why."""
+    by_box, apart = placed(tried, placement)
     rows = {b: {"tried": len(xs), "finds": sorted(key_of(x) for x in xs if is_find(x, candidates))} for b, xs in by_box.items()}
     t = sum(v["tried"] for v in rows.values())
     f = sum(len(v["finds"]) for v in rows.values())
-    return {"boxes": rows, "tried": t, "finds": f, "overall_rate": (f / t) if t else 0.0,
-            "not_placed": len(apart), "not_placed_finds": sum(is_find(x, candidates) for x in apart)}
+    nir = set(not_in_register)
+    return {"boxes": rows, "tried": t, "finds": f, "overall_rate": (f + 1) / (t + 2),
+            "ideas": len(tried), "placed_ideas": len(tried) - len(apart),
+            "not_placed": len(apart), "not_placed_finds": sum(is_find(x, candidates) for x in apart),
+            "not_in_register": sum(key_of(x) in nir for x in apart),
+            "in_register_no_box": sum(key_of(x) not in nir for x in apart)}
 
 
 def verdict_dates():
@@ -132,7 +148,8 @@ def read_history(until=None):
         tried = [x for x in tried if (dates.get((x["run"], x["id"])) or "9999") <= until]
     else:
         v, candidates, _ = update.last_list()
-    h = history(tried, set(candidates or []))
+    placement, nir = rule1_placement([key_of(x) for x in tried])
+    h = history(tried, set(candidates or []), placement, nir)
     h["version"], h["candidates"], h["until"] = v, len(candidates or []), until
     if until:
         h["undated_left_out"] = undated
