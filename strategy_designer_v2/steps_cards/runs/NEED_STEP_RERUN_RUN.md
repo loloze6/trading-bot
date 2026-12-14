@@ -82,3 +82,22 @@ to verify: the need step reads the falls of the portfolio on its 24 coins, while
 at the factors on the common records' coins (`sizing.md`): two different "falls". (047-01.b1's judge row equals
 036-01.g1.b1's to four decimals, both "scaled-fall-rebound-more-coins": probably one idea tested twice under two
 names; to verify.)
+
+## The two sets of falls, verified (the judge's `add` on v8, 2026-12-14; files in the designer's scratchpad)
+| Added to v8 | The portfolio's worst fall, its 24 coins (what the need step reads) | The worst fall at the factors, the common records' coins (what sets the size) | Size | Return at the accepted fall, all years |
+|---|---|---|---|---|
+| none (v8) | 17.23 % | 21.38 % | 0.9355 | 46.72 % |
+| 122-02.d1 | 17.05 % (−0.18) | 20.70 % (−0.68) | 0.9662 | 48.86 % |
+| 103-02.g1.d1.b1 | 17.16 % (−0.07) | 21.07 % (−0.31) | 0.9492 | 47.28 % |
+| 047-01.b1 | 17.24 % (+0.01) | **21.64 % (+0.26)** | 0.9242 | 46.37 % |
+| 028-04 | **16.94 % (−0.29)** | **23.11 % (+1.73)** | 0.8654 | 42.01 % |
+**Verified.** On the portfolio's own coins, 047-01.b1 leaves the worst fall unchanged and 028-04 makes it smaller, as
+the need step reads them; on the common records' coins at the factors, both deepen the worst fall, the size shrinks,
+and the return at the accepted fall drops. The size effect alone: 028-04 −3.5 of its −4.7 points (46.72 × (1 −
+0.8654 / 0.9355)); 047-01.b1 −0.56, more than its −0.35 (its own return adds about +0.2 at the same size).
+**Cause:** "the portfolio's falls" in the need step are not the falls that decide "stronger": the size is set by the
+worst fall at the factors, measured by `sizing.md` on the common records' coins (a rule of the portfolio creation,
+level 2, not changed here).
+**Fix proposed (one definition, one place):** the need step's loss periods are the 5 deepest falls of the series whose
+worst fall sets the size (the sizing's own frame: common records' coins, at the factors), read with the sizing's code.
+Then the four additions rerun: expected, all four coherent.
