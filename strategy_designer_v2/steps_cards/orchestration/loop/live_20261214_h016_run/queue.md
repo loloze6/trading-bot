@@ -1,6 +1,6 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 16.19 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 17.44 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
@@ -84,5 +84,6 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 132-01.b2.b1_covering-fade-wider-coin-set | 7.b | 2 | 0.2267 | 0.0756 | tested: step 5 inconclusive (+1.34); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 132-02.g1.b1_heavy-rally-fade-more-coins | 7.b | 2 | 0.2267 | 0.0756 | tested: step 5 inconclusive (+1.82); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 132-01.b1.b1_sharp-rally-fade-all-coins | 7.b | 2 | 0.2267 | 0.0756 | duplicate of 132-01.b1_sharp-rally-fade-more-coins |
+| - | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback | 7.b | 3 | 0.2267 | 0.0567 | duplicate of 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback |
 | - | 061-01.b1.b1.b1.d1.d1.g1_agitated-chop-high-close-five-day-fade | 7.g | 6 | 0.1304 | 0.0186 | duplicate of 061-01.b1.b1.g1_choppy-agitated-close-height-fade |
 | - | 061-01.b1.b1.b1.d2.d3.d1_high-close-fade-held-longer | 7.d | 6 | 0.2846 | 0.0407 | duplicate of 061-01.b1.b1.b1.d2.d1.b2_smallest-gain-high-close-fade |

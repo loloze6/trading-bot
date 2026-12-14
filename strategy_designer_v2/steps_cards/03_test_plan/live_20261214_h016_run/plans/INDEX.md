@@ -1,6 +1,6 @@
 032-02.b1_choppy-agitated-weekly-rise-fades_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 037-01.b1.b1_agitated-chop-falls-continue_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
-039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d: missing-components: The idea measures (close − (high+low)/2) / close, the distance from the middle of the range as a share of [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
+039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d: plan (fit: exact) [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 039-02.d3_choppy-market-high-close-giveback_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
 061-01_choppy-agitated-high-close-fade_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, 1d, folds A, B, C, D]
