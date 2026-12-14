@@ -1,5 +1,6 @@
 032-02.b1_choppy-agitated-weekly-rise-fades_1d: no effect (fit: adapted) [main: -1.56583; OLS slope t -1.56583; cells 117]
 037-01.b1.b1_agitated-chop-falls-continue_1d: no effect (fit: exact) [main: -0.00144114; OLS slope t -0.376641; cases 61]
+039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback_1d: inconclusive (fit: adapted) [main: -0.00551403; t of the mean, cases of one day summed -1.02067; cases 102, distinct days 85, comparison bars (forecast -2 to 0) 1208]
 039-02.d3.b1.b1.b1_high-close-giveback-more-coins_1d: confirmed (fit: exact) [main: 0.000653476; OLS slope t 2.20005; cases in the regime with a nonzero forecast 881]
 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d: inconclusive (fit: exact) [main: 0.0047537; t of the mean (daily sums) 1.23106; bars with a forecast below 0 884, cases with a next-day return 881, days 606]
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: inconclusive (fit: exact) [main: 0.000240365; day-clustered t 1.71243; regime bars 1715, distinct days 1038]

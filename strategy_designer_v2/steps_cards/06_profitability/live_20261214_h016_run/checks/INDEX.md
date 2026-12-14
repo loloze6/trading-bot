@@ -1,5 +1,6 @@
 032-02.b1_choppy-agitated-weekly-rise-fades_1d: not profitable enough [Sharpe -1.093; Sharpe minus holding's Sharpe -2.301; Calmar -0.9173]
 037-01.b1.b1_agitated-chop-falls-continue_1d: not profitable enough [Sharpe -0.6905; Sharpe minus holding's Sharpe -1.899; Calmar -0.4959]
+039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback_1d: not profitable enough [Sharpe -0.42; Sharpe minus holding's Sharpe -1.629; Calmar -0.2374]
 039-02.d3.b1.b1.b1_high-close-giveback-more-coins_1d: not profitable enough [Sharpe -0.5418; Sharpe minus holding's Sharpe -1.751; Calmar -0.3804]
 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d: not profitable enough [Sharpe -0.5418; Sharpe minus holding's Sharpe -1.751; Calmar -0.3804]
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: not profitable enough [Sharpe -0.06367; Sharpe minus holding's Sharpe -1.272; Calmar -0.2044]

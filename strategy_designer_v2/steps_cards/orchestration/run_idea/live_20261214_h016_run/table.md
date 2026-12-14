@@ -23,21 +23,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 056-02_choppy-agitated-slip-continuation | - | plan | no effect (-0.69) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 056-02.c1_quieted-slip-falls-further, 056-02.c2_quiet-lull-precedes-drop; 7.g: no ideas: I looked at the past 5-, 20- and 60-day returns, the swing and its change, the daily range, the close location, the distance from the 20-day high and low, volume, the weekday, and the window, over 5, 10 and 20 days. No pattern on the short side of choppy agitated markets stands out from chance: the only clear readings are a long-side Tuesday effect and a range reading that is weak once the number of angles is counted. The brief's claimed weakness is not in these bars, because coins down over 20 days in this regime did not trail their usual drift. | 1.09 | 12.2 |
 | 056-03_choppy-agitated-below-top-fall | - | plan | no effect (+0.84) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 056-03.c1_recent-slide-continues-ten-days, 056-03.c2_below-top-fall-one-week; 7.g: no ideas: In choppy agitated markets on these coins, nothing I looked at stands out from chance or points short. I read the forward excess at 1 to 20 days, the depth below the high, 5- and 20-day returns, distance from the 20-day mean, volatility, volume, the day's range and close position, the day's return and the weekday, plus the book by window. The regime's drift is positive (F1), the depth and the past weeks' move do not grade a fall (F2, F3), and the best of 27 slopes has a t of 1.75 and points against a short (F4). | 1.05 | 12.0 |
 | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback | plan | confirmed (+2.20) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 0.71 | 11.3 |
+| 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | plan | inconclusive (-1.02) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1.b1.g1.b1_pinned-high-giveback-more-coins | 0.56 | 11.5 |
 
 ## Consumption
-19 ideas, 22.06 USD, 230.1 minutes in all.
+20 ideas, 22.62 USD, 241.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.34 | 8.3 |
-| step4_backtest | 0.00 | 176.9 |
-| step5_verdict | 3.88 | 12.6 |
+| step3_plan | 4.46 | 8.8 |
+| step4_backtest | 0.00 | 186.7 |
+| step5_verdict | 4.07 | 13.2 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 6.05 | 13.5 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 5.09 | 11.7 |
+| step7_7.b | 5.33 | 12.2 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 2.70 | 5.6 |
 | similarity_check | 0.00 | 0.1 |

@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return of the largest shorts (choppy-agitated bars)",
+    "value": -0.005514032324483668,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -1.020665169096261
+    },
+    "threshold": "t <= -2 confirms (with supporting difference < 0); t >= +2 rejects; min 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "largest shorts' mean excess minus forecast -2..0 bars' mean excess (must be < 0)",
+    "value": -0.008437020758352457,
+    "passed": true
+  },
+  "counts": {
+    "cases": 102,
+    "distinct days": 85,
+    "comparison bars (forecast -2 to 0)": 1208
+  },
+  "decided_by": "The t lies between -2 and +2, which the plan calls inconclusive.",
+  "reading": "Situation = raw close location above mid-range (> 0) with a short forecast; cases = choppy-agitated bars with forecast <= the 20th percentile of all such bars' forecasts below -2, pooled over all coins and windows; comparison group = forecasts from -2 to 0 inclusive (low closes give 0); coin mean = mean next-bar return over all its bars in all windows; t = mean / day-clustered standard error (deviations summed per day, G/(G-1) correction); the plan's 'fewer than 30 cases or days' is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.021 (not below 1), 102 cases (30 needed)",
+    "t_in_idea_direction": 1.020665169096261,
+    "cases": 102
+  }
+}
