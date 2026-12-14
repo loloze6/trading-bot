@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (10-bar forward return minus coin's mean 10-bar return) x (-forecast/10) on grid bars with forecast < 0",
+    "value": -0.0065821637917374675,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -0.3439682459873239
+    },
+    "threshold": "confirm: positive with t >= 2 and supporting check passed; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess fall of larger-|forecast| half minus smaller half",
+    "value": -0.019183756421017658,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (days)": 64,
+    "cases": 101
+  },
+  "decided_by": "The t of the main measure lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.344 (below 1), 64 cases (30 needed).",
+  "reading": "Independent cases are counted as the distinct days the grid cases fall on (cases of one day pooled, as the t pools them), the plan's 'fewer than 30 independent cases' minimum is applied as 'not observable', the day-pooled t uses a G/(G-1) correction, and the |forecast| split puts cases above the median in the larger half and the rest in the smaller half.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1041,
+    "in_regime": 1041,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.344 (below 1), 64 cases (30 needed)",
+    "t_in_idea_direction": -0.3439682459873239,
+    "cases": 64
+  }
+}

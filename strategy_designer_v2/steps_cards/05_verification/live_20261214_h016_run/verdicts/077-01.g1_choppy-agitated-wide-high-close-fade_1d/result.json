@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short 1-bar gain against the coin's drift on forecast <= -2",
+    "value": 0.004610631994764395,
+    "statistic": {
+      "name": "by-day t of the mean",
+      "value": 1.126044962729914
+    },
+    "threshold": "confirm: mean > 0 with by-day t >= 2 and check passes; reject: mean < 0 with by-day t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean short gain, upper minus lower half of |forecast|",
+    "value": 0.003718621101584974,
+    "passed": true
+  },
+  "counts": {
+    "case days": 224,
+    "cases": 294
+  },
+  "decided_by": "The by-day t lies between -2 and 2, which the plan rules inconclusive.",
+  "reading": "Wide is the day's relative range (high-low)/close above its 30-bar mean including the day, computed inside each window (the detector's 'mean_reversion' regime is used on the first 29 bars where it cannot be computed), the high close is the high_close raw value > 0 (prices when missing); cases are bars with forecast <= -2 with a next close in the same window, the supporting split puts |forecast| above the median in the upper half and the rest in the lower, and fewer than 100 case days is 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 310,
+    "in_regime": 310,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.126 (not below 1), 224 cases (30 needed)",
+    "t_in_idea_direction": 1.126044962729914,
+    "cases": 224
+  }
+}

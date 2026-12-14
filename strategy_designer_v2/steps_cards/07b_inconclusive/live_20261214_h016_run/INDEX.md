@@ -11,8 +11,10 @@
 061-01.b1.g1_choppy-agitated-close-next-day-fade_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 061-01_choppy-agitated-high-close-fade_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues_1d: 1 ideas (2 explorations)
+067-02.b1.g1_choppy-agitated-fall-carries_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 076-01.b1_high-close-fade-all-coins_1d: no ideas: The test already used every coin and fold of daily data available, and no part of the short side shows the high-close fade clearly. It never reaches t 2 by close location, forecast size, coin, period, horizon or condition (F1–F7), and it is no stronger in choppy agitated markets than in calm ones (F4). Its move per case is also below the cost of a trade (F9).
 076-01_choppy-agitated-high-close-fade_1d: 1 ideas (2 explorations)
+077-01.g1_choppy-agitated-wide-high-close-fade_1d: 1 ideas (1 explorations)
 077-03.d1.b1.b1_wide-high-close-next-day-fall_1d: 1 ideas (2 explorations)
 132-01.b1_sharp-rally-fade-more-coins_1d: 1 ideas (1 explorations)
 132-01.b2.b1_covering-fade-wider-coin-set_1d: no ideas: The theme's effect is not in the data. The fade after sharp rallies in choppy agitated markets is not significant (t 1.34) on all the data available, it appears at the 5-day horizon only (F2), and it does not grow with volume (F3) or with the rally's size (F4). It also holds in no coin, year or close-location part of the data (F5), so neither more data nor a narrower version would give a clear answer.
