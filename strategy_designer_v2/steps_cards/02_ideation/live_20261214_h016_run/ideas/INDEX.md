@@ -1,0 +1,2 @@
+132-01_sharp-rally-fades-in-range: In choppy agitated markets, a one-day rise large against the 20-day swing is followed by a fall over 3 days, larger for bigger rises. [instruments: LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, regime: choppy agitated, side: short]
+132-02_heavy-volume-rally-fades-more: In choppy agitated markets, a sharp one-day rise falls back over 3 days, more the heavier its volume against the 20-day average. [instruments: LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, regime: choppy agitated, side: short]
