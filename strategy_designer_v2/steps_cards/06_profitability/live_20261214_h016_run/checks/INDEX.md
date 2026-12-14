@@ -9,6 +9,7 @@
 056-02_choppy-agitated-slip-continuation_1d: not profitable enough [Sharpe -0.7798; Sharpe minus holding's Sharpe -1.989; Calmar -0.5329]
 056-03_choppy-agitated-below-top-fall_1d: not profitable enough [Sharpe -0.9852; Sharpe minus holding's Sharpe -2.194; Calmar -0.6222]
 061-01_choppy-agitated-high-close-fade_1d: not profitable enough [Sharpe -0.8783; Sharpe minus holding's Sharpe -2.087; Calmar -0.6226]
+067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues_1d: not profitable enough [Sharpe 0.2302; Sharpe minus holding's Sharpe -0.9786; Calmar 0.06615]
 076-01.b1_high-close-fade-all-coins_1d: not profitable enough [Sharpe -0.807; Sharpe minus holding's Sharpe -2.016; Calmar -0.4373]
 076-01_choppy-agitated-high-close-fade_1d: not profitable enough [Sharpe -0.8133; Sharpe minus holding's Sharpe -2.022; Calmar -0.4059]
 132-01.b1_sharp-rally-fade-more-coins_1d: not profitable enough [Sharpe -0.1566; Sharpe minus holding's Sharpe -1.365; Calmar -0.1748]

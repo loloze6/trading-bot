@@ -9,6 +9,7 @@
 056-02_choppy-agitated-slip-continuation_1d: 2 ideas (2 explorations)
 056-03_choppy-agitated-below-top-fall_1d: 2 ideas (2 explorations)
 061-01_choppy-agitated-high-close-fade_1d: 3 ideas (2 explorations)
+067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 076-01.b1_high-close-fade-all-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 076-01_choppy-agitated-high-close-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 132-01.b1_sharp-rally-fade-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

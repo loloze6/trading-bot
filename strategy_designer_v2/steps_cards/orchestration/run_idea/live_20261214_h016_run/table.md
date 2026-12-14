@@ -24,21 +24,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 056-03_choppy-agitated-below-top-fall | - | plan | no effect (+0.84) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 056-03.c1_recent-slide-continues-ten-days, 056-03.c2_below-top-fall-one-week; 7.g: no ideas: In choppy agitated markets on these coins, nothing I looked at stands out from chance or points short. I read the forward excess at 1 to 20 days, the depth below the high, 5- and 20-day returns, distance from the 20-day mean, volatility, volume, the day's range and close position, the day's return and the weekday, plus the book by window. The regime's drift is positive (F1), the depth and the past weeks' move do not grade a fall (F2, F3), and the best of 27 slopes has a t of 1.75 and points against a short (F4). | 1.05 | 12.0 |
 | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback | plan | confirmed (+2.20) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 0.71 | 11.3 |
 | 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | plan | inconclusive (-1.02) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1.b1.g1.b1_pinned-high-giveback-more-coins | 0.56 | 11.5 |
+| 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues | 067-02.b1.b1.g1_choppy-agitated-month-weakness-falls | plan | inconclusive (+1.07) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 067-02.b1.b1.g1.b1.b1_losing-month-failed-bounce; 7.g: no ideas: In choppy agitated markets, the only pattern that stands out (F1, F2) is that a rising month keeps rising, which is a long bet outside this research's short side. Every short-side angle I looked at, including the depth of a falling month, stayed within chance (F3 to F5, t under 1 over 28 to 118 days). | 1.09 | 12.2 |
 
 ## Consumption
-20 ideas, 22.62 USD, 241.6 minutes in all.
+21 ideas, 23.71 USD, 253.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.46 | 8.8 |
-| step4_backtest | 0.00 | 186.7 |
-| step5_verdict | 4.07 | 13.2 |
+| step3_plan | 4.54 | 9.2 |
+| step4_backtest | 0.00 | 195.8 |
+| step5_verdict | 4.27 | 13.7 |
 | step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.05 | 13.5 |
+| step7_7.g | 6.44 | 14.4 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 5.33 | 12.2 |
+| step7_7.b | 5.76 | 13.3 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 2.70 | 5.6 |
 | similarity_check | 0.00 | 0.1 |

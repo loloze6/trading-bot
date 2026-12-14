@@ -9,6 +9,7 @@
 056-02_choppy-agitated-slip-continuation_1d: no effect (fit: adapted) [main: -0.0331858; t of the mean, cases of one day summed -0.687841; cases 48, distinct days 31, grid bars in regime with forecast <= 0 77]
 056-03_choppy-agitated-below-top-fall_1d: no effect (fit: adapted) [main: 0.00410899; day-clustered t of slope 0.839084; independent cases (days) 43, cases 71]
 061-01_choppy-agitated-high-close-fade_1d: no effect (fit: exact) [main: -0.26822; day-clustered OLS slope t -0.26822; independent cases 845, days 514, top third cases 282]
+067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues_1d: inconclusive (fit: adapted) [main: 0.0119818; t of the weighted mean, cases of one day taken together 1.06723; independent case-days 90, cases 148, deeper-half cases 74, shallower-half cases 74]
 076-01.b1_high-close-fade-all-coins_1d: inconclusive (fit: exact) [main: 0.00439471; t of the mean, cases summed per day 1.71639; distinct case days 427, cases 601]
 076-01_choppy-agitated-high-close-fade_1d: inconclusive (fit: adapted) [main: 0.00340429; t of weighted mean, cases summed per day 1.28263; distinct case days 606, cases 881, cases per third 293]
 132-01.b1_sharp-rally-fade-more-coins_1d: inconclusive (fit: adapted) [main: 0.0115596; t of the mean, cases summed by day 1.04032; case-days 48, cases 54]

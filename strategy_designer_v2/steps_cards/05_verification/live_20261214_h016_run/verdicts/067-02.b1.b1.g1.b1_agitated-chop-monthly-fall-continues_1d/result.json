@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean 7-bar short-side excess return",
+    "value": 0.011981768836112622,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day taken together",
+      "value": 1.0672275384729226
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper minus shallower half (median |forecast|) mean short-side excess return",
+    "value": -0.04127036863924909,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 90,
+    "cases": 148,
+    "deeper-half cases": 74,
+    "shallower-half cases": 74
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2 (neither the confirm nor the reject rule is met).",
+  "reading": "Situation = raw 30-bar return (last_history_value of month_fall, recomputed from the window's closes where not recorded) below 0 with forecast below 0; drift = the coin's mean 7-bar return over all grid cells of all its windows; the t of the |forecast|-weighted mean uses a day-clustered standard error (per-day sums of w*(x-mean), with G/(G-1) correction, over the sum of weights); the deeper half is the cases with |forecast| strictly above the median, the shallower half the rest, each half's mean unweighted; the 30 case-days minimum is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1069,
+    "in_regime": 1069,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.067 (not below 1), 74 cases (30 needed)",
+    "t_in_idea_direction": 1.0672275384729226,
+    "cases": 74
+  }
+}
