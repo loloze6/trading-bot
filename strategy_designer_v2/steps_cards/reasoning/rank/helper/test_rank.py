@@ -46,7 +46,8 @@ def test_the_history_counts_tried_and_finds_and_the_laplace_rate():
     h = rk.history(TRIED, CANDS, PLACEMENT, NOT_IN_REGISTER)
     assert h["boxes"]["rising calm, long"] == {"tried": 2, "finds": ["r1__a_1d"]}
     assert h["boxes"]["falling agitated, long"]["finds"] == ["r1__c_1d"] and h["boxes"]["falling agitated, short"]["finds"] == ["r1__c_1d"]
-    assert h["tried"] == 6 and h["finds"] == 3 and h["overall_rate"] == pytest.approx(4 / 8)
+    assert h["placements"] == 6 and h["find_placements"] == 3                    # per box: rule-1 placements
+    assert h["tried"] == 7 and h["finds"] == 3 and h["overall_rate"] == pytest.approx(4 / 9)   # all tried ideas (A6)
     assert h["not_placed"] == 2 and h["not_placed_finds"] == 1 and h["not_in_register"] == 1 and h["in_register_no_box"] == 1
     assert len(h["boxes"]) == 12
     empty = rk.history([], set(), {})
@@ -76,10 +77,10 @@ def test_the_draw_is_reproduced_by_its_seed_and_follows_the_ranges():
     b = rk.draw(h, per, every, np.random.default_rng(7))
     assert a == b
     rc = a["rising calm, long"]
-    assert rc["beta"] == [pytest.approx(1.5), pytest.approx(1.5)]       # finds + rate, tried - finds + 1 - rate (rate 0.5)
+    assert rc["beta"] == [4, 5]                                         # all tried ideas: finds + 1, tried - finds + 1 (A6)
     assert rc["gain"] == -2.0 and rc["gain_from"] == "the box's finds" and rc["expected"] < 0
     untried = a["choppy agitated, short"]
-    assert untried["beta"] == [pytest.approx(0.5), pytest.approx(0.5)]  # an untried box has the overall rate
+    assert untried["beta"] == [4, 5] and untried["chance"] == rc["chance"]   # one chance for every box, drawn once
     assert untried["gain_from"] == "every box's finds" and untried["gain"] in (-2.0, 3.0)
     assert rk.draw(h, per, every, np.random.default_rng(8)) != a
 
@@ -98,5 +99,6 @@ def test_a_box_whose_finds_lose_ranks_low_on_average():
     h, gains = history_and_gains()
     per, every = rk.box_gains(h, gains)
     m = rk.mean_ranks(h, per, every, 300, 0)
-    assert m["rising calm, long"] == max(m.values())                    # its only find lowers the portfolio
+    assert m["rising calm, long"] > 6.5                                 # its only find lowers the portfolio
+    assert m["rising calm, long"] > m["falling agitated, long"]         # (one chance for all, A6: equal gains tie by the fixed order)
     assert m["falling agitated, long"] < 6.5                            # its find strengthens it

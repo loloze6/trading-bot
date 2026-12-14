@@ -192,3 +192,18 @@ v8a 0.6606, v8b 0.3088, v24a 0.7161, v14a 0.6428, v21a 0.6491; steps 3 and 4: no
 Steps 1 and 4 reproducible on every case: yes. Step 2 inside its frame on every case: yes; not generic: weak (reading 2).
 Step 3 discriminating: yes, on every case. Open defect that changes a direction's box or theme: none known; reading 3
 (the rate's bias) changes the chances, not the order the gains set; the designer's call.
+
+## Results, after A6 (v8 only, seed 20261214)
+| | Before A6 | After A6 |
+|---|---|---|
+| counts the chance reads | 787 placements, 352 find placements (two populations) | 2,039 tried ideas, 113 finds (one population) |
+| the overall rate | 0.447 | (113 + 1) / (2,039 + 2) = **0.056** |
+| the chance drawn (seed 20261214) | 0.25 to 0.99, per box | **0.051**, one for every box |
+| same seed, same ranking | identical | identical (twice) |
+| top 3 directions (seed 20261214) | H016, H017 choppy agitated short (+0.54); H007 rising agitated short (+0.47) | H020, H021 falling calm short, rise without / with cost (+0.10); H012 choppy calm short, rise without cost (+0.02) |
+| 1,000-draw mean rank, first 3 | choppy agitated long 3.92, choppy calm short 4.29, falling calm short 4.58 | choppy agitated long 3.62, choppy calm short 4.25, rising agitated short 5.18 |
+| last | rising calm short 10.60 | rising calm short 9.35 |
+Reading: as expected, the chance is about 0.05 and the same for all; the order comes from what a find adds. The
+1,000-draw order barely moves (the first two and the last are unchanged; falling calm long goes from 6th to 10th, its
+many losing finds now weigh with the same chance as the others); the expected gains shrink about tenfold (0.54 → 0.10
+for the top direction), so they now read as points expected per campaign.

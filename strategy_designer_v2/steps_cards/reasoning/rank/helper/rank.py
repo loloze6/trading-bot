@@ -14,10 +14,12 @@ ranked"). Code only, no model call.
   against without it: the smaller of its two gains in the return at the accepted fall (all years, from 2022), in
   points. A find not held: the judge's `add` (with = its row, without = `none`). A find the live portfolio already
   holds: the judge's `remove` read the other way (with = `none`, without = its row): the same measure, with and without.
-- **The chance**: Beta(finds + the overall rate, tried - finds + 1 - the overall rate); the overall rate =
-  (finds + 1) / (tried + 2) over every box (A3, Laplace).
-- **The draw** (Thompson sampling): for each box, in the twelve boxes' fixed order, one chance drawn and one past gain
-  of the box drawn at random (a box with none: of every box's finds); expected gain = chance x gain. The directions
+- **The chance** (A6, 2026-12-14): the overall rate (finds + 1) / (tried + 2) over **all** tried ideas (A3, Laplace),
+  the same for every box: one value drawn per campaign from Beta(finds + 1, tried - finds + 1). Its two counts from the
+  same population: a try is placed only when its book is in the register, every find is, so per-box counts would mix
+  two populations; until every tried idea carries its rule-1 boxes, the chance is not per box.
+- **The draw** (Thompson sampling): the chance drawn once; then for each box, in the twelve boxes' fixed order, one past
+  gain of the box drawn at random (a box with none: of every box's finds); expected gain = chance x gain. The directions
   (step 3's verdicts with room) are ranked by their box's draw, highest first; ties to the oldest hypothesis.
   The seed is recorded with every input, so a ranking can be reproduced exactly.
 Writes rank/gains/<portfolio>_<sha12>.json (the gains table; the judge's raw results under rank/gains/results/, not
@@ -93,14 +95,17 @@ def is_find(x, candidates):
 
 
 def history(tried, candidates, placement, not_in_register=()):
-    """Per box: tried, finds (their keys); the overall rate, (finds + 1) / (tried + 2) over every box (Laplace's rule
-    of succession, A3: defined before any find); the ideas not placed, and why."""
+    """Per box (rule-1 placed): tried, finds (their keys); over all tried ideas (placed or not: A6, one population):
+    tried, finds and the overall rate (finds + 1) / (tried + 2) (Laplace's rule of succession, A3: defined before any
+    find); the ideas not placed, and why."""
     by_box, apart = placed(tried, placement)
     rows = {b: {"tried": len(xs), "finds": sorted(key_of(x) for x in xs if is_find(x, candidates))} for b, xs in by_box.items()}
-    t = sum(v["tried"] for v in rows.values())
-    f = sum(len(v["finds"]) for v in rows.values())
+    t = len(tried)
+    f = sum(is_find(x, candidates) for x in tried)
     nir = set(not_in_register)
     return {"boxes": rows, "tried": t, "finds": f, "overall_rate": (f + 1) / (t + 2),
+            "placements": sum(v["tried"] for v in rows.values()),
+            "find_placements": sum(len(v["finds"]) for v in rows.values()),
             "ideas": len(tried), "placed_ideas": len(tried) - len(apart),
             "not_placed": len(apart), "not_placed_finds": sum(is_find(x, candidates) for x in apart),
             "not_in_register": sum(key_of(x) in nir for x in apart),
@@ -241,16 +246,16 @@ def box_gains(h, gains):
 
 
 def draw(h, per, every, rng):
-    """One draw per box, in the fixed order (common/reasoning_cycle.md): {box: {chance, gain, expected}}."""
-    r = h["overall_rate"]
+    """The chance drawn once (A6: the overall rate's range, Beta(finds + 1, tried - finds + 1) over all tried ideas),
+    then one gain per box, in the fixed order (common/reasoning_cycle.md): {box: {chance, gain, expected}}."""
+    a, c = h["finds"] + 1, h["tried"] - h["finds"] + 1
+    p = float(rng.beta(a, c))
     out = {}
     for b in boxes():
         t, f = h["boxes"][b]["tried"], len(h["boxes"][b]["finds"])
-        a, c = f + r, t - f + 1 - r
-        p = float(rng.beta(a, c))
         pool, source = (per[b], "the box's finds") if per[b] else (every, "every box's finds")
         g = float(pool[int(rng.integers(len(pool)))]) if pool else 0.0
-        out[b] = {"tried": t, "finds": f, "beta": [round(a, 6), round(c, 6)], "chance": round(p, 6),
+        out[b] = {"tried": t, "finds": f, "beta": [a, c], "chance": round(p, 6),
                   "gain": round(g, 4), "gain_from": source, "expected": round(p * g, 6)}
     return out
 

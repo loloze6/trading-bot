@@ -37,12 +37,15 @@ reasoning/rank/C_run/mean_ranks.json                   each box's mean rank over
 
 ## 4. What the ranking is (`reasoning_cycle.md`)
 **Expected gain = the chance × what a find adds, drawn from what we know (Thompson sampling).**
-- **the overall rate** = finds ÷ tried, over every box (a both-sides idea counts in each of its two boxes).
-- **the chance** of a box: one draw of Beta(finds + the overall rate, tried − finds + 1 − the overall rate).
+- **the overall rate** = (finds + 1) ÷ (tried + 2) over **all** tried ideas, placed or not (A3, A6).
+- **the chance**: one draw per campaign of Beta(finds + 1, tried − finds + 1) over all tried ideas, the same for every
+  box (A6, 2026-12-14: a try is placed only when its book is in the register, every find is, so per-box counts mixed
+  two populations; per box again once every tried idea carries its rule-1 boxes). The order of the boxes then comes
+  from what a find adds.
 - **what a find adds**: the smaller of its two gains in the return at the accepted fall, all years and from 2022, in
   points (`yearly_accepted_all` with minus without, `yearly_accepted_judge` with minus without, × 100). One drawn at
   random among the box's finds; a box with none draws among every box's finds (each find once).
-- The draws are made box by box in the map's fixed order with one seed (`numpy.random.default_rng(seed)`), recorded:
+- The chance is drawn first, then the gains box by box in the map's fixed order with one seed (`numpy.random.default_rng(seed)`), recorded:
   the same seed and inputs give the same ranking. Directions are ordered by their box's draw, highest first; ties
   (two directions in one box) to the oldest hypothesis.
 
