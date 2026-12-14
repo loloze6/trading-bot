@@ -21,7 +21,8 @@ Standard practice: the **scientific hypothesis** (it says what would prove it wr
 ## The words of this card (each defined once)
 | Word | What it is |
 |---|---|
-| **the portfolio's falls** | its 5 deepest falls, peak to trough, read on the portfolio sized as the judge sizes it; the same falls as the diagnosis set (one definition, one place; one fall alone is one case, P6); the worst is shown beside |
+| **the portfolio's falls** | its 5 deepest falls, peak to trough, read on the portfolio sized as the judge sizes it; the same falls as the diagnosis set (one definition, one place); **each fall is one case** (P6), however long it lasts; the worst is shown beside |
+| **in more falls than not** | in at least 3 of the 5 falls (a count across the cases, never the falls' days pooled: one ten-month fall would outweigh four short ones) |
 | **the rest of the time** | every day outside those falls |
 | **points** | percentage points of the account's return, summed over the days read (the judge's frame) |
 | **earns / loses** (during the falls, or the rest of the time) | its points there are above / below zero |
@@ -61,18 +62,23 @@ The address is not a category of hypotheses: every hypothesis gives one.
 | `id`, `parent` | `H` and three digits; the hypothesis it came from | one name in every file of its test |
 | `statement` | the one sentence | what is tested |
 | `position` | both ways, rise without cost, rise with cost, or hedge | how the portfolio would get stronger, and so which room rule applies |
-| `box`, `behaviour`, `information` | its address | where and with what the research searches |
+| `box`, `behaviour`, `information` | its address (box and position set by code, A1); `information`: only the kinds the strategy needs, never one that would only help (A4) | where and with what the research searches |
 | `if_true`, `if_false` | what the place check would show in each case, written before it runs | a check that can say no |
 | `rests_on`, `source` | the facts it cites (the diagnosis's tables, a result file); diagnosis, reading of another test, or operator | traces the reasoning |
 | `status` | open, supported (room), rejected (no room), needs information (a kind no data provides: an information request), research direction | the list's state |
 
 ## The one check before research: is there room? (a comparison on the portfolio's records, `comparison.md`)
-Each rule is a sign or a comparison, with no number fitted to one portfolio, so it holds for any portfolio; the verdict
-is given by code.
+Each rule is a sign or a count across the falls, with no number fitted to one portfolio, so it holds for any portfolio;
+the verdict is given by code. **The order (decided 2026-12-14, adjustment A1 of `runs/REASONING_LAYER_V2_TEST_RUN.md`):
+code checks the room of every (box, position) pair first (12 boxes x 4 positions); the AI then writes the market
+behaviour and the information for each pair with room.** Why: the grid is small and finite, so it is enumerated, not
+sampled; written by the AI first, two calls on the same facts shared 5 of 14 pairs, and the room check kept 38 of 38
+(the AI wrote only what the facts it read already allowed). The `position` and `box` of a hypothesis are therefore
+set by code; its statement, behaviour, information and citations by the AI.
 | Position | There is room when |
 |---|---|
-| **hedge, both ways** | the portfolio's points in that box during its falls are below zero: there is a loss to cut |
-| **rise without cost** | the box is rarer inside the falls than the rest of the time: its share of the portfolio's coin-days during the falls is below its share of the portfolio's coin-days the rest of the time, so a strategy there stays out of the falls by nature |
+| **hedge, both ways** | the portfolio's points in that box are below zero in more falls than not: there is a loss to cut |
+| **rise without cost** | the box is rarer inside the falls than the rest of the time, in more falls than not: in each fall, its share of the portfolio's coin-days is below its share the rest of the time; so a strategy there stays out of the falls by nature |
 | **rise with cost** | never refused by itself: what the held strategies earn in that box the rest of the time and lose there during the falls is measured and written into the research direction, as the bar a new one must beat |
 - Room: **supported**, followed by its research direction (`direction.md`: theme, box, position).
 - No room: **rejected**; the next hypothesis is taken from another position or another address (the step back).

@@ -59,9 +59,9 @@ the highest draw goes first.
 | Word | What it is | How it is measured |
 |---|---|---|
 | **expected gain** | the chance × what a find adds | in the judge's unit, points of return at the accepted fall |
-| **an idea tried** | an idea of the box with a step 5 verdict | the research's records (every run's verdicts) |
+| **an idea tried** | an idea with a step 5 verdict, placed in the boxes where its record holds positions | the research's records; **placed by rule 1** (`combine.boxes_of`: the portfolio creation's own placement of a book in boxes), not by the regime its plan names (A5: by the plan, 92 of 113 finds were placed nowhere) |
 | **a find** | a tried idea found real (step 5) and paying (step 6) | the same records |
-| **the overall rate** | finds ÷ ideas tried, over every box | the same records |
+| **the overall rate** | (finds + 1) ÷ (ideas tried + 2), over every box | the same records; one success and one failure added (Laplace's rule of succession, A3), so the range exists before any find |
 | **the chance** | how often the research succeeds in this box | a range from (finds + the overall rate) and (tried − finds + 1 − the overall rate): an untried box has the overall rate, a box tried often has its own; one value drawn per campaign |
 | **what a find adds** | how much a strategy found in this box strengthens the live portfolio | the judge's `add` of each past find of the box on the live portfolio, the smaller of its two gains (all years, from 2022; both must improve); one of them drawn at random; a box with none draws from every box's finds |
 - **Why a draw, not the best guess** (the operator, 2026-12-13: a rule defined once may be challenged later): a box

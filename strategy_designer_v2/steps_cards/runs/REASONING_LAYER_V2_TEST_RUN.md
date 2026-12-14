@@ -55,5 +55,15 @@ enough please launch a run following the direction output. Then analyze it and i
    the workflow, each with its evidence; written here, nothing built without the operator's go except fixes of defects
    the run reveals.
 
+## Adjustments decided (the designer, 2026-12-14 ~02:50 Paris, before any rerun; the session's results: its branch)
+| # | The objective it fails | Change (general definition) | Why it is standard | Expected effect |
+|---|---|---|---|---|
+| A1 | step 2 not reproducible (5 of 14 pairs shared on the same facts); step 3 decides nothing (38 of 38 kept) | `hypothesis.md`: code checks room on all 48 (box, position) pairs first; the AI writes behaviour and information for the pairs with room | a small finite grid is enumerated, not sampled | the same facts give the same pairs every time; room keeps some pairs and refuses others on every case |
+| A2 | room reads the falls as one block (fall 1 holds 7,104 of 7,241 coin-days) | `hypothesis.md`: each fall is one case; room in at least 3 of the 5 falls, for **both** room rules (hedge too, one rule) | P6, already a principle: one episode is one case | falling agitated long, rise without cost: room on v8 (4 of 5 falls); fewer hedge pairs where only fall 1 lost |
+| A3 | the chance undefined with no find (out of time cannot run) | `reasoning_cycle.md`: overall rate (finds + 1) / (tried + 2) | Laplace's rule of succession | out of time ranks |
+| A4 | 8 of 47 hypotheses kept out by an optional kind of information | `hypothesis.md`: `information` lists only the kinds needed | a field means one thing | "needs information" only when a needed kind is missing |
+| A5 | 92 of 113 finds placed nowhere (rank almost flat: every box about 4 %) | `reasoning_cycle.md`: tries and finds placed by rule 1 (`combine.boxes_of`, where the book's record holds positions) | the portfolio creation's own placement: one place for each thing | most finds placed; chances and gains differ between boxes |
+Not decided by the result of one case: A2 applies P6 to both rules, whatever it does to the night's success box.
+
 ## Results
 (to come)
