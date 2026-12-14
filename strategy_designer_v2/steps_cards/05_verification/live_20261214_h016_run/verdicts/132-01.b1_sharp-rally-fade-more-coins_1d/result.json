@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-day short gain after a scaled rise >= 2 in choppy agitated regime",
+    "value": 0.011559590626161504,
+    "statistic": {
+      "name": "t of the mean, cases summed by day",
+      "value": 1.0403150357596909
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and upper half falls more); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual short gain, upper half minus lower half of scaled rise",
+    "value": -0.015775462461877412,
+    "passed": false
+  },
+  "counts": {
+    "case-days": 48,
+    "cases": 54
+  },
+  "decided_by": "The t is between -2 and 2, which the plan calls inconclusive.",
+  "reading": "A case is the first bar of each 3-bar grid cell (positions 0,3,6,... of each window) whose regime_trend is choppy and regime_agitation agitated with scaled rise >= 2 (recorded rally_fade raw value, recomputed from closes where not recorded) and with 3 bars ahead in its window; the drift is the coin's mean non-overlapping 3-bar return over all its windows; the median split puts cases strictly above the median in the upper half; 'case-days' are the distinct days carrying cases.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.040 (not below 1), 48 cases (30 needed)",
+    "t_in_idea_direction": 1.0403150357596909,
+    "cases": 48
+  }
+}

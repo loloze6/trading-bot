@@ -1,5 +1,6 @@
 032-02.b1_choppy-agitated-weekly-rise-fades_1d: no ideas: In choppy agitated markets a coin's rise over the past days was followed by no fall at any horizon from 1 to 14 days (F1, F3, F4), and if anything by a further rise (F2, F4, F5); the giving back appears only in falling agitated markets (F6), which is off the theme. The theme's effect is not in the data, and no short-side pattern in this regime (F7) is strong enough to act on.
 039-02.d3_choppy-market-high-close-giveback_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 061-01_choppy-agitated-high-close-fade_1d: 3 ideas (2 explorations)
+132-01.b1_sharp-rally-fade-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 132-01_sharp-rally-fades-in-range_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 132-02_heavy-volume-rally-fades-more_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
