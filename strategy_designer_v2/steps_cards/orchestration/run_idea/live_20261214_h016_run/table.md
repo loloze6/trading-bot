@@ -16,20 +16,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 039-02.d3.b1_choppy-high-close-giveback-more-coins | 039-02.d3_choppy-market-high-close-giveback | plan | inconclusive (+1.71) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback; 7.g: 039-02.d3.b1.g1_choppy-agitated-pinned-high-close, 039-02.d3.b1.g2_stretched-rise-high-close-fade | 1.16 | 12.8 |
 | 076-01.b1_high-close-fade-all-coins | 076-01_choppy-agitated-high-close-fade | plan | inconclusive (+1.72) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The test already used every coin and fold of daily data available, and no part of the short side shows the high-close fade clearly. It never reaches t 2 by close location, forecast size, coin, period, horizon or condition (F1–F7), and it is no stronger in choppy agitated markets than in calm ones (F4). Its move per case is also below the cost of a trade (F9).; 7.g: 076-01.b1.g1_pinned-high-close-steep-fade, 076-01.b1.g2_choppy-agitated-five-day-fade | 1.29 | 12.9 |
 | 132-01.b2.b1_covering-fade-wider-coin-set | 132-01.b2_heavy-volume-rally-fades-five-days | plan | inconclusive (+1.34) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The fade after sharp rallies in choppy agitated markets is not significant (t 1.34) on all the data available, it appears at the 5-day horizon only (F2), and it does not grow with volume (F3) or with the rally's size (F4). It also holds in no coin, year or close-location part of the data (F5), so neither more data nor a narrower version would give a clear answer.; 7.g: no ideas: The theme's fade of sharp rallies is borderline (F1, t 2.04 on 42 cases) but graded by neither volume nor rally size, and every other angle looked at (11 bar features, close location over four horizons, weekday, year, coin, sharp down days, the book's short days) gave nothing that stands out from chance after this many tests (F2 to F5). | 1.16 | 12.5 |
+| 132-02.g1_heavy-volume-rally-next-day-fade | 132-02_heavy-volume-rally-fades-more | plan | inconclusive (+1.82) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 132-02.g1.b1_heavy-rally-fade-more-coins; 7.g: 132-02.g1.g1_close-at-high-next-day-fade, 132-02.g1.g2_scaled-rally-next-day-fade | 1.10 | 12.6 |
 
 ## Consumption
-12 ideas, 13.19 USD, 143.9 minutes in all.
+13 ideas, 14.29 USD, 156.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.39 | 5.2 |
-| step4_backtest | 0.00 | 111.0 |
-| step5_verdict | 2.51 | 8.4 |
+| step3_plan | 2.49 | 5.7 |
+| step4_backtest | 0.00 | 120.5 |
+| step5_verdict | 2.73 | 9.1 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.13 | 6.7 |
+| step7_7.g | 3.55 | 7.7 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 3.78 | 8.6 |
+| step7_7.b | 4.15 | 9.5 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.38 | 2.9 |

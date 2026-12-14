@@ -9,4 +9,5 @@
 132-01.b2.b1_covering-fade-wider-coin-set_1d: no ideas: The theme's effect is not in the data. The fade after sharp rallies in choppy agitated markets is not significant (t 1.34) on all the data available, it appears at the 5-day horizon only (F2), and it does not grow with volume (F3) or with the rally's size (F4). It also holds in no coin, year or close-location part of the data (F5), so neither more data nor a narrower version would give a clear answer.
 132-01.b2_heavy-volume-rally-fades-five-days_1d: 1 ideas (2 explorations)
 132-01_sharp-rally-fades-in-range_1d: 2 ideas (2 explorations)
+132-02.g1_heavy-volume-rally-next-day-fade_1d: 1 ideas (2 explorations)
 132-02_heavy-volume-rally-fades-more_1d: no ideas: The theme's effect is not in the data. Sharp rallies in choppy agitated markets do not fade at any horizon consistently (F2, F3) and lean toward further rises (F4). Heavier volume does not make the fade larger (F1, F5). No coin, period or side carries a clear effect to narrow to (F6). With the volume grading going the wrong way, more data would not turn this into a confirmation.

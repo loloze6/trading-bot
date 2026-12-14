@@ -9,4 +9,5 @@
 132-01.b2.b1_covering-fade-wider-coin-set_1d: inconclusive (fit: exact) [main: 0.0214443; t, same-day cases taken together 1.34436; cases 51, distinct days 45]
 132-01.b2_heavy-volume-rally-fades-five-days_1d: inconclusive (fit: adapted) [main: 0.0214443; t of the mean, cases summed per day 1.31644; distinct case days 45, cases 51]
 132-01_sharp-rally-fades-in-range_1d: inconclusive (fit: adapted) [main: 0.0115596; t of the mean, cases of one day summed 1.04032; cases 54, days 48]
+132-02.g1_heavy-volume-rally-next-day-fade_1d: inconclusive (fit: adapted) [main: 0.0191308; t of the mean, cases summed per day 1.81609; case days 50, cases 56, heavy cases 26, light cases 26]
 132-02_heavy-volume-rally-fades-more_1d: inconclusive (fit: adapted) [main: 0.0115596; t of the mean, cases of one day summed 1.04032; cases 54, days with cases 48]

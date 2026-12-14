@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short return in excess of the short of the coin's mean daily return",
+    "value": 0.019130816594684467,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.8160853670986943
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and heavy minus light > 0; reject: t <= -2 or heavy-minus-light Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "heavy minus light mean excess short return (Welch t 1.334)",
+    "value": 0.021308526568311004,
+    "passed": true
+  },
+  "counts": {
+    "case days": 50,
+    "cases": 56,
+    "heavy cases": 26,
+    "light cases": 26
+  },
+  "decided_by": "The main t is between -2 and 2 (or not measurable).",
+  "reading": "Spike recomputed in-window as the day's close-to-close return over the 20-day std of daily returns (accepted if >= 2 under ddof 1, ddof 0 or the previous 20 returns; on a window's first 20 bars, where it cannot be computed, the recorded heavy_rally raw value > 0 under regime mean_reversion stands in); the main mean is over cases with a t whose standard error clusters (sums) case deviations per UTC day; the minimum of 30 case days is treated as a minimum count (not observable); the median split puts ratio above the median in heavy, at or below in light, on case rows with a 20-bar volume ratio, and its Welch t uses case rows; a reject rule is checked before the confirm rule.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.816 (not below 1), 26 cases (30 needed)",
+    "t_in_idea_direction": 1.8160853670986943,
+    "cases": 26
+  }
+}
