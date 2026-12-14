@@ -1,6 +1,7 @@
 032-02.b1_choppy-agitated-weekly-rise-fades_1d: not profitable enough [Sharpe -1.093; Sharpe minus holding's Sharpe -2.301; Calmar -0.9173]
 039-02.d3_choppy-market-high-close-giveback_1d: not profitable enough [Sharpe -0.06367; Sharpe minus holding's Sharpe -1.272; Calmar -0.2044]
 061-01_choppy-agitated-high-close-fade_1d: not profitable enough [Sharpe -0.8783; Sharpe minus holding's Sharpe -2.087; Calmar -0.6226]
+076-01_choppy-agitated-high-close-fade_1d: not profitable enough [Sharpe -0.8133; Sharpe minus holding's Sharpe -2.022; Calmar -0.4059]
 132-01.b1_sharp-rally-fade-more-coins_1d: not profitable enough [Sharpe -0.1566; Sharpe minus holding's Sharpe -1.365; Calmar -0.1748]
 132-01.b2_heavy-volume-rally-fades-five-days_1d: not profitable enough [Sharpe 0.03361; Sharpe minus holding's Sharpe -1.175; Calmar -0.04952]
 132-01_sharp-rally-fades-in-range_1d: not profitable enough [Sharpe 0.01466; Sharpe minus holding's Sharpe -1.194; Calmar -0.07487]

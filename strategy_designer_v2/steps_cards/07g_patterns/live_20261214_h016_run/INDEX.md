@@ -1,2 +1,3 @@
+076-01_choppy-agitated-high-close-fade_1d: no ideas: Across about fifteen angles on 600 choppy agitated coin-days, no short-side pattern stands out from chance (best t about 1.8, on the extreme high close, which only restates the tested idea's inconclusive effect), and the one clear effect, the low-close rebound, is a long bet the map already holds.
 132-01.b2_heavy-volume-rally-fades-five-days_1d: no ideas: Across about 20 angles on the choppy agitated bars, nothing stands out on the short side: the rally fade and its volume grading point the brief's way at t near 1 (F1, F2), and the only patterns with t above 2 are rises that favour longs, which the regime map already holds (F3, F4).
 132-02_heavy-volume-rally-fades-more_1d: 1 ideas (2 explorations)

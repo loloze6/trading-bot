@@ -1,17 +1,17 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 8.10 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 9.21 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
-| 2 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2295 | 0.0765 | candidate |
-| 3 | 039-02.d3.b1_choppy-high-close-giveback-more-coins | 7.b | 2 | 0.2295 | 0.0765 | candidate |
+| 1 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2295 | 0.0765 | candidate |
+| 2 | 039-02.d3.b1_choppy-high-close-giveback-more-coins | 7.b | 2 | 0.2295 | 0.0765 | candidate |
+| 3 | 076-01.b1_high-close-fade-all-coins | 7.b | 2 | 0.2295 | 0.0765 | candidate |
 | 4 | 132-01.b2.b1_covering-fade-wider-coin-set | 7.b | 2 | 0.2295 | 0.0765 | candidate |
 | 5 | 132-02.g1_heavy-volume-rally-next-day-fade | 7.g | 1 | 0.1311 | 0.0655 | candidate |
-| 6 | 056-01_choppy-agitation-depth-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
-| 7 | 056-02_choppy-agitated-slip-continuation | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
-| 8 | 056-03_choppy-agitated-below-top-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
+| 6 | 056-01_choppy-agitation-depth-fall | 7.g discovery | 2 | 0.1579 | 0.0526 | candidate |
+| 7 | 056-02_choppy-agitated-slip-continuation | 7.g discovery | 2 | 0.1579 | 0.0526 | candidate |
+| 8 | 056-03_choppy-agitated-below-top-fall | 7.g discovery | 2 | 0.1579 | 0.0526 | candidate |
 | 9 | 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues | 7.b | 4 | 0.2295 | 0.0459 | candidate |
 | 10 | 077-03.d1.b1.b1_wide-high-close-next-day-fall | 7.b | 4 | 0.2295 | 0.0459 | candidate |
 | 11 | 061-01.b1.g1_choppy-agitated-close-next-day-fade | 7.g | 2 | 0.1311 | 0.0437 | candidate |
@@ -54,7 +54,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 48 | 061-01.b1.b1.b1.d1.d1.d1.d2.b1_upper-close-five-day-fade | 7.b | 8 | 0.2295 | 0.0255 | candidate |
 | 49 | 061-01.b1.b1.b1.d1.d2.d1.d1.b1_high-pinned-close-after-fall | 7.b | 8 | 0.2295 | 0.0255 | candidate |
 | 50 | 061-01.b1.b1.b1.d1.d1.d1.d2.b2_pinned-close-five-day-fade | 7.b | 8 | 0.2295 | 0.0255 | candidate |
-| 51 | 078-01_choppy-agitated-wide-rally-fade | 7.g discovery | 6 | 0.1591 | 0.0227 | candidate |
+| 51 | 078-01_choppy-agitated-wide-rally-fade | 7.g discovery | 6 | 0.1579 | 0.0226 | candidate |
 | 52 | 067-02.b1.b1.d1.d1.g1_choppy-agitated-month-fall-continues | 7.g | 5 | 0.1311 | 0.0218 | candidate |
 | 53 | 076-01.b1.b1.b1.g1_choppy-agitated-wide-close-fade | 7.g | 5 | 0.1311 | 0.0218 | candidate |
 | 54 | 061-01.b1.b1.b1.d2.d3.g1_choppy-agitated-close-height-fade | 7.g | 6 | 0.1311 | 0.0187 | candidate |
@@ -68,6 +68,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 62 | 061-01.b1.b1.b1.d1.d1.d3.d2.g2_widening-swing-upper-close-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
 | 63 | 061-01.b1.b1.b1.d1.d2.d1.d2.g2_choppy-agitated-bounce-two-day-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
 | - | 061-01_choppy-agitated-high-close-fade | step 2 | 0 | 0.2391 | 0.2391 | tested: step 5 no effect (-0.27); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1579 | 0.0789 | tested: step 5 inconclusive (+1.28); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 132-01_sharp-rally-fades-in-range | step 2 | 0 | 0.2391 | 0.2391 | tested: step 5 inconclusive (+1.04); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 132-02_heavy-volume-rally-fades-more | step 2 | 0 | 0.2391 | 0.2391 | tested: step 5 inconclusive (+1.04); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 032-02.b1_choppy-agitated-weekly-rise-fades | 7.b | 1 | 0.2295 | 0.1147 | tested: step 5 no effect (-1.57); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
