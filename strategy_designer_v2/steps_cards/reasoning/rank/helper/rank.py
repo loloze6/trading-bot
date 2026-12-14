@@ -167,6 +167,7 @@ def compute_gains(portfolio, jobs=3, python=sys.executable, keys=None):
 
 def held_keys(portfolio):
     """The live portfolio's strategies (their register keys), as portfolio_book reads its weights."""
+    import portfolio_book  # noqa: F401  (puts the backtest module on the path, as Book does)
     import backtest as bt
     p = json.loads(Path(portfolio).read_text())
     coins = [c[:-3] for c in p["coins"]]

@@ -69,11 +69,15 @@ def place(obs, falls_listed=None):
     """The place of every box (common/hypothesis.md, "the place": the portfolio's side only): pure, on labelled
     observations (columns day, coin, strategy, value, fall, box, regime)."""
     inside = obs["fall"] != "outside"
+    # The box's side is each strategy's own side at the previous close (the comparison tool's `box` label): one
+    # coin-day is in every box one of the portfolio's strategies holds it in. A box's coin-days: the coin-days with a
+    # row in the box; the whole: every coin-day of the portfolio (the shares of the boxes do not add to 1).
     cd = obs.drop_duplicates(["day", "coin"])
-    cd_in, cd_out = cd[cd["fall"] != "outside"], cd[cd["fall"] == "outside"]
-    n_in, n_out = len(cd_in), len(cd_out)
-    by_box_in, by_box_out = cd_in.groupby("box").size(), cd_out.groupby("box").size()
-    reg_in, reg_out = cd_in.groupby("regime").size(), cd_out.groupby("regime").size()
+    n_in, n_out = int((cd["fall"] != "outside").sum()), int((cd["fall"] == "outside").sum())
+    cb = obs.drop_duplicates(["day", "coin", "box"])
+    by_box_in, by_box_out = cb[cb["fall"] != "outside"].groupby("box").size(), cb[cb["fall"] == "outside"].groupby("box").size()
+    cr = obs.drop_duplicates(["day", "coin", "regime"])
+    reg_in, reg_out = cr[cr["fall"] != "outside"].groupby("regime").size(), cr[cr["fall"] == "outside"].groupby("regime").size()
     pts = (100 * obs.groupby(["box", "fall"]).value.sum())
     strat = (100 * obs.assign(part=["falls" if x else "rest" for x in inside]).groupby(["box", "strategy", "part"]).value.sum())
     fall_names = sorted({f for f in obs["fall"] if f != "outside"}, key=lambda f: int(f.split()[1]))

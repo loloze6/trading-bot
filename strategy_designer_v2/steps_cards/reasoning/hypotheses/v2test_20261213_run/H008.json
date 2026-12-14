@@ -1,0 +1,18 @@
+{
+ "id": "H008",
+ "parent": null,
+ "statement": "A long strategy that buys oversold rebounds in agitated downtrends would add return the rest of the time at a small cost during the falls, and it helps if what it earns exceeds the little the held longs lose there during the falls.",
+ "position": "rise with cost",
+ "box": "falling agitated, long",
+ "behaviour": "Violent declines overshoot, and after several days of heavy, accelerating selling, short-term rebounds are frequent as shorts take profit and sellers run out. The money comes from capitulating holders. It is wrong if streaks of large down days in agitated downtrends are not followed by positive returns over the next days more often than chance.",
+ "information": "price + volume + calendar",
+ "if_true": "the check measures what the held strategies earn in falling agitated, long the rest of the time (positive) and lose there during the falls (small), and writes both into the direction as the bar",
+ "if_false": "the measured bar shows the held strategies losing in falling agitated, long the rest of the time, so no earnings exist there for a new strategy to exceed",
+ "rests_on": [
+  "falls_by_box: outside falling agitated, long 16.23",
+  "falls_by_box: fall 1 falling agitated, long -0.4333",
+  "the_portfolio_gap: falling agitated 0.09 points lost, 1 of 5 falls"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

@@ -19,11 +19,13 @@ def obs():
     def add(day, coin, strat, value, fall, box):
         rows.append({"day": D + pd.Timedelta(days=int(day)), "coin": coin, "strategy": strat, "value": value, "fall": fall,
                      "box": box, "regime": box.rsplit(", ", 1)[0]})
-    # fall 1: A is falling calm long on days 1-3 (loses), B is rising calm long on day 1 only
+    # fall 1: A is falling calm long on days 1-3 (loses), B is rising calm long on day 1 only; on day 1, s2 is flat on B
+    # (another box on the same coin-day: a coin-day is in every box one of its strategies holds it in)
     for d in (1, 2, 3):
         add(d, "A", "s1", -0.01, "fall 1", "falling calm, long")
         add(d, "A", "s2", -0.005, "fall 1", "falling calm, long")
     add(1, "B", "s1", 0.002, "fall 1", "rising calm, long")
+    add(1, "B", "s2", 0.0, "fall 1", "rising calm, flat")
     add(2, "B", "s1", 0.0, "fall 1", "falling calm, flat")
     add(3, "B", "s1", 0.0, "fall 1", "falling calm, flat")
     # outside: rising calm long dominates
@@ -45,6 +47,7 @@ def test_the_place_by_hand():
     rc = p["boxes"]["rising calm, long"]
     assert rc["coin_days_falls"] == 1 and rc["share_falls"] == pytest.approx(1 / 6, abs=1e-6) and rc["points_falls"] == pytest.approx(0.2)
     assert rc["points_rest"] == pytest.approx(4.2)
+    assert p["boxes"]["rising calm, flat"]["coin_days_falls"] == 1          # (B, day 1) counted in both its boxes
 
 
 def numbers(**kw):
