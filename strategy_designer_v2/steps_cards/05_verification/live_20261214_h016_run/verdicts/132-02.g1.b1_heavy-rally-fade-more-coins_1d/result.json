@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-signed excess fade (return minus coin mean, fall positive) on forecast<0 bars",
+    "value": 0.019130816594684467,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.8160853670986943
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 (and heavy-minus-light > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "heavy-half minus light-half excess fade, split at median volume ratio",
+    "value": 0.021624194738391878,
+    "passed": true
+  },
+  "counts": {
+    "cases on distinct days": 50,
+    "cases": 56,
+    "heavy-half cases": 28,
+    "light-half cases": 28
+  },
+  "decided_by": "The t is between -2 and 2 (or not computable), which the plan calls inconclusive.",
+  "reading": "Cases are all bars with forecast < 0 (the record's forecast already carries the code's regime), the coin mean is over all its windows' 1-day returns, the median split puts ratios above the median in the heavy half and the rest in the light half using the recorded volume ratio (recomputed from volumes if missing), and the situation is a 1-day return >= 2 std of 20 daily returns ending at the bar or the bar before.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.816 (not below 1), 28 cases (30 needed)",
+    "t_in_idea_direction": 1.8160853670986943,
+    "cases": 28
+  }
+}

@@ -9,5 +9,6 @@
 132-01.b2.b1_covering-fade-wider-coin-set_1d: not profitable enough [Sharpe -0.01108; Sharpe minus holding's Sharpe -1.22; Calmar -0.09856]
 132-01.b2_heavy-volume-rally-fades-five-days_1d: not profitable enough [Sharpe 0.03361; Sharpe minus holding's Sharpe -1.175; Calmar -0.04952]
 132-01_sharp-rally-fades-in-range_1d: not profitable enough [Sharpe 0.01466; Sharpe minus holding's Sharpe -1.194; Calmar -0.07487]
+132-02.g1.b1_heavy-rally-fade-more-coins_1d: not profitable enough [Sharpe 0.5131; Sharpe minus holding's Sharpe -0.6957; Calmar 0.4762]
 132-02.g1_heavy-volume-rally-next-day-fade_1d: not profitable enough [Sharpe 0.5122; Sharpe minus holding's Sharpe -0.6966; Calmar 0.5461]
 132-02_heavy-volume-rally-fades-more_1d: not profitable enough [Sharpe -0.03746; Sharpe minus holding's Sharpe -1.246; Calmar -0.1107]
