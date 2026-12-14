@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 5-day return beyond the coin's drift on cases (forecast <= -2, once per 5-bar cell)",
+    "value": 0.021444319188072818,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.3164394598602736
+    },
+    "threshold": "t >= 2 (short direction) confirms with heavy-minus-light > 0; t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "heavy-minus-light mean short-direction unusual move (split at median volume ratio)",
+    "value": 0.014880380451263837,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 45,
+    "cases": 51
+  },
+  "decided_by": "The main t lies between -2 and 2.",
+  "reading": "The situation was recomputed from closes as the 1-day return over the standard deviation (ddof 1) of the last 20 one-day returns including the bar, situation when >= 2 with a short forecast; active bars whose first 20 bars of window leave it uncomputable are left out of the agreement; a case is the first bar of each 5-bar grid cell (from each window's first row) with forecast <= -2 and a full 5-bar return inside its window, the drift is the coin's mean 5-bar return on that grid over all its windows, the t is on per-day sums of the cases' deviations, the heavy half is above the median volume ratio and the light half at or below it (ratio recomputed from volumes where unrecorded), and the plan's 'fewer than 30 distinct case days' is treated as a minimum count, so it gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.316 (not below 1), 45 cases (30 needed)",
+    "t_in_idea_direction": 1.3164394598602736,
+    "cases": 45
+  }
+}

@@ -1,13 +1,13 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 6.94 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 8.10 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 132-01.b2_heavy-volume-rally-fades-five-days | 7.b | 1 | 0.2295 | 0.1147 | candidate |
-| 2 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
-| 3 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2295 | 0.0765 | candidate |
-| 4 | 039-02.d3.b1_choppy-high-close-giveback-more-coins | 7.b | 2 | 0.2295 | 0.0765 | candidate |
+| 1 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
+| 2 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2295 | 0.0765 | candidate |
+| 3 | 039-02.d3.b1_choppy-high-close-giveback-more-coins | 7.b | 2 | 0.2295 | 0.0765 | candidate |
+| 4 | 132-01.b2.b1_covering-fade-wider-coin-set | 7.b | 2 | 0.2295 | 0.0765 | candidate |
 | 5 | 132-02.g1_heavy-volume-rally-next-day-fade | 7.g | 1 | 0.1311 | 0.0655 | candidate |
 | 6 | 056-01_choppy-agitation-depth-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
 | 7 | 056-02_choppy-agitated-slip-continuation | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
@@ -73,6 +73,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 032-02.b1_choppy-agitated-weekly-rise-fades | 7.b | 1 | 0.2295 | 0.1147 | tested: step 5 no effect (-1.57); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 039-02.d3_choppy-market-high-close-giveback | 7.d | 1 | 0.2846 | 0.1423 | tested: step 5 inconclusive (+1.71); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 132-01.b1_sharp-rally-fade-more-coins | 7.b | 1 | 0.2295 | 0.1147 | tested: step 5 inconclusive (+1.04); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 132-01.b2_heavy-volume-rally-fades-five-days | 7.b | 1 | 0.2295 | 0.1147 | tested: step 5 inconclusive (+1.32); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 132-01.b1.b1_sharp-rally-fade-all-coins | 7.b | 2 | 0.2295 | 0.0765 | duplicate of 132-01.b1_sharp-rally-fade-more-coins |
 | - | 061-01.b1.b1.b1.d1.d1.g1_agitated-chop-high-close-five-day-fade | 7.g | 6 | 0.1311 | 0.0187 | duplicate of 061-01.b1.b1.g1_choppy-agitated-close-height-fade |
 | - | 061-01.b1.b1.b1.d2.d3.d1_high-close-fade-held-longer | 7.d | 6 | 0.2846 | 0.0407 | duplicate of 061-01.b1.b1.b1.d2.d1.b2_smallest-gain-high-close-fade |
