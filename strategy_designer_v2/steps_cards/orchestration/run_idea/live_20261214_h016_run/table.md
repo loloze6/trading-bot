@@ -19,20 +19,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 132-02.g1_heavy-volume-rally-next-day-fade | 132-02_heavy-volume-rally-fades-more | plan | inconclusive (+1.82) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 132-02.g1.b1_heavy-rally-fade-more-coins; 7.g: 132-02.g1.g1_close-at-high-next-day-fade, 132-02.g1.g2_scaled-rally-next-day-fade | 1.10 | 12.6 |
 | 132-02.g1.b1_heavy-rally-fade-more-coins | 132-02.g1_heavy-volume-rally-next-day-fade | plan | inconclusive (+1.82) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: no ideas: The fade after a sharp rally in a choppy agitated market is on the predicted side at one day (F1, F2). But it is carried by a handful of cases, with no subset, coin, year, rally size or volume grade where it shows clearly (F3, F4, F5), and the test already used all the data the workflow provides, so no amendment or rerun would give a clearer answer.; 7.g: no ideas: The only pattern near the bar is the 5-day stretch fade (F4, t 2.71). It is not graded (the strongest stretches do not fade), it rests on ZEC and on 2020 (F5), and it comes from about fifteen angles where a t near 2.7 is expected by chance. The tested one-day volume-graded fade stays below t 2 on too few cases (F2, F3), so no pattern in choppy agitated markets for shorts stands out enough to propose. | 1.16 | 12.8 |
 | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback | 039-02.d3.b1_choppy-high-close-giveback-more-coins | plan | inconclusive (+1.23) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1.b1_high-close-giveback-more-coins; 7.g: 039-02.d3.b1.b1.g1_agitated-chop-up-day-giveback, 039-02.d3.b1.b1.g2_range-share-high-close-giveback | 2.56 | 13.1 |
+| 056-01_choppy-agitation-depth-fall | - | plan | no effect (-0.05) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 056-01.c1_choppy-agitated-slide-continues, 056-01.c2_choppy-agitated-short-slide-continuation; 7.g: no ideas: In choppy agitated markets, no pattern for a short position stands out from chance. I looked at the regime's excess returns at 5, 10 and 20 days, the past 5-, 20- and 40-day moves, the swing ratios, the distance from the 20-day high, the day's range and close position, the swing-scaled daily moves, years, coins, weekdays and the book's gains by past move. The brief's down-coin weakness has a t between -0.3 and -0.6 on 24 to 44 days, and the tested book lost most exactly where the theory says it should earn. | 1.20 | 12.3 |
 
 ## Consumption
-15 ideas, 18.01 USD, 182.3 minutes in all.
+16 ideas, 19.21 USD, 194.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.99 | 6.9 |
-| step4_backtest | 0.00 | 139.5 |
-| step5_verdict | 3.12 | 10.3 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.44 | 9.8 |
+| step3_plan | 4.09 | 7.4 |
+| step4_backtest | 0.00 | 148.9 |
+| step5_verdict | 3.31 | 10.9 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 4.82 | 10.6 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.d | 0.00 | 0.1 |
+| step7_7.d | 0.00 | 0.2 |
 | step7_7.b | 5.09 | 11.6 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 1.38 | 2.9 |
+| step7_7.c | 1.90 | 3.8 |

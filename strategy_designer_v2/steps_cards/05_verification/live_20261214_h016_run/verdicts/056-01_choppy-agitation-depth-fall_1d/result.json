@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the excess 20-bar forward return on the forecast, choppy agitated grid bars",
+    "value": -0.00017549458274171824,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": -0.04930541620695478
+    },
+    "threshold": "slope t >= +2 (with supporting gain > 0) confirms; t <= -2 rejects; at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean of -|forecast| x excess 20-bar return over the same cases",
+    "value": -0.03090467443541568,
+    "passed": false
+  },
+  "counts": {
+    "independent in-regime cases (distinct days)": 48,
+    "in-regime grid bars": 76
+  },
+  "decided_by": "Slope t between -2 and +2: the plan's inconclusive rule. No effect (common/verdicts.md): t in the idea's direction -0.049 (below 1), 48 cases (30 needed).",
+  "reading": "All choppy-agitated grid bars (positions 0,20,40,... of each window with a full 20-bar forward return) enter the regression including zero-forecast ones, the coin's mean 20-bar return is taken on the same grid over all its windows, same-day cases are combined via a day-clustered standard error, and independent cases are counted as distinct days.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 863,
+    "in_regime": 863,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.049 (below 1), 48 cases (30 needed)",
+    "t_in_idea_direction": -0.04930541620695478,
+    "cases": 48
+  }
+}
