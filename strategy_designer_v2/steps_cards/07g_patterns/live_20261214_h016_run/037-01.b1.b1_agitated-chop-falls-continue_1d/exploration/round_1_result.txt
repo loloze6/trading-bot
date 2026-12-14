@@ -1,0 +1,128 @@
+## cases by regime
+                  count      mean
+reg                              
+choppy agitated      63  0.010855
+choppy calm          82 -0.021218
+choppy unknown       34  0.014624
+falling agitated     54  0.036425
+falling calm        141 -0.026981
+falling unknown      36 -0.038026
+rising agitated     212  0.010275
+rising calm         118  0.009959
+rising unknown       73  0.005638
+
+## CA n
+63
+
+## CA feature slope t, low/high tercile ex
+        feat   n         t      lowT     highT
+0         z1  58 -1.518768  0.071782 -0.025950
+1         z5  58  0.353983  0.052609  0.012401
+2        z20  58  0.163929 -0.027132  0.020341
+3       ret5  60  0.844259  0.042481  0.021074
+4      ret20  58  1.247190 -0.031059  0.022944
+5      ret60  34  1.032199  0.026009  0.115362
+6      pos20  58  0.240649  0.017628  0.023188
+7       dd60  34  0.871439 -0.020365  0.082385
+8     vsurge  34  2.018752  0.018336  0.117859
+9        clv  63 -0.525463  0.015513 -0.017768
+10  volratio  34  1.600333  0.034779  0.137908
+
+## slope t by regime
+                 reg      feat    n     t
+0    choppy agitated        z5   58  0.35
+1    choppy agitated       z20   58  0.16
+2    choppy agitated     ret60   34  1.03
+3    choppy agitated     pos20   58  0.24
+4    choppy agitated      dd60   34  0.87
+5    choppy agitated  volratio   34  1.60
+6        choppy calm        z5   65 -0.26
+7        choppy calm       z20   65  1.16
+8        choppy calm     ret60   31  0.05
+9        choppy calm     pos20   65  1.18
+10       choppy calm      dd60   31  1.13
+11       choppy calm  volratio   31 -0.23
+12  falling agitated        z5   48 -1.76
+13  falling agitated       z20   48 -1.13
+14  falling agitated     ret60   32  1.82
+15  falling agitated     pos20   48 -1.37
+16  falling agitated      dd60   32  1.17
+17  falling agitated  volratio   32 -0.83
+18      falling calm        z5  118 -0.25
+19      falling calm       z20  118  0.67
+20      falling calm     ret60   77 -0.60
+21      falling calm     pos20  118  0.33
+22      falling calm      dd60   77 -0.85
+23      falling calm  volratio   77 -0.13
+24   rising agitated        z5  174  1.35
+25   rising agitated       z20  174  0.43
+26   rising agitated     ret60   93  0.23
+27   rising agitated     pos20  174  0.64
+28   rising agitated      dd60   93  1.48
+29   rising agitated  volratio   93 -0.92
+30       rising calm        z5   99  1.25
+31       rising calm       z20   99  2.42
+32       rising calm     ret60   64  1.37
+33       rising calm     pos20   99  2.51
+34       rising calm      dd60   64  2.61
+35       rising calm  volratio   64 -0.03
+36    rising unknown        z5   62  3.32
+37    rising unknown       z20   62  3.60
+38    rising unknown     ret60   39  0.40
+39    rising unknown     pos20   62  3.12
+... (42 rows, first 40 shown)
+
+## CA by weekday
+    count      mean
+wd                 
+0      13 -0.035671
+1       8  0.088196
+2       6  0.076401
+3      10 -0.027398
+4      12  0.014844
+5       7  0.056261
+6       7 -0.044908
+
+## CA by year
+      count      mean
+y                    
+2017      8  0.146830
+2018      6 -0.048110
+2019      6 -0.042637
+2020     23  0.006437
+2021     20 -0.004717
+
+## CA by coin
+         count      mean
+coin                    
+ATOMUSD      2 -0.074859
+BTCUSD      13 -0.032787
+DOGEUSD      2  0.250295
+ETHUSD       8  0.029352
+LTCUSD      19  0.042242
+ZECUSD      19 -0.014642
+
+## CA forecast<0 ex mean,n
+0.0230, 21
+
+## book_return by window
+     count     sum
+win               
+w1     240  0.0000
+w10    476  0.0000
+w11    488  0.1626
+w12    484  0.0262
+w13    480  0.0461
+w14    488 -0.0693
+w15    605 -0.2241
+w16    595  0.0000
+w17    732 -0.5147
+w18    847  0.0000
+w2     244  0.0000
+w3     241  0.0000
+w4     357 -0.3950
+w5     366  0.0000
+w6     363  0.0000
+w7     355 -0.1448
+w8     488  0.0000
+w9     484  0.0000

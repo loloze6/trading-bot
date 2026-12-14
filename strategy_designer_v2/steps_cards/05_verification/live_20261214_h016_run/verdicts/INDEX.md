@@ -1,4 +1,5 @@
 032-02.b1_choppy-agitated-weekly-rise-fades_1d: no effect (fit: adapted) [main: -1.56583; OLS slope t -1.56583; cells 117]
+037-01.b1.b1_agitated-chop-falls-continue_1d: no effect (fit: exact) [main: -0.00144114; OLS slope t -0.376641; cases 61]
 039-02.d3_choppy-market-high-close-giveback_1d: inconclusive (fit: adapted) [main: 0.000240342; t with day-clustered standard errors 1.71178; distinct regime days with a non-zero forecast 1043, regime bars with a non-zero forecast (with next-day return) 1713, bars with forecast <= -5 685]
 061-01_choppy-agitated-high-close-fade_1d: no effect (fit: exact) [main: -0.26822; day-clustered OLS slope t -0.26822; independent cases 845, days 514, top third cases 282]
 076-01_choppy-agitated-high-close-fade_1d: inconclusive (fit: adapted) [main: 0.00340429; t of weighted mean, cases summed per day 1.28263; distinct case days 606, cases 881, cases per third 293]

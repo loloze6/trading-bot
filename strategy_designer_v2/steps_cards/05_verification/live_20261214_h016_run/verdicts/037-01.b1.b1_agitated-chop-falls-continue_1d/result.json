@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-day return on the forecast (grid bars with forecast < 0)",
+    "value": -0.0014411390572849792,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.3766405575847545
+    },
+    "threshold": "confirm: slope t >= 2 with the supporting check passing and at least 30 cases; reject: slope t <= -2 or short-direction mean excess return t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean short-direction excess 10-day return > 0",
+    "value": -0.0034363976933890748,
+    "passed": false
+  },
+  "counts": {
+    "cases": 61
+  },
+  "decided_by": "slope t between -2 and 2 and no reject rule met. No effect (common/verdicts.md): t in the idea's direction -0.377 (below 1), 61 cases (30 needed).",
+  "reading": "the situation is a 20-day return below 0 (recomputed as close[t]/close[t-20]-1 inside the window) and a negative raw fall5_swings value, on the short side; active bars in a window's first 20 rows, where the 20-day return cannot be computed (40 bars), are left out of the agreement; the coin's mean 10-day return is the mean of its non-overlapping grid returns over all its windows, the slope t is the OLS slope over its standard error with an intercept, and the short mean's t is the ordinary t of the mean.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 670,
+    "in_regime": 670,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.377 (below 1), 61 cases (30 needed)",
+    "t_in_idea_direction": -0.3766405575847545,
+    "cases": 61
+  }
+}
