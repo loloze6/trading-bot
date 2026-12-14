@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of next-day excess return on forecast (regime bars, non-zero forecast)",
+    "value": 0.0002403423418837393,
+    "statistic": {
+      "name": "t with day-clustered standard errors",
+      "value": 1.7117829938523532
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return on bars with forecast <= -5",
+    "value": -0.0018459461200097205,
+    "passed": true
+  },
+  "counts": {
+    "distinct regime days with a non-zero forecast": 1043,
+    "regime bars with a non-zero forecast (with next-day return)": 1713,
+    "bars with forecast <= -5": 685
+  },
+  "decided_by": "The slope's |t| is below 2.",
+  "reading": "Situation side taken as short when the raw close location (last_history_value, recomputed from high/low/close where missing) is above mid-range and long below; regime bars are regime_trend == 'choppy' and regime_agitation == 'agitated'; the slope is OLS with an intercept and day-clustered (CR1) standard errors; the coin's mean daily return pools every bar of all its windows; the plan's minimum of 100 distinct regime days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1724,
+    "in_regime": 1724,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.712 (not below 1), 685 cases (30 needed)",
+    "t_in_idea_direction": 1.7117829938523532,
+    "cases": 685
+  }
+}
