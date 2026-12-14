@@ -1,0 +1,22 @@
+{
+ "id": "H005",
+ "parent": null,
+ "statement": "A rarely active long strategy that buys sharp washouts in agitated sideways markets would raise the return at the accepted fall. The loss it cuts in the falls in this box would outweigh the little it earns or costs the rest of the time.",
+ "position": "hedge",
+ "box": "choppy agitated, long",
+ "behaviour": "In agitated ranges, forced selling produces violent, short-lived drops that snap back once the sellers are cleared. Money is in providing liquidity at the extreme of the drop, held for a short time. It is wrong if those drops in agitated ranges keep extending rather than reverting within days.",
+ "information": "price + volume (forced-selling detail would need trades and the order book or derivatives, which no data provides to the workflow today)",
+ "if_true": "The portfolio's points in choppy agitated, long during its 5 deepest falls are below zero.",
+ "if_false": "The portfolio's points in choppy agitated, long during its 5 deepest falls are zero or above.",
+ "rests_on": [
+  "the_portfolio_gap: choppy agitated long -3.72, 2 of 5 falls",
+  "falls_by_box: fall 3 choppy agitated, long -2.995",
+  "loss_days_by_box: choppy agitated, long -28.98"
+ ],
+ "source": "diagnosis",
+ "status": "needs information",
+ "information_request": [
+  "trades and the order book",
+  "derivatives"
+ ]
+}

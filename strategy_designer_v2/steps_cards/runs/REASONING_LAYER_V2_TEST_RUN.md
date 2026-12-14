@@ -1,0 +1,114 @@
+# Reasoning layer v2: each step tested against its objective, on several portfolio versions
+
+(Written before any result, the designer, 2026-12-14 ~00:45 Paris. The operator: "test it on possibly several test
+case - portfolio versions? Look at each step and see if it reaches its own objective or note adjustment. Then apply
+adjustments and see if results improved. Remember that adjustment MUST be standard, not patching results.")
+Build and first tests: session on branch `reasoning_layer_v2` (steps 2 to 4 of `common/hypothesis.md` and
+`common/reasoning_cycle.md`, decided 2026-12-13).
+
+## Purpose
+Know, step by step, whether the layer's four steps reach their own objective on more than one portfolio, before any
+research money follows its directions.
+
+## Test cases (portfolio versions)
+| Case | Why |
+|---|---|
+| live v8 (24 coins) | the portfolio the layer is for today |
+| v24 (v23's 17 + 122-02.d1) | the same portfolio with the night's find: the room and the rank should move where the find sits |
+| v14 and v21 (17 strategies each) | other compositions of the same generation |
+| v6 (11 strategies, the older generation) | a different portfolio, to show the steps are not fitted to v8 |
+| **out of time**: v8 with the research history cut at v8's date | the ranking uses only what was known then; read where later research found strategies that strengthen the portfolio |
+A version the steps cannot run on (no sized portfolio file, no records) is reported with the reason, not forced.
+**Why this can't leak:** the out-of-time case reads only tries and finds dated before the version; every room rule
+reads the version's own records.
+
+## Each step's objective, and what shows it is reached (fixed before)
+| Step | Objective | Reached when |
+|---|---|---|
+| 1 Diagnosis | the version's facts, the same each time | a rerun gives identical facts, on every case |
+| 2 Write hypotheses | strategies the portfolio lacks, each with one position and a full address, drawn from this portfolio's facts | every hypothesis in the frame; no two share (box, position); every fact it cites exists in the facts; the hypotheses differ between versions whose facts differ (not generic) |
+| 3 Room | keep only positions the portfolio leaves room for | verdicts recomputed by hand agree; it keeps some and rejects some (a filter that keeps all or none on every case decides nothing); the night's success box (falling agitated, long, rise without cost) has room on v8 |
+| 4 Rank | order the directions by expected gain | the same seed gives the same order; out of time: the boxes where later research found a strengthening strategy rank in the upper half more often than not (a weak test: report the counts) |
+
+## Expected outcomes (before)
+1. Steps 1 and 4's reproducibility hold on every case.
+2. Step 2 meets its frame checks; the risk: hypotheses look the same across versions (generic), or cite facts loosely.
+3. Step 3 discriminates (some kept, some rejected) on most cases.
+4. Out of time, the rank is not better than chance (too few finds): reported as such, not as a failure of the rule.
+
+## Adjustments: the rule
+An adjustment is a change to a general definition (`common/`), justified by the step's objective it fails, the same
+for every case, written with its expected effect before the rerun; never a number or a case-specific rule made to
+pass one case. Proof: all cases rerun, before and after, compared.
+
+## The plan in autonomy (the operator, 2026-12-14 ~00:50 Paris: "when you are reaching a state that you consider good
+enough please launch a run following the direction output. Then analyze it and identify improvements ... I will go off")
+1. Read the build session's results against the objectives above; decide the adjustments that are standard (the rule
+   above); have them applied and every case rerun; compare before and after.
+2. "Good enough" (the designer's bar, fixed now): steps 1 and 4 reproducible on every case; step 2 inside its frame on
+   every case and not generic; step 3 discriminating on most cases; no open defect that changes a direction's box or
+   theme. Not required: the out-of-time rank beating chance (too few finds to show it).
+3. Then merge the branch into the working branch (no loop runs on it), and launch one research run on the top direction
+   of the live portfolio (`run_brief --theme ... --target-box ... --data-use 2`, a 30 USD budget, as the night's runs),
+   in a session so a container restart does not kill it; its purpose and expected outcomes written before it starts.
+4. Read the run (ideas, real, paying, the judge on any find) and step back: improvements to the layer or elsewhere in
+   the workflow, each with its evidence; written here, nothing built without the operator's go except fixes of defects
+   the run reveals.
+
+## Results
+(The build session, branch `reasoning_layer_v2`, 2026-12-14 ~01:00-01:40 UTC. Nothing adjusted after reading; one
+defect of the build was fixed before any reading was used (room's coin-day count, below). Model spend on this addition:
+1.47 USD (three step 2 calls); the whole session: 2.12 USD.)
+
+### The cases
+| Case | Portfolio file | Ran? |
+|---|---|---|
+| live v8 | `trading-bot/portfolios/v8_24coins/portfolio.json` | yes (campaigns `v2test_20261213`, `v2first_20261213`) |
+| v24, v14, v21 | `runs/reasoning_layer_v2_test/portfolios/v<N>_24coins.json`: the live file with `research_version` v<N>, sized again for v<N>'s weights in the judge's frame (`Book.version_factors`, `make_portfolios.py`); check: the same build of v8 gives the live file's coin factors, correlation factor (1.5633) and size (0.9355 against 0.9357, rounding) | yes (campaigns `casev24_20261214`, `casev14_20261214`, `casev21_20261214`, seed 20261214) |
+| v6 | none | **no**: v6 holds `night8_risingagitated_run__060-01.g1.d2.d1_own-range-close-height-fade_1d`, which is no longer in the rebuilt register (`books.json`): its records cannot be read (`KeyError` in `backtest.coin_days`). Not forced |
+| v8 out of time (history before v8's `made_utc`, 2026-12-02T13:31Z) | steps 1 to 3: v8's (`v2first`); step 4 with `rank.py --until` (verdicts dated by their run's journal, step 5 line; the candidates of the last version made by then, v8's 122) | **step 4 fails**: 90 placed tries, **0 finds** (175 tries undated, left out): the overall rate is 0 and the chance's range Beta(finds + rate, ...) = Beta(0, ...) is undefined (`ValueError: a <= 0`) |
+
+### Step by step, per case (counts)
+| Step | Criterion | v8 | v24 | v14 | v21 | Reached? |
+|---|---|---|---|---|---|---|
+| 1 Diagnosis | a rerun gives identical facts | 16/16 equal (twice, and = `fourth_20261211_run`) | 16/16 equal | 16/16 equal | 16/16 equal | **yes** |
+| 2 Hypotheses | in the frame; no two (box, position); every fact cited exists | 9 and 10 written, 0 set aside; citations 26 and 31, 0 unknown section, 0 number not in the facts | 10; 0 aside; 31 cit., 0 bad | 10; 0 aside; 34 cit., 0 bad | 8; 0 aside; 28 cit., 0 bad | **yes** |
+| 2 | not generic: differs between versions whose facts differ | two calls on the **same** v8 facts share 5 of 14 (box, position) pairs | v8 vs v24: 6-7 of 12-14 shared | v8 vs v14: 5-9 of 11-14 | v8 vs v21: 3-5 of 12-15 | **cannot be shown**: the call's own variation (5 of 14 on the same facts) is as large as the variation between versions (3 to 9 shared) |
+| 2 | (status) | needs information 2 and 0 | 2 | 3 | 1 | 8 of 47 hypotheses kept out of step 3, most for a kind named only as optional ("price + volume (derivatives would help...)") |
+| 3 Room | hand check agrees | H002: −6.302 −6.044 −5.227 = −17.573 < 0 (room); the fixed check by hand: 495/7,241 ≥ 3,189/49,150 (no room) | the code's numbers equal `falls_by_box` 75/75 cells (v8) | | | **yes** |
+| 3 | keeps some, rejects some | 7/7 and 10/10 with room | 8/8 | 7/7 | 7/7 | **no: 38 of 38 kept** on every case |
+| 3 | the night's success box (falling agitated long, rise without cost) has room on v8 | **no room**: share 6.84 % in the falls vs 6.49 % the rest | no room (11.0 % vs 8.3 %) | no room (10.3 % vs 8.2 %) | no room (7.1 % vs 6.6 %) | **no** |
+| 4 Rank | same seed, same order | identical (seed 20261214, twice) | identical | identical | identical | **yes** |
+| 4 | rising calm long (finds all negative) ranks low over 1,000 draws | mean rank 11.97 / 12 | 11.99 | 11.97 | 11.98 | yes |
+| 4 | out of time: later strengthening boxes in the upper half | — | | | | **not testable**: 0 finds before v8's date (above) |
+The judge on the 21 placed finds, per case (what a find adds, the smaller of its two gains): v8 3 positive (122-02.d1
++1.25, 103-02.g1.d1.b1 +0.56, 103-02.d1.e2 +0.30); v24 (holds 122-02.d1: read by `remove`, +0.65) 3 positive; v14 3
+positive (122-02.d1 +1.17); v21 2 positive (122-02.d1 +0.62). 0 judge errors in 84 runs.
+Top direction per case (seed 20261214 for v24, v14, v21; the clock's 1912916039 for v8): v8 H002 choppy calm long, hedge;
+v24 H003 choppy calm long, both ways; v14 H004 rising agitated long, hedge; v21 H001 choppy calm long, both ways. Every
+expected gain is within ±0.5 point (the chance is about 4 % in every box).
+
+### What the readings show
+1. **Step 3 decides nothing as wired:** the model sees `falls_by_box` and writes only positions the facts already allow;
+   rise with cost never fails. Applied to all 48 (box, position) pairs, the same rules give room to 28 (v8, v14, v21) and
+   27 (v24) and refuse 20-21: the rules discriminate, the order of steps 2 and 3 does not let them.
+2. **Step 2 is not reproducible enough to show it reads the portfolio:** on the same facts two calls share 5 of 14 pairs.
+3. **"Rise without cost" reads the falls as one block:** fall 1 lasts ten months (7,104 of v8's 7,241 coin-days in the
+   falls); falls 2 to 5 last 2 to 8 days. Falling agitated long is rarer than the rest of the time in **4 of the 5 falls**
+   (0 coin-days in falls 2 to 5) and not rarer in fall 1 (6.97 %): the block's share is fall 1's.
+4. **The chance is undefined with no find**, and 92 of 113 finds (82 %) are not placed at all (their plan names no
+   regime, or a wider one, or the side is unknown); placing by `target_box.holds` (a wider regime holds its two
+   narrower ones) would add 3 finds (24) and 97 tries (616): most unplaced finds name no regime.
+5. **Information:** a kind named as optional sends the hypothesis out of step 3 (8 of 47).
+
+### Adjustments proposed (each a change to a general definition, the same for every case; none applied)
+| # | Definition | Change | Expected effect |
+|---|---|---|---|
+| A1 | `hypothesis.md`, the order of steps 2 and 3 (`reasoning/README.md`) | **The room is checked on every (box, position) pair first (code, 48 pairs); the model then writes the market behaviour and information for the pairs with room** (one call, the pairs given), instead of choosing pairs itself | step 3 discriminates by construction (28 of 48 kept on v8, 27 on v24); step 2's (box, position) become reproducible and move with the portfolio's place (on v24, falling agitated long hedge/both ways leave, +0.41 points in its falls); the model's variation is left to the behaviour's words |
+| A2 | `hypothesis.md`, "the portfolio's falls" / the rise-without-cost rule | **Each fall is one case (P6, already in the card's words): room when the box is rarer than the rest of the time in more falls than not** (a sign across the 5 falls), not in their pooled coin-days | falling agitated long, rise without cost: room on v8 (rarer in 4 of 5 falls); one long fall no longer decides alone |
+| A3 | `reasoning_cycle.md`, "the chance" | **The overall rate with one success and one failure added (Laplace): (finds + 1) / (tried + 2)**, so the range is defined when no find exists yet | out of time: a ranking exists (every box at the prior, the gain draw 0: the test stays weak, as expected); today: the rate moves from 0.0405 to 0.0422, the order unchanged in the 1,000-draw means (to verify by rerun) |
+| A4 | `hypothesis.md`, the field `information` | **`information` lists only the kinds the strategy needs; a kind that would only help is not written** (the prompt and the field's words) | the 8 of 47 hypotheses kept out by an optional kind reach step 3 |
+| A5 | the placement (`direction.md`, "tried and placed"; `target_box.failed_tries`) | not proposed now: placing by `holds` adds only 3 finds; the 89 others name no regime. **Noted for the operator**: the history the rank reads is a fifth of the finds | — |
+A1 and A2 are the ones that change a direction's box; A3 and A4 change which cases can run. Proof, after the designer's
+choice: every case rerun (seeds fixed), before and after compared.
+

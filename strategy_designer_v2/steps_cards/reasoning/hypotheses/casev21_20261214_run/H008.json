@@ -1,0 +1,21 @@
+{
+ "id": "H008",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that buys only the snapback after forced-liquidation cascades in violent declines; it would earn in the sharp lows inside the portfolio's falls and rarely trade otherwise, cutting the loss there.",
+ "position": "hedge",
+ "box": "falling agitated, long",
+ "behaviour": "In violent declines, leveraged longs are liquidated in cascades that push price far below where willing sellers would sell; once the cascade ends, price snaps back quickly. The money comes from forced sellers. It is proved wrong if, after the largest single-day drops on extreme volume in this state, price does not recover more than after other days in the same state. Funding and open interest would sharpen the signal (derivatives: two coins on disk, not read by the workflow today, an information request).",
+ "information": "price + volume; derivatives (funding, open interest), which no data the workflow reads provides today",
+ "if_true": "the portfolio's points in falling agitated, long, summed over its 5 deepest falls, are below zero",
+ "if_false": "those points summed over the 5 deepest falls are zero or above",
+ "rests_on": [
+  "falls_by_box: falling agitated, long fall 1 -0.2388",
+  "the_portfolio_gap: falling agitated long -0.24",
+  "loss_days_by_box: falling agitated, long loss days -31.27"
+ ],
+ "source": "diagnosis",
+ "status": "needs information",
+ "information_request": [
+  "derivatives"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "H002",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that trades only the rebound after a washout in a slow decline (several down days in a row ending in a heavy-volume capitulation day); it would earn mainly when the portfolio is falling and stay quiet otherwise, cutting the depth that sets the size.",
+ "position": "hedge",
+ "box": "falling calm, long",
+ "behaviour": "In slow, orderly declines, selling often ends in one heavy-volume day when the last holders give up, followed by a sharp short rebound as sellers run out and shorts cover. The money comes from forced and panicked sellers at the low. It is proved wrong if the days after such heavy-volume down days in a slow decline do not rebound more than other days in the same state, or if the decline simply continues at the same pace.",
+ "information": "price + volume",
+ "if_true": "the portfolio's points in falling calm, long, summed over its 5 deepest falls, are below zero",
+ "if_false": "those points summed over the 5 deepest falls are zero or above",
+ "rests_on": [
+  "falls_by_box: falling calm, long fall 1 -2.911, fall 2 -4.705",
+  "the_portfolio_gap: falling calm long -7.62 over 2 of 5 falls",
+  "loss_days_by_box: falling calm, long loss days -80.84"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}
