@@ -51,7 +51,10 @@ def test_the_place_by_hand():
 
 
 def numbers(**kw):
-    n = {"falls_count": 5, "falls_lost_in": 3, "falls_rarer": 3, "points_falls": -1.0, "points_rest": 2.0}
+    """A box's numbers; the votes read its market type's (`state`: every side the portfolio holds there)."""
+    n = {"falls_count": 5, "falls_lost_in": 0, "falls_rarer": 0, "points_falls": -1.0, "points_rest": 2.0}
+    n["state"] = {"falls_lost_in": kw.pop("falls_lost_in", 3), "falls_rarer": kw.pop("falls_rarer", 3),
+                  "points_falls": kw.get("points_falls", -1.0)}
     n.update(kw)
     return n
 
@@ -87,7 +90,25 @@ def test_one_long_fall_does_not_decide_alone():
     n = room.numbers_of("falling agitated, long", p)
     assert n["share_falls"] == pytest.approx(5 / 14, abs=1e-6) and n["share_rest"] == pytest.approx(0.3)
     assert n["share_by_fall"]["fall 1"] == 0.5 and n["falls_rarer"] == 4 and n["falls_count"] == 5
+    assert n["state"]["falls_rarer"] == 4
     assert room.verdict("rise without cost", n)[0] is True
+
+
+def test_the_votes_read_the_market_type_every_side_together():
+    """The operator's summary (room card, section 0): a loss place is a market type where the portfolio loses (every
+    side it holds there); a box takes its market type's verdict, so a short box gets the hedge room of the longs' loss,
+    and the need sentence names the market type, its count and its numbers."""
+    p = {"portfolio": "P", **room.place(obs()), "falls": [{"peak": "2024-01-01", "trough": "2024-01-04"}]}
+    n = room.numbers_of("falling calm, short", p)
+    assert n["coin_days_falls"] == 0 and n["state"]["falls_lost_in"] == 1 and n["state"]["points_falls"] == pytest.approx(-4.5)
+    assert room.verdict("hedge", n)[0] is True
+    v = room.judge_hypothesis({"id": "H1", "box": "falling calm, short", "position": "hedge"}, p)
+    assert v["need"] == ("I need: a short strategy that earns in falling calm markets while the portfolio is falling. "
+                         "Because: in falling calm markets the portfolio lost money in 1 of its 1 loss periods (-4.50 points in all).")
+    w = room.judge_hypothesis({"id": "H2", "box": "falling calm, short", "position": "rise without cost"}, p)
+    assert w["verdict"] == "rejected" and w["need"] is None      # falling calm: 5 of 6 coin-days in the fall, 1 of 7 outside
+    u = room.judge_hypothesis({"id": "H3", "box": "rising calm, short", "position": "rise without cost"}, p)
+    assert u["verdict"] == "supported" and "rarer than usual in 1 of the 1 loss periods (16.7 %" in u["need"]
 
 
 def test_the_pairs_are_every_box_by_every_position():
@@ -106,7 +127,7 @@ def test_rise_with_cost_is_never_refused_and_carries_its_bar():
 
 
 def test_a_box_the_portfolio_never_had_has_no_loss_and_no_share():
-    p = {"portfolio": "P", "coin_days_falls": 6, "coin_days_rest": 6, "fall_names": ["fall 1"], "boxes": {}}
+    p = {"portfolio": "P", "coin_days_falls": 6, "coin_days_rest": 6, "fall_names": ["fall 1"], "boxes": {}, "states": {}}
     assert room.judge_hypothesis({"id": "H1", "box": "choppy agitated, short", "position": "hedge"}, p)["verdict"] == "rejected"
     assert room.judge_hypothesis({"id": "H1", "box": "choppy agitated, short", "position": "rise without cost"}, p)["verdict"] == "rejected"
 

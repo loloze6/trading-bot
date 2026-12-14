@@ -38,10 +38,11 @@ import target_box as TB  # noqa: E402
 HYPOTHESES = REASONING / "hypotheses"
 LIVE = ROOT / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 POSITIONS = ("both ways", "rise without cost", "rise with cost", "hedge")
-RULES = {   # common/hypothesis.md, "There is room when" (one rule per position; each fall one case, A2 of 2026-12-14)
-    "hedge": "the portfolio's points in the box are below zero in more falls than not (a loss to cut)",
-    "both ways": "the portfolio's points in the box are below zero in more falls than not (a loss to cut)",
-    "rise without cost": "in more falls than not, the box's share of the portfolio's coin-days in the fall is below its share the rest of the time",
+RULES = {   # common/hypothesis.md, "There is room when" (one rule per position; each fall one case, A2 of 2026-12-14;
+            # read on the market type, every side the portfolio holds there: the operator's summary, 2026-12-14)
+    "hedge": "the portfolio's points in the market type are below zero in more loss periods than not (a loss to cut)",
+    "both ways": "the portfolio's points in the market type are below zero in more loss periods than not (a loss to cut)",
+    "rise without cost": "in more loss periods than not, the market type's share of the portfolio's coin-days is below its share the rest of the time",
     "rise with cost": "never refused by itself: the held strategies' points there are the bar a new one must beat",
 }
 SPEC = {"subject": "strategies", "measure": "points", "split": ["fall", "box"],
@@ -84,6 +85,8 @@ def place(obs, falls_listed=None):
     cr = obs.drop_duplicates(["day", "coin", "regime"])
     reg_in, reg_out = cr[cr["fall"] != "outside"].groupby("regime").size(), cr[cr["fall"] == "outside"].groupby("regime").size()
     n_by_fall = cd[cd["fall"] != "outside"].groupby("fall").size()
+    reg_fall = cr[cr["fall"] != "outside"].groupby(["regime", "fall"]).size()
+    reg_pts = (100 * obs.groupby(["regime", "fall"]).value.sum())
     by_box_fall = cb[cb["fall"] != "outside"].groupby(["box", "fall"]).size()
     pts = (100 * obs.groupby(["box", "fall"]).value.sum())
     strat = (100 * obs.assign(part=["falls" if x else "rest" for x in inside]).groupby(["box", "strategy", "part"]).value.sum())
@@ -111,7 +114,17 @@ def place(obs, falls_listed=None):
             "regime_share_falls": r(reg_in.get(regime, 0) / n_in, 6) if n_in else None,
             "regime_share_rest": r(reg_out.get(regime, 0) / n_out, 6) if n_out else None,
         }
-    return {"coin_days_falls": n_in, "coin_days_rest": n_out, "fall_names": fall_names,
+    states = {}
+    for regime in sorted(set(obs["regime"])):
+        by_fall = {f: r(reg_pts.get((regime, f), 0.0)) for f in fall_names}
+        states[regime] = {
+            "points_by_fall": by_fall, "points_falls": r(sum(by_fall.values())),
+            "points_rest": r(reg_pts.get((regime, "outside"), 0.0)),
+            "falls_lost_in": sum(v < 0 for v in by_fall.values()),
+            "share_by_fall": {f: r(reg_fall.get((regime, f), 0) / n_by_fall[f], 6) if n_by_fall.get(f) else None
+                              for f in fall_names},
+            "share_rest": r(reg_out.get(regime, 0) / n_out, 6) if n_out else None}
+    return {"coin_days_falls": n_in, "coin_days_rest": n_out, "fall_names": fall_names, "states": states,
             "coin_days_by_fall": {f: int(n_by_fall.get(f, 0)) for f in fall_names},
             "falls": falls_listed or [], "boxes": boxes}
 
@@ -121,7 +134,7 @@ def place_file(campaign, portfolio):
     f = STEP / f"{campaign}_run" / "place.json"
     if f.exists():
         p = json.loads(f.read_text())
-        if p.get("portfolio") == str(portfolio) and "fall_names" in p:
+        if p.get("portfolio") == str(portfolio) and "states" in p:
             return p
     obs, listed = observations(portfolio)
     p = {"portfolio": str(portfolio), **place(obs, listed)}
@@ -142,6 +155,12 @@ def numbers_of(box, p):
          "falls_count": len(names)}
     rest = n["share_rest"]
     n["falls_rarer"] = sum(1 for f in names if rest and n["share_by_fall"].get(f) is not None and n["share_by_fall"][f] < rest)
+    st = (p.get("states") or {}).get(box.rsplit(", ", 1)[0]) or {
+        "points_by_fall": {f: 0.0 for f in names}, "points_falls": 0.0, "points_rest": 0.0, "falls_lost_in": 0,
+        "share_by_fall": {f: 0.0 for f in names}, "share_rest": 0.0}
+    srest = st["share_rest"]
+    n["state"] = {**st, "falls_rarer": sum(1 for f in names if srest and st["share_by_fall"].get(f) is not None
+                                           and st["share_by_fall"][f] < srest)}
     return n
 
 
@@ -153,6 +172,29 @@ def bar_line(box, n):
             f"carried by {len(held)} held strategies.")
 
 
+def periods_text(p):
+    return ", ".join(f"{f['peak']} to {f['trough']}" for f in (p.get("falls") or []))
+
+
+def need(box, position, n, p):
+    """The need, one sentence (reasoning/room/card.md, section 0): "I need: ... Because: <the vote's count>"."""
+    state, side = box.rsplit(", ", 1)
+    st, k = n["state"], n["falls_count"]
+    who = f"I need: a {side} strategy that earns in {state} markets"
+    lost = (f"in {state} markets the portfolio lost money in {st['falls_lost_in']} of its {k} loss periods "
+            f"({st['points_falls']:+.2f} points in all)")
+    if position == "hedge":
+        return f"{who} while the portfolio is falling. Because: {lost}."
+    if position == "both ways":
+        return f"{who}, both in normal times and while the portfolio is falling. Because: {lost}."
+    if position == "rise without cost":
+        shares = ", ".join(f"{100 * (st['share_by_fall'].get(f) or 0):.1f} %" for f in p.get("fall_names") or [])
+        return (f"{who}, while staying out of the portfolio's loss periods ({periods_text(p)}). Because: {state} markets "
+                f"were rarer than usual in {st['falls_rarer']} of the {k} loss periods ({shares} of the portfolio's "
+                f"coin-days in them, against {100 * (st['share_rest'] or 0):.1f} % the rest of the time).")
+    return (f"{who} more than it adds to the portfolio's loss periods. Because: {bar_line(box, n)}")
+
+
 def more_than_not(count, n_falls):
     """In more falls than not: at least 3 of 5 (a count across the falls, each fall one case: P6, A2)."""
     return n_falls > 0 and count > n_falls / 2
@@ -161,9 +203,9 @@ def more_than_not(count, n_falls):
 def verdict(position, n):
     """(room: True/False, the rule): one rule per position, a count across the falls (no fitted number)."""
     if position in ("hedge", "both ways"):
-        return more_than_not(n["falls_lost_in"], n["falls_count"]), RULES[position]
+        return more_than_not(n["state"]["falls_lost_in"], n["falls_count"]), RULES[position]
     if position == "rise without cost":
-        return more_than_not(n["falls_rarer"], n["falls_count"]), RULES[position]
+        return more_than_not(n["state"]["falls_rarer"], n["falls_count"]), RULES[position]
     if position == "rise with cost":
         return True, RULES[position]
     raise ValueError(f"not a position: {position}")
@@ -174,6 +216,7 @@ def judge_hypothesis(h, p):
     room, rule = verdict(h["position"], n)
     return {"hypothesis": h["id"], "statement": h.get("statement"), "box": h["box"], "position": h["position"],
             "rule": rule, "room": room, "verdict": "supported" if room else "rejected",
+            "need": need(h["box"], h["position"], n, p) if room else None,
             "bar": bar_line(h["box"], n), "numbers": n, "portfolio": p["portfolio"]}
 
 
@@ -186,6 +229,10 @@ def pairs(p):
         for pos in POSITIONS:
             room, rule = verdict(pos, n)
             out.append({"box": box, "position": pos, "room": room, "rule": rule, "bar": bar_line(box, n),
+                        "need": need(box, pos, n, p) if room else None,
+                        "state_falls_lost_in": n["state"]["falls_lost_in"], "state_falls_rarer": n["state"]["falls_rarer"],
+                        "state_points_by_fall": n["state"]["points_by_fall"], "state_share_by_fall": n["state"]["share_by_fall"],
+                        "state_share_rest": n["state"]["share_rest"],
                         "falls_lost_in": n["falls_lost_in"], "falls_rarer": n["falls_rarer"], "falls_count": n["falls_count"],
                         "points_by_fall": n["points_by_fall"], "points_rest": n["points_rest"],
                         "share_by_fall": n["share_by_fall"], "share_rest": n["share_rest"]})
