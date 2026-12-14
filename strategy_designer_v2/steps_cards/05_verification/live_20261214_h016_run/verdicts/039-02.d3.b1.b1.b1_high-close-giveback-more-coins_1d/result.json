@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast (bars in regime, forecast < 0)",
+    "value": 0.0006534764284978377,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.2000491205114097
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passed and >= 100 cases; reject: slope t <= -2 with >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "mean timing gain: position x (next-day return - coin mean daily return) > 0",
+    "value": 0.0008535218071929174,
+    "passed": true
+  },
+  "counts": {
+    "cases in the regime with a nonzero forecast": 881
+  },
+  "decided_by": "Slope t 2.20 >= 2, mean timing gain above 0, and 881 >= 100 cases: the confirm rule.",
+  "reading": "Situation bars are those whose raw component value (close above mid-range, recomputed from prices where not recorded) is > 0 with a short forecast; cases are pooled over all coins and windows, one per bar in regime_trend 'choppy' and regime_agitation 'agitated' with forecast < 0 and a next close in the same window; each coin's mean daily return is over all its 1-bar returns in all windows; the slope t is the ordinary OLS t; a count below 100 is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0003928 on the check half (2022 onward) against +0.0006535 on every window",
+    "main": 0.0003927796582614479,
+    "statistic": 1.3376315102660064,
+    "counts": {
+      "cases in the regime with a nonzero forecast": 553
+    }
+  }
+}

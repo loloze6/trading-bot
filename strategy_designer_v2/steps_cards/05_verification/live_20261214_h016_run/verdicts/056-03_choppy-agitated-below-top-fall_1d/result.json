@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 20-bar return on forecast (day-clustered t)",
+    "value": 0.00410898999166563,
+    "statistic": {
+      "name": "day-clustered t of slope",
+      "value": 0.8390842363361909
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean of minus excess 20-bar return > 0",
+    "value": -0.013722194995548744,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (days)": 43,
+    "cases": 71
+  },
+  "decided_by": "The slope's |t| is below 2. No effect (common/verdicts.md): t in the idea's direction +0.839 (below 1), 43 cases (30 needed).",
+  "reading": "Regime bars are those with regime_trend 'choppy' and regime_agitation 'agitated'; the grid is positions 0,20,40,... of each window with a full 20-bar return inside the window; holding is the mean of all grid 20-bar returns of the coin over all its windows; the slope's t uses a day-clustered standard error (per-day summed scores, G/(G-1) correction); the plan's 'fewer than 30 independent days' minimum is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1634,
+    "in_regime": 1634,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.839 (below 1), 43 cases (30 needed)",
+    "t_in_idea_direction": 0.8390842363361909,
+    "cases": 43
+  }
+}

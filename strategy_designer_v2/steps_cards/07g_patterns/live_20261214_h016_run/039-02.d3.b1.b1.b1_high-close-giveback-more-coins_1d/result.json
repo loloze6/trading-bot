@@ -1,0 +1,39 @@
+{
+  "line": "7.g",
+  "backtest": "039-02.d3.b1.b1.b1_high-close-giveback-more-coins_1d",
+  "step5": "confirmed",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4479705,
+  "findings": {
+    "F1": "In choppy agitated bars, the next day's excess return falls only at the very top of the close's place in the day's range, and is flat to positive below it. By deciles of close location (n = 60 each), the top two deciles (mean location 0.88 and 0.97) were followed by \u22120.97 % (t \u22121.54) and \u22121.08 % (t \u22121.63), while deciles 3 to 7 ran from +0.20 % to +1.50 %. The top quintile was \u22121.02 % (t \u22122.25, 120 cases), and the Spearman correlation over all 600 cases is only \u22120.094.",
+    "F2": "The idea's own measure, distance above the mid-range in percent of price, has the same convex shape. Its top quintile (mean +4.37 %) was followed by \u22121.07 % (t \u22121.97, 120 cases), but its fourth quintile (mean +1.61 %) was followed by +1.15 % (t 1.50). So the linear forecast puts short positions where the coin goes on rising.",
+    "F3": "The book loses on its small shorts and earns only on its largest. On held short bars cut into quartiles of distance, the top quartile (mean position \u22120.52) had a next-day excess return of \u22121.70 % and a gain of +0.77 % per bar (75 bars). The lower three quartiles had excess returns of +0.77 %, +0.36 % and +0.35 % and gains of \u22120.54 %, +0.09 % and \u22120.48 %. The 270 short trades averaged \u22122.10 % gross and \u22122.20 % net, held about 41 hours.",
+    "F4": "The giveback after high closes belongs to the choppy regimes. The top quintile of close location was followed by \u22121.02 % (t \u22122.25) in choppy agitated and \u22120.83 % (t \u22121.80) in choppy calm. It was followed by +0.28 % in falling agitated, +0.39 % in rising calm and \u22120.16 % (t \u22120.54, 443 cases) in rising agitated.",
+    "F5": "The top-quintile giveback in choppy agitated points the same way in every year from 2017 to 2021 (\u22120.69 %, \u22120.71 %, \u22122.92 %, \u22120.73 %, \u22121.18 %). It also points the same way on 5 of 6 coins (ZEC \u22121.63 %, LTC \u22121.20 %, BTC \u22120.81 %; ETH +0.12 % the exception). Nearly all of these cases are up days: 118 of 120, \u22121.09 %, t \u22122.38.",
+    "F6": "Against the cost, the full-signal size of +0.40 % unusual move per case (t 1.51) is 1.3 times the 0.31 % cost of a trade. The extreme high closes of F1 and F2 move about \u22121.0 % per case, roughly three times the cost.",
+    "F7": "Other angles in choppy agitated gave nothing that stands out after this many looks: the day's range against its 20-day mean, relative volume, 5- and 20-day returns, distance from the 20-day high, runs of high closes, 3-day mean close location and 5-day horizons. The weekday split showed Thursday \u22121.23 % (t \u22122.28) and Tuesday +2.39 % (t 3.15, the long side), one pair among seven weekdays."
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy, agitated market, the nearer a coin closes to the very top of its day's high-low range, the larger its fall over the next day. The fall grows sharply as the close approaches the day's high and is negligible for closes only somewhat above the middle.",
+      "consequence": "A trader shorts only the closes pinned at the top of the day's range in a coin that has gone nowhere for months, where the next-day giveback is about 1 %, three times a trade's cost. Middling high closes are left alone, because there the coin keeps rising.",
+      "name": "pinned high close giveback",
+      "from": "F1, F2, F3, F5, F6",
+      "side": "short",
+      "regime": "choppy agitated",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
