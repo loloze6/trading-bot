@@ -4,6 +4,7 @@
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: inconclusive (fit: exact) [main: 0.000240365; day-clustered t 1.71243; regime bars 1715, distinct days 1038]
 039-02.d3_choppy-market-high-close-giveback_1d: inconclusive (fit: adapted) [main: 0.000240342; t with day-clustered standard errors 1.71178; distinct regime days with a non-zero forecast 1043, regime bars with a non-zero forecast (with next-day return) 1713, bars with forecast <= -5 685]
 056-01_choppy-agitation-depth-fall_1d: no effect (fit: exact) [main: -0.000175495; slope t, day-clustered -0.0493054; independent in-regime cases (distinct days) 48, in-regime grid bars 76]
+056-02_choppy-agitated-slip-continuation_1d: no effect (fit: adapted) [main: -0.0331858; t of the mean, cases of one day summed -0.687841; cases 48, distinct days 31, grid bars in regime with forecast <= 0 77]
 061-01_choppy-agitated-high-close-fade_1d: no effect (fit: exact) [main: -0.26822; day-clustered OLS slope t -0.26822; independent cases 845, days 514, top third cases 282]
 076-01.b1_high-close-fade-all-coins_1d: inconclusive (fit: exact) [main: 0.00439471; t of the mean, cases summed per day 1.71639; distinct case days 427, cases 601]
 076-01_choppy-agitated-high-close-fade_1d: inconclusive (fit: adapted) [main: 0.00340429; t of weighted mean, cases summed per day 1.28263; distinct case days 606, cases 881, cases per third 293]

@@ -4,6 +4,7 @@
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: not profitable enough [Sharpe -0.06367; Sharpe minus holding's Sharpe -1.272; Calmar -0.2044]
 039-02.d3_choppy-market-high-close-giveback_1d: not profitable enough [Sharpe -0.06367; Sharpe minus holding's Sharpe -1.272; Calmar -0.2044]
 056-01_choppy-agitation-depth-fall_1d: not profitable enough [Sharpe -1.079; Sharpe minus holding's Sharpe -2.306; Calmar -0.4533]
+056-02_choppy-agitated-slip-continuation_1d: not profitable enough [Sharpe -0.7798; Sharpe minus holding's Sharpe -1.989; Calmar -0.5329]
 061-01_choppy-agitated-high-close-fade_1d: not profitable enough [Sharpe -0.8783; Sharpe minus holding's Sharpe -2.087; Calmar -0.6226]
 076-01.b1_high-close-fade-all-coins_1d: not profitable enough [Sharpe -0.807; Sharpe minus holding's Sharpe -2.016; Calmar -0.4373]
 076-01_choppy-agitated-high-close-fade_1d: not profitable enough [Sharpe -0.8133; Sharpe minus holding's Sharpe -2.022; Calmar -0.4059]

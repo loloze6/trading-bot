@@ -4,6 +4,7 @@
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 039-02.d3_choppy-market-high-close-giveback_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 056-01_choppy-agitation-depth-fall_1d: 2 ideas (2 explorations)
+056-02_choppy-agitated-slip-continuation_1d: 2 ideas (2 explorations)
 061-01_choppy-agitated-high-close-fade_1d: 3 ideas (2 explorations)
 076-01.b1_high-close-fade-all-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 076-01_choppy-agitated-high-close-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

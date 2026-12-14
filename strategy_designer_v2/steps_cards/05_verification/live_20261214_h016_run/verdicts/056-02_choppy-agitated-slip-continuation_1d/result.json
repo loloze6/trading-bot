@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean drift-removed 20-day return, signed short, on grid bars with forecast < 0",
+    "value": -0.03318581140423356,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.6878412243882738
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and rank correlation > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, drift-removed forward 20-day return) on grid bars in regime with forecast <= 0",
+    "value": -0.04869412927138939,
+    "passed": false
+  },
+  "counts": {
+    "cases": 48,
+    "distinct days": 31,
+    "grid bars in regime with forecast <= 0": 77
+  },
+  "decided_by": "t between -2 and 2: inconclusive by the plan. No effect (common/verdicts.md): t in the idea's direction -0.688 (below 1), 48 cases (30 needed).",
+  "reading": "The coin's mean 20-day return is the mean of its non-overlapping grid returns (positions 0, 20, 40... of each window) over all its windows; 'in the regime' is read as regime_trend == 'choppy' and regime_agitation == 'agitated'; the day-clustered t uses a D/(D-1) correction so it equals the ordinary t with one case per day; the minimum of 30 cases and 20 days is applied to the main measure's cases.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1041,
+    "in_regime": 1041,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.688 (below 1), 48 cases (30 needed)",
+    "t_in_idea_direction": -0.6878412243882738,
+    "cases": 48
+  }
+}
