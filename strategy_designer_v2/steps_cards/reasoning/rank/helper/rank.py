@@ -91,13 +91,51 @@ def history(tried, candidates):
             "not_placed": len(apart), "not_placed_finds": sum(is_find(x, candidates) for x in apart)}
 
 
-def read_history():
+def verdict_dates():
+    """{(run, plan id): when its step 5 verdict was written} (UTC): the time of the step 5 line of its run's journal
+    (orchestration/run_idea/<run>/journal.jsonl, `step5_verdict`). A verdict with no such line has no date."""
+    out = {}
+    for f in sorted((STEPS / "orchestration" / "run_idea").glob("*/journal.jsonl")):
+        for line in f.read_text().splitlines():
+            try:
+                j = json.loads(line)
+            except ValueError:
+                continue
+            if str(j.get("step", "")).startswith("step5") and j.get("backtest") and j.get("at"):
+                out.setdefault((j.get("run") or f.parent.name, j["backtest"]), j["at"])
+    return out
+
+
+def version_before(until):
+    """(the last version made before `until`, its candidates): the register as it stood then."""
+    import update
+    best = (None, None)
+    for v in update.versions():
+        f = update.PORTFOLIOS / v / "portfolio.json"
+        p = json.loads(f.read_text()) if f.exists() else {}
+        if "candidates" in p and p.get("made_utc", "") <= until:
+            best = (v, p["candidates"])
+    return best
+
+
+def read_history(until=None):
+    """The history the rank reads: every tried idea and the last version's candidates; with `until` (an ISO date-time,
+    UTC), only the verdicts that entered the repository before it and the candidates of the last version made before it
+    (the history as it stood then: the out-of-time test)."""
     import analyse_portfolio
     import update
-    v, candidates, _ = update.last_list()
     tried = analyse_portfolio.tried_ideas(STEPS)
+    if until:
+        v, candidates = version_before(until)
+        dates = verdict_dates()
+        undated = sum((x["run"], x["id"]) not in dates for x in tried)
+        tried = [x for x in tried if (dates.get((x["run"], x["id"])) or "9999") <= until]
+    else:
+        v, candidates, _ = update.last_list()
     h = history(tried, set(candidates or []))
-    h["version"], h["candidates"] = v, len(candidates or [])
+    h["version"], h["candidates"], h["until"] = v, len(candidates or []), until
+    if until:
+        h["undated_left_out"] = undated
     return h
 
 
@@ -237,10 +275,10 @@ def load_gains(portfolio):
     return json.loads(f.read_text()), f
 
 
-def rank(campaign, seed=None, portfolio=LIVE):
+def rank(campaign, seed=None, portfolio=LIVE, until=None):
     seed = int(time.time() * 1000) % (2 ** 31) if seed is None else int(seed)
     gains, gf = load_gains(portfolio)
-    h = read_history()
+    h = read_history(until)
     per, every = box_gains(h, gains)
     draws = draw(h, per, every, np.random.default_rng(seed))
     dirs = order(directions_of(campaign), draws)
@@ -265,6 +303,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int)
     ap.add_argument("--draws", type=int, default=1000)
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--until", help="the history as it stood before this UTC date-time (the out-of-time test)")
     a = ap.parse_args(argv)
     if a.what == "gains":
         g = compute_gains(a.portfolio, a.jobs)
@@ -274,18 +313,18 @@ def main(argv=None):
     if not a.campaign:
         sys.exit("--campaign is needed")
     if a.what == "rank":
-        out = rank(a.campaign, a.seed, a.portfolio)
+        out = rank(a.campaign, a.seed, a.portfolio, a.until)
         print(f"rank {a.campaign}: seed {out['seed']}; {len(out['directions'])} directions; boxes: "
               + "; ".join(f"{b} {out['draws'][b]['expected']:+.3f}" for b in out["boxes_ranked"][:4]) + " ...")
         return out
     gains, _ = load_gains(a.portfolio)
-    h = read_history()
+    h = read_history(a.until)
     per, every = box_gains(h, gains)
     seed = 0 if a.seed is None else a.seed
     m = mean_ranks(h, per, every, a.draws, seed)
     run = STEP / f"{a.campaign}_run"
     run.mkdir(parents=True, exist_ok=True)
-    out = {"draws": a.draws, "seeds": [seed, seed + a.draws - 1], "mean_rank": m,
+    out = {"draws": a.draws, "seeds": [seed, seed + a.draws - 1], "until": a.until, "mean_rank": m,
            "gains_by_box": per, "history": {b: {"tried": v["tried"], "finds": len(v["finds"])} for b, v in h["boxes"].items()}}
     write_atomic(run / "mean_ranks.json", json.dumps(out, indent=1) + "\n")
     for b in sorted(m, key=m.get):
