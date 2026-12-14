@@ -23,8 +23,6 @@ portfolio with a new strategy; it never removes or re-weights the strategies it 
      (a remedy: the falls get smaller, so the account can be sized bigger and everything earns more);
    - away from the losses: **"I need: a strategy that earns in <market type> markets, while staying out of the
      portfolio's loss periods"** (an extra gain without extra loss).
-Nothing guarantees the need is met in advance: the judge measures the strategy found inside the real portfolio
-(today after the research run, by hand on 2026-12-10).
 On the live v8 (2026-12-14): rising calm is a loss place (the portfolio lost there in 5 of 5 periods, −22.63 points);
 falling agitated, long is away from the losses (rarer than usual in 4 of 5 periods; our one success, `122-02.d1`, is
 there).
