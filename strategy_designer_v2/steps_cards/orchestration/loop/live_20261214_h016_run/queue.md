@@ -1,16 +1,16 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 3.71 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 5.06 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 132-02_heavy-volume-rally-fades-more | step 2 | 0 | 0.2391 | 0.2391 | candidate |
-| 2 | 039-02.d3_choppy-market-high-close-giveback | 7.d | 1 | 0.2857 | 0.1429 | candidate |
-| 3 | 032-02.b1_choppy-agitated-weekly-rise-fades | 7.b | 1 | 0.2306 | 0.1153 | candidate |
-| 4 | 132-01.b1_sharp-rally-fade-more-coins | 7.b | 1 | 0.2306 | 0.1153 | candidate |
-| 5 | 132-01.b2_heavy-volume-rally-fades-five-days | 7.b | 1 | 0.2306 | 0.1153 | candidate |
-| 6 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
-| 7 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2306 | 0.0769 | candidate |
+| 1 | 039-02.d3_choppy-market-high-close-giveback | 7.d | 1 | 0.2857 | 0.1429 | candidate |
+| 2 | 032-02.b1_choppy-agitated-weekly-rise-fades | 7.b | 1 | 0.2306 | 0.1153 | candidate |
+| 3 | 132-01.b1_sharp-rally-fade-more-coins | 7.b | 1 | 0.2306 | 0.1153 | candidate |
+| 4 | 132-01.b2_heavy-volume-rally-fades-five-days | 7.b | 1 | 0.2306 | 0.1153 | candidate |
+| 5 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
+| 6 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2306 | 0.0769 | candidate |
+| 7 | 132-02.g1_heavy-volume-rally-next-day-fade | 7.g | 1 | 0.1311 | 0.0655 | candidate |
 | 8 | 056-01_choppy-agitation-depth-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
 | 9 | 056-02_choppy-agitated-slip-continuation | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
 | 10 | 056-03_choppy-agitated-below-top-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
@@ -71,5 +71,6 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 65 | 061-01.b1.b1.b1.d1.d2.d1.d2.g2_choppy-agitated-bounce-two-day-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
 | - | 061-01_choppy-agitated-high-close-fade | step 2 | 0 | 0.2391 | 0.2391 | tested: step 5 no effect (-0.27); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 132-01_sharp-rally-fades-in-range | step 2 | 0 | 0.2391 | 0.2391 | tested: step 5 inconclusive (+1.04); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 132-02_heavy-volume-rally-fades-more | step 2 | 0 | 0.2391 | 0.2391 | tested: step 5 inconclusive (+1.04); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 061-01.b1.b1.b1.d1.d1.g1_agitated-chop-high-close-five-day-fade | 7.g | 6 | 0.1311 | 0.0187 | duplicate of 061-01.b1.b1.g1_choppy-agitated-close-height-fade |
 | - | 061-01.b1.b1.b1.d2.d3.d1_high-close-fade-held-longer | 7.d | 6 | 0.2857 | 0.0408 | duplicate of 061-01.b1.b1.b1.d2.d1.b2_smallest-gain-high-close-fade |

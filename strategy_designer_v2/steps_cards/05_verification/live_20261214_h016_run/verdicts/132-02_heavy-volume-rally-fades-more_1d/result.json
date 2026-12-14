@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-day short-side move after short bets (return minus coin drift, short direction), before costs",
+    "value": 0.011559590626161508,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.040315035759691
+    },
+    "threshold": "confirm: t >= 2 over >= 30 cases with heavy-minus-light > 0; reject: t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "heavy-half minus light-half mean unusual short-side move (split at median volume ratio)",
+    "value": -0.004587850883337645,
+    "passed": false
+  },
+  "counts": {
+    "cases": 54,
+    "days with cases": 48
+  },
+  "decided_by": "The main t lies between -2 and 2 (or could not be computed) over at least 30 cases.",
+  "reading": "The rally's 20-day standard deviation window is not stated, so a bar counts as a large rise if its return is at least 2 standard deviations of the 20 returns ending either that day or the day before, active bars without 20 in-window returns are left out of the check; a case is the first short bet (forecast rise of 2 points on the short side) in each 3-bar grid cell of a window, measured from that bar's close to 3 bars later within the window, and the median split puts cases above the median in the heavy half and the rest in the light half.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.040 (not below 1), 48 cases (30 needed)",
+    "t_in_idea_direction": 1.040315035759691,
+    "cases": 48
+  }
+}

@@ -6,20 +6,21 @@ One row per idea run; every status is read from the step's own result file. Each
 |---|---|---|---|---|---|---|---|---|
 | 061-01_choppy-agitated-high-close-fade | - | plan | no effect (-0.27) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 061-01.c1_high-close-fades-next-day, 061-01.c2_wide-high-close-day-fades, 061-01.c3_up-day-high-close-reverses | 2.08 | 11.5 |
 | 132-01_sharp-rally-fades-in-range | - | plan | inconclusive (+1.04) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 132-01.b1_sharp-rally-fade-more-coins, 132-01.b2_heavy-volume-rally-fades-five-days | 0.89 | 11.5 |
+| 132-02_heavy-volume-rally-fades-more | - | plan | inconclusive (+1.04) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. Sharp rallies in choppy agitated markets do not fade at any horizon consistently (F2, F3) and lean toward further rises (F4). Heavier volume does not make the fade larger (F1, F5). No coin, period or side carries a clear effect to narrow to (F6). With the volume grading going the wrong way, more data would not turn this into a confirmation.; 7.g: 132-02.g1_heavy-volume-rally-next-day-fade | 1.35 | 12.9 |
 
 ## Consumption
-2 ideas, 2.97 USD, 23.0 minutes in all.
+3 ideas, 4.32 USD, 35.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.40 | 0.9 |
-| step4_backtest | 0.00 | 18.4 |
-| step5_verdict | 0.43 | 1.4 |
+| step3_plan | 1.50 | 1.3 |
+| step4_backtest | 0.00 | 27.9 |
+| step5_verdict | 0.67 | 2.4 |
 | step6_check | 0.00 | 0.1 |
 | chart_files | 0.00 | 0.0 |
-| step7_7.g | 0.00 | 0.0 |
+| step7_7.g | 0.59 | 1.0 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.d | 0.00 | 0.0 |
-| step7_7.b | 0.58 | 1.1 |
+| step7_7.b | 0.99 | 2.0 |
 | step7_7.e | 0.00 | 0.0 |
 | step7_7.c | 0.57 | 1.0 |
