@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast (regime short bars)",
+    "value": 0.0007064450142689871,
+    "statistic": {
+      "name": "t (day-clustered SE)",
+      "value": 2.025268258622574
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return of top third |forecast| short bars",
+    "value": -0.00547155398946476,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with a short case": 606,
+    "short cases": 881
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top-third |forecast| short bars have a negative mean excess return.",
+  "reading": "Situation check: active bars (forecast != 0) must have close_loc raw value > 0 (close above mid-range) and forecast < 0; main measure: OLS slope with intercept of next-day excess return on forecast over regime (choppy+agitated) bars with forecast < 0, t from day-clustered (UTC day) sandwich standard errors with G/(G-1) correction; supporting check: the floor(n/3) (at least 1) regime short bars with largest |forecast|; the plan's 'fewer than 100 distinct days' minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0004634 on the check half (2022 onward) against +0.0007064 on every window",
+    "main": 0.000463364556781342,
+    "statistic": 1.1649352446530448,
+    "counts": {
+      "distinct days with a short case": 362,
+      "short cases": 553
+    }
+  }
+}

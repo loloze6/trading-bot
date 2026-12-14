@@ -26,21 +26,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | plan | inconclusive (-1.02) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1.b1.g1.b1_pinned-high-giveback-more-coins | 0.56 | 11.5 |
 | 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues | 067-02.b1.b1.g1_choppy-agitated-month-weakness-falls | plan | inconclusive (+1.07) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 067-02.b1.b1.g1.b1.b1_losing-month-failed-bounce; 7.g: no ideas: In choppy agitated markets, the only pattern that stands out (F1, F2) is that a rising month keeps rising, which is a long bet outside this research's short side. Every short-side angle I looked at, including the depth of a falling month, stayed within chance (F3 to F5, t under 1 over 28 to 118 days). | 1.09 | 12.2 |
 | 077-03.d1.b1.b1_wide-high-close-next-day-fall | 077-03.d1.b1_widest-low-close-next-day-rebound | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 077-03.d1.b1.b1.b1_wide-high-close-fade-more-coins; 7.g: 077-03.d1.b1.b1.g1_swing-scaled-up-day-fade | 1.12 | 12.3 |
+| 061-01.b1.g1_choppy-agitated-close-next-day-fade | 061-01.b1_high-close-fade-more-coins | plan | confirmed (+2.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: no ideas: Across the close position in the day's range, the size of the daily move, the 20-day range position, the distance from the 20-day mean, volume, range width, weekday, year and coin, no short-side pattern in choppy agitated markets stood out from what chance gives over that many angles (best |t| about 2.1 to 2.3, unstable across years and coins), so none supports a new idea. | 0.76 | 11.2 |
 
 ## Consumption
-22 ideas, 24.83 USD, 266.2 minutes in all.
+23 ideas, 25.59 USD, 277.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.64 | 9.5 |
-| step4_backtest | 0.00 | 205.0 |
-| step5_verdict | 4.48 | 14.4 |
+| step3_plan | 4.72 | 9.9 |
+| step4_backtest | 0.00 | 213.9 |
+| step5_verdict | 4.68 | 15.1 |
 | step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.84 | 15.3 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 7.31 | 16.5 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.b | 6.17 | 14.4 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 2.70 | 5.6 |
-| similarity_check | 0.00 | 0.1 |
+| similarity_check | 0.00 | 0.2 |

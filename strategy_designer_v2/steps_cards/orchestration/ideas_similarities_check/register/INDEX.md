@@ -52,6 +52,7 @@ An idea's latest record counts once.
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d1_evening-fall-rebounds-next-day_1h | confirmed | hold_ideas_1h_run | 1h | 6 | 15bd748e9 | 2026-11-20T01:21:10 |
 | 017-05_settlement-move-reverses-after.g1_volatile-coin-short-horizon-dip-rebound_1h | confirmed | intraday_1h_run | 1h | 6 | 2faf50047 | 2026-11-19T12:17:57 |
 | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins_1d | confirmed | live_20261214_h016_run | 1d | 12 | 66d7e168d | 2026-12-14T07:40:47 |
+| 061-01.b1.g1_choppy-agitated-close-next-day-fade_1d | confirmed | live_20261214_h016_run | 1d | 12 | f75997684 | 2026-12-14T08:26:33 |
 | 076-02.b1_wide-day-low-close-rebound_1d | paying | loop20261203b_r01_run | 1d | 12 | d76fd4568 | 2026-12-03T21:11:43 |
 | 103-01_scaled-sharp-drop-rebound_1d | confirmed | loop20261203b_r01_run | 1d | 12 | 9f42ecd28 | 2026-12-03T18:30:46 |
 | 103-02.b1_scaled-sharp-fall-rebound_1d | confirmed | loop20261203b_r01_run | 1d | 12 | 6d8ee04f4 | 2026-12-03T19:01:03 |
