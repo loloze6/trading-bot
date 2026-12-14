@@ -31,3 +31,24 @@ real version would be). Code only, no model call.
 3. **Coherence:** every change of a verdict or of a need's numbers between two versions is explained by what differs
    between them: a strategy added or removed (its points in that market type during the loss periods), or loss
    periods that moved. A change with no such explanation is a defect to find.
+
+## Results (2026-12-14; `reasoning/room/need_<v>_run/`: place.json, pairs.json; code only)
+**Expected outcome 1: met.** On v8, rising calm (5 of 5 periods lost, −24.11 points) and choppy calm (3 of 5, −17.51)
+are loss places, now for both sides; falling agitated (rarer in 4 of 5), choppy agitated (4), rising agitated (4) and
+falling calm (3) are away from the losses. Targets with room: 28 of 48 (hedge 4, both ways 4, rise without cost 8,
+rise with cost 12); before the change 25, with "rise without cost" on 9 to 10 boxes. The "unknown" market type (no
+regime label) is a loss place (3 of 5, −15.11) but no box exists for it: no target.
+**Expected outcome 2: met.** Every target with room has its sentence, e.g. "I need: a short strategy that earns in
+rising calm markets while the portfolio is falling. Because: in rising calm markets the portfolio lost money in 5 of
+its 5 loss periods (−24.11 points in all)."
+**Expected outcome 3 (coherence): met; every change traced, two of them fragile.**
+| Versions | What differs | What changed in the analysis | Explained by |
+|---|---|---|---|
+| v14 vs v8 | + 047-01.b1, + 103-02.g1.d1.b1 | same votes and needs; choppy calm loss −17.51 → −18.89; falling agitated −0.10 → −0.23 | 103-02.g1.d1.b1 loses −2.49 in choppy calm during the falls; 047-01.b1 −0.26 in falling agitated |
+| v21 vs v8 | + 103-02.g1.d1.b1, + 028-04; the other weights × 0.91 | same votes and needs; every loss smaller (rising calm −24.11 → −21.05); falls shallower (17.2 → 16.7 %, the short ones 12.3-13.4 → 10.7-12.7 %) | the dilution of the held strategies' weights; 103-02.g1.d1.b1 −2.26 in choppy calm |
+| v24 vs v21 | + 122-02.d1 (falling agitated, long) | falling agitated in the falls −0.22 → **+0.54** (lost in 1 → 0); fall 1 starts 2025-08-13 instead of 2025-07-22; choppy calm becomes also "away" (rarer in 2 → 3 periods): +2 targets; rising agitated lost in 2 → 1 period | 122-02.d1 earns +0.56 in falling agitated during the falls; its gains moved fall 1's peak; the moved fall 1 shifts two votes **by tiny margins**: choppy calm's share in fall 1 10.7 % against 11.0 % usual; rising agitated's fall-1 points −0.009 → +0.029 |
+**Reading.** The analysis moves only where the composition moves, and in the expected direction: the night's find
+turns its own market type from a small loss to a gain in the falls. But a vote counts a −0.009-point loss like a
+−24-point one, so a period that shifts by three weeks can flip a vote and add or remove targets: with 5 periods, the
+borderline votes are visible only in the numbers. Suggestion (visibility, no gate): each need carries its votes'
+margins, so a target that rests on a borderline vote is seen as such.
