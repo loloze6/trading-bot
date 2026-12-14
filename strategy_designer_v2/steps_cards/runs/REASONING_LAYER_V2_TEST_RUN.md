@@ -65,6 +65,14 @@ enough please launch a run following the direction output. Then analyze it and i
 | A5 | 92 of 113 finds placed nowhere (rank almost flat: every box about 4 %) | `reasoning_cycle.md`: tries and finds placed by rule 1 (`combine.boxes_of`, where the book's record holds positions) | the portfolio creation's own placement: one place for each thing | most finds placed; chances and gains differ between boxes |
 Not decided by the result of one case: A2 applies P6 to both rules, whatever it does to the night's success box.
 
+## Adjustment decided after the results (the designer, 2026-12-14 ~04:30 Paris, before its rerun)
+| # | The objective it fails | Change (general definition) | Why it is standard | Expected effect |
+|---|---|---|---|---|
+| A6 | the chance's two counts come from different populations: every find is placed (A5), a try only when its book is in the register (1,606 of 2,039 tried ideas have none), so the rate reads 0.447 | `reasoning_cycle.md`, "the chance": until every tried idea carries its rule-1 boxes, the chance is the overall rate (finds + 1) / (tried + 2) over **all** tried ideas, the same for every box, one value drawn per campaign from Beta(finds + 1, tried − finds + 1); what a find adds stays per box (rule-1 placed finds) | a rate's two counts from the same population | the chance about 0.05 (114 / 2,041 = 0.056); the order of the boxes comes from the gain draws only. Rerun: v8 only, seed 20261214, before and after compared |
+Reading 1 of the results after A1-A5 (the pairs hardly move between versions): **not a defect** (the designer): v8, v14,
+v21 and v24 share most strategies and all 5 falls, so the same pairs are expected; a box absent from a short fall really
+was absent. Kept as it is.
+
 ## Results, before the adjustments
 (The build session, branch `reasoning_layer_v2`, 2026-12-14 ~01:00-01:40 UTC. Nothing adjusted after reading; one
 defect of the build was fixed before any reading was used (room's coin-day count, below). Model spend on this addition:
