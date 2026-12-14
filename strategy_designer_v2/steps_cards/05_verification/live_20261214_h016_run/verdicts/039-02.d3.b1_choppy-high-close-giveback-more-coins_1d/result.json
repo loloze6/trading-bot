@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on post_pipeline_value, regime bars pooled",
+    "value": 0.00024036453713371635,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 1.712432029220402
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and timing gain > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book timing gain before costs on regime days",
+    "value": 0.0005861004903537479,
+    "passed": true
+  },
+  "counts": {
+    "regime bars": 1715,
+    "distinct days": 1038
+  },
+  "reading": "Situation check compares the forecast's sign on active bars with minus the sign of the raw close location (regime left to its own columns); the slope uses post_pipeline_value where recorded and rebuilds it from prices (standardise 60/20, negate) within the window where not; regime bars are regime_trend 'choppy' and regime_agitation 'agitated'; the clustered t uses the sandwich variance with each UTC day's scores summed and a G/(G-1) correction; the timing gain uses postRebalance_current_allocation x next-day return minus allocation x coin mean, averaged over coins in the regime per day then over days; the plan's 300-bar/100-day floor is treated as the minimum count.",
+  "status": "inconclusive",
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1724,
+    "in_regime": 1724,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.712 (not below 1), 1038 cases (30 needed)",
+    "t_in_idea_direction": 1.712432029220402,
+    "cases": 1038
+  }
+}
