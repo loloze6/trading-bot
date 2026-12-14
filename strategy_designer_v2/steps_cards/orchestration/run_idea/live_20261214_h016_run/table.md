@@ -14,20 +14,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 076-01_choppy-agitated-high-close-fade | - | plan | inconclusive (+1.28) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 076-01.b1_high-close-fade-all-coins; 7.g: no ideas: Across about fifteen angles on 600 choppy agitated coin-days, no short-side pattern stands out from chance (best t about 1.8, on the extreme high close, which only restates the tested idea's inconclusive effect), and the one clear effect, the low-close rebound, is a long bet the map already holds. | 1.11 | 12.1 |
 | 037-01.b1.b1_agitated-chop-falls-continue | 037-01.b1_choppy-extended-fall-continues | plan | no effect (-0.38) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: the theme's effect is not in the data. In choppy agitated markets, multi-day falls were followed by flat to slightly higher prices, and the grading pointed the other way (F2, F3). The only pockets that fell were not graded and were unstable (F4, F5), so nothing on the short side here is something a trader could act on.; 7.g: no ideas: Across 11 measures (the fall in swing units over 1, 3, 5 and 10 days, the 20- and 60-day range position, the close within the day's range, the upper shadow, the volume surge, the volatility ratio, and the distance to the 20-day high), 3 horizons, the years, the weekdays and the book's trades, no pattern in choppy agitated markets supports a short position beyond chance. The few slopes with a t near 2 point to rises, rest on 34 to 95 cases, and are about what 33 tests would produce by chance. | 1.10 | 11.8 |
 | 039-02.d3.b1_choppy-high-close-giveback-more-coins | 039-02.d3_choppy-market-high-close-giveback | plan | inconclusive (+1.71) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback; 7.g: 039-02.d3.b1.g1_choppy-agitated-pinned-high-close, 039-02.d3.b1.g2_stretched-rise-high-close-fade | 1.16 | 12.8 |
+| 076-01.b1_high-close-fade-all-coins | 076-01_choppy-agitated-high-close-fade | plan | inconclusive (+1.72) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The test already used every coin and fold of daily data available, and no part of the short side shows the high-close fade clearly. It never reaches t 2 by close location, forecast size, coin, period, horizon or condition (F1–F7), and it is no stronger in choppy agitated markets than in calm ones (F4). Its move per case is also below the cost of a trade (F9).; 7.g: 076-01.b1.g1_pinned-high-close-steep-fade, 076-01.b1.g2_choppy-agitated-five-day-fade | 1.29 | 12.9 |
+| 132-01.b2.b1_covering-fade-wider-coin-set | 132-01.b2_heavy-volume-rally-fades-five-days | plan | inconclusive (+1.34) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: no ideas: The theme's effect is not in the data. The fade after sharp rallies in choppy agitated markets is not significant (t 1.34) on all the data available, it appears at the 5-day horizon only (F2), and it does not grow with volume (F3) or with the rally's size (F4). It also holds in no coin, year or close-location part of the data (F5), so neither more data nor a narrower version would give a clear answer.; 7.g: no ideas: The theme's fade of sharp rallies is borderline (F1, t 2.04 on 42 cases) but graded by neither volume nor rally size, and every other angle looked at (11 bar features, close location over four horizons, weekday, year, coin, sharp down days, the book's short days) gave nothing that stands out from chance after this many tests (F2 to F5). | 1.16 | 12.5 |
 
 ## Consumption
-10 ideas, 10.74 USD, 118.5 minutes in all.
+12 ideas, 13.19 USD, 143.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.17 | 4.2 |
-| step4_backtest | 0.00 | 92.4 |
-| step5_verdict | 2.09 | 6.9 |
+| step3_plan | 2.39 | 5.2 |
+| step4_backtest | 0.00 | 111.0 |
+| step5_verdict | 2.51 | 8.4 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 2.27 | 4.7 |
+| step7_7.g | 3.13 | 6.7 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.b | 2.82 | 6.5 |
+| step7_7.b | 3.78 | 8.6 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.38 | 2.9 |

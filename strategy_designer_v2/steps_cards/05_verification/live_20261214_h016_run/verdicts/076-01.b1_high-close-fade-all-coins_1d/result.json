@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day short-direction excess return over the coin's mean daily return (choppy agitated short bets)",
+    "value": 0.004394707342394753,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.716385616989344
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2; at least 100 distinct case days"
+  },
+  "supporting_check": {
+    "name": "larger-forecast half minus smaller-forecast half mean excess return",
+    "value": 0.0041675022621218,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 427,
+    "cases": 601
+  },
+  "decided_by": "The main t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation read as raw close location > 0 (recorded last_history_value, recomputed from prices where missing) with a negative forecast; a case is a short bet (short forecast rising >= 2 from its lowest level since the last bet) on a choppy agitated bar with a next close in the same window; the t uses the per-case mean with a day-clustered standard error (deviations from the mean summed per day, D/(D-1) correction); halves are the n//2 smallest and n//2 largest |forecast| cases, the middle case dropped when n is odd.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.716 (not below 1), 427 cases (30 needed)",
+    "t_in_idea_direction": 1.716385616989344,
+    "cases": 427
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction excess 5-bar move (minus coin's normal 5-day drift)",
+    "value": 0.021444319188072818,
+    "statistic": {
+      "name": "t, same-day cases taken together",
+      "value": 1.344364055001077
+    },
+    "threshold": "confirm: above 0 with t >= 2; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "heavy minus light volume-ratio excess move (Welch t 0.256)",
+    "value": 0.007688978769618569,
+    "passed": true
+  },
+  "counts": {
+    "cases": 51,
+    "distinct days": 45
+  },
+  "decided_by": "The mean move has |t| < 2 and no reject rule is met: every other result is inconclusive.",
+  "reading": "The sharp rally is recomputed from closes inside each window as the 1-day return over the std of the last 20 daily returns, a bar counting as the situation if either the std including or excluding that day gives >= 2, and active bars too early in a window to compute it are left out of the agreement; cases are short bets (forecast rising in size by >= 2 points from its low since the last bet or flat), the first per 5-bar grid cell of each window, with no extra regime filter; the volume ratio's 20-volume mean includes the case's own bar; the clustered t uses the day-summed deviations with a G/(G-1) correction.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.344 (not below 1), 51 cases (30 needed)",
+    "t_in_idea_direction": 1.344364055001077,
+    "cases": 51
+  }
+}
