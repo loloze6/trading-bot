@@ -82,3 +82,32 @@ def test_a_held_book_trades_no_more_than_a_free_one(tmp_path):
     held, alloc = run(24)
     assert held, "the held book traded at least once"
     assert len(held) <= len(free)
+
+
+@pytest.mark.slow
+def test_the_target_after_the_hold_is_recorded_only_with_a_holding_period(tmp_path):
+    """2026-12-14 (the operator, for the reasoning layer's why step): bars.csv carries holding_target_allocation, the
+    target after the holding period and before the gates, only when min_holding_bars is set; without it the file has
+    no such column (byte-identical to before)."""
+    from _cache_guard import cache_skip_reason
+    reason = cache_skip_reason(PROJECT_ROOT / "local_data", ("kraken_BTCUSD_1h.csv",), START, END)
+    if reason:
+        pytest.skip(reason)
+    from core.launcher import run_backtest
+
+    def bars(holding):
+        base = _base()
+        if holding is not None:
+            base["strategies"]["min_holding_bars"] = holding
+        d = tmp_path / str(holding)
+        d.mkdir()
+        (d / "strategy_config.json").write_text(json.dumps(base))
+        run_dir = Path(run_backtest(config_path=str(d / "strategy_config.json"), symbol=SYMBOL, start=START, end=END,
+                                    results_root=str(d), trades_log_file=str(d / "interim_trades.json"),
+                                    exchange="kraken", market_type="futures", interval_seconds=3600))
+        return pd.read_csv(run_dir / "bars.csv")
+
+    free, held = bars(None), bars(24)
+    assert "holding_target_allocation" not in free.columns
+    assert "holding_target_allocation" in held.columns
+    assert held["holding_target_allocation"].notna().any()

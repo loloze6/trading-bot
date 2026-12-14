@@ -486,6 +486,11 @@ class TradingBot:
             min_holding = getattr(self.strategy, "min_holding_bars", None)
             if isinstance(min_holding, bool) or not isinstance(min_holding, int):
                 min_holding = None              # absent (or not an integer: a test double); validate_config's V20
+            # 2026-12-14 (the operator, for the reasoning layer's why step): the target after the holding period and
+            # before the risk gate, the gap tiers and the trade gate, recorded as holding_target_allocation. Recorded
+            # only when the holding period is on (no key: no column, the output byte-identical to before); it reads
+            # nothing more than the target already computed on this bar.
+            holding_extras = {}
             if min_holding is not None:
                 if self._holding is None:
                     controls = getattr(self.risk_manager, "controls", None)
@@ -494,6 +499,7 @@ class TradingBot:
                     self._holding = HoldingPeriod(min_holding, band)
                 target_allocation = self._holding.apply(
                     symbol, None if nan_forecast_bar else signal.forecast, target_allocation, previous_allocation)
+                holding_extras["holding_target_allocation"] = target_allocation
 
             # 2026-08-29 (fix/risk-layer): off-by-default portfolio risk gate.
             # Gate None (default) -> risk_extras stays {} and record_state below adds
@@ -658,6 +664,7 @@ class TradingBot:
                     postRebalance_current_allocation=postRebalance_current_allocation,
                     **risk_extras,
                     **sizing_extras,
+                    **holding_extras,
                 )
             
             else: 
