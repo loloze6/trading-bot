@@ -207,3 +207,15 @@ Reading: as expected, the chance is about 0.05 and the same for all; the order c
 1,000-draw order barely moves (the first two and the last are unchanged; falling calm long goes from 6th to 10th, its
 many losing finds now weigh with the same chance as the others); the expected gains shrink about tenfold (0.54 → 0.10
 for the top direction), so they now read as points expected per campaign.
+
+## The live campaign (`live_20261214`, live v8, after A1-A6)
+Run as a real campaign: the chain from step 1 (facts recomputed: identical to v8a's), a fresh seed from the clock,
+**1923686338** (recorded in `rank/live_20261214_run/ranking.json`), nothing picked or redrawn. 25 of 48 pairs with
+room; 25 hypotheses written, 0 set aside; model spend 0.6375 USD (of 1). Directions, themes and commands:
+`reasoning/directions/live_20261214_run/` (`report.md`). Chance drawn: 0.052 for every box. Top 3:
+| Rank | Hypothesis | Box, position | Theme (one line) | Expected gain (draw) |
+|---|---|---|---|---|
+| 1 | H016 | choppy agitated, short; rise without cost | sharp rallies in agitated ranges are short-covering bursts that fade (price + volume) | +0.036 (gain drawn +0.69) |
+| 2 | H017 | choppy agitated, short; rise with cost | an agitated range that breaks its low on heavy volume turns into a fast decline (price + volume) | +0.036 (+0.69) |
+| 3 | H014 | choppy agitated, long; rise without cost | sharp down swings in agitated ranges overshoot and are bought back (price) | +0.008 (+0.15) |
+Of the 25, 6 have a positive draw (choppy agitated short and long, falling calm short); 19 negative.
