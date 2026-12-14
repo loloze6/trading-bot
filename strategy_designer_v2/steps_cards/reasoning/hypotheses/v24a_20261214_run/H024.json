@@ -1,0 +1,18 @@
+{
+ "id": "H024",
+ "parent": null,
+ "statement": "The portfolio lacks a short-horizon reversal long in agitated falling markets that buys oversold hourly or four-hour bars and holds for hours, not days; adding it would raise the return the rest of the time by more than it adds to the falls, against a bar of +19.13 points outside the falls and +0.41 in them.",
+ "position": "rise with cost",
+ "box": "falling agitated, long",
+ "behaviour": "In violent declines, intraday selling overshoots as stops cascade, and prices revert part of the move within hours once the cascade ends. Money is there for whoever supplies liquidity during the cascade. It is wrong if oversold intraday bars in agitated declines keep falling over the next hours as often as they revert.",
+ "information": "price",
+ "if_true": "With the strategy, its points in falling agitated long the rest of the time outweigh what it adds to the falls, and the portfolio's return at the accepted fall is higher than without it.",
+ "if_false": "What it adds to the falls outweighs its points the rest of the time, and the portfolio's return at the accepted fall is not higher than without it.",
+ "rests_on": [
+  "falls_by_box: outside falling agitated long +19.13",
+  "falls_by_box: falling agitated long fall 1 +0.4058",
+  "loss_days_by_box: gain day falling agitated long +64.27, loss day -44.73"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "H004",
+ "parent": null,
+ "statement": "The portfolio lacks a short strategy that fades exhaustion in calm rising coins: it shorts after a stretched, climactic up-day where volume surges and the close falls back from the high, and holds for the pause. Where the held shorts lose 1.49 points the rest of the time, it would earn there more than it adds to the falls.",
+ "position": "rise with cost",
+ "box": "rising calm, short",
+ "behaviour": "Calm uptrends occasionally end in a burst, with late buyers piling in on one wide, high-volume day. A short pullback often follows as that demand is used up. Money is there because the late buyers pay a stretched price. The idea is wrong if, after such climactic days in calm rises, the next days keep rising as often and as much as after ordinary up-days.",
+ "information": "price + volume",
+ "if_true": "With the strategy added, the portfolio's points in rising calm short the rest of the time rise above the held strategies' -1.49, by more than any loss it adds during the falls, and the return at the accepted fall rises.",
+ "if_false": "With the strategy added, the portfolio's points in rising calm short the rest of the time do not rise by more than the loss it adds during the falls, so the return at the accepted fall does not rise.",
+ "rests_on": [
+  "falls_by_box: rising calm, short outside -1.494",
+  "the_portfolio_gap: rising calm short +0.26",
+  "gap_by_coin_regime_and_side: rising calm short -0.01254 against holding -0.3863",
+  "trades_vs_random_kept: up 032-01 short -0.6499"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "H003",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that buys a calm rising coin only right after a sudden one- or two-day flush, a sharp drop on a volume spike inside a still-intact calm uptrend, and holds for the snap-back. Such flushes cluster in the portfolio's falls, so the strategy would earn mainly there while trading little the rest of the time. It would cut the falls in this box, where the held longs lost in all 5.",
+ "position": "hedge",
+ "box": "rising calm, long",
+ "behaviour": "When a calm uptrend is hit by a sudden liquidation, forced sellers dump coins whose trend has not broken, and price often recovers part of the drop within days. Money is there because the sellers are forced and the patient buyers are few at that moment. The 2016–2017 falls lasted only 2 to 7 days from peak to trough, which fits shocks followed by a rebound. The idea is wrong if, after such flushes, prices keep falling over the following days more often than they recover.",
+ "information": "price + volume",
+ "if_true": "With the strategy added, the portfolio's points in rising calm long are higher than without it in at least 3 of the 5 falls, the rest-of-time points change little, and the worst fall shrinks enough that the return at the accepted fall rises.",
+ "if_false": "With the strategy added, the portfolio's points in rising calm long are not higher in at least 3 of the 5 falls, or its cost the rest of the time outweighs the fall it removes, so the return at the accepted fall does not rise.",
+ "rests_on": [
+  "falls_by_box: rising calm, long fall 3 -7.085, fall 4 -6.504, fall 5 -4.517",
+  "falls_by_strategy: fall 3 2017-01-04 to 2017-01-11, fall 5 2017-03-16 to 2017-03-18",
+  "the_portfolio_gap: rising calm 5 of 5",
+  "falls_by_box: rising calm, long outside +100.5"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

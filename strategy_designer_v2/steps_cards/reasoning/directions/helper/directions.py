@@ -127,14 +127,9 @@ class Chain:
     # 4. rank
     def rank(self, seed):
         t0 = time.time()
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("rank", RANK)
-        rk = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(rk)
-        if not rk.gains_path(self.portfolio).exists():
-            self.run([RANK, "gains", "--portfolio", self.portfolio])
-            self.log("4 rank", "what each past find adds: judged on the live portfolio", seconds=time.time() - t0)
-            t0 = time.time()
+        self.run([RANK, "gains", "--portfolio", self.portfolio])          # judges only the finds not judged yet
+        self.log("4 rank", "what each past find adds: every placed find judged on the portfolio", seconds=time.time() - t0)
+        t0 = time.time()
         self.run([RANK, "rank", "--campaign", self.c, "--portfolio", self.portfolio] + (["--seed", seed] if seed is not None else []))
         out = json.loads((REASONING / "rank" / f"{self.c}_run" / "ranking.json").read_text())
         self.log("4 rank", f"seed {out['seed']}: {len(out['directions'])} directions ranked", seconds=time.time() - t0,

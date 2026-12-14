@@ -1,0 +1,18 @@
+{
+ "id": "H011",
+ "parent": null,
+ "statement": "The portfolio lacks a long strategy that buys calm choppy coins only after a sudden plunge below the range on a volume spike, and holds for the snap-back into the range. Such plunges cluster in the portfolio's falls, so it would earn mostly there and trade little otherwise. It would cut the falls in this box, where the held longs lost 6.30, 6.04 and 5.23 points.",
+ "position": "hedge",
+ "box": "choppy calm, long",
+ "behaviour": "When a quiet range is broken by a forced, high-volume plunge, part of the drop often reverts within days because the sellers were forced rather than informed. Money is there because liquidity is thin at the moment of the shock. The idea is wrong if, after such plunges, prices stay below the range or keep falling more often than they recover.",
+ "information": "price + volume",
+ "if_true": "With the strategy added, the portfolio's points in choppy calm long are higher than without it in at least 3 of the 5 falls, the rest-of-time points change little, and the return at the accepted fall rises.",
+ "if_false": "With the strategy added, the portfolio's points in choppy calm long are not higher in at least 3 of the 5 falls, or its cost the rest of the time outweighs the fall it removes.",
+ "rests_on": [
+  "falls_by_box: choppy calm, long fall 1 -6.302, fall 2 -6.044, fall 3 -5.227",
+  "falls_by_box: fall 2 2022-11-05 to 2022-11-09",
+  "the_portfolio_gap: choppy calm 3 of 5"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "H025",
+ "parent": null,
+ "statement": "The portfolio lacks a crash-continuation short that sells new lows on expanding volume in agitated falling coins; added, it would earn more the rest of the time than it costs in snap-back rallies, against a bar of -0.02 points the rest of the time for the held shorts.",
+ "position": "rise with cost",
+ "box": "falling agitated, short",
+ "behaviour": "Agitated declines feed on themselves: new lows trigger liquidations and stops, which produce further lows until the cascade is spent. Proven wrong if new lows on rising volume in agitated falling coins are followed by recoveries as often as by further losses.",
+ "information": "price + volume",
+ "if_true": "With it, the portfolio's extra points in falling agitated short the rest of the time exceed any extra loss in the falls, and the return at the accepted fall rises.",
+ "if_false": "With it, the extra loss in the falls equals or exceeds the extra gain the rest of the time; the return at the accepted fall does not rise.",
+ "rests_on": [
+  "falls_by_box: falling agitated, short outside -0.01682",
+  "the_portfolio_gap: falling agitated short +0.09",
+  "gap_by_coin_regime_and_side: falling agitated short portfolio 0.000298 against holding -0.6"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

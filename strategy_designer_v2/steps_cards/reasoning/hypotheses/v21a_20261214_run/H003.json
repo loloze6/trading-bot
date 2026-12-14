@@ -1,0 +1,19 @@
+{
+ "id": "H003",
+ "parent": null,
+ "statement": "The portfolio lacks a long that acts only on rare shock days in calm uptrends, buying the capitulation bar with a volume climax and leaving within days; nearly idle the rest of the time, it would earn exactly when this box costs the portfolio in the falls, so the fall it removes outweighs its small cost outside them.",
+ "position": "hedge",
+ "box": "rising calm, long",
+ "behaviour": "A calm uptrend broken by one violent wide-range down bar on outsized volume marks a liquidation flush, not a change of trend. Forced sellers are exhausted at the climax, so the next bars tend to recover part of the drop. Such bars are rare outside the portfolio's falls but cluster inside them: the box's share of the portfolio's coin-days is 0.6667 in fall 4 against 0.0721 the rest of the time. Proven wrong if bars after volume-climax drops in calm uptrends do not recover more often than ordinary bars.",
+ "information": "price + volume",
+ "if_true": "With it, the portfolio's points in rising calm long are higher in at least 3 of the 5 falls, its points the rest of the time are about unchanged, and the return at the accepted fall rises.",
+ "if_false": "With it, the box's points are not higher in at least 3 of the 5 falls, or what it loses the rest of the time is at least the fall it removes; the return at the accepted fall does not rise.",
+ "rests_on": [
+  "falls_by_box: rising calm, long fall 4 -5.929, fall 5 -5.985, fall 3 -4.021",
+  "place check: box share of coin-days fall 4 0.6667, rest of the time 0.0721",
+  "loss_days_by_box: rising calm, long loss days -88.58",
+  "trades_vs_random_kept: down windows difference -0.1944"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

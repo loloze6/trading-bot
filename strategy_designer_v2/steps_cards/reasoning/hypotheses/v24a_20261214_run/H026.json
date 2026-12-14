@@ -1,0 +1,18 @@
+{
+ "id": "H026",
+ "parent": null,
+ "statement": "The portfolio lacks a short that sells breakdowns to new lows on expanding range and volume in agitated falling markets; adding it would raise the return the rest of the time by more than it adds to the falls, against a bar of -0.20 points outside the falls and +0.14 in them.",
+ "position": "rise with cost",
+ "box": "falling agitated, short",
+ "behaviour": "When a violent decline breaks to new lows on widening ranges, liquidations of leveraged longs feed on themselves and the move tends to extend for a few days. Money is there from these forced sellers. It is wrong if breakdowns in agitated declines reverse within days as often as they extend.",
+ "information": "price + volume",
+ "if_true": "With the strategy, its points in falling agitated short the rest of the time outweigh what it adds to the falls, and the portfolio's return at the accepted fall is higher than without it.",
+ "if_false": "What it adds to the falls outweighs its points the rest of the time, and the portfolio's return at the accepted fall is not higher than without it.",
+ "rests_on": [
+  "falls_by_box: outside falling agitated short -0.2002",
+  "falls_by_box: falling agitated short fall 1 +0.1424",
+  "loss_days_by_box: gain day falling agitated short +0.468, loss day -0.5258"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

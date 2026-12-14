@@ -1,0 +1,19 @@
+{
+ "id": "H009",
+ "parent": null,
+ "statement": "The portfolio lacks a range-floor long in calm choppy markets that buys near the bottom of an established range and exits at once if the range breaks; adding it would earn the rest of the time and, by leaving on the break, also earn in the falls where the held longs lose.",
+ "position": "both ways",
+ "box": "choppy calm, long",
+ "behaviour": "Calm chop is a range where buyers defend a floor and sellers a ceiling. Buying near the floor is paid by the bounce, and the loss is small because the trade ends as soon as the floor fails. The held longs lose most here on breaks: fall 2, the November 2022 crash, cost -6.19 in 4 days. It is wrong if breaks of calm ranges gap through the floor, so the exit cannot limit the loss.",
+ "information": "price",
+ "if_true": "With the strategy, its points in choppy calm long are above zero in at least 3 of the 5 falls and above zero the rest of the time, and the portfolio's return at the accepted fall is higher than without it.",
+ "if_false": "Its points in the box are at or below zero in at least 3 of the 5 falls, or at or below zero the rest of the time, and the portfolio's return at the accepted fall is not higher than without it.",
+ "rests_on": [
+  "falls_by_box: choppy calm long fall 1 -6.317, fall 2 -6.192, fall 5 -4.903",
+  "falls_by_box: outside choppy calm long +66.02",
+  "loss_days_by_box: loss day choppy calm long -134.5",
+  "the_portfolio_gap: choppy calm 16.92 points lost, 3 of 5 falls"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}

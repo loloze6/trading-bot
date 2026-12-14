@@ -1,0 +1,18 @@
+{
+ "id": "H011",
+ "parent": null,
+ "statement": "The portfolio lacks a long that buys a false breakdown of a quiet range: a flush below the floor that closes back inside within a bar or two; adding it would raise the return at the accepted fall because such flushes cluster in the falls, where choppy calm long lost in falls 1 to 3, while it rarely trades the rest of the time.",
+ "position": "hedge",
+ "box": "choppy calm, long",
+ "behaviour": "Stops sit below a known floor. A shock sweeps them, sellers are exhausted, and the price returns into the range, trapping late shorts whose covering adds to the rebound. It would be proved wrong if recoveries back into the range after a breakdown kept failing on average.",
+ "information": "price + volume",
+ "if_true": "With it, the portfolio's points in choppy calm long are higher than without it in at least 3 of the 5 falls, its cost the rest of the time is smaller than the fall it removes, and the return at the accepted fall rises.",
+ "if_false": "With it, the box's points in the falls are no higher in at least 3 of the 5 falls, or its cost the rest of the time outweighs the saving, and the return at the accepted fall does not rise.",
+ "rests_on": [
+  "falls_by_box: fall 2 choppy calm, long -6.044",
+  "falls_by_box: fall 3 choppy calm, long -5.227",
+  "falls_by_strategy: fall 2 depth 0.1339 over 4 days"
+ ],
+ "source": "diagnosis",
+ "status": "open"
+}
