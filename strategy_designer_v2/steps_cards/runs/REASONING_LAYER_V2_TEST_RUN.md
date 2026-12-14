@@ -41,5 +41,19 @@ An adjustment is a change to a general definition (`common/`), justified by the 
 for every case, written with its expected effect before the rerun; never a number or a case-specific rule made to
 pass one case. Proof: all cases rerun, before and after, compared.
 
+## The plan in autonomy (the operator, 2026-12-14 ~00:50 Paris: "when you are reaching a state that you consider good
+enough please launch a run following the direction output. Then analyze it and identify improvements ... I will go off")
+1. Read the build session's results against the objectives above; decide the adjustments that are standard (the rule
+   above); have them applied and every case rerun; compare before and after.
+2. "Good enough" (the designer's bar, fixed now): steps 1 and 4 reproducible on every case; step 2 inside its frame on
+   every case and not generic; step 3 discriminating on most cases; no open defect that changes a direction's box or
+   theme. Not required: the out-of-time rank beating chance (too few finds to show it).
+3. Then merge the branch into the working branch (no loop runs on it), and launch one research run on the top direction
+   of the live portfolio (`run_brief --theme ... --target-box ... --data-use 2`, a 30 USD budget, as the night's runs),
+   in a session so a container restart does not kill it; its purpose and expected outcomes written before it starts.
+4. Read the run (ideas, real, paying, the judge on any find) and step back: improvements to the layer or elsewhere in
+   the workflow, each with its evidence; written here, nothing built without the operator's go except fixes of defects
+   the run reveals.
+
 ## Results
 (to come)
