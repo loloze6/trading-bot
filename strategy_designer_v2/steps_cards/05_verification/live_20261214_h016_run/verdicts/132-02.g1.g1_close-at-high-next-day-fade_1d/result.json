@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top-minus-bottom tercile (by close location) mean next-day excess return",
+    "value": -0.0052337975978203576,
+    "statistic": {
+      "name": "Welch t",
+      "value": -1.7888347744520687
+    },
+    "threshold": "Welch t <= -2 with top-third mean < 0 confirms; t >= +2 rejects; otherwise inconclusive; >= 100 coin-days per tercile"
+  },
+  "supporting_check": {
+    "name": "top-third mean next-day excess return below 0",
+    "value": -0.0035459429317094213,
+    "passed": true
+  },
+  "counts": {
+    "top tercile coin-days": 565,
+    "bottom tercile coin-days": 565
+  },
+  "decided_by": "Welch t lies between -2 and +2 (inconclusive rule).",
+  "reading": "Terciles are cut on the raw close location (the plan's ranked quantity, equivalent to |forecast| ranking) pooled over all coins' in-regime coin-days with forecast < 0, by sorted rank with n//3 cases in each of the top and bottom thirds; the situation is a close above the day's low (close location > 0) on the short side; the plan's 'at least 100 per tercile' minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1707,
+    "in_regime": 1707,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.789 (not below 1), 565 cases (30 needed)",
+    "t_in_idea_direction": 1.7888347744520687,
+    "cases": 565
+  }
+}

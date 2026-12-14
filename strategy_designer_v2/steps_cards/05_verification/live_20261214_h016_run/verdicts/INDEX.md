@@ -21,5 +21,6 @@
 132-01.b2_heavy-volume-rally-fades-five-days_1d: inconclusive (fit: adapted) [main: 0.0214443; t of the mean, cases summed per day 1.31644; distinct case days 45, cases 51]
 132-01_sharp-rally-fades-in-range_1d: inconclusive (fit: adapted) [main: 0.0115596; t of the mean, cases of one day summed 1.04032; cases 54, days 48]
 132-02.g1.b1_heavy-rally-fade-more-coins_1d: inconclusive (fit: exact) [main: 0.0191308; t of the mean, cases of one day summed 1.81609; cases on distinct days 50, cases 56, heavy-half cases 28, light-half cases 28]
+132-02.g1.g1_close-at-high-next-day-fade_1d: inconclusive (fit: exact) [main: -0.0052338; Welch t -1.78883; top tercile coin-days 565, bottom tercile coin-days 565]
 132-02.g1_heavy-volume-rally-next-day-fade_1d: inconclusive (fit: adapted) [main: 0.0191308; t of the mean, cases summed per day 1.81609; case days 50, cases 56, heavy cases 26, light cases 26]
 132-02_heavy-volume-rally-fades-more_1d: inconclusive (fit: adapted) [main: 0.0115596; t of the mean, cases of one day summed 1.04032; cases 54, days with cases 48]

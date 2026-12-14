@@ -29,21 +29,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 061-01.b1.g1_choppy-agitated-close-next-day-fade | 061-01.b1_high-close-fade-more-coins | plan | confirmed (+2.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: no ideas: Across the close position in the day's range, the size of the daily move, the 20-day range position, the distance from the 20-day mean, volume, range width, weekday, year and coin, no short-side pattern in choppy agitated markets stood out from what chance gives over that many angles (best |t| about 2.1 to 2.3, unstable across years and coins), so none supports a new idea. | 0.76 | 11.2 |
 | 067-02.b1.g1_choppy-agitated-fall-carries | 067-02.b1_raw-swing-stretch-keeps-falling | plan | no effect (-0.34) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: In choppy agitated markets the stretch from the recent average, whether measured over 20 days, from the 20-day average or under the 20-day high, is followed by neither a graded further fall nor a graded return (F1, F2, F4); the market only drifted up whatever the stretch (F3), so the theme's effect is not in the data for a short trader.; 7.g: no ideas: In choppy agitated markets, no angle gave a short-side pattern that stands out from chance after about 30 tests on 58 to 184 independent cases. The angles were the forecast, positions, trades, years, coins, weekdays, volatility level, volume, bar shape and the book's best and worst days. The tested fall-continuation effect pointed the other way and was not graded. | 1.16 | 13.0 |
 | 077-01.g1_choppy-agitated-wide-high-close-fade | 077-01_choppy-agitated-wide-low-close-rebound | plan | inconclusive (+1.13) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 077-01.g1.b1_wide-high-close-fade-more-coins; 7.g: no ideas: Over about 60 comparisons in choppy agitated markets, nothing on the short side stands clear of chance. The only near-signal, a fade after low-volume rises (t 1.87 to 2.03, F5), rests on 48 to 100 cases concentrated in two coins. The one graded effect with t above 2 (F2) is carried by low closes followed by rises, which is the long side and is already held on the map (077-01, 076-02.b1). | 1.15 | 13.2 |
+| 132-02.g1.g1_close-at-high-next-day-fade | 132-02.g1_heavy-volume-rally-next-day-fade | plan | inconclusive (-1.79) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 132-02.g1.g1.b1_close-at-high-fade-more-coins; 7.g: no ideas: Across the forecast, the one-day, 3-day and 10-day moves, volume, the day's range, close location, weekday, window and the book's largest gains and losses (about 40 comparisons on 603 choppy agitated coin-days), the only short-side pattern at |t| about 2 is the tested close-at-high fade itself (t -2.08, size 0.02 of a usual move, under the 0.31 % cost), and nothing else stands out from chance after that many looks. | 1.02 | 12.9 |
 
 ## Consumption
-25 ideas, 27.90 USD, 303.6 minutes in all.
+26 ideas, 28.92 USD, 316.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.92 | 10.8 |
-| step4_backtest | 0.00 | 234.3 |
-| step5_verdict | 5.08 | 16.4 |
-| step6_check | 0.00 | 0.8 |
+| step3_plan | 5.01 | 11.2 |
+| step4_backtest | 0.00 | 244.5 |
+| step5_verdict | 5.27 | 16.9 |
+| step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
-| step7_7.g | 8.25 | 18.5 |
+| step7_7.g | 8.64 | 19.3 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 6.43 | 15.1 |
+| step7_7.d | 0.00 | 0.3 |
+| step7_7.b | 6.79 | 15.9 |
 | step7_7.e | 0.00 | 0.3 |
 | step7_7.c | 3.21 | 6.4 |
 | similarity_check | 0.00 | 0.2 |

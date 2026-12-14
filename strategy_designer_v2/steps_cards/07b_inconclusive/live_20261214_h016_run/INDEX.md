@@ -21,5 +21,6 @@
 132-01.b2_heavy-volume-rally-fades-five-days_1d: 1 ideas (2 explorations)
 132-01_sharp-rally-fades-in-range_1d: 2 ideas (2 explorations)
 132-02.g1.b1_heavy-rally-fade-more-coins_1d: no ideas: The fade after a sharp rally in a choppy agitated market is on the predicted side at one day (F1, F2). But it is carried by a handful of cases, with no subset, coin, year, rally size or volume grade where it shows clearly (F3, F4, F5), and the test already used all the data the workflow provides, so no amendment or rerun would give a clearer answer.
+132-02.g1.g1_close-at-high-next-day-fade_1d: 1 ideas (1 explorations)
 132-02.g1_heavy-volume-rally-next-day-fade_1d: 1 ideas (2 explorations)
 132-02_heavy-volume-rally-fades-more_1d: no ideas: The theme's effect is not in the data. Sharp rallies in choppy agitated markets do not fade at any horizon consistently (F2, F3) and lean toward further rises (F4). Heavier volume does not make the fade larger (F1, F5). No coin, period or side carries a clear effect to narrow to (F6). With the volume grading going the wrong way, more data would not turn this into a confirmation.
