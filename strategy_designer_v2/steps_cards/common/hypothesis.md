@@ -21,7 +21,7 @@ Standard practice: the **scientific hypothesis** (it says what would prove it wr
 ## The words of this card (each defined once)
 | Word | What it is |
 |---|---|
-| **the portfolio's falls** | its 5 deepest falls, peak to trough, read on the portfolio sized as the judge sizes it; the same falls as the diagnosis set (one definition, one place); **each fall is one case** (P6), however long it lasts; the worst is shown beside |
+| **the portfolio's falls** | its 5 deepest falls, peak to trough, **of the series whose worst fall sets the size** (`sizing.md`: the books on the common records' coins, at the coin factors and the correlation factor; read with the sizing's own code, since 2026-12-14, `runs/NEED_STEP_RERUN_RUN.md`); **each fall is one case** (P6), however long it lasts; the worst is shown beside |
 | **in more falls than not** | in at least 3 of the 5 falls (a count across the cases, never the falls' days pooled: one ten-month fall would outweigh four short ones) |
 | **the rest of the time** | every day outside those falls |
 | **points** | percentage points of the account's return, summed over the days read (the judge's frame) |

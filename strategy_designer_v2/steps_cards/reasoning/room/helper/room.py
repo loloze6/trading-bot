@@ -56,19 +56,50 @@ def r(x, nd=4):
 # ---------- 1. the place ----------
 
 def observations(portfolio):
-    """The comparison tool's observations of the portfolio's strategies (one row per coin-day and strategy: its part of
-    the day's return), each labelled with its fall ("fall 1" .. "fall 5", "outside") and its box, and the falls."""
+    """The portfolio in the frame that sets its size (since 2026-12-14, `runs/NEED_STEP_RERUN_RUN.md`: "the portfolio's
+    falls" are the falls of the series whose worst fall sets the size; the judge measured that the portfolio's own 24
+    coins and the sizing's frame can disagree). The sizing's own code (`sizing.md`, combine/helper/sizing.py): the books'
+    returns on the common records' coins (`Book.common_records`), weighted (`sizing.combined`, here kept book by book),
+    at the coin factors and the correlation factor `sizing.factors` measures, the coins averaged day by day
+    (`sizing.at_coin_factors`); the 5 deepest falls of that daily series (`compare.falls_of`). One row per coin-day and
+    book: its term of the day's return in that frame (the terms of a day sum to the series), labelled with its fall
+    ("fall 1" .. "fall 5", "outside") and its box: the coin's regime at the previous close (`compare.coin_regime_prev`)
+    and the side of the book's previous-close position."""
+    import numpy as np
+    import pandas as pd
     import compare
     import portfolio_book as pb
-    s = compare.read_spec(dict(SPEC, portfolio=str(portfolio)))
-    obs, data = compare.load(s)
-    falls = compare.falls_of(data.portfolio_day)
-    obs = obs.copy()
-    obs["fall"] = compare.label(obs, data, "fall", s, falls)
-    obs["box"] = compare.label(obs, data, "box", s, falls)
-    obs["regime"] = [b.rsplit(", ", 1)[0] for b in obs["box"]]
-    listed = [{"fall": f"fall {k}", **f} for k, f in enumerate(pb.falls(data.portfolio_day.sort_index(), compare.FALLS), 1)]
-    return obs, listed
+    import sizing as sz
+    B = pb.Book(538.0, portfolio)
+    R, P, w = B.common_records()
+    f = sz.factors(R, P, w, [c + "USD" for c in B.coins])
+    cf, corr = f["coin_factor"], f["correlation_factor"]
+    ret = sz.combined(R, w)
+    ret = ret[ret.index.get_level_values("coin").isin(list(cf))]
+    _, day = sz.at_coin_factors(ret, cf)
+    series = day * corr
+    falls = compare.falls_of(series)
+    listed = [{"fall": f"fall {k}", **x} for k, x in enumerate(pb.falls(series.sort_index(), compare.FALLS), 1)]
+    ix = ret.index
+    coins = ix.get_level_values("coin")
+    n_day = pd.Series(1, index=ix).groupby(level="day").transform("size").to_numpy()
+    scale = pd.Series(cf).reindex(coins).to_numpy() * corr / n_day
+    terms = (R.loc[ix] * w).mul(scale, axis=0)
+    pos = P.loc[ix]
+    long = terms.stack(future_stack=True).rename("value").reset_index()
+    long.columns = ["day", "coin", "strategy", "value"]
+    side = pos.stack(future_stack=True).to_numpy()
+    long["side"] = np.where(side > 0, "long", np.where(side < 0, "short", "flat"))
+    long = long[long.value.notna()].reset_index(drop=True)
+    long["coin"] = long.coin.str[:-3]
+    reg = compare.coin_regime_prev(long[["day", "coin"]].drop_duplicates())
+    long = long.merge(reg[["day", "coin", "regime"]], on=["day", "coin"], how="left")
+    long["regime"] = long.regime.fillna("unknown")
+    long["box"] = long.regime + ", " + long.side
+    long["fall"] = long.day.map(lambda d: falls.get(d, "outside"))
+    check = long.groupby("day").value.sum().reindex(series.index).fillna(0.0)
+    assert float((check - series).abs().max()) < 1e-9, "the terms do not sum to the sizing's series"
+    return long[["day", "coin", "strategy", "value", "fall", "box", "regime"]], listed
 
 
 def place(obs, falls_listed=None):
@@ -134,10 +165,10 @@ def place_file(campaign, portfolio):
     f = STEP / f"{campaign}_run" / "place.json"
     if f.exists():
         p = json.loads(f.read_text())
-        if p.get("portfolio") == str(portfolio) and "states" in p:
+        if p.get("portfolio") == str(portfolio) and p.get("frame") == "sizing":
             return p
     obs, listed = observations(portfolio)
-    p = {"portfolio": str(portfolio), **place(obs, listed)}
+    p = {"portfolio": str(portfolio), "frame": "sizing", **place(obs, listed)}
     f.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(f, json.dumps(p, indent=1, default=str) + "\n")
     return p

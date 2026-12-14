@@ -101,3 +101,25 @@ level 2, not changed here).
 **Fix proposed (one definition, one place):** the need step's loss periods are the 5 deepest falls of the series whose
 worst fall sets the size (the sizing's own frame: common records' coins, at the factors), read with the sizing's code.
 Then the four additions rerun: expected, all four coherent.
+
+## The fix applied: the loss periods read in the sizing's frame (2026-12-14; `reasoning/room/need B_<v>_run/`)
+`room.observations` now reads the sizing's own series (`Book.common_records`, `sizing.factors`, `sizing.combined`,
+`sizing.at_coin_factors`; the books' terms checked to sum to the series): v8's worst fall there is 21.38 %, the size's
+own. Targets with room: v8 34, v14 30, v21 44, v24 34 of 48 (before: 28, 28, 28, 30).
+**Expected outcome ("all four additions coherent") not met by the fix alone.** In this frame 047-01.b1 makes −0.51 in
+the falls and +7.66 the rest of the time, 028-04 −5.16 and +25.20: their points still say "help".
+**What explains the judge, measured (each addition's points in each loss period; the judge's factors with and without):**
+| Added | Points in the worst fall (fall 1, the one that sets the size) | The coins' normal-day swing (default coin factor, none → with) | Worst fall at the factors | Judge | Coherent with its need? |
+|---|---|---|---|---|---|
+| 122-02.d1 | **+0.52** | 1.282 → 1.273 | 21.38 → 20.70 | helps | yes: away from the losses, and earns in the worst fall |
+| 047-01.b1 | **−0.46** | 1.282 → 1.282 | 21.38 → 21.64 | does not help | yes: its need said "stay out of the loss periods"; it loses in the worst one |
+| 103-02.g1.d1.b1 | −0.57 (in v14) | 1.282 → **1.249** (it adds swing on normal days: every coin scaled down) | 21.38 → 21.07 | helps | partly: it helps through the swing, which the need does not read |
+| 028-04 | **−2.68** | 1.282 → **1.350** (it calms normal days: every coin scaled up) | 21.38 → 23.11 | does not help | yes: it loses in every fall, and its calm is scaled back up (principle P4) |
+**Reading.** Two mistakes of mine, now seen: (1) the comparison "points in the falls against points the rest of the
+time" has no common unit: a point in the worst fall moves the size of everything (about 46.72 / 21.38 = 2.2 points of
+yearly return per point of fall), while the rest of the time's points add up over ten years; (2) the size also follows
+the normal-day swing (principle P4: a change that only calms the portfolio is scaled back up). Read on the worst fall,
+4 of 4 additions behave as their need says; 103-02.g1.d1.b1's help comes through the swing. The need step says where
+to search; whether a find makes the portfolio stronger stays the judge's measure.
+**New instability seen:** in the sizing's frame the 4th and 5th falls are near ties (12.2 to 14.4 %), so a version
+can swap one (2019-06-26 to 2019-12-05 enters v14, v21, v24): v21 gets 44 targets with room against 34 on v8.

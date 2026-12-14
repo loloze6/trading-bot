@@ -13,7 +13,8 @@ the rest of the time; never on the falls' days pooled. Where the table below say
 ## 0. In plain words (the operator's summary, 2026-12-14; steps 1 to 3 of the layer)
 **The objective: a research direction focused by a need: "I need a strategy that ...".** The layer enriches the
 portfolio with a new strategy; it never removes or re-weights the strategies it holds (R4).
-1. **The loss periods:** the portfolio's 5 worst falls, each one vote.
+1. **The loss periods:** the portfolio's 5 worst falls, each one vote, read on the series that sets the account's size
+   (the sizing's frame, since 2026-12-14).
 2. **Each market type is sorted by the votes** (at least 3 of 5):
    - **a loss place**: the portfolio loses there during the loss periods;
    - **away from the losses**: the market type is rarer than usual during the loss periods.
