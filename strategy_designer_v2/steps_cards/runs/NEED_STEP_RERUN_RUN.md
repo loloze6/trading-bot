@@ -52,3 +52,33 @@ turns its own market type from a small loss to a gain in the falls. But a vote c
 −24-point one, so a period that shifts by three weeks can flip a vote and add or remove targets: with 5 periods, the
 borderline votes are visible only in the numbers. Suggestion (visibility, no gate): each need carries its votes'
 margins, so a target that rests on a borderline vote is seen as such.
+
+## The operator's two questions (2026-12-14, after the results)
+**1. The vote says too much at the border: another way (proposal, not built).** The median across the 5 loss periods
+is the continuous form of the 3-of-5 vote (its sign gives the vote; each period stays one case, so one long period
+cannot dominate), and its size says how strong the need is:
+- **loss strength** = the median share of each period's loss carried by the market type;
+- **away strength** = the median presence of the market type during a period against usual (−100 % = absent).
+| Market type | v8 loss strength | v8 away strength | v21 away | v24 away |
+|---|---|---|---|---|
+| rising calm | 42 % | +300 % | +300 % | +291 % |
+| choppy calm | 34 % | +30 % | +30 % | **−3 %** (the flip of the vote, now a near-zero size) |
+| unknown | 25 % | −19 % | −19 % | −13 % |
+| falling calm, rising agitated, choppy agitated, falling agitated | 0 % | −100 % | −100 % | −100 % |
+No yes/no: a borderline case weighs near nothing instead of adding or removing targets; how the strengths enter the
+ranking is the ranking's review.
+**2. Did each strategy added between versions follow a need, and did it make the portfolio stronger?** (its points in
+v8's loss periods and the rest of the time, read in the version that holds it; the judge's `add` on v8,
+`reasoning/rank/gains/v8_24coins_7a9fd8788afa.json`, smaller gain = all years / from 2022)
+| Strategy | Where it trades | v8's need there | Its behaviour (falls / rest) | Followed the need? | Judge on v8 | Coherent? |
+|---|---|---|---|---|---|---|
+| 122-02.d1 | falling agitated, long | away (4 of 5; −100 %) | +0.40 / +4.51 | yes: earns and stays out (earns a little in the falls) | helps (+2.14 / +1.25) | **yes** |
+| 103-02.g1.d1.b1 | choppy calm, long | loss place (3 of 5; 34 %) | −2.25 / +8.69: rise with cost, 3.9 to 1 (the held there: 3.7 to 1) | as "rise with cost", at the bar | helps (+0.56 / +0.84) | **yes** |
+| 047-01.b1 | falling agitated, long | away (4 of 5) | −0.25 / +5.79 | mostly yes (a small loss in the falls) | does not help (−0.35 / +0.01) | **no: not explained** |
+| 028-04 (hourly) | spread: rising calm, unknown, rising agitated… | mixed (rising calm: loss place 5 of 5) | −2.24 / +24.01 | rise with cost, 10.7 to 1 | does not help (−4.71 / −2.97) | **no: not explained** |
+**Reading.** Two of four additions behave as their need predicts; two earn far more than they cost in the loss
+periods, yet the judge says they weaken the portfolio. Not explained by the analysis's numbers. A candidate reason,
+to verify: the need step reads the falls of the portfolio on its 24 coins, while the judge's size reads the worst fall
+at the factors on the common records' coins (`sizing.md`): two different "falls". (047-01.b1's judge row equals
+036-01.g1.b1's to four decimals, both "scaled-fall-rebound-more-coins": probably one idea tested twice under two
+names; to verify.)
