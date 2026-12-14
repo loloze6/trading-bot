@@ -1,0 +1,216 @@
+{
+  "core": {
+    "net_return_pct": 40.913,
+    "sharpe": 3.293,
+    "max_drawdown_pct": -8.48,
+    "trade_count": 83,
+    "win_rate": 72.29,
+    "avg_trade_net_pnl": 4.920517,
+    "fees_paid": 7.130616,
+    "gross_pnl": 415.53353,
+    "net_pnl": 408.402915,
+    "cost_drag_pct": 1.716,
+    "forecast_return_corr": 0.023009,
+    "forecast_return_corr_pvalue": 0.461172,
+    "forecast_return_corr_pvalue_block_adjusted": 0.885745,
+    "forecast_return_corr_n_eff": 42,
+    "forecast_return_corr_all_bars": 0.011809,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.89879,
+    "forecast_return_corr_all_bars_n_eff": 119,
+    "gap_skipped_pairs": 1,
+    "gap_skipped_pct": 0.0347,
+    "avg_trade_duration_bars": 106.49,
+    "sigma_bar_bps": 153.8573,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 36.5317,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 1.9747,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=0.0230, p=0.8857 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 693.9973,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 693.9973,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 69.3997,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.0230, p=0.8857 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 2506,
+      "avg_forecast": 1.861718,
+      "trade_count": 83,
+      "total_net_pnl": 408.402912
+    },
+    "unknown": {
+      "bar_count": 373,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 21,
+      "profitable_trades": 12,
+      "success_rate_pct": 57.14,
+      "total_net_pnl_usd": 165.2715,
+      "avg_pnl_per_trade_usd": 7.8701
+    },
+    "5_to_10": {
+      "total_forecasts": 17,
+      "profitable_trades": 12,
+      "success_rate_pct": 70.59,
+      "total_net_pnl_usd": -19.4472,
+      "avg_pnl_per_trade_usd": -1.144
+    },
+    "10_to_15": {
+      "total_forecasts": 15,
+      "profitable_trades": 11,
+      "success_rate_pct": 73.33,
+      "total_net_pnl_usd": 44.0622,
+      "avg_pnl_per_trade_usd": 2.9375
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 30,
+      "profitable_trades": 25,
+      "success_rate_pct": 83.33,
+      "total_net_pnl_usd": 218.5164,
+      "avg_pnl_per_trade_usd": 7.2839
+    }
+  },
+  "dynamic": {
+    "debug_info.components.plunge.last_history_value": {
+      "mean_reversion": {
+        "mean": 2.59115,
+        "std": 15.939197
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.plunge.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 4.718093,
+        "std": 20.079461
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.plunge.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.plunge.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 4.718093,
+        "std": 20.079461
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.last_history_value": {
+      "mean_reversion": {
+        "mean": 74.006105,
+        "std": 54.497977
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 11.721636,
+        "std": 6.732434
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.weight_normalized": {
+      "mean_reversion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.rise30_rec.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": 0.00052495,
+      "forward_return_std": 0.01612158,
+      "n_bars": 2505,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00025344,
+      "forward_return_std": 0.00936871,
+      "n_bars": 373,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -19.744,
+    "sharpe": 2.136,
+    "sortino": 3.4166,
+    "exposure_pct": 77.0406,
+    "turnover": 11.42923,
+    "n_bars_total": 2879,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 39,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 1,
+    "events": [
+      {
+        "symbol": "BCHUSD",
+        "timestamp": "2021-01-29 17:00:00",
+        "previous_timestamp": "2021-01-29 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
