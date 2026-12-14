@@ -37,8 +37,8 @@ Each step writes its own files in its own folder (`diagnosis/`, `hypotheses/`, `
    no rejected hypothesis is left to answer, at the turn count (calls of step 2, the first included), or when the USD
    spent plus the dearest call so far would pass the budget (a call is not started).
 4. **Rank** (code): what each past find adds is computed once per live portfolio (`rank.py gains`), then the draw.
-**The theme** given to run_brief: the hypothesis's market behaviour, the information it reads, what the portfolio needs
-from the strategy (its position in plain words) and the bar (where the portfolio stands in the box, step 3's numbers).
+**The theme** given to run_brief: the hypothesis's market behaviour, the information it reads, then the target's need
+sentence (step 3, `../room/card.md`: "I need: ... Because: ...").
 **The command:** `python3 .../run_brief.py --run C_<h>_run --python VENV_PYTHON --theme "$(cat <H>.theme.txt)"
 --data-use 2 --target-box "<box>"`, as the old cycle wrote it.
 

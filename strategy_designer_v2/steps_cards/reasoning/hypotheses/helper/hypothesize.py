@@ -121,7 +121,8 @@ def place_lines(places):
     for k, x in enumerate(places, 1):
         pts = ", ".join(f"{f}: {v:+.2f}" for f, v in x["points_by_fall"].items())
         shr = ", ".join(f"{f}: {v:.4f}" for f, v in x["share_by_fall"].items() if v is not None)
-        out.append(f"{k}. box \"{x['box']}\", position \"{x['position']}\". Room: {x['rule']}. The portfolio's points in "
+        lead = f" The need: {x['need']}" if x.get("need") else ""
+        out.append(f"{k}. box \"{x['box']}\", position \"{x['position']}\".{lead} Room: {x['rule']}. The portfolio's points in "
                    f"this box by fall: {pts}; the rest of the time: {x['points_rest']:+.2f}. The box's share of the "
                    f"portfolio's coin-days by fall: {shr}; the rest of the time: {x['share_rest'] or 0:.4f}.")
     return "\n".join(out)

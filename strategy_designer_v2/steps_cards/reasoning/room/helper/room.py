@@ -38,11 +38,11 @@ import target_box as TB  # noqa: E402
 HYPOTHESES = REASONING / "hypotheses"
 LIVE = ROOT / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 POSITIONS = ("both ways", "rise without cost", "rise with cost", "hedge")
-RULES = {   # common/hypothesis.md, "There is room when" (one rule per position; each fall one case, A2 of 2026-12-14;
-            # read on the market type, every side the portfolio holds there: the operator's summary, 2026-12-14)
-    "hedge": "the portfolio's points in the market type are below zero in more loss periods than not (a loss to cut)",
-    "both ways": "the portfolio's points in the market type are below zero in more loss periods than not (a loss to cut)",
-    "rise without cost": "in more loss periods than not, the market type's share of the portfolio's coin-days is below its share the rest of the time",
+RULES = {   # common/hypothesis.md, "There is room when": the strengths, medians across the loss periods (each period one
+            # case; the median's sign is the 3-of-5 majority, its size how strong the need is; the operator, 2026-12-14)
+    "hedge": "the loss strength is above zero: the median share of a loss period's loss carried by the market type",
+    "both ways": "the loss strength is above zero: the median share of a loss period's loss carried by the market type",
+    "rise without cost": "the away strength is above zero: the market type's median absence during a loss period against its usual presence",
     "rise with cost": "never refused by itself: the held strategies' points there are the bar a new one must beat",
 }
 SPEC = {"subject": "strategies", "measure": "points", "split": ["fall", "box"],
@@ -155,9 +155,29 @@ def place(obs, falls_listed=None):
             "share_by_fall": {f: r(reg_fall.get((regime, f), 0) / n_by_fall[f], 6) if n_by_fall.get(f) else None
                               for f in fall_names},
             "share_rest": r(reg_out.get(regime, 0) / n_out, 6) if n_out else None}
+    total = {f: sum(states[s]["points_by_fall"][f] for s in states) for f in fall_names}
+    for s, st in states.items():
+        st.update(strengths(st, total, fall_names))
     return {"coin_days_falls": n_in, "coin_days_rest": n_out, "fall_names": fall_names, "states": states,
             "coin_days_by_fall": {f: int(n_by_fall.get(f, 0)) for f in fall_names},
             "falls": falls_listed or [], "boxes": boxes}
+
+
+def strengths(st, total, fall_names):
+    """A market type's two strengths (the operator, 2026-12-14: the median across the loss periods, the continuous form
+    of the 3-of-5 vote: its sign is the majority, its size how strong the need is; each period one case, P6).
+    - loss strength: the median, over the periods, of the share of the period's loss the market type carries (its
+      points / the period's points, the period losing; 0 when the period does not lose);
+    - away strength: the median, over the periods, of the market type's absence against its usual presence:
+      1 - (its share of the period's coin-days / its share the rest of the time); 1 = absent, 0 = as usual, below 0 =
+      more present than usual (None when it is never present the rest of the time)."""
+    import statistics
+    loss = [(st["points_by_fall"][f] / total[f]) if total.get(f, 0) < 0 else 0.0 for f in fall_names]
+    rest = st["share_rest"]
+    away = [1 - (st["share_by_fall"][f] or 0.0) / rest for f in fall_names] if rest else None
+    return {"loss_by_period": [r(x) for x in loss], "loss_strength": r(statistics.median(loss)) if loss else 0.0,
+            "away_by_period": [r(x) for x in away] if away else None,
+            "away_strength": r(statistics.median(away)) if away else None}
 
 
 def place_file(campaign, portfolio):
@@ -165,10 +185,10 @@ def place_file(campaign, portfolio):
     f = STEP / f"{campaign}_run" / "place.json"
     if f.exists():
         p = json.loads(f.read_text())
-        if p.get("portfolio") == str(portfolio) and p.get("frame") == "sizing":
+        if p.get("portfolio") == str(portfolio) and p.get("frame") == "sizing" and "strengths" in p:
             return p
     obs, listed = observations(portfolio)
-    p = {"portfolio": str(portfolio), "frame": "sizing", **place(obs, listed)}
+    p = {"portfolio": str(portfolio), "frame": "sizing", "strengths": "medians", **place(obs, listed)}
     f.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(f, json.dumps(p, indent=1, default=str) + "\n")
     return p
@@ -188,7 +208,7 @@ def numbers_of(box, p):
     n["falls_rarer"] = sum(1 for f in names if rest and n["share_by_fall"].get(f) is not None and n["share_by_fall"][f] < rest)
     st = (p.get("states") or {}).get(box.rsplit(", ", 1)[0]) or {
         "points_by_fall": {f: 0.0 for f in names}, "points_falls": 0.0, "points_rest": 0.0, "falls_lost_in": 0,
-        "share_by_fall": {f: 0.0 for f in names}, "share_rest": 0.0}
+        "share_by_fall": {f: 0.0 for f in names}, "share_rest": 0.0, "loss_strength": 0.0, "away_strength": None}
     srest = st["share_rest"]
     n["state"] = {**st, "falls_rarer": sum(1 for f in names if srest and st["share_by_fall"].get(f) is not None
                                            and st["share_by_fall"][f] < srest)}
@@ -212,8 +232,9 @@ def need(box, position, n, p):
     state, side = box.rsplit(", ", 1)
     st, k = n["state"], n["falls_count"]
     who = f"I need: a {side} strategy that earns in {state} markets"
-    lost = (f"in {state} markets the portfolio lost money in {st['falls_lost_in']} of its {k} loss periods "
-            f"({st['points_falls']:+.2f} points in all)")
+    lost = (f"in {state} markets the portfolio carried a median {100 * (st.get('loss_strength') or 0):.0f} % of a loss "
+            f"period's loss (lost money there in {st['falls_lost_in']} of its {k} loss periods, {st['points_falls']:+.2f} "
+            f"points in all)")
     if position == "hedge":
         return f"{who} while the portfolio is falling. Because: {lost}."
     if position == "both ways":
@@ -221,8 +242,9 @@ def need(box, position, n, p):
     if position == "rise without cost":
         shares = ", ".join(f"{100 * (st['share_by_fall'].get(f) or 0):.1f} %" for f in p.get("fall_names") or [])
         return (f"{who}, while staying out of the portfolio's loss periods ({periods_text(p)}). Because: {state} markets "
-                f"were rarer than usual in {st['falls_rarer']} of the {k} loss periods ({shares} of the portfolio's "
-                f"coin-days in them, against {100 * (st['share_rest'] or 0):.1f} % the rest of the time).")
+                f"were a median {100 * (st.get('away_strength') or 0):.0f} % less present than usual during a loss period "
+                f"({shares} of the portfolio's coin-days in them, against {100 * (st['share_rest'] or 0):.1f} % the rest "
+                f"of the time).")
     return (f"{who} more than it adds to the portfolio's loss periods. Because: {bar_line(box, n)}")
 
 
@@ -231,12 +253,21 @@ def more_than_not(count, n_falls):
     return n_falls > 0 and count > n_falls / 2
 
 
+def strength(position, n):
+    """The size of the need for a position (0 to 1; None for "rise with cost", which has a bar, not a strength)."""
+    if position in ("hedge", "both ways"):
+        return max(0.0, n["state"].get("loss_strength") or 0.0)
+    if position == "rise without cost":
+        return max(0.0, n["state"].get("away_strength") or 0.0)
+    return None
+
+
 def verdict(position, n):
     """(room: True/False, the rule): one rule per position, a count across the falls (no fitted number)."""
     if position in ("hedge", "both ways"):
-        return more_than_not(n["state"]["falls_lost_in"], n["falls_count"]), RULES[position]
+        return (n["state"].get("loss_strength") or 0.0) > 0, RULES[position]
     if position == "rise without cost":
-        return more_than_not(n["state"]["falls_rarer"], n["falls_count"]), RULES[position]
+        return (n["state"].get("away_strength") or 0.0) > 0, RULES[position]
     if position == "rise with cost":
         return True, RULES[position]
     raise ValueError(f"not a position: {position}")
@@ -247,7 +278,7 @@ def judge_hypothesis(h, p):
     room, rule = verdict(h["position"], n)
     return {"hypothesis": h["id"], "statement": h.get("statement"), "box": h["box"], "position": h["position"],
             "rule": rule, "room": room, "verdict": "supported" if room else "rejected",
-            "need": need(h["box"], h["position"], n, p) if room else None,
+            "need": need(h["box"], h["position"], n, p) if room else None, "strength": strength(h["position"], n),
             "bar": bar_line(h["box"], n), "numbers": n, "portfolio": p["portfolio"]}
 
 
@@ -260,7 +291,8 @@ def pairs(p):
         for pos in POSITIONS:
             room, rule = verdict(pos, n)
             out.append({"box": box, "position": pos, "room": room, "rule": rule, "bar": bar_line(box, n),
-                        "need": need(box, pos, n, p) if room else None,
+                        "need": need(box, pos, n, p) if room else None, "strength": strength(pos, n),
+                        "loss_strength": n["state"].get("loss_strength"), "away_strength": n["state"].get("away_strength"),
                         "state_falls_lost_in": n["state"]["falls_lost_in"], "state_falls_rarer": n["state"]["falls_rarer"],
                         "state_points_by_fall": n["state"]["points_by_fall"], "state_share_by_fall": n["state"]["share_by_fall"],
                         "state_share_rest": n["state"]["share_rest"],

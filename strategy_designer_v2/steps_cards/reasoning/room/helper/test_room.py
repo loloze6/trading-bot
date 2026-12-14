@@ -51,25 +51,36 @@ def test_the_place_by_hand():
 
 
 def numbers(**kw):
-    """A box's numbers; the votes read its market type's (`state`: every side the portfolio holds there)."""
+    """A box's numbers; the rules read its market type's strengths (`state`: every side the portfolio holds there)."""
     n = {"falls_count": 5, "falls_lost_in": 0, "falls_rarer": 0, "points_falls": -1.0, "points_rest": 2.0}
-    n["state"] = {"falls_lost_in": kw.pop("falls_lost_in", 3), "falls_rarer": kw.pop("falls_rarer", 3),
-                  "points_falls": kw.get("points_falls", -1.0)}
+    n["state"] = {"loss_strength": kw.pop("loss_strength", 0.3), "away_strength": kw.pop("away_strength", 0.5),
+                  "falls_lost_in": 3, "falls_rarer": 3, "points_falls": kw.get("points_falls", -1.0)}
     n.update(kw)
     return n
 
 
 @pytest.mark.parametrize("position", ["hedge", "both ways"])
-def test_hedge_and_both_ways_need_a_loss_in_more_falls_than_not(position):
-    assert room.verdict(position, numbers(falls_lost_in=3))[0] is True
-    assert room.verdict(position, numbers(falls_lost_in=2, points_falls=-50.0))[0] is False   # pooled loss does not count
-    assert room.verdict(position, numbers(falls_lost_in=0))[0] is False
+def test_hedge_and_both_ways_need_a_loss_strength_above_zero(position):
+    assert room.verdict(position, numbers(loss_strength=0.3))[0] is True
+    assert room.verdict(position, numbers(loss_strength=0.0, points_falls=-50.0))[0] is False   # pooled loss does not count
+    assert room.strength(position, numbers(loss_strength=0.02)) == 0.02                       # a borderline need weighs little
 
 
-def test_rise_without_cost_needs_the_box_rarer_in_more_falls_than_not():
-    assert room.verdict("rise without cost", numbers(falls_rarer=3))[0] is True
-    assert room.verdict("rise without cost", numbers(falls_rarer=2))[0] is False
-    assert room.more_than_not(2, 3) and not room.more_than_not(1, 2) and not room.more_than_not(0, 0)
+def test_rise_without_cost_needs_an_away_strength_above_zero():
+    assert room.verdict("rise without cost", numbers(away_strength=0.03))[0] is True
+    assert room.verdict("rise without cost", numbers(away_strength=-0.3))[0] is False
+    assert room.strength("rise without cost", numbers(away_strength=-0.3)) == 0.0
+    assert room.strength("rise with cost", numbers()) is None
+
+
+def test_the_strengths_are_medians_across_the_periods():
+    """The median of 5 periods: its sign is the 3-of-5 majority; one long or large period does not decide alone."""
+    st = {"points_by_fall": {"f1": -10.0, "f2": 0.0, "f3": -1.0, "f4": -2.0, "f5": 0.0},
+          "share_by_fall": {"f1": 0.5, "f2": 0.0, "f3": 0.0, "f4": 0.2, "f5": 0.1}, "share_rest": 0.2}
+    total = {"f1": -20.0, "f2": -5.0, "f3": -4.0, "f4": -4.0, "f5": -10.0}
+    x = room.strengths(st, total, ["f1", "f2", "f3", "f4", "f5"])
+    assert x["loss_by_period"] == [0.5, 0.0, 0.25, 0.5, 0.0] and x["loss_strength"] == 0.25
+    assert x["away_by_period"] == [-1.5, 1.0, 1.0, 0.0, 0.5] and x["away_strength"] == 0.5
 
 
 def test_one_long_fall_does_not_decide_alone():
@@ -103,12 +114,12 @@ def test_the_votes_read_the_market_type_every_side_together():
     assert n["coin_days_falls"] == 0 and n["state"]["falls_lost_in"] == 1 and n["state"]["points_falls"] == pytest.approx(-4.5)
     assert room.verdict("hedge", n)[0] is True
     v = room.judge_hypothesis({"id": "H1", "box": "falling calm, short", "position": "hedge"}, p)
-    assert v["need"] == ("I need: a short strategy that earns in falling calm markets while the portfolio is falling. "
-                         "Because: in falling calm markets the portfolio lost money in 1 of its 1 loss periods (-4.50 points in all).")
+    assert v["need"].startswith("I need: a short strategy that earns in falling calm markets while the portfolio is falling. "
+                                "Because: in falling calm markets the portfolio carried a median ")
     w = room.judge_hypothesis({"id": "H2", "box": "falling calm, short", "position": "rise without cost"}, p)
     assert w["verdict"] == "rejected" and w["need"] is None      # falling calm: 5 of 6 coin-days in the fall, 1 of 7 outside
     u = room.judge_hypothesis({"id": "H3", "box": "rising calm, short", "position": "rise without cost"}, p)
-    assert u["verdict"] == "supported" and "rarer than usual in 1 of the 1 loss periods (16.7 %" in u["need"]
+    assert u["verdict"] == "supported" and "less present than usual during a loss period (16.7 %" in u["need"]
 
 
 def test_the_pairs_are_every_box_by_every_position():

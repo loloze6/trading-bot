@@ -143,8 +143,11 @@ def theme_text(h, v):
     portfolio stands in the box (the bar, measured by step 3)."""
     t = " ".join(str(h.get("behaviour") or "").split())
     t += f" The information it reads: {h.get('information')}." if h.get("information") else ""
-    t += f" What the portfolio needs: {POSITION_WORDS[h['position']]}."
-    t += f" {v['bar']}" if v.get("bar") else ""
+    if v.get("need"):                                   # the need sentence, written by step 3 (room card, section 0)
+        t += f" {v['need']}"
+    else:
+        t += f" What the portfolio needs: {POSITION_WORDS[h['position']]}."
+        t += f" {v['bar']}" if v.get("bar") else ""
     return t
 
 

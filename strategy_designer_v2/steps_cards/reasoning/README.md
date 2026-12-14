@@ -21,7 +21,7 @@ trades. Its directions are launched by hand (`run_brief --theme ... --target-box
 |---|---|---|---|
 | 1. Diagnosis | `diagnosis/` (`helper/facts.py`: the facts alone, the same functions as `diagnose.py`) | the 16 comparisons of the diagnosis set: the facts | no |
 | 2. Hypotheses | `hypotheses/` | strategies the portfolio lacks, each with a position and an address (`../common/hypothesis.md`, decided part); a step back writes others for the rejected | one call |
-| 3. Room | `room/` | keeps the hypotheses whose position has room in their box, every verdict with its numbers | no |
+| 3. The need | `room/` | per market type, from the portfolio's 5 loss periods in the sizing's frame: two strengths (medians); every research target (box, position) with room, its strength and its need sentence ("I need: ..."), every number kept | no |
 | 4. Rank | `rank/` | expected gain = the chance × what a find adds, drawn (Thompson), seed kept (`../common/reasoning_cycle.md`) | no |
 | the chain | `directions/` | 1 → 2 → 3 (→ 2 step back, bounded by turns and USD) → 4; writes the ranked research directions (theme, box, position, bar, `run_brief` command) | no |
 ```

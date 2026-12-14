@@ -102,7 +102,7 @@ level 2, not changed here).
 worst fall sets the size (the sizing's own frame: common records' coins, at the factors), read with the sizing's code.
 Then the four additions rerun: expected, all four coherent.
 
-## The fix applied: the loss periods read in the sizing's frame (2026-12-14; `reasoning/room/need B_<v>_run/`)
+## The fix applied: the loss periods read in the sizing's frame (2026-12-14; the same frame with the strengths: `reasoning/room/needC_<v>_run/`)
 `room.observations` now reads the sizing's own series (`Book.common_records`, `sizing.factors`, `sizing.combined`,
 `sizing.at_coin_factors`; the books' terms checked to sum to the series): v8's worst fall there is 21.38 %, the size's
 own. Targets with room: v8 34, v14 30, v21 44, v24 34 of 48 (before: 28, 28, 28, 30).
@@ -123,3 +123,22 @@ the normal-day swing (principle P4: a change that only calms the portfolio is sc
 to search; whether a find makes the portfolio stronger stays the judge's measure.
 **New instability seen:** in the sizing's frame the 4th and 5th falls are near ties (12.2 to 14.4 %), so a version
 can swap one (2019-06-26 to 2019-12-05 enters v14, v21, v24): v21 gets 44 targets with room against 34 on v8.
+
+## The median strengths adopted (the operator: "Go, adopt the median strengths"; `reasoning/room/needC_<v>_run/`)
+Room is unchanged in sign (the median's sign is the 3-of-5 majority): v8 34, v14 30, v21 44, v24 34 targets. Each
+target now carries its strength; the need sentence states it.
+| Market type | Loss strength v8 / v14 / v21 / v24 | Away strength v8 / v14 / v21 / v24 |
+|---|---|---|
+| rising calm | 42 / 25 / 23 / 24 % | −246 / −65 / −56 / −65 % |
+| choppy calm | 25 / 35 / 16 / 16 % | **+56 / −52 / +56 / −23 %** |
+| unknown | 24 / 30 / 36 / 30 % | 18 / 0 / −12 / 0 % |
+| falling calm | 0 / 14 / 9 / 17 % | **+100 / −29 / −31 / −29 %** |
+| choppy agitated, falling agitated, rising agitated | 0 to 1 % | 73 to 100 % |
+**Reading.** The borderline votes now weigh what they are (a loss strength of 1 % instead of a vote). A second source
+of change remains, seen in the bold rows: which falls are among the 5 moves between versions (the 4th and 5th are
+near ties, 12.2 to 14.4 %, between 4-day crashes and slides of 5 months: 2022-06-18 to 11-09 in v8 and v21,
+2022-11-05 to 11-09 in v14 and v24; 2019-06-26 to 12-05 enters v14, v21, v24), and a long slide holds the market
+types about as usual while a crash holds few. Not changed; to watch on the next versions.
+**Words:** `direction.md` already uses "a box's need" for level 1's box chooser (the money a full position would make
+there); the layer's "need" is the operator's "I need a strategy that ...": two meanings of one word, for the clean-up
+list.

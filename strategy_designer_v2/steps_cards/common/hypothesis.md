@@ -22,7 +22,7 @@ Standard practice: the **scientific hypothesis** (it says what would prove it wr
 | Word | What it is |
 |---|---|
 | **the portfolio's falls** | its 5 deepest falls, peak to trough, **of the series whose worst fall sets the size** (`sizing.md`: the books on the common records' coins, at the coin factors and the correlation factor; read with the sizing's own code, since 2026-12-14, `runs/NEED_STEP_RERUN_RUN.md`); **each fall is one case** (P6), however long it lasts; the worst is shown beside |
-| **in more falls than not** | in at least 3 of the 5 falls (a count across the cases, never the falls' days pooled: one ten-month fall would outweigh four short ones) |
+| **a strength** | the median across the 5 falls (each fall one case; never the falls' days pooled: one ten-month fall would outweigh four short ones): its sign is the 3-of-5 majority, its size how strong the need is (the operator, 2026-12-14); per market type, every side the portfolio holds there: the **loss strength** (the median share of a fall's loss the market type carries) and the **away strength** (its median absence during a fall against its usual presence) |
 | **the rest of the time** | every day outside those falls |
 | **points** | percentage points of the account's return, summed over the days read (the judge's frame) |
 | **earns / loses** (during the falls, or the rest of the time) | its points there are above / below zero |
@@ -77,9 +77,12 @@ sampled; written by the AI first, two calls on the same facts shared 5 of 14 pai
 set by code; its statement, behaviour, information and citations by the AI.
 | Position | There is room when |
 |---|---|
-| **hedge, both ways** | the portfolio's points in that box are below zero in more falls than not: there is a loss to cut |
-| **rise without cost** | the box is rarer inside the falls than the rest of the time, in more falls than not: in each fall, its share of the portfolio's coin-days is below its share the rest of the time; so a strategy there stays out of the falls by nature |
+| **hedge, both ways** | the market type's loss strength is above zero: there is a loss to cut (the target's strength: the loss strength) |
+| **rise without cost** | the market type's away strength is above zero: a strategy there stays out of the falls by nature (the target's strength: the away strength) |
 | **rise with cost** | never refused by itself: what the held strategies earn in that box the rest of the time and lose there during the falls is measured and written into the research direction, as the bar a new one must beat |
+- A box takes its market type's verdict; the side is a research target of its own. Each target with room carries its
+  **need sentence** ("I need: a <side> strategy that earns in <market type> markets ... Because: ...") and its strength
+  (`reasoning/room/card.md`).
 - Room: **supported**, followed by its research direction (`direction.md`: theme, box, position).
 - No room: **rejected**; the next hypothesis is taken from another position or another address (the step back).
 - **Not checked by the layer:** whether the market behaviour exists and pays: the research run's steps 5 and 6 (one

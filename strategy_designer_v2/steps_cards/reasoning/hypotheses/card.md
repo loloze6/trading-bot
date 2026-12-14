@@ -6,7 +6,8 @@ one model; said, not skipped.)
 
 
 **Since 2026-12-14 (adjustments A1 and A4, `../../runs/REASONING_LAYER_V2_TEST_RUN.md`, decided by the designer): step
-3 checks the room of every (box, position) pair first (`../room/C_run/pairs.json`); this step writes one hypothesis for
+3 (the need, `../room/card.md`) checks the room of every (box, position) pair first (`../room/C_run/pairs.json`), each
+pair with room given to the model with its need sentence; this step writes one hypothesis for
 each pair with room, its box and position set by code (the model writes statement, behaviour, information, if_true,
 if_false, rests_on); `information` lists only the kinds the strategy needs. No step back: a pair without room is never
 given; the chain calls again for pairs left unwritten. Where the sections below say the model chooses the position or

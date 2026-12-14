@@ -1,96 +1,94 @@
-# Function card: room (the reasoning layer's step 3; built 2026-12-13 on the decided design)
+# Step card: the need (the reasoning layer's step 3, folder `room/`)
 
-(Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: no model call, so no prompt, model or variants. The rules are
-`../../common/hypothesis.md`, "The one check before research: is there room?"; this card applies them and adds no rule.)
-
-
-**Since 2026-12-14 (adjustments A1 and A2, `../../runs/REASONING_LAYER_V2_TEST_RUN.md`): `--pairs` checks every
-(box, position) pair first (`C_run/pairs.json`, all 48 kept with their numbers); each fall is one case: hedge / both
-ways have room when the portfolio's points in the box are below zero in more falls than not (at least 3 of 5); rise
-without cost when, in more falls than not, the box's share of the portfolio's coin-days in the fall is below its share
-the rest of the time; never on the falls' days pooled. Where the table below says otherwise, this paragraph rules.**
-
-## 0. In plain words (the operator's summary, 2026-12-14; steps 1 to 3 of the layer)
-**The objective: a research direction focused by a need: "I need a strategy that ...".** The layer enriches the
-portfolio with a new strategy; it never removes or re-weights the strategies it holds (R4).
-1. **The loss periods:** the portfolio's 5 worst falls, each one vote, read on the series that sets the account's size
-   (the sizing's frame, since 2026-12-14).
-2. **Each market type is sorted by the votes** (at least 3 of 5):
-   - **a loss place**: the portfolio loses there during the loss periods;
-   - **away from the losses**: the market type is rarer than usual during the loss periods.
-   A type can be both, or neither (then dropped).
-3. **The need, one sentence per market type kept:**
-   - a loss place: **"I need: a strategy that earns in <market type> markets while the portfolio is falling"**
-     (a remedy: the falls get smaller, so the account can be sized bigger and everything earns more);
-   - away from the losses: **"I need: a strategy that earns in <market type> markets, while staying out of the
-     portfolio's loss periods"** (an extra gain without extra loss).
-On the live v8 (2026-12-14): rising calm is a loss place (the portfolio lost there in 5 of 5 periods, −22.63 points);
-falling agitated, long is away from the losses (rarer than usual in 4 of 5 periods; our one success, `122-02.d1`, is
-there).
-**Open (2026-12-14, the designer's review):** (a) the need is not yet written as a structured sentence: today the
-direction's theme ends with a generic line ("What the portfolio needs: ..."); (b) the hedge rule reads the loss on the
-same side as the box (a long strategy proposed where the longs lose): the loss to cut is the portfolio's in that
-market type, and the remedy is the side that earns when it falls (to correct, on the operator's go).
+(Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: no model call, so no prompt, model or variants. Rewritten
+2026-12-14 after the operator's review of the step; the definitions it applies are `../../common/hypothesis.md`. The
+folder keeps its first name, `room/`, until the clean-up list; the step is "the need".)
 
 ## 1. Business objective, one question
-**Does the portfolio leave room, in this box, for a new strategy in this position?** (`hypothesis.md`: the one check
-before research; the portfolio's side only, never the market's.)
+**What does this portfolio need, by market type: a strategy that earns while it is falling, or a strategy that earns
+while staying out of its loss periods?** The answer is a research direction focused by a need: "I need a strategy
+that ...". The layer enriches the portfolio with a new strategy; it never removes or re-weights the strategies it
+holds (R4).
 
 ## 2. Input
-- The campaign's hypotheses (`reasoning/hypotheses/C_run/H*.json`), those with status `open` and no verdict yet.
-- The live portfolio's records (default `trading-bot/portfolios/v8_24coins/portfolio.json`), read by the comparison
-  tool's own functions (`../comparison/helper/compare.py`: `load` with subject `strategies`, `falls_of`, and `label`
-  for the `fall` and `box` splits): no second copy of a rule.
+- A portfolio file (default the live `trading-bot/portfolios/v8_24coins/portfolio.json`): its research version's
+  books and weights, its coins.
+- The books' records, read with the sizing's own code (`orchestration/combine/helper/sizing.py`,
+  `common/portfolio_book.py`, `Book.common_records`) and each coin's market type at the previous close
+  (`reasoning/comparison/helper/compare.py`, `coin_regime_prev`). No second copy of a rule.
 
 ## 3. Output
 ```
-reasoning/room/C_run/place.json      the place of every box (once per campaign): the falls, and per box the portfolio's
-                                     coin-days and shares in the falls and the rest of the time, its points by fall and
-                                     the rest of the time, the falls it lost in, each held strategy's points there; the
-                                     market state's shares beside (shown, never in a rule)
-reasoning/room/C_run/H<nnn>.json     one verdict per hypothesis: box, position, rule, room, verdict (supported /
-                                     rejected), bar, numbers; rejected ones kept
-reasoning/room/C_run/check_<slug>.json  a (box, position) checked by hand (--check)
+reasoning/room/C_run/place.json    the loss periods (dates, depths) and, per market type and per box: the portfolio's
+                                   points in each loss period and the rest of the time, its presence in each, the two
+                                   strengths and their values period by period, each held strategy's points there
+reasoning/room/C_run/pairs.json    every research target (12 boxes x 4 positions): room, strength, the need sentence,
+                                   the bar, every number read; targets without room kept
+reasoning/room/C_run/H<nnn>.json   the same verdict for a hypothesis the chain asks about
 ```
 
-## 4. What room is (`hypothesis.md`)
-**The place** is what the portfolio itself does in a box, on its records. **The portfolio's falls** are its 5 deepest
-falls (the diagnosis set's, `compare.falls_of`); **the rest of the time** every other day. **A box** is the coin's own
-regime at the previous close and the side the portfolio held then (the comparison tool's `box` split). **Points**:
-100 × the strategies' parts of the day's return, summed.
-| Position | Room when (a sign or a comparison, no fitted number) |
-|---|---|
-| hedge, both ways | the portfolio's points in the box during its falls are below zero |
-| rise without cost | the box's share of the portfolio's coin-days during the falls is below its share the rest of the time (shares of every coin-day of the portfolio, every box and side, unknown regimes included) |
-| rise with cost | never refused: the bar is written |
+## 4. What a need is (the logic, in the operator's words)
+1. **The loss periods:** the portfolio's 5 worst falls, each one case, read on the series that sets the account's
+   size (the sizing's frame: the books on the common records' coins, at the coin factors and the correlation factor;
+   its worst fall is the sizing's own).
+2. **Two strengths per market type**, medians across the 5 periods (the median of 5 is the continuous form of a 3-of-5
+   vote: its sign is the majority, its size how strong the need is; one long period cannot decide alone):
+   - **loss strength**: the median share of a loss period's loss that the market type carries;
+   - **away strength**: the market type's median absence during a loss period against its usual presence
+     (1 = absent, 0 = as usual, below 0 = more present than usual).
+3. **The research targets:** a market type and a side (a box) and a way to help (a position). There is room when:
+   | Position | Room when | Strength |
+   |---|---|---|
+   | hedge ("I need a strategy that earns while the portfolio is falling") | loss strength above 0 | the loss strength |
+   | both ways (it earns also the rest of the time) | loss strength above 0 | the loss strength |
+   | rise without cost ("... while staying out of the portfolio's loss periods") | away strength above 0 | the away strength |
+   | rise with cost ("... more than it adds to the loss periods") | always: it carries the bar | none: the bar |
+   A borderline market type gets a strength near 0: it weighs little in the ranking instead of being in or out.
+4. **The need sentence**, one per target with room: "I need: a <side> strategy that earns in <market type> markets
+   <while the portfolio is falling | while staying out of the portfolio's loss periods (dates) | ...>. Because: <its
+   strength and the numbers behind it>."
+Example (live v8, 2026-12-14): "I need: a short strategy that earns in rising calm markets while the portfolio is
+falling. Because: in rising calm markets the portfolio carried a median ... % of a loss period's loss ..."
 
-## 5. The fields of a verdict
-- **`room`, `verdict`**: true / supported, false / rejected. For: the chain (a direction, or a step back). Used by:
-  step 4, step 2's step back. Without it: research on a box that leaves no room.
-- **`numbers`**: every number the rule read, and the rest of the box's place. For: the rule replayed or challenged
-  later (the operator, 2026-12-13: a "no room" verdict is never researched, so its error would stay invisible). Used by:
-  the operator, `replay.md`. Without it: a rejection nobody can check.
-- **`bar`**: "In <box>, the strategies the portfolio holds make X points the rest of the time and Y points in its 5
-  deepest falls (lost in k of them), carried by n held strategies". For: the research direction (what a new strategy
-  must beat). Used by: the chain's theme. Without it: a direction blind to what the portfolio already does there.
+## 5. The fields of a target (`pairs.json`)
+- **`room`**: the target is worth researching for this portfolio. For: the chain (only targets with room get a
+  hypothesis). Used by: step 2, step 4. Without it: research on a need the portfolio does not have.
+- **`strength`**: how strong the need is (0 to 1; none for "rise with cost"). For: the ranking (a borderline need
+  weighs little). Used by: step 4. Without it: a need at the border counts as much as a clear one.
+- **`need`**: the sentence. For: the research's brief (the direction's theme) and step 2's prompt. Used by: step 2,
+  the chain. Without it: the research does not know what the portfolio needs from the strategy.
+- **`bar`**: what the strategies already held in the box earn the rest of the time and lose in the loss periods. For:
+  the "rise with cost" target (what a new strategy must beat). Used by: the need sentence. Without it: no bar.
+- **numbers** (points and presence period by period, strengths, loss periods): every number read, rejected targets
+  included. For: the rules challenged and replayed later (the operator, 2026-12-13). Used by: the operator,
+  `replay.md`. Without it: a rejection nobody can check.
 
 ## 6. Storage and naming
-`C_run/` per campaign; the place computed once per campaign and portfolio.
+`C_run/` per campaign; the place computed once per campaign and portfolio, rebuilt when its frame or strengths
+change (`frame: sizing`, `strengths: medians`).
 
 ## 7. The AI
-None: the verdict is code (`hypothesis.md`: "the verdict is given by code").
+None: code only.
 
 ## 8. Quality criteria
-The place agrees with the diagnosis's `falls_by_box` cell by cell; every verdict reproducible from its numbers.
+The loss periods' worst fall equals the sizing's worst fall at the factors; the books' terms sum to the sizing's
+daily series (checked in code at every run); every verdict reproducible from its numbers.
 
 ## 9. Fixed inputs
-v8; the hypotheses of `../hypotheses/v2test_20261213_run/`; the fixed check "falling agitated, long", rise without cost.
+v8, v14, v21, v24 (`../../runs/reasoning_layer_v2_test/portfolios/`); the runs of `../../runs/NEED_STEP_RERUN_RUN.md`.
 
 ## 11. Who judges the output
-The operator, on the kept numbers; the room rules are the operator's to change, proven by a rerun.
+The operator, on the kept numbers; the rules are the operator's to change, proven by a rerun.
 
 ## 12. Done when
-Tests pass (`helper/test_room.py`) and the validation meets `validation/expected.md` (`validation/reading.md`).
+Tests pass (`helper/test_room.py`); the rerun on the fixed inputs gives each strategy added between versions a reading
+coherent with its need, read on the worst fall (`../../runs/NEED_STEP_RERUN_RUN.md`).
 
-## 14. What this function does not do
-It does not judge whether the market behaviour exists or pays (the research's steps 5 and 6), nor rank.
+## 13. Known
+- Whether a strategy found makes the portfolio stronger is the judge's measure, not this step's: the size also follows
+  the coins' normal-day swing (principle P4), which this step does not read (103-02.g1.d1.b1, 2026-12-14).
+- The "unknown" market type (coin-days without a regime) can carry losses, but no box names it: no target.
+
+## 14. What this step does not do
+It does not say whether the market behaviour exists or pays (the research's steps 5 and 6), nor rank the targets
+(step 4).
