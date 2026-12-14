@@ -21,5 +21,6 @@
 132-01.b2_heavy-volume-rally-fades-five-days_1d: plan (fit: adapted) [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
 132-01_sharp-rally-fades-in-range_1d: plan (fit: adapted) [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
 132-02.g1.b1_heavy-rally-fade-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+132-02.g1.g1_close-at-high-next-day-fade_1d: plan (fit: exact) [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
 132-02.g1_heavy-volume-rally-next-day-fade_1d: plan (fit: adapted) [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
 132-02_heavy-volume-rally-fades-more_1d: plan (fit: adapted) [LTC, ETH, ZEC, AAVE, GRT, DOGE, ALGO, BTC, AVAX, ATOM, INJ, CRV, 1d, folds A, B, C, D]
