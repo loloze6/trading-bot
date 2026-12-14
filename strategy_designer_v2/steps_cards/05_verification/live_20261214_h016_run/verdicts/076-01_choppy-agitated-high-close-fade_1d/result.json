@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean next-day short excess gain (vs coin mean daily return)",
+    "value": 0.003404288318633953,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 1.282633494119453
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean signed excess gain, top third minus bottom third by |forecast|",
+    "value": 0.0102320276482416,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 606,
+    "cases": 881,
+    "cases per third": 293
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), meeting neither the confirm nor the reject rule.",
+  "reading": "Situation computed from prices as 2*(close-low)/(high-low)-1 > 0 with a short forecast; regime read as regime_trend=='choppy' and regime_agitation=='agitated'; the t is a day-clustered standard error of the weighted mean (weighted deviations summed per UTC day, J/(J-1) correction); thirds are the floor(n/3) cases with the largest and smallest |forecast| (stable sort), compared on unweighted means; a shortfall of the 100-case-day minimum is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.283 (not below 1), 293 cases (30 needed)",
+    "t_in_idea_direction": 1.282633494119453,
+    "cases": 293
+  }
+}
