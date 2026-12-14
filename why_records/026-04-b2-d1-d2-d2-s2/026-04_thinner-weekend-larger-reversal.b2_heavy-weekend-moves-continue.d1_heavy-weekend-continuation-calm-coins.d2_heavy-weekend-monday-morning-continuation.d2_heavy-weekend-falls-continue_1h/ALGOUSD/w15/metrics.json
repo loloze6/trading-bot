@@ -1,0 +1,1328 @@
+{
+  "core": {
+    "net_return_pct": -0.896,
+    "sharpe": -1.805,
+    "max_drawdown_pct": -1.753,
+    "trade_count": 6,
+    "win_rate": 16.67,
+    "avg_trade_net_pnl": -1.567431,
+    "fees_paid": 0.842583,
+    "gross_pnl": -8.562002,
+    "net_pnl": -9.404585,
+    "cost_drag_pct": 9.841,
+    "forecast_return_corr": null,
+    "forecast_return_corr_pvalue": null,
+    "forecast_return_corr_pvalue_block_adjusted": null,
+    "forecast_return_corr_n_eff": null,
+    "forecast_return_corr_all_bars": -0.016277,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.873288,
+    "forecast_return_corr_all_bars_n_eff": 99,
+    "gap_skipped_pairs": 58,
+    "gap_skipped_pct": 2.0337,
+    "avg_trade_duration_bars": 6.67,
+    "sigma_bar_bps": 149.456,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": null,
+    "post_backtest_route": null,
+    "post_backtest_route_rationale": null,
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -71.0224,
+    "post_backtest_cost_check_real": null,
+    "post_backtest_route_real": null,
+    "post_backtest_route_real_rationale": null,
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "trending": {
+      "bar_count": 4,
+      "avg_forecast": -6.805068,
+      "trade_count": 6,
+      "total_net_pnl": -9.404585
+    },
+    "unknown": {
+      "bar_count": 2849,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "minus_15_to_minus_10": {
+      "total_forecasts": 2,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -8.3736,
+      "avg_pnl_per_trade_usd": -4.1868
+    },
+    "minus_10_to_minus_5": {
+      "total_forecasts": 4,
+      "profitable_trades": 1,
+      "success_rate_pct": 25.0,
+      "total_net_pnl_usd": -1.031,
+      "avg_pnl_per_trade_usd": -0.2577
+    }
+  },
+  "dynamic": {
+    "debug_info.components.weekend_fall.last_history_value": {
+      "trending": {
+        "mean": -0.422083,
+        "std": 1.531242
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.weekend_fall.post_pipeline_value": {
+      "trending": {
+        "mean": -6.805068,
+        "std": 4.742164
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.weekend_fall.weight_normalized": {
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.weekend_fall.weighted_contribution": {
+      "trending": {
+        "mean": -6.805068,
+        "std": 4.742164
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "trending": {
+      "forward_return_mean": 0.00325719,
+      "forward_return_std": 0.00860316,
+      "n_bars": 4,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -3.387e-05,
+      "forward_return_std": 0.01491606,
+      "n_bars": 2848,
+      "informative": false
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -3.6154,
+    "sharpe": -1.122,
+    "sortino": -1.4139,
+    "exposure_pct": 1.2618,
+    "turnover": 1.701262,
+    "n_bars_total": 2853,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 5,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 132,
+    "events": [
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-28 03:00:00",
+        "previous_timestamp": "2020-06-28 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-28 06:00:00",
+        "previous_timestamp": "2020-06-28 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-28 08:00:00",
+        "previous_timestamp": "2020-06-28 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-28 16:00:00",
+        "previous_timestamp": "2020-06-28 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-29 06:00:00",
+        "previous_timestamp": "2020-06-29 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 18000.0,
+        "bars_missing": 4,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-29 11:00:00",
+        "previous_timestamp": "2020-06-29 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-30 01:00:00",
+        "previous_timestamp": "2020-06-29 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-30 03:00:00",
+        "previous_timestamp": "2020-06-30 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-30 08:00:00",
+        "previous_timestamp": "2020-06-30 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-30 12:00:00",
+        "previous_timestamp": "2020-06-30 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-06-30 22:00:00",
+        "previous_timestamp": "2020-06-30 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-01 03:00:00",
+        "previous_timestamp": "2020-06-30 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 18000.0,
+        "bars_missing": 4,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-01 06:00:00",
+        "previous_timestamp": "2020-07-01 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-01 11:00:00",
+        "previous_timestamp": "2020-07-01 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-01 21:00:00",
+        "previous_timestamp": "2020-07-01 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-02 01:00:00",
+        "previous_timestamp": "2020-07-01 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-02 05:00:00",
+        "previous_timestamp": "2020-07-02 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-02 07:00:00",
+        "previous_timestamp": "2020-07-02 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-02 12:00:00",
+        "previous_timestamp": "2020-07-02 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-02 14:00:00",
+        "previous_timestamp": "2020-07-02 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-03 00:00:00",
+        "previous_timestamp": "2020-07-02 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-03 05:00:00",
+        "previous_timestamp": "2020-07-03 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 18000.0,
+        "bars_missing": 4,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-03 13:00:00",
+        "previous_timestamp": "2020-07-03 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-04 01:00:00",
+        "previous_timestamp": "2020-07-03 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 21600.0,
+        "bars_missing": 5,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-04 07:00:00",
+        "previous_timestamp": "2020-07-04 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 18000.0,
+        "bars_missing": 4,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-04 09:00:00",
+        "previous_timestamp": "2020-07-04 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-04 11:00:00",
+        "previous_timestamp": "2020-07-04 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-04 22:00:00",
+        "previous_timestamp": "2020-07-04 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-05 05:00:00",
+        "previous_timestamp": "2020-07-05 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-05 11:00:00",
+        "previous_timestamp": "2020-07-05 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-05 13:00:00",
+        "previous_timestamp": "2020-07-05 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-05 15:00:00",
+        "previous_timestamp": "2020-07-05 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-05 20:00:00",
+        "previous_timestamp": "2020-07-05 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-06 01:00:00",
+        "previous_timestamp": "2020-07-05 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-06 11:00:00",
+        "previous_timestamp": "2020-07-06 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-07 04:00:00",
+        "previous_timestamp": "2020-07-07 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-07 08:00:00",
+        "previous_timestamp": "2020-07-07 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-07 11:00:00",
+        "previous_timestamp": "2020-07-07 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-07 23:00:00",
+        "previous_timestamp": "2020-07-07 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-08 02:00:00",
+        "previous_timestamp": "2020-07-08 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-10 04:00:00",
+        "previous_timestamp": "2020-07-10 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-10 12:00:00",
+        "previous_timestamp": "2020-07-10 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-10 14:00:00",
+        "previous_timestamp": "2020-07-10 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-12 09:00:00",
+        "previous_timestamp": "2020-07-12 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-12 12:00:00",
+        "previous_timestamp": "2020-07-12 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-14 03:00:00",
+        "previous_timestamp": "2020-07-14 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-14 22:00:00",
+        "previous_timestamp": "2020-07-14 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-19 07:00:00",
+        "previous_timestamp": "2020-07-19 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-21 06:00:00",
+        "previous_timestamp": "2020-07-21 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-22 14:00:00",
+        "previous_timestamp": "2020-07-22 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-22 16:00:00",
+        "previous_timestamp": "2020-07-22 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-23 21:00:00",
+        "previous_timestamp": "2020-07-23 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-24 09:00:00",
+        "previous_timestamp": "2020-07-24 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-24 11:00:00",
+        "previous_timestamp": "2020-07-24 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-24 20:00:00",
+        "previous_timestamp": "2020-07-24 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-26 21:00:00",
+        "previous_timestamp": "2020-07-26 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-29 17:00:00",
+        "previous_timestamp": "2020-07-29 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-30 13:00:00",
+        "previous_timestamp": "2020-07-30 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-07-31 04:00:00",
+        "previous_timestamp": "2020-07-31 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-01 03:00:00",
+        "previous_timestamp": "2020-08-01 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-01 08:00:00",
+        "previous_timestamp": "2020-08-01 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-01 10:00:00",
+        "previous_timestamp": "2020-08-01 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-01 12:00:00",
+        "previous_timestamp": "2020-08-01 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-01 15:00:00",
+        "previous_timestamp": "2020-08-01 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-01 21:00:00",
+        "previous_timestamp": "2020-08-01 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-02 21:00:00",
+        "previous_timestamp": "2020-08-02 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-02 23:00:00",
+        "previous_timestamp": "2020-08-02 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-03 13:00:00",
+        "previous_timestamp": "2020-08-03 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-04 01:00:00",
+        "previous_timestamp": "2020-08-03 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-04 20:00:00",
+        "previous_timestamp": "2020-08-04 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-05 20:00:00",
+        "previous_timestamp": "2020-08-05 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-06 21:00:00",
+        "previous_timestamp": "2020-08-06 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-09 08:00:00",
+        "previous_timestamp": "2020-08-09 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-08-11 09:00:00",
+        "previous_timestamp": "2020-08-11 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-18 04:00:00",
+        "previous_timestamp": "2020-09-18 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-19 23:00:00",
+        "previous_timestamp": "2020-09-19 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-20 07:00:00",
+        "previous_timestamp": "2020-09-20 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-24 08:00:00",
+        "previous_timestamp": "2020-09-24 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-27 15:00:00",
+        "previous_timestamp": "2020-09-27 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-28 03:00:00",
+        "previous_timestamp": "2020-09-28 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-30 06:00:00",
+        "previous_timestamp": "2020-09-30 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-09-30 11:00:00",
+        "previous_timestamp": "2020-09-30 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-04 12:00:00",
+        "previous_timestamp": "2020-10-04 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-05 12:00:00",
+        "previous_timestamp": "2020-10-05 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-05 23:00:00",
+        "previous_timestamp": "2020-10-05 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-08 00:00:00",
+        "previous_timestamp": "2020-10-07 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-09 06:00:00",
+        "previous_timestamp": "2020-10-09 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-14 12:00:00",
+        "previous_timestamp": "2020-10-14 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-15 09:00:00",
+        "previous_timestamp": "2020-10-15 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-15 19:00:00",
+        "previous_timestamp": "2020-10-15 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-17 08:00:00",
+        "previous_timestamp": "2020-10-17 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-18 03:00:00",
+        "previous_timestamp": "2020-10-18 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-18 08:00:00",
+        "previous_timestamp": "2020-10-18 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-18 12:00:00",
+        "previous_timestamp": "2020-10-18 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-18 15:00:00",
+        "previous_timestamp": "2020-10-18 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-18 20:00:00",
+        "previous_timestamp": "2020-10-18 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-18 23:00:00",
+        "previous_timestamp": "2020-10-18 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-19 05:00:00",
+        "previous_timestamp": "2020-10-19 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-19 10:00:00",
+        "previous_timestamp": "2020-10-19 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-19 21:00:00",
+        "previous_timestamp": "2020-10-19 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-20 04:00:00",
+        "previous_timestamp": "2020-10-20 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-20 11:00:00",
+        "previous_timestamp": "2020-10-20 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-20 22:00:00",
+        "previous_timestamp": "2020-10-20 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-21 11:00:00",
+        "previous_timestamp": "2020-10-21 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-22 08:00:00",
+        "previous_timestamp": "2020-10-22 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-23 06:00:00",
+        "previous_timestamp": "2020-10-23 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-23 21:00:00",
+        "previous_timestamp": "2020-10-23 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-24 00:00:00",
+        "previous_timestamp": "2020-10-23 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-24 02:00:00",
+        "previous_timestamp": "2020-10-24 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-24 07:00:00",
+        "previous_timestamp": "2020-10-24 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-24 14:00:00",
+        "previous_timestamp": "2020-10-24 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-24 19:00:00",
+        "previous_timestamp": "2020-10-24 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 18000.0,
+        "bars_missing": 4,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-25 02:00:00",
+        "previous_timestamp": "2020-10-24 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-25 21:00:00",
+        "previous_timestamp": "2020-10-25 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-26 07:00:00",
+        "previous_timestamp": "2020-10-26 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-27 09:00:00",
+        "previous_timestamp": "2020-10-27 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-28 19:00:00",
+        "previous_timestamp": "2020-10-28 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-29 06:00:00",
+        "previous_timestamp": "2020-10-29 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-31 18:00:00",
+        "previous_timestamp": "2020-10-31 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-10-31 23:00:00",
+        "previous_timestamp": "2020-10-31 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-01 02:00:00",
+        "previous_timestamp": "2020-11-01 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-01 07:00:00",
+        "previous_timestamp": "2020-11-01 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-01 12:00:00",
+        "previous_timestamp": "2020-11-01 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-01 19:00:00",
+        "previous_timestamp": "2020-11-01 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-02 22:00:00",
+        "previous_timestamp": "2020-11-02 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-04 03:00:00",
+        "previous_timestamp": "2020-11-04 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-05 06:00:00",
+        "previous_timestamp": "2020-11-05 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-08 03:00:00",
+        "previous_timestamp": "2020-11-08 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-11 07:00:00",
+        "previous_timestamp": "2020-11-11 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-15 03:00:00",
+        "previous_timestamp": "2020-11-15 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-11-16 08:00:00",
+        "previous_timestamp": "2020-11-16 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ALGOUSD",
+        "timestamp": "2020-12-25 21:00:00",
+        "previous_timestamp": "2020-12-25 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
