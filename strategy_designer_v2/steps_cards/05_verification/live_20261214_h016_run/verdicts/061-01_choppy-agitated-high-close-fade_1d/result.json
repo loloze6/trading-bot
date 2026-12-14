@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of 2-bar excess return on |forecast|",
+    "value": -0.26821961941257455,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": -0.26821961941257455
+    },
+    "threshold": "confirm if t <= -2 (with top third mean excess < 0); reject if t >= +2",
+    "slope": -0.000142701633997532
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return of the top third of |forecast|",
+    "value": 0.0003989589466336012,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 845,
+    "days": 514,
+    "top third cases": 282
+  },
+  "decided_by": "The slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.268 (below 1), 282 cases (30 needed).",
+  "reading": "The situation is a close above the day's low (raw close location > 0, recomputed from prices where not recorded) with a short forecast; 'cases of one day summed' is read as an OLS slope of excess return on |forecast| with standard errors clustered by UTC day (deviations summed per day); the coin's mean 2-bar return is the mean over its non-overlapping grid returns in all windows; the top third is the ceil(n/3) cases with the largest |forecast| (stable sort); the plan's 100-case minimum is read as the number of grid cases and, per the workflow, its failure gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1707,
+    "in_regime": 1707,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.268 (below 1), 282 cases (30 needed)",
+    "t_in_idea_direction": 0.26821961941257455,
+    "cases": 282
+  }
+}

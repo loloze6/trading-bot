@@ -1,70 +1,73 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 0.74 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 2.82 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 061-01_choppy-agitated-high-close-fade | step 2 | 0 | 0.2426 | 0.2426 | candidate |
-| 2 | 132-01_sharp-rally-fades-in-range | step 2 | 0 | 0.2426 | 0.2426 | candidate |
-| 3 | 132-02_heavy-volume-rally-fades-more | step 2 | 0 | 0.2426 | 0.2426 | candidate |
-| 4 | 039-02.d3_choppy-market-high-close-giveback | 7.d | 1 | 0.2857 | 0.1429 | candidate |
-| 5 | 032-02.b1_choppy-agitated-weekly-rise-fades | 7.b | 1 | 0.2306 | 0.1153 | candidate |
-| 6 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
-| 7 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2306 | 0.0769 | candidate |
-| 8 | 056-01_choppy-agitation-depth-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
-| 9 | 056-02_choppy-agitated-slip-continuation | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
-| 10 | 056-03_choppy-agitated-below-top-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
-| 11 | 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues | 7.b | 4 | 0.2306 | 0.0461 | candidate |
-| 12 | 077-03.d1.b1.b1_wide-high-close-next-day-fall | 7.b | 4 | 0.2306 | 0.0461 | candidate |
-| 13 | 061-01.b1.g1_choppy-agitated-close-next-day-fade | 7.g | 2 | 0.1311 | 0.0437 | candidate |
-| 14 | 067-02.b1.g1_choppy-agitated-fall-carries | 7.g | 2 | 0.1311 | 0.0437 | candidate |
-| 15 | 077-01.g1_choppy-agitated-wide-high-close-fade | 7.g | 2 | 0.1311 | 0.0437 | candidate |
-| 16 | 072-01.b1.g2_choppy-agitated-deep-close-fall | 7.g | 2 | 0.1311 | 0.0437 | candidate |
-| 17 | 061-01.b1.b1.b1.d3.b1_persistent-high-closes-fade | 7.b | 5 | 0.2306 | 0.0384 | candidate |
-| 18 | 067-01.b1.g1.b1.d2.b1_agitated-choppy-month-fall-continues | 7.b | 5 | 0.2306 | 0.0384 | candidate |
-| 19 | 067-02.b1.b1.d1.d2.b1_agitated-chop-falls-five-days | 7.b | 5 | 0.2306 | 0.0384 | candidate |
-| 20 | 061-01.b1.b1.b1.d3.b2_quiet-high-close-fades | 7.b | 5 | 0.2306 | 0.0384 | candidate |
-| 21 | 067-02.b1.b1.d1.d2.b2_agitated-chop-falls-ten-days | 7.b | 5 | 0.2306 | 0.0384 | candidate |
-| 22 | 061-01.b1.b1.b1.d1.d2.d1.d3_upper-close-fade-until-giveback | 7.d | 7 | 0.2857 | 0.0357 | candidate |
-| 23 | 061-01.b1.b1.b1.d2.d1.b1_raw-range-location-ten-day-fade | 7.b | 6 | 0.2306 | 0.0329 | candidate |
-| 24 | 061-01.b1.b1.b1.d2.d2.b1_near-high-quiet-day-fade | 7.b | 6 | 0.2306 | 0.0329 | candidate |
-| 25 | 061-01.b1.b1.g1_choppy-agitated-close-height-fade | 7.g | 3 | 0.1311 | 0.0328 | candidate |
-| 26 | 067-01.b1.g1.b1.d1.g1.b1_agitated-chop-slide-five-days | 7.b | 6 | 0.2306 | 0.0329 | candidate |
-| 27 | 067-02.b1.b1.g1_agitated-chop-downside-stretch-carries | 7.g | 3 | 0.1311 | 0.0328 | candidate |
-| 28 | 067-02.b2.b2.g1_choppy-agitated-month-fall | 7.g | 3 | 0.1311 | 0.0328 | candidate |
-| 29 | 074-01.b1.g1_choppy-agitated-stretch-keeps-falling | 7.g | 3 | 0.1311 | 0.0328 | candidate |
-| 30 | 061-01.b1.b1.b1.d2.d1.b2_smallest-gain-high-close-fade | 7.b | 6 | 0.2306 | 0.0329 | candidate |
-| 31 | 061-01.b1.b1.g2_high-close-without-gain-fades | 7.g | 3 | 0.1311 | 0.0328 | candidate |
-| 32 | 061-01.b1.b1.b1.d1.d1.d1.d3.d1_high-close-fades-deeper-falls | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 33 | 061-01.b1.b1.b1.d1.d1.d3.d1.d1_high-close-fade-held-five-days | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 34 | 061-01.b1.b1.b1.d1.d1.d3.d2.d1_deep-dip-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 35 | 061-01.b1.b1.b1.d1.d2.d1.d2.d1_upper-close-fade-held-ten-days | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 36 | 061-01.b1.b1.b1.d1.d1.d1.d3.d2_high-close-after-drop-fades | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 37 | 061-01.b1.b1.b1.d1.d1.d3.d1.d2_deep-fall-high-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 38 | 061-01.b1.b1.b1.d1.d1.d3.d2.d2_own-agitation-graded-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 39 | 061-01.b1.b1.b1.d1.d2.d1.d2.d2_down-day-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 40 | 061-01.b1.b1.b1.d1.d1.d1.d3.d3_high-close-fades-over-ten-days | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 41 | 061-01.b1.b1.b1.d1.d1.d3.d2.d3_confirmed-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 42 | 061-01.b1.b1.b1.d1.d2.d1.d2.d3_swing-scaled-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
-| 43 | 061-01.b1.b1.b1.d1.d1.d2.b1_post-drop-high-close-graded-fade | 7.b | 7 | 0.2306 | 0.0288 | candidate |
-| 44 | 061-01.b1.b1.b1.d2.d3.d2.b1_quiet-high-close-fades | 7.b | 7 | 0.2306 | 0.0288 | candidate |
-| 45 | 061-01.b1.b1.b1.d1.d1.d2.b2_post-drop-high-close-five-day-fade | 7.b | 7 | 0.2306 | 0.0288 | candidate |
-| 46 | 077-03.d1.b1.g1_choppy-agitated-high-close-fade | 7.g | 4 | 0.1311 | 0.0262 | candidate |
-| 47 | 061-01.b1.b1.b1.d1.d1.d1.d2.b1_upper-close-five-day-fade | 7.b | 8 | 0.2306 | 0.0256 | candidate |
-| 48 | 061-01.b1.b1.b1.d1.d2.d1.d1.b1_high-pinned-close-after-fall | 7.b | 8 | 0.2306 | 0.0256 | candidate |
-| 49 | 061-01.b1.b1.b1.d1.d1.d1.d2.b2_pinned-close-five-day-fade | 7.b | 8 | 0.2306 | 0.0256 | candidate |
-| 50 | 078-01_choppy-agitated-wide-rally-fade | 7.g discovery | 6 | 0.1591 | 0.0227 | candidate |
-| 51 | 067-02.b1.b1.d1.d1.g1_choppy-agitated-month-fall-continues | 7.g | 5 | 0.1311 | 0.0218 | candidate |
-| 52 | 076-01.b1.b1.b1.g1_choppy-agitated-wide-close-fade | 7.g | 5 | 0.1311 | 0.0218 | candidate |
-| 53 | 061-01.b1.b1.b1.d2.d3.g1_choppy-agitated-close-height-fade | 7.g | 6 | 0.1311 | 0.0187 | candidate |
-| 54 | 067-01.b1.g1.b1.d1.g2.g2_choppy-agitated-slide-continues | 7.g | 6 | 0.1311 | 0.0187 | candidate |
-| 55 | 061-01.b1.b1.b1.d2.d3.d2.g1_choppy-agitated-high-close-fade | 7.g | 7 | 0.1311 | 0.0164 | candidate |
-| 56 | 058-02.b1.b2.b1.b2.b1.b1.g2_choppy-agitated-low-continuation | 7.g | 7 | 0.1311 | 0.0164 | candidate |
-| 57 | 061-01.b1.b1.b1.d1.d2.d1.g2_choppy-agitated-two-day-fade | 7.g | 7 | 0.1311 | 0.0164 | candidate |
-| 58 | 061-01.b1.b1.b1.d1.d1.d1.d3.g1_choppy-agitated-high-close-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
-| 59 | 061-01.b1.b1.b1.d1.d1.d3.d2.g1_close-near-high-five-day-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
-| 60 | 061-01.b1.b1.b1.d1.d2.d1.d1.g1_choppy-agitated-close-height-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
-| 61 | 061-01.b1.b1.b1.d1.d1.d3.d2.g2_widening-swing-upper-close-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
-| 62 | 061-01.b1.b1.b1.d1.d2.d1.d2.g2_choppy-agitated-bounce-two-day-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
+| 1 | 132-01_sharp-rally-fades-in-range | step 2 | 0 | 0.2409 | 0.2409 | candidate |
+| 2 | 132-02_heavy-volume-rally-fades-more | step 2 | 0 | 0.2409 | 0.2409 | candidate |
+| 3 | 039-02.d3_choppy-market-high-close-giveback | 7.d | 1 | 0.2857 | 0.1429 | candidate |
+| 4 | 032-02.b1_choppy-agitated-weekly-rise-fades | 7.b | 1 | 0.2306 | 0.1153 | candidate |
+| 5 | 076-01_choppy-agitated-high-close-fade | 7.g discovery | 1 | 0.1591 | 0.0795 | candidate |
+| 6 | 037-01.b1.b1_agitated-chop-falls-continue | 7.b | 2 | 0.2306 | 0.0769 | candidate |
+| 7 | 056-01_choppy-agitation-depth-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
+| 8 | 056-02_choppy-agitated-slip-continuation | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
+| 9 | 056-03_choppy-agitated-below-top-fall | 7.g discovery | 2 | 0.1591 | 0.053 | candidate |
+| 10 | 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues | 7.b | 4 | 0.2306 | 0.0461 | candidate |
+| 11 | 077-03.d1.b1.b1_wide-high-close-next-day-fall | 7.b | 4 | 0.2306 | 0.0461 | candidate |
+| 12 | 061-01.b1.g1_choppy-agitated-close-next-day-fade | 7.g | 2 | 0.1311 | 0.0437 | candidate |
+| 13 | 067-02.b1.g1_choppy-agitated-fall-carries | 7.g | 2 | 0.1311 | 0.0437 | candidate |
+| 14 | 077-01.g1_choppy-agitated-wide-high-close-fade | 7.g | 2 | 0.1311 | 0.0437 | candidate |
+| 15 | 072-01.b1.g2_choppy-agitated-deep-close-fall | 7.g | 2 | 0.1311 | 0.0437 | candidate |
+| 16 | 061-01.b1.b1.b1.d3.b1_persistent-high-closes-fade | 7.b | 5 | 0.2306 | 0.0384 | candidate |
+| 17 | 067-01.b1.g1.b1.d2.b1_agitated-choppy-month-fall-continues | 7.b | 5 | 0.2306 | 0.0384 | candidate |
+| 18 | 067-02.b1.b1.d1.d2.b1_agitated-chop-falls-five-days | 7.b | 5 | 0.2306 | 0.0384 | candidate |
+| 19 | 061-01.b1.b1.b1.d3.b2_quiet-high-close-fades | 7.b | 5 | 0.2306 | 0.0384 | candidate |
+| 20 | 067-02.b1.b1.d1.d2.b2_agitated-chop-falls-ten-days | 7.b | 5 | 0.2306 | 0.0384 | candidate |
+| 21 | 061-01.b1.b1.b1.d1.d2.d1.d3_upper-close-fade-until-giveback | 7.d | 7 | 0.2857 | 0.0357 | candidate |
+| 22 | 061-01.b1.b1.b1.d2.d1.b1_raw-range-location-ten-day-fade | 7.b | 6 | 0.2306 | 0.0329 | candidate |
+| 23 | 061-01.b1.b1.b1.d2.d2.b1_near-high-quiet-day-fade | 7.b | 6 | 0.2306 | 0.0329 | candidate |
+| 24 | 061-01.b1.b1.g1_choppy-agitated-close-height-fade | 7.g | 3 | 0.1311 | 0.0328 | candidate |
+| 25 | 067-01.b1.g1.b1.d1.g1.b1_agitated-chop-slide-five-days | 7.b | 6 | 0.2306 | 0.0329 | candidate |
+| 26 | 067-02.b1.b1.g1_agitated-chop-downside-stretch-carries | 7.g | 3 | 0.1311 | 0.0328 | candidate |
+| 27 | 067-02.b2.b2.g1_choppy-agitated-month-fall | 7.g | 3 | 0.1311 | 0.0328 | candidate |
+| 28 | 074-01.b1.g1_choppy-agitated-stretch-keeps-falling | 7.g | 3 | 0.1311 | 0.0328 | candidate |
+| 29 | 061-01.b1.b1.b1.d2.d1.b2_smallest-gain-high-close-fade | 7.b | 6 | 0.2306 | 0.0329 | candidate |
+| 30 | 061-01.b1.b1.g2_high-close-without-gain-fades | 7.g | 3 | 0.1311 | 0.0328 | candidate |
+| 31 | 061-01.b1.b1.b1.d1.d1.d1.d3.d1_high-close-fades-deeper-falls | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 32 | 061-01.b1.b1.b1.d1.d1.d3.d1.d1_high-close-fade-held-five-days | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 33 | 061-01.b1.b1.b1.d1.d1.d3.d2.d1_deep-dip-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 34 | 061-01.b1.b1.b1.d1.d2.d1.d2.d1_upper-close-fade-held-ten-days | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 35 | 061-01.b1.b1.b1.d1.d1.d1.d3.d2_high-close-after-drop-fades | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 36 | 061-01.b1.b1.b1.d1.d1.d3.d1.d2_deep-fall-high-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 37 | 061-01.b1.b1.b1.d1.d1.d3.d2.d2_own-agitation-graded-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 38 | 061-01.b1.b1.b1.d1.d2.d1.d2.d2_down-day-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 39 | 061-01.b1.b1.b1.d1.d1.d1.d3.d3_high-close-fades-over-ten-days | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 40 | 061-01.b1.b1.b1.d1.d1.d3.d2.d3_confirmed-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 41 | 061-01.b1.b1.b1.d1.d2.d1.d2.d3_swing-scaled-upper-close-fade | 7.d | 8 | 0.2857 | 0.0317 | candidate |
+| 42 | 061-01.c1_high-close-fades-next-day | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 43 | 061-01.c2_wide-high-close-day-fades | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 44 | 061-01.c3_up-day-high-close-reverses | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 45 | 061-01.b1.b1.b1.d1.d1.d2.b1_post-drop-high-close-graded-fade | 7.b | 7 | 0.2306 | 0.0288 | candidate |
+| 46 | 061-01.b1.b1.b1.d2.d3.d2.b1_quiet-high-close-fades | 7.b | 7 | 0.2306 | 0.0288 | candidate |
+| 47 | 061-01.b1.b1.b1.d1.d1.d2.b2_post-drop-high-close-five-day-fade | 7.b | 7 | 0.2306 | 0.0288 | candidate |
+| 48 | 077-03.d1.b1.g1_choppy-agitated-high-close-fade | 7.g | 4 | 0.1311 | 0.0262 | candidate |
+| 49 | 061-01.b1.b1.b1.d1.d1.d1.d2.b1_upper-close-five-day-fade | 7.b | 8 | 0.2306 | 0.0256 | candidate |
+| 50 | 061-01.b1.b1.b1.d1.d2.d1.d1.b1_high-pinned-close-after-fall | 7.b | 8 | 0.2306 | 0.0256 | candidate |
+| 51 | 061-01.b1.b1.b1.d1.d1.d1.d2.b2_pinned-close-five-day-fade | 7.b | 8 | 0.2306 | 0.0256 | candidate |
+| 52 | 078-01_choppy-agitated-wide-rally-fade | 7.g discovery | 6 | 0.1591 | 0.0227 | candidate |
+| 53 | 067-02.b1.b1.d1.d1.g1_choppy-agitated-month-fall-continues | 7.g | 5 | 0.1311 | 0.0218 | candidate |
+| 54 | 076-01.b1.b1.b1.g1_choppy-agitated-wide-close-fade | 7.g | 5 | 0.1311 | 0.0218 | candidate |
+| 55 | 061-01.b1.b1.b1.d2.d3.g1_choppy-agitated-close-height-fade | 7.g | 6 | 0.1311 | 0.0187 | candidate |
+| 56 | 067-01.b1.g1.b1.d1.g2.g2_choppy-agitated-slide-continues | 7.g | 6 | 0.1311 | 0.0187 | candidate |
+| 57 | 061-01.b1.b1.b1.d2.d3.d2.g1_choppy-agitated-high-close-fade | 7.g | 7 | 0.1311 | 0.0164 | candidate |
+| 58 | 058-02.b1.b2.b1.b2.b1.b1.g2_choppy-agitated-low-continuation | 7.g | 7 | 0.1311 | 0.0164 | candidate |
+| 59 | 061-01.b1.b1.b1.d1.d2.d1.g2_choppy-agitated-two-day-fade | 7.g | 7 | 0.1311 | 0.0164 | candidate |
+| 60 | 061-01.b1.b1.b1.d1.d1.d1.d3.g1_choppy-agitated-high-close-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
+| 61 | 061-01.b1.b1.b1.d1.d1.d3.d2.g1_close-near-high-five-day-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
+| 62 | 061-01.b1.b1.b1.d1.d2.d1.d1.g1_choppy-agitated-close-height-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
+| 63 | 061-01.b1.b1.b1.d1.d1.d3.d2.g2_widening-swing-upper-close-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
+| 64 | 061-01.b1.b1.b1.d1.d2.d1.d2.g2_choppy-agitated-bounce-two-day-fade | 7.g | 8 | 0.1311 | 0.0146 | candidate |
+| - | 061-01_choppy-agitated-high-close-fade | step 2 | 0 | 0.2409 | 0.2409 | tested: step 5 no effect (-0.27); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 061-01.b1.b1.b1.d1.d1.g1_agitated-chop-high-close-five-day-fade | 7.g | 6 | 0.1311 | 0.0187 | duplicate of 061-01.b1.b1.g1_choppy-agitated-close-height-fade |
 | - | 061-01.b1.b1.b1.d2.d3.d1_high-close-fade-held-longer | 7.d | 6 | 0.2857 | 0.0408 | duplicate of 061-01.b1.b1.b1.d2.d1.b2_smallest-gain-high-close-fade |
