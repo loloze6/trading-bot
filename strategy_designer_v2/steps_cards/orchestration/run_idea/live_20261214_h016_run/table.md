@@ -25,21 +25,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback | plan | confirmed (+2.20) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 0.71 | 11.3 |
 | 039-02.d3.b1.b1.b1.g1_pinned-high-close-giveback | 039-02.d3.b1.b1.b1_high-close-giveback-more-coins | plan | inconclusive (-1.02) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 039-02.d3.b1.b1.b1.g1.b1_pinned-high-giveback-more-coins | 0.56 | 11.5 |
 | 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues | 067-02.b1.b1.g1_choppy-agitated-month-weakness-falls | plan | inconclusive (+1.07) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.b: 067-02.b1.b1.g1.b1.b1_losing-month-failed-bounce; 7.g: no ideas: In choppy agitated markets, the only pattern that stands out (F1, F2) is that a rising month keeps rising, which is a long bet outside this research's short side. Every short-side angle I looked at, including the depth of a falling month, stayed within chance (F3 to F5, t under 1 over 28 to 118 days). | 1.09 | 12.2 |
+| 077-03.d1.b1.b1_wide-high-close-next-day-fall | 077-03.d1.b1_widest-low-close-next-day-rebound | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 077-03.d1.b1.b1.b1_wide-high-close-fade-more-coins; 7.g: 077-03.d1.b1.b1.g1_swing-scaled-up-day-fade | 1.12 | 12.3 |
 
 ## Consumption
-21 ideas, 23.71 USD, 253.9 minutes in all.
+22 ideas, 24.83 USD, 266.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.54 | 9.2 |
-| step4_backtest | 0.00 | 195.8 |
-| step5_verdict | 4.27 | 13.7 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 4.64 | 9.5 |
+| step4_backtest | 0.00 | 205.0 |
+| step5_verdict | 4.48 | 14.4 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.44 | 14.4 |
+| step7_7.g | 6.84 | 15.3 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.d | 0.00 | 0.2 |
-| step7_7.b | 5.76 | 13.3 |
+| step7_7.b | 6.17 | 14.4 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 2.70 | 5.6 |
 | similarity_check | 0.00 | 0.1 |

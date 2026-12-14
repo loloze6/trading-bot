@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move in the short direction over 1 bar (fraction)",
+    "value": 0.0043249821947838624,
+    "statistic": {
+      "name": "t with cases of one day summed",
+      "value": 1.5107979547905428
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of most-negative-forecast third minus least-negative third > 0",
+    "value": 0.0006990466831199227,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 370,
+    "cases": 513
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "Cases are short bets (forecast magnitude rising >= 2 points from its lowest short level since the last bet) on bars with regime_trend 'choppy' and regime_agitation 'agitated'; the t is cluster-by-day; the thirds use floor(n/3) cases each sorted by forecast; and a shortfall of the plan's 30 case-days is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.511 (not below 1), 370 cases (30 needed)",
+    "t_in_idea_direction": 1.5107979547905428,
+    "cases": 370
+  }
+}

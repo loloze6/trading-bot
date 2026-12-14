@@ -12,6 +12,7 @@
 067-02.b1.b1.g1.b1_agitated-chop-monthly-fall-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 076-01.b1_high-close-fade-all-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 076-01_choppy-agitated-high-close-fade_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+077-03.d1.b1.b1_wide-high-close-next-day-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 132-01.b1_sharp-rally-fade-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 132-01.b2.b1_covering-fade-wider-coin-set_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 132-01.b2_heavy-volume-rally-fades-five-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
