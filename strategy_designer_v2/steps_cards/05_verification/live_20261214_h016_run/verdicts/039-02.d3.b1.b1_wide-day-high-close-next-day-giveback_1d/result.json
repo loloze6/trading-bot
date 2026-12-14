@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of mean of (-forecast/10) x (coin mean daily return - next-day return), cases summed per day",
+    "value": 0.004753699133012513,
+    "statistic": {
+      "name": "t of the mean (daily sums)",
+      "value": 1.231062312276691
+    },
+    "threshold": "t >= 2 confirms (with the check passing); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, larger |forecast| half minus smaller half",
+    "value": -0.006045316026794785,
+    "passed": true
+  },
+  "counts": {
+    "bars with a forecast below 0": 884,
+    "cases with a next-day return": 881,
+    "days": 606
+  },
+  "decided_by": "The main measure's t is between -2 and 2.",
+  "reading": "Situation = raw close-minus-mid-range in percent of close > 0 with forecast < 0; the 100-bar minimum counts every forecast-below-0 bar across coins and windows (the measures use those with a next bar in the same window); cases are grouped by UTC day of the bar's timestamp; the larger half is |forecast| above the median, the smaller half at or below it.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 884,
+    "in_regime": 884,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.231 (not below 1), 881 cases (30 needed)",
+    "t_in_idea_direction": 1.231062312276691,
+    "cases": 881
+  }
+}

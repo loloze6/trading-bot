@@ -1,4 +1,5 @@
 037-01.b1.b1_agitated-chop-falls-continue_1d: no ideas: Across 11 measures (the fall in swing units over 1, 3, 5 and 10 days, the 20- and 60-day range position, the close within the day's range, the upper shadow, the volume surge, the volatility ratio, and the distance to the 20-day high), 3 horizons, the years, the weekdays and the book's trades, no pattern in choppy agitated markets supports a short position beyond chance. The few slopes with a t near 2 point to rises, rest on 34 to 95 cases, and are about what 33 tests would produce by chance.
+039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d: 2 ideas (2 explorations)
 039-02.d3.b1_choppy-high-close-giveback-more-coins_1d: 2 ideas (2 explorations)
 076-01.b1_high-close-fade-all-coins_1d: 2 ideas (2 explorations)
 076-01_choppy-agitated-high-close-fade_1d: no ideas: Across about fifteen angles on 600 choppy agitated coin-days, no short-side pattern stands out from chance (best t about 1.8, on the extreme high close, which only restates the tested idea's inconclusive effect), and the one clear effect, the low-close rebound, is a long bet the map already holds.
