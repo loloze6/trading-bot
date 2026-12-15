@@ -1,0 +1,1241 @@
+{
+ "info": {
+  "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+  "strategies": 15,
+  "coins": [
+   "AAVE",
+   "ADA",
+   "ALGO",
+   "ATOM",
+   "AVAX",
+   "BCH",
+   "BTC",
+   "CRV",
+   "DOGE",
+   "DOT",
+   "ETH",
+   "FIL",
+   "GRT",
+   "INJ",
+   "LDO",
+   "LTC",
+   "NEAR",
+   "TRX",
+   "XRP"
+  ],
+  "correlation_factor": 1.5633,
+  "days": 2174,
+  "rows": 190248,
+  "left_out": {}
+ },
+ "elements": {
+  "030-03.b1.b2.d1": {
+   "components": {
+    "loc_low": {
+     "class": "CloseLocationInRangeComponent",
+     "params": {
+      "reference": "high"
+     },
+     "weight": 1.0,
+     "acts in": "mean_reversion"
+    }
+   },
+   "holding_bars": 1,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b2_heavy-low-close-next-day-rebound.d1_heavy-volume-bottom-close-rebound_1d"
+  },
+  "092-01.e1.e1.e1": {
+   "components": {
+    "run_len": {
+     "class": "PriorDownRunOnUpCloseComponent",
+     "params": {
+      "max_bars": 30,
+      "form": "count",
+      "side": "up"
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    }
+   },
+   "holding_bars": 18,
+   "bar": "4h",
+   "sizing": "vol_target",
+   "id": "092-01.e1.e1.e1_long-run-pause-continues_4h"
+  },
+  "031-01.g1.g1.g1.g3": {
+   "components": {
+    "fall": {
+     "class": "VolatilityScaledReturnComponent",
+     "params": {
+      "period": 1,
+      "vol_period": 20
+     },
+     "weight": 1.0,
+     "acts in": "mean_reversion"
+    }
+   },
+   "holding_bars": 1,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d"
+  },
+  "031-01.g1.g1.g2.g1.d1": {
+   "components": {
+    "rise14": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 14
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    }
+   },
+   "holding_bars": 2,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d"
+  },
+  "031-01.g1": {
+   "components": {
+    "week_ret": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 5
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    }
+   },
+   "holding_bars": 1,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "031-01.g1_weekly-gains-carry-into-saturday_1d"
+  },
+  "032-01.b1.b1.e2.d1.d1.d2": {
+   "components": {
+    "scaled_move": {
+     "class": "RecentToPriorVolatilityWeightedReturnComponent",
+     "params": {
+      "period": 7,
+      "vol_period": 90,
+      "base_period": 30,
+      "base_lag": 0,
+      "return_scale": "base_std"
+     },
+     "weight": 1.0,
+     "acts in": "mean_reversion"
+    }
+   },
+   "holding_bars": 7,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-lean_1d"
+  },
+  "074-01.b1.d2": {
+   "components": {
+    "run_depth": {
+     "class": "PriorDownRunLossOnUpCloseComponent",
+     "params": {
+      "max_bars": 30,
+      "base": "std",
+      "window": 30,
+      "exclude_current": 1
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    },
+    "ret20": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 20,
+      "scaling_factor": 1.0
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    }
+   },
+   "holding_bars": 1,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "074-01.b1.d2_run-break-fade-steep-slide_1d"
+  },
+  "001-01.a1.c1": {
+   "components": {
+    "rsi_mom": {
+     "class": "RSIPullbackComponent",
+     "params": {
+      "period": 14,
+      "long_only": false
+     },
+     "weight": 1.0,
+     "acts in": "every market"
+    }
+   },
+   "holding_bars": null,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d"
+  },
+  "018-05.b1": {
+   "components": {
+    "plunge": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 24
+     },
+     "weight": 1.0,
+     "acts in": "mean_reversion"
+    },
+    "rise30_rec": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 720
+     },
+     "weight": 0.0,
+     "acts in": "mean_reversion"
+    }
+   },
+   "holding_bars": 72,
+   "bar": "1h",
+   "sizing": "vol_target",
+   "id": "018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h"
+  },
+  "067-02.b1.b1.d3": {
+   "components": {
+    "month_move": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 30,
+      "scaling_factor": 1.0
+     },
+     "weight": 1.0,
+     "acts in": "unknown"
+    }
+   },
+   "holding_bars": 7,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d"
+  },
+  "077-01.b1": {
+   "components": {
+    "width_vs_swing": {
+     "class": "RangeInReturnStdComponent",
+     "params": {
+      "vol_period": 30
+     },
+     "weight": 1.0,
+     "acts in": "unknown"
+    }
+   },
+   "holding_bars": 1,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "077-01.b1_choppy-agitated-width-graded-rebound_1d"
+  },
+  "011-01.b2.b1.d1": {
+   "components": {
+    "weekend_move": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 1
+     },
+     "weight": 1.0,
+     "acts in": "mean_reversion"
+    }
+   },
+   "holding_bars": 2,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways.d1_weekend-reversal-in-rising-volatility_1d"
+  },
+  "011-01.b2.b2.b1.d3.b1": {
+   "components": {
+    "wkend_fall": {
+     "class": "VolatilityScaledReturnComponent",
+     "params": {
+      "period": 1,
+      "vol_period": 20,
+      "lag": 0,
+      "vol_lookback": 365
+     },
+     "weight": 1.0,
+     "acts in": "mean_reversion"
+    }
+   },
+   "holding_bars": 3,
+   "bar": "1d",
+   "sizing": "vol_target",
+   "id": "011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d3_large-weekend-fall-rebound.b1_turbulent-weekend-fall-rebound_1d"
+  },
+  "026-03.d3.d1.d1": {
+   "components": {
+    "sat": {
+     "class": "VolatilityScaledReturnComponent",
+     "params": {
+      "period": 24,
+      "vol_period": 720,
+      "lag": 24,
+      "vol_lookback": 1
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    },
+    "week": {
+     "class": "PriceEvolutionComponent",
+     "params": {
+      "period": 168
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    }
+   },
+   "holding_bars": 48,
+   "bar": "1h",
+   "sizing": "vol_target",
+   "id": "026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h"
+  },
+  "026-04.b2.d1.d2.d2": {
+   "components": {
+    "weekend_fall": {
+     "class": "RecentToPriorVolumeScaledReturnComponent",
+     "params": {
+      "period": 48,
+      "window": 720,
+      "base_period": 120
+     },
+     "weight": 1.0,
+     "acts in": "trending"
+    }
+   },
+   "holding_bars": 12,
+   "bar": "1h",
+   "sizing": "vol_target",
+   "id": "026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h"
+  }
+ },
+ "chain": [
+  {
+   "why": "Why does the portfolio lose money?",
+   "because": "it is long when the market falls hard or falls: the side loses 330.9 points on those 668 days (all terms -301.0); on its 974 losing days it loses 462.6 points: side -404.9, coins chosen -45.8, costs and within-day -11.9; in the falls that set the size, 66.3 points: side -72.3, coins chosen +8.1, costs and within-day -2.1",
+   "term": "side",
+   "groups": "market",
+   "measures": {
+    "losing days": {
+     "points": -462.61,
+     "side": -404.85,
+     "coins chosen": -45.81,
+     "costs and within-day": -11.95
+    },
+    "the falls that set the size": {
+     "points": -66.35,
+     "side": -72.33,
+     "coins chosen": 8.07,
+     "costs and within-day": -2.08
+    },
+    "by what happened": {
+     "by": "market",
+     "by_market": [
+      {
+       "market": "fell hard",
+       "days": 263,
+       "points": -210.4,
+       "side": -218.31,
+       "coins chosen": 16.15,
+       "costs and within-day": -8.24,
+       "net exposure per day": 0.1086,
+       "market move per day %": -7.8
+      },
+      {
+       "market": "fell",
+       "days": 405,
+       "points": -90.59,
+       "side": -112.54,
+       "coins chosen": 19.26,
+       "costs and within-day": 2.69,
+       "net exposure per day": 0.1266,
+       "market move per day %": -2.36
+      },
+      {
+       "market": "flat",
+       "days": 627,
+       "points": 23.78,
+       "side": 3.22,
+       "coins chosen": 22.64,
+       "costs and within-day": -2.07,
+       "net exposure per day": 0.1587,
+       "market move per day %": 0.02
+      },
+      {
+       "market": "rose",
+       "days": 562,
+       "points": 204.06,
+       "side": 213.9,
+       "coins chosen": -6.5,
+       "costs and within-day": -3.34,
+       "net exposure per day": 0.1585,
+       "market move per day %": 2.48
+      },
+      {
+       "market": "rose hard",
+       "days": 317,
+       "points": 382.04,
+       "side": 397.15,
+       "coins chosen": -11.67,
+       "costs and within-day": -3.43,
+       "net exposure per day": 0.1604,
+       "market move per day %": 8.01
+      }
+     ],
+     "total": {
+      "days": 2174,
+      "points": 308.89,
+      "side": 283.42,
+      "coins chosen": 39.86,
+      "costs and within-day": -14.39,
+      "net exposure per day": 0.1469
+     },
+     "costly": [
+      "fell hard",
+      "fell"
+     ],
+     "opposite": [
+      "rose hard",
+      "rose"
+     ]
+    },
+    "by what happened, in the falls that set the size": {
+     "by": "market",
+     "by_market": [
+      {
+       "market": "fell hard",
+       "days": 33,
+       "points": -67.02,
+       "side": -74.14,
+       "coins chosen": 9.15,
+       "costs and within-day": -2.03,
+       "net exposure per day": 0.2482,
+       "market move per day %": -8.21
+      },
+      {
+       "market": "fell",
+       "days": 50,
+       "points": -8.15,
+       "side": -8.59,
+       "coins chosen": 0.0,
+       "costs and within-day": 0.43,
+       "net exposure per day": 0.0774,
+       "market move per day %": -2.32
+      },
+      {
+       "market": "flat",
+       "days": 42,
+       "points": 1.27,
+       "side": 1.25,
+       "coins chosen": 0.08,
+       "costs and within-day": -0.06,
+       "net exposure per day": 0.0578,
+       "market move per day %": 0.04
+      },
+      {
+       "market": "rose",
+       "days": 58,
+       "points": 9.03,
+       "side": 11.61,
+       "coins chosen": -2.35,
+       "costs and within-day": -0.23,
+       "net exposure per day": 0.0765,
+       "market move per day %": 2.62
+      },
+      {
+       "market": "rose hard",
+       "days": 11,
+       "points": -1.48,
+       "side": -2.47,
+       "coins chosen": 1.19,
+       "costs and within-day": -0.19,
+       "net exposure per day": -0.0277,
+       "market move per day %": 6.58
+      }
+     ],
+     "total": {
+      "days": 194,
+      "points": -66.35,
+      "side": -72.33,
+      "coins chosen": 8.07,
+      "costs and within-day": -2.08,
+      "net exposure per day": 0.096
+     },
+     "costly": [
+      "fell hard",
+      "fell",
+      "rose hard"
+     ],
+     "opposite": [
+      "rose"
+     ]
+    }
+   }
+  },
+  {
+   "why": "Why is it long when the market falls hard or falls?",
+   "because": "its strategies keep 75% of their long exposure before those moves (net exposure 0.120 against 0.159 before the opposite moves); the strategies carrying more than half of the loss there: 018-05.b1 (plunge in uptrend rebounds), 106.6 points, holds less before them but keeps 0.87 (t -2.3) [by half: 2016-2018: keeps 0.82, t -2.1; 2019-2021: keeps 0.91, t -1.3]; 001-01.a1.c1 (high rsi trend continuation), 96.2 points, holds less before them but keeps 0.87 (t -2.3) [by half: 2016-2018: keeps 0.74, t -3.1; 2019-2021: keeps 1.01, t +0.2]",
+   "measures": [
+    {
+     "strategy": "018-05.b1",
+     "points": 54.24,
+     "points in the costly moves": -106.61,
+     "position before the costly moves": 0.2038,
+     "position before the opposite moves": 0.2333,
+     "ratio": 0.87,
+     "t": -2.3,
+     "by half": {
+      "2016-2018": {
+       "ratio": 0.82,
+       "t": -2.1,
+       "points in the costly moves": -40.47
+      },
+      "2019-2021": {
+       "ratio": 0.91,
+       "t": -1.3,
+       "points in the costly moves": -66.14
+      }
+     }
+    },
+    {
+     "strategy": "001-01.a1.c1",
+     "points": 69.41,
+     "points in the costly moves": -96.15,
+     "position before the costly moves": 0.2304,
+     "position before the opposite moves": 0.2658,
+     "ratio": 0.87,
+     "t": -2.3,
+     "by half": {
+      "2016-2018": {
+       "ratio": 0.74,
+       "t": -3.1,
+       "points in the costly moves": -41.68
+      },
+      "2019-2021": {
+       "ratio": 1.01,
+       "t": 0.2,
+       "points in the costly moves": -54.47
+      }
+     }
+    },
+    {
+     "strategy": "092-01.e1.e1.e1",
+     "points": 27.28,
+     "points in the costly moves": -52.84,
+     "position before the costly moves": 0.1113,
+     "position before the opposite moves": 0.1136,
+     "ratio": 0.98,
+     "t": -0.3
+    },
+    {
+     "strategy": "031-01.g1.g1.g2.g1.d1",
+     "points": 26.03,
+     "points in the costly moves": -24.78,
+     "position before the costly moves": 0.0554,
+     "position before the opposite moves": 0.0716,
+     "ratio": 0.77,
+     "t": -1.8
+    },
+    {
+     "strategy": "031-01.g1.g1.g1.g3",
+     "points": 12.06,
+     "points in the costly moves": -19.4,
+     "position before the costly moves": 0.0208,
+     "position before the opposite moves": 0.0314,
+     "ratio": 0.66,
+     "t": -2.5
+    },
+    {
+     "strategy": "030-03.b1.b2.d1",
+     "points": 11.26,
+     "points in the costly moves": -12.28,
+     "position before the costly moves": 0.0165,
+     "position before the opposite moves": 0.0304,
+     "ratio": 0.54,
+     "t": -3.4
+    },
+    {
+     "strategy": "031-01.g1",
+     "points": 10.04,
+     "points in the costly moves": -10.99,
+     "position before the costly moves": 0.0228,
+     "position before the opposite moves": 0.0363,
+     "ratio": 0.63,
+     "t": -2.2
+    },
+    {
+     "strategy": "011-01.b2.b2.b1.d3.b1",
+     "points": 9.35,
+     "points in the costly moves": -8.11,
+     "position before the costly moves": 0.0276,
+     "position before the opposite moves": 0.0378,
+     "ratio": 0.73,
+     "t": -1.6
+    },
+    {
+     "strategy": "067-02.b1.b1.d3",
+     "points": 3.87,
+     "points in the costly moves": -7.98,
+     "position before the costly moves": 0.0188,
+     "position before the opposite moves": 0.0245,
+     "ratio": 0.77,
+     "t": -0.9
+    },
+    {
+     "strategy": "077-01.b1",
+     "points": 6.92,
+     "points in the costly moves": -3.73,
+     "position before the costly moves": 0.0032,
+     "position before the opposite moves": 0.0077,
+     "ratio": 0.42,
+     "t": -2.5
+    },
+    {
+     "strategy": "026-03.d3.d1.d1",
+     "points": 9.76,
+     "points in the costly moves": 0.39,
+     "position before the costly moves": 0.012,
+     "position before the opposite moves": 0.0177,
+     "ratio": 0.68,
+     "t": -0.8
+    },
+    {
+     "strategy": "026-04.b2.d1.d2.d2",
+     "points": 1.58,
+     "points in the costly moves": 2.81,
+     "position before the costly moves": -0.005,
+     "position before the opposite moves": -0.0051,
+     "ratio": 0.98,
+     "t": 0.1
+    },
+    {
+     "strategy": "011-01.b2.b1.d1",
+     "points": 5.95,
+     "points in the costly moves": 2.86,
+     "position before the costly moves": -0.0036,
+     "position before the opposite moves": 0.0007,
+     "ratio": -5.25,
+     "t": -0.6
+    },
+    {
+     "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+     "points": 48.62,
+     "points in the costly moves": 5.05,
+     "position before the costly moves": 0.0104,
+     "position before the opposite moves": 0.0469,
+     "ratio": 0.22,
+     "t": -2.1
+    },
+    {
+     "strategy": "074-01.b1.d2",
+     "points": 12.51,
+     "points in the costly moves": 30.77,
+     "position before the costly moves": -0.0255,
+     "position before the opposite moves": -0.0122,
+     "ratio": 2.1,
+     "t": -3.5
+    }
+   ]
+  },
+  {
+   "why": "Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?",
+   "because": "of the 301.0 points lost in those moves, signals carry 136.2, holding periods carry 158.8, the trade gate carry 0.5, costs and within-day carry 5.5 (2016-2018: signals -58.9, holding -61.1; 2019-2021: signals -77.3, holding -97.6; in the falls that set the size: signals -39.6, holding -34.3). Strategy by strategy: 018-05.b1: its holding period (72 bars of 1h) carries 88.1 of its 106.6 points and holds as much before them (keeps 0.90, t -1.7) [by half: 2016-2018: keeps 0.82, t -1.9; 2019-2021: keeps 0.95, t -0.6]; 001-01.a1.c1: its component rsi_mom (RSIPullbackComponent: period 14, long_only False; acts in every market) carries 95.2 of its 96.2 points and holds less before them but keeps 0.86 (t -2.3) [by half: 2016-2018: keeps 0.74, t -3.1; 2019-2021: keeps 1.01, t +0.2]",
+   "measures": {
+    "parts": [
+     {
+      "strategy": "001-01.a1.c1",
+      "parts": {
+       "rsi_mom": {
+        "share of the position before the costly moves": 1.0,
+        "before the costly moves": 0.2319,
+        "base": 0.2682,
+        "ratio": 0.86,
+        "t": -2.3,
+        "by half": {
+         "2016-2018": {
+          "ratio": 0.74,
+          "t": -3.1,
+          "points in the costly moves": -41.68
+         },
+         "2019-2021": {
+          "ratio": 1.01,
+          "t": 0.2,
+          "points in the costly moves": -54.47
+         }
+        }
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.0,
+        "before the costly moves": 0.0,
+        "base": 0.0,
+        "ratio": null,
+        "t": null
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.0,
+        "before the costly moves": -0.0015,
+        "base": -0.0024,
+        "ratio": 0.63,
+        "t": 0.9
+       }
+      }
+     },
+     {
+      "strategy": "011-01.b2.b1.d1",
+      "parts": {
+       "weekend_move": {
+        "share of the position before the costly moves": 1.19,
+        "before the costly moves": -0.0066,
+        "base": 0.0021,
+        "ratio": -3.18,
+        "t": -1.8
+       },
+       "hold": {
+        "share of the position before the costly moves": -0.19,
+        "before the costly moves": 0.003,
+        "base": -0.0013,
+        "ratio": -2.29,
+        "t": 0.9
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.0,
+        "before the costly moves": -0.0,
+        "base": -0.0001,
+        "ratio": 0.64,
+        "t": 0.2
+       }
+      }
+     },
+     {
+      "strategy": "011-01.b2.b2.b1.d3.b1",
+      "parts": {
+       "wkend_fall": {
+        "share of the position before the costly moves": 0.24,
+        "before the costly moves": 0.0054,
+        "base": 0.0167,
+        "ratio": 0.32,
+        "t": -3.2
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.77,
+        "before the costly moves": 0.0224,
+        "base": 0.0221,
+        "ratio": 1.02,
+        "t": 0.1
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.01,
+        "before the costly moves": -0.0002,
+        "base": -0.001,
+        "ratio": 0.22,
+        "t": 1.1
+       }
+      }
+     },
+     {
+      "strategy": "018-05.b1",
+      "parts": {
+       "plunge": {
+        "share of the position before the costly moves": 0.14,
+        "before the costly moves": 0.0329,
+        "base": 0.0435,
+        "ratio": 0.76,
+        "t": -1.9
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.85,
+        "before the costly moves": 0.1696,
+        "base": 0.1891,
+        "ratio": 0.9,
+        "t": -1.7,
+        "by half": {
+         "2016-2018": {
+          "ratio": 0.82,
+          "t": -1.9,
+          "points in the costly moves": -40.47
+         },
+         "2019-2021": {
+          "ratio": 0.95,
+          "t": -0.6,
+          "points in the costly moves": -66.14
+         }
+        }
+       },
+       "gate": {
+        "share of the position before the costly moves": 0.01,
+        "before the costly moves": 0.0013,
+        "base": 0.0008,
+        "ratio": 1.68,
+        "t": 0.8
+       }
+      }
+     },
+     {
+      "strategy": "026-03.d3.d1.d1",
+      "parts": {
+       "sat": {
+        "share of the position before the costly moves": 0.27,
+        "before the costly moves": 0.0037,
+        "base": 0.0047,
+        "ratio": 0.79,
+        "t": -0.3
+       },
+       "week": {
+        "share of the position before the costly moves": 0.12,
+        "before the costly moves": 0.002,
+        "base": 0.0042,
+        "ratio": 0.47,
+        "t": -0.6
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.57,
+        "before the costly moves": 0.0055,
+        "base": 0.0114,
+        "ratio": 0.48,
+        "t": -1.1
+       },
+       "gate": {
+        "share of the position before the costly moves": 0.04,
+        "before the costly moves": 0.0008,
+        "base": -0.0026,
+        "ratio": -0.3,
+        "t": 0.9
+       }
+      }
+     },
+     {
+      "strategy": "026-04.b2.d1.d2.d2",
+      "parts": {
+       "weekend_fall": {
+        "share of the position before the costly moves": 1.0,
+        "before the costly moves": -0.0049,
+        "base": -0.0051,
+        "ratio": 0.96,
+        "t": 0.1
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.02,
+        "before the costly moves": -0.0002,
+        "base": -0.0,
+        "ratio": 4.46,
+        "t": -1.0
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.02,
+        "before the costly moves": 0.0001,
+        "base": 0.0,
+        "ratio": 2.44,
+        "t": 1.1
+       }
+      }
+     },
+     {
+      "strategy": "030-03.b1.b2.d1",
+      "parts": {
+       "loc_low": {
+        "share of the position before the costly moves": 1.06,
+        "before the costly moves": 0.0173,
+        "base": 0.0313,
+        "ratio": 0.55,
+        "t": -3.4
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.0,
+        "before the costly moves": 0.0,
+        "base": 0.0,
+        "ratio": null,
+        "t": null
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.06,
+        "before the costly moves": -0.0008,
+        "base": -0.0009,
+        "ratio": 0.86,
+        "t": 0.6
+       }
+      }
+     },
+     {
+      "strategy": "031-01.g1",
+      "parts": {
+       "week_ret": {
+        "share of the position before the costly moves": 1.01,
+        "before the costly moves": 0.0231,
+        "base": 0.0369,
+        "ratio": 0.63,
+        "t": -2.2
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.0,
+        "before the costly moves": 0.0,
+        "base": 0.0,
+        "ratio": null,
+        "t": null
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.01,
+        "before the costly moves": -0.0003,
+        "base": -0.0007,
+        "ratio": 0.47,
+        "t": 2.1
+       }
+      }
+     },
+     {
+      "strategy": "031-01.g1.g1.g1.g3",
+      "parts": {
+       "fall": {
+        "share of the position before the costly moves": 1.02,
+        "before the costly moves": 0.0213,
+        "base": 0.032,
+        "ratio": 0.67,
+        "t": -2.5
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.0,
+        "before the costly moves": 0.0,
+        "base": 0.0,
+        "ratio": null,
+        "t": null
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.02,
+        "before the costly moves": -0.0005,
+        "base": -0.0005,
+        "ratio": 1.02,
+        "t": -0.1
+       }
+      }
+     },
+     {
+      "strategy": "031-01.g1.g1.g2.g1.d1",
+      "parts": {
+       "rise14": {
+        "share of the position before the costly moves": 0.6,
+        "before the costly moves": 0.0323,
+        "base": 0.0343,
+        "ratio": 0.94,
+        "t": -0.3
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.41,
+        "before the costly moves": 0.0235,
+        "base": 0.0376,
+        "ratio": 0.62,
+        "t": -2.2
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.01,
+        "before the costly moves": -0.0003,
+        "base": -0.0003,
+        "ratio": 1.03,
+        "t": -0.1
+       }
+      }
+     },
+     {
+      "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+      "parts": {
+       "scaled_move": {
+        "share of the position before the costly moves": 0.57,
+        "before the costly moves": 0.0153,
+        "base": 0.0182,
+        "ratio": 0.84,
+        "t": -0.2
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.34,
+        "before the costly moves": -0.0057,
+        "base": 0.0284,
+        "ratio": -0.2,
+        "t": -2.7
+       },
+       "gate": {
+        "share of the position before the costly moves": 0.09,
+        "before the costly moves": 0.0008,
+        "base": 0.0003,
+        "ratio": 2.85,
+        "t": 0.8
+       }
+      }
+     },
+     {
+      "strategy": "067-02.b1.b1.d3",
+      "parts": {
+       "month_move": {
+        "share of the position before the costly moves": 1.14,
+        "before the costly moves": 0.0282,
+        "base": 0.0311,
+        "ratio": 0.91,
+        "t": -0.3
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.18,
+        "before the costly moves": 0.0021,
+        "base": 0.0023,
+        "ratio": 0.9,
+        "t": -0.2
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.33,
+        "before the costly moves": -0.0115,
+        "base": -0.0089,
+        "ratio": 1.29,
+        "t": -0.5
+       }
+      }
+     },
+     {
+      "strategy": "074-01.b1.d2",
+      "parts": {
+       "run_depth": {
+        "share of the position before the costly moves": 0.59,
+        "before the costly moves": -0.015,
+        "base": -0.0072,
+        "ratio": 2.09,
+        "t": -3.5
+       },
+       "ret20": {
+        "share of the position before the costly moves": 0.42,
+        "before the costly moves": -0.0107,
+        "base": -0.005,
+        "ratio": 2.12,
+        "t": -3.2
+       },
+       "hold": {
+        "share of the position before the costly moves": -0.0,
+        "before the costly moves": 0.0,
+        "base": 0.0,
+        "ratio": null,
+        "t": null
+       },
+       "gate": {
+        "share of the position before the costly moves": -0.01,
+        "before the costly moves": 0.0001,
+        "base": 0.0,
+        "ratio": 2.89,
+        "t": 1.6
+       }
+      }
+     },
+     {
+      "strategy": "077-01.b1",
+      "parts": {
+       "width_vs_swing": {
+        "share of the position before the costly moves": 1.0,
+        "before the costly moves": 0.0032,
+        "base": 0.0077,
+        "ratio": 0.42,
+        "t": -2.5
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.0,
+        "before the costly moves": 0.0,
+        "base": 0.0,
+        "ratio": null,
+        "t": null
+       },
+       "gate": {
+        "share of the position before the costly moves": 0.0,
+        "before the costly moves": 0.0,
+        "base": -0.0,
+        "ratio": -0.24,
+        "t": 0.2
+       }
+      }
+     },
+     {
+      "strategy": "092-01.e1.e1.e1",
+      "parts": {
+       "run_len": {
+        "share of the position before the costly moves": 0.06,
+        "before the costly moves": 0.0068,
+        "base": 0.0063,
+        "ratio": 1.09,
+        "t": 0.3
+       },
+       "hold": {
+        "share of the position before the costly moves": 0.93,
+        "before the costly moves": 0.1034,
+        "base": 0.1061,
+        "ratio": 0.97,
+        "t": -0.4
+       },
+       "gate": {
+        "share of the position before the costly moves": 0.01,
+        "before the costly moves": 0.001,
+        "base": 0.0012,
+        "ratio": 0.81,
+        "t": -1.1
+       }
+      }
+     }
+    ],
+    "loss by part": [
+     {
+      "strategy": "018-05.b1",
+      "points": -106.61,
+      "plunge": -20.81,
+      "hold": -88.14,
+      "gate": -0.5,
+      "costs and within-day": 2.84
+     },
+     {
+      "strategy": "001-01.a1.c1",
+      "points": -96.15,
+      "rsi_mom": -95.24,
+      "hold": 0.0,
+      "gate": 0.02,
+      "costs and within-day": -0.92
+     },
+     {
+      "strategy": "092-01.e1.e1.e1",
+      "points": -52.84,
+      "run_len": -1.94,
+      "hold": -50.27,
+      "gate": -0.64,
+      "costs and within-day": 0.02
+     },
+     {
+      "strategy": "031-01.g1.g1.g2.g1.d1",
+      "points": -24.78,
+      "rise14": -14.7,
+      "hold": -9.58,
+      "gate": 0.14,
+      "costs and within-day": -0.63
+     },
+     {
+      "strategy": "031-01.g1.g1.g1.g3",
+      "points": -19.4,
+      "fall": -18.97,
+      "hold": 0.0,
+      "gate": 0.24,
+      "costs and within-day": -0.66
+     },
+     {
+      "strategy": "030-03.b1.b2.d1",
+      "points": -12.28,
+      "loc_low": -11.95,
+      "hold": 0.0,
+      "gate": 0.36,
+      "costs and within-day": -0.69
+     },
+     {
+      "strategy": "031-01.g1",
+      "points": -10.99,
+      "week_ret": -10.51,
+      "hold": 0.0,
+      "gate": 0.09,
+      "costs and within-day": -0.57
+     },
+     {
+      "strategy": "011-01.b2.b2.b1.d3.b1",
+      "points": -8.11,
+      "wkend_fall": -2.54,
+      "hold": -5.44,
+      "gate": 0.09,
+      "costs and within-day": -0.22
+     },
+     {
+      "strategy": "067-02.b1.b1.d3",
+      "points": -7.98,
+      "month_move": -8.55,
+      "hold": -1.44,
+      "gate": 2.11,
+      "costs and within-day": -0.1
+     },
+     {
+      "strategy": "077-01.b1",
+      "points": -3.73,
+      "width_vs_swing": -3.44,
+      "hold": 0.0,
+      "gate": -0.0,
+      "costs and within-day": -0.28
+     },
+     {
+      "strategy": "026-03.d3.d1.d1",
+      "points": 0.39,
+      "sat": 0.27,
+      "week": 1.29,
+      "hold": 0.12,
+      "gate": -1.06,
+      "costs and within-day": -0.23
+     },
+     {
+      "strategy": "026-04.b2.d1.d2.d2",
+      "points": 2.81,
+      "weekend_fall": 4.7,
+      "hold": 0.13,
+      "gate": -0.13,
+      "costs and within-day": -1.89
+     },
+     {
+      "strategy": "011-01.b2.b1.d1",
+      "points": 2.86,
+      "weekend_move": 3.71,
+      "hold": -0.14,
+      "gate": -0.03,
+      "costs and within-day": -0.68
+     },
+     {
+      "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+      "points": 5.05,
+      "scaled_move": 10.85,
+      "hold": -4.01,
+      "gate": -0.94,
+      "costs and within-day": -0.85
+     },
+     {
+      "strategy": "074-01.b1.d2",
+      "points": 30.77,
+      "run_depth": 17.78,
+      "ret20": 13.89,
+      "hold": 0.0,
+      "gate": -0.22,
+      "costs and within-day": -0.68
+     }
+    ],
+    "loss by kind": {
+     "points": -300.98,
+     "signals": -136.18,
+     "holding periods": -158.78,
+     "the trade gate": -0.48,
+     "costs and within-day": -5.55
+    },
+    "loss by kind, by half": {
+     "2016-2018": {
+      "points": -122.21,
+      "signals": -58.86,
+      "holding periods": -61.14,
+      "the trade gate": 0.56,
+      "costs and within-day": -2.77
+     },
+     "2019-2021": {
+      "points": -178.77,
+      "signals": -77.32,
+      "holding periods": -97.64,
+      "the trade gate": -1.04,
+      "costs and within-day": -2.78
+     }
+    },
+    "loss by kind, in the falls that set the size": {
+     "points": -75.17,
+     "signals": -39.58,
+     "holding periods": -34.33,
+     "the trade gate": 0.33,
+     "costs and within-day": -1.6
+    },
+    "kinds carrying more than half": [
+     "holding periods"
+    ]
+   },
+   "stop": "names elements of the config (a component, the holding period, the trade gate)"
+  }
+ ]
+}

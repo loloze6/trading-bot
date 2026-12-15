@@ -4,7 +4,8 @@ its parts, the coin's move of the day, and the row's term in the sizing's daily 
 
 The parts of the position held into the day (the bot's chain, `trading-bot/core/trading_bot.py`), each a position:
   signal    the target the forecast asks, after the sizing (`sizing_target_allocation`), split by component in
-            proportion to each component's share of the forecast (`weighted_contribution`, which add up to the forecast)
+            proportion to each component's share of the contributions (`weighted_contribution`, which add up to the
+            forecast before its cap)
   hold      what the holding period adds to that target (`holding_target_allocation` minus the signal; 0 without one)
   gate      what the trade gate and execution leave on top (the position held minus the target after the hold)
 They add up to the position. The day's term: scale x (position x move + rest), rest being the costs and the trading
@@ -64,10 +65,12 @@ def daily(rid, coins, root=RECORDS, start=EXPLORE_START, end=EXPLORE_END):
         sig = prev.sizing_target_allocation.fillna(0.0) if "sizing_target_allocation" in prev else prev.forecast.fillna(0.0) / 10
         held = prev.holding_target_allocation.fillna(0.0) if "holding_target_allocation" in prev else sig
         out["signal"], out["hold"], out["gate"] = sig, held - sig, out.pos - held
-        fc = prev.forecast.fillna(0.0)
+        # each component's share of the contributions (they add up to the forecast, before the forecast's cap of
+        # +-20: shares of their sum, so that the components add up to the signal exactly)
+        tot = prev[comp].fillna(0.0).sum(axis=1) if comp else pd.Series(0.0, index=prev.index)
         for c in comp:
             name = c[len(PREFIX):-len(".weighted_contribution")]
-            share = (prev[c].fillna(0.0) / fc).where(fc.abs() > 1e-12, 0.0)
+            share = (prev[c].fillna(0.0) / tot).where(tot.abs() > 1e-12, 0.0)
             out["c:" + name] = share * sig
         out["coin"], out["window"] = f.parts[-3][:-3], f.parent.name
         parts.append(out.dropna(subset=["ret", "move"]).reset_index())
@@ -122,6 +125,8 @@ def frame(portfolio, root=RECORDS, start=EXPLORE_START, end=EXPLORE_END, allow_m
         d["strategy"], d["short"], d["weight"] = key, pb.short(key), float(w[key])
         rows.append(d)
     x = pd.concat(rows, ignore_index=True)
+    comps = [c for c in x.columns if c.startswith("c:")]
+    x[comps] = x[comps].fillna(0.0)                              # another strategy's components: 0
     ix = R.index[R.index.get_level_values("coin").str[:-3].isin(coins)]            # the sizing's coin-days (room.observations)
     n_day = pd.Series(1, index=ix).groupby(level="day").size()
     x["scale"] = x.weight * x.coin.map(cf) * corr / x.day.map(n_day)

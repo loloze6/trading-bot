@@ -113,6 +113,19 @@ def build(x, elements):
                             f"{verdict(r['ratio'], r['t'])}{r.pop('_h')}" for r in top))
     l3 = C.level3(x, costly, opposite, by, "opposite")
     split = C.parts_of_loss(x, costly, by)
+    kinds = C.loss_by_kind(x, costly, by)
+    kinds_f = C.loss_by_kind(x, costly, by, fdays)
+    kinds_h = {n: C.loss_by_kind(x[(x.day >= a) & (x.day <= b)], costly, by) for n, a, b in C.HALVES}
+    order = [k for k, _ in majority([(k, kinds[k]) for k in ("signals", "holding periods", "the trade gate", "costs and within-day")
+                                     if kinds[k] < 0], sum(kinds[k] for k in ("signals", "holding periods", "the trade gate",
+                                                                               "costs and within-day") if kinds[k] < 0))]
+    head3 = (f"of the {-kinds['points']:.1f} points lost in those moves, " + ", ".join(
+        f"{k} {'carries' if k == 'the trade gate' else 'carry'} {-kinds[k]:.1f}" if kinds[k] < 0
+        else f"{k} {'adds' if k == 'the trade gate' else 'add'} {kinds[k]:.1f}" for k in
+        ("signals", "holding periods", "the trade gate", "costs and within-day"))
+        + f" (2016-2018: signals {kinds_h['2016-2018']['signals']:+.1f}, holding {kinds_h['2016-2018']['holding periods']:+.1f}; "
+        f"2019-2021: signals {kinds_h['2019-2021']['signals']:+.1f}, holding {kinds_h['2019-2021']['holding periods']:+.1f}; "
+        f"in the falls that set the size: signals {kinds_f['signals']:+.1f}, holding {kinds_f['holding periods']:+.1f})")
     pieces = []
     for r in top:
         s = r["strategy"]
@@ -143,7 +156,9 @@ def build(x, elements):
                       "by what happened, in the falls that set the size": f1}},
         {"why": f"Why is it {held} when {what} {moves}?", "because": because2, "measures": l2},
         {"why": f"Why do {', '.join(name(r['strategy'], elements) for r in top)} keep their position before those moves?",
-         "because": "; ".join(pieces), "measures": {"parts": l3, "loss by part": split},
+         "because": head3 + ". Strategy by strategy: " + "; ".join(pieces),
+         "measures": {"parts": l3, "loss by part": split, "loss by kind": kinds, "loss by kind, by half": kinds_h,
+                      "loss by kind, in the falls that set the size": kinds_f, "kinds carrying more than half": order},
          "stop": "names elements of the config (a component, the holding period, the trade gate)"},
     ]
     return chain

@@ -174,3 +174,21 @@ def by_half(x, costly, opposite, by, strategy, part="pos"):
         out[name] = {"ratio": None if ratio is None else round(ratio, 2), "t": None if t is None else round(t, 1),
                      "points in the costly moves": pts(r.value[groups(r, by).isin(costly)].sum())}
     return out
+
+
+KINDS = (("signals", "c:"), ("holding periods", "hold"), ("the trade gate", "gate"))
+
+
+def loss_by_kind(x, costly, by="market", days=None):
+    """The portfolio's result in the costly moves (or in `days`) split by kind of part, every strategy together:
+    the signals (every component), the holding periods, the trade gate, the costs with the trading within the day.
+    They add up to the result there."""
+    g = groups(x, by)
+    r = x[g.isin(costly)] if days is None else x[g.isin(costly) & x.day.isin(days)]
+    comps = [c for c in r.columns if c.startswith("c:")]
+    out = {"points": pts(r.value.sum()),
+           "signals": pts((r[comps].mul(r.scale * r.move, axis=0)).sum().sum()),
+           "holding periods": pts((r.scale * r["hold"] * r.move).sum()),
+           "the trade gate": pts((r.scale * r.gate * r.move).sum()),
+           "costs and within-day": pts((r.scale * r.rest).sum())}
+    return out

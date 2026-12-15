@@ -42,5 +42,21 @@ identical; 3 min 18 s on 4 cores; 1.6 MB of `bars.csv.gz`.
    record was made; each difference read before the files are used.
 3. A session fails (time, disk): its shard run again.
 
-## Results
-(after the run)
+## Results (2026-12-14 23:12 to 2026-12-15 00:14 UTC)
+19 strategies (v8's 15, and the 4 that v14, v21, v24 add), 38 parts: 33 in cloud sessions (each on its own data
+branch `why-data/<part>`, data only, never merged), 5 on this machine (one daily strategy, two parts of hourly
+strategies that waited for a free session, and the first trial). Parts took 4 to 32 minutes; the whole 62 minutes.
+569 MB of full records, in `reasoning/why/records/` (git ignores it).
+
+| Outcome | Parts | What |
+|---|---|---|
+| 1. Identical chart file | 32 | every part of 17 strategies; every bars file with a holding period carries the new column |
+| 2. Differs, read | 6 | **001-01** (in v8): its committed record (commit 3b36226, 2026-12-05) was made before the fix of its RSI component (`FIX_RSIPULLBACK_HISTORY_RUN.md`: the RSI over a stated window of 141 bars); today's code drops each coin's first window (23 coin-windows, 2,799 rows, 1,828 in the explore half) and moves the values a little (forecast: 12,552 rows differ, median 0.04; return per window: median 0.23 points, max 9.7). **028-04** (in v21, v24, 5 parts): every committed line is unchanged; the new record has more coin-windows (the hourly files were extended after it was made: FIL, GRT, PEPE, AVAX/NEAR/SUI w31-w32 ...) |
+| 3. A session failed | 0 | three waited for a free session (a limit on running sessions) and were started again |
+
+What it means: v8's measures (the facts, the sizing) read 001-01's record from before its component's fix; the why
+reads the new one. The difference is small on most days. The why reads each strategy only on the coin-days of the
+frame that sets the size, so 028-04's extra coin-windows are left out. Both are findings for the operator; nothing in
+v8's records was changed.
+
+The data branches (38, `why-data/*`) stay until the operator says to delete them.

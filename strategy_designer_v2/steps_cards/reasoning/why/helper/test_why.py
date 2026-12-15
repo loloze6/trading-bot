@@ -118,3 +118,19 @@ def test_daily_splits_the_position_into_parts_that_add_up(tmp_path):
     assert np.allclose(r["c:x"] + r["c:y"], r.signal)
     first = r.iloc[0]                                  # held into 2016-01-02: the 2016-01-01 decision
     assert first.pos == 0.8 and first.signal == 0.5 and abs(first["hold"] - 0.3) < 1e-12 and first["c:x"] == 0.3
+
+
+def test_components_add_up_to_the_signal_when_the_forecast_is_capped(tmp_path):
+    """The contributions add up to the forecast before its cap of 20: each component's part is its share of their sum."""
+    d = tmp_path / "toy" / "000-02_toy_1d" / "AAAUSD" / "w1"
+    d.mkdir(parents=True)
+    bars = pd.DataFrame({
+        "timestamp": ["2016-01-01T00:00:00Z", "2016-01-02T00:00:00Z"], "close": [100.0, 101.0], "forecast": [20.0, 0.0],
+        "postRebalance_current_allocation": [1.5, 0.0], "postRebalance_total_value": [1000.0, 1015.0],
+        "sizing_target_allocation": [1.5, 0.0], "regime": ["unknown"] * 2,
+        "debug_info.components.x.weighted_contribution": [30.0, 0.0],
+        "debug_info.components.y.weighted_contribution": [10.0, 0.0]})
+    with gzip.open(d / "bars.csv.gz", "wt") as fh:
+        bars.to_csv(fh, index=False)
+    r = D.daily("000-02_toy_1d", ["AAA"], root=tmp_path).iloc[0]
+    assert abs(r["c:x"] - 1.125) < 1e-12 and abs(r["c:y"] - 0.375) < 1e-12 and abs(r["c:x"] + r["c:y"] - r.signal) < 1e-12
