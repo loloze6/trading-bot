@@ -114,10 +114,16 @@ def frame(portfolio, root=RECORDS, start=EXPLORE_START, end=EXPLORE_END, allow_m
             left_out[pb.short(key)] = miss
             continue
         d = daily(rid, coins, root, start, end)
+        # the coin-days of the frame that sets the size (the strategy's common record): a full record made on data
+        # extended since has more; they are left out, so that the why reads what the size was measured on
+        have = R[key].dropna().index
+        have = pd.MultiIndex.from_arrays([have.get_level_values("day"), have.get_level_values("coin").str[:-3]])
+        d = d[pd.MultiIndex.from_arrays([d.day, d.coin]).isin(have)]
         d["strategy"], d["short"], d["weight"] = key, pb.short(key), float(w[key])
         rows.append(d)
     x = pd.concat(rows, ignore_index=True)
-    n_day = x.drop_duplicates(["day", "coin"]).groupby("day").coin.size()
+    ix = R.index[R.index.get_level_values("coin").str[:-3].isin(coins)]            # the sizing's coin-days (room.observations)
+    n_day = pd.Series(1, index=ix).groupby(level="day").size()
     x["scale"] = x.weight * x.coin.map(cf) * corr / x.day.map(n_day)
     x["value"] = x.scale * x.ret
     x["rest"] = x.ret - x.pos * x.move

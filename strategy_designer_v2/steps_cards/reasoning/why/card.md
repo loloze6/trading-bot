@@ -1,41 +1,84 @@
-# Step card: the why (folder `why/`) — draft, under design with the operator
+# Step card: the why (folder `why/`)
 
-Status: being designed step by step from logic (operator, 2026-12-14). Only what is agreed is written here; the
-objective, inputs, outputs and helper come once the step is settled. The step before is the facts (`../facts/card.md`).
+Status: designed step by step with the operator (2026-12-14); rules marked **(tested 2026-12-14 night)** were added in
+the night's rounds (`runs/WHY_STEP_NIGHT_RUN.md`) and wait for the operator's review. The step before is the facts
+(`../facts/card.md`); the step after is the need (`../room/card.md`).
 
-## The question
-Why does the portfolio lose money? Answered as a chain of "why", each level measured, down to the mechanism. Finding
-the signal that would have avoided the loss is not the why: it is the how, and the research workflow's job.
+## 1. Objective
+**Why does the portfolio lose money?** Answered as a chain of measured "why / because", down to the first "because"
+that names an element of the held strategies' design (their config). That element is what the next steps (the need,
+then the how) can ask a new strategy to have differently. The why never proposes the solution: finding the signal
+that would have avoided the loss is the how, and the research workflow's job.
 
-## The form of the answer
-A chain of levels, each written:
+## 2. Input
+| Input | What | Where |
+|---|---|---|
+| The portfolio | its file (strategies, weights, coins) | `trading-bot/portfolios/<version>/portfolio.json` |
+| The decisions | each held strategy's engine output, bar by bar: the forecast, each component's contribution, the sizing target, the target after the holding period, the position, the price, the account value | the engine's full records (`runs/WHY_RECORDS_RUN.md`), read into `why/records/` (git ignores it) |
+| The frame | the coin-days, weights, coin factors and correlation factor that set the size (`sizing.md`), as the facts step reads them | `portfolio_book.Book.common_records`, `sizing.factors` |
+| The design | each strategy's config: components (class, parameters, the market type they act in), holding period, bar | the plan's config (`common_record.find_plan`) |
 
+Data: the explore half only (2016-01-01 to 2021-12-31); the final coins never (`common/data_use.md`). Each strategy is
+read on exactly the coin-days of the frame that sets the size **(tested 2026-12-14 night)**: a full record made on data
+extended since has more; those are left out.
+
+## 3. Output
+`why/<campaign>_run/chain.md` (the chain, then its measures) and `chain.json` (the same, with the config elements).
+
+## 4. The form of the answer
 > **Why** <the previous level's "because", word for word>? **Because** <a new cause>. Measured: <the counts>.
 
-The first level asks why the portfolio loses. A "because" that says the previous one again in other words is not a
-level. A new cause names something more: a rule of the strategy, the information it reads, how it leaves a position,
-what it was built and tested for. A cause not measured (in the data, or in the files: ideas, plans, code) is written
-as a hypothesis.
+A "because" that says the previous one again in other words is not a level. A new cause names something more. A cause
+not measured is written as a hypothesis. Several causes: "because X and Y" when the measures split the loss between
+them (each with its share, adding up); "X or Y" only when the measures cannot tell them apart (both hypotheses).
 
-## How to think (the standard rules; written so an agent reaches the same level on any portfolio)
+**The stop:** at the first "because" that names an element of the strategies' design (what they read, when they act,
+how they leave, side, horizon: their config). Also: when the "because" leaves the portfolio (the cause is in the
+research workflow: a topic card for the operator), or cannot be measured (a hypothesis).
+
+## 5. How to think (the standard rules; so that an agent reaches the same level on any portfolio)
 1. **Start from the formula.** A result is position × move − costs. Every why is about one of these terms or about the
    alignment of the position with the move.
 2. **The position is the forecast as the bot applies it**: the target follows the forecast (× the volatility factor,
    capped), the holding period keeps a bet for the idea's horizon after the forecast fades, the trade gate keeps small
    differences. Read the position, and split it into these parts when asking why it was held.
 3. **A permission is not a cause.** What a strategy may do (its side, its holding period, its limits) bounds what it
-   could have done; a one-sided strategy can still be flat. Ask what it chose within its permission. The permission
-   tells only how much it could have helped.
+   could have done; a one-sided strategy can still be flat. Ask what it chose within its permission.
 4. **Never choose the cases by their result.** To know whether a decision saw an outcome coming, compare the decision
-   across every outcome, the good and the bad. Cases chosen because they lost show only that they lost.
+   across every outcome, the good and the bad.
 5. **Count, per strategy and in total**, so that a cause carried by a few strategies is seen as such.
+6. **A level reads the same cases as the level it explains (tested 2026-12-14 night).** If the loss comes from the side
+   held when the market falls, the decisions are compared on the market's moves, not on each coin's own.
+7. **Compare with the opposite outcome (tested 2026-12-14 night):** before the moves that cost, against before the
+   opposite moves; "tells them apart" is the workflow's one rule for a difference (Welch's t, abs(t) >= 2,
+   `common/verdicts.md`).
+8. **Read it in the falls that set the size too (tested 2026-12-14 night):** the size is set by the worst falls; the
+   chain says whether the falls show the same mechanism.
+9. **Check it in each half of the explore half (tested 2026-12-14 night):** 2016-2018 and 2019-2021; a "because" that
+   holds in one half only is said so.
+10. **Name the fewest that carry more than half (tested 2026-12-14 night):** wherever the chain names who or what
+   carries a loss, largest first; the rest stays in the measures.
 
-## First real case (v8, explore half; operator's review 2026-12-14)
-Measured in the session of 2026-12-14 (scripts in the session's scratchpad, not committed).
-1. Why does the portfolio lose? Because it is long when the market falls.
-2. Why is it long when the market falls? Because its strategies' timing does not see falls coming: its long
-   strategies are exposed about 20 % of the time whatever the coin does next.
-3. Why does their timing not see falls coming? Because they are not built to: each held long idea states "after this
-   situation the coin rises on average over this horizon", reads only the coin's own signs of a rise (9 of 9: its own
-   move, volatility, volume or day of the week; 0 of 9 reads the market as a whole), and is tested on its average
-   rise. Nothing in them looks for a coming fall.
+## 6. Logic (the code: `helper/decisions.py`, `helper/chain.py`, `helper/why.py`; no model call)
+1. **Decisions** (`decisions.frame`): one row per strategy, coin and day; the position held into the day split into
+   parts that add up to it: each component's signal (the sizing target in proportion to each component's share of the
+   forecast), the holding period's part (target after the hold minus the sizing target), the trade gate's part
+   (position minus target after the hold); the day's term in the sizing's series = scale × (position × move + rest).
+2. **Level 1** (`chain.level1`, `losing_terms`): on the losing days and in the falls that set the size, the loss split
+   into the side held (position × the market's move), the coins chosen (position × the coin's move against the
+   market) and the costs with the trading within the day. The term that carries the loss chooses the cases of levels 2
+   and 3: the market's moves for the side, the coins' moves against the market for the coins chosen; the costs are not
+   measured further yet (written as a hypothesis). The groups: the move against its usual size, five bands (fell
+   hard < −2, fell < −0.5, flat, rose > 0.5, rose hard > 2); the bands that lose are "the costly moves".
+3. **Level 2** (`chain.level2`): each strategy's position before the costly moves against before the opposite moves
+   (ratio, t), with the loss it carries there; the portfolio's net exposure the same way.
+4. **Level 3** (`chain.level3`, `parts_of_loss`): the loss in the costly moves split exactly by part, per strategy;
+   each named part compared as in level 2, and in each half. Its "because" names a component (with its class and
+   parameters), the holding period or the trade gate: an element of the config, the stop.
+
+## 7. Known limits
+- Daily grain: the decision read is the position at the previous close; the trading within the day of the hourly and
+  4-hour strategies is in "costs and within-day" (small on v8: −13 points of +239 on the explore half).
+- A strategy's committed common record older than today's code (001-01 on v8, its RSI component's fix of 2026-12-04):
+  the why reads the new record, the facts and the size the old one; reported, not corrected here.
+- Costs as the main term: not measured beyond level 1 yet.
