@@ -60,3 +60,18 @@ frame that sets the size, so 028-04's extra coin-windows are left out. Both are 
 v8's records was changed.
 
 The data branches (38, `why-data/*`) stay until the operator says to delete them.
+
+## 001-01's common record rerun (the operator's go, 2026-12-15)
+`common_record.py` on its plan (`validation_run`), run `paying_rerun_run`, today's code (the RSI component's fix of
+2026-12-04 included); the old record, verdict and check saved before (designer's scratchpad). 20 minutes.
+| | Old record (2026-12-05) | New record |
+|---|---|---|
+| Coin-windows | 465 | 442 (each coin's first window: the RSI's 141-bar window) |
+| Chart file | | byte-identical to this run's full record (`why-data/001-01-a1-c1`) |
+| Step 5 | confirmed, main 0.00297, t 7.53 | confirmed, main 0.00272, t 7.03 |
+| Step 6 | profitable enough, Sharpe 1.73, Calmar 1.88 | profitable enough, Sharpe 1.54, Calmar 1.58 |
+| v8's sizing measured on today's records | worst fall at the factors 21.38 %, correlation factor 1.5633 (the portfolio file) | 21.69 %, 1.5764 |
+
+The portfolio file (`trading-bot/portfolios/v8_24coins/portfolio.json`) is not changed: its size was measured on the
+old record (portfolio creation's decision; a size measured again would be 0.40 / (2 x 21.69 %) = 0.922 instead of
+0.9355). The facts and the why now read the same 001-01.

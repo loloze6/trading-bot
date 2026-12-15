@@ -1,4 +1,4 @@
-001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d: profitable enough [Sharpe 1.727; Sharpe minus holding's Sharpe 0.6416; Calmar 1.88]
+001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d: profitable enough [Sharpe 1.542; Sharpe minus holding's Sharpe 0.6047; Calmar 1.578]
 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.d1_one-day-reversal-against-trend_1d: not profitable enough [Sharpe 0.2118; Sharpe minus holding's Sharpe -0.8733; Calmar 0.03999]
 013-01_nearness-to-high-predicts-gains.d2_nearness-with-rising-month.d2_nearness-without-the-short-side.b1_nearness-to-high-more-coins_1d: profitable enough [Sharpe 1.643; Sharpe minus holding's Sharpe 0.6975; Calmar 2.044]
 018-05_hourly-plunge-loss-before-close.b1_plunge-in-uptrend-rebounds_1h: profitable enough [Sharpe 1.255; Sharpe minus holding's Sharpe 0.2677; Calmar 1.06]

@@ -6,20 +6,20 @@ status: profitable enough
 ---
 | Measure | Value | Rule | Passed |
 |---|---|---|---|
-| Sharpe | 1.727 | above 0 | yes |
-| Sharpe minus holding's Sharpe | 0.6416 | above 0 | yes |
-| Lowest Sharpe, one window left out | 1.554 | above 0 | yes |
-| Calmar | 1.88 | above 0.75 | yes |
-| Trades per day | 0.2324 | at least 0.01 | yes |
+| Sharpe | 1.542 | above 0 | yes |
+| Sharpe minus holding's Sharpe | 0.6047 | above 0 | yes |
+| Lowest Sharpe, one window left out | 1.385 | above 0 | yes |
+| Calmar | 1.578 | above 0.75 | yes |
+| Trades per day | 0.23 | at least 0.01 | yes |
 
 | Informative measure | Value |
 |---|---|
-| Daily standard deviation | 1.542 % |
-| Yearly return | +59.4 % (over 10.59 years) |
-| Days in a position | 46 % of the days of the regime |
-| Mean daily return, on days in a position | 30.37 bps |
+| Daily standard deviation | 1.530 % |
+| Yearly return | +50.5 % (over 10.59 years) |
+| Days in a position | 45 % of the days of the regime |
+| Mean daily return, on days in a position | 27.23 bps |
 | Days of the regime | 100 % of the coins' days |
-| Periods of the regime | 465 |
+| Periods of the regime | 442 |
 
 - Decided by: every measure passed
 Record: `steps_cards/04_backtest/paying_rerun_run/common/backtests/001-01_rsi-high-extreme-reversal.a1_rsi-high-reversal-wider-sample.c1_high-rsi-trend-continuation_1d`
