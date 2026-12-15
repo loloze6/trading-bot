@@ -136,3 +136,13 @@ falls. Expected outcome 3 met.
 - The need step is not yet rebased on the why (next sub-step, with the operator).
 - Costs as the main term (level 1): coded as a hypothesis stop, not tested on a real portfolio (none has it).
 - The "coins chosen" path (groups by the coins' move against the market): tested only by a unit test, no real case.
+
+## The operator's review (2026-12-15 morning)
+- Rules 6 to 9 and 11 approved. Rule 10 ("name the fewest that carry more than half") replaced: an arbitrary filter
+  that could lose information; now nothing is filtered, only ordered, and a "because" describes the whole portfolio
+  through a split that adds up.
+- The why / because structure enforced word for word: level 3 answered "what carries the loss" (159 / 136 points),
+  not "why the exposure is kept". Now each question repeats the previous claim, and level 3 answers in exposure: of
+  the long exposure kept before market falls, 52 % is held by signals (they keep 69 %), 49 % by holding periods (they
+  keep 82 %); the loss split stays in the measures as the consequence.
+- 001-01's common record rerun on today's code (`WHY_RECORDS_RUN.md`); the data branches kept for now.

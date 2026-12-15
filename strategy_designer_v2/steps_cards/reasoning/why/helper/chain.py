@@ -192,3 +192,55 @@ def loss_by_kind(x, costly, by="market", days=None):
            "the trade gate": pts((r.scale * r.gate * r.move).sum()),
            "costs and within-day": pts((r.scale * r.rest).sum())}
     return out
+
+
+def exposure(x, part, costly, opposite, by="market"):
+    """A part of the position, in the portfolio's units (scale x part, summed over the coins and strategies of each
+    day), before the costly moves against before the opposite moves: means per day, the share kept and Welch's t over
+    days. `part`: a column, or a list of columns added together."""
+    g = groups(x, by)
+    cols = part if isinstance(part, list) else [part]
+    v = x[cols].sum(axis=1) * x.scale
+    a = v[g.isin(costly)].groupby(x.day[g.isin(costly)]).sum()
+    b = v[g.isin(opposite)].groupby(x.day[g.isin(opposite)]).sum()
+    ma, mb = float(a.mean()) if len(a) else 0.0, float(b.mean()) if len(b) else 0.0
+    se = float(np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b))) if len(a) > 1 and len(b) > 1 else np.nan
+    return {"before the costly moves": round(ma, 4), "before the opposite moves": round(mb, 4),
+            "kept": round(ma / mb, 2) if abs(mb) > 1e-12 else None, "t": round((ma - mb) / se, 1) if se and se > 0 else None}
+
+
+def exposure_by_kind(x, costly, opposite, by="market"):
+    """The portfolio's exposure split by kind of part (signals, holding periods, trade gate: they add up to the
+    position), each with its share of the exposure before the costly moves and the share of itself it keeps."""
+    comps = [c for c in x.columns if c.startswith("c:")]
+    total = exposure(x, "pos", costly, opposite, by)
+    out = {"total": total}
+    for name, cols in (("signals", comps), ("holding periods", ["hold"]), ("the trade gate", ["gate"])):
+        e = exposure(x, cols, costly, opposite, by)
+        tc = total["before the costly moves"]
+        e["share of the exposure before the costly moves"] = round(e["before the costly moves"] / tc, 2) if abs(tc) > 1e-12 else None
+        out[name] = e
+    return out
+
+
+def exposure_by_strategy(x, costly, opposite, by="market"):
+    """Every strategy (none left out), ordered by its share of the portfolio's exposure before the costly moves: that
+    share, the share it keeps (and t), and its parts (each component, holding period, trade gate) the same way, with
+    the points it loses or earns in the costly moves."""
+    total = exposure(x, "pos", costly, opposite, by)["before the costly moves"]
+    g = groups(x, by)
+    out = []
+    for s, ix in x.groupby("short").groups.items():
+        r = x.loc[ix]
+        e = exposure(r, "pos", costly, opposite, by)
+        row = {"strategy": s, "share of the exposure before the costly moves":
+               round(e["before the costly moves"] / total, 3) if abs(total) > 1e-12 else None,
+               "kept": e["kept"], "t": e["t"], "points in the costly moves": pts(r.value[g[ix].isin(costly)].sum()), "parts": {}}
+        comps = [c for c in r.columns if c.startswith("c:") and r[c].abs().sum() > 0]
+        for p in comps + ["hold", "gate"]:
+            ep = exposure(r, p, costly, opposite, by)
+            ep["share of its exposure"] = (round(ep["before the costly moves"] / e["before the costly moves"], 2)
+                                           if abs(e["before the costly moves"]) > 1e-12 else None)
+            row["parts"][p[2:] if p.startswith("c:") else p] = ep
+        out.append(row)
+    return sorted(out, key=lambda r: -abs(r["share of the exposure before the costly moves"] or 0))

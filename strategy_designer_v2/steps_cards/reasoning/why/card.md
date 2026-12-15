@@ -1,7 +1,7 @@
 # Step card: the why (folder `why/`)
 
-Status: designed step by step with the operator (2026-12-14); rules marked **(tested 2026-12-14 night)** were added in
-the night's rounds (`runs/WHY_STEP_NIGHT_RUN.md`) and wait for the operator's review. The step before is the facts
+Status: designed step by step with the operator (2026-12-14); the rules added in the night's rounds
+(`runs/WHY_STEP_NIGHT_RUN.md`) were reviewed and approved by the operator on 2026-12-15, rule 10 replaced (no filter). The step before is the facts
 (`../facts/card.md`); the step after is the need (`../room/card.md`).
 
 ## 1. Objective
@@ -19,14 +19,18 @@ that would have avoided the loss is the how, and the research workflow's job.
 | The design | each strategy's config: components (class, parameters, the market type they act in), holding period, bar | the plan's config (`common_record.find_plan`) |
 
 Data: the explore half only (2016-01-01 to 2021-12-31); the final coins never (`common/data_use.md`). Each strategy is
-read on exactly the coin-days of the frame that sets the size **(tested 2026-12-14 night)**: a full record made on data
+read on exactly the coin-days of the frame that sets the size (2026-12-14 night, approved 2026-12-15): a full record made on data
 extended since has more; those are left out.
 
 ## 3. Output
 `why/<campaign>_run/chain.md` (the chain, then its measures) and `chain.json` (the same, with the config elements).
 
 ## 4. The form of the answer
-> **Why** <the previous level's "because", word for word>? **Because** <a new cause>. Measured: <the counts>.
+> **Why** "<the previous level's because, word for word>"? **Because** <a new cause>. Counts: <the counts>.
+
+Enforced by the code: each level's question is built from the previous level's claim (`why.why_of`), and the
+answer is in the same unit as the claim it explains (operator, 2026-12-15: an exposure is explained by an exposure, not
+by a loss).
 
 A "because" that says the previous one again in other words is not a level. A new cause names something more. A cause
 not measured is written as a hypothesis. Several causes: "because X and Y" when the measures split the loss between
@@ -47,18 +51,19 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
 4. **Never choose the cases by their result.** To know whether a decision saw an outcome coming, compare the decision
    across every outcome, the good and the bad.
 5. **Count, per strategy and in total**, so that a cause carried by a few strategies is seen as such.
-6. **A level reads the same cases as the level it explains (tested 2026-12-14 night).** If the loss comes from the side
+6. **A level reads the same cases as the level it explains (2026-12-14 night, approved 2026-12-15).** If the loss comes from the side
    held when the market falls, the decisions are compared on the market's moves, not on each coin's own.
-7. **Compare with the opposite outcome (tested 2026-12-14 night):** before the moves that cost, against before the
+7. **Compare with the opposite outcome (2026-12-14 night, approved 2026-12-15):** before the moves that cost, against before the
    opposite moves; "tells them apart" is the workflow's one rule for a difference (Welch's t, abs(t) >= 2,
    `common/verdicts.md`).
-8. **Read it in the falls that set the size too (tested 2026-12-14 night):** the size is set by the worst falls; the
+8. **Read it in the falls that set the size too (2026-12-14 night, approved 2026-12-15):** the size is set by the worst falls; the
    chain says whether the falls show the same mechanism.
-9. **Check it in each half of the explore half (tested 2026-12-14 night):** 2016-2018 and 2019-2021; a "because" that
+9. **Check it in each half of the explore half (2026-12-14 night, approved 2026-12-15):** 2016-2018 and 2019-2021; a "because" that
    holds in one half only is said so.
-10. **Name the fewest that carry more than half (tested 2026-12-14 night):** wherever the chain names who or what
-   carries a loss, largest first; the rest stays in the measures.
-11. **Split the loss by kind of part, every strategy together (tested 2026-12-14 night):** signals, holding periods,
+10. **Nothing is filtered, only ordered (operator, 2026-12-15).** A "because" describes the whole portfolio through a
+   split that adds up (every part listed with its share); every term, kind of part and strategy stays in the output with
+   its shares, largest first. The next step reads the full output, not the sentence.
+11. **Split the loss by kind of part, every strategy together (2026-12-14 night, approved 2026-12-15):** signals, holding periods,
    the trade gate, costs (they add up); a pattern across strategies is not hidden by naming the largest ones.
 
 ## 6. Logic (the code: `helper/decisions.py`, `helper/chain.py`, `helper/why.py`; no model call)
@@ -72,14 +77,14 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
    and 3: the market's moves for the side, the coins' moves against the market for the coins chosen; the costs are not
    measured further yet (written as a hypothesis). The groups: the move against its usual size, five bands (fell
    hard < −2, fell < −0.5, flat, rose > 0.5, rose hard > 2); the bands that lose are "the costly moves".
-3. **Level 2** (`chain.level2`): each strategy's position before the costly moves against before the opposite moves
-   (ratio, t), with the loss it carries there; the portfolio's net exposure the same way.
-4. **Level 3** (`chain.level3`, `parts_of_loss`): the loss in the costly moves split exactly by part, per strategy;
-   each named part compared as in level 2, and in each half; and the portfolio's loss there split by kind (signals,
-   holding periods, trade gate, costs: `loss_by_kind`). Its "because" names a component (with its class and
-   parameters), the holding period or the trade gate: an element of the config, the stop.
-5. **Output**: one short sentence per level first (what the operator reads), then the full sentence with its counts,
-   then the measures.
+3. **Level 2** (`chain.exposure`): the portfolio's net exposure before the costly moves against before the opposite
+   moves (the share kept, Welch's t over days), in each half; every strategy the same way (`chain.level2`).
+4. **Level 3** (`chain.exposure_by_kind`, `exposure_by_strategy`): that exposure split by kind of part (signals,
+   holding periods, trade gate: they add up), each with its share and the share of itself it keeps, in each half and in
+   the falls that set the size; every strategy (none left out) with its share and its parts. The loss in those moves by
+   kind and by part stays in the measures (the consequence). Its "because" names the signals (components) and the
+   holding periods: elements of the config, the stop.
+5. **Output**: per level the question, the claim (short) and its counts; then the measures, every strategy included.
 
 ## 7. Known limits
 - Daily grain: the decision read is the position at the previous close; the trading within the day of the hourly and
@@ -88,8 +93,10 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
   the why reads the new record, the facts and the size the old one; reported, not corrected here.
 - Costs as the main term: not measured beyond level 1 yet.
 
-## 8. First run (2026-12-14 night, `runs/WHY_STEP_NIGHT_RUN.md`)
-v8: 1. long when the market falls (the side held: -331 points on 668 days); 2. its strategies keep 75 % of their long
-exposure before those moves (018-05, 001-01 carry more than half); 3. holding periods carry 159 of the 301 points
-lost there, signals 136 (018-05's 72-hour holding period keeps 0.90; 001-01's 14-day RSI keeps 0.86). The same chain
-on v14, v21, v24, moving only as their added strategies explain.
+## 8. First run (v8, 2026-12-15, after the operator's review)
+1. Why does the portfolio lose money? Because it is long when the market falls (the side held: -331 points on 668 days).
+2. Why "it is long when the market falls"? Because its strategies keep 75 % of their long exposure before the market
+   falls (t and halves in the counts).
+3. Why "its strategies keep 75 % of their long exposure before the market falls"? Because of that exposure, 52 % is
+   held by signals, which keep 69 % of it, and 49 % by holding periods, which keep 82 % of it. Stop: config elements.
+The same chain on v14, v21, v24 (`runs/WHY_STEP_NIGHT_RUN.md`).

@@ -32,18 +32,6 @@ def falls_days(x):
     return [d for d, f in falls.items() if f != "outside"]
 
 
-def majority(items, total):
-    """The fewest items, largest loss first, that carry more than half of the loss (one rule wherever the chain
-    names who or what carries a loss: the rest stays in the measures, visible)."""
-    out, acc = [], 0.0
-    for k, v in sorted(items, key=lambda kv: kv[1]):
-        out.append((k, v))
-        acc += v
-        if acc < 0.5 * total:            # losses are negative: more than half of the loss reached
-            break
-    return out
-
-
 def net(rows, bands):
     """Net exposure per day over the bands (weighted by their days)."""
     r = [b for b in rows if b["market"] in bands and b["days"]]
@@ -68,146 +56,112 @@ def verdict(ratio, t):
             else f"holds more before them ({ratio:.2f}, t {t:+.1f})")
 
 
+def pct(v):
+    """A share in plain words (no data: 'no case')."""
+    return "no case" if v is None else f"{v:.0%}"
+
+
+def why_of(claim):
+    """The next level's question: the previous level's claim, word for word (card, section 4)."""
+    return f'Why "{claim}"?'
+
+
 def build(x, elements):
-    """The chain: the measures of each level and its why / because sentence. One rule for every portfolio: level 1
-    names the term that carries the loss (side held, coins chosen, costs); its cases (the market's moves for the side,
-    the coins' moves against the market for the coins chosen) are the groups of levels 2 and 3."""
+    """The chain (card, sections 4 to 6). Each level: a claim (the "because", short), its counts, and the measures;
+    the next level asks why of the claim, word for word. Nothing is filtered: every term, kind of part and strategy
+    stays in the measures, ordered by size; the claims speak of the whole portfolio through splits that add up.
+    Level 1's largest losing term (side held, coins chosen, costs) chooses the cases of levels 2 and 3."""
     x = C.with_groups(x)
     fdays = falls_days(x)
     terms_l, terms_f = C.losing_terms(x), C.losing_terms(x, fdays)
-    lost = [(k, terms_l[k]) for k in C.TERMS if terms_l[k] < 0]
-    term = majority(lost, sum(v for _, v in lost))[0][0] if lost else None
-    head = (f"on its {int((x.groupby('day').value.sum() < 0).sum())} losing days it loses {-terms_l['points']:.1f} points: "
-            + ", ".join(f"{k} {terms_l[k]:+.1f}" for k in C.TERMS)
-            + f"; in the falls that set the size, {-terms_f['points']:.1f} points: " + ", ".join(f"{k} {terms_f[k]:+.1f}" for k in C.TERMS))
+    n_losing = int((x.groupby("day").value.sum() < 0).sum())
+    counts0 = (f"on its {n_losing} losing days it loses {-terms_l['points']:.1f} points: "
+               + ", ".join(f"{k} {terms_l[k]:+.1f}" for k in C.TERMS)
+               + f"; in the falls that set the size, {-terms_f['points']:.1f} points: " + ", ".join(f"{k} {terms_f[k]:+.1f}" for k in C.TERMS))
+    term = min(C.TERMS, key=lambda k: terms_l[k])                     # the largest losing term (an order, not a cut)
+    q1 = "Why does the portfolio lose money?"
     if term not in C.GROUPS_OF:
-        return [{"why": "Why does the portfolio lose money?", "because": f"of its {term}: {head}", "measures": {"losing days": terms_l,
-                 "the falls that set the size": terms_f}, "stop": f"{term}: not measured further yet (hypothesis)"}]
+        return [{"why": q1, "claim": f"its {term} carry the loss", "counts": counts0,
+                 "measures": {"losing days": terms_l, "the falls that set the size": terms_f},
+                 "stop": f"{term}: not measured further yet (hypothesis)"}]
     by = C.GROUPS_OF[term]
     l1, f1 = C.level1(x, by=by), C.level1(x, fdays, by=by)
     costly, opposite = l1["costly"], l1["opposite"]
     cdays = sum(r["days"] for r in l1["by_market"] if r["market"] in costly)
-    e_c, e_o = net(l1["by_market"], costly), net(l1["by_market"], opposite)
-    held = SIDE[e_c > 0]
+    ek = C.exposure_by_kind(x, costly, opposite, by)
+    tot = ek["total"]
+    held = SIDE[tot["before the costly moves"] > 0]
     what = {"market": "the market", "relative": "its coins against the market"}[by]
     moves = " or ".join(MOVE[b] for b in costly)
-    lost_c = sum(r["points"] for r in l1["by_market"] if r["market"] in costly)
     term_c = sum(r[term] for r in l1["by_market"] if r["market"] in costly)
-    because1 = (f"it is {held} when {what} {moves}: the {term} loses {-term_c:.1f} points on those {cdays} days "
-                f"(all terms {lost_c:+.1f}); " + head)
-    l2 = C.level2(x, costly, opposite, by, "opposite")
-    keep = e_c / e_o if e_o else None
-    carriers = [r for r in l2 if r["points in the costly moves"] < 0]
-    top = [r for r, _ in majority([(r, r["points in the costly moves"]) for r in carriers],
-                                  sum(r["points in the costly moves"] for r in carriers))]
-    def halves(s, part):
-        h = C.by_half(x, costly, opposite, by, s, part)
-        same = [k for k, v in h.items() if v and v["ratio"] is not None]
-        words = "; ".join(f"{k}: keeps {v['ratio']:.2f}, t {v['t']:+.1f}" for k, v in h.items() if v and v["ratio"] is not None)
-        return h, f" [by half: {words}]" if same else ""
-    for r in top:
-        r["by half"], r["_h"] = halves(r["strategy"], "pos")
-    because2 = (f"its strategies keep {keep:.0%} of their {held} exposure before those moves (net exposure {e_c:.3f} against "
-                f"{e_o:.3f} before the opposite moves); the strategies carrying more than half of the loss there: "
-                + "; ".join(f"{name(r['strategy'], elements)}, {-r['points in the costly moves']:.1f} points, "
-                            f"{verdict(r['ratio'], r['t'])}{r.pop('_h')}" for r in top))
-    l3 = C.level3(x, costly, opposite, by, "opposite")
-    split = C.parts_of_loss(x, costly, by)
-    kinds = C.loss_by_kind(x, costly, by)
-    kinds_f = C.loss_by_kind(x, costly, by, fdays)
-    kinds_h = {n: C.loss_by_kind(x[(x.day >= a) & (x.day <= b)], costly, by) for n, a, b in C.HALVES}
-    order = [k for k, _ in majority([(k, kinds[k]) for k in ("signals", "holding periods", "the trade gate", "costs and within-day")
-                                     if kinds[k] < 0], sum(kinds[k] for k in ("signals", "holding periods", "the trade gate",
-                                                                               "costs and within-day") if kinds[k] < 0))]
-    head3 = (f"of the {-kinds['points']:.1f} points lost in those moves, " + ", ".join(
-        f"{k} {'carries' if k == 'the trade gate' else 'carry'} {-kinds[k]:.1f}" if kinds[k] < 0
-        else f"{k} {'adds' if k == 'the trade gate' else 'add'} {kinds[k]:.1f}" for k in
-        ("signals", "holding periods", "the trade gate", "costs and within-day"))
-        + f" (2016-2018: signals {kinds_h['2016-2018']['signals']:+.1f}, holding {kinds_h['2016-2018']['holding periods']:+.1f}; "
-        f"2019-2021: signals {kinds_h['2019-2021']['signals']:+.1f}, holding {kinds_h['2019-2021']['holding periods']:+.1f}; "
-        f"in the falls that set the size: signals {kinds_f['signals']:+.1f}, holding {kinds_f['holding periods']:+.1f})")
-    pieces = []
-    for r in top:
-        s = r["strategy"]
-        el = elements.get(s, {})
-        sp = next(p for p in split if p["strategy"] == s)
-        pr = next(p for p in l3 if p["strategy"] == s)["parts"]
-        named = [kv for kv in sorted(((k, v) for k, v in sp.items() if k not in ("strategy", "points")), key=lambda kv: kv[1])
-                 if kv[1] < 0]
-        for k, v in majority(named, sp["points"]):
-            if k == "costs and within-day":
-                pieces.append(f"{s}: its costs and trading within the day carry {-v:.1f} of its {-sp['points']:.1f} points")
-                continue
-            m = pr.get(k, {})
-            if k == "hold":
-                part = f"its holding period ({el.get('holding_bars')} bars of {el.get('bar')})"
-            elif k == "gate":
-                part = "the trade gate (a change too small to trade)"
-            else:
-                c = el.get("components", {}).get(k, {})
-                part = (f"its component {k} ({c.get('class')}: " + ", ".join(f"{a} {b}" for a, b in c.get("params", {}).items())
-                        + f"; acts in {c.get('acts in')})")
-            h, hw = halves(s, k if k in ("hold", "gate") else "c:" + k)
-            m["by half"] = h
-            pieces.append(f"{s}: {part} carries {-v:.1f} of its {-sp['points']:.1f} points and {verdict(m.get('ratio'), m.get('t'))}{hw}")
-    # the short sentences: what the operator reads first (the long ones and the measures follow)
-    short1 = (f"it is {held} when {what} {moves}: the {term} loses {-term_c:.0f} points on those {cdays} days "
-              f"({'the same' if terms_f[term] < 0 else 'not the same'} in the falls that set the size: {term} {terms_f[term]:+.0f})")
-    short2 = (f"its strategies keep {keep:.0%} of their {held} exposure before those moves; "
-              + " and ".join(name(r['strategy'], elements) for r in top) + " carry more than half of the loss there")
-    small = []
-    for r in top:
-        s, el = r["strategy"], elements.get(r["strategy"], {})
-        sp = next(p for p in split if p["strategy"] == s)
-        k, v = min(((k, v) for k, v in sp.items() if k not in ("strategy", "points")), key=lambda kv: kv[1])
-        m = next(p for p in l3 if p["strategy"] == s)["parts"].get(k, {})
-        what3 = (f"its {el.get('holding_bars')}-bar holding period ({el.get('bar')})" if k == "hold" else "its trade gate" if k == "gate"
-                 else f"its {k} signal ({el.get('components', {}).get(k, {}).get('class', '')})")
-        hh = C.by_half(x, costly, opposite, by, s, k if k in ("hold", "gate") else "c:" + k)
-        small.append(f"{s}: {what3} keeps {m.get('ratio')} of its bet before them"
-                     + " (" + ", ".join(f"{n} {h['ratio']}" for n, h in hh.items() if h and h.get("ratio") is not None) + ")")
-    short3 = (f"holding periods carry {-kinds['holding periods']:.0f} of the {-kinds['points']:.0f} points lost there and signals "
-              f"{-kinds['signals']:.0f}; " + "; ".join(small))
+    claim1 = f"it is {held} when {what} {moves}"
+    counts1 = (f"the {term} loses {-term_c:.1f} points on those {cdays} days "
+               f"({'the same' if terms_f[term] < 0 else 'not the same'} in the falls that set the size: {term} {terms_f[term]:+.1f}); "
+               + counts0)
+    keep = tot["kept"]
+    claim2 = f"its strategies keep {pct(keep)} of their {held} exposure before {what} {moves}"
+    counts2 = (f"net exposure {tot['before the costly moves']:.3f} per day before those moves against "
+               f"{tot['before the opposite moves']:.3f} before the opposite moves (t {tot['t']}); by half: "
+               + "; ".join(f"{n} {pct(v['total']['kept'])}" for n, v in
+                           {n: C.exposure_by_kind(x[(x.day >= a) & (x.day <= b)], costly, opposite, by) for n, a, b in C.HALVES}.items()))
+    kinds = [(k, ek[k]) for k in ("signals", "holding periods", "the trade gate")]
+    kinds.sort(key=lambda kv: -abs(kv[1]["share of the exposure before the costly moves"] or 0))
+    claim3 = "of that exposure, " + ", ".join(
+        f"{v['share of the exposure before the costly moves']:.0%} is held by {k}, which keep {v['kept']:.0%} of it"
+        if k != "the trade gate" else f"{v['share of the exposure before the costly moves']:.0%} by {k}, which keeps {v['kept']:.0%}"
+        for k, v in kinds if v["share of the exposure before the costly moves"] is not None and v["kept"] is not None)
+    halves = {n: C.exposure_by_kind(x[(x.day >= a) & (x.day <= b)], costly, opposite, by) for n, a, b in C.HALVES}
+    falls = C.exposure_by_kind(x[x.day.isin(fdays)], costly, opposite, by)
+    counts3 = ("; ".join(f"{n}: signals keep {v['signals']['kept']}, holding periods keep {v['holding periods']['kept']}"
+                         for n, v in halves.items())
+               + f"; the loss in those moves: " + ", ".join(f"{k} {v:+.1f}" for k, v in C.loss_by_kind(x, costly, by).items()))
+    strategies = C.exposure_by_strategy(x, costly, opposite, by)
+    for r in strategies:
+        el = elements.get(r["strategy"], {})
+        r["name"] = name(r["strategy"], elements)
+        r["holding period"] = f"{el.get('holding_bars')} bars of {el.get('bar')}"
+        r["components"] = el.get("components", {})
     chain = [
-        {"why": "Why does the portfolio lose money?", "short": short1, "because": because1, "term": term, "groups": by,
+        {"why": q1, "claim": claim1, "counts": counts1, "term": term, "groups": by,
          "measures": {"losing days": terms_l, "the falls that set the size": terms_f, "by what happened": l1,
                       "by what happened, in the falls that set the size": f1}},
-        {"why": f"Why is it {held} when {what} {moves}?", "short": short2, "because": because2, "measures": l2},
-        {"why": f"Why do {', '.join(name(r['strategy'], elements) for r in top)} keep their position before those moves?",
-         "short": short3, "because": head3 + ". Strategy by strategy: " + "; ".join(pieces),
-         "measures": {"parts": l3, "loss by part": split, "loss by kind": kinds, "loss by kind, by half": kinds_h,
-                      "loss by kind, in the falls that set the size": kinds_f, "kinds carrying more than half": order},
-         "stop": "names elements of the config (a component, the holding period, the trade gate)"},
+        {"why": why_of(claim1), "claim": claim2, "counts": counts2,
+         "measures": {"exposure": tot, "every strategy": C.level2(x, costly, opposite, by, "opposite")}},
+        {"why": why_of(claim2), "claim": claim3, "counts": counts3,
+         "measures": {"exposure by kind": ek, "by half": halves, "in the falls that set the size": falls,
+                      "every strategy": strategies, "loss by kind": C.loss_by_kind(x, costly, by),
+                      "loss by part": C.parts_of_loss(x, costly, by)},
+         "stop": "names elements of the config: the signals (components) and the holding periods"},
     ]
     return chain
 
 
 def markdown(chain, info):
-    L = [f"# Why, {info['portfolio']} (explore half, {info['days']} days, {len(info['coins'])} coins)", "",
-         "## The chain, short", ""]
-    L += [f"{k}. **{lv['why']}** Because {lv.get('short', lv['because'])}." for k, lv in enumerate(chain, 1)]
-    L += ["", "## The chain, with its counts", ""]
+    L = [f"# Why, {info['portfolio']} (explore half, {info['days']} days, {len(info['coins'])} coins)", "", "## The chain", ""]
     for k, lv in enumerate(chain, 1):
-        L += [f"## Level {k}", "", f"**{lv['why']}** Because {lv['because']}.", ""]
+        L += [f"{k}. **{lv['why']}** Because **{lv['claim']}**.", f"   Counts: {lv['counts']}."]
         if lv.get("stop"):
-            L += [f"Stop: {lv['stop']}.", ""]
-    l1 = chain[0]["measures"]["by what happened"]
-    L += ["## Measures", "", "### Level 1: the portfolio by what the market did (points)", "",
+            L.append(f"   Stop: {lv['stop']}.")
+    L.append("")
+    if len(chain) < 3:
+        return "\n".join(L) + "\n"
+    L += ["## Level 1: the portfolio by what the market did (points)", "",
           "| Market | Days | Points | Side held | Coins chosen | Costs, within-day | Net exposure per day |", "|---|---|---|---|---|---|---|"]
     L += [f"| {r['market']} | {r['days']} | {r['points']:+.2f} | {r['side']:+.2f} | {r['coins chosen']:+.2f} | {r['costs and within-day']:+.2f} | {r['net exposure per day']} |"
-          for r in l1["by_market"]]
-    f1 = chain[0]["measures"]["by what happened, in the falls that set the size"]
-    L += ["", "In the falls that set the size:", "", "| Market | Days | Points | Side held | Coins chosen | Costs, within-day | Net exposure per day |", "|---|---|---|---|---|---|---|"]
-    L += [f"| {r['market']} | {r['days']} | {r['points']:+.2f} | {r['side']:+.2f} | {r['coins chosen']:+.2f} | {r['costs and within-day']:+.2f} | {r['net exposure per day']} |"
-          for r in f1["by_market"]]
-    L += ["", "### Level 2: each strategy before the costly moves against before the opposite moves", "",
-          "| Strategy | Points, all days | Points, costly moves | Position before costly | Position before opposite | Ratio | t |", "|---|---|---|---|---|---|---|"]
-    for r in chain[1]["measures"]:
-        L.append(f"| {r['strategy']} | {r['points']:+.2f} | {r['points in the costly moves']:+.2f} | {r['position before the costly moves']} | "
-                 f"{r['position before the opposite moves']} | {r['ratio']} | {r['t']} |")
-    L += ["", "### Level 3: the loss in the costly moves by part (points)", ""]
-    for r in chain[2]["measures"]["loss by part"]:
-        L.append(f"- {r['strategy']}: " + ", ".join(f"{k} {v:+.2f}" for k, v in r.items() if k != "strategy"))
+          for r in chain[0]["measures"]["by what happened"]["by_market"]]
+    ek = chain[2]["measures"]["exposure by kind"]
+    L += ["", "## Levels 2 and 3: the exposure before the costly moves, by kind", "",
+          "| | Before the costly moves | Before the opposite moves | Kept | t | Share |", "|---|---|---|---|---|---|"]
+    L += [f"| {k} | {v['before the costly moves']} | {v['before the opposite moves']} | {v['kept']} | {v['t']} | "
+          f"{v.get('share of the exposure before the costly moves', 1.0)} |" for k, v in ek.items()]
+    L += ["", "## Every strategy (ordered by its share of the exposure before the costly moves)", "",
+          "| Strategy | Share | Kept | t | Points in the costly moves | Parts (share of its exposure, kept) | Holding period |",
+          "|---|---|---|---|---|---|---|"]
+    for r in chain[2]["measures"]["every strategy"]:
+        parts = "; ".join(f"{p} {v['share of its exposure']}, {v['kept']}" for p, v in r["parts"].items()
+                          if v["share of its exposure"] not in (None, 0.0))
+        L.append(f"| {r['name']} | {r['share of the exposure before the costly moves']} | {r['kept']} | {r['t']} | "
+                 f"{r['points in the costly moves']:+.2f} | {parts} | {r['holding period']} |")
     return "\n".join(L) + "\n"
 
 
@@ -232,7 +186,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     chain = run(a.portfolio, STEP / f"{a.campaign}_run")
     for k, lv in enumerate(chain, 1):
-        print(f"{k}. {lv['why']} Because {lv.get('short', lv['because'])}.")
+        print(f"{k}. {lv['why']} Because {lv['claim']}.")
     return chain
 
 

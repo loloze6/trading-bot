@@ -1,87 +1,52 @@
 # Why, runs/reasoning_layer_v2_test/portfolios/v14_24coins.json (explore half, 2174 days, 19 coins)
 
-## The chain, short
+## The chain
 
-1. **Why does the portfolio lose money?** Because it is long when the market falls hard or falls: the side loses 337 points on those 668 days (the same in the falls that set the size: side -72).
-2. **Why is it long when the market falls hard or falls?** Because its strategies keep 76% of their long exposure before those moves; 018-05.b1 (plunge in uptrend rebounds) and 001-01.a1.c1 (high rsi trend continuation) carry more than half of the loss there.
-3. **Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?** Because holding periods carry 159 of the 306 points lost there and signals 141; 018-05.b1: its 72-bar holding period (1h) keeps 0.9 of its bet before them (2016-2018 0.82, 2019-2021 0.95); 001-01.a1.c1: its rsi_mom signal (RSIPullbackComponent) keeps 0.86 of its bet before them (2016-2018 0.74, 2019-2021 1.01).
+1. **Why does the portfolio lose money?** Because **it is long when the market falls hard or falls**.
+   Counts: the side loses 340.7 points on those 668 days (the same in the falls that set the size: side -72.3); on its 978 losing days it loses 463.8 points: side -407.7, coins chosen -44.0, costs and within-day -12.0; in the falls that set the size, 66.9 points: side -72.3, coins chosen +7.5, costs and within-day -2.1.
+2. **Why "it is long when the market falls hard or falls"?** Because **its strategies keep 76% of their long exposure before the market falls hard or falls**.
+   Counts: net exposure 0.123 per day before those moves against 0.163 before the opposite moves (t -4.2); by half: 2016-2018 69%; 2019-2021 82%.
+3. **Why "its strategies keep 76% of their long exposure before the market falls hard or falls"?** Because **of that exposure, 52% is held by signals, which keep 70% of it, 49% is held by holding periods, which keep 83% of it, -2% by the trade gate, which keeps 67%**.
+   Counts: 2016-2018: signals keep 0.65, holding periods keep 0.75; 2019-2021: signals keep 0.75, holding periods keep 0.88; the loss in those moves: points -309.1, signals -142.8, holding periods -161.0, the trade gate +0.4, costs and within-day -5.8.
+   Stop: names elements of the config: the signals (components) and the holding periods.
 
-## The chain, with its counts
-
-## Level 1
-
-**Why does the portfolio lose money?** Because it is long when the market falls hard or falls: the side loses 337.4 points on those 668 days (all terms -306.0); on its 978 losing days it loses 459.1 points: side -403.6, coins chosen -43.6, costs and within-day -11.9; in the falls that set the size, 66.3 points: side -71.7, coins chosen +7.5, costs and within-day -2.1.
-
-## Level 2
-
-**Why is it long when the market falls hard or falls?** Because its strategies keep 76% of their long exposure before those moves (net exposure 0.122 against 0.161 before the opposite moves); the strategies carrying more than half of the loss there: 018-05.b1 (plunge in uptrend rebounds), 103.6 points, holds less before them but keeps 0.87 (t -2.3) [by half: 2016-2018: keeps 0.82, t -2.1; 2019-2021: keeps 0.91, t -1.3]; 001-01.a1.c1 (high rsi trend continuation), 93.4 points, holds less before them but keeps 0.87 (t -2.3) [by half: 2016-2018: keeps 0.74, t -3.1; 2019-2021: keeps 1.01, t +0.2].
-
-## Level 3
-
-**Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?** Because of the 306.0 points lost in those moves, signals carry 141.4, holding periods carry 159.3, the trade gate adds 0.4, costs and within-day carry 5.7 (2016-2018: signals -60.3, holding -60.4; 2019-2021: signals -81.1, holding -99.0; in the falls that set the size: signals -42.4, holding -33.9). Strategy by strategy: 018-05.b1: its holding period (72 bars of 1h) carries 85.6 of its 103.6 points and holds as much before them (keeps 0.90, t -1.7) [by half: 2016-2018: keeps 0.82, t -1.9; 2019-2021: keeps 0.95, t -0.6]; 001-01.a1.c1: its component rsi_mom (RSIPullbackComponent: period 14, long_only False; acts in every market) carries 92.6 of its 93.4 points and holds less before them but keeps 0.86 (t -2.3) [by half: 2016-2018: keeps 0.74, t -3.1; 2019-2021: keeps 1.01, t +0.2].
-
-Stop: names elements of the config (a component, the holding period, the trade gate).
-
-## Measures
-
-### Level 1: the portfolio by what the market did (points)
+## Level 1: the portfolio by what the market did (points)
 
 | Market | Days | Points | Side held | Coins chosen | Costs, within-day | Net exposure per day |
 |---|---|---|---|---|---|---|
-| fell hard | 263 | -213.21 | -222.04 | +16.98 | -8.15 | 0.1104 |
-| fell | 405 | -92.77 | -115.39 | +20.16 | +2.46 | 0.1294 |
-| flat | 627 | +23.45 | +3.42 | +22.20 | -2.17 | 0.1606 |
-| rose | 562 | +206.00 | +216.87 | -7.47 | -3.39 | 0.1604 |
-| rose hard | 317 | +383.35 | +401.52 | -14.73 | -3.44 | 0.163 |
+| fell hard | 263 | -215.38 | -224.21 | +17.07 | -8.24 | 0.1115 |
+| fell | 405 | -93.73 | -116.49 | +20.27 | +2.49 | 0.1307 |
+| flat | 627 | +23.63 | +3.46 | +22.36 | -2.20 | 0.162 |
+| rose | 562 | +207.96 | +218.89 | -7.52 | -3.41 | 0.1619 |
+| rose hard | 317 | +387.57 | +405.51 | -14.47 | -3.47 | 0.1646 |
 
-In the falls that set the size:
+## Levels 2 and 3: the exposure before the costly moves, by kind
 
-| Market | Days | Points | Side held | Coins chosen | Costs, within-day | Net exposure per day |
+| | Before the costly moves | Before the opposite moves | Kept | t | Share |
+|---|---|---|---|---|---|
+| total | 0.1231 | 0.1629 | 0.76 | -4.2 | 1.0 |
+| signals | 0.0646 | 0.0927 | 0.7 | -3.9 | 0.52 |
+| holding periods | 0.0606 | 0.0733 | 0.83 | -2.8 | 0.49 |
+| the trade gate | -0.0021 | -0.0032 | 0.67 | 1.0 | -0.02 |
+
+## Every strategy (ordered by its share of the exposure before the costly moves)
+
+| Strategy | Share | Kept | t | Points in the costly moves | Parts (share of its exposure, kept) | Holding period |
 |---|---|---|---|---|---|---|
-| fell hard | 32 | -69.01 | -75.99 | +9.09 | -2.11 | 0.2639 |
-| fell | 49 | -8.54 | -9.17 | +0.18 | +0.45 | 0.0855 |
-| flat | 41 | +1.37 | +1.21 | +0.22 | -0.06 | 0.0693 |
-| rose | 53 | +10.98 | +14.19 | -2.99 | -0.21 | 0.0991 |
-| rose hard | 11 | -1.10 | -1.91 | +1.00 | -0.19 | -0.0178 |
-
-### Level 2: each strategy before the costly moves against before the opposite moves
-
-| Strategy | Points, all days | Points, costly moves | Position before costly | Position before opposite | Ratio | t |
-|---|---|---|---|---|---|---|
-| 018-05.b1 | +52.71 | -103.59 | 0.2038 | 0.2333 | 0.87 | -2.3 |
-| 001-01.a1.c1 | +67.86 | -93.43 | 0.2304 | 0.2658 | 0.87 | -2.3 |
-| 092-01.e1.e1.e1 | +26.66 | -51.42 | 0.1113 | 0.1136 | 0.98 | -0.3 |
-| 031-01.g1.g1.g2.g1.d1 | +25.36 | -24.08 | 0.0554 | 0.0716 | 0.77 | -1.8 |
-| 031-01.g1.g1.g1.g3 | +11.72 | -18.97 | 0.0208 | 0.0314 | 0.66 | -2.5 |
-| 030-03.b1.b2.d1 | +10.96 | -11.97 | 0.0165 | 0.0304 | 0.54 | -3.4 |
-| 031-01.g1 | +9.81 | -10.68 | 0.0228 | 0.0363 | 0.63 | -2.2 |
-| 103-02.g1.d1.b1 | +1.81 | -7.98 | 0.0219 | 0.0261 | 0.84 | -1.1 |
-| 011-01.b2.b2.b1.d3.b1 | +9.16 | -7.90 | 0.0276 | 0.0378 | 0.73 | -1.6 |
-| 067-02.b1.b1.d3 | +3.41 | -6.94 | 0.0188 | 0.0245 | 0.77 | -0.9 |
-| 047-01.b1 | +4.15 | -6.30 | 0.0154 | 0.0187 | 0.83 | -1.0 |
-| 077-01.b1 | +6.75 | -3.59 | 0.0032 | 0.0077 | 0.42 | -2.5 |
-| 026-03.d3.d1.d1 | +9.56 | +0.40 | 0.012 | 0.0177 | 0.68 | -0.8 |
-| 026-04.b2.d1.d2.d2 | +1.51 | +2.73 | -0.005 | -0.0051 | 0.98 | 0.1 |
-| 011-01.b2.b1.d1 | +5.80 | +2.78 | -0.0036 | 0.0007 | -5.25 | -0.6 |
-| 032-01.b1.b1.e2.d1.d1.d2 | +47.33 | +5.03 | 0.0104 | 0.0469 | 0.22 | -2.1 |
-| 074-01.b1.d2 | +12.27 | +29.94 | -0.0255 | -0.0122 | 2.1 | -3.5 |
-
-### Level 3: the loss in the costly moves by part (points)
-
-- 018-05.b1: points -103.59, plunge -20.29, hold -85.59, gate -0.49, costs and within-day +2.77
-- 001-01.a1.c1: points -93.43, rsi_mom -92.58, hold +0.00, gate +0.03, costs and within-day -0.89
-- 092-01.e1.e1.e1: points -51.42, run_len -1.90, hold -48.90, gate -0.62, costs and within-day +0.00
-- 031-01.g1.g1.g2.g1.d1: points -24.08, rise14 -14.28, hold -9.33, gate +0.14, costs and within-day -0.61
-- 031-01.g1.g1.g1.g3: points -18.97, fall -18.56, hold +0.00, gate +0.23, costs and within-day -0.64
-- 030-03.b1.b2.d1: points -11.97, loc_low -11.65, hold +0.00, gate +0.35, costs and within-day -0.67
-- 031-01.g1: points -10.68, week_ret -10.22, hold +0.00, gate +0.09, costs and within-day -0.55
-- 103-02.g1.d1.b1: points -7.98, wide_day -8.08, hold -0.97, gate +1.24, costs and within-day -0.16
-- 011-01.b2.b2.b1.d3.b1: points -7.90, wkend_fall -2.48, hold -5.29, gate +0.09, costs and within-day -0.22
-- 067-02.b1.b1.d3: points -6.94, month_move -7.42, hold -1.25, gate +1.81, costs and within-day -0.09
-- 047-01.b1: points -6.30, scaled_fall -1.81, hold -4.22, gate -0.11, costs and within-day -0.17
-- 077-01.b1: points -3.59, width_vs_swing -3.31, hold +0.00, gate -0.00, costs and within-day -0.27
-- 026-03.d3.d1.d1: points +0.40, sat +0.27, week +1.26, hold +0.13, gate -1.03, costs and within-day -0.23
-- 026-04.b2.d1.d2.d2: points +2.73, weekend_fall +4.57, hold +0.13, gate -0.13, costs and within-day -1.84
-- 011-01.b2.b1.d1: points +2.78, weekend_move +3.63, hold -0.17, gate -0.03, costs and within-day -0.66
-- 032-01.b1.b1.e2.d1.d1.d2: points +5.03, scaled_move +10.64, hold -3.87, gate -0.92, costs and within-day -0.82
-- 074-01.b1.d2: points +29.94, run_depth +17.30, ret20 +13.51, hold +0.00, gate -0.22, costs and within-day -0.66
+| 001-01.a1.c1 (high rsi trend continuation) | 0.316 | 0.86 | -2.3 | -94.38 | rsi_mom 1.01, 0.86; gate -0.01, 0.71 | None bars of 1d |
+| 018-05.b1 (plunge in uptrend rebounds) | 0.31 | 0.88 | -2.3 | -104.71 | plunge 0.16, 0.76; hold 0.83, 0.9; gate 0.01, 1.45 | 72 bars of 1h |
+| 092-01.e1.e1.e1 (long run pause continues) | 0.172 | 0.97 | -0.4 | -51.98 | run_len 0.06, 1.08; hold 0.93, 0.97; gate 0.01, 0.82 | 18 bars of 4h |
+| 031-01.g1.g1.g2.g1.d1 (thursday rise into weekend) | 0.084 | 0.77 | -1.9 | -24.32 | rise14 0.59, 0.93; hold 0.42, 0.62; gate -0.01, 1.11 | 2 bars of 1d |
+| 074-01.b1.d2 (run break fade steep slide) | -0.076 | 2.14 | -3.5 | +30.25 | run_depth 0.59, 2.12; ret20 0.43, 2.16 | 1 bars of 1d |
+| 031-01.g1 (weekly gains carry into saturday) | 0.035 | 0.62 | -2.2 | -10.80 | week_ret 1.0, 0.62; gate -0.02, 0.46 | 1 bars of 1d |
+| 031-01.g1.g1.g1.g3 (volatile down day next day rebound) | 0.032 | 0.68 | -2.1 | -19.14 | fall 1.03, 0.69; gate -0.03, 1.09 | 1 bars of 1d |
+| 030-03.b1.b2.d1 (heavy volume bottom close rebound) | 0.025 | 0.54 | -3.3 | -12.08 | loc_low 1.06, 0.55; gate -0.03, 0.87 | 1 bars of 1d |
+| 047-01.b1 (scaled fall rebound more coins) | 0.024 | 0.9 | -0.5 | -6.36 | scaled_fall 0.34, 0.63; hold 0.62, 1.13; gate 0.03, 3.03 | 3 bars of 1d |
+| 103-02.g1.d1.b1 (wide day lift more coins) | 0.024 | 0.88 | -0.7 | -8.06 | wide_day 1.1, 0.79; hold 0.21, 0.76; gate -0.31, 0.59 | 2 bars of 1d |
+| 011-01.b2.b2.b1.d3.b1 (turbulent weekend fall rebound) | 0.023 | 0.71 | -1.7 | -7.97 | wkend_fall 0.21, 0.35; hold 0.79, 0.96 | 3 bars of 1d |
+| 067-02.b1.b1.d3 (calm choppy month rise continues) | 0.022 | 0.82 | -0.7 | -7.00 | month_move 1.37, 0.94; hold 0.11, 0.79; gate -0.48, 1.29 | 7 bars of 1d |
+| 026-04.b2.d1.d2.d2 (heavy weekend falls continue) | -0.015 | 0.96 | 0.1 | +2.75 | weekend_fall 1.0, 0.94; hold 0.06, 4.46 | 12 bars of 1h |
+| 077-01.b1 (choppy agitated width graded rebound) | 0.012 | 0.41 | -2.3 | -3.62 | width_vs_swing 1.0, 0.41 | 1 bars of 1d |
+| 032-01.b1.b1.e2.d1.d1.d2 (calm chop continuation lean) | 0.01 | 0.16 | -2.2 | +5.10 | scaled_move 1.75, 0.8; hold -0.83, -0.21; gate 0.08, 2.61 | 7 bars of 1d |
+| 026-03.d3.d1.d1 (saturday continuation with weekly trend) | 0.009 | 0.53 | -1.3 | +0.40 | sat 0.27, 0.58; week 0.18, 0.45; hold 0.45, 0.41; gate 0.09, -0.42 | 48 bars of 1h |
+| 011-01.b2.b1.d1 (weekend reversal in rising volatility) | -0.006 | 10.67 | -0.5 | +2.81 | weekend_move 1.71, -5.15; hold -0.71, -1.8 | 2 bars of 1d |

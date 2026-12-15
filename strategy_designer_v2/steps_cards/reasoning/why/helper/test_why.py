@@ -70,26 +70,42 @@ def test_a_strategy_that_steps_aside_before_falls_tells_them_apart():
     assert C.tells_apart(a["t"]) and a["ratio"] < 0.8
 
 
-def test_the_majority_rule_names_the_fewest_that_carry_more_than_half():
-    assert [k for k, _ in W.majority([("x", -6), ("y", -5), ("z", -4)], -15)] == ["x", "y"]
-    assert [k for k, _ in W.majority([("x", -11), ("y", -5), ("z", -4)], -20)] == ["x"]
+def test_each_why_repeats_the_previous_because_word_for_word():
+    x = toy(hold=True)
+    chain = W.build(x, ELEMENTS)
+    for prev, nxt in zip(chain, chain[1:]):
+        assert nxt["why"] == f'Why "{prev["claim"]}"?'
+
+
+def test_nothing_is_filtered_every_strategy_is_in_the_measures():
+    chain = W.build(toy(hold=True), ELEMENTS)
+    assert {r["strategy"] for r in chain[2]["measures"]["every strategy"]} == {"a", "b"}
+
+
+def test_the_exposure_by_kind_adds_up_to_the_exposure():
+    x = toy(hold=True)
+    l1 = C.level1(x)
+    ek = C.exposure_by_kind(x, l1["costly"], l1["opposite"])
+    shares = [ek[k]["share of the exposure before the costly moves"] for k in ("signals", "holding periods", "the trade gate")]
+    assert abs(sum(shares) - 1.0) < 0.02
+
+
+ELEMENTS = {"a": {"components": {"comp": {"class": "SomeComponent", "params": {}, "acts in": "every market"}},
+                   "holding_bars": 5, "bar": "1d", "id": "000-01_some-idea_1d"},
+            "b": {"components": {}, "holding_bars": None, "bar": "1d", "id": "000-02_other_1d"}}
 
 
 def test_the_chain_stops_at_level_3_on_an_element_of_the_config():
-    x = toy(hold=True)
-    elements = {"a": {"components": {"comp": {"class": "SomeComponent", "params": {}, "acts in": "every market"}},
-                      "holding_bars": 5, "bar": "1d", "id": "000-01_some-idea_1d"},
-                "b": {"components": {}, "holding_bars": None, "bar": "1d", "id": "000-02_other_1d"}}
-    chain = W.build(x, elements)
+    chain = W.build(toy(hold=True), ELEMENTS)
     assert len(chain) == 3 and chain[0]["term"] == "side"
-    assert "holding period (5 bars of 1d)" in chain[2]["because"]
+    assert "held by holding periods" in chain[2]["claim"]           # toy: every position is a holding period's
     assert "config" in chain[2]["stop"]
 
 
 def test_a_loss_carried_by_costs_stops_at_level_1_as_a_hypothesis():
     x = toy(costs=0.05)
     chain = W.build(x, {"a": {"components": {}, "id": "a"}, "b": {"components": {}, "id": "b"}})
-    assert chain[0]["because"].startswith("of its costs") and "hypothesis" in chain[0]["stop"]
+    assert chain[0]["claim"].startswith("its costs") and "hypothesis" in chain[0]["stop"]
 
 
 def test_the_halves_keep_the_groups_of_the_whole():
