@@ -53,4 +53,28 @@ branches; the how.
    exposure before falls; if it moves without a reason in the composition, the rules are not standard enough.
 
 ## Results
-(during the night)
+
+### Round 0: the agreed rules as first coded (v8, 12 of 15 strategies while the last records were made)
+Level 1 by the market's move, levels 2 and 3 by the coin's own move, each compared with all days.
+- Level 1: the portfolio loses only when the market falls (fell hard: -131 points on 263 days; fell: -66 on 405); the
+  side held carries it (-141, -76); the coins chosen add (+14, +13); costs small.
+- Level 2: each strategy holds about as much before its coin's big moves as on an average day (ratios 0.84 to 1.26,
+  no |t| >= 2).
+- But the portfolio's net exposure is clearly lower on the market's hard-fall days (0.071) than on its hard-rise days
+  (0.114): the two levels did not read the same cases, and "an average day" includes the falls themselves.
+
+### Round 1: four rules, each standard, each kept
+| Rule | Why (the vision) | What it changed on v8 |
+|---|---|---|
+| A level reads the same cases as the level it explains (level 1's loss comes from the side held when the market falls, so levels 2 and 3 group by the market's move) | each "because" explains the previous one, not another question | level 2: the long strategies hold less before market falls (ratios 0.42 to 0.98), but keep most of it |
+| Compare before the costly moves with before the opposite moves, not with all days | "tell the outcomes apart" (card, rule 4); all days contains the falls | ratios move down (e.g. 001-01: 1.00 -> 0.87) |
+| "Tells apart" = Welch's t, abs(t) >= 2 | one definition, the workflow's own (`common/verdicts.md`, `measures.md`) | 001-01 tells them apart (t -2.3) but keeps 0.87; 092-01 does not (t -0.3) |
+| Level 1 read in the falls that set the size too | the size is set by the worst falls (the vision) | same mechanism: 50 of 51 points lost there are on market-fall days, 55 from the side held; exposure on those days is higher (0.134) than on average |
+| Level 3 as an exact split of the loss by part (each component, holding period, trade gate, costs: they add up) | counts, not impressions | 001-01's RSI component carries 95 of its 96 points; 092-01's holding period 50 of 53 |
+
+### Round 2: three rules, kept
+| Rule | Why | Effect |
+|---|---|---|
+| Level 1 names the term that carries the loss (side held, coins chosen, costs) on the losing days, and that term chooses the cases of levels 2 and 3 (market moves for the side; the coins' moves against the market for the coins chosen; costs: not measured further yet, written as a hypothesis) | one rule for every portfolio, not a v8 assumption that the side always carries the loss | v8 unchanged (side: -303 of -362 points on the losing days) |
+| Who and what is named: the fewest, largest first, that carry more than half of the loss; the rest stays in the measures | one rule wherever the chain names carriers; visibility | level 2 names 001-01 and 092-01; level 3 one part each |
+| Plain words and readable names (the idea's name beside its code; "holds as much / holds less but keeps r") | the operator reads it | wording only |
