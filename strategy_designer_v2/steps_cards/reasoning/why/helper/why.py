@@ -150,13 +150,31 @@ def build(x, elements):
             h, hw = halves(s, k if k in ("hold", "gate") else "c:" + k)
             m["by half"] = h
             pieces.append(f"{s}: {part} carries {-v:.1f} of its {-sp['points']:.1f} points and {verdict(m.get('ratio'), m.get('t'))}{hw}")
+    # the short sentences: what the operator reads first (the long ones and the measures follow)
+    short1 = (f"it is {held} when {what} {moves}: the {term} loses {-term_c:.0f} points on those {cdays} days "
+              f"({'the same' if terms_f[term] < 0 else 'not the same'} in the falls that set the size: {term} {terms_f[term]:+.0f})")
+    short2 = (f"its strategies keep {keep:.0%} of their {held} exposure before those moves; "
+              + " and ".join(name(r['strategy'], elements) for r in top) + " carry more than half of the loss there")
+    small = []
+    for r in top:
+        s, el = r["strategy"], elements.get(r["strategy"], {})
+        sp = next(p for p in split if p["strategy"] == s)
+        k, v = min(((k, v) for k, v in sp.items() if k not in ("strategy", "points")), key=lambda kv: kv[1])
+        m = next(p for p in l3 if p["strategy"] == s)["parts"].get(k, {})
+        what3 = (f"its {el.get('holding_bars')}-bar holding period ({el.get('bar')})" if k == "hold" else "its trade gate" if k == "gate"
+                 else f"its {k} signal ({el.get('components', {}).get(k, {}).get('class', '')})")
+        hh = C.by_half(x, costly, opposite, by, s, k if k in ("hold", "gate") else "c:" + k)
+        small.append(f"{s}: {what3} keeps {m.get('ratio')} of its bet before them"
+                     + " (" + ", ".join(f"{n} {h['ratio']}" for n, h in hh.items() if h and h.get("ratio") is not None) + ")")
+    short3 = (f"holding periods carry {-kinds['holding periods']:.0f} of the {-kinds['points']:.0f} points lost there and signals "
+              f"{-kinds['signals']:.0f}; " + "; ".join(small))
     chain = [
-        {"why": "Why does the portfolio lose money?", "because": because1, "term": term, "groups": by,
+        {"why": "Why does the portfolio lose money?", "short": short1, "because": because1, "term": term, "groups": by,
          "measures": {"losing days": terms_l, "the falls that set the size": terms_f, "by what happened": l1,
                       "by what happened, in the falls that set the size": f1}},
-        {"why": f"Why is it {held} when {what} {moves}?", "because": because2, "measures": l2},
+        {"why": f"Why is it {held} when {what} {moves}?", "short": short2, "because": because2, "measures": l2},
         {"why": f"Why do {', '.join(name(r['strategy'], elements) for r in top)} keep their position before those moves?",
-         "because": head3 + ". Strategy by strategy: " + "; ".join(pieces),
+         "short": short3, "because": head3 + ". Strategy by strategy: " + "; ".join(pieces),
          "measures": {"parts": l3, "loss by part": split, "loss by kind": kinds, "loss by kind, by half": kinds_h,
                       "loss by kind, in the falls that set the size": kinds_f, "kinds carrying more than half": order},
          "stop": "names elements of the config (a component, the holding period, the trade gate)"},
@@ -165,7 +183,10 @@ def build(x, elements):
 
 
 def markdown(chain, info):
-    L = [f"# Why, {info['portfolio']} (explore half, {info['days']} days, {len(info['coins'])} coins)", ""]
+    L = [f"# Why, {info['portfolio']} (explore half, {info['days']} days, {len(info['coins'])} coins)", "",
+         "## The chain, short", ""]
+    L += [f"{k}. **{lv['why']}** Because {lv.get('short', lv['because'])}." for k, lv in enumerate(chain, 1)]
+    L += ["", "## The chain, with its counts", ""]
     for k, lv in enumerate(chain, 1):
         L += [f"## Level {k}", "", f"**{lv['why']}** Because {lv['because']}.", ""]
         if lv.get("stop"):
@@ -211,7 +232,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     chain = run(a.portfolio, STEP / f"{a.campaign}_run")
     for k, lv in enumerate(chain, 1):
-        print(f"{k}. {lv['why']} Because {lv['because']}.")
+        print(f"{k}. {lv['why']} Because {lv.get('short', lv['because'])}.")
     return chain
 
 

@@ -1,5 +1,13 @@
 # Why, runs/reasoning_layer_v2_test/portfolios/v14_24coins.json (explore half, 2174 days, 19 coins)
 
+## The chain, short
+
+1. **Why does the portfolio lose money?** Because it is long when the market falls hard or falls: the side loses 337 points on those 668 days (the same in the falls that set the size: side -72).
+2. **Why is it long when the market falls hard or falls?** Because its strategies keep 76% of their long exposure before those moves; 018-05.b1 (plunge in uptrend rebounds) and 001-01.a1.c1 (high rsi trend continuation) carry more than half of the loss there.
+3. **Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?** Because holding periods carry 159 of the 306 points lost there and signals 141; 018-05.b1: its 72-bar holding period (1h) keeps 0.9 of its bet before them (2016-2018 0.82, 2019-2021 0.95); 001-01.a1.c1: its rsi_mom signal (RSIPullbackComponent) keeps 0.86 of its bet before them (2016-2018 0.74, 2019-2021 1.01).
+
+## The chain, with its counts
+
 ## Level 1
 
 **Why does the portfolio lose money?** Because it is long when the market falls hard or falls: the side loses 337.4 points on those 668 days (all terms -306.0); on its 978 losing days it loses 459.1 points: side -403.6, coins chosen -43.6, costs and within-day -11.9; in the falls that set the size, 66.3 points: side -71.7, coins chosen +7.5, costs and within-day -2.1.

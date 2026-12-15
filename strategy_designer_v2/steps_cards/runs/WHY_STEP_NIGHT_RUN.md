@@ -78,3 +78,61 @@ Level 1 by the market's move, levels 2 and 3 by the coin's own move, each compar
 | Level 1 names the term that carries the loss (side held, coins chosen, costs) on the losing days, and that term chooses the cases of levels 2 and 3 (market moves for the side; the coins' moves against the market for the coins chosen; costs: not measured further yet, written as a hypothesis) | one rule for every portfolio, not a v8 assumption that the side always carries the loss | v8 unchanged (side: -303 of -362 points on the losing days) |
 | Who and what is named: the fewest, largest first, that carry more than half of the loss; the rest stays in the measures | one rule wherever the chain names carriers; visibility | level 2 names 001-01 and 092-01; level 3 one part each |
 | Plain words and readable names (the idea's name beside its code; "holds as much / holds less but keeps r") | the operator reads it | wording only |
+
+### Round 3 (full data, all 15 strategies of v8)
+| Rule | Why | Effect on v8 |
+|---|---|---|
+| Every "because" checked in each half of the explore half (2016-2018, 2019-2021), the groups fixed on the whole | a cause that holds in one half only must be said so (would it say the right thing elsewhere?) | 001-01 holds less before falls in 2016-2018 (0.74, t -3.1) but as much in 2019-2021 (1.01, t +0.2): its overall 0.87 is an average of two behaviours |
+| The why reads each strategy on exactly the coin-days of the frame that sets the size | the size is measured there; a record made on extended data must not change the frame | v8 unchanged; 028-04 (v21, v24) loses its extra coin-windows; the terms equal the facts' series to 1e-6 (except 001-01, its record) |
+| The bands' thresholds tested at (1.5, 0.5) and (3, 1) | a rule that depends on its thresholds is not standard | same costly moves, same carriers, verdicts within 0.1; kept (2, 0.5) |
+| Each component's part: its share of the contributions' sum (not of the capped forecast) | the parts must add up exactly | fixed a 33-point gap (018-05's forecast capped at 20): parts now add up to 1e-16 |
+
+### Round 4: the loss split by kind of part, every strategy together (kept)
+Why: the rule "name the fewest strategies" hid a pattern across strategies (two of the three largest carriers lose
+through their holding period). The split is exact (adds up to the loss) and is the portfolio-level answer to level 3.
+On v8: of the 301 points lost when the market falls, **holding periods carry 159 (53 %)**, signals 136, costs 6; in
+each half (2016-2018: holding -61, signals -59; 2019-2021: holding -98, signals -77) and in the falls that set the size
+(signals -40, holding -34).
+
+### Round 5: one short sentence per level, the long one and the measures after (kept; wording only)
+No change of content: the rounds stop here (a round that changes nothing material, the plan's rule).
+
+## The chain on v8 (short)
+1. **Why does the portfolio lose money?** Because it is long when the market falls: the side held loses 331 points on
+   those 668 days (the same in the falls that set the size).
+2. **Why is it long when the market falls?** Because its strategies keep 75 % of their long exposure before those
+   moves; 018-05 (plunge in uptrend rebounds) and 001-01 (high RSI trend continuation) carry more than half of the loss.
+3. **Why do they keep their position?** Because holding periods carry 159 of the 301 points lost there and signals 136;
+   018-05's 72-hour holding period keeps 0.90 of its bet; 001-01's RSI signal keeps 0.86 (0.74 in 2016-2018, 1.01 in
+   2019-2021). Stop: elements of the config.
+
+## Step 5: the versions against what changed (review question: does the why move as the composition moved?)
+| Version | Added to v8 | Loss when the market falls | Holding periods | Signals | Added strategies there |
+|---|---|---|---|---|---|
+| v8 | (none) | -301 | -159 | -136 | |
+| v14 | 103-02, 047-01 | -306 | -159 | -141 | both long; -8 and -6; keep 0.84 and 0.83 (do not tell the moves apart) |
+| v21 | 028-04, 103-02 | -324 | -177 | -137 | 028-04: -47, of which its holding period -32 |
+| v24 | 028-04, 122-02, 103-02 | -328 | -179 | -139 | 122-02: -6, half from its holding period |
+
+Reading: the chain is the same in the four versions (long when the market falls; 75 to 77 % of the exposure kept;
+the same carriers); where it moves, the composition explains it (028-04's holding period: holding 159 -> 177). Every
+version added long strategies of the same design (a signal and a holding period): none changes the mechanism of the
+falls. Expected outcome 3 met.
+
+## Expected outcomes, read
+1. Met: level 3 names config elements (a 72-hour holding period, a 14-day RSI signal), with counts per strategy.
+2. Partly: the falls that set the size tell the same story as the falls in general; the within-day trading stays small
+   (-6 of -301 in the costly moves). What changed the chain instead: the halves (round 3) and the split by kind (round 4).
+3. Met (above).
+
+## For the operator (decisions; nothing done)
+- **001-01's committed record is older than its component's fix** (`WHY_RECORDS_RUN.md`): v8's facts and size read
+  values today's code no longer gives (small on most days). Rerun its common record? (shared records: the operator's go)
+- **028-04's committed record is older than the hourly data's extension**: values identical, fewer coin-windows.
+- **The 38 data branches** `why-data/*`: delete once the records are no longer needed?
+- **The why card's rules marked "tested 2026-12-14 night"**: keep, change or drop.
+
+## Not done / untested
+- The need step is not yet rebased on the why (next sub-step, with the operator).
+- Costs as the main term (level 1): coded as a hypothesis stop, not tested on a real portfolio (none has it).
+- The "coins chosen" path (groups by the coins' move against the market): tested only by a unit test, no real case.

@@ -58,6 +58,8 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
    holds in one half only is said so.
 10. **Name the fewest that carry more than half (tested 2026-12-14 night):** wherever the chain names who or what
    carries a loss, largest first; the rest stays in the measures.
+11. **Split the loss by kind of part, every strategy together (tested 2026-12-14 night):** signals, holding periods,
+   the trade gate, costs (they add up); a pattern across strategies is not hidden by naming the largest ones.
 
 ## 6. Logic (the code: `helper/decisions.py`, `helper/chain.py`, `helper/why.py`; no model call)
 1. **Decisions** (`decisions.frame`): one row per strategy, coin and day; the position held into the day split into
@@ -73,8 +75,11 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
 3. **Level 2** (`chain.level2`): each strategy's position before the costly moves against before the opposite moves
    (ratio, t), with the loss it carries there; the portfolio's net exposure the same way.
 4. **Level 3** (`chain.level3`, `parts_of_loss`): the loss in the costly moves split exactly by part, per strategy;
-   each named part compared as in level 2, and in each half. Its "because" names a component (with its class and
+   each named part compared as in level 2, and in each half; and the portfolio's loss there split by kind (signals,
+   holding periods, trade gate, costs: `loss_by_kind`). Its "because" names a component (with its class and
    parameters), the holding period or the trade gate: an element of the config, the stop.
+5. **Output**: one short sentence per level first (what the operator reads), then the full sentence with its counts,
+   then the measures.
 
 ## 7. Known limits
 - Daily grain: the decision read is the position at the previous close; the trading within the day of the hourly and
@@ -82,3 +87,9 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
 - A strategy's committed common record older than today's code (001-01 on v8, its RSI component's fix of 2026-12-04):
   the why reads the new record, the facts and the size the old one; reported, not corrected here.
 - Costs as the main term: not measured beyond level 1 yet.
+
+## 8. First run (2026-12-14 night, `runs/WHY_STEP_NIGHT_RUN.md`)
+v8: 1. long when the market falls (the side held: -331 points on 668 days); 2. its strategies keep 75 % of their long
+exposure before those moves (018-05, 001-01 carry more than half); 3. holding periods carry 159 of the 301 points
+lost there, signals 136 (018-05's 72-hour holding period keeps 0.90; 001-01's 14-day RSI keeps 0.86). The same chain
+on v14, v21, v24, moving only as their added strategies explain.

@@ -1,4 +1,12 @@
-# Why, /home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json (explore half, 2174 days, 19 coins)
+# Why, ../../trading-bot/portfolios/v8_24coins/portfolio.json (explore half, 2174 days, 19 coins)
+
+## The chain, short
+
+1. **Why does the portfolio lose money?** Because it is long when the market falls hard or falls: the side loses 331 points on those 668 days (the same in the falls that set the size: side -72).
+2. **Why is it long when the market falls hard or falls?** Because its strategies keep 75% of their long exposure before those moves; 018-05.b1 (plunge in uptrend rebounds) and 001-01.a1.c1 (high rsi trend continuation) carry more than half of the loss there.
+3. **Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?** Because holding periods carry 159 of the 301 points lost there and signals 136; 018-05.b1: its 72-bar holding period (1h) keeps 0.9 of its bet before them (2016-2018 0.82, 2019-2021 0.95); 001-01.a1.c1: its rsi_mom signal (RSIPullbackComponent) keeps 0.86 of its bet before them (2016-2018 0.74, 2019-2021 1.01).
+
+## The chain, with its counts
 
 ## Level 1
 
@@ -10,7 +18,7 @@
 
 ## Level 3
 
-**Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?** Because of the 301.0 points lost in those moves, signals carry 136.2, holding periods carry 158.8, the trade gate carry 0.5, costs and within-day carry 5.5 (2016-2018: signals -58.9, holding -61.1; 2019-2021: signals -77.3, holding -97.6; in the falls that set the size: signals -39.6, holding -34.3). Strategy by strategy: 018-05.b1: its holding period (72 bars of 1h) carries 88.1 of its 106.6 points and holds as much before them (keeps 0.90, t -1.7) [by half: 2016-2018: keeps 0.82, t -1.9; 2019-2021: keeps 0.95, t -0.6]; 001-01.a1.c1: its component rsi_mom (RSIPullbackComponent: period 14, long_only False; acts in every market) carries 95.2 of its 96.2 points and holds less before them but keeps 0.86 (t -2.3) [by half: 2016-2018: keeps 0.74, t -3.1; 2019-2021: keeps 1.01, t +0.2].
+**Why do 018-05.b1 (plunge in uptrend rebounds), 001-01.a1.c1 (high rsi trend continuation) keep their position before those moves?** Because of the 301.0 points lost in those moves, signals carry 136.2, holding periods carry 158.8, the trade gate carries 0.5, costs and within-day carry 5.5 (2016-2018: signals -58.9, holding -61.1; 2019-2021: signals -77.3, holding -97.6; in the falls that set the size: signals -39.6, holding -34.3). Strategy by strategy: 018-05.b1: its holding period (72 bars of 1h) carries 88.1 of its 106.6 points and holds as much before them (keeps 0.90, t -1.7) [by half: 2016-2018: keeps 0.82, t -1.9; 2019-2021: keeps 0.95, t -0.6]; 001-01.a1.c1: its component rsi_mom (RSIPullbackComponent: period 14, long_only False; acts in every market) carries 95.2 of its 96.2 points and holds less before them but keeps 0.86 (t -2.3) [by half: 2016-2018: keeps 0.74, t -3.1; 2019-2021: keeps 1.01, t +0.2].
 
 Stop: names elements of the config (a component, the holding period, the trade gate).
 
