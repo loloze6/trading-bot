@@ -211,7 +211,8 @@ committed one, 0 lines differing), then `reasoning/check` on v8:
 | **133-01.e1** (tonight's find) | **does not help (-0.56)** | 0.0399 | **-0.0741 (+0.0121)** |
 **I1 is not supported:** the find that does not help moves the gap in the falls that set the size more than the one
 that helps. On three cases, neither form of the need's number tells a find that strengthens the portfolio from one
-that does not. (133-02.e2.e2's record is being rerun for a fourth case.)
+that does not. Fourth case, 133-02.e2.e2 (its record rerun, identical to the committed one): does not help (-2.26);
+gap all days 0.0385 (narrower), in the falls that set the size -0.0809 (+0.0053). The same conclusion.
 
 ### Step back: what decides whether an addition helps (2026-12-16 ~07:30 Paris)
 **1. The judge's verdict follows the worst fall at the factors** (the fall that sets the size), not the Sharpe:
