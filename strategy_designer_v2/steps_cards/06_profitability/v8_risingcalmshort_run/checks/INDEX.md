@@ -1,4 +1,5 @@
 098-02.g2.g1_clean-full-body-close-fade_1d: not profitable enough [Sharpe -0.5771; Sharpe minus holding's Sharpe -1.498; Calmar -0.2793]
+100-01.g1_calm-uptrend-swing-awakening-fade_1d: not profitable enough [Sharpe -1.247; Sharpe minus holding's Sharpe -2.168; Calmar -0.5572]
 129-01.b1.b1_thin-small-up-day-fades_1d: not profitable enough [Sharpe -0.9903; Sharpe minus holding's Sharpe -1.911; Calmar -0.4347]
 129-01.b1_thin-up-day-fade-wider_1d: not profitable enough [Sharpe -0.9259; Sharpe minus holding's Sharpe -1.847; Calmar -0.4372]
 129-01_calm-uptrend-thin-up-day-fades_1d: not profitable enough [Sharpe -0.9259; Sharpe minus holding's Sharpe -1.847; Calmar -0.4372]

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 20-day move in the short direction (net of the coin's mean 20-day return)",
+    "value": -0.03614198616247822,
+    "statistic": {
+      "name": "t of the mean, cases of a day together",
+      "value": -0.9441519890231103
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 on >= 30 cases and slope < 0; reject: t <= -2 on >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "slope of drift-adjusted 20-day return on |forecast|",
+    "value": -0.004998958483772463,
+    "passed": true
+  },
+  "counts": {
+    "cases": 110,
+    "days with cases": 96
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.944 (below 1), 96 cases (30 needed).",
+  "reading": "A case is the first bet (short forecast deepening >= 2 points below its shallowest short level since the last bet, reset to 0 when flat and at each window start) in each 20-bar grid cell counted from the window's first row, with its 20-bar forward return required to end inside the window; the drift is the coin's mean 20-bar return on the non-overlapping grid of all its windows; the t clusters cases by UTC day with a G/(G-1) correction; the slope regresses (return - drift) on |forecast| at the signal bar.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1172,
+    "in_regime": 1172,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.944 (below 1), 96 cases (30 needed)",
+    "t_in_idea_direction": -0.9441519890231103,
+    "cases": 96
+  }
+}

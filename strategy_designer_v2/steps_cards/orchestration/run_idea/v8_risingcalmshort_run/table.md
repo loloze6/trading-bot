@@ -21,20 +21,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-04.b2.b1_down-volume-share-more-coins | 133-04.b2_down-volume-share-five-day-fall | plan | no effect (+0.13) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 133-04.b2.b1.c1_down-volume-share-ten-days, 133-04.b2.b1.c2_20-day-down-volume-share-short; 7.g: no ideas: Across the forecast, ten bar measures, three horizons, weekdays, coins, windows and years, no short-side pattern in rising calm markets stood out from chance given the number of angles tried. The tested down-volume effect points the wrong way (F1, F2), the 3-day down-share lean does not hold over other horizons (F3), the scaled-return pattern flips sign (F4), and the only weekday pattern is long-side and already held (F5). | 1.12 | 12.6 |
 | 129-01.b1.b1_thin-small-up-day-fades | 129-01.b1_thin-up-day-fade-wider | plan | no effect (+0.97) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 129-01.b1.b1.c1_very-thin-up-day-fades, 129-01.b1.b1.c2_thin-volume-alone-fades; 7.g: no ideas: In rising calm markets no short-side pattern stood out from chance across the volume, day-size, recent-return, nearness-to-high, close-in-range, range, volatility, weekday, window and coin angles I examined. The only graded readings (F3) favour continuation upward, which is long-side and already held many times on the regime map. | 1.17 | 13.4 |
 | 098-02.g2.g1_clean-full-body-close-fade | 098-02.g2_light-volume-high-close-fade | plan | no effect (+0.59) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-02.g2.g1.c1_scaled-rise-strong-close-two-day-fade, 098-02.g2.g1.c2_scaled-rise-three-day-give-back; 7.g: no ideas: I looked at about 40 angles: 11 features at two horizons, the one-day rise at four horizons, weekdays, and splits by window, coin, year and close location. At that many tests, none of the patterns stands out from chance. The Monday fall (F1, t -2.83) is the strongest, but it is below a multiple-testing bar near |t| 3.2 and absent on BTC. It is also a fixed weekday condition that cannot be graded. The strong-rise give-back (F2, F3) is not graded and has t under 2. | 1.18 | 13.1 |
+| 100-01.g1_calm-uptrend-swing-awakening-fade | 100-01_scaled-fall-weeks-decline | plan | no effect (-0.94) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 100-01.g1.c1_calm-uptrend-slide-off-high, 100-01.g1.c2_calm-uptrend-shock-slow-slide; 7.g: 100-01.g1.g1_calm-uptrend-shock-fall-week | 1.24 | 13.6 |
 
 ## Consumption
-17 ideas, 18.32 USD, 191.1 minutes in all.
+18 ideas, 19.56 USD, 204.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.12 | 6.8 |
-| step4_backtest | 0.00 | 148.6 |
-| step5_verdict | 2.99 | 9.4 |
-| step6_check | 0.00 | 0.5 |
+| step3_plan | 4.21 | 7.2 |
+| step4_backtest | 0.00 | 158.6 |
+| step5_verdict | 3.20 | 10.2 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.42 | 9.8 |
-| step7_7.a | 0.00 | 0.1 |
+| step7_7.g | 4.88 | 11.0 |
+| step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 2.62 | 6.2 |
-| step7_7.d | 0.00 | 0.1 |
+| step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 4.18 | 9.1 |
+| step7_7.c | 4.65 | 10.2 |
