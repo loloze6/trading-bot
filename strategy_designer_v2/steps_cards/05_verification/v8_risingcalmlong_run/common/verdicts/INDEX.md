@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: inconclusive (fit: exact) [main: 0.0014695; OLS slope t 1.82532; independent grid cases with a forecast above 0 598]
+126-02.e3.e1.e2.e1_volume-burst-next-day-lift_1d: confirmed (fit: adapted) [main: 0.000557765; OLS slope t 4.22395; up-day cases in the regime 2630, cases with forecast above 0 1017]
 133-01.e1_up-day-volume-intensity-tilt_1d: confirmed (fit: adapted) [main: 0.00266306; OLS slope t 2.33; grid cases in the regime 482, coins 23, grid cases with forecast above 0 265, grid cases with forecast 0 217]
 133-02.e1_volume-lean-next-day-drift_1d: inconclusive (fit: exact) [main: 0.00232042; slope t, day-clustered 1.79594; distinct days with an in-regime position above 0 1145, in-regime coin-days in the regression 5016, distinct days in the regression 1748]
 133-02.e2.e1_volume-lean-ten-day-drift_1d: confirmed (fit: adapted) [main: 0.00266306; OLS slope t 2.33; in-regime grid cases 482, in-regime grid cases with forecast above 0 265]

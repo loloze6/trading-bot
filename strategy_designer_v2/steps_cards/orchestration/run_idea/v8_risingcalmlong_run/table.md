@@ -31,16 +31,17 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-02.e2.e2.e1.e1_quiet-swing-month-rise | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | plan | mismatch | profitable enough | - | 7.e: 107-02.e2.e2.e1.e1.e1_quietest-month-calm-rise, 107-02.e2.e2.e1.e1.e2_low-recent-swing-lifts | 0.90 | 14.3 |
 | 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb | 107-03.e1.e3.e1_swing-counted-calm-climb | plan | no effect (+0.70) | profitable enough | - | 7.c: 107-03.e1.e3.e1.e1.c1_swings-spanned-20-day-horizon, 107-03.e1.e3.e1.e1.c2_quiet-climb-continues-longer, 107-03.e1.e3.e1.e1.c3_young-calm-climb-continues; 7.e: 107-03.e1.e3.e1.e1.e1_steadiness-high-against-own-history, 107-03.e1.e3.e1.e1.e2_relative-steadiness-next-day-lift | 1.26 | 15.4 |
 | 107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day | 107-03.e1.e3.e2_smooth-climb-ten-day | plan | inconclusive (+1.00) | profitable enough | - | 7.b: 107-03.e1.e3.e2.e1.b1_above-pace-calm-rise-more-coins; 7.e: 107-03.e1.e3.e2.e1.e1_small-steps-rise-continues | 1.12 | 15.2 |
+| 126-02.e3.e1.e2.e1_volume-burst-next-day-lift | 126-02.e3.e1.e2_up-day-volume-graded-continuation | plan | confirmed (+4.71) | profitable enough | - | - | 0.28 | 37.7 |
 
 ## Consumption
-27 ideas, 25.14 USD, 462.4 minutes in all.
+28 ideas, 25.43 USD, 500.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 5.27 | 12.5 |
-| step4_backtest | 0.00 | 264.7 |
-| step5_verdict | 4.72 | 14.3 |
-| step6_check | 0.00 | 1.0 |
+| step3_plan | 5.37 | 12.9 |
+| step4_backtest | 0.00 | 276.8 |
+| step5_verdict | 4.90 | 15.0 |
+| step6_check | 0.00 | 1.1 |
 | chart_files | 0.00 | 0.5 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.c | 3.10 | 6.8 |
@@ -48,6 +49,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.a | 0.00 | 0.3 |
 | step7_7.b | 3.89 | 8.4 |
 | step7_7.e | 8.17 | 19.4 |
-| common_record | 0.00 | 111.6 |
-| similarity_check | 0.00 | 0.6 |
-| portfolio_update | 0.00 | 22.0 |
+| common_record | 0.00 | 132.2 |
+| similarity_check | 0.00 | 0.7 |
+| portfolio_update | 0.00 | 25.7 |

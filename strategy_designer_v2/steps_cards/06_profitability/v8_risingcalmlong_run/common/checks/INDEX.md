@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: profitable enough [Sharpe 2.295; Sharpe minus holding's Sharpe 0.8695; Calmar 4.585]
+126-02.e3.e1.e2.e1_volume-burst-next-day-lift_1d: profitable enough [Sharpe 1.869; Sharpe minus holding's Sharpe 0.4429; Calmar 3.695]
 133-01.e1_up-day-volume-intensity-tilt_1d: profitable enough [Sharpe 2.035; Sharpe minus holding's Sharpe 0.6096; Calmar 3.44]
 133-02.e1_volume-lean-next-day-drift_1d: profitable enough [Sharpe 1.84; Sharpe minus holding's Sharpe 0.4142; Calmar 2.848]
 133-02.e2.e1_volume-lean-ten-day-drift_1d: profitable enough [Sharpe 2.035; Sharpe minus holding's Sharpe 0.6096; Calmar 3.44]
