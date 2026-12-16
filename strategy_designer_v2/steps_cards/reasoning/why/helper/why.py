@@ -103,7 +103,8 @@ def build(x, elements):
     # the size and in each half (rules 8, 9); the next levels then read those coins (rule 6: the cases of the claim)
     x = K.with_groups(x if "follow" in x else K.with_traits(x))
     table, found, kept_ = K.robust(x, C.groups(x, by).isin(costly), fdays, [(a, b) for _, a, b in C.HALVES])
-    coins_level = {"every characteristic": table, "tells apart": found, "named (holds in the falls and each half)": kept_}
+    coins_level = {"every characteristic": table, "tells apart": found, "named (holds in the falls and each half)": kept_,
+                   "thresholds": K.thresholds(x)}
     # the loss in the worst falls, the need's metric (one computation; the need reads it): level 1's term on the days
     # of the portfolio's five deepest falls, by kind, by fall, by strategy, on each coin group named, in each half
     tkey = "side" if term == "side" else "relative"

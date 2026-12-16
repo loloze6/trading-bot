@@ -2,11 +2,11 @@
 
 ## The chain
 
-1. **Why does the portfolio lose money?** Because **it is long when the market falls hard or falls, mostly on coins moving on their own, coins in rising agitated markets and more volatile coins**.
+1. *loss source, on which coins* **Why does the portfolio lose money?** Because **it is long when the market falls hard or falls, mostly on coins moving on their own, coins in rising agitated markets and more volatile coins**.
    Counts: the side loses 334.2 points on those 668 days (the same in the falls that set the size: side -73.0); on its 974 losing days it loses 467.5 points: side -409.1, coins chosen -46.3, costs and within-day -12.1; in the falls that set the size, 67.0 points: side -73.0, coins chosen +8.1, costs and within-day -2.1; on which coins: coins moving on their own carry -204.4 points with 52% of the exposure, losing -1.28 usual moves per unit of risk against the others (t -14.0); coins in rising agitated markets carry -75.8 points with 17% of the exposure, losing -1.54 usual moves per unit of risk against the others (t -10.5); more volatile coins carry -155.1 points with 31% of the exposure, losing -1.16 usual moves per unit of risk against the others (t -9.1); the next levels read coins moving on their own.
-2. **Why "it is long when the market falls hard or falls, mostly on coins moving on their own, coins in rising agitated markets and more volatile coins"?** Because **its strategies keep 77% of their long exposure before the market falls hard or falls**.
+2. *how it arises* **Why "it is long when the market falls hard or falls, mostly on coins moving on their own, coins in rising agitated markets and more volatile coins"?** Because **its strategies keep 77% of their long exposure before the market falls hard or falls**.
    Counts: net exposure 0.102 per day before those moves against 0.132 before the opposite moves (t -3.3); by half: 2016-2018 80%; 2019-2021 77%.
-3. **Why "its strategies keep 77% of their long exposure before the market falls hard or falls"?** Because **of that exposure, 60% is held by signals, which keep 78% of it, 42% is held by holding periods, which keep 78% of it, -2% by the trade gate, which keeps 98%**.
+3. *decision part* **Why "its strategies keep 77% of their long exposure before the market falls hard or falls"?** Because **of that exposure, 60% is held by signals, which keep 78% of it, 42% is held by holding periods, which keep 78% of it, -2% by the trade gate, which keeps 98%**.
    Counts: 2016-2018: signals keep 0.83, holding periods keep 0.77; 2019-2021: signals keep 0.73, holding periods keep 0.82; the loss in the worst falls on coins moving on their own: signals -35.2, holding periods -14.8, the trade gate +0.3.
    Stop: names elements of the config: the signals (components) and the holding periods.
 

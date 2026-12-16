@@ -328,3 +328,27 @@ judge's add on v8: 0 of 8 help** (return at the accepted fall 41.3 to 43.9 % aga
 6.44, step 7 20.47, components 5.29 (1.26 lost to a build cut short).
 **The new need's metric (step 1 of the review) on the 8 finds:** each adds loss in v8's worst falls, -10.4 to -43.0
 points (the old gap said each "reduces": +0.007 to +0.019). The metric agrees with the judge on all 8.
+
+### The review's item 4: the judge's marginal reading, in two windows (2026-12-16 afternoon)
+`reasoning/check/helper/check.py` rewritten as the judge of the loss-remediation workflow (point 12: "this idea is
+reducing the cause"). **The marginal reading (point 7):** the need's metric adds up (the portfolio's loss in its worst
+falls + w x the idea's own result there, the held strategies unchanged), so the sign of the idea's own side points on
+those days is the sign of its marginal effect, whatever the weight (proven in `check/helper/test_check.py`); the weight
+stays portfolio creation's (topic 74). **Two windows (point 9):** in the window (2016-2021, the need's five deepest
+falls; total and on the coins the why named) and outside it (2022 on, the portfolio's five deepest falls there, on its
+common records; never the final coins). The why now records the cuts of its coin characteristics so the judge groups
+other coin-days the same way.
+On v8 (`check/v8coins_run/check.md`), per unit of weight:
+| Idea | In the window | On coins moving on their own | Outside (2022 on) | Reduces the cause |
+|---|---|---|---|---|
+| 133-01.e1 (= 133-02.e2.e1) | -23.9 | -15.9 | -14.5 | no |
+| 133-02.e1 | -9.6 | -5.6 | -10.8 | no |
+| 133-02.e2.e2 | -30.9 | -24.6 | -15.1 | no |
+| 133-03.e2.e1.e1 | -15.5 | -11.0 | -10.5 | no |
+| 133-03.e2.e2.e1.e2 | -16.3 | -10.4 | -8.9 | no |
+| 107-02.e2.e1.e1.e1 | -40.8 | -31.2 | -20.0 | no |
+| 126-02.e3.e1.e2.e1 | -13.9 | -11.1 | -2.4 | no |
+| 103-02.g1.d1.b1 (v14's addition) | -13.3 | -6.9 | -6.5 | no |
+| 047-01.b1 (v14's addition) | -0.1 (held 10 days) | 0.0 | **+21.9** | no (in the window it was almost absent) |
+None of the long run's eight finds reduces the cause, in the window or outside it. (The finds hold nothing on coins in
+rising agitated markets: they act only in rising calm markets.)

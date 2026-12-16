@@ -1,82 +1,171 @@
-"""check: did a find make the portfolio stronger, and for the reason the chain gave? (designed 2026-12-16 night,
-provisional: `runs/REASONING_E2E_NIGHT_RUN.md`, "The check"). Code only, no model call.
+"""check: the judge of the loss-remediation workflow (the operator, 2026-12-16, point 12: "this idea is reducing the
+cause the reasoning found"). Code only, no model call. Its card comes with the review's item 5.
 
-  VENV reasoning/check/helper/check.py --candidate REGISTER_KEY --campaign C [--portfolio P] [--judge RESULT.json]
+  VENV reasoning/check/helper/check.py --campaign C (--key REGISTER_KEY ... | --chart CHART_BARS.csv.gz ...)
 
-1. Stronger: the judge's `add` (`reasoning/judge`), read from its result file (--judge) or run here.
-2. For the reason given: the why chain rerun with the find added (its common record joined to the book, the weights
-   given again by rule 5, as the judge does) and the need read from it: the gap and its t against the portfolio's.
-   Needs the find's full record under `why/records/` (`runs/why_records/why_records.py`), like the held ones.
-Writes check/C_run/<short>.json and .md.
+**Does this idea reduce the cause?** The need's metric adds up: the portfolio's loss in its worst falls plus w x the
+idea's own result on those days, the held strategies unchanged. So the marginal effect of adding the idea at any small
+weight (the review's point 7) has the sign of **the idea's own side points on the portfolio's worst-fall days**; its
+size is per unit of weight (the idea's mean position over its coins each day). No weight is chosen: the weight is
+portfolio creation's decision (topic 74).
+Two windows (the review's point 9): **in the window** the layer reasoned on (2016-2021, the need's five deepest falls),
+total and on each coin group the why named; **outside it** (2022 on, the portfolio's five deepest falls there, from the
+common records), total only, a robustness reading. The final coins are never read.
+Writes check/C_run/check.json and check.md (one row per idea).
 
-Why this cannot leak: the explore half and no final coin for 2 (the why's frame); 1 is the judge's frame.
+Why this cannot leak: each day's position is the idea's position at the previous close; the coin groups are read at the
+previous close with the cuts the why recorded; the window outside is read only to judge, never to design.
 """
 import argparse, json, sys
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
 HERE = Path(__file__).resolve().parent
 STEP = HERE.parent
 REASONING = STEP.parent
-for p in ("why", "need", "judge"):
-    sys.path.insert(0, str(REASONING / p / "helper"))
+STEPS = REASONING.parent
+sys.path.insert(0, str(REASONING / "why" / "helper"))
 import decisions as D  # noqa: E402
-import why as W  # noqa: E402
-import need as N  # noqa: E402
+import coin_traits as K  # noqa: E402
+
+WINDOW_END = pd.Timestamp("2021-12-31")
+OUTSIDE_FROM = pd.Timestamp("2022-01-01")
 
 
-def gap_with(portfolio, candidate):
-    """The why chain and the need on the portfolio with the candidate added (rule 5 weights)."""
+def coins_read():
+    """The coins the layer may read: the common records' coins, never the final ones."""
+    import coins as coin_rules
+    return sorted(set(coin_rules.portfolio_group()) - set(coin_rules.FINAL))
+
+
+def market(coins):
+    """The market's daily move: the mean of the coins' daily close-to-close returns (as the why's frame)."""
+    r = pd.DataFrame({c: K.daily_bars(c).close.pct_change() for c in coins if K.daily_bars(c) is not None})
+    return r.mean(axis=1)
+
+
+def positions(chart, coins):
+    """The idea's position held into each day, per coin (its common record's daily file: the position at the previous
+    close), on the coins read."""
+    c = pd.read_csv(chart)
+    c["day"] = pd.to_datetime(c.timestamp).dt.normalize()
+    c["coin"] = c.coin.str.replace("USD", "", regex=False)
+    c = c[c.coin.isin(coins)].sort_values(["coin", "window", "day"])
+    c["pos"] = c.groupby(["coin", "window"]).position.shift(1)
+    return c.dropna(subset=["pos"]).drop_duplicates(["coin", "day"])[["day", "coin", "pos"]]
+
+
+def side_points(p, mkt, days):
+    """The idea's side points on `days`, per unit of weight: its mean position over its coins each day x the market's
+    move, summed (x 100)."""
+    d = p[p.day.isin(days)].groupby("day").pos.mean()
+    m = mkt.reindex(d.index)
+    return round(100 * float((d * m).sum()), 2), int((d.abs() > 1e-9).sum())
+
+
+def window_falls(need):
+    """The need's five deepest falls (2016-2021): every day from each fall's first to its last day."""
+    days = []
+    for f in need["metric"]["by fall"]:
+        days += list(pd.date_range(f["from"], f["to"]))
+    return days
+
+
+def outside_falls(portfolio=None):
+    """The portfolio's five deepest falls from 2022 on, on its common records (the sizing's series)."""
     import portfolio_book as pb
-    import judge as J
-    import update as up
-    B = pb.Book(538.0, portfolio)
-    keys = list(B.weights)
-    J.join_candidate(B, candidate)
-    w = J.rule5(up.cells(B.rows, keys + [candidate]), keys + [candidate])
-    x, info = D.frame(portfolio, book=B, weights=w)
-    chain = W.build(x, {pb.short(k): {**D.config_elements(B.rows[k]), "id": B.rows[k]["id"]} for k in x.strategy.unique()})
-    return N.build(chain), {pb.short(k): round(v, 4) for k, v in w.items()}
+    import sizing as sz
+    import compare
+    B = pb.Book(538.0, portfolio if portfolio and Path(portfolio).exists() else pb.LIVE)
+    R, P, w = B.common_records()
+    f = sz.factors(R, P, w, [c + "USD" for c in B.coins])
+    ret = sz.combined(R, w)
+    ret = ret[ret.index.get_level_values("coin").isin([c + "USD" for c in B.coins])]
+    _, day = sz.at_coin_factors(ret, f["coin_factor"])
+    day = day[day.index >= OUTSIDE_FROM]
+    return list(compare.falls_of(day.sort_index()))
 
 
-def judged(result):
-    r = json.loads(Path(result).read_text())
-    none = next(x for x in r["rows"] if x["setting"] == "none")
-    add = next(x for x in r["rows"] if x["setting"] != "none")
-    return {"helps": r.get("verdict", {}).get("helps", add.get("helps")) if isinstance(r.get("verdict"), dict) else add.get("helps"),
-            "yearly at the accepted fall, all years": [none["yearly_accepted_all"], add["yearly_accepted_all"]],
-            "yearly at the accepted fall, judge part": [none["yearly_accepted_judge"], add["yearly_accepted_judge"]],
-            "gain, all years (points a year)": round(100 * (add["yearly_accepted_all"] - none["yearly_accepted_all"]), 2),
-            "gain, judge part (points a year)": round(100 * (add["yearly_accepted_judge"] - none["yearly_accepted_judge"]), 2)}
+def groups(p, need, cuts):
+    """Each coin-day's group for the characteristics the why named, with the cuts it recorded."""
+    named = need["metric"].get("by coin group") or []
+    if not named:
+        return p, []
+    cols = {g["column"] for g in named}
+    t = K.traits(sorted(p.coin.unique()))
+    t["day"] = pd.to_datetime(t["day"])
+    p = p.merge(t, on=["day", "coin"], how="left")
+    if "box_regime" in cols:
+        p["box_regime"] = K.market_types(p)
+    for col in cols:
+        p[f"cg:{col}"] = (p[col].fillna("unknown") if col == "box_regime"
+                          else [K.group_of_value(col, v, cuts[col]) for v in p[col]])
+    return p, named
 
 
-def run(candidate, campaign, portfolio, judge_result=None):
-    import portfolio_book as pb
-    base = json.loads((REASONING / "need" / f"{campaign}_run" / "need.json").read_text())
-    need, w = gap_with(portfolio, candidate)
-    out = {"candidate": candidate, "portfolio": str(portfolio),
-           "stronger (the judge)": judged(judge_result) if judge_result else None,
-           "for the reason given (the need's gap)": {
-               "without": {"gap": base["split"]["total"]["gap"], "t": base["split"]["total"]["t"],
-                           "in the falls that set the size": base["checks"]["in the falls that set the size"]["total"]["gap"]},
-               "with": {"gap": need["split"]["total"]["gap"], "t": need["split"]["total"]["t"],
-                        "in the falls that set the size": need["checks"]["in the falls that set the size"]["total"]["gap"]},
-               "wider": need["split"]["total"]["gap"] > base["split"]["total"]["gap"]},
-           "weights with it": w}
+def judge(name, chart, need, cuts, coins, mkt, in_days, out_days):
+    p = positions(chart, coins)
+    p_in = p[p.day <= WINDOW_END]
+    total, held = side_points(p_in, mkt, in_days)
+    pg, named = groups(p_in, need, cuts)
+    on = {g["coins"]: side_points(pg[pg[f"cg:{g['column']}"] == g["group"]], mkt, in_days)[0] for g in named}
+    out, out_held = side_points(p[p.day >= OUTSIDE_FROM], mkt, out_days)
+    return {"idea": name, "in the window": {"points": total, "days held in the falls": held, "on the coins named": on},
+            "outside the window": {"points": out, "days held in the falls": out_held},
+            "reduces the cause": total > 0,
+            "confirmed outside": (out > 0) if out_held else None}
+
+
+def markdown(rows, need, groups_named):
+    out = [f"# The judge: does the idea reduce the cause? ({need['sentence']})", "",
+           "The idea's own side points on the portfolio's worst-fall days, per unit of weight: the sign of its marginal "
+           "effect on the need's metric (above 0: it reduces the loss).", "",
+           "| Idea | In the window (2016-2021) | " + " | ".join(f"on {g}" for g in groups_named) + " | Outside (2022 on) | Reduces the cause | Confirmed outside |",
+           "|---|---|" + "---|" * len(groups_named) + "---|---|---|"]
+    for r in rows:
+        w, o = r["in the window"], r["outside the window"]
+        out.append(f"| {r['idea']} | {w['points']:+.2f} ({w['days held in the falls']} days held) | "
+                   + " | ".join(f"{w['on the coins named'].get(g, 0):+.2f}" for g in groups_named)
+                   + f" | {o['points']:+.2f} ({o['days held in the falls']} days) | {'yes' if r['reduces the cause'] else 'no'} | "
+                   f"{'—' if r['confirmed outside'] is None else ('yes' if r['confirmed outside'] else 'no')} |")
+    return "\n".join(out) + "\n"
+
+
+def charts_of(keys):
+    rows = {r["key"]: r for r in json.loads((STEPS / "orchestration/ideas_similarities_check/register/books.json").read_text())}
+    return [(k.split("__")[-1], STEPS / "04_backtest" / rows[k]["run"] / "common/backtests" / rows[k]["id"] / "chart_bars.csv.gz") for k in keys]
+
+
+def run(campaign, ideas):
+    need = json.loads((REASONING / "need" / f"{campaign}_run" / "need.json").read_text())
+    chain = json.loads((REASONING / "why" / f"{campaign}_run" / "chain.json").read_text())
+    cuts = (chain["chain"][0]["measures"].get("on which coins") or {}).get("thresholds", {})
+    coins = coins_read()
+    mkt = market(coins)
+    in_days, out_days = window_falls(need), outside_falls(need.get("portfolio"))
+    rows = [judge(n, c, need, cuts, coins, mkt, in_days, out_days) for n, c in ideas]
+    named = [g["coins"] for g in need["metric"].get("by coin group") or []]
     d = STEP / f"{campaign}_run"
     d.mkdir(parents=True, exist_ok=True)
-    (d / f"{pb.short(candidate)}.json").write_text(json.dumps(out, indent=1) + "\n")
-    return out
+    (d / "check.json").write_text(json.dumps({"need": need["sentence"], "ideas": rows}, indent=1) + "\n")
+    (d / "check.md").write_text(markdown(rows, need, named))
+    return rows
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--candidate", required=True)
     ap.add_argument("--campaign", required=True)
-    ap.add_argument("--portfolio", default=str(W.LIVE))
-    ap.add_argument("--judge")
+    ap.add_argument("--key", nargs="*", default=[])
+    ap.add_argument("--chart", nargs="*", default=[])
     a = ap.parse_args(argv)
-    print(json.dumps(run(a.candidate, a.campaign, a.portfolio, a.judge), indent=1))
+    ideas = charts_of(a.key) + [(Path(c).parent.name, Path(c)) for c in a.chart]
+    for r in run(a.campaign, ideas):
+        print(r["idea"][:50], r["in the window"]["points"], r["outside the window"]["points"], r["reduces the cause"])
 
 
 if __name__ == "__main__":
+    import pinned
+    pinned.ensure()
     main()

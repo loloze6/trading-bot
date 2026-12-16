@@ -82,12 +82,27 @@ def market_types(x):
     return [reg.get((c, pd.Timestamp(d))) for c, d in zip(x.coin, x.day)]
 
 
+def thresholds(x):
+    """The cut of each characteristic: the median of the frame's coin-days (recorded, so that another reader, the
+    judge, groups other coin-days the same way)."""
+    u = x.drop_duplicates(["day", "coin"])
+    return {col: float(u[col].median()) for col, _, _ in TRAITS.values() if col in u}
+
+
 def with_groups(x):
     """Each coin-day's group for every characteristic, fixed once on the whole frame (the median of all its coin-days),
     so that a subset (the falls, a half) keeps the same groups."""
     cols = {f"cg:{col}": groups_of(x, col, (hi, lo)) for col, hi, lo in TRAITS.values()}
     cols["cg:box_regime"] = groups_of(x, "box_regime", (None, None))
     return x.assign(**cols)
+
+
+def group_of_value(col, value, cut):
+    """One coin-day's group from its characteristic's value and the recorded cut (the judge's reading)."""
+    names = next((hi, lo) for c, hi, lo in TRAITS.values() if c == col)
+    if value is None or value != value:
+        return "not known yet"
+    return names[0] if value > cut else names[1]
 
 
 def groups_of(x, col, names):
