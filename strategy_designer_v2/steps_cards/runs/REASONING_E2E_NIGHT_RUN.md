@@ -365,3 +365,13 @@ suites of the steps touched pass.
 research records: `check/v8coins_run/longrun_research_records.md`): **none reduces the cause**, -8.3 to -111.2 per unit
 of weight in the window, -4.2 to -31.2 outside. The run would have followed the same ideas: no follow-up would have
 moved up. (On the research coins the values differ from the common records', e.g. 133-01.e1 -33.1 against -23.9.)
+
+### The judge on the register's past books (2026-12-16 evening)
+Every register book (step 5 confirmed: kinds confirmed and paying) with a common record, not held by v8: 244 judged
+(`reasoning/check/v8coins_run/register.md`). **32 reduce the cause in the window, 20 of them confirmed outside** (some
+are the same trades under two names: 18 distinct). The strongest: **022-04.b1 "nearness power turns around"** (both
+sides), +34.1 per unit of weight in the window and +40.5 outside, **confirmed real by step 5 but not profitable enough
+alone, so never a portfolio candidate**: the case the operator's design was made for. Others: 011-01.b2 weekend
+reversals (+17.2 / +2.9; +1.4 to +3.3 / +22.5 to +24.7), 005-02.g1 volatile-day reversal (paying, +7.0 / +8.0), the
+031-01.g1 wide-day low-close rebounds (+1.7 to +3.8 / +16.7 to +20.7, three of them paying), 017-01.g2 (+4.4 / +7.3),
+070-01 (short, paying, +1.2 / +1.9). Of the 20, 12 are confirmed but not paying alone: step 6 kept them out.
