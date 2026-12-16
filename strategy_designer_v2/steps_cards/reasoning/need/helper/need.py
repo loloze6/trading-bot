@@ -26,6 +26,7 @@ sys.path.insert(0, str(REASONING / "why" / "helper"))
 import decisions as D  # noqa: E402
 import chain as C  # noqa: E402
 import why as W  # noqa: E402
+import coin_traits as K  # noqa: E402
 
 KINDS = {"signals": "signal", "holding periods": "hold", "the trade gate": "gate"}
 MOVES = {"fell hard": "falls hard", "fell": "falls", "rose": "rises", "rose hard": "rises hard", "flat": "is flat"}
@@ -49,10 +50,11 @@ def falls(x):
     return compare.falls_of(x.groupby("day").value.sum().sort_index())
 
 
-def measure(x, term="side"):
+def measure(x, term="side", lab=None):
     """The need's metric on a frame: the term's points on the days of the worst falls, split by kind of part, by
-    strategy and by fall (each split adds up to the total)."""
-    lab = falls(x)
+    strategy and by fall (each split adds up to the total). `lab`: the worst falls' days (default: the frame's own;
+    a subset of coins is read on the whole portfolio's falls)."""
+    lab = falls(x) if lab is None else lab
     d = x[x.day.isin(list(lab))].assign(fall=lambda t: t.day.map(lab))
     total = term_points(d, "pos", term)
     by_kind = {k: round(term_points(d, c, term), 1) for k, c in KINDS.items()}
@@ -82,6 +84,18 @@ def build(chain, x):
         part = x[(x.day >= a) & (x.day <= b)]
         halves[n] = measure(part, "side" if term == "side" else "relative")
     l3 = chain[2]["measures"] if len(chain) > 2 else {}
+    # by coin group (2026-12-16): the coins the why named (its "on which coins" level), read on the portfolio's falls
+    named = (l1["measures"].get("on which coins") or {}).get("named (holds in the falls and each half)") or []
+    by_group = []
+    if named:
+        xg = x if "cg:follow" in x else K.with_groups(x if "follow" in x else K.with_traits(x))
+        lab = falls(x)
+        for f in named:
+            g = measure(xg[K.in_group(xg, f)], "side" if term == "side" else "relative", lab)
+            by_group.append({"coins": K.phrase(f), "characteristic": f["characteristic"], "group": f["group"],
+                             "column": f["column"], "points": g["points"], "share of the total": round(g["points"] / m["points"], 2) if m["points"] else None,
+                             "by kind": g["by kind"]})
+    m["by coin group"] = by_group
     return {"cause": l1["claim"], "held side": held, "term": term,
             "target": {"measure": f"the points {what} loses on the days of the portfolio's five deepest falls (explore half)",
                        "today": m["points"], "smaller loss is better": True},
@@ -108,6 +122,11 @@ def markdown(need, portfolio):
     out += ["", "| Fall | From | To | Days | The term's points | The portfolio's points |", "|---|---|---|---|---|---|"]
     out += [f"| {f['fall']} | {f['from']} | {f['to']} | {f['days']} | {f['points']:+.1f} | {f['portfolio points']:+.1f} |"
             for f in m["by fall"]]
+    if m.get("by coin group"):
+        out += ["", "| Coins the why named (groups overlap) | Points in the worst falls | Share of the total | Signals | Holding periods | Trade gate |",
+                "|---|---|---|---|---|---|"]
+        out += [f"| {g['coins']} | {g['points']:+.1f} | {g['share of the total']:.0%} | {g['by kind']['signals']:+.1f} | "
+                f"{g['by kind']['holding periods']:+.1f} | {g['by kind']['the trade gate']:+.1f} |" for g in m["by coin group"]]
     out += ["", "| Strategy | The term's points in the worst falls |", "|---|---|"]
     out += [f"| {r['strategy']} | {r['points']:+.1f} |" for r in m["by strategy"]]
     out += ["", "## Checks", "", "| Where | Points | Days |", "|---|---|---|"]

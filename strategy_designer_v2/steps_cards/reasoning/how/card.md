@@ -1,5 +1,7 @@
 # Step card: the how (folder `how/`)
 
+**Replaced 2026-12-16 by `../direction/` (the operator: the how and the theme merged; the box absorbed by the why's "on which coins" level); kept until the clean-up list.**
+
 Status: designed with the operator, approved 2026-12-15/16; built 2026-12-16 night; **its rule replaced 2026-12-16
 by the operator's review of the night (point 1: "only lines turning a measured because the other way")**, unit-tested
 on the night's data (section 7). The step before is the need (`../need/card.md`); the step after is the box.

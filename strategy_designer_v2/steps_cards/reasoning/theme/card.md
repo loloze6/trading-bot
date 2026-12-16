@@ -1,5 +1,7 @@
 # Step card: the theme (folder `theme/`)
 
+**Replaced 2026-12-16 by `../direction/` (the operator: the how and the theme merged; the box absorbed by the why's "on which coins" level); kept until the clean-up list.**
+
 Status: **designed by the designer 2026-12-16 night, provisional: for the operator's review**; built and run the same
 night (`../../runs/REASONING_E2E_NIGHT_RUN.md`). The step before is the box; after it, the research workflow
 (`run_brief`), then the check (`../../runs/REASONING_E2E_NIGHT_RUN.md`, "The check").

@@ -1,0 +1,219 @@
+{
+ "portfolio": "/home/user/trading-bot/trading-bot/portfolios/v8_24coins/portfolio.json",
+ "cause": "it is long when the market falls hard or falls, mostly on coins moving on their own, coins in rising agitated markets and more volatile coins",
+ "held side": "long",
+ "term": "side",
+ "target": {
+  "measure": "the points its side loses on the days of the portfolio's five deepest falls (explore half)",
+  "today": -73.0,
+  "smaller loss is better": true
+ },
+ "sentence": "the portfolio needs to lose less from its side in its worst falls: today its side loses 73.0 points over the 194 days of its five deepest falls (2016-2021)",
+ "metric": {
+  "points": -73.0,
+  "days": 194,
+  "by kind": {
+   "signals": -45.5,
+   "holding periods": -27.7,
+   "the trade gate": 0.1
+  },
+  "by strategy": [
+   {
+    "strategy": "018-05.b1",
+    "points": -17.0
+   },
+   {
+    "strategy": "001-01.a1.c1",
+    "points": -13.8
+   },
+   {
+    "strategy": "031-01.g1.g1.g2.g1.d1",
+    "points": -8.8
+   },
+   {
+    "strategy": "092-01.e1.e1.e1",
+    "points": -7.4
+   },
+   {
+    "strategy": "032-01.b1.b1.e2.d1.d1.d2",
+    "points": -7.3
+   },
+   {
+    "strategy": "031-01.g1.g1.g1.g3",
+    "points": -5.1
+   },
+   {
+    "strategy": "031-01.g1",
+    "points": -4.3
+   },
+   {
+    "strategy": "067-02.b1.b1.d3",
+    "points": -4.3
+   },
+   {
+    "strategy": "077-01.b1",
+    "points": -2.2
+   },
+   {
+    "strategy": "030-03.b1.b2.d1",
+    "points": -2.0
+   },
+   {
+    "strategy": "074-01.b1.d2",
+    "points": -0.7
+   },
+   {
+    "strategy": "011-01.b2.b1.d1",
+    "points": -0.6
+   },
+   {
+    "strategy": "011-01.b2.b2.b1.d3.b1",
+    "points": -0.2
+   },
+   {
+    "strategy": "026-03.d3.d1.d1",
+    "points": 0.2
+   },
+   {
+    "strategy": "026-04.b2.d1.d2.d2",
+    "points": 0.5
+   }
+  ],
+  "by fall": [
+   {
+    "fall": "fall 1",
+    "from": "2017-01-05",
+    "to": "2017-01-11",
+    "days": 7,
+    "points": -12.4,
+    "portfolio points": -14.0
+   },
+   {
+    "fall": "fall 2",
+    "from": "2016-06-17",
+    "to": "2016-06-22",
+    "days": 6,
+    "points": -17.4,
+    "portfolio points": -14.1
+   },
+   {
+    "fall": "fall 3",
+    "from": "2017-03-17",
+    "to": "2017-03-18",
+    "days": 2,
+    "points": -16.1,
+    "portfolio points": -13.6
+   },
+   {
+    "fall": "fall 4",
+    "from": "2019-06-27",
+    "to": "2019-11-30",
+    "days": 156,
+    "points": -14.7,
+    "portfolio points": -13.7
+   },
+   {
+    "fall": "fall 5",
+    "from": "2020-02-15",
+    "to": "2020-03-08",
+    "days": 23,
+    "points": -12.4,
+    "portfolio points": -11.5
+   }
+  ],
+  "by coin group": [
+   {
+    "coins": "coins moving on their own",
+    "characteristic": "how closely it follows the market",
+    "group": "moving on its own",
+    "column": "follow",
+    "points": -49.7,
+    "share of the total": 0.68,
+    "by kind": {
+     "signals": -35.2,
+     "holding periods": -14.8,
+     "the trade gate": 0.3
+    }
+   },
+   {
+    "coins": "coins in rising agitated markets",
+    "characteristic": "its market type",
+    "group": "rising agitated",
+    "column": "box_regime",
+    "points": -5.1,
+    "share of the total": 0.07,
+    "by kind": {
+     "signals": -4.1,
+     "holding periods": -0.9,
+     "the trade gate": -0.0
+    }
+   },
+   {
+    "coins": "more volatile coins",
+    "characteristic": "its usual swing",
+    "group": "more volatile",
+    "column": "swing",
+    "points": -15.0,
+    "share of the total": 0.21,
+    "by kind": {
+     "signals": -8.5,
+     "holding periods": -6.7,
+     "the trade gate": 0.2
+    }
+   }
+  ]
+ },
+ "checks": {
+  "each half, its own five deepest falls": {
+   "2016-2018": {
+    "points": -63.4,
+    "days": 75
+   },
+   "2019-2021": {
+    "points": -48.0,
+    "days": 193
+   }
+  }
+ },
+ "explained by": {
+  "level 2": "its strategies keep 77% of their long exposure before the market falls hard or falls",
+  "level 3": "of that exposure, 60% is held by signals, which keep 78% of it, 42% is held by holding periods, which keep 78% of it, -2% by the trade gate, which keeps 98%",
+  "costly": [
+   "fell hard",
+   "fell"
+  ],
+  "opposite": [
+   "rose hard",
+   "rose"
+  ],
+  "exposure by kind": {
+   "total": {
+    "before the costly moves": 0.1019,
+    "before the opposite moves": 0.1319,
+    "kept": 0.77,
+    "t": -3.3
+   },
+   "signals": {
+    "before the costly moves": 0.0612,
+    "before the opposite moves": 0.0787,
+    "kept": 0.78,
+    "t": -2.5,
+    "share of the exposure before the costly moves": 0.6
+   },
+   "holding periods": {
+    "before the costly moves": 0.0429,
+    "before the opposite moves": 0.0553,
+    "kept": 0.78,
+    "t": -2.9,
+    "share of the exposure before the costly moves": 0.42
+   },
+   "the trade gate": {
+    "before the costly moves": -0.0022,
+    "before the opposite moves": -0.0022,
+    "kept": 0.98,
+    "t": 0.0,
+    "share of the exposure before the costly moves": -0.02
+   }
+  }
+ }
+}
