@@ -211,7 +211,7 @@ that does not. (133-02.e2.e2's record is being rerun for a fourth case.)
 half, 2016-2021; the operator, 2026-12-14). The why's "falls that set the size" are the explore half's deepest falls,
 not this one.
 **3. In the layer's own window, the finds hurt badly.** The judge's measure on 2016-2021 and the non-final coins only
-(a diagnostic: `scratchpad` script, the judge's `evaluate` on a book cut to that window):
+(a diagnostic: `runs/reasoning_e2e/judge_explore.py`, the judge's `evaluate` on a book cut to that window):
 | Added to v8 (2016-2021) | Worst fall at the factors | Return at the accepted fall (points a year) | 2019-2021 | Verdict |
 |---|---|---|---|---|
 | 103-02.g1.d1.b1 | 0.1233 → 0.1296 | -7.56 | -5.38 | does not help |
