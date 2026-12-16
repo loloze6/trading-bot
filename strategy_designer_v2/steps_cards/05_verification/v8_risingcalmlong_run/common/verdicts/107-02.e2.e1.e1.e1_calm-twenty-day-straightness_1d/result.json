@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of 5-day excess return on forecast (grid bars, forecast > 0)",
+    "value": 0.0014694967225452906,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.8253198248935834
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent grid cases with a forecast above 0": 598
+  },
+  "decided_by": "The t lies between -2 and 2, which neither confirms nor rejects.",
+  "reading": "The situation is a positive 20-day close-to-close return inside the window (with a positive raw efficiency ratio when recorded) on the long side, active bars whose 20-day return cannot be computed inside their window are left out of the agreement; the coin's mean 5-day return is taken over the non-overlapping 5-bar grid of all its windows, the slope is ordinary least squares of excess return on the forecast with its usual t, and the 100-case minimum is applied as a 'not observable' gate.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3092,
+    "in_regime": 3092,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.825 (not below 1), 598 cases (30 needed)",
+    "t_in_idea_direction": 1.8253198248935834,
+    "cases": 598
+  }
+}

@@ -467,6 +467,7 @@ An idea's latest record counts once.
 | 016-05_up-even-volume-continuation.g1_evening-utc-hour-drift.d2_four-hour-volatile-evening-rise_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:46:19 |
 | 017-05_settlement-move-reverses-after.d1_volatile-settlement-move-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:56:38 |
 | 017-05_settlement-move-reverses-after.d2_volatile-two-hour-overreaction-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T01:06:34 |
+| 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d | paying | v8_risingcalmlong_run | 1d | 12 | 411a714da | 2026-12-16T08:07:08 |
 | 133-01.e1_up-day-volume-intensity-tilt_1d | paying | v8_risingcalmlong_run | 1d | 12 | 47d2b8645 | 2026-12-16T01:11:17 |
 | 133-02.e1_volume-lean-next-day-drift_1d | paying | v8_risingcalmlong_run | 1d | 12 | 5037ddb6d | 2026-12-16T01:44:06 |
 | 133-02.e2.e1_volume-lean-ten-day-drift_1d | paying | v8_risingcalmlong_run | 1d | 12 | 1ae7d412b | 2026-12-16T02:57:48 |

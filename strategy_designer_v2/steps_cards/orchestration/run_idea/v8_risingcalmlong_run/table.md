@@ -27,23 +27,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-03.e1.e3.e2_smooth-climb-ten-day | 107-03.e1.e3_very-smooth-climbers-lead | plan | inconclusive (+1.01) | profitable enough | - | 7.b: 107-03.e1.e3.e2.b1_smooth-climb-more-coins; 7.e: 107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day, 107-03.e1.e3.e2.e2_above-pace-calm-rise-next-day | 0.93 | 13.0 |
 | 126-02.e3.e1.e2_up-day-volume-graded-continuation | 126-02.e3.e1_heavy-day-move-size-continues | plan | inconclusive (+2.28) | profitable enough | - | 7.b: 126-02.e3.e1.e2.b1_volume-burst-all-coins; 7.e: 126-02.e3.e1.e2.e1_volume-burst-next-day-lift, 126-02.e3.e1.e2.e2_volume-burst-three-day-lift | 0.97 | 13.3 |
 | 133-03.e2.e1.e2_volume-weighted-up-day-lean | 133-03.e2.e1_up-volume-share-ten-day-rise | missing-components | - | - | - | - | 0.09 | 0.4 |
+| 107-02.e2.e1.e1.e1_calm-twenty-day-straightness | 107-02.e2.e1.e1_calm-rise-path-efficiency | plan | confirmed (+2.08) | profitable enough | - | - | 0.29 | 37.8 |
 
 ## Consumption
-23 ideas, 21.57 USD, 379.6 minutes in all.
+24 ideas, 21.86 USD, 417.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.86 | 10.6 |
-| step4_backtest | 0.00 | 215.8 |
-| step5_verdict | 3.97 | 12.1 |
+| step3_plan | 4.97 | 11.1 |
+| step4_backtest | 0.00 | 228.3 |
+| step5_verdict | 4.15 | 12.6 |
 | step6_check | 0.00 | 0.9 |
 | chart_files | 0.00 | 0.4 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 2.56 | 5.7 |
+| step7_7.c | 2.56 | 5.8 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 3.50 | 7.8 |
 | step7_7.e | 6.68 | 15.8 |
-| common_record | 0.00 | 91.7 |
-| similarity_check | 0.00 | 0.5 |
-| portfolio_update | 0.00 | 17.9 |
+| common_record | 0.00 | 111.6 |
+| similarity_check | 0.00 | 0.6 |
+| portfolio_update | 0.00 | 22.0 |

@@ -1,3 +1,4 @@
+107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: profitable enough [Sharpe 2.46; Sharpe minus holding's Sharpe 0.6389; Calmar 6.634]
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: profitable enough [Sharpe 2.411; Sharpe minus holding's Sharpe 0.5901; Calmar 6.681]
 107-03.e1.e3.e2_smooth-climb-ten-day_1d: profitable enough [Sharpe 1.38; Sharpe minus holding's Sharpe 0.2459; Calmar 1.572]
 126-02.e3.e1.e2_up-day-volume-graded-continuation_1d: profitable enough [Sharpe 2.023; Sharpe minus holding's Sharpe 0.2024; Calmar 3.71]
