@@ -1,9 +1,11 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: confirmed (fit: exact) [main: 0.00233883; OLS slope t 2.07854; independent grid cases with a forecast above 0 385]
 107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: no effect (fit: adapted) [main: 0.000639282; slope t (day-clustered OLS) 0.636329; grid cases 345]
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: mismatch: the test does not match its plan (agreement 0.747072, regime 1) (fit: adapted)
+107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise_1d: no effect (fit: adapted) [main: -0.00646514; OLS slope t -0.737678; grid cases in the regime 135, grid cases in the regime with forecast above 0 125]
 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb_1d: no effect (fit: exact) [main: 0.00905628; t of slope, SE clustered by day 0.704534; independent grid cases 508, days (clusters) 228]
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: inconclusive (fit: exact) [main: 0.00199863; t of forecast coefficient, day-clustered errors 1.37595; independent grid cases 335, distinct days 180]
 107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day_1d: inconclusive (fit: adapted) [main: 0.000927156; slope t, deviations summed per day 1.00232; grid cases with a forecast above 0 in the regime 385, distinct days 208, rising-calm grid cases in the regression 616]
+107-03.e1.e3.e2.e2_above-pace-calm-rise-next-day_1d: no effect (fit: exact) [main: 8.4411e-05; t (day-clustered) 0.250024; in-regime coin-days with forecast > 0 637, distinct days 474, in-regime coin-days 2704, in-regime days 1236]
 107-03.e1.e3.e2_smooth-climb-ten-day_1d: inconclusive (fit: adapted) [main: 0.00205794; OLS slope t, day-clustered 1.00916; grid cases with forecast above 0 161, grid cases in rising calm regime 259, days 119]
 126-02.e3.e1.e2.e1_volume-burst-next-day-lift_1d: confirmed (fit: adapted) [main: 0.000828638; OLS slope t 4.71016; up-day cases in the regime 1672, cases with forecast above 0 688]
 126-02.e3.e1.e2_up-day-volume-graded-continuation_1d: inconclusive (fit: adapted) [main: 0.0215042; Welch t 2.28205; cases 326, zero-forecast up days 504, case days 249]

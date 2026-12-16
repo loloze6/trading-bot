@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of 20-bar excess forward return on forecast, rising calm grid bars",
+    "value": -0.006465141888960801,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.7376779438339892
+    },
+    "threshold": "confirm: t >= 2 with supporting check passing; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 20-bar forward return on regime grid cases with forecast > 0",
+    "value": 0.03722158828409141,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 135,
+    "grid cases in the regime with forecast above 0": 125
+  },
+  "decided_by": "The slope's t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.738 (below 1), 125 cases (30 needed).",
+  "reading": "Situation taken as either graded condition holding (calm raw value below 0 or small_rise raw value below 0) with a positive forecast, an active bar with a missing raw value counting as not agreeing; the holding mean is each coin's mean 20-bar return on the non-overlapping grid of all its windows (all regimes); the slope is OLS with an intercept and its usual t; the plan's minimum counts (100 regime cases, 30 with forecast above 0) give 'not observable' when not reached.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2595,
+    "in_regime": 2595,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.738 (below 1), 125 cases (30 needed)",
+    "t_in_idea_direction": -0.7376779438339892,
+    "cases": 125
+  }
+}

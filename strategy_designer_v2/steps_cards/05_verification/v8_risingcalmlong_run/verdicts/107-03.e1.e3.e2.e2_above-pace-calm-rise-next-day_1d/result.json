@@ -1,0 +1,42 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast, in rising calm",
+    "value": 8.441100947707969e-05,
+    "statistic": {
+      "name": "t (day-clustered)",
+      "value": 0.25002405778851766
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting mean > 0; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return, in-regime coin-days with forecast > 0",
+    "value": 0.0009483943429896724,
+    "passed": true
+  },
+  "counts": {
+    "in-regime coin-days with forecast > 0": 637,
+    "distinct days": 474,
+    "in-regime coin-days": 2704,
+    "in-regime days": 1236
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.250 (below 1), 474 cases (30 needed).",
+  "reading": "The situation is the recorded raw component (20-day return over the mean absolute 20-day return of the past 365 days, minus 1) above 0 with a positive forecast, an active bar without a recorded raw value counting as not agreeing; the main measure is the OLS slope of next-day excess return on the forecast over all in-regime coin-days (forecast 0 included), its t from day-clustered standard errors (scores summed per day, CR1 correction); the minimums are 300 in-regime coin-days with forecast > 0 over 100 distinct days, and missing them gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 640,
+    "in_regime": 640,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.250 (below 1), 474 cases (30 needed)",
+    "t_in_idea_direction": 0.25002405778851766,
+    "cases": 474
+  }
+}

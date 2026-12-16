@@ -33,23 +33,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.e2.e2.e1_twenty-day-volume-lean | 133-03.e2.e2_up-volume-excess-over-up-days | plan | no effect (+0.94) | profitable enough | - | 7.c: 133-03.e2.e2.e1.c1_raw-volume-lean-ten-days, 133-03.e2.e2.e1.c2_usual-lean-volume-ten-days; 7.e: 133-03.e2.e2.e1.e1_raw-up-volume-lean-ten-days, 133-03.e2.e2.e1.e2_lean-versus-usual-ten-days | 2.73 | 17.8 |
 | 133-03.e2.e1.e2_volume-weighted-up-day-lean | 133-03.e2.e1_up-volume-share-ten-day-rise | plan | inconclusive (+1.62) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.b: 133-03.e2.e1.e2.b1_volume-weighted-up-day-lean-more-coins, 133-03.e2.e1.e2.b2_up-day-volume-lean-20-days | 0.73 | 15.2 |
 | 107-02.e2.e1.e1.e2_straight-climb-week-continuation | 107-02.e2.e1.e1_calm-rise-path-efficiency | plan | no effect (+0.64) | profitable enough | - | 7.c: 107-02.e2.e1.e1.e2.c1_swing-scaled-climb-continues, 107-02.e2.e1.e1.e2.c2_straight-climb-two-weeks; 7.e: 107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation, 107-02.e2.e1.e1.e2.e2_steadiness-beyond-rise-size | 1.19 | 15.4 |
+| 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | plan | no effect (-0.74) | profitable enough | - | 7.c: 107-02.e2.e2.e1.e2.c1_steady-climb-continues, 107-02.e2.e2.e1.e2.c2_quiet-coins-rise-more; 7.e: 107-02.e2.e2.e1.e2.e1_quiet-days-calm-rise | 1.11 | 16.2 |
+| 107-03.e1.e3.e2.e2_above-pace-calm-rise-next-day | 107-03.e1.e3.e2_smooth-climb-ten-day | plan | no effect (+0.25) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 107-03.e1.e3.e2.e2.c1_swing-scaled-rise-five-days, 107-03.e1.e3.e2.e2.c2_above-pace-rise-five-days | 0.69 | 12.5 |
 
 ## Consumption
-29 ideas, 29.89 USD, 547.6 minutes in all.
+31 ideas, 31.69 USD, 576.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 6.86 | 14.0 |
-| step4_backtest | 0.00 | 316.3 |
-| step5_verdict | 5.49 | 16.7 |
-| step6_check | 0.00 | 1.2 |
-| chart_files | 0.00 | 0.5 |
+| step3_plan | 7.07 | 15.0 |
+| step4_backtest | 0.00 | 339.6 |
+| step5_verdict | 5.87 | 17.9 |
+| step6_check | 0.00 | 1.3 |
+| chart_files | 0.00 | 0.6 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 4.07 | 8.8 |
+| step7_7.c | 4.85 | 10.7 |
 | step7_7.d | 0.00 | 0.3 |
-| step7_7.a | 0.00 | 0.3 |
+| step7_7.a | 0.00 | 0.4 |
 | step7_7.b | 4.27 | 9.1 |
-| step7_7.e | 9.20 | 21.7 |
+| step7_7.e | 9.62 | 22.8 |
 | common_record | 0.00 | 132.2 |
 | similarity_check | 0.00 | 0.7 |
 | portfolio_update | 0.00 | 25.7 |
