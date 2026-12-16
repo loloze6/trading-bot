@@ -1,9 +1,12 @@
 098-02.g2.g1_clean-full-body-close-fade_1d: 2 ideas (2 explorations)
 100-01.g1_calm-uptrend-swing-awakening-fade_1d: 2 ideas (2 explorations)
+100-02.g1_calm-uptrend-fall-short-week_1d: 3 ideas (2 explorations)
+101-02.g1_deep-slip-ten-day-slide_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-01.b1.b1_thin-small-up-day-fades_1d: 2 ideas (2 explorations)
 129-01.b1_thin-up-day-fade-wider_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-01_calm-uptrend-thin-up-day-fades_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-02_calm-uptrend-repeated-thin-up-days_1d: 1 ideas (3 explorations)
+130-02_aged-calm-uptrend-gives-back_1d: no ideas: The theme's effect is not in the data. In rising calm markets the age of the calm uptrend gives no fall to short: older states rose as much or more (F1, F3), and the only short-side gains came from one window (F4). The one graded pattern (F5) is momentum, off the theme, and its weakest cases still do not fall in total.
 131-03_calm-uptrend-raw-down-day-continues_1d: 1 ideas (3 explorations)
 133-01_down-day-volume-share-fall_1d: 1 ideas (2 explorations)
 133-02.b1_down-volume-skew-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

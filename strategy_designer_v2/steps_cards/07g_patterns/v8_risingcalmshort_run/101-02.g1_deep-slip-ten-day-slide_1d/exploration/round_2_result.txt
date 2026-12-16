@@ -1,0 +1,64 @@
+## horizon: slip20 vs excess (grid)
+        n  spearman         p  deep tercile mean       mid   shallow
+3   262.0  0.038654  0.533346          -0.007104  0.017519 -0.005075
+5   159.0  0.270701  0.000558          -0.018750  0.009658  0.041038
+10   77.0  0.313060  0.005568          -0.019967 -0.017832  0.093495
+20   34.0  0.381311  0.026077           0.015799 -0.064106  0.137660
+
+## lookback variants vs x10 (grid)
+           n  spearman         p     ols_t
+slip10  77.0  0.265359  0.019679  1.951655
+slip20  77.0  0.313060  0.005568  2.568482
+slip40  72.0  0.301936  0.009948  2.554053
+slip60  53.0  0.287901  0.036576  1.843159
+age     84.0 -0.101091  0.360202 -1.355851
+ret20   77.0  0.243572  0.032790  2.728771
+r1z     77.0  0.272701  0.016419  2.846321
+
+## x10 by coin x tercile (mean)
+terc         deep       mid   shallow
+coin                                 
+ADAUSD  -0.099509 -0.130224       NaN
+BTCUSD  -0.025681 -0.002335  0.050852
+DOGEUSD       NaN -0.091816       NaN
+TRXUSD  -0.072211  0.017805  0.065795
+XMRUSD  -0.018648 -0.009591  0.014251
+XRPUSD  -0.052442 -0.022111  0.631122
+ZECUSD   0.099620 -0.004483  0.108975
+
+## count by coin x tercile
+terc     deep  mid  shallow
+coin                       
+ADAUSD      3    2        0
+BTCUSD      8   11       16
+DOGEUSD     0    1        0
+TRXUSD      2    2        1
+XMRUSD      6    2        5
+XRPUSD      3    3        2
+ZECUSD      4    4        2
+
+## x10 by half x tercile
+             mean                     count            
+terc         deep       mid   shallow  deep mid shallow
+half                                                   
+w1-w12   0.051347 -0.019835  0.012729     6   9      11
+w13-w18 -0.041361 -0.016705  0.152724    20  16      15
+
+## book bar gain by slip tercile (all rc bars)
+         count      mean       sum  alloc_mean  slip_mean
+terc                                                     
+deep       268 -0.001507 -0.403924   -1.046389  -3.302742
+mid        267 -0.002839 -0.758104   -0.950625  -1.265204
+shallow    268 -0.002355 -0.631087   -0.777885  -0.138985
+
+## overlap x10 by tercile
+         count      mean       std
+terc                              
+deep       241 -0.036058  0.127835
+mid        241  0.022381  0.145933
+shallow    242  0.061110  0.229597
+
+## within deeper half: slope, t, n
+slope     0.030244
+t         1.903737
+n        38.000000

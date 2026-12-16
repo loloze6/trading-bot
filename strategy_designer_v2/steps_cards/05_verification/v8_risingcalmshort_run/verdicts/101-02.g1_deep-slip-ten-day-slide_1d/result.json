@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return (minus coin drift) on forecast",
+    "value": 0.002652181098516205,
+    "statistic": {
+      "name": "t with day-clustered standard errors",
+      "value": 1.7921664194701825
+    },
+    "threshold": "confirm: slope > 0 with clustered t >= 2 (and supporting check > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean of position x (10-bar forward return minus drift), before costs",
+    "value": 0.0053497014316276304,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 235,
+    "distinct days": 116
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Cases are grid bars (positions 0,10,20,... of each window, with t+10 inside the window) whose recorded regime is rising and calm and whose forecast is nonzero, drift is the coin's mean 10-bar grid return over all its windows, the regression has an intercept with CR1 day-clustered errors, the position is postRebalance_current_allocation at the case bar, and the plan's 'fewer is inconclusive' minimum is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2479,
+    "in_regime": 2479,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.792 (not below 1), 235 cases (30 needed)",
+    "t_in_idea_direction": 1.7921664194701825,
+    "cases": 235
+  }
+}

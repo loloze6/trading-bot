@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 20-bar excess return on calm-uptrend age (day-clustered t)",
+    "value": -0.0003707464967033786,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": -0.45570144077541513
+    },
+    "threshold": "confirm: slope t <= -2 with oldest third's mean excess < 0; reject: slope t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 20-bar return of the oldest third of cases (by age) below 0",
+    "value": 0.033111297929556284,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 102,
+    "distinct days": 51
+  },
+  "decided_by": "Inconclusive: the slope's t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction +0.456 (below 1), 102 cases (30 needed).",
+  "reading": "The situation is a bar whose calm_uptrend_age raw value is above 0 with a negative forecast; the coin's mean 20-bar return is the mean over the non-overlapping 20-bar grid (positions 0, 20, 40, ... of each window, all bars) of all its windows; the slope's t clusters residuals by UTC calendar day with the usual small-sample correction; the oldest third is the ceil(n/3) cases with the largest age (ties broken by time); the minimum of 30 cases and 30 days is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2157,
+    "in_regime": 2157,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.456 (below 1), 102 cases (30 needed)",
+    "t_in_idea_direction": 0.45570144077541513,
+    "cases": 102
+  }
+}
