@@ -79,13 +79,19 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
    measured further yet (written as a hypothesis). The groups: the move against its usual size, five bands (fell
    hard < −2, fell < −0.5, flat, rose > 0.5, rose hard > 2); the bands that lose are "the costly moves".
 3. **Level 2** (`chain.exposure`): the portfolio's net exposure before the costly moves against before the opposite
-   moves (the share kept, Welch's t over days), in each half; every strategy the same way (`chain.level2`).
-4. **Level 3** (`chain.exposure_by_kind`, `exposure_by_strategy`): that exposure split by kind of part (signals,
-   holding periods, trade gate: they add up), each with its share and the share of itself it keeps, in each half and in
-   the falls that set the size; every strategy (none left out) with its share and its parts. The loss in those moves by
-   kind and by part stays in the measures (the consequence). Its "because" names the signals (components) and the
-   holding periods: elements of the config, the stop.
-5. **Output**: per level the question, the claim (short) and its counts; then the measures, every strategy included.
+   moves (the share kept, Welch's t over days), in each half.
+4. **Level 3** (`chain.exposure_by_kind`): that exposure split by kind of part (signals, holding periods, trade gate:
+   they add up), each with its share and the share of itself it keeps, in each half and in the falls that set the size;
+   the loss in the worst falls by kind, on the coins read. Its "because" names the signals (components) and the holding
+   periods: elements of the config, the stop.
+5. **The loss in the worst falls** (`chain.worst_falls_loss`, computed once, read by the need): level 1's term on the
+   days of the five deepest falls: total, by kind, by fall, by strategy (the one per-strategy view: rule 5), by the
+   coins named, by half.
+6. **Output**: per level the question, the claim (short) and its counts; then the measures.
+**Removed 2026-12-16 (the operator: analyses no step uses and no claim rests on):** level 2's table per strategy,
+level 3's table per strategy (exposure by part), the loss by part per strategy, and level 3's loss by kind over all the
+costly moves (replaced by the loss by kind in the worst falls). Kept: the loss in the worst falls by strategy.
+Proof: the need's and the direction's outputs on v8 are identical before and after.
 
 ## 7. Known limits
 - Daily grain: the decision read is the position at the previous close; the trading within the day of the hourly and

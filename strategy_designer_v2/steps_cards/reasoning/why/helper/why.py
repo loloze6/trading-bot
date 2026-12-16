@@ -142,27 +142,21 @@ def build(x, elements):
         for k, v in kinds if v["share of the exposure before the costly moves"] is not None and v["kept"] is not None)
     halves = {n: C.exposure_by_kind(x[(x.day >= a) & (x.day <= b)], costly, opposite, by) for n, a, b in C.HALVES}
     falls = C.exposure_by_kind(x[x.day.isin(fdays)], costly, opposite, by)
+    lk = wfl["by coin group"][0]["by kind"] if wfl["by coin group"] else wfl["by kind"]   # the parts, on the coins read
     counts3 = ("; ".join(f"{n}: signals keep {v['signals']['kept']}, holding periods keep {v['holding periods']['kept']}"
                          for n, v in halves.items())
-               + f"; the loss in those moves: " + ", ".join(f"{k} {v:+.1f}" for k, v in C.loss_by_kind(x, costly, by).items()))
-    strategies = C.exposure_by_strategy(x, costly, opposite, by)
-    for r in strategies:
-        el = elements.get(r["strategy"], {})
-        r["name"] = name(r["strategy"], elements)
-        r["holding period"] = f"{el.get('holding_bars')} bars of {el.get('bar')}"
-        r["components"] = el.get("components", {})
+               + "; the loss in the worst falls" + (f" on {wfl['by coin group'][0]['coins']}" if wfl["by coin group"] else "")
+               + ": " + ", ".join(f"{k} {v:+.1f}" for k, v in lk.items()))
     chain = [
         {"why": q1, "claim": claim1, "counts": counts1, "term": term, "groups": by,
          "measures": {"losing days": terms_l, "the falls that set the size": terms_f, "by what happened": l1,
                       "by what happened, in the falls that set the size": f1, "on which coins": coins_level,
                       "the loss in the worst falls": wfl}},
         {"why": why_of(claim1), "claim": claim2, "counts": counts2,
-         "measures": {"exposure": tot, "every strategy": C.level2(x, costly, opposite, by, "opposite")}},
+         "measures": {"exposure": tot}},
         {"why": why_of(claim2), "claim": claim3, "counts": counts3,
          "measures": {"exposure by kind": ek, "by half": halves, "in the falls that set the size": falls,
-                      "every strategy": strategies, "loss by kind": C.loss_by_kind(x, costly, by),
-                      "loss by part": C.parts_of_loss(x, costly, by),
-                      "loss by kind in the worst falls": (wfl["by coin group"][0]["by kind"] if wfl["by coin group"] else wfl["by kind"])},
+                      "loss by kind in the worst falls": lk},
          "stop": "names elements of the config: the signals (components) and the holding periods"},
     ]
     return chain
@@ -194,14 +188,10 @@ def markdown(chain, info):
           "| | Before the costly moves | Before the opposite moves | Kept | t | Share |", "|---|---|---|---|---|---|"]
     L += [f"| {k} | {v['before the costly moves']} | {v['before the opposite moves']} | {v['kept']} | {v['t']} | "
           f"{v.get('share of the exposure before the costly moves', 1.0)} |" for k, v in ek.items()]
-    L += ["", "## Every strategy (ordered by its share of the exposure before the costly moves)", "",
-          "| Strategy | Share | Kept | t | Points in the costly moves | Parts (share of its exposure, kept) | Holding period |",
-          "|---|---|---|---|---|---|---|"]
-    for r in chain[2]["measures"]["every strategy"]:
-        parts = "; ".join(f"{p} {v['share of its exposure']}, {v['kept']}" for p, v in r["parts"].items()
-                          if v["share of its exposure"] not in (None, 0.0))
-        L.append(f"| {r['name']} | {r['share of the exposure before the costly moves']} | {r['kept']} | {r['t']} | "
-                 f"{r['points in the costly moves']:+.2f} | {parts} | {r['holding period']} |")
+    w = chain[0]["measures"].get("the loss in the worst falls")
+    if w:
+        L += ["", "## The loss in the worst falls, by strategy (points; the one per-strategy view, 2026-12-16)", "",
+              "| Strategy | Points |", "|---|---|"] + [f"| {r['strategy']} | {r['points']:+.1f} |" for r in w["by strategy"]]
     return "\n".join(L) + "\n"
 
 

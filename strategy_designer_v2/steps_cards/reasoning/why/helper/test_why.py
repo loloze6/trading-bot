@@ -48,26 +48,18 @@ def test_the_terms_of_level_1_add_up_to_the_result():
     assert "fell hard" in l1["costly"] and "rose hard" in l1["opposite"]
 
 
-def test_the_loss_by_part_adds_up_to_the_loss_in_the_costly_moves():
-    x = toy(hold=True, costs=0.001)
-    l1 = C.level1(x)
-    for r in C.parts_of_loss(x, l1["costly"]):
-        parts = sum(v for k, v in r.items() if k not in ("strategy", "points"))
-        assert abs(parts - r["points"]) < 0.02
-
-
 def test_a_strategy_that_holds_whatever_follows_does_not_tell_the_moves_apart():
     x = toy()
     l1 = C.level1(x)
-    a = next(r for r in C.level2(x, l1["costly"], l1["opposite"]) if r["strategy"] == "a")
-    assert not C.tells_apart(a["t"]) and 0.8 < a["ratio"] < 1.25
+    a = C.exposure(x[x.strategy == "a"], "pos", l1["costly"], l1["opposite"])
+    assert not C.tells_apart(a["t"]) and 0.8 < a["kept"] < 1.25
 
 
 def test_a_strategy_that_steps_aside_before_falls_tells_them_apart():
     x = toy(step_aside=True)
     l1 = C.level1(x)
-    a = next(r for r in C.level2(x, l1["costly"], l1["opposite"]) if r["strategy"] == "a")
-    assert C.tells_apart(a["t"]) and a["ratio"] < 0.8
+    a = C.exposure(x[x.strategy == "a"], "pos", l1["costly"], l1["opposite"])
+    assert C.tells_apart(a["t"]) and a["kept"] < 0.8
 
 
 def test_each_why_repeats_the_previous_because_word_for_word():
@@ -77,9 +69,11 @@ def test_each_why_repeats_the_previous_because_word_for_word():
         assert nxt["why"] == f'Why "{prev["claim"]}"?'
 
 
-def test_nothing_is_filtered_every_strategy_is_in_the_measures():
+def test_nothing_is_filtered_every_strategy_is_in_the_loss_in_the_worst_falls():
     chain = W.build(toy(hold=True), ELEMENTS)
-    assert {r["strategy"] for r in chain[2]["measures"]["every strategy"]} == {"a", "b"}
+    w = chain[0]["measures"]["the loss in the worst falls"]
+    assert {r["strategy"] for r in w["by strategy"]} == {"a", "b"}
+    assert abs(sum(r["points"] for r in w["by strategy"]) - w["points"]) < 0.2
 
 
 def test_the_exposure_by_kind_adds_up_to_the_exposure():

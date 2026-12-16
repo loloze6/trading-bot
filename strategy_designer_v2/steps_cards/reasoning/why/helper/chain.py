@@ -97,20 +97,6 @@ def compare(v, g, costly, base, days):
     return ma, mb, (ma / mb if abs(mb) > 1e-12 else None), ((ma - mb) / se if se and se > 0 else None)
 
 
-def level2(x, costly, opposite, by="market", base="opposite"):
-    """Each strategy's position before the costly moves against the base."""
-    g = groups(x, by)
-    ref = opposite if base == "opposite" else "all"
-    out = []
-    for s, ix in x.groupby("short").groups.items():
-        r, gg = x.loc[ix], g[ix]
-        ma, mb, ratio, t = compare(r.pos, gg, costly, ref, r.day)
-        out.append({"strategy": s, "points": pts(r.value.sum()), "points in the costly moves": pts(r.value[gg.isin(costly)].sum()),
-                    "position before the costly moves": None if ma is None else round(ma, 4),
-                    "position before the " + ("opposite moves" if base == "opposite" else "average day"): None if mb is None else round(mb, 4),
-                    "ratio": None if ratio is None else round(ratio, 2), "t": None if t is None else round(t, 1)})
-    return sorted(out, key=lambda r: r["points in the costly moves"])
-
 
 def level3(x, costly, opposite, by="market", base="opposite"):
     """Each strategy's position split into its parts, each compared as in level 2."""
@@ -131,22 +117,6 @@ def level3(x, costly, opposite, by="market", base="opposite"):
         out.append(row)
     return out
 
-
-def parts_of_loss(x, costly, by="market"):
-    """The result in the costly moves split exactly by part, strategy by strategy: each component's signal, the
-    holding period, the trade gate (scale x part x move), and the costs with the trading within the day (scale x rest).
-    They add up to the result there."""
-    g = groups(x, by)
-    r = x[g.isin(costly)]
-    out = []
-    for s, t in r.groupby("short"):
-        comps = [c for c in t.columns if c.startswith("c:") and t[c].abs().sum() > 0]
-        row = {"strategy": s, "points": pts(t.value.sum())}
-        for p in comps + ["hold", "gate"]:
-            row[p[2:] if p.startswith("c:") else p] = pts((t.scale * t[p] * t.move).sum())
-        row["costs and within-day"] = pts((t.scale * t.rest).sum())
-        out.append(row)
-    return sorted(out, key=lambda r: r["points"])
 
 
 def tells_apart(t):
@@ -179,20 +149,6 @@ def by_half(x, costly, opposite, by, strategy, part="pos"):
 KINDS = (("signals", "c:"), ("holding periods", "hold"), ("the trade gate", "gate"))
 
 
-def loss_by_kind(x, costly, by="market", days=None):
-    """The portfolio's result in the costly moves (or in `days`) split by kind of part, every strategy together:
-    the signals (every component), the holding periods, the trade gate, the costs with the trading within the day.
-    They add up to the result there."""
-    g = groups(x, by)
-    r = x[g.isin(costly)] if days is None else x[g.isin(costly) & x.day.isin(days)]
-    comps = [c for c in r.columns if c.startswith("c:")]
-    out = {"points": pts(r.value.sum()),
-           "signals": pts((r[comps].mul(r.scale * r.move, axis=0)).sum().sum()),
-           "holding periods": pts((r.scale * r["hold"] * r.move).sum()),
-           "the trade gate": pts((r.scale * r.gate * r.move).sum()),
-           "costs and within-day": pts((r.scale * r.rest).sum())}
-    return out
-
 
 def exposure(x, part, costly, opposite, by="market"):
     """A part of the position, in the portfolio's units (scale x part, summed over the coins and strategies of each
@@ -222,28 +178,6 @@ def exposure_by_kind(x, costly, opposite, by="market"):
         out[name] = e
     return out
 
-
-def exposure_by_strategy(x, costly, opposite, by="market"):
-    """Every strategy (none left out), ordered by its share of the portfolio's exposure before the costly moves: that
-    share, the share it keeps (and t), and its parts (each component, holding period, trade gate) the same way, with
-    the points it loses or earns in the costly moves."""
-    total = exposure(x, "pos", costly, opposite, by)["before the costly moves"]
-    g = groups(x, by)
-    out = []
-    for s, ix in x.groupby("short").groups.items():
-        r = x.loc[ix]
-        e = exposure(r, "pos", costly, opposite, by)
-        row = {"strategy": s, "share of the exposure before the costly moves":
-               round(e["before the costly moves"] / total, 3) if abs(total) > 1e-12 else None,
-               "kept": e["kept"], "t": e["t"], "points in the costly moves": pts(r.value[g[ix].isin(costly)].sum()), "parts": {}}
-        comps = [c for c in r.columns if c.startswith("c:") and r[c].abs().sum() > 0]
-        for p in comps + ["hold", "gate"]:
-            ep = exposure(r, p, costly, opposite, by)
-            ep["share of its exposure"] = (round(ep["before the costly moves"] / e["before the costly moves"], 2)
-                                           if abs(e["before the costly moves"]) > 1e-12 else None)
-            row["parts"][p[2:] if p.startswith("c:") else p] = ep
-        out.append(row)
-    return sorted(out, key=lambda r: -abs(r["share of the exposure before the costly moves"] or 0))
 
 
 # The loss in the worst falls (2026-12-16: computed once here, read by the need; before, the need recomputed it)
