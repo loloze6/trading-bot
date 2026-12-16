@@ -19,20 +19,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 129-01.b1_thin-up-day-fade-wider | 129-01_calm-uptrend-thin-up-day-fades | plan | inconclusive (+1.65) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 129-01.b1.b1_thin-small-up-day-fades; 7.g: no ideas: I looked at move size, 5- and 20-day stretch, distance to the 20- and 60-day highs, close location, day width, volume, swing level, up-streaks, weekday, coin and year. Across these, every pattern that stands out in rising calm markets points to the long side, which the map already holds (F2, F4). No short-side pattern clears chance given the number of angles (F1, F3, F5, F6). The brief's thin up days stall rather than fall, so its effect is not in these data. | 1.12 | 12.9 |
 | 133-04.b1.b1_down-volume-share-more-coins | 133-04.b1_down-volume-share-ten-day-fall | plan | no effect (-0.43) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 133-04.b1.b1.c1_monthly-down-volume-share-longer-hold, 133-04.b1.b1.c2_down-volume-share-short-horizon; 7.g: no ideas: Across about 15 features, 5 horizons and two halves of the windows, no pattern in rising calm for shorts reaches a day t near 3 or holds the same sign in both halves and per coin. The strongest are the 3-day down-volume share (F1) and the 3-day volatility pattern (F3), both at t about 2, and that is what chance gives among this many looks. | 1.22 | 12.5 |
 | 133-04.b2.b1_down-volume-share-more-coins | 133-04.b2_down-volume-share-five-day-fall | plan | no effect (+0.13) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 133-04.b2.b1.c1_down-volume-share-ten-days, 133-04.b2.b1.c2_20-day-down-volume-share-short; 7.g: no ideas: Across the forecast, ten bar measures, three horizons, weekdays, coins, windows and years, no short-side pattern in rising calm markets stood out from chance given the number of angles tried. The tested down-volume effect points the wrong way (F1, F2), the 3-day down-share lean does not hold over other horizons (F3), the scaled-return pattern flips sign (F4), and the only weekday pattern is long-side and already held (F5). | 1.12 | 12.6 |
+| 129-01.b1.b1_thin-small-up-day-fades | 129-01.b1_thin-up-day-fade-wider | plan | no effect (+0.97) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 129-01.b1.b1.c1_very-thin-up-day-fades, 129-01.b1.b1.c2_thin-volume-alone-fades; 7.g: no ideas: In rising calm markets no short-side pattern stood out from chance across the volume, day-size, recent-return, nearness-to-high, close-in-range, range, volatility, weekday, window and coin angles I examined. The only graded readings (F3) favour continuation upward, which is long-side and already held many times on the regime map. | 1.17 | 13.4 |
+| 098-02.g2.g1_clean-full-body-close-fade | 098-02.g2_light-volume-high-close-fade | plan | no effect (+0.59) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 098-02.g2.g1.c1_scaled-rise-strong-close-two-day-fade, 098-02.g2.g1.c2_scaled-rise-three-day-give-back; 7.g: no ideas: I looked at about 40 angles: 11 features at two horizons, the one-day rise at four horizons, weekdays, and splits by window, coin, year and close location. At that many tests, none of the patterns stands out from chance. The Monday fall (F1, t -2.83) is the strongest, but it is below a multiple-testing bar near |t| 3.2 and absent on BTC. It is also a fixed weekday condition that cannot be graded. The strong-rise give-back (F2, F3) is not graded and has t under 2. | 1.18 | 13.1 |
 
 ## Consumption
-15 ideas, 15.97 USD, 164.6 minutes in all.
+17 ideas, 18.32 USD, 191.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.89 | 5.7 |
-| step4_backtest | 0.00 | 128.7 |
-| step5_verdict | 2.56 | 7.9 |
+| step3_plan | 4.12 | 6.8 |
+| step4_backtest | 0.00 | 148.6 |
+| step5_verdict | 2.99 | 9.4 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.62 | 8.0 |
+| step7_7.g | 4.42 | 9.8 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.b | 2.62 | 6.2 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 3.30 | 7.1 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.c | 4.18 | 9.1 |

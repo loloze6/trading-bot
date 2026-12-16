@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 5-bar move per case (vs coin drift)",
+    "value": 0.0044623129456713515,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 0.9671046414076901
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days and supporting check passes; reject: t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "stronger-half minus weaker-half mean unusual move (split at median |forecast|)",
+    "value": 0.009570827991254815,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 317,
+    "cases": 468
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed) with at least 30 case-days. No effect (common/verdicts.md): t in the idea's direction +0.967 (below 1), 317 cases (30 needed).",
+  "reading": "Situation = close above the previous close in the same window and the recorded log volume ratio (recomputed from volumes where not recorded) below 0, short side, with bars whose previous close or 30-day volume mean cannot be known left out of the agreement; a case is the first short bet (forecast falling at least 2 points from its least-short level since the last bet, from 0 after flat or a side change) in each 5-bar grid cell of a window; drift is the coin's mean non-overlapping 5-bar return pooled over its windows; t is clustered by calendar day of the signal; the stronger half is |forecast| strictly above the median, the weaker half at or below it; fewer than 30 case-days gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 932,
+    "in_regime": 932,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.967 (below 1), 317 cases (30 needed)",
+    "t_in_idea_direction": 0.9671046414076901,
+    "cases": 317
+  }
+}

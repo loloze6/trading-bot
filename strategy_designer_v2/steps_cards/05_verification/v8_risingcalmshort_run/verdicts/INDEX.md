@@ -1,3 +1,5 @@
+098-02.g2.g1_clean-full-body-close-fade_1d: no effect (fit: adapted) [main: 0.00514744; t of the mean, cases of one day summed 0.593624; cases 43, days 40]
+129-01.b1.b1_thin-small-up-day-fades_1d: no effect (fit: adapted) [main: 0.00446231; t of the mean, cases of one day pooled 0.967105; case-days 317, cases 468]
 129-01.b1_thin-up-day-fade-wider_1d: inconclusive (fit: exact) [main: 0.00751168; t of the mean, cases summed per day 1.65436; cases 441, distinct days 299]
 129-01_calm-uptrend-thin-up-day-fades_1d: inconclusive (fit: adapted) [main: 0.00751168; t of the mean, cases summed per day 1.65436; cases 441, distinct days with cases 299]
 129-02_calm-uptrend-repeated-thin-up-days_1d: no effect (fit: exact) [main: 0.00451025; t, cases of one day summed 0.779361; cases 477, distinct days 248]

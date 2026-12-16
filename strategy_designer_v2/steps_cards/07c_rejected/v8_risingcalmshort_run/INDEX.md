@@ -1,3 +1,5 @@
+098-02.g2.g1_clean-full-body-close-fade_1d: 2 ideas (2 explorations)
+129-01.b1.b1_thin-small-up-day-fades_1d: 2 ideas (2 explorations)
 129-01.b1_thin-up-day-fade-wider_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-01_calm-uptrend-thin-up-day-fades_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-02_calm-uptrend-repeated-thin-up-days_1d: 1 ideas (3 explorations)

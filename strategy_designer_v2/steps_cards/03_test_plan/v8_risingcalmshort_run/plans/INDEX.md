@@ -1,3 +1,5 @@
+098-02.g2.g1_clean-full-body-close-fade_1d: plan (fit: adapted) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
+100-01.g1_calm-uptrend-swing-awakening-fade_1d: plan (fit: exact) [BTC, TRX, XMR, CRV, FIL, DOGE, AAVE, INJ, ADA, ETH, ZEC, ATOM, 1d, folds A, B, C, D]
 126-02.e3.e1.e1_light-volume-rise-fades_1d: untestable: The idea's outcome is a fall to be faded, which needs a short position. The brief's header says long only, [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 129-01.b1.b1_thin-small-up-day-fades_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, XMR, FIL, ADA, BTC, TRX, NEAR, 1d, folds A, B, C, D]
 129-01.b1_thin-up-day-fade-wider_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
