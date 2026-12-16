@@ -5,6 +5,7 @@ Status: designed step by step with the operator (2026-12-14); the rules added in
 (`../facts/card.md`); the step after is the need (`../room/card.md`).
 
 ## 1. Objective
+The first step of the loss-remediation workflow (`../README.md`, "Scope", the operator 2026-12-16).
 **Why does the portfolio lose money?** Answered as a chain of measured "why / because", down to the first "because"
 that names an element of the held strategies' design (their config). That element is what the next steps (the need,
 then the how) can ask a new strategy to have differently. The why never proposes the solution: finding the signal

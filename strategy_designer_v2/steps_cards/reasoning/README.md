@@ -1,5 +1,10 @@
 # Reasoning: the research's direction, from the portfolio's gaps to ranked research directions (topic 72)
 
+**Scope (the operator, 2026-12-16): the reasoning workflow is a loss-remediation workflow.** Its chain (why → need →
+how → box → theme, then the judge) starts from "why does the portfolio lose money?" and works on one lever of a
+stronger portfolio: losing less in the portfolio's worst falls (the falls that set its size). The other lever, earning
+more, is not covered.
+
 **The question (R1, the operator, 2026-12-10): "How can we build a stronger portfolio?"**: standard, for any portfolio,
 any time; never a question tied to a date or a decline. **Its one output: research directions** (`../common/direction.md`,
 "A research direction"): what the research workflow should look for next, where (a box), with which information, and
