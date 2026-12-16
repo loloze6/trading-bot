@@ -470,6 +470,7 @@ An idea's latest record counts once.
 | 133-01.e1_up-day-volume-intensity-tilt_1d | paying | v8_risingcalmlong_run | 1d | 12 | 47d2b8645 | 2026-12-16T01:11:17 |
 | 133-02.e1_volume-lean-next-day-drift_1d | paying | v8_risingcalmlong_run | 1d | 12 | 5037ddb6d | 2026-12-16T01:44:06 |
 | 133-02.e2.e1_volume-lean-ten-day-drift_1d | paying | v8_risingcalmlong_run | 1d | 12 | 1ae7d412b | 2026-12-16T02:57:48 |
+| 133-02.e2.e2_volume-backed-rise-continues_1d | paying | v8_risingcalmlong_run | 1d | 12 | 2fa3ab84f | 2026-12-16T03:30:26 |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | confirmed | validation_run | 1d | 15 | 0e3ee75cd | 2026-11-15T14:20:04 |
 | 002-03_price-cross-above-long-sma.g1_calm-regime-daily-move-continuation_1d | confirmed | validation_run | 1d | 6 | 346a5cef9 | 2026-11-15T17:01:58 |
 | 003-01_thin-volume-rise-reverses.g1_sharp-rises-carry-on_1d | confirmed | volume_run | 1d | 6 | a999f385f | 2026-11-18T01:56:47 |

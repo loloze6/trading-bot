@@ -1,10 +1,10 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 7.25 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 8.74 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 133-02.e2.e2_volume-backed-rise-continues | 7.e | 2 | 0.7787 | 0.2596 | candidate |
+| 1 | 133-03_up-volume-share-shift-rise | step 2 | 0 | 0.2446 | 0.2446 | candidate |
 | 2 | 133-02.e2.e3_heavy-down-day-absorbed | 7.e | 2 | 0.7787 | 0.2596 | candidate |
 | 3 | 107-03.e1.e3.e1_swing-counted-calm-climb | 7.e | 3 | 0.7787 | 0.1947 | candidate |
 | 4 | 133-01.e2.e1.e1_young-calm-uptrend-continues | 7.e | 3 | 0.7787 | 0.1947 | candidate |
@@ -136,13 +136,13 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 130 | 063-01.d2.e1.e1.e1.e1.e1.e1.e1.c2_calm-swing-scaled-day-continuation | 7.c | 11 | 0.0625 | 0.0052 | candidate |
 | - | 133-01_up-day-volume-share-rise | step 2 | 0 | 0.2446 | 0.2446 | tested: step 5 inconclusive (+1.33); step 6 profitable enough |
 | - | 133-02_up-versus-down-day-volume | step 2 | 0 | 0.2446 | 0.2446 | tested: step 5 inconclusive (+1.90); step 6 profitable enough |
-| - | 133-03_up-volume-share-shift-rise | step 2 | 0 | 0.2446 | 0.2446 | tested: step 5 -; step 6 - |
 | - | 133-01.e1_up-day-volume-intensity-tilt | 7.e | 1 | 0.7787 | 0.3893 | tested: step 5 confirmed (+2.34); step 6 profitable enough  GOAL REACHED |
 | - | 133-01.e2_up-volume-share-ten-days | 7.e | 1 | 0.7787 | 0.3893 | tested: step 5 inconclusive (+1.81); step 6 profitable enough |
 | - | 133-02.e1_volume-lean-next-day-drift | 7.e | 1 | 0.7787 | 0.3893 | tested: step 5 confirmed (+2.05); step 6 profitable enough  GOAL REACHED |
 | - | 133-02.e2_volume-lean-three-day-drift | 7.e | 1 | 0.7787 | 0.3893 | tested: step 5 inconclusive (+1.88); step 6 profitable enough |
 | - | 133-01.e2.e1_quietest-coins-rise-most | 7.e | 2 | 0.7787 | 0.2596 | tested: step 5 no effect (-0.46); step 6 profitable enough |
 | - | 133-02.e2.e1_volume-lean-ten-day-drift | 7.e | 2 | 0.7787 | 0.2596 | tested: step 5 confirmed (+2.34); step 6 profitable enough  GOAL REACHED |
+| - | 133-02.e2.e2_volume-backed-rise-continues | 7.e | 2 | 0.7787 | 0.2596 | tested: step 5 confirmed (+2.39); step 6 profitable enough  GOAL REACHED |
 | - | 074-01.b1.d1.b1.b1_wide-low-close-three-day-rebound | 7.b | 6 | 0.2246 | 0.0321 | duplicate of 074-01.b1.d1.b2_low-close-three-day-rebound |
 | - | 063-01.d2.e1.e1.e2.e1_calm-rise-big-day-five-days | 7.e | 7 | 0.7787 | 0.0973 | duplicate of 063-01.d2.e1.e1.e2.b2_calm-rise-big-day-five-days |
 | - | 063-01.d2.e1.e1.e1.e2.e2.e1.c1_calm-uptrend-dip-rebounds | 7.c | 10 | 0.0625 | 0.0057 | duplicate of 063-01.d2.e1.e1.e1.e1.c3_calm-uptrend-big-down-day-rebound |

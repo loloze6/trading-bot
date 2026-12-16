@@ -1,3 +1,4 @@
 133-01.e1_up-day-volume-intensity-tilt_1d: confirmed (fit: adapted) [main: 0.00266306; OLS slope t 2.33; grid cases in the regime 482, coins 23, grid cases with forecast above 0 265, grid cases with forecast 0 217]
 133-02.e1_volume-lean-next-day-drift_1d: inconclusive (fit: exact) [main: 0.00232042; slope t, day-clustered 1.79594; distinct days with an in-regime position above 0 1145, in-regime coin-days in the regression 5016, distinct days in the regression 1748]
 133-02.e2.e1_volume-lean-ten-day-drift_1d: confirmed (fit: adapted) [main: 0.00266306; OLS slope t 2.33; in-regime grid cases 482, in-regime grid cases with forecast above 0 265]
+133-02.e2.e2_volume-backed-rise-continues_1d: confirmed (fit: exact) [main: 0.00161745; OLS slope t 2.52732; non-overlapping in-regime cases 979, cases with both components recorded (supporting check) 979]
