@@ -1,0 +1,41 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "5-bar excess return over drift, bets minus zero-forecast up days",
+    "value": 0.021504182125413662,
+    "statistic": {
+      "name": "Welch t",
+      "value": 2.2820508144848626
+    },
+    "threshold": "confirm: difference > 0 with Welch t >= 2; reject: difference < 0 with Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "cases' mean 5-bar return minus coin drift (t, cases of one day summed)",
+    "value": 0.017473293385904566,
+    "passed": false
+  },
+  "counts": {
+    "cases": 326,
+    "zero-forecast up days": 504,
+    "case days": 249
+  },
+  "reading": "Cases are long bets (forecast rise of at least 2 points from its lowest level since the last bet) on up days in the rising calm regime read from the record's columns, the control is up days in that regime with forecast 0, each group taking the first qualifying bar of each 5-bar grid cell per window; the drift is each coin's mean non-overlapping 5-bar return over all its windows; the supporting t is the t of the per-day sums of the cases' excess returns; fewer than 30 cases in a group is 'not observable'; the confirm rule is tested before the reject rule.",
+  "status": "inconclusive",
+  "decided_by": "The main measure meets the confirm rule but the supporting check does not reach t >= 2.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 689,
+    "in_regime": 689,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.282 (not below 1), 249 cases (30 needed)",
+    "t_in_idea_direction": 2.2820508144848626,
+    "cases": 249
+  }
+}

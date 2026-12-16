@@ -1,4 +1,6 @@
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+107-03.e1.e3.e2_smooth-climb-ten-day_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+126-02.e3.e1.e2_up-day-volume-graded-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-01.e1_up-day-volume-intensity-tilt_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-01.e2.e1.e1_young-calm-uptrend-continues_1d: 3 ideas (2 explorations)
 133-01.e2.e1_quietest-coins-rise-most_1d: 2 ideas (2 explorations)

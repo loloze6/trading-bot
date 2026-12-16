@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 10-day forward return on forecast, rising-calm grid bars",
+    "value": 0.00205793523296003,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 1.0091617999468427
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-day return on grid bars with forecast > 0 is above 0",
+    "value": 0.013071345481160016,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast above 0": 161,
+    "grid cases in rising calm regime": 259,
+    "days": 119
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Holding is each coin's mean 10-day return on the non-overlapping grid of all its windows; 'cases summed per day' is read as a day-clustered (CR1, G/(G-1)) standard error of the OLS slope; the plan's 30-case minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1678,
+    "in_regime": 1678,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.009 (not below 1), 161 cases (30 needed)",
+    "t_in_idea_direction": 1.0091617999468427,
+    "cases": 161
+  }
+}

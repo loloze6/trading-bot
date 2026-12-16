@@ -1,4 +1,6 @@
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: profitable enough [Sharpe 2.411; Sharpe minus holding's Sharpe 0.5901; Calmar 6.681]
+107-03.e1.e3.e2_smooth-climb-ten-day_1d: profitable enough [Sharpe 1.38; Sharpe minus holding's Sharpe 0.2459; Calmar 1.572]
+126-02.e3.e1.e2_up-day-volume-graded-continuation_1d: profitable enough [Sharpe 2.023; Sharpe minus holding's Sharpe 0.2024; Calmar 3.71]
 133-01.e1_up-day-volume-intensity-tilt_1d: profitable enough [Sharpe 2.269; Sharpe minus holding's Sharpe 0.448; Calmar 5.311]
 133-01.e2.e1.e1_young-calm-uptrend-continues_1d: profitable enough [Sharpe 1.335; Sharpe minus holding's Sharpe 0.2757; Calmar 1.798]
 133-01.e2.e1_quietest-coins-rise-most_1d: profitable enough [Sharpe 2.086; Sharpe minus holding's Sharpe 0.4358; Calmar 3.188]
