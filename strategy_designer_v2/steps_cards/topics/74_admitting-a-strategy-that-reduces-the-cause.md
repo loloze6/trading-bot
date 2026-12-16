@@ -55,31 +55,36 @@ same bet" is a correlation; "does it make the portfolio stronger" is the judge's
 cannot decide (two measures pointing opposite ways), the standard answer is to show it to the operator, not to let an
 agent decide.
 
-## 5. Proposal (for the operator's decision; nothing built)
-One rule replaces "alone" and "first found" by **what the strategy does to the portfolio**, read so that it cannot be
-fitted:
+## 5. Proposal (revised 2026-12-16 after the operator's challenge; nothing built)
+**The challenge** (the operator): "we are finding weakness given a portfolio version (so history). And here we are
+rechallenging portfolio so modifying potential weakness - we are turning in circle no ? Marginal effect is portfolio
+based - no ?" **Agreed.** A strategy's marginal effect depends on what the portfolio already holds, so admitting one
+strategy at a time by it makes the answer depend on the order of admission: the same timeline fault as rule 4's brief
+order. Two loops, kept apart:
+| Loop | Relative to the current version? | |
+|---|---|---|
+| The reasoning layer and its judge ("which weakness next?") | yes, by design | rerun on each version; mechanical and cheap |
+| Portfolio creation ("which strategies, which weights") | must not be | the same answer whatever the order the strategies were found in |
+The first proposal's P2 (admit by marginal effect) and P3 (the larger marginal effect wins) are withdrawn. The
+order-free proposal:
 | # | Rule | Replaces |
 |---|---|---|
-| P1 | The pool: every strategy whose effect step 5 confirmed real on the portfolio's coins | rule 2's "profitable enough alone" (kept: "real on its common record") |
-| P2 | Admit when its **marginal effect** (a small weight on top, the held strategies unchanged) raises the return at the accepted fall **on the years it was chosen on, and again on years it was not** (the judge's two windows) | rule 2's "alone" and "not losing in a box" |
-| P3 | Related strategies (correlation above 0.6 on a shared box): the one with the larger marginal effect on the chosen years enters, if confirmed on the others | rule 4's brief order |
-| P4 | Weights: rule 5 kept for now (a separate question) | |
-**Its risk:** P2 and P3 choose by a result, which 2026-12-04 showed can overfit. The guard is in the rule (confirmed on
-years not used to choose), and it must be measured the same way before adoption.
+| P1 | The pool: step 5 confirmed on its common record, not shown to lose in a box (paying alone or not) | rule 2's "profitable enough alone" |
+| P3' | Related strategies (rule 4's test: correlation >= 0.6 on >= 365 days of a shared box) form one group, whatever their order; rule 5 counts the group as one strategy and splits its weight equally among its members | rule 4's brief order (topic 73's option C) |
+| P4 | Weights: rule 5 (on groups); a separate question | |
+No rule reads the portfolio's result: nothing to fit.
 
-## 6. The test before any decision (proposed)
-The 2026-12-04 protocol: choose on windows 1-18 (2016 to mid-2021), judge on windows 19-32, at equal risk. Three
-portfolios built from the same pool: (a) today's rules, (b) P1 to P4, (c) P1 to P4 without the outside confirmation
-(to see what the guard does). Measured: the return at the accepted fall on 19-32 and the share of windows better.
-Expected (written before): (b) above (a) on 19-32 if "alone" and "first found" cost the portfolio; (c) worse than (b)
-if the confirmation guards against fitting. If (b) is not above (a): the current rules stay, and the 18 stay out.
+## 6. The test (`runs/ORDER_FREE_ADMISSION_RUN.md`)
+Four portfolios on the common records: A today's rules (rebuilt = v24), B the wider pool only, C the groups only,
+D the proposal; whole period and the 2026-12-04 halves (windows 1-18, 19-32), at equal risk (each at its own 20 %-fall
+scale). The expected outcomes are written in the run file before the measure.
 
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
 
 ## Status and next
-The step back and the proposal are written; the operator decides whether to run the test of section 6.
+The proposal revised to be order-free (the operator's challenge); its test run 2026-12-16 (section 6).
 
 ## Links
 `orchestration/combine/card.md`; `reasoning/check/card.md`; topic 72; topic 73 (a variant replaces its parent: the same
