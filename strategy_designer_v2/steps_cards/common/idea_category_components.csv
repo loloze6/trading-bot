@@ -152,7 +152,7 @@ NewHighGatedUpperWickVolumeComponent,0,0,price + volume,,failed_break,reversal,0
 HighAbovePriorHighComponent,0,0,price,,break,by sign,+1,,,breakout,one rule,the percent distance of bar t's high above (or below) the highest high of the prior period bars
 PullbackToAdvanceVolumeFadeComponent,0,0,price + volume,,volume,none (no direction),0,,,,one rule,log of the mean volume of the advance into the recent 10-bar high over the mean volume of the pullback bars since it
 LargestScaledRiseInWindowComponent,0,0,price,,move,by sign,+1,base=percent&side=down:-1,,,one rule,"the largest one-bar rise of the last period bars, divided by the std of the last vol_period one-bar returns"
-BelowAverageAgitatedAgeComponent,0,0,price,,level,by sign,-1,form=youth&min_age=14&swing_side=calm&trend_side=above:0,,,several rules combined,"the number of bars the close has stayed below its SMA while the return swing stayed above its past median, minus an offset"
+BelowAverageAgitatedAgeComponent,0,0,price,,level,by sign,-1,,,,several rules combined,"the number of bars the close has stayed below its SMA while the return swing stayed above its past median, minus an offset"
 ScaledFallTimesPriorDeclineComponent,0,0,price,,move,by sign,-1,,,,several rules combined,the day's fall in usual one-bar moves times (1 + the prior decline_period-bar fall into t-1 in usual decline_period-bar moves)
 BarFallInWindowRangeComponent,0,0,price,,move,by sign,-1,,,,one rule,"bar t's closing fall divided by the high-low range of the last period bars, bar t included"
 CloseBelowHighExcessOverUsualComponent,0,0,price,,level,by sign,-1,,,,one rule,"the day's high-to-close distance in 20-bar mean ranges, divided by its mean over the prior 60 bars, minus 1"
