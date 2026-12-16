@@ -296,3 +296,24 @@ The components step built 4 components on that branch (DownDayVolumeShareCompone
 ThinVolumeUpDayCountComponent, DepthBelowHighTimesVolatilityComponent: new; BelowAverageAgitatedAgeComponent: rebuilt
 after a first build cut at a restart), committed as `67ca91eb2fa` under the standing go of 2026-11-17; into master: the
 operator's go. The long run's branch also holds one (UpDayVolumeShareComponent).
+
+## The operator's review (2026-12-16 morning, recorded as decided)
+Each improvement is built, then unit-tested alone on the night's data (v8, the same records), compared with the night's
+output and read against its goal, then shown before the next one. Order agreed:
+1. **The need's metric (points 6 and 10):** a standard rule, not a metric searched for. The need is stated in the
+   unit and on the cases of the why's level 1 (the loss, in points, in the falls that bear on the objective: the
+   worst falls, several); levels 2 and 3 explain and become the how's lines, never the metric. A metric is used only
+   after a standard validation on known cases (does it move the same way as what it stands for?). The analysis of what
+   decides the judge's verdicts (point 8) only as an input to that validation.
+2. **The how (point 1):** only lines turning a measured "because" the other way; an unmeasured cause is "open".
+3. **The box and the theme (points 2, 3):** no box by default, a box only from the need's split by market type; the
+   theme a plain aggregation of the need's metric, the how's lines and the box.
+4. **The marginal addition and the two windows (points 7, 9).**
+5. **The judge (point 12), its business definition:** question "does this idea reduce the cause the reasoning found?"
+   (making the portfolio stronger is portfolio creation's question); input: a backtested idea whose effect step 5
+   confirmed (paying alone not required; watch whether step 5 filters too much); outcome: yes or no and by how much, in
+   the need's metric, in the window, then its robustness outside it; users: portfolio candidates first, step 7 of the
+   research run second (the cooperation of point 12), the reasoning layer not now (ranking); decision criteria: follow-ups
+   to the ideas that reduce the cause; a candidate when it reduces it in the window, confirmed outside.
+Also: the 137-strategy test is kept for a future portfolio-creation decision (point 11); portfolio creation's rules 2 and
+4 against a strategy that reduces the cause (a hedge losing outside the falls) opened as topic 74.
