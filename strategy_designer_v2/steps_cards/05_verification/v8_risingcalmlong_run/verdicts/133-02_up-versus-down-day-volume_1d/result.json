@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-day excess return on forecast, rising calm grid bars",
+    "value": 0.0014416315324962757,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.8977536236709376
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; on at least 30 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 616
+  },
+  "decided_by": "t = 1.90 lies between -2 and 2 on 616 cases: the inconclusive rule.",
+  "reading": "Grid of positions 0,5,10,... per window keeping only bars with 5 bars ahead in the window, zero forecasts in the regime included as recorded forecasts, coin mean = mean of all its grid 5-day returns over all windows, slope t from ordinary least squares with intercept, and fewer than 30 cases treated as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1703,
+    "in_regime": 1703,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.898 (not below 1), 616 cases (30 needed)",
+    "t_in_idea_direction": 1.8977536236709376,
+    "cases": 616
+  }
+}
