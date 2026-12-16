@@ -133,12 +133,22 @@ def markdown(rows, need, groups_named):
     return "\n".join(out) + "\n"
 
 
+def register_keys():
+    """Every register book (step 5 confirmed: kinds confirmed and paying) with a common record, not held by the live
+    portfolio."""
+    import portfolio_book as pb
+    held = set(pb.Book(538.0).weights)
+    rows = json.loads((STEPS / "orchestration/ideas_similarities_check/register/books.json").read_text())
+    return [r["key"] for r in rows if r["key"] not in held
+            and (STEPS / "04_backtest" / r["run"] / "common/backtests" / r["id"] / "chart_bars.csv.gz").exists()]
+
+
 def charts_of(keys):
     rows = {r["key"]: r for r in json.loads((STEPS / "orchestration/ideas_similarities_check/register/books.json").read_text())}
     return [(k.split("__")[-1], STEPS / "04_backtest" / rows[k]["run"] / "common/backtests" / rows[k]["id"] / "chart_bars.csv.gz") for k in keys]
 
 
-def run(campaign, ideas):
+def run(campaign, ideas, name="check"):
     need = json.loads((REASONING / "need" / f"{campaign}_run" / "need.json").read_text())
     chain = json.loads((REASONING / "why" / f"{campaign}_run" / "chain.json").read_text())
     cuts = (chain["chain"][0]["measures"].get("on which coins") or {}).get("thresholds", {})
@@ -149,8 +159,8 @@ def run(campaign, ideas):
     named = [g["coins"] for g in need["metric"].get("by coin group") or []]
     d = STEP / f"{campaign}_run"
     d.mkdir(parents=True, exist_ok=True)
-    (d / "check.json").write_text(json.dumps({"need": need["sentence"], "ideas": rows}, indent=1) + "\n")
-    (d / "check.md").write_text(markdown(rows, need, named))
+    (d / f"{name}.json").write_text(json.dumps({"need": need["sentence"], "ideas": rows}, indent=1) + "\n")
+    (d / f"{name}.md").write_text(markdown(rows, need, named))
     return rows
 
 
@@ -159,9 +169,12 @@ def main(argv=None):
     ap.add_argument("--campaign", required=True)
     ap.add_argument("--key", nargs="*", default=[])
     ap.add_argument("--chart", nargs="*", default=[])
+    ap.add_argument("--register", action="store_true", help="every register book with a common record, not held")
+    ap.add_argument("--name", default="check", help="the output files' name")
     a = ap.parse_args(argv)
-    ideas = charts_of(a.key) + [(Path(c).parent.name, Path(c)) for c in a.chart]
-    for r in run(a.campaign, ideas):
+    keys = list(a.key) + (register_keys() if a.register else [])
+    ideas = charts_of(keys) + [(Path(c).parent.name, Path(c)) for c in a.chart]
+    for r in run(a.campaign, ideas, a.name):
         print(r["idea"][:50], r["in the window"]["points"], r["outside the window"]["points"], r["reduces the cause"])
 
 
