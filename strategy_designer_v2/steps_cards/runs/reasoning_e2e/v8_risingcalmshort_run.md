@@ -72,9 +72,14 @@ was not rebuilt (nothing needed it).
 | Not in the tables above (the loop's total minus these) | 1.23 | n/a |
 | **Total (the loop's count)** | **40.05** | 6 h 30 wall clock (00:35 to 07:05 UTC) |
 
-`components` wrote 4 answers on this branch, under `components/builds/<name>/answer.md`: 2 new
-(DepthBelowHighTimesVolatilityComponent, ThinVolumeUpDayCountComponent) and 2 rewritten (DownDayVolumeShareComponent,
-BelowAverageAgitatedAgeComponent). No file under `trading-bot/` changed. Its index and journal were updated too, along with
+`components` built 4 components on this branch under the standing go (2026-11-17), with records in
+`components/builds/<name>/answer.md`:
+- 2 new: DepthBelowHighTimesVolatilityComponent and ThinVolumeUpDayCountComponent.
+- 2 changed: DownDayVolumeShareComponent gains a `prior_period` option, and BelowAverageAgitatedAgeComponent is rebuilt
+  after a build that was cut short at the 04:37 restart and undone.
+
+Their code is in `trading-bot/strategies/strategy_components.py` and `trading-bot/tests/built_components/`
+(commit 67ca91eb2fa). Merging into master stays the operator's go. Its index and journal were updated too, along with
 `component_catalogue.md` and `idea_category_components.csv`. The run also added rows to the similarities register
 (`books.json`, `INDEX.md`, `COMPARISONS.md`).
 
