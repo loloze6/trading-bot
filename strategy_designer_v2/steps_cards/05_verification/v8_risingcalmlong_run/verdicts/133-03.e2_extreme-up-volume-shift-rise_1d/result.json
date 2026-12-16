@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return of top-fifth forecast cases in rising calm regime",
+    "value": 0.006427151859544512,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 0.2771145450180832
+    },
+    "threshold": "confirm t >= 2 with supporting difference > 0; reject t <= -2; at least 30 top-fifth days"
+  },
+  "supporting_check": {
+    "name": "top-fifth minus other cases mean excess 5-bar return",
+    "value": 0.00039063207784304204,
+    "passed": true
+  },
+  "counts": {
+    "top-fifth cases (independent days)": 49,
+    "top-fifth cases": 73,
+    "other cases": 543
+  },
+  "decided_by": "The top-fifth mean excess return has a t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.277 (below 1), 49 cases (30 needed).",
+  "reading": "Situation check: a bar is of the plan's situation, on its side, when the recorded raw UpDayVolumeShareComponent change is > 0 and the forecast is > 0. An active bar with no recorded raw value counts as not agreeing. Criterion: 'all windows' drift is the coin's mean 5-bar return on the non-overlapping grid of all its windows. 'Top fifth' is forecast >= the 80th percentile of the positive forecasts on the grid, rising-calm bars with a 5-bar return, all coins pooled, with ties at the cut counted in. 'Other cases' are the grid rising-calm bars with forecast >= 0 and below that cut. The t is the day-clustered t: each day's deviations from the mean are summed, with a D/(D-1) small-sample factor. Minimum count: fewer than 30 independent top-fifth days gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1464,
+    "in_regime": 1464,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.277 (below 1), 49 cases (30 needed)",
+    "t_in_idea_direction": 0.2771145450180832,
+    "cases": 49
+  }
+}

@@ -8,4 +8,6 @@
 133-02.e2_volume-lean-three-day-drift_1d: profitable enough [Sharpe 2.012; Sharpe minus holding's Sharpe 0.1918; Calmar 5.113]
 133-02_up-versus-down-day-volume_1d: profitable enough [Sharpe 2.141; Sharpe minus holding's Sharpe 0.3199; Calmar 5.825]
 133-03.e1_up-volume-shift-ten-day-rise_1d: profitable enough [Sharpe 2.241; Sharpe minus holding's Sharpe 0.4207; Calmar 5.762]
+133-03.e2_extreme-up-volume-shift-rise_1d: profitable enough [Sharpe 2.127; Sharpe minus holding's Sharpe 0.3066; Calmar 3.588]
+133-03.e3_absorbed-down-volume-shift-rise_1d: not profitable enough [Sharpe 0.7995; Sharpe minus holding's Sharpe -1.021; Calmar 0.7571]
 133-03_up-volume-share-shift-rise_1d: profitable enough [Sharpe 2.304; Sharpe minus holding's Sharpe 0.4835; Calmar 4.604]

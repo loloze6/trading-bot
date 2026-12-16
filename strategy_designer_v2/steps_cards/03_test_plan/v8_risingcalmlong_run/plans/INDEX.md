@@ -8,5 +8,7 @@
 133-02.e2_volume-lean-three-day-drift_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-02_up-versus-down-day-volume_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e1_up-volume-shift-ten-day-rise_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
+133-03.e2.e1_up-volume-share-ten-day-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2_extreme-up-volume-shift-rise_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
+133-03.e3_absorbed-down-volume-shift-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03_up-volume-share-shift-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]

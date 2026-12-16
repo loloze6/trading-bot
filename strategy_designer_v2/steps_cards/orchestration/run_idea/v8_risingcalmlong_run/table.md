@@ -15,23 +15,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-02.e2.e2_volume-backed-rise-continues | 133-02.e2_volume-lean-three-day-drift | plan | confirmed (+2.39) | profitable enough | - | - | 0.30 | 32.4 |
 | 133-03_up-volume-share-shift-rise | - | plan | no effect (+0.47) | profitable enough | - | 7.c: 133-03.c1_up-day-volume-weight-lean, 133-03.c2_up-volume-weight-short-horizon; 7.e: 133-03.e1_up-volume-shift-ten-day-rise, 133-03.e2_extreme-up-volume-shift-rise, 133-03.e3_absorbed-down-volume-shift-rise | 2.67 | 14.8 |
 | 133-03.e1_up-volume-shift-ten-day-rise | 133-03_up-volume-share-shift-rise | plan | inconclusive (+1.28) | profitable enough | - | 7.b: 133-03.e1.b1_up-volume-shift-more-coins; 7.e: no ideas: The book earns from swing-scaled continuation of a calm rise, already listed several times in the rising calm long cell (107-01.e2.e1, 058-03.e1, 107-03.e1.e1.e1). The brief's volume lean adds nothing once that price path is known (F3), which is the brief's own stated condition for the theory being wrong, so neither an on-theme repair nor a new discovery is supported. | 1.26 | 13.1 |
+| 133-03.e2_extreme-up-volume-shift-rise | 133-03_up-volume-share-shift-rise | plan | no effect (+0.28) | profitable enough | - | 7.c: 133-03.e2.c1_extreme-up-volume-shift-short-horizon, 133-03.e2.c2_up-day-volume-share-level; 7.e: 133-03.e2.e1_up-volume-share-ten-day-rise, 133-03.e2.e2_up-volume-excess-over-up-days | 1.16 | 13.7 |
+| 133-03.e3_absorbed-down-volume-shift-rise | 133-03_up-volume-share-shift-rise | plan | no effect (-0.93) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 133-03.e3.c1_up-day-volume-share-drift, 133-03.e3.c2_up-volume-shift-next-day | 0.68 | 11.9 |
 
 ## Consumption
-11 ideas, 10.69 USD, 225.9 minutes in all.
+13 ideas, 12.54 USD, 251.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.40 | 5.1 |
-| step4_backtest | 0.00 | 112.7 |
-| step5_verdict | 2.04 | 6.1 |
+| step3_plan | 2.58 | 5.8 |
+| step4_backtest | 0.00 | 133.1 |
+| step5_verdict | 2.41 | 7.2 |
 | step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.2 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 0.77 | 1.9 |
+| step7_7.c | 1.59 | 3.8 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.b | 2.03 | 4.2 |
-| step7_7.e | 3.46 | 7.9 |
+| step7_7.e | 3.93 | 9.2 |
 | common_record | 0.00 | 72.6 |
 | similarity_check | 0.00 | 0.4 |
 | portfolio_update | 0.00 | 14.2 |

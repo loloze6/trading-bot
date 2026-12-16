@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar forward excess return over holding on the forecast, in-regime grid bars",
+    "value": -0.0007895310589886058,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": -0.9295151053986382
+    },
+    "threshold": "confirm if day-clustered t >= 2 and supporting check passes; reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 5-bar excess return over holding, grid bars with forecast > 0",
+    "value": 0.004753073381648929,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime grid cases": 616,
+    "in-regime grid cases with forecast > 0": 347,
+    "days of the cases": 271
+  },
+  "decided_by": "The slope's t is between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.930 (below 1), 271 cases (30 needed).",
+  "reading": "Situation = raw up-day volume share change < 0 with forecast > 0 on active bars; grid = rows 0,5,10,... of each window with a 5-bar forward return inside the window; holding = coin's mean non-overlapping 5-bar return over all its windows; slope from OLS with intercept, t from day-clustered (sum of x-deviation*residual per UTC day) standard error with G/(G-1) correction; supporting check on in-regime grid bars with forecast > 0; plan's minimum counts unmet -> not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1740,
+    "in_regime": 1740,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.930 (below 1), 271 cases (30 needed)",
+    "t_in_idea_direction": -0.9295151053986382,
+    "cases": 271
+  }
+}
