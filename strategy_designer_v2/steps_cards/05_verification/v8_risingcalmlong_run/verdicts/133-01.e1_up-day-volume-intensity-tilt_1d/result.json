@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess forward return on forecast, rising-calm grid bars",
+    "value": 0.003686584162440795,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.3382410687480806
+    },
+    "threshold": "confirm: slope t >= 2 with the supporting check passing; reject: slope t <= -2; at least 100 grid cases in rising calm across at least 4 coins"
+  },
+  "supporting_check": {
+    "name": "mean excess return, forecast > 0 minus forecast 0",
+    "value": 0.046045880238404696,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 301,
+    "coins": 12,
+    "grid cases with forecast above 0": 167,
+    "grid cases with forecast 0": 134
+  },
+  "decided_by": "The slope's t is 2 or more and the supporting check passes.",
+  "reading": "The coin's mean 10-bar return is the mean over the non-overlapping grid of all its windows (all regimes), a grid case needs its forward close inside the window, the plan's 'fewer cases' rule is reported as not observable, and a supporting check with an empty group counts as failed.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1703,
+    "in_regime": 1703,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (71 cases, None days)",
+    "main": 0.002293121606642312,
+    "statistic": 1.2320595951714644,
+    "counts": {
+      "grid cases in the regime": 180,
+      "coins": 12,
+      "grid cases with forecast above 0": 109,
+      "grid cases with forecast 0": 71
+    }
+  }
+}
