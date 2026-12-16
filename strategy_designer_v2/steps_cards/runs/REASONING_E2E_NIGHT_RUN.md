@@ -141,3 +141,10 @@ Tried on v14's two additions to v8 (their full records exist):
 Two cases only: the all-days gap does not move with the judge; the gap in the falls that set the size moves with it
 (more for the one that helps). This supports improvement I1 (the need read in the falls that set the size), not yet
 a proof.
+
+### Check-in, 2026-12-16 03:10 UTC (04:10 Paris)
+Both research sessions alive, each restarting its run at the 2-hour background limit as told.
+- **rising calm, long:** by 02:00 UTC, 4 ideas tested, all from its own brief and follow-ups (133-*). **A first find:
+  133-01.e1**, step 5 confirmed (+2.34) and step 6 profitable enough; 133-01 and 133-02 profitable enough but step 5
+  inconclusive (+1.33, +1.90); 133-03 stopped at step 3 for a missing component. The judge's add waits for the run's end.
+- **rising calm, short:** 12 ideas, 12.52 USD, 127 minutes by its last push (step 4's backtests 100 minutes).
