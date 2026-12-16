@@ -1,0 +1,154 @@
+{
+ "portfolio": "runs/reasoning_layer_v2_test/portfolios/v14_24coins.json",
+ "cause": "it is long when the market falls hard or falls",
+ "level 2": "its strategies keep 76% of their long exposure before the market falls hard or falls",
+ "stopped on": "of that exposure, 52% is held by signals, which keep 70% of it, 49% is held by holding periods, which keep 83% of it, -2% by the trade gate, which keeps 67%",
+ "costly": [
+  "fell hard",
+  "fell"
+ ],
+ "opposite": [
+  "rose hard",
+  "rose"
+ ],
+ "held side": "long",
+ "target": {
+  "measure": "gap: exposure before the opposite moves minus before the costly moves, with its t",
+  "today": 0.0398,
+  "t": -4.2,
+  "wider is better": true
+ },
+ "sentence": "the portfolio needs long exposure more clearly lower before the market falls hard or falls than before the market rises hard or rises: today the gap is 0.040 (t -4.2)",
+ "split": {
+  "total": {
+   "gap": 0.0398,
+   "t": -4.2,
+   "before the costly moves": 0.1231,
+   "before the opposite moves": 0.1629
+  },
+  "signals": {
+   "gap": 0.0281,
+   "share of the gap": 0.71,
+   "before the costly moves": 0.0646,
+   "before the opposite moves": 0.0927,
+   "share of the exposure before the costly moves": 0.52,
+   "t": -3.9
+  },
+  "holding periods": {
+   "gap": 0.0127,
+   "share of the gap": 0.32,
+   "before the costly moves": 0.0606,
+   "before the opposite moves": 0.0733,
+   "share of the exposure before the costly moves": 0.49,
+   "t": -2.8
+  },
+  "the trade gate": {
+   "gap": -0.0011,
+   "share of the gap": -0.03,
+   "before the costly moves": -0.0021,
+   "before the opposite moves": -0.0032,
+   "share of the exposure before the costly moves": -0.02,
+   "t": 1.0
+  }
+ },
+ "checks": {
+  "by half": {
+   "2016-2018": {
+    "total": {
+     "gap": 0.0504,
+     "t": -3.5,
+     "before the costly moves": 0.111,
+     "before the opposite moves": 0.1614
+    },
+    "signals": {
+     "gap": 0.0359,
+     "share of the gap": 0.71,
+     "before the costly moves": 0.067,
+     "before the opposite moves": 0.1029,
+     "share of the exposure before the costly moves": 0.6,
+     "t": -3.0
+    },
+    "holding periods": {
+     "gap": 0.0164,
+     "share of the gap": 0.33,
+     "before the costly moves": 0.0491,
+     "before the opposite moves": 0.0655,
+     "share of the exposure before the costly moves": 0.44,
+     "t": -2.5
+    },
+    "the trade gate": {
+     "gap": -0.002,
+     "share of the gap": -0.04,
+     "before the costly moves": -0.005,
+     "before the opposite moves": -0.007,
+     "share of the exposure before the costly moves": -0.05,
+     "t": 0.9
+    }
+   },
+   "2019-2021": {
+    "total": {
+     "gap": 0.0302,
+     "t": -2.5,
+     "before the costly moves": 0.134,
+     "before the opposite moves": 0.1642
+    },
+    "signals": {
+     "gap": 0.0211,
+     "share of the gap": 0.7,
+     "before the costly moves": 0.0625,
+     "before the opposite moves": 0.0836,
+     "share of the exposure before the costly moves": 0.47,
+     "t": -2.5
+    },
+    "holding periods": {
+     "gap": 0.0093,
+     "share of the gap": 0.31,
+     "before the costly moves": 0.071,
+     "before the opposite moves": 0.0803,
+     "share of the exposure before the costly moves": 0.53,
+     "t": -1.5
+    },
+    "the trade gate": {
+     "gap": -0.0002,
+     "share of the gap": -0.01,
+     "before the costly moves": 0.0005,
+     "before the opposite moves": 0.0003,
+     "share of the exposure before the costly moves": 0.0,
+     "t": 0.8
+    }
+   }
+  },
+  "in the falls that set the size": {
+   "total": {
+    "gap": -0.0776,
+    "t": 2.2,
+    "before the costly moves": 0.1574,
+    "before the opposite moves": 0.0798
+   },
+   "signals": {
+    "gap": -0.0602,
+    "share of the gap": 0.78,
+    "before the costly moves": 0.0793,
+    "before the opposite moves": 0.0191,
+    "share of the exposure before the costly moves": 0.5,
+    "t": 2.3
+   },
+   "holding periods": {
+    "gap": -0.0178,
+    "share of the gap": 0.23,
+    "before the costly moves": 0.0788,
+    "before the opposite moves": 0.061,
+    "share of the exposure before the costly moves": 0.5,
+    "t": 1.0
+   },
+   "the trade gate": {
+    "gap": 0.0003,
+    "share of the gap": -0.0,
+    "before the costly moves": -0.0006,
+    "before the opposite moves": -0.0003,
+    "share of the exposure before the costly moves": -0.0,
+    "t": -0.4
+   }
+  }
+ }
+}

@@ -1,0 +1,92 @@
+# The reasoning layer end to end: why, need, how, box, theme, a research run, the check (night of 2026-12-16)
+
+(Written before the build, the designer, 2026-12-16 ~01:30 Paris. The operator, 2026-12-15 evening: "propose a design
+for remaining steps that we will review together tomorrow. Consider the same remarks i gave you on the previous steps.
+Then perform the steps you proposed 1 to 6. Do not change the approved steps but you can identify and list potential
+improvements on what you have observed. Your objective: make the reasoning workflow successfully finding a direction
+that have led to a major portfolio improvement after his run in the research workflow"; "You have the budget you want
+for that".)
+
+## The vision (kept in view all night)
+The reasoning layer answers one question: **what's next: the next brief and its box, so that the research runs find a
+stronger portfolio** (stronger = a higher yearly return at the accepted fall). It gives direction only; it never
+changes the held strategies or the portfolio's rules. Its chain, each step a separate design from logic:
+**fact → why → need → how → box → theme**, then the research workflow, then **the check**.
+
+| Step | Question | State tonight |
+|---|---|---|
+| fact | the portfolio's days, in the frame that sets its size | built (`why/helper/decisions.py`, the frame) |
+| why | why does the portfolio lose money? (a chain of measured because, down to an element of the design) | approved and built 2026-12-15 |
+| need | what does the portfolio lack so that the cause weighs less? (one number, split by the parts the why stopped on) | approved 2026-12-15; built tonight |
+| how | what shape must a new strategy have to widen the need's number? (each because turned the other way) | approved 2026-12-15; built tonight |
+| box | where should the research search? | **designed tonight (below), for the operator's review** |
+| theme | the words run_brief is given | **designed tonight (below), for the operator's review** |
+| check | did the find make the portfolio stronger, and for the reason the chain gave? | **designed tonight (below), for the operator's review** |
+| ranking | which direction first, when there are several | postponed (the operator, 2026-12-15) |
+
+## The plan (the operator's steps 1 to 6)
+1. **Build** need and how (cards, code, tests) in `reasoning/need/` and `reasoning/how/`, as approved, nothing changed.
+   The old `room/` stays until the clean-up list.
+2. **Run** them on v8 (the live portfolio), then v14, v21, v24; look at each step by hand against its question and
+   the vision; write what is seen.
+3. **Box and theme:** build as designed below (provisional, for the review), run them on the four versions.
+4. **Research runs** on v8's direction(s) through `run_brief --theme ... --target-box ... --data-use 2`, each in its own
+   cloud session (container restarts), its own branch; read the results through steps 5 to 7.
+5. **The check** of every real and paying find: the judge's `add` on the live v8 (return at the accepted fall), the
+   why chain rerun with the find added (did the need's number widen?), combine's admission (rules 2 and 4).
+6. **Report** here: results, what each step showed, the improvements seen (listed, none applied to approved steps).
+
+## Design proposed for the remaining steps (for the operator's review; applied tonight as provisional)
+
+### The box
+**Business definition.** We have, from the why, the cause (the portfolio is long when the market falls), from the
+need its number (the gap: exposure before rises minus before falls) and from the how the shape (lower exposure before
+falls; a long that steps aside or a short that leans in). The research run searches one box (a regime and a side,
+`common/target_box.md`). **The box is where the cause sits: the market regime in which the portfolio's side loses most
+in the market's falls, with each side the how leaves open.**
+- **One quantity, split that adds up** (approved rule 10's spirit): level 1's loss from the side held in the costly
+  moves, split by each coin-day's regime at the previous close (the regime contract's daily calculation,
+  `combine/helper/boxes.daily_regimes`, the same as the portfolio's boxes); every regime listed with its loss, its
+  exposure before falls and before rises and its gap; "unknown" (no regime that day) listed, never chosen (no run can
+  aim at it).
+- **The regime:** the one with the largest loss. Checked as the why checks (rules 8 and 9): in the falls that set the
+  size and on each half; the reading says whether it stays first.
+- **The side:** the how leaves the side open (both shapes widen the gap), so the box step gives **both boxes of that
+  regime** (long, short). Choosing between them is the ranking's job (postponed); tonight both are run.
+- **Why not the regime with the smallest gap, or the largest exposure:** the loss is the cause in its own unit
+  (points), and it is where a find most reduces the falls that set the size; the exposure and the gap are shown beside.
+- **What it does not do:** choose by a past find's result, or by how often research succeeded in a box (ranking).
+
+### The theme
+**Business definition.** The theme is the run's question, in plain words, written by code from the how's lines and the
+box (no model call): the situation (the box's regime and side), what the new strategy must do (each how line, its
+measure), what it must not read (the held components, approved rule 5), what stays open (the signal, its information).
+It names no indicator, rule or threshold (approved rule 3). The run's step 1 writes the brief from it, as today.
+
+### The check
+**Business definition.** A direction succeeded when its run found a strategy that makes the portfolio stronger, for the
+reason the chain gave. Three readings, in this order:
+1. **Stronger:** the judge's `add` of the find on the live v8 (`reasoning/judge`): the return at the accepted fall
+   higher on all years and on the judge part (`common/change.md`, the rule in force). This is the objective.
+2. **For the reason given:** the why chain rerun on v8 with the find added: the need's number (the gap and its t)
+   wider. A find that is stronger without widening the gap is a success of the run, not of the chain.
+3. **Admitted:** combine's rules 2 and 4 on its common record (not related to a held strategy above 0.6).
+**"Major"** (fixed now, before any result): the judge says it helps, and the return at the accepted fall on all years
+rises by at least 5 points a year (v8 today: about 77 % a year at a 20 % fall; the night of 2026-12-10's finds moved it
+by less than 3). Below 5: a gain, not major.
+
+## Expected outcomes (before)
+1. need, how, box and theme run on the four versions with the same logic; the how's lines on v14, v21 and v24 follow
+   their own chains (holding periods weigh more there: 54 % on v21).
+2. v8's box: **rising calm** (measured before the build, to design the box step: the side lost -93.6 points there in
+   the market's falls, first in all days and in the falls that set the size (-34.6); rising agitated -82.7, "unknown"
+   -82.4; totals -334.2 as the why). Both sides run.
+3. Research runs: **the short side most likely finds nothing real and paying** (over all past records short ideas
+   paid 24 of 503 times, 0 of 116 outside a falling regime); the long side has a better chance, but a find that
+   passes steps 5 and 6 is itself rare (the night of 2026-12-14: 0 of 26).
+4. A major improvement (as fixed above): possible, not likely in one night. If it does not happen, the reading says
+   which step of the chain or of the research is the cause, word by word of the objective (a dead end means step
+   back, never a conclusion).
+
+## Results
+(Filled during the night.)
