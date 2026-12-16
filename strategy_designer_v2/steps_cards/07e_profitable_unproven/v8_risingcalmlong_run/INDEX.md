@@ -3,5 +3,6 @@
 133-01.e2_up-volume-share-ten-days_1d: 1 ideas (2 explorations)
 133-01_up-day-volume-share-rise_1d: 2 ideas (2 explorations)
 133-02.e1_volume-lean-next-day-drift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+133-02.e2.e1_volume-lean-ten-day-drift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-02.e2_volume-lean-three-day-drift_1d: 3 ideas (2 explorations)
 133-02_up-versus-down-day-volume_1d: 2 ideas (2 explorations)

@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar forward return on the forecast, rising calm bars, non-overlapping 5-bar grid",
+    "value": 0.002086206181630931,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.3902999646810823
+    },
+    "threshold": "confirm t >= 2 (with volume coefficient > 0); reject t <= -2; at least 100 non-overlapping in-regime cases"
+  },
+  "supporting_check": {
+    "name": "up/down volume coefficient in joint regression on both post_pipeline values",
+    "value": 0.0010223663899726226,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping in-regime cases": 616,
+    "cases with both components recorded (supporting check)": 616
+  },
+  "decided_by": "The slope has t >= 2 and the volume coefficient is above 0.",
+  "reading": "Cases are the rising-calm bars (read from regime_trend and regime_agitation) on each window's grid 0, 5, 10, ... with a 5-bar return inside the window, pooled over coins in one OLS with intercept; holding is each coin's mean 5-bar return on the same grid over all its windows; bars with a missing post_pipeline_value are left out of the supporting regression.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2457,
+    "in_regime": 2457,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0002335 on the check half (2022 onward) against +0.002086 on every window",
+    "main": 0.00023353847990306335,
+    "statistic": 0.22348875384828176,
+    "counts": {
+      "non-overlapping in-regime cases": 370,
+      "cases with both components recorded (supporting check)": 370
+    }
+  }
+}

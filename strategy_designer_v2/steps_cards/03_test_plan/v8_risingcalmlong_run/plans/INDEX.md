@@ -4,6 +4,7 @@
 133-01_up-day-volume-share-rise_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-02.e1_volume-lean-next-day-drift_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-02.e2.e1_volume-lean-ten-day-drift_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
+133-02.e2.e2_volume-backed-rise-continues_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-02.e2_volume-lean-three-day-drift_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-02_up-versus-down-day-volume_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03_up-volume-share-shift-rise_1d: missing-components: `UpDayVolumeShareComponent` gives the up-day volume share over a single window. A difference of two shares can be built only with [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]

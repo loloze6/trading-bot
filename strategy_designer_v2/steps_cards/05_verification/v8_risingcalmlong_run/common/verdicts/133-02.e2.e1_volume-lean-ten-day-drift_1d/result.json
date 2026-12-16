@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return (vs coin's mean 10-bar return) on forecast, in-regime grid bars",
+    "value": 0.0026630551184934352,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.330000468366341
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "in-regime grid cases": 482,
+    "in-regime grid cases with forecast above 0": 265
+  },
+  "decided_by": "The slope is positive with t >= 2.",
+  "reading": "Grid = rows 0,10,20,... of each window with the close 10 rows later in the same window; holding = the coin's mean 10-bar return over that grid in all its windows (all regimes); OLS slope with intercept and classical t; the plan's 'fewer cases -> inconclusive' is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2647,
+    "in_regime": 2647,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
