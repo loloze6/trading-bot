@@ -19,23 +19,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.e3_absorbed-down-volume-shift-rise | 133-03_up-volume-share-shift-rise | plan | no effect (-0.93) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 133-03.e3.c1_up-day-volume-share-drift, 133-03.e3.c2_up-volume-shift-next-day | 0.68 | 11.9 |
 | 133-03.e2.e1_up-volume-share-ten-day-rise | 133-03.e2_extreme-up-volume-shift-rise | plan | inconclusive (+1.39) | profitable enough | - | 7.b: 133-03.e2.e1.b1_up-volume-share-more-coins, 133-03.e2.e1.b2_up-volume-share-three-day-rise; 7.e: 133-03.e2.e1.e1_unusual-up-volume-share-short-lift, 133-03.e2.e1.e2_volume-weighted-up-day-lean | 1.07 | 13.3 |
 | 133-03.e2.e2_up-volume-excess-over-up-days | 133-03.e2_extreme-up-volume-shift-rise | plan | inconclusive (+1.38) | profitable enough | - | 7.b: 133-03.e2.e2.b1_up-volume-excess-more-coins; 7.e: 133-03.e2.e2.e1_twenty-day-volume-lean | 0.99 | 13.1 |
+| 133-02.e2.e3_heavy-down-day-absorbed | 133-02.e2_volume-lean-three-day-drift | plan | no effect (+0.43) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 133-02.e2.e3.c1_up-day-volume-share-leads, 133-02.e2.e3.c2_heavy-up-day-continues | 0.71 | 12.4 |
+| 107-03.e1.e3.e1_swing-counted-calm-climb | 107-03.e1.e3_very-smooth-climbers-lead | plan | inconclusive (+1.38) | profitable enough | - | 7.b: 107-03.e1.e3.e1.b1_swing-counted-climb-more-coins; 7.e: 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb | 1.16 | 13.3 |
+| 133-01.e2.e1.e1_young-calm-uptrend-continues | 133-01.e2.e1_quietest-coins-rise-most | missing-components | - | - | - | - | 0.09 | 0.4 |
 
 ## Consumption
-15 ideas, 14.59 USD, 277.9 minutes in all.
+18 ideas, 16.56 USD, 304.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.79 | 6.8 |
-| step4_backtest | 0.00 | 153.6 |
-| step5_verdict | 2.79 | 8.3 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.07 | 8.0 |
+| step4_backtest | 0.00 | 173.9 |
+| step5_verdict | 3.19 | 9.6 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 1.59 | 3.8 |
+| step7_7.c | 2.01 | 4.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 2.62 | 5.6 |
-| step7_7.e | 4.80 | 11.4 |
+| step7_7.b | 3.02 | 6.5 |
+| step7_7.e | 5.26 | 12.6 |
 | common_record | 0.00 | 72.6 |
 | similarity_check | 0.00 | 0.4 |
 | portfolio_update | 0.00 | 14.2 |

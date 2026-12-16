@@ -1,3 +1,4 @@
+107-03.e1.e3.e1_swing-counted-calm-climb_1d: inconclusive (fit: exact) [main: 0.00199863; t of forecast coefficient, day-clustered errors 1.37595; independent grid cases 335, distinct days 180]
 133-01.e1_up-day-volume-intensity-tilt_1d: confirmed (fit: adapted) [main: 0.00368658; OLS slope t 2.33824; grid cases in the regime 301, coins 12, grid cases with forecast above 0 167, grid cases with forecast 0 134]
 133-01.e2.e1_quietest-coins-rise-most_1d: no effect (fit: adapted) [main: -0.00285832; OLS slope t -0.461913; grid cases in the regime 135, cases with a forecast above 0 112]
 133-01.e2_up-volume-share-ten-days_1d: inconclusive (fit: exact) [main: 0.0111098; slope t, SE clustered by day 1.81475; independent in-regime grid cases 301, distinct days 132]
@@ -9,6 +10,7 @@
 133-02.e2_volume-lean-three-day-drift_1d: inconclusive (fit: exact) [main: 0.000795467; OLS slope t 1.87624; grid coin-days in rising calm 1037, grid coin-days in rising calm with forecast above 0 556, grid coin-days in controlled regression 851]
 133-02_up-versus-down-day-volume_1d: inconclusive (fit: exact) [main: 0.00144163; OLS slope t 1.89775; cases 616]
 133-03.e1_up-volume-shift-ten-day-rise_1d: inconclusive (fit: adapted) [main: 0.0031062; OLS slope t, day-clustered SE (132 days) 1.278; in-regime grid bars 301, in-regime grid bars with forecast > 0 126]
+133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: confirmed (fit: exact) [main: 0.00144819; OLS slope t, clustered by day 2.41742; grid points with forecast > 0 inside the regime 472, grid points inside the regime 1037, days the grid points fall on 458]
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: inconclusive (fit: exact) [main: 0.00313563; slope t (day-clustered) 1.38864; in-regime grid cases 301, in-regime grid cases with forecast above 0 164, days 132]
 133-03.e2.e2_up-volume-excess-over-up-days_1d: inconclusive (fit: exact) [main: 0.00250653; day-clustered t of the slope 1.37656; in-regime grid cases 301, distinct days 132, in-regime grid cases with forecast above 2 129]
 133-03.e2_extreme-up-volume-shift-rise_1d: no effect (fit: adapted) [main: 0.00642715; day-clustered t of the mean 0.277115; top-fifth cases (independent days) 49, top-fifth cases 73, other cases 543]

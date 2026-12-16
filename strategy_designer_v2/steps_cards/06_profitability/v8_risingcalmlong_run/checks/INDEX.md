@@ -1,3 +1,4 @@
+107-03.e1.e3.e1_swing-counted-calm-climb_1d: profitable enough [Sharpe 2.411; Sharpe minus holding's Sharpe 0.5901; Calmar 6.681]
 133-01.e1_up-day-volume-intensity-tilt_1d: profitable enough [Sharpe 2.269; Sharpe minus holding's Sharpe 0.448; Calmar 5.311]
 133-01.e2.e1_quietest-coins-rise-most_1d: profitable enough [Sharpe 2.086; Sharpe minus holding's Sharpe 0.4358; Calmar 3.188]
 133-01.e2_up-volume-share-ten-days_1d: profitable enough [Sharpe 2.233; Sharpe minus holding's Sharpe 0.4122; Calmar 5.012]
@@ -9,6 +10,7 @@
 133-02.e2_volume-lean-three-day-drift_1d: profitable enough [Sharpe 2.012; Sharpe minus holding's Sharpe 0.1918; Calmar 5.113]
 133-02_up-versus-down-day-volume_1d: profitable enough [Sharpe 2.141; Sharpe minus holding's Sharpe 0.3199; Calmar 5.825]
 133-03.e1_up-volume-shift-ten-day-rise_1d: profitable enough [Sharpe 2.241; Sharpe minus holding's Sharpe 0.4207; Calmar 5.762]
+133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: profitable enough [Sharpe 2.209; Sharpe minus holding's Sharpe 0.3887; Calmar 6.311]
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: profitable enough [Sharpe 2.104; Sharpe minus holding's Sharpe 0.2832; Calmar 4.416]
 133-03.e2.e2_up-volume-excess-over-up-days_1d: profitable enough [Sharpe 2.121; Sharpe minus holding's Sharpe 0.3004; Calmar 4.658]
 133-03.e2_extreme-up-volume-shift-rise_1d: profitable enough [Sharpe 2.127; Sharpe minus holding's Sharpe 0.3066; Calmar 3.588]

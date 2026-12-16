@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 3-day excess return (return minus coin drift) on forecast, rising-calm grid points",
+    "value": 0.0014481895306237228,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 2.417423272416471
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passed; reject: slope t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 3-day excess return on grid points with forecast > 0",
+    "value": 0.009326423882589283,
+    "passed": true
+  },
+  "counts": {
+    "grid points with forecast > 0 inside the regime": 472,
+    "grid points inside the regime": 1037,
+    "days the grid points fall on": 458
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return on forecast > 0 grid points is above 0.",
+  "reading": "Situation bars are bars whose raw upvol_shift value is above 0 with a positive forecast, and a missing raw value on an active bar counts as disagreement; the drift is each coin's mean 3-bar return over the grid points of all its windows, regardless of regime; the regression uses every rising-calm grid point (forecast 0 included) with an intercept, and its t is clustered by calendar day; the plan's 'fewer than 100 positive-forecast grid points' rule is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1453,
+    "in_regime": 1453,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0004926 on the check half (2022 onward) against +0.001448 on every window",
+    "main": 0.0004925873220643829,
+    "statistic": 0.5815742808406014,
+    "counts": {
+      "grid points with forecast > 0 inside the regime": 246,
+      "grid points inside the regime": 623,
+      "days the grid points fall on": 195
+    }
+  }
+}

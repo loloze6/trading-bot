@@ -1,3 +1,4 @@
+107-03.e1.e3.e1_swing-counted-calm-climb_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-01.e1_up-day-volume-intensity-tilt_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-01.e2.e1_quietest-coins-rise-most_1d: 2 ideas (2 explorations)
 133-01.e2_up-volume-share-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
@@ -5,6 +6,7 @@
 133-02.e1_volume-lean-next-day-drift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-02.e2.e1_volume-lean-ten-day-drift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-02.e2.e2_volume-backed-rise-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+133-02.e2.e3_heavy-down-day-absorbed_1d: 2 ideas (2 explorations)
 133-02.e2_volume-lean-three-day-drift_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-02_up-versus-down-day-volume_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-03.e1_up-volume-shift-ten-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)

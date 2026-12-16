@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the forecast's coefficient in a pooled regression of 5-bar excess return on forecast and 20-day % return",
+    "value": 0.0019986343808098615,
+    "statistic": {
+      "name": "t of forecast coefficient, day-clustered errors",
+      "value": 1.3759480269275626
+    },
+    "threshold": "confirm: coefficient > 0 with t >= 2 and supporting check passes; reject: coefficient < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "book Sharpe minus holding Sharpe on rising-calm coin-days",
+    "value": 0.5901129017905264,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases": 335,
+    "distinct days": 180
+  },
+  "decided_by": "Inconclusive: the forecast's t lies between -2 and 2 (or could not be computed).",
+  "reading": "Situation check uses the raw component value > 0 with forecast > 0 (regime left to the regime columns); the 20-day percent return is close[t]/close[t-20]-1 inside the window, so grid cases in a window's first 20 bars are dropped; the coin's mean 5-bar return is over its non-overlapping 5-bar grid of all windows; day clusters use CR1 small-sample correction; the book's regime-day return is postRebalance_total_value[t+1]/postRebalance_total_value[t]-1 on rising-calm coin-days; the plan's 'fewer cases is inconclusive' minimum is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1982,
+    "in_regime": 1982,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.376 (not below 1), 335 cases (30 needed)",
+    "t_in_idea_direction": 1.3759480269275626,
+    "cases": 335
+  }
+}
