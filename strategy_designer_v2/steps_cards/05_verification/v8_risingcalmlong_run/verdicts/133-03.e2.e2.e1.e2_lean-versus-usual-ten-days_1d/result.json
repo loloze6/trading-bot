@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-removed 10-bar return on forecast (in-regime grid bars)",
+    "value": 0.005797642816248809,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 2.8370688814239813
+    },
+    "threshold": "confirm: t >= 2 with supporting mean > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 10-bar return on grid bars with forecast > 0",
+    "value": 0.040905709507495086,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid bars": 301,
+    "grid bars with forecast above 0": 156,
+    "days of the in-regime grid bars": 132
+  },
+  "decided_by": "Confirm rule: the slope's t is 2 or more and the supporting check's mean is above 0.",
+  "reading": "In-regime = regime_trend 'rising' and regime_agitation 'calm' on the grid bar; grid = positions 0,10,20,... per window with a full 10-bar forward return; coin drift = mean of its grid 10-bar returns over all its windows; 'cases of the same day summed into one' read as pooled OLS slope with its standard error from per-day summed scores (day-clustered, CR1); the plan's 'fewer cases -> inconclusive' is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1474,
+    "in_regime": 1474,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (57 cases, 57 days)",
+    "main": 0.004246456096034308,
+    "statistic": 1.5402797781935718,
+    "counts": {
+      "in-regime grid bars": 180,
+      "grid bars with forecast above 0": 93,
+      "days of the in-regime grid bars": 57
+    }
+  }
+}

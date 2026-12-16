@@ -25,6 +25,7 @@
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e1.e2_volume-weighted-up-day-lean_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
+133-03.e2.e2.e1.e2_lean-versus-usual-ten-days_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e2.e1_twenty-day-volume-lean_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e2_up-volume-excess-over-up-days_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2_extreme-up-volume-shift-rise_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]

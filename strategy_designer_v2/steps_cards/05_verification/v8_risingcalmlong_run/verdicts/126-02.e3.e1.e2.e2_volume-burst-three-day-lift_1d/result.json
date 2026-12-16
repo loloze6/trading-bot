@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9942112879884226,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean 3-bar excess return over the coin's mean 3-bar return",
+    "value": 0.018085615013082857,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed by day",
+      "value": 1.9673149704222814
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting check passes); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS coefficient of volume excess on 3-bar excess return, controlling for the up day's return (t >= 1, > 0)",
+    "value": -0.37443025103049077,
+    "passed": false,
+    "coefficient": -0.0032932079064428837
+  },
+  "counts": {
+    "cases": 235,
+    "distinct days": 169,
+    "regression cases": 231
+  },
+  "decided_by": "The weighted mean's t lies between -2 and 2, so heavy-volume up days do no better than ordinary ones.",
+  "reading": "Cases are grid bars (positions 0,3,6,... per window) with forecast > 0 and a 3-bar return inside the window; the drift is the coin's mean grid 3-bar return over all its windows; the weighted mean's t uses the forecast-weighted deviations summed per UTC day (clustered SE with D/(D-1) correction); the supporting regression is ordinary OLS with an intercept on the raw volume excess and the day's return, unweighted, dropping cases with a missing value (e.g. a window's first bar); the situation is an up day with raw volume excess > 0, long, regime excluded from the check.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 691,
+    "in_regime": 691,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.967 (not below 1), 231 cases (30 needed)",
+    "t_in_idea_direction": 1.9673149704222814,
+    "cases": 231
+  }
+}

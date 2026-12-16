@@ -35,23 +35,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-02.e2.e1.e1.e2_straight-climb-week-continuation | 107-02.e2.e1.e1_calm-rise-path-efficiency | plan | no effect (+0.64) | profitable enough | - | 7.c: 107-02.e2.e1.e1.e2.c1_swing-scaled-climb-continues, 107-02.e2.e1.e1.e2.c2_straight-climb-two-weeks; 7.e: 107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation, 107-02.e2.e1.e1.e2.e2_steadiness-beyond-rise-size | 1.19 | 15.4 |
 | 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | plan | no effect (-0.74) | profitable enough | - | 7.c: 107-02.e2.e2.e1.e2.c1_steady-climb-continues, 107-02.e2.e2.e1.e2.c2_quiet-coins-rise-more; 7.e: 107-02.e2.e2.e1.e2.e1_quiet-days-calm-rise | 1.11 | 16.2 |
 | 107-03.e1.e3.e2.e2_above-pace-calm-rise-next-day | 107-03.e1.e3.e2_smooth-climb-ten-day | plan | no effect (+0.25) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | - | 7.c: 107-03.e1.e3.e2.e2.c1_swing-scaled-rise-five-days, 107-03.e1.e3.e2.e2.c2_above-pace-rise-five-days | 0.69 | 12.5 |
+| 126-02.e3.e1.e2.e2_volume-burst-three-day-lift | 126-02.e3.e1.e2_up-day-volume-graded-continuation | plan | inconclusive (+1.97) | profitable enough | - | 7.b: 126-02.e3.e1.e2.e2.b1_volume-burst-wider-coin-set; 7.e: 126-02.e3.e1.e2.e2.e1_volume-backed-big-up-day, 126-02.e3.e1.e2.e2.e2_volume-burst-five-day-lift | 1.04 | 15.8 |
 
 ## Consumption
-31 ideas, 31.69 USD, 576.3 minutes in all.
+32 ideas, 32.73 USD, 592.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 7.07 | 15.0 |
-| step4_backtest | 0.00 | 339.6 |
-| step5_verdict | 5.87 | 17.9 |
-| step6_check | 0.00 | 1.3 |
+| step3_plan | 7.19 | 15.6 |
+| step4_backtest | 0.00 | 352.1 |
+| step5_verdict | 6.06 | 18.5 |
+| step6_check | 0.00 | 1.4 |
 | chart_files | 0.00 | 0.6 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.c | 4.85 | 10.7 |
-| step7_7.d | 0.00 | 0.3 |
+| step7_7.d | 0.00 | 0.4 |
 | step7_7.a | 0.00 | 0.4 |
-| step7_7.b | 4.27 | 9.1 |
-| step7_7.e | 9.62 | 22.8 |
+| step7_7.b | 4.54 | 9.8 |
+| step7_7.e | 10.09 | 24.0 |
 | common_record | 0.00 | 132.2 |
 | similarity_check | 0.00 | 0.7 |
 | portfolio_update | 0.00 | 25.7 |

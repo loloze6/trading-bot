@@ -8,6 +8,7 @@
 107-03.e1.e3.e2.e2_above-pace-calm-rise-next-day_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 107-03.e1.e3.e2_smooth-climb-ten-day_1d: 1 ideas (1 explorations)
 126-02.e3.e1.e2.e1_volume-burst-next-day-lift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+126-02.e3.e1.e2.e2_volume-burst-three-day-lift_1d: 1 ideas (1 explorations)
 126-02.e3.e1.e2_up-day-volume-graded-continuation_1d: 1 ideas (1 explorations)
 133-01.e1_up-day-volume-intensity-tilt_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-01.e2.e1.e1_young-calm-uptrend-continues_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
