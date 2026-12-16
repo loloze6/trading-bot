@@ -5,6 +5,7 @@
 133-02.e1_volume-lean-next-day-drift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-02.e2.e1_volume-lean-ten-day-drift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-02.e2.e2_volume-backed-rise-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+133-02.e2.e3_heavy-down-day-absorbed_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 133-02.e2_volume-lean-three-day-drift_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-02_up-versus-down-day-volume_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-03.e1_up-volume-shift-ten-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)

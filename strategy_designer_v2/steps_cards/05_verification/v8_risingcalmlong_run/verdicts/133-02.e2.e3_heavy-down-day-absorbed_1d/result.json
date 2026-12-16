@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move of long bets in rising calm (return minus coin's mean 3-bar return)",
+    "value": 0.0016637420943153133,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 0.43162957461632495
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 100 cases and 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual 3-bar move on entry forecast",
+    "value": 0.0009466825110942649,
+    "passed": true
+  },
+  "counts": {
+    "cases": 857,
+    "distinct days": 504
+  },
+  "decided_by": "The t of the mean unusual 3-bar move is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.432 (below 1), 857 cases (30 needed).",
+  "reading": "The down day is close below the prior close inside the same window, and active bars on a window's first row (no prior close in the record) are left out of the check; a case is a forecast rise of at least 2 points on the long side from its lowest level since the last bet (from 0 after a flat) on a rising-calm bar, the first such bet per cell of a 3-bar grid counted from each window's first row; the coin's mean 3-bar return is taken on the non-overlapping grid of all its windows; the t sums the deviations per UTC day (cluster-robust, with a G/(G-1) correction); the slope is OLS of the unusual move on the entry forecast.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1520,
+    "in_regime": 1520,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.432 (below 1), 857 cases (30 needed)",
+    "t_in_idea_direction": 0.43162957461632495,
+    "cases": 857
+  }
+}
