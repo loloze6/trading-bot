@@ -282,3 +282,13 @@ operator's decision (D2).
 For the record: the three books helping most in the window are 001-01's other variant (+9.81, but -6.45 on 2019-2021),
 031-02.b1.b1.b1.d2 (+6.16, +4.61) and 048-01 (+4.37, -4.87); a gain above 5 points a year ("major") in the window: 2
 books of 137.
+
+### The short run, final (its session's report, 2026-12-16 07:10 UTC)
+`v8_risingcalmshort_run` stopped on its budget, 40.05 USD, after 6 h 30 (01:35 to 08:05 Paris), branch
+`v8_risingcalmshort_run` (`d13f8d264f2`), results in `runs/reasoning_e2e/v8_risingcalmshort_run.md` on that branch.
+Brief 133 (rising calm, short: heavier volume moving onto down days while the price drifts up, then the coin falls),
+written once, kept across three restarts. 30 ideas: 20 from its own briefs and follow-ups (9 from brief 133), 10 taken
+from other runs. Step 5: 1 confirmed (101-02.g1.b1, -2.06), 13 inconclusive, 12 no effect; step 6: 0 of 26 profitable
+enough (each failed Sharpe, Sharpe minus holding's, lowest Sharpe, one window left out, Calmar). **Real and paying: 0.**
+USD: step 3 8.34, step 5 5.23, step 7 19.54, components 3.57, other 3.37. Expected outcome 3 (the short side finds
+nothing) happened. Note: both runs numbered their brief 133 (line E3: parallel sessions share brief numbers).
