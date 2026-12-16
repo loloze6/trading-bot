@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return on forecast (forecast >= 0, in-regime grid cases)",
+    "value": 0.002506529994121491,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": 1.3765552016659468
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return of in-regime grid cases with forecast > 2 is above 0",
+    "value": 0.030599431785888347,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cases": 301,
+    "distinct days": 132,
+    "in-regime grid cases with forecast above 2": 129
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are rising-calm bars on each window's 0,10,20,... grid with a full 10-bar forward return in the window and forecast >= 0; the coin's mean is the mean of all its grid 10-bar returns over all windows; the slope is OLS with intercept and its t uses day-clustered errors (per-day sums of score, G/(G-1) correction).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1597,
+    "in_regime": 1597,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.377 (not below 1), 129 cases (30 needed)",
+    "t_in_idea_direction": 1.3765552016659468,
+    "cases": 129
+  }
+}

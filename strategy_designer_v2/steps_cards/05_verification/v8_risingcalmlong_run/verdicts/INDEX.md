@@ -8,6 +8,8 @@
 133-02.e2_volume-lean-three-day-drift_1d: inconclusive (fit: exact) [main: 0.000795467; OLS slope t 1.87624; grid coin-days in rising calm 1037, grid coin-days in rising calm with forecast above 0 556, grid coin-days in controlled regression 851]
 133-02_up-versus-down-day-volume_1d: inconclusive (fit: exact) [main: 0.00144163; OLS slope t 1.89775; cases 616]
 133-03.e1_up-volume-shift-ten-day-rise_1d: inconclusive (fit: adapted) [main: 0.0031062; OLS slope t, day-clustered SE (132 days) 1.278; in-regime grid bars 301, in-regime grid bars with forecast > 0 126]
+133-03.e2.e1_up-volume-share-ten-day-rise_1d: inconclusive (fit: exact) [main: 0.00313563; slope t (day-clustered) 1.38864; in-regime grid cases 301, in-regime grid cases with forecast above 0 164, days 132]
+133-03.e2.e2_up-volume-excess-over-up-days_1d: inconclusive (fit: exact) [main: 0.00250653; day-clustered t of the slope 1.37656; in-regime grid cases 301, distinct days 132, in-regime grid cases with forecast above 2 129]
 133-03.e2_extreme-up-volume-shift-rise_1d: no effect (fit: adapted) [main: 0.00642715; day-clustered t of the mean 0.277115; top-fifth cases (independent days) 49, top-fifth cases 73, other cases 543]
 133-03.e3_absorbed-down-volume-shift-rise_1d: no effect (fit: exact) [main: -0.000789531; OLS slope t, day-clustered -0.929515; non-overlapping in-regime grid cases 616, in-regime grid cases with forecast > 0 347, days of the cases 271]
 133-03_up-volume-share-shift-rise_1d: no effect (fit: exact) [main: 0.00057825; slope t (day-clustered) 0.467051; in-regime grid cases 616, in-regime grid cases with forecast above 0 269]

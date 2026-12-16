@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar forward return on forecast, in-regime 10-bar grid",
+    "value": 0.003135633729645205,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.3886402086980973
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of grid cases with forecast > 0",
+    "value": 0.011999332940828842,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid cases": 301,
+    "in-regime grid cases with forecast above 0": 164,
+    "days": 132
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "Grid at positions 0,10,20,... of each window keeping only bars whose regime_trend is rising and regime_agitation calm with a 10-bar forward return inside the window, the coin's mean 10-bar return taken on the same grid over all its bars and windows, and the slope's t computed as OLS with a day-clustered standard error (each day's score contributions summed, G/(G-1) correction).",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1808,
+    "in_regime": 1808,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.389 (not below 1), 164 cases (30 needed)",
+    "t_in_idea_direction": 1.3886402086980973,
+    "cases": 164
+  }
+}
