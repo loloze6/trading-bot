@@ -184,3 +184,57 @@ half; gap per unit: the gap divided by its mean absolute exposure.)
 4. **What the need points at may not be readable:** the costly moves are the *market's* falls (all coins together);
    a strategy reads only its own coin's bars (`common/information.md`: other assets at the same time, "today: no",
    the operator's decision). Every held strategy and every find predicts its own coin.
+
+### The check's second reading on a find (2026-12-16 ~07:00 Paris)
+133-01.e1's full record rerun (`runs/why_records/why_records.py`: 391 coin-windows, its chart file identical to the
+committed one, 0 lines differing), then `reasoning/check` on v8:
+| Added to v8 | The judge | Gap, all days (0.0401 without) | Gap in the falls that set the size (-0.0862 without) |
+|---|---|---|---|
+| 103-02.g1.d1.b1 | helps (+0.38) | 0.0399 | -0.0785 (+0.0077) |
+| 047-01.b1 | does not help (-0.39) | 0.0400 | -0.0855 (+0.0007) |
+| **133-01.e1** (tonight's find) | **does not help (-0.56)** | 0.0399 | **-0.0741 (+0.0121)** |
+**I1 is not supported:** the find that does not help moves the gap in the falls that set the size more than the one
+that helps. On three cases, neither form of the need's number tells a find that strengthens the portfolio from one
+that does not. (133-02.e2.e2's record is being rerun for a fourth case.)
+
+### Step back: what decides whether an addition helps (2026-12-16 ~07:30 Paris)
+**1. The judge's verdict follows the worst fall at the factors** (the fall that sets the size), not the Sharpe:
+| Added to v8 (judge, all years) | Worst fall at the factors | Sharpe | Verdict |
+|---|---|---|---|
+| 103-02.g1.d1.b1 | 0.2169 → **0.2136** | 2.149 → 2.141 | helps (+0.38) |
+| 047-01.b1 | 0.2169 → 0.2196 | 2.149 → 2.157 | does not help (-0.39) |
+| 133-01.e1 | 0.2169 → 0.2176 | 2.149 → 2.143 | does not help (-0.56) |
+| 133-02.e1 | 0.2169 → 0.2260 | 2.149 → 2.141 | does not help (-2.43) |
+| 133-02.e2.e2 | 0.2169 → 0.2239 | 2.149 → 2.130 | does not help (-2.26) |
+**2. v8's size is set by one fall the layer never reads:** the worst fall at the factors, 21.69 %, runs from
+2025-07-22 to 2026-05-17 (measured with `sizing.factors` on the common records), after the layer's window (the explore
+half, 2016-2021; the operator, 2026-12-14). The why's "falls that set the size" are the explore half's deepest falls,
+not this one.
+**3. In the layer's own window, the finds hurt badly.** The judge's measure on 2016-2021 and the non-final coins only
+(a diagnostic: `scratchpad` script, the judge's `evaluate` on a book cut to that window):
+| Added to v8 (2016-2021) | Worst fall at the factors | Return at the accepted fall (points a year) | 2019-2021 | Verdict |
+|---|---|---|---|---|
+| 103-02.g1.d1.b1 | 0.1233 → 0.1296 | -7.56 | -5.38 | does not help |
+| 047-01.b1 | 0.1233 → **0.1225** | **+2.33** | +4.29 | helps |
+| 133-01.e1 | 0.1233 → 0.1432 | **-18.73** | -24.38 | does not help |
+| 133-02.e1 | 0.1233 → 0.1274 | -4.78 | -7.79 | does not help |
+| 133-02.e2.e2 | 0.1233 → 0.1410 | **-19.31** | -23.46 | does not help |
+The failure is not out of sample: the finds are bad for this portfolio on the very data the layer reasoned on. (103-02
+and 047-01 swap verdicts between the window and all years: a strategy's gain on one period says little of another,
+as combine's 2026-12-04 measures found.)
+**4. One reading matches all five in the window: the find's own result in the portfolio's deepest falls.** Its mean
+return over its coins, summed over each of the three deepest falls of the explore half (the judge's list; the
+2016-06, 2017-01 and 2017-03 falls):
+| Find | 2016-06-16 → 22 | 2017-01-04 → 11 | 2017-03-16 → 18 | Window verdict |
+|---|---|---|---|---|
+| 047-01.b1 | 0.00 % | 0.00 % | 0.00 % | helps |
+| 103-02.g1.d1.b1 | 0.00 % | -4.96 % | 0.00 % | does not help |
+| 133-01.e1 | 0.00 % | **-14.62 %** | -2.60 % | does not help |
+| 133-02.e1 | 0.00 % | -4.72 % | -2.07 % | does not help |
+| 133-02.e2.e2 | -7.59 % | **-13.65 %** | -3.74 % | does not help |
+Five cases, one period: a pointer, not a proof. It says the target the layer should hand the research is not "less
+exposure before the market's falls" (the need's gap: it did not predict, I1 included) but **"no loss in the
+portfolio's own deepest falls"**: the falls that set the size, in points. That was the rule of the hypothesis
+redesigned on 2026-12-13 ("it earns more than it costs during the portfolio's falls").
+**Why no second run tonight:** the theme only carries the need; a run on the same need would bring finds of the same
+shape. The change is in the need (approved), so it is the operator's.
