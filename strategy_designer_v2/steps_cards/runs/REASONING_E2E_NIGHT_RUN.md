@@ -100,3 +100,26 @@ room for more of its own ideas after the ones taken from other runs):
 |---|---|---|---|
 | v8_risingcalmlong_run | session_012maTgVvTWvWBgsmmfDWz7N | `v8_risingcalmlong_run` | `reasoning/theme/v8_run/rising-calm-long.theme.txt` |
 | v8_risingcalmshort_run | session_012maTgYCuJ1Xq6uZbqmAFtL | `v8_risingcalmshort_run` | `reasoning/theme/v8_run/rising-calm-short.theme.txt` |
+
+### Each step, looked at by hand on the four versions (2026-12-16 ~02:30 Paris)
+Built: `reasoning/need/`, `how/`, `box/`, `theme/` (cards, helpers; 10 tests pass with the why's 12). Run on v8, v14,
+v21, v24 (`<step>/<v>_run/`).
+
+| Step | Its question | What it gave | Against the question and the vision |
+|---|---|---|---|
+| need | what does the portfolio lack? | the gap: v8 0.0401 (t -4.2), v14 0.0398, v21 0.0388, v24 0.0387; signals make 68-71 % of it, holding periods 32-33 % while holding 48-54 % of the exposure before falls | answers in one number, split; the same logic on every version. **Each version after v8 has a narrower gap**: the strategies added since (long signals with holding periods, the why's finding of 2026-12-15) made the cause worse, as the chain says they would |
+| need, its checks | the same in each half and in the falls that set the size? | each half: v8 +0.051 and +0.030 (same way); **the falls that set the size: -0.086 (t +2.4) on v8, -0.078 on v14, -0.079 on v21**: inside its worst falls the portfolio held *more* exposure before the market's falls than before its rises | the check shows the target, read on all days, understates the need where the size is set: see improvement I1 |
+| how | what shape must a new strategy have? | five lines per version (level 1, level 2, the three kinds by share); v21 and v24 put holding periods first (54 %) | follows the chain line by line; names no signal; lists 18 components (9 classes) on v8 |
+| box | where should the research search? | **rising calm on all four versions** (side lost -91.8 to -95.2 points there in the market's falls), first in the falls that set the size and in each half; then rising agitated (-80.8 to -83.5) and unknown (-80.4 to -85.6) | stable and checked; but "unknown" (no regime) holds a quarter of the loss and no run can aim at it (I3); the side stays open, so two runs |
+| theme | what words does the run get? | two themes (long steps aside, short leans in) | plain, no signal named; lists the held classes (some, like PriceEvolutionComponent, are generic: I4) |
+
+**The loss in the market's falls grows with each version:** -334.2 (v8), -340.7 (v14), -355.6 (v21), -360.2 (v24),
+while the gap narrows. The research added strategies of the same shape as the held ones; the chain names that shape.
+
+### Improvements seen (listed for the operator; none applied to the approved steps)
+| # | Step | What was seen | Proposed change (general) | Why |
+|---|---|---|---|---|
+| I1 | need | the gap is positive on all days (+0.040) but negative in the falls that set the size (-0.086, t +2.4) on every version | the need's target read in the falls that set the size as well as on all days (two numbers; the falls' one first) | the size, so the yearly return at the accepted fall, is set by those falls (the why's rule 8 reads them; the need only shows them) |
+| I2 | how | the "checked by" of the holding period needs the find's full record (signal and holding parts apart), which no research run makes | the check reruns the find's common record with the full output (`runs/why_records/why_records.py`), as for the held ones | the measure exists; only its input is missing |
+| I3 | box | "unknown" (no regime at the previous close) holds -82.4 of the -334.2 points on v8, a quarter, and cannot be a run's box | count it, and say in the box's output what share of the cause no box can reach | visibility, not a change of the choice |
+| I4 | theme | the components to avoid are given by class; a class such as PriceEvolutionComponent is used by many unrelated signals | give each held component's class with its parameters (what it reads, over which days) | the brief writer should avoid the held readings, not a whole class |
