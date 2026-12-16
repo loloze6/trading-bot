@@ -1,4 +1,5 @@
 133-01.e1_up-day-volume-intensity-tilt_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
+133-01.e2.e1_quietest-coins-rise-most_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-01.e2_up-volume-share-ten-days_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-01_up-day-volume-share-rise_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-02.e1_volume-lean-next-day-drift_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
