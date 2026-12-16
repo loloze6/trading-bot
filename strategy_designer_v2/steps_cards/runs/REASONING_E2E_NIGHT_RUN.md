@@ -7,6 +7,22 @@ improvements on what you have observed. Your objective: make the reasoning workf
 that have led to a major portfolio improvement after his run in the research workflow"; "You have the budget you want
 for that".)
 
+## Morning summary (the designer, 2026-12-16 ~07:45 Paris; the two runs still running, their final counts follow)
+**Objective not reached: no direction has yet led to a portfolio improvement.** What happened, in order:
+| Step | Result |
+|---|---|
+| The chain on v8 (and v14, v21, v24) | why → need → how → box → theme ran end to end, the same logic on every version; box **rising calm** everywhere |
+| Two research runs (rising calm long / short, 40 USD each) | long: by 06:10 UTC 13 ideas, **4 real and paying**, all on the theme (volume by day direction); short: 18 ideas, 0 profitable enough |
+| The check on the live v8 | **none of the 4 helps** (the judge: -0.56 to -2.43 points a year); combine admits none (3 related to the held 001-01, 1 not confirmed on its common record) |
+| The step back | (1) the judge's verdict follows the worst fall at the factors; (2) v8's size is set by the 2025-07 → 2026-05 fall, outside the layer's window; (3) in the layer's own window the finds hurt badly (-4.8 to -19.3 points a year): not an out-of-sample failure; (4) **the need's number (the exposure gap, all days or in the falls) did not tell helping additions from the others; the find's own result in the portfolio's deepest falls did, on all five cases** |
+**What it means for the layer's design (for the review):** the why is right about the cause (long when the market falls),
+but the need turned it into a measure (the exposure gap) that does not decide what the portfolio gains. What decides
+is the size, set by the portfolio's deepest falls: a new strategy helps when it does not lose in them. The how and the
+theme followed the need faithfully, the research found strategies of the asked shape, and those lost in the very
+falls that set the size.
+**Decisions for the operator** (the improvements, section "Improvements" below): the need's target (D1), the layer's
+window against the fall that sets the size (D2), a research that tests the portfolio's need (D3).
+
 ## The vision (kept in view all night)
 The reasoning layer answers one question: **what's next: the next brief and its box, so that the research runs find a
 stronger portfolio** (stronger = a higher yearly return at the accepted fall). It gives direction only; it never
@@ -238,3 +254,13 @@ portfolio's own deepest falls"**: the falls that set the size, in points. That w
 redesigned on 2026-12-13 ("it earns more than it costs during the portfolio's falls").
 **Why no second run tonight:** the theme only carries the need; a run on the same need would bring finds of the same
 shape. The change is in the need (approved), so it is the operator's.
+
+### Improvements and decisions (updated 2026-12-16 ~07:45 Paris; I1 to I4 above; none applied to an approved step)
+| # | Step | What was seen | Proposed (general) | For |
+|---|---|---|---|---|
+| D1 | need | the exposure gap (all days: I1's form too) did not tell the additions that help from the others (6 checks); the addition's own result in the portfolio's deepest falls did (5 of 5, one window) | the need's target becomes the portfolio's result in the falls that set the size (points), split by the why's parts; the how's check: a new strategy's own result in those falls at least 0 | operator's decision (the need is approved); measure first on more additions (the register's 259 books with a common record: their judge in the window against their result in the falls) |
+| D2 | the layer's frame | v8's size is set by the 2025-07 → 2026-05 fall (21.69 %), outside the window the layer may read (2016-2021) | either the layer's success is judged in its own window first (the diagnostic above), then out of it; or the window moves | operator's decision (2026-12-14: the layer never reads the check half) |
+| D3 | research | steps 3 to 6 test an idea's own effect and whether it pays alone; nothing tests what the layer asked (its shape, its result in the portfolio's falls); finds related to a held strategy are learned only at admission (A31) | the loop (or step 6) reads the direction's check on each real and paying find before writing follow-ups | operator's decision (research workflow) |
+| I5 | theme | the brief followed the theme, but the finds used fixed holding periods (5, 10 bars) against the how's third line | the theme states each how line as a testable claim of the brief (its effect), not as advice | designer, provisional step |
+| I6 | information | the costly moves are the market's (all coins); a strategy reads only its own coin (`information.md`) | an information request: the market's state (other coins) at the same time | operator's decision |
+| I7 | research | 133-01.e1 and 133-02.e2.e1 are the same trades under two names (as 132-01/02 on 2026-12-14) | a check that two ideas' trades are identical before step 5 is paid for | topic to open |
