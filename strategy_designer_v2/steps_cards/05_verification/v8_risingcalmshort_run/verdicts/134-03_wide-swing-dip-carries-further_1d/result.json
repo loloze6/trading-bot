@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side 7-bar excess return over the coin's mean 7-bar return",
+    "value": 0.00541346375296573,
+    "statistic": {
+      "name": "t of the weighted mean, deviations summed per day",
+      "value": 0.4192087355418156
+    },
+    "threshold": "confirm: > 0 with t >= 2 on >= 30 independent cases and supporting check passes; reject: < 0 with t <= -2 on >= 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean short-side excess, top third minus bottom third of |forecast|",
+    "value": 0.007571423287808746,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (days)": 100,
+    "cases (coin grid bars)": 175
+  },
+  "decided_by": "The t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.419 (below 1), 100 cases (30 needed).",
+  "reading": "Grid bars are positions 0,7,14,... of each window with the 7-bar return inside the window, the coin's mean is over all its grid returns in all windows, independent cases are the distinct days of the cases (the t uses per-day summed weighted deviations with a G/(G-1) factor), and the thirds are the floor(n/3) smallest and largest |forecast| cases, compared on unweighted means.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1368,
+    "in_regime": 1368,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.419 (below 1), 100 cases (30 needed)",
+    "t_in_idea_direction": 0.4192087355418156,
+    "cases": 100
+  }
+}

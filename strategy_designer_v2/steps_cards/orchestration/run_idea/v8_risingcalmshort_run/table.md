@@ -24,20 +24,27 @@ One row per idea run; every status is read from the step's own result file. Each
 | 130-02_aged-calm-uptrend-gives-back | - | plan | no effect (-0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: no ideas: The theme's effect is not in the data. In rising calm markets the age of the calm uptrend gives no fall to short: older states rose as much or more (F1, F3), and the only short-side gains came from one window (F4). The one graded pattern (F5) is momentum, off the theme, and its weakest cases still do not fall in total.; 7.g: no ideas: I looked at the regime's age, 1-, 5-, 10- and 20-day returns raw and scaled by swing, the 20-day range position, the 60-day drawdown, the gaps to the 50- and 200-day means, wicks, close location, the share of down days, volume, the swing ratio, the size of the day's move, weekday, coin and window; no pattern gives a short position in a rising calm market a move that can be told from chance, since the regime drifted up (F1) and every short-side split was under t 1.7 and changed sign between coins (F3). | 2.40 | 10.8 |
 | 100-02.g1_calm-uptrend-fall-short-week | 100-02_recovered-fall-weeks-decline | plan | no effect (+0.98) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 100-02.g1.c1_calm-uptrend-fall-three-week-slide, 100-02.g1.c2_calm-uptrend-weekly-fall-slides, 100-02.g1.c3_calm-uptrend-drop-from-high; 7.g: no ideas: The only pattern that survives the many angles is depth below the recent high (F3), but it is mostly the long side's "near the high keeps rising" (F4). It is not specific to rising calm (F5), and it repeats the "nearness to high" and "range position" books the map already holds for rising calm shorts (034-01.b1, 034-01, 035-01.b1, 058-02.b1.b2.b1.b2.b1). The brief's one-day fall shows no graded short effect that is stable across windows (F1, F2). | 1.12 | 12.6 |
 | 101-02.g1_deep-slip-ten-day-slide | 101-02_slip-from-high-staged-slide | plan | inconclusive (+1.79) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 101-02.g1.b1_deep-slip-more-coins; 7.g: 101-02.g1.g1_deep-slip-five-day-slide, 101-02.g1.g2_forty-day-high-slip-slide | 0.96 | 12.6 |
+| 101-02.g1.b1_deep-slip-more-coins | 101-02.g1_deep-slip-ten-day-slide | plan | confirmed (-2.06) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.g: 101-02.g1.b1.g1_percent-slip-with-swings | 0.69 | 12.9 |
+| 134-01_large-daily-move-falls | - | untestable | - | - | - | - | 0.08 | 0.3 |
+| 134-02_wide-daily-range-falls | - | untestable | - | - | - | - | 0.07 | 0.3 |
+| 134-03_wide-swing-dip-carries-further | - | plan | no effect (+0.42) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 134-03.c1_scaled-dip-falls-over-two-weeks, 134-03.c2_wide-swing-dip-two-weeks; 7.g: 134-03.g1_calm-uptrend-wide-swing-fades, 134-03.g2_wide-swing-slipped-coin-falls | 1.27 | 14.2 |
+| 101-02.g1.b1.g1_percent-slip-with-swings | 101-02.g1.b1_deep-slip-more-coins | missing-components | - | - | - | - | 0.09 | 0.4 |
+| 122-01.c1_floor-break-slides-slowly | 122-01_floor-break-after-long-quiet | plan | inconclusive (+1.21) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 122-01.c1.b1_floor-break-all-coins; 7.g: no ideas: The one pattern that stands out (F1, F2) is the short leg of "distance below the recent high" in rising calm, which the regime map already holds in that cell (034-01.b1 nearness to high 10 days, 035-01.b1, 058-02.b1.b2.b1.b2.b1 calm rising range position, all "both"). The floor break itself carries no graded effect (F3), and the other angles are either long-side (F6) or do not stand out from the 14 features × 3 horizons, the weekdays and the windows examined (F4, F5). | 1.20 | 14.3 |
 
 ## Consumption
-20 ideas, 23.96 USD, 240.3 minutes in all.
+26 ideas, 27.35 USD, 282.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 5.73 | 8.4 |
-| step4_backtest | 0.00 | 185.3 |
-| step5_verdict | 3.80 | 12.0 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 6.32 | 11.1 |
+| step4_backtest | 0.00 | 216.9 |
+| step5_verdict | 4.41 | 14.0 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.12 | 14.0 |
+| step7_7.g | 7.44 | 17.4 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 2.86 | 6.8 |
+| step7_7.b | 3.27 | 8.0 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.45 | 12.2 |
+| step7_7.c | 5.91 | 13.3 |
+| similarity_check | 0.00 | 0.1 |

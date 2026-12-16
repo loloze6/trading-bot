@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean short unusual 20-bar move of break bets",
+    "value": 0.034813158680145555,
+    "statistic": {
+      "name": "t of the weighted mean, cases of a day summed",
+      "value": 1.2095094565078188
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and bounce check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 2-bar return minus 2-bar drift (bounce) > 0",
+    "value": 0.007481702302705274,
+    "passed": true
+  },
+  "counts": {
+    "cases": 38,
+    "distinct days": 32
+  },
+  "decided_by": "The t lies between -2 and 2 (or the sign and t disagree), which the plan calls inconclusive.",
+  "reading": "Situation = a close below the lowest low of the 20 prior bars on this bar or within the 19 bars before (the 20-bar hold), bars without enough history left out; cases = short bets (rise of the short forecast >= 2 points from its lowest level since the last bet) on bars whose recorded regime is rising and calm, the first per 20-bar grid cell of each window; the bounce check is the unweighted mean over the same cases; the plan's under-30 rule is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 68,
+    "in_regime": 68,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.210 (not below 1), 38 cases (30 needed)",
+    "t_in_idea_direction": 1.2095094565078188,
+    "cases": 38
+  }
+}

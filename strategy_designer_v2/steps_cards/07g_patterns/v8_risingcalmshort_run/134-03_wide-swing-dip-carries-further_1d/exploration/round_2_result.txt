@@ -1,0 +1,83 @@
+## terciles
+            feat         q    n  days      fm      xs       t
+0        swing20        lo   40  34.0  0.0124 -0.0316 -2.5468
+1        swing20       mid   40  28.0  0.0239 -0.0260 -0.6484
+2        swing20        hi   41  26.0  0.0402  0.0331  1.6836
+3        swing20  spearman  121   NaN  0.2633  0.0035     NaN
+4        swing_z        lo   34  24.0 -1.4409  0.0089  0.4160
+5        swing_z       mid   34  27.0 -0.3160  0.0032  0.1628
+6        swing_z        hi   34  25.0  1.6516 -0.0285 -0.6543
+7        swing_z  spearman  102   NaN  0.0563  0.5744     NaN
+8     swing_vs90        lo   34  24.0  0.6348 -0.0122 -0.6091
+9     swing_vs90       mid   34  24.0  0.9005  0.0098  0.4091
+10    swing_vs90        hi   34  25.0  1.2976 -0.0139 -0.3210
+11    swing_vs90  spearman  102   NaN  0.1346  0.1774     NaN
+12     dist_hi20        lo   40  24.0 -0.1721  0.0366  1.7985
+13     dist_hi20       mid   40  28.0 -0.0649  0.0013  0.0749
+14     dist_hi20        hi   41  35.0 -0.0191 -0.0601 -1.6208
+15     dist_hi20  spearman  121   NaN -0.3068  0.0006     NaN
+16  dist_hi20_sc        lo   40  27.0 -5.6442  0.0261  1.2770
+17  dist_hi20_sc       mid   40  31.0 -3.0874  0.0043  0.2770
+18  dist_hi20_sc        hi   41  32.0 -1.0418 -0.0527 -1.4270
+19  dist_hi20_sc  spearman  121   NaN -0.1886  0.0383     NaN
+
+## within-coin spearman
+swing_rk_rho       0.2780
+swing_rk_p         0.0020
+dist_rk_rho       -0.2027
+dist_rk_p          0.0258
+corr_swing_dist   -0.6232
+
+## ols xs ~ swing_z + dist_z
+             beta       t
+const     -0.0078 -0.5887
+swing      0.0112  0.7001
+dist_hi20 -0.0344 -2.1413
+
+## swing20 median split by year
+        mean         count      
+hi     False   True  False True 
+ts                              
+2016 -0.0329  0.1983    22     1
+2019  0.0671  0.0126     1    18
+2020 -0.0864 -0.0145    26    23
+2021  0.0560  0.0664    12    18
+
+## swing20 median split by coin
+           mean         count      
+hi        False   True  False True 
+coin                               
+ADAUSD   0.0816  0.0866   5.0   4.0
+ATOMUSD     NaN -0.1029   NaN   1.0
+BTCUSD  -0.0208  0.0236  42.0  12.0
+DOGEUSD     NaN  0.0851   NaN   1.0
+TRXUSD  -0.0244  0.0468   3.0   5.0
+XMRUSD  -0.0769  0.0123   5.0  15.0
+XRPUSD  -0.2532  0.0333   5.0   9.0
+ZECUSD  -0.0430 -0.0033   1.0  13.0
+
+## dist_hi20 median split by year
+        mean         count      
+hi     False   True  False True 
+ts                              
+2016 -0.0103 -0.0235     1    22
+2019  0.0250 -0.0113    14     5
+2020  0.0091 -0.0990    21    28
+2021  0.0564  0.0915    25     5
+
+## dist_hi20 median split by coin
+           mean         count      
+hi        False   True  False True 
+coin                               
+ADAUSD   0.0838     NaN   9.0   NaN
+ATOMUSD -0.1029     NaN   1.0   NaN
+BTCUSD   0.0238 -0.0209  12.0  42.0
+DOGEUSD  0.0851     NaN   1.0   NaN
+TRXUSD   0.0104  0.0492   6.0   2.0
+XMRUSD   0.0026 -0.0290  12.0   8.0
+XRPUSD   0.0371 -0.4581  11.0   3.0
+ZECUSD   0.0463 -0.1005   9.0   5.0
+
+## dist_hi20 spearman outside rising calm
+rho     -0.0483
+n      733.0000

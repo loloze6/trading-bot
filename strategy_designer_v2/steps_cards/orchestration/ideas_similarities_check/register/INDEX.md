@@ -467,6 +467,7 @@ An idea's latest record counts once.
 | 016-05_up-even-volume-continuation.g1_evening-utc-hour-drift.d2_four-hour-volatile-evening-rise_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:46:19 |
 | 017-05_settlement-move-reverses-after.d1_volatile-settlement-move-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:56:38 |
 | 017-05_settlement-move-reverses-after.d2_volatile-two-hour-overreaction-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T01:06:34 |
+| 101-02.g1.b1_deep-slip-more-coins_1d | confirmed | v8_risingcalmshort_run | 1d | 12 | b08979216 | 2026-12-16T05:27:29 |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | confirmed | validation_run | 1d | 15 | 0e3ee75cd | 2026-11-15T14:20:04 |
 | 002-03_price-cross-above-long-sma.g1_calm-regime-daily-move-continuation_1d | confirmed | validation_run | 1d | 6 | 346a5cef9 | 2026-11-15T17:01:58 |
 | 003-01_thin-volume-rise-reverses.g1_sharp-rises-carry-on_1d | confirmed | volume_run | 1d | 6 | a999f385f | 2026-11-18T01:56:47 |
