@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of 5-bar excess return on forecast (day-clustered)",
+    "value": 0.9392196533609894,
+    "statistic": {
+      "name": "day-clustered t of OLS slope",
+      "value": 0.9392196533609894
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; at least 100 independent cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent grid cases with a positive forecast in rising calm": 284,
+    "days the cases fall on": 162
+  },
+  "decided_by": "t = 0.94 lies between -2 and 2 on 284 cases: inconclusive rule. No effect (common/verdicts.md): t in the idea's direction +0.939 (below 1), 162 cases (30 needed).",
+  "reading": "Independent cases = rising-calm grid bars (positions 0,5,10,... of each window) with forecast > 0 and a 5-bar forward return inside the window; excess = return minus the coin's mean grid 5-bar return over all its windows; 'cases of one day pooled' read as OLS slope of excess on forecast with standard errors clustered by UTC day (CR1 correction); the plan's 'fewer than 100 cases' is reported as not observable. Slope = 0.00140824 per forecast point.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1474,
+    "in_regime": 1474,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.939 (below 1), 162 cases (30 needed)",
+    "t_in_idea_direction": 0.9392196533609894,
+    "cases": 162
+  }
+}
