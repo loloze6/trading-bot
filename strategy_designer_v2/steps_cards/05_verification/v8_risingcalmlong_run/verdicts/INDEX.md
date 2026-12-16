@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: confirmed (fit: exact) [main: 0.00233883; OLS slope t 2.07854; independent grid cases with a forecast above 0 385]
+107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation_1d: inconclusive (fit: exact) [main: 0.0037524; OLS slope t 1.52524; independent cases 172]
 107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: no effect (fit: adapted) [main: 0.000639282; slope t (day-clustered OLS) 0.636329; grid cases 345]
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: mismatch: the test does not match its plan (agreement 0.747072, regime 1) (fit: adapted)
 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise_1d: no effect (fit: adapted) [main: -0.00646514; OLS slope t -0.737678; grid cases in the regime 135, grid cases in the regime with forecast above 0 125]

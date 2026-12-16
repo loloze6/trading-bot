@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: 2 ideas (2 explorations)
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: not run: entry condition not met (step 5: mismatch; step 6: profitable enough)
 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise_1d: 2 ideas (2 explorations)

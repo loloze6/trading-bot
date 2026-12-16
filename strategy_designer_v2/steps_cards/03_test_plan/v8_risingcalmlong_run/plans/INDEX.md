@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
+107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]

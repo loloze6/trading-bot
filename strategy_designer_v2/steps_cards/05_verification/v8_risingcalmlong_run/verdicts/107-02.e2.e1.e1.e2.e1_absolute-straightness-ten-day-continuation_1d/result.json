@@ -1,0 +1,39 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of excess 10-bar return on forecast",
+    "value": 0.003752400567895291,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.5252386097796025
+    },
+    "threshold": "confirm if t >= 2 (with top-third mean excess > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of top third of cases by forecast",
+    "value": 0.03345529268014746,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 172
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0, 10, 20, ... of each window) with a non-zero forecast and a close 10 bars later in the same window; the coin's mean 10-bar return is taken on that same grid over all its windows; the slope's t is the ordinary least-squares t (intercept included); the top third is the first ceil(n/3) cases sorted by forecast descending (stable order for ties); the plan's 'fewer than 30 cases' rule is reported as not observable per the workflow; active bars in a window's first 10 rows are left out of the situation agreement.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1827,
+    "in_regime": 1827,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.525 (not below 1), 172 cases (30 needed)",
+    "t_in_idea_direction": 1.5252386097796025,
+    "cases": 172
+  }
+}

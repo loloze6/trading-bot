@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: profitable enough [Sharpe 2.46; Sharpe minus holding's Sharpe 0.6389; Calmar 6.634]
+107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation_1d: profitable enough [Sharpe 2.228; Sharpe minus holding's Sharpe 0.4077; Calmar 4.247]
 107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: profitable enough [Sharpe 2.297; Sharpe minus holding's Sharpe 0.4764; Calmar 6.449]
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: profitable enough [Sharpe 1.682; Sharpe minus holding's Sharpe 0.548; Calmar 2.07]
 107-02.e2.e2.e1.e2_quiet-unstretched-calm-rise_1d: profitable enough [Sharpe 2.057; Sharpe minus holding's Sharpe 0.4066; Calmar 3.069]
