@@ -22,6 +22,7 @@ import coin_traits as K  # noqa: E402
 
 LIVE = D.ROOT / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 SIDE = {True: "long", False: "short"}
+LEVELS = ("loss source, on which coins", "how it arises", "decision part")    # the levels' names (2026-12-16)
 MOVE = {"fell hard": "falls hard", "fell": "falls", "rose": "rises", "rose hard": "rises hard", "flat": "is flat"}
 
 
@@ -165,7 +166,7 @@ def build(x, elements):
 def markdown(chain, info):
     L = [f"# Why, {info['portfolio']} (explore half, {info['days']} days, {len(info['coins'])} coins)", "", "## The chain", ""]
     for k, lv in enumerate(chain, 1):
-        L += [f"{k}. **{lv['why']}** Because **{lv['claim']}**.", f"   Counts: {lv['counts']}."]
+        L += [f"{k}. *{LEVELS[k - 1] if k <= len(LEVELS) else ''}* **{lv['why']}** Because **{lv['claim']}**.", f"   Counts: {lv['counts']}."]
         if lv.get("stop"):
             L.append(f"   Stop: {lv['stop']}.")
     L.append("")

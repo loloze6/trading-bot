@@ -16,8 +16,8 @@ it named, by half) and the need reads it; the need no longer recomputes anything
 need's and the direction's outputs are identical before and after the move.
 
 ## 3. Output
-`need/<campaign>_run/need.json`, `need.md`: the sentence, the metric (total, by kind of part, by fall, by strategy),
-the checks, the why's explanation kept beside (`explained by`); `validation.json` when the check of rule 5 is run.
+`need/<campaign>_run/need.json`, `need.md`: the sentence, the metric (total, by kind of part, by fall, by strategy, by
+coin group), the checks, the why's explanation kept beside (`explained by`).
 
 ## 4. The rule (standard: how the metric is chosen, for every chain)
 1. **The unit and the cases of the why's level 1.** The metric is the loss carried by the term level 1 named (the
@@ -29,23 +29,22 @@ the checks, the why's explanation kept beside (`explained by`); `validation.json
    the finds held a little less before market falls, the gap said "reduces", and they lost up to 14.6 % in a fall).
 3. **Every split adds up** to the metric (by kind of part, by fall, by strategy); nothing filtered.
 4. **Checked as the why:** each half, on its own five deepest falls.
-5. **Validated before use** (`helper/validate.py`): on known cases (strategies whose effect on the portfolio is
-   known), the strategies the metric says reduce the cause must help more often than the others, |t| >= 2 (two
-   proportions: the workflow's "tells apart"); the metric it replaces is read on the same cases.
-6. A why that stopped without a position term (costs, a hypothesis stop) gives no need, with its reason.
+5. A why that stopped without a position term (costs, a hypothesis stop) gives no need, with its reason.
 
 ## 5. Why this rule and not a metric searched for
 The why measured the cause in points (level 1); only that quantity, on the cases that set the objective, can show the
-cause is reduced. The rule fixes where the metric comes from; the data only check it (rule 5), they do not choose it.
+cause is reduced. The rule fixes where the metric comes from; the data only proved it once (section 7), they do not
+choose it. **The validation is not a step control** (the operator, 2026-12-16): it was run once as the rule's proof
+(`../../runs/reasoning_e2e/validate_need_metric.py`), not at every chain.
 
 ## 6. Logic
-`helper/need.py`: `term_points`, `falls`, `measure`, `build`, `markdown`, `run`. `helper/validate.py`: `own_days`,
-`metric_new`, `metric_old`, `two_proportions`, `table`. Tests: `../how/helper/test_need_how_box_theme.py`.
+`helper/need.py`: `build` (reads the why's `the loss in the worst falls`), `markdown`, `run`. Tests:
+`../how/helper/test_need_how_box_theme.py`, `../direction/helper/test_direction.py`.
 
 ## 7. First run and unit test (2026-12-16, v8, the night's records)
 **The need:** the side loses **73.0 points** over the 194 days of v8's five deepest falls of 2016-2021 (signals -45.5,
 holding periods -27.7, trade gate +0.1); by fall -12.4 to -17.4; by strategy, 018-05.b1 -17.0 and 001-01 -13.8 first.
-**Validation** (`v8_run/validation.json`; the known cases: the 137 paying register books not held in v8, each judged
+**The rule's proof, run once** (`v8_run/validation.json`; the known cases: the 137 paying register books not held in v8, each judged
 added to v8 on 2016-2021, `runs/reasoning_e2e/d1_*.jsonl`):
 | Metric | Says "reduces" | Of which help | Otherwise help | t | Passes |
 |---|---|---|---|---|---|

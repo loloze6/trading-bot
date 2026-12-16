@@ -108,6 +108,13 @@ Proof: the need's and the direction's outputs on v8 are identical before and aft
    held by signals, which keep 69 % of it, and 49 % by holding periods, which keep 82 % of it. Stop: config elements.
 The same chain on v14, v21, v24 (`runs/WHY_STEP_NIGHT_RUN.md`).
 
+## The levels' names (2026-12-16, the operator: "Agree")
+| Level | Name | What it measures |
+|---|---|---|
+| 1 | **loss source**, then **on which coins** | which part of the result carries the loss (the side held, the coins chosen against the market, the costs), then on which coins it sits (fixed characteristics) |
+| 2 | **how it arises** | for a position source: the exposure before the costly moves against the opposite ones (does the decision step aside?); for the costs (not built yet, topic 75): the trading volume |
+| 3 | **decision part** | which part of the decision carries it: the signal, the holding period, the trade gate |
+
 ## The "on which coins" level (2026-12-16, the operator: "Side and currency are complementary (it could be a loss on long against coins that are xxx and yyy)"; for the operator's review)
 Inside level 1, after the loss source: does the position's loss in the costly moves sit more on coins with certain
 characteristics? (`helper/coin_traits.py`.)

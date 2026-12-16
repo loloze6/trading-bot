@@ -1,7 +1,7 @@
-"""validate: the need's standard check before a metric is used (card: ../card.md, rule 5; the operator's review of
-2026-12-16, point 6). Code only, no model call.
+"""validate_need_metric: the one-time proof of the need's rule (2026-12-16; the operator: a proof of the rule, not a
+control run at every chain). Kept with the run that made it (`../REASONING_E2E_NIGHT_RUN.md`).
 
-  VENV reasoning/need/helper/validate.py --frame FRAME.pkl --effects EFFECTS.jsonl [...] --out OUT.json
+  VENV runs/reasoning_e2e/validate_need_metric.py --frame FRAME.pkl --effects EFFECTS.jsonl [...] --out OUT.json
 
 **Does the metric move the same way as what it stands for, on known cases?** The known cases: strategies whose
 effect on the portfolio is known (EFFECTS: one JSON line per strategy, `key` and `helps`, e.g. the judge's verdicts).
@@ -19,11 +19,9 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STEPS = HERE.parents[2]
-sys.path.insert(0, str(HERE))
+STEPS = HERE.parents[1]
 sys.path.insert(0, str(STEPS / "reasoning" / "why" / "helper"))
 import chain as C  # noqa: E402
-import need as N  # noqa: E402
 
 END = pd.Timestamp("2021-12-31")
 
@@ -85,7 +83,7 @@ def main(argv=None):
     x = pd.read_pickle(a.frame)
     market = x.drop_duplicates("day").set_index("day").market
     bands = pd.Series(C.groups(x, "market").values, index=x.day.values).groupby(level=0).first()
-    fall_days = list(N.falls(x))
+    fall_days = list(C.fall_labels(x))
     rows = json.load(open(STEPS / "orchestration/ideas_similarities_check/register/books.json"))
     reg = {r["key"]: r for r in rows}
     out, missing = [], []

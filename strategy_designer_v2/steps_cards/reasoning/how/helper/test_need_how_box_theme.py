@@ -60,7 +60,8 @@ def test_a_why_without_a_position_term_gives_no_need():
 
 
 def test_the_validation_passes_a_metric_that_separates_and_fails_one_that_does_not():
-    import validate as V
+    sys.path.insert(0, str(R.parent / "runs" / "reasoning_e2e"))
+    import validate_need_metric as V
     rows = [{"helps": h, "m": m} for h, m in [(True, 1)] * 8 + [(False, 1)] * 2 + [(True, -1)] * 2 + [(False, -1)] * 30]
     assert V.table(rows, lambda r: r["m"] > 0, "m")["passes"]
     assert not V.table(rows, lambda r: True, "everything says reduces")["passes"]
