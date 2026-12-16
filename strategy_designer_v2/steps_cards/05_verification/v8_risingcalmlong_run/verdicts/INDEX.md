@@ -1,5 +1,6 @@
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: inconclusive (fit: exact) [main: 0.00199863; t of forecast coefficient, day-clustered errors 1.37595; independent grid cases 335, distinct days 180]
 133-01.e1_up-day-volume-intensity-tilt_1d: confirmed (fit: adapted) [main: 0.00368658; OLS slope t 2.33824; grid cases in the regime 301, coins 12, grid cases with forecast above 0 167, grid cases with forecast 0 134]
+133-01.e2.e1.e1_young-calm-uptrend-continues_1d: no effect (fit: adapted) [main: 0.000156921; OLS slope t 0.047349; independent grid cells with forecast above 0 158, younger group cells (youth >= 0.4) 59, older group cells (youth < 0.4) 99]
 133-01.e2.e1_quietest-coins-rise-most_1d: no effect (fit: adapted) [main: -0.00285832; OLS slope t -0.461913; grid cases in the regime 135, cases with a forecast above 0 112]
 133-01.e2_up-volume-share-ten-days_1d: inconclusive (fit: exact) [main: 0.0111098; slope t, SE clustered by day 1.81475; independent in-regime grid cases 301, distinct days 132]
 133-01_up-day-volume-share-rise_1d: inconclusive (fit: adapted) [main: 0.00096129; OLS slope t 1.32989; grid bars in the regime 616, grid bars in the regime with forecast above 0 370]

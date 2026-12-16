@@ -21,25 +21,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.e2.e2_up-volume-excess-over-up-days | 133-03.e2_extreme-up-volume-shift-rise | plan | inconclusive (+1.38) | profitable enough | - | 7.b: 133-03.e2.e2.b1_up-volume-excess-more-coins; 7.e: 133-03.e2.e2.e1_twenty-day-volume-lean | 0.99 | 13.1 |
 | 133-02.e2.e3_heavy-down-day-absorbed | 133-02.e2_volume-lean-three-day-drift | plan | no effect (+0.43) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 133-02.e2.e3.c1_up-day-volume-share-leads, 133-02.e2.e3.c2_heavy-up-day-continues | 0.71 | 12.4 |
 | 107-03.e1.e3.e1_swing-counted-calm-climb | 107-03.e1.e3_very-smooth-climbers-lead | plan | inconclusive (+1.38) | profitable enough | - | 7.b: 107-03.e1.e3.e1.b1_swing-counted-climb-more-coins; 7.e: 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb | 1.16 | 13.3 |
-| 133-01.e2.e1.e1_young-calm-uptrend-continues | 133-01.e2.e1_quietest-coins-rise-most | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 133-03.e2.e1.e1_unusual-up-volume-share-short-lift | 133-03.e2.e1_up-volume-share-ten-day-rise | plan | confirmed (+2.42) | profitable enough | - | - | 0.26 | 33.9 |
+| 133-01.e2.e1.e1_young-calm-uptrend-continues | 133-01.e2.e1_quietest-coins-rise-most | plan | no effect (+0.05) | profitable enough | - | 7.c: 133-01.e2.e1.e1.c1_up-day-volume-excess-short-horizon, 133-01.e2.e1.e1.c2_up-day-volume-lean-continues, 133-01.e2.e1.e1.c3_five-day-volume-lean-three-days; 7.e: no ideas: The book earns the coin's drift in rising calm (F1), carried by a few 2020 days (F2, F3), and its only timing is the swing-scaled recent-rise continuation the map already holds (F6). Neither the uptrend's age (F4) nor the brief's volume lean once price is known (F5) leaves an effect worth a new test. | 2.76 | 15.0 |
+| 133-03.e2.e2.e1_twenty-day-volume-lean | 133-03.e2.e2_up-volume-excess-over-up-days | missing-components | - | - | - | - | 0.10 | 0.5 |
 
 ## Consumption
-19 ideas, 16.82 USD, 337.9 minutes in all.
+20 ideas, 19.59 USD, 353.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.15 | 8.3 |
-| step4_backtest | 0.00 | 184.0 |
-| step5_verdict | 3.38 | 10.1 |
+| step3_plan | 4.58 | 9.4 |
+| step4_backtest | 0.00 | 195.3 |
+| step5_verdict | 3.58 | 10.8 |
 | step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 2.01 | 4.7 |
+| step7_7.c | 2.56 | 5.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 3.02 | 6.5 |
-| step7_7.e | 5.26 | 12.6 |
+| step7_7.e | 5.85 | 13.7 |
 | common_record | 0.00 | 91.7 |
 | similarity_check | 0.00 | 0.5 |
 | portfolio_update | 0.00 | 17.9 |

@@ -341,3 +341,4 @@ night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountC
 night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}
 live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d | CloseOffMidRangePercentComponent | built: CloseFromMidRangeInMeanRangesComponent {"base": "percent"}
 v8_risingcalmlong_run | 133-03_up-volume-share-shift-rise_1d | UpDayVolumeShareChange | built: UpDayVolumeShareComponent {"base": "window", "base_period": 20, "form": "change", "period": 10}
+v8_risingcalmlong_run | 133-01.e2.e1.e1_young-calm-uptrend-continues_1d | RisingCalmYouthComponent | built: BelowAverageAgitatedAgeComponent {"form": "youth", "lookback_period": 365, "max_bars": 365, "min_age": 14, "offset": 20, "period": 200, "swing_side": "at_or_under", "trend_side": "above", "vol_period": 90}

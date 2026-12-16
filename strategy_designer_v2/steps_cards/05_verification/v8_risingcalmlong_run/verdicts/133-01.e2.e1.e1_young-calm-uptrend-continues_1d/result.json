@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of excess 10-day return on forecast (forecast > 0 grid cells)",
+    "value": 0.00015692050272756648,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 0.04734904495806457
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting difference > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-day return, youth >= 0.4 minus youth < 0.4 (Welch t); Welch t = 1.552",
+    "value": 0.04109868533901323,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cells with forecast above 0": 158,
+    "younger group cells (youth >= 0.4)": 59,
+    "older group cells (youth < 0.4)": 99
+  },
+  "decided_by": "Inconclusive rule: the slope's |t| is below 2. No effect (common/verdicts.md): t in the idea's direction +0.047 (below 1), 59 cases (30 needed).",
+  "reading": "Situation bars are those whose recorded youth reading (last_history_value) is above 0, on the long side; cells are bars at positions 0, 10, 20, ... of each window with a full 10 bars ahead in the window; the holding mean is the coin's mean 10-day return over all such cells of all its windows; the younger group is youth >= 0.4 (age up to 35 days past entry, weeks 2 to 5) and the older youth < 0.4; with no active bar the situation check passes vacuously.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1641,
+    "in_regime": 1641,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.047 (below 1), 59 cases (30 needed)",
+    "t_in_idea_direction": 0.04734904495806457,
+    "cases": 59
+  }
+}

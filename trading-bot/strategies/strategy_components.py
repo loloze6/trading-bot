@@ -12113,50 +12113,79 @@ class LargestScaledRiseInWindowComponent(SubStrategyComponent):
 
 class BelowAverageAgitatedAgeComponent(SubStrategyComponent):
     """
-    How long the coin has been both below its moving average and agitated:
+    Joint age of a side of the SMA and a side of the swing's median, on every bar.
 
-        trend(i) = close[i] < mean(close[i-period+1 .. i])                          (bar i included)
-        r[j]     = (close[j] - close[j-1]) / close[j]
-        s[i]     = std (ddof 1) of r[i-vol_period+1 .. i]
-        agit(i)  = (number of k in i-lookback_period .. i with s[k] <= s[i]) / (lookback_period + 1) > 0.5
-        n_trend  = consecutive bars i ending at t (bar t included) with trend(i), capped at max_bars
-        n_agit   = consecutive bars i ending at t with agit(i), capped at max_bars
-        raw_value = min(n_trend, n_agit) - offset   when n_trend > 0 and n_agit > 0
-                  = 0                               otherwise
+        n_trend = the number of consecutive bars i ending at t (bar t included) with
+                  close[i] < mean(close[i-period+1 .. i])   (trend_side "below", default)
+                  close[i] > mean(close[i-period+1 .. i])   (trend_side "above")
+                  capped at max_bars. A tie close = SMA is on neither side.
+        r[j] = (close[j] - close[j-1]) / close[j]
+        s[i] = std (ddof 1) of r[i-vol_period+1 .. i]
+        up[i] = (share of s[i-lookback_period] .. s[i] at or under s[i]) > 0.5
+        n_swing = the number of consecutive bars i ending at t with
+                  up[i]       (swing_side "above", default)
+                  not up[i]   (swing_side "at_or_under": the swing at or under its median)
+                  capped at max_bars.
+        In the stretch (n_trend >= 1 and n_swing >= 1), age = min(n_trend, n_swing) - offset:
+            form "age" (default): raw_value = age
+            form "youth":         raw_value = 0 if age < min_age
+                                  else 1 / (1 + (age - min_age) / min_age)
+        Outside the stretch: raw_value = 0.
 
-    The swing and its median test are those of VolatilityMedianAgeComponent.
-    Range: 0 outside the stretch. Inside it, integers from 1 - offset to max_bars - offset. The size grows by one
-    with each further bar in the stretch. It jumps at entry and at exit, so it is a regime measure.
+    The defaults (trend_side "below", swing_side "above", form "age") are the original output, unchanged.
+    Range: "age": 0 outside; 1 - offset .. max_bars - offset inside (integers). "youth": 0 to 1, never
+    negative: 1 at age = min_age, shrinking smoothly as the stretch ages, 0 before min_age and outside.
     Warm-up: max(period + max_bars - 1, vol_period + lookback_period + max_bars) rows, bar t included.
-    NaN: a NaN close among those rows, or a close not above 0 there (never on real bars), gives NaN.
+    NaN: a NaN close among those rows gives NaN, and so does a close not above 0 there.
 
-    WHY THIS CANNOT LEAK: it reads only the `close` column of the last (warm-up) rows of data, ending at bar t,
-    the last row. Every state of bar i uses closes up to bar i <= t.
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last (warm-up) rows of data, ending at
+    bar t, the last row; every SMA, return, swing and rank at bar i uses closes up to bar i <= t.
     """
 
-    def __init__(self, name="BelowAverageAgitatedAge", weight=1.0, parameters=None):
+    def __init__(self, name="Below average agitated age", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = int(self.parameters.get("period", 200))
-        self.vol_period = int(self.parameters.get("vol_period", 90))
-        self.lookback_period = int(self.parameters.get("lookback_period", 365))
-        self.max_bars = int(self.parameters.get("max_bars", 365))
-        off = self.parameters.get("offset", 0)
-        try:
-            off = float(off)
-        except (TypeError, ValueError):
-            raise ValueError(f"BelowAverageAgitatedAgeComponent: offset must be a number, got {off!r}")
-        if not np.isfinite(off):
-            raise ValueError(f"BelowAverageAgitatedAgeComponent: offset must be finite, got {off!r}")
-        self.offset = off
+        p = self.parameters
+        self.period = int(p.get("period", 200))
         if self.period < 2:
             raise ValueError(f"BelowAverageAgitatedAgeComponent: period must be >= 2, got {self.period}")
+        self.vol_period = int(p.get("vol_period", 90))
         if self.vol_period < 2:
             raise ValueError(f"BelowAverageAgitatedAgeComponent: vol_period must be >= 2, got {self.vol_period}")
+        self.lookback_period = int(p.get("lookback_period", 365))
         if self.lookback_period < 1:
             raise ValueError(
                 f"BelowAverageAgitatedAgeComponent: lookback_period must be >= 1, got {self.lookback_period}")
+        self.max_bars = int(p.get("max_bars", 365))
         if self.max_bars < 1:
             raise ValueError(f"BelowAverageAgitatedAgeComponent: max_bars must be >= 1, got {self.max_bars}")
+        off = p.get("offset", 0)
+        try:
+            off_f = float(off)
+        except (TypeError, ValueError):
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: offset must be a finite number, got {off!r}")
+        if isinstance(off, bool) or not np.isfinite(off_f):
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: offset must be a finite number, got {off!r}")
+        self.offset = off_f
+        self.trend_side = p.get("trend_side", "below")
+        if self.trend_side not in ("below", "above"):
+            raise ValueError(
+                f"BelowAverageAgitatedAgeComponent: trend_side must be 'below' or 'above', got {self.trend_side!r}")
+        self.swing_side = p.get("swing_side", "above")
+        if self.swing_side not in ("above", "at_or_under"):
+            raise ValueError(
+                "BelowAverageAgitatedAgeComponent: swing_side must be 'above' or 'at_or_under', "
+                f"got {self.swing_side!r}")
+        self.form = p.get("form", "age")
+        if self.form not in ("age", "youth"):
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: form must be 'age' or 'youth', got {self.form!r}")
+        ma = p.get("min_age", 14)
+        try:
+            ma_f = float(ma)
+        except (TypeError, ValueError):
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: min_age must be a finite number > 0, got {ma!r}")
+        if isinstance(ma, bool) or not np.isfinite(ma_f) or not ma_f > 0:
+            raise ValueError(f"BelowAverageAgitatedAgeComponent: min_age must be a finite number > 0, got {ma!r}")
+        self.min_age = ma_f
         self._raw_value = 0.0
 
     def update(self, data):
@@ -12165,43 +12194,56 @@ class BelowAverageAgitatedAgeComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        m = self.get_required_periods()
-        close = data["close"].astype(float).to_numpy()[-m:]
-        if np.isnan(close).any() or not (close > 0).all():
+        W = self.get_required_periods()
+        c = data["close"].astype(float).to_numpy()[-W:]
+        self.confidence = 1.0
+        if np.isnan(c).any() or (c <= 0).any():
             self._raw_value = float("nan")
-            self.confidence = 1.0
             return
-        t = m - 1
-        r = np.full(m, np.nan)
-        r[1:] = (close[1:] - close[:-1]) / close[1:]
-        first_s = t - self.max_bars + 1 - self.lookback_period
-        s = np.full(m, np.nan)
-        for i in range(first_s, m):
-            s[i] = float(np.std(r[i - self.vol_period + 1:i + 1], ddof=1))
+        t = W - 1
+        P, vp, L, mb = self.period, self.vol_period, self.lookback_period, self.max_bars
 
         n_trend = 0
-        for k in range(self.max_bars):
+        for k in range(mb):
             i = t - k
-            sma = float(np.mean(close[i - self.period + 1:i + 1]))
-            if close[i] < sma:
+            sma = float(np.mean(c[i - P + 1:i + 1]))
+            ok = (c[i] > sma) if self.trend_side == "above" else (c[i] < sma)
+            if ok:
                 n_trend += 1
             else:
                 break
-        n_agit = 0
-        for k in range(self.max_bars):
+
+        r = np.full(W, np.nan)
+        r[1:] = (c[1:] - c[:-1]) / c[1:]
+        s = np.full(W, np.nan)
+        first = t - mb + 1 - L
+        for i in range(first, W):
+            s[i] = float(np.std(r[i - vp + 1:i + 1], ddof=1))
+        n_swing = 0
+        for k in range(mb):
             i = t - k
-            w = s[i - self.lookback_period:i + 1]
-            share = float(np.sum(w <= s[i])) / len(w)
-            if share > 0.5:
-                n_agit += 1
+            win = s[i - L:i + 1]
+            up = (np.count_nonzero(win <= s[i]) / (L + 1)) > 0.5
+            ok = up if self.swing_side == "above" else (not up)
+            if ok:
+                n_swing += 1
             else:
                 break
-        if n_trend > 0 and n_agit > 0:
-            self._raw_value = float(min(n_trend, n_agit) - self.offset)
+
+        if n_trend >= 1 and n_swing >= 1:
+            age = float(min(n_trend, n_swing)) - self.offset
+            if self.form == "age":
+                value = age
+            elif age < self.min_age:
+                value = 0.0
+            else:
+                value = 1.0 / (1.0 + (age - self.min_age) / self.min_age)
         else:
-            self._raw_value = 0.0
-        self.confidence = 1.0
-        self.debug_info = {"n_trend": n_trend, "n_agit": n_agit, "offset": self.offset}
+            age = None
+            value = 0.0
+        self._raw_value = float(value)
+        self.debug_info = {"n_trend": n_trend, "n_swing": n_swing, "age": age,
+                           "trend_side": self.trend_side, "swing_side": self.swing_side, "form": self.form}
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
