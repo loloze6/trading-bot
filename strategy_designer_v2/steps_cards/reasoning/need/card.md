@@ -10,7 +10,10 @@ steps are generating the best metrics")**, unit-tested on the night's data (sect
 reduced, its target (smaller), and its split by the parts the why stopped on. It says nothing of how.
 
 ## 2. Input
-`why/<campaign>_run/chain.json` and the why's frame (`why/helper/decisions.py`, or a frame already read).
+`why/<campaign>_run/chain.json` only. Since 2026-12-16 (the operator: "harmonize") the why computes the loss in the
+worst falls once (`why/helper/chain.py`, `worst_falls_loss`: total, by kind of part, by fall, by strategy, by the coins
+it named, by half) and the need reads it; the need no longer recomputes anything. Proof: on v8 (`v8coins_run`) the
+need's and the direction's outputs are identical before and after the move.
 
 ## 3. Output
 `need/<campaign>_run/need.json`, `need.md`: the sentence, the metric (total, by kind of part, by fall, by strategy),

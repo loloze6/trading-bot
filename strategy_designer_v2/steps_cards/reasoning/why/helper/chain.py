@@ -244,3 +244,37 @@ def exposure_by_strategy(x, costly, opposite, by="market"):
             row["parts"][p[2:] if p.startswith("c:") else p] = ep
         out.append(row)
     return sorted(out, key=lambda r: -abs(r["share of the exposure before the costly moves"] or 0))
+
+
+# The loss in the worst falls (2026-12-16: computed once here, read by the need; before, the need recomputed it)
+KINDS = {"signals": "signal", "holding periods": "hold", "the trade gate": "gate"}
+
+
+def term_points(d, col="pos", term="side"):
+    """The level-1 term carried by a column of the position (`pos`, or one part: signal, hold, gate), in points:
+    the side held = position x the market's move; the coins chosen = position x the coin's move against the market."""
+    move = d.market if term == "side" else d.move - d.market
+    return 100 * float((d.scale * d[col] * move).sum())
+
+
+def fall_labels(x):
+    """The portfolio's worst falls (the falls that set the size, the why's rule 8), labelled: {day: 'fall k'}."""
+    import compare
+    return compare.falls_of(x.groupby("day").value.sum().sort_index())
+
+
+def worst_falls_loss(x, term="side", lab=None):
+    """The level-1 term's points on the days of the worst falls, split by kind of part, by strategy and by fall (each
+    split adds up to the total). `lab`: the worst falls' days (default: the frame's own; a subset of coins is read on
+    the whole portfolio's falls)."""
+    lab = fall_labels(x) if lab is None else lab
+    d = x[x.day.isin(list(lab))].assign(fall=lambda t: t.day.map(lab))
+    by_fall = []
+    for f, g in sorted(d.groupby("fall"), key=lambda kv: int(kv[0].split()[1])):
+        by_fall.append({"fall": f, "from": str(g.day.min().date()), "to": str(g.day.max().date()), "days": int(g.day.nunique()),
+                        "points": round(term_points(g, "pos", term), 1), "portfolio points": round(100 * float(g.value.sum()), 1)})
+    return {"points": round(term_points(d, "pos", term), 1), "days": int(d.day.nunique()),
+            "by kind": {k: round(term_points(d, c, term), 1) for k, c in KINDS.items()},
+            "by strategy": sorted(({"strategy": s, "points": round(term_points(g, "pos", term), 1)} for s, g in d.groupby("short")),
+                                  key=lambda r: r["points"]),
+            "by fall": by_fall}

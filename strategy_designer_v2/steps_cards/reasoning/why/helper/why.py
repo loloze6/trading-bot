@@ -103,6 +103,20 @@ def build(x, elements):
     x = K.with_groups(x if "follow" in x else K.with_traits(x))
     table, found, kept_ = K.robust(x, C.groups(x, by).isin(costly), fdays, [(a, b) for _, a, b in C.HALVES])
     coins_level = {"every characteristic": table, "tells apart": found, "named (holds in the falls and each half)": kept_}
+    # the loss in the worst falls, the need's metric (one computation; the need reads it): level 1's term on the days
+    # of the portfolio's five deepest falls, by kind, by fall, by strategy, on each coin group named, in each half
+    tkey = "side" if term == "side" else "relative"
+    lab = C.fall_labels(x)
+    wfl = C.worst_falls_loss(x, tkey, lab)
+    wfl["by coin group"] = [{"coins": K.phrase(f), "characteristic": f["characteristic"], "group": f["group"], "column": f["column"],
+                             **{k: v for k, v in C.worst_falls_loss(x[K.in_group(x, f)], tkey, lab).items() if k in ("points", "by kind")}}
+                            for f in kept_]
+    for g in wfl["by coin group"]:
+        g["share of the total"] = round(g["points"] / wfl["points"], 2) if wfl["points"] else None
+    wfl["by half, its own five deepest falls"] = {}
+    for n, a, b in C.HALVES:
+        h = C.worst_falls_loss(x[(x.day >= a) & (x.day <= b)], tkey)
+        wfl["by half, its own five deepest falls"][n] = {"points": h["points"], "days": h["days"]}
     if kept_:
         f0 = kept_[0]
         ph = [K.phrase(f) for f in kept_]
@@ -140,13 +154,15 @@ def build(x, elements):
     chain = [
         {"why": q1, "claim": claim1, "counts": counts1, "term": term, "groups": by,
          "measures": {"losing days": terms_l, "the falls that set the size": terms_f, "by what happened": l1,
-                      "by what happened, in the falls that set the size": f1, "on which coins": coins_level}},
+                      "by what happened, in the falls that set the size": f1, "on which coins": coins_level,
+                      "the loss in the worst falls": wfl}},
         {"why": why_of(claim1), "claim": claim2, "counts": counts2,
          "measures": {"exposure": tot, "every strategy": C.level2(x, costly, opposite, by, "opposite")}},
         {"why": why_of(claim2), "claim": claim3, "counts": counts3,
          "measures": {"exposure by kind": ek, "by half": halves, "in the falls that set the size": falls,
                       "every strategy": strategies, "loss by kind": C.loss_by_kind(x, costly, by),
-                      "loss by part": C.parts_of_loss(x, costly, by)},
+                      "loss by part": C.parts_of_loss(x, costly, by),
+                      "loss by kind in the worst falls": (wfl["by coin group"][0]["by kind"] if wfl["by coin group"] else wfl["by kind"])},
          "stop": "names elements of the config: the signals (components) and the holding periods"},
     ]
     return chain
