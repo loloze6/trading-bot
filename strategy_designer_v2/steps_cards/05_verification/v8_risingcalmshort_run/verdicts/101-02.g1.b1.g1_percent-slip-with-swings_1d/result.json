@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "day-clustered t of the slope of excess 10-bar forward return on |forecast|",
+    "value": -1.0169024238306705,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": -1.0169024238306705
+    },
+    "threshold": "confirm if t <= -2 and top-third mean excess < 0; reject if t >= +2; else inconclusive",
+    "slope": -0.0018064198663389943
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of the top third by |forecast|",
+    "value": -0.010018945367691209,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 235,
+    "distinct days": 116
+  },
+  "decided_by": "The slope's t lies between -2 and +2 (inconclusive rule).",
+  "reading": "Situation checked as close below its 20-bar closing high (raw component value non-zero, prices as fallback) on the short side; the coin's mean 10-bar return is taken over the non-overlapping grid of all its windows; 'same day pooled' is read as standard errors clustered by UTC day (CR1 factor G/(G-1)); the top third is the ceil(n/3) cases with the largest |forecast|; fewer than the plan's minimum counts gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2479,
+    "in_regime": 2479,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.017 (not below 1), 235 cases (30 needed)",
+    "t_in_idea_direction": 1.0169024238306705,
+    "cases": 235
+  }
+}

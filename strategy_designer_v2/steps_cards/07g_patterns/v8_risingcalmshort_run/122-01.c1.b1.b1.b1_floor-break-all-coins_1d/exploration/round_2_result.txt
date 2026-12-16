@@ -1,0 +1,54 @@
+## rc events short unusual
+        event   h  short_unusual  t_short   n  days  share_fall
+0       low20   5         0.0172   0.4921   8     7      0.6250
+1       low20  10         0.0319   0.9035   7     6      0.7143
+2       low20  20         0.1522   1.2808   5     5      0.8000
+3       low10   5         0.0031   0.2108  24    21      0.5000
+4       low10  10         0.0140   0.4555  20    17      0.5000
+5       low10  20         0.0615   0.8463  16    14      0.5625
+6     bigdown   5         0.0217   0.9140  14    12      0.5714
+7     bigdown  10         0.0494   1.5401  12    10      0.7500
+8     bigdown  20         0.1172   2.1081  11     9      0.7273
+9   heavydown   5        -0.0274  -1.1984  56    45      0.5000
+10  heavydown  10        -0.0289  -0.7765  38    33      0.4474
+11  heavydown  20        -0.0121  -0.1795  28    22      0.5357
+12   upthrust   5        -0.0760  -1.5197  23    22      0.3043
+13   upthrust  10        -0.0721  -1.1343  19    18      0.3684
+14   upthrust  20        -0.1005  -1.0222  14    13      0.5000
+
+## grading
+       event         feat   h  spearman_with_short   n
+0    bigdown          r1s   5                0.525  14
+1    bigdown          r1s  10                0.273  12
+2  heavydown         volr   5                0.248  56
+3  heavydown         volr  10                0.193  38
+4   upthrust  uprev_depth   5                0.083  23
+5   upthrust  uprev_depth  10                0.154  19
+6  heavydown          r1s   5               -0.166  56
+7  heavydown          r1s  10               -0.048  38
+
+## rc grid5 low r1s q1 by year
+        mean  count
+year               
+2016 -0.0261      3
+2019 -0.0827      6
+2020  0.0078     15
+2021 -0.0022     11
+
+## rc grid5 high r1s q5 by year
+        mean  count
+year               
+2016  0.0240      9
+2019  0.0414      6
+2020  0.0878     14
+2021  0.0712      5
+
+## trades by forecast half
+        mean  count  median
+ef                         
+False -0.102     26  -2.348
+
+## trades overall
+mean         -0.102
+n            26.000
+share_win     0.346

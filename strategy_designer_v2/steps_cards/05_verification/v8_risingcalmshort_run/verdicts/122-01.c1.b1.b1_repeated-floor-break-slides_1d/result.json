@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move per short bet over 20 bars (signed for the short)",
+    "value": 0.043829509611565426,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.7802116814652915
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and larger-minus-smaller difference > 0; reject: t <= -2 or difference Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-size half minus smaller-size half mean unusual move",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 41,
+    "distinct days": 34
+  },
+  "decided_by": "Inconclusive: the main t is between -2 and 2 and no reject rule is met.",
+  "reading": "Floor recomputed per window from the prior 20 lows (bars with fewer than 20 prior bars in the window are left out of the agreement); a case is the first short bet in each 20-bar grid cell with a full 20-bar return in its window; the day t sums deviations from the mean per day with a D/(D-1) correction; the larger-size half is cases with |forecast| strictly above the median, the smaller half the rest; minimum counts not reached give 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 68,
+    "in_regime": 68,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.780 (not below 1), 41 cases (30 needed)",
+    "t_in_idea_direction": 1.7802116814652915,
+    "cases": 41
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side excess 20-bar return (return minus coin's 20-bar drift, signed short)",
+    "value": 0.056963056857076116,
+    "statistic": {
+      "name": "t of weighted mean, cases summed per day",
+      "value": 1.6965490537743309
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and bounce > 0); reject: < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 2-bar return after cases minus coin's normal 2-bar drift (bounce) > 0",
+    "value": 0.00742504752446854,
+    "passed": true
+  },
+  "counts": {
+    "cases": 28,
+    "distinct days": 25
+  },
+  "decided_by": "The t lies between -2 and 2 (or sign and t disagree), which the plan calls inconclusive.",
+  "reading": "Situation computed from prices as close below the minimum low of the 20 prior bars of the same window, active bars lacking 20 prior bars in their window are left out of the agreement; cases are bets (a rise of the short forecast of at least 2 points from its lowest level since the last bet, from 0 after a flat) on break bars with regime_trend 'rising' and regime_agitation 'calm', the first per 20-bar grid cell from each window's first row, with 20 bars ahead in the window; normal drifts are each coin's mean non-overlapping 20- and 2-bar returns over all its windows; the weighted t sums each day's weighted deviations; the bounce is the unweighted mean 2-bar excess return, unsigned.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 68,
+    "in_regime": 68,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.697 (not below 1), 28 cases (30 needed)",
+    "t_in_idea_direction": 1.6965490537743309,
+    "cases": 28
+  }
+}

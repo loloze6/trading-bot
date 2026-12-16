@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short unusual 20-bar move of the cases",
+    "value": 0.043829509611565426,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.7802116814652915
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting difference > 0; reject: t <= -2 or supporting Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half minus smaller half, short unusual move (Welch t n/a)",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 41,
+    "distinct days": 34
+  },
+  "decided_by": "Neither the confirm nor the reject rule is met, so the result is inconclusive.",
+  "reading": "Situation computed from prices as close < min(low) of the prior 20 bars inside the window, with active bars in a window's first 20 rows (no full prior 20 bars recorded) left out of the agreement; a case is the first short bet per 20-bar grid cell of each window (forecast falling at least 2 points below its least-negative level since the last bet, reset at 0), entered at that bar's close and dropped if 20 bars do not follow in the window; the drift is the coin's mean non-overlapping 20-bar return over all its windows; the day-pooled t uses a G/(G-1) cluster correction; the larger half is the cases with |forecast| strictly above the median.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 68,
+    "in_regime": 68,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.780 (not below 1), 41 cases (30 needed)",
+    "t_in_idea_direction": 1.7802116814652915,
+    "cases": 41
+  }
+}

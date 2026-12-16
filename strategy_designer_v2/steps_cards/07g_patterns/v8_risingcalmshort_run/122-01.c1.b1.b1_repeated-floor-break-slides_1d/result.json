@@ -1,0 +1,37 @@
+{
+  "line": "7.g",
+  "backtest": "122-01.c1.b1.b1_repeated-floor-break-slides_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4282589,
+  "findings": {
+    "F1": "In rising calm coin-bars, the one-day log return scaled by its 20-day volatility predicts the short's unusual move. The largest falls (lowest quintile) give +1.18 % over 5 days, against \u22126.03 % for the largest rises (Welch t 2.03, 171 independent cases). The OLS slope is \u22120.028 per unit (t \u22123.42). At 10 days the slope is \u22120.041 (t \u22122.67, 84 cases, quintiles +4.50 % against \u22128.43 %).",
+    "F2": "The F1 pattern holds window by window. The low half beats the high half in 7 of 8 windows at 5 days and in 7 of 7 at 10 days. At 10 days it also holds in 5 of 6 coins with both halves (BTC +4.4 %, XMR +6.7 %, XRP +29 %, ZEC +28 %, ADA +2.8 %, TRX \u22126.8 %).",
+    "F3": "Distance below the 20-day high, scaled by volatility, sorts the same way. Coins far under their high fall more and coins at their high rise: +2.72 % against \u22125.27 % over 5 days (t 2.58, Spearman p 0.004, slope t \u22123.12, 171 cases), and +11.1 % against \u221216.7 % over 20 days. This is the short leg of nearness-to-high in a calm rise, which the map already holds (034-01, 034-01.b1, 035-01.b1, 058-03.b1.d2.e1, 058-02.b1.b2.b1.b2.b1 on both sides), so it is not a discovery.",
+    "F4": "The tested floor break is thin in the explore half: only 11 break bars in rising calm, falling only in w11, w13 and w18. Their short unusual move is +6.2 % over 10 days and +15.2 % over 20 days, against \u22120.85 % on non-break grid bars. The depth of the break (Spearman 0.06) and distance from the high (\u22120.05) do not grade it, so the on-theme effect can be neither confirmed nor graded here.",
+    "F5": "Over all rising calm bars, the short's unusual move is negative: \u22120.32 %, \u22120.67 % and \u22122.01 % over 5, 10 and 20 days. A calm rise keeps outrunning the coins' average drift, so an ungraded short in this regime loses. This matches the book's Sharpe of \u22120.35 and its \u22126.70 bps a day in a position.",
+    "F6": "The other angles gave nothing that stands out once about 27 feature and horizon pairs are counted. These were the 5- and 20-day returns, range width, close location, the 20-to-90-day volatility ratio and weekday. The exception is volume at 20 days (Spearman \u22120.37, p 0.017, 41 cases), which does not repeat at 5 or 10 days."
+  },
+  "ideas": [
+    {
+      "idea": "In a rising, calm market, the larger a coin's one-day fall measured against its usual daily swing over the past 20 days, the more the coin falls over the next 10 days.",
+      "consequence": "In a calm uptrend a short is opened after an unusually large down day and sized by how large that day was against the coin's recent swings, instead of waiting for the 20-day floor to break.",
+      "name": "calm rise sharp day fade",
+      "from": "F1, F2, F5",
+      "side": "short",
+      "regime": "rising calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "122-01.c1.b1.b1.g1_calm-rise-sharp-day-fade"
+  ],
+  "no_ideas": null
+}

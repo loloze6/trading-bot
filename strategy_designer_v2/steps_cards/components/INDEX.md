@@ -343,3 +343,4 @@ live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1
 v8_risingcalmshort_run | 133-03_shift-to-down-volume-fall_1d | DownDayVolumeShareShift | built: DownDayVolumeShareComponent {"period": 5, "prior_period": 20}
 v8_risingcalmshort_run | 129-02_calm-uptrend-repeated-thin-up-days_1d | ThinVolumeUpDayCount | built: ThinVolumeUpDayCountComponent {"base_period": 30, "window": 5}
 v8_risingcalmshort_run | 130-02_aged-calm-uptrend-gives-back_1d | AboveAverageCalmAgeComponent | built: BelowAverageAgitatedAgeComponent {"lookback_period": 365, "max_bars": 365, "offset": 0, "period": 200, "swing_side": "calm", "trend_side": "above", "vol_period": 90}
+v8_risingcalmshort_run | 101-02.g1.b1.g1_percent-slip-with-swings_1d | DepthBelowHighTimesVolatilityComponent | built: DepthBelowHighTimesVolatilityComponent {"period": 20, "vol_period": 30}

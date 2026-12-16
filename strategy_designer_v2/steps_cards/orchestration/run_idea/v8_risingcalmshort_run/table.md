@@ -28,23 +28,27 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01_large-daily-move-falls | - | untestable | - | - | - | - | 0.08 | 0.3 |
 | 134-02_wide-daily-range-falls | - | untestable | - | - | - | - | 0.07 | 0.3 |
 | 134-03_wide-swing-dip-carries-further | - | plan | no effect (+0.42) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.c: 134-03.c1_scaled-dip-falls-over-two-weeks, 134-03.c2_wide-swing-dip-two-weeks; 7.g: 134-03.g1_calm-uptrend-wide-swing-fades, 134-03.g2_wide-swing-slipped-coin-falls | 1.27 | 14.2 |
-| 101-02.g1.b1.g1_percent-slip-with-swings | 101-02.g1.b1_deep-slip-more-coins | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 122-01.c1_floor-break-slides-slowly | 122-01_floor-break-after-long-quiet | plan | inconclusive (+1.21) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 122-01.c1.b1_floor-break-all-coins; 7.g: no ideas: The one pattern that stands out (F1, F2) is the short leg of "distance below the recent high" in rising calm, which the regime map already holds in that cell (034-01.b1 nearness to high 10 days, 035-01.b1, 058-02.b1.b2.b1.b2.b1 calm rising range position, all "both"). The floor break itself carries no graded effect (F3), and the other angles are either long-side (F6) or do not stand out from the 14 features × 3 horizons, the weekdays and the windows examined (F4, F5). | 1.20 | 14.3 |
+| 122-01.c1.b1_floor-break-all-coins | 122-01.c1_floor-break-slides-slowly | plan | inconclusive (+1.70) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 122-01.c1.b1.b1_repeated-floor-break-slides, 122-01.c1.b1.b2_wide-range-floor-break-month; 7.g: no ideas: The only pattern that stands out in rising calm (F1) is the continuation near the recent high that the map's rising calm long and both-side books already hold. Its short side (F2) cannot be told from chance and is unstable across windows and coins (F3). The floor break itself and every other angle I looked at (F4–F6) shows no short effect beyond noise, so no short idea in rising calm is supported. | 1.18 | 14.0 |
+| 101-02.g1.b1.g1_percent-slip-with-swings | 101-02.g1.b1_deep-slip-more-coins | plan | inconclusive (-1.02) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 101-02.g1.b1.g1.b1_slip-with-swings-20-days, 101-02.g1.b1.g1.b2_percent-slip-20-days | 1.98 | 12.5 |
+| 122-01.c1.b1.b1_repeated-floor-break-slides | 122-01.c1.b1_floor-break-all-coins | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 122-01.c1.b1.b1.b1_floor-break-all-coins; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.05 | 13.5 |
+| 122-01.c1.b1.b2_wide-range-floor-break-month | 122-01.c1.b1_floor-break-all-coins | missing-components | - | - | - | - | 0.16 | 0.9 |
+| 122-01.c1.b1.b1.b1_floor-break-all-coins | 122-01.c1.b1.b1_repeated-floor-break-slides | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | - | 7.b: 122-01.c1.b1.b1.b1.b1_recent-floor-break-slides, 122-01.c1.b1.b1.b1.b2_deep-floor-break-slides; 7.g: no ideas: Across the floor breaks, sharp falls, heavy-volume down days, failed new highs, volatility, range position and weekday in rising calm bars, no short-side pattern stands out from chance (the best is t 2.1 on 11 cases out of about 30 angles), and the one graded pattern that does stand out is a long-side continuation, outside this research's short side and already well held on the regime map's rising calm long cell. | 1.48 | 14.7 |
 
 ## Consumption
-26 ideas, 27.35 USD, 282.7 minutes in all.
+30 ideas, 33.11 USD, 337.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 6.32 | 11.1 |
-| step4_backtest | 0.00 | 216.9 |
-| step5_verdict | 4.41 | 14.0 |
-| step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 7.44 | 17.4 |
-| step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 3.27 | 8.0 |
-| step7_7.d | 0.00 | 0.2 |
-| step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.91 | 13.3 |
+| step3_plan | 8.34 | 15.3 |
+| step4_backtest | 0.00 | 257.9 |
+| step5_verdict | 5.23 | 16.7 |
+| step6_check | 0.00 | 0.9 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 8.73 | 20.6 |
+| step7_7.a | 0.00 | 0.3 |
+| step7_7.b | 4.90 | 11.7 |
+| step7_7.d | 0.00 | 0.3 |
+| step7_7.e | 0.00 | 0.3 |
+| step7_7.c | 5.91 | 13.4 |
 | similarity_check | 0.00 | 0.1 |
