@@ -375,3 +375,21 @@ alone, so never a portfolio candidate**: the case the operator's design was made
 reversals (+17.2 / +2.9; +1.4 to +3.3 / +22.5 to +24.7), 005-02.g1 volatile-day reversal (paying, +7.0 / +8.0), the
 031-01.g1 wide-day low-close rebounds (+1.7 to +3.8 / +16.7 to +20.7, three of them paying), 017-01.g2 (+4.4 / +7.3),
 070-01 (short, paying, +1.2 / +1.9). Of the 20, 12 are confirmed but not paying alone: step 6 kept them out.
+
+### The premise test: do the strategies that reduce the cause make v8 stronger? (2026-12-16 evening)
+`runs/reasoning_e2e/premise_test.py` (results `premise_test.jsonl`): each of the 18 distinct register books the judge
+says reduce the cause (in and outside the window), and 4 controls that do not, added to the live v8 alone, in the
+existing judge's frame (the return at the accepted fall, each portfolio sized again); two ways of adding: today's rule 5
+weights, and the marginal addition (weight 0.02 and 0.05 on top, the held strategies unchanged: the review's point 7);
+on all years and on 2016-2021 (non-final coins). Points a year against v8's 44.5 % (all years):
+| | Marginal 0.02, all years: helps | Marginal 0.02, 2016-2021: helps |
+|---|---|---|
+| **reduce the cause (18)** | **15** (2 at 0.00, 1 at -0.01) | **14** (4 hurt: 005-02.g1 -5.0, the three 011-01.b2.b1 Sunday reversals -1.4 to -2.3) |
+| **controls (4)** | 1 (024-04, +0.24) | 1 (036-01, absent in the falls, +0.30) |
+The best (all years / 2016-2021, rule 5 then marginal 0.05): 031-01.g1 family (+4.2 to +5.1 / +0.8 to +4.1; marginal +2.2
+to +2.7), 022-04.b1 (+4.1 / +3.1; marginal +2.2 / +3.2), 011-01.b2.b2 (+3.8 / +7.4; +2.2 / +4.4), 031-02.g1.b2 (+2.9 /
+-1.6; +1.6 / +0.2). None reaches +5 points a year alone in both spans; 031-01.g1.d2 +5.10 on all years with rule 5.
+**Reading:** reducing the cause mostly makes the portfolio stronger at the margin, as the premise says; it is not
+enough alone: 005-02.g1 reduces the cause (+7.0) but costs more the rest of the time (-24.8 with rule 5 on 2016-2021),
+the trade-off portfolio creation weighs (topic 74). **The weight flips the sign** in 6 of 22 cases between rule 5 and the
+marginal addition (all near zero but 017-01.g2, -1.18 against +0.10): the review's point 7 confirmed.
