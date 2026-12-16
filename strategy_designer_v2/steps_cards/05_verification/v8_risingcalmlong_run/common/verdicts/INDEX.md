@@ -5,3 +5,4 @@
 133-02.e2.e1_volume-lean-ten-day-drift_1d: confirmed (fit: adapted) [main: 0.00266306; OLS slope t 2.33; in-regime grid cases 482, in-regime grid cases with forecast above 0 265]
 133-02.e2.e2_volume-backed-rise-continues_1d: confirmed (fit: exact) [main: 0.00161745; OLS slope t 2.52732; non-overlapping in-regime cases 979, cases with both components recorded (supporting check) 979]
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: confirmed (fit: exact) [main: 0.00100676; OLS slope t, clustered by day 2.04405; grid points with forecast > 0 inside the regime 727, grid points inside the regime 1641, days the grid points fall on 573]
+133-03.e2.e2.e1.e2_lean-versus-usual-ten-days_1d: confirmed (fit: adapted) [main: 0.00378817; slope t (day-clustered) 2.62997; in-regime grid bars 482, grid bars with forecast above 0 249, days of the in-regime grid bars 167]

@@ -159,6 +159,7 @@
 | 133-02.e2.e1_volume-lean-ten-day-drift_1d | v8_risingcalmlong_run | 1d | 133-01.e1_up-day-volume-intensity-tilt_1d (1d) | 1.00 | same period | +0.0000 % (25.43) | 0.10 |
 | 133-02.e2.e2_volume-backed-rise-continues_1d | v8_risingcalmlong_run | 1d | 133-01.e1_up-day-volume-intensity-tilt_1d (1d) | 0.80 | same period | -0.0021 % (-0.34) | 0.09 |
 | 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d | v8_risingcalmlong_run | 1d | 133-02.e2.e2_volume-backed-rise-continues_1d (1d) | 0.75 | same period | +0.0045 % (0.75) | 0.07 |
+| 133-03.e2.e2.e1.e2_lean-versus-usual-ten-days_1d | v8_risingcalmlong_run | 1d | 133-02.e1_volume-lean-next-day-drift_1d (1d) | 0.78 | same period | +0.0118 % (2.14) | 0.10 |
 
 ## Confirmed books whose book does not pay, the least explained by the paying books first
 (real ideas that are not yet a profit; the least explained are the variations the research has found)

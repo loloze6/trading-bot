@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-removed 10-bar return on forecast (in-regime grid bars)",
+    "value": 0.0037881690894999444,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 2.629969186049542
+    },
+    "threshold": "confirm: t >= 2 with supporting mean > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 10-bar return on grid bars with forecast > 0",
+    "value": 0.024009466821134168,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid bars": 482,
+    "grid bars with forecast above 0": 249,
+    "days of the in-regime grid bars": 167
+  },
+  "decided_by": "Confirm rule: the slope's t is 2 or more and the supporting check's mean is above 0.",
+  "reading": "In-regime = regime_trend 'rising' and regime_agitation 'calm' on the grid bar; grid = positions 0,10,20,... per window with a full 10-bar forward return; coin drift = mean of its grid 10-bar returns over all its windows; 'cases of the same day summed into one' read as pooled OLS slope with its standard error from per-day summed scores (day-clustered, CR1); the plan's 'fewer cases -> inconclusive' is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2347,
+    "in_regime": 2347,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

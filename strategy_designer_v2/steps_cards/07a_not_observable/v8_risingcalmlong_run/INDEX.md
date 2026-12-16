@@ -25,6 +25,7 @@
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-03.e2.e1.e2_volume-weighted-up-day-lean_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+133-03.e2.e2.e1.e2_lean-versus-usual-ten-days_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 133-03.e2.e2.e1_twenty-day-volume-lean_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 133-03.e2.e2_up-volume-excess-over-up-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-03.e2_extreme-up-volume-shift-rise_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)

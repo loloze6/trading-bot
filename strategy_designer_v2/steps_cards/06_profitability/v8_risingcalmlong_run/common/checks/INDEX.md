@@ -5,3 +5,4 @@
 133-02.e2.e1_volume-lean-ten-day-drift_1d: profitable enough [Sharpe 2.035; Sharpe minus holding's Sharpe 0.6096; Calmar 3.44]
 133-02.e2.e2_volume-backed-rise-continues_1d: profitable enough [Sharpe 2.135; Sharpe minus holding's Sharpe 0.7091; Calmar 3.801]
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: profitable enough [Sharpe 1.856; Sharpe minus holding's Sharpe 0.4298; Calmar 2.758]
+133-03.e2.e2.e1.e2_lean-versus-usual-ten-days_1d: profitable enough [Sharpe 1.894; Sharpe minus holding's Sharpe 0.468; Calmar 3.088]
