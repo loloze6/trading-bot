@@ -101,3 +101,35 @@ research workflow: a topic card for the operator), or cannot be measured (a hypo
 3. Why "its strategies keep 75 % of their long exposure before the market falls"? Because of that exposure, 52 % is
    held by signals, which keep 69 % of it, and 49 % by holding periods, which keep 82 % of it. Stop: config elements.
 The same chain on v14, v21, v24 (`runs/WHY_STEP_NIGHT_RUN.md`).
+
+## The "on which coins" level (2026-12-16, the operator: "Side and currency are complementary (it could be a loss on long against coins that are xxx and yyy)"; for the operator's review)
+Inside level 1, after the loss source: does the position's loss in the costly moves sit more on coins with certain
+characteristics? (`helper/coin_traits.py`.)
+- **A fixed list, decided before any result,** each read at the previous close from the coin's own daily bars: its
+  usual swing (30 days), whether its moves continue or reverse (60 days), its traded volume (30 days), its time since
+  listing, how closely it follows the market (60 days), its market type (the regime contract's daily state).
+- **Fixed groups:** above or below the median of the frame's coin-days (fixed once on the whole frame); the market type
+  by its names. Each characteristic splits the position's points (side held and coins chosen together) into parts that
+  add up.
+- **The test: the loss per unit of risk** (the coin's move against its usual move, on the side held), group against
+  the others, Welch's t. Per unit of risk, not of exposure: the bot sizes by volatility, so a loss per unit of exposure
+  is always larger on volatile coins (arithmetic, not a finding).
+- **Named in the claim** when it tells apart (t at most -2) in the costly moves, in the falls that set the size and in
+  each half (rules 8, 9); every characteristic's split stays in the output (nothing filtered). The next levels read
+  the first named group (rule 6: the cases of the claim they explain).
+- It replaces the box step: the market type is one of the characteristics.
+
+**First run, v8, against the side-only chain** (`v8coins_run/` against `v8_run/`, the same records):
+| Level | Side only (`v8_run`) | With "on which coins" (`v8coins_run`) |
+|---|---|---|
+| 1 | long when the market falls hard or falls (side -334.2 points) | the same, **mostly on coins moving on their own** (-204.4 of the position's -298.6 points with 52 % of the exposure; -1.28 usual moves per unit of risk against -0.63, t -14.0), **coins in rising agitated markets** (-75.8 with 17 %; -1.54, t -10.5) **and more volatile coins** (-155.1 with 31 %; -1.16, t -9.1) |
+| 2 | keeps 75 % of its long exposure before falls (t -4.2) | on coins moving on their own: keeps 77 % (t -3.3) |
+| 3 | signals 52 % of the exposure, keep 69 %; holding periods 49 %, keep 82 % | signals 60 %, keep 78 %; holding periods 42 %, keep 78 %; loss in those moves: signals -115.4, holding periods -90.4 |
+What it adds: the loss is concentrated, per unit of risk, on coins that move on their own (twice the loss of coins
+following the market), in rising agitated markets (the night's box chose rising calm by points; per unit of risk,
+rising agitated loses more, -1.54 against -1.19, and rising calm does not hold in 2016-2018), and on volatile coins.
+On those coins the timing is no worse (77 % against 75 %): they lose more because they fall harder when the market
+falls, and there the signals step aside less (78 % against 69 %).
+Not known yet: the characteristics overlap (61 % of the coin-days moving on their own are also volatile, against 51 %
+for all; 31 % are in rising agitated markets, against 20 %); why coins moving on their own fall harder is measured, not
+explained.

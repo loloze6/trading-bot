@@ -18,6 +18,7 @@ STEP = HERE.parent
 sys.path.insert(0, str(HERE))
 import decisions as D  # noqa: E402
 import chain as C  # noqa: E402
+import coin_traits as K  # noqa: E402
 
 LIVE = D.ROOT / "trading-bot" / "portfolios" / "v8_24coins" / "portfolio.json"
 SIDE = {True: "long", False: "short"}
@@ -88,9 +89,7 @@ def build(x, elements):
     l1, f1 = C.level1(x, by=by), C.level1(x, fdays, by=by)
     costly, opposite = l1["costly"], l1["opposite"]
     cdays = sum(r["days"] for r in l1["by_market"] if r["market"] in costly)
-    ek = C.exposure_by_kind(x, costly, opposite, by)
-    tot = ek["total"]
-    held = SIDE[tot["before the costly moves"] > 0]
+    held = SIDE[C.exposure_by_kind(x, costly, opposite, by)["total"]["before the costly moves"] > 0]
     what = {"market": "the market", "relative": "its coins against the market"}[by]
     moves = " or ".join(MOVE[b] for b in costly)
     term_c = sum(r[term] for r in l1["by_market"] if r["market"] in costly)
@@ -98,6 +97,23 @@ def build(x, elements):
     counts1 = (f"the {term} loses {-term_c:.1f} points on those {cdays} days "
                f"({'the same' if terms_f[term] < 0 else 'not the same'} in the falls that set the size: {term} {terms_f[term]:+.1f}); "
                + counts0)
+    # on which coins (2026-12-16, the operator: side and coins are complementary): the position's loss in those moves
+    # split by fixed coin characteristics; a characteristic is named when it tells apart there, in the falls that set
+    # the size and in each half (rules 8, 9); the next levels then read those coins (rule 6: the cases of the claim)
+    x = K.with_groups(x if "follow" in x else K.with_traits(x))
+    table, found, kept_ = K.robust(x, C.groups(x, by).isin(costly), fdays, [(a, b) for _, a, b in C.HALVES])
+    coins_level = {"every characteristic": table, "tells apart": found, "named (holds in the falls and each half)": kept_}
+    if kept_:
+        f0 = kept_[0]
+        ph = [K.phrase(f) for f in kept_]
+        claim1 += ", mostly on " + (", ".join(ph[:-1]) + " and " + ph[-1] if len(ph) > 1 else ph[0])
+        counts1 += ("; on which coins: " + "; ".join(
+            f"{K.phrase(f)} carry {f['points']:+.1f} points with {f['share of the exposure']:.0%} of the exposure, "
+            f"losing {f['loss per unit of risk']:+.2f} usual moves per unit of risk against the others (t {f['t']})" for f in kept_)
+            + f"; the next levels read {K.phrase(f0)}")
+        x = x[K.in_group(x, f0)]
+    ek = C.exposure_by_kind(x, costly, opposite, by)
+    tot = ek["total"]
     keep = tot["kept"]
     claim2 = f"its strategies keep {pct(keep)} of their {held} exposure before {what} {moves}"
     counts2 = (f"net exposure {tot['before the costly moves']:.3f} per day before those moves against "
@@ -124,7 +140,7 @@ def build(x, elements):
     chain = [
         {"why": q1, "claim": claim1, "counts": counts1, "term": term, "groups": by,
          "measures": {"losing days": terms_l, "the falls that set the size": terms_f, "by what happened": l1,
-                      "by what happened, in the falls that set the size": f1}},
+                      "by what happened, in the falls that set the size": f1, "on which coins": coins_level}},
         {"why": why_of(claim1), "claim": claim2, "counts": counts2,
          "measures": {"exposure": tot, "every strategy": C.level2(x, costly, opposite, by, "opposite")}},
         {"why": why_of(claim2), "claim": claim3, "counts": counts3,
@@ -150,6 +166,14 @@ def markdown(chain, info):
     L += [f"| {r['market']} | {r['days']} | {r['points']:+.2f} | {r['side']:+.2f} | {r['coins chosen']:+.2f} | {r['costs and within-day']:+.2f} | {r['net exposure per day']} |"
           for r in chain[0]["measures"]["by what happened"]["by_market"]]
     ek = chain[2]["measures"]["exposure by kind"]
+    oc = chain[0]["measures"].get("on which coins") if chain else None
+    if oc:
+        L += ["", "## On which coins: the position's points in the costly moves, by coin characteristic (each splits the total)", "",
+              "| Characteristic | Group | Points | Share of the exposure | Loss per unit of risk | t |", "|---|---|---|---|---|---|"]
+        for c, rows in oc["every characteristic"].items():
+            L += [f"| {c} | {r['group']} | {r['points']:+.1f} | {r['share of the exposure']} | {r.get('loss per unit of risk')} | {r['t']} |" for r in rows]
+        L += ["", "Named (tells apart here, in the falls that set the size and in each half): "
+              + (", ".join(f"{f['characteristic']}: {f['group']} (t {f['t']})" for f in oc["named (holds in the falls and each half)"]) or "none")]
     L += ["", "## Levels 2 and 3: the exposure before the costly moves, by kind", "",
           "| | Before the costly moves | Before the opposite moves | Kept | t | Share |", "|---|---|---|---|---|---|"]
     L += [f"| {k} | {v['before the costly moves']} | {v['before the opposite moves']} | {v['kept']} | {v['t']} | "

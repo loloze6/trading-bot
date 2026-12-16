@@ -150,3 +150,27 @@ def test_components_add_up_to_the_signal_when_the_forecast_is_capped(tmp_path):
         bars.to_csv(fh, index=False)
     r = D.daily("000-02_toy_1d", ["AAA"], root=tmp_path).iloc[0]
     assert abs(r["c:x"] - 1.125) < 1e-12 and abs(r["c:y"] - 0.375) < 1e-12 and abs(r["c:x"] + r["c:y"] - r.signal) < 1e-12
+
+
+def test_the_coin_level_names_the_coins_that_carry_the_loss():
+    """Coin AAA falls twice as far as the others when the market falls, and its 'follow' characteristic is low:
+    the level names 'coins moving on their own'; every characteristic's split adds up to the position's points."""
+    import coin_traits as K
+    x = toy(n_days=600, seed=3)
+    fall = x.market < -0.01
+    a = (x.coin == "AAA") & fall
+    x.loc[a, "move"] = 2 * x.loc[a, "move"]
+    usual = x.drop_duplicates(["day", "coin"]).assign(m=lambda t: t.move.abs()).groupby("coin").m.median()
+    x["move_vs_usual"] = x.move / x.coin.map(usual)
+    for col in ("swing", "continuation", "volume", "age"):
+        x[col] = np.random.default_rng(1).normal(size=len(x))
+    x["follow"] = x.coin.map({"AAA": 0.1, "BBB": 0.6, "CCC": 0.9})
+    x["box_regime"] = "rising calm"
+    x = K.with_groups(x)
+    cases = C.groups(x, "market").isin(["fell hard", "fell"])
+    table, found = K.level(x, cases)
+    total = 100 * float((x.scale * x.pos * x.move)[cases].sum())
+    for rows in table.values():
+        assert abs(sum(r["points"] for r in rows) - total) < 0.5
+    assert found and found[0]["characteristic"] == "how closely it follows the market"
+    assert K.phrase(found[0]) == "coins moving on their own"
