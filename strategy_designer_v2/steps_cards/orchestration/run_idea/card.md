@@ -184,3 +184,6 @@ Status: met on the fixed input (`validation/reading.md`), for the operator's rev
 
 ## What this function does not do
 It does not choose ideas, loop, change a step, or judge a result.
+
+## The judge (2026-12-16, the operator: "launch the judge on every run of the research workflow independently from step 5 or 6 results")
+In a run that serves a need (`orchestration/loop/<run>/need.json`), right after the chart files, every backtested idea, whatever steps 5 and 6 say: `reasoning/check/helper/check.py --campaign C --chart <the record's daily file> --out orchestration/run_idea/<run>/judge/<rid>.json` (code only). The answer is in the idea's row (column "Judge"): reduces the cause or not, in the window and outside. A run without a need: "not judged: the run serves no need".

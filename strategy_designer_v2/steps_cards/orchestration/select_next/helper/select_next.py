@@ -7,7 +7,8 @@ line in 07x_<line>/<run>/<backtest>/ideas/), not yet tested in the run (no plan 
 or a missing-components refusal the components step has unblocked: components/card.md), not duplicates (same Idea text
 and same data as an idea tested or listed before them).
 
-Order (operator, 2026-11-17 and 2026-11-22), three groups, each ranked by its priority:
+Order (operator, 2026-11-17 and 2026-11-22), three groups, each ranked by its priority (and, in a run that serves a
+need, the follow-ups of an idea the judge says reduces the cause right after group 1: the operator, 2026-12-16):
   1. a brief's own ideas (generation 0), by score: every idea of a theory is tested once before the workflow goes deep;
      but not the ideas of a brief written from a discovery (its brief's `discovery:` field, topic 50): they are ranked
      as follow-ups of the idea the discovery was found in, from the discovery's line and generation, and their own
@@ -37,6 +38,8 @@ sys.path.insert(0, str(STEPS / "common"))
 from lib import header_fields, idea_code  # noqa: E402  (shared helpers, common/lib.py)
 sys.path.insert(0, str(STEPS / "components" / "helper"))
 import wishes  # noqa: E402  (the components step: which refusals are unblocked)
+sys.path.insert(0, str(STEPS / "reasoning" / "check" / "helper"))
+import in_run  # noqa: E402  (the judge inside a run: reasoning/check/card.md)
 
 SEG = re.compile(r"\.([a-g])(\d+)(?=[._])")          # one analysis in an id: .<line letter><number>, then _ or .
 BRIEF_IDEA = re.compile(r"^(\d{3})-(\d{2})_")          # an idea created from a brief: NNN-KK_
@@ -198,6 +201,7 @@ def tested_in(run, root=STEPS):
 def rank(run, root=STEPS, exclude=()):
     """The run's ideas: candidates ranked by score, then the others (tested, duplicate, unreadable, excluded)."""
     recs, tested = records(root), tested_in(run, root)
+    need = in_run.run_need(run, root)
     evidence, briefed = parent_evidence(root), briefed_discoveries(run, root)
     seen, rows = {}, []
     files = written_in(run, root)
@@ -234,6 +238,10 @@ def rank(run, root=STEPS, exclude=()):
             row["difference"] = round(d, 4) if d is not None else None
             w = d if d is not None else 0.5
             row["group"], row["priority"] = (2 if w > 0.5 else 3), round(row["score"] * w, 4)
+            # in a run that serves a need (reasoning/check/card.md; the operator, 2026-12-16): the follow-ups of an
+            # idea the judge says reduces the cause come right after the brief's own ideas, by the same priority
+            if need and created_from and in_run.reduces(run, created_from, root):
+                row["group"], row["parent reduces the cause"] = 1.5, True
         if iid in seen.values() and iid in tested:
             continue                                       # the same file found twice (a copy in the run)
         if iid in tested:

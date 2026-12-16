@@ -352,3 +352,16 @@ On v8 (`check/v8coins_run/check.md`), per unit of weight:
 | 047-01.b1 (v14's addition) | -0.1 (held 10 days) | 0.0 | **+21.9** | no (in the window it was almost absent) |
 None of the long run's eight finds reduces the cause, in the window or outside it. (The finds hold nothing on coins in
 rising agitated markets: they act only in rising calm markets.)
+
+### The judge inside every research run (2026-12-16 evening; the operator: "launch the judge on every run of the research workflow independently from step 5 or 6 results")
+Built: a run started with `run_brief --need CAMPAIGN` serves that need (`orchestration/loop/<run>/need.json`); `run_idea`
+judges every backtested idea right after its chart files, whatever steps 5 and 6 say (`orchestration/run_idea/<run>/
+judge/<rid>.json`, column "Judge" of the run's table); line 7.d is told when the idea reduces the cause (a repair keeps
+the reduction) and the other lines are not (the operator: "some of the step 7 do not care about judge verdict");
+select_next puts the follow-ups of an idea that reduces the cause right after the brief's own ideas. A run without a
+need: nothing judged (no need's metric), nothing else changes. Tests: `reasoning/check/helper/test_in_run.py`; the
+suites of the steps touched pass.
+**Unit test on the night's long run** (its 30 backtested ideas with a daily file on its branch, judged on their own
+research records: `check/v8coins_run/longrun_research_records.md`): **none reduces the cause**, -8.3 to -111.2 per unit
+of weight in the window, -4.2 to -31.2 outside. The run would have followed the same ideas: no follow-up would have
+moved up. (On the research coins the values differ from the common records', e.g. 133-01.e1 -33.1 against -23.9.)

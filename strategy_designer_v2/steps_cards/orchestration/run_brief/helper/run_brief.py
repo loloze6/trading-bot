@@ -19,7 +19,9 @@ sys.path.insert(0, str(STEPS / "common"))
 from run_idea import Journal, copy_into  # noqa: E402  (one journal for every orchestration function)
 from lib import with_header_field, write_atomic, header_fields, utc_now  # noqa: E402
 import coins  # noqa: E402  (the run's data use, common/coins.py and common/data_use.md)
-import target_box  # noqa: E402  (the run's target box, common/target_box.md)
+import target_box  # noqa: E402
+sys.path.insert(0, str(STEPS / "reasoning" / "check" / "helper"))
+import in_run  # noqa: E402  (the judge inside a run: reasoning/check/card.md)  (the run's target box, common/target_box.md)
 
 BRIEFS = STEPS / "01_brief" / "briefs"          # step 1's list of every brief: one number per theory
 LOOP = ORCH / "loop" / "helper" / "loop.py"
@@ -170,6 +172,8 @@ def main():
                    "separated by ';', each optional: 'auto' (the box and the kinds of idea the last portfolio analysis "
                    "recommends), 'auto box', 'auto kinds', a regime and a side ('rising agitated, long'), "
                    "'source: trend, carry', 'horizon: weeks'; written once, kept when resumed")
+    a.add_argument("--need", help="the reasoning campaign whose need the run serves (reasoning/need/<C>_run): every "
+                   "idea is then judged after its backtest (reasoning/check/card.md); written once, kept when resumed")
     args = a.parse_args()
     if not args.run.endswith("_run"):
         sys.exit("a run name ends in _run")
@@ -185,6 +189,9 @@ def main():
     du = start_data_use(args.run, args.data_use, args.python)
     if du:
         print(f"{args.run}: data use {du['version']}: research coins {', '.join(du['research_coins'])}; windows {du['windows']}")
+    need = in_run.start(args.run, args.need)
+    print(f"{args.run}: " + (f"serves the need of {need}: every idea is judged after its backtest" if need
+                             else "no need: the ideas are not judged"))
     box = target_box.start(args.run, args.target_box)
     if box:
         print(f"{args.run}: target box {target_box.box_name(box)} ({box['chosen_by']})")

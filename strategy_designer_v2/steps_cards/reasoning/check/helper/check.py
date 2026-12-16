@@ -47,12 +47,13 @@ def market(coins):
 
 
 def positions(chart, coins):
-    """The idea's position held into each day, per coin (its common record's daily file: the position at the previous
-    close), on the coins read."""
+    """The idea's position held into each day, per coin (its record's daily file: the position at the previous close),
+    on every coin it trades but the final ones (a research run's coins may be outside the portfolio's)."""
     c = pd.read_csv(chart)
     c["day"] = pd.to_datetime(c.timestamp).dt.normalize()
     c["coin"] = c.coin.str.replace("USD", "", regex=False)
-    c = c[c.coin.isin(coins)].sort_values(["coin", "window", "day"])
+    import coins as coin_rules
+    c = c[~c.coin.isin(coin_rules.FINAL)].sort_values(["coin", "window", "day"])
     c["pos"] = c.groupby(["coin", "window"]).position.shift(1)
     return c.dropna(subset=["pos"]).drop_duplicates(["coin", "day"])[["day", "coin", "pos"]]
 
@@ -148,6 +149,16 @@ def charts_of(keys):
     return [(k.split("__")[-1], STEPS / "04_backtest" / rows[k]["run"] / "common/backtests" / rows[k]["id"] / "chart_bars.csv.gz") for k in keys]
 
 
+def judge_one(campaign, chart):
+    """One idea's answer (inside a research run: its own record, on the run's coins and windows)."""
+    need = json.loads((REASONING / "need" / f"{campaign}_run" / "need.json").read_text())
+    chain = json.loads((REASONING / "why" / f"{campaign}_run" / "chain.json").read_text())
+    cuts = (chain["chain"][0]["measures"].get("on which coins") or {}).get("thresholds", {})
+    coins = coins_read()
+    return judge(Path(chart).parent.name, chart, need, cuts, coins, market(coins), window_falls(need),
+                 outside_falls(need.get("portfolio")))
+
+
 def run(campaign, ideas, name="check"):
     need = json.loads((REASONING / "need" / f"{campaign}_run" / "need.json").read_text())
     chain = json.loads((REASONING / "why" / f"{campaign}_run" / "chain.json").read_text())
@@ -171,7 +182,16 @@ def main(argv=None):
     ap.add_argument("--chart", nargs="*", default=[])
     ap.add_argument("--register", action="store_true", help="every register book with a common record, not held")
     ap.add_argument("--name", default="check", help="the output files' name")
+    ap.add_argument("--out", type=Path, help="one idea (one --chart): its answer written to this file (inside a run)")
     a = ap.parse_args(argv)
+    if a.out:
+        if len(a.chart) != 1:
+            raise SystemExit("--out takes exactly one --chart")
+        r = judge_one(a.campaign, Path(a.chart[0]))
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(r, indent=1) + "\n")
+        print(r["idea"], r["in the window"]["points"], r["outside the window"]["points"], r["reduces the cause"])
+        return
     keys = list(a.key) + (register_keys() if a.register else [])
     ideas = charts_of(keys) + [(Path(c).parent.name, Path(c)) for c in a.chart]
     for r in run(a.campaign, ideas, a.name):

@@ -184,3 +184,6 @@ run).
 
 ## What this function does not do
 It does not test an idea, judge one, or change a step.
+
+## In a run that serves a need (2026-12-16, the operator)
+The follow-ups of an idea the judge says reduces the cause (`reasoning/check/helper/in_run.py`, `reduces`) come right after the brief's own ideas (group 1.5), ranked by the same priority. No new number. A run without a need: unchanged.

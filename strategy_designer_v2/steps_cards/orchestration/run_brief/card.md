@@ -124,3 +124,6 @@ Status: **met** (`validation/reading.md`).
 ## What this function does not do
 It does not judge an idea, change a step, choose which theory to research (the operator or step 1 does), or test on
 data the analysis did not see.
+
+## The need a run serves (2026-12-16, the operator)
+`--need CAMPAIGN`: the reasoning campaign whose need (`reasoning/need/<C>_run/need.json`) and direction the run's theme came from. Written once in `orchestration/loop/<run>/need.json`, kept when resumed, another campaign refused. A run that serves a need has every backtested idea judged (`reasoning/check/card.md`); a run without one: nothing judged, nothing else changes.

@@ -58,3 +58,6 @@ On two exercises in a row, on the fixed inputs, every analysis meets the shared 
 
 ## What this line does not do
 It does not test its ideas, write a test plan, or look beyond its objective.
+
+## In a run that serves a need (2026-12-16, the operator)
+The only step 7 line that reads the judge's answer: when the judge says the idea reduces the cause, the line is told so (`reasoning/check/helper/in_run.py`, `note`, pasted after the brief as the target box's note is): a repair keeps the reduction (the same behaviour in the portfolio's worst falls, at a lower cost the rest of the time), not a repair that makes it pay alone by giving that up. The other lines do not read it (7.a, 7.b, 7.c, 7.e, 7.g: their objectives do not change with it).

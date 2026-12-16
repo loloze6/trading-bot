@@ -18,6 +18,8 @@ sys.path.insert(0, str(STEPS / "common"))
 from lib import step5_answer, header_fields, write_atomic, utc_now, SERVICE_REFUSED  # noqa: E402  (shared helpers, common/lib.py)
 import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 import target_box  # noqa: E402  (the run's direction, common/direction.md)
+sys.path.insert(0, str(STEPS / "reasoning" / "check" / "helper"))
+import in_run  # noqa: E402  (the judge inside a run: reasoning/check/card.md)
 sys.path.insert(0, str(STEPS / "components" / "helper"))
 import wishes  # noqa: E402  (the components step: which refusals are unblocked)
 sys.path.insert(0, str(STEPS / "04_backtest" / "helper"))
@@ -192,10 +194,10 @@ def index_says(index, rid):
 
 
 def render(rows):
-    head = ("| Idea | Parent | Step 3 | Step 5 | Step 6 | Unseen dates | Step 7: ideas proposed | USD | Minutes |\n"
-            "|---|---|---|---|---|---|---|---|---|\n")
+    head = ("| Idea | Parent | Step 3 | Step 5 | Step 6 | Judge | Unseen dates | Step 7: ideas proposed | USD | Minutes |\n"
+            "|---|---|---|---|---|---|---|---|---|---|\n")
     mins = lambda r: sum(u["seconds"] for u in r.get("consumption", {}).values()) / 60
-    body = "".join(f"| {r['idea']} | {r.get('parent') or '-'} | {r['step3']} | {r.get('step5') or '-'} | {r.get('step6') or '-'} | {r.get('unseen') or '-'} | "
+    body = "".join(f"| {r['idea']} | {r.get('parent') or '-'} | {r['step3']} | {r.get('step5') or '-'} | {r.get('step6') or '-'} | {r.get('judge') or '-'} | {r.get('unseen') or '-'} | "
                    f"{'; '.join(f'{k}: {v}' for k, v in r.get('step7', {}).items()) or '-'} | {r['cost']:.2f} | {mins(r):.1f} |\n" for r in rows)
     steps = {}
     for r in rows:
@@ -307,6 +309,13 @@ def main():
     local = not chart_files.worth_a_chart(v, f["checks"] / rid / "result.json")
     j.step("chart_files", [STEPS / "04_backtest/helper/chart_files.py", record] + (["--local"] if local else []),
            [record / chart_files.NAMES[local][0]])
+    # The judge (reasoning/check/card.md; the operator, 2026-12-16): in a run that serves a need, every backtested idea,
+    # whatever steps 5 and 6 say: does it reduce the cause? Code only. A run without a need: not judged.
+    camp, jf = in_run.run_need(args.run), in_run.judge_file(args.run, rid)
+    if camp:
+        j.step("judge", [STEPS / "reasoning/check/helper/check.py", "--campaign", camp,
+                         "--chart", record / chart_files.NAMES[local][0], "--out", jf], [jf], done=jf.exists())
+    row["judge"] = in_run.label(in_run.answer(args.run, rid)) if camp else "not judged: the run serves no need"
     if rc:
         failed = [m["label"] for m in rc["measures"] if not m["passed"]]
         row["step6"] = rc["status"] + (f" (failed: {', '.join(failed)})" if failed else "")
