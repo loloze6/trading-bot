@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean position-weighted 2-bar excess gain of the short (grid bars, rising calm, forecast < 0)",
+    "value": 0.0022886631005507078,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.8744022699168292
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 30 independent cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent cases (grid bars in the regime with a short forecast)": 790,
+    "days the cases fall on": 452
+  },
+  "decided_by": "With at least 30 cases, -2 < t < 2 (or the sign and t disagree), so neither the confirm nor the reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.874 (below 1), 452 cases (30 needed).",
+  "reading": "The situation is the component's raw value (down-day volume share of the last 5 bars minus that of the 20 before) above 0 with a short forecast, recomputed from the window's prices only where the raw value is not recorded; the main measure is the plain mean of (-forecast/10) x -(2-bar return - coin's mean 2-bar grid return over all its windows) on grid bars with regime_trend 'rising', regime_agitation 'calm' and forecast < 0, its t taken with the deviations summed per UTC day of the bar's timestamp; fewer than 30 cases is 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1587,
+    "in_regime": 1587,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.874 (below 1), 452 cases (30 needed)",
+    "t_in_idea_direction": 0.8744022699168292,
+    "cases": 452
+  }
+}

@@ -138,20 +138,6 @@
     }
   },
   {
-    "idea": "133-03_shift-to-down-volume-fall",
-    "backtest": "133-03_shift-to-down-volume-fall_1d",
-    "parent": null,
-    "cost": 0.0831,
-    "step3": "missing-components",
-    "finished_at": "2026-12-16T01:01:20Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0831,
-        "seconds": 19.5
-      }
-    }
-  },
-  {
     "idea": "133-04_absorbed-supply-drift-fall",
     "backtest": "133-04_absorbed-supply-drift-fall_1d",
     "parent": null,
@@ -439,6 +425,300 @@
       "step7_7.b": {
         "usd": 0.4374,
         "seconds": 67.6
+      }
+    }
+  },
+  {
+    "idea": "129-01_calm-uptrend-thin-up-day-fades",
+    "backtest": "129-01_calm-uptrend-thin-up-day-fades_1d",
+    "parent": null,
+    "cost": 1.1919,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.65)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "129-01.b1_thin-up-day-fade-wider",
+      "7.g": "no ideas: The idea's thin-volume effect is absent or reversed (F1, F2), and the only robust pattern (F3) is mostly long continuation near highs. Its short half (F4) is weak on its own and repeats strategies the map already holds in rising calm on both sides (058-03.b1.d2.e1 \"calm rise signed average distance\", 058-02.b1.b2.b1.b2.b1 \"calm rising range position\"). I looked at volume ratio, day size, 3-, 10- and 20-day returns, 20-day-high nearness, 20-day-mean stretch, close location, range width, volatility level, weekday, coin and window, at 1-, 3- and 5-day horizons."
+    },
+    "finished_at": "2026-12-16T02:01:44Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1034,
+        "seconds": 26.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 597.4
+      },
+      "step5_verdict": {
+        "usd": 0.2049,
+        "seconds": 40.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.4268,
+        "seconds": 58.0
+      },
+      "step7_7.g": {
+        "usd": 0.4568,
+        "seconds": 66.3
+      }
+    }
+  },
+  {
+    "idea": "133-03_shift-to-down-volume-fall",
+    "backtest": "133-03_shift-to-down-volume-fall_1d",
+    "parent": null,
+    "cost": 2.7218,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "flow and liquidity",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.87)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "no ideas: In rising calm markets, a shift of volume onto down days, at any horizon from 2 to 20 days and as a shift or as a level, is not followed by falls a short could earn. The only graded effect is that volume concentrated on up days precedes further rises, which is a long effect outside this research's short side (F1, F3, F4, F7).",
+      "7.g": "no ideas: Over about 150 slices (20 bar features \u00d7 1-, 2- and 3-day horizons \u00d7 quintiles and slopes, plus weekday, coin and window), no short-side pattern in rising calm bars stands out from chance. The best t values (-2.0 to -2.6 in F3 to F5) each hold at one horizon only and vanish at the next. The idea's measured move is -0.02 % per 2 days against a 0.30 % trade cost and a -0.28 % drift against the short, so no follow-up on this sample would pay."
+    },
+    "finished_at": "2026-12-16T02:30:02Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.3773,
+        "seconds": 35.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 568.6
+      },
+      "step5_verdict": {
+        "usd": 0.1995,
+        "seconds": 37.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.4231,
+        "seconds": 55.3
+      },
+      "step7_7.c": {
+        "usd": 0.7219,
+        "seconds": 79.8
+      }
+    }
+  },
+  {
+    "idea": "129-02_calm-uptrend-repeated-thin-up-days",
+    "backtest": "129-02_calm-uptrend-repeated-thin-up-days_1d",
+    "parent": null,
+    "cost": 1.3843,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.78)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "129-02.c1_thin-up-day-next-day-fade",
+      "7.g": "no ideas: After checking many angles, the only short-side pattern in rising calm, a 20-day pullback continuing down (F3, F4), does not stand out from chance (t at most 1.78 with each day's cases taken together, and its sign flips by year and coin). The clear patterns (F1, F2) point long, toward continuation the regime map already holds."
+    },
+    "finished_at": "2026-12-16T02:47:51Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.15689999999999998,
+        "seconds": 32.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 583.3
+      },
+      "step5_verdict": {
+        "usd": 0.1972,
+        "seconds": 38.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.4451,
+        "seconds": 61.8
+      },
+      "step7_7.c": {
+        "usd": 0.5851,
+        "seconds": 71.9
+      }
+    }
+  },
+  {
+    "idea": "130-02_aged-calm-uptrend-gives-back",
+    "backtest": "130-02_aged-calm-uptrend-gives-back_1d",
+    "parent": null,
+    "cost": 0.078,
+    "step3": "missing-components",
+    "finished_at": "2026-12-16T02:48:09Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.078,
+        "seconds": 16.6
+      }
+    }
+  },
+  {
+    "idea": "131-03_calm-uptrend-raw-down-day-continues",
+    "backtest": "131-03_calm-uptrend-raw-down-day-continues_1d",
+    "parent": null,
+    "cost": 1.2587,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 168,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.82)",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "131-03.c1_calm-uptrend-up-day-giveback",
+      "7.g": "no ideas: The one pattern that stands out (F1, F2) is the short leg of the nearness-to-high and range-position ideas the regime map already holds in rising calm short (034-01, 035-01.b1, 058-02.b1.b2.b1.b2.b1). It is also unstable across years (F3), and the brief's own raw-day-return effect is not in the data (F5); I looked at 11 bar features, 3 horizons, 3 lookbacks, 7 grid offsets, weekdays, coins, years and the book's gain by depth below the recent high (F6)."
+    },
+    "finished_at": "2026-12-16T02:59:57Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0857,
+        "seconds": 19.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 568.5
+      },
+      "step5_verdict": {
+        "usd": 0.1816,
+        "seconds": 32.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.4015,
+        "seconds": 62.8
+      },
+      "step7_7.c": {
+        "usd": 0.5899,
+        "seconds": 83.3
       }
     }
   }

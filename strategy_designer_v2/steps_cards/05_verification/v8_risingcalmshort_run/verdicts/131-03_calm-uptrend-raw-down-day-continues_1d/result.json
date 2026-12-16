@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 7-bar excess return (%) on forecast, rising calm grid bars, pooled",
+    "value": 0.08220575114121295,
+    "statistic": {
+      "name": "OLS t of the slope",
+      "value": 0.8222371536309202
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 411,
+    "grid cases with a forecast below 0": 182
+  },
+  "decided_by": "The slope's t = 0.82 lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.822 (below 1), 182 cases (30 needed).",
+  "reading": "Grid at positions 0, 7, 14, ... of each window's rows with a full 7-bar forward return, then kept where regime_trend is rising and regime_agitation is calm; the coin's mean 7-bar return is taken over the same grid on all its windows (all regimes); the slope is ordinary least squares pooled over coins, its t = slope / standard error; the plan's minimum counts are applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1387,
+    "in_regime": 1387,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.822 (below 1), 182 cases (30 needed)",
+    "t_in_idea_direction": 0.8222371536309202,
+    "cases": 182
+  }
+}

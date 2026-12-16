@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side excess 5-bar return weighted by |forecast|",
+    "value": 0.0045102516919418925,
+    "statistic": {
+      "name": "t, cases of one day summed",
+      "value": 0.7793612334386918
+    },
+    "threshold": "confirm: > 0 with t >= 2 and supporting check < 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return (count >= 2) minus (count == 1)",
+    "value": 0.008023833149873724,
+    "passed": false
+  },
+  "counts": {
+    "cases": 477,
+    "distinct days": 248
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.779 (below 1), 477 cases (30 needed).",
+  "reading": "Cases are grid bars at positions 0,5,10,... of each window with forecast < 0 and a close 5 bars later in the window, the coin mean is the mean 5-bar grid return over all its windows, and the t sums the weighted deviations per UTC day (with a k/(k-1) correction). The supporting check uses the unflipped, unweighted excess return, so below 0 means a larger fall. Its count is the recorded last_history_value, or the count rebuilt from prices where it is missing. The plan's 'too few cases' rule is reported as not observable.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2458,
+    "in_regime": 2458,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.779 (below 1), 477 cases (30 needed)",
+    "t_in_idea_direction": 0.7793612334386918,
+    "cases": 477
+  }
+}

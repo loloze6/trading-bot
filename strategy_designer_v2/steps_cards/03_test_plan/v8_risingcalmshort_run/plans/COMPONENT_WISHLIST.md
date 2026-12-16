@@ -2,5 +2,5 @@
 
 One block per idea that needs components the catalogue does not have.
 
-## 133-03_shift-to-down-volume-fall_1d
-- Component: DownDayVolumeShareShift: D5/V5 − D20/V20, where D and V are the summed volume on down-close bars (close[i] < close[i-1]) and the total volume, over bars t-4..t and over bars t-24..t-5 (adjacent windows, settable periods), from the close and volume columns; signed, 0 when the shares are equal, and growing as recent volume shifts onto down days | measures: comparison
+## 130-02_aged-calm-uptrend-gives-back_1d
+- Component: AboveAverageCalmAgeComponent: min(n_trend, n_calm) when close[t] > SMA(`period` 200)[t] and the 90-day swing is under its past-year median on bar t, else 0. n_trend is the number of consecutive bars, ending at t, whose close is above the 200-bar SMA. n_calm is the number of consecutive bars, ending at t, whose `vol_period` 90 std of one-bar returns has a share of the last 365 values at or under it of 0.5 or less, read as in `VolatilityMedianAgeComponent`. Both are capped at `max_bars` (365). Reads closes only. Its value grows by one for each further bar the coin stays in the rising calm state. | measures: comparison

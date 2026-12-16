@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar short-direction excess return (vs coin drift)",
+    "value": 0.007511680757135204,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.654360197135533
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope on |forecast|; reject: mean < 0 with t <= -2; at least 30 distinct days with cases"
+  },
+  "supporting_check": {
+    "name": "slope of short-direction excess return on |forecast|",
+    "value": 0.0008633208798288793,
+    "passed": true
+  },
+  "counts": {
+    "cases": 441,
+    "distinct days with cases": 299
+  },
+  "decided_by": "t is between -2 and 2 (or not computable): neither confirmed nor rejected.",
+  "reading": "Situation checked as 1-day close change > 0 and volume below its prior 30-bar mean (recorded thin_volume log ratio < 0 where present, else from volumes inside the window), bars without a previous close or 30 prior volumes left out; a case is the first short bet (|forecast| rising >= 2 from its lowest short level since the last bet) in each 5-bar grid cell of its window, its t clusters cases by UTC day, and fewer than 30 case days is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 932,
+    "in_regime": 932,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.654 (not below 1), 299 cases (30 needed)",
+    "t_in_idea_direction": 1.654360197135533,
+    "cases": 299
+  }
+}
