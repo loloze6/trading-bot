@@ -1,36 +1,86 @@
-# Topic 74: admitting a strategy that reduces the portfolio's cause of loss
+# Topic 74: admitting a strategy that reduces the portfolio's cause of loss, and a step back on portfolio creation
 
-Status: open  
-Where: the portfolio's rules (`orchestration/combine/card.md`, rules 2 and 4)  
+Status: **reopened 2026-12-16 (the operator: "Yes. With a real step back on what we have today in portfolio creation,
+and seeing if mechanical or agentic step could be necessary. Under which rule. Today finding timeline impacts portfolio
+creation that makes no sense")**; for the operator's decision  
+Where: the portfolio's rules (`orchestration/combine/card.md`, rules 1 to 6)  
 Opened: 2026-12-16, by the designer, from the operator's review of the night (`runs/REASONING_E2E_NIGHT_RUN.md`): the
-judge answers only "does this idea reduce the cause the reasoning found?"; making the portfolio stronger is portfolio
-creation's question, "IF portfolio creation is taking correctly the strategy" (the operator).
+judge answers only "does this idea reduce the cause?"; making the portfolio stronger is portfolio creation's question,
+"IF portfolio creation is taking correctly the strategy" (the operator).
 
 ## Question
-**Can the portfolio's rules admit a strategy whose role is to reduce the portfolio's loss in its worst falls, when it
-costs a little the rest of the time?**
+**Which strategies, with which weights, make the portfolio's return at the accepted fall highest on years not used to
+choose them, and can a strategy that reduces the portfolio's cause of loss enter it?**
 
-## Seen
-- Rule 2: a strategy shown to lose in one of its boxes (t at most -2) is not admitted. A hedge earns in the falls and
-  may lose in its box the rest of the time.
-- Rule 4: a strategy related to a held one (correlation above 0.6 on the days of a shared box) is not admitted.
-- 2026-12-02 (combine card, decisions): asking step 6 on the common record dropped v7's working shorts (confirmed, not
-  profitable alone) and weakened the falling windows.
-- The night of 2026-12-16: the short run's 26 ideas all failed step 6's same five standalone checks.
+## 1. Portfolio creation today (`combine`, measured 2026-12-16)
+Its question (its card): "which portfolio uses, in each kind of market, the strategies that trade there, **without any
+choice tuned on results**". Its rules:
+| # | Rule | Its business reason | What it measures |
+|---|---|---|---|
+| 1 | Place: a strategy goes in every box where it holds a position on 10 % of its days | used where it trades | a strategy's own presence |
+| 2 | Admit: step 5 real **and step 6 profitable enough alone** (a register book of kind `paying`); step 5 real on its common record; not shown to lose in any of its boxes (t <= -2) | a proven strategy that earns where it is placed | the strategy alone |
+| 4 | Unrelated: strategies taken **in brief order (the time each was made)**; one enters if its correlation with every strategy already in, on the days of a shared box, is under 0.6 | two related strategies are one bet twice | the order of discovery, then a correlation |
+| 5 | Weights: 1 / the number of strategies in its most crowded box | a box never holds more than one full strategy | crowding |
+| 6 | Judge: the version on the folds, then the unseen coins, then the holdout | a choice judged on data it was not chosen on | the portfolio |
+Decided before, and kept in mind here: **choosing strategies by their result was measured and was worse out of sample**
+(2026-12-04: leave-one-out, greedy removal, the Sharpe condition; chosen on windows 1-18, judged on 19-32).
 
-## Why it matters
-The judge can say "this idea reduces the cause" and the portfolio still refuse it; the reasoning layer's direction
-would then never reach the portfolio.
+## 2. What it does to the 18 strategies that reduce the cause (2026-12-16)
+The judge's 18 (`reasoning/check/v8coins_run/register.md`: they reduce the loss in v8's worst falls in 2016-2021 and
+after), against the latest version, v24: **none can enter.**
+| Why it is out | How many | Which | What adding it does to v8 (marginal 0.05, all years / 2016-2021) |
+|---|---|---|---|
+| not profitable enough alone (rule 2: not even a candidate) | 10 | 022-04.b1, 031-01.g1, 031-02.g1.b2, 031-01.g1.g1.g2, 011-01.b2 variants (4), 017-01.g2, 026-03.d3 | 022-04.b1 +2.2 / +3.2; 031-01.g1 +2.2 / +2.2; 011-01.b2.b2 +2.2 / +4.4 |
+| **related to a strategy found earlier** (rule 4, brief order) | 3 | 076-02.b1 (to 077-01.b1), 031-01.g1.d1 and .d3 (to 030-03) | 031-01.g1.d3 +2.6 / +1.7; .d1 +2.4 / +0.9 |
+| not confirmed real on the portfolio's coins (rule 2) | 5 | 102-03, 031-01.g1.d2, 005-02.g1, 070-01, 077-03.d1 | 031-01.g1.d2 +2.7 / +0.5; 005-02.g1 -0.3 / -13.7 |
+(`runs/reasoning_e2e/premise_test.jsonl`.) The night's long run: its three finds related to the held 001-01 were refused
+by rule 4 for the same reason: 001-01 was found first.
 
-## Options
-To be written when the judge (the reasoning layer's step) is built and has its first answers.
+## 3. The step back, rule by rule
+| Rule | What is wrong, against the question | Evidence |
+|---|---|---|
+| 2, "profitable enough alone" | it asks a strategy to be a portfolio on its own; a strategy that protects the portfolio in its falls and costs a little the rest of the time (a hedge) is refused by design | 10 of the 18; the short run's 26 ideas all failed the same 5 standalone checks; 2026-12-02: the strict step 6 dropped the shorts that helped in falling windows |
+| 4, brief order | **which of two related strategies enters depends on which was found first**: a fact of the research's history, not of the strategies. The operator: "finding timeline impacts portfolio creation that makes no sense" | 3 of the 18; the night's 3 finds against 001-01 |
+| 2, "not shown to lose in a box" | judged alone in each box, not on what it does to the portfolio | (not measured on the 18) |
+| 2, "real on the portfolio's coins" | sound: the guard against luck on the coins it will trade | 5 of the 18 (005-02.g1 among them, which hurts v8 in 2016-2021) |
+| 5, weights by crowding | the weight changes the answer: the same strategy helps at a small weight and hurts at rule 5's | 7 of 44 comparisons flip sign (017-01.g2: -6.9 with rule 5, +0.7 marginal, 2016-2021) |
+| the card's "no choice tuned on results" | right as a principle (2026-12-04), but today it is kept by using **properties unrelated to the objective** (alone, first found) instead of a result read on data the choice did not see | |
+
+## 4. Mechanical or agentic?
+**Mechanical.** Portfolio creation decides numbers (in or out, a weight) from measures; each decision must be the same
+for the same inputs, auditable, and judged out of sample. An agent choosing strategies is a choice by result with no
+written rule: the overfitting 2026-12-04 measured, and not reproducible.
+**An agentic step only where a decision needs what no measure holds**, and nothing here does: "are two strategies the
+same bet" is a correlation; "does it make the portfolio stronger" is the judge's frame. If a case appears that the rules
+cannot decide (two measures pointing opposite ways), the standard answer is to show it to the operator, not to let an
+agent decide.
+
+## 5. Proposal (for the operator's decision; nothing built)
+One rule replaces "alone" and "first found" by **what the strategy does to the portfolio**, read so that it cannot be
+fitted:
+| # | Rule | Replaces |
+|---|---|---|
+| P1 | The pool: every strategy whose effect step 5 confirmed real on the portfolio's coins | rule 2's "profitable enough alone" (kept: "real on its common record") |
+| P2 | Admit when its **marginal effect** (a small weight on top, the held strategies unchanged) raises the return at the accepted fall **on the years it was chosen on, and again on years it was not** (the judge's two windows) | rule 2's "alone" and "not losing in a box" |
+| P3 | Related strategies (correlation above 0.6 on a shared box): the one with the larger marginal effect on the chosen years enters, if confirmed on the others | rule 4's brief order |
+| P4 | Weights: rule 5 kept for now (a separate question) | |
+**Its risk:** P2 and P3 choose by a result, which 2026-12-04 showed can overfit. The guard is in the rule (confirmed on
+years not used to choose), and it must be measured the same way before adoption.
+
+## 6. The test before any decision (proposed)
+The 2026-12-04 protocol: choose on windows 1-18 (2016 to mid-2021), judge on windows 19-32, at equal risk. Three
+portfolios built from the same pool: (a) today's rules, (b) P1 to P4, (c) P1 to P4 without the outside confirmation
+(to see what the guard does). Measured: the return at the accepted fall on 19-32 and the share of windows better.
+Expected (written before): (b) above (a) on 19-32 if "alone" and "first found" cost the portfolio; (c) worse than (b)
+if the confirmation guards against fitting. If (b) is not above (a): the current rules stay, and the 18 stay out.
 
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
 
 ## Status and next
-Open; reopen with the judge's first candidates.
+The step back and the proposal are written; the operator decides whether to run the test of section 6.
 
 ## Links
-`orchestration/combine/card.md`; topic 72; topic 73; `runs/REASONING_E2E_NIGHT_RUN.md`.
+`orchestration/combine/card.md`; `reasoning/check/card.md`; topic 72; topic 73 (a variant replaces its parent: the same
+rule P3 answers it); `runs/reasoning_e2e/premise_test.jsonl`; `runs/REASONING_E2E_NIGHT_RUN.md`.
