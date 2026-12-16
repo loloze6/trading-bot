@@ -22,16 +22,17 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-02.e2.e3_heavy-down-day-absorbed | 133-02.e2_volume-lean-three-day-drift | plan | no effect (+0.43) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.c: 133-02.e2.e3.c1_up-day-volume-share-leads, 133-02.e2.e3.c2_heavy-up-day-continues | 0.71 | 12.4 |
 | 107-03.e1.e3.e1_swing-counted-calm-climb | 107-03.e1.e3_very-smooth-climbers-lead | plan | inconclusive (+1.38) | profitable enough | - | 7.b: 107-03.e1.e3.e1.b1_swing-counted-climb-more-coins; 7.e: 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb | 1.16 | 13.3 |
 | 133-01.e2.e1.e1_young-calm-uptrend-continues | 133-01.e2.e1_quietest-coins-rise-most | missing-components | - | - | - | - | 0.09 | 0.4 |
+| 133-03.e2.e1.e1_unusual-up-volume-share-short-lift | 133-03.e2.e1_up-volume-share-ten-day-rise | plan | confirmed (+2.42) | profitable enough | - | - | 0.26 | 33.9 |
 
 ## Consumption
-18 ideas, 16.56 USD, 304.0 minutes in all.
+19 ideas, 16.82 USD, 337.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.07 | 8.0 |
-| step4_backtest | 0.00 | 173.9 |
-| step5_verdict | 3.19 | 9.6 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 3.15 | 8.3 |
+| step4_backtest | 0.00 | 184.0 |
+| step5_verdict | 3.38 | 10.1 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.c | 2.01 | 4.7 |
@@ -39,6 +40,6 @@ One row per idea run; every status is read from the step's own result file. Each
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 3.02 | 6.5 |
 | step7_7.e | 5.26 | 12.6 |
-| common_record | 0.00 | 72.6 |
-| similarity_check | 0.00 | 0.4 |
-| portfolio_update | 0.00 | 14.2 |
+| common_record | 0.00 | 91.7 |
+| similarity_check | 0.00 | 0.5 |
+| portfolio_update | 0.00 | 17.9 |

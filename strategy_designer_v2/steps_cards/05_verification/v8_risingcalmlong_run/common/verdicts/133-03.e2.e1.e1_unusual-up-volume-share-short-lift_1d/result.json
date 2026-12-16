@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 3-day excess return (return minus coin drift) on forecast, rising-calm grid points",
+    "value": 0.0010067599900580215,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 2.0440510857301173
+    },
+    "threshold": "confirm: slope t >= 2 with supporting check passed; reject: slope t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 3-day excess return on grid points with forecast > 0",
+    "value": 0.0031176075613322074,
+    "passed": true
+  },
+  "counts": {
+    "grid points with forecast > 0 inside the regime": 727,
+    "grid points inside the regime": 1641,
+    "days the grid points fall on": 573
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return on forecast > 0 grid points is above 0.",
+  "reading": "Situation bars are bars whose raw upvol_shift value is above 0 with a positive forecast, and a missing raw value on an active bar counts as disagreement; the drift is each coin's mean 3-bar return over the grid points of all its windows, regardless of regime; the regression uses every rising-calm grid point (forecast 0 included) with an intercept, and its t is clustered by calendar day; the plan's 'fewer than 100 positive-forecast grid points' rule is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2240,
+    "in_regime": 2240,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}
