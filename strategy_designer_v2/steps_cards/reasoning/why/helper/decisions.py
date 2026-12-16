@@ -94,16 +94,17 @@ def missing_coins(row, coins, root=RECORDS):
     return sorted((have & set(coins)) - found)
 
 
-def frame(portfolio, root=RECORDS, start=EXPLORE_START, end=EXPLORE_END, allow_missing=False):
+def frame(portfolio, root=RECORDS, start=EXPLORE_START, end=EXPLORE_END, allow_missing=False, book=None, weights=None):
     """Every held strategy's days, with its scale in the sizing's series (the facts step's frame: the common records'
     coins, the coin factors and the correlation factor measured by `sizing.factors`). Returns (rows, info). Refuses
     when a strategy's full record lacks a coin its common record has (allow_missing: those strategies are left out,
-    and named in info, for a look while the records are being made)."""
+    and named in info, for a look while the records are being made). `book` and `weights`: a Book already loaded (with
+    a candidate joined) and the weights to read it with; by default the portfolio file's book and weights."""
     import coins as coin_rules
     import portfolio_book as pb
     import sizing as sz
-    B = pb.Book(538.0, portfolio)
-    R, P, w = B.common_records()
+    B = book if book is not None else pb.Book(538.0, portfolio)
+    R, P, w = B.common_records(weights)       # book, weights: a portfolio with a candidate added (the check's frame)
     f = sz.factors(R, P, w, [c + "USD" for c in B.coins])
     cf, corr = {k[:-3]: v for k, v in f["coin_factor"].items()}, f["correlation_factor"]
     coins = sorted(set(cf) - set(coin_rules.FINAL))

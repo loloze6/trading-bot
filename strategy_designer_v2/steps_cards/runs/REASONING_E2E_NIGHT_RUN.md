@@ -74,6 +74,10 @@ reason the chain gave. Three readings, in this order:
 **"Major"** (fixed now, before any result): the judge says it helps, and the return at the accepted fall on all years
 rises by at least 5 points a year (v8 today: about 77 % a year at a 20 % fall; the night of 2026-12-10's finds moved it
 by less than 3). Below 5: a gain, not major.
+*Corrected ~01:50 Paris, before any research result: the base figure above was combine's frame; in the judge's frame
+v8 makes 44.5 % a year at the accepted fall on all years (26.5 % on the judge part). For scale, measured then: adding
+103-02 (v14's addition) helps, +0.38 points a year (+0.63 on the judge part); adding 047-01 does not (-0.39). The
+threshold of 5 points is kept as written: it is about 13 times the last addition that helped.*
 
 ## Expected outcomes (before)
 1. need, how, box and theme run on the four versions with the same logic; the how's lines on v14, v21 and v24 follow
@@ -123,3 +127,17 @@ while the gap narrows. The research added strategies of the same shape as the he
 | I2 | how | the "checked by" of the holding period needs the find's full record (signal and holding parts apart), which no research run makes | the check reruns the find's common record with the full output (`runs/why_records/why_records.py`), as for the held ones | the measure exists; only its input is missing |
 | I3 | box | "unknown" (no regime at the previous close) holds -82.4 of the -334.2 points on v8, a quarter, and cannot be a run's box | count it, and say in the box's output what share of the cause no box can reach | visibility, not a change of the choice |
 | I4 | theme | the components to avoid are given by class; a class such as PriceEvolutionComponent is used by many unrelated signals | give each held component's class with its parameters (what it reads, over which days) | the brief writer should avoid the held readings, not a whole class |
+
+### The check, built and tried on two past additions (2026-12-16 ~02:00 Paris)
+`reasoning/check/helper/check.py` (provisional, as designed above): the judge's `add` read from its result; the why chain
+rerun with the find joined to the book and rule 5's weights (the judge's way), then the need. One change to the why's
+code to allow it: `decisions.frame` takes an optional `book` and `weights` (default unchanged). **Proof:** the why on v8
+rerun after the change gives a `chain.json` identical to the committed one (every field but the portfolio path).
+Tried on v14's two additions to v8 (their full records exist):
+| Added to v8 | The judge | Gain, all years / judge part (points a year) | Gap, all days (0.0401 without) | Gap in the falls that set the size (-0.0862 without) |
+|---|---|---|---|---|
+| 103-02.g1.d1.b1 | helps | +0.38 / +0.63 | 0.0399 (not wider) | **-0.0785 (+0.0077)** |
+| 047-01.b1 | does not help | -0.39 / -0.09 | 0.0400 (not wider) | -0.0855 (+0.0007) |
+Two cases only: the all-days gap does not move with the judge; the gap in the falls that set the size moves with it
+(more for the one that helps). This supports improvement I1 (the need read in the falls that set the size), not yet
+a proof.
