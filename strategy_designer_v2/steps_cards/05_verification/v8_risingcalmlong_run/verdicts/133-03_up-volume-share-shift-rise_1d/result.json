@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar forward excess return on forecast, in-regime grid bars",
+    "value": 0.0005782503949275505,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.4670512948400033
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "in-regime grid cases": 616,
+    "in-regime grid cases with forecast above 0": 269
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.467 (below 1), 269 cases (30 needed).",
+  "reading": "Grid = rows 0,5,10,... of each window with close[t+5] inside the window; the coin's mean is the mean of its grid 5-bar returns over all windows (all regimes); the slope is OLS with intercept and its t uses day-clustered (CR1) standard errors so same-day cases count as one; the situation check counts an active bar as agreeing when forecast > 0 and the raw up-volume-share change > 0 (regime left to the regime columns); unmet minimum counts give 'not observable' per the workflow rule.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1464,
+    "in_regime": 1464,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.467 (below 1), 269 cases (30 needed)",
+    "t_in_idea_direction": 0.4670512948400033,
+    "cases": 269
+  }
+}

@@ -1,0 +1,52 @@
+## in regime regressions
+     h            x    n  days     b_lvl     t_lvl   b_lvl20   t_lvl20  b_updays  t_updays  b_past10  t_past10  b_lvl_vs_days  t_lvl_vs_days      b_fc      t_fc
+0   10          lvl  108    68  0.209344  1.525622       NaN       NaN       NaN       NaN       NaN       NaN            NaN            NaN       NaN       NaN
+1   10        lvl20   98    63       NaN       NaN  0.364023  1.760368       NaN       NaN       NaN       NaN            NaN            NaN       NaN       NaN
+2   10       updays  108    68       NaN       NaN       NaN       NaN  0.179036  1.072690       NaN       NaN            NaN            NaN       NaN       NaN
+3   10   lvl+past10  108    68  0.244205  1.648374       NaN       NaN       NaN       NaN -0.047329 -0.336954            NaN            NaN       NaN       NaN
+4   10   lvl+updays  108    68  0.421863  1.853573       NaN       NaN -0.285247 -1.115422       NaN       NaN            NaN            NaN       NaN       NaN
+5   10  lvl_vs_days  108    68       NaN       NaN       NaN       NaN       NaN       NaN       NaN       NaN       0.471622       1.924354       NaN       NaN
+6   10    fc+past10  108    68       NaN       NaN       NaN       NaN       NaN       NaN  0.027454  0.183416            NaN            NaN  0.004016  1.041181
+7   20          lvl   47    30  0.504114  1.710340       NaN       NaN       NaN       NaN       NaN       NaN            NaN            NaN       NaN       NaN
+8   20        lvl20   47    30       NaN       NaN  0.702466  1.525230       NaN       NaN       NaN       NaN            NaN            NaN       NaN       NaN
+9   20       updays   47    30       NaN       NaN       NaN       NaN  0.548583  1.413449       NaN       NaN            NaN            NaN       NaN       NaN
+10  20   lvl+past10   47    30  0.177729  0.589730       NaN       NaN       NaN       NaN  0.560042  1.026204            NaN            NaN       NaN       NaN
+11  20   lvl+updays   47    30  0.708130  1.058936       NaN       NaN -0.282347 -0.346746       NaN       NaN            NaN            NaN       NaN       NaN
+12  20  lvl_vs_days   47    30       NaN       NaN       NaN       NaN       NaN       NaN       NaN       NaN       0.974580       1.486359       NaN       NaN
+13  20    fc+past10   47    30       NaN       NaN       NaN       NaN       NaN       NaN  0.630803  1.277318            NaN            NaN  0.002823  0.345650
+
+## lvl quartiles h10
+    n       lvl        ex       fwd        up
+q                                            
+0  27  0.354931  0.012868  0.044512  0.555556
+1  27  0.486841 -0.006985  0.025820  0.555556
+2  27  0.595055 -0.014521  0.018166  0.555556
+3  27  0.763775  0.095259  0.125958  0.703704
+
+## lvl by year h10
+   year   n  days     b_lvl     t_lvl
+0  2016  17  17.0 -0.046833 -0.260610
+1  2017   7   NaN       NaN       NaN
+2  2018   3   NaN       NaN       NaN
+3  2019  22  11.0  0.079543  0.206703
+4  2020  36  18.0  0.327529  1.288237
+5  2021  23  12.0 -0.025617 -0.110440
+
+## lvl by coin h10
+      coin   n  days     b_lvl     t_lvl
+0  ATOMUSD   1   NaN       NaN       NaN
+1   BCHUSD   7   NaN       NaN       NaN
+2   BTCUSD  40  40.0  0.068473  0.706044
+3  DOGEUSD   1   NaN       NaN       NaN
+4   ETHUSD  38  38.0  0.214462  1.011199
+5   XRPUSD  11   NaN       NaN       NaN
+6   ZECUSD  10   NaN       NaN       NaN
+
+## fc>0 vs fc==0 ex h10
+       size      mean
+fc                   
+False    66 -0.002839
+True     55  0.051886
+
+## out of regime lvl h10
+{'n': 625, 'days': 183, 'b_lvl': np.float64(0.048444356620033865), 't_lvl': np.float64(0.7448225894641736)}

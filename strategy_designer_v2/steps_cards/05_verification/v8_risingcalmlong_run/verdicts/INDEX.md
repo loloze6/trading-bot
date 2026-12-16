@@ -7,3 +7,5 @@
 133-02.e2.e2_volume-backed-rise-continues_1d: confirmed (fit: exact) [main: 0.00208621; OLS slope t 2.3903; non-overlapping in-regime cases 616, cases with both components recorded (supporting check) 616]
 133-02.e2_volume-lean-three-day-drift_1d: inconclusive (fit: exact) [main: 0.000795467; OLS slope t 1.87624; grid coin-days in rising calm 1037, grid coin-days in rising calm with forecast above 0 556, grid coin-days in controlled regression 851]
 133-02_up-versus-down-day-volume_1d: inconclusive (fit: exact) [main: 0.00144163; OLS slope t 1.89775; cases 616]
+133-03.e1_up-volume-shift-ten-day-rise_1d: inconclusive (fit: adapted) [main: 0.0031062; OLS slope t, day-clustered SE (132 days) 1.278; in-regime grid bars 301, in-regime grid bars with forecast > 0 126]
+133-03_up-volume-share-shift-rise_1d: no effect (fit: exact) [main: 0.00057825; slope t (day-clustered) 0.467051; in-regime grid cases 616, in-regime grid cases with forecast above 0 269]

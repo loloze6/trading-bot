@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast, in-regime grid bars",
+    "value": 0.003106202699040056,
+    "statistic": {
+      "name": "OLS slope t, day-clustered SE (132 days)",
+      "value": 1.2779983974907252
+    },
+    "threshold": "confirm: t >= 2 with forecast-weighted mean excess > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 10-bar return, forecast > 0",
+    "value": 0.043192148875740626,
+    "passed": true
+  },
+  "counts": {
+    "in-regime grid bars": 301,
+    "in-regime grid bars with forecast > 0": 126
+  },
+  "decided_by": "The slope's t is between -2 and 2 (or cannot be computed).",
+  "reading": "Holding is each coin's mean 10-bar return on the non-overlapping grid of all its windows, the regression has an intercept and a day-clustered (CR1) standard error, and the plan's minimum counts are applied as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1464,
+    "in_regime": 1464,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.278 (not below 1), 126 cases (30 needed)",
+    "t_in_idea_direction": 1.2779983974907252,
+    "cases": 126
+  }
+}
