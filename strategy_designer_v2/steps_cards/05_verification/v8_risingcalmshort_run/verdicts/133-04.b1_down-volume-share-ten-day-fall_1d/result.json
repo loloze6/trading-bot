@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of coin-demeaned 10-bar forward return on abs(forecast), short grid bars",
+    "value": -0.005971829981834862,
+    "statistic": {
+      "name": "slope t, cases of the same day pooled (day-clustered)",
+      "value": -1.580330688212561
+    },
+    "threshold": "slope t <= -2 confirms (with supporting check); t >= +2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean short-direction excess return (-excess) > 0",
+    "value": -0.013740562723375548,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 160,
+    "days": 99
+  },
+  "decided_by": "The slope's t (-1.58) lies between -2 and +2.",
+  "reading": "The situation check uses the 10-day close-to-close return recomputed inside each window (close[t]/close[t-10]-1 > 0) with a short forecast, leaving out active bars whose first 10 bars of the window give no 10-day return (regime not checked here); the coin's mean 10-bar return is the mean over all grid bars of all its windows; the slope is ordinary least squares of the excess return on abs(forecast) with an intercept, its standard error clustered by calendar day (G/(G-1) correction); independent cases are grid bars with a negative forecast and a full 10-bar forward return.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1677,
+    "in_regime": 1677,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.580 (not below 1), 160 cases (30 needed)",
+    "t_in_idea_direction": 1.580330688212561,
+    "cases": 160
+  }
+}

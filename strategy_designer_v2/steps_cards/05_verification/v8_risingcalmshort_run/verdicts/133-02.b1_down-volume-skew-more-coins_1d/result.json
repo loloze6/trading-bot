@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast/10 x 3-bar excess return (short cases, rising calm)",
+    "value": 0.004203962099130371,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 1.3147846563710412
+    },
+    "threshold": "confirm: positive with t >= 2 and supporting check passes; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, larger-|forecast| half minus smaller half, below 0",
+    "value": -0.006891241836743635,
+    "passed": true
+  },
+  "counts": {
+    "cases": 504,
+    "distinct days": 313
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "Situation = raw log down/up volume skew > 0 with forecast < 0 (regime excluded); t clusters cases by UTC day (per-day summed deviations, m/(m-1) correction) around the mean over cases; the larger-short half is |forecast| strictly above the median, the smaller half at or below it; the coin's mean 3-bar return is over the non-overlapping grid of all its windows; a missing minimum count gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1541,
+    "in_regime": 1541,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.315 (not below 1), 504 cases (30 needed)",
+    "t_in_idea_direction": 1.3147846563710412,
+    "cases": 504
+  }
+}

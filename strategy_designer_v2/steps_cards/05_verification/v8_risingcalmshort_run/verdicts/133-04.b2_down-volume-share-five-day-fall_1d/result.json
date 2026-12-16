@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean excess 5-bar fall (negated return minus coin mean), non-overlapping grid",
+    "value": 0.030397714027125863,
+    "statistic": {
+      "name": "t of the weighted mean, deviations summed per day",
+      "value": 3.135788853963789
+    },
+    "threshold": "> 0 with t >= 2 over at least 30 cases on at least 20 days (confirm); < 0 with t <= -2 (reject)"
+  },
+  "supporting_check": {
+    "name": "mean excess fall, |forecast| above median minus below median",
+    "value": -0.009294848594891013,
+    "passed": false
+  },
+  "counts": {
+    "cases": 62,
+    "distinct days": 54
+  },
+  "decided_by": "A confirming t where the supporting check fails is inconclusive.",
+  "reading": "10-day return taken as close[t]/close[t-10]-1 inside the window (the detector's 'trending' slot on a window's first 10 bars), the share from the recorded raw value (recomputed from prices where missing); the t is the weighted mean over its standard error with weighted deviations summed per UTC day; the supporting check compares unweighted mean excess falls of cases with |forecast| strictly above vs strictly below the median, failing if either group is empty.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 310,
+    "in_regime": 310,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.136 (not below 1), 62 cases (30 needed)",
+    "t_in_idea_direction": 3.135788853963789,
+    "cases": 62
+  }
+}

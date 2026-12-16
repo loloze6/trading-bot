@@ -1,0 +1,21 @@
+{
+  "line": "7.b",
+  "backtest": "133-02.b1_down-volume-skew-more-coins_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.37244449999999996,
+  "findings": {
+    "F1": "Step 5's main measure points the way the idea predicts but stays short of the bar: mean of forecast/10 \u00d7 3-bar excess return +0.0042, t 1.31 (504 cases, 313 days); size +0.52 % per case, t 1.76 (345 days). The test already used all 19 coins and folds A to D, so no more data is available to sharpen it.",
+    "F2": "On the explore half, a short in rising calm bars with heavier down-day volume (raw 10-day log skew above 0, 3-day grid) earned nothing after drift: mean short gain \u22120.17 %, t \u22120.31 (181 cases, 122 days).",
+    "F3": "The gradient is not steady. By skew quintile the 3-day short gain is \u22120.05 %, \u22121.43 %, \u22120.45 %, \u22121.08 % and +1.21 % (t \u22120.04, \u22121.09, \u22120.71, \u22121.26, +1.41; about 67 cases each). Spearman between skew and short gain is 0.083 (p 0.13), so only the heaviest fifth leans the idea's way, and not clearly.",
+    "F4": "Other horizons do not show it either. Short gain on skew-above-0 cases is +0.08 % at 1 day (t 0.37, 572 cases), \u22120.12 % at 5 days (t \u22120.13, 113 cases) and +0.76 % at 10 days (t 0.34, 57 cases).",
+    "F5": "The effect is mixed across windows and coins rather than living in one part:",
+    "F6": "Splitting by the prior 10-day return gives no clear pocket either. Lowest tercile (\u221211.3 %) +1.18 % (t 1.07), middle \u22121.24 % (t \u22121.47), highest (+13.8 %) \u22120.09 % (t \u22120.09), each about 54 cases.",
+    "F7": "The total move per case (+0.09 %) is 0.3 times the 0.30 % cost of a trade, and the book lost: Sharpe \u22120.44, yearly return \u221220.4 %. The drift of a rising calm coin (\u22120.43 % in the short's direction over 3 days) eats the small unusual move."
+  },
+  "ideas": [],
+  "idea_ids": [],
+  "discovery_ids": [],
+  "no_ideas": "The test already used all the data available (F1), and the explore half shows no part of it where the effect is clearly present: no skew quintile, horizon, prior-return tercile or sizable coin reaches t 2 with enough cases (F2 to F6). On this data the theme's effect is not in the data beyond a weak, uncertain lean."
+}

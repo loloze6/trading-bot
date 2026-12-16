@@ -1,3 +1,6 @@
 133-01_down-day-volume-share-fall_1d: no effect (fit: exact) [main: 0.00167263; t of the mean across days 0.686681; distinct days holding a nonzero forecast 759, cases 1249]
+133-02.b1_down-volume-skew-more-coins_1d: inconclusive (fit: exact) [main: 0.00420396; t of the mean, cases clustered by day 1.31478; cases 504, distinct days 313]
 133-02_down-day-volume-weight-fall_1d: inconclusive (fit: exact) [main: 0.00435801; t of the weighted mean, cases of one day summed 1.31755; independent cases 504, days 313]
+133-04.b1_down-volume-share-ten-day-fall_1d: inconclusive (fit: exact) [main: -0.00597183; slope t, cases of the same day pooled (day-clustered) -1.58033; independent cases 160, days 99]
+133-04.b2_down-volume-share-five-day-fall_1d: inconclusive (fit: adapted) [main: 0.0303977; t of the weighted mean, deviations summed per day 3.13579; cases 62, distinct days 54]
 133-04_absorbed-supply-drift-fall_1d: inconclusive (fit: adapted) [main: -0.00158799; slope t, day-clustered -1.63824; independent active cases 542, coins 12]
