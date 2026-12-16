@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side 3-bar excess return over coin drift",
+    "value": 0.004358006738873983,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 1.317548310695724
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; else inconclusive; at least 100 independent cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "independent cases": 504,
+    "days": 313
+  },
+  "decided_by": "The t lies between -2 and +2 (inconclusive rule).",
+  "reading": "The situation is a positive raw 10-day log down/up volume skew (recomputed from closes and volumes where unrecorded) with a short forecast; cases are grid bars (positions 0,3,6,... of each window) with regime_trend 'rising', regime_agitation 'calm', forecast < 0 and a 3-bar forward return inside the window; the coin's mean is the mean of its 3-bar returns on the same grid over all its windows; the t is cluster-by-day: weighted deviations w*(x-m) summed per UTC day, se = sqrt(D/(D-1) * sum of squared day sums) / sum of weights.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1541,
+    "in_regime": 1541,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.318 (not below 1), 504 cases (30 needed)",
+    "t_in_idea_direction": 1.317548310695724,
+    "cases": 504
+  }
+}

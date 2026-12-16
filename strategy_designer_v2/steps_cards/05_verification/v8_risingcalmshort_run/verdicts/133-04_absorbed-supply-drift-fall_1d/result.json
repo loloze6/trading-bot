@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "cluster-by-day t of slope of excess 3-bar return on abs(forecast)",
+    "value": -0.0015879925616711144,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": -1.6382424486016105
+    },
+    "threshold": "confirm t <= -2 (with top-third mean excess < 0); reject t >= +2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third by abs(forecast) mean excess 3-bar return < 0",
+    "value": -0.007273569112998884,
+    "passed": true
+  },
+  "counts": {
+    "independent active cases": 542,
+    "coins": 12
+  },
+  "decided_by": "The slope's t lies between -2 and +2.",
+  "reading": "10-day return recomputed from each window's closes (falling back to the detector's 'trending' on a window's first 10 bars), down-day share from last_history_value (recomputed from prices where missing); top third = the ceil(n/3) cases with the largest abs(forecast); slope t uses day-clustered standard errors; the plan's minimum of 100 cases across 6 coins is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1677,
+    "in_regime": 1677,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.638 (not below 1), 542 cases (30 needed)",
+    "t_in_idea_direction": 1.6382424486016105,
+    "cases": 542
+  }
+}

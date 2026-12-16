@@ -1,2 +1,6 @@
+126-02.e3.e1.e1_light-volume-rise-fades_1d: untestable: The idea's outcome is a fall to be faded, which needs a short position. The brief's header says long only, [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 133-01_down-day-volume-share-fall_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, XMR, FIL, ADA, BTC, TRX, NEAR, 1d, folds A, B, C, D]
+133-02.b1_down-volume-skew-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 133-02_down-day-volume-weight-fall_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, XMR, FIL, ADA, BTC, TRX, NEAR, 1d, folds A, B, C, D]
+133-03_shift-to-down-volume-fall_1d: missing-components: No component gives the down-day volume share of the last 5 bars minus that share over the 20 adjacent bars [XRP, ATOM, ZEC, LDO, GRT, DOGE, XMR, FIL, ADA, BTC, TRX, NEAR, 1d, folds A, B, C, D]
+133-04_absorbed-supply-drift-fall_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, XMR, FIL, ADA, BTC, TRX, NEAR, 1d, folds A, B, C, D]
