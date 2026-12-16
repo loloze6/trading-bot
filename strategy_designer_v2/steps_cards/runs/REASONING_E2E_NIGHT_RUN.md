@@ -264,3 +264,20 @@ shape. The change is in the need (approved), so it is the operator's.
 | I5 | theme | the brief followed the theme, but the finds used fixed holding periods (5, 10 bars) against the how's third line | the theme states each how line as a testable claim of the brief (its effect), not as advice | designer, provisional step |
 | I6 | information | the costly moves are the market's (all coins); a strategy reads only its own coin (`information.md`) | an information request: the market's state (other coins) at the same time | operator's decision |
 | I7 | research | 133-01.e1 and 133-02.e2.e1 are the same trades under two names (as 132-01/02 on 2026-12-14) | a check that two ideas' trades are identical before step 5 is paid for | topic to open |
+
+### D1 measured on 137 books (2026-12-16 ~08:00 Paris)
+Every paying register book not held in v8 (137, the four finds included), added to v8 one at a time, judged on the
+layer's window (2016-2021, non-final coins: `runs/reasoning_e2e/d1_test.py`, results `d1_*.jsonl`), against its own
+result in the explore half's three deepest falls of v8:
+| Its own result in the three falls | Books | Help v8 in the window | Share |
+|---|---|---|---|
+| no loss in any of them | 16 | 11 | **69 %** |
+| a loss in at least one | 121 | 8 | **7 %** |
+19 of 137 help. The rule separates them well **in the window it was read on**; the three falls are the ones that set
+the window's size, so part of this is the judge's own arithmetic (a strategy that loses there raises the size-setting
+fall). What it does not show: that a strategy with no loss in 2016-2021's falls also helps on later years (the fall
+that sets v8's size today is 2025-26). Checking that means reading the check half for the layer's design: the
+operator's decision (D2).
+For the record: the three books helping most in the window are 001-01's other variant (+9.81, but -6.45 on 2019-2021),
+031-02.b1.b1.b1.d2 (+6.16, +4.61) and 048-01 (+4.37, -4.87); a gain above 5 points a year ("major") in the window: 2
+books of 137.
