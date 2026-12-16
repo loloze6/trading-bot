@@ -1,0 +1,26 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.7470717423133236,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "slope t of next-20-bar excess return on forecast, in-regime grid bars, clustered by date",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: t >= 2 and mean excess return of forecast>0 cases > 0; reject: t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 2732
+  },
+  "decided_by": "Fewer than 90 % of the bars with a non-zero forecast are long bars where the 20-day swing is below its past-year mean: the forecast does not follow the plan's low-swing situation.",
+  "reading": "Situation taken as the raw swing ratio (20-day swing / its 365-day mean) below 1 with a positive forecast; coin mean 20-bar return taken over all grid bars of all its windows; slope t uses OLS with standard errors clustered by calendar date (UTC), with the usual small-sample correction.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2732,
+    "in_regime": 2732,
+    "share": 1.0,
+    "passed": true
+  }
+}

@@ -1,6 +1,8 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
+107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: plan (fit: exact) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
+107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 107-03.e1.e3.e2_smooth-climb-ten-day_1d: plan (fit: adapted) [BTC, ALGO, ZEC, CRV, FIL, DOGE, LTC, LDO, GRT, BCH, XRP, ETH, 1d, folds A, B, C, D]
 126-02.e3.e1.e2_up-day-volume-graded-continuation_1d: plan (fit: adapted) [LTC, ALGO, ZEC, AAVE, FIL, DOGE, BCH, XMR, ATOM, TRX, ETH, LDO, 1d, folds A, B, C, D]
 133-01.e1_up-day-volume-intensity-tilt_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
