@@ -1,0 +1,44 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess forward return on forecast, rising-calm grid bars",
+    "value": 0.0026630551184934344,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.3300004683663404
+    },
+    "threshold": "confirm: slope t >= 2 with the supporting check passing; reject: slope t <= -2; at least 100 grid cases in rising calm across at least 4 coins"
+  },
+  "supporting_check": {
+    "name": "mean excess return, forecast > 0 minus forecast 0",
+    "value": 0.030741067979878203,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in the regime": 482,
+    "coins": 23,
+    "grid cases with forecast above 0": 265,
+    "grid cases with forecast 0": 217
+  },
+  "decided_by": "The slope's t is 2 or more and the supporting check passes.",
+  "reading": "The coin's mean 10-bar return is the mean over the non-overlapping grid of all its windows (all regimes), a grid case needs its forward close inside the window, the plan's 'fewer cases' rule is reported as not observable, and a supporting check with an empty group counts as failed.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2647,
+    "in_regime": 2647,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted next-day return on position held, in-regime coin-days",
+    "value": 0.003442861684787753,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.0481522497525906
+    },
+    "threshold": "confirm if slope t >= 2 (with supporting difference > 0); reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted next-day return, forecast > 0 minus forecast = 0, in regime",
+    "value": 0.005762058236068203,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with an in-regime position above 0": 928,
+    "in-regime coin-days in the regression": 3170,
+    "distinct days in the regression": 1397
+  },
+  "decided_by": "Slope t >= 2 and the supporting difference is greater than 0 (confirm rule).",
+  "reading": "Situation bars are those whose 20-day up/down log volume lean (recorded raw value, recomputed inside the window where missing) is above 0 with a positive forecast; the slope t uses an OLS with intercept and day-clustered (CR1) standard errors, so cases of one day are summed; the coin's mean daily return is over all its bars in all windows; the 200-day minimum is counted on distinct UTC days with an in-regime position above 0, and a shortfall gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1703,
+    "in_regime": 1703,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001487 on the check half (2022 onward) against +0.003443 on every window",
+    "main": 0.0014871736182249233,
+    "statistic": 0.8062688336715056,
+    "counts": {
+      "distinct days with an in-regime position above 0": 465,
+      "in-regime coin-days in the regression": 1906,
+      "distinct days in the regression": 596
+    }
+  }
+}

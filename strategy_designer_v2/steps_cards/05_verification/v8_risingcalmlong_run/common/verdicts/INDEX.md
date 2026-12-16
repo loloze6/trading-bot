@@ -1,0 +1,1 @@
+133-01.e1_up-day-volume-intensity-tilt_1d: confirmed (fit: adapted) [main: 0.00266306; OLS slope t 2.33; grid cases in the regime 482, coins 23, grid cases with forecast above 0 265, grid cases with forecast 0 217]
