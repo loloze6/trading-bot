@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return on forecast (rising calm, non-overlapping grid)",
+    "value": 0.0009612903974055897,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 1.3298947493686128
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid bars in the regime": 616,
+    "grid bars in the regime with forecast above 0": 370
+  },
+  "decided_by": "The slope's t lies between -2 and 2, neither a confirm nor a reject.",
+  "reading": "Up days are closes above the previous close when the raw share must be recomputed; a grid bar counts toward the minimums only if its 5-bar forward return lies inside its window; the coin's mean 5-bar return is taken over all grid bars of all its windows; the slope's t is the ordinary OLS t.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1962,
+    "in_regime": 1962,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.330 (not below 1), 370 cases (30 needed)",
+    "t_in_idea_direction": 1.3298947493686128,
+    "cases": 370
+  }
+}

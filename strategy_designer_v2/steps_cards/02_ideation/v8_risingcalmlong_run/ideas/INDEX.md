@@ -1,0 +1,3 @@
+133-01_up-day-volume-share-rise: In rising calm markets, a larger share of 20-day volume on up days precedes a larger 5-day rise. [instruments: XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, regime: rising calm, side: long]
+133-02_up-versus-down-day-volume: In rising calm markets, heavier average volume per up day than per down day over 20 days precedes a larger 5-day rise. [instruments: XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, regime: rising calm, side: long]
+133-03_up-volume-share-shift-rise: In rising calm markets, a growing share of volume on up days over 10 days versus the prior 20 precedes a larger 5-day rise. [instruments: XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, regime: rising calm, side: long]
