@@ -292,3 +292,7 @@ from other runs. Step 5: 1 confirmed (101-02.g1.b1, -2.06), 13 inconclusive, 12 
 enough (each failed Sharpe, Sharpe minus holding's, lowest Sharpe, one window left out, Calmar). **Real and paying: 0.**
 USD: step 3 8.34, step 5 5.23, step 7 19.54, components 3.57, other 3.37. Expected outcome 3 (the short side finds
 nothing) happened. Note: both runs numbered their brief 133 (line E3: parallel sessions share brief numbers).
+The components step built 4 components on that branch (DownDayVolumeShareComponent: a new `prior_period` option;
+ThinVolumeUpDayCountComponent, DepthBelowHighTimesVolatilityComponent: new; BelowAverageAgitatedAgeComponent: rebuilt
+after a first build cut at a restart), committed as `67ca91eb2fa` under the standing go of 2026-11-17; into master: the
+operator's go. The long run's branch also holds one (UpDayVolumeShareComponent).
