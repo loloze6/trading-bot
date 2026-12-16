@@ -10904,30 +10904,32 @@ class UpDayVolumeShareComponent(SubStrategyComponent):
 
 class UpDownMeanVolumeRatioComponent(SubStrategyComponent):
     """
-    Mean volume of up bars against mean volume of down bars, over the last `period` bars:
+    Mean volume of up closes against mean volume of down closes, optionally against its own usual level.
 
-        for i = t-period+1 .. t (bar t included):
-            up bar   when close[i] > close[i-1]
-            down bar when close[i] < close[i-1]
-            a flat bar (equal close) is in neither group
-        r = mean(volume of up bars) / mean(volume of down bars)
-        form = "ratio" (default): raw_value = r
-        form = "log":             raw_value = ln(r)
-        form = "centred":         raw_value = r - 1
+        r(i) = mean(volume[k] : close[k] > close[k-1]) / mean(volume[k] : close[k] < close[k-1]),
+               k = i-period+1 .. i (bar i included)
+        form = "ratio" (default): x(i) = r(i)
+        form = "log":             x(i) = ln(r(i))
+        form = "centred":         x(i) = r(i) - 1
+        base = "none" (default):  raw_value = x(t)                       (the original output, unchanged)
+        base = "usual":           raw_value = x(t) - mean(x(t-base_period) .. x(t-1))   (bar t excluded from the mean)
 
-    Range & sign: "ratio" is above 0 and unbounded above, with no direction. It is 1 when up and down bars
-    trade the same mean volume, and above 1 when up bars trade heavier per bar. "log" is signed and 0 at
-    equality. "centred" is -1 and up, signed, and 0 at equality. The value is graded and continuous in the
-    volumes. It steps when a bar's close crosses its prior close.
-    Warm-up: period + 1 rows (closes t-period .. t), bar t included.
+    With period 20, form "log", base "usual", base_period 60:
+        ln r(t) - mean(ln r(i), i = t-60 .. t-1).
 
-    NaN: a NaN close in the last period + 1 rows or a NaN volume in the last period rows gives NaN. A window
-    with no up bar or no down bar gives NaN (never on real 1d bars at period 20). A mean volume not above 0
-    gives NaN (never on real bars). A missing column raises.
-    Building the component raises for a period below 2 or a form other than "ratio", "log" or "centred".
+    Range & sign: base "none": "ratio" > 0, unbounded, 1 at equality; "log" signed, 0 at equality;
+    "centred" >= -1, 0 at equality. base "usual": signed and unbounded, 0 at the usual lean, positive
+    as up-close volume outweighs down-close volume more than usual. Graded.
+    A flat bar (equal close) is in neither mean.
+    Warm-up: period + 1 rows ("none"); period + base_period + 1 rows ("usual").
 
-    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows and the `volume` column
-    of the last period rows of data, the last row being bar t. Every value is known at bar t's close.
+    NaN: a NaN close or volume among the rows read gives NaN; a window with no up bar or no down bar
+    gives NaN; a mean volume not above 0 gives NaN (never on real bars). With "usual", any such window
+    among the base_period + 1 windows read gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` and `volume` columns of the rows up to and including
+    bar t (the last row of data), at most the last period + base_period + 1 rows; every window ends at or
+    before bar t.
     """
 
     def __init__(self, name="UpDownMeanVolumeRatio", weight=1.0, parameters=None):
@@ -10937,51 +10939,75 @@ class UpDownMeanVolumeRatioComponent(SubStrategyComponent):
             raise ValueError(f"UpDownMeanVolumeRatioComponent: period must be >= 2, got {self.period}")
         self.form = self.parameters.get("form", "ratio")
         if self.form not in ("ratio", "log", "centred"):
-            raise ValueError(
-                f"UpDownMeanVolumeRatioComponent: form must be 'ratio', 'log' or 'centred', got {self.form!r}")
+            raise ValueError(f"UpDownMeanVolumeRatioComponent: form must be 'ratio', 'log' or 'centred', got {self.form!r}")
+        self.base = self.parameters.get("base", "none")
+        if self.base not in ("none", "usual"):
+            raise ValueError(f"UpDownMeanVolumeRatioComponent: base must be 'none' or 'usual', got {self.base!r}")
+        bp = self.parameters.get("base_period", 60)
+        if isinstance(bp, bool):
+            raise ValueError(f"UpDownMeanVolumeRatioComponent: base_period must be an integer >= 1, got {bp!r}")
+        try:
+            bp_int = int(bp)
+        except (TypeError, ValueError):
+            raise ValueError(f"UpDownMeanVolumeRatioComponent: base_period must be an integer >= 1, got {bp!r}")
+        if bp_int != bp or bp_int < 1:
+            raise ValueError(f"UpDownMeanVolumeRatioComponent: base_period must be an integer >= 1, got {bp!r}")
+        self.base_period = bp_int
         self._raw_value = 0.0
 
-    def update(self, data):
+    def _reading(self, c, v, e):
+        up, dn = [], []
+        for k in range(e - self.period + 1, e + 1):
+            ck, cp, vk = c[k], c[k - 1], v[k]
+            if np.isnan(ck) or np.isnan(cp) or np.isnan(vk):
+                return float("nan")
+            if ck > cp:
+                up.append(vk)
+            elif ck < cp:
+                dn.append(vk)
+        if not up or not dn:
+            return float("nan")
+        mu = float(np.mean(up))
+        md = float(np.mean(dn))
+        if not mu > 0 or not md > 0:
+            return float("nan")
+        r = mu / md
+        if self.form == "log":
+            return float(np.log(r))
+        if self.form == "centred":
+            return float(r - 1.0)
+        return float(r)
+
+    def update(self, data: pd.DataFrame):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
         if not self.is_ready():
             return
-        p = self.period
-        c = data["close"].astype(float).to_numpy()[-(p + 1):]
-        v = data["volume"].astype(float).to_numpy()[-p:]
-        if np.isnan(c).any() or np.isnan(v).any():
-            self._raw_value = float("nan")
-            self.confidence = 1.0
-            return
-        ch = c[1:] - c[:-1]
-        up = v[ch > 0]
-        dn = v[ch < 0]
-        if len(up) == 0 or len(dn) == 0:
-            self._raw_value = float("nan")
-            self.confidence = 1.0
-            self.debug_info = {"n_up": int(len(up)), "n_down": int(len(dn))}
-            return
-        mu = float(up.mean())
-        md = float(dn.mean())
-        if not (mu > 0 and md > 0):
-            self._raw_value = float("nan")
-        else:
-            r = mu / md
-            if self.form == "log":
-                self._raw_value = float(np.log(r))
-            elif self.form == "centred":
-                self._raw_value = float(r - 1.0)
+        c = data["close"].astype(float).to_numpy()
+        v = data["volume"].astype(float).to_numpy()
+        t = len(c) - 1
+        x = self._reading(c, v, t)
+        usual = float("nan")
+        if self.base == "usual":
+            past = [self._reading(c, v, t - k) for k in range(1, self.base_period + 1)]
+            if np.isnan(x) or any(np.isnan(p) for p in past):
+                value = float("nan")
             else:
-                self._raw_value = float(r)
+                usual = float(np.mean(past))
+                value = float(x - usual)
+        else:
+            value = x
+        self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = {"mean_up_volume": mu, "mean_down_volume": md,
-                           "n_up": int(len(up)), "n_down": int(len(dn))}
+        self.debug_info = {"reading": x, "usual": usual, "form": self.form, "base": self.base}
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self):
+    def get_required_periods(self) -> int:
+        if self.base == "usual":
+            return self.period + self.base_period + 1
         return self.period + 1
 
 
@@ -14841,3 +14867,70 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.max_bars + self.period - 1 + self.exclude_current
+
+
+class VolumeWeightedMinusMeanReturnComponent(SubStrategyComponent):
+    """
+    Volume-weighted mean one-bar return minus the plain mean one-bar return, on every bar:
+
+        r_i = close[i] / close[i-1] - 1,  i = t - period + 1 .. t   (bar t's return included)
+        raw_value = sum(r_i x volume[i]) / sum(volume[i]) - mean(r_i)
+                  = sum((volume[i] - mean volume) x r_i) / sum(volume[i])
+
+    Range & sign: signed. On real bars its size is below max(r_i) - min(r_i), because both means lie between the
+    window's smallest and largest return. It is 0 when every bar of the window trades the same volume. It is positive
+    and grows as the heaviest-volume bars are the larger up moves, and negative as they are the larger down moves.
+    Graded and continuous in the closes and volumes. Units: simple return (fraction).
+    Warm-up: period + 1 rows (period returns need period + 1 closes), bar t included.
+    NaN: a NaN close in the last period + 1 rows or a NaN volume in the last period rows gives NaN. A close not
+    above 0 there gives NaN, and so does a volume sum not above 0 (never on real bars).
+    Building the component raises for a period that is not an integer >= 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows and the `volume` column of
+    the last period rows of data, whose last row is bar t; every value read is known at bar t's close.
+    """
+
+    def __init__(self, name="VolumeWeightedMinusMeanReturn", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 10)
+        if isinstance(p, bool):
+            raise ValueError(f"VolumeWeightedMinusMeanReturnComponent: period must be an integer >= 2, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"VolumeWeightedMinusMeanReturnComponent: period must be an integer >= 2, got {p!r}")
+        if p_int != p or p_int < 2:
+            raise ValueError(f"VolumeWeightedMinusMeanReturnComponent: period must be an integer >= 2, got {p!r}")
+        self.period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        p = self.period
+        close = data['close'].astype(float).to_numpy()[-(p + 1):]
+        vol = data['volume'].astype(float).to_numpy()[-p:]
+        if np.isnan(close).any() or np.isnan(vol).any() or not (close > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = close[1:] / close[:-1] - 1.0
+        vsum = float(vol.sum())
+        if not vsum > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        vw = float((r * vol).sum() / vsum)
+        mr = float(r.mean())
+        self._raw_value = float(vw - mr)
+        self.confidence = 1.0
+        self.debug_info = {'volume_weighted_mean_return': vw, 'mean_return': mr, 'volume_sum': vsum}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.period + 1

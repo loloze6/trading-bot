@@ -342,3 +342,5 @@ night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLe
 live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d | CloseOffMidRangePercentComponent | built: CloseFromMidRangeInMeanRangesComponent {"base": "percent"}
 v8_risingcalmlong_run | 133-03_up-volume-share-shift-rise_1d | UpDayVolumeShareChange | built: UpDayVolumeShareComponent {"base": "window", "base_period": 20, "form": "change", "period": 10}
 v8_risingcalmlong_run | 133-01.e2.e1.e1_young-calm-uptrend-continues_1d | RisingCalmYouthComponent | built: BelowAverageAgitatedAgeComponent {"form": "youth", "lookback_period": 365, "max_bars": 365, "min_age": 14, "offset": 20, "period": 200, "swing_side": "at_or_under", "trend_side": "above", "vol_period": 90}
+v8_risingcalmlong_run | 133-03.e2.e2.e1_twenty-day-volume-lean_1d | UpDownVolumeLeanVsUsual | built: UpDownMeanVolumeRatioComponent {"base": "usual", "base_period": 60, "form": "log", "period": 20}
+v8_risingcalmlong_run | 133-03.e2.e1.e2_volume-weighted-up-day-lean_1d | VolumeWeightedMinusMeanReturnComponent | built: VolumeWeightedMinusMeanReturnComponent {"period": 10}

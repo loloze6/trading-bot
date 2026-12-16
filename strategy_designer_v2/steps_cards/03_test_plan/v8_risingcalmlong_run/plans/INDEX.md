@@ -21,7 +21,7 @@
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e1.e2_volume-weighted-up-day-lean_1d: missing-components: The idea's measure is a 10-day volume-weighted mean daily return minus the plain mean daily return, which needs only the [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
-133-03.e2.e2.e1_twenty-day-volume-lean_1d: missing-components: Standardise scales the lean but does not centre it on its usual level. Centring needs a constant offset, which this [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
+133-03.e2.e2.e1_twenty-day-volume-lean_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2.e2_up-volume-excess-over-up-days_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e2_extreme-up-volume-shift-rise_1d: plan (fit: adapted) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
 133-03.e3_absorbed-down-volume-shift-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, CRV, FIL, DOGE, ETH, BTC, BCH, AVAX, LDO, INJ, 1d, folds A, B, C, D]
