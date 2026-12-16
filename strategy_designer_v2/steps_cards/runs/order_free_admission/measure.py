@@ -77,6 +77,9 @@ def choose(keys, cells, related, wide_pool, groups):
         else:
             adm.append(k)
     adm.sort(key=lambda k: (rows[k].get("made_utc", ""), k))
+    if groups == "none":                                  # rule 4 dropped: every admitted strategy its own place
+        w, _ = cb.rule5({k: boxes[k] for k in adm})
+        return w, {k: [k] for k in adm}, log
     if not groups:
         chosen = []
         for k in adm:
@@ -145,7 +148,8 @@ def run(v):
     C = up.cells(rows, pool_b); C = C[C.regime.notna()]
     related = related_fn()
     res, port, held = {"version": v, "pool A and C": len(pool_a), "pool B and D": len(pool_b)}, {}, set()
-    for name, wide, grp in (("A today", False, False), ("B wider pool", True, False), ("C groups", False, True), ("D proposal", True, True)):
+    for name, wide, grp in (("A today", False, False), ("B wider pool", True, False), ("C groups", False, True), ("D proposal", True, True),
+                           ("E paying, no rule 4", False, "none"), ("F wider pool, no rule 4", True, "none")):
         keys = pool_b if wide else pool_a
         w, G, log = choose(keys, C[C.key.isin(set(keys))], related, wide, grp)
         d, over = cb.portfolio(w, rows, up.COMMON)

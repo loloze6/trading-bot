@@ -79,12 +79,19 @@ Four portfolios on the common records: A today's rules (rebuilt = v24), B the wi
 D the proposal; whole period and the 2026-12-04 halves (windows 1-18, 19-32), at equal risk (each at its own 20 %-fall
 scale). The expected outcomes are written in the run file before the measure.
 
+## 7. Result (2026-12-16, `runs/ORDER_FREE_ADMISSION_RUN.md`)
+Every alternative is below today's rules at a 20 % fall on both halves (A +54.8 % whole, +26.8 % on 2022+; D the
+proposal +41.3 %, +20.5 %, better in 6 of 14 windows of 2022+; the simplest order-free rule, rule 4 dropped, +46.2 %
+and +22.3 %). "Pays alone" and "one strategy per related set" both carry value. The proposal's groups chain (104 of 116
+strategies in one group). Untested: whether **which** strategy of a related set is kept matters (brief order against
+random orders of the same pool).
+
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
 
 ## Status and next
-The proposal revised to be order-free (the operator's challenge); its test run 2026-12-16 (section 6).
+The order-free proposal measured worse than today's rules (section 7); the designer recommends keeping rules 2 and 4. For the operator's decision; the random-order test is the one open measure.
 
 ## Links
 `orchestration/combine/card.md`; `reasoning/check/card.md`; topic 72; topic 73 (a variant replaces its parent: the same
