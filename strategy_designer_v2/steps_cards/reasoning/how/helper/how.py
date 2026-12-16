@@ -35,9 +35,14 @@ def held_components(elements):
     return sorted(out)
 
 
+def explained(need):
+    """The why's explanation the need keeps beside its metric (since 2026-12-16: `explained by`)."""
+    return need.get("explained by", need)
+
+
 def level1_line(l1, need):
     """The cause, turned the other way, for the term level 1 named (the side held, or the coins chosen)."""
-    held, fall = need["held side"], moves(need["costly"])
+    held, fall = need["held side"], moves(explained(need)["costly"])
     if l1["term"] == "side":
         return {"element": "the side held", "because": l1["claim"],
                 "so": (f"does not lose from its side when {fall}: a {held} that steps aside before "
@@ -75,11 +80,12 @@ def build(chain, need, elements):
     if need.get("target") is None:
         return {"lines": [], "reason": need.get("reason")}
     l1, l2 = chain[0], chain[1]
-    s = need["split"]
+    ex = explained(need)
+    s = ex.get("exposure by kind") or need["split"]
     comps = held_components(elements)
     lines = [level1_line(l1, need),
              {"element": "the exposure", "because": l2["claim"],
-              "so": f"holds clearly less exposure before {moves(need['costly'])} than before {moves(need['opposite'])}",
+              "so": f"holds clearly less exposure before {moves(ex['costly'])} than before {moves(ex['opposite'])}",
               "checked by": "its own gap (before the opposite moves minus before the costly moves) above 0, |t| at least 2"}]
     order = sorted(("signals", "holding periods", "the trade gate"),
                    key=lambda k: -abs(s[k]["share of the exposure before the costly moves"] or 0))

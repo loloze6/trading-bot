@@ -1,6 +1,6 @@
 # How, ../../trading-bot/portfolios/v8_24coins/portfolio.json
 
-**The need:** the portfolio needs long exposure more clearly lower before the market falls hard or falls than before the market rises hard or rises: today the gap is 0.040 (t -4.2).
+**The need:** the portfolio needs to lose less from its side in its worst falls: today its side loses 73.0 points over the 194 days of its five deepest falls (2016-2021).
 
 | Because (the why) | So the new strategy... | Checked by |
 |---|---|---|

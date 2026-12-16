@@ -1,22 +1,33 @@
 """need: the reasoning layer's need step (card: ../card.md). Code only, no model call.
 
-  VENV reasoning/need/helper/need.py --campaign C
+  VENV reasoning/need/helper/need.py --campaign C [--portfolio P | --frame FRAME.pkl]
 
-What does the portfolio lack so that the cause the why found weighs less? One number, the opposite of the why's last
-finding about the whole portfolio (the gap: exposure before the opposite moves minus before the costly moves, with
-its t, the why's "tells apart" test), split by the parts the why stopped on (signals, holding periods, trade gate:
-the split adds up), on the same days; checked as the why checks (each half, the falls that set the size). Reads
-why/C_run/chain.json; writes need/C_run/need.json, need.md.
+What does the portfolio lack so that the cause the why found weighs less? (rule of 2026-12-16, the operator's review:
+points 6 and 10.) The need is stated **in the unit and on the cases of the why's level 1**: the loss carried by the
+term level 1 named (the side held, or the coins chosen), in points, on the days of the portfolio's worst falls (the
+falls that set the size: the why's rule 8, `why.falls_days`, the five deepest of the explore half). Its target: that
+loss smaller (an absolute reduction). Split by the parts the why stopped on (signals, holding periods, trade gate),
+by strategy and by fall: every split adds up to the target. The why's levels 2 and 3 (exposure, the share kept) explain
+the loss; they are kept beside, for the how, never as the metric. Reads why/C_run/chain.json and the why's frame;
+writes need/C_run/need.json, need.md.
 
-Why this cannot leak: it reads only the why's finished measures (explore half, no final coin).
+Why this cannot leak: the why's frame (explore half, the sizing's coin-days, no final coin); each day's position is
+the one held from the previous close.
 """
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+
+import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 STEP = HERE.parent
 REASONING = STEP.parent
-KINDS = ("signals", "holding periods", "the trade gate")
+sys.path.insert(0, str(REASONING / "why" / "helper"))
+import decisions as D  # noqa: E402
+import chain as C  # noqa: E402
+import why as W  # noqa: E402
+
+KINDS = {"signals": "signal", "holding periods": "hold", "the trade gate": "gate"}
 MOVES = {"fell hard": "falls hard", "fell": "falls", "rose": "rises", "rose hard": "rises hard", "flat": "is flat"}
 
 
@@ -25,77 +36,90 @@ def moves(bands):
     return "the market " + " or ".join(MOVES[b] for b in bands)
 
 
-def gap(e):
-    """The gap of one exposure row: before the opposite moves minus before the costly moves (its sign says which
-    way the need goes: positive = less exposure before the costly moves, what the need asks for)."""
-    return round(e["before the opposite moves"] - e["before the costly moves"], 4)
+def term_points(d, col="pos", term="side"):
+    """The level-1 term carried by a column of the position (`pos`, or one part: signal, hold, gate), in points:
+    the side held = position x the market's move; the coins chosen = position x the coin's move against the market."""
+    move = d.market if term == "side" else d.move - d.market
+    return 100 * float((d.scale * d[col] * move).sum())
 
 
-def split(ek):
-    """The gap of the whole and of each part, each part's share of the gap and of the exposure before the costly
-    moves. The parts add up to the whole (the why's split by kind)."""
-    total = gap(ek["total"])
-    out = {"total": {"gap": total, "t": ek["total"]["t"], "before the costly moves": ek["total"]["before the costly moves"],
-                     "before the opposite moves": ek["total"]["before the opposite moves"]}}
-    for k in KINDS:
-        e = ek[k]
-        g = gap(e)
-        out[k] = {"gap": g, "share of the gap": round(g / total, 2) if abs(total) > 1e-12 else None,
-                  "before the costly moves": e["before the costly moves"],
-                  "before the opposite moves": e["before the opposite moves"],
-                  "share of the exposure before the costly moves": e.get("share of the exposure before the costly moves"),
-                  "t": e["t"]}
-    return out
+def falls(x):
+    """The worst falls (why.falls_days's falls, labelled): {day: 'fall k'}."""
+    import compare
+    return compare.falls_of(x.groupby("day").value.sum().sort_index())
 
 
-def build(chain):
-    """The need from the why's chain: its target (level 2, the last level about the whole portfolio) and its split
-    (the level the chain stopped on), with the same checks as the why (each half, the falls that set the size)."""
-    if len(chain) < 3 or "exposure by kind" not in chain[2]["measures"]:
-        return {"target": None, "reason": "the why did not reach the exposure split (" + chain[-1].get("stop", "") + ")"}
-    l1, l3 = chain[0], chain[2]
-    costly = l1["measures"]["by what happened"]["costly"]
-    opposite = l1["measures"]["by what happened"]["opposite"]
-    s = split(l3["measures"]["exposure by kind"])
-    tot = s["total"]
-    held = "long" if tot["before the costly moves"] > 0 else "short"
-    sentence = (f"the portfolio needs {held} exposure more clearly lower before {moves(costly)} than before "
-                f"{moves(opposite)}: today the gap is {tot['gap']:.3f} (t {tot['t']})")
-    return {"cause": l1["claim"], "level 2": chain[1]["claim"], "stopped on": l3["claim"],
-            "costly": costly, "opposite": opposite, "held side": held,
-            "target": {"measure": "gap: exposure before the opposite moves minus before the costly moves, with its t",
-                       "today": tot["gap"], "t": tot["t"], "wider is better": True},
-            "sentence": sentence, "split": s,
-            "checks": {"by half": {n: split(v) for n, v in l3["measures"]["by half"].items()},
-                       "in the falls that set the size": split(l3["measures"]["in the falls that set the size"])}}
+def measure(x, term="side"):
+    """The need's metric on a frame: the term's points on the days of the worst falls, split by kind of part, by
+    strategy and by fall (each split adds up to the total)."""
+    lab = falls(x)
+    d = x[x.day.isin(list(lab))].assign(fall=lambda t: t.day.map(lab))
+    total = term_points(d, "pos", term)
+    by_kind = {k: round(term_points(d, c, term), 1) for k, c in KINDS.items()}
+    by_strategy = sorted(({"strategy": s, "points": round(term_points(g, "pos", term), 1)} for s, g in d.groupby("short")),
+                          key=lambda r: r["points"])
+    by_fall = []
+    for f, g in sorted(d.groupby("fall"), key=lambda kv: int(kv[0].split()[1])):
+        by_fall.append({"fall": f, "from": str(g.day.min().date()), "to": str(g.day.max().date()), "days": int(g.day.nunique()),
+                        "points": round(term_points(g, "pos", term), 1), "portfolio points": round(100 * float(g.value.sum()), 1)})
+    return {"points": round(total, 1), "days": int(d.day.nunique()), "by kind": by_kind, "by strategy": by_strategy,
+            "by fall": by_fall}
+
+
+def build(chain, x):
+    """The need from the why's chain and its frame (rule of 2026-12-16)."""
+    l1 = chain[0]
+    term = l1.get("term")
+    if term not in ("side", "coins chosen"):
+        return {"target": None, "reason": "the why's level 1 named no position term (" + str(l1.get("stop", term)) + ")"}
+    m = measure(x, "side" if term == "side" else "relative")
+    held = "long" if chain[1]["measures"]["exposure"]["before the costly moves"] > 0 else "short"
+    what = "its side" if term == "side" else "the coins it chooses"
+    sentence = (f"the portfolio needs to lose less from {what} in its worst falls: today {what} loses "
+                f"{-m['points']:.1f} points over the {m['days']} days of its five deepest falls (2016-2021)")
+    halves = {}
+    for n, a, b in C.HALVES:
+        part = x[(x.day >= a) & (x.day <= b)]
+        halves[n] = measure(part, "side" if term == "side" else "relative")
+    l3 = chain[2]["measures"] if len(chain) > 2 else {}
+    return {"cause": l1["claim"], "held side": held, "term": term,
+            "target": {"measure": f"the points {what} loses on the days of the portfolio's five deepest falls (explore half)",
+                       "today": m["points"], "smaller loss is better": True},
+            "sentence": sentence, "metric": m,
+            "checks": {"each half, its own five deepest falls": {n: {"points": v["points"], "days": v["days"]} for n, v in halves.items()}},
+            # the why's explanation (levels 2 and 3), kept for the how; not the metric
+            "explained by": {"level 2": chain[1]["claim"], "level 3": chain[2]["claim"] if len(chain) > 2 else None,
+                             "costly": l1["measures"]["by what happened"]["costly"],
+                             "opposite": l1["measures"]["by what happened"]["opposite"],
+                             "exposure by kind": l3.get("exposure by kind")}}
 
 
 def markdown(need, portfolio):
     if need.get("target") is None:
         return f"# Need, {portfolio}\n\nNo need: {need['reason']}.\n"
-    s = need["split"]
-    lines = [f"# Need, {portfolio} (explore half)", "",
-             f"**The need:** {need['sentence']}.", "",
-             f"From the why: because {need['cause']}; because {need['level 2']}; because {need['stopped on']}.", "",
-             "## The need's number, split by the parts the why stopped on", "",
-             "| | Exposure before the costly moves | Before the opposite moves | Gap | Share of the gap | Share of the exposure before the costly moves | t |",
-             "|---|---|---|---|---|---|---|",
-             f"| **portfolio** | {s['total']['before the costly moves']:.4f} | {s['total']['before the opposite moves']:.4f} | **{s['total']['gap']:+.4f}** | 100% | 100% | {s['total']['t']} |"]
-    for k in KINDS:
-        v = s[k]
-        sg = "" if v["share of the gap"] is None else f"{v['share of the gap']:.0%}"
-        se = "" if v["share of the exposure before the costly moves"] is None else f"{v['share of the exposure before the costly moves']:.0%}"
-        lines.append(f"| {k} | {v['before the costly moves']:.4f} | {v['before the opposite moves']:.4f} | {v['gap']:+.4f} | {sg} | {se} | {v['t']} |")
-    lines += ["", "## Checks (as the why: each half, the falls that set the size)", "",
-              "| Where | Gap | t | Signals' gap | Holding periods' gap |", "|---|---|---|---|---|"]
-    for n, v in list(need["checks"]["by half"].items()) + [("the falls that set the size", need["checks"]["in the falls that set the size"])]:
-        lines.append(f"| {n} | {v['total']['gap']:+.4f} | {v['total']['t']} | {v['signals']['gap']:+.4f} | {v['holding periods']['gap']:+.4f} |")
-    return "\n".join(lines) + "\n"
+    m = need["metric"]
+    out = [f"# Need, {portfolio} (explore half)", "", f"**The need:** {need['sentence']}.", "",
+           f"From the why: because {need['cause']}; explained by: {need['explained by']['level 2']}; "
+           f"{need['explained by']['level 3']}.", "",
+           "## The need's metric, split (each split adds up)", "",
+           f"| Part | Points in the worst falls |", "|---|---|",
+           f"| **portfolio, {need['term']}** | **{m['points']:+.1f}** |"]
+    out += [f"| {k} | {v:+.1f} |" for k, v in m["by kind"].items()]
+    out += ["", "| Fall | From | To | Days | The term's points | The portfolio's points |", "|---|---|---|---|---|---|"]
+    out += [f"| {f['fall']} | {f['from']} | {f['to']} | {f['days']} | {f['points']:+.1f} | {f['portfolio points']:+.1f} |"
+            for f in m["by fall"]]
+    out += ["", "| Strategy | The term's points in the worst falls |", "|---|---|"]
+    out += [f"| {r['strategy']} | {r['points']:+.1f} |" for r in m["by strategy"]]
+    out += ["", "## Checks", "", "| Where | Points | Days |", "|---|---|---|"]
+    out += [f"| {n} (its own five deepest falls) | {v['points']:+.1f} | {v['days']} |"
+            for n, v in need["checks"]["each half, its own five deepest falls"].items()]
+    return "\n".join(out) + "\n"
 
 
-def run(campaign):
+def run(campaign, portfolio=None, frame=None):
     c = json.loads((REASONING / "why" / f"{campaign}_run" / "chain.json").read_text())
-    need = build(c["chain"])
+    x = pd.read_pickle(frame) if frame else D.frame(portfolio or c["info"]["portfolio"])[0]
+    need = build(c["chain"], x)
     out = STEP / f"{campaign}_run"
     out.mkdir(parents=True, exist_ok=True)
     (out / "need.json").write_text(json.dumps({"portfolio": c["info"]["portfolio"], **need}, indent=1) + "\n")
@@ -106,8 +130,10 @@ def run(campaign):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--campaign", required=True)
+    ap.add_argument("--portfolio")
+    ap.add_argument("--frame", help="the why's frame already read (a pickle of decisions.frame)")
     a = ap.parse_args(argv)
-    need = run(a.campaign)
+    need = run(a.campaign, a.portfolio, a.frame)
     print(need.get("sentence") or need.get("reason"))
     return need
 

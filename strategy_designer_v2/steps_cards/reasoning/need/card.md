@@ -1,43 +1,57 @@
 # Step card: the need (folder `need/`)
 
-Status: designed with the operator, approved 2026-12-15 ("Ok approved"; topic 72's decisions); built 2026-12-16
-(`../../runs/REASONING_E2E_NIGHT_RUN.md`). It replaces the need of `../room/` (kept until the clean-up list). The step
-before is the why (`../why/card.md`); the step after is the how (`../how/card.md`).
+Status: designed with the operator, approved 2026-12-15; built 2026-12-16 night; **its metric replaced 2026-12-16 by
+the rule below (the operator's review of the night, points 6 and 10: "find a !standard! way so that the reasoning
+steps are generating the best metrics")**, unit-tested on the night's data (section 7). It replaces the need of
+`../room/` (kept until the clean-up list). The step before is the why (`../why/card.md`); the step after is the how.
 
 ## 1. Objective
-**What does the portfolio lack so that the cause the why found weighs less?** Its target is one number, the opposite
-of the why's last finding about the whole portfolio; that number is split by the parts the why stopped on, on the same
-days. It says nothing of how to get there.
+**What does the portfolio lack so that the cause the why found weighs less?** One metric that shows the cause is
+reduced, its target (smaller), and its split by the parts the why stopped on. It says nothing of how.
 
 ## 2. Input
-`why/<campaign>_run/chain.json` (the chain and its measures). Nothing else: the need is read from the why, in its own
-quantity, so that a find is later checked by the same chain.
+`why/<campaign>_run/chain.json` and the why's frame (`why/helper/decisions.py`, or a frame already read).
 
 ## 3. Output
-`need/<campaign>_run/need.json` and `need.md`: the sentence, the target (the gap today, its t), the split by kind of
-part, the checks (each half, the falls that set the size).
+`need/<campaign>_run/need.json`, `need.md`: the sentence, the metric (total, by kind of part, by fall, by strategy),
+the checks, the why's explanation kept beside (`explained by`); `validation.json` when the check of rule 5 is run.
 
-## 4. Definitions
-- **The gap:** the portfolio's exposure per day before the opposite moves minus before the costly moves (the why's
-  bands: on v8 the market fell hard or fell, against rose or rose hard). Wider is what the need asks for. Its t is the
-  why's "tells apart" test (Welch over days, `common/verdicts.md`).
-- **Why the gap, not the share kept:** a strategy short by the same amount every day lowers the share kept (v8: 75 %
-  to 64 %) while seeing nothing coming; the gap stays the same. **Why a difference between days, not a lower level:**
-  the size is set by the worst fall; a cut on every day is undone by sizing up.
+## 4. The rule (standard: how the metric is chosen, for every chain)
+1. **The unit and the cases of the why's level 1.** The metric is the loss carried by the term level 1 named (the
+   side held, or the coins chosen), in points, on the days that bear on the objective: **the portfolio's worst falls**
+   (the falls that set the size: the five deepest of the explore half, the why's rule 8). Its target: that loss
+   smaller, an absolute reduction.
+2. **Levels 2 and 3 explain, they are not the metric.** The exposure, the share kept and the gap say why the loss
+   happens; they are kept beside, for the how. Why: a proxy can move while the loss does not (the night of 2026-12-16:
+   the finds held a little less before market falls, the gap said "reduces", and they lost up to 14.6 % in a fall).
+3. **Every split adds up** to the metric (by kind of part, by fall, by strategy); nothing filtered.
+4. **Checked as the why:** each half, on its own five deepest falls.
+5. **Validated before use** (`helper/validate.py`): on known cases (strategies whose effect on the portfolio is
+   known), the strategies the metric says reduce the cause must help more often than the others, |t| >= 2 (two
+   proportions: the workflow's "tells apart"); the metric it replaces is read on the same cases.
+6. A why that stopped without a position term (costs, a hypothesis stop) gives no need, with its reason.
 
-## 5. Rules
-1. The target is stated at the deepest level of the why that is still about the whole portfolio (level 2 on every
-   chain so far); the level the why stopped on (level 3: signals, holding periods, trade gate) gives the split, whose
-   parts add up to the target. Nothing filtered.
-2. Same days, same frame as the why (explore half, the sizing's coin-days, no final coin).
-3. Checked as the why: on each half and in the falls that set the size; the checks are shown, not used to choose.
-4. A chain that stopped before the exposure split (e.g. costs, a hypothesis stop) gives no need, with its reason.
+## 5. Why this rule and not a metric searched for
+The why measured the cause in points (level 1); only that quantity, on the cases that set the objective, can show the
+cause is reduced. The rule fixes where the metric comes from; the data only check it (rule 5), they do not choose it.
 
-## 6. Logic (`helper/need.py`)
-`gap(e)`, `split(ek)` (the whole and each part: gap, share of the gap, share of the exposure, t), `build(chain)`,
-`markdown`, `run`. Tests: `../how/helper/test_need_how_box_theme.py`.
+## 6. Logic
+`helper/need.py`: `term_points`, `falls`, `measure`, `build`, `markdown`, `run`. `helper/validate.py`: `own_days`,
+`metric_new`, `metric_old`, `two_proportions`, `table`. Tests: `../how/helper/test_need_how_box_theme.py`.
 
-## 7. First run (2026-12-16)
-v8: gap 0.040 (t -4.2); signals make 68 % of it, holding periods 33 % though they hold 49 % of the exposure before
-falls. Each half: +0.051, +0.030. **In the falls that set the size the gap is negative: -0.086 (t +2.4)**: inside its
-worst falls the portfolio held more exposure before the market's falls than before its rises.
+## 7. First run and unit test (2026-12-16, v8, the night's records)
+**The need:** the side loses **73.0 points** over the 194 days of v8's five deepest falls of 2016-2021 (signals -45.5,
+holding periods -27.7, trade gate +0.1); by fall -12.4 to -17.4; by strategy, 018-05.b1 -17.0 and 001-01 -13.8 first.
+**Validation** (`v8_run/validation.json`; the known cases: the 137 paying register books not held in v8, each judged
+added to v8 on 2016-2021, `runs/reasoning_e2e/d1_*.jsonl`):
+| Metric | Says "reduces" | Of which help | Otherwise help | t | Passes |
+|---|---|---|---|---|---|
+| **new:** its side's points in v8's worst falls above 0 | 7 | 5 (71 %) | 14 of 130 (11 %) | 4.5 | yes |
+| new, at least 0 (holding nothing counts) | 10 | 8 (80 %) | 11 of 127 (9 %) | 6.3 | yes |
+| **old (the night's gap):** above 0 | 133 | 19 (14 %) | 0 of 4 | 0.8 | **no** |
+**The night's finds:** 133-01.e1 -22.1, 133-02.e1 -10.4, 133-02.e2.e1 -22.1, 133-02.e2.e2 -31.2 points in the worst
+falls: the new metric says none reduces the cause (the judge: none helps); the old gap said all four did (+0.008 to
++0.019).
+**Limits:** the known cases' effect is the judge with the portfolio's weights (the marginal addition, the review's
+point 7, is a later step); the window's judge is partly set by the same falls (its size); only 7 strategies on the
+"reduces" side.

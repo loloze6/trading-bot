@@ -70,7 +70,8 @@ def choose(rows):
 
 
 def build(x, how, need):
-    costly, opposite = need["costly"], need["opposite"]
+    ex = need.get("explained by", need)
+    costly, opposite = ex["costly"], ex["opposite"]
     x = x.assign(box_regime=x.box_regime.fillna(UNKNOWN)) if "box_regime" in x else with_regimes(x)
     rows = split(x, costly, opposite)
     regime = choose(rows)
