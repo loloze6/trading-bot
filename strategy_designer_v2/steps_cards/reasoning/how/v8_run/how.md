@@ -2,14 +2,15 @@
 
 **The need:** the portfolio needs to lose less from its side in its worst falls: today its side loses 73.0 points over the 194 days of its five deepest falls (2016-2021).
 
-| Because (the why) | So the new strategy... | Checked by |
+| Because (the why, measured) | So the new strategy... | Checked by (the need's metric on that part) |
 |---|---|---|
-| it is long when the market falls hard or falls | does not lose from its side when the market falls hard or falls: a long that steps aside before those moves, or a short that leans in before them; the side stays open | its side's points (position x the market's move) on those days, at least 0 |
-| its strategies keep 75% of their long exposure before the market falls hard or falls | holds clearly less exposure before the market falls hard or falls than before the market rises hard or rises | its own gap (before the opposite moves minus before the costly moves) above 0, |t| at least 2 |
-| 52% of that exposure is held by signals, which keep 69% of it | has a signal that tells those moves apart, reading information other than the held signals' (fall (VolatilityScaledReturnComponent), loc_low (CloseLocationInRangeComponent), month_move (PriceEvolutionComponent), plunge (PriceEvolutionComponent), ret20 (PriceEvolutionComponent), rise14 (PriceEvolutionComponent), rise30_rec (PriceEvolutionComponent), rsi_mom (RSIPullbackComponent), run_depth (PriorDownRunLossOnUpCloseComponent), run_len (PriorDownRunOnUpCloseComponent), sat (VolatilityScaledReturnComponent), scaled_move (RecentToPriorVolatilityWeightedReturnComponent), week (PriceEvolutionComponent), week_ret (PriceEvolutionComponent), weekend_fall (RecentToPriorVolumeScaledReturnComponent), weekend_move (PriceEvolutionComponent), width_vs_swing (RangeInReturnStdComponent), wkend_fall (VolatilityScaledReturnComponent)) | its signal's own gap above 0 |
-| 49% of that exposure is held by holding periods, which keep 82% of it | leaves when its information changes, not after a fixed holding period | its holding part's gap no worse than its signal's |
-| -1% of the exposure is held by the trade gate | no requirement (-1% of the exposure) | none |
+| it is long when the market falls hard or falls (its side loses 73.0 points in the portfolio's worst falls) | its side earns in the portfolio's worst falls: a position that gains then (being out only avoids adding loss; a short position, or a long one held only on those falls' rising days) | its side's points on the days of the portfolio's worst falls: above 0 |
+| signals carry -45.5 points of it (keeping 69% of their exposure before the market's falls) | its signal's position does not lose in the portfolio's worst falls | its signals part's points on the days of the portfolio's worst falls: at least 0 |
+| holding periods carry -27.7 points of it (keeping 82% of their exposure before the market's falls) | it does not keep a position after its signal has faded: its holding part does not lose in the portfolio's worst falls | its holding periods part's points on the days of the portfolio's worst falls: at least 0 |
+| the trade gate carries +0.1 points of it (keeping 81% of their exposure before the market's falls) | no requirement (it adds no loss) | none |
 
-**Open for research:** the signal itself, its information (other than the held signals'), its side.
+**Explained by (not a line):** its strategies keep 75% of their long exposure before the market falls hard or falls.
 
-**The check of a find:** the why chain rerun with the find added: the need's gap wider.
+**Open:** its side; which property of the signal (the data it reads, its length, its threshold, its form): the why did not measure it; its signal itself (the research's job).
+
+**The check of a find:** the need's metric on the find's own record, total and by part (the judge's question).

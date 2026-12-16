@@ -3,60 +3,40 @@
  "lines": [
   {
    "element": "the side held",
-   "because": "it is long when the market falls hard or falls",
-   "so": "does not lose from its side when the market falls hard or falls: a long that steps aside before those moves, or a short that leans in before them; the side stays open",
-   "checked by": "its side's points (position x the market's move) on those days, at least 0"
-  },
-  {
-   "element": "the exposure",
-   "because": "its strategies keep 75% of their long exposure before the market falls hard or falls",
-   "so": "holds clearly less exposure before the market falls hard or falls than before the market rises hard or rises",
-   "checked by": "its own gap (before the opposite moves minus before the costly moves) above 0, |t| at least 2"
+   "because": "it is long when the market falls hard or falls (its side loses 73.0 points in the portfolio's worst falls)",
+   "so": "its side earns in the portfolio's worst falls: a position that gains then (being out only avoids adding loss; a short position, or a long one held only on those falls' rising days)",
+   "checked by": "its side's points on the days of the portfolio's worst falls: above 0",
+   "part": "pos"
   },
   {
    "element": "signals",
-   "because": "52% of that exposure is held by signals, which keep 69% of it",
-   "so": "has a signal that tells those moves apart, reading information other than the held signals' (fall (VolatilityScaledReturnComponent), loc_low (CloseLocationInRangeComponent), month_move (PriceEvolutionComponent), plunge (PriceEvolutionComponent), ret20 (PriceEvolutionComponent), rise14 (PriceEvolutionComponent), rise30_rec (PriceEvolutionComponent), rsi_mom (RSIPullbackComponent), run_depth (PriorDownRunLossOnUpCloseComponent), run_len (PriorDownRunOnUpCloseComponent), sat (VolatilityScaledReturnComponent), scaled_move (RecentToPriorVolatilityWeightedReturnComponent), week (PriceEvolutionComponent), week_ret (PriceEvolutionComponent), weekend_fall (RecentToPriorVolumeScaledReturnComponent), weekend_move (PriceEvolutionComponent), width_vs_swing (RangeInReturnStdComponent), wkend_fall (VolatilityScaledReturnComponent))",
-   "checked by": "its signal's own gap above 0"
+   "because": "signals carry -45.5 points of it (keeping 69% of their exposure before the market's falls)",
+   "so": "its signal's position does not lose in the portfolio's worst falls",
+   "checked by": "its signals part's points on the days of the portfolio's worst falls: at least 0",
+   "part": "signal",
+   "open": "which property of the signal (the data it reads, its length, its threshold, its form): the why did not measure it"
   },
   {
    "element": "holding periods",
-   "because": "49% of that exposure is held by holding periods, which keep 82% of it",
-   "so": "leaves when its information changes, not after a fixed holding period",
-   "checked by": "its holding part's gap no worse than its signal's"
+   "because": "holding periods carry -27.7 points of it (keeping 82% of their exposure before the market's falls)",
+   "so": "it does not keep a position after its signal has faded: its holding part does not lose in the portfolio's worst falls",
+   "checked by": "its holding periods part's points on the days of the portfolio's worst falls: at least 0",
+   "part": "hold"
   },
   {
    "element": "the trade gate",
-   "because": "-1% of the exposure is held by the trade gate",
-   "so": "no requirement (-1% of the exposure)",
-   "checked by": "none"
+   "because": "the trade gate carries +0.1 points of it (keeping 81% of their exposure before the market's falls)",
+   "so": "no requirement (it adds no loss)",
+   "checked by": "none",
+   "part": null
   }
  ],
- "held components": [
-  "fall (VolatilityScaledReturnComponent)",
-  "loc_low (CloseLocationInRangeComponent)",
-  "month_move (PriceEvolutionComponent)",
-  "plunge (PriceEvolutionComponent)",
-  "ret20 (PriceEvolutionComponent)",
-  "rise14 (PriceEvolutionComponent)",
-  "rise30_rec (PriceEvolutionComponent)",
-  "rsi_mom (RSIPullbackComponent)",
-  "run_depth (PriorDownRunLossOnUpCloseComponent)",
-  "run_len (PriorDownRunOnUpCloseComponent)",
-  "sat (VolatilityScaledReturnComponent)",
-  "scaled_move (RecentToPriorVolatilityWeightedReturnComponent)",
-  "week (PriceEvolutionComponent)",
-  "week_ret (PriceEvolutionComponent)",
-  "weekend_fall (RecentToPriorVolumeScaledReturnComponent)",
-  "weekend_move (PriceEvolutionComponent)",
-  "width_vs_swing (RangeInReturnStdComponent)",
-  "wkend_fall (VolatilityScaledReturnComponent)"
- ],
+ "explained by": "its strategies keep 75% of their long exposure before the market falls hard or falls",
  "open": [
-  "the signal itself",
-  "its information (other than the held signals')",
-  "its side"
+  "its side",
+  "which property of the signal (the data it reads, its length, its threshold, its form): the why did not measure it",
+  "its signal itself (the research's job)"
  ],
- "check of a find": "the why chain rerun with the find added: the need's gap wider",
+ "check of a find": "the need's metric on the find's own record, total and by part (the judge's question)",
  "need": "the portfolio needs to lose less from its side in its worst falls: today its side loses 73.0 points over the 194 days of its five deepest falls (2016-2021)"
 }

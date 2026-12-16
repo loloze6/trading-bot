@@ -66,29 +66,32 @@ def test_the_validation_passes_a_metric_that_separates_and_fails_one_that_does_n
     assert not V.table(rows, lambda r: True, "everything says reduces")["passes"]
 
 
-def test_the_how_has_one_line_per_because_and_filters_nothing():
+def test_the_how_has_one_line_per_measured_part_and_filters_nothing():
     x = T.toy(hold=True)
     c = chain_of(x)
     need = N.build(c, x)
-    how = H.build(c, need, ELEMENTS)
-    assert len(how["lines"]) == 2 + 3                     # level 1, level 2, then each of the three kinds
-    assert [l["because"] for l in how["lines"][:2]] == [c[0]["claim"], c[1]["claim"]]
-    assert "its side" in how["open"]
+    how = H.build(c, need)
+    assert [l["element"] for l in how["lines"]][0] == "the side held"
+    assert sorted(l["element"] for l in how["lines"][1:]) == sorted(N.KINDS)      # every part, nothing filtered
+    assert how["lines"][0]["because"].startswith(c[0]["claim"])
 
 
-def test_a_part_holding_no_exposure_asks_nothing():
-    v = {"share of the exposure before the costly moves": -0.01, "before the costly moves": -0.001,
-         "before the opposite moves": -0.002}
-    assert H.kind_line("the trade gate", v, [])["so"].startswith("no requirement")
-
-
-def test_the_how_lists_the_held_components_and_names_no_signal():
-    x = T.toy()
+def test_a_part_adding_no_loss_asks_nothing():
+    x = T.toy()                                        # no holding period: its part carries 0 points
     c = chain_of(x)
-    how = H.build(c, N.build(c, x), ELEMENTS)
-    assert how["held components"] == ["comp (SomeComponent)"]
-    sig = next(l for l in how["lines"] if l["element"] == "signals")
-    assert "comp (SomeComponent)" in sig["so"]
+    how = H.build(c, N.build(c, x))
+    hold = next(l for l in how["lines"] if l["element"] == "holding periods")
+    assert hold["so"].startswith("no requirement") and hold["checked by"] == "none"
+
+
+def test_the_how_guesses_nothing_and_names_no_signal():
+    x = T.toy()                                        # the signals carry the loss
+    c = chain_of(x)
+    how = H.build(c, N.build(c, x))
+    text = " ".join(l["so"] for l in how["lines"])
+    assert "SomeComponent" not in text and "information other" not in text
+    assert any("did not measure" in o for o in how["open"]) and "its side" in how["open"]
+    assert all(l["checked by"] == "none" or "worst falls" in l["checked by"] for l in how["lines"])
 
 
 def test_the_box_split_adds_up_to_the_why_and_never_chooses_unknown():
@@ -107,7 +110,7 @@ def test_the_box_gives_both_sides_when_the_how_leaves_the_side_open(monkeypatch)
     x = with_regime(T.toy())
     c = chain_of(x)
     need = N.build(c, x)
-    how = H.build(c, need, ELEMENTS)
+    how = H.build(c, need)
     monkeypatch.setattr(B.W, "falls_days", lambda x: list(x.day.unique()[:20]))   # the toy's own falls are not needed
     b = B.build(x, how, need)
     assert len(b["boxes"]) == 2 and b["boxes"][0].endswith("long") and b["boxes"][1].endswith("short")
@@ -117,9 +120,9 @@ def test_the_theme_names_the_box_and_no_threshold():
     x = with_regime(T.toy())
     c = chain_of(x)
     need = N.build(c, x)
-    how = H.build(c, need, ELEMENTS)
+    how = H.build(c, need)
     row = {"side points in the costly moves": -10.0, "exposure before the costly moves": 0.1,
            "exposure before the opposite moves": 0.12}
     t = TH.text("rising calm, short", how, need, row)
-    assert "rising calm" in t and "short strategy" in t and "SomeComponent" in t
+    assert "rising calm" in t and "short strategy" in t
     assert not any(ch.isdigit() for ch in t.split("The research looks for")[1].split("(")[0])

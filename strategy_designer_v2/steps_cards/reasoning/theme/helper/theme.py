@@ -34,7 +34,7 @@ def text(box, how, need, row):
              f"{row['exposure before the opposite moves']:.3f} before the market's rises: its strategies barely see the falls coming.",
              f"The research looks for {SHAPE[side]}, in {regime} markets: its exposure clearly lower before the market's "
              f"falls than before its rises."]
-    if "signals" in lines and lines["signals"]["checked by"] != "none":
+    if "signals" in lines and lines["signals"]["checked by"] != "none" and how.get("held components"):
         parts.append("Its signal must tell the market's coming falls apart from its coming rises, reading information "
                      "other than what the portfolio's strategies already read through their components ("
                      + ", ".join(sorted({c.split(" (")[1].rstrip(")") for c in how["held components"]})) + ").")
