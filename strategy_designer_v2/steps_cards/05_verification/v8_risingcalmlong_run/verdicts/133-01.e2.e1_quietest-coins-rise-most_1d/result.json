@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of OLS slope of 20-bar excess return on forecast, pooled, rising calm grid cases",
+    "value": -0.0028583166419453134,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -0.4619131654416881
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive; at least 100 grid cases in regime and 30 with forecast > 0"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 135,
+    "cases with a forecast above 0": 112
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.462 (below 1), 112 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0, 20, 40, ... of each window) with regime_trend 'rising' and regime_agitation 'calm' and a 20-bar forward return inside the window; holding is the coin's mean 20-bar return on that grid over all its windows regardless of regime; the t is the ordinary OLS slope t (n-2 dof); the situation check uses the raw centred ratio < 0 with a positive forecast, the regime left to the regime columns.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2341,
+    "in_regime": 2341,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.462 (below 1), 112 cases (30 needed)",
+    "t_in_idea_direction": -0.4619131654416881,
+    "cases": 112
+  }
+}

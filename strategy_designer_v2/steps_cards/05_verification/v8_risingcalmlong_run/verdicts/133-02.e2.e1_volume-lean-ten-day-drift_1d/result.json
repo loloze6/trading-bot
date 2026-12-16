@@ -1,0 +1,41 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return (vs coin's mean 10-bar return) on forecast, in-regime grid bars",
+    "value": 0.003686584162440795,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.338241068748081
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "in-regime grid cases": 301,
+    "in-regime grid cases with forecast above 0": 167
+  },
+  "decided_by": "The slope is positive with t >= 2.",
+  "reading": "Grid = rows 0,10,20,... of each window with the close 10 rows later in the same window; holding = the coin's mean 10-bar return over that grid in all its windows (all regimes); OLS slope with intercept and classical t; the plan's 'fewer cases -> inconclusive' is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1703,
+    "in_regime": 1703,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002293 on the check half (2022 onward) against +0.003687 on every window",
+    "main": 0.0022931216066423114,
+    "statistic": 1.2320595951714641,
+    "counts": {
+      "in-regime grid cases": 180,
+      "in-regime grid cases with forecast above 0": 109
+    }
+  }
+}
