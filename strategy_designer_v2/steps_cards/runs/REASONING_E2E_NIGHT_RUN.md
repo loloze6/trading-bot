@@ -148,3 +148,39 @@ Both research sessions alive, each restarting its run at the 2-hour background l
   133-01.e1**, step 5 confirmed (+2.34) and step 6 profitable enough; 133-01 and 133-02 profitable enough but step 5
   inconclusive (+1.33, +1.90); 133-03 stopped at step 3 for a missing component. The judge's add waits for the run's end.
 - **rising calm, short:** 12 ideas, 12.52 USD, 127 minutes by its last push (step 4's backtests 100 minutes).
+
+### The long run's finds, checked (2026-12-16 ~06:00 to 07:00 Paris; the run still running)
+By 05:15 UTC the long run had tested 13 ideas (12.54 USD), all from its own brief (133, "rising-calm down-volume
+distribution": "while most of the volume trades on up days, the next days lean upward; when the volume shifts toward
+down days, falls follow") and its follow-ups. **Four real and paying** (step 5 confirmed, step 6 profitable enough):
+133-01.e1 (+2.34), 133-02.e1 (+2.05), 133-02.e2.e1 (+2.34), 133-02.e2.e2 (+2.39). The run's portfolio updates (v26 to
+v28) admitted none: 133-02.e1 not confirmed on its common record (rule 2); **the three others related to the held
+001-01 in a shared box (rule 4, correlation above 0.6)**.
+The check, run here on the live v8 (the finds' register rows and records read from the run's branch, not merged):
+| Find | Components, holding period | The judge (add on v8) | Gain, all years / judge part | Its own exposure before the market's falls / rises | Gap per unit of exposure (t) |
+|---|---|---|---|---|---|
+| 133-01.e1 | UpDownMeanVolumeRatio (20 days), 10 bars | does not help | -0.56 / -1.16 | 0.057 / 0.075 | 0.25 (t -2.3) |
+| 133-02.e1 | | does not help | -2.43 / -2.02 | 0.034 / 0.042 | 0.17 (t -1.2) |
+| 133-02.e2.e1 | (the same results as 133-01.e1: the same trades under another name) | does not help | -0.56 / -1.16 | 0.057 / 0.075 | 0.25 (t -2.3) |
+| 133-02.e2.e2 | PriceEvolution (20) + UpDownMeanVolumeRatio (20), 5 bars | does not help | -2.26 / -2.07 | 0.060 / 0.071 | 0.14 (t -1.4) |
+| *for scale:* 001-01 (held) | RSIPullback, none | | | 0.230 / 0.265 | 0.14 (t -2.3) |
+| *103-02 (v14's addition)* | | helps | +0.38 / +0.63 | 0.021 / 0.024 | 0.14 (t -0.8) |
+| *047-01 (v14's addition)* | | does not help | -0.39 / -0.09 | 0.013 / 0.016 | 0.21 (t -1.1) |
+| *the portfolio v8* | | | | 0.121 / 0.161 | 0.23 (t -4.2) |
+(Own exposure: the find's position at the previous close, the mean over its coins each day, on the need's days, explore
+half; gap per unit: the gap divided by its mean absolute exposure.)
+
+**What it shows (step back, word by word of the objective):**
+1. **The direction reached the research:** the brief is the theme's shape in the box (a long in rising calm that
+   steps aside when its reading turns), with information the held strategies do not read (volume by day direction).
+2. **But the finds are the held shape again:** long most of the time, keeping 75-85 % of their exposure before the
+   market's falls, with fixed holding periods (5 and 10 bars), the how's third line not followed; related to 001-01.
+   Nothing in steps 3 to 6 tests the how's shape: step 5 tests the idea's own effect (the coin's next days), step 6
+   whether it pays alone.
+3. **The need's number does not predict the judge on these cases:** 103-02 helps with a gap per unit of 0.14, below
+   the portfolio's 0.23 and below 047-01's 0.21, which does not help. The all-days gap is not what makes a find
+   strengthen the portfolio. Improvement I1 (the gap in the falls that set the size) moved with the judge on the two v14
+   cases; its check on the finds is running (their full records are being rerun).
+4. **What the need points at may not be readable:** the costly moves are the *market's* falls (all coins together);
+   a strategy reads only its own coin's bars (`common/information.md`: other assets at the same time, "today: no",
+   the operator's decision). Every held strategy and every find predicts its own coin.
