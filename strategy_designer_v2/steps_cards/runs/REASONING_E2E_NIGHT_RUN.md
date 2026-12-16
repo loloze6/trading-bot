@@ -90,3 +90,13 @@ by less than 3). Below 5: a gain, not major.
 
 ## Results
 (Filled during the night.)
+
+### Launch (2026-12-16 00:31 UTC, 01:31 Paris)
+The chain on v8 (`reasoning/{why,need,how,box,theme}/v8_run/`) gave the boxes **rising calm, long** and **rising calm,
+short** (both sides: the how leaves the side open). Two research runs, each in its own cloud session from commit
+`99d7a724ba8`, 40 USD each (the operator: "You have the budget you want"; 40 rather than 30 so that each run has
+room for more of its own ideas after the ones taken from other runs):
+| Run | Session | Branch | Theme |
+|---|---|---|---|
+| v8_risingcalmlong_run | session_012maTgVvTWvWBgsmmfDWz7N | `v8_risingcalmlong_run` | `reasoning/theme/v8_run/rising-calm-long.theme.txt` |
+| v8_risingcalmshort_run | session_012maTgYCuJ1Xq6uZbqmAFtL | `v8_risingcalmshort_run` | `reasoning/theme/v8_run/rising-calm-short.theme.txt` |
