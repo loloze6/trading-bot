@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (forecast/10) x (next-day return minus coin mean daily return), summed per day",
+    "value": 0.0016726270039907403,
+    "statistic": {
+      "name": "t of the mean across days",
+      "value": 0.6866810157813108
+    },
+    "threshold": "confirm if t >= 2 over at least 100 days with correlation > 0; reject if t <= -2 over at least 100 days"
+  },
+  "supporting_check": {
+    "name": "correlation of forecast with next-day excess return above 0",
+    "value": 0.007126831590332637,
+    "passed": true
+  },
+  "counts": {
+    "distinct days holding a nonzero forecast": 759,
+    "cases": 1249
+  },
+  "decided_by": "The main measure's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.687 (below 1), 1249 cases (30 needed).",
+  "reading": "Situation taken as the recorded raw centred down-day volume share above 0 with a negative forecast; days are UTC calendar days of the bar's timestamp, the 100-day minimum counts distinct days with a rising calm case having a next-day return, and the correlation is Pearson over the case bars.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1267,
+    "in_regime": 1267,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.687 (below 1), 1249 cases (30 needed)",
+    "t_in_idea_direction": 0.6866810157813108,
+    "cases": 1249
+  }
+}

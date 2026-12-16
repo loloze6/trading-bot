@@ -1,0 +1,82 @@
+# Queue (loop)
+
+Every idea written in the run; candidates first, in select_next's order. Spent: 2.78 USD.
+
+| Rank | Idea | Line | Generation | Record | Score | Status |
+|---|---|---|---|---|---|---|
+| 1 | 133-02_down-day-volume-weight-fall | step 2 | 0 | 0.2374 | 0.2374 | candidate |
+| 2 | 133-03_shift-to-down-volume-fall | step 2 | 0 | 0.2374 | 0.2374 | candidate |
+| 3 | 133-04_absorbed-supply-drift-fall | step 2 | 0 | 0.2374 | 0.2374 | candidate |
+| 4 | 126-02.e3.e1.e1_light-volume-rise-fades | 7.e | 3 | 0.7712 | 0.1928 | candidate |
+| 5 | 129-01_calm-uptrend-thin-up-day-fades | 7.g discovery | 1 | 0.1567 | 0.0784 | candidate |
+| 6 | 129-02_calm-uptrend-repeated-thin-up-days | 7.g discovery | 1 | 0.1567 | 0.0784 | candidate |
+| 7 | 130-02_aged-calm-uptrend-gives-back | 7.g discovery | 1 | 0.1567 | 0.0784 | candidate |
+| 8 | 131-03_calm-uptrend-raw-down-day-continues | 7.g discovery | 1 | 0.1567 | 0.0784 | candidate |
+| 9 | 098-02.g2.g1_clean-full-body-close-fade | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 10 | 100-01.g1_calm-uptrend-swing-awakening-fade | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 11 | 100-02.g1_calm-uptrend-fall-short-week | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 12 | 101-02.g1_deep-slip-ten-day-slide | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 13 | 098-02.g1.g2_thin-volume-high-close-fade | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 14 | 098-02.g2.g2_narrow-range-high-close-fade | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 15 | 100-02.g2_calm-uptrend-deep-pullback-continues | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 16 | 101-01.g2_peak-slip-shortfall-ten-days | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 17 | 100-02.g3_calm-uptrend-volatility-rise-fades | 7.g | 3 | 0.1274 | 0.0318 | candidate |
+| 18 | 123-01_weak-week-high-close-fade | 7.g discovery | 4 | 0.1567 | 0.0313 | candidate |
+| 19 | 123-02_high-close-under-week-top | 7.g discovery | 4 | 0.1567 | 0.0313 | candidate |
+| 20 | 122-01.c1_floor-break-slides-slowly | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 21 | 122-02.c1_floor-break-slides-slowly | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 22 | 122-03.c1_floor-break-slides-later | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 23 | 133-01.c1_down-volume-share-three-day-fall | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 24 | 122-02.c2_20-day-floor-20-day-slide | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 25 | 098-02.g2.b1.g1_calm-uptrend-high-close-fade | 7.g | 4 | 0.1274 | 0.0255 | candidate |
+| 26 | 099-01.g1_weak-week-high-close-fade | 7.g | 4 | 0.1274 | 0.0255 | candidate |
+| 27 | 101-01.b1.g1_deep-slip-ten-day-fall | 7.g | 4 | 0.1274 | 0.0255 | candidate |
+| 28 | 101-01.b2.g1_forty-day-high-slip-decline | 7.g | 4 | 0.1274 | 0.0255 | candidate |
+| 29 | 101-02.b1.g1_calm-uptrend-raw-slip-continuation | 7.g | 4 | 0.1274 | 0.0255 | candidate |
+| 30 | 098-02.g2.b1.g2_narrow-full-body-close-giveback | 7.g | 4 | 0.1274 | 0.0255 | candidate |
+| 31 | 126-02.b1_calm-uptrend-thin-week-fade | 7.b | 8 | 0.2246 | 0.025 | candidate |
+| 32 | 101-01.b1.b1.g1_calm-uptrend-low-range-position | 7.g | 5 | 0.1274 | 0.0212 | candidate |
+| 33 | 101-01.b1.b1.g2_absolute-usual-move-slip | 7.g | 5 | 0.1274 | 0.0212 | candidate |
+| 34 | 101-01.b1.b1.g3_calm-uptrend-weak-month-fades | 7.g | 5 | 0.1274 | 0.0212 | candidate |
+| 35 | 096-02.c1.c1_calm-uptrend-shock-delayed-decline | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 36 | 096-02.c2.c1_calm-shock-delayed-decline | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 37 | 097-01.c1_swing-widening-ten-day-decline | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 38 | 098-01.c1_calm-uptrend-high-close-fade | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 39 | 098-02.c1_calm-uptrend-high-close-fade | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 40 | 098-03.c1_calm-uptrend-high-close-giveback | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 41 | 096-02.c1.c2_graded-calm-uptrend-fall-continuation | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 42 | 097-01.c2_downside-swing-widening-decline | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 43 | 098-01.c2_moderate-rise-strong-close-giveback | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 44 | 098-02.c2_high-close-give-back-three-days | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 45 | 098-03.c2_no-shadow-close-two-day-fade | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 46 | 124-01_calm-uptrend-quiet-day-fade | 7.g discovery | 7 | 0.1567 | 0.0196 | candidate |
+| 47 | 125-01_calm-uptrend-light-volume-fade | 7.g discovery | 7 | 0.1567 | 0.0196 | candidate |
+| 48 | 124-02_both-quiet-day-fade | 7.g discovery | 7 | 0.1567 | 0.0196 | candidate |
+| 49 | 125-02_calm-uptrend-light-stretch-fade | 7.g discovery | 7 | 0.1567 | 0.0196 | candidate |
+| 50 | 126-03_calm-uptrend-drying-volume-fade | 7.g discovery | 7 | 0.1567 | 0.0196 | candidate |
+| 51 | 058-02.g1.g1.c1_deep-20-day-slide-continues | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 52 | 098-02.g1.c1_calm-uptrend-up-day-high-close-fade | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 53 | 098-03.g1.c1_strong-close-after-pullback-fades | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 54 | 098-03.g2.c1_calm-uptrend-high-close-fade | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 55 | 100-01.c1_delayed-slide-after-large-fall | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 56 | 100-03.c1_large-fall-month-long-slide | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 57 | 058-02.g1.g1.c2_rising-calm-dip-continues-10-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 58 | 098-02.g1.c2_calm-uptrend-high-close-three-day-fade | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 59 | 098-03.g2.c2_calm-uptrend-full-body-fade | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 60 | 126-01.g1_calm-uptrend-quiet-day-fade | 7.g | 8 | 0.1274 | 0.0142 | candidate |
+| 61 | 126-02.g1_calm-uptrend-thin-week-depth | 7.g | 8 | 0.1274 | 0.0142 | candidate |
+| 62 | 126-02.g2_thin-week-five-day-fade | 7.g | 8 | 0.1274 | 0.0142 | candidate |
+| 63 | 101-01.b2.c1_deep-slip-five-day-decline | 7.c | 4 | 0.0625 | 0.0125 | candidate |
+| 64 | 101-02.b1.c1_calm-uptrend-slip-next-ten-days | 7.c | 4 | 0.0625 | 0.0125 | candidate |
+| 65 | 101-01.b2.c2_deep-slip-three-week-decline | 7.c | 4 | 0.0625 | 0.0125 | candidate |
+| 66 | 101-02.b1.c2_calm-uptrend-slip-twenty-days | 7.c | 4 | 0.0625 | 0.0125 | candidate |
+| 67 | 101-01.b2.c3_absolute-depth-slip-decline | 7.c | 4 | 0.0625 | 0.0125 | candidate |
+| 68 | 101-01.b1.b1.c1_weak-month-keeps-falling | 7.c | 5 | 0.0625 | 0.0104 | candidate |
+| 69 | 101-01.b1.b1.c2_slip-from-high-twenty-days | 7.c | 5 | 0.0625 | 0.0104 | candidate |
+| 70 | 099-01.b1.b1.c1_raw-high-close-fades-briefly | 7.c | 6 | 0.0625 | 0.0089 | candidate |
+| 71 | 098-02.g1.g1.g1.b1.g1.g1.c1_thin-volume-high-close-fade | 7.c | 8 | 0.0625 | 0.0069 | candidate |
+| 72 | 126-01.c1_calm-uptrend-thin-three-day-fade | 7.c | 8 | 0.0625 | 0.0069 | candidate |
+| 73 | 098-02.g1.g1.g1.b1.g1.g1.c2_upper-range-close-two-day-fade | 7.c | 8 | 0.0625 | 0.0069 | candidate |
+| 74 | 126-01.c2_calm-uptrend-thinnest-days-fade | 7.c | 8 | 0.0625 | 0.0069 | candidate |
+| - | 133-01_down-day-volume-share-fall | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 no effect (+0.69); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
+| - | 058-02.g1.g1.g2_deep-calm-pullback-slides-further | 7.g | 3 | 0.1274 | 0.0318 | duplicate of 058-02.g1.g1.c1_deep-20-day-slide-continues |
