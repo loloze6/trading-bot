@@ -391,5 +391,6 @@ to +2.7), 022-04.b1 (+4.1 / +3.1; marginal +2.2 / +3.2), 011-01.b2.b2 (+3.8 / +7
 -1.6; +1.6 / +0.2). None reaches +5 points a year alone in both spans; 031-01.g1.d2 +5.10 on all years with rule 5.
 **Reading:** reducing the cause mostly makes the portfolio stronger at the margin, as the premise says; it is not
 enough alone: 005-02.g1 reduces the cause (+7.0) but costs more the rest of the time (-24.8 with rule 5 on 2016-2021),
-the trade-off portfolio creation weighs (topic 74). **The weight flips the sign** in 6 of 22 cases between rule 5 and the
-marginal addition (all near zero but 017-01.g2, -1.18 against +0.10): the review's point 7 confirmed.
+the trade-off portfolio creation weighs (topic 74). **The weight flips the sign** between rule 5 and the marginal addition in 5 of 22 cases on all years (2 more go to
+zero) and 2 of 22 on 2016-2021 (017-01.g2: -1.18 against +0.10 on all years, -6.89 against +0.66 on 2016-2021): the
+review's point 7 confirmed.
