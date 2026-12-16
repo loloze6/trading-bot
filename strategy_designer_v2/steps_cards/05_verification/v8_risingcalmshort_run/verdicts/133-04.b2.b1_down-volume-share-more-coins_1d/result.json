@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean excess 5-bar fall (sign flipped), before costs",
+    "value": 0.001086297394048344,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 0.12796212332517556
+    },
+    "threshold": "t >= 2 (confirm) or t <= -2 (reject) over at least 30 independent days"
+  },
+  "supporting_check": {
+    "name": "mean excess fall below median forecast minus at/above median",
+    "value": 0.018068323785387967,
+    "passed": true
+  },
+  "counts": {
+    "independent days with a case": 202,
+    "cases": 323
+  },
+  "decided_by": "t is between -2 and 2 (or not computable). No effect (common/verdicts.md): t in the idea's direction +0.128 (below 1), 202 cases (30 needed).",
+  "reading": "The situation is checked as: the 10-bar return computed from closes inside the window above 0 and the recorded down-day volume share above 0, with a negative forecast; active bars in a window's first 10 rows (no 10-bar return inside the window) are left out of the check; cases are grid bars with a forecast below 0 and a full 5-bar return inside the window, the coin's mean 5-bar return is taken on the same grid over all its windows, the weighted mean's t uses per-day summed weighted deviations, the supporting check uses unweighted group means, and independent days are distinct UTC dates with a case.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1677,
+    "in_regime": 1677,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.128 (below 1), 202 cases (30 needed)",
+    "t_in_idea_direction": 0.12796212332517556,
+    "cases": 202
+  }
+}

@@ -1,3 +1,4 @@
+129-01.b1_thin-up-day-fade-wider_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-01_calm-uptrend-thin-up-day-fades_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 129-02_calm-uptrend-repeated-thin-up-days_1d: 1 ideas (3 explorations)
 131-03_calm-uptrend-raw-down-day-continues_1d: 1 ideas (3 explorations)
@@ -5,6 +6,8 @@
 133-02.b1_down-volume-skew-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-02_down-day-volume-weight-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03_shift-to-down-volume-fall_1d: no ideas: In rising calm markets, a shift of volume onto down days, at any horizon from 2 to 20 days and as a shift or as a level, is not followed by falls a short could earn. The only graded effect is that volume concentrated on up days precedes further rises, which is a long effect outside this research's short side (F1, F3, F4, F7).
+133-04.b1.b1_down-volume-share-more-coins_1d: 2 ideas (2 explorations)
 133-04.b1_down-volume-share-ten-day-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+133-04.b2.b1_down-volume-share-more-coins_1d: 2 ideas (2 explorations)
 133-04.b2_down-volume-share-five-day-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-04_absorbed-supply-drift-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean drift-adjusted short 5-bar return per case (before costs)",
+    "value": 0.007511680757135204,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.6543601971355328
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of drift-adjusted short return on |forecast|, t >= 1 and slope > 0",
+    "value": 1.350286439040134,
+    "passed": true
+  },
+  "counts": {
+    "cases": 441,
+    "distinct days": 299
+  },
+  "decided_by": "The main t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The situation is rebuilt as an up close (close above the window's prior close) with the recorded lightness raw value (log volume over the prior 30-bar mean) below 0, recomputed from volumes where not recorded, active bars whose situation cannot be evaluated (no prior bar in the window) left out; a case is a short bet (forecast rising on the short side by at least 2 points from its lowest level since the last bet), the first one per 5-bar grid cell of each window, needing a close 5 bars later in the same window; the drift is the coin's mean 5-bar return on the non-overlapping grid of all its windows; the main t uses day-clustered standard errors (deviations summed per UTC day, with a D/(D-1) correction); the supporting check is an OLS slope t.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 932,
+    "in_regime": 932,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.654 (not below 1), 441 cases (30 needed)",
+    "t_in_idea_direction": 1.6543601971355328,
+    "cases": 441
+  }
+}

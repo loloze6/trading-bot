@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side excess 10-bar return",
+    "value": -0.006688274797075207,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": -0.43387902925277233
+    },
+    "threshold": "confirm: above 0 with t >= 2 (cases of one day summed) and Spearman > 0; reject: below 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(|forecast|, short-side excess return)",
+    "value": 0.18950544943161843,
+    "passed": true
+  },
+  "counts": {
+    "cases": 160,
+    "distinct days": 99
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.434 (below 1), 160 cases (30 needed).",
+  "reading": "The 10-day return is recomputed as close[t]/close[t-10]-1 inside each window, and active bars without 10 earlier bars in their window are left out of the agreement; cases are the bars at grid positions 0, 10, 20, ... of each window with a forecast below 0 and a close 10 bars later in the same window, the coin's mean is that of all its non-overlapping 10-bar returns over all windows, the t uses the weighted deviations summed per UTC day, and the plan's 'fewer than 30 cases on at least 20 distinct days' is read as needing at least 30 cases and at least 20 days.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1677,
+    "in_regime": 1677,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.434 (below 1), 160 cases (30 needed)",
+    "t_in_idea_direction": -0.43387902925277233,
+    "cases": 160
+  }
+}
