@@ -317,3 +317,14 @@ output and read against its goal, then shown before the next one. Order agreed:
    to the ideas that reduce the cause; a candidate when it reduces it in the window, confirmed outside.
 Also: the 137-strategy test is kept for a future portfolio-creation decision (point 11); portfolio creation's rules 2 and
 4 against a strategy that reduces the cause (a hedge losing outside the falls) opened as topic 74.
+
+### The long run, final (its session's report, 2026-12-16 13:36 UTC)
+`v8_risingcalmlong_run` stopped on its budget, 41.38 USD, after 12 h 54 (00:37 to 13:31 UTC; six restarts at the
+2-hour limit, each resumed with brief 133), branch `v8_risingcalmlong_run` (`12a5009df97`), results in
+`runs/reasoning_e2e/v8_risingcalmlong_run.md` on that branch. 34 ideas (21 from brief 133 and follow-ups, 7 taken from
+other runs, 6 follow-ups of taken ideas); step 5 confirmed 8; step 6 profitable enough 30. **8 real and paying; the
+judge's add on v8: 0 of 8 help** (return at the accepted fall 41.3 to 43.9 % against 44.5 %). 133-01.e1 and
+133-02.e2.e1 are one strategy found twice. Four components built on that branch (not merged). USD: step 3 8.62, step 5
+6.44, step 7 20.47, components 5.29 (1.26 lost to a build cut short).
+**The new need's metric (step 1 of the review) on the 8 finds:** each adds loss in v8's worst falls, -10.4 to -43.0
+points (the old gap said each "reduces": +0.007 to +0.019). The metric agrees with the judge on all 8.
