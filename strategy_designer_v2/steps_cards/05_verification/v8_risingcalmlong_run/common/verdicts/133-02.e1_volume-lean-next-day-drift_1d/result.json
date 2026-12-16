@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted next-day return on position held, in-regime coin-days",
+    "value": 0.0023204196562261166,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 1.7959356787054617
+    },
+    "threshold": "confirm if slope t >= 2 (with supporting difference > 0); reject if slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted next-day return, forecast > 0 minus forecast = 0, in regime",
+    "value": 0.0036863547738820177,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with an in-regime position above 0": 1145,
+    "in-regime coin-days in the regression": 5016,
+    "distinct days in the regression": 1748
+  },
+  "decided_by": "Slope t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Situation bars are those whose 20-day up/down log volume lean (recorded raw value, recomputed inside the window where missing) is above 0 with a positive forecast; the slope t uses an OLS with intercept and day-clustered (CR1) standard errors, so cases of one day are summed; the coin's mean daily return is over all its bars in all windows; the 200-day minimum is counted on distinct UTC days with an in-regime position above 0, and a shortfall gives 'not observable'.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 2647,
+    "in_regime": 2647,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.796 (not below 1), 1145 cases (30 needed)",
+    "t_in_idea_direction": 1.7959356787054617,
+    "cases": 1145
+  }
+}

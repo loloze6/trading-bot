@@ -153,6 +153,7 @@
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d1_heavy-weekend-extends-week_1h | retest_weekend_run | 1h | 026-03_weekend-reversal-exceeds-weekday.d3_saturday-move-continues-early-week.d1_saturday-continuation-in-calm-markets.d1_saturday-continuation-with-weekly-trend_1h (1h) | 0.40 | same period | +0.0003 % (1.41) | 0.01 |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h | retest_weekend_run | 1h | 034-01.d1_wide-range-low-close-rebound_1d (1d) | 0.04 | same period | +0.0092 % (2.30) | 0.05 |
 | 133-01.e1_up-day-volume-intensity-tilt_1d | v8_risingcalmlong_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 0.69 | same period | +0.0229 % (2.77) | 0.10 |
+| 133-02.e1_volume-lean-next-day-drift_1d | v8_risingcalmlong_run | 1d | 133-01.e1_up-day-volume-intensity-tilt_1d (1d) | 0.68 | same period | -0.0045 % (-0.71) | 0.06 |
 
 ## Confirmed books whose book does not pay, the least explained by the paying books first
 (real ideas that are not yet a profit; the least explained are the variations the research has found)

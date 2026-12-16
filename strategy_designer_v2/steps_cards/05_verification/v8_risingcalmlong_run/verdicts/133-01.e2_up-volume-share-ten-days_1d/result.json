@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-day excess return on forecast, day-clustered t",
+    "value": 0.011109808585702107,
+    "statistic": {
+      "name": "slope t, SE clustered by day",
+      "value": 1.814747545326775
+    },
+    "threshold": "slope > 0 with t >= 2 and top-minus-bottom-third > 0 confirms; slope t <= -2 rejects; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-minus-bottom-third mean excess 10-day return (Welch t 1.849)",
+    "value": 0.052379782461869494,
+    "passed": true
+  },
+  "counts": {
+    "independent in-regime grid cases": 301,
+    "distinct days": 132
+  },
+  "decided_by": "The slope t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Coin drift is the mean of its non-overlapping 10-bar returns on the per-window grids over all its windows; cases are in-regime grid bars (regime_trend 'rising' and regime_agitation 'calm') with a recorded post_pipeline_value; terciles are the bottom and top floor(n/3) cases after a stable sort by forecast; clustered standard errors use the usual G/(G-1)*(N-1)/(N-K) correction.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 3204,
+    "in_regime": 3204,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.815 (not below 1), 301 cases (30 needed)",
+    "t_in_idea_direction": 1.814747545326775,
+    "cases": 301
+  }
+}
