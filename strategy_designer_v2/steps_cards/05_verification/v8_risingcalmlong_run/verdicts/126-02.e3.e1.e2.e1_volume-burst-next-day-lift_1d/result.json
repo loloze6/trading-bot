@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast, rising calm up days",
+    "value": 0.0008286380923723976,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 4.710160299186996
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and top-third minus zero > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess next-day return, top-third forecast minus zero forecast",
+    "value": 0.011211256032268824,
+    "passed": true
+  },
+  "counts": {
+    "up-day cases in the regime": 1672,
+    "cases with forecast above 0": 688
+  },
+  "decided_by": "Confirm rule: the slope is positive with t >= 2 and the top-third minus zero-forecast difference is above 0.",
+  "reading": "Up days for the check are close above the prior close inside the window (first bar of each window left out) with the raw volume ratio above 0 and forecast > 0; cases are bars with regime 'trending' and regime_trend 'rising' and regime_agitation 'calm', pooled over coins, every bar (1-bar grid); the top third is the round(n/3) cases with the largest forecast among all cases.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 691,
+    "in_regime": 691,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0004565 on the check half (2022 onward) against +0.0008286 on every window",
+    "main": 0.00045650106578220667,
+    "statistic": 1.9839031260288917,
+    "counts": {
+      "up-day cases in the regime": 959,
+      "cases with forecast above 0": 379
+    }
+  }
+}

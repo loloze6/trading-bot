@@ -30,23 +30,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 107-02.e2.e1.e1.e1_calm-twenty-day-straightness | 107-02.e2.e1.e1_calm-rise-path-efficiency | plan | confirmed (+2.08) | profitable enough | - | - | 0.29 | 37.8 |
 | 107-02.e2.e2.e1.e1_quiet-swing-month-rise | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | plan | mismatch | profitable enough | - | 7.e: 107-02.e2.e2.e1.e1.e1_quietest-month-calm-rise, 107-02.e2.e2.e1.e1.e2_low-recent-swing-lifts | 0.90 | 14.3 |
 | 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb | 107-03.e1.e3.e1_swing-counted-calm-climb | plan | no effect (+0.70) | profitable enough | - | 7.c: 107-03.e1.e3.e1.e1.c1_swings-spanned-20-day-horizon, 107-03.e1.e3.e1.e1.c2_quiet-climb-continues-longer, 107-03.e1.e3.e1.e1.c3_young-calm-climb-continues; 7.e: 107-03.e1.e3.e1.e1.e1_steadiness-high-against-own-history, 107-03.e1.e3.e1.e1.e2_relative-steadiness-next-day-lift | 1.26 | 15.4 |
+| 107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day | 107-03.e1.e3.e2_smooth-climb-ten-day | plan | inconclusive (+1.00) | profitable enough | - | 7.b: 107-03.e1.e3.e2.e1.b1_above-pace-calm-rise-more-coins; 7.e: 107-03.e1.e3.e2.e1.e1_small-steps-rise-continues | 1.12 | 15.2 |
 
 ## Consumption
-26 ideas, 24.02 USD, 447.1 minutes in all.
+27 ideas, 25.14 USD, 462.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 5.17 | 12.0 |
-| step4_backtest | 0.00 | 252.4 |
-| step5_verdict | 4.53 | 13.8 |
+| step3_plan | 5.27 | 12.5 |
+| step4_backtest | 0.00 | 264.7 |
+| step5_verdict | 4.72 | 14.3 |
 | step6_check | 0.00 | 1.0 |
-| chart_files | 0.00 | 0.4 |
+| chart_files | 0.00 | 0.5 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.c | 3.10 | 6.8 |
 | step7_7.d | 0.00 | 0.3 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.b | 3.50 | 7.8 |
-| step7_7.e | 7.72 | 18.2 |
+| step7_7.b | 3.89 | 8.4 |
+| step7_7.e | 8.17 | 19.4 |
 | common_record | 0.00 | 111.6 |
 | similarity_check | 0.00 | 0.6 |
 | portfolio_update | 0.00 | 22.0 |

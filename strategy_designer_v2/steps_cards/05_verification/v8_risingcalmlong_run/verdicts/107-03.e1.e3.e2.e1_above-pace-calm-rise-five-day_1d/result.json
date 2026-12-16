@@ -1,0 +1,37 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "Regression slope of 5-bar forward return minus coin's normal drift on the forecast, rising-calm bars, non-overlapping 5-bar grid, coins pooled, t clustered by day",
+    "value": 0.0009271557337970181,
+    "statistic": {
+      "name": "slope t, deviations summed per day",
+      "value": 1.0023178719350316
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases with a forecast above 0 in the regime": 385,
+    "distinct days": 208,
+    "rising-calm grid cases in the regression": 616
+  },
+  "decided_by": "Inconclusive: the slope's t lies between -2 and 2.",
+  "reading": "The regression uses every rising-calm grid bar (forecast 0 included) with the drift as each coin's mean 5-bar grid return over all its windows, the distinct days are counted on the cases with a forecast above 0, the plan's minimum counts are applied as 'not observable', and the day-clustered t uses the CR1 small-sample correction.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1982,
+    "in_regime": 1982,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.002 (not below 1), 385 cases (30 needed)",
+    "t_in_idea_direction": 1.0023178719350316,
+    "cases": 385
+  }
+}
