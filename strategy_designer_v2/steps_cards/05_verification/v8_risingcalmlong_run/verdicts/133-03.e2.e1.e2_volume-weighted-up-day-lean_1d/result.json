@@ -1,0 +1,37 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-10-bar return minus the coin's mean 10-bar return, on the forecast, rising-calm grid bars",
+    "value": 0.003172113370817801,
+    "statistic": {
+      "name": "OLS slope t, cases on the same day summed",
+      "value": 1.6160484001061544
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 301,
+    "grid cases with forecast above 0": 149,
+    "days": 132
+  },
+  "decided_by": "Inconclusive rule: -2 < t < 2 (neither confirm nor reject is met).",
+  "reading": "Situation = raw lean > 0 with a positive forecast (recomputed from prices where the raw value is missing); the coin's mean 10-bar return is taken on every window's non-overlapping 10-bar grid (all bars, any regime); the day-clustered t sums the cases' score terms by UTC date with a G/(G-1) correction; a grid case needs a forward close in the same window and a finite forecast.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1669,
+    "in_regime": 1669,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.616 (not below 1), 149 cases (30 needed)",
+    "t_in_idea_direction": 1.6160484001061544,
+    "cases": 149
+  }
+}

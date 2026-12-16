@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-5-bar excess return (vs holding) on forecast, grid bars with forecast > 0",
+    "value": 0.000639281815571333,
+    "statistic": {
+      "name": "slope t (day-clustered OLS)",
+      "value": 0.636329186277797
+    },
+    "threshold": "confirm: t >= 2 with top-minus-bottom fifth > 0 and >= 100 grid cases; reject: t <= -2 with >= 100 grid cases"
+  },
+  "supporting_check": {
+    "name": "top-minus-bottom fifth mean excess 5-bar return",
+    "value": 0.014534692785685713,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 345
+  },
+  "decided_by": "Slope t = 0.64 lies between -2 and 2, with 345 grid cases. No effect (common/verdicts.md): t in the idea's direction +0.636 (below 1), 345 cases (30 needed).",
+  "reading": "Situation checked from the in-window 10-day close return (first 10 rows of a window left out); holding = coin's mean non-overlapping 5-bar return over all its windows; slope t uses OLS with standard errors clustered by UTC day (CR1) to pool same-day cases; top and bottom fifths are the round(n/5) highest and lowest forecasts after a stable sort.",
+  "regime_check": {
+    "regime": "rising calm",
+    "active_bars": 1827,
+    "in_regime": 1827,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.636 (below 1), 345 cases (30 needed)",
+    "t_in_idea_direction": 0.636329186277797,
+    "cases": 345
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "line": "7.b",
+  "backtest": "133-03.e2.e1.e2_volume-weighted-up-day-lean_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 1,
+  "cost": 0.38708610000000004,
+  "findings": {
+    "F1": "The test's result is on the side the idea predicts but short of the bar: the slope is +0.00317 with a t of 1.62 on 301 regime grid cases (149 with a forecast above 0, 132 days). The idea's size is clear: an unusual move of +3.78 % per case over 10 days (t 2.53, 184 days), or 0.228 of the coin's usual move, which is 11.9 times the 0.32 % cost of a trade.",
+    "F2": "In the explore half (121 rising-calm grid cases), the next 10 days ran +5.7 % above holding after a positive forecast (60 cases) against \u22121.2 % after a zero forecast (61 cases). The effect sits mostly in the strongest leans: the top lean quintile gave +12.5 %, the two lowest \u22123.6 % and \u22123.0 %, and the middle quintiles were mixed (+5.6 %, \u22121.1 %).",
+    "F3": "The effect grows with the horizon.",
+    "F4": "The cases are thin and spread unevenly.",
+    "F5": "The lean is not the price's own path.",
+    "F6": "The test is short of cases rather than short of effect."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "volume-weighted up-day lean, more coins",
+      "from": "F1, F5, F6",
+      "refs": [
+        "F1",
+        "F5",
+        "F6"
+      ],
+      "idea": "In a rising calm market, the more a coin's heaviest-volume days of the last 10 days are its up days (its 10-day volume-weighted mean daily return above its plain mean daily return), the more its price rises over the next 10 days.",
+      "consequence": "A trader in a calm uptrend should weigh how large the volume is on the up days, not only how many of them there are, and hold such coins about two weeks.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "rising calm",
+      "side": "long"
+    },
+    {
+      "idea": "In a rising calm market, the more a coin's heaviest-volume days of the last 10 days are its up days (its 10-day volume-weighted mean daily return above its plain mean daily return), the more its price rises over the next 20 days.",
+      "consequence": "A trader in a calm uptrend who sees volume crowding into the up days should expect the rise to build over about three weeks, not two, and hold for that long.",
+      "name": "up-day volume lean, 20 days",
+      "from": "F2, F3, F5",
+      "side": "long",
+      "regime": "rising calm",
+      "refs": [
+        "F2",
+        "F3",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-03.e2.e1.e2.b1_volume-weighted-up-day-lean-more-coins",
+    "133-03.e2.e1.e2.b2_up-day-volume-lean-20-days"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -25,30 +25,31 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.e2.e1.e1_young-calm-uptrend-continues | 133-01.e2.e1_quietest-coins-rise-most | plan | no effect (+0.05) | profitable enough | - | 7.c: 133-01.e2.e1.e1.c1_up-day-volume-excess-short-horizon, 133-01.e2.e1.e1.c2_up-day-volume-lean-continues, 133-01.e2.e1.e1.c3_five-day-volume-lean-three-days; 7.e: no ideas: The book earns the coin's drift in rising calm (F1), carried by a few 2020 days (F2, F3), and its only timing is the swing-scaled recent-rise continuation the map already holds (F6). Neither the uptrend's age (F4) nor the brief's volume lean once price is known (F5) leaves an effect worth a new test. | 2.76 | 15.0 |
 | 107-03.e1.e3.e2_smooth-climb-ten-day | 107-03.e1.e3_very-smooth-climbers-lead | plan | inconclusive (+1.01) | profitable enough | - | 7.b: 107-03.e1.e3.e2.b1_smooth-climb-more-coins; 7.e: 107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day, 107-03.e1.e3.e2.e2_above-pace-calm-rise-next-day | 0.93 | 13.0 |
 | 126-02.e3.e1.e2_up-day-volume-graded-continuation | 126-02.e3.e1_heavy-day-move-size-continues | plan | inconclusive (+2.28) | profitable enough | - | 7.b: 126-02.e3.e1.e2.b1_volume-burst-all-coins; 7.e: 126-02.e3.e1.e2.e1_volume-burst-next-day-lift, 126-02.e3.e1.e2.e2_volume-burst-three-day-lift | 0.97 | 13.3 |
-| 133-03.e2.e1.e2_volume-weighted-up-day-lean | 133-03.e2.e1_up-volume-share-ten-day-rise | missing-components | - | - | - | - | 0.09 | 0.4 |
 | 107-02.e2.e1.e1.e1_calm-twenty-day-straightness | 107-02.e2.e1.e1_calm-rise-path-efficiency | plan | confirmed (+2.08) | profitable enough | - | - | 0.29 | 37.8 |
 | 107-02.e2.e2.e1.e1_quiet-swing-month-rise | 107-02.e2.e2.e1_quiet-recent-swing-short-rise | plan | mismatch | profitable enough | - | 7.e: 107-02.e2.e2.e1.e1.e1_quietest-month-calm-rise, 107-02.e2.e2.e1.e1.e2_low-recent-swing-lifts | 0.90 | 14.3 |
 | 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb | 107-03.e1.e3.e1_swing-counted-calm-climb | plan | no effect (+0.70) | profitable enough | - | 7.c: 107-03.e1.e3.e1.e1.c1_swings-spanned-20-day-horizon, 107-03.e1.e3.e1.e1.c2_quiet-climb-continues-longer, 107-03.e1.e3.e1.e1.c3_young-calm-climb-continues; 7.e: 107-03.e1.e3.e1.e1.e1_steadiness-high-against-own-history, 107-03.e1.e3.e1.e1.e2_relative-steadiness-next-day-lift | 1.26 | 15.4 |
 | 107-03.e1.e3.e2.e1_above-pace-calm-rise-five-day | 107-03.e1.e3.e2_smooth-climb-ten-day | plan | inconclusive (+1.00) | profitable enough | - | 7.b: 107-03.e1.e3.e2.e1.b1_above-pace-calm-rise-more-coins; 7.e: 107-03.e1.e3.e2.e1.e1_small-steps-rise-continues | 1.12 | 15.2 |
 | 126-02.e3.e1.e2.e1_volume-burst-next-day-lift | 126-02.e3.e1.e2_up-day-volume-graded-continuation | plan | confirmed (+4.71) | profitable enough | - | - | 0.28 | 37.7 |
 | 133-03.e2.e2.e1_twenty-day-volume-lean | 133-03.e2.e2_up-volume-excess-over-up-days | plan | no effect (+0.94) | profitable enough | - | 7.c: 133-03.e2.e2.e1.c1_raw-volume-lean-ten-days, 133-03.e2.e2.e1.c2_usual-lean-volume-ten-days; 7.e: 133-03.e2.e2.e1.e1_raw-up-volume-lean-ten-days, 133-03.e2.e2.e1.e2_lean-versus-usual-ten-days | 2.73 | 17.8 |
+| 133-03.e2.e1.e2_volume-weighted-up-day-lean | 133-03.e2.e1_up-volume-share-ten-day-rise | plan | inconclusive (+1.62) | not profitable enough (failed: Sharpe minus holding's Sharpe) | - | 7.b: 133-03.e2.e1.e2.b1_volume-weighted-up-day-lean-more-coins, 133-03.e2.e1.e2.b2_up-day-volume-lean-20-days | 0.73 | 15.2 |
+| 107-02.e2.e1.e1.e2_straight-climb-week-continuation | 107-02.e2.e1.e1_calm-rise-path-efficiency | plan | no effect (+0.64) | profitable enough | - | 7.c: 107-02.e2.e1.e1.e2.c1_swing-scaled-climb-continues, 107-02.e2.e1.e1.e2.c2_straight-climb-two-weeks; 7.e: 107-02.e2.e1.e1.e2.e1_absolute-straightness-ten-day-continuation, 107-02.e2.e1.e1.e2.e2_steadiness-beyond-rise-size | 1.19 | 15.4 |
 
 ## Consumption
-28 ideas, 28.06 USD, 517.4 minutes in all.
+29 ideas, 29.89 USD, 547.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 6.67 | 13.2 |
-| step4_backtest | 0.00 | 291.1 |
-| step5_verdict | 5.11 | 15.6 |
-| step6_check | 0.00 | 1.1 |
+| step3_plan | 6.86 | 14.0 |
+| step4_backtest | 0.00 | 316.3 |
+| step5_verdict | 5.49 | 16.7 |
+| step6_check | 0.00 | 1.2 |
 | chart_files | 0.00 | 0.5 |
 | step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 3.64 | 7.7 |
+| step7_7.c | 4.07 | 8.8 |
 | step7_7.d | 0.00 | 0.3 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.b | 3.89 | 8.4 |
-| step7_7.e | 8.76 | 20.5 |
+| step7_7.b | 4.27 | 9.1 |
+| step7_7.e | 9.20 | 21.7 |
 | common_record | 0.00 | 132.2 |
 | similarity_check | 0.00 | 0.7 |
 | portfolio_update | 0.00 | 25.7 |

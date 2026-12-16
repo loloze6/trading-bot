@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: confirmed (fit: exact) [main: 0.00233883; OLS slope t 2.07854; independent grid cases with a forecast above 0 385]
+107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: no effect (fit: adapted) [main: 0.000639282; slope t (day-clustered OLS) 0.636329; grid cases 345]
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: mismatch: the test does not match its plan (agreement 0.747072, regime 1) (fit: adapted)
 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb_1d: no effect (fit: exact) [main: 0.00905628; t of slope, SE clustered by day 0.704534; independent grid cases 508, days (clusters) 228]
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: inconclusive (fit: exact) [main: 0.00199863; t of forecast coefficient, day-clustered errors 1.37595; independent grid cases 335, distinct days 180]
@@ -19,6 +20,7 @@
 133-02_up-versus-down-day-volume_1d: inconclusive (fit: exact) [main: 0.00144163; OLS slope t 1.89775; cases 616]
 133-03.e1_up-volume-shift-ten-day-rise_1d: inconclusive (fit: adapted) [main: 0.0031062; OLS slope t, day-clustered SE (132 days) 1.278; in-regime grid bars 301, in-regime grid bars with forecast > 0 126]
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: confirmed (fit: exact) [main: 0.00144819; OLS slope t, clustered by day 2.41742; grid points with forecast > 0 inside the regime 472, grid points inside the regime 1037, days the grid points fall on 458]
+133-03.e2.e1.e2_volume-weighted-up-day-lean_1d: inconclusive (fit: exact) [main: 0.00317211; OLS slope t, cases on the same day summed 1.61605; grid cases in the regime 301, grid cases with forecast above 0 149, days 132]
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: inconclusive (fit: exact) [main: 0.00313563; slope t (day-clustered) 1.38864; in-regime grid cases 301, in-regime grid cases with forecast above 0 164, days 132]
 133-03.e2.e2.e1_twenty-day-volume-lean_1d: no effect (fit: exact) [main: 0.93922; day-clustered t of OLS slope 0.93922; independent grid cases with a positive forecast in rising calm 284, days the cases fall on 162]
 133-03.e2.e2_up-volume-excess-over-up-days_1d: inconclusive (fit: exact) [main: 0.00250653; day-clustered t of the slope 1.37656; in-regime grid cases 301, distinct days 132, in-regime grid cases with forecast above 2 129]

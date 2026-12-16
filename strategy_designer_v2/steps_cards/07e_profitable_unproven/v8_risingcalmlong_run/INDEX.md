@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: 2 ideas (2 explorations)
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: 2 ideas (2 explorations)
 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb_1d: 2 ideas (2 explorations)
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: 1 ideas (2 explorations)
@@ -19,6 +20,7 @@
 133-02_up-versus-down-day-volume_1d: 2 ideas (2 explorations)
 133-03.e1_up-volume-shift-ten-day-rise_1d: no ideas: The book earns from swing-scaled continuation of a calm rise, already listed several times in the rising calm long cell (107-01.e2.e1, 058-03.e1, 107-03.e1.e1.e1). The brief's volume lean adds nothing once that price path is known (F3), which is the brief's own stated condition for the theory being wrong, so neither an on-theme repair nor a new discovery is supported.
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+133-03.e2.e1.e2_volume-weighted-up-day-lean_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: 2 ideas (2 explorations)
 133-03.e2.e2.e1_twenty-day-volume-lean_1d: 2 ideas (2 explorations)
 133-03.e2.e2_up-volume-excess-over-up-days_1d: 1 ideas (2 explorations)

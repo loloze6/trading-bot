@@ -1,4 +1,5 @@
 107-02.e2.e1.e1.e1_calm-twenty-day-straightness_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+107-02.e2.e1.e1.e2_straight-climb-week-continuation_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 107-02.e2.e2.e1.e1_quiet-swing-month-rise_1d: not run: entry condition not met (step 5: mismatch; step 6: profitable enough)
 107-03.e1.e3.e1.e1_absolute-swing-count-calm-climb_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 107-03.e1.e3.e1_swing-counted-calm-climb_1d: 1 ideas (2 explorations)
@@ -19,6 +20,7 @@
 133-02_up-versus-down-day-volume_1d: 1 ideas (2 explorations)
 133-03.e1_up-volume-shift-ten-day-rise_1d: 1 ideas (2 explorations)
 133-03.e2.e1.e1_unusual-up-volume-share-short-lift_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+133-03.e2.e1.e2_volume-weighted-up-day-lean_1d: 2 ideas (1 explorations)
 133-03.e2.e1_up-volume-share-ten-day-rise_1d: 2 ideas (2 explorations)
 133-03.e2.e2.e1_twenty-day-volume-lean_1d: not run: entry condition not met (step 5: no effect; step 6: profitable enough)
 133-03.e2.e2_up-volume-excess-over-up-days_1d: 1 ideas (1 explorations)
