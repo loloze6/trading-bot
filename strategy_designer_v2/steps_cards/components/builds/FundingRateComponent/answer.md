@@ -90,7 +90,7 @@ def hand(df, params):
     return -(total / n) * 10000.0
 ```
 
-classing: {"information": "derivatives", "reading": "level", "source_of_return": "carry", "direction": 0, "signal_form": "", "method": "one rule", "why": "the perpetual's funding rate (the latest, or its mean over a window), sign flipped: what longs pay shorts to hold; funding is carry by the classing rule, whatever the config's sign"}
+classing: {"information": "derivatives", "reading": "carry", "source_of_return": "carry", "direction": 0, "signal_form": "", "method": "one rule", "why": "the funding rate (the latest, or its mean over the last `period` bars, 2026-12-17), sign flipped: against the side that pays"} (the class's existing row, its words updated for the setting)
 
 checks:
 standard checks (tests/test_built_components.py: warm-up, hand computation at 3 bars x 3 settings, engine as a forecast source, validator in a strategy and in a regime rule): passed

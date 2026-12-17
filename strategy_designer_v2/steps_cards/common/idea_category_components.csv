@@ -122,7 +122,7 @@ FailedBreakoutDepthRunUpDiscountComponent,0,0,price,,failed_break,reversal,0,,,f
 FailedBreakoutDepthVolatilityRatioComponent,0,0,price,,failed_break,reversal,0,,,failed breakout,several rules combined,fall back after a breakout times a swing ratio
 FearGreedComponent,0,0,sentiment and news,,sentiment,by sign,-1,,,,one rule,50 minus the Fear and Greed index: against the crowd
 FearGreedContrarianComponent,0,0,sentiment and news + calendar,,sentiment,by sign,-1,,,,several rules combined,"on/off: long in fear, short in greed (Fear and Greed index)"
-FundingRateComponent,0,0,derivatives,,carry,carry,0,,,,one rule,"the latest funding rate, sign flipped: against the side that pays"
+FundingRateComponent,0,0,derivatives,,carry,carry,0,,,,one rule,"the funding rate (the latest, or its mean over the last `period` bars, 2026-12-17), sign flipped: against the side that pays"
 FundingRateMeanReversionComponent,0,0,derivatives + calendar,,carry,carry,0,,,,several rules combined,on/off at funding settlements: against the side that pays
 GatedSmaTrendLongOnlyComponent,0,0,price,,move,by sign,+1,,,,several rules combined,"on/off: long above the average, entered only when the efficiency ratio is high"
 IchimokuBelowCloudDistancePerWidthComponent,0,0,price,,level,by sign,-1,,,,one rule,how far the close sits under the cloud
@@ -188,5 +188,4 @@ VolumeBelowAverageStreakComponent,0,0,volume,,volume,none (no direction),0,,,,on
 MarketMoveComponent,0,0,macro and other markets,,move,by sign,+1,,,,one rule,"the market's log move over a window (the average move of the portfolio group's coins, equal weights): the market's trend, not the coin's"
 CoinAgainstMarketComponent,0,0,price + macro and other markets,,move,relative value between assets,0,,,,one rule,"the coin's log move minus the market's over a window: stronger or weaker than the market"
 CoinRankAmongCoinsComponent,0,0,price + macro and other markets,,level,relative value between assets,0,,,,one rule,"the coin's average place among the market's coins by their moves over each bar, minus one half: a ranking at each moment"
-FundingRateComponent,0,0,derivatives,,level,carry,0,,,,one rule,"the perpetual's funding rate (the latest, or its mean over a window), sign flipped: what longs pay shorts to hold; funding is carry by the classing rule, whatever the config's sign"
 TakerBuyShareComponent,0,0,trades and the order book,,level,flow and liquidity,0,,,,one rule,"the share of the coin's traded volume bought by takers over a window, minus one half: buying against selling volume (the aggressor side), on the coin's Binance spot pair"

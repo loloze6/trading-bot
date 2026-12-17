@@ -54,7 +54,7 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | funding_rate | derivatives | the perpetual's funding rate per hour, a feed read from `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` on the Kraken venue (2026-12-17) |
 | taker_buy_volume | trades and the order book | the volume bought by takers (the aggressor side) per day on the coin's Binance spot pair, a feed read from `local_data/binance_<PAIR>_taker_1d.csv` (2026-12-17; daily bars only) |
 | taker_total_volume | volume | the whole volume per day on the same pair, the same feed's second column |
-| fear_greed | sentiment and news | the Fear and Greed index, a feed (a file `local_data/fear_greed_daily.csv`; none on disk) |
+| fear_greed | sentiment and news | the Fear and Greed index, a feed read from `local_data/fear_greed_daily.csv` (2018-02-01 on; written 2026-12-17 by `tools/fetch_fear_greed.py`), used one day after its date |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.
 Measured 2026-12-04 (85 Kraken files, 19 coins): values in timestamp, open, high, low, close, volume, close_time,
 quote_asset_volume, number_of_trades; the taker-buy columns are empty, `ignore` is always 0. **Provided: price,
@@ -65,5 +65,7 @@ Measured 2026-12-17 on branch `night20261217-market-layer` (`target_box.availabl
 volume, macro and other markets, calendar**; unclassed: none.
 Measured 2026-12-17 on branch `night20261217-data-map` (session 3's layer merged): **Provided: price, volume,
 derivatives, macro and other markets, calendar**; unclassed: none. With the taker volume files (series 2, the same
-night): **price, volume, trades and the order book, derivatives, macro and other markets, calendar**.
+night): **price, volume, trades and the order book, derivatives, macro and other markets, calendar**; with the Fear and
+Greed file (the same night): **price, volume, trades and the order book, derivatives, sentiment and news, macro and
+other markets, calendar**.
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.
