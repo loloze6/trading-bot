@@ -1273,3 +1273,35 @@ on today's fewer and more alike strategies it has little.
 **Step back.** A candidate C2+ERC appears in the honest frame (one rule more: rule 5's crowding replaced by ERC). It was
 a tilt on the splits with the lookahead (iteration 8). The four splits in the honest frame decide (iteration 32,
 running).
+
+## Iteration 32 (03:35 UTC): the four splits in the honest frame
+**Hypothesis (from iteration 31's step back).** C2 stays above the median of today's orders on most splits once step 6
+reads only the estimation windows' days; ERC on C2's set is above rule 5 on most splits too.
+**Numbers** (`iter32_honest_splits.py`, `iter32_output.txt`; yearly at a 20 % fall on the windows judged / Sharpe):
+| Split | paying / A2 at the split | held today / C2 | today's 20 orders 10 / 50 / 90 % | today brief | **C2 (percentile)** | today + ERC | **C2 + ERC** | windows won vs today brief: C2 / C2+ERC |
+|---|---|---|---|---|---|---|---|---|
+| 1-18 → 19-32 | 138 / 22 | 21 / 30 | +18.1 / +22.6 / +25.2 % | +19.5 % (0.94) | +20.9 % (40th) (0.96) | +26.1 % (1.12) | **+27.1 % (1.27)** | 7 of 14 / **11 of 14 (2.9 %)** |
+| 19-32 → 1-18 | 58 / 46 | 12 / 26 | +46.0 / +56.9 / +69.3 % | +79.9 % (2.19) | +71.8 % (95th) (2.33) | +84.8 % (2.16) | +68.6 % (2.40) | 7 of 18 / 7 of 18 |
+| odd → even | 99 / 60 | 19 / 23 | +25.3 / +27.8 / +33.0 % | +27.7 % (1.64) | +31.6 % (80th) (1.78) | +25.7 % (1.57) | +29.2 % (1.84) | 10 of 16 / 11 of 16 |
+| even → odd | 76 / 21 | 15 / 21 | +43.6 / +54.5 / +64.8 % | +57.8 % (1.73) | +78.6 % (100th) (2.02) | +63.5 % (1.89) | **+117.3 % (2.26)** | 13 of 16 / 13 of 16 |
+**Reading.** C2 (rule 5) is above the median of today's orders on 3 of 4 splits (40th on 1-18 → 19-32) and its Sharpe
+is higher than today's brief on all 4; today's brief order is again above its 90th percentile on 19-32 → 1-18.
+C2 + ERC: above C2 at the fall on 2 of 4 splits, Sharpe higher on 4 of 4; on the night plan's named split (inputs on
+1-18, judged on 19-32) **+27.1 % against +19.5 %, 11 of 14 windows, luck 2.9 %: the plan's bar met, in the honest frame**.
+
+## Iteration 33 (03:40 UTC): what ERC does to C2's weights and exposure
+(`iter33_erc_exposure.py`, `iter33_output.txt`; descriptive: the set and weights read on windows 1-31, honest frame.)
+| | books | largest share | top 5 | effective number | gross position per coin-day at the 20 %-fall scale | top 3 |
+|---|---|---|---|---|---|---|
+| today's, rule 5 | 17 | 17 % | 44 % | 13.3 | 0.37 | 076-02.b1, 032-01, 074-01 |
+| today's, ERC | 17 | 16 % | 54 % | 11.5 | 0.30 | 076-02.b1, 074-01 (short), 103-02 |
+| C2, rule 5 | 29 | 15 % | 33 % | 20.6 | 0.38 | 076-02.b1, 032-01, 074-01 |
+| C2, ERC | 29 | 12 % | 44 % | 17.6 | **0.46** | **074-01 (short) 12 %, 026-04 (short) 10 %**, 076-02.b1 9 % |
+**Reading.** ERC on C2 is not concentrated (17.6 effective strategies), but it gives the two shorts about a fifth of
+the money and needs about 20 % more gross position to reach the accepted fall. Both are risks to name: a tilt toward
+the shorts (which is how it lost on a split with the lookahead, iteration 8) and more leverage in live.
+
+## Iteration 34 (03:42 UTC): ERC against rule 5 on C2-like sets, the four splits, honest frame, paired
+**Hypothesis.** If ERC is a rule and not a tilt, it beats rule 5 on most of 20 C2-like paths on at least 3 of the 4
+splits in the honest frame (walk-forward: 20 of 20). **Expected:** O34a 3 or 4 splits: C2 + ERC recommended; O34b 2 or
+fewer: C2 with rule 5 recommended, ERC proposed as a measured option.
