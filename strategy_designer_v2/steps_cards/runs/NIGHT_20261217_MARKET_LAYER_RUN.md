@@ -2,6 +2,59 @@
 
 Branch `night20261217-market-layer`, from `d79b65ea1c1`. Plan: `NIGHT_20261217_RUN.md` (session 3). Times in UTC.
 
+## For the operator's review (written 07:20 UTC; the night's detail follows, stage by stage)
+
+### 1. What was built, in one table
+| What | Plain words | Proof, with its numbers | What it changes elsewhere |
+|---|---|---|---|
+| The market layer, backtest | a strategy can read the market's move over each bar, how many coins count, and its coin's place among the coins; "the market" = the average move of the 25 portfolio-group coins (never a final coin), each counting equally from its 91st day | 8 runs of 4 v8 strategies (one hourly) identical with the base commit on every record file; cutting the other coins after a day changes no value and no decision before it; the market at a bar is the same whatever the window's start | nothing for a strategy that reads no market column (no feed registered) |
+| The market layer, live | the live run fetches the market's other coins (only when a strategy reads the market), computes the same columns from its candles, gives a bar's row only once the bar has ended | the live run's backtest mode equals the engine (Test 2); mock and paper runs replay identically; no market row before its bar ends; a coin without candles gives live the backtest's value; the v8 live tests unchanged (103 of 103) | a portfolio reading the market makes 13 more Kraken requests an hour (v8's coins); nothing for one that does not |
+| Three components | the market's move, the coin against the market, the coin's rank among the coins (the fewest that open the three kinds) | the components step's standard checks; on real data a value on every bar once warm (25 coins, 63,386 daily bars); catalogue rows with measured spreads | step 3's catalogue: 189 classes |
+| The research rules, derived | what a strategy can read is a table in `data_available.md`; steps 1 and 2 and the idea definition render the rows of what is provided; "provided" = handed to a strategy | with today's set the prompts say what they say today (word diffs below); the census of 1,474 ideas classed with 0 differences; step 1 on the market theme: refused as it is, a brief with the rule | session 4's rows reach the steps with no other edit; step 1 now refuses any theory resting on what a strategy cannot read (named below) |
+| Speed | two parse caches, a file-read cache, the per-bar feed join by lookup | results identical (v8 reruns, 4 feed-reading runs, 400 random cases of the join); the market costs 0.43 s per daily window, about 1 s per hourly window; a funding run 24.2 s → 13.5 s | every backtest a little faster; a process reading the hourly market holds about 141 MB of files |
+| Two trials | a hand-written daily idea and an hourly idea (new data use) through steps 3 to 7 | both end to end, 4.11 USD; the hourly plan's threshold sat beyond the measure's spread: the catalogue now gives the spread | |
+
+### 2. For the operator's approval: five items, each approvable apart
+| Item | Commits | Files | Proof | Risk | What merging needs |
+|---|---|---|---|---|---|
+| **A. The backtest side of the market layer** (shared code). **The one shared change: a feed declared on the run's bar (`BAR`) is given the run's bar and a one-bar window in `BacktestEngine.load_data`; with no strategy it is not registered** | `6ab75646b61`, `f8a26bfaa4a`, `04b0c42438d` (and the backtest part of `1fbb3c96168`: `bars_from_rows`, `rows_of`) | `trading-bot/config/market.yaml`, `data/market.py`, `data/fetchers/market_fetcher.py`, `data/fetchers/__init__.py`, `data/feed_registry.py`, `core/backtester.py`; tests `test_market_layer.py` (14), fixture `tests/fixtures/market/`, `component_harness.py` (feed columns in the standard checks); two tests that counted the registry's entries (`test_aux_feed_localstorage_flag.py`, `test_whale_footprint_fetcher.py`) | stage 4 (a) and (c); final suites (section 4) | low: runs only for a strategy that declares a market column. A choice to confirm: equal weights, 25 coins drawn in 2026 (named bias: coins that lived to 2026) | the operator's go; `config/market.yaml` follows the next final draw (`common/test_market_coins.py` fails until it does) |
+| **B. The live side** | `1fbb3c96168`, `745bbeba3c3`, `d3ecc5e1fe1` | `data/data_manager.py` (`_feed_on_grid` extracted unchanged, `push_feed_rows`, the live join), `live/instance.py`, `live/portfolio.py`, `live/portfolio_run.py`, `live/portfolio_paper.py`, `live/proof/portfolio_proof.py`; `tests/test_live_market.py` (8); `live_preparation/02_market_data.md`, `02_portfolio_config.md` | the engine, replay and paper proofs on a market strategy; the v8 live tests 103 of 103; an independent review (one defect found and fixed, with a test that fails on the old code) | medium: the live path trades real money; inert for a portfolio that reads no market (tested); not run against real Kraken; the request limit not measured | the operator's go; then a watched paper run with a market strategy before any live use |
+| **C. The research rules derived from `data_available.md`** | `b0db0354194` (the market counted as provided; question 3 by rule), `762984d5b46` | `common/data_available.md`, `common/target_box.py`, `common/lib.py`, `01_brief/helper/system_prompt.md` l. 3, `02_ideation/helper/system_prompt.md` l. 5-7, `common/idea_definition.md` l. 8-9, `common/idea_category.py`, `reasoning/information/helper/catalogue.py`; tests `common/test_data_text.py` (4), `common/test_target_box.py` (+1), `common/test_market_coins.py` (1); every line in "The rule change" below | today's set renders to today's meaning (word diffs); census 0 of 1,474 changed; step 1 evidence | low; one change of meaning: step 1's refusal now covers any theory resting on what a strategy cannot read (funding, order book, on-chain, sentiment), not only several coins together | the operator's go; session 4's branch adds its rows after merging |
+| **D. The three components** (standing go: components built by the components step's standards) | `b0db0354194`, `7f29c2dff9e` (measured spreads) | `strategies/strategy_components.py` (3 classes and `_market_period`, appended), `tests/built_components/` (3 specs), `03_test_plan/helper/reference/component_catalogue.md` (3 rows, the feeds table), `common/idea_category_components.csv` (3 rows), `components/builds/` (3 records), `components/INDEX.md`, `journal.jsonl` | standard checks; real-data checks (section 1) | low; they need A to run | with A |
+| **E. The speed changes** (shared code) | `6ab75646b61` (coverage parse), `311eb021a30` (holdout policy parse), `b21a21d64f1` (the per-bar join), `429a1e73755` (file reads) | `data/coverage.py`, `data/data_manager.py` (`_holdout_bounds`, `_asof_lookup_with_causality_guard`), `data/fetchers/base_fetcher.py`; test `test_aux_feed_attach_lookup.py` | identical results: 8 v8 reruns, 4 feed-reading runs (market 1h, 1d, 4h; funding 1h), 400 random cases of the join (same frames, same refusals); the full suite | low; a file changed during a process is read again (key: modification time and size); memory of the read cache (40 frames at most) | the operator's go; independent of A to D |
+
+### 3. Found elsewhere, for the operator (not patched)
+- **`balances.USDT.free` and `postRebalance_balances.USDT.free`** in `bars.csv` and `portfolio_states.csv` hold the
+  run's final cash balance on every row (measured on the base commit: one value over the 2,952 rows of a v8 run).
+- **The 6 cards' tests failing before and after this branch:** `common/test_pinned.py::test_every_helper_makes_the_check_first_in_its_main_block`,
+  `common/test_portfolio_book.py::test_reproduces_the_reference_daily_return`, `::test_reproduces_the_files_worst_fall_at_the_factors`,
+  `reasoning/judge/helper/test_judge.py::test_the_frame_sizes_today_as_the_live_file`,
+  `reasoning/replay/helper/test_part_sizing.py::test_today_reproduced_and_the_filter_neutral`, `::test_the_book_at_today_s_factors_is_today_s_book`.
+- **Topic 76** (`topics/76_reading-the-market-what-is-left.md`): a relative-value idea is scored on the coin's own
+  return, market move included (the trial's records: correlation +0.024 with the coin's return, +0.040 with its return
+  against the market); a market-neutral test needs step 5 to score such an idea on the coin's return minus the
+  market's (option A, recommended), or the book to trade the coin against the market (option B, large).
+- **Step 3 set a regime threshold beyond the measure's spread** (the hourly trial: ±0.3 on a measure whose 98 % lies
+  within ±0.14): fixed on this side by giving the spread in the catalogue; step 3's own rule not changed.
+- **Line 7.b proposed final coins** (LINK, UNI, SOL) in a run without `--data-use 2`.
+- **Kraken Futures' request limit** for the candle requests: not measured (13 more an hour with the market).
+- The cards' test command stopping at collection on `runs/reasoning_e2e/*_test.py`: fixed by the designer on the
+  working branch.
+
+### 4. The final suites on this branch's head
+FINAL_SUITES
+
+### 5. What I would not merge yet, plainly
+- **B, the live side, is not for the host yet:** merge the code if approved (it is inert for a portfolio that reads no
+  market column, proven), but do not run a market-reading portfolio live before a watched paper run on the real clock
+  and a measure of Kraken's request limit.
+- **The two trials' run folders** (`market_trial_run`, `market_trial3_run`: 1,411 files, 12 MB) are trial records, not
+  research results; their reading is in this record. I would drop them from the merge (git keeps them) unless the
+  operator wants them for the run viewer.
+- Everything else (A, C, D, E) I would merge as proven.
+
+---
+
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
 years not used to choose.**
@@ -398,9 +451,9 @@ fear and greed) gains the join's speed-up: the same funding run 24.2 s → 13.5 
 | 1 | The market layer in the backtest (`config/market.yaml`, `data/market.py`, `MarketFetcher`, 3 feeds, `BAR` windows in `load_data`) | only runs whose components declare a market column; others register no market feed (D-146) | proven: 8 v8 reruns identical; no lookahead tests |
 | 2 | The market's definition: 25 portfolio-group coins, equal weights, 91st day, 30-day move limit | every market reading; must follow the next final draw (`common/test_market_coins.py` fails until the list follows) | a choice: equal weights (no capitalisation on file); the named bias: coins that lived to 2026 |
 | 3 | Three components and their catalogue, classing, build records | step 3's catalogue (189 classes), the category census (question 3 now "other assets at the same time" for a market component: the rule already written in `idea_category.md`) | standard checks and real-data checks passed |
-| 4 | "macro and other markets" derived as provided (`target_box.market_columns`) | the conductor's `kept_kinds`: a variety run may now keep "macro and other markets" and "relative value between assets" | a run on these kinds stops at step 1 until item 6 is decided |
+| 4 | "macro and other markets" derived as provided (`target_box.market_columns`) | the conductor's `kept_kinds`: a variety run may now keep "macro and other markets" and "relative value between assets" | decided: the rule change (item C of the review above) |
 | 5 | The live side (accepts the market's columns; fetches the market's coins when needed) | `live/` and two live cards; a v8-like portfolio unchanged (tested) | proven by the engine, replay and paper proofs; **13 more Kraken requests an hour** when used |
-| 6 | Step 1's prompt and the idea definition (proposed wording sent to the designer, not changed) | every brief and idea of later runs | the designer's or the operator's call |
+| 6 | Step 1's prompt and the idea definition | every brief and idea of later runs | done after the designer's go: item C of the review above |
 | 7 | Speed: three parse/read caches, the attach lookup | every backtest (faster); a data tool rewriting a file mid-process is read again (modification time) | results identical (reruns, 400 random cases, the full suite) |
 
 ### Topics for the operator (not built)
