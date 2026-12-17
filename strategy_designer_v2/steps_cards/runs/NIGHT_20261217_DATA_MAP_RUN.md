@@ -365,11 +365,14 @@ Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-
      its close; at the close of the hourly bar [T, T + 1 h) Kraken has just published the rate stamped T + 1 h (the
      next hour's), which the backtest gives to the next bar. So the live bot gives a bar the last published rate
      stamped before the bar's close (the row T), never the one stamped at the close;
-   - the path, the same as session 3's for the market: each hour the live run appends the new rows to
-     `live_runs/<NAME>/feeds/krakenfutures_<SYMBOL>_funding_1h.csv` (the same format as `local_data`), and an instance
-     whose strategy reads `funding_rate` registers the same feed with the same `FundingRateFetcher` pointed at that
-     folder (`remote` off, its coverage the run's own): the same merge, the same causality guard, the same warm-up
-     (the warm-up rows come from `local_data`'s file);
+   - the path: session 3's, built tonight for the market (merged here at `2bbe5a3`): `live/instance.py` registers
+     the feeds its strategy reads; the run pushes a feed's rows each hour (`DataManager.push_feed_rows`), and
+     `_attach_aux_columns` joins them to the bar by the same transform and causality guard as the backtest
+     (`_feed_on_grid`). For funding, three additions: (1) `live/portfolio.py` accepts `funding_rate` (today it accepts
+     the market's columns only and still refuses funding: `test_live_market.py`); (2) each hour the run fetches the
+     traded coins' new rates (`historicalfundingrates`, one call a coin, or `tickers`, one call) and pushes the rows
+     stamped before the hour that just ended, recorded beside the candles (`live_runs/<NAME>/`) for the replay; (3)
+     the warm-up rows come from `local_data`'s file (the same rows the backtest read);
    - the others: the perpetual's day (`fetch_kraken_futures_analytics`'s API: closed daily buckets, at once after
      00:00 UTC), Fear and Greed (daily, used one day late), the S&P 500 and VIX (FRED, two days late); the taker volume
      needs Binance's API from the live host (unknown: this machine gets 451).
