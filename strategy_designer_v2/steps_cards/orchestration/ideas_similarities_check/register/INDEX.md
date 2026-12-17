@@ -87,6 +87,7 @@ An idea's latest record counts once.
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | paying | loop20261206_r02_run | 1d | 12 | 501f25a25 | 2026-12-07T03:52:55 |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | paying | loop20261206_r04_run | 1d | 12 | e7eabad85 | 2026-12-07T05:10:32 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
+| 135-01.d2_heavy-falls-rebound-in-declines_1h | confirmed | n1217_volume_run | 1h | 12 | c523530e2 | 2026-12-17T03:35:49 |
 | 135-01_heavy-volume-fall-rebounds_1h | confirmed | n1217_volume_run | 1h | 12 | 5f4cc66b3 | 2026-12-17T02:29:30 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |

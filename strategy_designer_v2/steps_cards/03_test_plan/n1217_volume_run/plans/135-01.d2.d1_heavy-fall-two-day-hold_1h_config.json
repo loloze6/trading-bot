@@ -1,0 +1,105 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "regime_trend",
+        "class": "strategies.strategy_components.MovingAverageAgeComponent",
+        "params": {
+          "period": 4800,
+          "max_bars": 480
+        }
+      },
+      {
+        "id": "regime_agitation",
+        "class": "strategies.strategy_components.VolatilityMedianAgeComponent",
+        "params": {
+          "vol_period": 2160,
+          "lookback_period": 8760,
+          "max_bars": 480
+        }
+      }
+    ],
+    "rules": [],
+    "default_regime": "unknown",
+    "vetoes": [
+      {
+        "id": "regime_trend",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gt",
+            "value": -480
+          }
+        ],
+        "result": "chop"
+      },
+      {
+        "id": "regime_agitation",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "lt",
+            "value": 480
+          }
+        ],
+        "result": "chop"
+      }
+    ]
+  },
+  "strategies": {
+    "regimes": {
+      "unknown": {
+        "components": [
+          {
+            "id": "heavy_fall",
+            "class": "strategies.strategy_components.RecentToPriorVolumeScaledReturnComponent",
+            "params": {
+              "period": 24,
+              "window": 720,
+              "base_period": 720
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 500,
+                  "min_periods": 120
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "mean_reversion": null,
+      "chop": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 1440,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 8760,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 48
+  }
+}

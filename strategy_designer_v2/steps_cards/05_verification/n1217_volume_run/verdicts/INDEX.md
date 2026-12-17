@@ -3,4 +3,5 @@
 134-03_spread-rise-continues_1h: no effect (fit: adapted) [main: 0.000334275; t, cases of one day summed 0.162292; grid cases 5846, days of the cases 1649]
 134-04_spread-fall-continues_1h: no effect (fit: adapted) [main: -0.00165061; t grouped by day -0.391996; cases 865, distinct days 684]
 135-01.d1_largest-heavy-falls-rebound_1h: no effect (fit: adapted) [main: 0.00178309; t of the mean, same-day cases pooled 0.904128; cases 7047, distinct days 1974, top-fifth cases 1410]
+135-01.d2_heavy-falls-rebound-in-declines_1h: confirmed (fit: exact) [main: 0.00233262; OLS slope t, day-clustered 2.64069; grid cases with a positive forecast inside the regime 557, days the cases fall on 267]
 135-01_heavy-volume-fall-rebounds_1h: confirmed (fit: exact) [main: 0.000639494; slope t, day-clustered 2.517; cases 7206, days 1820]

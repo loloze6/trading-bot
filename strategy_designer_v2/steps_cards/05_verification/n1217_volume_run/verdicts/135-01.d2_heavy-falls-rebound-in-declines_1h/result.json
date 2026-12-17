@@ -1,0 +1,46 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next 48-bar excess return on forecast (grid, regime, forecast>0)",
+    "value": 0.0023326197201542155,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 2.6406888853375055
+    },
+    "threshold": "slope t >= 2 with supporting check passing and >= 100 cases confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean of next 48-bar excess return",
+    "value": 0.023878415306967618,
+    "passed": true,
+    "t": 2.3728999404978666
+  },
+  "counts": {
+    "grid cases with a positive forecast inside the regime": 557,
+    "days the cases fall on": 267
+  },
+  "decided_by": "Confirm rule: slope t >= 2 and the weighted mean excess return is above 0 with t >= 2, over at least 100 cases.",
+  "reading": "Situation bars are those where the component's raw value (else the 24-bar close return) is below 0, with a positive forecast as the long side; the regime is regime_trend == 'falling' and regime_agitation == 'agitated' on the grid bar; holding is the coin's mean next-48-bar return over all its windows' grid bars; both t's use day-clustered errors (per-UTC-day sums of the cases' deviations, with a G/(G-1) correction); fewer than 100 cases is reported as not observable.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 25995,
+    "in_regime": 25995,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002498 on the check half (2022 onward) against +0.002333 on every window",
+    "main": 0.002498346283160954,
+    "statistic": 2.544427729117765,
+    "counts": {
+      "grid cases with a positive forecast inside the regime": 481,
+      "days the cases fall on": 207
+    }
+  }
+}

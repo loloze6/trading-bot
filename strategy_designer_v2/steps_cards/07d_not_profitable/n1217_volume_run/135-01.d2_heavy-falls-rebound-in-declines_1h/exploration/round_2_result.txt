@@ -1,0 +1,76 @@
+## regime bars: share fc>0, share alloc>0, share ret24<0
+n                  7221.000000
+fc>0                  0.451461
+alloc>0               0.801966
+ret24<0               0.450492
+fc>0 & ret24>=0       0.000000
+
+## grid groups
+                            n   days        ex       tot       win      t_ex
+regime all              153.0  102.0  0.008723  0.014821  0.562092  1.274163
+regime fc>0              76.0   60.0  0.019607  0.025743  0.631579  2.280550
+regime fc==0             77.0   53.0 -0.002020  0.004040  0.493506 -0.243876
+regime fall (ret24<0)    75.0   59.0  0.018413  0.024563  0.626667  2.131219
+regime no fall           77.0   53.0 -0.002020  0.004040  0.493506 -0.243876
+regime fc 0-2            25.0   24.0  0.021984  0.028139  0.680000  1.574049
+regime fc 2-5            17.0   15.0  0.011101  0.015722  0.470588  0.635997
+regime fc 5-10           17.0   16.0  0.001227  0.008938  0.647059  0.072752
+regime fc 10-21          17.0   14.0  0.042999  0.049046  0.705882  2.328801
+outside regime all     2096.0  768.0 -0.000637  0.005379  0.494275 -0.212384
+
+## regime falls ex: fall x vol
+vrq         vlo      vmid       vhi
+fzq                                
+deep   0.023751  0.032293  0.022387
+mid    0.025388  0.017413  0.008231
+small  0.031521  0.022860  0.041299
+
+## regime falls n: fall x vol
+vrq    vlo  vmid  vhi
+fzq                  
+deep     3     9    9
+mid      7     6    8
+small   11     6    5
+
+## regime falls by fall*vol quartile
+       n  days        ex       tot     win      t_ex
+pq                                                  
+p1  16.0  15.0  0.022935  0.029408  0.6250  1.327158
+p2  16.0  15.0  0.040046  0.044547  0.7500  2.795239
+p3  16.0  13.0 -0.006514  0.001812  0.5625 -0.413789
+p4  16.0  13.0  0.043645  0.049753  0.6875  2.192940
+
+## deep heavy fall vs rest, by regime: ex
+                      mean            size      
+sig                  False     True  False True 
+reg                                             
+choppy_agitated  -0.008831  0.016717   128    17
+choppy_calm      -0.001520  0.001515   213    26
+choppy_unknown   -0.005091  0.008441    88    14
+falling_agitated  0.012655  0.010585   126     4
+falling_calm     -0.001989 -0.001668   298    37
+falling_unknown  -0.002625  0.023802    69     6
+rising_agitated   0.006074 -0.003615   296    16
+rising_calm      -0.011174 -0.013294   126    12
+rising_unknown   -0.003196  0.022943   152    13
+
+## regime fc>0 by year
+         n  days        ex       tot       win      t_ex
+year                                                    
+2019  22.0  22.0 -0.005337 -0.000331  0.500000 -0.384315
+2020  25.0  21.0  0.025688  0.030079  0.680000  2.181970
+2021  29.0  17.0  0.033290  0.041786  0.689655  1.962546
+
+## regime fc==0 by year
+         n  days        ex       tot       win      t_ex
+year                                                    
+2019  17.0  17.0 -0.011531 -0.006481  0.294118 -0.852080
+2020  25.0  19.0  0.006155  0.010516  0.600000  0.750139
+2021  35.0  17.0 -0.003240  0.004524  0.514286 -0.199418
+
+## trades
+n               320.000000
+mean_pl           3.186028
+mean_net          3.084435
+median_dur_h     71.000000
+share_le_48h      0.287500
