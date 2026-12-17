@@ -1446,7 +1446,7 @@ today's paying versions); with the largest-set rule they enter as new bets (7 of
 none of today's strategies: 011-01.b2, two 017-01.g2, 022-04.b1, 025-03.b1, 031-01.g1.g1.g1.g1, 031-01.g1.g1.g2). Each
 change alone is at today's level or below in both frames.
 
-## 3. Its proof, honest frame (step 6 at each step; boxes, t, correlations, sets and covariances on the years before)
+## 3. Its proof (honest frame: step 6 at each step, everything else on the years before; and all 259 books, mixed)
 | Test | today's rules | C2 (rule 5) | **C2 + ERC** |
 |---|---|---|---|
 | walk-forward 2018-2026, 197 books | +41.4 % (1.56); its 20 random orders +25.5 / +31.5 / +37.9 % | +48.4 % (1.85); random tie-breaks +27.5 / +35.8 / +41.3 % | **+68.3 % (2.09); random tie-breaks +54.9 / +57.3 / +63.8 %** |
@@ -1458,13 +1458,15 @@ change alone is at today's level or below in both frames.
 | the same splits, today's 20 random orders' median | +22.6 / +56.9 / +27.8 / +54.5 % | above on 3 of 4 | **above on 4 of 4** (above their 90th on two) |
 | ERC against rule 5 on C2-like sets, paired | | | walk-forward 20 of 20 paths (+21 points); splits 2 above, 2 equal; Sharpe higher on every path of every test |
 | **all 259 books, mixed frame** (62 with the register's verdict; iteration 42) | +43.6 % (1.62) | **+64.3 % (1.83), 21 of 24 windows, 13 of 14 on 2022-26** | +58.5 % (2.02), 17 of 24 |
-With the lookahead (for the record): C2 +65.9 % against +50.2 % (18 of 24 windows); there rule 5 beat ERC; the honest
-frame reverses that, and the honest frame is the one that resembles live.
+With the lookahead (for the record): C2 +65.9 % against +50.2 % (18 of 24 windows), rule 5 ahead of ERC. **C2 beats
+today's rules in all four frames (lookahead 259, honest 197, honest older list, mixed 259); rule 5 against ERC flips
+between them**, which is why ERC stays a question.
 **Count of what was tried:** about 90 distinct rule variants were measured tonight on the same years (random draws not
 counted), about 50 of them before C1 appeared. C1 (A2's books + minimum-degree order) was **found by reading** iteration
 13's walk-forward (2nd of 5 variants); C2 (its exact form) was written before its own test; ERC on C2's set was found by
 reading iteration 30 (one path), then tested paired (31), on the splits (32, 34), against tie-breaks (36) and on the
-older list (37). The luck figures above count one comparison each, not the search.
+older list (37), then on all 259 books (42), where it fell behind rule 5. The luck figures above count one comparison
+each, not the search.
 **An independent check none of tonight's choices has seen does not exist on this machine:** every window was read by
 some test tonight; the older list (v8's era) is another pool on the same years; 2026 (seen by no verdict) was read by
 the walk-forwards, and there C2 and C2 + ERC are below today's (8 months, window 32). **The one independent check left
@@ -1472,7 +1474,8 @@ is the final test on new final coins** (step 12, the operator's act), on the ver
 
 ## 4. Risks
 - **Found by search** (above): the luck figures understate chance.
-- **2026, the one span no verdict saw, goes against it** (-4.6 % against +1.5 %; window 32 below, 31 above).
+- **2026, the one span no verdict saw, goes against it** (honest: C2 -3.3 %, C2 + ERC -4.6 %, today's +1.5 %; window
+  32 below, 31 above; 8 months).
 - **A big change to the live portfolio:** built today C2 holds 34 strategies; against v8 it keeps 7, adds 27, drops 8
   (001-01, 026-03.d3, 026-04's paying version, 030-03.b1, three 031-01 variants, 032-01); against v24 it keeps 10.
 - **If ERC is adopted later:** about a fifth of the money to the two shorts (074-01, 026-04); about 20 % more gross position at the
@@ -1502,7 +1505,7 @@ is the final test on new final coins** (step 12, the operator's act), on the ver
 | rule 4 one strategy per bet | no rule 4 at the 5th percentile | no rule 4 -17.4 points |
 | rule 4 brief order | no measured cost (35th percentile) | lucky (above the 90th percentile of its orders) |
 | rule 4 bar 0.6 | 0.5 and 0.6 cannot be told apart; 0.7 breaks C2 | |
-| rule 5 crowding weights | beats equal weights everywhere; beat IV and ERC at one scale | ties ERC on today's sets; loses to ERC on C2's (20 of 20 paths) |
+| rule 5 crowding weights | beats equal weights everywhere; beat IV and ERC at one scale | ties ERC on today's sets; loses to ERC on C2's on the 197 books (20 of 20 paths), ahead of it on all 259 (mixed) |
 The v14 → v18 "drop" was mostly the records' rerun; the rules' own part was 028-04's entry (6 points).
 
 ## 7. Every rule tried, with its numbers
