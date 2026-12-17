@@ -1,6 +1,8 @@
 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider_4h: not profitable enough [Sharpe 1.096; Sharpe minus holding's Sharpe 0.1785; Calmar 0.5355]
 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues_4h: not profitable enough [Sharpe 1.096; Sharpe minus holding's Sharpe 0.1785; Calmar 0.5355]
 133-01.c1.g1_far-close-above-high-continues_4h: not profitable enough [Sharpe 0.3501; Sharpe minus holding's Sharpe -0.5673; Calmar 0.07325]
+133-01.c1.g2.b1.b2.g1_calm-heavy-breakdown-continuation_4h: not profitable enough [Sharpe -0.6963; Sharpe minus holding's Sharpe -0.986; Calmar -0.2227]
+133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout_4h: not profitable enough [Sharpe 1.381; Sharpe minus holding's Sharpe 0.4637; Calmar 0.6685]
 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h: profitable enough [Sharpe 1.417; Sharpe minus holding's Sharpe 0.4995; Calmar 1.15]
 133-01.c1.g2.b1_volume-breakout-more-coins_4h: not profitable enough [Sharpe 0.7791; Sharpe minus holding's Sharpe -0.1383; Calmar 0.2552]
 133-01.c1.g2_heavy-volume-high-break-continues_4h: not profitable enough [Sharpe 0.7791; Sharpe minus holding's Sharpe -0.1383; Calmar 0.2552]

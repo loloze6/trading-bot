@@ -1,6 +1,8 @@
 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider_4h: inconclusive (fit: adapted) [main: 0.00365867; t of the mean, deviations summed per day 3.59371; distinct days with cases 2220, cases 6638]
 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues_4h: inconclusive (fit: adapted) [main: 0.00365867; t of the mean, cases grouped by day 3.59452; cases 6638, distinct days 2220]
 133-01.c1.g1_far-close-above-high-continues_4h: inconclusive (fit: exact) [main: 0.000844369; t of the mean, cases summed per day 1.24678; independent cases 13056, distinct days 2906]
+133-01.c1.g2.b1.b2.g1_calm-heavy-breakdown-continuation_4h: inconclusive (fit: exact) [main: 0.00157756; t of the weighted mean, cases of one day taken together 1.14761; days with cases 978, cases 2916]
+133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout_4h: confirmed (fit: adapted) [main: 0.00465954; t of the mean, cases summed per day 3.46746; cases 4783, distinct days 1807]
 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h: confirmed (fit: exact) [main: 0.00310807; day-clustered t of the mean 3.57763; cases 8728, distinct days 2471]
 133-01.c1.g2.b1_volume-breakout-more-coins_4h: inconclusive (fit: adapted) [main: 0.0018415; t of the mean, deviations summed per day 1.9929; cases 7036, independent cases (days) 2184, heavier half cases 3518, lighter half cases 3518]
 133-01.c1.g2_heavy-volume-high-break-continues_4h: inconclusive (fit: exact) [main: 0.00125964; t of the mean, cases of one day pooled 1.86385; cases 13546, distinct days 2892]

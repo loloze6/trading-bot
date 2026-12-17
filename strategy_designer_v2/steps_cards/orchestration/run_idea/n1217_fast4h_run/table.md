@@ -15,20 +15,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c1.g2_heavy-volume-high-break-continues | 133-01.c1_heavy-volume-upper-sweep-continues | plan | inconclusive (+1.86) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g2.b1_volume-breakout-more-coins; 7.g: 133-01.c1.g2.g3_pinned-failed-high-break-fades | 1.18 | 20.3 |
 | 133-01.c1.g2.b1_volume-breakout-more-coins | 133-01.c1.g2_heavy-volume-high-break-continues | plan | inconclusive (+1.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g2.b1.b1_volume-breakout-full-coin-set, 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation; 7.g: 133-01.c1.g2.b1.g1_deep-heavy-breakout-continues, 133-01.c1.g2.b1.g2_calm-deep-breakdown-continues | 1.15 | 20.8 |
 | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation | 133-01.c1.g2.b1_volume-breakout-more-coins | plan | confirmed (+3.58) | profitable enough | not judged: the run serves no need | - | 7.g: 133-01.c1.g2.b1.b2.g1_calm-heavy-breakdown-continuation, 133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout | 0.99 | 48.8 |
+| 133-01.c1.g2.b1.b2.g1_calm-heavy-breakdown-continuation | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation | plan | inconclusive (+1.15) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g2.b1.b2.g1.b1_calm-heavy-breakdown-two-days, 133-01.c1.g2.b1.b2.g1.b2_calm-breakdown-more-coins; 7.g: 133-01.c1.g2.b1.b2.g1.g1_heavy-range-break-continuation, 133-01.c1.g2.b1.b2.g1.g2_heavy-breakdown-short-continuation | 1.19 | 22.3 |
 
 ## Consumption
-11 ideas, 11.59 USD, 244.6 minutes in all.
+12 ideas, 12.77 USD, 266.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.13 | 4.9 |
-| step4_backtest | 0.00 | 180.9 |
-| step5_verdict | 2.21 | 7.0 |
-| step6_check | 0.00 | 1.3 |
-| chart_files | 0.00 | 0.6 |
-| step7_7.g | 4.10 | 10.1 |
+| step3_plan | 1.25 | 5.5 |
+| step4_backtest | 0.00 | 199.6 |
+| step5_verdict | 2.40 | 7.7 |
+| step6_check | 0.00 | 1.4 |
+| chart_files | 0.00 | 0.7 |
+| step7_7.g | 4.55 | 11.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 1.88 | 4.7 |
+| step7_7.b | 2.31 | 5.9 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.c | 2.27 | 5.9 |
