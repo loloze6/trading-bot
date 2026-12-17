@@ -1011,8 +1011,8 @@ not read); forward, the live record against a paper twin with the lean.
 ## Untested
 - The 5 final coins of the live list (XLM, SOL, UNI, LINK, SHIB): never read; the lean on the 24 (SOL is a large
   market) is unmeasured.
-- The outside coins on v8's 4 hourly and four-hour books (iterations 14, 16 used the 11 daily books, 75 % of the
-  weight, for every coin compared).
+- The 7 illiquid coins on v8's 4 hourly and four-hour books (they have daily files only); the 18 venue coins were run
+  on all 15 books (iteration 27: same reading).
 - Live costs from the fills since 2026-12-09 (not in the repository); rounding at the live account for a leaned book.
 - A draw-by-draw count of how often each coin served a held strategy's selection (iteration 26 compares groups only).
 - Volume history on Kraken spot for coins whose files come from Binance or the futures (iteration 17 left them out).
@@ -1032,7 +1032,7 @@ not read); forward, the live record against a paper twin with the lean.
    OCEAN, SNX, STORJ, XTZ, YFI (the windows of `research_2016.json` their data allows, 2017 to 2026-08) and on OP, SAND,
    DYDX, QTUM, JASMY, FLOW, GALA, STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX (the windows
    their data allows: 9 of them with records before 2022, all from 2022 or 2023 to 2026-08; the 4 hourly and four-hour
-   books too if iteration 27 finishes); the records are in this session's git-ignored folder only, the price files were not kept.
+   books too, iteration 27, 2026-12-17); the records are in this session's git-ignored folder only, the price files were not kept.
 6. **The reasoning layer's "moving on its own" (t −14) is not a coin-choice finding** (iteration 12): if pursued, as a
    coin-day sizing judged by `change.md`, never a strategy change (R4).
 7. Topic note: the operator's risk exclusions ZEC and XMR were among v8's best coins (information only; the exclusion
@@ -1046,3 +1046,16 @@ book (092-01) are among the strongest?
 0.35 after costs (luck under 1 %); if the hourly books earn as much on them as on the tested coins, the gap narrows.
 **Read:** the 18 venue coins (fetched files, uncommitted), all of v8's books, 2022-01 to 2026-08; the tested 19 on
 their common records. Done if the engine finishes before 09:30 UTC; otherwise reported as not done.
+**Numbers** (finished 09:14 UTC; `iter27_venue_full.json`; all 15 books on all 18 coins): percentile among the tested
+coins on the same days, from 2022: before costs **0.36** (luck 1.4 %), gap −0.20 Sharpe; after measured costs **0.25**
+(luck under 0.01 %), gap −0.41, 16 of 18 below the middle (APE, EGLD, LPT at 0; JASMY, IMX 0.58; MANA, the universe
+coin, 0.47).
+**Reading.** As expected: **the whole of v8 reads as its daily books did** (0.25 against 0.26 on the daily books): the
+hourly and four-hour books do not close the gap.
+
+## Working tree restored (09:17 UTC)
+The 54 fetched price files of the 18 venue coins deleted, `trading-bot/local_data/coverage.yaml` checked out, the
+local hiding (`.git/info/exclude`, `assume-unchanged`) undone: `trading-bot/` is as committed (138 files, no change).
+Nothing in `trading-bot/`, `live_preparation/` helpers, `orchestration/combine/` or any card was changed tonight. The
+records of v8's books on the 25 coins read tonight stay in this folder's git-ignored `records/` and `records_venue18/`
+(this container only); their summaries are the committed `iter14`, `iter16`, `iter17`, `iter27` files.
