@@ -13,19 +13,20 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c1.d1_rising-market-lag-rebounds-next-day | 133-01.c1_lag-rebounds-next-day | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.d1.b1_market-lag-rebound-more-coins, 133-01.c1.d1.b2_lag-on-market-down-days; 7.g: 133-01.c1.d1.g1_agitated-market-lag-rebounds, 133-01.c1.d1.g2_agitated-down-day-overshoot-rebounds | 1.63 | 15.0 |
 | 133-01.c1.d1.b1_market-lag-rebound-more-coins | 133-01.c1.d1_rising-market-lag-rebounds-next-day | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.d1.b1.b1_lag-on-market-down-days; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.13 | 14.3 |
 | 133-01.c1.d1.b2_lag-on-market-down-days | 133-01.c1.d1_rising-market-lag-rebounds-next-day | plan | inconclusive (+1.39) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.d1.b2.b1_lag-reversal-more-coins; 7.g: 133-01.c1.d1.b2.g1_agitated-market-down-lag-rebound | 1.04 | 13.1 |
+| 134-01_market-fall-day-rebounds-next | - | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 134-01.b1_agitated-market-fall-rebounds, 134-01.b2_market-fall-rebound-wider-coins; 7.g: 134-01.g1_agitated-bear-market-fall-rebound | 1.44 | 14.9 |
 
 ## Consumption
-9 ideas, 12.42 USD, 131.0 minutes in all.
+10 ideas, 13.86 USD, 145.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.40 | 4.5 |
-| step4_backtest | 0.00 | 101.5 |
-| step5_verdict | 1.69 | 5.1 |
+| step3_plan | 3.50 | 4.9 |
+| step4_backtest | 0.00 | 112.3 |
+| step5_verdict | 2.05 | 6.1 |
 | step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 2.92 | 7.6 |
-| step7_7.b | 1.50 | 3.5 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 3.37 | 8.8 |
+| step7_7.b | 2.04 | 4.8 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.59 | 1.5 |
 | step7_7.a | 0.00 | 0.1 |

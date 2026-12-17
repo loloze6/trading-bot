@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess next-day return (forecast > 0)",
+    "value": 0.002679066871755755,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 1.5093499090207756
+    },
+    "threshold": "confirm: > 0 with day-clustered t >= 2 and supporting check passing; reject: < 0 with day-clustered t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third mean excess return, by forecast",
+    "value": 0.0038329439958731146,
+    "passed": true
+  },
+  "counts": {
+    "distinct market-fall days with forecast > 0": 1807,
+    "cases (coin-bars with forecast > 0)": 13793
+  },
+  "decided_by": "The day-clustered t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Every bar with forecast > 0 and a next close in the same window is a case (horizon 1, so the grid is every bar); the coin's mean daily return is over all its windows; the day-clustered t uses weighted-mean residuals summed per UTC day with a G/(G-1) correction; the thirds are floor(n/3) cases from each end of all pooled cases sorted by forecast; the 100-day minimum counts distinct UTC days among the cases and, being a minimum count, gives 'not observable'; the situation is the raw market move (last_history_value, or market_return where missing) below 0 with forecast > 0.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.509 (not below 1), 13793 cases (30 needed)",
+    "t_in_idea_direction": 1.5093499090207756,
+    "cases": 13793
+  }
+}

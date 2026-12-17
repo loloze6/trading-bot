@@ -7,3 +7,4 @@
 133-03_rank-drop-day-rebounds_1d: not profitable enough [Sharpe 0.4429; Sharpe minus holding's Sharpe -0.3407; Calmar 0.1504]
 133-04.g1_rank-collapse-keeps-falling_1d: not profitable enough [Sharpe -0.4746; Sharpe minus holding's Sharpe -1.258; Calmar -0.112]
 133-04_rank-jump-day-falls-back_1d: not profitable enough [Sharpe -0.748; Sharpe minus holding's Sharpe -1.532; Calmar -0.2965]
+134-01_market-fall-day-rebounds-next_1d: not profitable enough [Sharpe 0.08608; Sharpe minus holding's Sharpe -0.6976; Calmar -0.0297]
