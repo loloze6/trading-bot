@@ -1220,6 +1220,17 @@ read on the past keep changing; with the lookahead every admitted book was a kno
 nothing. **C3 (and iteration 21's heuristic form) is withdrawn as an option;** C2's churn (about one strategy in seven
 per version) is the price of its gain.
 
+## Iteration 36 (03:59 UTC): is C2's honest figure its tie-break's luck?
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** In the honest frame, C2-like sets built by the minimum-degree order with random ties gave +35.2 / +38.5 /
++41.7 % with rule 5 (iteration 31), while C2 (the exact largest set, ties to the least correlated) gave +48.4 %. The
+gap was small with the lookahead (+60.4 to +66.9 % against +65.9 %). Either the exact set and its tie-break carry
+something, or +48.4 % is a lucky draw. **Test (fixed before):** the exact largest set with 20 random tie-breaks
+(a random second weight instead of the sum of correlations), rule 5 and ERC on each, honest frame, walk-forward.
+**Expected:** O36a the random-tie distribution centred near +48 %: C2's figure is typical; O36b centred near +38 %:
+C2's honest lead with rule 5 is +7 points on the medians (+38.5 against +31.5), not +7 against the brief order, and the
+tie-break "least correlated" carries part of it (to be stated as part of the rule, or not).
+
 ---
 # Summary (03:50 UTC)
 
