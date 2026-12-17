@@ -1218,3 +1218,38 @@ for every step-5-real book (engine time): untested.
 **Reading: O29a.** In the honest frame C2 is the best of the honest variants, and part by part: the largest set needs
 the A2 part (on paying_k alone it is far below today's: -10.7 points), and the A2 part needs the largest set (with
 brief order +1.0 point). **The two parts are inseparable, as in iteration 26, now without the lookahead.**
+
+## Iteration 30 (03:23 UTC): the honest frame — C2 against today's spread of orders, and the weights
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** In the honest frame C2 is +7.0 points above today's brief order. Two questions carried over from the
+lookahead frame: is C2 above the **spread** of today's orders (not one draw), and does rule 5 still beat the risk
+weightings once the admission has no lookahead?
+**Hypotheses.** H30a: C2 above the 80th percentile of today's 20 random-order paths. H30b: rule 5 first at the 20 %
+fall for both today's and C2's sets; ERC's Sharpe higher. **Expected:** O30a both hold; O30b C2 inside the spread:
+its lead is the size of an order's luck (then proposed for its principle and Sharpe, not its return).
+**Numbers** (`iter30_honest_spread.py`, `iter30_output.txt`; honest frame, 197 books; walk-forward, one scale):
+| | 9-32 | 9-18 | 19-32 |
+|---|---|---|---|
+| today's rules, 20 random orders 10 / 50 / 90 % | +25.5 / +31.5 / +37.9 % | +91.4 / +104.5 / +142.4 % | +12.6 / +15.2 / +19.1 % |
+| today's rules, brief order | +41.4 % (above the 90th) | +103.2 % | +22.6 % (above the 90th) |
+| **C2** | **+48.4 % (above all 20)** | +140.4 % (90th) | **+29.2 % (above all 20)** |
+| C2's windows won against the 20 orders, pooled | 368 of 480 (77 %) | 158 of 200 (79 %) | 210 of 280 (75 %) |
+| weights on today's set: rule 5 / equal / ERC (Sharpe) | +41.4 (1.56) / +34.8 (1.51) / +42.5 % (1.72) | | |
+| weights on C2's set: rule 5 / equal / ERC (Sharpe) | +48.4 (1.85) / +46.8 (1.81) / **+68.3 % (2.09)** | +140.4 / +94.1 / +176.5 % | +29.2 / +24.9 / +35.2 % |
+**Reading.**
+- **O30a for C2: in the honest frame C2 is above every one of today's 20 orders** over 2018-2026 and on 2022-2026,
+  with three windows in four won against them. Brief order itself is lucky here (above its 90th percentile).
+  **This is the night's clearest evidence for C2.**
+- **H30b fails on C2's set: without the admission's lookahead, ERC weights beat rule 5** by +19.9 points over
+  2018-2026 (and on both sub-periods), Sharpe 2.09 against 1.85; on today's set they tie (+1.1). The verdict "rule 5
+  beats the risk weightings" (iterations 11, 22) was read in the frame with the lookahead: there every admitted book
+  was known to do well over 2018-2025, which favours equal-ish weights; without it, balancing risk protects. One path
+  only: to be paired before any reading (next).
+
+## Iteration 31 (03:28 UTC): ERC against rule 5 in the honest frame, paired over 20 paths
+**Hypothesis.** If ERC is the better weighting once the admission is honest, it beats rule 5 on most of 20 paired
+paths: on C2-like sets (the wider pool at step k, minimum-degree order with random tie-breaks) and on today's sets
+(rule 4's random orders), over 2018-2026 at one scale and on both sub-periods.
+**Expected outcomes:** O31a ERC above rule 5 on >= 15 of 20 C2-like paths over 9-32 and on both sub-periods:
+proposed with C2 (one more change, its reason: no return estimated once the admission is honest, equal risk per
+member); O31b mixed: rule 5 stays, ERC noted.
