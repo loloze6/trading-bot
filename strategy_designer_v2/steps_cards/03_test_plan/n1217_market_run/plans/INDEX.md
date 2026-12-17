@@ -1,4 +1,5 @@
 133-01.c1.d1.b1_market-lag-rebound-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+133-01.c1.d1.b2_lag-on-market-down-days_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
 133-01.c1.d1_rising-market-lag-rebounds-next-day_1d: plan (fit: adapted) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
 133-01.c1_lag-rebounds-next-day_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
 133-01_lag-market-day-rebounds_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]

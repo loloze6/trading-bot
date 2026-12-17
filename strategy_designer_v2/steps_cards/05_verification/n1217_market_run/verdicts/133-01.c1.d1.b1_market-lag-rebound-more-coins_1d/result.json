@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (forecast > 0)",
+    "value": 0.0025782907389496567,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day together (n = days)",
+      "value": 1.5137566647015583
+    },
+    "threshold": "confirm t >= +2 with supporting difference > 0; reject t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess above minus below median positive forecast",
+    "value": 0.0028259995403271646,
+    "passed": true
+  },
+  "counts": {
+    "cases": 4494,
+    "distinct days": 1962
+  },
+  "decided_by": "Inconclusive: t lies between -2 and +2.",
+  "reading": "Cases are all bars with forecast > 0 (horizon 1 bar, so every bar is on the grid), regime not re-filtered; the coin's mean daily return is over all its windows' next-day returns; the day-clustered t uses per-day sums of forecast x (excess - weighted mean) with n = days; the supporting check compares unweighted mean excess above vs below the median positive forecast (cases equal to the median left out); the plan's 'below 300 cases / 100 days' rule is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 4541,
+    "in_regime": 4541,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.514 (not below 1), 4494 cases (30 needed)",
+    "t_in_idea_direction": 1.5137566647015583,
+    "cases": 4494
+  }
+}
