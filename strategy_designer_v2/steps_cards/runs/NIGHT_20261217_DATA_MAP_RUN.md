@@ -177,6 +177,35 @@ Live: the live bot would read the same series from Binance's API, which refuses 
 host reaches it is for the operator. Provided now: price, volume, trades and the order book, derivatives, macro and
 other markets, calendar.
 
+## Fear and Greed (01:31 to 01:35)
+The fetcher, the feed (used one day late) and two components existed; no file. `tools/fetch_fear_greed.py` (through the
+fetcher, coverage recorded) wrote `local_data/fear_greed_daily.csv`: 3,237 days, 2018-02-01 to 2026-12-16 (4 missing
+days). Its `.gitignore` line (the 2026 H1 holdout, opened 2026-11-18) removed with its reason. Checked end to end
+(`reads_fear_greed_1d.json`, ETH, 2021-01 and 2023-01 windows: 28 and 54 trades, a value on every bar) and **the delay
+on real rows**: the bar of 2021-01-01 carries 95 (the value of 2020-12-31), the bar of 2023-01-01 carries 25 (the value
+of 2022-12-31). Its classing rows existed already (I first added duplicates, then removed them).
+
+## Series 3: the venue perpetual's day (01:35 to 01:45)
+The ranking's third. **Business definition:** what the coin's Kraken Futures perpetual (`PF_<COIN>USD`, the live bot's
+market) recorded each closed day: takers' buying and selling volume, the volume liquidated (positions closed by force),
+and the open interest at the day's end. Kraken Futures' analytics API keeps its whole history (not a rolling window).
+| Built | File |
+|---|---|
+| `KrakenFuturesAnalyticsFetcher` (closed days only; `outside_source`) | `data/fetchers/kraken_futures_analytics_fetcher.py` |
+| four feeds: `perp_buy_volume`, `perp_sell_volume`, `liquidation_volume` (agg sum, fill none), `open_interest` (agg last, carry forward); window one day: daily bars only | `data/feed_registry.py` |
+| the data tool; 48 files, 3.4 MB, from 2022-03-23 (first coins) to 2026-12-16; open interest from 2023-03-07 | `tools/fetch_kraken_futures_analytics.py` |
+| `LiquidationShareComponent` (`period` 1): liquidated volume / traded volume over the window; `OpenInterestChangeComponent` (`period` 7): log change of open interest; catalogue rows, classing rows (derivatives; no direction), build records, specs | `strategies/strategy_components.py`, `components/builds/` |
+**Point in time, measured** (`pit/` snapshots at 00:16, 00:46, 01:16 UTC, three coins, four series): closed hourly
+buckets unchanged; the open bucket fills until its end. **Except** the API's `cvd` field: a running total counted from
+the query's start (every past bucket's value changed when the query started later): left out; its buy and sell volumes
+are used. The basis is left out (rounded to 0.01 %; funding carries it).
+Checks: standard checks passed; real data 41 coins (no final coin): liquidation share without a value only where the
+perpetual traded nothing that day (0/0: OCEAN and STORJ, delisted, and 1 to 38 days on 17 thin coins at period 1);
+open interest change only where the open interest is 0 (CFX 2, PAXG 3 days). Two tests updated by the change itself:
+the registry counts (`test_aux_feed_localstorage_flag`, `test_whale_footprint_fetcher`) and "every feed aggregates by
+last" (`test_aux_feed_fill`: the per-day volumes sum, by design). New tests: a 2-day bar adds its two days; every daily
+feed declares a one-day window (so the guard refuses it on shorter bars).
+
 ## What failed, what was skipped
 (below)
 

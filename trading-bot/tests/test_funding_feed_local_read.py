@@ -228,3 +228,11 @@ def test_every_daily_feed_is_refused_on_hourly_bars():
     guard can refuse them on a shorter bar (the test above shows it does)."""
     from data.feed_registry import FEED_WINDOW_SECONDS, PERP_FEEDS, TAKER_FEEDS
     assert all(FEED_WINDOW_SECONDS[n] == 86400 for n in (*TAKER_FEEDS, *PERP_FEEDS))
+
+
+def test_taker_volume_a_bar_of_two_days_adds_its_two_days():
+    # 2-day bars on the engine's grid (from the epoch: 2024-01-02 starts one; the feed's days run 2024-01-01 to 01-10)
+    two = pd.DataFrame({"timestamp": pd.date_range("2024-01-02", periods=4, freq="2D"), "close": 1.0})
+    enriched = _taker_dm(172800)._premerge_aux_feeds(SYMBOL, two)
+    assert list(enriched["taker_buy_volume"]) == [1.0 + 2.0, 3.0 + 4.0, 5.0 + 6.0, 7.0 + 8.0]
+    assert list(enriched["taker_total_volume"]) == [20.0] * 4

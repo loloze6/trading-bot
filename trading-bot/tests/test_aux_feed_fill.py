@@ -169,8 +169,12 @@ def test_every_feed_declares_agg_and_fill():
     assert set(FEED_AGG) == set(FEED_WINDOW_SECONDS) == set(FEED_FILL)
     assert FEED_FILL["funding_rate"] == FEED_FILL["fear_greed"] == "carry_forward"
     assert {FEED_FILL[n] for n in WHALE_FOOTPRINT_FEEDS} == {"none"}
-    # agg was hard-coded 'last' for every feed before CUL-355: unchanged
-    assert set(FEED_AGG.values()) == {"last"}
+    # agg was hard-coded 'last' for every feed before CUL-355: unchanged for every feed but the per-day volumes added
+    # on 2026-12-17 (the data map), which a bar of several days adds up ('sum'); open interest, a level, keeps 'last'
+    from data.feed_registry import PERP_FEEDS, TAKER_FEEDS
+    summed = {*TAKER_FEEDS, *(n for n in PERP_FEEDS if n != "open_interest")}
+    assert {FEED_AGG[n] for n in summed} == {"sum"}
+    assert {v for n, v in FEED_AGG.items() if n not in summed} == {"last"}
 
 
 def test_register_feed_default_and_validation():
