@@ -1,0 +1,402 @@
+{
+  "core": {
+    "net_return_pct": -20.006,
+    "sharpe": -2.645,
+    "max_drawdown_pct": -20.019,
+    "trade_count": 182,
+    "win_rate": 31.87,
+    "avg_trade_net_pnl": -1.100743,
+    "fees_paid": 41.007969,
+    "gross_pnl": -159.327207,
+    "net_pnl": -200.335176,
+    "cost_drag_pct": 25.7382,
+    "forecast_return_corr": 0.106755,
+    "forecast_return_corr_pvalue": 0.254037,
+    "forecast_return_corr_pvalue_block_adjusted": 0.914983,
+    "forecast_return_corr_n_eff": 2,
+    "forecast_return_corr_all_bars": 0.018424,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.846773,
+    "forecast_return_corr_all_bars_n_eff": 113,
+    "gap_skipped_pairs": 15,
+    "gap_skipped_pct": 0.5153,
+    "avg_trade_duration_bars": 5.17,
+    "sigma_bar_bps": 108.7096,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 26.3877,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 1.4264,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=2 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -39.4923,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -39.4923,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 3.9492,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=2 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 119,
+      "avg_forecast": -1.921471,
+      "trade_count": 182,
+      "total_net_pnl": -200.33518
+    },
+    "unknown": {
+      "bar_count": 2793,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "very_negative_lt_minus_15": {
+      "total_forecasts": 26,
+      "profitable_trades": 2,
+      "success_rate_pct": 7.69,
+      "total_net_pnl_usd": -155.9899,
+      "avg_pnl_per_trade_usd": -5.9996
+    },
+    "minus_15_to_minus_10": {
+      "total_forecasts": 16,
+      "profitable_trades": 2,
+      "success_rate_pct": 12.5,
+      "total_net_pnl_usd": -68.179,
+      "avg_pnl_per_trade_usd": -4.2612
+    },
+    "minus_10_to_minus_5": {
+      "total_forecasts": 50,
+      "profitable_trades": 13,
+      "success_rate_pct": 26.0,
+      "total_net_pnl_usd": -30.7075,
+      "avg_pnl_per_trade_usd": -0.6141
+    },
+    "minus_5_to_0": {
+      "total_forecasts": 17,
+      "profitable_trades": 5,
+      "success_rate_pct": 29.41,
+      "total_net_pnl_usd": 0.6657,
+      "avg_pnl_per_trade_usd": 0.0392
+    },
+    "0_to_5": {
+      "total_forecasts": 29,
+      "profitable_trades": 14,
+      "success_rate_pct": 48.28,
+      "total_net_pnl_usd": -3.3215,
+      "avg_pnl_per_trade_usd": -0.1145
+    },
+    "5_to_10": {
+      "total_forecasts": 13,
+      "profitable_trades": 7,
+      "success_rate_pct": 53.85,
+      "total_net_pnl_usd": -0.1161,
+      "avg_pnl_per_trade_usd": -0.0089
+    },
+    "10_to_15": {
+      "total_forecasts": 13,
+      "profitable_trades": 6,
+      "success_rate_pct": 46.15,
+      "total_net_pnl_usd": 7.3369,
+      "avg_pnl_per_trade_usd": 0.5644
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 18,
+      "profitable_trades": 9,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": 49.9762,
+      "avg_pnl_per_trade_usd": 2.7765
+    }
+  },
+  "dynamic": {
+    "debug_info.components.day_turn_fade.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.230682,
+        "std": 1.389972
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.day_turn_fade.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": -1.921471,
+        "std": 10.131966
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.day_turn_fade.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.day_turn_fade.weighted_contribution": {
+      "mean_reversion": {
+        "mean": -1.921471,
+        "std": 10.131966
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": 0.00108476,
+      "forward_return_std": 0.01118489,
+      "n_bars": 118,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00013262,
+      "forward_return_std": 0.01083578,
+      "n_bars": 2793,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -20.4087,
+    "sharpe": -2.6423,
+    "sortino": -3.188,
+    "exposure_pct": 27.1978,
+    "turnover": 89.327019,
+    "n_bars_total": 2912,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 75,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 23,
+    "events": [
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-07-28 19:00:00",
+        "previous_timestamp": "2024-07-28 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-07-30 07:00:00",
+        "previous_timestamp": "2024-07-30 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-07-30 12:00:00",
+        "previous_timestamp": "2024-07-30 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-07-31 17:00:00",
+        "previous_timestamp": "2024-07-31 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-08-02 04:00:00",
+        "previous_timestamp": "2024-08-02 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-08-19 23:00:00",
+        "previous_timestamp": "2024-08-19 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-08-31 07:00:00",
+        "previous_timestamp": "2024-08-31 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-09-01 00:00:00",
+        "previous_timestamp": "2024-08-31 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-09-16 11:00:00",
+        "previous_timestamp": "2024-09-16 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-09-21 12:00:00",
+        "previous_timestamp": "2024-09-21 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-09-24 00:00:00",
+        "previous_timestamp": "2024-09-23 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-09-24 04:00:00",
+        "previous_timestamp": "2024-09-24 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-09-29 15:00:00",
+        "previous_timestamp": "2024-09-29 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-05 09:00:00",
+        "previous_timestamp": "2024-10-05 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-05 12:00:00",
+        "previous_timestamp": "2024-10-05 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-10 01:00:00",
+        "previous_timestamp": "2024-10-09 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-10 12:00:00",
+        "previous_timestamp": "2024-10-10 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-11 09:00:00",
+        "previous_timestamp": "2024-10-11 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-12 05:00:00",
+        "previous_timestamp": "2024-10-12 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-23 00:00:00",
+        "previous_timestamp": "2024-10-22 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-10-25 00:00:00",
+        "previous_timestamp": "2024-10-24 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-11-04 05:00:00",
+        "previous_timestamp": "2024-11-04 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "FILUSD",
+        "timestamp": "2024-11-08 05:00:00",
+        "previous_timestamp": "2024-11-08 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "hour",
+        "class": "strategies.strategy_components.HourOfDayComponent",
+        "params": {}
+      },
+      {
+        "id": "regime_agitation",
+        "class": "strategies.strategy_components.VolatilityMedianAgeComponent",
+        "params": {
+          "vol_period": 2160,
+          "lookback_period": 8760,
+          "max_bars": 480
+        }
+      }
+    ],
+    "vetoes": [
+      {
+        "id": "regime_agitation",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gt",
+            "value": -480
+          }
+        ],
+        "result": "chop"
+      }
+    ],
+    "rules": [
+      {
+        "regime": "mean_reversion",
+        "any_of": [
+          [
+            {
+              "id": "hour",
+              "op": "between",
+              "low": -0.5,
+              "high": 0.5
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "mean_reversion": {
+        "components": [
+          {
+            "id": "fade",
+            "class": "strategies.strategy_components.MeanAbsScaledReturnComponent",
+            "params": {
+              "period": 4,
+              "window": 720,
+              "base": "mean_abs_return",
+              "form": "ratio"
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 500,
+                  "min_periods": 120
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 1440,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 8760,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 8
+  }
+}

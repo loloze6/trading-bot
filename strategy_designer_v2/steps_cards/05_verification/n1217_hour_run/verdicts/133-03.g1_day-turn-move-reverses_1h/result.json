@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9929607060306788,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 8-bar excess return on forecast (day-clustered t)",
+    "value": 8.998945928044764e-05,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": 2.1614161606912505
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and larger half above smaller half; reject: slope < 0 with t <= -2, or larger half below smaller with Welch t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half minus smaller half, mean directional excess 8-bar return",
+    "value": 0.0006428600634263471,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with cases": 3524,
+    "cases": 28121,
+    "larger-half cases": 14060,
+    "smaller-half cases": 14061
+  },
+  "decided_by": "Confirm rule: the slope is positive with t >= 2 and the larger half's mean directional excess return is above the smaller half's.",
+  "reading": "Situation bars are those whose next hourly bar starts at 00:00 UTC, the expected side is minus the sign of the recorded raw scaled 4-bar move (price 4-bar return where unrecorded); the slope's t is clustered by the UTC day the case's close falls on (CR1 correction), the halves are |forecast| above the median versus at or below it, the size check's Welch t is on per-case directional excess returns, and the 500-day minimum counts distinct days of cases with an 8-bar outcome inside their window.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +2.377e-05 on the check half (2022 onward) against +8.999e-05 on every window",
+    "main": 2.3771022287611132e-05,
+    "statistic": 0.5075790437658845,
+    "counts": {
+      "distinct days with cases": 1690,
+      "cases": 19374,
+      "larger-half cases": 9687,
+      "smaller-half cases": 9687
+    }
+  }
+}
