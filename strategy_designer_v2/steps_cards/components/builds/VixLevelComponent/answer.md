@@ -8,7 +8,7 @@ settings: {"period": 5}
 reason: No component reads the equity market's fear. The VIX's daily close (FRED) gives it; this class is its mean over a window.
 
 table: Feed-based components (non-OHLCV data)
-row: | `VixLevelComponent` | `period` (1) | mean of `vix` over the last `period` rows, bar t included: the VIX (the options market's expected volatility of the S&P 500 over 30 days, percent a year; read from day D + 2) | about 9 to 80, never negative; 12 to 15 calm, 30 and above fear; the same for every coin at a bar | graded | index points | `period` (1) | `vix` (a feed: FRED, from 1990, market-wide). A NaN among the rows read, or a missing column, gives NaN. These settings raise when the component is built: `period` not an integer >= 1 | the equity market's fear read for a coin. No `scaling_factor`: scale it with transforms (`standardise` centres nothing; compare with its own past through a regime rule or `zscore`) |
+row: | `VixLevelComponent` | `period` (1) | mean of `vix` over the last `period` rows, bar t included: the VIX (the options market's expected volatility of the S&P 500 over 30 days, percent a year; read once FRED publishes it) | about 9 to 80, never negative; 12 to 15 calm, 30 and above fear; the same for every coin at a bar | graded | index points | `period` (1) | `vix` (a feed: FRED, from 1990, market-wide). A NaN among the rows read, or a missing column, gives NaN. These settings raise when the component is built: `period` not an integer >= 1 | the equity market's fear read for a coin. No `scaling_factor`: scale it with transforms (`standardise` centres nothing; compare with its own past through a regime rule or `zscore`) |
 
 ```python class
 class VixLevelComponent(SubStrategyComponent):
@@ -19,11 +19,11 @@ class VixLevelComponent(SubStrategyComponent):
 
     The VIX is the options market's expected volatility of the S&P 500 over the next 30 days, in percent a year: low in
     calm markets (12 to 15), high in fear (30 and above). A market-wide reading, the same for every coin. The close of
-    day D is read from day D + 2 (the feed's delay); weekends keep the last close. Units: index points. Warm-up:
-    `period` rows. NaN: a NaN among the rows read (before 1990, or the delay), or a missing column.
+    day D is read once FRED publishes it (the next trading day, 23:00 UTC); weekends keep the last close. Units: index points. Warm-up:
+    `period` rows. NaN: a NaN among the rows read (before the file's first row), or a missing column.
 
-    WHY THIS CANNOT LEAK: it reads only the vix column of the last `period` rows; a close is attached to a bar only two
-    days after its date, after FRED published it (FEED_DELAY_SECONDS).
+    WHY THIS CANNOT LEAK: it reads only the vix column of the last `period` rows; a close is stamped when FRED
+    publishes it and attached only to a bar closing after that time.
     """
 
     consumes_feeds = ("vix",)
@@ -57,6 +57,11 @@ class VixLevelComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period
+
+
+# ============================================================================
+# COMPONENT: AVERAGE TRADE SIZE (2026-12-17, the data map: the trade count made readable, feed trade_count)
+# ============================================================================
 ```
 
 ```python hand
@@ -77,5 +82,5 @@ classing: {"information": "macro and other markets", "reading": "level", "source
 checks:
 standard checks (tests/test_built_components.py: warm-up, hand computation at 3 bars x 3 settings, engine as a forecast source, validator in a strategy and in a regime rule): passed
 catalogue: one row per class, 194 classes: passed
-real data (as above): 97,411 bars, 0 without a value once warm, 3 settings; on 5 coins at the default: median 17.9, 95th percentile 30.8
+real data (as above): 97,433 bars, 0 without a value once warm, 3 settings; on 5 coins at the default: median 17.9, 95th percentile 30.5
 script: strategy_designer_v2/steps_cards/runs/night_20261217/data_map/component_real_checks_macro.py

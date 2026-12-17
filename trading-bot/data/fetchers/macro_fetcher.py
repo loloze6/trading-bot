@@ -5,19 +5,21 @@ Traditional markets' daily closes from FRED (the Federal Reserve Bank of St. Lou
 key): one series per feed, the same value for every coin (a market-wide reading, like the Fear and Greed index):
   sp500  -- the S&P 500 index's close (FRED SP500; FRED keeps its last 10 years: from 2016-12)
   vix    -- the VIX, the options market's expected volatility of the S&P 500 over 30 days (FRED VIXCLS; from 1990)
-Rows: one per US trading day, stamped with that day (00:00 UTC); weekends and US holidays have no row (the feed carries
-the last close forward). Stored under the feed's name, whatever the traded coin (DataManager serves a market-wide feed's
-only series to every coin, as the Fear and Greed index). Cache: local_data/fred_<SERIES>_1d.csv, written by tools/fetch_macro.py, read by a backtest
-inside its coverage only.
-
-When a close is known: the US markets close at 21:00 UTC (16:00 New York; the VIX 16:15) and FRED publishes the day's
-value the next US business day. The feeds are declared with a delay of two days (data/feed_registry.py,
-FEED_DELAY_SECONDS): the close of day D is first read by the daily bar of day D + 2 (decided at D + 3 00:00 UTC): one
-day more cautious than the publication requires, as for the Fear and Greed index.
+Rows: one per US trading day, **stamped with the time the value became known on FRED**: FRED publishes a day's close
+on the next US business day, so the close of day D is stamped at 23:00 UTC of the series' next trading day (the next
+row's date; for the last row, the next weekday), with the observation day kept in a column `date` (2026-12-17: a fixed
+delay of 2 days would have read Friday's close on Sunday, before FRED publishes it on Monday). The feed then needs no
+delay (window 0, delay 0) and the live bot, reading FRED at a bar's close, sees exactly what the backtest gave that
+bar. Weekends and holidays have no row; the feed carries the last value forward. Stored under the feed's name,
+whatever the traded coin (DataManager serves a market-wide feed's only series to every coin, as the Fear and Greed
+index). Cache: local_data/fred_<SERIES>_1d.csv, written by tools/fetch_macro.py, read by a backtest inside its
+coverage only.
 
 WHY THIS CAN'T LEAK: a market close is final once published (FRED keeps vintages of revised series; these two are
-market closes, not revised); the two-day delay puts every value after its publication.
+market closes, not revised); each row is stamped at 23:00 UTC of the day FRED publishes it (the next trading day), so a
+bar reads it only when it closes after that time; the close itself was public 26 hours earlier (21:00 UTC on day D).
 """
+import datetime
 import io
 import logging
 import time
@@ -76,5 +78,11 @@ class MacroFetcher(BaseFetcher):
         x.columns = ["timestamp", self.feed]
         x["timestamp"] = pd.to_datetime(x["timestamp"])
         x[self.feed] = pd.to_numeric(x[self.feed], errors="coerce")
-        x = x.dropna(subset=[self.feed])
+        x = x.dropna(subset=[self.feed]).reset_index(drop=True)
+        # Stamped when FRED has it: 23:00 UTC of the next trading day (the next row's date; the next weekday for the last)
+        nxt = x["timestamp"].shift(-1)
+        last = x["timestamp"].iloc[-1]
+        nxt.iloc[-1] = last + pd.offsets.BDay(1)
+        x = pd.DataFrame({"timestamp": nxt + datetime.timedelta(hours=23), "date": x["timestamp"].dt.strftime("%Y-%m-%d"),
+                          self.feed: x[self.feed]})
         return x[(x["timestamp"] >= pd.Timestamp(start)) & (x["timestamp"] <= pd.Timestamp(end))].reset_index(drop=True)

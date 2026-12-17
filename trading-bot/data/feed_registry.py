@@ -162,8 +162,9 @@ FEED_WINDOW_SECONDS.update({name: 86400 for name in PERP_FEEDS})
 # TRADITIONAL MARKETS (2026-12-17, the data map): the S&P 500's close and the
 # VIX, from FRED, one value per US trading day for every coin (market-wide,
 # like fear_greed; data/fetchers/macro_fetcher.py). A level: window 0, agg
-# 'last', fill 'carry_forward' (weekends and holidays keep the last close);
-# delay 2 days (FEED_DELAY_SECONDS below: published the next US business day).
+# 'last', fill 'carry_forward' (weekends and holidays keep the last close),
+# delay 0: each row is stamped at the time FRED publishes it (the next
+# trading day, 23:00 UTC), so no further delay is needed.
 # ---------------------------------------------------------------------------
 MACRO_FEEDS = tuple(_MACRO_SERIES)
 
@@ -311,8 +312,7 @@ FEED_DELAY_SECONDS.update({name: 0 for name in MARKET_FEEDS})   # known at the b
 FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS.update({name: 0 for name in PERP_FEEDS})     # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS['trade_count'] = 0   # known at the bar's close: its window says so (BAR)
-FEED_DELAY_SECONDS.update({name: 2 * 86400 for name in MACRO_FEEDS})   # a close of day D read from day D + 2 (FRED
-                                                                      # publishes it the next US business day)
+FEED_DELAY_SECONDS.update({name: 0 for name in MACRO_FEEDS})   # each row stamped when FRED publishes it (the fetcher)
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

@@ -4,8 +4,10 @@ days are recorded in local_data/coverage.yaml (data/coverage.py), which a backte
 
   python trading-bot/tools/fetch_macro.py [--until YYYY-MM-DD]
 
-Append-only. --until defaults to two days ago (UTC): FRED publishes a close the next US business day.
-Why this can't leak: the engine reads a close of day D from day D + 2 (FEED_DELAY_SECONDS, data/feed_registry.py).
+Append-only. --until defaults to two days ago (UTC): the last rows are stamped when FRED publishes them (the next
+trading day, 23:00 UTC; data/fetchers/macro_fetcher.py).
+Why this can't leak: each row is stamped at the time FRED publishes it; the engine attaches it to a bar only when the
+bar closes after that time.
 """
 import argparse
 import datetime as dt
@@ -26,7 +28,7 @@ def main(argv=None) -> int:
     ap.add_argument("--until", help="the last day fetched (default: two days ago, UTC)")
     ap.add_argument("--data-dir", default=str(PROJECT_ROOT / "local_data"))
     a = ap.parse_args(argv)
-    until = a.until or str(dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=2))
+    until = a.until or str(dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1))
     failed = 0
     for feed in SERIES:
         f = MacroFetcher(FIRST, until, feed=feed, localStorage=True, data_dir=a.data_dir)

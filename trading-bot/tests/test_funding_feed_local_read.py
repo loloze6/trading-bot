@@ -240,9 +240,18 @@ def test_taker_volume_a_bar_of_two_days_adds_its_two_days():
     assert list(enriched["taker_total_volume"]) == [20.0] * 4
 
 
-def test_a_macro_close_is_read_two_days_after_its_date():
+def test_a_macro_close_is_stamped_when_fred_publishes_it():
+    """Each FRED row is stamped at 23:00 UTC of the next trading day (when FRED has it), so the feed needs no delay;
+    checked on the real files where present."""
     from data.feed_registry import FEED_DELAY_SECONDS, FEED_WINDOW_SECONDS, MACRO_FEEDS
-    assert all(FEED_DELAY_SECONDS[n] == 2 * 86400 and FEED_WINDOW_SECONDS[n] == 0 for n in MACRO_FEEDS)
+    assert all(FEED_DELAY_SECONDS[n] == 0 and FEED_WINDOW_SECONDS[n] == 0 for n in MACRO_FEEDS)
+    f = PROJECT_ROOT / "local_data" / "fred_SP500_1d.csv"
+    if not f.exists():
+        pytest.skip("no S&P 500 file here")
+    x = pd.read_csv(f, parse_dates=["timestamp", "date"])
+    assert (x["timestamp"].dt.hour == 23).all()
+    assert (x["timestamp"] > x["date"] + pd.Timedelta(hours=23)).all()           # at least the next day
+    assert (x["timestamp"].iloc[:-1].dt.normalize().to_numpy() == x["date"].iloc[1:].to_numpy()).all()   # = next row
 
 
 def test_the_funding_files_say_which_days_are_krakens_own():

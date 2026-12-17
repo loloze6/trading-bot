@@ -58,7 +58,7 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | perp_sell_volume | trades and the order book | the takers' selling volume per day on the same perpetual, the same feed's file |
 | liquidation_volume | derivatives | the volume of positions closed by force per day on the same perpetual |
 | open_interest | derivatives | the contracts open at each day's end on the same perpetual (from 2023-03-07) |
-| sp500 | macro and other markets | the S&P 500's daily close (FRED), a market-wide feed read from `local_data/fred_SP500_1d.csv` from day D + 2 (2026-12-17) |
+| sp500 | macro and other markets | the S&P 500's daily close (FRED), a market-wide feed read from `local_data/fred_SP500_1d.csv`, each close stamped when FRED publishes it (2026-12-17) |
 | vix | macro and other markets | the VIX's daily close (FRED), from `local_data/fred_VIXCLS_1d.csv`, the same way |
 | trade_count | volume | the trades counted in the bar (the price file's `number_of_trades`, added up over the run's bar), a feed on the run's bar (2026-12-17) |
 | fear_greed | sentiment and news | the Fear and Greed index, a feed read from `local_data/fear_greed_daily.csv` (2018-02-01 on; written 2026-12-17 by `tools/fetch_fear_greed.py`), used one day after its date |

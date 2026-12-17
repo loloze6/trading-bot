@@ -15128,13 +15128,13 @@ class EquityMarketMoveComponent(SubStrategyComponent):
         raw_value = log(sp500[t] / sp500[t - period])
 
     The US equity market's trend, read for a coin: crypto has moved with equities' risk appetite since 2020. The same
-    value for every coin at a bar. The close of a US trading day D is read from day D + 2 (the feed's delay: FRED
-    publishes it the next business day); weekends and holidays keep the last close. Units: log return (0.05 is about
+    value for every coin at a bar. The close of a US trading day D is read once FRED publishes it (stamped 23:00 UTC of
+    the next trading day: on daily bars, the bar of that next trading day); weekends and holidays keep the last close. Units: log return (0.05 is about
     +5.1 %). Warm-up: `period` + 1 rows. NaN: either value missing (before 2016-12-16, FRED's first S&P 500 day on
-    file, plus the two-day delay) or not above 0, or a missing column.
+    file) or not above 0, or a missing column.
 
-    WHY THIS CANNOT LEAK: it reads only the sp500 column of rows t and t - period; a close is attached to a bar only two
-    days after its date, after FRED published it (FEED_DELAY_SECONDS).
+    WHY THIS CANNOT LEAK: it reads only the sp500 column of rows t and t - period; a close is stamped when FRED
+    publishes it (data/fetchers/macro_fetcher.py) and attached only to a bar closing after that time.
     """
 
     consumes_feeds = ("sp500",)
@@ -15179,11 +15179,11 @@ class VixLevelComponent(SubStrategyComponent):
 
     The VIX is the options market's expected volatility of the S&P 500 over the next 30 days, in percent a year: low in
     calm markets (12 to 15), high in fear (30 and above). A market-wide reading, the same for every coin. The close of
-    day D is read from day D + 2 (the feed's delay); weekends keep the last close. Units: index points. Warm-up:
-    `period` rows. NaN: a NaN among the rows read (before 1990, or the delay), or a missing column.
+    day D is read once FRED publishes it (the next trading day, 23:00 UTC); weekends keep the last close. Units: index points. Warm-up:
+    `period` rows. NaN: a NaN among the rows read (before the file's first row), or a missing column.
 
-    WHY THIS CANNOT LEAK: it reads only the vix column of the last `period` rows; a close is attached to a bar only two
-    days after its date, after FRED published it (FEED_DELAY_SECONDS).
+    WHY THIS CANNOT LEAK: it reads only the vix column of the last `period` rows; a close is stamped when FRED
+    publishes it and attached only to a bar closing after that time.
     """
 
     consumes_feeds = ("vix",)

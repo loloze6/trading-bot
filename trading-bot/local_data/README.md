@@ -317,9 +317,9 @@ only**. Left out: the API's `cvd` (a running total from the query's start: not a
 The S&P 500's and the VIX's daily closes from FRED (no key; `timestamp, sp500` / `timestamp, vix`; US trading days),
 market-wide feeds `sp500`, `vix` (the same value for every coin). Written by `tools/fetch_macro.py` (S&P 500 from
 2016-12-19: FRED keeps 10 years; the VIX from 2016-01-04 as fetched, FRED has it from 1990), coverage recorded.
-**Why this can't leak:** a market close is final once published; FRED publishes it the next US business day, and the
-feeds are read two days after their date (FEED_DELAY_SECONDS: the bar of day D reads the close of D - 2; checked on real
-rows). Note: FRED drops a client announcing itself as "research-client"; the tool uses the requests library's agent.
+**Why this can't leak:** a market close is final once published; each row is stamped at 23:00 UTC of the day FRED
+publishes it (the next US trading day; the observation day is the column `date`), so a bar reads it only when it
+closes after that time (on daily bars: the bar of the next trading day reads the previous trading day's close). Note: FRED drops a client announcing itself as "research-client"; the tool uses the requests library's agent.
 
 ### 3.4 Sentiment — `FearGreedFetcher`
 

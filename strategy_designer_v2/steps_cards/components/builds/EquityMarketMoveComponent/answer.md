@@ -8,7 +8,7 @@ settings: {"period": 20}
 reason: No component reads a traditional market. The S&P 500's daily close (FRED, from 2016-12) gives it; this class is its log move over a window.
 
 table: Feed-based components (non-OHLCV data)
-row: | `EquityMarketMoveComponent` | `period` (20) | log(`sp500`[t] / `sp500`[t − `period`]): the S&P 500's move over `period` bars (the close of a US trading day D is read from day D + 2; weekends keep the last close) | unbounded, signed; above 0 when US equities rose; the same value for every coin at a bar | graded | log return (0.05 is about +5.1 %) | `period` + 1 (21) | `sp500` (a feed: FRED, from 2016-12-16, market-wide). Either value missing or not above 0, or a missing column, gives NaN. These settings raise when the component is built: `period` not an integer >= 1 | the equity market's trend read for a coin (risk appetite). Opens "macro and other markets". No `scaling_factor`: scale it with transforms |
+row: | `EquityMarketMoveComponent` | `period` (20) | log(`sp500`[t] / `sp500`[t − `period`]): the S&P 500's move over `period` bars (the close of a US trading day D is read once FRED publishes it, stamped 23:00 UTC of the next trading day; weekends keep the last close) | unbounded, signed; above 0 when US equities rose; the same value for every coin at a bar | graded | log return (0.05 is about +5.1 %) | `period` + 1 (21) | `sp500` (a feed: FRED, from 2016-12-16, market-wide). Either value missing or not above 0, or a missing column, gives NaN. These settings raise when the component is built: `period` not an integer >= 1 | the equity market's trend read for a coin (risk appetite). Opens "macro and other markets". No `scaling_factor`: scale it with transforms |
 
 ```python class
 class EquityMarketMoveComponent(SubStrategyComponent):
@@ -18,13 +18,13 @@ class EquityMarketMoveComponent(SubStrategyComponent):
         raw_value = log(sp500[t] / sp500[t - period])
 
     The US equity market's trend, read for a coin: crypto has moved with equities' risk appetite since 2020. The same
-    value for every coin at a bar. The close of a US trading day D is read from day D + 2 (the feed's delay: FRED
-    publishes it the next business day); weekends and holidays keep the last close. Units: log return (0.05 is about
+    value for every coin at a bar. The close of a US trading day D is read once FRED publishes it (stamped 23:00 UTC of
+    the next trading day: on daily bars, the bar of that next trading day); weekends and holidays keep the last close. Units: log return (0.05 is about
     +5.1 %). Warm-up: `period` + 1 rows. NaN: either value missing (before 2016-12-16, FRED's first S&P 500 day on
-    file, plus the two-day delay) or not above 0, or a missing column.
+    file) or not above 0, or a missing column.
 
-    WHY THIS CANNOT LEAK: it reads only the sp500 column of rows t and t - period; a close is attached to a bar only two
-    days after its date, after FRED published it (FEED_DELAY_SECONDS).
+    WHY THIS CANNOT LEAK: it reads only the sp500 column of rows t and t - period; a close is stamped when FRED
+    publishes it (data/fetchers/macro_fetcher.py) and attached only to a bar closing after that time.
     """
 
     consumes_feeds = ("sp500",)
@@ -76,5 +76,5 @@ classing: {"information": "macro and other markets", "reading": "move", "source_
 checks:
 standard checks (tests/test_built_components.py: warm-up, hand computation at 3 bars x 3 settings, engine as a forecast source, validator in a strategy and in a regime rule): passed
 catalogue: one row per class, 194 classes: passed
-real data (component_harness.check_real_data, daily, 41 coins, never a final coin, the feed shifted by its two-day delay as the engine does): 96,162 bars, 0 without a value once warm, 3 settings; on 5 coins at the default: median 0.012, 95th percentile 0.059. The delay on real rows: the bar of 2021-01-01 reads the close of 2020-12-30
+real data (component_harness.check_real_data, daily, 41 coins, never a final coin, each close stamped when FRED publishes it, as the engine reads it): 0 without a value once warm, 3 settings; on 5 coins at the default: median 0.012, 95th percentile 0.059. On real rows: the bar of Monday 2021-01-04 reads the close of Thursday 2020-12-31 (published Monday)
 script: strategy_designer_v2/steps_cards/runs/night_20261217/data_map/component_real_checks_macro.py

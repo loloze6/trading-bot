@@ -267,18 +267,23 @@ the registry counts (`test_aux_feed_localstorage_flag`, `test_whale_footprint_fe
 last" (`test_aux_feed_fill`: the per-day volumes sum, by design). New tests: a 2-day bar adds its two days; every daily
 feed declares a one-day window (so the guard refuses it on shorter bars).
 
-## Series 4: US equities and their fear (01:46 to 02:05)
+## Series 4: US equities and their fear (01:46 to 02:05; its timing corrected at 02:30)
 The ranking's fifth (macro). **Business definition:** the S&P 500's daily close (US equities' level) and the VIX (the
 options market's expected volatility of the S&P 500, its fear), one value per US trading day for every coin.
-`MacroFetcher` (FRED, `outside_source`), feeds `sp500`, `vix` (window 0, delay 2 days, last, carry forward),
-`tools/fetch_macro.py` (S&P 500 2,511 days from 2016-12-19; VIX 2,788 days from 2016-01-04), components
-`EquityMarketMoveComponent` (`period` 20: log move) and `VixLevelComponent` (`period` 1: mean level), catalogue rows,
-classing rows (macro and other markets; by sign), build records, specs. Checked end to end (`reads_macro_1d.json`,
-BTC, 2021-01 and 2023-01: 40 and 44 trades, a value on every bar) and **the delay on real rows**: the bar of 2021-01-01
-reads 3,732.04, the close of 2020-12-30; the close of 2021-01-04 (Monday) first appears on the bar of 2021-01-06.
-Real data: 41 coins, 96,162 and 97,411 bars, 0 without a value once warm. Found on the way: FRED drops the connection of
-a client announcing itself as "research-client" (urllib or requests, measured); the fetcher uses the library's own
-agent (and the source check of stage A used curl for FRED). The harness now applies each feed's delay too.
+`MacroFetcher` (FRED, `outside_source`), feeds `sp500`, `vix` (window 0, delay 0, last, carry forward),
+`tools/fetch_macro.py` (S&P 500 2,511 days from 2016-12-19, FRED keeping 10 years; VIX 2,789 days from 2016-01-04),
+components `EquityMarketMoveComponent` (`period` 20: log move) and `VixLevelComponent` (`period` 1: mean level),
+catalogue rows, classing rows (macro and other markets; by sign), build records, specs.
+**When a value is known, and the correction.** The US close is at 21:00 UTC; FRED publishes a day's close on the next
+US business day. First built with a fixed delay of 2 days, which reads a Friday's close on Sunday although FRED has it
+only on Monday (the close itself was public on Friday, but a live bot reading FRED could not match the backtest).
+Corrected by the rule of the night's instructions, **each value stamped with the time it became known**: a close is
+stamped at 23:00 UTC of the series' next trading day (the next row's date; the observation day kept in a column
+`date`), delay 0. Checked on real rows (BTC, daily): the bar of Monday 2021-01-04 (decided Tuesday 00:00 UTC) reads the
+close of Thursday 2020-12-31 (3,756.07); the bars of 2021-01-01 to 01-03 read 2020-12-30's (3,732.04). Tested on the
+file: every stamp is the next row's date at 23:00. Real data: 41 coins, 0 bars without a value once warm. Found on the
+way: FRED drops the connection of a client announcing itself as "research-client" (urllib or requests, measured); the
+fetcher uses the library's own agent.
 
 ## The trade count (the designer's lead from session 5; 02:20 to 02:35)
 **The question:** the price files hold Kraken's own trade count per bar (`number_of_trades`) and `data_available.md`
@@ -295,6 +300,28 @@ coverage; computed, never stored. Feed `trade_count` (delay 0, last, fill none).
 their hours; outside coverage stops; cutting the file after D changes no count before D. End to end, ETH, daily and
 hourly: a count on every bar, equal to the files' own (15,536 on 2021-01-01; 1,774 at 2021-01-01 00:00). Real data: 40
 coins, 97,506 bars, 0 without a value once warm.
+
+## Each series made usable: its proof and order (the designer's checklist, 02:30)
+A series counts as usable only with all five; otherwise it is "fetched, not yet usable".
+| Series (feeds) | Map row | When a value is known (no-leak note) | Rerun proof (strategies not reading it: same files; one reading it runs) | Live need | State |
+|---|---|---|---|---|---|
+| Funding (`funding_rate`) | yes | at its stamp: the hour it applies from (Kraken; ticker = published row, 9 of 9) or its settlement (Binance); history not revised (0 rows changed in 1 hour); a bar reads the last rate stamped before its close (tested) | yes: 4 strategies x 2 windows identical (5 runs tonight, the last on the final state); the funding config refused before, runs after; step 4: 17 of 24 windows | Kraken Futures `historicalfundingrates` each hour; give a bar the last rate stamped before its close (approval list, 3) | **usable** (10 coins' history before 2025-12-10 a poor proxy, marked) |
+| Buying against selling volume (`taker_buy_volume`, `taker_total_volume`) | yes | a day's volumes at the day's end; the row stamped D is attached only to a bar closing at or after D + 1 day (window one day; tested: a 2-day bar adds its days; refused on hourly bars) | yes (the same 4 strategies; the feeds are registered only when read) | Binance's daily klines from the live host (its API refuses this machine: unknown) | **usable in backtest**; live open |
+| Fear and Greed (`fear_greed`) | yes | alternative.me stamps a day's value at 00:00 UTC of that day and publishes it at the start of the day (the 00:09 UTC probe of 2026-12-17 already had that day's value; the registry's note measured the same on 2026-09-30); the engine uses it one day later (delay 1 day; checked on real rows: the bar of 2021-01-01 reads 2020-12-31's value); whether past values were ever revised: not documented (unknown) | yes (same) and a strategy reading it runs (28 and 54 trades) | alternative.me daily | **usable** (revision unknown) |
+| The perpetual's day (`perp_buy_volume`, `perp_sell_volume`, `liquidation_volume`, `open_interest`) | yes | closed daily buckets only (today's is not written); closed buckets unchanged across snapshots 30 minutes apart; the `cvd` running total left out (not point in time); window one day | yes (same) | Kraken Futures analytics, closed buckets, after 00:00 UTC | **usable** (daily) |
+| S&P 500, VIX (`sp500`, `vix`) | yes | stamped at 23:00 UTC of the day FRED publishes it (the next trading day; corrected above); tested on the file | yes (same) and a strategy reading them runs (40 and 44 trades) | FRED each day | **usable** |
+| Trade count (`trade_count`) | yes | the trades of the bar, done by its close (window one bar, session 3's `BAR`; cut-after-D test) | yes (same) and a strategy reading it runs on 1d and 1h (counts equal to the files') | Kraken spot OHLC's count per bar | **usable** |
+Not yet usable (fetched or listed only): the basis, hourly files of the daily series, Kraken's inverse contracts'
+2020-2022 history, on-chain, Wikipedia, stablecoins, implied volatility (map rows say why).
+
+**What a check on Kraken's own 12 months alone would need** (the designer's (b)): the funding file's coverage names
+the sources (`coverage.yaml`; tested), so a result can be cut at Kraken's first day (2025-12-10). But the windows after
+it are few: the research windows are 4 months long and the data use's last complete window ends 2026-08; Kraken's own
+history holds 2 such windows (2026-01, 2026-05), and the price files end 2026-11-26 (daily) and 2025-12-31 (hourly). So
+a check on Kraken's own rates alone needs (1) the hourly price files extended past 2025-12-31 (the data tool exists for
+daily bars, `extend_kraken_daily.py`; hourly needs the same), (2) months: each month the capture adds is a month of
+Kraken's own history, and (3) the operator's bulk Kraken export (from 2022-03-22, on the Windows machine) would give
+Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-proxy coins.
 
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
