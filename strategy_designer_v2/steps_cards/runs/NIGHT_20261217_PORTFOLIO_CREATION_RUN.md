@@ -830,3 +830,18 @@ On windows 1-18 the heuristic already reaches the maximum (36 = 36, solved in 0.
 clean sentence, with C1's evidence); if it differs, the evidence is C1's and the sentence must say "minimum-degree".
 **Expected outcomes:** O20a the same size at every step and a result within C1's random tie-break spread (+60.4 to
 +66.9 %): the exact statement is adopted as the rule's wording; O20b different: kept as a note.
+**Numbers** (`iter20_mis.py`, `iter20_output.txt`; every step solved to optimality, 24 of 24 and 4 of 4):
+| | held, mean | walk-forward 9-32 (one scale) | won vs today (luck) | 9-18 | 19-32 | split 1-18→19-32 | 19-32→1-18 | odd→even | even→odd |
+|---|---|---|---|---|---|---|---|---|---|
+| today's rules | 20.6 | +50.2 % | | +143.1 % | +22.6 % | +21.0 % | +87.1 % | +38.1 % | +54.5 % |
+| C1 (minimum-degree order) | 36.8 | +62.0 % | 18 of 24 (1.1 %) | +143.4 % | +30.2 % | +29.1 % (10 of 14) | +69.9 % (7 of 18) | +38.2 % (8 of 16) | +71.3 % (13 of 16) |
+| **C2: largest independent set (exact)** | 37.2 | **+65.9 %** | **18 of 24 (1.1 %)** | +143.6 % | +30.4 % | +30.3 % (10 of 14) | +78.3 % (7 of 18) | +38.1 % (6 of 16) | +70.3 % (13 of 16) |
+C1 and C2 share 29.5 strategies on average; the minimum-degree order reaches the largest size at almost every step.
+**Reading: O20a.** The exact statement gives the same size and a result inside C1's tie-break spread (+60.4 to
++66.9 %). **The rule can be stated in one sentence, with a standard mechanism and an exact solution: rule 4 holds the
+largest set of admitted strategies no two of which are the same bet.** Called C2 from here.
+**Step back.** C2's last practical risk: churn (iteration 18: C1 changes one strategy in seven per version). The
+standard answer, with a business reason distinct from the timeline the operator refused: a strategy already held is
+kept while it is admitted and unrelated to the others held (replacing it by the same bet gains nothing in expectation
+and costs operations and its live record), and new bets are added. Running now (iteration 21), starting from C1's set
+and from today's set (a migration path from v24).
