@@ -217,3 +217,30 @@ changes no market value and no decision before D.
 (a) three v8 strategies (077-01 1d, 031-01 1d, 067-02 1d, 026-04 1h) rerun on fixed coins and windows, before (base
 commit, a separate worktree) and after, every record file compared; (b) the bot's and the cards' tests counted before
 and after; (c) no-lookahead test (cut other coins after D); (d) live tests and mock unchanged.
+
+---
+
+## Stage 3. The build (commit `6ab75646b61`, 00:33 UTC; stage 5's files after it)
+
+| File | What | New or changed |
+|---|---|---|
+| `trading-bot/config/market.yaml` | the market's definition: Kraken, USD, the 25 coins, 90 days before a coin counts, equal weights | new |
+| `trading-bot/data/market.py` | the definition read (`load_market`), a coin's bars by the price path (`coin_bars`: `DataManager.fetch_historical_data` on the covered days, `CandleBuilder` at the run's bar), the moves (`moves`), the columns (`market_columns`, pure), the run's frame (`market_frame`) | new |
+| `trading-bot/data/fetchers/market_fetcher.py` | `MarketFetcher(BaseFetcher)`: the three columns for each traded symbol; computed, never stored; one computation for the three feeds (`_LAST`) | new |
+| `trading-bot/data/feed_registry.py` | `BAR` (a feed on the run's bar), `MARKET_FEEDS` and their four declarations (window `BAR`, delay 0, agg last, fill none) | changed: three entries added |
+| `trading-bot/core/backtester.py` | `load_data`: a feed declared `BAR` is called with `bar_seconds` and registered with a window of one bar; every other feed as before | changed: 5 lines |
+| `trading-bot/data/coverage.py` | `load` parses `coverage.yaml` again only when the file changed (modification time and size); returns a copy | changed (speed: a market run asked for it about 130 times, 0.17 s each) |
+| `trading-bot/strategies/strategy_components.py` | `MarketMoveComponent`, `CoinAgainstMarketComponent`, `CoinRankAmongCoinsComponent` (stage 5) | 3 classes added at the end |
+| `trading-bot/tests/test_market_layer.py` | 14 tests: the definition by hand, no lookahead (cut after D: values and decisions), window-start invariance (1d, 1h), registration, an untouched strategy, the coins | new |
+| `trading-bot/tests/component_harness.py` | a component that reads a feed gets the feed's columns in the standard checks (synthetic values; on real data the market's columns) | changed: one rule for every feed |
+| `tests/test_aux_feed_localstorage_flag.py`, `tests/test_whale_footprint_fetcher.py` | they counted the registry's entries (8, then 2 open feeds): now 11 and 5, the market's three named | changed: the counts |
+
+**What a strategy now reads, on the real files** (ETHUSD, daily, 2022, a test strategy reading the coin against the
+market and its rank): `bars.csv` carries `market_return` and `coin_rank`; 14 to 21 coins count in the market in
+2021-22, 23 in early 2024 (hourly). Market computation: about 2 s per daily run, 5 s per hourly run (4 months).
+
+**Found on the way (not mine, reported, not patched):** in `bars.csv` and `portfolio_states.csv`, the two columns
+`balances.USDT.free` and `postRebalance_balances.USDT.free` hold the run's **final** cash balance on every row (the same
+value from the first row; measured on ETHUSD 2022: 932.73 on all 365 rows). A file compared row by row up to a date
+differs there as soon as the run's end differs. It affects any reader of those two columns (the live proof compares
+`portfolio_states.csv` whole runs, so it is not hit there).

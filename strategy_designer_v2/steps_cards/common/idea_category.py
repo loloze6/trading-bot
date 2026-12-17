@@ -27,6 +27,9 @@ SOURCES = ["trend", "reversal", "carry", "value", "volatility", "seasonality", "
 NO_SOURCE = "none named by the config"
 UNCLASSED = "unclassed component"
 COMPARED = ["the asset's own past", "other assets at the same time"]
+# question 3 (idea_category.md): "other assets at the same time when a component reads another asset": a component
+# whose information is "macro and other markets" reads other assets (the market's columns, 2026-12-17)
+OTHER_ASSETS = "macro and other markets"
 HORIZONS = ["within a day", "days", "weeks", "months"]
 METHODS = ["one rule", "several rules combined", "a statistical model", "a learned model"]
 FORMS = ["breakout", "failed breakout", "support and resistance", "divergence"]
@@ -123,7 +126,8 @@ def class_idea(config, bar_hours, classing=None, with_detector=True):
     hold = (config.get("strategies", {}).get("min_holding_bars") or 1) * bar_hours
     return dict(information=info, sources=sources or {NO_SOURCE}, forms=forms,
                 method={0: "none", 1: "one rule", 2: "several rules combined", 3: "a statistical model"}[rank],
-                compared="the asset's own past", horizon=horizon_of(hold), hold_hours=hold, unclassed=sorted(set(unclassed)))
+                compared=COMPARED[1] if OTHER_ASSETS in info else COMPARED[0], horizon=horizon_of(hold), hold_hours=hold,
+                unclassed=sorted(set(unclassed)))
 
 
 def ordered(values, order):

@@ -164,10 +164,35 @@ def available_information(data=DATA):
         for c in d.columns:
             if d[c].notna().any() and not (d[c] == 0).all():
                 (have.add(classed[c]) if c in classed else unclassed.add(c))
-    # "macro and other markets" is not added for holding several assets' files: the backtest gives a strategy one coin's
-    # bars only, so no strategy can read another asset (2026-12-06, loop20261206_r01_run: step 1 found such a brief not
-    # researchable). Information counts as provided only when a strategy can read it.
+    # "macro and other markets" is not added for holding several assets' files: information counts as provided only
+    # when a strategy can read it (2026-12-06, loop20261206_r01_run). Since 2026-12-17 a strategy reads the market's
+    # columns, which the bot builds from these files (trading-bot/data/market.py): they count when they hold a value.
+    for c, v in market_columns(data).items():
+        if v:
+            (have.add(classed[c]) if c in classed else unclassed.add(c))
     return [x for x in IC.INFORMATION if x in have], sorted(unclassed)
+
+
+def market_columns(data=DATA):
+    """Whether each of the market's columns holds a value (column -> bool), as the bot builds them for a strategy
+    (trading-bot/data/market.py) on the last 90 days of the first market coin's daily file. Empty when `data` is not
+    the folder the bot reads (the market is built from the bot's own files only).
+    Why this cannot leak: it reads whether the columns hold values, never a value used by a decision."""
+    if Path(data).resolve() != DATA.resolve():
+        return {}
+    bot = str(STEPS.parents[1] / "trading-bot")
+    if bot not in sys.path:
+        sys.path.insert(0, bot)
+    import logging
+    import pandas as pd
+    from data.market import MARKET_COLUMNS, load_market, market_frame
+    logging.getLogger("trading_bot").setLevel(logging.ERROR)
+    market = load_market()
+    symbol = market.symbols[0]
+    last = pd.read_csv(Path(data) / f"{market.exchange}_{symbol}_1d.csv", usecols=["timestamp"])["timestamp"].iloc[-1]
+    end = pd.Timestamp(last).normalize()
+    frame = market_frame(symbol, str((end - pd.Timedelta(days=90)).date()), str(end.date()), 86400, market.exchange)
+    return {c: bool(frame[c].notna().any()) for c in MARKET_COLUMNS}
 
 
 def kept_kinds(lacked, available):
