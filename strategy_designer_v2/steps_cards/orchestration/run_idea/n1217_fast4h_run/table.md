@@ -11,20 +11,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c1_heavy-volume-upper-sweep-continues | 133-01_upper-sweep-reclaim-reversal | plan | no effect (+0.44) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.c1.c1_falling-market-shallow-sweep-fades, 133-01.c1.c2_near-close-upper-sweep-fades; 7.g: 133-01.c1.g1_far-close-above-high-continues, 133-01.c1.g2_heavy-volume-high-break-continues | 1.21 | 20.1 |
 | 133-01.c1.g1_far-close-above-high-continues | 133-01.c1_heavy-volume-upper-sweep-continues | plan | inconclusive (+1.25) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues; 7.g: no ideas: The brief's stop-sweep reversal shows no lean back into the range on either side (F2), and the tested breakout continuation is too small for its cost (F1). The one cell that reaches t 2.8, a calm-market fade of a high-side sweep over 24h, is no more than the best of about 100 cells across situations, regimes, depth and volume tertiles, hours, years, coins and windows. It is also graded against the brief's claim (F4) and changes sign in 3 of 10 windows (F5), so it is not a finding I could write an idea on. | 1.30 | 19.6 |
 | 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues | 133-01.c1.g1_far-close-above-high-continues | plan | inconclusive (+3.59) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.08 | 20.9 |
+| 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider | 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues | plan | inconclusive (+3.59) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g1.b1.b1.b1_rising-market-heavy-breakout-continuation; 7.g: 133-01.c1.g1.b1.b1.g1_calm-heavy-breakdown-continues | 1.20 | 19.9 |
+| 133-01.c1.g2_heavy-volume-high-break-continues | 133-01.c1_heavy-volume-upper-sweep-continues | plan | inconclusive (+1.86) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g2.b1_volume-breakout-more-coins; 7.g: 133-01.c1.g2.g3_pinned-failed-high-break-fades | 1.18 | 20.3 |
 
 ## Consumption
-7 ideas, 7.07 USD, 134.8 minutes in all.
+9 ideas, 9.45 USD, 175.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.71 | 3.1 |
-| step4_backtest | 0.00 | 113.3 |
-| step5_verdict | 1.41 | 4.5 |
-| step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.4 |
-| step7_7.g | 2.03 | 4.9 |
+| step3_plan | 0.92 | 4.0 |
+| step4_backtest | 0.00 | 146.5 |
+| step5_verdict | 1.81 | 5.8 |
+| step6_check | 0.00 | 1.0 |
+| chart_files | 0.00 | 0.5 |
+| step7_7.g | 2.99 | 7.4 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 0.64 | 1.8 |
+| step7_7.b | 1.47 | 3.7 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.c | 2.27 | 5.8 |
