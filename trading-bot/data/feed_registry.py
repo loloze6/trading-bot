@@ -19,6 +19,8 @@ from data.fetchers.taker_volume_fetcher import COLUMNS as _TAKER_COLUMNS
 from data.fetchers import KrakenFuturesAnalyticsFetcher
 from data.fetchers.kraken_futures_analytics_fetcher import COLUMNS as _PERP_COLUMNS
 from data.fetchers import MacroFetcher
+from data.fetchers import DvolFetcher
+from data.fetchers.dvol_fetcher import FEEDS as _DVOL_FEEDS
 from data.fetchers.macro_fetcher import SERIES as _MACRO_SERIES
 from data.fetchers import TradeCountFetcher
 from data.market import MARKET_COLUMNS
@@ -181,6 +183,22 @@ FEED_REGISTRY.update({
 FEED_WINDOW_SECONDS.update({name: 0 for name in MACRO_FEEDS})
 
 # ---------------------------------------------------------------------------
+# CRYPTO'S OWN IMPLIED VOLATILITY (2026-12-17, the data map): Deribit's DVOL
+# of bitcoin, one value a day for every coin (market-wide, like the VIX;
+# data/fetchers/dvol_fetcher.py). A level: window 0, agg 'last', fill
+# 'carry_forward', delay 0: each row is stamped at the day's end, the instant
+# its value is the index's (the daily candle's close).
+# ---------------------------------------------------------------------------
+DVOL_FEEDS = tuple(_DVOL_FEEDS)
+
+FEED_REGISTRY.update({
+    name: (lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, _name=name:
+           DvolFetcher(start, end, feed=_name, localStorage=localStorage, data_dir=data_dir))
+    for name in DVOL_FEEDS
+})
+FEED_WINDOW_SECONDS.update({name: 0 for name in DVOL_FEEDS})
+
+# ---------------------------------------------------------------------------
 # THE TRADE COUNT (2026-12-17, the data map, the designer's lead from session
 # 5): the number of trades in each bar of the run on the coin's own market
 # (Kraken spot), which the price files hold (`number_of_trades`) but the
@@ -274,6 +292,7 @@ FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'l
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
 FEED_AGG.update({name: ('last' if name == 'open_interest' else 'sum') for name in PERP_FEEDS})
 FEED_AGG.update({name: 'last' for name in MACRO_FEEDS})
+FEED_AGG.update({name: 'last' for name in DVOL_FEEDS})
 FEED_AGG['trade_count'] = 'last'      # one row per bar of the run
 
 FEED_FILL = {'funding_rate': 'carry_forward', 'fear_greed': 'carry_forward'}
@@ -282,6 +301,7 @@ FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no mark
 FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty
 FEED_FILL.update({name: ('carry_forward' if name == 'open_interest' else 'none') for name in PERP_FEEDS})
 FEED_FILL.update({name: 'carry_forward' for name in MACRO_FEEDS})   # a level: weekends keep Friday's close
+FEED_FILL.update({name: 'carry_forward' for name in DVOL_FEEDS})   # a level: kept until the next day's end
 FEED_FILL['trade_count'] = 'none'     # a per-bar count: a bar without a row has none, never the last bar's
 
 # ---------------------------------------------------------------------------
@@ -321,6 +341,7 @@ FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the d
 FEED_DELAY_SECONDS.update({name: 0 for name in PERP_FEEDS})     # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS['trade_count'] = 0   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 0 for name in MACRO_FEEDS})   # each row stamped when FRED publishes it (the fetcher)
+FEED_DELAY_SECONDS.update({name: 0 for name in DVOL_FEEDS})   # each row stamped at the day's end (the fetcher)
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

@@ -28,6 +28,7 @@ from data.fetchers.market_fetcher      import MarketFetcher
 from data.fetchers.taker_volume_fetcher import TakerVolumeFetcher
 from data.fetchers.kraken_futures_analytics_fetcher import KrakenFuturesAnalyticsFetcher
 from data.fetchers.macro_fetcher import MacroFetcher
+from data.fetchers.dvol_fetcher import DvolFetcher
 from data.fetchers.trade_count_fetcher import TradeCountFetcher
 from data.fetchers.whale_footprint_fetcher import (
     ReservedDataError,
@@ -44,6 +45,7 @@ __all__ = [
     "TakerVolumeFetcher",
     "KrakenFuturesAnalyticsFetcher",
     "MacroFetcher",
+    "DvolFetcher",
     "TradeCountFetcher",
     "WhaleFootprintFetcher",
     "ReservedDataError",

@@ -61,6 +61,7 @@ SYNTHETIC_FEEDS = {
     "coin_rank": lambda rng, n: rng.integers(0, 39, n) / 38.0,
     "taker_total_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n),
     "taker_buy_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n) * 0.5,
+    "dvol": lambda rng, n: rng.uniform(30.0, 120.0, n),
     "perp_buy_volume": lambda rng, n: rng.lognormal(8.0, 0.5, n),
     "perp_sell_volume": lambda rng, n: rng.lognormal(8.0, 0.5, n),
     "liquidation_volume": lambda rng, n: rng.lognormal(3.0, 1.0, n),

@@ -323,6 +323,15 @@ market-wide feeds `sp500`, `vix` (the same value for every coin). Written by `to
 publishes it (the next US trading day; the observation day is the column `date`), so a bar reads it only when it
 closes after that time (on daily bars: the bar of the next trading day reads the previous trading day's close). Note: FRED drops a client announcing itself as "research-client"; the tool uses the requests library's agent.
 
+### 3.3f Crypto's implied volatility — `deribit_DVOL_BTC_1d.csv` (2026-12-17)
+
+Deribit's DVOL index of bitcoin (no key; `timestamp, date, dvol`), the options market's expected volatility of bitcoin
+over 30 days in percent a year, a market-wide feed `dvol` (the same value for every coin). One row a day from
+2021-03-24 (the index's first day), **stamped at the day's end** (00:00 UTC of the next day: the daily candle's close,
+which equals the index's value at that instant, measured 2026-12-17); the current day is not written. Written by
+`tools/fetch_dvol.py`, coverage recorded. **Why this can't leak:** each value is the index's at its stamp; the first
+bar that starts at or after the stamp reads it (on daily bars, day D reads the value at D's start, the end of D - 1). Two fetches on 2026-12-17 gave the same 2,093 days.
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,

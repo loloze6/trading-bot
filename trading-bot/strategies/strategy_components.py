@@ -15275,6 +15275,55 @@ class VixLevelComponent(SubStrategyComponent):
     def get_required_periods(self):
         return self.period
 
+class DvolLevelComponent(SubStrategyComponent):
+    """
+    Crypto's own implied volatility over the last `period` bars, on average:
+
+        raw_value = mean of dvol over the last `period` rows, bar t included
+
+    DVOL is Deribit's index of bitcoin's options-implied volatility over the next 30 days, in percent a year (the
+    crypto counterpart of the VIX): low in calm markets (around 40), high in fear (80 and above). A market-wide reading,
+    the same for every coin (bitcoin's options are the market's deepest). The value at each day's end is read from its
+    stamp on, by the first bar that starts at or after it (on daily bars, day D reads the value at D's start); between
+    two ends the last one is kept. Units: index points (percent a year). Warm-up: `period` rows.
+    NaN: a NaN among the rows read (before the index's first day, 2021-03-24), or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads only the dvol column of the last `period` rows; a day's value is stamped at that
+    day's end, the instant it is the index's value, and attached only to a bar closing at or after it.
+    """
+
+    consumes_feeds = ("dvol",)
+
+    def __init__(self, name="DVOL level", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("DvolLevelComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "dvol" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'dvol_missing'}
+            return
+        v = pd.to_numeric(data["dvol"].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
+        if np.isnan(v).any():
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'dvol_missing'}
+            return
+        self._raw_value = float(v.mean())
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
+
 
 # ============================================================================
 # COMPONENT: AVERAGE TRADE SIZE (2026-12-17, the data map: the trade count made readable, feed trade_count)

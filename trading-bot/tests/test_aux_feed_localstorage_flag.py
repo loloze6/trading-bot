@@ -75,10 +75,11 @@ def test_every_registry_factory_threads_localStorage(monkeypatch):
     monkeypatch.setattr(feed_registry, "KrakenFuturesAnalyticsFetcher", _Recorder)   # the venue perpetual's day
     monkeypatch.setattr(feed_registry, "MacroFetcher", _Recorder)   # the S&P 500 and the VIX (2026-12-17)
     monkeypatch.setattr(feed_registry, "TradeCountFetcher", _Recorder)   # the trade count (2026-12-17)
+    monkeypatch.setattr(feed_registry, "DvolFetcher", _Recorder)   # bitcoin's DVOL (2026-12-17)
 
     factories = list(FEED_REGISTRY.items()) + list(RESERVED_FEED_REGISTRY.items())
-    assert len(factories) == 20, ("expected 14 FEED_REGISTRY (2 + the market's 3 + the taker volume's 2 + the "
-                                  "perpetual's 4 + the S&P 500 and the VIX + the trade count) + 6 RESERVED entries")
+    assert len(factories) == 21, ("expected 15 FEED_REGISTRY (2 + the market's 3 + the taker volume's 2 + the "
+                                  "perpetual's 4 + the S&P 500 and the VIX + DVOL + the trade count) + 6 RESERVED entries")
 
     for name, factory in factories:
         built_false = factory(["BTCUSD"], T0, T0 + pd.Timedelta(8, unit="h"), "d", localStorage=False)

@@ -27,7 +27,7 @@ reaches the steps with no other edit; a branch adds its row here.
 | price | each bar's open, high, low and close of the coin it trades | |
 | volume | each bar's traded volume of the coin, and the number of trades in the bar (so the average size of a trade) | who traded (no trade one by one, no trader's identity) |
 | trades and the order book | the coin's perpetual future on the venue, each day: the volume takers bought and the volume they sold (daily bars) | the order book; buying against selling within a day |
-| derivatives | the coin's perpetual future on the venue: its funding paid over each bar (each hour, or a day's on daily bars), the contracts open at each day's end, the volume liquidated each day | the futures' premium over spot (basis); options |
+| derivatives | the coin's perpetual future on the venue: its funding paid over each bar (each hour, or a day's on daily bars), the contracts open at each day's end, the volume liquidated each day; and bitcoin's options-implied volatility (DVOL) at each day's end, for every coin | the futures' premium over spot (basis); each coin's own options |
 | on-chain | what the coin's own blockchain records | |
 | sentiment and news | the market's mood: the Fear and Greed index, one value a day, read the day after | the news |
 | macro and other markets | the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; the S&P 500 and the VIX at each day's close, read the next trading day | another single coin's own bars (one coin leading another, a spread between two coins) |
@@ -79,6 +79,7 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | open_interest | derivatives | the contracts open at each day's end on the same perpetual (from 2023-03-07) |
 | sp500 | macro and other markets | the S&P 500's daily close (FRED), a market-wide feed read from `local_data/fred_SP500_1d.csv`, each close stamped when FRED publishes it (2026-12-17) |
 | vix | macro and other markets | the VIX's daily close (FRED), from `local_data/fred_VIXCLS_1d.csv`, the same way |
+| dvol | derivatives | bitcoin's options-implied volatility (Deribit's DVOL), one value a day, a market-wide feed read from `local_data/deribit_DVOL_BTC_1d.csv` (2021-03-24 on), each value stamped at its day's end (2026-12-17) |
 | trade_count | volume | the trades counted in the bar (the price file's `number_of_trades`, added up over the run's bar), a feed on the run's bar (2026-12-17) |
 | fear_greed | sentiment and news | the Fear and Greed index, a feed read from `local_data/fear_greed_daily.csv` (2018-02-01 on; written 2026-12-17 by `tools/fetch_fear_greed.py`), used one day after its date |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.

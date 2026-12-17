@@ -274,3 +274,31 @@ def test_the_funding_files_say_which_days_are_krakens_own():
     for coin in ("AAVE", "ALGO", "CRV", "FIL", "GRT", "INJ", "LDO", "LTC", "NEAR", "ONDO"):
         entries = files.get(f"krakenfutures_{coin}USD_funding_1h.csv", [])
         assert any("POOR STAND-IN" in e["source"] for e in entries if e["source"].startswith("Binance USD-M")), coin
+
+
+# ---------------------------------------------------------------------------
+# Bitcoin's DVOL (Deribit), market-wide: each day's value stamped at the day's end
+# ---------------------------------------------------------------------------
+
+def test_dvol_rows_are_stamped_at_their_days_end(monkeypatch):
+    from data.fetchers import dvol_fetcher as D
+    day = 1_700_006_400_000          # 2023-11-15 00:00 UTC, in ms
+    pages = [{"result": {"data": [[day, 50.0, 52.0, 49.0, 51.0], [day + 86_400_000, 51.0, 53.0, 50.0, 52.5]],
+                         "continuation": None}}]
+    monkeypatch.setattr(D, "_get", lambda url, tries=4: pages[0])
+    x = D.DvolFetcher("2023-11-01", "2023-12-01", feed="dvol")._fetch_remote("dvol", "2023-11-01", "2023-12-01")
+    assert list(x["timestamp"]) == [pd.Timestamp("2023-11-16"), pd.Timestamp("2023-11-17")]   # the candles' closes
+    assert list(x["date"]) == ["2023-11-15", "2023-11-16"] and list(x["dvol"]) == [51.0, 52.5]
+    from data.feed_registry import FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS
+    assert (FEED_WINDOW_SECONDS["dvol"], FEED_DELAY_SECONDS["dvol"], FEED_AGG["dvol"], FEED_FILL["dvol"]) == \
+        (0, 0, "last", "carry_forward")
+
+
+def test_dvol_file_rows_close_their_day():
+    import os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "local_data",
+                        "deribit_DVOL_BTC_1d.csv")
+    if not os.path.exists(path):
+        pytest.skip("the DVOL file is not on disk")
+    x = pd.read_csv(path, parse_dates=["timestamp"])
+    assert (x["timestamp"] == pd.to_datetime(x["date"]) + pd.Timedelta(days=1)).all()

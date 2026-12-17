@@ -349,5 +349,6 @@ night20261217_data_map | the venue's own buying against selling made readable (n
 night20261217_data_map | the venue perpetual's liquidations made usable (no plan: built with series 3) | LiquidationShareComponent | built: LiquidationShareComponent {"period": 3}
 night20261217_data_map | the venue perpetual's open interest made usable (no plan: built with series 3) | OpenInterestChangeComponent | built: OpenInterestChangeComponent {"period": 7}
 night20261217_data_map | US equities made usable (no plan: built with the macro series) | EquityMarketMoveComponent | built: EquityMarketMoveComponent {"period": 20}
+night20261217_data_map | crypto's own implied volatility made usable (no plan: built with the DVOL series) | DvolLevelComponent | built: DvolLevelComponent {"period": 5}
 night20261217_data_map | US equities' fear made usable (no plan: built with the macro series) | VixLevelComponent | built: VixLevelComponent {"period": 5}
 night20261217_data_map | the trade count made readable (the designer's lead from session 5; no plan) | AverageTradeSizeComponent | built: AverageTradeSizeComponent {"period": 3, "base_period": 30}

@@ -6,7 +6,7 @@
 | What | State | Measure |
 |---|---|---|
 | The map of every kind of data beyond a coin's price, volume and calendar | written: `common/data_map.md`, 33 series, each checked on its source | 527 checks (series x coin) on the 24 live coins; point in time measured on 3 snapshots |
-| Series a backtest strategy can read (none live yet) | **6**: funding; the trade count / average trade size; the venue perpetual's liquidations, open interest and taker flow; Fear and Greed; the S&P 500 and the VIX | each with a map row, a no-leak note, a rerun proof, a live need |
+| Series a backtest strategy can read (none live yet) | **7**: funding; the trade count / average trade size; the venue perpetual's liquidations, open interest and taker flow; Fear and Greed; the S&P 500 and the VIX; crypto's own implied volatility (DVOL) | each with a map row, a no-leak note, a rerun proof, a live need |
 | Fetched, not usable | the Binance spot taker flow; the venue's 2020-2021 inverse-contract history | measured poor (correlation about 0.1 with the venue's own) |
 | Funding as a cost | built, **off** | engine charge within 4 % of a hand sum; one worked day exact to the cent |
 | Proof that what runs today is unchanged | same files on 4 v8 strategies x 2 windows, the whole branch against session 3's head | bot suite 1898 passed, 0 failed (before: 1866 passed); cards suite: the same 6 failures and 2 errors as the base, none new |
@@ -25,7 +25,7 @@
    another.
 5. On daily bars the funding feed carried only the day's last hourly rate (found by the funding run; fixed, item B).
 
-### For the operator's approval: six items, each approvable apart
+### For the operator's approval: seven items, each approvable apart
 The branch is one line of commits; an item is approved by taking its commits (in this order where one needs another).
 | Item | What it does | Commits | Files | Proof | Risk |
 |---|---|---|---|---|---|
@@ -35,14 +35,15 @@ The branch is one line of commits; an item is approved by taking its commits (in
 | **D. The trade-count feed** | `trade_count` on the run's bar, from the price file's own count; `AverageTradeSizeComponent` | `6d96fff0987` | `data/fetchers/trade_count_fetcher.py`, `feed_registry.py`, the component, `tests/test_trade_count_feed.py` | counts equal the files'; a strategy reading it runs on 1d and 1h; same files | shared code; live: Kraken's OHLC gives the count (not wired) |
 | **E. Keep Kraken's funding history** (a proposal, not built) | on the recorder's host a daily timer runs the capture tool (append-only) and the analytics tool | none (improvement 4 below) | would touch `deploy/kraken_recorder/` | n/a | none until built; without it every month older than 12 is lost |
 | **F. "Provided" counts what a strategy is handed** | steps 1 and 2 say what a strategy reads, from `data_available.md`; market-wide feeds counted as the engine reads them; Binance's flow "fetched, not yet usable" | `a3fb89af08a` (merge of session 3's rule `762984d5b46` + the fix + rows) | `common/target_box.py`, `common/data_available.md`, `runs/night_20261217/themes/` | `available_information()` before/after (Fear and Greed, S&P, VIX False -> True); the rendered sentence below | the prompts change for every new run (more information named) |
+| **G. Crypto's own implied volatility (DVOL)** | feed `dvol` (Deribit's index of bitcoin, one value a day, every coin), its data tool and file, `DvolLevelComponent` | (this morning's commit, below) | `data/fetchers/dvol_fetcher.py`, `tools/fetch_dvol.py`, `feed_registry.py`, `local_data/deribit_DVOL_BTC_1d.csv` (60 KB), the component, its tests and rows | same files on 4 v8 strategies x 2 windows; a strategy reading it runs; two fetches agree on 2,093 days | shared code; history from 2021-03-24 (the choose half: 2021 only); live not wired |
 
 ### Fetched, not usable
 - **Binance spot taker volume** (`taker_buy_volume`, `taker_total_volume`): readable by a backtest, classed "none:
   fetched, not yet usable": another market's flow (0.10 with the venue's) and no known live source.
 - **The venue's 2020-2021 inverse-contract history** (flow, liquidations, open interest): measured poor, not spliced.
 - Listed in the map, not built: the basis (rounded), hourly versions of the daily series (too large for git), Kraken
-  spot's trades with their side (about 135 hours of paging), on-chain (not point in time), Deribit DVOL (prepared, not
-  built), Wikipedia views, stablecoins.
+  spot's trades with their side (about 135 hours of paging), on-chain (not point in time), Wikipedia views,
+  stablecoins.
 
 ### Blocked
 - **Live**: the live bot reads no feed (`live/portfolio.py` accepts the market's columns only): every series above is
@@ -520,6 +521,22 @@ coins, 2020-2026, bp, before its sign flip): 1h median +0.13 (5th to 95th percen
 **Noted from the run, nothing fixed tonight:** its 12 research coins hold 6 of the 10 poor-proxy coins (their funding
 before 2025-12-10 is Binance's, a poor stand-in: the map's table); 2 ideas were untestable because their outcome is the
 coin against the market (session 3's topic 76).
+
+## Crypto's own implied volatility (DVOL; 07:45 to 08:05; rank 7, the last ranked series that is point in time)
+Deribit's DVOL of bitcoin (public API, no key): the options market's expected volatility of bitcoin over 30 days,
+percent a year; the crypto counterpart of the VIX, read as a market-wide value for every coin (only BTC and ETH have
+an index; on-chain, rank 6, is left out: revised). **Point in time:** a daily candle's close equals the index's value
+at the next midnight (measured on 2026-12-10: 73.31, the 2026-12-11 00:00 hourly open), so each row is stamped at its
+day's end; the current day is not written; two fetches gave the same 2,093 days (0 changed). **Why this can't leak:**
+a value is the index's at its stamp; the first bar starting at or after the stamp reads it (on daily bars, day D reads
+the value at D's start; one bar later than the earliest possible, never earlier). **Built:** `DvolFetcher`,
+`tools/fetch_dvol.py`, feed `dvol` (window 0, delay 0, `last`, carried forward), `local_data/deribit_DVOL_BTC_1d.csv`
+(2021-03-25 to 2026-12-16), coverage recorded, README 3.3f; `DvolLevelComponent` by the components step's standards
+(197 classes; standard checks passed; real data on 41 coins: a value on every bar once warm; on 5 coins 5th
+percentile 36, median 54, 95th 91). **Proofs:** a strategy reading it runs (`reads_dvol_1d.json`, BTC and ETH,
+2021-09 and 2024-05: 1, 6, 1, 5 trades, the feed registered); same files on the 4 v8 strategies x 2 windows against
+`e88b741377e` (the commit before). **Live need:** Deribit's public
+`get_volatility_index_data` each day after 00:00 UTC (not wired: the live bot reads no feed).
 
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
