@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 3-bar excess return of forecast>0 cases (non-overlapping grid), before costs",
+    "value": 0.0001482903422110428,
+    "statistic": {
+      "name": "t of the mean, grouped by day",
+      "value": 0.031043928109927555
+    },
+    "threshold": "confirm: t >= 2 with slope > 0; reject: t <= -2; else inconclusive; at least 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on forecast",
+    "value": -3.683266315123815e-05,
+    "passed": false
+  },
+  "counts": {
+    "cases": 822,
+    "distinct days": 301
+  },
+  "decided_by": "The t of the mean excess return lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.031 (below 1), 822 cases (30 needed).",
+  "reading": "Active bars whose 1-day return or funding gap cannot be computed (a window's first bar, or no funding history) are left out of the agreement share; the coin's mean 3-bar return is taken over every bar of its non-overlapping 3-bar grids in all its windows; the t grouped by day is the cluster-by-day t (deviations summed per day, G/(G-1) correction); the plan's 'fewer than 30 cases or 30 days' is reported as 'not observable' per the workflow's rule; the slope is an OLS slope of excess return on forecast.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 2382,
+    "in_regime": 2382,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.031 (below 1), 822 cases (30 needed)",
+    "t_in_idea_direction": 0.031043928109927555,
+    "cases": 822
+  }
+}

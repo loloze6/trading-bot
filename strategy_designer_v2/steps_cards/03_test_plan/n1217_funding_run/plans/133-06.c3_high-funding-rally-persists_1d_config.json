@@ -1,0 +1,107 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "fund_gap",
+        "class": "strategies.strategy_components.FundingRateComponent",
+        "params": {
+          "period": 1,
+          "base": "prior_mean",
+          "base_period": 90
+        }
+      },
+      {
+        "id": "day_move",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 1
+        }
+      }
+    ],
+    "vetoes": [
+      {
+        "id": "fund_gap",
+        "transforms": [
+          {
+            "op": "zscore"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gt",
+            "value": -2.0
+          }
+        ],
+        "result": "chop"
+      },
+      {
+        "id": "day_move",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "lte",
+            "value": 0.0
+          }
+        ],
+        "result": "chop"
+      }
+    ],
+    "rules": [],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "unknown": {
+        "components": [
+          {
+            "id": "funding_above_usual",
+            "class": "strategies.strategy_components.FundingRateComponent",
+            "params": {
+              "period": 1,
+              "base": "prior_mean",
+              "base_period": 90
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 91,
+                  "min_periods": 23
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "mean_reversion": null,
+      "chop": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 5
+  },
+  "aux_feeds": [
+    "funding_rate"
+  ]
+}

@@ -5,6 +5,7 @@
 133-05_dip-under-high-funding-cascades_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-06.c1_deep-low-funding-rebounds_1d: plan (fit: adapted) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-06.c2_squeeze-rise-in-falling-markets_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-06.c3_high-funding-rally-persists_1d: plan (fit: adapted) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-06_rise-under-low-funding-squeezes_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-07_high-funding-demand-persists_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 134-01_low-recent-swing-then-rises_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
