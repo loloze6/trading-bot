@@ -77,3 +77,91 @@ they would ask which slow, nameable trait the persistent coins share, and test t
 the largest, most traded and most market-like coins; the reasoning layer found v8 loses most on "coins moving on their
 own" (t −14) and "more volatile" ones (t −9). Next: the coins' slow characteristics, measured before each 1 January,
 against what v8 earned on each coin the year after.
+
+### Iteration 2 (00:20): do slow characteristics, measured before a date, predict what v8 earns on a coin after? (`iter2_traits.py`)
+**Step back.** Iteration 1: a coin's past result persists weakly, carried by BTC and ETH. The words not yet explained:
+"which coins" (by what trait) and "for its risk". A rule on a nameable trait is standard and has a business reason; a
+rule on past profit is not.
+**Hypotheses and business reasons (written before):**
+- *follow* (how closely the coin moves with the market) **positive**: v8's strategies read one coin's own trend and
+  rebound; a coin moving with the market has trends carried by the whole market's flows (more persistent); a coin moving
+  on its own has more idiosyncratic jumps (news, unlocks, listings) that trends cannot foresee. The reasoning layer: v8
+  loses most on "coins moving on their own" (t −14, explore half).
+- *vol* **negative** (the reasoning layer: "more volatile", t −9): wilder coins gap past the signals.
+- *volume*, *age* **positive** (deeper, older markets: fewer jumps, cheaper trading); *costS* **negative** (topic 69).
+- *autocorr* positive (trend strategies need moves that continue).
+**Expected:** (a) follow's mean information coefficient (IC) above 0.1 with t above 2 on both parts (before 2022 and
+from 2022), the strongest trait; vol negative; costS negative but small (costs are small in Sharpe units). (b) no trait
+above |t| 2 on both parts: characteristics do not predict; then the coins are, for v8, alike, and the choice is about
+costs and diversification only.
+**Read:** the pool's 28 coins (cross-section), the market from the 30 readable coins; dates every window start (4
+months) and every 1 January, 2018 to 2026-08; each trait on the 365 days before the date; outcome after it.
+
+**Numbers** (`iter2_traits.json`; the panels `iter2_panel_*.csv`). Mean rank correlation (IC) of each trait with v8's
+earnings on the coin in the 4 months after (t over the dates in brackets); 12 dates before 2022 (4 to 12 coins), 14
+from 2022 (12 to 28 coins):
+| Trait | Before 2022 (the choice part) | From 2022 (the judge part) | Expected |
+|---|---|---|---|
+| **follow** (correlation with the market) | **+0.33 (t 2.8)** | **+0.15 (t 2.1)** | + : held |
+| idio (1 − follow²) | −0.33 (−2.8) | −0.15 (−2.1) | the same fact |
+| vol | −0.20 (−0.8) | −0.09 (−1.5) | − : the sign, not the strength |
+| volume (log median traded value) | +0.03 (0.2) | **+0.21 (t 4.3)** | + : only on the judge part |
+| age | −0.06 (−0.3) | +0.11 (1.3) | + : no |
+| autocorr | +0.07 (0.3) | −0.06 (−0.9) | + : no |
+| costS (cost in Sharpe units) | −0.13 (−1.1) | −0.07 (−1.1) | − small: held, small |
+| past (v8's past Sharpe on the coin) | +0.27 (1.6) | +0.10 (2.2) | (iteration 1) |
+| beta | −0.02 | −0.03 | none |
+Yearly dates (8): the same signs, fewer dates (follow +0.14 from 2022, t 1.6; volume +0.34, t 3.9).
+Traits between themselves (ranks, from 2022): follow is nearly independent of vol (−0.06), volume (0.17), age (0.15),
+costS (0.03); past is mostly volume (0.75) and costS (−0.49); volume and costS −0.56 (traded coins are cheaper).
+
+**Reading.** Outcome (a) for **follow**: the one trait that predicts on both parts, with the sign the reasoning layer
+found on the explore half ("coins moving on their own", t −14) and a business reason. Notably it is **not beta**: what
+matters is how much of a coin's move is the market's (its correlation), not how much it amplifies it. **Volume** predicts
+strongly but only from 2022: it was found on the judge part, so it cannot be claimed as unseen; it is noted, to be
+checked on later years (or explained: before 2022 only 4 to 12 coins, mostly old and traded). Costs, in Sharpe units,
+are small and only weakly negative, as topic 71 suspected (the ranking was in practice a diversification ranking).
+**Step back.** A practitioner, choosing on the explore half only, would take follow. Next: a rule on follow, chosen
+with what was known before 2022 (the trait from the explore half and the reasoning layer), judged on 2022-2026-08,
+against the present choice and random lists.
+
+### Iteration 3 (00:25): a rule on "follows the market", chosen before 2022, judged 2022-2026-08 (`iter3_follow_rule.py`)
+**Hypothesis and business reason.** v8's strategies read a coin's own trend and rebound; when a coin's moves are mostly
+the market's, its trends come from the whole market's flows and continue; when they are its own (news, unlocks,
+listings), they jump past the signals. So trade the coins that move with the market. Mechanism (standard, like an index
+review): at every window start (every 4 months), each coin's correlation of daily returns with the market (the mean of
+the readable coins) over the 365 days before; keep the most correlated half of the eligible coins. Chosen with what
+was known before 2022 (iteration 2's explore-half IC +0.33; the reasoning layer's explore half).
+**Expected (before):** (a) the rule beats the present choice and the random lists on 2022-2026-08 at a 20 % fall, luck
+at or under 5 %, in most windows; the band (keep ⅔, ½, ⅓) all above. (b) above the present choice but within luck
+(5 to 20 %): a sign, the fewer coins costing diversification. (c) below: the IC does not survive the loss of
+diversification. Prior: (b), because 14 windows of 12 to 28 coins give little power and halving the list raises the
+portfolio's swings.
+**Read:** pool 28 (and the tested 19 alone), traits on the 365 days before each review, judged on the 4 months after,
+2022-01 to 2026-08.
+
+**Numbers** (`iter3_follow_rule.json`; judged 2022-01 to 2026-08; Sharpe / yearly return at a 20 % fall; luck = share
+of 500 random lists of the rule's size, from the same eligible coins, at or above the rule):
+| Rule (review, pool, share kept) | Rule | Present choice (tested coins) | All eligible | Random, median | Luck (Sharpe / at 20 %) | Windows above the present choice |
+|---|---|---|---|---|---|---|
+| follow, window, pool 28, ⅔ | 1.23 / 25.7 % | **1.34 / 28.1 %** | 1.12 / 21.3 % | 1.09 / 20.0 % | 8.0 % / 9.4 % | 9 of 14 |
+| **follow, window, pool 28, ½ (primary)** | 1.24 / **30.0 %** | 1.34 / 28.1 % | 1.12 / 21.3 % | 1.06 / 18.8 % | 12.0 % / **4.2 %** | 9 of 14 |
+| follow, window, pool 28, ⅓ | 1.16 / 20.8 % | 1.34 / 28.1 % | 1.12 / 21.3 % | 1.00 / 16.7 % | 18.6 % / 26.0 % | 6 of 14 |
+| follow, window, tested 19, ⅔ | 1.35 / 32.8 % | 1.34 / 28.1 % | | 1.31 / 26.4 % | 31 % / 8.8 % | 9 of 14 |
+| follow, window, tested 19, ½ | 1.30 / 27.9 % | 1.34 / 28.1 % | | 1.28 / 25.6 % | 45 % / 36 % | 9 of 14 |
+| follow, window, tested 19, ⅓ | 1.02 / 13.5 % | 1.34 / 28.1 % | | 1.20 / 22.5 % | 83 % / 95 % | 6 of 14 |
+| follow, year, pool 28, ⅔ / ½ / ⅓ | 1.19 / 26.2 %; 1.16 / 25.8 %; 1.05 / 23.9 % | 1.39 / 29.8 % | 1.19 / 23.3 % | 1.15 to 1.05 | 19 % to 50 % | 9, 10, 6 of 14 |
+| follow, year, tested 19, ⅔ / ½ / ⅓ | 1.28 / 28.5 %; 1.30 / 29.2 %; 1.01 / 16.6 % | 1.39 / 29.8 % | | 1.34 to 1.22 | 47 % to 86 % | 9, 9, 6 of 14 |
+
+**Reading.** Outcome (c), mostly. A list cut by "follows the market" beats random lists of its size (the trait is
+real), but **not the present choice**: the Sharpe is lower on every row (1.16 to 1.35 against 1.34 to 1.39); only one
+row's return at a 20 % fall is higher (tested 19, keep ⅔: 32.8 % against 28.1 %, luck 8.8 %), and not across the
+band. The information (IC about 0.15) is smaller than what halving the list costs in diversification. And **the present
+choice beats every list drawn from the pool of 28**: the 19 tested coins (1.34) are above all 28 (1.12): the 9 replay
+coins pull the portfolio down, as topic 71 saw.
+**Step back.** Removing coins costs diversification, so a selection rule must earn more than it costs; with an IC of
+0.15 it does not. The present choice is itself a rule in disguise ("coins with a long history": old, traded,
+market-like coins). Two questions are still unmeasured: (1) why the ranking picked the coins it did, in its own terms
+(topic 71's (a), (b), (c)), with the finding that v8 earns less on coins moving on their own: the ranking's
+diversification term rewards exactly those; (2) how many coins, and whether an **entry** rule for new coins (rather
+than a cut of the held ones) would add diversification without adding the weak coins.
