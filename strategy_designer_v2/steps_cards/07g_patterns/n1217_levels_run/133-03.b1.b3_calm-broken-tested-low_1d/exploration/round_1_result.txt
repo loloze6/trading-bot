@@ -1,0 +1,242 @@
+## all grid by regime (long excess)
+                      n   days      mean         t
+regime                                            
+choppy_agitated   103.0   79.0  0.018500  1.027101
+choppy_calm       177.0  121.0 -0.004841 -0.516319
+choppy_unknown     66.0   56.0 -0.011313 -0.519435
+falling_agitated  104.0   49.0  0.012477  0.851439
+falling_calm      281.0  136.0 -0.013874 -1.632762
+falling_unknown    57.0   45.0  0.002432  0.127956
+rising_agitated   321.0  150.0  0.005254  0.420760
+rising_calm       188.0  121.0  0.004659  0.352039
+rising_unknown    130.0   99.0 -0.003092 -0.202526
+
+## broken tested low (nl>=3), short excess, by regime
+regime                
+choppy_agitated   n        6.000000
+                  days     6.000000
+                  mean     0.010440
+                  t        0.362645
+choppy_calm       n       11.000000
+                  days    10.000000
+                  mean     0.041566
+                  t        1.298140
+choppy_unknown    n        3.000000
+                  mean          NaN
+                  t             NaN
+falling_agitated  n        2.000000
+                  mean          NaN
+                  t             NaN
+falling_calm      n       39.000000
+                  days    31.000000
+                  mean     0.029269
+                  t        1.509239
+falling_unknown   n        5.000000
+                  days     5.000000
+                  mean     0.020170
+                  t        0.616646
+rising_agitated   n        4.000000
+                  mean          NaN
+                  t             NaN
+rising_calm       n        5.000000
+                  days     5.000000
+                  mean     0.002403
+                  t        0.114623
+rising_unknown    n        5.000000
+                  days     5.000000
+                  mean     0.122116
+                  t        4.363169
+
+## below swing low, short excess by touch count
+         n   days      mean         t
+nlb                                  
+1    450.0  225.0  0.004568  0.564667
+2    136.0  107.0  0.017223  1.632173
+3     44.0   40.0  0.033506  2.041098
+4     20.0   18.0  0.029997  1.221591
+5     16.0   16.0  0.013481  0.765883
+
+## broken tested low short excess by depth tercile
+agit      dq      
+agitated  0   n        1.000000
+              mean          NaN
+              t             NaN
+          1   n        9.000000
+              days     9.000000
+              mean    -0.002705
+              t       -0.140309
+          2   n        2.000000
+              mean          NaN
+              t             NaN
+calm      0   n       21.000000
+              days    17.000000
+              mean     0.050227
+              t        1.952724
+          1   n       13.000000
+              days    12.000000
+              mean     0.002519
+              t        0.077797
+          2   n       21.000000
+              days    21.000000
+              mean     0.024916
+              t        1.218964
+unknown   0   n        5.000000
+              days     5.000000
+              mean     0.081755
+              t        2.685706
+          1   n        4.000000
+              mean          NaN
+              t             NaN
+          2   n        4.000000
+              mean          NaN
+              t             NaN
+
+## above swing high, long excess by touch count
+agit      nhb      
+agitated  1    n       189.000000
+               days    101.000000
+               mean      0.024204
+               t         1.787687
+          2    n        63.000000
+               days     45.000000
+               mean      0.016504
+               t         1.208200
+          3    n        29.000000
+               days     26.000000
+               mean     -0.030756
+               t        -1.292204
+          4    n         1.000000
+               mean           NaN
+               t              NaN
+          5    n         2.000000
+               mean           NaN
+               t              NaN
+calm      1    n       191.000000
+               days    113.000000
+               mean     -0.002820
+               t        -0.273470
+          2    n        67.000000
+               days     46.000000
+               mean     -0.002783
+               t        -0.243002
+          3    n        23.000000
+               days     21.000000
+               mean      0.022349
+               t         0.494351
+          4    n         7.000000
+               days      7.000000
+               mean      0.010319
+               t         0.448545
+          5    n        13.000000
+               days     13.000000
+               mean     -0.023880
+               t        -1.847367
+unknown   1    n        80.000000
+               days     62.000000
+... (53 rows, first 40 shown)
+
+## broken tested high (nh>=3) long excess by regime
+                     n  days      mean         t
+regime                                          
+choppy_agitated    7.0   7.0  0.053248  0.414149
+choppy_calm       15.0  14.0 -0.002141 -0.116393
+falling_agitated   5.0   5.0  0.044162  1.613386
+falling_calm      16.0  15.0 -0.039408 -2.366016
+falling_unknown    5.0   5.0  0.010276  1.109009
+rising_agitated   20.0  18.0 -0.037288 -1.341495
+rising_calm       12.0  12.0  0.078206  0.987265
+rising_unknown    20.0  20.0  0.007893  0.141292
+
+## long excess by prior 1d return quintile x agit
+                  n   days      mean         t
+agit     r1q                                  
+agitated 0.0  130.0   68.0  0.010684  0.661007
+         1.0  103.0   70.0 -0.017368 -0.965897
+         2.0   77.0   59.0  0.032938  1.392116
+         3.0   90.0   65.0  0.010421  0.611389
+         4.0  108.0   65.0 -0.001561 -0.125456
+calm     0.0   94.0   54.0 -0.012887 -0.867445
+         1.0  133.0   86.0 -0.024890 -1.977526
+         2.0  139.0  106.0 -0.007155 -0.888465
+         3.0  140.0   95.0 -0.014547 -1.553531
+         4.0  111.0   75.0  0.025276  1.590220
+unknown  0.0   50.0   35.0  0.016338  0.888441
+         1.0   37.0   31.0 -0.001910 -0.045168
+         2.0   57.0   49.0 -0.021921 -1.095736
+         3.0   43.0   38.0 -0.007197 -0.343071
+         4.0   55.0   42.0 -0.013838 -0.714413
+
+## long excess by vol20 tercile x trend
+                 n   days      mean         t
+trend   vq                                   
+choppy  0.0   97.0   79.0 -0.004898 -0.523376
+        1.0  112.0   84.0 -0.000034 -0.002301
+        2.0  102.0   65.0  0.010206  0.560876
+falling 0.0  196.0  102.0 -0.006126 -0.622550
+        1.0  140.0   86.0 -0.003218 -0.323106
+        2.0   73.0   42.0 -0.006104 -0.378747
+rising  0.0  143.0   86.0  0.024053  1.906998
+        1.0  183.0  119.0  0.004898  0.400319
+        2.0  261.0  135.0 -0.014252 -0.970286
+
+## long excess by weekday
+        n  days      mean         t
+wd                                 
+0   207.0  63.0  0.018730  1.337359
+1   202.0  60.0  0.006727  0.427296
+2   212.0  63.0 -0.013414 -1.022837
+3   194.0  59.0 -0.012300 -0.882639
+4   205.0  62.0  0.013520  1.010344
+5   208.0  61.0 -0.011678 -0.781447
+6   199.0  60.0 -0.001752 -0.089765
+
+## forecast<0 cases short excess by trend
+            n  days      mean         t
+trend                                  
+choppy   19.0  18.0  0.033817  1.726334
+falling  56.0  47.0  0.016360  1.061457
+rising    8.0   8.0  0.000755  0.045026
+
+## forecast<0 cases short excess by window
+w        
+w1   n        5.000000
+     days     5.000000
+     mean     0.038410
+     t        4.699401
+w10  n        5.000000
+     days     5.000000
+     mean     0.028555
+     t        5.642401
+w11  n        3.000000
+     mean          NaN
+     t             NaN
+w12  n       16.000000
+     days    14.000000
+     mean     0.036506
+     t        1.750473
+w13  n        1.000000
+     mean          NaN
+     t             NaN
+w14  n        9.000000
+     days     5.000000
+     mean    -0.044204
+     t       -1.751008
+w15  n        2.000000
+     mean          NaN
+     t             NaN
+w18  n       16.000000
+     days    10.000000
+     mean     0.017656
+     t        0.474240
+w2   n        6.000000
+     days     6.000000
+     mean     0.017108
+     t        0.812334
+w3   n        4.000000
+     mean          NaN
+     t             NaN
+w8   n        6.000000
+     days     5.000000
+     mean     0.056535
+     t        1.367921
+... (44 rows, first 40 shown)

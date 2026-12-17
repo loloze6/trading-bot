@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean drift-adjusted 20-day short return per case",
+    "value": -0.003951821338382309,
+    "statistic": {
+      "name": "t of the mean, same-day cases pooled",
+      "value": -0.24313384843890837
+    },
+    "threshold": "t >= 2 confirms (with slope t >= 2); t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "slope of drift-adjusted short return on forecast size at signal",
+    "value": -0.7369632392471204,
+    "passed": false
+  },
+  "counts": {
+    "cases": 296,
+    "distinct days": 219
+  },
+  "decided_by": "The main measure's t lies between -2 and 2 and no reject rule is met, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.243 (below 1), 296 cases (30 needed).",
+  "reading": "Situation bars are bars with a recorded positive broken_low raw value (close under a broken swing low) on which the detector's touch-count regime ('trending', N >= 3) is active, side short; a case is the first short bet (forecast magnitude rising >= 2 points from its low since the last bet) in each 20-bar grid cell of a window, its size is |forecast| at the signal, the drift is the coin's mean non-overlapping 20-bar return over all its windows, the main t pools same-day deviations, and the slope t is the ordinary least-squares t.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 2276,
+    "in_regime": 2276,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.243 (below 1), 296 cases (30 needed)",
+    "t_in_idea_direction": -0.24313384843890837,
+    "cases": 296
+  }
+}
