@@ -625,3 +625,50 @@ against MD; first run killed for lack of memory (the per-window caches grew), re
 **Step back.** Two candidates, each with a reason written before the numbers: the bar 0.5 (the card's own fallback)
 and the wider pool (topic 74's objection to "pays alone"). Picking the best of five variants on one walk-forward path
 would be a choice read on results; the robustness test is the four splits, where neither was chosen. Next.
+
+## Iteration 14 (01:20 UTC): robustness of the two candidates (bar 0.5; the wider pool)
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 13 found two candidates on one walk-forward path. Word: *years not used to choose*: a
+candidate must also hold where it was not found.
+**Hypotheses.** H14a, bar 0.5: two strategies explaining 25 % or more of each other's moves on their shared days
+(|correlation| >= 0.5) are already one bet; at 0.6 pairs between 0.5 and 0.6 count as two bets, so the portfolio holds
+the same bet twice and believes it is diversified. Expected: 0.5 at or above 0.6 on most of the four splits, and on
+most of the 21 walk-forward paths paired by order (the same order, only the bar changes: the bar's effect alone).
+H14b, wider pool: expected to disagree between tests (iteration 7 against 13); if it holds on most splits too, "pays
+alone" is reopened.
+**Test (fixed before).** (A) Four splits, order-free (minimum-degree): MD, MD-W, MD-0.5, MD-W-0.5, MD-0.7; at a 20 %
+fall on the windows judged, windows won against MD. (B) Walk-forward, 21 paths (brief + 20 random orders at every
+step, the same as iteration 11), rule 4 at 0.5 against 0.6 on the same order. (C) Walk-forward MD-W-0.5.
+**Expected outcomes:** O14a 0.5 above 0.6 on at least 3 of 4 splits and on >= 15 of 21 paths (9-32, one scale): the
+condition of the card is met, the bar returns to 0.5; O14b mixed: 0.6 stays provisional, the reading noted; O14c the
+wider pool above MD on >= 3 of 4 splits: "pays alone" reopened for the operator; else it stays.
+**Numbers.** (A) Four splits, minimum-degree order (`iter14_A_output.txt`; yearly at a 20 % fall on the windows judged
+/ Sharpe / books; windows won against MD):
+| Split | MD | **MD-W (wider pool)** | MD-0.5 | MD-W-0.5 | MD-0.7 |
+|---|---|---|---|---|---|
+| 1-18 → 19-32 | +26.0 % / 1.09 / 21 | **+29.1 % / 1.14 / 36; 8 of 14** | +21.0 % / 1.08 / 19; 5 of 14 | +25.9 % / 1.21; 8 of 14 | +24.6 %; 6 of 14 |
+| 19-32 → 1-18 | +69.8 % / 2.41 / 22 | **+69.9 % / 2.53 / 35; 10 of 18** | +67.3 % / 2.37; 11 of 18 | +82.6 % / 2.48; 13 of 18 | +69.5 %; 7 of 18 |
+| odd → even | +33.1 % / 1.72 / 19 | **+38.2 % / 1.85 / 32; 9 of 16** | +40.4 % / 1.83; 12 of 16 | +29.9 % / 1.79; 6 of 16 | +33.4 %; 9 of 16 |
+| even → odd | +63.9 % / 1.76 / 24 | **+71.3 % / 1.89 / 33; 9 of 16** | +45.9 % / 1.70; 6 of 16 | +69.8 % / 1.90; 11 of 16 | +68.0 %; 10 of 16 |
+(B) Walk-forward, rule 4 at 0.5 against 0.6 on the same order, 21 paths (`iter14_B_output.txt`): 9-32 one scale, 0.5
+above in **11 of 21** paths, mean -2.0 points, windows 258 of 504 (51 %); 9-18 15 of 21; 19-32 11 of 21.
+**Reading.**
+- **The bar: O14b.** 0.5 is above 0.6 on 1 of 4 splits and on 11 of 21 paired paths: **out of sample the two bars
+  cannot be told apart.** Iteration 13's +10 points was one path. The card's condition ("0.6 provisional; if it does
+  not hold, 0.5") has its first out-of-sample reading: neither holds better; nothing to change.
+- **The wider pool: O14c holds.** With the held set an independent set (minimum-degree), the pool of every strategy
+  real on the portfolio coins (paying alone or not) is above "pays alone" on all four splits at a 20 % fall (+0.1 to
+  +7.4 points), on all four in Sharpe, on all four in windows (8 of 14 to 10 of 18), and walk-forward (+9.9 points,
+  16 of 24, both sub-periods). It also agrees with iteration 6 (rule 4's random orders: above in 65 and 75 of 101
+  orders). It disagrees only with iteration 7, whose structures held every copy of a bet (N4, K-split) or
+  representatives that can be related (K-medoid): there the extra strategies diluted their boxes.
+**Business reason (topic 74's objection, now measured):** a strategy proven real on the coins the portfolio trades
+(step 5 on its common record) and not shown to lose where it is placed adds **a distinct bet**; whether it earns
+enough **alone** (step 6) is a question for a portfolio of one. A portfolio gains from a member with a small positive
+edge that is not the same bet as the others (the standard diversification argument); "pays alone" refused such
+members by design. The gain needs rule 4: without one strategy per bet the extra members are copies that crowd their
+boxes (iteration 7).
+**Step back.** A candidate that beats today's rules on years not used to choose, on every test of the night that
+keeps one strategy per bet. Before calling it: the same comparison with rule 4's **random orders** walk-forward (is
+the gain the pool's, or the minimum-degree order's?), and the candidate against **today's rules exactly** (brief order,
+paying pool) on the live-like reading. Next.
