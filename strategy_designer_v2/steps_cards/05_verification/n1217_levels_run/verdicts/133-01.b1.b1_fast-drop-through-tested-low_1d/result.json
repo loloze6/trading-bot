@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9302112029384757,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move of short bets (short direction, drift removed)",
+    "value": 0.0053577033431770355,
+    "statistic": {
+      "name": "t with same-day cases clustered",
+      "value": 0.8703828110264178
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger-|forecast| half minus smaller half",
+    "value": 0.01360411668423453,
+    "passed": true
+  },
+  "counts": {
+    "cases": 394,
+    "independent cases (days)": 280
+  },
+  "decided_by": "The t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.870 (below 1), 280 cases (30 needed).",
+  "reading": "Swing lows are bars whose low is at or below the 2 lows on each side, counted from the window's own bars (confirmed 2 bars later, last 90 bars), the level and nearness checked only on active bars with a full 90-bar history in the window (elsewhere only the 5-day fall and the short side); a case is the first short bet (forecast magnitude rising at least 2 points from its lowest since the last bet) in each 5-bar grid cell of a window, all such bets kept whatever their regime, the clustered t uses per-day summed deviations with a G/(G-1) correction, the supporting split puts cases above the median absolute forecast in the larger half, and the plan's 'fewer than 30 days' is treated as the minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 1089,
+    "in_regime": 1089,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.870 (below 1), 280 cases (30 needed)",
+    "t_in_idea_direction": 0.8703828110264178,
+    "cases": 280
+  }
+}
