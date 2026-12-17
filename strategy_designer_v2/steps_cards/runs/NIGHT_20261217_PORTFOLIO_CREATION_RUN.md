@@ -338,3 +338,40 @@ recommended for its principle, at no cost); O6d K-split below in one direction.
 **Step back.** Every past verdict on these rules rested on one order and inputs read on the whole record; across
 orders and in both directions only two facts stand: rule 5 beats equal weights; the pool should perhaps not require
 "pays alone". Next, the pool order-free (no order to draw), and a third split that removes the regime confound.
+
+## Iteration 7 (00:29 UTC): the pool, order-free, on four splits
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 6: the wider pool beat "pays alone" over random orders in both directions. An order is a
+draw; to call it a finding it must hold where no order is drawn, and not be a fit to the halves' regimes (2016-2021
+rising, 2022-2026 falling: iteration 5 showed how a rule can win one way by tilting to the period).
+**Hypothesis (business reason).** A real strategy (step 5 confirmed on the portfolio coins), not shown to lose where
+it is placed, adds to the portfolio even if it does not pay alone, because the portfolio's return at its accepted
+fall depends on covering more market states with an edge, not on each member being a portfolio by itself (topic 74's
+"a hedge is refused by design").
+**Test (fixed before the numbers).** Pool P (paying) against pool Wd (paying + confirmed), with three order-free
+structures: N4 (every admitted book, rule 5), K-split and K-medoid (complete-linkage bets); on four splits: inputs on
+1-18 judged on 19-32; on 19-32 judged on 1-18; on the odd windows judged on the even; on the even judged on the odd
+(alternating windows of about four months: each side holds rising and falling years, so a tilt to one regime cannot
+win both ways).
+**Expected outcomes:** O7a Wd above P for most structures on all four splits (windows above half): the wider pool is
+the rule; O7b Wd above P on the halves but not on the alternating splits: a regime effect; O7c no consistent sign: the
+pool's effect is noise.
+**Numbers** (`iter7_pool.py`, `iter7_output.txt`; yearly at a 20 % fall on the windows judged, pool P / pool Wd;
+windows won by Wd):
+| Split | Admitted P / Wd | N4 | K-split | K-medoid |
+|---|---|---|---|---|
+| 1-18 → 19-32 | 118 / 207 | +23.3 / +12.6 %; Wd 4 of 14 | +23.2 / +17.7 %; 4 of 14 | +23.0 / +22.8 %; 9 of 14 |
+| 19-32 → 1-18 | 110 / 178 | +74.0 / +77.6 %; 11 of 18 | +67.0 / +77.3 %; 14 of 18 | +73.2 / +68.3 %; 8 of 18 |
+| odd → even | 112 / 199 | +33.9 / +31.1 %; 7 of 16 | +34.3 / +31.7 %; 7 of 16 | +32.5 / +32.4 %; 8 of 16 |
+| even → odd | 112 / 178 | +56.4 / +47.5 %; 6 of 16 | +82.0 / +51.6 %; 0 of 16 | +85.5 / +59.7 %; 2 of 16 |
+**Reading: O7c leaning to P — the wider pool does not carry; "pays alone" does.** Order-free, P is at or above Wd in 9
+of 12 comparisons, and in all six on the alternating splits, where no regime tilt can win both ways. Iteration 6's
+reading (W above T over random orders) came from rule 4's greedy pass drawing among 207 books, not from the pool:
+**not a finding**, and no note was sent. 2026-12-16's "pays alone carries value" stands, now on four splits.
+Its business reason, as measured: step 6's verdict is evidence of earning drawn from more data than the box t on half
+the portfolio coins (the book's own research run). **Caveat:** that verdict is read on the whole research run, which
+overlaps the windows judged; this is the one input of the test that is not split (as in every test since 2026-12-04).
+**Step back.** Today's rules so far: rule 5 (both directions), pays alone (four splits), the box exclusion (one
+direction, no cost the other) carry. Rule 4 and its order were indistinguishable from the order-free structures on
+the halves. Next: the structure question ("one bet") and the risk weightings on the alternating splits too, paired
+over the orders: then each of today's rules has its two-way, four-split justification, or its replacement.
