@@ -51,6 +51,24 @@ worst fall at the factors (`../../common/sizing.md`) is `helper/sizing.py`'s `fa
 full position (strategies in a wider regime, such as "agitated", overlap with a narrower one, such as "falling
 agitated").
 
+**The rules, by version** (2026-12-18, night of 2026-12-18 session A; the operator, 2026-12-17: ""keep the largest set
+of really different bets" ok if we define properly and cleany the terms "set" and "bets"", "Ok for change"). The rules
+are named sets (`helper/update.py`, `RULE_SETS` and `PARTS`); **"today" is the set in force** (the table above): step 10
+builds by it, and it rebuilds v24 exactly. **"distinct_bets"** changes three parts, each switchable on its own
+(`combine.choose`'s `parts`), each with its business reason; the words are `../../common/distinct_bets.md`'s:
+| Part | Today | distinct_bets | Business reason |
+|---|---|---|---|
+| 2 admit | paying on its own run (step 6's five checks) | paying, **or step 5 confirmed with step 6 failed on its Calmar alone** (`combine.calmar_only`) | step 6's Calmar is a strategy's return over **its own** worst fall: a property of the strategy run alone as a whole portfolio. In a portfolio of distinct bets a member's own fall is diluted; what the portfolio needs from a member is an edge (step 5 real; step 6's Sharpe, its margin over holding, its stability without one window). The other checks stay |
+| 4 unrelated | brief order: the first found of a bet enters | **the largest set of distinct bets**; among the largest, the one whose strategies move together least (`combine.largest_set`, an exact integer program) | as many really different sources of return as possible, each once; the same answer whatever order the strategies were found in (the operator's objection to the timeline, topic 74). Rule 4's test of "the same bet" is unchanged (0.6 on 365 days of the shared boxes); under this rule the bar must not be loosened (at 0.7 near-copies fill the set) |
+| 5 weights | 1 ÷ the strategies in its most crowded box | **equal risk contribution** (`combine.erc_weights`): each held strategy carries the same share of the portfolio's variance, on the records known | once the admission cannot see the years judged, the members' returns cannot be estimated; their risks can (they carry from one period to the next); each distinct bet then takes the same share of the risk, and a member that diversifies the others gets more money. No return is read |
+**Why the three go together** (session 1, iterations 26, 29, 39): each part alone is at today's level or below; the
+admission brings real bets that today's rules refuse, the largest set lets them in as **new** bets rather than as older
+versions of bets already held, and equal risk keeps the many bets from being run by the few that move most.
+A version built by another set than the one in force is asked by name (`update.py --rules distinct_bets --name NAME`),
+under a name that does not start with "v" and a number, so it cannot be taken for the next version of the set in
+force; its `portfolio.json` says `rule_set`. Its judge: `../portfolio_rule_judge/card.md` (walk-forward, step 6 read
+only on the past).
+
 **Parked** (topic 53, option D): moving the money each day to the strategies that hold a position that day (more
 capital used, weights changing every day).
 

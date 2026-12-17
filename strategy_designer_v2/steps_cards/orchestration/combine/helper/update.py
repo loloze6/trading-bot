@@ -51,6 +51,19 @@ RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a
          "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
 # The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
 RULES_BEFORE = {**RULES, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
+# The rules by version (the card, "The rules, by version"; 2026-12-18, the operator 2026-12-17: "Ok for change"): each
+# set names its text (written in each version's portfolio.json) and its parts (combine.choose). "today" is the set in
+# force: `update()` builds by it. Another set builds a version only when asked by name (--rules), under a name that
+# cannot be taken for a version of the set in force (it does not start with "v" and a number).
+RULE_SETS = {
+    "today": RULES,
+    "distinct_bets": {"1 place": RULES["1 place"],
+                      "2 admit": f"paying on its own run, or step 5 confirmed with step 6 failed on its Calmar alone; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
+                      "3 one per family": "dropped",
+                      "4 unrelated": f"the largest set of distinct bets (common/distinct_bets.md): no two the same bet (correlation at or above {cb.RELATED} on at least {cb.MIN_DAYS} days of the boxes they share); among the largest, the one whose strategies move together least",
+                      "5 weights": "equal risk contribution: each held strategy the same share of the portfolio's variance, on the records known"}}
+PARTS = {"today": cb.PARTS_TODAY, "distinct_bets": {"admit": "paying_or_calmar_only", "choose": "largest", "weights": "erc"}}
+OWN_NAME = re.compile(r"^v\d")                    # the names of the set in force's versions
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
 AT_FALL = "at_worst_fall_20pct"
 
@@ -74,9 +87,11 @@ def record_sha256(r):
     return h.hexdigest()
 
 
-def candidates(books):
-    """Step 10's list: the paying books with a common record, by key."""
-    return sorted(r["key"] for r in books if r.get("kind") == "paying" and has_common_record(r))
+def candidates(books, parts=None):
+    """Step 10's list: the paying books with a common record, by key; with the admission "paying_or_calmar_only", also
+    the confirmed books whose step 6 failed on the Calmar alone (combine.calmar_only)."""
+    wide = (parts or {}).get("admit") == "paying_or_calmar_only"
+    return sorted(r["key"] for r in books if (r.get("kind") == "paying" or (wide and cb.calmar_only(r))) and has_common_record(r))
 
 
 def versions():
@@ -210,25 +225,34 @@ def write_index_line(name, line):
     cb.write_atomic(idx, "\n".join(lines) + "\n")
 
 
-def select(keys, rows, data=bx.DATA, c=None):
+def alone_on(rows, records=COMMON):
+    """Each book's daily return on its own, on a record (rule 6 on it alone): what equal risk contribution reads."""
+    return lambda keys: pd.concat({k: cb.portfolio({k: 1.0}, rows, records)[0] for k in keys}, axis=1)
+
+
+def select(keys, rows, data=bx.DATA, c=None, parts=None):
     """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
-    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
+    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more.
+    `parts`: the rules' parts (PARTS; default today's)."""
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
         return c, {}, {}, {}, [f"not admitted (no record on this machine): {k}" for k in keys]
-    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data)))
+    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data), parts=parts,
+                          alone=alone_on(rows)))
 
 
-def build(name, keys, rows, data=bx.DATA, sha256=None, why=None):
+def build(name, keys, rows, data=bx.DATA, sha256=None, why=None, rule_set="today"):
     """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line.
-    `sha256`: each candidate's record_sha256; `why`: what changed since the last version."""
-    c, weights, boxes, crowd, log = select(keys, rows, data)
+    `sha256`: each candidate's record_sha256; `why`: what changed since the last version; `rule_set`: a name of
+    RULE_SETS (default the set in force)."""
+    rules = RULES if rule_set == "today" else RULE_SETS[rule_set]            # the set in force: RULES, read at the call
+    c, weights, boxes, crowd, log = select(keys, rows, data, parts=PARTS[rule_set])
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys), "rules": RULES,
+        "records": "common", "candidates": list(keys), "rules": rules, **({} if rule_set == "today" else {"rule_set": rule_set}),
         "records_sha256": sha256 if sha256 is not None else {k: record_sha256(rows[k]) for k in keys}, "built_because": why or [],
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
@@ -293,7 +317,20 @@ def measure_again(name, data=None):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--measure-again", nargs="+", metavar="VERSION", default=[])
+    a.add_argument("--rules", choices=sorted(RULE_SETS), help="build one version by this rule set, on its candidates")
+    a.add_argument("--name", help="with --rules: the version's name (not 'v' and a number: those are the set in force's)")
     args = a.parse_args()
+    if args.rules:
+        if not args.name or OWN_NAME.match(args.name):
+            sys.exit("update: --rules needs --name, not starting with 'v' and a number (the set in force's versions)")
+        books = json.loads((cb.REG / "books.json").read_text())
+        rows = {r["key"]: r for r in books}
+        keys = candidates(books, PARTS[args.rules])
+        weights, m = build(args.name, keys, rows, rule_set=args.rules, why=[f"asked by name: the rules {args.rules!r}"])
+        v = m["portfolio_coins"]["this version"]
+        print(f"update: {args.name} built by the rules {args.rules!r}: {len(keys)} candidates, {len(weights)} books; "
+              f"Sharpe {v['sharpe'] if v else '-'}; at a 20 % worst fall {v[AT_FALL] if v else '-'}")
+        return
     for v in args.measure_again:
         m = measure_again(v)
         pc = m["portfolio_coins"]
