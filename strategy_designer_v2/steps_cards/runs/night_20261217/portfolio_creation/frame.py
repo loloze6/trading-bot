@@ -139,6 +139,11 @@ def related(a, b, regimes, windows=W_ALL):
     return bool(n >= cb.MIN_DAYS and c >= cb.RELATED)
 
 
+def clear():
+    """Forget the per-window caches (boxes, series, pairs): a walk-forward step reads a new set of windows each time."""
+    _rb.clear(); _ser.clear(); _pair.clear()
+
+
 def step5(k):
     return cb.common_step5(ROWS[k])
 

@@ -590,3 +590,38 @@ least connected first is the right side of it.
 parts measured only on the splits: "pays alone" and the box exclusion; and rule 4's provisional bar (0.6, "to be
 confirmed": topic of the card) has never been read out of sample. Next: those three, walk-forward, with the
 minimum-degree order (no order to draw).
+
+## Iteration 13 (01:01 UTC): pays alone, the box exclusion and rule 4's bar, walk-forward
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Three parts of the rule set have no live-like reading: "pays alone" and the box exclusion (four splits
+only), rule 4's bar 0.6 (provisional since 2026-12-01, "to be confirmed"; 0.5 the fallback). With the minimum-degree
+order there is no order to draw: one path each.
+**Hypotheses.** "Pays alone" carries walk-forward (as on the four splits: evidence of earning); the box exclusion
+costs nothing; rule 4's bar: I do not know (0.6 was read in sample on the whole period; 0.5 gave fewer weak windows).
+**Variants (fixed before):** MD (rule 2, rule 4 at 0.6 in minimum-degree order, rule 5); MD-W (pool paying +
+confirmed); MD-NB (no box exclusion); MD-0.5 and MD-0.7 (rule 4's bar).
+**Expected outcomes:** O13a MD above MD-W and MD-NB at or about it: today's rule 2 confirmed live-like; O13b MD-W
+above: "pays alone" to be reopened; for the bar: whichever is best is reported, not chosen (a number read on results,
+the card's rule), and the bar stays the operator's decision.
+**Numbers** (`iter13_wf_parts.py`, `iter13_output.txt`; one path each (no order); yearly at a 20 % fall; windows won
+against MD; first run killed for lack of memory (the per-window caches grew), rerun with the caches cleared per step):
+| Variant | Held / admitted (mean) | 9-32, one scale | Sharpe 9-32 | won vs MD 9-32 | 9-18 | 19-32 |
+|---|---|---|---|---|---|---|
+| MD (rule 2, rule 4 at 0.6 minimum-degree, rule 5) | 23.8 / 115.7 | +52.1 % | 1.67 | | +135.8 % | +24.2 % |
+| **MD-W: wider pool (paying + confirmed)** | 36.8 / 204.2 | **+62.0 %** | 1.79 | **16 of 24** | +143.4 % (7 of 10) | +30.2 % (9 of 14) |
+| MD-NB: no box exclusion | 24.5 / 118.0 | +47.4 % | 1.63 | 8 of 24 | +98.1 % (2 of 10) | +22.4 % (5 of 14) |
+| **MD-0.5: rule 4's bar 0.5** | 20.7 / 115.7 | **+62.4 %** | 1.74 | **18 of 24** | +132.5 % (5 of 10) | +27.3 % (10 of 14) |
+| MD-0.7 | 32.9 / 115.7 | +47.3 % | 1.65 | 8 of 24 | +117.8 % (2 of 10) | +23.6 % (6 of 14) |
+**Reading (provisional until the robustness check).**
+- **The box exclusion carries walk-forward** (without it -4.7 points, 8 of 24): justified.
+- **Rule 4's bar: 0.5 above 0.6, 0.7 below** (a monotone picture: the stricter the bar for "the same bet", the fewer
+  and more distinct the held strategies, the higher the return at the accepted fall: 0.5 +62.4 %, 0.6 +52.1 %, 0.7
+  +47.3 %). The card fixed 0.5 before any portfolio was built; 0.6 was read in sample and is provisional with the
+  condition "if it does not hold [out of sample], 0.5 stays". This is the first out-of-sample reading of that
+  condition, and it says 0.5.
+- **The wider pool is above walk-forward** (+9.9 points, 16 of 24 windows, both sub-periods), against iteration 7
+  (order-free structures on the splits: P at or above Wd in 9 of 12). The two disagree; the structure differs
+  (iteration 7 had no independent set). Not a finding until the four splits agree.
+**Step back.** Two candidates, each with a reason written before the numbers: the bar 0.5 (the card's own fallback)
+and the wider pool (topic 74's objection to "pays alone"). Picking the best of five variants on one walk-forward path
+would be a choice read on results; the robustness test is the four splits, where neither was chosen. Next.
