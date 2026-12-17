@@ -15,7 +15,9 @@ what it is?**
 - **A relative-value idea is tested as a bet on the coin.** The bot trades one coin; the market's own move stays in the
   coin's returns. The trial "a coin ahead of the market keeps its lead" (`market_trial_run`) was tested as "the coin
   rises when it led": step 5's slope was measured on the coin's return, not on its return against the market (t 1.20,
-  3,419 cases). An idea right about the lead and wrong about the market's direction is judged wrong.
+  3,419 cases). An idea right about the lead and wrong about the market's direction is judged wrong. Measured on the
+  trial's own records (144 coin-windows, 16,804 bars with a forecast; indicative: no clustering): the forecast's
+  correlation with the coin's next 5 days is +0.024; with the coin's next 5 days minus the market's, +0.040.
 - **Another single coin's own bars are not readable** (BTC's trend for an altcoin, `idea_category.md`'s example of
   "macro and other markets"): the layer gives the market as a whole only.
 - **Step 1 and the idea definition still refuse** a theory about coins compared with each other (`01_brief/helper/
