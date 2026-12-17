@@ -1,0 +1,128 @@
+## grid by regime
+                  count    mean       t
+reg                                    
+choppy_agitated     113  0.0132  0.8853
+choppy_calm         177 -0.0090 -1.1657
+choppy_unknown      188 -0.0219 -2.2095
+falling_agitated    116  0.0138  1.5428
+falling_calm        291 -0.0143 -2.1131
+falling_unknown     165  0.0078  0.8168
+rising_agitated     325  0.0117  0.7863
+rising_calm         191  0.0065  0.5624
+rising_unknown      308  0.0034  0.2286
+unknown_unknown       5 -0.1157 -2.2134
+
+## signal cases by regime
+                  count    mean       t
+reg                                    
+choppy_agitated       2 -0.0536     NaN
+choppy_calm           8 -0.0350 -5.6708
+choppy_unknown        4  0.0148  0.3198
+falling_agitated      2  0.0931     NaN
+falling_calm          6  0.0113  0.1886
+falling_unknown       2  0.0175     NaN
+rising_agitated       3 -0.0129 -0.3319
+rising_calm           5  0.0422  1.8143
+rising_unknown        8 -0.0397 -1.6464
+
+## regime x past5 quintile t
+p5q                0.0   1.0   2.0   3.0   4.0
+reg                                           
+choppy_agitated   0.17  0.35  0.73  0.40  0.51
+choppy_calm      -0.04 -0.95 -2.29 -0.41 -0.17
+choppy_unknown    0.34 -1.08  0.27 -3.96 -2.56
+falling_agitated  0.88 -0.13  0.76  0.90  1.09
+falling_calm     -2.40 -1.78 -0.04 -1.00 -0.19
+falling_unknown  -0.02 -0.94 -0.46  1.62  0.25
+rising_agitated  -2.85 -1.10  1.17  1.46  0.52
+rising_calm       0.20  1.78 -1.99 -0.72  1.15
+rising_unknown   -1.50 -1.81  0.51  1.25  0.51
+
+## regime x past5 quintile mean
+p5q                  0.0     1.0     2.0     3.0     4.0
+reg                                                     
+choppy_agitated   0.0066  0.0063  0.0299  0.0177  0.0140
+choppy_calm      -0.0009 -0.0125 -0.0326 -0.0072 -0.0035
+choppy_unknown    0.0102 -0.0183  0.0058 -0.0645 -0.0600
+falling_agitated  0.0240 -0.0021  0.0115  0.0198  0.0209
+falling_calm     -0.0403 -0.0261 -0.0003 -0.0102 -0.0042
+falling_unknown  -0.0004 -0.0187 -0.0084  0.0329  0.0059
+rising_agitated  -0.0478 -0.0182  0.0240  0.0366  0.0329
+rising_calm       0.0048  0.0236 -0.0315 -0.0141  0.0474
+rising_unknown   -0.0308 -0.0269  0.0314  0.0248  0.0159
+
+## weekday
+    count    mean       t
+wd                       
+0     272  0.0172  1.9676
+1     267  0.0135  0.8761
+2     278 -0.0219 -2.9202
+3     258 -0.0180 -2.1896
+4     268  0.0159  1.8358
+5     275 -0.0214 -2.5860
+6     261  0.0156  0.8581
+
+## breaks by kind x touches
+         count    mean       t
+kind kb                       
+down 1     383 -0.0034 -0.5602
+     2     154  0.0028  0.2770
+     3      49  0.0028  0.1861
+     4+     45 -0.0163 -1.3313
+up   1     409  0.0155  1.3268
+     2     135  0.0103  1.1151
+     3      59  0.0270  0.9812
+     4+     32 -0.0013 -0.0365
+
+## down breaks by regime
+                  count    mean       t
+reg                                    
+choppy_agitated      49  0.0343  2.2854
+choppy_calm          44  0.0178  1.5094
+choppy_unknown       72 -0.0103 -0.5829
+falling_agitated     32  0.0015  0.0740
+falling_calm        126 -0.0274 -3.6112
+falling_unknown      76  0.0190  1.3844
+rising_agitated      87 -0.0108 -0.7326
+rising_calm          44 -0.0074 -0.5586
+rising_unknown      101  0.0005  0.0367
+
+## up breaks by regime
+                  count    mean       t
+reg                                    
+choppy_agitated      36  0.0173  0.4950
+choppy_calm          54 -0.0198 -1.6985
+choppy_unknown       45 -0.0034 -0.1924
+falling_agitated     49  0.0300  2.0719
+falling_calm         71 -0.0267 -2.7590
+falling_unknown      53  0.0354  2.2066
+rising_agitated     127  0.0409  1.2773
+rising_calm          91  0.0048  0.2996
+rising_unknown      109  0.0258  1.2274
+
+## down breaks regime x touches>=3 t
+m                 False  True 
+reg                           
+choppy_agitated    2.17   0.78
+choppy_calm        1.37   0.70
+choppy_unknown    -0.49    NaN
+falling_agitated   0.27    NaN
+falling_calm      -3.56  -1.11
+falling_unknown    1.95  -0.66
+rising_agitated   -0.94    NaN
+rising_calm       -0.65   0.29
+rising_unknown     0.00   0.10
+
+## down breaks regime x touches>=3 mean
+                    mean         count      
+m                  False   True  False True 
+reg                                         
+choppy_agitated   0.0383  0.0142    41     8
+choppy_calm       0.0209  0.0083    33    11
+choppy_unknown   -0.0089 -0.0578    70     2
+falling_agitated  0.0054 -0.1211    31     1
+falling_calm     -0.0310 -0.0173    93    33
+falling_unknown   0.0295 -0.0204    60    16
+rising_agitated  -0.0140  0.1216    85     2
+rising_calm      -0.0100  0.0059    37     7
+rising_unknown    0.0000  0.0034    87    14
