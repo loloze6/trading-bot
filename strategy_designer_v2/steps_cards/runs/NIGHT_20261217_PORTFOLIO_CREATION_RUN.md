@@ -945,3 +945,29 @@ now matter more than under brief order (where 0.5 and 0.6 could not be told apar
 **Hypothesis.** C2's gain over today's rules does not depend on the bar: at 0.5 and at 0.7 it stays above today's
 (+50.2 %) walk-forward at one scale, in most windows. **Expected:** O23a both above: the bar stays the operator's
 provisional 0.6 and C2 does not need it settled; O23b one below: the bar must be settled before C2.
+
+**Numbers** (`iter23_c2_bar.py`, `iter23_output.txt`; walk-forward, one scale):
+| C2 with rule 4's bar | held, mean | 9-32 | won vs today (luck) | 9-18 | 19-32 | Sharpe 9-32 |
+|---|---|---|---|---|---|---|
+| 0.5 | 28.9 | +63.9 % | 18 of 24 (1.1 %) | +167.6 % (8 of 10) | +27.6 % (10 of 14) | 1.78 |
+| 0.6 (iteration 20) | 37.2 | +65.9 % | 18 of 24 (1.1 %) | +143.6 % | +30.4 % (10 of 14) | 1.78 |
+| 0.7 | 52.4 | +48.6 % | 13 of 24 (42 %) | +104.0 % (2 of 10) | +23.9 % (8 of 14) | 1.61 |
+| today's rules (0.6, brief order) | 20.6 | +50.2 % | | +143.1 % | +22.6 % | 1.68 |
+**Reading: O23b, in one direction.** C2 holds at 0.5 and 0.6 and loses its gain at 0.7: with a looser bar, pairs
+correlated 0.6 to 0.7 count as distinct bets, the "largest set of distinct bets" fills with near-copies (52 held), and
+the gain disappears. **The bar can stay at the provisional 0.6 (or the card's 0.5), but must not be loosened under C2.**
+That is a direct confirmation of the mechanism: the gain is in holding many bets **that are really distinct**.
+
+## Iteration 24 (02:46 UTC): C3, the migration in its exact form
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** The best-measured form is the migration (iteration 21), built with the minimum-degree heuristic; C2
+showed the exact statement (the largest independent set) is the clean one. **C3** states the migration exactly: rule 4
+keeps the held strategies still admitted (if two became related, the largest unrelated subset of them), then adds the
+largest set of admitted strategies unrelated to those kept and to each other; rule 5. One sentence: **"keep what is
+held while it is admitted and distinct; add as many new distinct bets as possible"**.
+**Hypothesis.** C3 equals iteration 21's migration within noise walk-forward (+62.5 %, 19 of 24), churn near today's;
+on the four splits (today's set on the estimation windows as the held set, then the new bets added) it is at or above
+today's on at least 3 of 4.
+**Expected outcomes:** O24a both: C3 is the recommended form (it keeps today's strategies and adds distinct bets: the
+smallest change to the live portfolio that carries the gain); O24b splits below on 2 or more: C2 (order-free) stays
+the recommendation and C3 an option.
