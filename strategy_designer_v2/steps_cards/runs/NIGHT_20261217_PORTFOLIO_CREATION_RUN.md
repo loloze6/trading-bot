@@ -71,3 +71,51 @@ run (its own coins); step 5 on the common record says its signal is real; nothin
 where the portfolio will run it, on the coins it will trade**. A practitioner admits a strategy for its expected
 return, with evidence; "not shown to lose" is a bar for exclusion, not for admission. Next: the fair base (inputs on
 windows 1-18), then rule 2's bar measured that way.
+
+## Iteration 2 (00:50 UTC): the fair base, and rule 2's bar ("shown to earn" against "not shown to lose")
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 1: the rules' one wrong turn admitted a strategy with no evidence that it earns where it is
+placed. Word: *which strategies*.
+**Hypothesis (business reason).** A strategy earns its place by its expected return where the portfolio runs it: the
+portfolio's return is the sum of its members'; a member that does not earn adds only variance and, through rule 5,
+takes weight from the members of its boxes that do. So admission asks for **evidence of earning**, at the workflow's
+one level of evidence (|t| >= 2, step 5's), on the days the portfolio will run it: its days in a position inside its
+boxes, on the portfolio coins, read on windows 1-18. Exclusion stays as today (not shown to lose in any box).
+**Standard mechanism:** a one-sided test of the mean (t of the mean return of its in-box coin-days >= 2), the same
+reader as rule 2's box t (`boxes.t_of`).
+**Variants measured (fixed before the numbers):** E = today's rule 2 plus "shown to earn in its boxes" (pooled, t >=
+2); E-wide = the same on the wider pool (paying alone or not: does "shown to earn on the portfolio coins" replace
+"pays alone"?); S = rule 2 by the sign in every box (v16's form), read on 1-18, for reference.
+**Expected outcomes:**
+| # | Outcome | Meaning |
+|---|---|---|
+| O2a | E beats T18 on 19-32 at a 20 % fall and in most windows (luck <= 5 %) | evidence of earning is the admission bar |
+| O2b | E about T18 (windows about half) | the bar changes little: few books differ |
+| O2c | E below T18 | too strict: it drops members that earn little alone and protect the portfolio |
+| O2d | E-wide about E or above | "pays alone" was a proxy for "earns on the coins and boxes where it runs" |
+My expectation: O2a or O2b (I do not know which); O2d unsure.
+**Numbers** (`iter2_admission.py`, `iter2_output.txt`; yearly at a 20 % fall whole / 1-18 / 19-32; windows of 19-32
+beaten against T18):
+| Portfolio | Books | At a 20 % fall | Sharpe whole / 19-32 | Beats T18 on 19-32 (luck) |
+|---|---|---|---|---|
+| T_all: today's rules, inputs on all windows (= v24; it saw 2022-2026) | 18 | +54.8 / +101.6 / +26.8 % | 1.94 / 1.23 | 10 of 14 (9 %) |
+| **T18: today's rules, inputs on 1-18 (the fair base)** | 19 | **+45.2 / +87.5 / +21.0 %** | 1.80 / 1.03 | |
+| E: T18 + shown to earn in its boxes (t >= 2) | 16 | +44.6 / +83.8 / +20.2 % | 1.80 / 1.00 | 6 of 14 (79 %) |
+| E-wide: E on paying + confirmed | 23 | +45.1 / +88.1 / +20.3 % | 1.97 / 1.11 | 6 of 14 (79 %) |
+| S: T18 + every box's sign above 0 (v16's form) | 15 | +52.8 / +80.4 / +25.5 % | 1.75 / 1.05 | 9 of 14 (21 %) |
+T18 differs from v24 by three books: 005-02.d2 and 036-01.g1.b1 in (their boxes did not yet show a loss on 1-18),
+067-02.b1.b1.d3 out. E drops 028-04 (pooled t 1.14) but also 026-04 (a short, 1.76), 103-02.g1.d1.b1 (1.13) and one
+011-01.
+**Reading.** **O2b/O2c: the evidence bar does not help** (-0.8 points on 2022-2026, 6 of 14 windows). It removes
+028-04, and with it a short and 103-02, which earned on 2022-2026 (2026-12-04's finding). **O2d holds:** asking
+"shown to earn on the portfolio coins, in its boxes" in place of "pays alone" gives the same result (+20.3 % against
++20.2 %) with other books: the value of "pays alone" is that of evidence of earning, not of step 6 itself. The sign rule
+(S) is the only one above the base (+4.5 points, 9 of 14, luck 21 %: within noise), and it drops both shorts (074-01,
+026-04).
+Two facts for the rest of the night: (1) **the fair base is 5.8 points below v24 on 2022-2026**: reading the rules'
+inputs only on 2016-2021 costs that much (the boxes' t and correlations seen through 2026 helped v24); every variant
+is compared with T18, never with v24's figures. (2) **Differences of +-5 points and 6 to 9 windows of 14 are noise**
+here: a rule must do clearly better than that to be called better.
+**Step back.** Admission by a strategy's own evidence moves the result within noise, whichever bar. What remains
+unmeasured: *which one* of a related set enters (the timeline), *how "one bet" is defined* (rule 4's order against a
+standard clustering), and *the weights*. Next: the timeline and "one bet".
