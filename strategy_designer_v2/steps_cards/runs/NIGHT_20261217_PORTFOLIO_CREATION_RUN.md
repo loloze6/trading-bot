@@ -1205,6 +1205,21 @@ per bet against none), the box exclusion. **Hypotheses:** C3 stays above today's
 below; no box exclusion stays below. **Expected:** O35a all three as before: the table of today's rules holds in the
 honest frame; O35b one flips: named.
 
+**Numbers** (`iter35_honest_rest.py`, `iter35_output.txt`; honest frame, 197 books; walk-forward, one scale):
+| | held | 9-32 | Sharpe | won vs today (luck) | 9-18 | 19-32 |
+|---|---|---|---|---|---|---|
+| today's rules | 19.2 | +41.4 % | 1.56 | | +103.2 % | +22.6 % |
+| C2 | 26.4 | +48.4 % | 1.85 | 15 of 24 (15 %) | +140.4 % | +29.2 % |
+| no rule 4 (paying_k, every admitted, rule 5) | 66.9 | +24.0 % | 1.33 | 9 of 24 | +124.2 % | +13.4 % |
+| **C3 (incumbency from today's set, exact)** | 24.9 | **+27.7 %** | 1.67 | 8 of 24 | +111.7 % | +20.2 % |
+| C2 without the box exclusion | 26.8 | +47.0 % | 1.84 | 16 of 24 (7.6 %) | +159.6 % | +28.9 % |
+**Reading: O35b, one flip.** Rule 4's purpose carries strongly in the honest frame (no rule 4: -17.4 points). The box
+exclusion carries little (-1.4 points on C2). **Incumbency fails in the honest frame:** C3 is 13.7 points below
+today's and 20.7 below C2. Keeping what is held locks in sets chosen on few years (from window 8) while the verdicts
+read on the past keep changing; with the lookahead every admitted book was a known winner, so keeping them cost
+nothing. **C3 (and iteration 21's heuristic form) is withdrawn as an option;** C2's churn (about one strategy in seven
+per version) is the price of its gain.
+
 ---
 # Summary (03:50 UTC)
 
@@ -1239,7 +1254,6 @@ honest frame; O35b one flips: named.
 | 2 | **Admit:** step 5 confirmed (own run and common record); step 6 profitable enough on its own run **on every check except the Calmar** (Sharpe above 0, above holding, above 0 with any window left out, at least 0.01 trades a day); not shown to lose in any of its boxes (t above -2) | a member must have an edge where it trades; its **own** worst fall is a property of the strategy run alone, diluted in a portfolio of distinct bets | the workflow's checks, one removed | none new |
 | 4 | **One place per bet:** the held strategies are **the largest set of admitted strategies no two of which are related** (rule 4's test unchanged: correlation 0.6 or more on 365 or more days of the boxes they share); among sets of that size, the one whose members are least correlated with the strategies they are related to | as many distinct bets as possible, each once; the same answer whatever the order the strategies were found in | the maximum independent set of a graph, solved exactly by integer programming (`mis.py`, under a second) | 0.6 (stays; 0.7 breaks it) |
 | 5 | Weights: unchanged (1 / the strategies of its most crowded box) | a box never holds more than one full strategy | | |
-| option | **Incumbency (C3):** keep the held strategies while admitted and unrelated to each other; add the largest set of new distinct bets | replacing a held strategy by another version of the same bet gains nothing and costs operations and its live record | the same program with the held strategies fixed | |
 | option | **ERC weights on C2's set** (second proposal, item 5 above) | once the admission cannot see the years judged, returns cannot be estimated: each distinct bet takes the same share of the risk | equal risk contribution on the covariance of the members' daily returns, read on the years before | |
 
 ## Its proof
@@ -1273,8 +1287,9 @@ accepted fall (0.46 against 0.38 per coin-day). On today's own set ERC only ties
   the sign is the same in every walk-forward and on 3 of 4 splits.
 - **More strategies live:** about 26 to 37 against 18-21; built today (with the lookahead) C2 would hold 32, 11 of v24's
   18 among them (`iter16_c1_today_books.csv`).
-- **Churn:** order-free, about one strategy in seven changes per version (twice today's); incumbency (C3) brings it to
-  today's level at no loss walk-forward (its one-step migration is weaker on the splits).
+- **Churn:** order-free, about one strategy in seven changes per version (twice today's). Incumbency (C3) brought it
+  to today's level with the lookahead but **falls below today's rules in the honest frame** (+27.7 %, iteration 35):
+  withdrawn; the churn is the price of the gain.
 - **The bar must not be loosened** (0.7 loses the gain).
 
 ## What is untested
@@ -1291,9 +1306,9 @@ accepted fall (0.46 against 0.38 per coin-day). On today's own set ERC only ties
 | Rule | Carries? | Test | Its reason, as the numbers show it |
 |---|---|---|---|
 | 1 place by box | yes, through rules 4 and 5 | a plain correlation without boxes loses C2's gain | two strategies compete only where both trade |
-| 2 not shown to lose in a box | yes | without it -4.7 points walk-forward | |
+| 2 not shown to lose in a box | a little | without it -4.7 points (lookahead), -1.4 on C2 (honest) | |
 | 2 pays alone | yes under brief order; **its Calmar check costs under C2's rule 4** | iterations 7, 15, 26, 29 | |
-| 4 one strategy per bet | yes | no rule 4 at the 5th percentile walk-forward | a bet in many versions takes many places |
+| 4 one strategy per bet | yes | no rule 4 at the 5th percentile walk-forward (lookahead); +24.0 % against +41.4 % (honest) | a bet in many versions takes many places |
 | 4 brief order | no reason; no measured cost in the lookahead frame; **lucky in the honest frame** (above the 90th percentile of its orders) | iterations 3, 10, 30 | replaced by the largest set |
 | 4 bar 0.6 | 0.5 and 0.6 cannot be told apart; 0.7 breaks C2 | iterations 14, 23 | |
 | 5 weights by crowding | beats equal weights everywhere; beat the risk weightings only with the lookahead; ties ERC on today's set and loses to it on C2's in the honest frame | iterations 5, 8, 11, 22, 30, 31, 34 | |
@@ -1322,11 +1337,11 @@ accepted fall (0.46 against 0.38 per coin-day). On today's own set ERC only ties
 | 18 | rule 4 in minimum-degree order (paying pool) | +26.0 % (75th) | +52.1 % (57th) | 36th-75th on splits | order-free, no cost |
 | 19 | rule 4 bar 0.5 / 0.7 | | 0.5 vs 0.6: 11 of 21 paired paths | | indistinguishable |
 | 20 | C1: A2's books + minimum-degree | +29.1 % (90th) | +62.0 % (18 of 24) | 3 of 4 splits above median | beats today's |
-| 21 | C1 with incumbency (from C1 / from today's set) | | +60.5 / +62.5 % | churn at today's level | the low-churn form |
+| 21 | C1 with incumbency (from C1 / from today's set) | | +60.5 / +62.5 % (lookahead) | churn at today's level | withdrawn with C3 (honest frame) |
 | 22 | **C2: A2's books + largest independent set** | **+30.3 % (lookahead); +20.9 % (honest)** | **+65.9 % (lookahead); +48.4 % (honest, above all of today's orders)** | honest splits: 3 of 4 above today's median | **recommended** |
 | 23 | C2 with ERC / IV / equal weights (lookahead) | | +59.3 / +50.5 / +48.2 % | | (see 31) |
 | 24 | C2 at bar 0.5 / 0.7 | | +63.9 / +48.6 % | | 0.7 breaks it |
-| 25 | C3: today's set kept, largest set of new bets added | +21.9 % | +64.7 % (18 of 24) | splits above on 2 of 4 | the low-churn option |
+| 25 | C3: today's set kept, largest set of new bets added | +21.9 % | +64.7 % (lookahead); **+27.7 % (honest)** | splits above on 2 of 4 | withdrawn (fails in the honest frame) |
 | 26 | C2 with a plain correlation (no boxes) | | +49.2 % | | the boxes carry |
 | 27 | largest independent set, paying pool alone | | +48.0 % (lookahead), +30.7 % (honest) | | not alone |
 | 28 | step 6 read only on the past (honest frame) | | today's +41.4 %, C2 +48.4 % (from +61.0 / +65.7 %) | | **the admission's lookahead: 17-20 points** |
@@ -1346,7 +1361,7 @@ accepted fall (0.46 against 0.38 per coin-day). On today's own set ERC only ties
    with the four splits as the robustness check (the halves at their own scale mis-ranked the risk weightings,
    iteration 11; the lookahead mis-ranked rule 5 against ERC, iteration 31).
 6. **Second proposal: ERC weights on C2's set** (item 5 of "The answer"; its risks named).
-7. **Optional: incumbency (C3)**, to keep churn at today's level.
+7. **Not incumbency (C3):** it kept churn low with the lookahead and fails without it (iteration 35).
 8. **Rule 4's bar:** keep 0.6 provisional (0.5 and 0.6 cannot be told apart); never above 0.6 under C2.
 9. **Topic 73 / A37:** answered (a variant better on 1-18 is not better after; under C2 a variant enters when it is a
    distinct bet). **Topic 74 / A38:** under C2, 6 of the premise-test strategies would enter (built today).
