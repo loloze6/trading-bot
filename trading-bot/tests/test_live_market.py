@@ -159,3 +159,43 @@ def test_a_pushed_row_is_attached_at_its_bar_and_a_bar_without_one_gets_nan():
     assert dm.push_feed_rows("market_return", pd.DataFrame({"timestamp": t[:2], "market_return": [9.0, 9.0]})) == 0
     with pytest.raises(RuntimeError):
         DataManager(["XUSD"], interval_seconds=86400, mode="backtest").push_feed_rows("market_return", None)
+
+
+# ---- 6. a late candle of the traded coin (review, 2026-12-17) -------------------------------------------------------
+def test_a_bar_whose_own_last_hour_is_late_gets_its_market_row_when_that_candle_comes():
+    """Paper mode, a 4h bar 08:00-12:00 of ETH whose 11:00 candle is still missing at 12:00: no market row for it then
+    (it would be frozen from a bar closed early); at 13:00, the candle in, the row of the complete bar."""
+    import datetime
+    from types import SimpleNamespace
+    import numpy as np
+    from live.portfolio_paper import PaperRun
+    from live.portfolio_run import _with_end, market_rows
+
+    ts = pd.date_range("2025-06-01", "2025-06-03 13:00", freq="h", inclusive="left")
+
+    def candles(seed):
+        c = 100 * np.exp(np.cumsum(np.random.default_rng(seed).normal(0, 0.01, len(ts))))
+        return _with_end(pd.DataFrame({"timestamp": ts, "open": c, "high": c, "low": c, "close": c, "volume": 1.0}), 3600)
+
+    btc, eth = candles(1), candles(2)
+    upto = lambda d, h: d[d["_end"] <= h].reset_index(drop=True)
+    late = upto(eth, pd.Timestamp("2025-06-03 12:00"))
+    late = late[late["timestamp"] != pd.Timestamp("2025-06-03 11:00")].reset_index(drop=True)
+    u = SimpleNamespace(coin="ETHUSD", rows=late, feeds=pd.DataFrame(columns=["timestamp"]),
+                        strategy=SimpleNamespace(interval=14400))
+    run = SimpleNamespace(instances=[u], extra_rows={"BTCUSD": upto(btc, pd.Timestamp("2025-06-03 12:00"))})
+    run._market = lambda *a: PaperRun._market(run, *a)
+    u.feeds = PaperRun._market(run, "ETHUSD", 14400, {"BTCUSD": run.extra_rows["BTCUSD"], "ETHUSD": late},
+                               pd.Timestamp("2025-06-02"), pd.Timestamp("2025-06-03 08:00"))
+    PaperRun._extend_market(run, pd.Timestamp("2025-06-03 12:00"))
+    assert u.feeds["timestamp"].iloc[-1] == pd.Timestamp("2025-06-03 04:00")   # bar 08:00 not given yet
+    u.rows = upto(eth, pd.Timestamp("2025-06-03 13:00"))                           # the 11:00 and 12:00 candles in
+    run.extra_rows["BTCUSD"] = upto(btc, pd.Timestamp("2025-06-03 13:00"))
+    PaperRun._extend_market(run, pd.Timestamp("2025-06-03 13:00"))
+    row = u.feeds[u.feeds["timestamp"] == pd.Timestamp("2025-06-03 08:00")]
+    full = market_rows("ETHUSD", 14400, {"BTCUSD": btc, "ETHUSD": eth}.get, pd.Timestamp("2025-06-02"),
+                       pd.Timestamp("2025-06-03 12:00"))
+    want = full[full["timestamp"] == pd.Timestamp("2025-06-03 08:00")]
+    assert len(row) == 1
+    assert row["market_return"].iloc[0] == want["market_return"].iloc[0]
+    assert row["coin_rank"].iloc[0] == want["coin_rank"].iloc[0]

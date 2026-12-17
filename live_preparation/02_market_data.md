@@ -46,8 +46,10 @@ Only when a strategy of the portfolio reads one of the market's columns (`market
    candles (`live/portfolio_run.py`, `market_rows`), and given to the strategy only for bars that have ended
    (`Fed.advance`), attached by its `DataManager` through the backtest's feed transform and causality guard
    (`push_feed_rows`).
-4. **A late coin:** a market coin whose last hour is still missing after the retry does not count in that hour's market
-   (`market_coins` one lower); the decision is not delayed. Its next candle measures its move since its last close.
+4. **A late candle:** a market coin whose last hour is still missing after the retry counts with its bar as known
+   then (closed at its last candle in: live cannot tell a late candle from an hour without a trade); the decision is
+   not delayed; the paper proof's replay, on every recorded candle, shows the difference. The traded coin's own late
+   candle: its bar's market row is computed when that candle comes, as the bar is then decided (review of 2026-12-17).
 A portfolio that reads no market column fetches and computes nothing more (tested).
 Proven (`tests/test_live_market.py`): the backtest mode's records equal the engine's (Test 2); a mock run and a paper
 run replay identically (the replay computes the market from the recorded candles); no market row is given before its

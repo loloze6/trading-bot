@@ -108,9 +108,10 @@ class PaperRun:
                     refusals.append(f"{s.name} on {c}: no candles from the exchange from {day.date()}")
                     continue
                 feeds = None
-                if reads[s.name]:
-                    feeds = self._market(c, s.interval, hourly, day, now)
-                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, _with_end(rows.copy(), 3600), feeds)
+                own = _with_end(rows.copy(), 3600)
+                if reads[s.name]:     # up to the end of the coin's own last candle, as in each cycle
+                    feeds = self._market(c, s.interval, hourly, day, min(now, own["_end"].iloc[-1]))
+                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, own, feeds)
                 self.instances.append(Fed(slot, self.cutoffs[s.name]))
         if refusals:
             raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
@@ -181,8 +182,11 @@ class PaperRun:
         self._summary(account, h)
 
     def _extend_market(self, h):
-        """Each market-reading instance's market rows, extended with the bars that have ended by `h`, computed on the
-        candles fetched so far (a market coin whose last hour is still missing does not count in that hour's row)."""
+        """Each market-reading instance's market rows, extended with the bars that have ended by `h` and by the end of
+        the instance's own last candle (a bar whose own last hour is still missing gets its row when that candle comes,
+        as the instance decides it then), computed on the candles fetched so far. A market coin whose candles are late
+        counts with its bar as known at `h` (closed at its last candle in), as an hour without a trade is read: live
+        cannot tell the two apart; the paper proof's replay, on every recorded candle, shows such a late candle."""
         readers = [u for u in self.instances if u.feeds is not None]
         if not readers:
             return
@@ -193,7 +197,7 @@ class PaperRun:
             iv = u.strategy.interval
             start = u.feeds["timestamp"].iloc[-1] + datetime.timedelta(seconds=iv) if len(u.feeds) else u.rows[
                 "timestamp"].iloc[0]
-            new = self._market(u.coin, iv, rows, start, h)
+            new = self._market(u.coin, iv, rows, start, min(h, u.rows["_end"].iloc[-1]))
             if len(u.feeds):
                 new = new[new["timestamp"] > u.feeds["timestamp"].iloc[-1]]
             if len(new):
