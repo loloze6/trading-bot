@@ -14,6 +14,25 @@ The coins with data in each fold (the same on daily and hourly bars):
 - Folds A and D only: AVAX, SOL, INJ, NEAR (NEAR in fold A: its last window only).
 - Fold D only: SUI, TAO, ONDO.
 
+## What a strategy can read, per information (2026-12-17; rendered into steps 1 and 2)
+**The steps' picture of the data is derived, never written in a prompt:** for each piece of information the table
+below says, in plain words, what a strategy can read and what still cannot be tested. Code (`target_box.py`,
+`data_text`) renders the rows of the information **provided** (next section: what a strategy is handed) into the
+data block of steps 1 and 2 (`{{DATA_PROVIDED}}`) and the rule of `idea_definition.md` (`{{DATA_RULE}}`): a provided
+row gives what a strategy reads; a row not provided gives what it cannot read; every row's last column gives what
+cannot be tested even when it is provided. Information that becomes provided (a new column handed, a new feed)
+reaches the steps with no other edit; a branch adds its row here.
+| Information | What a strategy can read, in plain words | What cannot be tested |
+|---|---|---|
+| price | each bar's open, high, low and close of the coin it trades | |
+| volume | each bar's traded volume of the coin | |
+| trades and the order book | how much of each bar's volume was bought against sold, on the coin | |
+| derivatives | the coin's perpetual future: its funding rate | |
+| on-chain | what the coin's own blockchain records | |
+| sentiment and news | the market's mood: a sentiment index, the news | |
+| macro and other markets | the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins | another single coin's own bars (one coin leading another, a spread between two coins) |
+| calendar | the time of each bar: its hour, weekday and date | |
+
 ## The information the data provides (2026-12-04; topic 61, the designer's amendment)
 **The information the workflow's data provides is the set of `idea_category.md` question 1 values that the bar files
 the backtest reads hold.** Derived by code from the files themselves, never a hand list (`target_box.py`,

@@ -151,48 +151,101 @@ def md_table(path, heading):
 
 def available_information(data=DATA):
     """The information the workflow's data provides to a strategy (common/data_available.md, "The information the data
-    provides"): the classed columns of the bar files a strategy reads.
+    provides"): what a strategy is HANDED (2026-12-17): the columns of a bar the engine gives a strategy
+    (handed_bar_columns) that hold a value in the Kraken bar files, and the feeds the bot builds for the workflow's
+    coins that hold a value (feed_columns), each classed by the card's table. A column the files hold but the engine
+    does not hand a strategy (number_of_trades, close_time...) is not provided.
     (the question 1 values, in the standard's order; the columns with values the table does not class)."""
     import pandas as pd
     import idea_category as IC
     classed = {r[0]: r[1] for r in md_table(HERE / "data_available.md", "## The information the data provides")}
-    files = sorted(Path(data).glob("kraken_*.csv"))
-    have, unclassed, assets = set(), set(), set()
-    for f in files:
+    handed = handed_bar_columns()
+    have, unclassed = set(), set()
+    for f in sorted(Path(data).glob("kraken_*.csv")):
         d = pd.read_csv(f)
-        assets.add(f.name.split("_")[1])
         for c in d.columns:
             if d[c].notna().any() and not (d[c] == 0).all():
-                (have.add(classed[c]) if c in classed else unclassed.add(c))
-    # "macro and other markets" is not added for holding several assets' files: information counts as provided only
-    # when a strategy can read it (2026-12-06, loop20261206_r01_run). Since 2026-12-17 a strategy reads the market's
-    # columns, which the bot builds from these files (trading-bot/data/market.py): they count when they hold a value.
-    for c, v in market_columns(data).items():
+                if c not in classed:
+                    unclassed.add(c)                     # shown, never guessed
+                elif c in handed:
+                    have.add(classed[c])
+    for c, v in feed_columns(data).items():
         if v:
             (have.add(classed[c]) if c in classed else unclassed.add(c))
     return [x for x in IC.INFORMATION if x in have], sorted(unclassed)
 
 
-def market_columns(data=DATA):
-    """Whether each of the market's columns holds a value (column -> bool), as the bot builds them for a strategy
-    (trading-bot/data/market.py) on the last 90 days of the first market coin's daily file. Empty when `data` is not
-    the folder the bot reads (the market is built from the bot's own files only).
-    Why this cannot leak: it reads whether the columns hold values, never a value used by a decision."""
-    if Path(data).resolve() != DATA.resolve():
-        return {}
+def _bot():
     bot = str(STEPS.parents[1] / "trading-bot")
     if bot not in sys.path:
         sys.path.insert(0, bot)
+
+
+def handed_bar_columns():
+    """The columns of a bar the engine hands a strategy, asked from the engine itself (CandleBuilder, the one candle
+    engine of backtest and live: a strategy's bars are its completed candles), never written here."""
+    _bot()
+    import datetime
+    import pandas as pd
+    from data.data_manager import CandleBuilder
+    b = CandleBuilder(interval_seconds=3600)
+    for h in (0, 1):
+        b.add_row(pd.Series({"timestamp": datetime.datetime(2020, 1, 1, h), "open": 1.0, "high": 1.0, "low": 1.0,
+                             "close": 1.0, "volume": 1.0}), "X")
+    return list(b.get_candle_history("X", 1).columns)
+
+
+def feed_columns(data=DATA):
+    """Whether each feed the bot can register (trading-bot/data/feed_registry.py, FEED_REGISTRY) holds a value for the
+    workflow's coins (column -> bool): built as a backtest builds it, from the local files only (no exchange call), for
+    the first market coin over the last 90 days of its daily file; a feed that cannot be built there holds none. Empty
+    when `data` is not the folder the bot reads.
+    Why this cannot leak: it reads whether the columns hold values, never a value used by a decision."""
+    if Path(data).resolve() != DATA.resolve():
+        return {}
+    _bot()
     import logging
     import pandas as pd
-    from data.market import MARKET_COLUMNS, load_market, market_frame
+    from data.feed_registry import BAR, FEED_REGISTRY, FEED_WINDOW_SECONDS
+    from data.market import load_market
     logging.getLogger("trading_bot").setLevel(logging.ERROR)
     market = load_market()
     symbol = market.symbols[0]
     last = pd.read_csv(Path(data) / f"{market.exchange}_{symbol}_1d.csv", usecols=["timestamp"])["timestamp"].iloc[-1]
     end = pd.Timestamp(last).normalize()
-    frame = market_frame(symbol, str((end - pd.Timedelta(days=90)).date()), str(end.date()), 86400, market.exchange)
-    return {c: bool(frame[c].notna().any()) for c in MARKET_COLUMNS}
+    start = end - pd.Timedelta(days=90)
+    out = {}
+    for name, factory in FEED_REGISTRY.items():
+        try:
+            kw = {"bar_seconds": 86400} if FEED_WINDOW_SECONDS[name] == BAR else {}
+            fetcher = factory([symbol], str(start.date()), str(end.date()), str(DATA), exchange=market.exchange, **kw)
+            fetcher.remote = False                       # the local files only, as a backtest reads them
+            frame = fetcher.get_data(symbol)
+            out[name] = bool(name in frame.columns and frame[name].notna().any())
+        except Exception:                                # not buildable from the files: it holds no value here
+            out[name] = False
+    return out
+
+
+def data_text(provided=None):
+    """The steps' picture of the data (common/data_available.md, "What a strategy can read, per information"), rendered
+    from the rows of the information provided (`provided`: question 1 values; None: available_information()):
+    {"DATA_PROVIDED": the data block of steps 1 and 2, "DATA_RULE": idea_definition.md's rule}. One rendering for
+    every step: what becomes provided reaches them with no other edit."""
+    rows = md_table(HERE / "data_available.md", "## What a strategy can read, per information")
+    provided = available_information()[0] if provided is None else list(provided)
+    reads = [(info, can) for info, can, _ in rows if info in provided]
+    cannot = [can for info, can, _ in rows if info not in provided] + [no for _, _, no in rows if no]
+    read_text = "; ".join(f"{info}: {can}" for info, can in reads)
+    cannot_text = "; ".join(cannot)
+    block = (f"The theory will be researched by testing it on historical bars of crypto coins traded on spot exchanges. "
+             f"At each bar's close, a strategy on a coin reads only this: {read_text}. Each coin is tested on what it "
+             f"reads, one coin at a time, so the theory must be about what one coin's reading shows; it may name "
+             f"several coins, as long as it holds for each of them separately. A strategy cannot read, so a theory "
+             f"cannot rest on: {cannot_text}.")
+    rule = (f"is about one coin at a time: what we would see in what a strategy reads of that coin "
+            f"({', '.join(info for info, _ in reads)}); never in what it cannot read: {cannot_text};")
+    return {"DATA_PROVIDED": block, "DATA_RULE": rule}
 
 
 def kept_kinds(lacked, available):

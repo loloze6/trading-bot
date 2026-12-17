@@ -454,3 +454,104 @@ on its coins (t 1.20), and topic 76 shows why such ideas need scoring against th
 **The step back:** the one change a practitioner would make next is topic 76's option A: score a relative-value idea
 on the coin's return minus the market's (the trial's own records: correlation +0.040 against +0.024 on the coin's
 return), before spending on a run of such ideas judged on the wrong target.
+
+---
+
+## The rule change: the steps' picture of the data, derived (the designer's GO, 01:37 UTC; applied 02:50 to 03:05)
+**What changed:** the data a strategy reads is no longer written by hand in each prompt. `common/data_available.md`
+has one row per information (what a strategy can read, in plain words; what cannot be tested); code renders the
+rows of the information **provided** into steps 1 and 2 and into `idea_definition.md`'s rule. Information that
+becomes provided (a column handed to a strategy, a feed that holds values) reaches the steps with no other edit;
+session 4's branch adds its rows (funding, buying against selling volume...) after merging this one.
+
+**"Provided" now means handed to a strategy** (session 4's finding): the bar columns the engine hands a strategy,
+asked from `CandleBuilder` itself (timestamp, open, high, low, close, volume), plus each feed of the bot's registry
+that holds a value for the workflow's coins, built as a backtest builds it from the local files
+(`target_box.handed_bar_columns`, `feed_columns`). **Today's set does not change**: price, volume, calendar
+(`number_of_trades`, `quote_asset_volume`, `close_time` no longer count, but volume and calendar come from the
+handed `volume` and `timestamp`). On this branch: price, volume, **macro and other markets**, calendar. Funding and
+fear and greed: registered in the bot but no file for the Kraken coins: not provided.
+
+**Rendered with today's set (price, volume, calendar):**
+- `{{DATA_PROVIDED}}`: The theory will be researched by testing it on historical bars of crypto coins traded on spot exchanges. At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin it trades; volume: each bar's traded volume of the coin; calendar: the time of each bar: its hour, weekday and date. Each coin is tested on what it reads, one coin at a time, so the theory must be about what one coin's reading shows; it may name several coins, as long as it holds for each of them separately. A strategy cannot read, so a theory cannot rest on: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; another single coin's own bars (one coin leading another, a spread between two coins).
+- `{{DATA_RULE}}`: is about one coin at a time: what we would see in what a strategy reads of that coin (price, volume, calendar); never in what it cannot read: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; another single coin's own bars (one coin leading another, a spread between two coins);
+
+**Rendered with this branch's set (price, volume, macro and other markets, calendar):**
+- `{{DATA_PROVIDED}}`: The theory will be researched by testing it on historical bars of crypto coins traded on spot exchanges. At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin it trades; volume: each bar's traded volume of the coin; macro and other markets: the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; calendar: the time of each bar: its hour, weekday and date. Each coin is tested on what it reads, one coin at a time, so the theory must be about what one coin's reading shows; it may name several coins, as long as it holds for each of them separately. A strategy cannot read, so a theory cannot rest on: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; another single coin's own bars (one coin leading another, a spread between two coins).
+- `{{DATA_RULE}}`: is about one coin at a time: what we would see in what a strategy reads of that coin (price, volume, macro and other markets, calendar); never in what it cannot read: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; another single coin's own bars (one coin leading another, a spread between two coins);
+
+**The rendered prompts against today's** (word diff, base commit `d79b65ea1c1` against this branch; script kept in
+the session's scratch): step 1 and step 2, with today's set and with this branch's set:
+#### 01_brief/helper/system_prompt.md: today's prompt -> rendered with today's set
+- delete: «price and volume» -> «»
+- delete: «(open, high, low, close, volume)» -> «»
+- replace: «So» -> «At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin»
+- replace: «must be about behaviour that can show in prices» -> «trades; volume: each bar's traded volume of the coin; calendar: the time of each bar: its hour, weekday»
+- replace: «volumes.» -> «date.»
+- replace: «its own bars only, never alongside another coin,» -> «what it reads, one coin at a time,»
+- replace: «own prices and volumes do;» -> «reading shows;»
+- replace: «relation between» -> «strategy cannot read, so a theory cannot rest on: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; the crypto market as a whole at the same time: its move over each bar (the average move of 25 large»
+- replace: «such as one» -> «each counting equally) and the coin's place among those coins; another single coin's own bars (one»
+- replace: «cannot be tested.» -> «a spread between two coins).»
+- replace: «about how two or more coins move together (one leading another,» -> «resting on what»
+- replace: «spread, a relation between them),» -> «strategy cannot read,»
+
+#### 01_brief/helper/system_prompt.md: today's prompt -> rendered with the branch's set
+- delete: «price and volume» -> «»
+- delete: «(open, high, low, close, volume)» -> «»
+- replace: «So» -> «At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin»
+- replace: «must be about behaviour that can show in prices» -> «trades; volume: each bar's traded volume of the coin; macro»
+- replace: «volumes.» -> «other markets: the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; calendar: the time of each bar: its hour, weekday and date.»
+- replace: «its own bars only, never alongside another coin,» -> «what it reads, one coin at a time,»
+- replace: «own prices and volumes do;» -> «reading shows;»
+- replace: «relation between coins, such as one» -> «strategy cannot read, so a theory cannot rest on: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; another single coin's own bars (one»
+- replace: «cannot be tested.» -> «a spread between two coins).»
+- replace: «about how two or more coins move together (one leading another,» -> «resting on what»
+- replace: «spread, a relation between them),» -> «strategy cannot read,»
+
+#### 02_ideation/helper/system_prompt.md: today's prompt -> rendered with today's set
+- insert: «» -> «by testing it»
+- delete: «price and volume» -> «»
+- delete: «(open, high, low, close, volume)» -> «»
+- insert: «» -> «At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin it trades; volume: each bar's traded volume of the coin; calendar: the time of each bar: its hour, weekday and date. Each coin is tested on what it reads, one coin at a time, so the theory must be about what one coin's reading shows; it may name several coins, as long as it holds for each of them separately. A strategy cannot read, so a theory cannot rest on: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; another single coin's own bars (one coin leading another, a spread between two coins).»
+- replace: «one» -> «what a strategy reads of that coin (price, volume, calendar); never in what it cannot read: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the»
+- replace: «bars. Each coin is tested on» -> «blockchain records; the market's mood: a sentiment index, the news; the crypto market as a whole at the same time:»
+- insert: «» -> «move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; another single coin's»
+- replace: «only, never alongside another coin, the market or an average of coins;» -> «(one coin leading another, a spread between two coins);»
+
+#### 02_ideation/helper/system_prompt.md: today's prompt -> rendered with the branch's set
+- insert: «» -> «by testing it»
+- delete: «price and volume» -> «»
+- delete: «(open, high, low, close, volume)» -> «»
+- insert: «» -> «At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin it trades; volume: each bar's traded volume of the coin; macro and other markets: the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; calendar: the time of each bar: its hour, weekday and date. Each coin is tested on what it reads, one coin at a time, so the theory must be about what one coin's reading shows; it may name several coins, as long as it holds for each of them separately. A strategy cannot read, so a theory cannot rest on: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the coin's own blockchain records; the market's mood: a sentiment index, the news; another single coin's own bars (one coin leading another, a spread between two coins).»
+- replace: «one» -> «what a strategy reads of that coin (price, volume, macro and other markets, calendar); never in what it cannot read: how much of each bar's volume was bought against sold, on the coin; the coin's perpetual future: its funding rate; what the»
+- replace: «bars. Each coin is tested on its» -> «blockchain records; the market's mood: a sentiment index, the news; another single coin's»
+- replace: «only, never alongside another coin, the market or an average of coins;» -> «(one coin leading another, a spread between two coins);»
+
+**Reading of the diff:** with today's set the rendered text says what today's prompts say (one coin's own price,
+volume and time; never another coin, the market or an average of coins), now naming the information. **One change of
+meaning, named:** step 1's refusal ("not-researchable") was for "a theory about how two or more coins move together";
+it is now "a theory resting on what a strategy cannot read", which also covers a request resting on the funding rate,
+the order book, on-chain data or sentiment (today step 1 had no rule for those). Step 2 receives the block twice
+(its data sentence and the idea definition's rule), as it received the two hand-written sentences. Step 3 is not
+changed: its "untestable: another coin, data not in the coin's own bars or data feeds" stays true (the market's
+columns are feeds; the trial passed).
+
+**Tests:** `common/test_data_text.py` (4: today's set reads one coin's bars and never another coin or the market; a
+provided information moves from "cannot read" to "reads"; one row per information of the standard; steps 1 and 2 and
+the definition rendered with no placeholder left); the affected cards' tests (common, steps 1, 2, 3, 7, the reasoning
+catalogue): 123 passed, the 3 pre-existing failures only.
+
+### For the operator's approval: every changed line of the rule change
+| File | Line(s) | Change | Why |
+|---|---|---|---|
+| `common/data_available.md` | new section "What a strategy can read, per information" | 8 rows (the standard's information values) | the one place the rule lives |
+| `common/data_available.md` | the column table | rows `market_return`, `market_coins`, `coin_rank` (stage 5) | the market's columns classed |
+| `common/target_box.py` | `available_information` | provided = handed columns (`handed_bar_columns`, from `CandleBuilder`) + feeds holding values (`feed_columns`, the bot's registry); unclassed columns still shown | "provided" means handed to a strategy |
+| `common/target_box.py` | new `data_text` | renders the rows of the provided information | the derivation |
+| `common/lib.py` | `with_common`, new `rendered_text` | `{{DATA_PROVIDED}}`, `{{DATA_RULE}}` rendered; a shared file's own placeholder replaced too | one mechanism for every prompt |
+| `01_brief/helper/system_prompt.md` | l. 3 | the data sentences and the multi-coin refusal → `{{DATA_PROVIDED}}` and "a theory resting on what a strategy cannot read" | derived, not hand-written |
+| `02_ideation/helper/system_prompt.md` | l. 5-7 | the data sentence → `{{DATA_PROVIDED}}` | the same |
+| `common/idea_definition.md` | l. 8-9 | the one-coin rule → `{{DATA_RULE}}` | the same; step 7 gets it through `with_common` too |
+| `reasoning/information/helper/catalogue.py` | `other_assets` | "macro and other markets" read from the derived provided set, not from finding a sentence in two files | the sentence it looked for is now rendered |
+| `common/test_data_text.py` | new | 4 tests | |
