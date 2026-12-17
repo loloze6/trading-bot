@@ -410,8 +410,9 @@ class FundingAccrual:
     Before the file's first row nothing is in force (no charge); the window itself is inside the file's coverage
     (coverage.check, in build_funding_accrual)."""
 
-    def __init__(self, stamps_ns, rates_per_second):
+    def __init__(self, stamps_ns, rates_per_second, sources=None):
         import numpy as np
+        self.sources = list(sources or [])   # the file's recorded sources over the run (coverage.sources)
         self._t = np.asarray(stamps_ns, dtype="int64")
         self._r = np.asarray(rates_per_second, dtype="float64")
         spans = np.diff(self._t).astype("float64") / 1e9                      # seconds each row is in force
@@ -451,4 +452,5 @@ def build_funding_accrual(symbols, data_dir, start, end, exchange):
         stamps = pd.to_datetime(df["timestamp"]).astype("int64").to_numpy()
         rates = df["funding_rate"].astype("float64").to_numpy() / float(fetcher.interval_seconds)
         out[symbol] = FundingAccrual(stamps, rates)
+        out[symbol].sources = coverage.sources(data_dir, name, fetcher.start_date, fetcher.end_date)
     return out

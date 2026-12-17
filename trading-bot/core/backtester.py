@@ -343,6 +343,7 @@ class BacktestEngine:
                 start=first_bar,
                 end=max(df["timestamp"].max() for df in frames), exchange=self.exchange,
             )
+            self._funding_accrual = funding_daily
         elif self.model_funding:
             core_dir = os.path.dirname(os.path.abspath(__file__))
             project_dir = os.path.dirname(core_dir)
@@ -642,6 +643,11 @@ class BacktestEngine:
             lookback=self.strategy.strategy_engine.lookback,
             warmup=self.strategy.strategy_engine._warmup,
             feeds=feeds,
+            # 2026-12-17: a run charged the venue's funding names, per coin, the sources of the rates it charged (the
+            # funding file's coverage over the run: the venue's own, or a declared stand-in, marked POOR where
+            # measured so). Off (the default) or the Binance daily path: None, the manifest unchanged.
+            funding_cost=({"sources": {sym: acc.sources for sym, acc in self._funding_accrual.items()}}
+                          if getattr(self, "_funding_accrual", None) else None),
         )
 
         # Write trades JSON

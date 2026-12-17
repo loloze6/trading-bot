@@ -76,3 +76,12 @@ def test_off_today_and_the_switch_is_cost_model_yaml(tmp_path):
     y = tmp_path / "cost_model.yaml"
     y.write_text("perp:\n  funding:\n    modeled: true\n")
     assert vr.funding_modelled("perp", path=y) is True
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(DATA, "krakenfutures_BTCUSD_funding_1h.csv")),
+                    reason="the Kraken funding file is not on disk")
+def test_the_charge_names_its_sources():
+    # across Kraken's first day: the stand-in's days, then the venue's own (written to the run's manifest)
+    acc = build_funding_accrual(["BTCUSD"], DATA, "2025-12-01", "2025-12-20", "kraken")["BTCUSD"]
+    assert [s["start"] for s in acc.sources] == ["2025-12-01", "2025-12-10"]
+    assert "stand-in" in acc.sources[0]["source"].lower() and "stand-in" not in acc.sources[1]["source"].lower()
