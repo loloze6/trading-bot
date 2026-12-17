@@ -672,3 +672,42 @@ boxes (iteration 7).
 keeps one strategy per bet. Before calling it: the same comparison with rule 4's **random orders** walk-forward (is
 the gain the pool's, or the minimum-degree order's?), and the candidate against **today's rules exactly** (brief order,
 paying pool) on the live-like reading. Next.
+(C) Walk-forward MD-W-0.5 (`iter14_C_output.txt`): 9-32 +63.0 % (Sharpe 1.80), 9-18 +123.9 %, 19-32 +32.3 %: the same
+as MD-W at 0.6 (+62.0 %): the bar changes nothing here either.
+
+## Iteration 15 (01:35 UTC): the candidate against today's rules exactly, and the pool's gain under random orders
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** The candidate (call it **C1**): rule 2 without "pays alone" (every strategy step 5 confirmed on its
+common record and not shown to lose in a box), rule 4 as an independent set in minimum-degree order (bar 0.6), rule 5.
+Two questions before proposing it: is its gain the pool's or the order's, and does it beat **today's rules exactly**
+(brief order, paying pool) on the live-like reading?
+**Hypotheses.** H15a: with rule 4's random orders, the wider pool is above the paying pool on most walk-forward paths
+(the gain is the pool's, whatever the order). H15b: C1 beats today's rules walk-forward on 9-32 at one scale, in most
+windows, above the 90th percentile of today's random orders, and on both sub-periods.
+**Test (fixed before).** Walk-forward, 21 paths each: pool W with rule 4's random orders against pool P with rule 4's
+random orders (iteration 11's paths); C1 against T (brief) and against T's 21 paths.
+**Expected outcomes:** O15a both hold: C1 proposed; O15b H15a fails (the gain needs the minimum-degree order): C1
+proposed as one rule (pool and order together), with that dependence stated; O15c H15b fails: no proposal, the
+reading recorded.
+**Numbers** (`iter15_candidate.py`, `iter15_output.txt`, `iter15_wf_daily_T_C1.csv.gz`; walk-forward, yearly at a 20 %
+fall; 21 paths of rule 4's orders for each pool):
+| Span | T today (brief) | T's 21 paths 10 / 50 / 90 % | W pool, rule 4's orders 10 / 50 / 90 % | W above P (same path) | **C1** | C1's percentile among T's paths | C1 windows won vs T (luck) | Sharpe T / C1 | worst fall (unscaled) T / C1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 9-32, one scale | +50.2 % | +44.0 / +50.5 / +62.0 % | +39.1 / +46.8 / +53.7 % | 6 of 21; windows 44 % | **+62.0 %** | 86th | **18 of 24 (1.1 %)** | 1.68 / 1.79 | 8.6 % / 6.4 % |
+| 9-18 | +143.1 % | +103.5 / +120.2 / +155.3 % | +104.9 / +121.7 / +148.3 % | 11 of 21 | +143.4 % | 86th | 5 of 10 | 2.42 / 2.35 | 6.6 % / 5.7 % |
+| 19-32 | +22.6 % | +19.2 / +22.7 / +28.4 % | +16.2 / +22.2 / +25.6 % | 9 of 21 | +30.2 % | 90th | 10 of 14 (9 %) | 1.01 / 1.25 | 8.6 % / 6.4 % |
+C1 held 36.8 strategies on average over the 24 steps.
+**Reading: O15b.**
+- **H15a fails: the wider pool alone does not carry.** With rule 4's random orders it is below the paying pool on 15
+  of 21 paths. Its gain exists only with the minimum-degree order: the two are one rule.
+- **H15b holds in part:** C1 beats today's rules walk-forward over 8 years at one scale by +11.8 points, in 18 of 24
+  windows (luck 1.1 %), with a smaller worst fall (6.4 % against 8.6 % before scaling) and a higher Sharpe; on 2022-26
+  by +7.6 points (10 of 14, luck 9 %); on 2018-2021 equal. Against the spread of today's random orders it is at the
+  86th to 90th percentile: above, not beyond it.
+**Why the two go together (the mechanism, to be checked next):** with random orders, a bet's place often goes to a
+strategy that does not pay alone (the wider pool has more of them), a weak version of the bet; with the minimum-degree
+order, the strategies that enter are those related to the fewest others, so the extra strategies of the wider pool
+enter mostly as **new bets** (C1 holds 36.8 strategies against about 21) rather than as substitutes for paying ones.
+**Step back.** C1 is the night's first rule that beats today's out of sample with a reason. Before proposing it: (1)
+its standing against today's 101 orders on the four splits (the night plan's bar: most windows, luck <= 5 %, return
+at the fall above), (2) the mechanism (how many new bets, of which kind), (3) what it would hold today.
