@@ -11,20 +11,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c3_crowd-rally-continues-next-day | 133-01_large-trade-move-continues | missing-components | - | - | - | - | - | 0.09 | 0.4 |
 | 133-02_sustained-large-trades-extend-move | - | plan | no effect (-0.44) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1_crowd-driven-rises-keep-going, 133-02.c2_large-trade-moves-partly-reverse; 7.g: 133-02.g1_small-trade-moves-keep-going, 133-02.g2_crowd-burst-move-continues | 2.70 | 15.2 |
 | 133-02.g1_small-trade-moves-keep-going | 133-02_sustained-large-trades-extend-move | missing-components | - | - | - | - | - | 0.09 | 0.3 |
+| 133-02.g2_crowd-burst-move-continues | 133-02_sustained-large-trades-extend-move | plan | confirmed (+2.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 133-02.g2.d1_crowd-up-burst-keeps-rising, 133-02.g2.d2_crowd-up-burst-in-uptrend; 7.g: 133-02.g2.g1_rising-crowd-burst-rise-continues, 133-02.g2.g2_small-trade-rise-continues | 1.39 | 15.0 |
 
 ## Consumption
-7 ideas, 4.03 USD, 29.8 minutes in all.
+8 ideas, 5.42 USD, 44.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.00 | 3.2 |
-| step4_backtest | 0.00 | 21.0 |
-| step5_verdict | 0.38 | 1.2 |
+| step3_plan | 2.19 | 4.4 |
+| step4_backtest | 0.00 | 31.7 |
+| step5_verdict | 0.57 | 1.8 |
 | step6_check | 0.00 | 0.1 |
-| chart_files | 0.00 | 0.0 |
-| step7_7.g | 0.65 | 1.8 |
+| chart_files | 0.00 | 0.1 |
+| step7_7.g | 1.10 | 3.0 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.e | 0.00 | 0.0 |
-| step7_7.d | 0.00 | 0.0 |
+| step7_7.d | 0.56 | 1.1 |
 | step7_7.b | 0.00 | 0.0 |
 | step7_7.c | 1.00 | 2.4 |
+| similarity_check | 0.00 | 0.2 |

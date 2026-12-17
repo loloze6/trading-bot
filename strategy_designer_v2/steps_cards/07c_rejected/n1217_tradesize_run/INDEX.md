@@ -1,2 +1,3 @@
 133-01_large-trade-move-continues_1d: 3 ideas (2 explorations)
+133-02.g2_crowd-burst-move-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 133-02_sustained-large-trades-extend-move_1d: 2 ideas (2 explorations)
