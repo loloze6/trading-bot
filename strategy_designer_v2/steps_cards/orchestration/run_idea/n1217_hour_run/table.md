@@ -7,20 +7,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01_quiet-hour-rise-reverses | - | plan | no effect (-0.99) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.c1_quiet-hour-fall-rebounds, 133-01.c2_quiet-hour-move-fades-early | 2.03 | 24.7 |
 | 133-02_quiet-hour-fall-rebounds | - | plan | mismatch | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | - | 0.42 | 24.2 |
 | 133-03_thinner-hours-larger-reversal | - | plan | inconclusive (+4.63) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.b1_thin-hour-falls-rebound; 7.g: 133-03.g1_day-turn-move-reverses, 133-03.g2_choppy-day-turn-move-reverses, 133-03.g3_quiet-day-move-continues | 1.22 | 28.6 |
+| 133-03.b1_thin-hour-falls-rebound | 133-03_thinner-hours-larger-reversal | plan | confirmed (+10.68) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.b1.g3_busy-hour-deep-fall-rebound | 0.68 | 26.8 |
 
 ## Consumption
-3 ideas, 3.67 USD, 77.5 minutes in all.
+4 ideas, 4.35 USD, 104.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.81 | 2.5 |
-| step4_backtest | 0.00 | 66.6 |
-| step5_verdict | 0.63 | 2.6 |
-| step6_check | 0.00 | 1.6 |
-| chart_files | 0.00 | 0.6 |
-| step7_7.g | 0.48 | 1.4 |
+| step3_plan | 1.89 | 2.8 |
+| step4_backtest | 0.00 | 89.7 |
+| step5_verdict | 0.80 | 3.2 |
+| step6_check | 0.00 | 2.5 |
+| chart_files | 0.00 | 0.9 |
+| step7_7.g | 0.90 | 2.7 |
 | step7_7.e | 0.00 | 0.0 |
 | step7_7.b | 0.37 | 1.0 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.d | 0.00 | 0.0 |
 | step7_7.c | 0.38 | 1.1 |
+| similarity_check | 0.00 | 0.4 |
