@@ -335,6 +335,39 @@ daily bars, `extend_kraken_daily.py`; hourly needs the same), (2) months: each m
 Kraken's own history, and (3) the operator's bulk Kraken export (from 2022-03-22, on the Windows machine) would give
 Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-proxy coins.
 
+## Funding as a cost (improvement 2; 02:55 to 03:20)
+**Why:** the step back of the night (the reading, below): the live file would pay about 2.25 points a year of funding
+that no backtest counts. **Asked** of the designer at 02:55; built meanwhile in a separate tree, **off by default**.
+
+**What it is.** One switch, `cost_model.yaml` `perp.funding.modeled` (false: off, as before). When true,
+`backtest/venue_resolver.py` writes `model_funding: true` into the protocol, `run_protocol.py` passes it to the engine,
+and each bar is charged, at its close, the venue's funding rates in force over the bar on the position held into it
+(`data/feed_registry.py` `FundingAccrual`; the hook that charges it, `apply_funding`, existed). It reads the same local
+file as the funding feed (`krakenfutures_<COIN>_funding_1h.csv`), inside its coverage; any bar size. The earlier path
+(Binance's 8-hour files, daily bars only) is unchanged, with its tests.
+
+**Why this can't leak:** a row's rate is in force from its stamp, when it is published, to the next row; a bar
+[T, T + bar) is charged only the rates in force before its close (the row stamped at the close goes to the next bar:
+tested).
+
+**Proofs** (`funding_cost_proof.py`, `proof_same_files.py`):
+
+| Case | Window | Return without (pts) | With funding | Funding paid | By hand |
+|---|---|---|---|---|---|
+| 031-01 1d ETH | 2021-01 | -4.34 | -5.49 | 1.15 | 1.16 |
+| 031-01 1d ETH | 2023-01 | 3.79 | 3.41 | 0.38 | 0.38 |
+| 018-05 1h ADA | 2021-01 | 84.15 | 76.55 | 7.60 | 7.72 |
+| 018-05 1h ADA | 2023-01 | 56.80 | 54.54 | 2.25 | 2.30 |
+| 092-01 4h XRP | 2021-01 | 51.18 | 46.30 | 4.88 | 5.07 |
+| 092-01 4h XRP | 2023-01 | -23.76 | -24.04 | 0.28 | 0.28 |
+| 077-01 1d BTC | both | 0 (never in a position) | 0 | 0 | 0 |
+
+- "By hand": the same funding summed from the run without it (position held into each bar x the file's hourly rates
+  over the bar, each payment grown by the book's return to the end); the engine's charge agrees within 4 %.
+- The four months of 2021 cost a 1-hour ADA strategy 7.6 points, a 4-hour XRP one 4.9: the same order as stage C's
+  2020-2021 numbers. Every v8 strategy here is long when it holds, so funding is a cost; a short would receive it.
+- Off (the switch as it is): same files on the 4 strategies x 2 windows (see below); the tests: see the final state.
+
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
   45 s; fetched with curl instead, in parallel); the capture tool's first run used a 366-day window and missed 6 days of
