@@ -1342,7 +1342,7 @@ alone" on the Calmar only, the designer's note): not in this branch's register, 
 they are exactly what C2 admits and today's rules refuse; whether they enter depends on their relations (not measured).
 
 ---
-# Summary (final, 07:40 UTC)
+# Summary (final, 07:28 UTC)
 
 ## 1. For the operator first: what the portfolio figures are worth (the admission's lookahead)
 Step 6's verdict ("pays alone") is read on research records covering 2018-2025 (folds A-D). Every out-of-sample test of
@@ -1351,7 +1351,7 @@ seen the years it then judged. Recomputed at each step on the research records c
 28-37), the figures fall:
 | Yearly return at a 20 % worst fall (Sharpe) | As stored | As built, on today's records (chosen on all years) | Rebuilt walk-forward 2018-2026, step 6 as stored | **Rebuilt walk-forward, step 6 read only on the past** | Still uncorrected |
 |---|---|---|---|---|---|
-| **v8 (live)** | +68.2 % (2.08), INDEX | +61.3 % (1.99) all years; +55.3 % (1.87) 2018-26; **-5.8 % (0.08) on 2026** | +50.9 % (1.81), its rules on its era's list | **+33.6 % (1.50)** | step 5's verdicts (research and common records), the ideas (explored on 2018-21), the rules' design |
+| **v8 (live)** | +68.2 % (2.08), INDEX | +61.3 % (1.99) all years; +55.3 % (1.87) 2018-26; **-5.8 % (0.08) on 2026** | +50.9 % (1.81), today's rules on v8's list (v8's own rule 2 was by the sign) | **+33.6 % (1.50)** | step 5's verdicts (research and common records), the ideas (explored on 2018-21), the rules' design |
 | **today's rules (v24)** | +58.5 % (2.01), INDEX | +54.8 % (1.94) all years; +48.1 % (1.78) 2018-26; -2.4 % (0.17) on 2026 | +61.0 % (1.85) on the 197 books; +50.2 % (1.68) on all 259 | **+41.4 % (1.56)** (197 books) | the same |
 | v8's final test, 7 coins no step used, same years | Sharpe 1.48 (holding 0.38) | | | | the years' lookahead (not removed by other coins) |
 **In plain words:** about 17-20 points of every return at a 20 % fall came from the admission seeing the years it was
@@ -1385,6 +1385,7 @@ change alone is at today's level or below in both frames.
 | windows 2022-2026 above today's | | 7 of 14 | **11 of 14 (luck 2.9 %)** |
 | 2018-21 / 2022-25 / 2026 | +103.2 / +26.4 / +1.5 % | +140.4 / +35.3 / -3.3 % | +176.5 / +42.7 / -4.6 % |
 | four splits (vs today's brief order): 1-18→19-32 / 19-32→1-18 / odd→even / even→odd | +19.5 / +79.9 / +27.7 / +57.8 % | +20.9 / +71.8 / +31.6 / +78.6 % | **+27.1 (11 of 14, luck 2.9 %) / +68.6 / +29.2 / +117.3 %** |
+| the same splits, today's 20 random orders' median | +22.6 / +56.9 / +27.8 / +54.5 % | above on 3 of 4 | **above on 4 of 4** (above their 90th on two) |
 | ERC against rule 5 on C2-like sets, paired | | | walk-forward 20 of 20 paths (+21 points); splits 2 above, 2 equal; Sharpe higher on every path of every test |
 With the lookahead (for the record): C2 +65.9 % against +50.2 % (18 of 24 windows); there rule 5 beat ERC; the honest
 frame reverses that, and the honest frame is the one that resembles live.
