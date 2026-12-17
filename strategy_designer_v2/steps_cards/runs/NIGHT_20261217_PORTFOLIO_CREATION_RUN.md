@@ -184,3 +184,65 @@ an arbitrary order. The words not yet measured: **which weights**, and **the acc
 A practitioner, facing returns that do not carry from one period to the next (2026-12-04; G-best here) and risks
 that do (STRATEGY_TRAITS: exposure 0.97, share of the falls 0.84), stops estimating returns and allocates by risk.
 Next: weights by risk, on bets.
+
+## Iteration 4 (00:20 UTC): which weights, by risk
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Selection moves the result within the noise of an arbitrary order (iteration 3). Words left: *which
+weights*; *the accepted fall*. Rule 5 weights by crowding (1 / the strategies in its most crowded box): a capital rule
+(a box never holds more than one full strategy), blind to how much each strategy moves and to how they move together.
+**Hypothesis (business reason).** Returns do not carry from one period to the next (2026-12-04; G-best, iteration 3);
+risks do (STRATEGY_TRAITS_RUN: exposure 0.97, share of the falls 0.84). The textbook answer when returns cannot be
+estimated is to **allocate by risk only**: each bet carries an equal share of the portfolio's risk (risk parity:
+Qian 2005; Maillard, Roncalli and Teiletche 2010, "equal risk contribution"). A bet that moves more gets less money, a
+bet that diversifies the others gets more, and no return is read. Because the operator's measure reads risk as the
+worst fall, the risk can also be read in the tail: each bet's share of the portfolio's worst days (expected shortfall
+contributions), the same principle on the measure the operator uses.
+**Standard mechanisms, all fixed before the numbers, all estimated on windows 1-18:** each book's daily series x (rule
+6 on it alone: the mean over the coins of its return, so the portfolio is the weighted sum of the x's).
+- On T18's own 19 books (the weights alone change): **EQ** equal weights; **IV** inverse volatility of x; **ERC** equal
+  risk contribution on the covariance of the x's; **ES** equal contribution to the expected shortfall (the portfolio's
+  worst 5 % days); **ES20** the same on 20-day sums (closer to a fall).
+- On the bets (complete linkage, every member at an equal share of its bet: K-split of iteration 3, 118 books, 26
+  bets): **B-ERC** equal risk contribution across bets; **B-ES20**; and **HRP** (López de Prado 2016: the standard
+  hierarchical risk parity on the 118 books, single-linkage tree on the correlation distance, recursive bisection
+  with inverse variance).
+**Expected outcomes:**
+| # | Outcome | Meaning |
+|---|---|---|
+| O4a | a risk weighting beats T18 on 19-32 at a 20 % fall, in clearly most windows (luck <= 5 %) | allocating by risk is the missing rule |
+| O4b | within noise (+-5 points, luck > 20 %) | rule 5's crowding is as good as a risk weighting on these books |
+| O4c | below | rule 5 carries something a risk weighting loses (capital per box) |
+| O4d | the tail-read (ES, ES20) above the variance-read (ERC) | the operator's measure is better served by reading risk where it reads it |
+My expectation: ERC and ES20 at or a little above T18 on 19-32 (O4b, perhaps O4a on the bets); IV below (the rare
+traders' trap of 2026-12-02).
+**Numbers** (`iter4_weights.py`, `iter4_output.txt`; yearly at a 20 % fall whole / 1-18 / 19-32; windows of 19-32
+beaten against T18):
+| Weights (inputs on 1-18) | Books | At a 20 % fall | Sharpe 19-32 | Beats T18 on 19-32 (luck) | whole (luck) |
+|---|---|---|---|---|---|
+| T18: rule 5 | 19 | +45.2 / +87.5 / +21.0 % | 1.03 | | |
+| EQ, equal | 19 | +41.8 / +84.0 / +17.2 % | 0.97 | 6 of 14 (79 %) | 16 of 32 |
+| **IV, inverse volatility** | 19 | **+48.9 / +90.2 / +28.0 %** | 1.23 | **10 of 14 (9 %)** | 21 of 32 (5.5 %) |
+| ERC, equal risk contribution | 19 | +44.8 / +75.6 / +29.2 % | 1.24 | 6 of 14 (79 %) | 13 of 32 |
+| ES, ES20 (tail parity) | 19 | +13.8 / ... ; +7.8 / ... | | | |
+| B-EQ, 26 bets equal | 118 | +51.8 / +83.5 / +19.2 % | 1.00 | 5 of 14 | 14 of 32 |
+| B-ERC, 26 bets | 118 | +52.1 / +110.4 / +30.7 % | 1.26 | 7 of 14 (61 %) | 17 of 32 |
+| B-ES20 | 118 | +42.2 / +66.9 / +29.0 % | 1.12 | 6 of 14 | 13 of 32 |
+| HRP, 118 books | 118 | +33.6 / +97.0 / +24.9 % | 1.08 | 6 of 14 | 12 of 32 |
+| HRP, T18's books | 19 | +30.5 / +55.5 / +28.4 % | 1.05 | 6 of 14 | 11 of 32 |
+**A defect, not a finding:** the tail parity (ES, ES20) is ill-posed when a member hedges the portfolio (its
+contribution to the tail is negative); my multiplicative algorithm then gave 0.98 of the weight to one short (026-04).
+Its numbers say nothing about the idea; tail parity is set aside as built.
+**Reading.**
+- **O4b for most, a lead for IV.** Every risk weighting raises the return at a 20 % fall on 2022-2026 (+3.9 to +9.7
+  points; Sharpe 1.05 to 1.26 against 1.03), but most beat T18 in only 6 or 7 of the 14 windows: the gain sits in the
+  worst fall (one event), not across the windows. **IV is the only one better on both halves and on most windows**
+  (19-32: 10 of 14, luck 9 %; whole: 21 of 32, luck 5.5 %; 1-18: +90.2 % against +87.5 %).
+- ERC and B-ERC tilt toward the shorts (ERC: 026-04 0.28, 074-01 0.09; the long books 0.007 to 0.04): they trade
+  return in the rising half (ERC 1-18: +75.6 % against +87.5 %) for the falling half. A bet on the period, not a gain.
+- HRP: below on the whole period; its single-linkage tree is the chain problem again.
+- The rare traders' trap of 2026-12-02 (a rolling 365-day volatility over every day) did not appear with a volatility
+  fixed once on 1-18.
+**Step back.** One reading of 14 windows cannot tell a weighting rule from luck: each portfolio here is one draw of
+the admitted set (brief order). The standard way to separate the rule from the set is a **paired test over many sets**:
+the same weighting compared with rule 5 on each of the 100 random orders of iteration 3, and in **both directions**
+(inputs on 1-18 judged on 19-32, and inputs on 19-32 judged on 1-18). Next.
