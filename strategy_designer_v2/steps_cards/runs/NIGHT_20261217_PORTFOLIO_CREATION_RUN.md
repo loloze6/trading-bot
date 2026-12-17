@@ -845,3 +845,36 @@ standard answer, with a business reason distinct from the timeline the operator 
 kept while it is admitted and unrelated to the others held (replacing it by the same bet gains nothing in expectation
 and costs operations and its live record), and new bets are added. Running now (iteration 21), starting from C1's set
 and from today's set (a migration path from v24).
+
+---
+# Summary (written at 02:20 UTC; updated at the end of the night)
+
+## Every rule tried, with its numbers
+Yearly return at a 20 % worst fall. **Split** = every rule input read on windows 1-18, judged on 19-32 (its own scale),
+against today's rules built the same way (T18: +21.0 %; T's random orders +18.5 / +23.0 / +28.8 %). **Walk-forward** =
+rebuilt on windows 1..k, run on window k+1, windows 9-32 joined at one scale (the live reading; today's rules
++50.2 %, their random orders +44.0 / +50.5 / +62.0 %). "Both ways" = the four splits (1-18→19-32, 19-32→1-18, odd→even,
+even→odd).
+| # | Rule (what changes from today's) | Business reason tested | Split 19-32 | Walk-forward 9-32 | Other tests | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | v14 / v16 / v18 / v24 as stored (today's records) | the "wrong turn" | +32.4 / +30.3 / +25.6 / +26.8 % (inputs all windows) | | 028-04 alone: -3.8 % on 2022-26 | the drop is the records' rerun; the rules' part is 028-04 (6 points) |
+| 2 | admission: shown to earn in its boxes (t >= 2) | evidence of earning | +20.2 % (6 of 14) | | | noise; removes shorts that help |
+| 3 | admission: every box's sign > 0 | v16's form | +25.5 % (9 of 14) | | | noise, drops both shorts |
+| 4 | admission: wider pool + shown to earn | does "earns on the portfolio coins" replace "pays alone"? | +20.3 % | | | same as with "pays alone" |
+| 5 | rule 4 in random orders (100) | the timeline | +18.5 / +23.0 / +28.8 % | +44.0 / +50.5 / +62.0 % | brief at the 30th / 35th percentile | **the timeline costs nothing measurable** |
+| 6 | rule 4 greedy, best Sharpe on 1-18 first | the better-proven variant (A37) | +16.6 % (4 of 14) | | | worse: a variant better on 1-18 is not better after |
+| 7 | no rule 4 (every admitted, rule 5) | one bet many places | +23.3 % (52nd pct) | +38.1 % (5th pct) | | **rule 4's purpose carries walk-forward** |
+| 8 | one bet = complete-linkage cluster, medoid / split | order-free "one bet" | +23.0 / +23.2 % | +46.1 % (15th) / +51.2 % (57th) | 0th / 5th pct on 9-18 | no: representatives can be related |
+| 9 | weights: equal | | +17.2 % | +41.3 % | below rule 5 on all four splits | **rule 5 carries** |
+| 10 | weights: inverse volatility | allocate by risk, returns do not carry | +28.0 % | +52.1 % brief; 1 of 21 paths above rule 5 | wins 2 of 4 splits; Sharpe higher | a tilt to the period; not at the operator's measure |
+| 11 | weights: equal risk contribution | the same | +29.2 % | 3 of 21 paths above | Sharpe higher in 21 of 21 paths | the same |
+| 12 | weights: inverse volatility on days in position | risk per day traded | -1.6 points (19 of 101 sets) | | below both ways | no |
+| 13 | weights: tail parity (ES, ES20) | risk where the fall is | | | ill-posed with hedges (0.98 to one short) | defect of my build; set aside |
+| 14 | weights: HRP | standard hierarchical risk parity | +24.9 % / +28.4 % | | whole below | no (chains) |
+| 15 | wider pool (no "pays alone"), rule 4 random orders | topic 74's hedge | above T in 65 / 75 of 101 orders (two halves) | below on 15 of 21 paths | order-free without independent set: below 9 of 12 | **not alone** |
+| 16 | no box exclusion | | identical on 1-18 | +47.4 % (MD frame) | | the exclusion carries |
+| 17 | portfolio volatility target (60 days, cap 2) | losses cluster | -3.0 points (6 of 101) | | +25.8 on 19-32→1-18 only | not a rule here (falls came as jumps) |
+| 18 | rule 4 in minimum-degree order (paying pool) | as many distinct bets as possible | +26.0 % (75th) | +52.1 % (57th) | 36th to 75th on the splits | order-free at no cost |
+| 19 | rule 4 bar 0.5 / 0.7 | the card's provisional bar | | +62.4 / +47.3 % (one path) | 0.5 above 0.6 on 11 of 21 paired paths, 1 of 4 splits | **0.5 and 0.6 cannot be told apart** |
+| 20 | **C1: wider pool + rule 4 in minimum-degree order** | distinct bets, whether or not each pays alone | **+29.1 % (90th; 10 of 14, luck 9 %)** | **+62.0 % (86th; 18 of 24, luck 1.1 %)** | 75th, 75th, 47th on the other splits; random tie-breaks 20 of 20 above; most-connected-first +40.3 % | **beats today's** |
+| 21 | **C2: wider pool + rule 4 as the exact largest independent set** | the same, stated exactly | **+30.3 % (10 of 14)** | **+65.9 % (18 of 24, luck 1.1 %)** | splits +78.3 / +38.1 / +70.3 % against today's +87.1 / +38.1 / +54.5 % | **recommended** |
