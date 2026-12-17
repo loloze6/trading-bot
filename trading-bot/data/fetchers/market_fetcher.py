@@ -36,6 +36,9 @@ _LAST_SIZE = 4
 class MarketFetcher(BaseFetcher):
     """The market's columns for each symbol, on the run's bar (see the module's docstring)."""
 
+    #: Computed from the coins' bar files on this machine (base_fetcher.py, `outside_source`).
+    outside_source = False
+
     def __init__(self, start_date, end_date, symbols, exchange: str, bar_seconds=None,
                  localStorage: bool = False, data_dir: str = "data"):
         super().__init__(start_date=start_date, end_date=end_date, symbols=symbols,

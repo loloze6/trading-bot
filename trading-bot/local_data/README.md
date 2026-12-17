@@ -29,7 +29,9 @@ Data gathering and backtesting are separate (operator, 2026-11-18; `trading-bot/
   exchange's own (Kraken's hourly files leave out the hours without a trade) and is read as it is.
 - `start: null` means from the exchange's first data for the pair: the Kraken files come from Kraken's complete
   archive, so before a file's first row the pair did not trade on Kraken.
-- Not covered by this rule: the auxiliary feeds (funding, fear and greed), read by their own loader.
+- Since 2026-12-17 (the data map) the same rule covers the auxiliary feeds fetched from outside (funding, fear and
+  greed): a backtest reads their files here only, inside their coverage (`core/backtester.py`, `outside_source`). A
+  feed computed from files already here (the market, the recorder's whale features) is computed as before.
 
 ---
 
@@ -262,6 +264,30 @@ These are **Binance perpetual-futures funding**: three settlements per day at an
 cadence. Do not conflate them with the Kraken `PF_*USD.csv` archive in §2.2, which is a
 different venue, a different schema, and a ~1-hour cadence. Inception dates:
 BTCUSDT 2019-09-10, ETHUSDT 2019-11-27 (`campaign_data_policy.yaml:26-27`).
+
+### 3.3b Funding on the Kraken venue — `krakenfutures_<SYMBOL>_funding_1h.csv` (2026-12-17)
+
+The funding a backtest on the Kraken venue reads (feed `funding_rate`: `data/feed_registry.py` routes `kraken` to
+`krakenfutures`), one file per coin with a Kraken daily bar file (48 on 2026-12-17). Columns `timestamp,
+funding_rate, mark_price` (mark price empty). **`funding_rate` is a rate per hour**, as a share of the position:
+positive, longs pay shorts. Written by `tools/capture_krakenfutures_funding.py --all --lookback-days 400
+--stand-in binance`; append-only (rows already here never change). Two sources, each range recorded in
+`coverage.yaml` with its source:
+- **Kraken Futures' own hourly rates** (`relativeFundingRate`, through ccxt), from the first hour its API still
+  serves: the API keeps a rolling ~12 months (on 2026-12-17: from 2025-12-10 09:00). **Run the tool at least every
+  few months**, or the hours between two runs that fall out of the window are lost.
+- **Before it, a declared stand-in**: the same coin's Binance USD-M perpetual (`<COIN>USDT`, or `1000<COIN>USDT`),
+  from Binance's public archive (`data.binance.vision`, monthly files), its rate for its interval (8 h, or 4 h on some
+  coins) divided by the interval's hours; rows stamped at Binance's settlement times. From each contract's listing in
+  the archive (BTC 2020-01-01; most coins 2020; the latest 2024). Measured difference with Kraken's own
+  (`live_preparation/01_funding_check.md`): same size and sign, daily correlation 0.59, Kraken cheaper for a long by
+  about 0.011 % a day.
+
+Before a file's first row no rate was fetched: a backtest window (warm-up included) before it stops with "not fetched".
+**Why this can't leak:** a funding rate is fixed at the instant it is stamped (Kraken: the hour it applies from, the
+ticker's current rate, checked 2026-12-17 00:16 UTC; Binance: its settlement) and its published history is not
+revised; the engine attaches a rate to the first bar starting at or after its stamp (window 0, delay 0) and carries
+it forward until the next one. The map of every kind of data: `strategy_designer_v2/steps_cards/common/data_map.md`.
 
 ### 3.4 Sentiment — `FearGreedFetcher`
 

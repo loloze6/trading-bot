@@ -27,6 +27,13 @@ researchable": each coin is tested on its own bars). **Since 2026-12-17 (the mar
 the bot builds from these same files (`trading-bot/data/market.py`: the average move of the portfolio group's coins,
 the coin's place among them); they are classed below and count as provided when they hold a value (`target_box.py`,
 `market_columns`). A strategy still reads no other coin's own bars.
+**Since 2026-12-17 (the data map, branch `night20261217-data-map`, `runs/NIGHT_20261217_DATA_MAP_RUN.md`) a feed the
+bot fetches from outside and stores (funding, fear and greed) counts too**, when the workflow's venue does not drop it
+and the file the engine reads for it on that venue holds a value (`target_box.py`, `feed_files`, `feed_columns`: the
+file the engine's own fetcher names, e.g. the Kraken venue reads funding from `krakenfutures_<SYMBOL>_funding_1h.csv`).
+The backtest reads those files only, inside their coverage (`trading-bot/local_data/README.md`, 3.3b): a window before
+a coin's first rate is not run. The funding files (48 coins) hold Kraken Futures' own hourly rates from 2025-12-10 and,
+before them, Binance's (a declared stand-in, per hour) from each contract's listing (BTC 2020-01-01; most coins 2020).
 | Column | Information | Why |
 |---|---|---|
 | timestamp | calendar | the time itself |
@@ -44,6 +51,8 @@ the coin's place among them); they are classed below and count as provided when 
 | market_return | macro and other markets | the market's move over the bar (other coins' moves), built by the bot from the coins' files |
 | market_coins | macro and other markets | how many coins the market counts at the bar |
 | coin_rank | macro and other markets | the coin's place among the other coins over the bar |
+| funding_rate | derivatives | the perpetual's funding rate per hour, a feed read from `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` on the Kraken venue (2026-12-17) |
+| fear_greed | sentiment and news | the Fear and Greed index, a feed (a file `local_data/fear_greed_daily.csv`; none on disk) |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.
 Measured 2026-12-04 (85 Kraken files, 19 coins): values in timestamp, open, high, low, close, volume, close_time,
 quote_asset_volume, number_of_trades; the taker-buy columns are empty, `ignore` is always 0. **Provided: price,
@@ -52,4 +61,6 @@ markets (no strategy reads another asset's bars; above) (a funding feed and a Fe
 read for the workflow's coins).
 Measured 2026-12-17 on branch `night20261217-market-layer` (`target_box.available_information()`): **Provided: price,
 volume, macro and other markets, calendar**; unclassed: none.
+Measured 2026-12-17 on branch `night20261217-data-map` (session 3's layer merged): **Provided: price, volume,
+derivatives, macro and other markets, calendar**; unclassed: none.
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.

@@ -189,17 +189,33 @@ def real_data(bar="1d", feeds=(), coins=None):
         d = d.reset_index(drop=True)
         if feeds:
             from data.market import MARKET_COLUMNS, market_frame
-            other = [x for x in feeds if x not in MARKET_COLUMNS]
+            other = [x for x in feeds if x not in MARKET_COLUMNS and x != "funding_rate"]
             if other:
                 raise ValueError(f"real data: feed(s) {other} are not computed by the harness")
             seconds = {"1h": 3600, "4h": 14400, "1d": 86400}[bar]
-            m = market_frame(coin, str(d["timestamp"].min().date()), str(d["timestamp"].max().date()), seconds,
-                             "kraken")
-            d = d.merge(m, on="timestamp", how="left")
+            if any(x in MARKET_COLUMNS for x in feeds):
+                m = market_frame(coin, str(d["timestamp"].min().date()), str(d["timestamp"].max().date()), seconds,
+                                 "kraken")
+                d = d.merge(m, on="timestamp", how="left")
+            if "funding_rate" in feeds:   # the Kraken venue's funding file, as the engine attaches it (2026-12-17)
+                d = d.merge(funding_on_bars(coin, seconds), on="timestamp", how="left")
+                d["funding_rate"] = d["funding_rate"].ffill()     # the feed's fill: carry_forward
             has = d[[x for x in feeds]].notna().all(axis=1)
             d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
         out[coin] = d
     return out
+
+
+def funding_on_bars(coin, seconds):
+    """The funding a bar of `seconds` reads on the Kraken venue (local_data/krakenfutures_<COIN>_funding_1h.csv): the
+    last rate stamped inside the bar [T, T + bar), which is known before the bar's close (the feed: window 0, delay 0,
+    agg last, buckets on the epoch grid as DataManager._premerge_aux_feeds); empty when the coin has no file."""
+    f = DATA / f"krakenfutures_{coin}_funding_1h.csv"
+    if not f.exists():
+        return pd.DataFrame(columns=["timestamp", "funding_rate"])
+    x = pd.read_csv(f, usecols=["timestamp", "funding_rate"])
+    x["timestamp"] = pd.to_datetime(x["timestamp"]).dt.floor(f"{seconds}s")
+    return x.groupby("timestamp", as_index=False)["funding_rate"].last()
 
 
 def values_on(cls, params, d):

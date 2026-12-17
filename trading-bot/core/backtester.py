@@ -274,9 +274,16 @@ class BacktestEngine:
                 # one bar of the run; every other feed is called and declared exactly as before.
                 on_bar = FEED_WINDOW_SECONDS[feed_name] == BAR
                 bar_opt = {"bar_seconds": self.candle_interval_seconds} if on_bar else {}
+                fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
+                # A backtest reads local data only, never an exchange (operator 2026-11-18, data/coverage.py): a feed
+                # fetched from outside (funding, fear & greed) is read from its stored file, inside its coverage, as
+                # the price is (2026-12-17, the data map); a feed computed from local files is read as before.
+                if getattr(fetcher, "outside_source", False):   # a BaseFetcher declares it; anything else is left as is
+                    fetcher.remote = False
+                    fetcher.localStorage = True   # read the file; with `remote` off nothing is ever written to it
                 self.data_manager.register_feed(
                     name           = feed_name,
-                    fetcher        = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt),
+                    fetcher        = fetcher,
                     window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
                     agg            = FEED_AGG[feed_name],
                     fill           = FEED_FILL[feed_name],

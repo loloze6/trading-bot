@@ -32,14 +32,20 @@ Rules:
         "spot", CUL-287).
   * one vocabulary alias, here only: product "perp" (venue_tradability.yaml)
     == market_type "futures" (cost_model.json, venue_data_capability.yaml).
-  * funding is not modelled on any non-default venue: the protocol drops the
-    `funding_rate` aux feed (`drop_feeds`), so a backtest never fetches funding
-    mid-run from the funding venue (feed_registry routes kraken ->
-    krakenfutures); a config that needs the feed is refused by the
-    backtester's own V1 check (FeedRequirementError).
+  * funding as a COST is not modelled on any non-default venue
+    (`funding_modelled: False`: the engine prices fees and slippage only).
+    Funding as INFORMATION is a feed like any other (2026-12-17, the data
+    map): the protocol drops no feed (`drop_feeds: []`); a strategy whose
+    component declares `funding_rate` reads the venue's funding file
+    (feed_registry routes kraken -> krakenfutures:
+    local_data/krakenfutures_<SYMBOL>_funding_1h.csv, written by
+    tools/capture_krakenfutures_funding.py), and the backtest reads that file
+    only, inside its coverage, never the exchange (core/backtester.py,
+    `outside_source`). Until 2026-12-17 the feed was dropped here because the
+    backtest would have fetched it mid-run from the exchange.
 
 Kraken futures (operator decision O-12, option A): Kraken SPOT prices as a
-labelled proxy, Kraken FUTURES fees and slippage, funding not modelled.
+labelled proxy, Kraken FUTURES fees and slippage, funding not modelled as a cost.
 """
 from __future__ import annotations
 
@@ -130,7 +136,7 @@ def resolve(venue, product, *, layer1: dict | None = None) -> dict | None:
     return {
         "exchange": venue,
         "market_type": market_type,
-        "drop_feeds": ["funding_rate"],  # funding_modelled False (module docstring)
+        "drop_feeds": [],  # no feed dropped; funding_modelled False: funding is not a cost here (module docstring)
         "venue": {"venue": venue, "product": product, "market_type": market_type,
                   "price_source": f"{venue}.{price_market}", "price_proxy": price_proxy,
                   "funding_modelled": False,

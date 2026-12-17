@@ -111,6 +111,13 @@ class BaseFetcher(ABC):
     # missing periods are fetched, and a saved fetch records its days in the coverage, as every data tool does.
     remote: bool = True
 
+    # Where `_fetch_remote` reads from (2026-12-17, the data map, stage D). True (the default): a service outside this
+    # machine (an exchange, a website); a backtest then reads this fetcher's stored file only, inside its coverage
+    # (BacktestEngine.load_data sets `remote` False, the same rule as prices). False: the fetcher computes its values
+    # from files already on this machine (the recorder's shards, other coins' bar files), so there is nothing to fetch
+    # and nothing stored to cover.
+    outside_source: bool = True
+
     def __init__(
         self,
         start_date,

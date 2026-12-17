@@ -1,0 +1,184 @@
+"""
+Funding on the Kraken venue, read by a backtest (2026-12-17, the data map: local_data/README.md 3.3b,
+strategy_designer_v2/steps_cards/common/data_map.md).
+
+Pins:
+  (1) a feed fetched from outside (funding, fear & greed) declares `outside_source`; one computed from local files
+      (the market, the whale features) does not;
+  (2) a backtest reads the funding feed's stored file and never calls the exchange (BacktestEngine.load_data sets
+      `remote` False), on the Kraken venue's file (krakenfutures_<SYMBOL>_funding_1h.csv);
+  (3) a window (warm-up included) outside the file's coverage stops with DataNotFetched, never a fetch;
+  (4) no lookahead: a bar decides at its close and reads the last rate stamped before it, never one stamped at or
+      after its close; cutting the file after a day D changes no bar's funding value and no decision before D;
+  (5) the Kraken venue drops no feed (funding as information), and still says funding is not a cost.
+
+Synthetic values only; no network (the exchange call raises if reached).
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from core.backtester import BacktestEngine  # noqa: E402
+from data import coverage  # noqa: E402
+from data.coverage import DataNotFetched  # noqa: E402
+from data.feed_registry import FEED_REGISTRY  # noqa: E402
+from data.fetchers.funding_rate_fetcher import FundingRateFetcher  # noqa: E402
+
+SYMBOL = "BTCUSD"
+INTERVAL = 3600
+N_BARS = 300
+START = pd.Timestamp("2024-04-01")
+FILE = f"krakenfutures_{SYMBOL}_funding_1h.csv"
+
+_READS_FUNDING = {
+    "regime_detector": {"mode": "threshold_rules", "components": [], "rules": [], "default_regime": "unknown"},
+    "strategies": {
+        "warmup": 51,
+        "regimes": {
+            "unknown": {"components": [{
+                "id": "funding", "class": "strategies.strategy_components.FundingRateComponent", "params": {},
+                "weight": 1.0, "lookback": 24, "transforms": [{"op": "identity"}],
+            }]},
+            "trending": None, "mean_reversion": None, "chop": None,
+        },
+    },
+    "aux_feeds": [],
+}
+
+
+def _bars() -> pd.DataFrame:
+    close = [100.0 + 8.0 * math.sin(i / 11.0) + 0.05 * i for i in range(N_BARS)]
+    return pd.DataFrame({"timestamp": pd.date_range(START, periods=N_BARS, freq="1h"), "open": close,
+                         "high": [c * 1.001 for c in close], "low": [c * 0.999 for c in close], "close": close,
+                         "volume": [10.0] * N_BARS})
+
+
+def _funding_file(data_dir: Path, cut=None, cover_from=None) -> None:
+    """An hourly funding file stamped at :30 past each hour (inside a bar, never on its start), its sign changing,
+    and its coverage; `cut`: rows after it are left out (the coverage is unchanged)."""
+    stamps = pd.date_range(START - pd.Timedelta(days=3) + pd.Timedelta(minutes=30), periods=(N_BARS + 96), freq="1h")
+    df = pd.DataFrame({"timestamp": stamps, "funding_rate": [1e-5 * ((i % 7) - 3) for i in range(len(stamps))],
+                       "mark_price": [None] * len(stamps)})
+    if cut is not None:
+        df = df[df["timestamp"] <= cut]
+    df.to_csv(data_dir / FILE, index=False)
+    coverage.record(data_dir, FILE, cover_from or stamps[0], stamps[-1], "synthetic (test)")
+
+
+@pytest.fixture
+def no_exchange(monkeypatch):
+    calls = []
+
+    def _refuse(self, symbol, start, end):
+        calls.append((symbol, start, end))
+        raise AssertionError("the backtest called the exchange")
+
+    monkeypatch.setattr(FundingRateFetcher, "_fetch_remote", _refuse)
+    return calls
+
+
+def _replay(tmp_dir: Path, data_dir: Path):
+    from core.launcher import DEFAULT_INITIAL_BALANCE, Launcher, TradingParams
+    from strategies.main_strategy import AdvancedStrategy
+
+    config_path = tmp_dir / "strategy_config.json"
+    config_path.write_text(json.dumps(_READS_FUNDING))
+    launcher = Launcher()
+    params = TradingParams(symbols=[SYMBOL], interval=INTERVAL, check_interval=INTERVAL, test_mode=True)
+    stack = launcher._build_mock_stack(params, DEFAULT_INITIAL_BALANCE,
+                                       trades_log_file=str(tmp_dir / "interim_trades.json"))
+    stack.portfolio_state_tracker.output_dir = str(tmp_dir / "results")
+    bars = _bars()
+    stack.data_manager.fetch_historical_data = lambda symbol, start_date, end_date, exchange="binance", **kw: bars.copy()
+    engine = BacktestEngine(
+        data_manager=stack.data_manager, strategy=AdvancedStrategy(config_path=str(config_path)),
+        execution_handler=stack.execution_handler, logger=launcher.logger, portfolio_info=stack.portfolio_info,
+        portfolio_state_tracker=stack.portfolio_state_tracker, forecast_manager=stack.forecast_manager,
+        risk_manager=stack.risk_manager, performance_tracker=stack.performance_tracker,
+        price_fetch_interval=INTERVAL, candle_interval_seconds=INTERVAL, test_mode=True, symbols=[SYMBOL],
+        initial_capital=DEFAULT_INITIAL_BALANCE, exchange="kraken", drop_feeds=[],
+    )
+    # The registry's own factory (the Kraken venue routes to krakenfutures), on the test's data folder.
+    real = FEED_REGISTRY["funding_rate"]
+    menu = {"funding_rate": lambda symbols, start, end, data_dir, exchange="binance", **kw:
+            real(symbols, start, end, str(data_dir_), exchange, **kw)}
+    data_dir_ = data_dir
+    engine.load_data(start_date="2024-04-01", end_date="2024-04-12", extra_feeds=menu)
+    fetcher = engine.data_manager._aux_feeds["funding_rate"].fetcher
+    engine.simulate_on_loaded_data()
+    run_dir = Path(engine._last_run_dir)
+    return fetcher, pd.read_csv(run_dir / "bars.csv"), json.loads((run_dir / "manifest.json").read_text())
+
+
+def test_outside_source_is_declared_by_each_fetcher():
+    from data.fetchers import FearGreedFetcher, MarketFetcher, WhaleFootprintFetcher
+    assert FundingRateFetcher.outside_source is True
+    assert FearGreedFetcher.outside_source is True
+    assert MarketFetcher.outside_source is False
+    assert WhaleFootprintFetcher.outside_source is False
+
+
+def test_backtest_reads_the_venue_file_never_the_exchange(tmp_path, no_exchange):
+    data = tmp_path / "data"
+    data.mkdir()
+    _funding_file(data)
+    fetcher, bars, manifest = _replay(tmp_path, data)
+    assert no_exchange == []
+    assert fetcher.remote is False and fetcher.exchange_id == "krakenfutures"
+    assert fetcher.cache_key(SYMBOL) == FILE[:-4]
+    assert bars["funding_rate"].notna().sum() > N_BARS * 0.9
+    assert manifest["feeds"]["registered"] == ["funding_rate"] and manifest["feeds"]["dropped"] == []
+
+
+def test_window_outside_coverage_stops_not_fetched(tmp_path, no_exchange):
+    data = tmp_path / "data"
+    data.mkdir()
+    _funding_file(data, cover_from=START + pd.Timedelta(days=2))     # covered only from 2 days after the window opens
+    with pytest.raises(DataNotFetched, match=FILE):
+        _replay(tmp_path, data)
+    assert no_exchange == []
+
+
+@pytest.mark.timeout(240)
+def test_no_lookahead_a_rate_is_read_from_the_next_bar_and_a_cut_changes_nothing_before(tmp_path, no_exchange):
+    full_dir, cut_dir = tmp_path / "full", tmp_path / "cut"
+    full_dir.mkdir()
+    cut_dir.mkdir()
+    day = START + pd.Timedelta(days=6)
+    _funding_file(full_dir)
+    _funding_file(cut_dir, cut=day)
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    _, full, _ = _replay(tmp_path / "a", full_dir)
+    _, cut, _ = _replay(tmp_path / "b", cut_dir)
+    file = pd.read_csv(full_dir / FILE, parse_dates=["timestamp"])
+    full["timestamp"] = pd.to_datetime(full["timestamp"])
+    # A bar stamped T covers [T, T + 1 h) and decides at its close, T + 1 h: it carries the last rate stamped before its
+    # close (here the one stamped T + 30 min, known 30 min before the decision), never a rate stamped at or after the
+    # close (the one stamped T + 1 h 30 min).
+    for _, row in full.iloc[60:70].iterrows():
+        close = row["timestamp"] + pd.Timedelta(hours=1)
+        expected = file[file["timestamp"] < close]["funding_rate"].iloc[-1]
+        after = file[file["timestamp"] >= close]["funding_rate"].iloc[0]
+        assert row["funding_rate"] == pytest.approx(expected) and expected != after
+    # Cutting the file after D changes nothing before D: the funding values and the strategy's forecasts.
+    before = pd.to_datetime(cut["timestamp"]) < day
+    cols = [c for c in full.columns if c == "funding_rate" or "forecast" in c.lower()]
+    assert cols and before.sum() > 100
+    pd.testing.assert_frame_equal(full.loc[before.to_numpy(), cols].reset_index(drop=True),
+                                  cut.loc[before.to_numpy(), cols].reset_index(drop=True))
+
+
+def test_kraken_venue_drops_no_feed_and_funding_is_not_a_cost():
+    from backtest.venue_resolver import resolve
+    r = resolve("kraken", "perp")
+    assert r["drop_feeds"] == []
+    assert r["venue"]["funding_modelled"] is False

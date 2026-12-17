@@ -997,24 +997,34 @@ class FundingRateComponent(SubStrategyComponent):
     """
     Graded version of FundingRateMeanReversionComponent (D-051). Every bar:
 
-        raw_value = -funding_rate x 10000
+        raw_value = -(mean of funding_rate over the last `period` rows, bar t included) x 10000
 
-    the latest funding print in basis points, sign flipped (contrarian:
-    negative when longs pay). No threshold and no scaling_factor: natural
-    units, the config's transforms scale it. The print's size is
-    venue-dependent (Binance prints every 8h; Kraken Futures hourly).
+    the funding rate in basis points, sign flipped (contrarian: negative when longs pay). `period` 1 (the default) is
+    the latest funding print, the original output, unchanged. A larger `period` is the average rate over the last
+    `period` bars (setting added 2026-12-17, the data map: the same measure over a window, components card rule 1):
+    on 1h bars `period` 24 is the average hourly rate a position paid over the last day; on 1d bars each row carries the
+    day's last rate, so `period` 7 is the mean of the last 7 days' closing rates. No threshold and no scaling_factor:
+    natural units, the config's transforms scale it (`negate` gives the carry reading: positive when longs pay).
+    Units: basis points of the feed's rate. On the Kraken venue (the workflow's) the feed is
+    local_data/krakenfutures_<SYMBOL>_funding_1h.csv, a rate per hour (a usual 0.01 % per 8 h reads 0.125 bp); before
+    Kraken's own history the rows are Binance's, converted to the same unit (local_data/README.md 3.3b).
 
     Data: 'funding_rate', merged by DataManager with fill 'carry_forward'
     (CUL-355), so every bar carries the latest print known at or before it.
     No lookahead: a print is never attached before its own timestamp. A
-    missing column, None or NaN gives NaN (a data gap -- never a fabricated
+    missing column, None or NaN among the rows read gives NaN (a data gap -- never a fabricated
     0.0, which would read as a real "no funding" print).
+
+    WHY THIS CANNOT LEAK: it reads only the funding_rate column of the last `period` rows, bar t included; a rate is
+    attached to a bar only when it was stamped before the bar's close (feed funding_rate: window 0, delay 0; the
+    causality guard of DataManager refuses a later one).
     """
 
     consumes_feeds = ("funding_rate",)
 
     def __init__(self, name="FundingRate", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
+        self.period = _market_period("FundingRateComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data: pd.DataFrame):
@@ -1025,16 +1035,20 @@ class FundingRateComponent(SubStrategyComponent):
         if not self.is_ready():
             return
 
-        value = data["funding_rate"].iloc[-1] if "funding_rate" in data.columns else None
-        if value is None or pd.isna(value):
+        if "funding_rate" not in data.columns:
+            self._raw_value = float('nan')
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'funding_rate_missing'}
+            return
+        values = pd.to_numeric(data["funding_rate"].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
+        if np.isnan(values).any():
             self._raw_value = float('nan')
             self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'funding_rate_missing'}
             return
 
-        funding_rate = float(value)
+        funding_rate = float(values.mean()) if self.period > 1 else float(values[-1])
         self._raw_value = -funding_rate * 10000.0
         self.confidence = 1.0
-        self.debug_info = {"funding_rate": funding_rate}
+        self.debug_info = {"funding_rate": funding_rate, **({"period": self.period} if self.period > 1 else {})}
 
     def is_ready(self) -> bool:
         return self.data is not None and len(self.data) >= self.get_required_periods()
@@ -1042,7 +1056,7 @@ class FundingRateComponent(SubStrategyComponent):
     def get_required_periods(self) -> int:
         # 2, not 1: the strategy engine needs 2 history values before it
         # forecasts, and a component's history buffer is sized from this.
-        return 2
+        return max(2, self.period)
 
 
 # ============================================================================
