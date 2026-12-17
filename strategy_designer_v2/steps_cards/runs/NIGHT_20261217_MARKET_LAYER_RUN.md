@@ -410,3 +410,16 @@ fear and greed) gains the join's speed-up: the same funding run 24.2 s → 13.5 
   `btc_return`); not built (the fewest columns that open the three kinds came first).
 - **Pre-existing defects found:** `balances.USDT.free` holds the run's final balance on every row of `bars.csv` and
   `portfolio_states.csv`; CLAUDE.md's cards test command fails at collection on `runs/reasoning_e2e/*_test.py`.
+
+### Memory of the read cache (measured 02:15)
+The 25 hourly files held by the read cache: **141 MB** (40 frames at most, about 230 MB at worst); a backtest process
+reading the hourly market peaks at about 300 to 430 MB (4 parallel step-4 processes: about 1.7 GB on this machine of
+16 GB). Daily: a few MB. To watch on the operator's machine when several hourly market runs go in parallel.
+
+### Step 1 and the research theme: the evidence for item 6 (02:10, nothing committed)
+Step 1's helper called on the research theme (sent to the designer), in a run in `--data-use 2`, with a scratch copy
+of its prompt:
+| Prompt | Answer | USD |
+|---|---|---|
+| as it is (`01_brief/helper/system_prompt.md` l. 3) | "not researchable: ... That information needs several coins' bars together, and here each coin is tested on its own bars alone." | 0.50 |
+| with the proposed wording (the market as a whole may be read; another single coin's own bars may not) | a brief: "001_coin-gap-to-market-reverts: A coin's move beyond or short of the market's move over a bar is partly given back, as liquidity providers and cross-coin traders absorb coin-only flow." (the 12 research coins written by code, no final coin) | 0.60 |
