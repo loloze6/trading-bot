@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9986666666666667,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 10-bar fall after short bets (return minus coin's mean 10-bar return, sign flipped)",
+    "value": 0.011678118491421518,
+    "statistic": {
+      "name": "t of the mean, same-day cases together",
+      "value": 1.322812760726427
+    },
+    "threshold": "confirm t >= 2 with larger-|forecast| half falling more; reject t <= -2; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half minus smaller half, mean excess fall",
+    "value": 0.0036982283826121655,
+    "passed": true
+  },
+  "counts": {
+    "cases": 357,
+    "days": 280
+  },
+  "decided_by": "The t of the mean excess fall lies between -2 and 2.",
+  "reading": "Situation rebuilt from prices as the swing-low cluster (2-bar pivots, +/-2 % of the lowest swing low at or above the close, bars t-90..t-1) holding >= 3 lows, falling back to the recorded raw break_depth (present and >= 0) on bars with under 90 bars of window history; cases are the first short bet per 10-bar grid cell of each window, the larger half is |forecast| strictly above the median and the smaller half the rest, and the plan's 'fewer than 30 cases' is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 2250,
+    "in_regime": 2250,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.323 (not below 1), 357 cases (30 needed)",
+    "t_in_idea_direction": 1.322812760726427,
+    "cases": 357
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9983619983619983,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move of short cases (fall positive)",
+    "value": 0.009616188656087576,
+    "statistic": {
+      "name": "t (cases of one day pooled)",
+      "value": 2.3304571219960724
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days and supporting check passes; reject: mean < 0 with t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, |forecast| above median minus at/below median",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "case-days": 459,
+    "cases": 576
+  },
+  "decided_by": "A positive main measure with t >= 2 where the supporting check fails is inconclusive.",
+  "reading": "The situation is the touch raw value (recorded, else rebuilt from prices) above 0, the close below its close 5 bars earlier, and at least 3 swing lows (2-bar pivots, 90-bar lookback, any swing low within 1.5 % of the highest one under the close) with the short side, each price condition judged only where the window holds enough bars and not counted against agreement otherwise; a case is the first short bet (rise of -forecast by >= 2 points from its lowest level since the last bet, from 0 after flat or side change) in each 5-bar grid cell from each window's first row, with drift the coin's mean non-overlapping 5-bar return over all its windows and day-clustered t; counts use case-days.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.330 (not below 1), 459 cases (30 needed)",
+    "t_in_idea_direction": 2.3304571219960724,
+    "cases": 459
+  }
+}
