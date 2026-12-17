@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of the 7-bar excess return on the forecast, non-overlapping grid",
+    "value": -0.00022841381914726828,
+    "statistic": {
+      "name": "t of slope, clustered by date",
+      "value": -0.3471505306950323
+    },
+    "threshold": "confirm if slope > 0 with t >= 2 and the supporting check passes; reject if slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 7-bar return of the top quarter of positive forecasts > 0",
+    "value": 0.009697120671091491,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a positive forecast": 1619,
+    "distinct dates of grid cases with a positive forecast": 256,
+    "grid cases (all)": 3264,
+    "grid cases in the top quarter of positive forecasts": 405
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.347 (below 1), 256 cases (30 needed).",
+  "reading": "The regression uses every grid bar (forecast 0 included) with an intercept and a date-clustered (CR1) slope t; the coin's mean 7-bar return is taken over its grid returns of all its windows; the top quarter of positive forecasts is the grid bars whose positive forecast is at or above the 75th percentile of the positive forecasts; the plan's 'inconclusive' for too few cases is reported as 'not observable' per the workflow.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.347 (below 1), 256 cases (30 needed)",
+    "t_in_idea_direction": -0.3471505306950323,
+    "cases": 256
+  }
+}
