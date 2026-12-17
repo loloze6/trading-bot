@@ -38,7 +38,7 @@ def main():
     weights, rows = bt.version_books("v8")
     windows = json.loads(cr.WINDOWS.read_text(encoding="utf-8"))
     for k in weights:
-        if not k.endswith("_1d"):
+        if k.endswith("_1d") == ("--non-daily" in sys.argv):   # 07:25: `--non-daily` runs v8's 4 hourly / 4-hour books instead
             continue
         r = rows[k]
         dest = RECS / r["run"] / r["id"]

@@ -1030,9 +1030,19 @@ not read); forward, the live record against a paper twin with the lean.
 5. **Record that these coins have now been read with v8's books** (a future final draw must know they are no longer
    unseen for those books): on 2026-12-17, v8's 11 daily books (the 1d books of `combine/portfolios/v8`) on COMP, ETC,
    OCEAN, SNX, STORJ, XTZ, YFI (the windows of `research_2016.json` their data allows, 2017 to 2026-08) and on OP, SAND,
-   DYDX, QTUM, JASMY, FLOW, GALA, STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX (2022 to 2026-08, some
-   from 2021); the records are in this session's git-ignored folder only, the price files were not kept.
+   DYDX, QTUM, JASMY, FLOW, GALA, STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX (the windows
+   their data allows: 9 of them with records before 2022, all from 2022 or 2023 to 2026-08; the 4 hourly and four-hour
+   books too if iteration 27 finishes); the records are in this session's git-ignored folder only, the price files were not kept.
 6. **The reasoning layer's "moving on its own" (t −14) is not a coin-choice finding** (iteration 12): if pursued, as a
    coin-day sizing judged by `change.md`, never a strategy change (R4).
 7. Topic note: the operator's risk exclusions ZEC and XMR were among v8's best coins (information only; the exclusion
    was decided on risk, whatever the results).
+
+### Iteration 27 (launched 07:25, engine): v8's 4 hourly and four-hour books on the 18 venue coins (`engine_illiquid.py --non-daily`, `iter27_venue_full.py`)
+**Step back.** Iterations 14 and 16 compared coins on v8's 11 daily books (75 % of its weight). The untested part: do
+the venue coins also earn less on the whole v8 (15 books), whose hourly books (018-05, 026-03, 026-04) and four-hour
+book (092-01) are among the strongest?
+**Expected (before):** the same reading on all 15 books: the venue coins' mean percentile among the tested coins under
+0.35 after costs (luck under 1 %); if the hourly books earn as much on them as on the tested coins, the gap narrows.
+**Read:** the 18 venue coins (fetched files, uncommitted), all of v8's books, 2022-01 to 2026-08; the tested 19 on
+their common records. Done if the engine finishes before 09:30 UTC; otherwise reported as not done.
