@@ -375,3 +375,50 @@ overlaps the windows judged; this is the one input of the test that is not split
 direction, no cost the other) carry. Rule 4 and its order were indistinguishable from the order-free structures on
 the halves. Next: the structure question ("one bet") and the risk weightings on the alternating splits too, paired
 over the orders: then each of today's rules has its two-way, four-split justification, or its replacement.
+
+## Iteration 8 (00:32 UTC): the structure and the weights on all four splits, paired over the orders
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Two questions left half-measured: (1) "one bet": rule 4 (an order), no rule 4, K-split, K-medoid were
+indistinguishable on the halves; (2) the risk weightings fitted the halves' regimes. The alternating splits remove
+that confound.
+**Hypotheses.** H8a: the "one bet" structures stay indistinguishable on the alternating splits (then the cleanest,
+order-free one replaces rule 4's order at no cost). H8b: IV and ERC do not beat rule 5 on both alternating splits
+(they are a tilt, not a rule); if they did, the halves' asymmetry would be the regime, and they would deserve a second
+look.
+**Test.** The paying pool, every input on the estimation windows; 101 orders (brief + 100 random) on each of the four
+splits; per order: rule 5 against EQ, IV, ERC (paired); per split: N4, K-split, K-medoid placed among T's 101 orders.
+**Expected outcomes:** O8a H8a and H8b hold; O8b a structure is above T's 70th percentile on all four splits (then it
+is better, not only cleaner); O8c IV or ERC beats rule 5 in most orders on all four splits.
+**Numbers** (`iter8_four_splits.py`, `iter8_output.txt`). Weights against rule 5, paired over 101 orders: orders where
+it is above R5 at a 20 % fall / mean difference in points / windows won pooled:
+| Split | EQ | IV | ERC |
+|---|---|---|---|
+| 1-18 → 19-32 | 1 / -3.9 / 44 % | 101 / +7.8 / 72 % | 101 / +9.3 / 52 % |
+| 19-32 → 1-18 | 11 / -2.3 / 38 % | 6 / -12.0 / 34 % | 25 / -4.6 / 57 % |
+| odd → even | 2 / -1.7 / 29 % | 15 / -2.5 / 57 % | 52 / +0.1 / 66 % |
+| even → odd | 50 / -0.1 / 41 % | 95 / +12.8 / 64 % | 96 / +11.8 / 64 % |
+Structures placed among rule 4's 100 random orders (percentile at a 20 % fall; windows won against the 101, pooled):
+| Split | rule 4's random 10 / 50 / 90 % | N4 | K-split | K-medoid |
+|---|---|---|---|---|
+| 1-18 → 19-32 | +18.5 / +23.0 / +28.8 % | 52th; 44 % | 51th; 44 % | 50th; 42 % |
+| 19-32 → 1-18 | +57.1 / +70.7 / +90.7 % | 61th; 39 % | 38th; 35 % | 57th; 42 % |
+| odd → even | +28.7 / +35.1 / +41.1 % | 43th; 40 % | 44th; 42 % | 29th; 39 % |
+| even → odd | +55.3 / +64.4 / +76.5 % | 13th; 34 % | 97th; 61 % | 100th; 74 % |
+**Reading.**
+- **Rule 5 against equal weights carries on all four splits** (EQ never above in most orders; windows 29 to 44 %).
+- **IV is a tilt** (wins two splits, loses two): H8b holds for IV.
+- **ERC is the nearest to a rule that carries, and does not pass the bar set in iteration 5:** at a 20 % fall it is
+  above rule 5 in 101, 25, 52 and 96 of 101 orders (mean +4.2 points over the four splits), windows above half on all
+  four (52 to 66 %); it loses where its covariances are read on 2022-2026 alone (the shorts then get large weights,
+  which cost in the rising years). In live the weights would be read on all the years (mixed regimes), which the
+  alternating splits imitate; there it ties once and wins once. Not proposed; noted as a lead with its condition.
+- **H8a holds: the "one bet" structures are indistinguishable from rule 4's orders** on three splits and above them on
+  the fourth (K-split 97th, K-medoid 100th on even → odd). No structure is above the 70th percentile on all four
+  (O8b does not hold). **So the timeline can be replaced at no measurable cost** by an order-free definition of one
+  bet. Of the three: N4 (no rule 4) is simplest but keeps every copy of a bet (118 strategies live, a bet found in many
+  versions crowds its boxes); K-split keeps them all too; **K-medoid keeps rule 4's intent (one strategy per bet,
+  26 live) and replaces "the first found" by "the most typical member of the bet"** (no result read, no order).
+**Step back.** *Which strategies* and *which weights* are now measured on four splits: today's rules 2 and 5 are
+justified, rule 4's order costs nothing and has a clean replacement, no weighting is a clear gain. The word left
+untouched is **the accepted fall itself**: every portfolio so far is a fixed mix, and its worst fall is one event in a
+turbulent stretch. Next: the portfolio's exposure over time.
