@@ -411,7 +411,7 @@ fear and greed) gains the join's speed-up: the same funding run 24.2 s → 13.5 
 - **Pre-existing defects found:** `balances.USDT.free` holds the run's final balance on every row of `bars.csv` and
   `portfolio_states.csv`; CLAUDE.md's cards test command fails at collection on `runs/reasoning_e2e/*_test.py`.
 
-### Memory of the read cache (measured 02:15)
+### Memory of the read cache (measured 02:11)
 The 25 hourly files held by the read cache: **141 MB** (40 frames at most, about 230 MB at worst); a backtest process
 reading the hourly market peaks at about 300 to 430 MB (4 parallel step-4 processes: about 1.7 GB on this machine of
 16 GB). Daily: a few MB. To watch on the operator's machine when several hourly market runs go in parallel.
@@ -423,3 +423,15 @@ of its prompt:
 |---|---|---|
 | as it is (`01_brief/helper/system_prompt.md` l. 3) | "not researchable: ... That information needs several coins' bars together, and here each coin is tested on its own bars alone." | 0.50 |
 | with the proposed wording (the market as a whole may be read; another single coin's own bars may not) | a brief: "001_coin-gap-to-market-reverts: A coin's move beyond or short of the market's move over a bar is partly given back, as liquidity providers and cross-coin traders absorb coin-only flow." (the 12 research coins written by code, no final coin) | 0.60 |
+
+### An independent review of the whole diff (02:15 to 02:25; a separate agent, given the code, not my conclusions)
+| Found | Severity | Fix |
+|---|---|---|
+| Paper mode, 4h or 1d bars: a candle still missing after the retry froze a market row built from a bar closed early (reproduced: `market_return` 0.0085 instead of 0.0046); for the traded coin's own late candle, `coin_rank` frozen wrong | medium (live only; not lookahead: only past data) | a bar's market row is computed once the instance's own candles reach the bar's end (when it decides it); a late *market* coin counts with its bar as known (live cannot tell it from an hour without a trade), written in `02_market_data.md`; the paper proof's replay shows such a difference. Test `test_a_bar_whose_own_last_hour_is_late_gets_its_market_row_when_that_candle_comes`: fails on the old code, passes (commit `745bbeba3c3`) |
+| An engine with no strategy registered the market feeds (computed for nothing; raised on Binance) | low (tests only) | with no strategy, a feed on the run's bar is not registered, as before (commit `04b0c42438d`); the D-146 tests pass (18) |
+Checked and found sound by the review: no lookahead in `data/market.py` (row T from bars of T and earlier; the 30-day
+read; the 90-day rule; ties and NaN in `coin_rank`); the backtest join (row T to bar T, the guard at equality; no
+stale value after the market's last row); the attach lookup equal to `merge_asof` (its own 300 random cases); the
+live push (no row before its bar ends, NaN after the last pushed row); the three caches (copies returned, keys by
+modification time and size, per process under fork); `load_data` unchanged for feeds declared in seconds; no import
+cycle.
