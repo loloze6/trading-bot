@@ -1,0 +1,213 @@
+{
+  "core": {
+    "net_return_pct": -29.276,
+    "sharpe": -3.03,
+    "max_drawdown_pct": -37.588,
+    "trade_count": 129,
+    "win_rate": 43.41,
+    "avg_trade_net_pnl": -2.273663,
+    "fees_paid": 5.950451,
+    "gross_pnl": -287.352086,
+    "net_pnl": -293.302538,
+    "cost_drag_pct": 2.0708,
+    "forecast_return_corr": -0.001089,
+    "forecast_return_corr_pvalue": 0.966626,
+    "forecast_return_corr_pvalue_block_adjusted": 0.993501,
+    "forecast_return_corr_n_eff": 59,
+    "forecast_return_corr_all_bars": 0.021531,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.819757,
+    "forecast_return_corr_all_bars_n_eff": 115,
+    "gap_skipped_pairs": 7,
+    "gap_skipped_pct": 0.2439,
+    "avg_trade_duration_bars": 133.16,
+    "sigma_bar_bps": 116.2031,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 1.4603,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 0.0789,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=-0.0011, p=0.9935 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -328.1865,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -328.1865,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 32.8187,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=-0.0011, p=0.9935 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 2871,
+      "avg_forecast": 4.253868,
+      "trade_count": 129,
+      "total_net_pnl": -293.302538
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 33,
+      "profitable_trades": 19,
+      "success_rate_pct": 57.58,
+      "total_net_pnl_usd": -19.1546,
+      "avg_pnl_per_trade_usd": -0.5804
+    },
+    "5_to_10": {
+      "total_forecasts": 30,
+      "profitable_trades": 14,
+      "success_rate_pct": 46.67,
+      "total_net_pnl_usd": -52.672,
+      "avg_pnl_per_trade_usd": -1.7557
+    },
+    "10_to_15": {
+      "total_forecasts": 29,
+      "profitable_trades": 12,
+      "success_rate_pct": 41.38,
+      "total_net_pnl_usd": -69.9029,
+      "avg_pnl_per_trade_usd": -2.4104
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 37,
+      "profitable_trades": 11,
+      "success_rate_pct": 29.73,
+      "total_net_pnl_usd": -151.5731,
+      "avg_pnl_per_trade_usd": -4.0966
+    }
+  },
+  "dynamic": {
+    "debug_info.components.fall_volume.last_history_value": {
+      "unknown": {
+        "mean": -0.214829,
+        "std": 1.992398
+      }
+    },
+    "debug_info.components.fall_volume.post_pipeline_value": {
+      "unknown": {
+        "mean": 4.253868,
+        "std": 6.533531
+      }
+    },
+    "debug_info.components.fall_volume.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.fall_volume.weighted_contribution": {
+      "unknown": {
+        "mean": 4.253868,
+        "std": 6.533531
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": -0.00019305,
+      "forward_return_std": 0.01161066,
+      "n_bars": 2870,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -47.3908,
+    "sharpe": -2.1229,
+    "sortino": -2.6257,
+    "exposure_pct": 94.0091,
+    "turnover": 15.672145,
+    "n_bars_total": 2871,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 62,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 8,
+    "events": [
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2024-12-26 10:00:00",
+        "previous_timestamp": "2024-12-26 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-01-25 18:00:00",
+        "previous_timestamp": "2025-01-25 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-02-08 10:00:00",
+        "previous_timestamp": "2025-02-08 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-02-16 08:00:00",
+        "previous_timestamp": "2025-02-16 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-04-02 04:00:00",
+        "previous_timestamp": "2025-04-02 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-04-05 02:00:00",
+        "previous_timestamp": "2025-04-05 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-04-05 06:00:00",
+        "previous_timestamp": "2025-04-05 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2025-04-13 12:00:00",
+        "previous_timestamp": "2025-04-13 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

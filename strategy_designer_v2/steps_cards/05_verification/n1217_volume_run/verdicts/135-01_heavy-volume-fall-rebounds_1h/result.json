@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted 48-bar forward return on forecast (forecast > 0 cases)",
+    "value": 0.0006394938629635315,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": 2.5170043066590932
+    },
+    "threshold": "confirm: slope t >= 2 and top-third mean > 0; reject: slope t <= -2; both need at least 200 cases on at least 100 days"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted 48-bar return of top third by forecast",
+    "value": 0.005063661463477899,
+    "passed": true
+  },
+  "counts": {
+    "cases": 7206,
+    "days": 1820
+  },
+  "decided_by": "The slope's t is 2 or more and the top-third mean is above 0, with at least 200 cases on at least 100 days.",
+  "reading": "Several readings were taken literally: the regression pools all coins' cases on the grid of rows 0, 48, 96 ... of each window; each coin's drift is the mean 48-bar return over its whole grid in all windows; the slope's standard error is clustered by UTC day, with the G/(G-1) factor; the top third is the n//3 cases with the highest forecast.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.000581 on the check half (2022 onward) against +0.0006395 on every window",
+    "main": 0.0005810042103364388,
+    "statistic": 2.0386881494629807,
+    "counts": {
+      "cases": 5175,
+      "days": 995
+    }
+  }
+}

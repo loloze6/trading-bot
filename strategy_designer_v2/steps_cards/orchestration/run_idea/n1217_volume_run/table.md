@@ -8,20 +8,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-02_burst-fall-rebounds | - | plan | no effect (-0.72) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-02.c1_evenly-spread-fall-rebounds, 134-02.c2_burst-rise-keeps-rising, 134-02.c3_burst-moves-continue-intraday | 0.74 | 25.8 |
 | 134-03_spread-rise-continues | - | plan | no effect (+0.16) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 134-03.c1_spread-fall-rebounds-next-day, 134-03.c2_agitated-spread-fall-rebounds | 0.77 | 26.5 |
 | 134-04_spread-fall-continues | - | plan | no effect (-0.39) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-04.c1_even-volume-fall-rebounds, 134-04.c2_even-fall-rebounds-uptrend; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.34 | 27.0 |
+| 135-01_heavy-volume-fall-rebounds | - | plan | confirmed (+2.52) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 135-01.d1_largest-heavy-falls-rebound, 135-01.d2_heavy-falls-rebound-in-declines; 7.g: 135-01.g1_extreme-heavy-fall-rebound | 1.18 | 27.5 |
 
 ## Consumption
-4 ideas, 3.77 USD, 106.1 minutes in all.
+5 ideas, 4.95 USD, 133.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.63 | 3.3 |
-| step4_backtest | 0.00 | 93.0 |
-| step5_verdict | 0.82 | 3.0 |
-| step6_check | 0.00 | 0.4 |
-| chart_files | 0.00 | 0.5 |
-| step7_7.g | 0.43 | 1.0 |
-| step7_7.b | 0.00 | 0.0 |
-| step7_7.e | 0.00 | 0.0 |
-| step7_7.a | 0.00 | 0.0 |
-| step7_7.d | 0.00 | 0.0 |
+| step3_plan | 0.73 | 3.8 |
+| step4_backtest | 0.00 | 116.1 |
+| step5_verdict | 1.01 | 3.7 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.7 |
+| step7_7.g | 0.86 | 2.2 |
+| step7_7.b | 0.00 | 0.1 |
+| step7_7.e | 0.00 | 0.1 |
+| step7_7.a | 0.00 | 0.1 |
+| step7_7.d | 0.47 | 1.4 |
 | step7_7.c | 1.88 | 4.6 |
+| similarity_check | 0.00 | 0.4 |
