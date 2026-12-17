@@ -4,6 +4,7 @@
 133-01.b2_tested-low-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 133-01_much-tested-low-gives-way_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-02_much-tested-high-gives-way_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
+133-03.b1.b2.b1.b1.g1_calm-broken-low-fade_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-03.b1.b2.b1.b1_broken-low-more-coins_1d: plan (fit: adapted) [LTC, XMR, DOGE, ETH, XRP, AVAX, BTC, ZEC, ADA, LINK, TRX, UNI, AAVE, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 133-03.b1.b2.b1_broken-low-after-rebound_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-03.b1.b2_broken-tested-low-ten-days_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
@@ -16,3 +17,5 @@
 133-04.g1_calm-downtrend-low-break-continues_1d: plan (fit: exact) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-04_broken-tested-high-runs-up_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 134-01_choppy-calm-slide-continues_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
+134-02_choppy-calm-below-range-falls_1d: missing-components: All the idea needs is in each coin's own closes, and the config could hold it as a condition plus [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
+134-03_choppy-calm-orderly-slide-continues_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]

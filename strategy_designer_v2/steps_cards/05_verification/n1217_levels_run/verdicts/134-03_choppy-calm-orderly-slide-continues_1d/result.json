@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short 10-bar return of short bets (before costs)",
+    "value": 0.003914173219620437,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.3260711210399364
+    },
+    "threshold": "confirm if t >= 2 (with supporting check > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-half minus smaller-half excess short return (split at median |forecast|)",
+    "value": -0.023502950775474395,
+    "passed": false
+  },
+  "counts": {
+    "cases": 161,
+    "distinct days": 134
+  },
+  "decided_by": "The t of the mean excess short return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.326 (below 1), 161 cases (30 needed).",
+  "reading": "A case is the first short bet in each 10-bar grid cell, counted from each window's first row, where a bet is a rise of the short forecast of at least 2 points from its lowest level since the last bet. The drift is the coin's mean 10-bar return on that grid over all its windows. The t uses a day-clustered standard error with a G/(G-1) correction. The larger half is the cases with |forecast| strictly above the median, and the smaller half is the rest. The plan's 'fewer than 30 cases or days' rule is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1342,
+    "in_regime": 1342,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.326 (below 1), 161 cases (30 needed)",
+    "t_in_idea_direction": 0.3260711210399364,
+    "cases": 161
+  }
+}

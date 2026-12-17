@@ -22,21 +22,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.b1.b2.b1_broken-low-after-rebound | 133-03.b1.b2_broken-tested-low-ten-days | plan | inconclusive (+1.79) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.b1.b2.b1.b1_broken-low-more-coins; 7.g: 133-03.b1.b2.b1.g1_calm-chop-weakness-continues, 133-03.b1.b2.b1.g2_test-count-drives-break | 1.61 | 15.6 |
 | 133-03.b1.b2.b1.b1_broken-low-more-coins | 133-03.b1.b2.b1_broken-low-after-rebound | plan | confirmed (+2.38) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 1.98 | 15.3 |
 | 134-01_choppy-calm-slide-continues | - | plan | no effect (+0.80) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-01.c1_choppy-calm-slide-20-days, 134-01.c2_choppy-calm-long-slide-continues; 7.g: no ideas: I looked at about forty cuts (forecast depth, regimes, volatility level and its change, one-day shocks, weekday, year, window, coin, the book's active days). Nothing new stood out once the cases of one day were counted together and the number of angles was accounted for: the choppy calm slide does not continue in a graded way (F1, F2), the calm-market drag is unstable across years and coins (F3, F4), and the patterns that did reach t ≥ 2 are already on the regime map (F5, F6, F7). | 1.24 | 14.5 |
+| 134-02_choppy-calm-below-range-falls | - | missing-components | - | - | - | - | - | 0.08 | 0.3 |
+| 134-03_choppy-calm-orderly-slide-continues | - | plan | no effect (+0.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-03.c1_choppy-calm-month-long-slide-continues; 7.g: 134-03.g2_choppy-calm-deep-slide-fifteen-days | 1.14 | 13.8 |
 
 ## Consumption
-18 ideas, 20.75 USD, 271.7 minutes in all.
+20 ideas, 21.97 USD, 285.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.27 | 10.5 |
-| step4_backtest | 0.00 | 211.7 |
-| step5_verdict | 4.07 | 15.3 |
+| step3_plan | 3.44 | 11.1 |
+| step4_backtest | 0.00 | 222.3 |
+| step5_verdict | 4.27 | 15.9 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 5.54 | 13.7 |
+| step7_7.g | 5.98 | 14.8 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 3.97 | 10.0 |
+| step7_7.c | 4.39 | 11.0 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 3.89 | 8.9 |
 | similarity_check | 0.00 | 0.1 |

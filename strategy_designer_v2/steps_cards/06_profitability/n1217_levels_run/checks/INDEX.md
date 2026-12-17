@@ -16,3 +16,4 @@
 133-04.g1_calm-downtrend-low-break-continues_1d: not profitable enough [Sharpe -0.3887; Sharpe minus holding's Sharpe -0.4957; Calmar -0.2762]
 133-04_broken-tested-high-runs-up_1d: not profitable enough [Sharpe 0.6569; Sharpe minus holding's Sharpe -0.2382; Calmar 0.4158]
 134-01_choppy-calm-slide-continues_1d: not profitable enough [Sharpe -0.3463; Sharpe minus holding's Sharpe -0.9724; Calmar -0.2385]
+134-03_choppy-calm-orderly-slide-continues_1d: not profitable enough [Sharpe -0.1672; Sharpe minus holding's Sharpe -0.7933; Calmar -0.1392]

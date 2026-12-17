@@ -1,0 +1,90 @@
+## excess after today's z, all regimes, day-clustered
+         n    days      mean         t    h            zb
+0   4465.0  1578.0 -0.001110 -0.825499  1.0   (-1.0, 1.0]
+1    568.0   293.0  0.009942  2.811141  1.0  (-2.0, -1.0]
+2    141.0    72.0  0.012886  1.435439  1.0  (-inf, -2.0]
+3    648.0   421.0 -0.001283 -0.454466  1.0    (1.0, 2.0]
+4    224.0   161.0  0.004902  0.868401  1.0    (2.0, inf]
+5   1200.0   360.0 -0.002311 -0.582540  1.0           nan
+6   1464.0   506.0 -0.000562 -0.150673  3.0   (-1.0, 1.0]
+7    181.0    94.0  0.004678  0.405985  3.0  (-2.0, -1.0]
+8     45.0    22.0  0.023057  0.986295  3.0  (-inf, -2.0]
+9    206.0   135.0  0.004210  0.569329  3.0    (1.0, 2.0]
+10    71.0    45.0  0.006746  0.332148  3.0    (2.0, inf]
+11   420.0   126.0 -0.005733 -0.585953  3.0           nan
+12   895.0   317.0 -0.000994 -0.155992  5.0   (-1.0, 1.0]
+13   144.0    68.0  0.003183  0.234314  5.0  (-2.0, -1.0]
+14    16.0     9.0  0.015126  0.414605  5.0  (-inf, -2.0]
+15   101.0    67.0  0.008460  0.608633  5.0    (1.0, 2.0]
+16    31.0    24.0  0.064880  2.022320  5.0    (2.0, inf]
+17   240.0    72.0 -0.011153 -0.615640  5.0           nan
+
+## next-day excess after z<-1, by regime
+       n   days      mean         t               reg
+0   45.0   35.0  0.031948  2.341516   choppy agitated
+1   77.0   58.0  0.003587  0.453801       choppy calm
+2   42.0   32.0  0.017778  1.049619    choppy unknown
+3   41.0   28.0  0.016004  1.725214  falling agitated
+4  160.0   89.0  0.002192  0.389093      falling calm
+5   31.0   24.0  0.013551  0.791498   falling unknown
+6  154.0  101.0  0.011506  1.667013   rising agitated
+7  103.0   74.0  0.008954  1.471856       rising calm
+8   56.0   44.0  0.015756  1.598522    rising unknown
+
+## 3-day excess after z<-1, by regime
+      n  days      mean         t               reg
+0  16.0  11.0  0.000680  0.017548   choppy agitated
+1  26.0  22.0 -0.010845 -0.635564       choppy calm
+2  10.0   8.0  0.041725  0.698488    choppy unknown
+3  15.0  11.0  0.040446  1.101656  falling agitated
+4  53.0  30.0 -0.017598 -1.135858      falling calm
+5  13.0   9.0  0.035976  1.174779   falling unknown
+6  39.0  25.0  0.025021  0.786640   rising agitated
+7  36.0  23.0  0.025822  1.103748       rising calm
+8  18.0  15.0 -0.017170 -1.076732    rising unknown
+
+## choppy calm falls: excess by depth half
+       n  days      mean         t   past   h     half
+0   33.0  26.0 -0.014203 -0.794889  ret10   5     deep
+1   32.0  32.0  0.007566  0.348951  ret10   5  shallow
+2   17.0  14.0 -0.032897 -0.907901  ret10  10     deep
+3   16.0  16.0 -0.039221 -1.035410  ret10  10  shallow
+4   11.0  10.0 -0.154799 -3.847336  ret10  15     deep
+5   11.0  11.0 -0.033100 -0.674887  ret10  15  shallow
+6   31.0  22.0 -0.016815 -0.847030  ret20   5     deep
+7   30.0  28.0 -0.006849 -0.576700  ret20   5  shallow
+8   17.0  12.0 -0.048002 -1.109859  ret20  10     deep
+9   16.0  14.0 -0.028977 -1.273198  ret20  10  shallow
+10   9.0   NaN       NaN       NaN  ret20  15     deep
+11   9.0   NaN       NaN       NaN  ret20  15  shallow
+12  18.0  11.0 -0.009525 -0.773631  ret40   5     deep
+13  17.0  15.0 -0.020101 -0.803925  ret40   5  shallow
+14   9.0   NaN       NaN       NaN  ret40  10     deep
+15   8.0   NaN       NaN       NaN  ret40  10  shallow
+
+## 10-day excess by vol20/vol90 tercile and regime
+       n  days      mean         t               reg    vq
+0   17.0  12.0  0.047806  1.011133   choppy agitated   low
+1   12.0  10.0 -0.030762 -0.827823   choppy agitated   mid
+2    7.0   NaN       NaN       NaN   choppy agitated  high
+3   12.0  11.0 -0.000933 -0.059146       choppy calm   low
+4   17.0  12.0  0.001400  0.032211       choppy calm   mid
+5   18.0  14.0 -0.061287 -3.290123       choppy calm  high
+6   18.0   9.0  0.097159  1.496164  falling agitated   low
+7    9.0   NaN       NaN       NaN  falling agitated   mid
+8    9.0   NaN       NaN       NaN  falling agitated  high
+9   23.0  16.0 -0.073200 -1.797778      falling calm   low
+10  35.0  24.0 -0.036322 -1.704290      falling calm   mid
+11  40.0  29.0 -0.018660 -0.713678      falling calm  high
+12  47.0  26.0  0.051314  1.097244   rising agitated   low
+13  36.0  26.0 -0.074981 -2.227209   rising agitated   mid
+14  20.0  16.0  0.055500  1.037222   rising agitated  high
+15  16.0  10.0  0.033571  0.752559       rising calm   low
+16  18.0  15.0  0.011924  0.408629       rising calm   mid
+17  28.0  20.0 -0.000266 -0.004213       rising calm  high
+
+## falling calm 10-day excess all
+n       139.000000
+days     67.000000
+mean     -0.025720
+t        -1.467561

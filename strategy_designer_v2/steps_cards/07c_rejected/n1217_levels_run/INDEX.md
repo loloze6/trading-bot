@@ -16,3 +16,4 @@
 133-04.g1_calm-downtrend-low-break-continues_1d: 3 ideas (2 explorations)
 133-04_broken-tested-high-runs-up_1d: 2 ideas (2 explorations)
 134-01_choppy-calm-slide-continues_1d: 2 ideas (2 explorations)
+134-03_choppy-calm-orderly-slide-continues_1d: 1 ideas (2 explorations)

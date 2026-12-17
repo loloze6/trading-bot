@@ -16,3 +16,4 @@
 133-04.g1_calm-downtrend-low-break-continues_1d: no effect (fit: exact) [main: 0.00287089; t of the mean, cases of one day summed 0.701008; cases 1187, cases on distinct days 742]
 133-04_broken-tested-high-runs-up_1d: no effect (fit: adapted) [main: 0.00456134; t of the mean, cases of a day summed 0.7799; cases 578, distinct days 463]
 134-01_choppy-calm-slide-continues_1d: no effect (fit: adapted) [main: 0.0083029; t of the mean, cases of one day taken together 0.802913; cases 176, distinct days 140, supporting check bars 130]
+134-03_choppy-calm-orderly-slide-continues_1d: no effect (fit: adapted) [main: 0.00391417; t of the mean, cases summed per day 0.326071; cases 161, distinct days 134]
