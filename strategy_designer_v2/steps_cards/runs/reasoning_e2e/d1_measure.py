@@ -1,7 +1,7 @@
 """D1's test (runs/REASONING_E2E_NIGHT_RUN.md): for each paying register book not held in v8, with a common record,
 (a) the judge's measure on the layer's window (2016-2021, non-final coins) with and without it, and (b) its own result
 in the explore half's three deepest falls of v8 (the judge's list). Does (b) >= 0 tell the ones that help?
-  VENV runs/reasoning_e2e/d1_test.py SHARD NSHARDS OUT.jsonl"""
+  VENV runs/reasoning_e2e/d1_measure.py SHARD NSHARDS OUT.jsonl"""
 import copy, json, sys
 from pathlib import Path
 import numpy as np, pandas as pd

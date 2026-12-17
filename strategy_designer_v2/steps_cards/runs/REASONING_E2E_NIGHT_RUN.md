@@ -268,7 +268,7 @@ shape. The change is in the need (approved), so it is the operator's.
 
 ### D1 measured on 137 books (2026-12-16 ~08:00 Paris)
 Every paying register book not held in v8 (137, the four finds included), added to v8 one at a time, judged on the
-layer's window (2016-2021, non-final coins: `runs/reasoning_e2e/d1_test.py`, results `d1_*.jsonl`), against its own
+layer's window (2016-2021, non-final coins: `runs/reasoning_e2e/d1_measure.py`, results `d1_*.jsonl`), against its own
 result in the explore half's three deepest falls of v8:
 | Its own result in the three falls | Books | Help v8 in the window | Share |
 |---|---|---|---|
@@ -377,7 +377,7 @@ reversals (+17.2 / +2.9; +1.4 to +3.3 / +22.5 to +24.7), 005-02.g1 volatile-day 
 070-01 (short, paying, +1.2 / +1.9). Of the 20, 12 are confirmed but not paying alone: step 6 kept them out.
 
 ### The premise test: do the strategies that reduce the cause make v8 stronger? (2026-12-16 evening)
-`runs/reasoning_e2e/premise_test.py` (results `premise_test.jsonl`): each of the 18 distinct register books the judge
+`runs/reasoning_e2e/premise_measure.py` (results `premise_test.jsonl`): each of the 18 distinct register books the judge
 says reduce the cause (in and outside the window), and 4 controls that do not, added to the live v8 alone, in the
 existing judge's frame (the return at the accepted fall, each portfolio sized again); two ways of adding: today's rule 5
 weights, and the marginal addition (weight 0.02 and 0.05 on top, the held strategies unchanged: the review's point 7);

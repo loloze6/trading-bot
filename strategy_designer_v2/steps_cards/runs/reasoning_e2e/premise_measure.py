@@ -3,7 +3,7 @@ stronger? Each added to the live v8 alone, measured by the existing judge's fram
 accepted fall, each portfolio sized again): (1) with today's weighting rule (rule 5), (2) the marginal addition (a small
 weight on top, the held strategies unchanged: the review's point 7); each on all years and on 2016-2021 (non-final
 coins). Portfolio creation's question, measured here as evidence for the workflow's premise.
-  VENV runs/reasoning_e2e/premise_test.py OUT.jsonl KEY [KEY ...]"""
+  VENV runs/reasoning_e2e/premise_measure.py OUT.jsonl KEY [KEY ...]"""
 import copy, json, sys
 from pathlib import Path
 import pandas as pd
