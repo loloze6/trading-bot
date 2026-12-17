@@ -1,0 +1,69 @@
+# Extra series: how the bot takes a series that is not its coin's own bars (review, 2026-12-18)
+
+A shared mechanism of the bot, reviewed as a whole before more data is added (session C of the night of 2026-12-18,
+the operator's plan point a). Its checks: `runs/night_20261218/data_mechanism/` (`mechanism_checks.py` and its
+`.json`, `speed_memory.py`); its tests: `trading-bot/tests/test_extra_series_review.py`. The live path is in
+"Live" below. The list of series is `data_map.md`.
+
+## 1. Business objective, one question
+Can a strategy read a new kind of data and be sure that what it reads at a bar, in a backtest and live, is what was
+known at that bar's close, combined the way the series means, and recorded so a result can be audited?
+
+## 2. What "a strategy reads an extra series" means (the business definition)
+A **series** is a list of values in time that is not the traded coin's own bars: the funding rate of its perpetual,
+the market's Fear and Greed, the S&P 500, the coin's trade count. Each value has a **stamp** (the time the source
+gives it) and a **known-at time** (when a trader could first have it: the stamp, plus the period it sums when it is a
+count over a period, plus the source's publication delay).
+
+A strategy decides at each bar's close. **It reads a series** when, at that close, every component receives one value
+of the series for that bar (and for the bars before it), and that value:
+1. uses only values known at or before the bar's close (no lookahead);
+2. combines the values that fall inside the bar the way the series means: a **level** (a price, an index) keeps its
+   last value; a **count over a period** (volumes, trades) adds the periods; a **rate that accrues** (funding) adds
+   what was paid over the bar;
+3. says "no value" when there is none (empty), never a made-up one; a level is kept until a new value comes;
+4. is the same in a backtest and live, from the same rows;
+5. is written in the run's record, at the precision the strategy read it, and the data read is identified.
+
+In the bot a series is a **feed**: a fetcher (it reads the series' file), four declarations per feed in
+`trading-bot/data/feed_registry.py` (window, agg, fill, delay) and one transform in
+`trading-bot/data/data_manager.py` (`_feed_on_grid`, then the as-of join with the causality guard).
+
+## 3. The elements, one table
+Counts from `mechanism_checks.json` (BTC, the real local files, the engine's own registration and join) unless said.
+"Right" means it does what the definition above says; "standard" means a practitioner would build it so.
+
+| Element | What the bot does today (file, function) | Right? Standard? | The test that shows it | Defect, proposed fix |
+|---|---|---|---|---|
+| **A series faster than the bar** (hourly funding on 4-hour or daily bars) | `_feed_on_grid`: the rows are cut into buckets of the bar on the epoch grid (the same grid as the candles), one value per bucket by the feed's `agg`; funding uses `accrue_on_grid` (each rate weighted by the hours it was in force in the bar) | right, standard (a resample to the bar, aligned on one grid) | funding on 1h, 4h built from 1h rows, 1d, 2026-01 to 06 (Kraken's own rows): **4,341 of 4,344, 1,083 of 1,086, 178 of 181** bars equal the sum of the file's rows inside the bar; the 3 others are the 3 hours missing in Kraken's file (the previous rate is held in force: the rule) | none |
+| **A series slower than the bar** (a daily value on hourly bars) | a **level** (window 0: S&P 500, VIX, DVOL, Fear and Greed) is attached to every bar after its known-at time and carried; a **count over a day** (window 1 day: the perpetual's volumes, liquidations, open interest, Binance's taker volumes) is **refused** on bars shorter than a day (`AuxFeedCausalityError`) | the level: right; the count: safe but not standard (it is refused instead of being read when known) | S&P 500 on 1h, 2024-01 to 03: **61 of 61** closes first read at the close of the bar that holds their stamp (1 hour after the 23:00 stamp); `perp_buy_volume` on 1h: refused | **D6** (design): stamp every row at its known-at time (stamp + window + delay) and join on that, so a day's volume is read by every hourly bar of the next day. Opens the daily derivatives and flow series to the 4 of 15 v8 strategies on 1h and 4h bars. Daily bars unchanged |
+| **An irregular series** (US trading days) | resampled to the bar; empty buckets filled per `fill` (`carry_forward` for a level) | right, standard | S&P 500 on 1d, 2024: **364 of 364** bars equal the last close stamped before the bar's close; **112** bars (weekends, holidays) carry an older close | none |
+| **How values inside a bar are combined**, declared per series | `FEED_AGG` per feed: `accrue` funding; `sum` the perpetual's and Binance's volumes, liquidations; `last` open interest, Fear and Greed, S&P 500, VIX, DVOL, the market's columns, the trade count (one row per bar); `mean` exists, used by none | right: each series' kind matches its rule; declared per series (deny by default: a feed missing a declaration is a `KeyError`) | `test_extra_series_review.py::test_every_feed_declares_its_four_rules` (all feeds of both registries) | none |
+| **When a value becomes known**: its stamp, its delay, and the guard | each fetcher stamps its rows (funding: the hour it applies from; S&P/VIX: 23:00 of the day FRED publishes; DVOL: the day's end; counts: the day's start with a 1-day window); `FEED_DELAY_SECONDS` shifts a row (Fear and Greed: 1 day); the guard refuses a row whose declared window ends after the bar's close | right; the guard trusts each feed's declaration (it cannot see a wrong stamp) | **new, for every series read from outside** (11 feeds): cutting the file at a day D changes no value on a daily bar closing at or before D (`test_cutting_a_feeds_file_changes_no_earlier_bar`: **10 of 11** pass, funding is D5); Fear and Greed: **59 of 59** daily and **1,410 of 1,410** hourly bars read the previous day's value | **D5**: funding fails the cut test on one bar: a rate row is in force "until the next row", so the last 8-hour row of the Binance stand-in counts 1 hour when the next row is not there yet (the value of a bar at the file's edge depends on a row stamped at its close). Fix: a row is in force from its stamp for its source's own period (Kraken 1 h, the stand-in 8 h), until the next row if that comes earlier. Live reads Kraken's hourly rows, where the two rules agree |
+| **A missing value** (fill or empty) and what a component then gives | `FEED_FILL`: `carry_forward` for a level (no age limit, operator 2026-09-30), `none` for a count; a component given an empty value returns NaN; the bot then **holds** its position on that bar (`core/trading_bot.py`, CUL-274, operator 2026-10-01) and counts it (`metrics.json` `nan_forecast`); a window outside a file's coverage is not run (`DataNotFetched`) | right for levels and counts; one empty component makes the whole forecast empty (no rule "skip a missing component"): a choice, standard enough | a funding config with one empty bar: that bar's forecast NaN, the next bars back (a check by hand on `ConfigDrivenStrategyEngine`); 0 days missing in the perpetual's 41 files; Binance's XMR flow past its coverage: refused | **D2**: a rate that accrues, past its file's last row, carries the last bar's **sum** (`accrue` then `carry_forward`): on a real file cut after 2026-03-10, **10 of 10** later days carry 2026-03-10's funding. No backtest reaches it today (every funding file's coverage ends at its last row: 0 of 48 files past it), but live a late fetch would. Fix: past the rule of D5, empty. **D7** (small): a count feed (`fill` none) repeats its last row after the file's end in a backtest but is empty live (`_attach_aux_columns`); masked in a backtest by the coverage; one rule for both |
+| **Which bar a value belongs to** (the order inside a bar) | a bar [T, T + bar) reads the bucket of the rows stamped inside it (all known by its close); a row stamped at the close goes to the next bar | right, standard (the decision at the close uses everything up to it, nothing at or after it) | funding on 1h: **167 of 168** bars read the row stamped at their start (in force during the bar), **0** the row stamped at their close (the 168th: a missing hour, the previous rate); trade count on 1d: **31 of 31** bars read their own day's count | none |
+| **One coin's series, never another coin's** | `_premerge_aux_feeds`: when a feed has no rows for the coin, it takes the **first coin's rows** of the fetcher (meant for a market-wide feed such as Fear and Greed, stored under its own name) | **wrong** for a per-coin feed | a two-coin DataManager whose fetcher has rows for coin A only: coin B's bars get **A's 5 values** (`test_a_coin_without_rows_never_gets_another_coins_rows`, xfail) | **D1**: today every backtest runs one coin, so no result is touched; it matters as soon as a DataManager holds several coins (session B's rework). Fix: each feed declares whether it is market-wide (one series for every coin) or per coin; only a market-wide feed reads its own name; a per-coin feed with no rows is empty (or refused when required) |
+| **Warm-up** | the feeds are read from the run's fetch start (the warm-up included: `launcher.run_backtest`, `warmup_prefetch`); a component's warm-up is its `get_required_periods`, counted in the strategy's `stable_bars` | right, standard | the funding config, BTC 1d, 2023-01: its first traded bar already has its 7-day mean (warm-up rows read); **114 of 114** recorded component values equal -mean(7 bars of the funding read) x 10,000 | none |
+| **A window before a series' first value** | the file's coverage (`coverage.yaml`) must hold the whole span, warm-up included; otherwise the window is not run ("the dates were not fetched") | right (no window is run half-blind), standard | night of 2026-12-17: BTC, ETH 17 of 24 windows run with funding, the 7 before 2020 not run (step 4 end to end) | none (a series' history decides which windows a strategy on it can use: `data_map.md`) |
+| **What the record keeps** (can a result be audited?) | `bars.csv`: every registered feed's column at each bar (the value the components received) and each component's value (`debug_info.components.<id>.last_history_value`); `manifest.json` `feeds`: registered, dropped, required; `data_sha256`: the prices only | partly: the value is there, but **rounded**, and the data read is not identified | funding config 1h, BTC, 2023-01: **136 of 2,880** funding values in `bars.csv` rounded to 0, **472** off by more than 10 %, median error 4 %; on 1d 0.25 % (`test_the_record_keeps_a_feeds_value`, `test_the_manifest_tells_two_feed_files_apart`, both xfail). `backtest_record.md` does not name the feed columns | **D3**: `write_bars_csv` rounds every column to 6 decimals; fix: keep full precision for feed and component columns (or round to significant digits). **D4**: the manifest identifies the price data only; fix: per feed, its file, the hash of the rows read and the coverage's sources over the run (the funding cost already writes the sources). Then `backtest_record.md` names the feed columns |
+| **Speed and memory** | one join per feed per bar, over the history the strategy asks for (`_attach_aux_columns`) | acceptable | 018-05 (1h, BTC, 2023-01 window): **12.1 s** with no feed, **14.9 s** with one (+23 %), **20.7 s** with three (+71 %); peak memory 996 MB in all three. Data path alone, 17,531 hourly bars: 3.6 s, 13.9 s (1 feed), 56.6 s (6 feeds) | not a defect; a later gain: attach a feed's column to the candle once, not at each bar |
+
+## 4. The defects, in order of what they risk
+| # | Defect | Risk today | Fix | Where |
+|---|---|---|---|---|
+| D1 | a per-coin feed with no rows for a coin takes another coin's rows | none today (one coin per backtest); a wrong value, silently, once a run holds several coins | each feed declares market-wide or per coin | `data_manager.py` `_premerge_aux_feeds`, `feed_registry.py` |
+| D3 | the record rounds feed values to 6 decimals | a funding result on hourly bars cannot be audited from `bars.csv` | full precision for feed and component columns | `reporting/run_artifact.py` `write_bars_csv` |
+| D4 | the manifest does not identify the feed data read | two runs on different feed files (the operator's Kraken export replacing the stand-in) look the same | per feed: file, rows' hash, sources | `reporting/run_artifact.py`, `core/backtester.py` |
+| D2, D5 | a rate row's span: "until the next row"; past the last row, the last bar's sum is carried | none in a backtest today (coverage); live, a late fetch carries a wrong sum; the stand-in's last row before a cut counts 1 h, not 8 | a row is in force for its own period (until the next row if earlier); past it, empty | `data_manager.py` `accrue_on_grid`, `_feed_on_grid` |
+| D6 | a daily count is refused on hourly bars | the daily derivatives and flow series cannot reach the 1h and 4h strategies | one known-at stamp per row | `_feed_on_grid` and the guard |
+| D7 | a count feed after its last row: repeated in a backtest, empty live | masked by the coverage | one rule (empty) | `_attach_aux_columns` |
+Each defect is pinned by a strict xfail in `test_extra_series_review.py` (D6, D7: written in the fix's own test).
+Not built here: the feed mechanism's code is session B's tonight (the night's plan); the list went to the designer.
+
+## 5. Live
+See "Live: how the live bot takes a series" in `runs/NIGHT_20261218_DATA_MECHANISM_RUN.md` (stage b), the design every
+series follows, first written for funding.
+
+## 6. What this card does not do
+It does not list the series (`data_map.md`), judge a series' history or quality (`data_map.md`, the run records), or
+count funding as a cost (a separate subject, the operator 2026-12-17).
