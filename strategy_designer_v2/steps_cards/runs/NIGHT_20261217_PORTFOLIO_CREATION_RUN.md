@@ -894,3 +894,27 @@ largest set of distinct bets (C2). The reopening of A2 under C2's rule 4 is the 
 property of the strategy run as a whole portfolio. In a portfolio of distinct bets a member's own fall is diluted; what
 the portfolio needs from a member is an edge (step 5 real; step 6's Sharpe and its margin over holding), not a small
 fall alone. The other checks of step 6 stay.
+
+## Iteration 22 (02:23 UTC): the weights under C2
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Rule 5 beat the risk weightings on today's 18 to 21 strategies (iteration 11). C2 holds about 37
+distinct bets; with more independent members, a weighting that reads their covariances has more to work with. Word:
+*which weights*, on C2's set.
+**Hypothesis.** Rule 5 still beats EQ, IV and ERC walk-forward at one scale on C2's set (the reason of iteration 11:
+at one scale over 2018-2026 rule 5 earns more in the rising years per unit of the worst fall); IV and ERC keep a higher
+Sharpe. **Expected:** O22a rule 5 first at a 20 % fall: C2 keeps rule 5; O22b a risk weighting above in most windows:
+noted for the operator, not proposed (iteration 11's paired result stands against it on today's set).
+**Numbers** (`iter22_c2_weights.py`, `iter22_output.txt`; walk-forward on C2's set; yearly at a 20 % fall, Sharpe,
+windows won against rule 5):
+| Weights on C2's set | 9-32, one scale | Sharpe 9-32 | won vs R5 | 9-18 | 19-32 |
+|---|---|---|---|---|---|
+| **rule 5** | **+65.9 %** | 1.78 | | +143.6 % | +30.4 % |
+| equal | +48.2 % | 1.72 | 4 of 24 | +123.4 % (3 of 10) | +24.3 % (3 of 14) |
+| inverse volatility | +50.5 % | 1.86 | 11 of 24 | +154.2 % (7 of 10) | +30.9 % (8 of 14) |
+| ERC | +59.3 % | **2.03** | 11 of 24 | +222.7 % (9 of 10) | +35.2 % (8 of 14) |
+**Reading: O22a, with the same pattern as iteration 11.** Rule 5 is first on the operator's measure over the whole
+span (one scale); ERC has by far the highest Sharpe (2.03 against 1.78) and is above on each sub-period read alone,
+and below over the whole: relative to its own worst fall (2025-26), it earns less in 2018-2021 than rule 5 does. With
+more distinct bets ERC comes closer (-6.6 points against -7.7 on today's set). C2 keeps rule 5. **A note for the
+operator, not a proposal:** the measure decides here; on Sharpe, C2 + ERC would be preferred; the return at a 20 % fall
+over one span is one fall's verdict.
