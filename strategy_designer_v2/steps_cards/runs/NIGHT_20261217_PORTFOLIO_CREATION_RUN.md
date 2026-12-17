@@ -290,3 +290,51 @@ dominate, and with them the market's own direction.
 **Step back.** The test that tells a rule from a fit to the period is now set: **paired over the admitted sets, in
 both directions**. Applied to today's rules, it can justify each of them or show which costs. Next: today's other
 rules (pays alone, one per related set, the box evidence) and the order-free K-split through the same test.
+
+## Iteration 6 (00:24 UTC): today's rules, each through the two-direction test; the order-free "one bet"
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 5 set the test that separates a rule from a fit to the period. The operator's need asks for
+rules "justified": today's rules have been measured only on one direction (2026-12-04, 2026-12-16 with inputs on the
+whole record). Words: *which strategies* (pays alone; one per related set; the box evidence), measured both ways.
+**Hypotheses (each a business reason):**
+- "Pays alone" (rule 2) carries because it is evidence that the strategy earns (iteration 2): dropping it lets in
+  books that add their costs. Expected: the wider pool below today's in both directions.
+- "One per related set" (rule 4) carries because rule 5 counts strategies, not bets: without it, a bet found in many
+  versions takes many places. Expected: no rule 4 below today's in both directions.
+- "Not shown to lose in a box" (rule 2) carries little (a weak bar). Expected: about equal without it.
+- K-split (complete-linkage bets, members equal, rule 5 on bets; no order, no result) is at or above the middle of
+  today's random orders in both directions: the clean replacement of brief order.
+**Variants (fixed before the numbers; each over 101 orders where an order exists):** T (today), W (wider pool:
+paying + confirmed), N4 (no rule 4: every admitted book, rule 5), NB (no box exclusion), K-split and K-medoid (complete
+linkage), K-split-own (each member keeps its own boxes; rule 5 counts the bets present in a box; a member's weight is
+its bet's place split among the bet's members).
+**Expected outcomes:** O6a the three of today's rules carry in both directions (each removal below in both); O6b one
+carries in one direction only (a fit); O6c K-split at or above the median random order in both directions (then
+recommended for its principle, at no cost); O6d K-split below in one direction.
+**Numbers** (`iter6_rules_both_ways.py`, `iter6_output.txt`; yearly at a 20 % fall on the half judged; T's 101 orders
+= brief + 100 random):
+| | 1-18 → 19-32 | 19-32 → 1-18 |
+|---|---|---|
+| T today: admitted; brief order; random 10 / 50 / 90 % | 118; +21.0 %; +18.5 / +23.0 / +28.8 % | 110; **+87.1 %** (its 89th percentile); +57.1 / +70.7 / +90.7 % |
+| **W wider pool (paying + confirmed), same order index** | 207 admitted; mean +24.6 % against +23.5 %; **above T in 65 of 101 orders**; windows 779 of 1,414 (55 %) | 178; mean +80.0 % against +71.9 %; **above T in 75 of 101**; windows 1,120 of 1,818 (62 %) |
+| NB no box exclusion | identical to T (on 1-18 no admitted book is shown to lose in a box) | 118 admitted; above T in 33 of 101; windows 656 of 1,818 (36 %) |
+| N4 no rule 4 (every admitted book, rule 5) | +23.3 %, T's 52nd percentile | +74.0 %, 61st |
+| K-split, complete linkage | +23.2 %, 51st (26 bets) | +67.0 %, 38th (28 bets) |
+| K-medoid, complete linkage | +23.0 %, 50th | +73.2 %, 57th |
+| K-split-own (members keep their boxes) | +23.2 %, 51st | +66.5 %, 35th |
+**Reading.**
+- **O6a does not hold as expected; the picture changes on "pays alone".** With the rules' inputs read on one half and
+  over 101 orders, **the wider pool is above today's in both directions** (65 and 75 of 101 orders; windows 55 % and
+  62 %). 2026-12-16's opposite reading (B -12.5 points) was one order (brief) with inputs read on the whole record.
+  Its business reading: topic 74's objection was right in kind: "pays alone" asks a strategy to be a portfolio on its
+  own, and refuses strategies that are real (step 5 on the common record), not shown to lose where they are placed,
+  and earn little alone; through rule 5 they bring money to market states the paying books do not cover. To check
+  order-free before it is called a finding (next).
+- **The box exclusion carries in one direction and costs nothing in the other**: justified as it is.
+- **Rule 4 (one per related set) is not measurably better than no rule 4**, nor than the order-free bets, over the
+  random orders (all between the 35th and 61st percentile in both directions): which of them is used does not show in
+  the result. 2026-12-16's "one per related set carries value" was again one order (brief) on whole-record inputs.
+- **Brief order itself is lucky in direction 2** (89th percentile): one draw.
+**Step back.** Every past verdict on these rules rested on one order and inputs read on the whole record; across
+orders and in both directions only two facts stand: rule 5 beats equal weights; the pool should perhaps not require
+"pays alone". Next, the pool order-free (no order to draw), and a third split that removes the regime confound.
