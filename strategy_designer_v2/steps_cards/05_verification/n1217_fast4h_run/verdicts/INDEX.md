@@ -1,3 +1,6 @@
+133-01.c1.g1_far-close-above-high-continues_4h: inconclusive (fit: exact) [main: 0.000844369; t of the mean, cases summed per day 1.24678; independent cases 13056, distinct days 2906]
+133-01.c1_heavy-volume-upper-sweep-continues_4h: no effect (fit: exact) [main: 0.00022425; t of the mean, cases of one day summed together 0.436748; cases 14991, distinct days 3158]
 133-01_upper-sweep-reclaim-reversal_4h: no effect (fit: adapted) [main: -0.000762521; t of the mean, cases clustered by day -1.25234; cases 10601, distinct days 2911]
 133-02_lower-sweep-reclaim-reversal_4h: no effect (fit: exact) [main: -0.000953268; t of the mean, cases of one day summed -1.50543; cases 15381, distinct days 2998]
 133-03_heavy-volume-upper-sweep-reversal_4h: no effect (fit: adapted) [main: -0.000165476; day-clustered OLS slope t -2.56564; independent cases 13342, distinct days 3177]
+133-04_heavy-volume-lower-sweep-reversal_4h: no effect (fit: adapted) [main: -1.3625e-05; slope t, cases clustered by day -0.159279; cases across all coins and windows 16196, days the cases fall on 3027, top-third cases 5399]

@@ -1,3 +1,6 @@
+133-01.c1.g1_far-close-above-high-continues_4h: not profitable enough [Sharpe 0.3501; Sharpe minus holding's Sharpe -0.5673; Calmar 0.07325]
+133-01.c1_heavy-volume-upper-sweep-continues_4h: not profitable enough [Sharpe 0.0007399; Sharpe minus holding's Sharpe -0.9166; Calmar -0.02057]
 133-01_upper-sweep-reclaim-reversal_4h: not profitable enough [Sharpe -1.779; Sharpe minus holding's Sharpe -2.696; Calmar -0.1585]
 133-02_lower-sweep-reclaim-reversal_4h: not profitable enough [Sharpe -1.106; Sharpe minus holding's Sharpe -2.023; Calmar -0.1926]
 133-03_heavy-volume-upper-sweep-reversal_4h: not profitable enough [Sharpe -2.268; Sharpe minus holding's Sharpe -3.185; Calmar -0.3214]
+133-04_heavy-volume-lower-sweep-reversal_4h: not profitable enough [Sharpe -1.118; Sharpe minus holding's Sharpe -2.035; Calmar -0.2109]

@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9998434401419476,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move over 3 bars per case, long direction, before costs",
+    "value": 0.0008443690100289458,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.2467811458705114
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and top-minus-bottom half > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-half minus bottom-half forecast mean unusual move",
+    "value": 0.0013665839561454094,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 13056,
+    "distinct days": 2906
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation taken as close above the max high of the 6 prior rows of the same window (raw break_depth > 0 where fewer than 6 prior rows exist), long side; a case is the first bet bar (forecast rise >= 2 points from its low since the last bet, from 0 after flat) in each 3-row grid cell of a window; forecast size is the forecast at that bar, halves are the lower and upper floor(n/2) cases by forecast with the median case left out when n is odd; t clusters deviations by the signal bar's UTC day; the plan's minimum of 100 cases on 60 days is applied as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.247 (not below 1), 13056 cases (30 needed)",
+    "t_in_idea_direction": 1.2467811458705114,
+    "cases": 13056
+  }
+}

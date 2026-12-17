@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9929126778441847,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 3-bar excess return after sweep-bar bets",
+    "value": 0.0002242504036769481,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed together",
+      "value": 0.4367482614623907
+    },
+    "threshold": "confirm: mean excess > 0 with day-clustered t >= 2 and upper half above lower half; reject: mean excess < 0 with t <= -2; else inconclusive; at least 100 cases on 80 days"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess (split at median forecast)",
+    "value": 0.0014689017755574278,
+    "passed": true
+  },
+  "counts": {
+    "cases": 14991,
+    "distinct days": 3158
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.437 (below 1), 14991 cases (30 needed).",
+  "reading": "A case is a long bet in the holding-period sense (forecast up by at least 2 from its lowest long level since the last bet, from 0 after a flat bar) on a recomputed sweep bar, the first such per 3-bar cell counted from each window's first row; the t is the mean over a day-clustered standard error (deviations summed per UTC day of the bar's timestamp, with a G/(G-1) correction); the median split puts forecasts above the median in the upper half and the rest in the lower half.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.437 (below 1), 14991 cases (30 needed)",
+    "t_in_idea_direction": 0.4367482614623907,
+    "cases": 14991
+  }
+}

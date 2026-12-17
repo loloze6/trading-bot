@@ -1,3 +1,6 @@
+133-01.c1.g1.b1_heavy-volume-deep-breakout-continues_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+133-01.c1.g1_far-close-above-high-continues_4h: plan (fit: exact) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+133-01.c1_heavy-volume-upper-sweep-continues_4h: plan (fit: exact) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 133-01_upper-sweep-reclaim-reversal_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 133-02_lower-sweep-reclaim-reversal_4h: plan (fit: exact) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 133-03_heavy-volume-upper-sweep-reversal_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]

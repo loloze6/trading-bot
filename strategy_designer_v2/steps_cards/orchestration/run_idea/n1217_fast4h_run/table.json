@@ -208,5 +208,218 @@
         "seconds": 68.5
       }
     }
+  },
+  {
+    "idea": "133-04_heavy-volume-lower-sweep-reversal",
+    "backtest": "133-04_heavy-volume-lower-sweep-reversal_4h",
+    "parent": null,
+    "cost": 1.199,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "within a day",
+      "method": "several rules combined",
+      "signal_form": "failed breakout",
+      "hold_hours": 12,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.16)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-04.c1_upper-breakout-close-continuation, 133-04.c2_calm-thin-volume-upper-sweep-reversal, 133-04.c3_rising-market-lower-reclaim-fades",
+      "7.g": "no ideas: The brief's reversal is absent on both sides, with no grading by depth, close-back distance or volume (F1\u2013F3). Every other pattern found across sweep types, horizons, quantiles, regimes, coins, hours, weekdays and prior-move sizes is either unstable across windows and horizons or no larger than chance after this many looks (F4\u2013F6), so none stands out enough to found an idea."
+    },
+    "finished_at": "2026-12-17T01:29:30Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0997,
+        "seconds": 25.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 994.7
+      },
+      "step5_verdict": {
+        "usd": 0.1926,
+        "seconds": 35.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 7.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 3.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.4479,
+        "seconds": 61.9
+      },
+      "step7_7.c": {
+        "usd": 0.4588,
+        "seconds": 71.3
+      }
+    }
+  },
+  {
+    "idea": "133-01.c1_heavy-volume-upper-sweep-continues",
+    "backtest": "133-01.c1_heavy-volume-upper-sweep-continues_4h",
+    "parent": "133-01_upper-sweep-reclaim-reversal",
+    "cost": 1.2097,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "within a day",
+      "method": "several rules combined",
+      "signal_form": "breakout",
+      "hold_hours": 12,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.44)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-01.c1.c1_falling-market-shallow-sweep-fades, 133-01.c1.c2_near-close-upper-sweep-fades",
+      "7.g": "133-01.c1.g1_far-close-above-high-continues, 133-01.c1.g2_heavy-volume-high-break-continues"
+    },
+    "finished_at": "2026-12-17T01:48:29Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0963,
+        "seconds": 24.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 988.2
+      },
+      "step5_verdict": {
+        "usd": 0.2096,
+        "seconds": 41.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 7.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 3.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.4465,
+        "seconds": 65.1
+      },
+      "step7_7.c": {
+        "usd": 0.4573,
+        "seconds": 72.2
+      }
+    }
+  },
+  {
+    "idea": "133-01.c1.g1_far-close-above-high-continues",
+    "backtest": "133-01.c1.g1_far-close-above-high-continues_4h",
+    "parent": "133-01.c1_heavy-volume-upper-sweep-continues",
+    "cost": 1.2998,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "within a day",
+      "method": "several rules combined",
+      "signal_form": "breakout",
+      "hold_hours": 12,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.25)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-01.c1.g1.b1_heavy-volume-deep-breakout-continues",
+      "7.g": "no ideas: The brief's stop-sweep reversal shows no lean back into the range on either side (F2), and the tested breakout continuation is too small for its cost (F1). The one cell that reaches t 2.8, a calm-market fade of a high-side sweep over 24h, is no more than the best of about 100 cells across situations, regimes, depth and volume tertiles, hours, years, coins and windows. It is also graded against the brief's claim (F4) and changes sign in 3 of 10 windows (F5), so it is not a finding I could write an idea on."
+    },
+    "finished_at": "2026-12-17T02:07:03Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0899,
+        "seconds": 21.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 957.8
+      },
+      "step5_verdict": {
+        "usd": 0.1882,
+        "seconds": 34.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 7.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 3.1
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.3884,
+        "seconds": 62.3
+      },
+      "step7_7.g": {
+        "usd": 0.6333,
+        "seconds": 87.2
+      }
+    }
   }
 ]

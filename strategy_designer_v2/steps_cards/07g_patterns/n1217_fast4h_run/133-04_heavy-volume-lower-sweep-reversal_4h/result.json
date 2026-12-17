@@ -1,0 +1,20 @@
+{
+  "line": "7.g",
+  "backtest": "133-04_heavy-volume-lower-sweep-reversal_4h",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4478447,
+  "findings": {
+    "F1": "The tested lower sweep-and-reclaim bars are followed by a fall rather than a rise over the next 12 hours: \u22120.17 % excess per case (t \u22121.61, 5653 cases, 1512 days, strength \u22120.035). The lean stays negative at 24 hours (\u22120.10 %, t \u22120.62) and at 48 hours (\u22120.12 %, t \u22120.41). None of these can be told from 0, and the sign is the opposite of the brief's reversal.",
+    "F2": "The brief's grading is absent. Across volume-ratio quintiles of lower sweeps, the 12-hour excess runs \u22120.27 %, \u22120.15 %, \u22120.16 %, \u22120.13 %, \u22120.39 %, with no |t| above 1.93. Across pierce-depth quintiles it runs \u22120.19 % to \u22120.13 %, with no |t| above 1.80. Across close-back-distance quintiles it is not monotone (\u22120.19 %, \u22120.32 %, \u22120.42 %, \u22120.09 %, +0.02 %).",
+    "F3": "Upper sweeps (pierce above the prior 24-hour high, close back inside) show no fall either: +0.03 % over 12 hours (t 0.33, 5996 cases). Their quintiles by depth, by close-back distance and by volume show no lean back into the range. The heaviest-volume quintile rises +0.34 % (t 2.07), which is the direction of the sweep.",
+    "F4": "Bars that break above the prior 24-hour high and close beyond it rise +0.28 % over the next 12 hours (t 2.27, 5646 cases, strength 0.054). This gain is not stable:",
+    "F5": "Splitting lower sweeps by regime gives one large reading: \u22120.74 % in \"rising, agitation unknown\" (t \u22123.13, 704 cases). Every named regime is under |t| 1.6: rising calm \u22120.27 % (t \u22121.57), rising agitated \u22120.25 % (t \u22120.93), falling agitated +0.38 % (t 1.41). The large reading is therefore in a state no idea can name.",
+    "F6": "Across the other angles the largest readings were:"
+  },
+  "ideas": [],
+  "idea_ids": [],
+  "discovery_ids": [],
+  "no_ideas": "The brief's reversal is absent on both sides, with no grading by depth, close-back distance or volume (F1\u2013F3). Every other pattern found across sweep types, horizons, quantiles, regimes, coins, hours, weekdays and prior-move sizes is either unstable across windows and horizons or no larger than chance after this many looks (F4\u2013F6), so none stands out enough to found an idea."
+}
