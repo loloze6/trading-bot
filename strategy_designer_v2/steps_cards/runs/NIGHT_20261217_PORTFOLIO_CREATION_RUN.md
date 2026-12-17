@@ -1410,9 +1410,22 @@ rule 5 now** (the simplest change that carries everywhere), **ERC as the next me
 rule 5's lead over ERC there is robust, rule 5 is above ERC on most of 20 random tie-breaks of C2's largest set.
 **Expected:** O43a both: C2 with rule 5 confirmed as the recommendation; O43b H43b fails: the weights question is a
 draw of the tie-break, and stays open.
+**Numbers** (`iter43_mixed_spread.py`, `iter43_output.txt`; all 259 books, mixed frame; 20 paths each; yearly at a
+20 % fall, 10 / 50 / 90 %):
+| | today's rules, 20 random orders | C2, rule 5, 20 random tie-breaks | C2, ERC, the same 20 sets | ERC above rule 5, same set |
+|---|---|---|---|---|
+| 9-32 | +32.7 / +36.1 / +43.8 % (brief +43.6 %) | +40.9 / +48.5 / +56.5 %; 15 of 20 above today's 90th | **+45.5 / +54.0 / +58.8 %; 19 of 20 above today's 90th** | 12 of 20 |
+| 9-18 | +107.0 / +125.5 / +146.6 % | +123.7 / +129.0 / +148.5 % (3 of 20) | +137.4 / +151.4 / +166.4 % (12 of 20) | 19 of 20 |
+| 19-32 | +12.1 / +16.3 / +19.4 % | +25.6 / +28.6 / +33.7 % (20 of 20) | +27.3 / +32.1 / +35.4 % (20 of 20) | 16 of 20 |
+**Reading: H43a holds, H43b fails (O43b).** C2 is beyond today's spread on all 259 books (with rule 5, 15 of 20 tie-breaks
+above today's 90th percentile; with ERC, 19 of 20). **Iteration 42's "rule 5 ahead of ERC" was C2's own tie-break**
+(+64.3 % with rule 5, above the 90th percentile of its 20 random tie-breaks); over the tie-breaks ERC is ahead (median
++54.0 % against +48.5 %), and much more so on 2018-21. In both honest frames, over tie-breaks, **C2 + ERC is above
+today's spread on 19 or 20 of 20 paths and narrower in spread than C2 with rule 5**. The recommendation returns to
+C2 + ERC, with C2 and rule 5 as the fallback. (The back-and-forth is recorded: iteration 42 read one set; 43 read 20.)
 
 ---
-# Summary (final, 07:45 UTC)
+# Summary (final, 08:00 UTC)
 
 ## 1. For the operator first: what the portfolio figures are worth (the admission's lookahead)
 Step 6's verdict ("pays alone") is read on research records covering 2018-2025 (folds A-D). Every out-of-sample test of
@@ -1435,15 +1448,15 @@ points (iteration 41). **The cards' protections agree:** the unseen-dates test f
 of 59 hold on 2016-2017, 36 of 51 on 2026); what they do not check is which real strategies step 6 picks on 2018-2025,
 and that pick is the 17-20 points (iteration 40).
 
-## 2. The recommended rule: C2 (admission + rule 4), with rule 5's weights; ERC the next question (revised after iteration 42)
+## 2. The recommended rule: C2 + ERC (admission, rule 4, weights); C2 with rule 5 as the fallback
 | # | Rule | Business reason (plain) | Standard mechanism |
 |---|---|---|---|
 | 1 | Place: unchanged | a strategy is used where it trades | |
 | 2 | **Admit**: step 5 real (own run, common record); step 6 profitable enough on its own run **on every check but the Calmar**; not shown to lose in a box | a member must have an edge where it trades; its own worst fall alone is a property of a one-strategy portfolio, diluted among distinct bets | the workflow's checks, one removed |
 | 4 | **One place per bet: the largest set of admitted strategies no two of which are related** (rule 4's test unchanged, 0.6 on 365 days of shared boxes; ties to the least correlated) | as many distinct bets as possible, each once; the same answer whatever order they were found in | maximum independent set, exact (integer program, under a second) |
-| 5 | **Weights: rule 5 unchanged for now.** Next question: equal risk contribution (each held strategy the same share of the portfolio's risk) | ERC's Sharpe is higher in every test; at the accepted fall it is far ahead on the 197 books (honest) and behind on all 259 (mixed) and with the lookahead: not settled | ERC (Maillard, Roncalli, Teiletche 2010) |
+| 5 | **Weights: equal risk contribution** (each held strategy the same share of the portfolio's risk, from the covariance of daily returns on the years before) | once the admission cannot see the years judged, returns cannot be estimated; risk can, and each distinct bet takes the same share of it. Over C2's tie-breaks it is ahead of rule 5 in both honest frames (20 of 20 paths on 197 books; 12 of 20 over 2018-26 and 16 of 20 on 2022-26 on all 259), its Sharpe higher in every test; only the frame with the lookahead put rule 5 ahead | ERC (Maillard, Roncalli, Teiletche 2010) |
 **Two sentences for the operator:** the portfolio earns more at the accepted fall when it holds as many really distinct
-bets as possible. Today's rules refuse real bets whose own fall is too deep
+bets as possible, each carrying the same share of the risk. Today's rules refuse real bets whose own fall is too deep
 for a strategy run alone, and keep whichever version of a bet was found first.
 **Why both parts change together** (iterations 26, 29, 38, 39): each alone is at today's level or below, with rule 5
 and with ERC (with ERC: rule 4 alone +34.4 %, the admission alone +39.8 %, today's set +42.5 %, both +68.3 %). By name
@@ -1464,16 +1477,17 @@ change alone is at today's level or below in both frames.
 | four splits (vs today's brief order): 1-18→19-32 / 19-32→1-18 / odd→even / even→odd | +19.5 / +79.9 / +27.7 / +57.8 % | +20.9 / +71.8 / +31.6 / +78.6 % | **+27.1 (11 of 14, luck 2.9 %) / +68.6 / +29.2 / +117.3 %** |
 | the same splits, today's 20 random orders' median | +22.6 / +56.9 / +27.8 / +54.5 % | above on 3 of 4 | **above on 4 of 4** (above their 90th on two) |
 | ERC against rule 5 on C2-like sets, paired | | | walk-forward 20 of 20 paths (+21 points); splits 2 above, 2 equal; Sharpe higher on every path of every test |
-| **all 259 books, mixed frame** (62 with the register's verdict; iteration 42) | +43.6 % (1.62) | **+64.3 % (1.83), 21 of 24 windows, 13 of 14 on 2022-26** | +58.5 % (2.02), 17 of 24 |
+| **all 259 books, mixed frame** (62 with the register's verdict; iterations 42-43) | +43.6 % (1.62) brief; random orders +32.7 / +36.1 / +43.8 % | +64.3 % (1.83) with its tie-break, 21 of 24 windows; random tie-breaks +40.9 / +48.5 / +56.5 % | +58.5 % (2.02) with its tie-break, 17 of 24; **random tie-breaks +45.5 / +54.0 / +58.8 %, 19 of 20 above today's 90th** |
 With the lookahead (for the record): C2 +65.9 % against +50.2 % (18 of 24 windows), rule 5 ahead of ERC. **C2 beats
-today's rules in all four frames (lookahead 259, honest 197, honest older list, mixed 259); rule 5 against ERC flips
-between them**, which is why ERC stays a question.
+today's rules in all four frames (lookahead 259, honest 197, honest older list, mixed 259); over tie-breaks, ERC is
+ahead of rule 5 in every frame without the lookahead.** On the honest splits ERC against rule 5 was 2 above, 2 equal:
+below the 3-of-4 bar written before iteration 34; that is the one test where ERC does not clearly lead.
 **Count of what was tried:** about 90 distinct rule variants were measured tonight on the same years (random draws not
 counted), about 50 of them before C1 appeared. C1 (A2's books + minimum-degree order) was **found by reading** iteration
 13's walk-forward (2nd of 5 variants); C2 (its exact form) was written before its own test; ERC on C2's set was found by
 reading iteration 30 (one path), then tested paired (31), on the splits (32, 34), against tie-breaks (36) and on the
-older list (37), then on all 259 books (42), where it fell behind rule 5. The luck figures above count one comparison
-each, not the search.
+older list (37), on all 259 books with one set (42, behind rule 5) and with 20 tie-breaks (43, ahead). The luck figures
+above count one comparison each, not the search.
 **An independent check none of tonight's choices has seen does not exist on this machine:** every window was read by
 some test tonight; the older list (v8's era) is another pool on the same years; 2026 (seen by no verdict) was read by
 the walk-forwards, and there C2 and C2 + ERC are below today's (8 months, window 32). **The one independent check left
@@ -1485,7 +1499,7 @@ is the final test on new final coins** (step 12, the operator's act), on the ver
   32 below, 31 above; 8 months).
 - **A big change to the live portfolio:** built today C2 holds 34 strategies; against v8 it keeps 7, adds 27, drops 8
   (001-01, 026-03.d3, 026-04's paying version, 030-03.b1, three 031-01 variants, 032-01); against v24 it keeps 10.
-- **If ERC is adopted later:** about a fifth of the money to the two shorts (074-01, 026-04); about 20 % more gross position at the
+- **ERC's shape:** about a fifth of the money to the two shorts (074-01, 026-04); about 20 % more gross position at the
   accepted fall; weights move with every version.
 - **Churn:** about one strategy in seven changes per version; incumbency (keeping held strategies) fails in the honest
   frame (+27.7 %), so the churn is the price.
@@ -1512,7 +1526,7 @@ is the final test on new final coins** (step 12, the operator's act), on the ver
 | rule 4 one strategy per bet | no rule 4 at the 5th percentile | no rule 4 -17.4 points |
 | rule 4 brief order | no measured cost (35th percentile) | lucky (above the 90th percentile of its orders) |
 | rule 4 bar 0.6 | 0.5 and 0.6 cannot be told apart; 0.7 breaks C2 | |
-| rule 5 crowding weights | beats equal weights everywhere; beat IV and ERC at one scale | ties ERC on today's sets; loses to ERC on C2's on the 197 books (20 of 20 paths), ahead of it on all 259 (mixed) |
+| rule 5 crowding weights | beats equal weights everywhere; beat IV and ERC at one scale | ties ERC on today's sets; loses to ERC on C2's sets over tie-breaks (20 of 20 on 197 books; 12 of 20 on all 259) |
 The v14 → v18 "drop" was mostly the records' rerun; the rules' own part was 028-04's entry (6 points).
 
 ## 7. Every rule tried, with its numbers
@@ -1541,14 +1555,14 @@ The v14 → v18 "drop" was mostly the records' rerun; the rules' own part was 02
 | 19 | rule 4 bar 0.5 / 0.7 | | LA 0.5 vs 0.6: 11 of 21 | C2 at 0.7 +48.6 % | 0.6 stays |
 | 20 | C1: A2's books + minimum-degree | +29.1 % | LA +62.0 % | | superseded by C2 |
 | 21 | incumbency (C1-inc, C3) | +21.9 % | LA +60.5 / +62.5 / +64.7 %; honest +27.7 % | | withdrawn |
-| 22 | **C2: A2's books + largest set** | LA +30.3 %; honest +20.9 % | LA +65.9 %; honest +48.4 %; mixed 259 +64.3 % | honest older list +40.2 % | **recommended** |
+| 22 | C2: A2's books + largest set | LA +30.3 %; honest +20.9 % | LA +65.9 %; honest +48.4 %; mixed 259 +64.3 % (ties +48.5 % median) | honest older list +40.2 % | fallback |
 | 23 | C2 with ERC / IV / equal (LA) | | +59.3 / +50.5 / +48.2 % | | (see 30) |
 | 24 | C2 with a plain correlation | | LA +49.2 % | | the boxes carry |
 | 25 | largest set, paying pool alone | | LA +48.0 %; honest +30.7 % | | not alone |
 | 26 | step 6 on the common record, windows 1..k | | every portfolio about +19 % | | a stricter filter (confounded) |
 | 27 | step 6 at step k on the research records (honest frame) | | today's +41.4 %, C2 +48.4 % (from +61.0 / +65.7 %) | v8's era -17.3 points | **the lookahead: 17-20 points** |
 | 28 | no step 5 filter (honest) | | today's +36.4 %, C2 +39.6 % | | the filter weighs 5-9 points |
-| 29 | C2 + ERC | honest +27.1 % (11 of 14) | honest +68.3 % (tie-breaks +54.9 to +63.8 %; older list +55.4 %); mixed 259 +58.5 % | Sharpe highest in every frame; 2026 -4.6 % | **the next question** |
+| 29 | **C2 + ERC** | honest +27.1 % (11 of 14) | **honest +68.3 % (ties +54.9 to +63.8 %; older list +55.4 %); mixed 259 ties +45.5 to +58.8 %** | Sharpe highest in every frame; 2026 -4.6 % | **recommended** |
 
 ## 8. Improvements for the operator's approval (nothing changed tonight in `combine`)
 1. **State the admission's lookahead on every portfolio figure** (INDEX, `measures.json`, the live expectation): about
@@ -1560,8 +1574,8 @@ The v14 → v18 "drop" was mostly the records' rerun; the rules' own part was 02
 3. **Rule 4: the largest set of admitted strategies no two of which are related**, replacing brief order (`combine.py`
    `choose`, shared code: proof on fixed inputs, the operator's go). Answers topic 74's timeline objection and topic 73.
 4. **Rule 2: step 6 without its Calmar check for admission** (reopens A2; only together with 3).
-5. **Weights: rule 5 stays now; equal risk contribution is the next measured question** (higher Sharpe everywhere; at
-   the accepted fall ahead on the 197 books, behind on all 259).
+5. **Rule 5: equal risk contribution**, with 3 and 4 (with today's set it only ties; on the honest splits 2 above, 2
+   equal against rule 5).
 6. **Step 9 for A2-type books** (`run_idea`: a common record when step 5 confirms and step 6 fails on the Calmar alone).
 7. **The final test (step 12) on new final coins for the chosen version:** the only independent check left.
 8. **Common records for the ~180 confirmed books failing another step-6 check**, to test whether step 6 is needed at
