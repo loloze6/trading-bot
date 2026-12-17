@@ -584,3 +584,23 @@ field). The trial's ideas are classed "other assets at the same time" (their com
   retry each, made one after the other before the orders. Kraken Futures' limit for these public candle requests:
   **I do not know it; not measured** (the live card already lists "25 requests an hour, far below them: to measure").
   Cost per cycle: about 13 more sequential calls (each a fraction of a second when answered; a retry waits 5 s).
+
+## The second trial: an hourly idea in the new data use (`market_trial3_run`, 02:07 to 03:15 UTC)
+Purpose (written before): see the hourly path and `--data-use 2` (the research run's form) accept a market idea end
+to end. The idea (by hand): *"When a coin's average place among the market's coins over the last 24 hours is near the
+top, it keeps doing better than the market over the next 6 hours."* (`bar: 1h`; a first attempt without the bar line
+defaulted to 1d and was refused by step 3 as a 6-hour horizon on daily bars: my error; its files removed.)
+| Step | What happened | USD |
+|---|---|---|
+| 3 | plan (fit exact): `CoinRankAmongCoinsComponent` period 24 in the regime rule (trending when ≥ 0.3 or ≤ −0.3) and as the forecast, `CoinAgainstMarketComponent` period 6 at weight 0; category: other assets at the same time, within a day | 0.21 |
+| 4 | 12 research coins (data use 2: LTC, ETH, XMR, INJ, FIL, DOGE, ATOM, LDO, BTC, XRP, AAVE, TRX; no final coin), 32 windows; 35 minutes (beside the suites; a first run stopped by this session's 30-minute background limit and restarted) | 0 |
+| 5 | **not observable: 1 case** | 0.20 |
+| 6 | not profitable enough (Sharpe −0.28) | 0 |
+| 7 | 7.a and 7.g ran (7.b to 7.e: entry conditions not met) | 1.29 |
+**Reading:** the layer delivered its columns (`coin_rank` on 99.95 % of 762,246 hourly bars, `market_return` on all).
+The plan's regime threshold (±0.3 on the 24-hour average rank) was beyond the measure's real spread (98 % of values
+between −0.125 and +0.139): the regime was on for 3 bars. **Fixed where the fault is:** the catalogue rows of the three
+components gave only their theoretical range; they now give the measured spread on daily and hourly bars (from the two
+trials' records and 8 coins 2018-2025), so step 3 can set a threshold the measure reaches. Not fixed: step 3's choice
+itself (its card's rules are not this session's). Total of both trials: 4.11 USD (plus step 1's two evidence calls,
+1.10 USD).
