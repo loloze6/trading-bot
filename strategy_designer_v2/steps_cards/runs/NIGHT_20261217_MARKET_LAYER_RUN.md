@@ -574,3 +574,13 @@ field). The trial's ideas are classed "other assets at the same time" (their com
   `::test_the_book_at_today_s_factors_is_today_s_book`.
 - The cards' test command stopping at collection on `runs/reasoning_e2e/*_test.py`: fixed by the designer on the
   working branch (renamed); not touched here.
+
+### Live: a market coin with no candle, and the extra calls (the designer's asks)
+- **A market coin with no candle at a bar** (a late feed, a delisting): live builds the market from the candles it
+  fetched, the backtest from the files; `test_a_market_coin_without_candles_gives_live_the_backtest_s_value_for_a_missing_coin`:
+  DOGE without its candle on 2023-03-10 and from 2023-03-20 on: live's rows equal the backtest's with the same bars
+  missing, every value; those days the market counts one coin fewer.
+- **The extra calls:** for v8's 12 coins (all in the market) 13 more requests an hour, 25 in all plus at most one
+  retry each, made one after the other before the orders. Kraken Futures' limit for these public candle requests:
+  **I do not know it; not measured** (the live card already lists "25 requests an hour, far below them: to measure").
+  Cost per cycle: about 13 more sequential calls (each a fraction of a second when answered; a retry waits 5 s).

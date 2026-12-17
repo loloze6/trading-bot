@@ -199,3 +199,40 @@ def test_a_bar_whose_own_last_hour_is_late_gets_its_market_row_when_that_candle_
     assert len(row) == 1
     assert row["market_return"].iloc[0] == want["market_return"].iloc[0]
     assert row["coin_rank"].iloc[0] == want["coin_rank"].iloc[0]
+
+
+# ---- 7. a market coin with no candle (a late feed, a delisting): the backtest's value for a missing coin --------------
+def test_a_market_coin_without_candles_gives_live_the_backtest_s_value_for_a_missing_coin(monkeypatch):
+    """Live builds the market from the candles it fetched (portfolio_run.market_rows); the backtest from the files
+    (data/market.py). DOGE without candles on one day (a late feed) and from a later day on (a delisting): live, fed the
+    candles without them, gives exactly the backtest's values with the same bars missing from DOGE's file; that day
+    the market counts one coin fewer."""
+    from data import market as M
+    from data.data_manager import DataManager
+    from live.portfolio_run import market_rows
+    late, gone = pd.Timestamp("2023-03-10"), pd.Timestamp("2023-03-20")
+    start, end = "2023-03-01", "2023-03-31"
+
+    def cut(symbol, rows):
+        if symbol != "DOGEUSD":
+            return rows
+        ts = pd.to_datetime(rows["timestamp"])
+        return rows[(ts.dt.normalize() != late) & (ts < gone)].reset_index(drop=True)
+
+    def candles(symbol):                     # what live fetched: the local daily candles, DOGE's cut
+        dm = DataManager([symbol], interval_seconds=86400, mode="backtest", fetch_interval_seconds=86400)
+        try:
+            return cut(symbol, dm.fetch_historical_data(symbol, "2023-01-15", end, exchange="kraken"))
+        except Exception:
+            return None
+
+    live = market_rows("ETHUSD", 86400, candles, start, end)
+    real = M.coin_bars
+    monkeypatch.setattr(M, "coin_bars", lambda s, *a, **k: cut(s, real(s, *a, **k)))
+    backtest = M.market_frame("ETHUSD", start, end, 86400, "kraken")
+    pd.testing.assert_frame_equal(live, backtest)
+    full = M.market_frame("ETHUSD", start, end, 86400, "kraken", rows_of=lambda s: candles(s) if s != "DOGEUSD"
+                          else DataManager([s], interval_seconds=86400, mode="backtest").fetch_historical_data(
+                              s, "2023-01-15", end, exchange="kraken"))
+    at = lambda f, d: f.loc[f["timestamp"] == d, "market_coins"].iloc[0]
+    assert at(live, late) == at(full, late) - 1 and at(live, gone) == at(full, gone) - 1
