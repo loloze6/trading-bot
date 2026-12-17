@@ -363,9 +363,13 @@ Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-
    strategies x 2 windows, the tests as before (stage D). It extends the operator's 2026-11-18 rule (a backtest reads
    local files only) from prices to feeds.
 2. **Count funding as a cost in the backtest and the portfolio** (not built): the live file would pay 2.25 points a year
-   that no measure counts today (stage C; 7.3 points in 2020). The files of stage D give the venue's rate per coin and
-   hour; `CommonPortfolioDef.apply_funding` exists, off (`cost_model.yaml`). A rerun of the portfolio's measures with it
-   is the measure.
+   that no measure counts today (stage C; 7.3 points in 2020). What exists (read at 02:50, not run): the engine's
+   flag `model_funding` (`core/launcher.py`, off by default) charges each bar's funding on the held position
+   (`execution/portfolio_info.py` `apply_funding`), but on **daily bars only** and from Binance's 8-hour files
+   (`{symbol}_funding_8h.csv`, `data/feed_registry.py` `build_daily_funding_series`); step 4's wrapper never sets it
+   (`cost_model.yaml` `perp.funding modeled: false`). What it would take: read the venue's hourly files of stage D
+   (summed per bar, settled before the bar's close: no lookahead), allow any bar size, and set the flag in the
+   wrapper. The measure: the portfolio's measures rerun with it, by year, against stage C's 2.25 points.
 3. **The live bot reads feeds** (session 3 designs the live path for the market; not built). Until then a find on
    these series can be researched, not traded. **What funding needs live, exactly:**
    - the source: Kraken Futures' public `historicalfundingrates?symbol=PF_<COIN>USD` (or `tickers`, one call for all
@@ -405,3 +409,27 @@ Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-
 7. **The cards suite's 6 failures and 2 collection errors** exist on the base branch (`test_pinned`,
    `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2; `runs/reasoning_e2e/*_test.py` collected as tests):
    not this session's; listed so they are not taken for this branch's.
+
+## The reading (written at the end of the night)
+**Expected before the night** (`NIGHT_20261217_RUN.md`, session 4): "the map written with checks really made; one
+source ready or none". **What happened:** the map is written with every row checked on its source (527 checks on the 24
+live coins, point in time measured on three snapshots); **six series are readable by a strategy in the backtest**
+(funding; buying against selling volume on Binance spot; Fear and Greed; the venue perpetual's liquidations, open
+interest and flow; the S&P 500 and the VIX; the trade count), each with its no-leak note, its proof and its live need;
+**none is readable live yet** (the live bot reads only the market's columns, session 3's). Two findings for the
+operator beyond the data: the backtest counts no funding (the live file would pay about 2.25 points a year, 7 in
+2020), and two stand-ins are only partly the venue's series (funding: 10 of 25 coins poor; order flow: a different
+market altogether).
+
+**Against the need** ("a higher yearly return at the accepted worst fall, on years not used to choose"): nothing tonight
+raises the portfolio's return by itself; it makes testable the kinds of idea the portfolio lacks (carry, forced flow,
+crowding, market risk appetite, trade size), with history in the choose part for funding (2020-2021), the Binance flow
+(2017 on), Fear and Greed (2018 on), the S&P 500 and VIX (2016-12 on) and the trade count (each pair's start); the
+venue's liquidations and open interest start in 2022-2023 (check half only). Which two first, for v8: funding and the
+average trade size (the designer's message of 02:30). The research runs on them are the designer's.
+
+**The step back (what one change would a practitioner make next?):** count funding as a cost (improvement 2): it is
+the only item of the night that changes every result already held, and it needs no new data.
+
+**Final state** (branch `night20261217-data-map`): (filled at the end: the last commit, the final suites' counts.)
+
