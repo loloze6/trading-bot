@@ -2,6 +2,7 @@
 133-01_fitted-autocorrelation-next-day-forecast_1d: not profitable enough [Sharpe -1.109; Sharpe minus holding's Sharpe -2.029; Calmar -0.315]
 133-02.c1_positive-autocorrelation-day-reverses_1d: not profitable enough [Sharpe -0.3476; Sharpe minus holding's Sharpe -1.278; Calmar -0.1227]
 133-02_positive-autocorrelation-continuation_1d: not profitable enough [Sharpe -0.7653; Sharpe minus holding's Sharpe -1.685; Calmar -0.1724]
+133-03_negative-autocorrelation-reversal_1d: not profitable enough [Sharpe -0.6133; Sharpe minus holding's Sharpe -1.543; Calmar -0.2192]
 134-01.d1_rising-market-shock-next-day-premium_1d: not profitable enough [Sharpe 0.7135; Sharpe minus holding's Sharpe -0.3147; Calmar 0.5403]
 134-01_absolute-shock-next-day-premium_1d: not profitable enough [Sharpe 0.98; Sharpe minus holding's Sharpe 0.006652; Calmar 0.7385]
 135-01_rising-market-shock-next-rise_1d: profitable enough [Sharpe 1.131; Sharpe minus holding's Sharpe 0.1032; Calmar 0.9139]

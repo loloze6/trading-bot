@@ -2,6 +2,7 @@
 133-01_fitted-autocorrelation-next-day-forecast_1d: inconclusive (fit: exact) [main: -4.04981e-05; OLS slope t -1.30784; bars with a non-zero forecast 29457, coins 12, coins with a positive slope 5]
 133-02.c1_positive-autocorrelation-day-reverses_1d: no effect (fit: exact) [main: -4.84654e-05; t of the mean, cases of one day summed -0.0873412; in-regime cases 10825, distinct days 2938]
 133-02_positive-autocorrelation-continuation_1d: no effect (fit: exact) [main: -0.0026085; day-clustered t of the weighted mean -1.70967; in-regime cases 10600, distinct days 2849]
+133-03_negative-autocorrelation-reversal_1d: no effect (fit: exact) [main: 0.000651919; t of the mean, one day's values summed into one case 0.729101; non-zero-forecast bars 19325, distinct days 3702]
 134-01.d1_rising-market-shock-next-day-premium_1d: inconclusive (fit: exact) [main: 0.0055187; t of the mean of per-day summed deviations 2.16729; distinct days with a shock case 1374, shock cases 2669]
 134-01_absolute-shock-next-day-premium_1d: confirmed (fit: adapted) [main: 0.000388397; slope t, coin-days of one calendar day summed as one case 2.70734; independent days 3864, top-20% up-day cases 6052, top-20% down-day cases 5995, coin-days in the regression 30667]
 135-01_rising-market-shock-next-rise_1d: confirmed (fit: exact) [main: 0.000534451; t of the slope 2.55198; rising-regime bars with a forecast 9955, top-fifth up-shock bars 1731, top-fifth down-shock bars 2175]
