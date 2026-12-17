@@ -14771,3 +14771,168 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.max_bars + self.period - 1 + self.exclude_current
+
+
+# ============================================================================
+# THE MARKET (data/market.py, 2026-12-17): components that read the market's columns, merged on the coin's bars by
+# DataManager as auxiliary feeds (data/feed_registry.py, MARKET_FEEDS: market_return, market_coins, coin_rank).
+# The market is the average move of the portfolio group's coins (config/market.yaml), each counting equally.
+# ============================================================================
+
+def _market_period(cls_name, p):
+    """A period setting: an integer >= 1 (the market components' one setting)."""
+    if isinstance(p, bool):
+        raise ValueError(f"{cls_name}: period must be an integer >= 1, got {p!r}")
+    try:
+        p_int = int(p)
+    except (TypeError, ValueError):
+        raise ValueError(f"{cls_name}: period must be an integer >= 1, got {p!r}")
+    if p_int != p or p_int < 1:
+        raise ValueError(f"{cls_name}: period must be an integer >= 1, got {p!r}")
+    return p_int
+
+
+class MarketMoveComponent(SubStrategyComponent):
+    """
+    The market's move over the last `period` bars, on every bar:
+
+        raw_value = sum of market_return over the last period rows (bar t included)
+
+    market_return is the market's log move over one bar (data/market.py: the average of the portfolio group's coins'
+    log moves, each counting equally), so raw_value is the market's log move over the period, as the coins moved
+    together: above 0 when the market rose, below 0 when it fell. Units: log return (0.10 is about +10.5 %).
+    Warm-up: period rows. NaN: a missing or NaN market_return among the last period rows gives NaN (no coin counted
+    at that bar); the column missing altogether gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads only the market_return column of the last period rows, bar t included; the
+    market_return of bar t is built from the coins' bars of bar t and earlier, all closed by bar t's close (the feed's
+    window is one bar; DataManager's causality guard refuses a later one).
+    """
+
+    consumes_feeds = ("market_return",)
+
+    def __init__(self, name="Market move", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("MarketMoveComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "market_return" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'market_return_missing'}
+            return
+        r = data['market_return'].astype(float).iloc[-self.period:].to_numpy()
+        self._raw_value = float(r.sum()) if not np.isnan(r).any() else float("nan")
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
+
+
+class CoinAgainstMarketComponent(SubStrategyComponent):
+    """
+    The coin's move against the market's over the last `period` bars, on every bar:
+
+        raw_value = log(close[t] / close[t - period]) - sum of market_return over the last period rows
+
+    Above 0 when the coin rose more (or fell less) than the market, below 0 when it did worse: relative strength
+    against the market. Units: log return. Measured over the coin's own last period bars (after a hole in the coin's
+    bars its move spans the hole, the market's only the bars the coin has).
+    Warm-up: period + 1 rows. NaN: a NaN or non-positive close among the two closes, or a missing or NaN
+    market_return among the last period rows, gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads the close of bar t and of period bars before, and the market_return of the last
+    period rows, bar t included; each is known at bar t's close (market_return: see MarketMoveComponent).
+    """
+
+    consumes_feeds = ("market_return",)
+
+    def __init__(self, name="Coin against market", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("CoinAgainstMarketComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "market_return" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'market_return_missing'}
+            return
+        c = data['close'].astype(float).to_numpy()
+        now, then = c[-1], c[-(self.period + 1)]
+        r = data['market_return'].astype(float).iloc[-self.period:].to_numpy()
+        if not (now > 0 and then > 0) or np.isnan(r).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        coin = float(np.log(now / then))
+        market = float(r.sum())
+        self._raw_value = coin - market
+        self.confidence = 1.0
+        self.debug_info = {'coin_move': coin, 'market_move': market, 'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+
+class CoinRankAmongCoinsComponent(SubStrategyComponent):
+    """
+    The coin's average place among the market's coins over the last `period` bars, on every bar:
+
+        raw_value = mean of coin_rank over the last period rows (bar t included) - 0.5
+
+    coin_rank is, at one bar, the share of the market's other coins whose move was below the coin's (a tie counts
+    half): 0 the weakest, 1 the strongest (data/market.py). raw_value runs from -0.5 (the weakest at every bar) to
+    +0.5 (the strongest at every bar); 0 when the coin was in the middle on average. A cross-section: the coin
+    compared with the other coins at the same time.
+    Warm-up: period rows. NaN: a missing or NaN coin_rank among the last period rows gives NaN (the coin had no move,
+    or no other coin counted, at that bar).
+
+    WHY THIS CANNOT LEAK: it reads only the coin_rank column of the last period rows, bar t included; the coin_rank of
+    bar t compares the moves of bar t (the coin's and the market's coins'), all known at bar t's close (the feed's
+    window is one bar; DataManager's causality guard refuses a later one).
+    """
+
+    consumes_feeds = ("coin_rank",)
+
+    def __init__(self, name="Coin rank among coins", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("CoinRankAmongCoinsComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "coin_rank" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'coin_rank_missing'}
+            return
+        r = data['coin_rank'].astype(float).iloc[-self.period:].to_numpy()
+        self._raw_value = float(r.mean() - 0.5) if not np.isnan(r).any() else float("nan")
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period

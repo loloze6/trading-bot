@@ -19,6 +19,7 @@ Why this can't leak: it only says which days were fetched; it reads no prices an
 """
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import os
 from pathlib import Path
@@ -41,12 +42,22 @@ def path_for(data_dir) -> Path:
     return Path(data_dir) / FILE_NAME
 
 
+#: The last parse of each coverage file, by (path, modification time, size): reading it again only when it changed.
+#: (2026-12-17, the market layer: a run that reads the market's 25 coins asked for it about 130 times, 0.17 s each.)
+_PARSED: dict = {}
+
+
 def load(data_dir) -> dict:
     p = path_for(data_dir)
     if not p.exists():
         return {}
-    doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-    return doc.get("files") or {}
+    st = p.stat()
+    key = (str(p.resolve()), st.st_mtime_ns, st.st_size)
+    if key not in _PARSED:
+        doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        _PARSED.clear()
+        _PARSED[key] = doc.get("files") or {}
+    return copy.deepcopy(_PARSED[key])
 
 
 def ranges(entries) -> list:

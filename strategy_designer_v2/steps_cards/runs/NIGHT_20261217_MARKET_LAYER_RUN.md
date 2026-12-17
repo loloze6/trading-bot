@@ -1,0 +1,246 @@
+# Night of 2026-12-17, session 3: a strategy reads other coins and the market (the market layer)
+
+Branch `night20261217-market-layer`, from `d79b65ea1c1`. Plan: `NIGHT_20261217_RUN.md` (session 3). Times in UTC.
+
+## The need (re-read at each stage)
+**Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
+years not used to choose.**
+
+**This session's own need:** a strategy can read other coins and the market as a whole (another coin's bars, the
+market's move, the coin's place among the coins), in backtest and live alike, so that the kinds of idea never tried
+become testable: "macro and other markets", "relative value between assets", "compared with other assets at the same
+time" (`common/idea_category.md`). Why: 1,474 of 1,474 ideas tested read one coin's own past; the run of 2026-12-06 on
+the kinds the portfolio lacks stopped at step 1 ("not researchable"); v8 loses mostly on coins moving on their own and
+when the market falls, and none of its strategies reads the market.
+
+The operator's words: "If built, it should be a layer correctly designed in the backtest bot itself (! This part is
+used everywhere, even in live so ask agent to be careful on implem and keeping standardization, clean and structure we
+have in current code)".
+
+**Purpose of the night, outcomes expected before it starts** (the plan's): (a) designed, built, proven (same files
+today, live unchanged, no leak), then a research run on the branch; (b) designed, the build larger than a night; (c)
+the design shows a blocker.
+
+---
+
+## Stage 1. The picture (measured 2026-12-17 00:10-00:40 UTC)
+
+### How bars reach a strategy in the backtest
+| Step | Where | What it does |
+|---|---|---|
+| 1. One coin's file | `core/backtester.py` `BacktestEngine.load_data` (l. 216) | loads `self.symbols[0]` only, through `DataManager.fetch_historical_data` |
+| 2. The read | `data/data_manager.py` `fetch_historical_data` (l. 1221) | `CcxtFetcher` with `remote=False`: the local file `local_data/kraken_<COIN>_<bar>.csv` only; the days must be inside `coverage.yaml` (`data/coverage.py`, `DataNotFetched`); two holdout seal guards (request window, returned rows) |
+| 3. The bar of the file | `core/launcher.py` `run_backtest` (l. 870) + `coverage.data_bar` | the largest bar with a file that divides the trading bar; `CandleBuilder` builds the trading bars from it |
+| 4. Warm-up | `launcher._warmup_fetch_start` (l. 551), `BacktestEngine.warmup_cutoff_timestamp` | `strategy.stable_bars` bars before `start` are loaded and fed, never traded |
+| 5. Bar by bar | `DataManager._process_backtest_tick` (l. 1402) → `CandleBuilder._ingest` (l. 500) | one row at a time; a candle closes when a row of the next period arrives (the last by `flush_final_candle`) |
+| 6. To the strategy | `TradingBot._process_symbol_candle_completion` (`core/trading_bot.py` l. 301) → `DataManager.get_data_history(symbol, 1)` (l. 951) → `AdvancedStrategy.update` → `RollingBuffer` → each component's `update(data)` | a component reads only the strategy's buffer: the coin's own bars plus the aux-feed columns |
+
+### The one existing way for other data: auxiliary feeds
+- `data/feed_registry.py`: `FEED_REGISTRY` (funding_rate, fear_greed), `RESERVED_FEED_REGISTRY` (6 whale columns), and
+  four declarations per feed: `FEED_WINDOW_SECONDS` (how far past its timestamp a value aggregates), `FEED_DELAY_SECONDS`
+  (when it becomes known), `FEED_AGG`, `FEED_FILL`. A factory per feed: `(symbols, start, end, data_dir, exchange,
+  localStorage)` → a `BaseFetcher`.
+- `DataManager.register_feed` (l. 797) → `_premerge_aux_feeds` (l. 968): before replay, each feed is shifted by its
+  delay, bucketed on the bar grid (`resample(origin="epoch")`, the same epoch grid as `CandleBuilder._align`), filled
+  or not, and joined backward (`merge_asof`) through `_merge_asof_with_causality_guard` (l. 332), which **refuses**
+  (`AuxFeedCausalityError`) a value whose declared window ends after the bar it is attached to. `_attach_aux_columns`
+  (l. 901) joins it again on each bar (the guard again).
+- A component declares what it reads: `SubStrategyComponent.consumes_feeds` (`strategies/strategy_base.py` l. 86) →
+  `required_feeds` (`strategy_engine.py` l. 627, `regime_engine.py` l. 110, `main_strategy.py` l. 179) →
+  `BacktestEngine.load_data` registers **only** the feeds a component declares (D-146, l. 262-281). A strategy that
+  declares none registers none: its run is untouched by the feed code.
+- Precedent of a feed built on bars: the whale features (window = their bar), one registry entry per column, one
+  fetcher and one cache behind them.
+
+### Live
+(`live/`, cards `live_preparation/02_*`; read by a helper, facts with lines.)
+- One process, one loop over the S×N instances (`live/portfolio_paper.py`); each hour (`PaperRun._run`, l. 208) it
+  fetches every coin's completed hourly candles from Kraken (`live/kraken.py` `fetch_completed_candles`, one call per
+  coin, `krakenfutures` OHLCV), one retry after 5 s, **then** feeds the instances (`_feed`).
+- Each instance has its own `DataManager(mode="live")` and `CandleBuilder` (`live/instance.py` l. 185-210): the same
+  strategy, components and `TradingBot` as the backtest, fed through `DataManager.ingest_completed_rows` (l. 1328).
+- **Aux feeds are refused live**: `live/portfolio.py` l. 154-157 ("needs aux feeds … not supported by the portfolio
+  run"); `AuxFeedConfig.live_value` is never set; `_aux_feed_poll_loop` is never started. Card
+  `02_portfolio_config.md` l. 74 says the same; `02_bot_portfolio.md` l. 234: "no v8 strategy needs one".
+- A coin still missing after the retry does not decide that hour (`portfolio_paper.py` l. 172-183, `02_clock.md`
+  l. 85); no staleness rule exists for feeds (none run live).
+- Warm-up live: 2 × `required_bars` before the cut-off, checked on a copy, refuse to start if not ready
+  (`02_warm_up.md`).
+- With `workers > 1` each instance runs alone in a worker: it rests on "an instance never reads the account"
+  (`portfolio_run.py` l. 181); a market read does not touch the account, but needs the other coins' candles.
+
+### Data on disk (measured)
+| Bar | Kraken files | Ends | Example |
+|---|---|---|---|
+| 1d | 48 | 2026-11-26 | BTC from 2013-10-06, ETH 2015-08-07, DOGE 2019-12-19, PEPE 2023-05-16, TAO 2024-07-01 |
+| 1h | 41 | 2026-11-17 23:00 | the same first days; hours without a trade are absent (holes) |
+| 4h | 41 | built from the 1h files | |
+Coins have different first days and holes; the daily and hourly files end on different days.
+
+### How the research cards describe it
+- `common/data_available.md` l. 20-26: "Provided means a strategy can read it … It becomes provided when a strategy
+  can read another asset's bars (a capability of the engine, shared code, not built)". Code: `common/target_box.py`
+  `available_information` (l. 152-170) maps file columns to information; it deliberately does not add "macro and other
+  markets" for holding several coins' files (l. 167-169); `common/test_target_box.py` l. 286-301 pins that.
+- `03_test_plan/helper/reference/component_catalogue.md`: 186 classes, one row each (checked by
+  `tests/component_harness.py` `check_catalogue`); a section "Feed-based components" and a section "Feeds".
+- `common/idea_category_components.csv`: 186 rows; none has information "macro and other markets";
+  `common/idea_category.py` l. 126 always writes compared = "the asset's own past".
+- The `components` step (`components/card.md`): five rules (one measure; a setting only if it changes the output; graded;
+  a value on every bar once warm; no lookahead with a "why this can't leak" docstring); checks in
+  `tests/component_harness.py`; specs in `tests/built_components/<Class>.py`; records in `components/builds/<Class>/`.
+- **The rules that make such ideas refused today** (research cards, not this session's to change; listed for the
+  designer): step 1's prompt `01_brief/helper/system_prompt.md` l. 3 ("Each coin is tested on its own bars only … answer
+  `not-researchable`"); `common/idea_definition.md` l. 8-9; step 3 `03_test_plan/card.md` l. 34 ("untestable: another
+  coin").
+- The final coins (`common/coins.md`, draw of 2026-11-26): XLM, SOL, DASH, UNI, LINK, FET, SHIB. **Never read**: so the
+  market cannot contain them.
+
+### Findings of the picture
+1. The bot already has one mechanism for "data other than the coin's bars, attached at the bar's close, with a
+   declared timing and a refusal of a mistimed value": the aux feeds. A strategy that reads no feed never touches it.
+2. Other coins' bars are read by the same file path as the coin's own (`CcxtFetcher`, coverage, seal guards) and built
+   into bars by the same `CandleBuilder`: nothing new is needed to read them.
+3. What is missing: (i) a feed built from other coins' bars, on the run's own bar (a feed today does not know the
+   run's bar: its window is a fixed number of seconds); (ii) the definition of "the market"; (iii) live: aux feeds are
+   refused, so the live side is a design plus a later build.
+
+---
+
+## Stage 2. The design (before any code)
+
+### "The market", in plain words first
+**The market is the average move of the coins of the portfolio group, each coin counting equally, each coin from its
+91st day of trading on Kraken, at the bars where it traded.**
+- **Which coins:** the 25 coins of the portfolio group of the draw of 2026-11-26 (`common/coins.md`): BTC, LTC, XRP,
+  BCH, ETH, ADA, ATOM, ALGO, TRX, DOT, AVAX, NEAR, SUI, ZEC, XMR, CRV, AAVE, INJ, LDO, ONDO, FIL, GRT, TAO, DOGE, PEPE.
+  Written once in the bot's config (`trading-bot/config/market.yaml`); a cards' test checks it equals the portfolio
+  group of `common/coins.py`, so it changes with the next draw and never holds a final coin.
+- **Which weights:** equal. Why: the files hold no market capitalisation; weights by traded value would need a second
+  rule and would let one coin carry the market; equal weights read nothing but each coin's own moves.
+- **From which date:** a coin counts from its 91st day after its first bar on Kraken (the 90-day rule of
+  `data_use.md`: BCH's bad first day is left out by it); the market exists at a bar when at least one coin counts.
+- **Why no coin is chosen with knowledge of the future:** at a bar, whether a coin counts depends only on its first
+  bar (in the past) and on whether it has a bar at that time; the weights are fixed. **One bias remains and is named:**
+  the list of 25 was drawn in 2026 among coins still traded and liquid in 2026, so the market of 2018 is "the coins
+  that lived to 2026", not 2018's whole market (coins that died are absent; their data is not on file). It biases the
+  market's level upward in early years; it does not let a bar see a later price.
+
+### What a strategy can read (the columns, one per feed)
+| Column | Plain words | At a bar |
+|---|---|---|
+| `market_return` | the market's move over the bar | the average, over the coins that count at that bar, of log(close / the coin's previous close) |
+| `market_coins` | how many coins count at the bar | 0 to 25; the visibility of holes, late feeds, young markets |
+| `coin_rank` | the coin's place among the coins over the bar | the share of the market's other coins whose move is below the coin's (a tie counts half): 0 the weakest, 1 the strongest |
+A coin's move over a bar is measured from its previous bar's close (after a hole, the move since its last trade).
+The traded coin may be one of the 25 or not (a final coin in the final test): `coin_rank` compares it with the other
+coins either way. Another coin's own bars (BTC's, say) are the same mechanism with one more column per coin; not built
+tonight (the fewest columns that open the three kinds; noted below).
+
+### Options compared
+| | A. Market feeds (recommended) | B. Several coins inside the DataManager | C. A market file made by a data tool |
+|---|---|---|---|
+| What | the market's columns are aux feeds: one fetcher reads the 25 coins' files by the price path, builds their bars with `CandleBuilder`, computes the columns; registered, declared, delayed, guarded like every feed | the DataManager loads the 25 coins as extra symbols, replays them with the traded coin, and a new strategy method returns them | a tool writes `market_<bar>.csv` (and a rank file per coin) into `local_data/`; read as a global feed |
+| Gain | one mechanism for all non-own data (the operator's "standardization"); a strategy that reads no market is not touched (D-146: no feed registered); the same causality guard; live reuses the same function | most general (any coin's whole bars) | fastest run |
+| Effort | one module, one fetcher, registry entries, one shared change (a feed "on the run's bar"); about a night | the replay loop, the component interface, TradingBot and the live instances change: several nights | small, but a second copy of the data to keep in step, a per-coin rank file, and the tool must run hourly live |
+| Risk | low: new code runs only when a component declares the feed | high: the hot path of every strategy | drift between the file and its source; a parallel path beside the feeds |
+**Recommended: A**, because it adds no mechanism (it is a feed), leaves every current strategy's path untouched by
+construction, keeps the one causality guard, and its computation is one function the live side calls as is.
+
+### The design of A
+1. `trading-bot/config/market.yaml`: the coins, the day from which a coin counts (91), the weights (equal).
+2. `trading-bot/data/market.py`: the definition and the computation, pure functions of bars: `market_columns(bars,
+   coin_bars, ...)` takes the coins' bars on the run's bar grid and returns one row per bar start with the three
+   columns. Used by the fetcher in backtest and, later, by the live run on its fetched candles.
+3. `trading-bot/data/fetchers/market_fetcher.py`: `MarketFetcher(BaseFetcher)`. Its source is the local files of the
+   25 coins and of the traded coin, read through `DataManager.fetch_historical_data` (the same read, coverage check and
+   seal guards as the price), at the same file bar (`coverage.data_bar`) and built into the run's bars by the same
+   `CandleBuilder`. A coin's days outside its file's coverage are left out (the coin does not count there); the traded
+   coin's own days are those of the run (already checked by the price read).
+4. `data/feed_registry.py`: three entries (`market_return`, `market_coins`, `coin_rank`), one fetcher behind them, as
+   the whale columns; their four declarations: window = **one bar of the run** (a new declared kind, `BAR`, the one
+   shared change below), delay 0, agg `last`, fill `none` (a bar with no market value stays empty, never the previous
+   bar's).
+5. **The one change to shared code:** a feed whose window is declared `BAR` is built on the run's bars: at
+   registration (`BacktestEngine.load_data`) its window is the run's bar and its factory receives `bar_seconds`. Every
+   other feed is registered exactly as today (same call, same arguments). A future feed computed on the run's bars
+   (session 4's series, if it is one) uses the same declaration.
+6. Components (stage 5) declare `consumes_feeds = ("market_return",)` etc.: the strategy then needs the feed, the
+   engine registers it; a strategy without them is unchanged.
+
+### Time alignment (strict)
+- A coin's bar is stamped at its start T and is complete at T + bar. The market row stamped T is built only from the
+  coins' bars stamped T and earlier: all closed at or before T + bar, the close of the traded coin's bar T, the
+  instant the strategy decides.
+- It is attached by the feed path: delay 0, bucket on the epoch grid, backward join, window one bar: the causality
+  guard refuses any market row whose bar would end after the traded bar's close.
+- **When another coin has no bar at T** (not listed yet, under 91 days, a hole with no trade, its file ends earlier, or
+  its days are not in the coverage): it does not count at T; `market_coins` says how many did. When no coin counts,
+  the three columns are empty (NaN) at T and a component gives NaN (the bot's `propagate_invalid` rule: never a
+  made-up 0). The coin's next bar measures its move from its last close.
+- Hourly and daily files ending on different days: each run builds the market from the files of its own bar (as its
+  price); after a coin's file ends, it does not count.
+
+### Warm-up
+Unchanged in definition: the strategy's `stable_bars` (from its components' `get_required_periods`) bars before the
+window. The feed is loaded over the same span as the price (warm-up included), so the warm-up bars carry the market's
+columns. The 91-day rule reads each coin's first bar in its whole file (before the bar: no future), so **the market at a
+bar is the same whatever the window's start** (tested).
+
+### Live (designed tonight; built when the operator approves the backtest side)
+- The live run must fetch, each hour, the completed hourly candles of the market's coins it does not already trade
+  (for v8's 12 coins: 13 more calls an hour, the same `fetch_completed_candles`), record them in
+  `live_runs/<NAME>/candles/<COIN>.csv` like the traded coins (what a restart, a replay and the mock read), and give an
+  instance whose strategy reads a market feed the market rows computed by the same `data/market.py` function on those
+  candles (the fetcher's source is the run's candles folder instead of `local_data`).
+- A late coin: if a market coin's last hour is still missing after the one retry, it does not count in that hour's
+  market (`market_coins` one lower, recorded); the decision is not delayed. The traded coin's own rule is unchanged
+  (missing: no decision). Its next candle measures its move from its last close, as in the backtest.
+- Warm-up live: the market coins are fetched from the same warm-up day as the traded coins.
+- Until built, `live/portfolio.py` keeps refusing a strategy that needs a feed (today's rule): nothing live changes.
+
+### How another series enters (for session 4)
+Through the same registry and the same four declarations: a level known at an instant (a funding rate, an index) is a
+feed as today (window 0, its delay, `carry_forward`); a series computed on the run's bars (like the market) declares
+window `BAR` and receives the run's bar. A series read for several coins reads them through `data/market.py`'s coin
+read (the price path). One mechanism.
+
+### Why this can't leak (the note)
+A market value at a bar stamped T is computed from the coins' bars stamped at or before T, read from the files by the
+price path (the same seal guards); each such bar has closed by T + bar, when the strategy decides on its own bar T.
+Whether a coin counts at T depends on its first bar and on its having a bar at T, both known at T; the coins and
+their equal weights are fixed in advance and contain no final coin. The value is attached by the feed path, whose guard
+refuses a value whose bar would end after the traded bar's close. Tested: cutting the other coins' data after a day D
+changes no market value and no decision before D.
+
+### Proofs planned (stage 4)
+(a) three v8 strategies (077-01 1d, 031-01 1d, 067-02 1d, 026-04 1h) rerun on fixed coins and windows, before (base
+commit, a separate worktree) and after, every record file compared; (b) the bot's and the cards' tests counted before
+and after; (c) no-lookahead test (cut other coins after D); (d) live tests and mock unchanged.
+
+---
+
+## Stage 3. The build (commit `6ab75646b61`, 00:33 UTC; stage 5's files after it)
+
+| File | What | New or changed |
+|---|---|---|
+| `trading-bot/config/market.yaml` | the market's definition: Kraken, USD, the 25 coins, 90 days before a coin counts, equal weights | new |
+| `trading-bot/data/market.py` | the definition read (`load_market`), a coin's bars by the price path (`coin_bars`: `DataManager.fetch_historical_data` on the covered days, `CandleBuilder` at the run's bar), the moves (`moves`), the columns (`market_columns`, pure), the run's frame (`market_frame`) | new |
+| `trading-bot/data/fetchers/market_fetcher.py` | `MarketFetcher(BaseFetcher)`: the three columns for each traded symbol; computed, never stored; one computation for the three feeds (`_LAST`) | new |
+| `trading-bot/data/feed_registry.py` | `BAR` (a feed on the run's bar), `MARKET_FEEDS` and their four declarations (window `BAR`, delay 0, agg last, fill none) | changed: three entries added |
+| `trading-bot/core/backtester.py` | `load_data`: a feed declared `BAR` is called with `bar_seconds` and registered with a window of one bar; every other feed as before | changed: 5 lines |
+| `trading-bot/data/coverage.py` | `load` parses `coverage.yaml` again only when the file changed (modification time and size); returns a copy | changed (speed: a market run asked for it about 130 times, 0.17 s each) |
+| `trading-bot/strategies/strategy_components.py` | `MarketMoveComponent`, `CoinAgainstMarketComponent`, `CoinRankAmongCoinsComponent` (stage 5) | 3 classes added at the end |
+| `trading-bot/tests/test_market_layer.py` | 14 tests: the definition by hand, no lookahead (cut after D: values and decisions), window-start invariance (1d, 1h), registration, an untouched strategy, the coins | new |
+| `trading-bot/tests/component_harness.py` | a component that reads a feed gets the feed's columns in the standard checks (synthetic values; on real data the market's columns) | changed: one rule for every feed |
+| `tests/test_aux_feed_localstorage_flag.py`, `tests/test_whale_footprint_fetcher.py` | they counted the registry's entries (8, then 2 open feeds): now 11 and 5, the market's three named | changed: the counts |
+
+**What a strategy now reads, on the real files** (ETHUSD, daily, 2022, a test strategy reading the coin against the
+market and its rank): `bars.csv` carries `market_return` and `coin_rank`; 14 to 21 coins count in the market in
+2021-22, 23 in early 2024 (hourly). Market computation: about 2 s per daily run, 5 s per hourly run (4 months).
+
+**Found on the way (not mine, reported, not patched):** in `bars.csv` and `portfolio_states.csv`, the two columns
+`balances.USDT.free` and `postRebalance_balances.USDT.free` hold the run's **final** cash balance on every row (the same
+value from the first row; measured on ETHUSD 2022: 932.73 on all 365 rows). A file compared row by row up to a date
+differs there as soon as the run's end differs. It affects any reader of those two columns (the live proof compares
+`portfolio_states.csv` whole runs, so it is not hit there).

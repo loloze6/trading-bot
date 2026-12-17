@@ -51,13 +51,37 @@ def synthetic_bars(n=400, seed=7):
                          "low": low, "close": close, "volume": rng.lognormal(10.0, 0.5, n)})
 
 
+#: Synthetic values of each feed a component may declare (consumes_feeds), drawn like the real ones look. A feed not
+#: here cannot be checked on synthetic bars: the check says so.
+SYNTHETIC_FEEDS = {
+    "funding_rate": lambda rng, n: rng.normal(0.0001, 0.0003, n),
+    "fear_greed": lambda rng, n: rng.integers(5, 95, n).astype(float),
+    "market_return": lambda rng, n: rng.normal(0.0, 0.03, n),
+    "market_coins": lambda rng, n: np.full(n, 20.0),
+    "coin_rank": lambda rng, n: rng.integers(0, 39, n) / 38.0,
+}
+
+
+def with_feeds(cls, df, seed=11):
+    """The bars plus a synthetic column for each feed the class declares and the bars lack (2026-12-17: a component
+    that reads a feed is checked like any other)."""
+    missing = [f for f in getattr(cls, "consumes_feeds", ()) if f not in df.columns]
+    if not missing:
+        return df
+    rng = np.random.default_rng(seed)
+    unknown = [f for f in missing if f not in SYNTHETIC_FEEDS]
+    if unknown:
+        raise ValueError(f"no synthetic values for feed(s) {unknown}: add them to SYNTHETIC_FEEDS")
+    return df.assign(**{f: SYNTHETIC_FEEDS[f](rng, len(df)) for f in missing})
+
+
 def bars_for(cls, params, df=None):
     """The data a check uses: the given data, else synthetic bars long enough for the component's warm-up (and for
-    the engine's standardise window after it)."""
+    the engine's standardise window after it), with the feeds the class reads."""
     if df is not None:
         return df
     req = cls(parameters=dict(params)).get_required_periods()
-    return synthetic_bars(max(400, 2 * req + 100))
+    return with_feeds(cls, synthetic_bars(max(400, 2 * req + 100)))
 
 
 def value(cls, params, df):
@@ -151,13 +175,30 @@ def check_engine(cls, params, df=None):
     return out
 
 
-def real_data(bar="1d"):
-    """Every cached Kraken coin's bars, by coin."""
+def real_data(bar="1d", feeds=(), coins=None):
+    """Every cached Kraken coin's bars, by coin (or only `coins`, e.g. ['BTCUSD']). With `feeds`, the market's columns
+    among them are added as the engine adds them (data/market.py, from the coin's first bar where the market has a
+    coin: before it a market component has nothing to read); another feed is not computable here and raises."""
     out = {}
     for f in sorted(DATA.glob(f"kraken_*_{bar}.csv")):
+        coin = f.stem.split("_")[1]
+        if coins is not None and coin not in coins:
+            continue
         d = pd.read_csv(f)
         d["timestamp"] = pd.to_datetime(d["timestamp"])
-        out[f.stem.split("_")[1]] = d.reset_index(drop=True)
+        d = d.reset_index(drop=True)
+        if feeds:
+            from data.market import MARKET_COLUMNS, market_frame
+            other = [x for x in feeds if x not in MARKET_COLUMNS]
+            if other:
+                raise ValueError(f"real data: feed(s) {other} are not computed by the harness")
+            seconds = {"1h": 3600, "4h": 14400, "1d": 86400}[bar]
+            m = market_frame(coin, str(d["timestamp"].min().date()), str(d["timestamp"].max().date()), seconds,
+                             "kraken")
+            d = d.merge(m, on="timestamp", how="left")
+            has = d[[x for x in feeds]].notna().all(axis=1)
+            d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
+        out[coin] = d
     return out
 
 
@@ -173,7 +214,7 @@ def values_on(cls, params, d):
 
 
 def check_real_data(cls, params, data=None):
-    data = real_data() if data is None else data
+    data = real_data(feeds=getattr(cls, "consumes_feeds", ())) if data is None else data
     out = []
     for coin, d in data.items():
         v = values_on(cls, params, d)

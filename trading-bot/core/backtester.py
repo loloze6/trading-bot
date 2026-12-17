@@ -10,7 +10,7 @@ from core.trading_bot import TradingBot
 from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
-    FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
+    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
 )
 from data.data_manager import Candle
 from execution.portfolio_info import flatten_dict_columns
@@ -270,10 +270,14 @@ class BacktestEngine:
                 if self.strategy is None or name in required_feeds
             }
             for feed_name, factory in feeds_to_register.items():
+                # A feed on the run's bar (window BAR, data/feed_registry.py) is told the run's bar, and its window is
+                # one bar of the run; every other feed is called and declared exactly as before.
+                on_bar = FEED_WINDOW_SECONDS[feed_name] == BAR
+                bar_opt = {"bar_seconds": self.candle_interval_seconds} if on_bar else {}
                 self.data_manager.register_feed(
                     name           = feed_name,
-                    fetcher        = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out),
-                    window_seconds = FEED_WINDOW_SECONDS[feed_name],
+                    fetcher        = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt),
+                    window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
                     agg            = FEED_AGG[feed_name],
                     fill           = FEED_FILL[feed_name],
                     delay_seconds  = FEED_DELAY_SECONDS[feed_name],

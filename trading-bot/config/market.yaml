@@ -1,0 +1,20 @@
+# The market a strategy can read (data/market.py; the design: strategy_designer_v2/steps_cards/runs/
+# NIGHT_20261217_MARKET_LAYER_RUN.md, stage 2).
+#
+# The market is the average move of these coins, each counting equally, each from its 91st day of trading on Kraken
+# (its first day in its daily file plus `days_before_counting`), at the bars where it traded.
+#
+# The coins: the portfolio group of the final draw of 2026-11-26 (strategy_designer_v2/steps_cards/common/coins.md):
+# every universe coin not in the final group. The final coins (XLM, SOL, DASH, UNI, LINK, FET, SHIB) are never read,
+# so they are not here. The cards' test common/test_market_coins.py checks this list equals coins.py's portfolio
+# group: it changes with the next final draw.
+#
+# Why this can't leak: the list and the weights are fixed in advance; whether a coin counts at a bar depends only on
+# its first day (in the past) and on its having a bar then. Named bias: the list was drawn in 2026 among coins still
+# traded then (coins that died earlier are absent).
+exchange: kraken
+quote: USD
+coins: [BTC, LTC, XRP, BCH, ETH, ADA, ATOM, ALGO, TRX, DOT, AVAX, NEAR, SUI, ZEC, XMR, CRV, AAVE, INJ, LDO, ONDO,
+        FIL, GRT, TAO, DOGE, PEPE]
+days_before_counting: 90
+weights: equal
