@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move per case, short direction, 3 bars",
+    "value": 0.0008598497694808339,
+    "statistic": {
+      "name": "t of the mean (cases of one day summed)",
+      "value": 0.5078775087301334
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (cases of one day summed); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move of larger-|forecast| half minus smaller half",
+    "value": -0.002736471855629397,
+    "passed": false
+  },
+  "counts": {
+    "cases": 7515,
+    "distinct days carrying cases": 2944
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean), meeting neither confirm nor reject. No effect (common/verdicts.md): t in the idea's direction +0.508 (below 1), 2944 cases (30 needed).",
+  "reading": "A case is the first short bet (a rise of |forecast| of at least 2 points from its lowest level since the last bet, reset at flat) in each 3-bar grid cell counted from each window's first row, the drift is the coin's mean 3-bar return on that grid over all its windows, the value is the mean per case while t uses day-summed deviations, the larger half is |forecast| strictly above the median, and the plan's 100-day minimum is treated as the minimum count giving 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.508 (below 1), 2944 cases (30 needed)",
+    "t_in_idea_direction": 0.5078775087301334,
+    "cases": 2944
+  }
+}
