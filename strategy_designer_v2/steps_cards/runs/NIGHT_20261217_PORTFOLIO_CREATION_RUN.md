@@ -422,3 +422,28 @@ Structures placed among rule 4's 100 random orders (percentile at a 20 % fall; w
 justified, rule 4's order costs nothing and has a clean replacement, no weighting is a clear gain. The word left
 untouched is **the accepted fall itself**: every portfolio so far is a fixed mix, and its worst fall is one event in a
 turbulent stretch. Next: the portfolio's exposure over time.
+
+## Iteration 9 (00:40 UTC): the accepted fall — the portfolio's exposure over time
+**The need, re-read.** A higher yearly return **at the accepted worst fall** on years not used to choose.
+**Step back.** Every portfolio so far is a fixed mix: its worst fall is one event, a turbulent stretch. What controls
+risk today (`common/sizing.md`): factor 1 scales every position to its coin's own volatility at every bar (60 bars);
+factors 2 to 4 are fixed numbers. **Nothing reacts when the positions start to move together** (in a crash the coins
+and the strategies' bets become one bet: the correlation factor, fixed, then overstates the diversification).
+Word: *the accepted fall*.
+**Hypothesis (business reason).** Losses cluster in time (volatility clustering: the most robust fact of market
+returns; Mandelbrot 1963, Engle 1982). The portfolio's deepest fall is made in a stretch where its own volatility is
+high. Scaling the portfolio by its own recent volatility (a volatility target, the standard mechanism: Moreira and
+Muir 2017; Harvey et al. 2018) keeps its risk steady: it cuts the deepest falls more than the return, so at the same
+accepted fall it can carry more money on average. It reads no return and chooses nothing; it is factor 1's rule
+applied once more, to the whole portfolio.
+**Mechanism (fixed before the numbers):** exposure on day d = min(2, sigma_ref / sigma_60(d)), sigma_60(d) the standard
+deviation of the portfolio's daily returns over the 60 days before d (through d-1's close; at least 20 days, else
+exposure 1), sigma_ref its standard deviation on the estimation windows; 60 bars and the cap of 2 are factor 1's own.
+The fixed mix's weights are unchanged (rule 5). A band of 20 and 120 days is shown, not chosen.
+**Test.** T's 101 orders on each of the four splits (inputs on the estimation windows), each fixed mix against the
+same mix with the target, paired.
+**Expected outcomes:** O9a the target raises the return at a 20 % fall in most orders on all four splits (windows
+about half or above: it acts on the falls, not on every window): proposed for the sizing layer; O9b on some splits
+only; O9c it lowers it (the portfolio's volatility does not lead its falls: the falls come as jumps).
+**Why this cannot leak:** sigma_60 at day d reads returns up to d-1's close only (what the live bot would know);
+sigma_ref is read on the estimation windows; no return is used to choose.
