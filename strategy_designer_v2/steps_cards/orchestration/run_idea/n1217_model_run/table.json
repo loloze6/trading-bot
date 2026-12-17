@@ -138,5 +138,90 @@
         "seconds": 59.7
       }
     }
+  },
+  {
+    "idea": "133-03_negative-autocorrelation-reversal",
+    "backtest": "133-03_negative-autocorrelation-reversal_1d",
+    "parent": null,
+    "cost": 0.0816,
+    "step3": "missing-components",
+    "finished_at": "2026-12-17T00:39:53Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0816,
+        "seconds": 20.4
+      }
+    }
+  },
+  {
+    "idea": "133-01.b1_positive-autocorrelation-day-reverses",
+    "backtest": "133-01.b1_positive-autocorrelation-day-reverses_1d",
+    "parent": "133-01_fitted-autocorrelation-next-day-forecast",
+    "cost": 1.1091,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend + reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "a statistical model",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.62)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-01.b1.c1_fitted-dependence-predicts-reversal, 133-01.b1.c2_rising-market-negative-correlation-follow-through",
+      "7.g": "no ideas: About 70 cells were read across the coefficient, the size of the move, volatility, regime, weekday, year, coin, window half and the book's extreme days. None stands out beyond chance for that many looks: the strongest has |t| 2.78, not clustered by day, and it is unstable by window. The one consistent pattern, the rebound after sharp falls in agitated markets, is already held on the regime map (falling agitated long). The brief's own claim, that the fitted coefficient's sign persists, shows no grading at all (F1), so its effect is not in the data."
+    },
+    "finished_at": "2026-12-17T00:54:59Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1264,
+        "seconds": 39.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 758.3
+      },
+      "step5_verdict": {
+        "usd": 0.1992,
+        "seconds": 41.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3855,
+        "seconds": 55.7
+      },
+      "step7_7.g": {
+        "usd": 0.398,
+        "seconds": 60.4
+      }
+    }
   }
 ]
