@@ -7,6 +7,7 @@
 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade_1d: 2 ideas (2 explorations)
 133-03.b1.b2.b1.b1_broken-low-more-coins_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 133-03.b1.b2.b1_broken-low-after-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+133-03.b1.b2.g1_calm-broken-low-continuation_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03.b1.b2_broken-tested-low-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03.b1.b3_calm-broken-tested-low_1d: 2 ideas (2 explorations)
 133-03.b1_broken-tested-low-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
@@ -19,3 +20,4 @@
 134-01_choppy-calm-slide-continues_1d: 2 ideas (2 explorations)
 134-03_choppy-calm-orderly-slide-continues_1d: 1 ideas (2 explorations)
 135-01_choppy-calm-swing-widening-falls_1d: 1 ideas (2 explorations)
+135-02_choppy-calm-range-widening-falls_1d: no ideas: The theme's effect is not in the data. In choppy calm, widening ranges are followed by no fall beyond what the regime already shows, at 5, 10 or 20 days (F1, F6, F7). The effect is not graded (F2), it reverses on the full data (F3), and the explore-half fall comes from one coin and two windows (F4, F5).

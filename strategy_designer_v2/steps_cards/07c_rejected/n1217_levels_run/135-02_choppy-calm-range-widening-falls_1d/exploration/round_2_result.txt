@@ -1,0 +1,90 @@
+## step5 replica: weighted short-side excess h10
+wmean_short          0.023234
+n                   45.000000
+mean_drift_cases     0.027858
+mean_fwd             0.008345
+
+## drift per coin h10
+coin
+ALGOUSD    0.057686
+ATOMUSD    0.044274
+DOGEUSD   -0.023522
+ETHUSD     0.046715
+LTCUSD     0.030622
+XMRUSD     0.007849
+XRPUSD     0.024101
+
+## choppy calm by offset h10, signal on mean_ex
+     count      mean
+off                 
+0       45 -0.019513
+1       43 -0.032183
+2       38 -0.019666
+3       39 -0.026443
+4       41 -0.026166
+5       37 -0.021081
+6       38 -0.006430
+7       38 -0.005318
+8       37  0.019423
+9       39 -0.015600
+
+## choppy calm by offset h10, signal off mean_ex
+     count      mean
+off                 
+0       44 -0.025078
+1       41 -0.044441
+2       42 -0.047679
+3       40 -0.027388
+4       40  0.001520
+5       42 -0.000821
+6       43 -0.026456
+7       45 -0.028258
+8       43 -0.048490
+9       43 -0.028483
+
+## choppy calm h10 by past10d x widening
+                  n  days   mean_ex         t  share_up
+pd   wbin                                              
+down narrowed   8.0   7.0 -0.038407 -0.614042  0.375000
+     widened    9.0   8.0 -0.051387 -1.675169  0.444444
+up   narrowed   6.0   4.0 -0.026746 -0.625142  0.333333
+     widened   12.0   9.0 -0.024295 -1.239241  0.500000
+
+## choppy calm h10 corr ex vs wid*sign(past) and dr
+n              35.000000
+r_wid          -0.013749
+r_signedwid     0.039276
+r_past         -0.016970
+r_downrange    -0.017792
+
+## choppy calm h20 by past10d x widening
+                 n  days   mean_ex         t  share_up
+pd   wbin                                             
+down narrowed  3.0   3.0  0.068175  1.503888  1.000000
+     widened   6.0   5.0 -0.143696 -2.659544  0.333333
+up   narrowed  2.0   1.0 -0.092528       NaN  0.000000
+     widened   5.0   4.0 -0.100577 -8.420094  0.000000
+
+## choppy calm h20 corr ex vs wid*sign(past) and dr
+n              16.000000
+r_wid          -0.283443
+r_signedwid     0.177568
+r_past          0.059196
+r_downrange     0.133660
+
+## choppy calm h10 excl LTC, signal on/off
+        n  days   mean_ex         t  share_up
+sig                                          
+off  32.0  23.0 -0.032028 -1.026277  0.437500
+on   23.0  21.0  0.009311  0.353261  0.608696
+
+## choppy calm h10 all, by coin
+            n  days   mean_ex         t  share_up
+coin                                             
+ALGOUSD   1.0   1.0 -0.267356       NaN  0.000000
+ATOMUSD   2.0   2.0  0.068473       NaN  0.500000
+DOGEUSD   5.0   5.0 -0.015079 -0.303933  0.400000
+ETHUSD   17.0  17.0 -0.007365 -0.179234  0.647059
+LTCUSD   34.0  34.0 -0.034435 -2.051370  0.411765
+XMRUSD   16.0  16.0 -0.021832 -0.666220  0.437500
+XRPUSD   14.0  14.0 -0.009314 -0.310237  0.500000

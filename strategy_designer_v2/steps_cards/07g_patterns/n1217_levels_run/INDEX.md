@@ -2,6 +2,7 @@
 133-01.b1.b2_tested-low-more-coins_1d: 2 ideas (2 explorations)
 133-03.b1.b2.b1.b1_broken-low-more-coins_1d: 1 ideas, 1 discoveries (2 explorations)
 133-03.b1.b2.b1_broken-low-after-rebound_1d: 2 ideas (2 explorations)
+133-03.b1.b2.g1_calm-broken-low-continuation_1d: 2 ideas (2 explorations)
 133-03.b1.b2_broken-tested-low-ten-days_1d: 1 ideas, 1 discoveries (2 explorations)
 133-03.b1.b3_calm-broken-tested-low_1d: no ideas: The theme's effect is not in the data. Touch count does not grade the break (F2), and the mirror reverses instead of continuing (F4). The patterns that do reach t ≈ 2 are either the falling-calm drift or rising-calm range strength the map already holds (F3, F5), or unstable across windows (F4). None stands out from about a hundred angles tested (forecast, touches, depth, regimes, prior returns, volatility, weekday, windows).
 133-03.b2.b1_calm-broken-low-more-coins_1d: no ideas: The one pattern that stands out (F5) is the calm-market distance-to-high fade the map already holds (035-01.b1, 070-01.b1.b1). The on-theme patterns are either not graded (F2, F3, F6), as an idea must be, or not distinguishable from chance across the roughly 60 groupings looked at: forecast terciles, trend by agitation, distance to the 90-day low and high, last-day move, 20-day return, weekday, and touch counts of low and high breaks by agitation (F6, F7).
@@ -12,3 +13,4 @@
 134-01_choppy-calm-slide-continues_1d: no ideas: I looked at about forty cuts (forecast depth, regimes, volatility level and its change, one-day shocks, weekday, year, window, coin, the book's active days). Nothing new stood out once the cases of one day were counted together and the number of angles was accounted for: the choppy calm slide does not continue in a graded way (F1, F2), the calm-market drag is unstable across years and coins (F3, F4), and the patterns that did reach t ≥ 2 are already on the regime map (F5, F6, F7).
 134-03_choppy-calm-orderly-slide-continues_1d: 1 ideas, 1 discoveries (2 explorations)
 135-01_choppy-calm-swing-widening-falls_1d: no ideas: Across the forecast, the swing ratio by regime, past 10- and 30-day moves by regime and by year, and the book's days, nothing stands out beyond chance in this small sample. The two patterns with a t near or above 2 (F5, F6) repeat strategies the map already holds in falling calm short and rising calm long, and the swing-widening theme itself shows no graded fall in choppy calm (F1, F2).
+135-02_choppy-calm-range-widening-falls_1d: 0 ideas, 1 discoveries (2 explorations)

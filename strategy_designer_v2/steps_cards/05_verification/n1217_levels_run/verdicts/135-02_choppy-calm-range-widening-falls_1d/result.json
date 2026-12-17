@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side excess 10-bar return on regime grid bars",
+    "value": -0.026068912899786665,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day pooled",
+      "value": -1.0605911651140387
+    },
+    "threshold": "confirm: > 0 with t >= 2 and slope check passing; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 10-bar return on |forecast| (t <= -1, negative)",
+    "value": 1.687212100298309,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (grid days) with forecast below 0": 89,
+    "cases (coin grid bars)": 167
+  },
+  "decided_by": "The weighted mean's t lies between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction -1.061 (below 1), 89 cases (30 needed).",
+  "reading": "Grid of bars 0,10,20,... per window with a full 10-bar return inside the window; regime read as regime_trend=='choppy' and regime_agitation=='calm'; drift is each coin's mean grid 10-bar return over all its windows; the weighted mean's t pools each day's weighted deviations (n/(n-1) correction); the slope check is a plain OLS of unflipped excess return on |forecast|; fewer than 30 grid days is 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1797,
+    "in_regime": 1797,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.061 (below 1), 89 cases (30 needed)",
+    "t_in_idea_direction": -1.0605911651140387,
+    "cases": 89
+  }
+}

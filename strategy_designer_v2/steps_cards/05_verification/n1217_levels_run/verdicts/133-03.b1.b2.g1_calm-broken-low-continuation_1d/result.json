@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 10-bar excess return per case (vs coin's mean 10-bar return)",
+    "value": 0.009447001785345901,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.375410304881241
+    },
+    "threshold": "confirm t >= 2 (and slope > 0), reject t <= -2, over at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short excess on |forecast|",
+    "value": 0.000984651776015324,
+    "passed": true
+  },
+  "counts": {
+    "cases": 824,
+    "independent cases (distinct days)": 527
+  },
+  "decided_by": "The t lies between -2 and 2, neither a confirm nor a reject.",
+  "reading": "Bets are rises of the short forecast of >= 2 points (from its lowest level since the last bet, 0 after flat) counted only on bars whose regime_agitation is calm, first bet per 10-bar grid cell of each window, cases without 10 bars left in the window dropped; 'independent cases' is the number of distinct days the cases fall on, and the t uses day-clustered errors.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 9480,
+    "in_regime": 9480,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.375 (not below 1), 527 cases (30 needed)",
+    "t_in_idea_direction": 1.375410304881241,
+    "cases": 527
+  }
+}

@@ -26,21 +26,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-03_choppy-calm-orderly-slide-continues | - | plan | no effect (+0.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-03.c1_choppy-calm-month-long-slide-continues; 7.g: 134-03.g2_choppy-calm-deep-slide-fifteen-days | 1.14 | 13.8 |
 | 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 133-03.b1.b2.b1.b1_broken-low-more-coins | plan | no effect (+0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.b1.b2.b1.b1.g1.c1_calm-break-after-sharp-drop, 133-03.b1.b2.b1.b1.g1.c2_calm-broken-low-20-days | 0.74 | 13.5 |
 | 135-01_choppy-calm-swing-widening-falls | - | plan | no effect (-2.63) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 135-01.c1_widening-slide-keeps-falling; 7.g: no ideas: Across the forecast, the swing ratio by regime, past 10- and 30-day moves by regime and by year, and the book's days, nothing stands out beyond chance in this small sample. The two patterns with a t near or above 2 (F5, F6) repeat strategies the map already holds in falling calm short and rising calm long, and the swing-widening theme itself shows no graded fall in choppy calm (F1, F2). | 1.02 | 13.2 |
+| 135-02_choppy-calm-range-widening-falls | - | plan | no effect (-1.06) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: no ideas: The theme's effect is not in the data. In choppy calm, widening ranges are followed by no fall beyond what the regime already shows, at 5, 10 or 20 days (F1, F6, F7). The effect is not graded (F2), it reverses on the full data (F3), and the explore-half fall comes from one coin and two windows (F4, F5).; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.32 | 14.5 |
+| 133-01.b1.b2.g1_broken-shelf-of-lows-continues | 133-01.b1.b2_tested-low-more-coins | missing-components | - | - | - | - | - | 0.08 | 0.3 |
+| 133-03.b1.b2.g1_calm-broken-low-continuation | 133-03.b1.b2_broken-tested-low-ten-days | plan | inconclusive (+1.38) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.b1.b2.g1.b1_calm-broken-lows-more-coins; 7.g: 133-03.b1.b2.g1.g1_calm-broken-low-depth-continuation, 133-03.b1.b2.g1.g2_rising-calm-broken-low-fall | 0.99 | 14.6 |
 
 ## Consumption
-22 ideas, 23.73 USD, 312.5 minutes in all.
+25 ideas, 26.12 USD, 341.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.64 | 12.0 |
-| step4_backtest | 0.00 | 243.7 |
-| step5_verdict | 4.65 | 17.1 |
-| step6_check | 0.00 | 0.7 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 6.37 | 15.7 |
+| step3_plan | 3.90 | 13.0 |
+| step4_backtest | 0.00 | 265.8 |
+| step5_verdict | 5.06 | 18.5 |
+| step6_check | 0.00 | 0.8 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 7.23 | 18.3 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 5.19 | 13.1 |
+| step7_7.c | 5.81 | 14.7 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 3.89 | 9.0 |
+| step7_7.b | 4.12 | 9.6 |
 | similarity_check | 0.00 | 0.1 |

@@ -7,6 +7,7 @@
 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade_1d: not profitable enough [Sharpe -0.1321; Sharpe minus holding's Sharpe -0.83; Calmar -0.06547]
 133-03.b1.b2.b1.b1_broken-low-more-coins_1d: not profitable enough [Sharpe -0.07023; Sharpe minus holding's Sharpe -1.17; Calmar -0.03434]
 133-03.b1.b2.b1_broken-low-after-rebound_1d: not profitable enough [Sharpe -0.08044; Sharpe minus holding's Sharpe -1.18; Calmar -0.03714]
+133-03.b1.b2.g1_calm-broken-low-continuation_1d: not profitable enough [Sharpe -0.112; Sharpe minus holding's Sharpe -0.8099; Calmar -0.137]
 133-03.b1.b2_broken-tested-low-ten-days_1d: not profitable enough [Sharpe -0.03945; Sharpe minus holding's Sharpe -0.9346; Calmar -0.06879]
 133-03.b1.b3_calm-broken-tested-low_1d: not profitable enough [Sharpe -0.1261; Sharpe minus holding's Sharpe -0.824; Calmar -0.07158]
 133-03.b1_broken-tested-low-more-coins_1d: not profitable enough [Sharpe -0.1473; Sharpe minus holding's Sharpe -1.042; Calmar -0.08162]
@@ -19,3 +20,4 @@
 134-01_choppy-calm-slide-continues_1d: not profitable enough [Sharpe -0.3463; Sharpe minus holding's Sharpe -0.9724; Calmar -0.2385]
 134-03_choppy-calm-orderly-slide-continues_1d: not profitable enough [Sharpe -0.1672; Sharpe minus holding's Sharpe -0.7933; Calmar -0.1392]
 135-01_choppy-calm-swing-widening-falls_1d: not profitable enough [Sharpe -0.6282; Sharpe minus holding's Sharpe -1.254; Calmar -0.326]
+135-02_choppy-calm-range-widening-falls_1d: not profitable enough [Sharpe -1.01; Sharpe minus holding's Sharpe -1.636; Calmar -0.4487]
