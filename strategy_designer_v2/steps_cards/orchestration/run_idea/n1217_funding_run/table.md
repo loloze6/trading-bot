@@ -9,21 +9,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03_sustained-high-funding-lags-market | - | untestable | - | - | - | - | - | 0.10 | 0.5 |
 | 133-04_sustained-low-funding-beats-market | - | untestable | - | - | - | - | - | 0.08 | 0.3 |
 | 133-05_dip-under-high-funding-cascades | - | plan | mismatch | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | - | 0.60 | 16.0 |
-| 133-06_rise-under-low-funding-squeezes | - | missing-components | - | - | - | - | - | 0.10 | 0.5 |
 | 133-07_high-funding-demand-persists | - | missing-components | - | - | - | - | - | 0.09 | 0.4 |
+| 133-06_rise-under-low-funding-squeezes | - | plan | no effect (-1.65) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-06.c1_deep-low-funding-rebounds, 133-06.c2_squeeze-rise-in-falling-markets, 133-06.c3_high-funding-rally-persists; 7.g: no ideas: Over about 60 groupings and slopes, funding's gap from its own past shows no graded effect in any regime or horizon (F1, F2, F5). The only borderline pattern, low recent swing preceding better 3-day moves (F4), has a strongest t of 2.65 in one of many cells and a weak overall slope, so it does not stand out from chance. It also sits in choppy/calm territory already held by the regime map. | 2.72 | 14.9 |
 
 ## Consumption
-7 ideas, 2.40 USD, 18.5 minutes in all.
+7 ideas, 5.01 USD, 33.0 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.97 | 3.5 |
-| step4_backtest | 0.00 | 13.5 |
-| step5_verdict | 0.43 | 1.4 |
-| step6_check | 0.00 | 0.0 |
+| step3_plan | 3.32 | 3.9 |
+| step4_backtest | 0.00 | 24.5 |
+| step5_verdict | 0.63 | 2.1 |
+| step6_check | 0.00 | 0.1 |
 | chart_files | 0.00 | 0.0 |
-| step7_7.g | 0.00 | 0.0 |
-| step7_7.c | 0.00 | 0.0 |
+| step7_7.g | 0.54 | 1.0 |
+| step7_7.c | 0.53 | 1.2 |
 | step7_7.e | 0.00 | 0.0 |
 | step7_7.a | 0.00 | 0.0 |
 | step7_7.b | 0.00 | 0.0 |
