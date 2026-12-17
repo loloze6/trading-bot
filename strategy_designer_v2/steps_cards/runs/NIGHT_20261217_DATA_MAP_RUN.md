@@ -561,5 +561,10 @@ average trade size (the designer's message of 02:30). The research runs on them 
 **The step back (what one change would a practitioner make next?):** count funding as a cost (improvement 2): it is
 the only item of the night that changes every result already held, and it needs no new data.
 
-**Final state** (branch `night20261217-data-map`): (filled at the end: the last commit, the final suites' counts.)
+**Final state** (branch `night20261217-data-map`, 07:40 UTC): code at `93fdec8ce4a`, pushed. The bot's suite: **1898
+passed, 0 failed** (session 3's head `3fa0a58`: 1866 passed). The cards' suite: 6 failed, 657 passed, 2 collection
+errors, **the same tests as on session 3's head `762984d5b46`** (improvement 7), none of this branch's. The container
+was paused from about 04:02 to 07:14 UTC (a test run died with it; rerun): the final message went at 07:40, not 07:00.
+Not done: the DVOL feed (Deribit, BTC's implied volatility, rank 7) was prepared outside the repository and not
+built; the funding cost's Binance daily path is not folded into the one rule.
 
