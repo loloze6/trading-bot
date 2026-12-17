@@ -11,4 +11,5 @@
 133-03.b2.b2_calm-broken-low-twenty-days_1d: no ideas: The theme's effect is not in the data: the touch count does not grade the move after a break (F1), the apparent fall is the coin's mean drift and the year's direction rather than the level (F2, F3, F4), and over all windows the effect is about zero (F5), so no amended or opposite idea on the theme has support.
 133-03.b2_calm-broken-low-runs-down_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03_broken-tested-low-runs-down_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+133-04.g1_calm-downtrend-low-break-continues_1d: 3 ideas (2 explorations)
 133-04_broken-tested-high-runs-up_1d: 2 ideas (2 explorations)

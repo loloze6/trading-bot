@@ -11,4 +11,5 @@
 133-03.b2.b2_calm-broken-low-twenty-days_1d: no effect (fit: adapted) [main: -0.00395182; t of the mean, same-day cases pooled -0.243134; cases 296, distinct days 219]
 133-03.b2_calm-broken-low-runs-down_1d: inconclusive (fit: adapted) [main: 0.0116781; t of the mean, same-day cases together 1.32281; cases 357, days 280]
 133-03_broken-tested-low-runs-down_1d: inconclusive (fit: adapted) [main: 0.00819647; t of the mean, cases on the same day pooled 1.95604; cases 780, cases on distinct days 568]
+133-04.g1_calm-downtrend-low-break-continues_1d: no effect (fit: exact) [main: 0.00287089; t of the mean, cases of one day summed 0.701008; cases 1187, cases on distinct days 742]
 133-04_broken-tested-high-runs-up_1d: no effect (fit: adapted) [main: 0.00456134; t of the mean, cases of a day summed 0.7799; cases 578, distinct days 463]

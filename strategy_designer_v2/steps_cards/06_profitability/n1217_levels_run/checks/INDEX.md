@@ -11,4 +11,5 @@
 133-03.b2.b2_calm-broken-low-twenty-days_1d: not profitable enough [Sharpe -0.5024; Sharpe minus holding's Sharpe -1.2; Calmar -0.2707]
 133-03.b2_calm-broken-low-runs-down_1d: not profitable enough [Sharpe -0.1044; Sharpe minus holding's Sharpe -0.8024; Calmar -0.06871]
 133-03_broken-tested-low-runs-down_1d: not profitable enough [Sharpe -0.2867; Sharpe minus holding's Sharpe -1.182; Calmar -0.09768]
+133-04.g1_calm-downtrend-low-break-continues_1d: not profitable enough [Sharpe -0.3887; Sharpe minus holding's Sharpe -0.4957; Calmar -0.2762]
 133-04_broken-tested-high-runs-up_1d: not profitable enough [Sharpe 0.6569; Sharpe minus holding's Sharpe -0.2382; Calmar 0.4158]

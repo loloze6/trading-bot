@@ -1,0 +1,74 @@
+## by regime, day-clustered
+                      n   days  mean%  t_day
+reg                                         
+choppy agitated   103.0   79.0  1.850  1.021
+choppy calm       177.0  121.0 -0.484 -0.514
+choppy unknown     66.0   56.0 -1.131 -0.515
+falling agitated  104.0   49.0  1.248  0.843
+falling calm      281.0  136.0 -1.387 -1.627
+falling unknown    57.0   45.0  0.243  0.127
+rising agitated   321.0  150.0  0.525  0.419
+rising calm       188.0  121.0  0.466  0.351
+rising unknown    130.0   99.0 -0.309 -0.202
+
+## below 90d low: by trend x touches
+                    n  days   mean%  t_day
+trend   tbin                              
+choppy  (0, 2]    2.0   2.0   2.862  0.827
+        (2, 4]    NaN   NaN     NaN    NaN
+        (4, 100]  1.0   1.0  18.783    NaN
+falling (0, 2]    6.0   2.0  -1.184 -0.117
+        (2, 4]    1.0   1.0   6.733    NaN
+        (4, 100]  1.0   1.0 -15.112    NaN
+
+## above 90d high: by trend x touches
+                    n  days   mean%  t_day
+trend   tbin                              
+choppy  (0, 2]    3.0   3.0  -1.521 -0.767
+        (2, 4]    NaN   NaN     NaN    NaN
+        (4, 100]  NaN   NaN     NaN    NaN
+falling (0, 2]    NaN   NaN     NaN    NaN
+        (2, 4]    1.0   1.0  12.887    NaN
+        (4, 100]  NaN   NaN     NaN    NaN
+rising  (0, 2]    8.0   8.0  10.314  0.951
+        (2, 4]    1.0   1.0  13.997    NaN
+        (4, 100]  3.0   2.0  32.347  1.412
+
+## FC by scaled 20d return tercile
+        n  days  mean%  t_day
+q                            
+0.0  79.0  41.0 -2.261 -1.303
+1.0  79.0  60.0 -2.550 -2.126
+2.0  80.0  47.0 -1.866 -1.552
+
+## FC by forecast group
+                   n  days  mean%  t_day
+fq                                      
+(-21.0, -5.0]  167.0  98.0 -1.187 -1.101
+(-5.0, -0.01]   93.0  71.0 -2.304 -2.115
+(-0.01, 0.01]   21.0  21.0  1.077  0.507
+
+## FC by window
+     count   mean
+win              
+w1       3   1.80
+w10     27  -0.61
+w11      3  11.61
+w12     73  -2.58
+w13     22   6.15
+w14     11   3.74
+w18     23   0.66
+w3      11  -0.22
+w4       1  21.59
+w7       1   1.16
+w8      53  -4.14
+w9      53  -4.12
+
+## FC by coin
+            n  days  mean%  t_day
+coin                             
+DOGEUSD  13.0  13.0 -0.228 -0.085
+ETHUSD   49.0  49.0 -2.974 -2.066
+LTCUSD   89.0  89.0 -1.811 -1.749
+XMRUSD   68.0  68.0 -1.040 -0.779
+XRPUSD   62.0  62.0 -0.150 -0.161

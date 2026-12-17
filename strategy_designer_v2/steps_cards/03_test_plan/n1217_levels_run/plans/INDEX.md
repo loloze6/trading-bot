@@ -4,6 +4,7 @@
 133-01.b2_tested-low-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 133-01_much-tested-low-gives-way_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-02_much-tested-high-gives-way_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
+133-03.b1.b2.b1_broken-low-after-rebound_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-03.b1.b2_broken-tested-low-ten-days_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-03.b1.b3_calm-broken-tested-low_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 133-03.b1_broken-tested-low-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]

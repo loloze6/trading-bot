@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed (short) unusual 5-bar move of the cases, day-clustered t",
+    "value": 0.0028708867053663808,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.7010075688816766
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check > 0; reject: mean < 0 with t <= -2; fewer than 30 cases on distinct days: not enough"
+  },
+  "supporting_check": {
+    "name": "upper minus lower half (median |forecast|) mean signed unusual move",
+    "value": 0.0018468855132007767,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1187,
+    "cases on distinct days": 742
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.701 (below 1), 742 cases (30 needed).",
+  "reading": "A case is the first bar in each non-overlapping 5-bar grid cell (from each window's first row) where the forecast falls at least 2 points on the short side from its least-short level since the last bet (from 0 after flat), its return runs from that bar's close to close 5 bars later inside the window (cases without 5 bars left are dropped), holding is the coin's mean 5-bar return on the grid of all its windows, the t uses the cases' deviations summed per UTC day with a K/(K-1) correction, the count is the number of distinct days, and the supporting split puts cases with |forecast| strictly above the median in the upper half.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 6712,
+    "in_regime": 6712,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.701 (below 1), 742 cases (30 needed)",
+    "t_in_idea_direction": 0.7010075688816766,
+    "cases": 742
+  }
+}
