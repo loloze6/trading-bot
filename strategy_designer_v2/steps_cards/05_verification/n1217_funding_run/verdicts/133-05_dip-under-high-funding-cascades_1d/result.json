@@ -1,0 +1,21 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.757505360972123,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "mean 3-day excess return of short cases over the coin's normal drift, signed short",
+    "value": null,
+    "statistic": null,
+    "threshold": "t >= 2 (with supporting check) confirms; t <= -2 rejects"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": null,
+    "distinct days": null,
+    "active bars": 5596
+  },
+  "decided_by": "Fewer than 90 percent of the bars with a nonzero forecast are short bars where the coin fell over the last day and funding sat above its 90-day mean (agreement 0.7575).",
+  "reading": "Cases are short bets (forecast rise on the short side of at least 2 points), the first per 3-bar grid cell of each window, with a full 3-bar forward return in the window; drift is the coin's mean non-overlapping 3-bar return over all its windows; t clusters deviations by signal day with a D/(D-1) factor; the check compares cases strictly above vs strictly below the median |forecast|; the first bar of a window (no prior close) is not counted as in the situation; minimum counts not reached give not observable."
+}

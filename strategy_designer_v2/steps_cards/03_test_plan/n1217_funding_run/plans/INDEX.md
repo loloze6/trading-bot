@@ -3,3 +3,5 @@
 133-03_sustained-high-funding-lags-market_1d: untestable: On daily bars the funding feed gives only the last hourly rate of each day, so no config can read [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-04_sustained-low-funding-beats-market_1d: untestable: The outcome is the coin's return against the 25-coin market, and a config holds one coin. Its position gains on [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-05_dip-under-high-funding-cascades_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-06_rise-under-low-funding-squeezes_1d: missing-components: The funding feed is in the coin's own data, and the config could hold the idea: a rule that the [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-07_high-funding-demand-persists_1d: missing-components: The funding feed is in the coin's own data, and a graded day-minus-90-day gap fits the config. But on daily [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
