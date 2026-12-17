@@ -555,3 +555,52 @@ catalogue): 123 passed, the 3 pre-existing failures only.
 | `common/idea_definition.md` | l. 8-9 | the one-coin rule → `{{DATA_RULE}}` | the same; step 7 gets it through `with_common` too |
 | `reasoning/information/helper/catalogue.py` | `other_assets` | "macro and other markets" read from the derived provided set, not from finding a sentence in two files | the sentence it looked for is now rendered |
 | `common/test_data_text.py` | new | 4 tests | |
+
+### "Compared with" by rule, and the census unchanged
+`common/idea_category.py` (stage 5): question 3 is "other assets at the same time" when a component's classing row
+gives the information "macro and other markets" (the rule written in `idea_category.md`: "when a component reads
+another asset"), never per idea. **Proof:** the 1,474 ideas of the census (`topics/57_review/b21/ideas.csv`), each
+classed by `class_idea` with the base commit's code and classing and with this branch's: **0 differences** (every
+field). The trial's ideas are classed "other assets at the same time" (their components read the market).
+
+## Found elsewhere, for the operator (not patched)
+- `bars.csv` and `portfolio_states.csv`: `balances.USDT.free` and `postRebalance_balances.USDT.free` hold the run's
+  final cash balance on every row (measured on the base commit too: one value over the 2,952 rows of a v8 run).
+- The cards' tests failing before and after this branch, the same 6 (`--ignore=runs`): `common/test_pinned.py::
+  test_every_helper_makes_the_check_first_in_its_main_block`, `common/test_portfolio_book.py::
+  test_reproduces_the_reference_daily_return`, `::test_reproduces_the_files_worst_fall_at_the_factors`,
+  `reasoning/judge/helper/test_judge.py::test_the_frame_sizes_today_as_the_live_file`,
+  `reasoning/replay/helper/test_part_sizing.py::test_today_reproduced_and_the_filter_neutral`,
+  `::test_the_book_at_today_s_factors_is_today_s_book`.
+- The cards' test command stopping at collection on `runs/reasoning_e2e/*_test.py`: fixed by the designer on the
+  working branch (renamed); not touched here.
+
+### Live: a market coin with no candle, and the extra calls (the designer's asks)
+- **A market coin with no candle at a bar** (a late feed, a delisting): live builds the market from the candles it
+  fetched, the backtest from the files; `test_a_market_coin_without_candles_gives_live_the_backtest_s_value_for_a_missing_coin`:
+  DOGE without its candle on 2023-03-10 and from 2023-03-20 on: live's rows equal the backtest's with the same bars
+  missing, every value; those days the market counts one coin fewer.
+- **The extra calls:** for v8's 12 coins (all in the market) 13 more requests an hour, 25 in all plus at most one
+  retry each, made one after the other before the orders. Kraken Futures' limit for these public candle requests:
+  **I do not know it; not measured** (the live card already lists "25 requests an hour, far below them: to measure").
+  Cost per cycle: about 13 more sequential calls (each a fraction of a second when answered; a retry waits 5 s).
+
+## The second trial: an hourly idea in the new data use (`market_trial3_run`, 02:07 to 03:15 UTC)
+Purpose (written before): see the hourly path and `--data-use 2` (the research run's form) accept a market idea end
+to end. The idea (by hand): *"When a coin's average place among the market's coins over the last 24 hours is near the
+top, it keeps doing better than the market over the next 6 hours."* (`bar: 1h`; a first attempt without the bar line
+defaulted to 1d and was refused by step 3 as a 6-hour horizon on daily bars: my error; its files removed.)
+| Step | What happened | USD |
+|---|---|---|
+| 3 | plan (fit exact): `CoinRankAmongCoinsComponent` period 24 in the regime rule (trending when ≥ 0.3 or ≤ −0.3) and as the forecast, `CoinAgainstMarketComponent` period 6 at weight 0; category: other assets at the same time, within a day | 0.21 |
+| 4 | 12 research coins (data use 2: LTC, ETH, XMR, INJ, FIL, DOGE, ATOM, LDO, BTC, XRP, AAVE, TRX; no final coin), 32 windows; 35 minutes (beside the suites; a first run stopped by this session's 30-minute background limit and restarted) | 0 |
+| 5 | **not observable: 1 case** | 0.20 |
+| 6 | not profitable enough (Sharpe −0.28) | 0 |
+| 7 | 7.a and 7.g ran (7.b to 7.e: entry conditions not met) | 1.29 |
+**Reading:** the layer delivered its columns (`coin_rank` on 99.95 % of 762,246 hourly bars, `market_return` on all).
+The plan's regime threshold (±0.3 on the 24-hour average rank) was beyond the measure's real spread (98 % of values
+between −0.125 and +0.139): the regime was on for 3 bars. **Fixed where the fault is:** the catalogue rows of the three
+components gave only their theoretical range; they now give the measured spread on daily and hourly bars (from the two
+trials' records and 8 coins 2018-2025), so step 3 can set a threshold the measure reaches. Not fixed: step 3's choice
+itself (its card's rules are not this session's). Total of both trials: 4.11 USD (plus step 1's two evidence calls,
+1.10 USD).
