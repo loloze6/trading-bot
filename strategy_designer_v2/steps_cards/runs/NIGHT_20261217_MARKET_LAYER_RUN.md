@@ -555,3 +555,22 @@ catalogue): 123 passed, the 3 pre-existing failures only.
 | `common/idea_definition.md` | l. 8-9 | the one-coin rule → `{{DATA_RULE}}` | the same; step 7 gets it through `with_common` too |
 | `reasoning/information/helper/catalogue.py` | `other_assets` | "macro and other markets" read from the derived provided set, not from finding a sentence in two files | the sentence it looked for is now rendered |
 | `common/test_data_text.py` | new | 4 tests | |
+
+### "Compared with" by rule, and the census unchanged
+`common/idea_category.py` (stage 5): question 3 is "other assets at the same time" when a component's classing row
+gives the information "macro and other markets" (the rule written in `idea_category.md`: "when a component reads
+another asset"), never per idea. **Proof:** the 1,474 ideas of the census (`topics/57_review/b21/ideas.csv`), each
+classed by `class_idea` with the base commit's code and classing and with this branch's: **0 differences** (every
+field). The trial's ideas are classed "other assets at the same time" (their components read the market).
+
+## Found elsewhere, for the operator (not patched)
+- `bars.csv` and `portfolio_states.csv`: `balances.USDT.free` and `postRebalance_balances.USDT.free` hold the run's
+  final cash balance on every row (measured on the base commit too: one value over the 2,952 rows of a v8 run).
+- The cards' tests failing before and after this branch, the same 6 (`--ignore=runs`): `common/test_pinned.py::
+  test_every_helper_makes_the_check_first_in_its_main_block`, `common/test_portfolio_book.py::
+  test_reproduces_the_reference_daily_return`, `::test_reproduces_the_files_worst_fall_at_the_factors`,
+  `reasoning/judge/helper/test_judge.py::test_the_frame_sizes_today_as_the_live_file`,
+  `reasoning/replay/helper/test_part_sizing.py::test_today_reproduced_and_the_filter_neutral`,
+  `::test_the_book_at_today_s_factors_is_today_s_book`.
+- The cards' test command stopping at collection on `runs/reasoning_e2e/*_test.py`: fixed by the designer on the
+  working branch (renamed); not touched here.
