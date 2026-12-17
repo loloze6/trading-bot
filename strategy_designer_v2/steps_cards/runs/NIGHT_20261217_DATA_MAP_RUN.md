@@ -335,6 +335,36 @@ daily bars, `extend_kraken_daily.py`; hourly needs the same), (2) months: each m
 Kraken's own history, and (3) the operator's bulk Kraken export (from 2022-03-22, on the Windows machine) would give
 Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-proxy coins.
 
+## Steps 1 and 2 read what is provided (session 3's rule merged, 03:15 to 03:35)
+Session 3's commit `762984d5b46` (the prompts' data sentence derived from `data_available.md`) merged; one conflict
+(`target_box.py`: session 3's version kept, with `workflow_venue` and `feed_files`, which the information catalogue
+reads). Two changes here:
+- **A defect fixed in the rule:** `feed_columns` read every feed under the coin's name, so the market-wide feeds (Fear
+  and Greed, S&P 500, VIX, stored under their own names) counted as holding no value. It now reads them as the engine
+  does (`DataManager`: under their own name when the coin's is empty). Before: `fear_greed`, `sp500`, `vix` False;
+  after: True.
+- **The rows** (`data_available.md`, "What a strategy can read, per information") say what tonight's feeds give: the
+  number of trades (volume), the perpetual's daily taker buying and selling (trades and the order book), funding, open
+  interest and liquidations (derivatives), Fear and Greed (sentiment), the S&P 500 and VIX (macro). The Binance spot
+  flow (`taker_buy_volume`, `taker_total_volume`) is classed **"none: fetched, not yet usable"**: no known live source
+  and another market's flow; it never renders as provided.
+
+Provided now (`available_information()`): price, volume, trades and the order book, derivatives, sentiment and news,
+macro and other markets, calendar. **The rendered sentence** (steps 1 and 2, `{{DATA_PROVIDED}}`):
+> At each bar's close, a strategy on a coin reads only this: price: each bar's open, high, low and close of the coin
+> it trades; volume: each bar's traded volume of the coin, and the number of trades in the bar (so the average size of
+> a trade); trades and the order book: the coin's perpetual future on the venue, each day: the volume takers bought and
+> the volume they sold (daily bars); derivatives: the coin's perpetual future on the venue: its funding rate each hour,
+> the contracts open at each day's end, the volume liquidated each day; sentiment and news: the market's mood: the Fear
+> and Greed index, one value a day, read the day after; macro and other markets: [the market's move and the coin's
+> place]; the S&P 500 and the VIX at each day's close, read the next trading day; calendar: [...]. ... A strategy
+> cannot read, so a theory cannot rest on: what the coin's own blockchain records; who traded (no trade one by one, no
+> trader's identity); the order book; buying against selling within a day; the futures' premium over spot (basis);
+> options; the news; another single coin's own bars.
+
+Themes: `runs/night_20261217/themes/tradesize.theme.txt` (new); `flow.theme.txt` now names the venue perpetual's
+flow (the Binance one is not provided). The runs are the designer's (commands sent at 03:35).
+
 ## Funding as a cost (improvement 2; 02:55 to 03:20)
 **Why:** the step back of the night (the reading, below): the live file would pay about 2.25 points a year of funding
 that no backtest counts. **Asked** of the designer at 02:55; built meanwhile in a separate tree, **off by default**.

@@ -14,6 +14,25 @@ The coins with data in each fold (the same on daily and hourly bars):
 - Folds A and D only: AVAX, SOL, INJ, NEAR (NEAR in fold A: its last window only).
 - Fold D only: SUI, TAO, ONDO.
 
+## What a strategy can read, per information (2026-12-17; rendered into steps 1 and 2)
+**The steps' picture of the data is derived, never written in a prompt:** for each piece of information the table
+below says, in plain words, what a strategy can read and what still cannot be tested. Code (`target_box.py`,
+`data_text`) renders the rows of the information **provided** (next section: what a strategy is handed) into the
+data block of steps 1 and 2 (`{{DATA_PROVIDED}}`) and the rule of `idea_definition.md` (`{{DATA_RULE}}`): a provided
+row gives what a strategy reads; a row not provided gives what it cannot read; every row's last column gives what
+cannot be tested even when it is provided. Information that becomes provided (a new column handed, a new feed)
+reaches the steps with no other edit; a branch adds its row here.
+| Information | What a strategy can read, in plain words | What cannot be tested |
+|---|---|---|
+| price | each bar's open, high, low and close of the coin it trades | |
+| volume | each bar's traded volume of the coin, and the number of trades in the bar (so the average size of a trade) | who traded (no trade one by one, no trader's identity) |
+| trades and the order book | the coin's perpetual future on the venue, each day: the volume takers bought and the volume they sold (daily bars) | the order book; buying against selling within a day |
+| derivatives | the coin's perpetual future on the venue: its funding rate each hour, the contracts open at each day's end, the volume liquidated each day | the futures' premium over spot (basis); options |
+| on-chain | what the coin's own blockchain records | |
+| sentiment and news | the market's mood: the Fear and Greed index, one value a day, read the day after | the news |
+| macro and other markets | the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; the S&P 500 and the VIX at each day's close, read the next trading day | another single coin's own bars (one coin leading another, a spread between two coins) |
+| calendar | the time of each bar: its hour, weekday and date | |
+
 ## The information the data provides (2026-12-04; topic 61, the designer's amendment)
 **The information the workflow's data provides is the set of `idea_category.md` question 1 values that the bar files
 the backtest reads hold.** Derived by code from the files themselves, never a hand list (`target_box.py`,
@@ -52,8 +71,8 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | market_coins | macro and other markets | how many coins the market counts at the bar |
 | coin_rank | macro and other markets | the coin's place among the other coins over the bar |
 | funding_rate | derivatives | the perpetual's funding rate per hour, a feed read from `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` on the Kraken venue (2026-12-17) |
-| taker_buy_volume | trades and the order book | the volume bought by takers (the aggressor side) per day on the coin's Binance spot pair, a feed read from `local_data/binance_<PAIR>_taker_1d.csv` (2026-12-17; daily bars only) |
-| taker_total_volume | volume | the whole volume per day on the same pair, the same feed's second column |
+| taker_buy_volume | none: fetched, not yet usable | readable by a backtest, not counted as provided (the data map's checklist, 2026-12-17): no known live source (Binance's API refuses this machine) and another market's flow (Binance spot: median correlation 0.10 with the venue's own). The volume bought by takers (the aggressor side) per day on the coin's Binance spot pair, a feed read from `local_data/binance_<PAIR>_taker_1d.csv` (2026-12-17; daily bars only) |
+| taker_total_volume | none: fetched, not yet usable | the whole volume per day on the same pair, the same feed's second column (as `taker_buy_volume`) |
 | perp_buy_volume | trades and the order book | the takers' buying volume per day on the coin's Kraken Futures perpetual, a feed read from `local_data/krakenfutures_<SYMBOL>_analytics_1d.csv` (2026-12-17; daily bars only) |
 | perp_sell_volume | trades and the order book | the takers' selling volume per day on the same perpetual, the same feed's file |
 | liquidation_volume | derivatives | the volume of positions closed by force per day on the same perpetual |
@@ -75,4 +94,9 @@ derivatives, macro and other markets, calendar**; unclassed: none. With the take
 night): **price, volume, trades and the order book, derivatives, macro and other markets, calendar**; with the Fear and
 Greed file (the same night): **price, volume, trades and the order book, derivatives, sentiment and news, macro and
 other markets, calendar**.
+Measured 2026-12-17 03:30 on branch `night20261217-data-map` (session 3's rule `762984d5b46` merged; `feed_columns`
+reads a market-wide feed under its own name, as the engine does): **Provided: price, volume, trades and the order
+book, derivatives, sentiment and news, macro and other markets, calendar**; unclassed: none. Information "none:
+fetched, not yet usable" is a feed a backtest can read that fails the data map's checklist (a map row, a no-leak note,
+a rerun proof, a live need): it is never rendered as provided.
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.

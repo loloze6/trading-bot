@@ -25,10 +25,6 @@ DATA = BOT / "local_data"
 QUOTES = ("USDT", "USD")                         # the quotes a symbol ends with, the longer first
 FEEDS = {"funding": "funding_rate", "fear_greed": "fear_greed"}   # a name part -> the engine's feed (feed_registry.py)
 CHOOSE = ("2016-01-01", "2021-12-31")            # data_use.md, section 2: the choose (explore) part
-OTHER_ASSETS_LINES = [                            # (file, text): the lines that say a strategy reads one coin only
-    (BOT / "core" / "launcher.py", "Wire and run a single-symbol backtest"),
-    (STEPS / "common" / "idea_definition.md", "is about one coin at a time"),
-]
 OTHER = "macro and other markets"
 
 
@@ -72,17 +68,16 @@ def workflow_venue():
     return target_box.workflow_venue()
 
 
-def other_assets():
-    """Whether a strategy can read other assets at the same time: no while both lines say one coin; else unknown."""
-    lines = []
-    for path, text in OTHER_ASSETS_LINES:
-        n = next((i for i, l in enumerate(path.read_text().splitlines(), 1) if text in l), None) if path.exists() else None
-        lines.append({"file": str(path.relative_to(REPO)), "line": n, "text": text})
-    found = all(x["line"] for x in lines)
-    return {"kind": OTHER, "coin": "all", "available": "no" if found else "unknown",
-            "read_by_the_workflow": "no" if found else "unknown", "lines": lines,
-            "why": "the engine runs one symbol per backtest and an idea is about one coin" if found
-                   else "a line that said one coin only is gone: read the engine again"}
+def other_assets(data=DATA):
+    """Whether a strategy can read other assets at the same time: derived as the steps derive it (2026-12-17):
+    "macro and other markets" among the information provided, what a strategy is handed
+    (common/target_box.py, available_information; common/data_available.md)."""
+    import target_box
+    yes = OTHER in target_box.available_information(data)[0]
+    return {"kind": OTHER, "coin": "all", "available": "yes" if yes else "no",
+            "read_by_the_workflow": "yes" if yes else "no", "lines": [],
+            "why": ("the market's columns are handed to a strategy (trading-bot/data/market.py)" if yes else
+                    "no strategy is handed another asset's bars or the market's columns")}
 
 
 def name_parts(path):
@@ -169,7 +164,7 @@ def build(data=DATA):
             "counts": {"files": len(files), "coins": len([c for c in coins if c != "all"]),
                        "files_per_kind": {k: sum(k in f["kinds"] for f in files) for k in IC.INFORMATION},
                        "not_data": len(not_data)},
-            "rows": rows, "other_assets": other_assets(), "components": comps, "live": live,
+            "rows": rows, "other_assets": other_assets(data), "components": comps, "live": live,
             "files": files, "not_data": not_data}
 
 

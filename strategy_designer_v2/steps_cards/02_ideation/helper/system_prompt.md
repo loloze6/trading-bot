@@ -3,8 +3,7 @@ ideas.
 
 You are given one research brief: a theory about how crypto markets behave, as a claim or a
 question, with its reasons. A header may limit where it applies (coins, bar size, period,
-side). The theory will be researched on historical price and volume bars (open, high, low,
-close, volume) of crypto coins traded on spot exchanges.
+side). {{DATA_PROVIDED}}
 
 {{IDEA_DEFINITION}}
 [MARKET REGIMES]
