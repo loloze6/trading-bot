@@ -1187,3 +1187,34 @@ one scale; means over the 24 steps: paying_k 81, A2_k 57, of which 53 of paying_
 lookahead; three of four splits), the Sharpe higher in nearly all, the windows evidence from luck 1 % to 42 %. It is a
 rule with a reason that does at least as well and usually better; it is not a large, certain gain. And a larger
 correction comes out of the night for every portfolio figure: the admission's lookahead.
+
+## Iteration 29 (03:17 UTC): C2's parts in the honest frame (step 6 read only on the past)
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 28 gave the honest frame: the 197 books, step 6 at step k on the research records cut at the
+step's date. C2's two parts were decomposed (iteration 26) in the frame with the lookahead; the answer may differ here.
+Words: *which strategies* (how much of step 6), *which one per bet*.
+**Hypotheses.** H29a: in the honest frame too, the A2 part (admitting the Calmar-only failures) adds to the largest
+set (C2 above "paying_k + largest set"). H29b: dropping step 6 altogether (every step-5-real book not shown to lose in
+a box) is below C2 (step 6's other checks carry: an edge above holding and stable across windows). H29c: the pool
+alone (A2_k added, brief order) is not above today's.
+**Variants (fixed before):** A today's (paying_k, brief) | B C2 (paying_k + A2_k, largest set) | C paying_k, largest
+set | D no step 6, largest set | E paying_k + A2_k, brief order. Walk-forward, one scale; windows won against A.
+**Expected outcomes:** O29a H29a-c hold: C2 confirmed part by part in the honest frame; O29b C equals B: in the honest
+frame the largest set alone carries, the Calmar change is not needed (a simpler proposal); O29c D at or above B: step
+6 is not needed for admission at all (a larger question for the operator).
+**Numbers** (`iter29_honest_parts.py`, `iter29_output.txt`; 197 books; walk-forward, one scale):
+| Variant (honest frame) | held | 9-32 | Sharpe | won vs A (luck) | 9-18 | 19-32 |
+|---|---|---|---|---|---|---|
+| A today's (paying_k, brief order) | 19.2 | +41.4 % | 1.56 | | +103.2 % | +22.6 % |
+| **B C2 (paying_k + A2_k, largest set)** | 26.4 | **+48.4 %** | **1.85** | **15 of 24 (15 %)** | +140.4 % (8 of 10) | +29.2 % (10 of 14) |
+| C paying_k, largest set | 20.7 | +30.7 % | 1.58 | 5 of 24 | +115.5 % (6 of 10) | +15.3 % (4 of 14) |
+| E paying_k + A2_k, brief order | 23.4 | +42.4 % | 1.70 | 13 of 24 | +115.8 % (8 of 10) | +21.0 % (6 of 14) |
+| D "no step 6", largest set | 33.2 | +65.7 % | 1.76 | 19 of 24 | +138.3 % | +32.0 % |
+**A defect of variant D, found on reading:** the universe holds only books with a common record, and those are, by
+how they were made, the register's paying books and A2's (step 6 passed on the whole record but for the Calmar). So
+"no step 6 at step k" on this universe **is** C2 with the register's kinds (the same +65.7 % as iteration 28): it
+carries the whole-record lookahead and says nothing about dropping step 6. An honest "no step 6" needs common records
+for every step-5-real book (engine time): untested.
+**Reading: O29a.** In the honest frame C2 is the best of the honest variants, and part by part: the largest set needs
+the A2 part (on paying_k alone it is far below today's: -10.7 points), and the A2 part needs the largest set (with
+brief order +1.0 point). **The two parts are inseparable, as in iteration 26, now without the lookahead.**
