@@ -420,6 +420,30 @@ from the host.
 **Not done:** the earlier path (Binance's 8-hour files, daily bars) is kept as it was rather than folded into this one
 rule (its 5 test files assert its daily-only guard); folding it is a small later change.
 
+## The venue's 2020-2021 perpetual history, and the venue's own flow (03:25 to 03:55)
+**Why:** the need is judged on years not used to choose; the venue's flow, liquidations and open interest start in
+2022-03 (check half only). Kraken Futures' older inverse perpetuals (`PI_<COIN>USD`) hold them from 2020-02-26 on BTC,
+ETH, LTC, XRP and BCH: the only venue history in the choose years.
+**Measured before any splice** (`inverse_overlap.py`, the funding stand-in's rule: poor below 0.3 correlation or 60 %
+same sign), against the current contracts on the days both exist: daily buy share correlation 0.07 to 0.11, same sign
+56 to 59 %; liquidation share 0.02 to 0.17; open interest change -0.01 to 0.10: **poor on every coin and measure**. By
+year, already in 2022 when the inverse was still large (BTC: 40 M USD a day; 256 M in 2021, 2 M in 2025): buy share
+0.06 on BTC, 0.06 on ETH: not a thin-market effect. **Not spliced** (map card, "The venue's older inverse contracts").
+A finding for the research: a day's aggressor share belongs to its contract (two contracts of one venue agree at about
+0.1, Binance spot and the venue at 0.10): a flow finding on one market does not carry to another.
+
+**The venue's own flow made readable:** the flow theme now names the venue perpetual's flow, and no component read
+it. `PerpBuyShareComponent` (the buyers' share of the perpetual's taker volume over `period` days, minus one half; the
+same measure as `TakerBuyShareComponent`, on the live bot's own market), by the components step's standards: catalogue
+row (196 classes), classing row, build record, INDEX line, spec; standard checks passed (172 of 172 in
+`test_built_components.py`); real data on 41 coins as LiquidationShareComponent (gaps only on days the perpetual had no
+volume); on 5 coins at the default: median -0.02, 5th to 95th percentile -0.35 to +0.32. A strategy reading it runs
+(`reads_perp_flow_1d.json`, BTC and ETH, 2023-01 and 2024-05: 79, 65, 82, 69 trades, the perpetual's feeds registered).
+The Binance row of the catalogue now says its feed is not provided and names this class.
+**Proof of the branch as it stands** (03:55, `proof.json`): against session 3's head `762984d5b46` (without this
+branch), the same 4 v8 strategies x 2 windows give the same files (the only key apart: `feeds.dropped`, the change
+itself); the funding-reading config was refused there (`FeedRequirementError`: the venue dropped the feed) and runs here.
+
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
   45 s; fetched with curl instead, in parallel); the capture tool's first run used a 366-day window and missed 6 days of

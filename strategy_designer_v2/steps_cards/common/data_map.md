@@ -57,7 +57,7 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | derivatives | Basis on Binance (premium index bars) | Binance archive | 24: 2020-01 / 2020-07 / 2022-09, hourly bars | not from here | yes | none | usable after a build; a stand-in |
 | derivatives | **Open interest**: the number of contracts open → crowding, leverage build-up before a squeeze | Kraken Futures analytics `open-interest` | 24: 2023-03 / 2023-03 / 2023-05, hourly, 0 holes | yes, hourly | yes: closed buckets unchanged (checked) | none | **usable now (2026-12-17, series 3)**, daily: feed `open_interest`, component `OpenInterestChangeComponent`; history from 2023-03 (all in the check half) |
 | derivatives | Open interest, long/short account ratios, taker buy/sell ratio, every 5 minutes | Binance archive `metrics` | 24: 2020-09 (BTC) / 2021-12 / 2022-09, daily files, 3 missing days | not from here | yes | none | usable after a build; mostly from 2021-12 |
-| derivatives | **Liquidations**: positions closed by force → forced flow, reversal after a cascade | Kraken Futures analytics `liquidation-volume` | 24: **2020-02 (BTC, ETH, LTC, XRP, BCH: the old inverse contracts)** / 2022-03 / 2023-05, hourly, 0 holes | yes, hourly | yes: closed buckets unchanged (checked) | none | **usable now (2026-12-17, series 3)**, daily, the linear perpetual from 2022-03: feed `liquidation_volume`, component `LiquidationShareComponent`; the 2020-2022 history of the 5 inverse contracts not used (other units) |
+| derivatives | **Liquidations**: positions closed by force → forced flow, reversal after a cascade | Kraken Futures analytics `liquidation-volume` | 24: **2020-02 (BTC, ETH, LTC, XRP, BCH: the old inverse contracts)** / 2022-03 / 2023-05, hourly, 0 holes | yes, hourly | yes: closed buckets unchanged (checked) | none | **usable now (2026-12-17, series 3)**, daily, the linear perpetual from 2022-03: feed `liquidation_volume`, component `LiquidationShareComponent`; the 2020-2022 history of the 5 inverse contracts not used: measured a poor stand-in (below) |
 | derivatives | Long and short accounts; the top 20 % of traders' positioning | Kraken Futures analytics `long-short-info`, `top-traders` | 24: from 2023-05-31; top traders from 2024-01-09 | yes, hourly | yes | none | history short |
 | derivatives | **Implied volatility** (DVOL): the options market's expected size of moves → volatility ideas | Deribit (no key) | BTC, ETH from 2021-03-24; SOL 2022-05 to 2022-11 only; none for the others | yes, each minute | yes | none | usable after a build, BTC and ETH only; a market reading for the others |
 | **trades and the order book** | **Buying against selling volume** (aggressor side): who crosses the spread → flow and liquidity | Kraken Futures analytics `cvd` (buy volume, sell volume) | 24: 2020-02 (5 coins) / 2022-03 / 2023-05, hourly, 0 holes | yes, hourly | yes: closed buckets unchanged; **but** its `cvd` field is a running total from the query's start (not a history): use buy and sell volume | none | **usable now (2026-12-17, series 3)**, daily: feeds `perp_buy_volume`, `perp_sell_volume` (no component yet: the share is `TakerBuyShareComponent`'s measure on another source) |
@@ -86,9 +86,9 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | Series | Feed (column a strategy reads) | Coins, history | Bars | Component | Live |
 |---|---|---|---|---|---|
 | Funding rate (derivatives) | `funding_rate`, a rate per hour | 48; Kraken's own from 2025-12-10, Binance's before (BTC 2020-01, most coins 2020) | any | `FundingRateComponent` (`period`: mean over a window) | not yet: the live bot reads no feed (`live/portfolio.py`); the venue's ticker gives it hourly, at once |
-| Buying against selling volume (trades and the order book) | `taker_buy_volume`, `taker_total_volume` | 47; Binance spot, BTC, ETH 2017-08, most 2019-2020 | daily only | `TakerBuyShareComponent` | not yet; Binance's API from the live host: unknown. **Binance spot's flow, not the venue's**: against the Kraken perpetual's own buy share (2022 on, 41 coins) median daily correlation 0.10, same lean 57 % (BTC 0.27) (`taker_overlap.py`) |
+| Buying against selling volume (trades and the order book) | `taker_buy_volume`, `taker_total_volume` | 47; Binance spot, BTC, ETH 2017-08, most 2019-2020 | daily only | `TakerBuyShareComponent` | **fetched, not yet usable** (not counted as provided, `data_available.md`): Binance's API from the live host unknown, and **Binance spot's flow, not the venue's**: against the Kraken perpetual's own buy share (2022 on, 41 coins) median daily correlation 0.10, same lean 57 % (BTC 0.27) (`taker_overlap.py`) |
 | Fear and Greed (sentiment and news) | `fear_greed`, the prior day's value | one market series, 2018-02-01 | any | `FearGreedComponent` | not yet: the live bot reads no feed |
-| Liquidations, open interest, takers' volume on the venue's perpetual (derivatives; trades) | `liquidation_volume`, `open_interest`, `perp_buy_volume`, `perp_sell_volume` | 48; from 2022-03-23 (first coins) to 2023-05; open interest from 2023-03-07 | daily only | `LiquidationShareComponent`, `OpenInterestChangeComponent` | not yet; the same API gives closed hourly buckets at once |
+| Liquidations, open interest, takers' volume on the venue's perpetual (derivatives; trades) | `liquidation_volume`, `open_interest`, `perp_buy_volume`, `perp_sell_volume` | 48; from 2022-03-23 (first coins) to 2023-05; open interest from 2023-03-07 | daily only | `LiquidationShareComponent`, `OpenInterestChangeComponent`, `PerpBuyShareComponent` (the venue's own buying against selling, 03:50) | not yet; the same API gives closed hourly buckets at once |
 | US equities and their fear (macro and other markets) | `sp500`, `vix`, each close stamped when FRED publishes it (23:00 UTC of the next trading day) | one market series each; S&P 500 from 2016-12-19 (FRED keeps 10 years), VIX from 2016 as fetched | any | `EquityMarketMoveComponent`, `VixLevelComponent` | not yet: the live bot reads no feed; FRED, one day late |
 | The trade count and the average trade size (volume) | `trade_count` (a feed on the run's bar) | every coin but APT, from each pair's start (BTC 2013) | any | `AverageTradeSizeComponent` | not yet; Kraken spot's OHLC gives the count |
 A backtest reads these files only, inside their coverage (`trading-bot/local_data/README.md`, 3.3b to 3.3e); a window
@@ -126,6 +126,22 @@ than 60 % (the rule set before computing):
 | XMR | 1062 | 1.705 | 1.609 | 76 % | 0.544 | 0.707 | good |
 | XRP | 1062 | 0.071 | 0.044 | 69 % | 0.585 | 0.671 | good |
 | ZEC | 1062 | -0.179 | -0.113 | 65 % | 0.51 | 0.606 | good |
+
+### The venue's older inverse contracts against the current ones (measured 2026-12-17, 03:30)
+Kraken Futures' inverse perpetuals (`PI_<COIN>USD`) hold the venue's flow, liquidations and open interest from
+2020-02-26 on BTC, ETH, LTC, XRP and BCH: the only venue history in the choose years. Against the current linear
+perpetuals (`PF_`, the live bot's market) on the days both exist (2022-03 on), the funding stand-in's rule (poor below a
+0.3 correlation or 60 % same sign; `runs/night_20261217/data_map/inverse_overlap.py`):
+| Coin | Days | Buy share: correlation | Same sign | Liquidation share | Open interest change | Buy share in 2022 (the inverse's size then) | Stand-in |
+|---|---|---|---|---|---|---|---|
+| BTC | 1683 | 0.113 | 59 % | 0.166 | 0.097 | 0.06 (40.2 M USD a day) | **poor** |
+| ETH | 1664 | 0.106 | 59 % | 0.12 | -0.005 | 0.063 (23.7 M USD a day) | **poor** |
+| LTC | 1478 | 0.102 | 58 % | 0.022 | 0.012 | 0.001 (0.9 M USD a day) | **poor** |
+| XRP | 1593 | 0.071 | 56 % | 0.07 | 0.051 | 0.134 (1.7 M USD a day) | **poor** |
+Poor on every coin and measure, and already in 2022 when the inverse contract was still large (BTC: 2021 256 M USD a
+day, 2022 40 M, 2025 2 M): not a thin-market effect. **Not spliced.** A finding for the research: a day's aggressor
+share belongs to its contract (two contracts of the same venue agree at about 0.1; Binance spot and the venue at
+0.10): a flow finding on one market does not carry to another.
 
 ## The ranking (2026-12-17): what a series could bring, against its effort
 (Made at 00:50, before the builds; what each became is in "What became usable" above. Series 2 was built from Binance's

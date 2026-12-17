@@ -345,6 +345,7 @@ night20261217_market_layer | the market layer (no plan: built with the layer) | 
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
 night20261217_data_map | the funding series made usable (no plan: built with stage D) | FundingRateComponent (a window) | built: FundingRateComponent {"period": 7}
 night20261217_data_map | buying against selling volume made usable (no plan: built with series 2) | TakerBuyShareComponent | built: TakerBuyShareComponent {"period": 7}
+night20261217_data_map | the venue's own buying against selling made readable (no plan: the flow theme pointed at the venue, 03:50) | PerpBuyShareComponent | built: PerpBuyShareComponent {"period": 7}
 night20261217_data_map | the venue perpetual's liquidations made usable (no plan: built with series 3) | LiquidationShareComponent | built: LiquidationShareComponent {"period": 3}
 night20261217_data_map | the venue perpetual's open interest made usable (no plan: built with series 3) | OpenInterestChangeComponent | built: OpenInterestChangeComponent {"period": 7}
 night20261217_data_map | US equities made usable (no plan: built with the macro series) | EquityMarketMoveComponent | built: EquityMarketMoveComponent {"period": 20}

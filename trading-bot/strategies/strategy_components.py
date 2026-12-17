@@ -15065,6 +15065,60 @@ class LiquidationShareComponent(SubStrategyComponent):
         return self.period
 
 
+class PerpBuyShareComponent(SubStrategyComponent):
+    """
+    The share of the venue perpetual's traded volume bought by takers over the last `period` bars, minus one half:
+
+        raw_value = sum(perp_buy_volume) / sum(perp_buy_volume + perp_sell_volume) - 0.5   (the last `period` rows)
+
+    Takers are the orders that crossed the spread; a buying taker pays the ask. Above 0 when buyers were the more
+    aggressive side on the coin's Kraken Futures perpetual (PF_<COIN>USD, the live bot's own market), below 0 when
+    sellers were; volume-weighted over the window (a busy day counts more). One row a day
+    (data/fetchers/kraken_futures_analytics_fetcher.py): daily bars only. Units: share of volume (dimensionless), -0.5
+    to +0.5; wide on a single day (on 5 coins, the 5th to 95th percentile -0.35 to +0.32 at period 1, median -0.02),
+    narrower over a window. Warm-up: `period` rows. NaN: a NaN among the rows read (before the
+    perpetual's first day, from 2022-03 to 2023-05 by coin), a missing column, or no volume. The same measure as
+    TakerBuyShareComponent, read on the venue's own perpetual instead of Binance's spot market.
+
+    WHY THIS CANNOT LEAK: it reads only the two feed columns of the last `period` rows, bar t included; a day's row
+    holds that closed day and is attached only to a bar closing at or after the day's end (feed window one day).
+    """
+
+    consumes_feeds = ("perp_buy_volume", "perp_sell_volume")
+
+    def __init__(self, name="Perpetual buy share", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("PerpBuyShareComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if not all(c in data.columns for c in self.consumes_feeds):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        rows = data[list(self.consumes_feeds)].iloc[-self.period:].apply(pd.to_numeric, errors="coerce")
+        buy = rows["perp_buy_volume"].to_numpy(dtype=float)
+        total = (rows["perp_buy_volume"] + rows["perp_sell_volume"]).to_numpy(dtype=float)
+        if np.isnan(buy).any() or np.isnan(total).any() or total.sum() <= 0:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        self._raw_value = float(buy.sum() / total.sum() - 0.5)
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
+
+
 class OpenInterestChangeComponent(SubStrategyComponent):
     """
     How much the venue perpetual's open interest changed over the last `period` bars, in log terms:
