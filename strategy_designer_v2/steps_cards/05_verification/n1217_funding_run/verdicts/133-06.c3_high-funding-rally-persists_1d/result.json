@@ -1,0 +1,40 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9973544973544973,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move after a long bet (return minus coin's normal 5-day drift)",
+    "value": 0.03534818836920203,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 2.568843937704581
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast at signal bar, unusual 5-day move) > 0",
+    "value": 0.10208262713149253,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 136,
+    "cases": 229,
+    "active bars checked": 378
+  },
+  "decided_by": "The mean unusual 5-day move is above 0 with t >= 2 and the Spearman correlation is above 0 (confirm rule).",
+  "reading": "The situation is checked as a positive 1-day close-to-close move and funding above the mean of up to 90 prior bars of the same window (the 2-sd size of the gap is not rechecked because the gap's history before each window is not recorded), with a positive forecast; a case is the first long bet (forecast rise of >= 2 points from its lowest level since the last bet, from 0 after a flat) in each 5-bar grid cell from each window's first row; the t clusters deviations by calendar day; the plan's 'fewer than 30 distinct case days' minimum is reported as 'not observable'.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0274 on the check half (2022 onward) against +0.03535 on every window",
+    "main": 0.02740446176827227,
+    "statistic": 1.9461333623532557,
+    "counts": {
+      "distinct case days": 106,
+      "cases": 164,
+      "active bars checked": 259
+    }
+  }
+}
