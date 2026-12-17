@@ -1268,6 +1268,45 @@ lookahead figures agree on the dates no verdict saw (2026: windows 31-32, `commo
 2018-2025. H37b: step 5's common-record filter weighs little (removing it changes the honest figure by a few points),
 which bounds what its lookahead can add. H37c (the older list, a check none of tonight's choices has seen): on v8's
 era (v8's 122 candidates and A2's books, all made before v8), C2 beats today's rules in the honest frame.
+**Numbers** (`iter37_lookahead_solid.py`, `iter37_output.txt`, `iter37_lookahead_solid.json`, daily series
+`iter37_daily.csv.gz`; `iter37b_v8_stored.py`; yearly at a 20 % fall, Sharpe in brackets; U = the 197 books with a
+research chart, U8 = v8's era: v8's 122 candidates and A2's books, 171 with a chart):
+| Walk-forward | 2018-2026 (w9-32) | 2018-21 (w9-18) | 2022-25 (w19-30, seen by the verdicts) | **2026 (w31-32, seen by no verdict)** |
+|---|---|---|---|---|
+| U, today's rules, register kinds | +61.0 % (1.85) | +162.7 % (2.50) | +42.2 % (1.39) | +10.2 % (0.44) |
+| U, today's rules, honest | +41.4 % (1.56) | +103.2 % (2.36) | +26.4 % (1.03) | +1.5 % (0.20) |
+| U, today's rules, honest, no step 5 filter | +36.4 % (1.61) | +102.6 % | +27.0 % | -3.0 % |
+| U, C2, honest | +48.4 % (1.85) | +140.4 % (2.60) | +35.3 % (1.30) | -3.3 % (-0.05) |
+| U, C2, honest, no step 5 filter | +39.6 % (1.81) | +134.5 % | +39.5 % | -14.0 % |
+| U, C2 + ERC, honest | +68.3 % (2.09) | +176.5 % (2.86) | +42.7 % (1.59) | -4.6 % (-0.06) |
+| U8, today's rules, register kinds | +50.9 % (1.81) | +158.0 % (2.47) | +37.4 % (1.40) | -1.4 % (0.12) |
+| U8, today's rules, honest | +33.6 % (1.50) | +76.5 % (2.16) | +25.6 % (1.10) | -3.6 % (-0.02) |
+| U8, C2, honest | +40.2 % (1.73) | +111.9 % (2.48) | +30.4 % (1.26) | -13.5 % (-0.70) |
+| U8, C2 + ERC, honest | +55.4 % (2.05) | +154.2 % (2.80) | +36.9 % (1.61) | -15.2 % (-0.64) |
+| v8 as built, today's records (chosen on all years) | +55.3 % (1.87) | | +41.7 % (1.50) | -5.8 % (0.08) |
+| v24 as built, today's records | +48.1 % (1.78) | | +39.4 % (1.38) | -2.4 % (0.17) |
+**Reading.**
+- **H37a, partly.** The lookahead's 17-20 points sit mostly on the years the verdicts read (2018-2025: -59.5 and
+  -15.8 points on U). On 2026, which no fold covers, the gap is smaller but not zero (+10.2 % against +1.5 % on U,
+  -1.4 % against -3.6 % on U8): 21 of the 197 research records run into 2026 (their register kind did see it), and 8
+  months is too short to read a gap in (a Sharpe's error over 8 months is about 1.2). **Not a clean confirmation; not
+  a contradiction.**
+- **The same lookahead on the older list:** today's rules on v8's era fall from +50.9 % to +33.6 % (-17.3 points).
+- **Consistency with the final test:** v8 on the 7 final coins gave a Sharpe of 1.48 (the designer's figure; this
+  session read no final record). The honest walk-forward of today's rules on v8's list gives 1.50 on the portfolio
+  coins, against 1.81 with the register's kinds and 1.87 to 2.08 for v8 as built and stored. The final test removes
+  the coins' selection, not the years' (its windows are the same 2016-2026 years); its level matches the honest one.
+  Suggestive (other coins, other span), not a proof.
+- **H37b:** step 5's common-record filter weighs 5 points on today's rules and 9 on C2 (removing it lowers both). How
+  much of that is its own lookahead cannot be told here (its measure needs window files that are not on this machine).
+- **H37c (v8's era): C2 beats today's rules in the honest frame on the older list too** (+40.2 % against +33.6 %;
+  with ERC +55.4 %), on 2018-21 and 2022-25.
+- **On 2026, the one span no verdict saw, C2 is below today's rules** (U: -3.3 % against +1.5 %; U8: -13.5 % against
+  -3.6 %), with and without ERC. Eight months, two windows: noise by its size, but it is the only unseen span, and it
+  goes against C2.
+**Inputs still read on all years after the correction:** step 5's verdict on the research record (it defines which
+books exist in the register) and on the common record; the ideas themselves (step 7 explored 2018-2021); the rules'
+own design (tonight's choices read every window).
 
 ## Iteration 38 (07:21 UTC): what C2 would change in the live portfolio today, by name
 **Asked by the designer.** Descriptive: built today on all 32 windows with the register's kinds (today every verdict is
