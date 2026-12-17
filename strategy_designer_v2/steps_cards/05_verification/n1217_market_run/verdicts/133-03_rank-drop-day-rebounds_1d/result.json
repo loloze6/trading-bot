@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of forecast>0 grid cases over the coin's mean 3-bar return",
+    "value": -0.001010515649382563,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": -0.4018225405046281
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on forecast (t >= 1, positive)",
+    "value": -9.654973345701478e-05,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 4664,
+    "distinct days": 1141
+  },
+  "decided_by": "The t of the mean excess 3-bar return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.402 (below 1), 4664 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window) with forecast > 0 and a close 3 bars later in the same window; the coin's mean 3-bar return is over the same grid on all its windows; the t of the mean sums the deviations of cases of one UTC day (cluster-robust, G/(G-1) correction); the slope t is the ordinary OLS t; the plan's minimum of 100 cases over 60 days, if missed, gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.402 (below 1), 4664 cases (30 needed)",
+    "t_in_idea_direction": -0.4018225405046281,
+    "cases": 4664
+  }
+}
