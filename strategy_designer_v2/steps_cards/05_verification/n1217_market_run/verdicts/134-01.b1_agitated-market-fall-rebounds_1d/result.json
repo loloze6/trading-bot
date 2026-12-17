@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return (close[t+1]/close[t]-1 minus coin mean daily return), forecast > 0",
+    "value": 0.0021453664296256893,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 0.7513017706914114
+    },
+    "threshold": "confirm: > 0 with t >= 2 (by day) and top-minus-bottom-third > 0; reject: < 0 with t <= -2 (by day)"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third by forecast minus bottom third",
+    "value": 0.003103209060323011,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with forecast > 0": 1030,
+    "cases": 3788
+  },
+  "decided_by": "The t by day lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.751 (below 1), 3788 cases (30 needed).",
+  "reading": "The situation check counts an active bar as agreeing when the raw market move (last_history_value, else market_return) is below 0 and the forecast is positive; the t clusters forecast-weighted deviations from the weighted mean summed per UTC day; the thirds are the n//3 cases with the highest and lowest forecast, compared by their plain mean excess return; the plan's 'fewer than 100 distinct days' is applied as the minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 3845,
+    "in_regime": 3845,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.751 (below 1), 3788 cases (30 needed)",
+    "t_in_idea_direction": 0.7513017706914114,
+    "cases": 3788
+  }
+}

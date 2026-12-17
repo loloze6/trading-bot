@@ -7,4 +7,5 @@
 133-03_rank-drop-day-rebounds_1d: 3 ideas (2 explorations)
 133-04.g1_rank-collapse-keeps-falling_1d: 2 ideas (2 explorations)
 133-04_rank-jump-day-falls-back_1d: 1 ideas (2 explorations)
+134-01.b1_agitated-market-fall-rebounds_1d: 2 ideas (2 explorations)
 134-01_market-fall-day-rebounds-next_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

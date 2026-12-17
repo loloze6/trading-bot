@@ -8,4 +8,5 @@
 133-04.g1_rank-collapse-keeps-falling_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
 133-04_rank-jump-day-falls-back_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
 134-01.b1_agitated-market-fall-rebounds_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
+134-01.b2_market-fall-rebound-wider-coins_1d: plan (fit: exact) [ADA, DOGE, AVAX, LTC, TRX, ZEC, BTC, ETH, XRP, XMR, LINK, UNI, AAVE, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 134-01_market-fall-day-rebounds-next_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
