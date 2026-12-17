@@ -1,0 +1,8 @@
+---
+instruments: XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC
+---
+A coin's own returns carry a serial dependence whose sign and strength change over time. A rolling regression or correlation of each return on the return before it measures that dependence, refitted at every bar from past bars only. The theory claims the fitted dependence persists long enough to forecast: where the recent coefficient is positive, the next move tends to follow the last move's direction, and where it is negative, it tends to reverse it, in proportion to the coefficient's size and the last move's size. The bet is the last move's direction multiplied by the fitted coefficient's sign, either side, in any regime.
+
+The reason is mine, not from a source. Serial dependence reflects which participants dominate a coin's flow for a while. When trend followers, slow allocators and late buyers dominate, moves carry on. When liquidity providers and range traders absorb urgent orders and are paid for it, moves are given back. This mix does not change bar to bar. It shifts with leverage, attention and who is active in the coin over weeks. So a coefficient measured on the recent past still describes the next bar better than a fixed rule that assumes continuation everywhere or reversal everywhere.
+
+The theory is wrong if, beyond what chance in the fit alone would give, a recently fitted positive coefficient is not followed by more continuation than a fitted negative one. It is also wrong if the fitted coefficient carries no forecast once it is fitted only on past bars, meaning the measured dependence is noise that does not persist.
