@@ -1,0 +1,168 @@
+{
+  "regime_detector": {
+    "mode": "score",
+    "components": [
+      {
+        "id": "f_now",
+        "class": "strategies.strategy_components.FundingRateComponent",
+        "params": {
+          "period": 1
+        }
+      },
+      {
+        "id": "f_avg",
+        "class": "strategies.strategy_components.FundingRateComponent",
+        "params": {
+          "period": 90
+        }
+      },
+      {
+        "id": "ret1",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 1
+        }
+      }
+    ],
+    "vetoes": [
+      {
+        "id": "ret1",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gte",
+            "value": 0.0
+          }
+        ],
+        "consecutive_bars": 1,
+        "result": "chop"
+      }
+    ],
+    "regimes": {
+      "trending": {
+        "components": [
+          {
+            "id": "f_avg",
+            "weight": 2.0,
+            "transforms": [
+              {
+                "op": "identity"
+              },
+              {
+                "op": "scale",
+                "params": {
+                  "factor": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "f_now",
+            "weight": -1.0,
+            "transforms": [
+              {
+                "op": "identity"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "min_score": 1e-09,
+    "min_margin": 0.0,
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "trending": {
+        "components": [
+          {
+            "id": "gap_now",
+            "class": "strategies.strategy_components.FundingRateComponent",
+            "params": {
+              "period": 1
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 90,
+                  "min_periods": 22
+                }
+              }
+            ]
+          },
+          {
+            "id": "gap_avg",
+            "class": "strategies.strategy_components.FundingRateComponent",
+            "params": {
+              "period": 90
+            },
+            "weight": -1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 90,
+                  "min_periods": 22
+                }
+              }
+            ]
+          },
+          {
+            "id": "plus_ten",
+            "class": "strategies.strategy_components.BuyAndHoldStrategy",
+            "params": {},
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 90,
+                  "min_periods": 22
+                }
+              }
+            ]
+          },
+          {
+            "id": "minus_ten",
+            "class": "strategies.strategy_components.BuyAndHoldStrategy",
+            "params": {},
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 90,
+                  "min_periods": 22
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_reversion": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 3
+  },
+  "aux_feeds": [
+    "funding_rate"
+  ]
+}

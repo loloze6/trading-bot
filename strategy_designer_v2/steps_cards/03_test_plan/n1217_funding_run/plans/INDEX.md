@@ -1,0 +1,5 @@
+133-01_high-funding-gap-then-falls_1d: missing-components: The funding data is in each coin's own feed, and a graded contrarian gap fits the config's logic. No component, [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-02_low-funding-gap-then-rises_1d: missing-components: The idea needs the gap between the coin's funding averaged over its last day and its funding averaged over the [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-03_sustained-high-funding-lags-market_1d: untestable: On daily bars the funding feed gives only the last hourly rate of each day, so no config can read [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-04_sustained-low-funding-beats-market_1d: untestable: The outcome is the coin's return against the 25-coin market, and a config holds one coin. Its position gains on [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+133-05_dip-under-high-funding-cascades_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
