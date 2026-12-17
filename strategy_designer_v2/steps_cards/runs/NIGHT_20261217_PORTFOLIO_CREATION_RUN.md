@@ -895,6 +895,25 @@ property of the strategy run as a whole portfolio. In a portfolio of distinct be
 the portfolio needs from a member is an edge (step 5 real; step 6's Sharpe and its margin over holding), not a small
 fall alone. The other checks of step 6 stay.
 
+## Iteration 21 (02:15 UTC, written before its numbers in iteration 20's step back): incumbency, against churn
+**Hypothesis (business reason).** A strategy already held is kept while it is admitted and unrelated to the others
+held: replacing it by another version of the same bet gains nothing in expectation (related strategies are
+substitutes) and costs operations and its live record. This is a fact of the live portfolio, not of the order of
+discovery the operator refused. New bets are added by the fewest relations. **Expected:** churn near today's level,
+most of C1's gain kept. Two starts: from C1's own first set, and from **today's** set (a migration path from v24).
+**Numbers** (`iter21_incumbency.py`, `iter21_output.txt`; walk-forward, one scale):
+| | kept per step, mean / lowest | money moved per step, mean / highest | ever held | held, mean | 9-32 | won vs today (luck) | 9-18 | 19-32 (won, luck) | Sharpe 9-32 |
+|---|---|---|---|---|---|---|---|---|---|
+| today's rules | 95.6 % / 84.6 % | 9.5 % / 24.8 % | 30 | 20.6 | +50.2 % | | +143.1 % | +22.6 % | 1.68 |
+| C1 (no incumbency) | 85.0 % / 75.0 % | 18.3 % / 31.9 % | 77 | 36.8 | +62.0 % | 18 of 24 (1.1 %) | +143.4 % | +30.2 % (10 of 14) | 1.79 |
+| C1 with incumbency, from C1's set | 94.2 % / 86.4 % | 11.6 % / 32.3 % | 64 | 36.2 | +60.5 % | 20 of 24 (0.1 %) | +121.8 % (2 of 10) | +31.7 % (12 of 14, 0.6 %) | 1.76 |
+| **C1 with incumbency, from today's set (migration)** | **94.7 % / 88.4 %** | **11.7 % / 32.7 %** | 63 | 35.5 | **+62.5 %** | **19 of 24 (0.3 %)** | +141.4 % (6 of 10) | **+32.9 % (11 of 14, 2.9 %)** | **1.82** |
+**Reading: as expected.** Incumbency brings the churn back to today's level (95 % kept per step against 96 %) and
+keeps the gain (+10 to +12 points over 2018-2026, 19 or 20 of 24 windows). **Started from today's own set, it is the
+migration path:** v24's strategies stay while admitted and unrelated to each other; the new bets of the wider pool
+are added by the fewest relations. It is the best-measured form of the night on 2022-2026 (+32.9 %, 11 of 14, luck
+2.9 %: the night plan's bar, luck <= 5 %, met on windows 19-32).
+
 ## Iteration 22 (02:23 UTC): the weights under C2
 **The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
 **Step back.** Rule 5 beat the risk weightings on today's 18 to 21 strategies (iteration 11). C2 holds about 37
@@ -918,3 +937,11 @@ and below over the whole: relative to its own worst fall (2025-26), it earns les
 more distinct bets ERC comes closer (-6.6 points against -7.7 on today's set). C2 keeps rule 5. **A note for the
 operator, not a proposal:** the measure decides here; on Sharpe, C2 + ERC would be preferred; the return at a 20 % fall
 over one span is one fall's verdict.
+
+## Iteration 23 (02:34 UTC): C2 and rule 4's bar
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** C2 makes rule 4's graph the heart of the rule; the bar that draws the graph (0.6, provisional) could
+now matter more than under brief order (where 0.5 and 0.6 could not be told apart, iteration 14).
+**Hypothesis.** C2's gain over today's rules does not depend on the bar: at 0.5 and at 0.7 it stays above today's
+(+50.2 %) walk-forward at one scale, in most windows. **Expected:** O23a both above: the bar stays the operator's
+provisional 0.6 and C2 does not need it settled; O23b one below: the bar must be settled before C2.
