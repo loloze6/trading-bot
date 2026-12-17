@@ -11,3 +11,5 @@
 134-01.g1.g1_calm-downtrend-failed-rebound-slide_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01_calm-failed-rebound-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
+135-01_choppy-agitated-two-day-fall-reversal_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
+135-02_choppy-agitated-two-day-rise-reversal_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
