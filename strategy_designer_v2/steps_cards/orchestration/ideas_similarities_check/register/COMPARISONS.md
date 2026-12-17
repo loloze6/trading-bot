@@ -26,6 +26,7 @@
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | loop20261206_r02_run | 1d | 107-01.e1.e1_calm-rise-near-recent-high_1d (1d) | 0.96 | same period | +0.0009 % (0.33) | 0.15 |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d (1d) | 0.51 | same period | +0.0021 % (0.26) | 0.12 |
 | 133-02.g2.d1_crowd-up-burst-keeps-rising_1d | n1217_tradesize_run | 1d | 022-04_signal-weights-carry-forward.b1_nearness-power-turns-around.g1_range-expansion-precedes-rises.d1_range-expansion-in-uptrends.b1_range-expansion-uptrend-more-coins_1d (1d) | 0.63 | same period | -0.0032 % (-0.22) | 0.45 |
+| 133-02.g2.d2_crowd-up-burst-in-uptrend_1d | n1217_tradesize_run | 1d | 034-02_rising-break-swings-continues_1d (1d) | 0.52 | same period | -0.0078 % (-0.81) | 0.18 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b2_thirty-day-trend-continues_4h (4h) | 0.82 | same period | -0.0166 % (-1.47) | 0.34 |
