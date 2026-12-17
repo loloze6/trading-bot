@@ -511,6 +511,14 @@ gap was the ranking's selection, not liquidity.
 **Read:** v8's 11 daily books (75 % of its weight; the 7 have daily files only) on the pool 28 and the 7, before
 costs; from 2022 and all days.
 
+**Data-use check of the 7 (written before reading their records; the designer's check, 00:41).** COMP, ETC, OCEAN,
+SNX, STORJ, XTZ, YFI: `common/coins.md`, "The universe", rule 3 ("Left out on 2026-11-26 by rule 3: STORJ, OCEAN, YFI,
+SNX, COMP, ETC, XTZ"): outside the universe, so in no group (neither final nor portfolio); the present final draw is
+XLM, SOL, DASH, UNI, LINK, FET, SHIB (`coins.md`, "The draw of 2026-11-26"; `coins.py` FINAL), none of the 7; the final
+coins of v8's used final test are these same 7 final coins, not read here. `data_use.md` forbids reading only the final
+group before the final test; it gives coins outside the universe no role, so reading them for a measure is allowed and
+said here. No coin in doubt.
+
 ### Iteration 15: how much of the coins' differences is real? (`iter15_alike.py`)
 **Hypothesis (before).** If, inside the tested coins, the halves' reliability is near 0, the coins are alike for v8
 and no rule can choose among them (every cut costs diversification for nothing); the pool's reliability is higher (it
@@ -536,3 +544,27 @@ weakly, iteration 1). A choice by past result would fit mostly luck (three quart
 rules it out.
 **Step back.** The picture is stable. The aspects left: (1) the unseen illiquid coins (engine); (2) more of the
 venue's coins (asked of the designer: their price files would go into `trading-bot/local_data/`).
+
+### Iteration 16 (fixed before any fetch, 00:50 UTC): topic 71's "pure luck", on 18 more coins of the venue
+**The designer's yes (00:42), its conditions kept:** the price files and `coverage.yaml` changes stay uncommitted in
+the working tree and are restored (git checkout, delete) before the last push; the records go to the git-ignored
+`records/` here; only summaries are committed; the costs are the replay's measured ones (`coins.csv`); a refused host
+is noted, not worked around.
+**The coins, each checked against `common/coins.md` (none is a coin of the present final draw XLM, SOL, DASH, UNI,
+LINK, FET, SHIB):** the ranking's coins 26 to 57 that are not yet read here: OP, SAND, DYDX, QTUM, JASMY, FLOW, GALA,
+STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX (18). Status: **MANA is in the universe** by `coins.md`'s
+rule of 2026-11-28 (it enters the portfolio group, "applied the next time the common records are rerun"): a portfolio
+coin, readable; **the 17 others are outside the universe** (not liquid enough on Kraken spot, or not testable on half
+the check-half windows, `universe_measure_2026-11-28.csv`): in no group, readable. The 7 illiquid coins of iteration
+14 join them in the test (outside the universe, rule 3).
+**Books and years:** v8's 11 daily books (the 4 hourly or four-hour books are left out for every coin of this test, so
+the comparison is like for like and the engine time fits the night), each coin on the research windows its data
+allows (2016 to 2026-08, the usable-window rule).
+**What "pure luck" predicts, and the test (fixed now):** for each coin outside the universe, the tested coins'
+Sharpes on exactly that coin's days (19 values, daily books, after the measured costs) give its rank among 20. If the
+replay coins' gap was luck, the outside coins rank like a random coin: mean rank percentile 0.5 (the luck figure: the
+share of 10,000 draws of independent uniform ranks with a mean at or below the observed). Outcomes: (a) **luck**: the
+outside coins' mean percentile between 0.4 and 0.6, luck above 10 %; (b) **outside the universe earns less**: mean
+percentile under 0.35, luck at or under 1 %; (c) **the ranking's selection**: the 18 (the ranking's later coins) near
+0.5 while the 9 replay coins (its first) sit low. Also read: the gap in Sharpe against the tested coins on the same
+days; volume's rank correlation with v8's Sharpe across all coins (iteration 2's finding, on coins not used to find it).
