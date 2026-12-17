@@ -1404,6 +1404,13 @@ either weighting. But rule 5 is ahead of ERC here (+64.3 % against +58.5 %), whi
 against ERC depends on the universe** (ERC's Sharpe is higher in every one). The recommendation is revised: **C2 with
 rule 5 now** (the simplest change that carries everywhere), **ERC as the next measured question**.
 
+
+## Iteration 43 (07:46 UTC): all 259 books (mixed frame): today's spread, and rule 5 against ERC over C2's tie-breaks
+**Hypotheses.** H43a: C2 (rule 5) is above the 90th percentile of today's 20 random orders on all 259 books. H43b: if
+rule 5's lead over ERC there is robust, rule 5 is above ERC on most of 20 random tie-breaks of C2's largest set.
+**Expected:** O43a both: C2 with rule 5 confirmed as the recommendation; O43b H43b fails: the weights question is a
+draw of the tie-break, and stays open.
+
 ---
 # Summary (final, 07:45 UTC)
 
