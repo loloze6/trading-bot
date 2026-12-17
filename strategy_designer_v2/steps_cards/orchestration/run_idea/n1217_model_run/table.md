@@ -11,21 +11,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-02.c1_positive-autocorrelation-day-reverses | 133-02_positive-autocorrelation-continuation | plan | no effect (-0.09) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1.c1_fitted-autocorrelation-flips-next-day, 133-02.c1.c2_falling-market-positive-autocorrelation-fade, 133-02.c1.c3_positive-autocorrelation-three-day-reversal; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.16 | 13.4 |
 | 134-01_absolute-shock-next-day-premium | - | plan | confirmed (+2.71) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.d: 134-01.d1_rising-market-shock-next-day-premium, 134-01.d2_choppy-market-shock-next-day-premium; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.30 | 13.6 |
 | 134-01.d1_rising-market-shock-next-day-premium | 134-01_absolute-shock-next-day-premium | plan | inconclusive (+2.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 134-01.d1.b1_shock-premium-more-coins; 7.g: 134-01.d1.g1_rising-market-up-shock-continuation, 134-01.d1.g2_choppy-market-down-shock-rebound | 1.32 | 13.8 |
+| 135-01_rising-market-shock-next-rise | - | plan | confirmed (+2.55) | profitable enough | not judged: the run serves no need | - | 7.g: 135-01.g2_rising-market-up-shock-follow | 0.90 | 34.2 |
 
 ## Consumption
-7 ideas, 6.42 USD, 86.3 minutes in all.
+8 ideas, 7.31 USD, 120.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.77 | 3.8 |
-| step4_backtest | 0.00 | 66.4 |
-| step5_verdict | 1.19 | 4.0 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.71 | 4.3 |
+| step3_plan | 0.87 | 4.1 |
+| step4_backtest | 0.00 | 76.1 |
+| step5_verdict | 1.39 | 4.7 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 2.31 | 5.4 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.55 | 1.2 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.25 | 3.3 |
 | step7_7.b | 0.95 | 2.4 |
-| similarity_check | 0.00 | 0.2 |
+| similarity_check | 0.00 | 0.3 |
+| common_record | 0.00 | 18.1 |
+| portfolio_update | 0.00 | 4.1 |

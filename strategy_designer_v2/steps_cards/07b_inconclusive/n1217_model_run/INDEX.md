@@ -4,3 +4,4 @@
 133-02_positive-autocorrelation-continuation_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 134-01.d1_rising-market-shock-next-day-premium_1d: 1 ideas (2 explorations)
 134-01_absolute-shock-next-day-premium_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+135-01_rising-market-shock-next-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)

@@ -2,3 +2,4 @@
 133-02.c1_positive-autocorrelation-day-reverses_1d: 0 ideas, 2 discoveries (2 explorations)
 134-01.d1_rising-market-shock-next-day-premium_1d: 2 ideas (2 explorations)
 134-01_absolute-shock-next-day-premium_1d: 0 ideas, 1 discoveries (2 explorations)
+135-01_rising-market-shock-next-rise_1d: 1 ideas, 1 discoveries (2 explorations)

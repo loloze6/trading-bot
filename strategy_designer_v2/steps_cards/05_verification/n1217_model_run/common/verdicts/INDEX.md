@@ -1,0 +1,1 @@
+135-01_rising-market-shock-next-rise_1d: confirmed (fit: exact) [main: 0.000477751; t of the slope 3.20362; rising-regime bars with a forecast 16851, top-fifth up-shock bars 2914, top-fifth down-shock bars 3717]
