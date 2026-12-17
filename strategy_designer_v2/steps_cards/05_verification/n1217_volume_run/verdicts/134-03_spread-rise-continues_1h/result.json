@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 48-bar excess return over holding on grid bars with forecast > 0",
+    "value": 0.0003342754512999423,
+    "statistic": {
+      "name": "t, cases of one day summed",
+      "value": 0.16229170282727776
+    },
+    "threshold": "confirm: mean excess > 0 with t >= 2 and slope > 0; reject: mean excess < 0 with t <= -2; minimum 100 grid cases over all coins"
+  },
+  "supporting_check": {
+    "name": "slope of excess return on forecast > 0",
+    "value": 0.000340584729820531,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 5846,
+    "days of the cases": 1649
+  },
+  "decided_by": "The t of the mean excess return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.162 (below 1), 1649 cases (30 needed).",
+  "reading": "The situation is rebuilt per window from row positions (24-bar return from the recorded rise value, else from closes; top-2 share of the last 24 volumes), active bars where it cannot be computed (first 23 bars of a window) are left out of the agreement; the coin's holding mean is the mean 48-bar return on the same non-overlapping grid of all its windows; the day-clustered t uses the summed deviations per UTC day of the case bar, with no small-sample correction; the slope is ordinary least squares of excess return on forecast.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.162 (below 1), 1649 cases (30 needed)",
+    "t_in_idea_direction": 0.16229170282727776,
+    "cases": 1649
+  }
+}
