@@ -1,0 +1,200 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "wd",
+        "class": "strategies.strategy_components.WeekdayComponent",
+        "params": {}
+      }
+    ],
+    "vetoes": [],
+    "rules": [
+      {
+        "regime": "mean_reversion",
+        "any_of": [
+          [
+            {
+              "id": "wd",
+              "op": "between",
+              "low": 4.5,
+              "high": 5.5
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "mean_reversion": {
+        "components": [
+          {
+            "id": "sat1",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 6
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat2",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 13
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat3",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 20
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat4",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 27
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat5",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 34
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat6",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 41
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat7",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 48
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          },
+          {
+            "id": "sat8",
+            "class": "strategies.strategy_components.VolatilityScaledReturnComponent",
+            "params": {
+              "period": 1,
+              "vol_period": 20,
+              "lag": 55
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 80,
+                  "min_periods": 20
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 1
+  }
+}

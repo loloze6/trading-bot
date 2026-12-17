@@ -13,4 +13,6 @@
 134-01_calm-failed-rebound-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 135-01_choppy-agitated-two-day-fall-reversal_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 135-02.b1_two-day-rise-reversal-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+135-02.b2_choppy-agitated-two-day-reversal_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 135-02_choppy-agitated-two-day-rise-reversal_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
+136-01_saturday-rise-repeats_1d: plan (fit: exact) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]

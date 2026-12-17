@@ -12,4 +12,7 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: 1 ideas (1 explorations)
 134-01_calm-failed-rebound-slide_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 135-01_choppy-agitated-two-day-fall-reversal_1d: 1 ideas (2 explorations)
+135-02.b1_two-day-rise-reversal-more-coins_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+135-02.b2_choppy-agitated-two-day-reversal_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 135-02_choppy-agitated-two-day-rise-reversal_1d: 2 ideas (1 explorations)
+136-01_saturday-rise-repeats_1d: no ideas: The theme's effect is not in the data: a coin's own recent Saturdays do not predict its next Saturday beyond the Saturday rise every coin shares (F1, F2). The forecast's top cases are no better than its bottom ones, and no window, coin or regime shows a graded link (F5). More data or a narrower condition would only re-measure the shared weekday premium, which is a different situation from the brief's.

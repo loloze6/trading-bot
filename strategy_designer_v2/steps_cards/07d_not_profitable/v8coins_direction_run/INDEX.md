@@ -12,4 +12,7 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 134-01_calm-failed-rebound-slide_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 135-01_choppy-agitated-two-day-fall-reversal_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
+135-02.b1_two-day-rise-reversal-more-coins_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+135-02.b2_choppy-agitated-two-day-reversal_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 135-02_choppy-agitated-two-day-rise-reversal_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
+136-01_saturday-rise-repeats_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)

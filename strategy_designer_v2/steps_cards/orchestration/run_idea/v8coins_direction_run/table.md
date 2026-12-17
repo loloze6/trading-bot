@@ -19,22 +19,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further | 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days | plan | inconclusive (+2.00) | not profitable enough (failed: Calmar) | reduces the cause (+3.14 in the window, +1.76 outside, confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins, 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide | 0.97 | 15.8 |
 | 135-01_choppy-agitated-two-day-fall-reversal | - | plan | inconclusive (+1.45) | not profitable enough (failed: Calmar) | does not reduce the cause (-11.04 in the window, +6.30 outside, confirmed outside) | - | 7.b: 135-01.b1_two-day-fall-reversal-more-coins; 7.g: no ideas: The brief's own effect is not two-sided here: rises in choppy agitated keep going rather than reversing (F1–F3). The only patterns standing out across the ~100 groups examined repeat cells the regime map already holds well, falling-calm-short continuation (F4) and rising-calm-long graded continuation (F5). Nothing else stands out beyond chance (F6). | 1.07 | 13.8 |
 | 135-02_choppy-agitated-two-day-rise-reversal | - | plan | inconclusive (+1.86) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+15.50 in the window, +3.49 outside, confirmed outside) | - | 7.b: 135-02.b1_two-day-rise-reversal-more-coins, 135-02.b2_choppy-agitated-two-day-reversal; 7.g: 135-02.g1_choppy-agitated-five-day-fade | 0.92 | 14.0 |
+| 135-02.b1_two-day-rise-reversal-more-coins | 135-02_choppy-agitated-two-day-rise-reversal | plan | confirmed (-2.50) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+15.50 in the window, +3.49 outside, confirmed outside) | - | 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.71 | 14.0 |
+| 136-01_saturday-rise-repeats | - | plan | inconclusive (+1.43) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+0.18 in the window, -6.47 outside, not confirmed outside) | - | 7.b: no ideas: The theme's effect is not in the data: a coin's own recent Saturdays do not predict its next Saturday beyond the Saturday rise every coin shares (F1, F2). The forecast's top cases are no better than its bottom ones, and no window, coin or regime shows a graded link (F5). More data or a narrower condition would only re-measure the shared weekday premium, which is a different situation from the brief's.; 7.g: no ideas: I examined about 150 cells, covering weekday, regime, the size of the day's and the 5-day move, volatility, the forecast's fifths and the years. Only isolated cells reach |t| of about 2.5, which is within what chance gives over that many looks. The single coherent one, the agitated rebound after a sharp fall (F4), repeats rebound ideas the map already holds: falling agitated (047-01.b1, 041-03, 036-01.g1.b1) and choppy agitated (077-01, 076-02.b1). The tested own-Saturday effect shows no gradient at all (F1). | 1.20 | 13.3 |
 
 ## Consumption
-15 ideas, 17.18 USD, 217.2 minutes in all.
+17 ideas, 19.08 USD, 244.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.31 | 11.2 |
-| step4_backtest | 0.00 | 165.2 |
-| step5_verdict | 3.09 | 10.3 |
-| step6_check | 0.00 | 0.4 |
-| chart_files | 0.00 | 0.2 |
-| judge | 0.00 | 2.9 |
-| step7_7.g | 5.00 | 12.2 |
+| step3_plan | 3.53 | 12.2 |
+| step4_backtest | 0.00 | 186.4 |
+| step5_verdict | 3.49 | 11.6 |
+| step6_check | 0.00 | 0.5 |
+| chart_files | 0.00 | 0.3 |
+| judge | 0.00 | 3.4 |
+| step7_7.g | 5.88 | 14.3 |
 | step7_7.d | 0.91 | 2.6 |
-| step7_7.a | 0.35 | 0.7 |
-| step7_7.b | 2.67 | 6.7 |
+| step7_7.a | 0.35 | 0.8 |
+| step7_7.b | 3.08 | 7.6 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 1.85 | 4.3 |
-| similarity_check | 0.00 | 0.2 |
+| step7_7.c | 1.85 | 4.4 |
+| similarity_check | 0.00 | 0.3 |

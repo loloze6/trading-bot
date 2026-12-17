@@ -12,4 +12,7 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: not profitable enough [Sharpe 0.2319; Sharpe minus holding's Sharpe 0.1823; Calmar 0.06971]
 134-01_calm-failed-rebound-slide_1d: not profitable enough [Sharpe 0.2319; Sharpe minus holding's Sharpe 0.1823; Calmar 0.06971]
 135-01_choppy-agitated-two-day-fall-reversal_1d: not profitable enough [Sharpe 0.6381; Sharpe minus holding's Sharpe 0.02504; Calmar 0.3297]
+135-02.b1_two-day-rise-reversal-more-coins_1d: not profitable enough [Sharpe -0.8213; Sharpe minus holding's Sharpe -1.434; Calmar -0.7104]
+135-02.b2_choppy-agitated-two-day-reversal_1d: not profitable enough [Sharpe 0.1346; Sharpe minus holding's Sharpe -0.4785; Calmar -0.1453]
 135-02_choppy-agitated-two-day-rise-reversal_1d: not profitable enough [Sharpe -0.8213; Sharpe minus holding's Sharpe -1.434; Calmar -0.7104]
+136-01_saturday-rise-repeats_1d: not profitable enough [Sharpe 0.1373; Sharpe minus holding's Sharpe -0.7014; Calmar 0.06763]

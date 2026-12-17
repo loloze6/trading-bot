@@ -8,4 +8,6 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: 1 ideas (2 explorations)
 134-01_calm-failed-rebound-slide_1d: 1 ideas (2 explorations)
 135-01_choppy-agitated-two-day-fall-reversal_1d: no ideas: The brief's own effect is not two-sided here: rises in choppy agitated keep going rather than reversing (F1–F3). The only patterns standing out across the ~100 groups examined repeat cells the regime map already holds well, falling-calm-short continuation (F4) and rising-calm-long graded continuation (F5). Nothing else stands out beyond chance (F6).
+135-02.b1_two-day-rise-reversal-more-coins_1d: 0 ideas, 2 discoveries (2 explorations)
 135-02_choppy-agitated-two-day-rise-reversal_1d: 1 ideas (2 explorations)
+136-01_saturday-rise-repeats_1d: no ideas: I examined about 150 cells, covering weekday, regime, the size of the day's and the 5-day move, volatility, the forecast's fifths and the years. Only isolated cells reach |t| of about 2.5, which is within what chance gives over that many looks. The single coherent one, the agitated rebound after a sharp fall (F4), repeats rebound ideas the map already holds: falling agitated (047-01.b1, 041-03, 036-01.g1.b1) and choppy agitated (077-01, 076-02.b1). The tested own-Saturday effect shows no gradient at all (F1).
