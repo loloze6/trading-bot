@@ -1,0 +1,169 @@
+{
+  "run_id": "20261217T015230Z_6caba43e",
+  "created_utc": "2026-12-17T01:52:35.654133+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "fall24",
+          "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+          "params": {
+            "comparison_period": 24
+          }
+        },
+        {
+          "id": "topshare",
+          "class": "strategies.strategy_components.TopVolumesShareComponent",
+          "params": {
+            "period": 24,
+            "top_k": 3
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "trending",
+          "any_of": [
+            [
+              {
+                "id": "fall24",
+                "op": "lt",
+                "value": 0.0
+              },
+              {
+                "id": "topshare",
+                "op": "lte",
+                "value": 0.25
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "trending": {
+          "components": [
+            {
+              "id": "fall",
+              "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+              "params": {
+                "comparison_period": 24
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "clip",
+                  "params": {
+                    "max": 0.0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "evenness",
+              "class": "strategies.strategy_components.VolumeRatioComponent",
+              "params": {
+                "period": 24,
+                "short_period": 24,
+                "statistic": "mean",
+                "short_statistic": "median"
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "unknown": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 1440,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 8760,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 48
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 24,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "6caba43efe0e3c4cb8868b8eb42b146dc6457e0bc52dc7a65f2a2b72b06d9a82",
+  "data": {
+    "symbols": [
+      "AVAXUSD"
+    ],
+    "timeframe": "3600s",
+    "start": "2022-11-01 00:00:00",
+    "end": "2023-04-30 23:00:00",
+    "bar_count": 4343,
+    "data_sha256": "85dc29e5bc2750e422aed22729acfb666ff3b1698eda2a32725541a5d3290422"
+  },
+  "git_sha": "5a16859e4cf00d475ad047bc905b77011ee84909-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": []
+  }
+}

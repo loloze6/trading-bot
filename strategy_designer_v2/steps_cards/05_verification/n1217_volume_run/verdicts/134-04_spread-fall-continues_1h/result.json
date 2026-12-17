@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 48-bar move of short cases (short-signed, after drift)",
+    "value": -0.0016506092553876014,
+    "statistic": {
+      "name": "t grouped by day",
+      "value": -0.39199648729140335
+    },
+    "threshold": "confirm: mean > 0 with day-grouped t >= 2 and size check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half minus smaller half (Welch t 0.893)",
+    "value": 0.006973040766066195,
+    "passed": true
+  },
+  "counts": {
+    "cases": 865,
+    "distinct days": 684
+  },
+  "decided_by": "The day-grouped t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.392 (below 1), 865 cases (30 needed).",
+  "reading": "Situation recomputed per window from closes and volumes (24-bar return < 0, top-3 hourly volumes of the last 24 bars <= 25 % of their total, side short), active bars where it cannot be computed (14) left out of the agreement; a case is the first short bet (a fall of the forecast of at least 2 points from its lowest short level since the last bet, from 0 after flat or a side change) in each 48-bar cell counted from each window's first row; drift is the coin's mean 48-bar return on that grid over all its windows; the day t sums deviations per UTC day of the signal bar; the size check splits cases sorted by |forecast| into the top and bottom n//2 (the middle case dropped when n is odd) and passes when the difference is above 0.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.392 (below 1), 865 cases (30 needed)",
+    "t_in_idea_direction": -0.39199648729140335,
+    "cases": 865
+  }
+}
