@@ -165,3 +165,111 @@ market-like coins). Two questions are still unmeasured: (1) why the ranking pick
 (topic 71's (a), (b), (c)), with the finding that v8 earns less on coins moving on their own: the ranking's
 diversification term rewards exactly those; (2) how many coins, and whether an **entry** rule for new coins (rather
 than a cut of the held ones) would add diversification without adding the weak coins.
+
+### Iteration 4 (00:30): why the ranking chose coins v8 earns less on, in its own terms (`iter4_ranking_why.py`)
+**Step back.** Iteration 3: a cut by "follows the market" does not beat the present choice, but the trait is real. The
+operator's question on the ranking (topic 71) is still open in its three parts: (a) price correlations against the
+portfolio's returns, (b) "every coin earns the same" false for some kind of coin, (c) the cost term too small.
+**Hypothesis (before):** the ranking's diversification term rewards low price correlation, which is exactly "moving on
+its own", the trait on which v8 earns less: the ranking's greedy order is pulled toward the coins its assumption 1
+overrates. And price diversification overstates the portfolio's: v8's returns on two coins are less correlated than
+their prices (v8 is often flat or on opposite sides), so the diversification term buys less than it pays.
+**Expected:** (a) v8's return correlations about half the price correlations or less, weakly tied to them (slope under
+0.5); (b) v8's Sharpe before costs rises with follow (rank correlation above 0.3), the ranking's rank falls with follow
+(top ranks = low follow); (c) the cost term's spread across coins (in Sharpe units) well under the spread of v8's
+Sharpe across coins. Or not: say which.
+**Read:** pool 28, from 2022; the replay's ranking (its pool coins).
+
+**Numbers** (`iter4_ranking_why.json`; pool 28, from 2022):
+| Part | Measure | Value |
+|---|---|---|
+| (a) price against v8 diversification | 378 pairs: mean price correlation / mean correlation of v8's returns | **0.55 / 0.27**; tied (Pearson 0.85, slope 0.67) |
+| (b) the ranking's order | rank correlation of the ranking's rank with the coin's correlation with the market | **+0.68** (top ranks = coins moving on their own: PAXG 0.15, TRX 0.44, QNT 0.61, CFX 0.63, ALICE 0.67; last: ETH 0.87, LTC 0.81, BTC 0.83, AVAX 0.86, ALGO 0.84) |
+| (b) assumption 1 | v8's Sharpe before costs: tested coins 1.06 (19), new coins 0.46 (9); rank correlation with follow across the 28 coins +0.27 (p 0.16), within each group about 0 | |
+| (c) the cost term | spread (sd) across coins of the cost in Sharpe units 0.13 (range 0.17 to 0.60); of v8's Sharpe before costs 0.49; v8's measured cost drag: mean 0.23, sd 0.12 | |
+
+**Reading.** All three of topic 71's "wrongly designed" parts hold, each in part:
+1. **(b) is the main fault.** The ranking's diversification term rewards low price correlation; low price correlation is
+   "moving on its own"; so its order runs against the one trait that predicts what v8 earns (iteration 2): the
+   ranking's rank and follow are tied at +0.68. PAXG (gold, correlation 0.15) came 3rd; BTC, ETH, LTC came 22nd, 29th,
+   28th. Its assumption "every coin earns the same" fails along the very axis the diversification term rewards.
+2. **(a)** v8's returns on two coins are half as correlated as their prices (0.27 against 0.55): the price
+   correlations overstate the level of the diversification penalty, but rank the pairs in the same order (r 0.85); a
+   second-order fault.
+3. **(c)** The cost term varies across coins four times less than v8's Sharpe (0.13 against 0.49): the ranking was in
+   practice a diversification ranking, as topic 71 suspected. The cost is still real (v8 loses 0.23 Sharpe to it, sd
+   0.12 across coins) and measured with certainty, while the Sharpe spread is mostly noise (with 4.6 years and v8's
+   returns 0.27 correlated across coins, about 0.40 of the 0.49 is expected from luck alone).
+**Step back.** The ranking is a sound idea with one wrong input: it treats a low correlation with the market as pure
+gain, when for v8 it is also a loss of edge. Two ways remain open for a rule that beats the present choice: (1) not a
+cut, which costs diversification (iteration 3), but an **entry and exit screen** light enough to keep the list large;
+(2) **how many coins**: what one more coin is worth at a 20 % fall, which sets the bar any removal must clear. Next:
+(2), then (1).
+
+### Iteration 5 (00:35): how many coins (`iter5_how_many.py`)
+**Hypothesis (before).** With v8's returns 0.27 correlated across coins, the portfolio's swings fall like
+√(ρ + (1−ρ)/k): from 7 to 19 coins the worst fall shrinks by about a fifth, so the return at a 20 % fall rises by about
+a fifth; above 19 coins the gain flattens (a few points a year per coin added). A coin then earns its place when it
+costs less edge than the diversification it brings.
+**Expected:** the median return at a 20 % fall rises with k and flattens near 15-20 coins; at the present size one coin
+more or less is worth about 0.5 to 1 point a year. If it is still rising steeply at 19: more coins (with a light entry
+screen) is the lever, not fewer.
+**Read:** random lists of the tested coins and of the pool 28, redrawn at each window start, judged 2022-01 to 2026-08.
+
+**Numbers** (`iter5_how_many.json`; median of 300 random lists, judged 2022-01 to 2026-08; Sharpe / worst fall at the
+coin factors / return at a 20 % fall; 10th-90th percentile of the last in brackets):
+| k | From the tested coins | From the pool of 28 |
+|---|---|---|
+| 3 | 1.07 / 16.5 % / 19.5 % (10.0 to 34.9) | 0.84 / 19.2 % / 12.6 % |
+| 7 | 1.23 / 14.3 % / 23.3 % (16.8 to 31.2) | 1.01 / 14.9 % / 17.4 % |
+| 11 | 1.30 / 13.0 % / 26.0 % (20.6 to 32.9) | 1.09 / 13.6 % / 19.1 % |
+| 15 | 1.33 / 12.4 % / 27.4 % (24.1 to 31.6) | 1.10 / 13.0 % / 20.3 % |
+| 17 | 1.33 / 12.2 % / 27.9 % (25.3 to 30.4) | 1.10 / 13.2 % / 20.0 % |
+| 19 (all tested) | **1.34 / 12.1 % / 28.1 %** | 1.11 / 12.7 % / 20.4 % |
+| 28 (all) | | 1.13 / 12.3 % / 21.4 % |
+(At the early 2022 reviews fewer than 19 tested coins were eligible: k = 15 to 19 then means all of them.)
+
+**Reading.** As expected: the return at a 20 % fall rises with the number of coins and flattens: +3 points from 7 to
+11 coins, +1.4 from 11 to 15, +0.7 from 15 to 19: **about 0.2 to 0.4 point a year per coin at the present size**. The
+worst fall stops shrinking near 12 % from 15 coins on (v8's common part dominates). And **any k drawn from the pool of
+28 is about 7 points a year below the same k drawn from the tested coins**: what costs is not the number of coins but
+which coins (the 9 replay coins).
+**Step back.** Two consequences. (1) At 19 coins, a removal costs little diversification (0.2 to 0.4 point), so a light
+exit screen needs only a small edge to pay; a halving (iteration 3) costs about 2 points, more than the IC of 0.15
+returned. (2) The real question for the live list is the **entry** of new coins: 9 new coins cost about 7 points. A
+standard entry and exit screen, relative to the present coins' own traits (no fitted number), is the next test.
+
+### Iteration 6 (00:40): light screens, relative to the present coins (`iter6_screens.py`)
+**Hypothesis (before, written with iteration 5's reading).** A screen that removes only the coins clearly worse than
+the present ones on a trait that predicts (follow; the cost in Sharpe units; volume, shown only: found on the judge
+part) keeps the list large and removes the weak coins. One rule for every coin: at every window start, a coin is out
+when its trait is worse than the present choice's lower percentile p (band 10, 25, 40), measured on the 365 days
+before. Applied to the whole pool (entry and exit), or to new coins only (the tested coins always kept).
+**Expected:** (a) follow, entry and exit, at p 25: above the present choice at a 20 % fall, luck <= 5 %, across the
+band; entry-only screens admit only the new coins that resemble the present ones, so they come close to the present
+choice. (b) no screen across its band: the new coins' weakness is not in these traits.
+**Read:** pool 28, judged 2022-01 to 2026-08, 300 random lists of the rule's size per row.
+
+**Numbers** (`iter6_screens.json`; Sharpe / return at a 20 % fall; present choice 1.34 / 28.1 %; all 28 1.12 / 21.3 %):
+| Screen | p 10 | p 25 | p 40 | Luck at p 25 (Sharpe / at 20 %) |
+|---|---|---|---|---|
+| follow, entry and exit (coins 18.6 / 15.4 / 12.4) | 1.16 / 22.3 % | 1.27 / **29.0 %** | 1.23 / 28.0 % | 5.0 % / 2.3 % |
+| follow, entry only | 1.17 / 22.2 % | 1.21 / 24.5 % | 1.23 / 25.2 % | 5.7 % / 14.7 % |
+| costS, entry and exit | 1.21 / 22.8 % | 1.18 / 20.7 % | 1.08 / 19.4 % | 25 % / 40 % |
+| costS, entry only | 1.15 / 20.4 % | 1.23 / 22.2 % | 1.27 / 24.2 % | 6 % / 28 % |
+| volume, entry and exit (shown only) | 1.25 / 27.9 % | 1.25 / 28.0 % | 1.28 / 26.6 % | 5.7 % / 3.0 % |
+| volume, entry only (shown only) | 1.26 / 26.4 % | 1.29 / 28.4 % | 1.29 / 26.1 % | 0 % / 1.0 % |
+| follow and costS, entry and exit (coins 15.0 / 9.7 / 5.6) | 1.32 / 26.2 % | **1.45 / 33.4 %** | 1.23 / 25.9 % | 1.0 % / 0.7 % |
+| follow and costS, entry only | 1.24 / 23.1 % | 1.31 / 25.5 % | 1.33 / 27.0 % | 0.3 % / 9.0 % |
+
+**Reading.** Outcome (b). Every screen beats random lists of its size (the traits are real: luck 0 to 6 % on most
+rows), but **none beats the present choice across its band**: the one row above it (follow and cost at p 25: 1.45 /
+33.4 %, 9.7 coins) falls below at p 10 and p 40, so it is a setting, not a rule (change.md's band test). Entry-only
+screens stay 1 to 7 points under the present choice: **the new coins that pass a screen still earn less** (the
+windows where tested-plus-admitted beat the tested alone: 1 to 3 of 14). So the new coins' weakness is not explained
+by their correlation with the market, their cost or their volume.
+**Step back.** The present choice keeps winning, and it is itself a rule: the research universe of `common/coins.md`
+(a Kraken USD spot market, at least 3 years of data, at least 100,000 USD a day, a perpetual, not at structural risk).
+The 9 new coins came from outside it (the venue's futures list; histories from Binance, Kraken spot or futures). Topic
+71's "something else" is the unmeasured word: is the gap in the coins (their kind) or in their records (the data
+source)? Next: where the gap sits, book by book and on the same days.
