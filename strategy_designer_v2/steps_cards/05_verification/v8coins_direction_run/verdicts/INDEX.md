@@ -12,3 +12,4 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: inconclusive (fit: adapted) [main: 0.0284059; t of the mean, cases of one day summed 1.92065; independent cases 131, days with cases 72]
 134-01_calm-failed-rebound-slide_1d: no effect (fit: adapted) [main: 0.000601684; slope t, clustered by day 0.505475; independent bars with regime mean_reversion 239, of which forecast < 0 123]
 135-01_choppy-agitated-two-day-fall-reversal_1d: inconclusive (fit: exact) [main: 0.0427266; t of the weighted mean, cases of a day summed 1.4468; cases 64, distinct days 49]
+135-02_choppy-agitated-two-day-rise-reversal_1d: inconclusive (fit: exact) [main: 0.00469317; slope t, cases of the same day summed 1.86354; cases 93, distinct days 66]
