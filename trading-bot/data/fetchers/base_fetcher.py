@@ -27,6 +27,7 @@ Optionally subclasses can override:
     value to tolerate weekends.
 """
 
+import collections
 import os
 import datetime
 import logging
@@ -89,6 +90,12 @@ class FetchGapError(RuntimeError):
     already depends on. Only a gap covering time that was NOT already gapped
     fails the write.
     """
+
+
+#: _load_local's last frames, by (path, modification time, size): a file read again in the same process is copied,
+#: not parsed again. 40: the market's 25 coins, the traded coin and some room.
+_LOCAL_READS: "collections.OrderedDict" = collections.OrderedDict()
+_LOCAL_READS_SIZE = 40
 
 
 class BaseFetcher(ABC):
@@ -364,6 +371,14 @@ class BaseFetcher(ABC):
         path = self._csv_path(symbol)
         if not os.path.exists(path):
             return pd.DataFrame()
+        # The same file read again in this process (a run's windows, the market's 25 coins in every window) is not
+        # parsed again: the last frames read, by (path, modification time, size), each returned as a copy
+        # (2026-12-17; a file that changed is read again).
+        st = os.stat(path)
+        key = (os.path.abspath(path), st.st_mtime_ns, st.st_size)
+        if key in _LOCAL_READS:
+            _LOCAL_READS.move_to_end(key)
+            return _LOCAL_READS[key].copy()
         try:
             df = pd.read_csv(path)
             if "timestamp" not in df.columns:
@@ -400,6 +415,9 @@ class BaseFetcher(ABC):
                 f"naive-UTC. Fix the writer that produced this file rather "
                 f"than parsing with utc=True here."
             )
+        _LOCAL_READS[key] = df.copy()
+        while len(_LOCAL_READS) > _LOCAL_READS_SIZE:
+            _LOCAL_READS.popitem(last=False)
         return df
 
     def _gap_intervals(self, timestamps) -> List[Tuple[pd.Timestamp, pd.Timestamp]]:

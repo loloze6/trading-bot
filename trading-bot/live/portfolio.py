@@ -114,8 +114,9 @@ class Portfolio:
 def load(path) -> Portfolio:
     """Read portfolio.json; refuse, listing every cause, what cannot run (02_portfolio_config.md, "Refused at start"):
     a coin not named <COIN>USD or given twice, a strategy twice, a bar not 1h/4h/1d, a weight not above 0, a config
-    that is missing, does not load, or needs an aux feed (not supported live); a size not a number above 0; a stop fall not a number between 0 and 1;
+    that is missing, does not load, or needs an aux feed other than the market's columns (not supported live); a size not a number above 0; a stop fall not a number between 0 and 1;
     a coin_scaling block that is not valid (_coin_scaling); a max_leverage not a number above 0."""
+    from data.feed_registry import MARKET_FEEDS
     from strategies.main_strategy import AdvancedStrategy
     path = Path(path)
     doc = json.loads(path.read_text(encoding="utf-8"))
@@ -152,8 +153,8 @@ def load(path) -> Portfolio:
             errors.append(f"strategy {i + 1}: config {cfg} not found")
         else:
             try:
-                feeds = AdvancedStrategy(config_path=str(cfg)).required_feeds
-                if feeds:
+                feeds = set(AdvancedStrategy(config_path=str(cfg)).required_feeds) - set(MARKET_FEEDS)
+                if feeds:   # the market's columns are computed by the run from the market coins' candles; no other
                     errors.append(f"{name}: needs aux feeds {sorted(feeds)} (not supported by the portfolio run)")
             except Exception as e:  # the strategy's own validation refused it
                 errors.append(f"{name}: config does not load ({e})")

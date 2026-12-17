@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of the next demeaned 5-day relative move on the forecast (5-bar grid, pooled)",
+    "value": 0.00015333555194782265,
+    "statistic": {
+      "name": "slope t, standard errors clustered by day",
+      "value": 1.1977301565290372
+    },
+    "threshold": "confirm if slope t >= 2 and supporting mean > 0; reject if slope t <= -2; else inconclusive; at least 300 distinct days with cases"
+  },
+  "supporting_check": {
+    "name": "mean of sign(forecast) x next demeaned relative move",
+    "value": 0.00106571145095421,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with cases": 617,
+    "cases": 3419
+  },
+  "decided_by": "The slope's t is 1.20, between -2 and 2.",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with a forecast and a recorded rel5 value 5 bars later in the same window; the next relative move is rel5's last_history_value at t+5 minus that coin's mean of these grid outcomes over all its windows; the slope is of that move on the forecast (the predictive direction), its t uses standard errors clustered by UTC day; the supporting mean is over all the same cases; the plan's 300-day minimum, if unmet, gives 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.198 (not below 1), 617 cases (30 needed)",
+    "t_in_idea_direction": 1.1977301565290372,
+    "cases": 617
+  }
+}

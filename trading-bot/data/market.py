@@ -139,15 +139,28 @@ def coin_bars(symbol: str, start, end, bar_seconds: int, exchange: str, data_dir
     if not (Path(data_dir) / name).exists():
         return pd.DataFrame(columns=["timestamp", "close"])
     reader = DataManager([symbol], interval_seconds=bar_seconds, mode="backtest", fetch_interval_seconds=file_bar)
-    t0 = _align(pd.Timestamp(start), bar_seconds)
-    lo = t0 - pd.Timedelta(days=MAX_MOVE_DAYS) - pd.Timedelta(seconds=bar_seconds)
+    lo = _first_read(start, bar_seconds)
     pieces = [reader.fetch_historical_data(symbol, a, b, exchange=exchange)
               for a, b in _covered_spans(data_dir, name, lo, end)]
     pieces = [p for p in pieces if len(p)]
     if not pieces:
         return pd.DataFrame(columns=["timestamp", "close"])
     rows = pd.concat(pieces).sort_values("timestamp").drop_duplicates("timestamp")
-    rows = rows[rows["timestamp"] >= lo]
+    return bars_from_rows(symbol, rows[rows["timestamp"] >= lo], bar_seconds)
+
+
+def _first_read(start, bar_seconds: int) -> pd.Timestamp:
+    """The first instant a run's market reads: MAX_MOVE_DAYS and one bar before the start's bar."""
+    return (_align(pd.Timestamp(start), bar_seconds) - datetime.timedelta(days=MAX_MOVE_DAYS)
+            - datetime.timedelta(seconds=int(bar_seconds)))
+
+
+def bars_from_rows(symbol: str, rows: pd.DataFrame, bar_seconds: int) -> pd.DataFrame:
+    """The bars of `bar_seconds` (timestamp = the bar's start, close) built from completed candles of a smaller or
+    equal size (columns timestamp, open, high, low, close, volume), by CandleBuilder, the one aggregation engine: the
+    backtest's files and the live run's fetched candles alike. The last bar is closed with the last row given: the
+    caller gives rows up to a bar's end (live: only rows whose hour has passed)."""
+    rows = rows.sort_values("timestamp")
     builder = CandleBuilder(interval_seconds=bar_seconds)
     cols = {c: rows[c].tolist() for c in ("timestamp", "open", "high", "low", "close", "volume") if c in rows.columns}
     for i in range(len(rows)):
@@ -171,7 +184,7 @@ def moves(bars: pd.DataFrame) -> pd.Series:
     index = pd.DatetimeIndex(bars["timestamp"])
     close = pd.Series(bars["close"].to_numpy(dtype=np.float64), index=index)
     close = close.where(close > 0)
-    recent = pd.Series(index, index=index).diff() <= pd.Timedelta(days=MAX_MOVE_DAYS)
+    recent = pd.Series(index, index=index).diff() <= datetime.timedelta(days=MAX_MOVE_DAYS)
     return np.log(close).diff().where(recent)
 
 
@@ -197,23 +210,34 @@ def market_columns(member_moves: Dict[str, pd.Series], counts_from: Dict[str, Op
 
 
 def market_frame(symbol: str, start, end, bar_seconds: int, exchange: str, data_dir=DATA_DIR,
-                 market: Optional[Market] = None) -> pd.DataFrame:
+                 market: Optional[Market] = None, rows_of=None) -> pd.DataFrame:
     """The market's columns for `symbol`'s run: one row per bar start in [start's bar, end] (columns timestamp and
-    MARKET_COLUMNS). Reads the market's coins and the traded coin through coin_bars."""
+    MARKET_COLUMNS). The coins' bars: from the local files (coin_bars) in a backtest; with `rows_of` (symbol -> the
+    completed candles a live run fetched, or None), built from those candles by bars_from_rows. Each coin's first day
+    is read from its daily file in both."""
     if Path(data_dir).resolve() != DATA_DIR.resolve():
         raise ValueError(f"the market reads the price path's folder {DATA_DIR} only, not {data_dir}")
     market = market or load_market()
     if exchange != market.exchange:
         raise MarketUnavailableError(f"the market is defined on '{market.exchange}' (config/market.yaml); this run is "
                                      f"on '{exchange}'")
-    offset = pd.Timedelta(days=market.days_before_counting)
+    offset = datetime.timedelta(days=market.days_before_counting)
     member_moves, counts_from = {}, {}
+    lo = _first_read(start, bar_seconds)
+
+    def bars(s):
+        if rows_of is None:
+            return coin_bars(s, start, end, bar_seconds, exchange, data_dir)
+        rows = rows_of(s)
+        if rows is None or not len(rows):
+            return pd.DataFrame(columns=["timestamp", "close"])
+        return bars_from_rows(s, rows[pd.to_datetime(rows["timestamp"]) >= lo], bar_seconds)
+
     for member in market.symbols:
-        member_moves[member] = moves(coin_bars(member, start, end, bar_seconds, exchange, data_dir))
+        member_moves[member] = moves(bars(member))
         first = first_day(member, exchange, data_dir)
         counts_from[member] = None if first is None else first + offset
-    own = member_moves[symbol] if symbol in member_moves else moves(
-        coin_bars(symbol, start, end, bar_seconds, exchange, data_dir))
+    own = member_moves[symbol] if symbol in member_moves else moves(bars(symbol))
     columns = market_columns(member_moves, counts_from, own, symbol)
     t0, t1 = _align(pd.Timestamp(start), bar_seconds), BaseFetcher._inclusive_end(pd.Timestamp(end))
     columns = columns[(columns.index >= t0) & (columns.index <= t1)]

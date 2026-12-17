@@ -34,7 +34,8 @@ from pathlib import Path
 import pandas as pd
 
 from live import kraken, portfolio as pf, safety
-from live.portfolio_run import LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, warmup_start
+from live.portfolio_run import (LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, market_coins, market_rows,
+                               reads_market, warmup_start)
 
 HOUR = datetime.timedelta(hours=1)
 FIRST_TRY = datetime.timedelta(seconds=3)     # Kraken publishes an hour's candle within 2 s (live/validation)
@@ -93,7 +94,11 @@ class PaperRun:
         required = {s.name: AdvancedStrategy(config_path=str(s.config)).required_bars for s in self.p.strategies}
         first_day = min(warmup_start(self.cutoffs[s.name], required[s.name], s.interval) for s in self.p.strategies)
         (self.dir / "candles").mkdir(parents=True)
-        hourly = {c: self._fetch(c, pd.Timestamp(first_day), now) for c in self.p.coins}
+        reads = {s.name: reads_market(s) for s in self.p.strategies}
+        # the market's other coins, fetched and recorded like the traded ones, only when a strategy reads the market
+        self.extra = [m for m in market_coins() if m not in self.p.coins] if any(reads.values()) else []
+        hourly = {c: self._fetch(c, pd.Timestamp(first_day), now) for c in list(self.p.coins) + self.extra}
+        self.extra_rows = {m: _with_end(hourly[m].copy(), 3600) for m in self.extra}
         self.instances, refusals = [], []
         for s in self.p.strategies:
             day = pd.Timestamp(warmup_start(self.cutoffs[s.name], required[s.name], s.interval))
@@ -102,7 +107,11 @@ class PaperRun:
                 if rows.empty:
                     refusals.append(f"{s.name} on {c}: no candles from the exchange from {day.date()}")
                     continue
-                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, _with_end(rows.copy(), 3600))
+                feeds = None
+                own = _with_end(rows.copy(), 3600)
+                if reads[s.name]:     # up to the end of the coin's own last candle, as in each cycle
+                    feeds = self._market(c, s.interval, hourly, day, min(now, own["_end"].iloc[-1]))
+                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, own, feeds)
                 self.instances.append(Fed(slot, self.cutoffs[s.name]))
         if refusals:
             raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
@@ -121,6 +130,12 @@ class PaperRun:
         self._summary(account)
         logger.warning(f"PAPER launched: {len(self.instances)} instances, first cycle at {now.ceil('h')}")
 
+    def _market(self, coin, interval, rows, start, h):
+        """The market's rows for `coin` at `interval` from start's bar, for the bars that have ended by `h` only
+        (portfolio_run.market_rows, on the candles fetched so far: `rows`, coin -> its hourly candles)."""
+        new = market_rows(coin, interval, lambda m: rows.get(m), start, h)
+        return new[new["timestamp"] + datetime.timedelta(seconds=interval) <= h].reset_index(drop=True)
+
     def _fetch(self, coin, since, now):
         rows = kraken.fetch_completed_candles(self.ex, coin, 3600, since, now)
         path = self.dir / "candles" / f"{coin}.csv"
@@ -136,8 +151,9 @@ class PaperRun:
     # ---- the hourly cycle -----------------------------------------------------------------------------------------
     def cycle(self, h):
         """One cycle for the hour that ended at `h`."""
-        for c in self.p.coins:
-            last = self.mark_time.get(c)
+        for c in list(self.p.coins) + self.extra:
+            last = self.mark_time.get(c) if c in self.p.coins else (
+                self.extra_rows[c]["_end"].iloc[-1] if len(self.extra_rows[c]) else None)
             since = last if last is not None else h - HOUR
             rows = self._fetch(c, since, pd.Timestamp(self.clock()))
             if rows.empty or rows["timestamp"].iloc[-1] + HOUR < h:          # the last hour's candle not there yet
@@ -147,9 +163,14 @@ class PaperRun:
                 rows = pd.concat([rows, more]) if not more.empty else rows
             if not rows.empty:
                 new = _with_end(rows.copy(), 3600)
+                if c in self.extra:
+                    old = self.extra_rows[c]
+                    self.extra_rows[c] = new if old.empty else pd.concat(
+                        [old, new[new["_end"] > old["_end"].iloc[-1]]], ignore_index=True)
                 for u in self.instances:
                     if u.coin == c:
                         u.rows = pd.concat([u.rows, new[new["_end"] > u.rows["_end"].iloc[-1]]], ignore_index=True)
+        self._extend_market(h)
         self._feed(h)
         account = self.read_account()
         if h.hour == 0:
@@ -159,6 +180,28 @@ class PaperRun:
             self.tripped = h                      # the run loop stops after this cycle (03_safety_stop.md)
         self.cycles += 1
         self._summary(account, h)
+
+    def _extend_market(self, h):
+        """Each market-reading instance's market rows, extended with the bars that have ended by `h` and by the end of
+        the instance's own last candle (a bar whose own last hour is still missing gets its row when that candle comes,
+        as the instance decides it then), computed on the candles fetched so far. A market coin whose candles are late
+        counts with its bar as known at `h` (closed at its last candle in), as an hour without a trade is read: live
+        cannot tell the two apart; the paper proof's replay, on every recorded candle, shows such a late candle."""
+        readers = [u for u in self.instances if u.feeds is not None]
+        if not readers:
+            return
+        rows = dict(self.extra_rows)
+        for u in self.instances:
+            rows.setdefault(u.coin, u.rows)
+        for u in readers:
+            iv = u.strategy.interval
+            start = u.feeds["timestamp"].iloc[-1] + datetime.timedelta(seconds=iv) if len(u.feeds) else u.rows[
+                "timestamp"].iloc[0]
+            new = self._market(u.coin, iv, rows, start, min(h, u.rows["_end"].iloc[-1]))
+            if len(u.feeds):
+                new = new[new["timestamp"] > u.feeds["timestamp"].iloc[-1]]
+            if len(new):
+                u.feeds = pd.concat([u.feeds, new], ignore_index=True)
 
     def _set_scales(self, h, total):
         for u in self.instances:

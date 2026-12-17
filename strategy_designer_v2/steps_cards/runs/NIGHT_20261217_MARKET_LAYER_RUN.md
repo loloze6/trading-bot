@@ -244,3 +244,194 @@ market and its rank): `bars.csv` carries `market_return` and `coin_rank`; 14 to 
 value from the first row; measured on ETHUSD 2022: 932.73 on all 365 rows). A file compared row by row up to a date
 differs there as soon as the run's end differs. It affects any reader of those two columns (the live proof compares
 `portfolio_states.csv` whole runs, so it is not hit there).
+
+---
+
+## Stage 4. The proofs (CLAUDE.md, "Shared code")
+"Before" is the base commit `d79b65ea1c1` in a separate worktree; "after" is the branch. Same venv
+(`/home/user/venv`, `trading-bot/requirements.txt`).
+
+### (a) Held v8 strategies rerun on fixed inputs: identical
+Script `rerun.py` (kept in the session's scratch; the call is `core.launcher.run_backtest(config, coin, start, end,
+interval_seconds=bar, warmup_prefetch=True, exchange="kraken", market_type="futures")`, as the live proof calls it).
+| Strategy (v8_12coins) | Bar | Coin, window |
+|---|---|---|
+| 077-01 choppy agitated width graded rebound | 1d | BTC 2019-2025; ETH 2022-01..04; DOGE 2021-05..2025-08 |
+| 031-01 volatile down day next day rebound | 1d | BTC 2019-2025; XRP 2023-01..04 |
+| 067-02 calm choppy month rise continues | 1d | LTC 2020-2024 |
+| 026-04 heavy weekend falls continue | **1h** | ETH 2022-01..08; BTC 2024-05..08 |
+**8 runs, 7 files each, compared byte by byte:** `bars.csv`, `trades.json`, `metrics.json`, `portfolio_states.csv`,
+`forecast_distribution.csv`: **identical in all 8.** `manifest.json`: differs only in `run_id`, `created_utc` and
+`git_sha` (allowed: the run's identity and time). `tradesxl.xlsx`: bytes differ (the zip's timestamps), **every cell
+identical** (read with openpyxl, all sheets, all rows). A strategy that reads no market column registers no market
+feed (D-146): its run does not touch the new code.
+
+### (b) The test suites, counted before and after
+| Suite | Command | Before | After |
+|---|---|---|---|
+| The bot's | `cd trading-bot && VENV -m pytest -q -n 4` | 1,835 passed, 16 skipped, 3 failed + 3 errors, **all six "Timeout (>30.0s)"** under load; the six alone (`--timeout 600`): passed | 1,855 passed, 16 skipped, 3 failed: two timeouts (passed alone) and one real, `test_no_generic_timedelta_warning` (my `pd.Timedelta` in `data/`): fixed (`datetime.timedelta`), then passed |
+| | totals once the timeouts are rerun alone | **1,841 passed** | **1,858 passed** = 1,841 + 17 new (14 in `test_market_layer.py`, 3 component specs) |
+| The cards' | `VENV -m pytest -q strategy_designer_v2/steps_cards` (CLAUDE.md's command) | **fails at collection on the base commit**: 2 errors, `runs/reasoning_e2e/d1_test.py` and `premise_test.py` are scripts that read `sys.argv` when imported (9.5 minutes, 0 tests run). Pre-existing, reported | |
+| | the same with `--ignore=strategy_designer_v2/steps_cards/runs` | 645 passed, 6 failed, 2 skipped | **647 passed** (645 + 2 new: `test_market_coins.py`, `test_target_box.py::test_the_market_counts_as_provided...`), the **same 6** failed (`test_pinned`, `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2: pre-existing), 2 skipped |
+Two tests changed (they count the registry's entries): `test_aux_feed_localstorage_flag` (8 → 11 entries, the
+market's three stubbed like the others), `test_whale_footprint_fetcher::test_the_pre_existing_feeds_are_untouched`
+(the open registry now holds the market's three; still no reserved whale column).
+
+### (c) No lookahead
+`tests/test_market_layer.py` (real files, Kraken):
+- `test_cutting_the_other_coins_after_a_day_changes_no_market_value_before_it`: the other coins' bars cut after
+  D = 2022-07-01: every market value before D identical (daily 2022, 181 bars; hourly 2022-06-20..07-10), and after D
+  only the traded coin itself counts (the cut is real).
+- `test_cutting_the_other_coins_after_a_day_changes_no_decision_before_it`: a strategy reading the coin against the
+  market and its rank, ETHUSD 2022, run twice by `run_backtest` (full, cut): every column of `bars.csv` and of
+  `portfolio_states.csv` before D identical (the market's columns, the forecast, the allocation, the trades, the
+  value), except the two columns of the reported defect (the run's final balance on every row); the forecasts after D
+  do differ.
+- `test_the_market_at_a_bar_does_not_depend_on_the_windows_start` (1d and 1h): two starts, the same values.
+- The causality guard: the market feeds are registered with a window of one bar (`test_load_data_gives_a_bar_feed_the_runs_bar_and_a_one_bar_window`).
+
+### (d) Live
+`tests/test_live_portfolio.py` (backtest mode, **mock mode** with a fake Kraken, parallel against hour by hour, paper on
+a simulated clock with its no-lookahead check, safety, orders), `test_live_kraken.py`, `test_live_coin_scaling.py`,
+`test_live_portfolio_from_research.py`, `test_run_report.py`, `test_aux_feed_delay.py`: **103 passed before, 103
+passed after** (none skipped: `portfolios/v8_12coins` and the hourly files are present). No file under `live/` is
+changed; `live/portfolio.py` still refuses a strategy that needs a feed (the market's included) until the live side
+is built.
+
+---
+
+## Stage 6. The trial: one hand-written idea through `run_idea` (01:06 to 01:26 UTC)
+**Purpose and expected outcome (written before):** see every step accept an idea that reads the market, end to end;
+a few USD. Expected: step 3 writes a plan with a market component (not "untestable: another coin"), steps 4 to 7 run
+on it; what breaks in the layer is fixed, what breaks elsewhere reported.
+
+The idea (and its brief, `133_a-coin-ahead-of-the-market-stays-ahead`, written by hand for the trial): *"When a coin
+has risen more than the market (the average daily move of the other large coins) over the last 20 days, it keeps
+rising more than the market over the next 5 days, and a coin that has lagged the market keeps lagging."*
+```
+python3 strategy_designer_v2/steps_cards/orchestration/run_idea/helper/run_idea.py 133-01_coin-ahead-of-the-market-keeps-its-lead.md --run market_trial_run --python /home/user/venv/bin/python --brief 133_a-coin-ahead-of-the-market-stays-ahead.md
+```
+| Step | What happened | USD | Minutes |
+|---|---|---|---|
+| 3 | **plan** (fit adapted): `CoinAgainstMarketComponent` period 20 (weight 1), hold 5 days; `aux_feeds: ["market_return"]`; its category: price + macro and other markets / relative value between assets / **other assets at the same time** | 1.32 | 0.5 |
+| 4 | backtest on BTC, ETH, LTC, XMR, XRP, ZEC, folds A to D (the old data use: no `--data-use 2`) | 0 | 17.7 (beside two test suites: not a speed measure) |
+| 5 | inconclusive: slope t 1.20 (clustered by day), 3,419 cases on 617 days | 0.18 | 0.6 |
+| 6 | not profitable enough: Sharpe 0.22, minus holding's −0.33, Calmar 0.05 | 0 | 0.1 |
+| 7 | 7.b proposed `133-01.b1_lead-persists-wider-coin-set`; 7.g: no ideas (looked at leads over 3 to 60 days, regimes, coins, years); 7.a, c, d, e not run (their entry conditions) | 0.93 | 2.0 |
+**Reading: every step accepted the idea end to end; nothing broke in the layer or elsewhere.** Total 2.42 USD.
+The idea itself is not real on these coins (t 1.20); that is the research's answer, not the layer's.
+
+**Two findings for the operator (reported, not patched):**
+1. **A relative-value idea is tested as a bet on the coin.** The bot trades one coin; the market's own move stays in
+   the coin's returns. "The coin keeps beating the market" is tested as "the coin rises", which mixes the idea with the
+   market's direction. A test of the idea itself needs the coin traded against the market (long the coin, short the
+   market, or the forecast scored on the coin's return minus the market's). Not built; a topic for the operator.
+2. **Line 7.b's next idea names final coins** (LINK, UNI, SOL among 19 instruments) in a run without `--data-use 2`
+   (the old data use). A research run on the market should be started with `--data-use 2`.
+
+**Speed (measured after the trial):** the market cost about 2-4 s per daily window, three quarters of it the holdout
+guard parsing `campaign_data_policy.yaml` on each of the 25 coins' reads; it now parses it again only when the file
+changes (commit `311eb021a30`): **0.43 s per daily window, 3.7 s per hourly window** (4 months plus warm-up).
+
+---
+
+## Stage 7. After the reports: the live side, speed, hardening (01:30 to 02:10 UTC)
+The designer's session was told at 01:00 that the live side would be built after the trial unless it said no; it did
+not answer; built on the branch, every piece only active for a strategy that reads the market.
+
+### The live side (commit `1fbb3c96168`)
+| File | Change |
+|---|---|
+| `data/market.py` | `bars_from_rows` (the bars from any completed candles, by `CandleBuilder`); `market_frame(..., rows_of=)`: the coins' bars from given candles instead of the files (live), the same computation |
+| `data/data_manager.py` | `_feed_on_grid`: the feed transform (delay, bucket, fill) extracted unchanged from `_premerge_aux_feeds`, used by it and by the live attach; `push_feed_rows` (live): a run pushes a feed's rows; `_attach_aux_columns` (live): pushed rows joined by the same transform and causality guard; a bar after the last pushed row of a per-bar feed gets NaN, never an older bar's value |
+| `data/fetchers/market_fetcher.py` | `rows_of`: the proof's replay computes the market from a session's recorded candles |
+| `live/instance.py` | registers the feeds its strategy reads (in the registry's order, as the engine); `feed(rows, feed_rows)` pushes the market rows first |
+| `live/portfolio_run.py` | `reads_market`, `market_coins`, `market_rows`; `Slot.feeds`; `Fed.advance` pushes only rows whose bar has ended by the hour; `Start` computes them from the market coins' candles; mock fetches and records the market's other coins only when a strategy reads the market |
+| `live/portfolio_paper.py` | launch and each hour: the market's other coins fetched (same request, same retry) and recorded; each market-reading slot's rows extended with the bars that ended (`_extend_market`) |
+| `live/portfolio.py` | a strategy needing only the market's columns is accepted; any other feed still refused |
+| `live/proof/portfolio_proof.py` | the replay registers the market feeds from the session's recorded candles |
+| `tests/test_live_market.py` | 6 tests (below) |
+| `live_preparation/02_market_data.md`, `02_portfolio_config.md` | "The market's coins" (what is fetched more, the late coin rule), the refusal line; marked awaiting the operator's go |
+
+Proofs (`tests/test_live_market.py`, 6 passed): a strategy reading only the market is accepted, funding still refused;
+**backtest mode (bars 1h, continuous, w28): every instance's record equals the engine's** (`portfolio_proof engine`,
+Test 2); **a mock run fetches and records the 25 market coins and replays identically** (`replay`); a portfolio
+reading no market fetches no other coin; **a paper run on a simulated clock gives no market row before its bar has
+ended and replays identically** (`paper`); `push_feed_rows`: attached at its bar, NaN for a bar with no row yet, a row
+pushed once. The live tests of v8 (103) still pass.
+
+### Speed (all measured; results unchanged)
+| Change | Shared file | Before | After | Proof |
+|---|---|---|---|---|
+| `coverage.yaml` parsed again only when it changed | `data/coverage.py` | ~130 parses per market run, 0.17 s each | 1 | the reruns |
+| `campaign_data_policy.yaml` (the holdout guard) the same | `data/data_manager.py` | ~50 parses, 0.07 s each | 1 | the seal-guard tests (71 passed) |
+| a local file read again in a process is copied, not parsed | `data/fetchers/base_fetcher.py` | hourly market 3.7 s per window | 1.0 s once read | the data tests |
+| the bar-by-bar join of a pre-merged feed: the feed's sorted rows read once, each bar looked up by position | `data/data_manager.py` | 30.6 s of a 54 s hourly run (2 feeds, profiled) | 6.6 s | 400 random cases equal to `merge_asof` (frame and refusal, `test_aux_feed_attach_lookup.py`); 4 real runs byte-identical |
+Market cost per window: **daily 0.43 s, hourly about 1 s** once the files are read in the process. A 4-month hourly
+run of a market strategy: 17.7 s (a plain hourly strategy: about 11 s). Every strategy that reads a feed (funding,
+fear and greed) gains the join's speed-up: the same funding run 24.2 s → 13.5 s.
+
+### Final proofs on the final code (commit `429a1e73755`)
+- (a) the 8 v8 reruns: `bars.csv`, `trades.json`, `metrics.json`, `portfolio_states.csv`,
+  `forecast_distribution.csv` **identical with the base commit, 8 of 8**.
+- the feed-reading runs (market 1h ETH, 1d ETH, 4h BTC; funding 1h AVAXUSDT on Binance): the same five files
+  **identical** before and after the speed changes, 4 of 4.
+- (b) the bot's suite: **1,865 passed, 16 skipped, 0 failed** (= 1,841 at the base + 24 new: 14 market layer, 3
+  component specs, 6 live market, 1 attach lookup); the cards' suite (runs/ left out): 647 passed, the same 6
+  pre-existing failures.
+
+### Hardening: edge cases checked
+| Case | What happens | Where |
+|---|---|---|
+| A run on Binance asks for the market | refused at load: "the market is defined on 'kraken'" | `test_a_run_on_another_venue_is_refused` |
+| A coin of the market not yet listed, in its first 90 days, or with a hole | does not count at that bar; `market_coins` says how many did | `test_a_coin_counts_from_its_91st_day_only` |
+| A coin back after more than 30 days without a trade | no move at its first bar back (it starts again) | `test_a_move_is_measured_over_30_days_at_most` |
+| The market has no other coin (2013 to 2015: 0 to 2 coins) | `coin_rank` NaN, the component NaN (never a made-up 0) | real-data check, `CoinRankAmongCoinsComponent` |
+| The traded coin is a final coin (the final test) | compared with the 25 market coins; the market never holds it | `test_a_coin_outside_the_market_is_compared_with_all_of_its_coins` |
+| 4h bars | built from the 4h files where they exist, else from the hourly (the price's rule) | the 4h speed-proof run |
+| A market feed pushed late live | that bar gets NaN, never the previous bar's value | `test_a_pushed_row_is_attached_at_its_bar_and_a_bar_without_one_gets_nan` |
+| The window's start | the market at a bar is the same | `test_the_market_at_a_bar_does_not_depend_on_the_windows_start` |
+
+### What the operator must approve (merge to master), and what each touches elsewhere
+| # | Change | Touches elsewhere | Risk, proof |
+|---|---|---|---|
+| 1 | The market layer in the backtest (`config/market.yaml`, `data/market.py`, `MarketFetcher`, 3 feeds, `BAR` windows in `load_data`) | only runs whose components declare a market column; others register no market feed (D-146) | proven: 8 v8 reruns identical; no lookahead tests |
+| 2 | The market's definition: 25 portfolio-group coins, equal weights, 91st day, 30-day move limit | every market reading; must follow the next final draw (`common/test_market_coins.py` fails until the list follows) | a choice: equal weights (no capitalisation on file); the named bias: coins that lived to 2026 |
+| 3 | Three components and their catalogue, classing, build records | step 3's catalogue (189 classes), the category census (question 3 now "other assets at the same time" for a market component: the rule already written in `idea_category.md`) | standard checks and real-data checks passed |
+| 4 | "macro and other markets" derived as provided (`target_box.market_columns`) | the conductor's `kept_kinds`: a variety run may now keep "macro and other markets" and "relative value between assets" | a run on these kinds stops at step 1 until item 6 is decided |
+| 5 | The live side (accepts the market's columns; fetches the market's coins when needed) | `live/` and two live cards; a v8-like portfolio unchanged (tested) | proven by the engine, replay and paper proofs; **13 more Kraken requests an hour** when used |
+| 6 | Step 1's prompt and the idea definition (proposed wording sent to the designer, not changed) | every brief and idea of later runs | the designer's or the operator's call |
+| 7 | Speed: three parse/read caches, the attach lookup | every backtest (faster); a data tool rewriting a file mid-process is read again (modification time) | results identical (reruns, 400 random cases, the full suite) |
+
+### Topics for the operator (not built)
+- **Trading the coin against the market** (the trial's finding 1): a relative-value idea is today tested as a bet on
+  the coin. A test of the idea itself scores the forecast on the coin's return minus the market's, or trades a hedge.
+- **Another single coin's own bars** (BTC's trend for an altcoin): the same mechanism, one more column per coin (e.g.
+  `btc_return`); not built (the fewest columns that open the three kinds came first).
+- **Pre-existing defects found:** `balances.USDT.free` holds the run's final balance on every row of `bars.csv` and
+  `portfolio_states.csv`; CLAUDE.md's cards test command fails at collection on `runs/reasoning_e2e/*_test.py`.
+
+### Memory of the read cache (measured 02:11)
+The 25 hourly files held by the read cache: **141 MB** (40 frames at most, about 230 MB at worst); a backtest process
+reading the hourly market peaks at about 300 to 430 MB (4 parallel step-4 processes: about 1.7 GB on this machine of
+16 GB). Daily: a few MB. To watch on the operator's machine when several hourly market runs go in parallel.
+
+### Step 1 and the research theme: the evidence for item 6 (02:10, nothing committed)
+Step 1's helper called on the research theme (sent to the designer), in a run in `--data-use 2`, with a scratch copy
+of its prompt:
+| Prompt | Answer | USD |
+|---|---|---|
+| as it is (`01_brief/helper/system_prompt.md` l. 3) | "not researchable: ... That information needs several coins' bars together, and here each coin is tested on its own bars alone." | 0.50 |
+| with the proposed wording (the market as a whole may be read; another single coin's own bars may not) | a brief: "001_coin-gap-to-market-reverts: A coin's move beyond or short of the market's move over a bar is partly given back, as liquidity providers and cross-coin traders absorb coin-only flow." (the 12 research coins written by code, no final coin) | 0.60 |
+
+### An independent review of the whole diff (02:15 to 02:25; a separate agent, given the code, not my conclusions)
+| Found | Severity | Fix |
+|---|---|---|
+| Paper mode, 4h or 1d bars: a candle still missing after the retry froze a market row built from a bar closed early (reproduced: `market_return` 0.0085 instead of 0.0046); for the traded coin's own late candle, `coin_rank` frozen wrong | medium (live only; not lookahead: only past data) | a bar's market row is computed once the instance's own candles reach the bar's end (when it decides it); a late *market* coin counts with its bar as known (live cannot tell it from an hour without a trade), written in `02_market_data.md`; the paper proof's replay shows such a difference. Test `test_a_bar_whose_own_last_hour_is_late_gets_its_market_row_when_that_candle_comes`: fails on the old code, passes (commit `745bbeba3c3`) |
+| An engine with no strategy registered the market feeds (computed for nothing; raised on Binance) | low (tests only) | with no strategy, a feed on the run's bar is not registered, as before (commit `04b0c42438d`); the D-146 tests pass (18) |
+Checked and found sound by the review: no lookahead in `data/market.py` (row T from bars of T and earlier; the 30-day
+read; the 90-day rule; ties and NaN in `coin_rank`); the backtest join (row T to bar T, the guard at equality; no
+stale value after the market's last row); the attach lookup equal to `merge_asof` (its own 300 random cases); the
+live push (no row before its bar ends, NaN after the last pushed row); the three caches (copies returned, keys by
+modification time and size, per process under fork); `load_data` unchanged for feeds declared in seconds; no import
+cycle.

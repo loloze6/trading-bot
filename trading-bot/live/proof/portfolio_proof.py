@@ -133,6 +133,31 @@ def p1_engine(run_dir, portfolio, workers=None):
         return list(pool.map(_engine_one, tasks))
 
 
+def _register_market(dm, strategy, candles_dir, coin, interval, day, data):
+    """For a strategy that reads the market's columns: the market feeds registered on the replay's DataManager as the
+    backtest registers them (BacktestEngine.load_data), computed by the same MarketFetcher from the session's recorded
+    candles of every market coin (candles/<COIN>.csv; a coin without a file has none)."""
+    from data.feed_registry import BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_REGISTRY, FEED_WINDOW_SECONDS
+    from data.fetchers import MarketFetcher
+    needed = [n for n in FEED_REGISTRY if n in strategy.required_feeds]
+    if not needed:
+        return
+
+    def recorded(symbol, cache={}):
+        if (candles_dir, symbol) not in cache:
+            f = Path(candles_dir) / f"{symbol}.csv"
+            cache[(candles_dir, symbol)] = pd.read_csv(f, parse_dates=["timestamp"]) if f.exists() else None
+        return cache[(candles_dir, symbol)]
+
+    rows_of = lambda m: data if m == coin else recorded(m)
+    for name in needed:
+        window = FEED_WINDOW_SECONDS[name]
+        dm.register_feed(name, MarketFetcher(day, str(data["timestamp"].max()), [coin], "kraken", interval,
+                                             rows_of=rows_of),
+                         window_seconds=interval if window == BAR else window, agg=FEED_AGG[name],
+                         fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True)
+
+
 def p1_replay(run_dir, portfolio):
     """The backtest engine on the session's recorded candles (as the removed one-strategy path's replay did for one pair):
     the same warm-up start (the backtest's day), cut-off and costs; its per-bar record against record.csv, byte for
@@ -160,6 +185,7 @@ def p1_replay(run_dir, portfolio):
                 day = warmup_start(cutoff, parts["strategy"].required_bars, iv[bar])
                 data = candles[candles["timestamp"] >= pd.Timestamp(day)].reset_index(drop=True)
                 dm = parts.pop("data_manager")
+                _register_market(dm, parts["strategy"], s / "candles", coin, iv[bar], day, data)
                 engine = BacktestEngine(data_manager=dm, logger=logging.getLogger("trading_bot"),
                                         candle_interval_seconds=iv[bar], test_mode=True, symbols=[coin],
                                         initial_capital=RECORD_START, exchange="kraken",
