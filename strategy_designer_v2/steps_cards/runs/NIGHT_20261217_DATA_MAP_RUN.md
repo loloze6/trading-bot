@@ -335,7 +335,7 @@ daily bars, `extend_kraken_daily.py`; hourly needs the same), (2) months: each m
 Kraken's own history, and (3) the operator's bulk Kraken export (from 2022-03-22, on the Windows machine) would give
 Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-proxy coins.
 
-## Steps 1 and 2 read what is provided (session 3's rule merged, 03:15 to 03:35)
+## Steps 1 and 2 read what is provided (session 3's rule merged, 03:05 to 03:15)
 Session 3's commit `762984d5b46` (the prompts' data sentence derived from `data_available.md`) merged; one conflict
 (`target_box.py`: session 3's version kept, with `workflow_venue` and `feed_files`, which the information catalogue
 reads). Two changes here:
@@ -363,11 +363,11 @@ macro and other markets, calendar. **The rendered sentence** (steps 1 and 2, `{{
 > options; the news; another single coin's own bars.
 
 Themes: `runs/night_20261217/themes/tradesize.theme.txt` (new); `flow.theme.txt` now names the venue perpetual's
-flow (the Binance one is not provided). The runs are the designer's (commands sent at 03:35).
+flow (the Binance one is not provided). The runs are the designer's (commands sent at 03:15).
 
-## Funding as a cost (improvement 2; 02:55 to 03:20)
+## Funding as a cost (improvement 2; 02:50 to 03:25; the designer's yes, with conditions)
 **Why:** the step back of the night (the reading, below): the live file would pay about 2.25 points a year of funding
-that no backtest counts. **Asked** of the designer at 02:55; built meanwhile in a separate tree, **off by default**.
+that no backtest counts. **Asked** of the designer; their yes came with conditions (own commits, proof off and on, the side that pays with one worked day, the stand-in years named in the output, the live bot's own number); built in a separate tree, then brought in as its own commits, **off by default**.
 
 **What it is.** One switch, `cost_model.yaml` `perp.funding.modeled` (false: off, as before). When true,
 `backtest/venue_resolver.py` writes `model_funding: true` into the protocol, `run_protocol.py` passes it to the engine,
@@ -396,7 +396,29 @@ tested).
   over the bar, each payment grown by the book's return to the end); the engine's charge agrees within 4 %.
 - The four months of 2021 cost a 1-hour ADA strategy 7.6 points, a 4-hour XRP one 4.9: the same order as stage C's
   2020-2021 numbers. Every v8 strategy here is long when it holds, so funding is a cost; a short would receive it.
-- Off (the switch as it is): same files on the 4 strategies x 2 windows (see below); the tests: see the final state.
+- Off (the switch as it is): same files on the 4 strategies x 2 windows, rerun on the final code (`proof.json`, against
+  `a3fb89af08a`, the commit before); the tests: see the final state. On: the same numbers on the final code.
+
+**Which side pays (the engine's sign, `execution/portfolio_info.py` `apply_funding`):** cash flow = - side x position
+value x the rates over the bar; a positive rate takes from a long and gives to a short. **One worked day** (031-01, ETH,
+daily bars, 2021-01-02): the strategy went long at the close of 2021-01-01 at 0.35574 of 999.80 USD, 0.48665 ETH at
+730.85; at the close of 2021-01-02 (775.01) the position is worth 377.16 USD. The file's rates that day are the
+stand-in's three 8-hour rates, 0.025572 %, 0.049233 %, 0.109186 % (stored per hour: / 8), 0.183991 % in all. Charge:
+-(+1) x 377.16 x 0.00183991 = **-0.6939 USD**. The two runs' values that evening: 1021.2949 without, 1020.6010 with:
+**0.6939 apart**.
+
+**The stand-in years, named in the output:** a funding-costed run's `manifest.json` gets a `funding_cost.sources`
+block: per coin, the funding file's sources over the run (`data/coverage.py` `sources`): e.g. ETH in 2021-01 to 04:
+"Binance USD-M perpetual ETHUSDT ... (a stand-in before Kraken's own history)"; from 2025-12-10 Kraken's own; the 10
+poor coins' stand-in marked "POOR STAND-IN" as in the feed's coverage. Off: no block, the manifest unchanged.
+
+**The live bot's own accounting:** no record of funding paid since 2026-12-09 is in the repository: the live run's
+session files stay on the host (`live_preparation/02_records.md`: only the portfolio copies and `summary.md` are
+committed) and "funding paid per coin (from Kraken's account log)" is parked there. A real number needs that log
+from the host.
+
+**Not done:** the earlier path (Binance's 8-hour files, daily bars) is kept as it was rather than folded into this one
+rule (its 5 test files assert its daily-only guard); folding it is a small later change.
 
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
@@ -425,14 +447,13 @@ tested).
    their coverage; the Kraken venue drops no feed; six feeds' files and tools; four components. Proof: same files on 4
    strategies x 2 windows, the tests as before (stage D). It extends the operator's 2026-11-18 rule (a backtest reads
    local files only) from prices to feeds.
-2. **Count funding as a cost in the backtest and the portfolio** (not built): the live file would pay 2.25 points a year
-   that no measure counts today (stage C; 7.3 points in 2020). What exists (read at 02:50, not run): the engine's
-   flag `model_funding` (`core/launcher.py`, off by default) charges each bar's funding on the held position
-   (`execution/portfolio_info.py` `apply_funding`), but on **daily bars only** and from Binance's 8-hour files
-   (`{symbol}_funding_8h.csv`, `data/feed_registry.py` `build_daily_funding_series`); step 4's wrapper never sets it
-   (`cost_model.yaml` `perp.funding modeled: false`). What it would take: read the venue's hourly files of stage D
-   (summed per bar, settled before the bar's close: no lookahead), allow any bar size, and set the flag in the
-   wrapper. The measure: the portfolio's measures rerun with it, by year, against stage C's 2.25 points.
+2. **Count funding as a cost (built, OFF; its own commits `a4a6b15eaab` and `dfb8d7c7dc6`, separable from the feeds;
+   section "Funding as a cost" above).** The live file would pay 2.25 points a year that no measure counts (stage C;
+   7.3 in 2020). The decision asked: **turn it on** (`trading-bot/config/cost_model.yaml`, `perp.funding.modeled:
+   true`). What it changes: every result held today was measured without funding, so a result made after the switch
+   is not comparable with one made before; the honest comparison is a rerun of the common records with it on (327
+   records, about 76 engine-hours as their index recorded them; the funding adds no measurable engine time: 23 s
+   either way on the 1-hour ADA case). The measure: the portfolio's yearly return and worst fall, with and without.
 3. **The live bot reads feeds** (session 3 designs the live path for the market; not built). Until then a find on
    these series can be researched, not traded. **What funding needs live, exactly:**
    - the source: Kraken Futures' public `historicalfundingrates?symbol=PF_<COIN>USD` (or `tickers`, one call for all
