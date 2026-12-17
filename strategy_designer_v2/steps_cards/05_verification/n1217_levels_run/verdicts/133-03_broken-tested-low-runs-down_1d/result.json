@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed unusual 5-bar move of short bets",
+    "value": 0.008196467496490664,
+    "statistic": {
+      "name": "t of the mean, cases on the same day pooled",
+      "value": 1.9560367034273693
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "unusual move, high-touch half minus low-touch half (median split)",
+    "value": 0.004720088933828913,
+    "passed": true
+  },
+  "counts": {
+    "cases": 780,
+    "cases on distinct days": 568
+  },
+  "decided_by": "The t of the mean short-signed unusual move lies between -2 and 2.",
+  "reading": "A case is the first short bet (rise of -forecast by >= 2 from its trough since the last bet) in each window's 5-bar grid cell, returned over 5 bars from that bet's close; the median split puts counts above the median in the high half and the rest in the low half; the plan's 'fewer than 30 cases on distinct days' is treated as the minimum count (not observable); situation and touch counts use the 90 prior bars inside each window, with a positive recorded raw value accepted where the window start truncates the lookback.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.956 (not below 1), 568 cases (30 needed)",
+    "t_in_idea_direction": 1.9560367034273693,
+    "cases": 568
+  }
+}

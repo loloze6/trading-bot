@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return of the cases over the coin's mean 5-bar return",
+    "value": 0.004561344184320885,
+    "statistic": {
+      "name": "t of the mean, cases of a day summed",
+      "value": 0.779900361566732
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and touch-count slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of excess 5-bar return on touch count",
+    "value": -1.966615803190557e-06,
+    "passed": false
+  },
+  "counts": {
+    "cases": 578,
+    "distinct days": 463
+  },
+  "decided_by": "The t of the mean excess 5-bar return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.780 (below 1), 578 cases (30 needed).",
+  "reading": "Regime touches recomputed from highs (swing = highest of 5 bars, within the 90 bars before, 2 % band around the nearest swing high below the close) where 90 prior bars are in the window, else read from the recorded regime; the break is the recorded raw break value > 0; a case's touch count is the raw value divided by the close's margin over the crossed swing-high level when that gives an integer, else the recomputed cluster count; the t clusters cases by UTC day (deviations summed per day, with D/(D-1) correction).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.780 (below 1), 578 cases (30 needed)",
+    "t_in_idea_direction": 0.779900361566732,
+    "cases": 578
+  }
+}
