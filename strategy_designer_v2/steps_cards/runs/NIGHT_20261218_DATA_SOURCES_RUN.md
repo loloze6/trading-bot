@@ -6,9 +6,9 @@ higher yearly return at the accepted worst fall, on years not used to choose."
 futures could read, each source really checked, so that the next data work goes to the right source first.
 
 ## State (updated at each stage)
-- **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent").
+- **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent"); stage 2a (derivatives) written.
 - **Running:** nothing.
-- **Next:** stage 2, kind by kind (a first reachability probe of 42 hosts done, not yet written).
+- **Next:** stage 2, the other kinds (trades and order book, on-chain, stablecoins, sentiment, macro, calendar events, volume).
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -87,3 +87,33 @@ Two facts found on the way (Kraken Futures' own API, tonight):
 - Kraken Futures' chart candles: the inverse BTC contract's trades from 2020-02-26, its mark and index prices from
   2021-07-07; the linear perpetual's from 2022-03-22 (`https://futures.kraken.com/api/charts/v1/{trade,mark,spot}/PI_XBTUSD/1d`).
   The funding history API keeps 12 months for the inverse contract too (PI_XBTUSD: 2025-12-17 on, ends 2026-10-30).
+
+## Stage 2. The search, kind by kind (2026-12-17 23:42 UTC on)
+Rule for what to look at first: a kind's free sources are listed when they reach the choose years (2016-2021) on
+our coins, or bring a series of a kind we lack, or are the venue's own; sources already in `common/data_map.md` are
+not redone. Hosts reached from here in one probe (2026-12-17 23:45): public.bybit.com, OKX's API and its trade
+archive (static.okx.com), Gate's archive (download.gatedata.org) and API, Bitfinex's API, KuCoin futures API,
+Deribit (www and history), dYdX v4 indexer, Tardis.dev's API, Upbit, Bithumb, CFTC's public reporting, the US
+Treasury, the Federal Reserve, Blockchair (API and dumps), mempool.space, GDELT, CoinGecko's free API, Binance's
+archive (data.binance.vision). **Refused:** Binance's API (451), BitMEX's API and its public archive
+(public.bitmex.com redirects to www.bitmex.com: 403), BLS (403), Farside (403), SoSoValue (403), CoinCap (no
+answer), Coinalyze (401: key), DefiLlama's unlock API (402: paid), CoinPaprika history (402: paid).
+
+### 2a. Derivatives: funding, open interest, liquidations, basis, implied volatility
+| Source | Series | Our coins | History (first date) | Grain | Live | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|---|---|
+| **Gate futures archive** `https://download.gatedata.org/futures_usdt/{funding_applies,mark_prices,trades,orderbooks}/YYYYMM/<COIN>_USDT-YYYYMM.csv.gz` | funding applied (8 h), mark price, trades, order book | funding: 22 of 24 from 2021-01 (INJ 2022-03, LDO 2022-07, SHIB 2021-05); BTC, ETH from 2019-11, LINK 2020-02, ADA 2020-11 | **2019-11** (BTC, ETH); **holes: 2019-12 and 2020-12 missing** for BTC, ETH, LINK | 8 h funding; trades tick | the API answers (`api.gateio.ws`, funding history) | free, no key | yes: a settled rate (row: timestamp, rate) | sampled: BTC 2020-01 rows `1577836800,0.0001`; probe of each coin's first month (binary search, then month by month for BTC, ETH, LINK, ADA in 2019-2020); URL pattern from Gate's announcement `https://www.gate.com/en/article/21688` |
+| **Bybit public archive** `https://public.bybit.com/trading/<SYMBOL>/` | every trade of the perpetual with its side (`Buy`/`Sell` = aggressor) | **24 of 24** (USDT perps: BTC 2020-03-25, ETH, LTC, LINK 2020-10-21, BCH 2020-12, ADA, DOT, UNI 2021-03-18, most 2021, GRT 2021-12, LDO 2022-07, INJ 2022-08; SHIB as `SHIB1000USDT`); inverse BTCUSD, XRPUSD from **2019-10-01** | 2019-10 / 2021 median | tick, one file a day (yesterday's at hand: 2026-12-16 on 12-17) | Bybit's API refuses this machine (403, the night before) | free, no key | yes: trades are final | listing read for 24 coins; first rows of BTCUSDT 2020-03-25 read (`timestamp,symbol,side,size,price,...`) |
+| Bybit public archive `premium_index/`, `spot_index/` | the perpetual's premium over the index (basis) | 11 inverse contracts only | BTCUSD 2019-10-01 to **2020-03-10** only (162 files) | | | free | yes | listing read |
+| **Bitfinex API** `api-pub.bitfinex.com/v2/status/deriv/t<COIN>F0:USTF0/hist` | per minute: perpetual price, spot price (basis), mark, funding, open interest | 22 of 24 (not BCH, GRT; ALGO, ATOM under ALG, ATO): BTC 2019-08-22, ETH 2019-08-28, LTC, DOT 2020-10, LINK, UNI 2020-11, ADA, XLM 2021-02, most 2021-09 to 2022-02, LDO 2026-04, INJ 2026-07 | 2019-08 | 1 minute | yes, the same API, at once | free, no key | yes (snapshots as recorded) | first row per coin read; BTC rows 2020-01-01 and 2022-01-01 read. A small venue for perpetuals |
+| **Bitfinex API** `stats1/pos.size:1m:t<PAIR>:long|short/hist` | **margin longs and shorts open on Bitfinex** (positioning, crowding) | BTC, ETH, LTC from **2016-11-06**; BCH 2017-08, XRP 2017-08, XLM 2019-08, ALGO 2020-03, LINK, DOT 2020-08, TRX, ADA 2020-09, UNI 2020-09, FIL 2020-11, DOGE, SOL 2021-05, AVAX 2021-08, SHIB 2021-11; none for AAVE, ATOM, CRV, GRT, INJ, LDO, NEAR | **2016-11** | 1 minute | yes, at once (last value 2026-12-17 23:44 at 23:46) | free, no key | yes (a count of positions at the time) | first row per coin read |
+| **Bitfinex API** `candles/trade:1D:fUSD:p30/hist` | **the rate traders pay to borrow dollars (or BTC) for leverage** on Bitfinex: leverage demand, market-wide | one market series per currency (fUSD, fBTC from 2016-07-31; fUST 2018-12) | **2016-07** | 1 minute to 1 day | yes | free, no key | yes (traded rates) | first rows read |
+| **Deribit API** `get_funding_rate_history?instrument_name=BTC-PERPETUAL` | funding of Deribit's perpetual, hourly, with the index | BTC (ETH not checked) | **2019-04-30** (BTC; bisection) | 1 hour | yes, at once | free, no key | yes | rows read for 2019-06, 2020-06, 2021-06, 2023-06, 2025-06 |
+| Deribit history `history.deribit.com/.../get_last_trades_by_currency_and_time?kind=option` | every option trade with its implied volatility | BTC (others not checked) | **2024-11-21** only (bisection; older periods return nothing, also on `www.deribit.com`) | tick | yes | free | yes | rows read; DVOL (from 2021-03) already in the map |
+| Binance archive `data/option/daily/BVOLIndex/` | Binance's BTC and ETH volatility index | BTC, ETH | 2023-06-20 | | Binance's API: 451 | free | yes | listing |
+| Binance archive `data/option/daily/EOHSummary/` | options summary per hour | BTC, ETH, BNB, DOGE, XRP | 2023-05-18 to 2023-10-23 only | | | free | | listing |
+| Binance archive `data/futures/cm/daily/liquidationSnapshot/` | liquidations of coin-margined contracts | some | 2023-06-25 to 2024-10 (stopped) | | | free | | listing |
+| OKX API `public/funding-rate-history` | funding | all | about 3 months back only (2026-09-15 on, paged) | 8 h | yes | free | yes | paged |
+| OKX archive `static.okx.com/cdn/okex/traderecords/trades/daily/...` | trades of OKX perpetuals | BTC checked | between 2021-09-15 and 2021-10-01 (2021-10-01 there, 2021-09-15 not) | tick, daily file | yes (API) | free | yes | probed |
+| KuCoin futures API `contract/funding-rates` | funding | BTC checked (XBTUSDTM) | answers for 2020-09 to 2023-11 (one call) | 8 h | yes | free | yes | one call, length only |
+| **CFTC** Commitments of Traders `publicreporting.cftc.gov/resource/6dca-aqww.json` | positions of large traders in CME bitcoin futures, weekly (Tuesday's positions, published the Friday after) | a market reading (BTC; ether from 2021 not checked) | CME BTC **2018-04-10** (legacy report), Cboe BTC 2017-12-19 to 2019-04-30 | weekly | yes, every Friday | free, no key | yes if read at its publication date (Friday), not at its report date (Tuesday) | queried (dates and counts per market) |
