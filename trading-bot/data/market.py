@@ -140,7 +140,7 @@ def coin_bars(symbol: str, start, end, bar_seconds: int, exchange: str, data_dir
         return pd.DataFrame(columns=["timestamp", "close"])
     reader = DataManager([symbol], interval_seconds=bar_seconds, mode="backtest", fetch_interval_seconds=file_bar)
     t0 = _align(pd.Timestamp(start), bar_seconds)
-    lo = t0 - pd.Timedelta(days=MAX_MOVE_DAYS) - pd.Timedelta(seconds=bar_seconds)
+    lo = t0 - datetime.timedelta(days=MAX_MOVE_DAYS) - datetime.timedelta(seconds=int(bar_seconds))
     pieces = [reader.fetch_historical_data(symbol, a, b, exchange=exchange)
               for a, b in _covered_spans(data_dir, name, lo, end)]
     pieces = [p for p in pieces if len(p)]
@@ -171,7 +171,7 @@ def moves(bars: pd.DataFrame) -> pd.Series:
     index = pd.DatetimeIndex(bars["timestamp"])
     close = pd.Series(bars["close"].to_numpy(dtype=np.float64), index=index)
     close = close.where(close > 0)
-    recent = pd.Series(index, index=index).diff() <= pd.Timedelta(days=MAX_MOVE_DAYS)
+    recent = pd.Series(index, index=index).diff() <= datetime.timedelta(days=MAX_MOVE_DAYS)
     return np.log(close).diff().where(recent)
 
 
@@ -206,7 +206,7 @@ def market_frame(symbol: str, start, end, bar_seconds: int, exchange: str, data_
     if exchange != market.exchange:
         raise MarketUnavailableError(f"the market is defined on '{market.exchange}' (config/market.yaml); this run is "
                                      f"on '{exchange}'")
-    offset = pd.Timedelta(days=market.days_before_counting)
+    offset = datetime.timedelta(days=market.days_before_counting)
     member_moves, counts_from = {}, {}
     for member in market.symbols:
         member_moves[member] = moves(coin_bars(member, start, end, bar_seconds, exchange, data_dir))
