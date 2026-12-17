@@ -788,3 +788,21 @@ makes BTC and ETH different for v8: they are the market's two reference assets (
 institutional money, futures and funds built on them, the coins other coins follow); a trend in them is the market's
 trend; they fell least in 2022 and 2025. That reason predicts the same for no third coin today, so it cannot be checked
 on more coins; it can be checked only in time (years after 2026-08) and on the live record.
+
+### Iteration 25: why v8 earns more on BTC and ETH (`iter25_why_btc_eth.py`)
+**Question (before).** If the advantage sits in one or two books (for example the hourly ones, which need deep
+markets), the reason is the books'; if it is spread, it is the coins'. And on which side?
+**Expected:** spread over most books; mostly the long side (v8's long bias on the coins that fell least).
+**Numbers** (`iter25_why_btc_eth.json`; before costs, without coin factors; per coin):
+| | 2016-2021: BTC+ETH / other tested | From 2022: BTC+ETH / other tested |
+|---|---|---|
+| Sharpe of the group's average | 2.77 / 1.92 | 1.93 / 1.61 |
+| points a year per coin, long side | 32.8 / 9.4 | 14.9 / 12.8 |
+| points a year per coin, short side | 2.5 / 0.6 | **6.7 / 1.8** |
+| points a year per coin on the days the market fell over 3 % | −20.9 / −7.2 | −16.1 / −14.8 |
+| books higher on BTC+ETH (of 14 with both) | 11 | 8 (092-01 4h, 032-01, 001-01, 067-02, 026-03 most) |
+**Reading.** Spread over the books, as expected (8 to 11 of 14), so it is the coins, not one book. Not as expected on
+the side: before 2022 the long side carried it (BTC and ETH rose most), but **from 2022 the difference is on the short
+side** (6.7 against 1.8 points per coin): on the two largest markets v8's shorts earn; on the others they barely do.
+A plausible reason, not proven here: on the deepest markets a fall is an orderly trend the signals can follow; on the
+smaller coins falls are broken by squeezes. The market's sharp falls cost both groups alike.
