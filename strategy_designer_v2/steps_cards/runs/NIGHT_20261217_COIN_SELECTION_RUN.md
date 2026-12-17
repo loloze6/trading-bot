@@ -924,3 +924,23 @@ ETH earn like the other tested coins inside the folds (LTC, XRP 0.85, ZEC, XMR 0
 the BTC-ETH fact is not "the coins the strategies were chosen on" (four other coins share that and do not show it); it
 holds in the only months after every selection, with the caveat that those are 8 months. The lean's evidence stays
 two coins.
+
+### Iteration 17 (prepared at 01:05, run at 07:21): the universe's liquidity rule point in time on every coin with records (`iter17_liquidity_pit.py`)
+**Hypothesis (before).** With 32 outside coins earning less (iteration 16), the universe's own liquidity test,
+applied at each review with the year before it (100,000 USD a day; band 50,000, 200,000), should pick better coins
+than all coins and than random lists, on a pool where most coins were never used; against the present choice: level
+(it admits few outside coins).
+**Expected:** rule above all coins and random lists (luck <= 5 %), level with the present choice (±2 points).
+**Read:** v8's 11 daily books, after measured costs; the coins whose files are Kraken spot (others have no Kraken
+volume here); judged 2022-01 to 2026-08.
+**Numbers** (`iter17_liquidity_pit.json`; 32 coins with Kraken spot files; Sharpe / at a 20 % fall; the present
+choice on this frame (daily books) 1.37 / 30.5 %; all eligible 1.04 / 19.4 %):
+| Liquid at least | Coins (outside kept / tested left out) | Rule | Random, median | Luck |
+|---|---|---|---|---|
+| 50,000 USD a day | 23.9 (7.9 / 3.0) | 1.17 / 27.2 % | 1.04 / 19.0 % | 0 % |
+| 100,000 | 22.0 (6.0 / 3.0) | 1.21 / 28.0 % | 1.04 / 18.8 % | 0.3 % |
+| 200,000 | 18.5 (3.2 / 3.7) | 1.25 / 27.2 % | 1.02 / 18.7 % | 3.3 % |
+**Reading.** As expected against all coins (+8 to 9 points, luck 0 to 3 %): **the liquidity test alone, point in time,
+is a real filter on coins mostly never used.** Below the present choice by 2.5 to 3.3 points: it still admits 3 to 8
+outside coins (liquid for a year, yet weaker) and leaves out 3 tested coins in 2022-23 (then thinner on Kraken). The
+present choice adds what the liquidity test lacks: a long enough tested history (the universe's testability rule).
