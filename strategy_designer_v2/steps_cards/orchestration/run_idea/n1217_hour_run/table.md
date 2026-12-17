@@ -8,13 +8,14 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-02_quiet-hour-fall-rebounds | - | plan | mismatch | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | - | 0.42 | 24.2 |
 | 133-03_thinner-hours-larger-reversal | - | plan | inconclusive (+4.63) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.b1_thin-hour-falls-rebound; 7.g: 133-03.g1_day-turn-move-reverses, 133-03.g2_choppy-day-turn-move-reverses, 133-03.g3_quiet-day-move-continues | 1.22 | 28.6 |
 | 133-03.b1_thin-hour-falls-rebound | 133-03_thinner-hours-larger-reversal | plan | confirmed (+10.68) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.b1.g3_busy-hour-deep-fall-rebound | 0.68 | 26.8 |
+| 133-03.b1.g3_busy-hour-deep-fall-rebound | 133-03.b1_thin-hour-falls-rebound | missing-components | - | - | - | - | - | 0.10 | 0.5 |
 
 ## Consumption
-4 ideas, 4.35 USD, 104.4 minutes in all.
+5 ideas, 4.45 USD, 104.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.89 | 2.8 |
+| step3_plan | 2.00 | 3.3 |
 | step4_backtest | 0.00 | 89.7 |
 | step5_verdict | 0.80 | 3.2 |
 | step6_check | 0.00 | 2.5 |
