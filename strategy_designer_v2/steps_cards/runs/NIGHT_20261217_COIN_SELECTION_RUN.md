@@ -757,3 +757,34 @@ the higher return there comes from the size (each portfolio's own, smaller, wors
 **Step back.** The coins measured tonight say: the present list is right as a list, the money spread across it is not;
 more money on the largest markets. Before proposing it: the independent check on coins never used (iteration 16),
 then the choice of the form (how strong a lean), with its business reason and its risks.
+
+### Iteration 24: is the lean only BTC and ETH? Year by year? A paired luck figure (`iter24_lean_robust.py`)
+**Hypothesis (before).** If "the largest markets suit v8" is a gradient of market size, the lean helps among the tested
+coins without BTC and ETH too; if it is two coins, it vanishes there. The paired figure: the daily difference between
+the lean and equal weights, both at a 20 % fall, resampled by 30-day blocks.
+**Expected:** without BTC and ETH, rank^2 still above equal by 3 to 8 points; per year, the lean above in 3 or 4 of 5
+years; paired luck <= 5 % with BTC and ETH, larger without them.
+**Numbers** (`iter24_lean_robust.json`; judged 2022-01 to 2026-08; Sharpe / at a 20 % fall; the paired difference with
+equal weights in points a year at a 20 % fall, its luck by 30-day block bootstrap):
+| Lean | Tested 19 | Paired difference (luck) | Tested without BTC, ETH (17) | Paired difference (luck) |
+|---|---|---|---|---|
+| equal | 1.34 / 28.1 % | | 1.19 / 22.0 % | |
+| rank^1 | 1.45 / 34.4 % | +5.2 (1.3 %) | 1.19 / 21.5 % | −0.5 (62 %) |
+| rank^2 | 1.56 / 41.2 % | +10.6 (0.6 %) | 1.21 / 21.1 % | −0.9 (65 %) |
+| rank^3 | 1.65 / 47.4 % | +15.2 (0.3 %) | 1.24 / 21.3 % | −0.8 (59 %) |
+| top 5 | 1.79 / 61.7 % | +25.5 (0.06 %) | 1.26 / 21.5 % | −0.6 (56 %) |
+Per year (Sharpe, rank^2 / equal, tested 19): 2022 0.63 / 0.24; 2023 2.65 / 2.74; 2024 2.49 / 2.48; 2025 0.75 / −0.19;
+2026 0.38 / 0.09.
+
+**Reading.** Not the expected outcome: **the lean's whole gain is BTC and ETH.** Without them, leaning toward the most
+traded of the 17 others does nothing (−0.5 to −0.9 points, luck around 60 %). So iterations 18 to 23 measured one fact
+in several forms: **v8 earns persistently more on BTC and ETH than on any other coin** (iteration 1: both above the
+median coin in every year from 2019, ETH 2.13 and 2.07 in 2025 and 2026), and "traded value" is the general trait that
+happens to single them out (they are the two largest markets by far). With them, the gain is large and beyond luck
+(paired 0.6 % for rank^2), in the two bad years above all (2022, 2025).
+**Step back.** This changes what can honestly be proposed. A rule "lean on market size" is standard and general, but
+its evidence is two coins: the cross-section has no slope beyond them. The business reason must then be about what
+makes BTC and ETH different for v8: they are the market's two reference assets (the deepest books, the most
+institutional money, futures and funds built on them, the coins other coins follow); a trend in them is the market's
+trend; they fell least in 2022 and 2025. That reason predicts the same for no third coin today, so it cannot be checked
+on more coins; it can be checked only in time (years after 2026-08) and on the live record.
