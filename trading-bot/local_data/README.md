@@ -312,6 +312,15 @@ only**. Left out: the API's `cvd` (a running total from the query's start: not a
 0.01 %; the funding rate carries it). **Why this can't leak:** closed days only; closed buckets are not revised
 (checked twice 30 minutes apart, 2026-12-17).
 
+### 3.3e Traditional markets — `fred_SP500_1d.csv`, `fred_VIXCLS_1d.csv` (2026-12-17)
+
+The S&P 500's and the VIX's daily closes from FRED (no key; `timestamp, sp500` / `timestamp, vix`; US trading days),
+market-wide feeds `sp500`, `vix` (the same value for every coin). Written by `tools/fetch_macro.py` (S&P 500 from
+2016-12-19: FRED keeps 10 years; the VIX from 2016-01-04 as fetched, FRED has it from 1990), coverage recorded.
+**Why this can't leak:** a market close is final once published; FRED publishes it the next US business day, and the
+feeds are read two days after their date (FEED_DELAY_SECONDS: the bar of day D reads the close of D - 2; checked on real
+rows). Note: FRED drops a client announcing itself as "research-client"; the tool uses the requests library's agent.
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,

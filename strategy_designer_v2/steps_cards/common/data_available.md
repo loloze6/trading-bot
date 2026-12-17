@@ -58,6 +58,8 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | perp_sell_volume | trades and the order book | the takers' selling volume per day on the same perpetual, the same feed's file |
 | liquidation_volume | derivatives | the volume of positions closed by force per day on the same perpetual |
 | open_interest | derivatives | the contracts open at each day's end on the same perpetual (from 2023-03-07) |
+| sp500 | macro and other markets | the S&P 500's daily close (FRED), a market-wide feed read from `local_data/fred_SP500_1d.csv` from day D + 2 (2026-12-17) |
+| vix | macro and other markets | the VIX's daily close (FRED), from `local_data/fred_VIXCLS_1d.csv`, the same way |
 | fear_greed | sentiment and news | the Fear and Greed index, a feed read from `local_data/fear_greed_daily.csv` (2018-02-01 on; written 2026-12-17 by `tools/fetch_fear_greed.py`), used one day after its date |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.
 Measured 2026-12-04 (85 Kraken files, 19 coins): values in timestamp, open, high, low, close, volume, close_time,

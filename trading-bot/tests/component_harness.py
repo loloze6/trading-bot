@@ -65,6 +65,8 @@ SYNTHETIC_FEEDS = {
     "perp_sell_volume": lambda rng, n: rng.lognormal(8.0, 0.5, n),
     "liquidation_volume": lambda rng, n: rng.lognormal(3.0, 1.0, n),
     "open_interest": lambda rng, n: 3000.0 * np.exp(np.cumsum(rng.normal(0.0, 0.03, n))),
+    "sp500": lambda rng, n: 4000.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, n))),
+    "vix": lambda rng, n: 12.0 + rng.gamma(2.0, 4.0, n),
 }
 
 
@@ -218,10 +220,11 @@ def FEED_FILL_OF(name):
 def feed_on_bars(name, coin, seconds):
     """A feed stored in a file, as a bar of `seconds` reads it on the Kraken venue: the file the engine's own fetcher
     names for the coin (data/feed_registry.py: the funding of Kraken from krakenfutures_<COIN>_funding_1h.csv), its rows
-    bucketed on the bar grid (the bar [T, T + bar) takes the rows stamped inside it) and combined by the feed's FEED_AGG,
+    shifted by the feed's delay (FEED_DELAY_SECONDS), bucketed on the bar grid (the bar [T, T + bar) takes the rows
+    stamped inside it) and combined by the feed's FEED_AGG,
     as DataManager._premerge_aux_feeds does; the fill is applied by the caller. A feed whose window is longer than the
     bar is refused, as the engine's causality guard refuses it. Empty when the coin has no file."""
-    from data.feed_registry import FEED_AGG, FEED_REGISTRY, FEED_WINDOW_SECONDS
+    from data.feed_registry import FEED_AGG, FEED_DELAY_SECONDS, FEED_REGISTRY, FEED_WINDOW_SECONDS
     window = FEED_WINDOW_SECONDS[name]
     if not isinstance(window, str) and window > seconds:
         raise ValueError(f"real data: feed {name} covers {window} s, longer than a bar of {seconds} s: the engine "
@@ -231,7 +234,8 @@ def feed_on_bars(name, coin, seconds):
     if not f.exists():
         return pd.DataFrame(columns=["timestamp", name])
     x = pd.read_csv(f, usecols=["timestamp", name])
-    x["timestamp"] = pd.to_datetime(x["timestamp"]).dt.floor(f"{seconds}s")
+    shift = pd.Timedelta(seconds=float(FEED_DELAY_SECONDS[name]))   # usable only from its stamp + the feed's delay
+    x["timestamp"] = (pd.to_datetime(x["timestamp"]) + shift).dt.floor(f"{seconds}s")
     return x.groupby("timestamp", as_index=False)[name].agg(FEED_AGG[name])
 
 

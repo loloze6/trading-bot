@@ -13,6 +13,7 @@ Auxiliary / enrichment feeds:
     from data.fetchers import MarketFetcher      # the market's columns, on the run's bar (data/market.py)
     from data.fetchers import TakerVolumeFetcher # buying against selling volume, Binance spot, daily
     from data.fetchers import KrakenFuturesAnalyticsFetcher  # the venue perpetual's flow, liquidations, open interest
+    from data.fetchers import MacroFetcher       # the S&P 500 and the VIX (FRED), market-wide, daily
 
 Base class (for writing new fetchers):
     from data.fetchers import BaseFetcher
@@ -25,6 +26,7 @@ from data.fetchers.funding_rate_fetcher import FundingRateFetcher
 from data.fetchers.market_fetcher      import MarketFetcher
 from data.fetchers.taker_volume_fetcher import TakerVolumeFetcher
 from data.fetchers.kraken_futures_analytics_fetcher import KrakenFuturesAnalyticsFetcher
+from data.fetchers.macro_fetcher import MacroFetcher
 from data.fetchers.whale_footprint_fetcher import (
     ReservedDataError,
     WhaleFootprintFetcher,
@@ -39,6 +41,7 @@ __all__ = [
     "MarketFetcher",
     "TakerVolumeFetcher",
     "KrakenFuturesAnalyticsFetcher",
+    "MacroFetcher",
     "WhaleFootprintFetcher",
     "ReservedDataError",
 ]

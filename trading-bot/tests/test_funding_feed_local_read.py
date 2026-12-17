@@ -124,6 +124,8 @@ def test_outside_source_is_declared_by_each_fetcher():
     assert FundingRateFetcher.outside_source is True
     assert TakerVolumeFetcher.outside_source is True
     assert KrakenFuturesAnalyticsFetcher.outside_source is True
+    from data.fetchers import MacroFetcher
+    assert MacroFetcher.outside_source is True
     assert FearGreedFetcher.outside_source is True
     assert MarketFetcher.outside_source is False
     assert WhaleFootprintFetcher.outside_source is False
@@ -236,3 +238,8 @@ def test_taker_volume_a_bar_of_two_days_adds_its_two_days():
     enriched = _taker_dm(172800)._premerge_aux_feeds(SYMBOL, two)
     assert list(enriched["taker_buy_volume"]) == [1.0 + 2.0, 3.0 + 4.0, 5.0 + 6.0, 7.0 + 8.0]
     assert list(enriched["taker_total_volume"]) == [20.0] * 4
+
+
+def test_a_macro_close_is_read_two_days_after_its_date():
+    from data.feed_registry import FEED_DELAY_SECONDS, FEED_WINDOW_SECONDS, MACRO_FEEDS
+    assert all(FEED_DELAY_SECONDS[n] == 2 * 86400 and FEED_WINDOW_SECONDS[n] == 0 for n in MACRO_FEEDS)

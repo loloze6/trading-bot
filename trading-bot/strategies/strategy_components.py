@@ -15115,3 +15115,105 @@ class OpenInterestChangeComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period + 1
+
+
+# ============================================================================
+# COMPONENTS: TRADITIONAL MARKETS (2026-12-17, the data map: the S&P 500 and the VIX, from FRED)
+# ============================================================================
+
+class EquityMarketMoveComponent(SubStrategyComponent):
+    """
+    The S&P 500's move over the last `period` bars, in log terms:
+
+        raw_value = log(sp500[t] / sp500[t - period])
+
+    The US equity market's trend, read for a coin: crypto has moved with equities' risk appetite since 2020. The same
+    value for every coin at a bar. The close of a US trading day D is read from day D + 2 (the feed's delay: FRED
+    publishes it the next business day); weekends and holidays keep the last close. Units: log return (0.05 is about
+    +5.1 %). Warm-up: `period` + 1 rows. NaN: either value missing (before 2016-12-16, FRED's first S&P 500 day on
+    file, plus the two-day delay) or not above 0, or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads only the sp500 column of rows t and t - period; a close is attached to a bar only two
+    days after its date, after FRED published it (FEED_DELAY_SECONDS).
+    """
+
+    consumes_feeds = ("sp500",)
+
+    def __init__(self, name="Equity market move", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("EquityMarketMoveComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "sp500" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'sp500_missing'}
+            return
+        now = pd.to_numeric(data["sp500"].iloc[-1], errors="coerce")
+        then = pd.to_numeric(data["sp500"].iloc[-1 - self.period], errors="coerce")
+        if not (now > 0 and then > 0):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'sp500_missing'}
+            return
+        self._raw_value = float(np.log(now / then))
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+
+class VixLevelComponent(SubStrategyComponent):
+    """
+    The VIX over the last `period` bars, on average:
+
+        raw_value = mean of vix over the last `period` rows, bar t included
+
+    The VIX is the options market's expected volatility of the S&P 500 over the next 30 days, in percent a year: low in
+    calm markets (12 to 15), high in fear (30 and above). A market-wide reading, the same for every coin. The close of
+    day D is read from day D + 2 (the feed's delay); weekends keep the last close. Units: index points. Warm-up:
+    `period` rows. NaN: a NaN among the rows read (before 1990, or the delay), or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads only the vix column of the last `period` rows; a close is attached to a bar only two
+    days after its date, after FRED published it (FEED_DELAY_SECONDS).
+    """
+
+    consumes_feeds = ("vix",)
+
+    def __init__(self, name="VIX level", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("VixLevelComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "vix" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'vix_missing'}
+            return
+        v = pd.to_numeric(data["vix"].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
+        if np.isnan(v).any():
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'vix_missing'}
+            return
+        self._raw_value = float(v.mean())
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period

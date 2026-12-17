@@ -18,6 +18,8 @@ from data.fetchers import FundingRateFetcher, FearGreedFetcher, MarketFetcher, T
 from data.fetchers.taker_volume_fetcher import COLUMNS as _TAKER_COLUMNS
 from data.fetchers import KrakenFuturesAnalyticsFetcher
 from data.fetchers.kraken_futures_analytics_fetcher import COLUMNS as _PERP_COLUMNS
+from data.fetchers import MacroFetcher
+from data.fetchers.macro_fetcher import SERIES as _MACRO_SERIES
 from data.market import MARKET_COLUMNS
 from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_BAR_SECONDS
 
@@ -156,6 +158,22 @@ FEED_REGISTRY.update({
 FEED_WINDOW_SECONDS.update({name: 86400 for name in PERP_FEEDS})
 
 # ---------------------------------------------------------------------------
+# TRADITIONAL MARKETS (2026-12-17, the data map): the S&P 500's close and the
+# VIX, from FRED, one value per US trading day for every coin (market-wide,
+# like fear_greed; data/fetchers/macro_fetcher.py). A level: window 0, agg
+# 'last', fill 'carry_forward' (weekends and holidays keep the last close);
+# delay 2 days (FEED_DELAY_SECONDS below: published the next US business day).
+# ---------------------------------------------------------------------------
+MACRO_FEEDS = tuple(_MACRO_SERIES)
+
+FEED_REGISTRY.update({
+    name: (lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, _name=name:
+           MacroFetcher(start, end, feed=_name, localStorage=localStorage, data_dir=data_dir))
+    for name in MACRO_FEEDS
+})
+FEED_WINDOW_SECONDS.update({name: 0 for name in MACRO_FEEDS})
+
+# ---------------------------------------------------------------------------
 # RESERVED FEEDS — a SECOND registry, deliberately not merged into the first.
 #
 # `FEED_REGISTRY` is not an opt-in menu. `launcher.py:311` and `launcher.py:596`
@@ -230,12 +248,14 @@ FEED_AGG.update({name: 'last' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'last' keeps it as it is
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
 FEED_AGG.update({name: ('last' if name == 'open_interest' else 'sum') for name in PERP_FEEDS})
+FEED_AGG.update({name: 'last' for name in MACRO_FEEDS})
 
 FEED_FILL = {'funding_rate': 'carry_forward', 'fear_greed': 'carry_forward'}
 FEED_FILL.update({name: 'none' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no market value stays empty, never the last
 FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty
 FEED_FILL.update({name: ('carry_forward' if name == 'open_interest' else 'none') for name in PERP_FEEDS})
+FEED_FILL.update({name: 'carry_forward' for name in MACRO_FEEDS})   # a level: weekends keep Friday's close
 
 # ---------------------------------------------------------------------------
 # FEED_DELAY_SECONDS (CUL-356) -- publication delay: a reading stamped T is
@@ -272,6 +292,8 @@ FEED_DELAY_SECONDS.update({name: 0 for name in WHALE_FOOTPRINT_FEEDS})
 FEED_DELAY_SECONDS.update({name: 0 for name in MARKET_FEEDS})   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS.update({name: 0 for name in PERP_FEEDS})     # known at the day's end: its window says so (1 day)
+FEED_DELAY_SECONDS.update({name: 2 * 86400 for name in MACRO_FEEDS})   # a close of day D read from day D + 2 (FRED
+                                                                      # publishes it the next US business day)
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

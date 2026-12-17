@@ -347,3 +347,5 @@ night20261217_data_map | the funding series made usable (no plan: built with sta
 night20261217_data_map | buying against selling volume made usable (no plan: built with series 2) | TakerBuyShareComponent | built: TakerBuyShareComponent {"period": 7}
 night20261217_data_map | the venue perpetual's liquidations made usable (no plan: built with series 3) | LiquidationShareComponent | built: LiquidationShareComponent {"period": 3}
 night20261217_data_map | the venue perpetual's open interest made usable (no plan: built with series 3) | OpenInterestChangeComponent | built: OpenInterestChangeComponent {"period": 7}
+night20261217_data_map | US equities made usable (no plan: built with the macro series) | EquityMarketMoveComponent | built: EquityMarketMoveComponent {"period": 20}
+night20261217_data_map | US equities' fear made usable (no plan: built with the macro series) | VixLevelComponent | built: VixLevelComponent {"period": 5}

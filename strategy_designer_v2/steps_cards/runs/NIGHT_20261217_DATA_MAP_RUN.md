@@ -206,8 +206,61 @@ the registry counts (`test_aux_feed_localstorage_flag`, `test_whale_footprint_fe
 last" (`test_aux_feed_fill`: the per-day volumes sum, by design). New tests: a 2-day bar adds its two days; every daily
 feed declares a one-day window (so the guard refuses it on shorter bars).
 
-## What failed, what was skipped
-(below)
+## Series 4: US equities and their fear (01:46 to 02:05)
+The ranking's fifth (macro). **Business definition:** the S&P 500's daily close (US equities' level) and the VIX (the
+options market's expected volatility of the S&P 500, its fear), one value per US trading day for every coin.
+`MacroFetcher` (FRED, `outside_source`), feeds `sp500`, `vix` (window 0, delay 2 days, last, carry forward),
+`tools/fetch_macro.py` (S&P 500 2,511 days from 2016-12-19; VIX 2,788 days from 2016-01-04), components
+`EquityMarketMoveComponent` (`period` 20: log move) and `VixLevelComponent` (`period` 1: mean level), catalogue rows,
+classing rows (macro and other markets; by sign), build records, specs. Checked end to end (`reads_macro_1d.json`,
+BTC, 2021-01 and 2023-01: 40 and 44 trades, a value on every bar) and **the delay on real rows**: the bar of 2021-01-01
+reads 3,732.04, the close of 2020-12-30; the close of 2021-01-04 (Monday) first appears on the bar of 2021-01-06.
+Real data: 41 coins, 96,162 and 97,411 bars, 0 without a value once warm. Found on the way: FRED drops the connection of
+a client announcing itself as "research-client" (urllib or requests, measured); the fetcher uses the library's own
+agent (and the source check of stage A used curl for FRED). The harness now applies each feed's delay too.
 
-## Improvements for the operator's approval
-(below)
+## What failed, what was skipped
+- **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
+  45 s; fetched with curl instead, in parallel); the capture tool's first run used a 366-day window and missed 6 days of
+  Kraken's own rates (rerun with 400 days on an empty cache; an existing cache now only appends); its archive downloads
+  were sequential (6 coins in 10 minutes; now 8 at a time); my first no-lookahead test expected the wrong rule (a bar
+  decides at its close, so it reads the rate stamped 30 minutes after its start; corrected, not a leak); the "not
+  fetched" message named the price tools (each fetcher now names its data tool); a test of mine used 2-day bars off the
+  engine's grid; I added duplicate classing rows for two classes that had rows (removed).
+- **Not reachable from here** (listed in the map, not worked around): Binance's, Bybit's and BitMEX's APIs (451, 403),
+  Reddit (403), Yahoo (429), every keyed source (Glassnode, Coinglass, CryptoCompare, Santiment).
+- **Skipped, with the reason:** the Kraken Futures basis (rounded to 0.01 %, funding carries it); the 2020-2022 history
+  of Kraken's 5 inverse perpetuals (other contract units; a conversion is a separate build); the venue's own aggressor
+  share as a component (the same measure as `TakerBuyShareComponent` on another source: a setting would switch its feeds,
+  which the components harness reads per class: a harness change, not done tonight); hourly files of the daily series
+  (about 150 MB a series: too large for git; the tools can write them to a folder outside git); Kraken spot's own trade
+  history with its side (about 135 hours of paging); on-chain series (Coin Metrics: not point in time).
+- **Untested:** the live side of every new series (the live bot reads no feed); a research run on any of them (the
+  designer launches it); whether the live host reaches Binance's API.
+- **The final coins:** their files were written by the data tools like the price files (the tools cover every coin with
+  a Kraken bar file), but no value of theirs was read: every measure and check tonight left them out (XLM, SOL, DASH,
+  UNI, LINK, FET, SHIB).
+
+## Improvements for the operator's approval (each with its measure)
+1. **Merge the feed layer for other data** (this branch, after session 3's): a backtest reads feed files only, inside
+   their coverage; the Kraken venue drops no feed; six feeds' files and tools; four components. Proof: same files on 4
+   strategies x 2 windows, the tests as before (stage D). It extends the operator's 2026-11-18 rule (a backtest reads
+   local files only) from prices to feeds.
+2. **Count funding as a cost in the backtest and the portfolio** (not built): the live file would pay 2.25 points a year
+   that no measure counts today (stage C; 7.3 points in 2020). The files of stage D give the venue's rate per coin and
+   hour; `CommonPortfolioDef.apply_funding` exists, off (`cost_model.yaml`). A rerun of the portfolio's measures with it
+   is the measure.
+3. **The live bot reads feeds** (designed by session 3 for the market; not built): funding from Kraken Futures' ticker
+   (hourly, at once, checked), the perpetual's day from its analytics API (closed hourly buckets, at once), Fear and
+   Greed daily; the taker volume needs Binance's API from the live host (unknown). Until then a find on these series
+   can be researched, not traded.
+4. **Run the funding capture at least every few months** (`tools/capture_krakenfutures_funding.py --all
+   --lookback-days 400 --stand-in binance`): Kraken keeps 12 months; each later run extends Kraken's own history.
+   Optionally copy the operator's bulk Kraken funding export (`local_data/Kraken_funding_rates/`, from 2022-03-22, on
+   the Windows machine) to replace the Binance stand-in for 2022-2025.
+5. **Step 1's prompt and the idea definition** (`01_brief/helper/system_prompt.md` line 3, `common/idea_definition.md`
+   lines 8-9) say a theory is about price and volume: derive that sentence from `data_available.md`'s "provided" list,
+   so a theme on funding or flow is not turned into a price idea (session 3 needs the same for the market).
+6. **The cards suite's 6 failures and 2 collection errors** exist on the base branch (`test_pinned`,
+   `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2; `runs/reasoning_e2e/*_test.py` collected as tests):
+   not this session's; listed so they are not taken for this branch's.
