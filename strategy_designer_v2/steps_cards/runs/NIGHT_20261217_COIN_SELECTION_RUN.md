@@ -363,3 +363,39 @@ not all above: by change.md's test it is a setting until the age effect is shown
 has a business reason (a young coin's price is still being discovered: listing pumps then long bleeds, team and early
 investors' tokens released over 1 to 4 years, few holders), so it should show before 2022 too, on the coins that were
 young then. Next: v8's earnings by the coin's age, on both parts, and the age rule alone.
+
+### Iteration 10 (01:20): v8 on young coins, both parts; the age rule alone (`iter10_age.py`)
+**Hypothesis and business reason (before).** A coin's first years are its price discovery: a listing pump then a long
+bleed, the team's and early investors' tokens released over 1 to 4 years (steady selling), few holders and thin
+order books. v8's strategies (trend continuation and rebound, found on mature markets) are long most of the time:
+on a young coin they buy rises that are distribution and rebounds that keep falling. So v8 earns less on coins under
+about 3 years old, in every period, and the rule "trade a coin once it is 3 years old" is the standard form (as an
+index requires a listing history).
+**Expected:** (a) young coins (under 3 years) below the older ones in the same window on both parts (mean excess
+negative, t below −2 on at least one part and negative on the other), and the age rule above all eligible coins on
+both parts across Y = 2.5 to 4. (b) only from 2022: the effect is 2022-23's (the 2021 coins' collapse), not a lasting
+fact; the rule is then a setting. Prior: (a) weakly; before 2022 few coins were young and eligible.
+**Read:** (A) pool 28 + ZEC, XMR, coin-windows 2017-01 to 2026-05; (B) pool 28, reviews from 2018, judged 2018-2021
+and 2022-2026-08.
+
+**Numbers** (`iter10_age.json`, panel `iter10_age_panel.csv`; and iteration 9's per year):
+| Measure | Before 2022 | From 2022 |
+|---|---|---|
+| (A) excess return at the coin factors, points a year, by age: under 2 / 2-3 / 3-4 / 4 and more | −8.3 (13) / +6.8 (18) / +5.6 (14) / −2.7 (35) | +1.9 (18) / −4.0 (60) / +0.5 (64) / +1.8 (200) |
+| (A) young (under 3) minus old, per window | −4.7, t −0.6 (10 windows, 50 % negative) | −4.7, t −0.7 (13 windows, 69 % negative) |
+| (B) "traded once Y years old", alone, Y = 2 / 3 / 4 (at a 20 % fall; present choice / all) | 149 % / 122 % / 117 % (all 122 %; 3 to 5 coins) | 24.1 % / 26.9 % / 28.4 % (28.1 % / 21.3 %) |
+| Iteration 9's rule (100,000 USD, 3 years), Sharpe by year: rule / present choice | | 2022 **0.75 / 0.24**; 2023 2.65 / 2.74; 2024 2.71 / 2.48; 2025 −0.08 / −0.19; 2026 −0.05 / 0.09 |
+
+**Reading.** Outcome (b): **the age effect is 2022's, not a lasting fact.** Young coins earn less in both parts on
+average (−4.7 points) but with t −0.6 and −0.7; before 2022 there were too few eligible coins (3 to 5) for the rule to
+mean anything; the age rule alone does not beat the present choice from 2022 (26.9 % against 28.1 % at 3 years). And
+iteration 9's gain comes from one year: in 2022 the point-in-time rule held only the 6 old coins (BTC, ETH, LTC, XRP,
+BCH, ADA) while the 2020-21 coins collapsed (Sharpe 0.75 against 0.24); in the other years it is level with the present
+choice or below. One year carries it: a setting, not a rule to propose.
+**Step back.** The cuts and screens keep landing within the noise of 14 windows and about 20 coins. The aspects not
+yet measured: (1) **coins never used**, to check on unseen coins what was found on the judge part (volume): engine
+time on the 7 coins `coins.md` left out for liquidity (COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI), v8's 11 daily books
+(launched 00:40, `engine_illiquid.py`); (2) **a tilt instead of a cut**: every coin kept (diversification intact),
+the coin's money leaning on the trait that predicts (follow); (3) **coin choice or sizing**: the reasoning layer's
+"moving on its own" is a 60-day, day-by-day state; is its information in the slow part (a coin's character: a coin
+choice) or in the fast part (a coin's moment: a sizing)?

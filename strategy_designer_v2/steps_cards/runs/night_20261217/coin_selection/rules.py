@@ -66,9 +66,10 @@ def run(select, start="2022-01-01", every="window", pool=lib.POOL, draws=500, se
     return series, [lib.chain(v) for v in rand], picks
 
 
-def report(series, rand, frm=None):
-    s = {k: (v if frm is None else v[v.index >= frm]) for k, v in series.items()}
-    rr = [r if frm is None else r[r.index >= frm] for r in rand]
+def report(series, rand, frm=None, to=None):
+    cut = lambda v: v[(v.index >= (frm or v.index.min())) & (v.index < (to or v.index.max() + pd.Timedelta("1D")))]
+    s = {k: cut(v) for k, v in series.items()}
+    rr = [cut(r) for r in rand]
     m = {k: lib.measures(v) for k, v in s.items()}
     rm = [lib.measures(r) for r in rr]
     m["random, median"] = {k: round(float(np.nanmedian([x[k] for x in rm])), 4) for k in ("sharpe", "at20")}
