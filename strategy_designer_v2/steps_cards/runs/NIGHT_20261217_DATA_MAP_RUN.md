@@ -240,6 +240,16 @@ Live: the live bot would read the same series from Binance's API, which refuses 
 host reaches it is for the operator. Provided now: price, volume, trades and the order book, derivatives, macro and
 other markets, calendar.
 
+**Measured afterwards (02:50; `taker_overlap.py`, `taker_overlap.json`): the Binance spot buy share does not stand for
+the venue's own flow.** On the days both exist (2022 onward), 41 coins (no final coin), Binance's daily buy share against
+the Kraken Futures perpetual's (series 3's `perp_buy_volume` over buy + sell): median correlation **0.10**, same lean on
+**57 %** of days, weekly 0.09; the best BTC 0.27 (64 %), ETH 0.26 (63 %), DOGE 0.19, XRP 0.15. By funding's rule
+(correlation < 0.3 or signs < 60 %) every coin is a poor stand-in. Order flow is the venue's own (different traders),
+unlike funding, which arbitrage ties across venues. Consequences: (1) this series is Binance spot's flow, a reading of
+the largest spot market, not the live bot's; a find on it can trade live only with Binance's own data (its API from the
+live host: unknown); (2) the venue's own flow is series 3's `perp_buy_volume`/`perp_sell_volume` (from 2022), a separate
+series; (3) a research run on the flow theme should be read with this (the designer's (b) for funding, the same here).
+
 ## Fear and Greed (01:31 to 01:35)
 The fetcher, the feed (used one day late) and two components existed; no file. `tools/fetch_fear_greed.py` (through the
 fetcher, coverage recorded) wrote `local_data/fear_greed_daily.csv`: 3,237 days, 2018-02-01 to 2026-12-16 (4 missing
@@ -308,7 +318,7 @@ A series counts as usable only with all five; otherwise it is "fetched, not yet 
 | Series (feeds) | Map row | When a value is known (no-leak note) | Rerun proof (strategies not reading it: same files; one reading it runs) | Live need | State |
 |---|---|---|---|---|---|
 | Funding (`funding_rate`) | yes | at its stamp: the hour it applies from (Kraken; ticker = published row, 9 of 9) or its settlement (Binance); history not revised (0 rows changed in 1 hour); a bar reads the last rate stamped before its close (tested) | yes: 4 strategies x 2 windows identical (5 runs tonight, the last on the final state); the funding config refused before, runs after; step 4: 17 of 24 windows | Kraken Futures `historicalfundingrates` each hour; give a bar the last rate stamped before its close (approval list, 3) | **usable** (10 coins' history before 2025-12-10 a poor proxy, marked) |
-| Buying against selling volume (`taker_buy_volume`, `taker_total_volume`) | yes | a day's volumes at the day's end; the row stamped D is attached only to a bar closing at or after D + 1 day (window one day; tested: a 2-day bar adds its days; refused on hourly bars) | yes (the same 4 strategies; the feeds are registered only when read) | Binance's daily klines from the live host (its API refuses this machine: unknown) | **usable in backtest**; live open |
+| Buying against selling volume (`taker_buy_volume`, `taker_total_volume`; Binance spot's flow: median correlation 0.10 with the venue's own, so a reading of another market) | yes | a day's volumes at the day's end; the row stamped D is attached only to a bar closing at or after D + 1 day (window one day; tested: a 2-day bar adds its days; refused on hourly bars) | yes (the same 4 strategies; the feeds are registered only when read) | Binance's daily klines from the live host (its API refuses this machine: unknown) | **usable in backtest**; live open |
 | Fear and Greed (`fear_greed`) | yes | alternative.me stamps a day's value at 00:00 UTC of that day and publishes it at the start of the day (the 00:09 UTC probe of 2026-12-17 already had that day's value; the registry's note measured the same on 2026-09-30); the engine uses it one day later (delay 1 day; checked on real rows: the bar of 2021-01-01 reads 2020-12-31's value); whether past values were ever revised: not documented (unknown) | yes (same) and a strategy reading it runs (28 and 54 trades) | alternative.me daily | **usable** (revision unknown) |
 | The perpetual's day (`perp_buy_volume`, `perp_sell_volume`, `liquidation_volume`, `open_interest`) | yes | closed daily buckets only (today's is not written); closed buckets unchanged across snapshots 30 minutes apart; the `cvd` running total left out (not point in time); window one day | yes (same) | Kraken Futures analytics, closed buckets, after 00:00 UTC | **usable** (daily) |
 | S&P 500, VIX (`sp500`, `vix`) | yes | stamped at 23:00 UTC of the day FRED publishes it (the next trading day; corrected above); tested on the file | yes (same) and a strategy reading them runs (40 and 44 trades) | FRED each day | **usable** |
