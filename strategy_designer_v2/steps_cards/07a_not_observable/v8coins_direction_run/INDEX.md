@@ -1,5 +1,8 @@
 133-01.c1_feeble-rebound-catches-up_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 133-01_feeble-rebound-after-sharp-drop_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 133-02_close-pinned-near-fall-low_1d: 1 ideas (1 explorations)
+134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+134-01.g1.b1_calm-failed-rebound-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01_calm-failed-rebound-slide_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

@@ -1,6 +1,8 @@
 133-01.c1_feeble-rebound-catches-up_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 133-01_feeble-rebound-after-sharp-drop_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 133-02_close-pinned-near-fall-low_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
+134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01_calm-failed-rebound-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]

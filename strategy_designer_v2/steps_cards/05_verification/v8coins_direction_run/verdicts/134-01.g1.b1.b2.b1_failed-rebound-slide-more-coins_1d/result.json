@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed excess 20-bar return after short bets",
+    "value": 0.052804508117620275,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.9414182329827379
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "larger-short half minus smaller-short half mean signed excess return",
+    "value": 0.061465218388572045,
+    "passed": true
+  },
+  "counts": {
+    "cases": 101,
+    "days": 54
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean's), meeting neither rule.",
+  "reading": "Situation computed per window as the simple close-to-close return two bars back over the std (ddof 1) of the 20 one-day returns ending that day, at or below -2, active bars whose value cannot be computed from the window's bars being left out of the check; a case is a short bet (forecast falling below 0 by at least 2 points from its least-short level since the last bet, reset at flat or side change), kept once per 20-bar grid cell of its window (the first one) and only when its 20-bar return lies inside the window; the drift is the coin's mean non-overlapping 20-bar return over all its windows; t is the day-clustered t (deviations summed per day, G/(G-1) correction); the smaller-short half is the cases with |forecast| at or below the median; the plan's 'fewer than 30 cases' is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 159,
+    "in_regime": 159,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.941 (not below 1), 101 cases (30 needed)",
+    "t_in_idea_direction": 1.9414182329827379,
+    "cases": 101
+  }
+}

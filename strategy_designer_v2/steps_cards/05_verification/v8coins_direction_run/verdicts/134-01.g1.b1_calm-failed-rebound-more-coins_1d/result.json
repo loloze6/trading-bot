@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean short-direction excess 10-bar return",
+    "value": 0.02907501395725399,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 1.9703992996071673
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess fall on |forecast|",
+    "value": -0.0004789870155919853,
+    "passed": false
+  },
+  "counts": {
+    "cases": 119,
+    "days with cases": 70
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean), which the plan calls inconclusive.",
+  "reading": "The situation is recomputed inside each window as the bar t-2 one-day return over the std of the 20 returns ending on it (simple or log, ddof 1 or 0, with a 0.05 tolerance on -2), active bars whose t-2 lacks 20 returns of history in the window are left out of the agreement, and the side checked is forecast < 0; cases are bars with forecast <= -2, taken once per 10-bar grid cell of each window (the first case in the cell, as the workflow's case definition), weighted by |forecast|, with no calm filter beyond the record's own, and the plan's 'fewer than 30 cases' is applied as the minimum count.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 171,
+    "in_regime": 171,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.970 (not below 1), 70 cases (30 needed)",
+    "t_in_idea_direction": 1.9703992996071673,
+    "cases": 70
+  }
+}

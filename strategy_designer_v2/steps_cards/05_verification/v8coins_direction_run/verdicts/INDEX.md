@@ -1,5 +1,8 @@
 133-01.c1_feeble-rebound-catches-up_1d: no effect (fit: adapted) [main: -0.00505357; OLS slope t -1.50472; independent cases 44, cases with forecast > 0 32]
 133-01_feeble-rebound-after-sharp-drop_1d: no effect (fit: adapted) [main: 0.00673151; t of the weighted mean, same-day cases clustered 0.448496; cases (case days) 34, cases 51]
 133-02_close-pinned-near-fall-low_1d: not observable (fit: adapted) [main: -0.0625866; cases 19, days 16]
+134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: inconclusive (fit: adapted) [main: 0.0528045; t of the mean, cases of one day pooled 1.94142; cases 101, days 54]
+134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: inconclusive (fit: adapted) [main: 0.063421; t of the mean, cases grouped by day 1.99964; cases 73, distinct days 43]
+134-01.g1.b1_calm-failed-rebound-more-coins_1d: inconclusive (fit: adapted) [main: 0.029075; t of the weighted mean, cases summed per day 1.9704; cases 119, days with cases 70]
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: inconclusive (fit: adapted) [main: 0.0284059; t of the mean, cases of one day summed 1.92065; independent cases 131, days with cases 72]
 134-01_calm-failed-rebound-slide_1d: no effect (fit: adapted) [main: 0.000601684; slope t, clustered by day 0.505475; independent bars with regime mean_reversion 239, of which forecast < 0 123]
