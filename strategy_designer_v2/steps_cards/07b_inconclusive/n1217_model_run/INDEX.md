@@ -8,5 +8,6 @@
 135-01_rising-market-shock-next-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 136-01.d1_agitated-choppy-fall-rebound_1d: 1 ideas (1 explorations)
 136-01.g1.e1_choppy-agitated-next-day-rebound_1d: 1 ideas (1 explorations)
+136-01.g1.e2_convex-scaled-fall-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 136-01.g1_choppy-agitated-scaled-fall-rebound_1d: 1 ideas (1 explorations)
 136-01_choppy-market-fall-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
