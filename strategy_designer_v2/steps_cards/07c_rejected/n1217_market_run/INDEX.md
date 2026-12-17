@@ -1,3 +1,4 @@
+133-01.c1_lag-rebounds-next-day_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 133-01_lag-market-day-rebounds_1d: 2 ideas (2 explorations)
 133-02_outrun-market-day-falls-back_1d: 1 ideas (2 explorations)
 133-03_rank-drop-day-rebounds_1d: 3 ideas (2 explorations)

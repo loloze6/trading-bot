@@ -9,20 +9,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03_rank-drop-day-rebounds | - | plan | no effect (-0.40) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.c1_rank-jump-up-gives-back, 133-03.c2_choppy-top-place-fades, 133-03.c3_rank-collapse-keeps-falling | 1.91 | 14.2 |
 | 133-04_rank-jump-day-falls-back | - | plan | no effect (+0.51) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c1_rank-drop-keeps-falling; 7.g: 133-04.g1_rank-collapse-keeps-falling | 1.38 | 15.6 |
 | 133-04.g1_rank-collapse-keeps-falling | 133-04_rank-jump-day-falls-back | plan | no effect (+0.41) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.g1.c1_rank-jump-gives-back, 133-04.g1.c2_rank-change-reverses-ten-days; 7.g: no ideas: Across about 80 groupings, the only graded pattern is the 5-day return continuing over 3 days (F4, t 2.6). That does not stand out against so many looks. It is off the brief's theme of a gap from the market, and a short-horizon continuation in every regime is already held many times on the map's 82 long all-regime books. The rank-collapse situation itself, its grading and the brief's reversal show nothing beyond chance (F1–F3). | 2.55 | 15.1 |
+| 133-01.c1_lag-rebounds-next-day | 133-01_lag-market-day-rebounds | plan | confirmed (+2.53) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 133-01.c1.d1_rising-market-lag-rebounds-next-day; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.29 | 15.2 |
 
 ## Consumption
-5 ideas, 7.33 USD, 73.5 minutes in all.
+6 ideas, 8.62 USD, 88.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.04 | 3.0 |
-| step4_backtest | 0.00 | 58.2 |
-| step5_verdict | 0.94 | 2.8 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.03 | 2.6 |
+| step3_plan | 3.13 | 3.4 |
+| step4_backtest | 0.00 | 69.5 |
+| step5_verdict | 1.11 | 3.3 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 1.46 | 3.9 |
 | step7_7.b | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
+| step7_7.d | 0.59 | 1.4 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.c | 2.32 | 5.9 |
+| similarity_check | 0.00 | 0.2 |
