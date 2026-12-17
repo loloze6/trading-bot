@@ -21,21 +21,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-04.g1_calm-downtrend-low-break-continues | 133-04_broken-tested-high-runs-up | plan | no effect (+0.70) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.g1.c1_fresh-low-break-continues, 133-04.g1.c2_much-tested-low-break-continues, 133-04.g1.c3_calm-market-tested-low-breaks; 7.g: no ideas: Across touch counts, break depth, forecast size, regimes, weekdays and the recent-return, volatility, range and close-position angles, nothing stood out beyond what that many looks produce by chance (the best |t| is about 2.1 in roughly 18 cells), and the one near-significant cell repeats the falling calm short relief-fade family the map already holds; the brief's theme reads as "the theme's effect is not in the data". | 1.35 | 15.4 |
 | 133-03.b1.b2.b1_broken-low-after-rebound | 133-03.b1.b2_broken-tested-low-ten-days | plan | inconclusive (+1.79) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.b1.b2.b1.b1_broken-low-more-coins; 7.g: 133-03.b1.b2.b1.g1_calm-chop-weakness-continues, 133-03.b1.b2.b1.g2_test-count-drives-break | 1.61 | 15.6 |
 | 133-03.b1.b2.b1.b1_broken-low-more-coins | 133-03.b1.b2.b1_broken-low-after-rebound | plan | confirmed (+2.38) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 1.98 | 15.3 |
+| 134-01_choppy-calm-slide-continues | - | plan | no effect (+0.80) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-01.c1_choppy-calm-slide-20-days, 134-01.c2_choppy-calm-long-slide-continues; 7.g: no ideas: I looked at about forty cuts (forecast depth, regimes, volatility level and its change, one-day shocks, weekday, year, window, coin, the book's active days). Nothing new stood out once the cases of one day were counted together and the number of angles was accounted for: the choppy calm slide does not continue in a graded way (F1, F2), the calm-market drag is unstable across years and coins (F3, F4), and the patterns that did reach t ≥ 2 are already on the regime map (F5, F6, F7). | 1.24 | 14.5 |
 
 ## Consumption
-17 ideas, 19.51 USD, 257.2 minutes in all.
+18 ideas, 20.75 USD, 271.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.19 | 10.1 |
-| step4_backtest | 0.00 | 200.2 |
-| step5_verdict | 3.88 | 14.7 |
+| step3_plan | 3.27 | 10.5 |
+| step4_backtest | 0.00 | 211.7 |
+| step5_verdict | 4.07 | 15.3 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 5.13 | 12.8 |
+| step7_7.g | 5.54 | 13.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 3.43 | 9.0 |
+| step7_7.c | 3.97 | 10.0 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 3.89 | 8.9 |
 | similarity_check | 0.00 | 0.1 |

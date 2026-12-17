@@ -1,34 +1,36 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 21.16 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 22.40 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 134-01_choppy-calm-slide-continues | 7.g discovery | 5 | 0.1567 | 0.0261 | candidate |
-| 2 | 134-02_choppy-calm-below-range-falls | 7.g discovery | 5 | 0.1567 | 0.0261 | candidate |
-| 3 | 134-03_choppy-calm-orderly-slide-continues | 7.g discovery | 5 | 0.1567 | 0.0261 | candidate |
-| 4 | 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 7.g | 5 | 0.1268 | 0.0211 | candidate |
-| 5 | 133-01.b1.b2.g1_broken-shelf-of-lows-continues | 7.g | 3 | 0.1268 | 0.0317 | candidate |
-| 6 | 133-03.b1.b2.g1_calm-broken-low-continuation | 7.g | 3 | 0.1268 | 0.0317 | candidate |
-| 7 | 133-01.b1.b2.g2_break-of-worn-support-continues | 7.g | 3 | 0.1268 | 0.0317 | candidate |
-| 8 | 133-02.c1_much-tested-low-gives-way-falling | 7.c | 1 | 0.0625 | 0.0312 | candidate |
-| 9 | 133-04.c1_broken-tested-low-keeps-falling | 7.c | 1 | 0.0625 | 0.0312 | candidate |
-| 10 | 133-04.c2_fresh-high-break-runs-up | 7.c | 1 | 0.0625 | 0.0312 | candidate |
-| 11 | 133-03.b1.b2.b1.g1_calm-chop-weakness-continues | 7.g | 4 | 0.1268 | 0.0254 | candidate |
-| 12 | 133-03.b1.b2.b1.g2_test-count-drives-break | 7.g | 4 | 0.1268 | 0.0254 | candidate |
-| 13 | 133-04.g1.c1_fresh-low-break-continues | 7.c | 2 | 0.0625 | 0.0208 | candidate |
-| 14 | 133-04.g1.c2_much-tested-low-break-continues | 7.c | 2 | 0.0625 | 0.0208 | candidate |
-| 15 | 133-04.g1.c3_calm-market-tested-low-breaks | 7.c | 2 | 0.0625 | 0.0208 | candidate |
-| 16 | 133-01.b1.b1.c1_tested-low-in-calm-decline | 7.c | 3 | 0.0625 | 0.0156 | candidate |
-| 17 | 133-01.b1.b2.c1_retested-low-falls-three-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
-| 18 | 133-03.b1.b3.c1_calm-deep-break-20-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
-| 19 | 133-01.b1.b1.c2_sharp-drop-longer-follow-through | 7.c | 3 | 0.0625 | 0.0156 | candidate |
-| 20 | 133-01.b1.b2.c2_calm-bear-retest-falls | 7.c | 3 | 0.0625 | 0.0156 | candidate |
-| 21 | 133-03.b1.b3.c2_calm-break-that-stays-20-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 1 | 134-02_choppy-calm-below-range-falls | 7.g discovery | 5 | 0.1556 | 0.0259 | candidate |
+| 2 | 134-03_choppy-calm-orderly-slide-continues | 7.g discovery | 5 | 0.1556 | 0.0259 | candidate |
+| 3 | 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 7.g | 5 | 0.1268 | 0.0211 | candidate |
+| 4 | 133-01.b1.b2.g1_broken-shelf-of-lows-continues | 7.g | 3 | 0.1268 | 0.0317 | candidate |
+| 5 | 133-03.b1.b2.g1_calm-broken-low-continuation | 7.g | 3 | 0.1268 | 0.0317 | candidate |
+| 6 | 133-01.b1.b2.g2_break-of-worn-support-continues | 7.g | 3 | 0.1268 | 0.0317 | candidate |
+| 7 | 133-02.c1_much-tested-low-gives-way-falling | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 8 | 133-04.c1_broken-tested-low-keeps-falling | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 9 | 133-04.c2_fresh-high-break-runs-up | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 10 | 133-03.b1.b2.b1.g1_calm-chop-weakness-continues | 7.g | 4 | 0.1268 | 0.0254 | candidate |
+| 11 | 133-03.b1.b2.b1.g2_test-count-drives-break | 7.g | 4 | 0.1268 | 0.0254 | candidate |
+| 12 | 133-04.g1.c1_fresh-low-break-continues | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 13 | 133-04.g1.c2_much-tested-low-break-continues | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 14 | 133-04.g1.c3_calm-market-tested-low-breaks | 7.c | 2 | 0.0625 | 0.0208 | candidate |
+| 15 | 133-01.b1.b1.c1_tested-low-in-calm-decline | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 16 | 133-01.b1.b2.c1_retested-low-falls-three-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 17 | 133-03.b1.b3.c1_calm-deep-break-20-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 18 | 133-01.b1.b1.c2_sharp-drop-longer-follow-through | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 19 | 133-01.b1.b2.c2_calm-bear-retest-falls | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 20 | 133-03.b1.b3.c2_calm-break-that-stays-20-days | 7.c | 3 | 0.0625 | 0.0156 | candidate |
+| 21 | 134-01.c1_choppy-calm-slide-20-days | 7.c | 6 | 0.0625 | 0.0089 | candidate |
+| 22 | 134-01.c2_choppy-calm-long-slide-continues | 7.c | 6 | 0.0625 | 0.0089 | candidate |
 | - | 133-01_much-tested-low-gives-way | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 inconclusive (+1.19); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-02_much-tested-high-gives-way | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 no effect (-0.54); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-03_broken-tested-low-runs-down | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 inconclusive (+1.96); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-04_broken-tested-high-runs-up | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 no effect (+0.78); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 134-01_choppy-calm-slide-continues | 7.g discovery | 5 | 0.1556 | 0.0259 | tested: step 5 no effect (+0.80); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-01.b1_tested-low-breaks-when-falling | 7.b | 1 | 0.2209 | 0.1105 | tested: step 5 inconclusive (+1.05); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-01.b2_tested-low-more-coins | 7.b | 1 | 0.2209 | 0.1105 | tested: step 5 inconclusive (+2.33); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-03.b1_broken-tested-low-more-coins | 7.b | 1 | 0.2209 | 0.1105 | tested: step 5 inconclusive (+1.82); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |

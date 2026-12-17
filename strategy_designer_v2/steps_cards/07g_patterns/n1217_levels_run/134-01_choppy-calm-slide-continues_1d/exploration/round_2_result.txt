@@ -1,0 +1,81 @@
+## by agitation, all
+          k    mean    n  days   t_day  share_pos
+0  agitated  0.0204  261   102  0.9980     0.4904
+1      calm -0.0161  322   144 -1.2386     0.3975
+
+## calm by window: mean ex
+       mean  count
+w                 
+w1  -0.0236     12
+w10 -0.0093     15
+w11  0.0031     26
+w12 -0.0580     43
+w13  0.0240     26
+w14  0.0548     23
+w15  0.0532     11
+w16  0.1934      3
+w17 -0.0957      2
+w18 -0.0324     60
+w2  -0.0225     12
+w3  -0.0129     10
+w4   0.1593      9
+w6   0.1778      5
+w7   0.0105      4
+w8  -0.0922     34
+w9  -0.0775     27
+
+## calm by year
+      k    mean   n  days   t_day  share_pos
+0  2016 -0.0200  34    34 -1.3815     0.3529
+1  2017  0.1659  14    13  1.8342     0.7143
+2  2018 -0.0798  65    28 -2.3833     0.2308
+3  2019 -0.0304  84    35 -1.4791     0.3571
+4  2020  0.0412  60    19  1.1029     0.5833
+5  2021 -0.0239  65    15 -0.8073     0.4000
+
+## calm by coin
+         k    mean   n  days   t_day  share_pos
+0  ALGOUSD -0.0678   5     5 -1.0352     0.2000
+1  ATOMUSD  0.0690   3     3  0.7325     0.6667
+2  DOGEUSD -0.0195  13    13 -0.5858     0.4615
+3   ETHUSD -0.0009  83    83 -0.0373     0.3855
+4   LTCUSD -0.0426  92    92 -2.9519     0.3587
+5   XMRUSD -0.0150  67    67 -0.9167     0.4627
+6   XRPUSD  0.0034  59    59  0.1565     0.3898
+
+## calm by trend
+         k    mean    n  days   t_day  share_pos
+0   choppy -0.0223   89    59 -1.2728     0.3483
+1  falling -0.0257  139    67 -1.4254     0.4029
+2   rising  0.0040   94    60  0.1556     0.4362
+
+## choppy agitated: spearman z20 vs ex
+    n     rho      p
+0  44  0.1576  0.307
+
+## choppy agitated by z20 tercile
+      k    mean   n  days   t_day  share_pos
+0   low -0.0167  15    10 -0.2947     0.4000
+1   mid  0.1227  14    13  1.2631     0.5714
+2  high  0.0557  15    12  1.5290     0.6000
+
+## choppy calm by z20 tercile
+      k    mean   n  days   t_day  share_pos
+0   low -0.0415  24    18 -1.2577     0.3333
+1   mid -0.0106  23    17 -0.3158     0.3478
+2  high -0.0110  24    15 -0.4407     0.3750
+
+## falling calm by r60 tercile
+         k    mean   n  days   t_day  share_pos
+0     deep -0.0380  25    13 -0.9222       0.32
+1      mid -0.0582  25    13 -1.5530       0.32
+2  shallow -0.0452  25    16 -0.9728       0.24
+
+## vol20/vol60 tercile x agitation
+                             k    mean   n  days   t_day  share_pos
+0  ('agitated', 'contracting')  0.0564  64    30  1.5986     0.5625
+1          ('agitated', 'mid') -0.0199  38    27 -0.4184     0.4737
+2    ('agitated', 'expanding')  0.1010  25    20  1.7761     0.6000
+3      ('calm', 'contracting') -0.0367  30    24 -0.9896     0.4000
+4              ('calm', 'mid') -0.0292  57    30 -1.2067     0.3333
+5        ('calm', 'expanding') -0.0084  69    46 -0.2844     0.2754
