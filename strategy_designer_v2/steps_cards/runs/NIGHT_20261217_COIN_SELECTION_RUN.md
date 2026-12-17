@@ -901,3 +901,26 @@ trait (volume, age) ranks them reliably (volume +0.27, p 0.25).
    2022). The BTC and ETH lean (iterations 22 to 25) compares coins that were all drawable and drawn alike; BTC and ETH
    are in the explore half, but so are LTC and ATOM, which are among the weakest. Not measured: a draw-by-draw count of
    how often each coin served a held strategy's selection.
+
+### Iteration 26: the selection coins (session 1's caution at the coin level) (`iter26_selection_coins.py`)
+**Found at 07:25 (checked in the records):** 14 of v8's 15 books come from runs on the 6 fixed coins (BTC, ETH, LTC,
+XMR, XRP, ZEC; `04_backtest/<run>/backtests/*/run.md`); only `night11_riserun_run` used a draw of 12. So v8's
+strategies were selected on BTC, ETH, LTC, XRP (and XMR, ZEC) with their 2018-2025 records: on those coins, 2022-2025
+is inside the selection.
+**Hypothesis (before).** If selection inflates v8 on its selection coins, they earn more than the other tested coins in
+2022-2025 and the gap shrinks in 2026 (after the folds); and BTC, ETH are not special among the selection coins.
+**Expected:** (a) inflation: selection 4 above the other 15 in 2022-2025 (luck under 10 %), gap smaller in 2026, LTC
+and XRP as high as BTC and ETH; (b) no inflation at the coin level: LTC and XRP at the others' level, BTC and ETH above
+in 2026 too.
+**Numbers** (`iter26_selection_coins.json`; Sharpe after costs per coin, mean of each group; luck = label permutation
+among the 19 tested coins):
+| Span | Selection 4 (BTC ETH LTC XRP) | Other 15 tested | Gap (luck) | BTC, ETH | LTC, XRP | ZEC, XMR (selection, data only) |
+|---|---|---|---|---|---|---|
+| 2022-2025 (inside the selection folds) | 1.20 | 0.93 | +0.28 (14 %) | **1.56** | 0.85 | 0.86 |
+| 2026-01 to 08 (after them) | 0.33 | −0.30 | +0.63 (18 %) | **1.34** | −0.68 | 1.63 |
+**Reading.** Outcome (b): **no sign that selection inflates v8 coin by coin.** The selection coins other than BTC and
+ETH earn like the other tested coins inside the folds (LTC, XRP 0.85, ZEC, XMR 0.86, against 0.93) and below them in
+2026 (LTC, XRP −0.68); BTC and ETH stand out both inside the folds (1.56) and after them (1.34 in 2026, 8 months). So
+the BTC-ETH fact is not "the coins the strategies were chosen on" (four other coins share that and do not show it); it
+holds in the only months after every selection, with the caveat that those are 8 months. The lean's evidence stays
+two coins.
