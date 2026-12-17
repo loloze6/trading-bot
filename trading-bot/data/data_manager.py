@@ -407,30 +407,46 @@ def _asof_lookup_with_causality_guard(
     row whose declared window ends after the bar's end raises AuxFeedCausalityError. Returns the bars sorted by time,
     on a new index, with the column added last: what merge_asof returns.
     """
+    return _asof_lookup_many_with_causality_guard(
+        bars, src_ts, [(name, src_values, window_seconds, feed_label)], interval_seconds)
+
+
+def _asof_lookup_many_with_causality_guard(bars: pd.DataFrame, src_ts: np.ndarray, columns: list,
+                                           interval_seconds: int) -> "pd.DataFrame":
+    """`_asof_lookup_with_causality_guard` for several columns of feeds read from the same rows (`src_ts`), each
+    (name, values, window_seconds, feed_label): the bars' rows are found once, each column's declared window is checked
+    in the columns' order (the first one refused raises, as one call per column would), and the columns are added
+    last, in that order (2026-12-18: a feed family's columns, e.g. 120 for 24 other coins, were joined one by one).
+    Every value and every refusal is the one a call per column gives."""
     out = bars.sort_values("timestamp").reset_index(drop=True)
     bar_ts = out["timestamp"].to_numpy(dtype="datetime64[ns]")
     idx = np.searchsorted(src_ts, bar_ts, side="right") - 1
     matched = idx >= 0
-    values = np.full(len(out), np.nan)
-    values[matched] = src_values[idx[matched]]
-    if matched.any():
-        start = src_ts[idx[matched]]
-        window_end = start + np.timedelta64(datetime.timedelta(seconds=window_seconds))
-        bar_end = bar_ts[matched] + np.timedelta64(datetime.timedelta(seconds=interval_seconds))
-        violations = window_end > bar_end
-        if violations.any():
-            i = int(np.argmax(violations))
-            bad_src, bad_bar = pd.Timestamp(start[i]), pd.Timestamp(bar_ts[matched][i])
-            raise AuxFeedCausalityError(
-                f"aux feed '{feed_label}' column '{name}': declared source window "
-                f"[{bad_src} .. +{window_seconds}s] ends after bar "
-                f"{bad_bar} closes (bar_end="
-                f"{bad_bar + datetime.timedelta(seconds=interval_seconds)}) — "
-                f"refusing to attach a value the strategy could not yet have. "
-                f"{int(violations.sum())} bar(s) affected."
-            )
-    out[name] = values
-    return out
+    checked = set()
+    block = np.full((len(out), len(columns)), np.nan)
+    for j, (name, src_values, window_seconds, feed_label) in enumerate(columns):
+        block[matched, j] = src_values[idx[matched]]
+        if matched.any() and window_seconds not in checked:
+            start = src_ts[idx[matched]]
+            window_end = start + np.timedelta64(datetime.timedelta(seconds=window_seconds))
+            bar_end = bar_ts[matched] + np.timedelta64(datetime.timedelta(seconds=interval_seconds))
+            violations = window_end > bar_end
+            if violations.any():
+                i = int(np.argmax(violations))
+                bad_src, bad_bar = pd.Timestamp(start[i]), pd.Timestamp(bar_ts[matched][i])
+                raise AuxFeedCausalityError(
+                    f"aux feed '{feed_label}' column '{name}': declared source window "
+                    f"[{bad_src} .. +{window_seconds}s] ends after bar "
+                    f"{bad_bar} closes (bar_end="
+                    f"{bad_bar + datetime.timedelta(seconds=interval_seconds)}) — "
+                    f"refusing to attach a value the strategy could not yet have. "
+                    f"{int(violations.sum())} bar(s) affected."
+                )
+            checked.add(window_seconds)
+    if len(columns) == 1:
+        out[columns[0][0]] = block[:, 0]
+        return out
+    return pd.concat([out, pd.DataFrame(block, index=out.index, columns=[c[0] for c in columns])], axis=1)
 
 
 # ===========================================================================
@@ -818,7 +834,7 @@ class DataManager:
         # In live mode: managed per-feed via AuxFeedConfig.live_value.
         self._enrichment_data: Dict[str, pd.DataFrame] = {}
         # Each pre-merged feed column's rows, sorted and read once: (key, feed) -> (its frame, times, values)
-        self._enrichment_arrays: Dict[tuple, tuple] = {}
+        self._enrichment_arrays: Dict[str, tuple] = {}
 
         # ── Shared aggregation engine ──────────────────────────────────────
         # CandleBuilder fires _enrich_and_notify() (not the strategy directly).
@@ -979,33 +995,51 @@ class DataManager:
             return df
 
         result = df.copy()
+        # Consecutive float feeds read from the same pre-merged rows are joined together (one lookup of the bars'
+        # rows, the columns added in the feeds' order: _asof_lookup_many_with_causality_guard); the same values and
+        # refusals as one join per feed (2026-12-18, a feed family's many columns).
+        batch, batch_key = [], None
+
+        def flush(result):
+            if batch:
+                result = _asof_lookup_many_with_causality_guard(
+                    result, self._enrichment_arrays[batch_key][1], list(batch), self.interval_seconds)
+                batch.clear()
+            return result
 
         for name, feed in self._aux_feeds.items():
             if self.mode == "backtest":
                 # Pre-merged data is keyed by symbol; may not exist for feeds
                 # that are global (e.g. fear_greed uses its own key)
                 key = symbol if symbol in self._enrichment_data else name
-                enriched = self._enrichment_data.get(key, pd.DataFrame())
+                enriched = self._enrichment_data.get(key)
+                if enriched is None:
+                    enriched = pd.DataFrame()
+                cached = self._enrichment_arrays.get(key) if not enriched.empty else None
+                if not enriched.empty and (cached is None or cached[0] is not enriched):
+                    floats = [c for c in enriched.columns if c != "timestamp" and enriched[c].dtype == np.float64]
+                    src = enriched[["timestamp", *floats]].sort_values("timestamp")
+                    cached = self._enrichment_arrays[key] = (
+                        enriched, src["timestamp"].to_numpy(dtype="datetime64[ns]"),
+                        {c: src[c].to_numpy(dtype=np.float64) for c in floats})
 
-                if not enriched.empty and name in enriched.columns and enriched[name].dtype == np.float64:
+                if cached is not None and name in cached[2]:   # a float column of the pre-merged rows
                     # Forward-fill: each candle gets the latest known value
                     # at or before its timestamp. `enriched` here is
                     # _enrichment_data, already causality-checked once by
                     # _premerge_aux_feeds; re-checked with the same declared
                     # window for defense-in-depth at this second join. The
                     # feed's rows are sorted and read once per run (the same
-                    # join as merge_asof: _asof_lookup_with_causality_guard).
-                    cached = self._enrichment_arrays.get((key, name))
-                    if cached is None or cached[0] is not enriched:
-                        src = enriched[["timestamp", name]].sort_values("timestamp")
-                        cached = self._enrichment_arrays[(key, name)] = (
-                            enriched, src["timestamp"].to_numpy(dtype="datetime64[ns]"),
-                            src[name].to_numpy(dtype=np.float64))
-                    result = _asof_lookup_with_causality_guard(
-                        result, cached[1], cached[2], name, feed.window_seconds,
-                        self.interval_seconds, feed_label=name,
-                    )
-                elif not enriched.empty and name in enriched.columns:
+                    # join as merge_asof: _asof_lookup_with_causality_guard),
+                    # every float column of the rows at once (one sort: the
+                    # same order as a sort by timestamp of any one column).
+                    if batch_key != key:
+                        result = flush(result)
+                        batch_key = key
+                    batch.append((name, cached[2][name], feed.window_seconds, name))
+                    continue
+                result = flush(result)
+                if not enriched.empty and name in enriched.columns:
                     # A column that is not float64: merge_asof itself (its dtype rules).
                     result = _merge_asof_with_causality_guard(
                         result, enriched, name, feed.window_seconds,
@@ -1028,7 +1062,7 @@ class DataManager:
                 # Live mode: broadcast the latest polled value
                 result[name] = feed.live_value  # None becomes NaN automatically
 
-        return result
+        return flush(result)
 
     def get_data_history(self, symbol: str, count: int = 1) -> pd.DataFrame:
         """

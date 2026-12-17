@@ -108,7 +108,8 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
     dest.mkdir(parents=True)
     (dest / "config.json").write_bytes(config_path.read_bytes())
     syms = {c: f"{c}USD" for c in coin_list}
-    protos = {c: rb.protocol(python, syms[c], bar, None, [windows[k - 1] for k in keep])
+    # Every call carries the run's list: the coins of the record (common/run_coins.md), those left out included
+    protos = {c: rb.protocol(python, syms[c], bar, None, [windows[k - 1] for k in keep], [syms[x] for x in coin_list])
               for c, (keep, _) in per.items() if keep}
     with ThreadPoolExecutor(max_workers=max(1, min(len(protos), rb.cores()))) as pool:
         # run_part names window i w<numbers[i]> (step 4, since data use 2): the kept windows' own numbers in the file

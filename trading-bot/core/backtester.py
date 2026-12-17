@@ -10,7 +10,7 @@ from core.trading_bot import TradingBot
 from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
-    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
+    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
 )
 from data.data_manager import Candle
 from execution.portfolio_info import flatten_dict_columns
@@ -95,8 +95,14 @@ class BacktestEngine:
                  gap_detection: bool = False,
                  gap_policy: dict | None = None,
                  cost_model_provenance: dict | None = None,
+                 coin_list: List[str] | None = None,
                  ):
         if symbols is None: symbols = ["BTCUSDT"]
+        # 2026-12-18: the run's list of coins (common/run_coins.md: "the market of a run is the coins of the run's own
+        # list"), given by the run's caller; read only by a feed family (data/feed_registry.py, FEED_FAMILIES: the
+        # other coins of the list). None: the run has no list; a strategy reading a family is then refused at load.
+        self.coin_list = None if coin_list is None else list(coin_list)
+        self.feed_family_coins = {}   # family -> {k: coin}, for the manifest (which coin each column k is)
         # 2026-07-07: bars with timestamp < warmup_cutoff_timestamp still update the
         # strategy (see TradingBot._process_symbol_candle_completion) but never trade
         # or touch portfolio state -- used to silently warm up indicator history from
@@ -273,18 +279,31 @@ class BacktestEngine:
             }
             for feed_name, factory in feeds_to_register.items():
                 # A feed on the run's bar (window BAR, data/feed_registry.py) is told the run's bar, and its window is
-                # one bar of the run; every other feed is called and declared exactly as before.
+                # one bar of the run; every other feed is called and declared exactly as before. A feed family
+                # (FEED_FAMILIES: the other coins of the run's list) is also given the run's list, and each column its
+                # fetcher names is registered as a feed, with the family's declarations.
                 on_bar = FEED_WINDOW_SECONDS[feed_name] == BAR
                 bar_opt = {"bar_seconds": self.candle_interval_seconds} if on_bar else {}
-                self.data_manager.register_feed(
-                    name           = feed_name,
-                    fetcher        = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt),
-                    window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
-                    agg            = FEED_AGG[feed_name],
-                    fill           = FEED_FILL[feed_name],
-                    delay_seconds  = FEED_DELAY_SECONDS[feed_name],
-                    required       = feed_name in required_feeds,
-                )
+                family = feed_name in FEED_FAMILIES
+                if family:
+                    if self.coin_list is None:
+                        raise FeedRequirementError(
+                            f"feed '{feed_name}' (required by: {', '.join(required_feeds.get(feed_name, []))}) reads "
+                            "the run's list of coins, and this run was given none (run_backtest coin_list=...)")
+                    bar_opt["coin_list"] = self.coin_list
+                fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
+                if family:
+                    self.feed_family_coins[feed_name] = dict(fetcher.coins)
+                for column in (fetcher.columns if family else [feed_name]):
+                    self.data_manager.register_feed(
+                        name           = column,
+                        fetcher        = fetcher,
+                        window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
+                        agg            = FEED_AGG[feed_name],
+                        fill           = FEED_FILL[feed_name],
+                        delay_seconds  = FEED_DELAY_SECONDS[feed_name],
+                        required       = feed_name in required_feeds,
+                    )
             self.logger.debug(f"Registered feeds before initialize: {list(self.data_manager._aux_feeds.keys())}")
 
         else: 
@@ -599,6 +618,10 @@ class BacktestEngine:
                 "dropped": sorted(self.drop_feeds),
                 "required": sorted(self.strategy.required_feeds) if self.strategy is not None else [],
             }
+        # 2026-12-18: a feed family registered (the other coins of the run's list): which coin each column k is.
+        for family, coins in self.feed_family_coins.items():
+            feeds = dict(feeds or {})
+            feeds[family] = {str(k): coin for k, coin in coins.items()}
         write_manifest(
             run_dir=run_dir,
             config=_provenance_config,
