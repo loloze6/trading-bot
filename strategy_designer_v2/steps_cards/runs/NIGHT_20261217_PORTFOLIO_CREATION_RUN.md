@@ -1197,6 +1197,14 @@ path (iteration 31). It is never worse by more than a point and a half. **C2 wit
 on C2's set is proposed as a second, measured change** (its risks: a fifth of the money to the two shorts, about 20 %
 more gross position at the accepted fall).
 
+
+## Iteration 35 (03:50 UTC): the honest frame — migration (C3), no rule 4, no box exclusion
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Three verdicts were read only with the lookahead: the low-churn migration (C3), rule 4's purpose (one
+per bet against none), the box exclusion. **Hypotheses:** C3 stays above today's (its gain is C2's); no rule 4 stays
+below; no box exclusion stays below. **Expected:** O35a all three as before: the table of today's rules holds in the
+honest frame; O35b one flips: named.
+
 ---
 # Summary (03:50 UTC)
 
