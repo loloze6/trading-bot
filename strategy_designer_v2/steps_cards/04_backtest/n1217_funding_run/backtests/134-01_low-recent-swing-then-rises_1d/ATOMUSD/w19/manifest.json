@@ -1,0 +1,123 @@
+{
+  "run_id": "20261217T082947Z_3c807dd8",
+  "created_utc": "2026-12-17T08:29:57.275662+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [],
+      "rules": [],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "unknown": {
+          "components": [
+            {
+              "id": "swing_rank",
+              "class": "strategies.strategy_components.VolatilityPercentileRegimeComponent",
+              "params": {
+                "vol_period": 20,
+                "lookback_period": 365,
+                "smooth_period": 1
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 365,
+                    "min_periods": 91
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            },
+            {
+              "id": "offset",
+              "class": "strategies.strategy_components.BuyAndHoldStrategy",
+              "params": {},
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 365,
+                    "min_periods": 91
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 7
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "3c807dd8a50f1b5383e7868bbf42e4a2ab7e78b32de88666b30405a2f215df92",
+  "data": {
+    "symbols": [
+      "ATOMUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2019-12-13 00:00:00",
+    "end": "2022-04-30 00:00:00",
+    "bar_count": 870,
+    "data_sha256": "20cdbc6c0e8e4ea0e4fd58f54374ab8fe9077c4c06d7bd8dc79e24d8c77ad86b"
+  },
+  "git_sha": "c2421f0cebb31cf614dcc899f171a53b122dd931",
+  "engine": {
+    "lookback": 385,
+    "warmup": 385
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [],
+    "required": []
+  }
+}

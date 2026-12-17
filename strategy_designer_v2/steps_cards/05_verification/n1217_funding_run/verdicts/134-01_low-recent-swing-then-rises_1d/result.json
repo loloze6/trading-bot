@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 7-bar excess forward return on forecast",
+    "value": 7.993190986237684e-05,
+    "statistic": {
+      "name": "OLS slope t, date-clustered SE",
+      "value": 0.062059746837944144
+    },
+    "threshold": "t (date-clustered) >= 2 to confirm, <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean excess 7-bar return >0 for positive forecasts and <0 for negative",
+    "value": -0.0024234061468953573,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 3280,
+    "distinct dates": 509,
+    "positive-forecast cases": 1745,
+    "negative-forecast cases": 1535
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.062 (below 1), 1535 cases (30 needed).",
+  "reading": "Cases are every grid bar 0, 7, 14, ... of each window with a close 7 bars later in the same window, including zero-forecast bars; the coin's mean 7-bar return is the mean of its grid returns over all its windows; the slope is OLS with intercept and a date-clustered sandwich SE with the usual G/(G-1)*(N-1)/(N-K) correction; a shortfall of the plan's minimum counts is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.062 (below 1), 1535 cases (30 needed)",
+    "t_in_idea_direction": 0.062059746837944144,
+    "cases": 1535
+  }
+}
