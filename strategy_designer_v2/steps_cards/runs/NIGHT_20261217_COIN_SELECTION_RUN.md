@@ -838,3 +838,25 @@ liquidity show it too. But **volume is not a stable predictor across coins**: it
 2022 and negative before 2022 (then the most traded were the old coins of the 2017-18 boom and bust). That confirms
 iteration 24: the lean's gain is BTC and ETH, not a slope of market size. The 18 venue coins (engine running) will
 give the decisive count for the universe boundary.
+
+## Recommendation (provisional, 02:15 UTC; final after iteration 16's 18 venue coins)
+**1. Which coins (the list): the research universe, all of it, nothing outside it, no ranking.** The live bot trades
+every coin of `common/coins.md`'s universe (a Kraken USD market, liquid enough, testable on half the check-half windows,
+with a perpetual) that has a common record and a measured cost, minus the operator's risk exclusions; the list is
+reviewed when the universe is (at each final draw). Today this is the present choice (the 24), plus BAT and MANA once
+the 2026-11-28 rule is applied (their records and costs first). *Business reason:* v8's strategies are generic for
+mature, liquid markets: inside the universe no trait known in advance separates the coins (iterations 2, 3, 6, 11,
+12, 15), so each coin's value is mainly diversification (iteration 5: 0.2 to 0.4 point a year per coin at 19 coins);
+outside it, on coins of two different origins, v8 earned less (iterations 7, 14). *Proof against the present choice:*
+equal by construction; applied point in time it does not lose (iteration 9). It does **not beat** the present choice:
+it states it as a rule.
+**2. The ranking: remove it as a chooser of coins** (iteration 13: below random lists of its size in all four
+variants; iteration 4: its diversification term rewards the coins v8 earns least on). Keep its measured costs and its
+hard filters as readings.
+**3. The candidate that beats the present choice (for the judge and the operator, not proven as a coin rule): lean
+each coin's money toward the largest markets**, weight = (rank of the coin's Kraken traded value over the 365 days
+before each 4-month review)^2, every coin kept. On 2022-2026-08: 41.2 % a year at a 20 % fall against 28.1 % (Sharpe
+1.56 against 1.34), after funding 36.9 % against 26.1 %, paired luck 0.6 %; in `change.md`'s frame higher on all years
+(72.8 % against 50.3 %) and on the judge part, at every setting of its band (rank^1, ^2, ^3). **Its gain is BTC and ETH
+alone** (iteration 24: without them the lean does nothing); the evidence is two coins that have been v8's best every
+year since 2019, on both halves (iteration 25), mostly in the bad years (2022, 2025) and, from 2022, on the short side.
