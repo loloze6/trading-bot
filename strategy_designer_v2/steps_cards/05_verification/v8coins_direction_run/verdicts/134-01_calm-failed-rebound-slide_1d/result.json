@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return (minus coin's normal 10-bar drift) on forecast, mean_reversion bars",
+    "value": 0.0006016836226349657,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 0.5054754884356506
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and mean excess of forecast<0 cases < 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return of forecast<0 cases",
+    "value": -0.02623069470740271,
+    "passed": true
+  },
+  "counts": {
+    "independent bars with regime mean_reversion": 239,
+    "of which forecast < 0": 123
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.505 (below 1), 123 cases (30 needed).",
+  "reading": "Regime 'mean_reversion' is read from the record's detector column `regime` (which already carries the calm veto); independence is a greedy per-coin, per-window skip of any mean_reversion bar starting within 10 bars of the previously kept one; the normal drift is the coin's mean 10-bar return on the 0,10,20,... grid of all its windows; the slope t is cluster-robust (CR1) by UTC day; below the plan's minimum counts the status is 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 171,
+    "in_regime": 171,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.505 (below 1), 123 cases (30 needed)",
+    "t_in_idea_direction": 0.5054754884356506,
+    "cases": 123
+  }
+}
