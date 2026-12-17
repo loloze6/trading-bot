@@ -816,3 +816,6 @@ Iteration 23 puts the recommended candidate (the lean) on one scale over 2018-20
 and reads the parts from that one series: the reading holds (higher on all years and on 2022-2026, Sharpe level on
 2018-2021). The only readings with a scale per part are iteration 10 (B), by age, and iteration 21 (1), 2018-2021, both
 of which concluded "no test possible / no lasting effect"; they do not support any recommendation.
+(Housekeeping, 01:33: the 54 fetched price files and the `coverage.yaml` change are hidden from `git status` locally
+(`.git/info/exclude`, `git update-index --assume-unchanged`), never committed; both are undone and the files restored
+before the last push, as the designer asked.)
