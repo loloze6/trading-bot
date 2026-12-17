@@ -1,0 +1,4 @@
+133-01_much-tested-low-gives-way: A return to a low tested often in the past 90 days is followed by a fall over 5 days, larger with more tests. [instruments: LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, side: short]
+133-02_much-tested-high-gives-way: A return to a high tested often in the past 90 days is followed by a rise over 5 days, larger with more tests. [instruments: LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, side: long]
+133-03_broken-tested-low-runs-down: A close below a low tested often in the past 90 days is followed by a further fall over 5 days, larger with more tests. [instruments: LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, side: short]
+133-04_broken-tested-high-runs-up: A close above a high tested often in the past 90 days is followed by a further rise over 5 days, larger with more tests. [instruments: LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, side: long]

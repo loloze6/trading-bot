@@ -1,0 +1,95 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "touch",
+        "class": "strategies.strategy_components.SwingLowTouchNearnessComponent",
+        "params": {
+          "period": 90,
+          "side": 2,
+          "band": 2.0,
+          "fall_period": 5
+        }
+      },
+      {
+        "id": "tests",
+        "class": "strategies.strategy_components.SwingHighClusterCountComponent",
+        "params": {
+          "period": 90,
+          "side": 2,
+          "band": 2.0,
+          "form": "count",
+          "level": "below",
+          "pivot": "low"
+        }
+      }
+    ],
+    "vetoes": [],
+    "rules": [
+      {
+        "regime": "trending",
+        "any_of": [
+          [
+            {
+              "id": "touch",
+              "op": "gt",
+              "value": 0.0
+            },
+            {
+              "id": "tests",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "trending": {
+        "components": [
+          {
+            "id": "tested_low",
+            "class": "strategies.strategy_components.SwingHighClusterCountComponent",
+            "params": {
+              "period": 90,
+              "side": 2,
+              "band": 2.0,
+              "form": "proximity",
+              "power": 1.0,
+              "level": "below",
+              "pivot": "low"
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 90,
+                  "min_periods": 22
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_reversion": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 5
+  }
+}
