@@ -65,6 +65,9 @@ _POLICY_PATH = (Path(__file__).resolve().parents[2]
                 / "trading-bot" / "config" / "campaign_data_policy.yaml")
 
 
+_HOLDOUT_READ: dict = {}   # _holdout_bounds' last parse: (path, mtime, size) -> its two bounds
+
+
 def _holdout_bounds() -> tuple:
     """(first sealed instant, first instant AFTER the seal), from the policy.
 
@@ -85,9 +88,16 @@ def _holdout_bounds() -> tuple:
     """
     try:
         import yaml  # local: this module is imported in contexts without yaml
-        with open(_POLICY_PATH, encoding="utf-8") as fh:
-            lo, hi = yaml.safe_load(fh)["holdout_range"][:2]
-        return pd.Timestamp(lo), pd.Timestamp(hi).normalize() + datetime.timedelta(days=1)
+        # Parsed again only when the policy file changed (its path, modification time and size; 2026-12-17: a run
+        # reading the market's 25 coins parsed it about 50 times, 0.07 s each). A file that cannot be read still raises.
+        st = os.stat(_POLICY_PATH)
+        key = (str(_POLICY_PATH), st.st_mtime_ns, st.st_size)
+        if key not in _HOLDOUT_READ:
+            with open(_POLICY_PATH, encoding="utf-8") as fh:
+                lo, hi = yaml.safe_load(fh)["holdout_range"][:2]
+            _HOLDOUT_READ.clear()
+            _HOLDOUT_READ[key] = (pd.Timestamp(lo), pd.Timestamp(hi).normalize() + datetime.timedelta(days=1))
+        return _HOLDOUT_READ[key]
     except Exception as exc:                                  # noqa: BLE001
         raise SealedDataError(
             f"Cannot read holdout_range from {_POLICY_PATH}: {exc}. Refusing to "
