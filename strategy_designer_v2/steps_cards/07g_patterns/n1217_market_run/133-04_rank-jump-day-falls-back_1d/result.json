@@ -1,0 +1,34 @@
+{
+  "line": "7.g",
+  "backtest": "133-04_rank-jump-day-falls-back_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.5536762,
+  "findings": {
+    "F1": "The tested situation carries no reversal: in the top fifth of the coin's one-day place among the market's coins, the coin's unusual move over the next 3 days was +0.53 % (t 0.70, non-overlapping cases), the opposite of the predicted fall, and the place and the 3-day unusual move were unrelated (Spearman 0.007, p 0.70); this matches step 5 (+0.09 %, t 0.51, 2944 days).",
+    "F2": "The book loses on the coin's biggest rises: on its worst 1 % of days the coin rose +25.2 % on average (93 coin-days, smallest +6.4 %), and on its best 1 % the coin fell \u221215.9 %. The short side sits against a coin's breakout days, which keep going rather than give back.",
+    "F3": "When a coin's place among the market's coins by the day's move fell sharply from the previous day, the coin kept falling. In the bottom tenth of the day-on-day change of place, the 3-day unusual move was \u22121.68 % (t \u22122.41, 300 cases on 260 days) and the 1-day move was \u22120.52 % (t \u22122.05, 810 days). The tenths in between stay near 0 (\u22120.40 % to +1.09 %, |t| < 1.5), so the effect sits in the tail and is not smooth.",
+    "F4": "The rank-drop continuation of F3 is not stable across time or coins, so it barely stands out after about 60 groupings. It was \u22122.75 % (t \u22122.86, 147 days) in windows w1\u2013w13 but only \u22120.39 % (t \u22120.39, 113 days) in w14\u2013w18. It was negative on 8 of 10 coins, strongest on DOGE (\u22123.81 %, t \u22122.49) and LTC (\u22122.85 %, t \u22122.41). Its move per case (\u22121.68 % over 3 days) is about 5 times the 0.34 % cost of a trade.",
+    "F5": "After the coin's own largest one-day falls it rebounded the next day, then faded. In the bottom tenth of volatility-scaled returns the next-day unusual move was +1.33 % (t 1.91, 295 days), but over 3 days it was +0.22 % (t 0.18). Most of it came from w14\u2013w18 (+2.18 %, t 1.80, against +0.38 %, t 0.66 earlier). This is a fall-rebound pattern the regime map already holds many times on the long side."
+  },
+  "ideas": [
+    {
+      "idea": "When a coin's place among the market's 25 large coins by the day's move drops from near the top the day before to near the bottom today, the coin keeps falling over the next three days. The more places it lost from one day to the next, the larger the fall.",
+      "consequence": "A trader would sell a coin whose standing against the market collapses in a day, instead of fading it, and would refuse to buy it as a reversal over the next three days.",
+      "name": "rank collapse keeps falling",
+      "from": "F3, F4, F1",
+      "side": "short",
+      "refs": [
+        "F3",
+        "F4",
+        "F1"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-04.g1_rank-collapse-keeps-falling"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
