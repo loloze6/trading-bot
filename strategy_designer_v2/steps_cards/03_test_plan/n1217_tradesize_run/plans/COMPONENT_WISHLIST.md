@@ -14,3 +14,6 @@ One block per idea that needs components the catalogue does not have.
 
 ## 133-01.c3_crowd-rally-continues-next-day_1d
 - Component: TradeCountRatioComponent: ln(trade_count[t] / mean(trade_count[t-29 .. t])), from the `trade_count` feed (bar t included, the same base as `AverageTradeSizeComponent` with `base_period` 30); 0 at the norm, it grows as the day's number of trades jumps above its 30-day norm | measures: situation
+
+## 133-02.g1_small-trade-moves-keep-going_1d
+- Component: ShrinkWeightedMoveComponent: (close[t] / close[t-3] − 1) x max(0, 1 − size(3) / size(30)), where size(n) = sum of `volume` / sum of `trade_count` over the last n rows (bar t included), from the close, volume and the `trade_count` feed. It is signed like the three-day move, is 0 when trade size is at or above its norm, and grows with both the move and the shrink. | measures: comparison

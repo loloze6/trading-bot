@@ -70,20 +70,6 @@
     }
   },
   {
-    "idea": "133-02_sustained-large-trades-extend-move",
-    "backtest": "133-02_sustained-large-trades-extend-move_1d",
-    "parent": null,
-    "cost": 0.0891,
-    "step3": "missing-components",
-    "finished_at": "2026-12-17T03:35:13Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0891,
-        "seconds": 22.3
-      }
-    }
-  },
-  {
     "idea": "133-03_small-trade-burst-move-reverts",
     "backtest": "133-03_small-trade-burst-move-reverts_1d",
     "parent": null,
@@ -136,6 +122,91 @@
       "step3_plan": {
         "usd": 0.094,
         "seconds": 23.9
+      }
+    }
+  },
+  {
+    "idea": "133-02_sustained-large-trades-extend-move",
+    "backtest": "133-02_sustained-large-trades-extend-move_1d",
+    "parent": null,
+    "cost": 2.6995,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.44)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-02.c1_crowd-driven-rises-keep-going, 133-02.c2_large-trade-moves-partly-reverse",
+      "7.g": "133-02.g1_small-trade-moves-keep-going, 133-02.g2_crowd-burst-move-continues"
+    },
+    "finished_at": "2026-12-17T07:31:15Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.4485,
+        "seconds": 49.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 638.8
+      },
+      "step5_verdict": {
+        "usd": 0.1771,
+        "seconds": 31.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.c": {
+        "usd": 0.4221,
+        "seconds": 73.6
+      },
+      "step7_7.g": {
+        "usd": 0.6518,
+        "seconds": 109.5
+      }
+    }
+  },
+  {
+    "idea": "133-02.g1_small-trade-moves-keep-going",
+    "backtest": "133-02.g1_small-trade-moves-keep-going_1d",
+    "parent": "133-02_sustained-large-trades-extend-move",
+    "cost": 0.0851,
+    "step3": "missing-components",
+    "finished_at": "2026-12-17T07:31:37Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0851,
+        "seconds": 19.9
       }
     }
   }
