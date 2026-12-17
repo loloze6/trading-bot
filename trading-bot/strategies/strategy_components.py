@@ -1003,18 +1003,29 @@ class FundingRateComponent(SubStrategyComponent):
                                    raw_value = (prior - recent) x 10000
         period 1, "prior_mean", base_period 90: (mean(funding_rate[t-90 .. t-1]) - funding_rate[t]) x 10000
 
-    Range & sign: unbounded, signed. "none" is contrarian: it is negative when funding is positive.
-    "prior_mean" is 0 when the recent rate equals its prior average, positive and growing linearly as the rate
-    sits below that average, negative above it. The units are basis points of the feed's rate (per hour on the
-    Kraken venue).
+    Range & sign: unbounded, signed. "none" is contrarian: it is negative when funding is positive (longs pay).
+    "prior_mean" is 0 when the recent funding equals its prior average, positive and growing linearly as it
+    sits below that average, negative above it.
+    Units: basis points of the funding paid over one bar. A bar's row is the funding paid over the bar (FEED_AGG
+    'accrue', 2026-12-17: the rates in force during it summed): on 1h bars the hour's rate, on 1d bars the day's
+    funding (before 2026-12-17 a 1d row carried only the day's last hourly rate). Measured (12 portfolio coins,
+    2020-2026, base "none" before the sign flip, bp): 1h median +0.13 (5th to 95th percentile -0.23 to +0.69);
+    1d median +2.5 (-4.3 to +16.0). On the Kraken venue (the workflow's) the feed is
+    local_data/krakenfutures_<SYMBOL>_funding_1h.csv, a rate per hour; before Kraken's own history the rows are
+    Binance's, converted to the same unit (local_data/README.md 3.3b).
     Warm-up: max(2, period) rows with "none"; max(2, period + base_period) with "prior_mean".
-    NaN: a missing `funding_rate` column, or a None or NaN among the rows read, gives NaN.
+    NaN: a missing `funding_rate` column, or a None or NaN among the rows read, gives NaN (a data gap -- never a
+    fabricated 0.0, which would read as a real "no funding" print).
     Building the component raises for a period or base_period that is not an integer >= 1, or for a base other
     than "none" or "prior_mean".
     base "none" (default) is the original output, unchanged.
 
+    Data: 'funding_rate', merged by DataManager (agg 'accrue', fill 'carry_forward'): every bar carries the funding
+    paid over it, from rates known before its close.
+
     WHY THIS CANNOT LEAK: it reads only the `funding_rate` column of the last period (+ base_period) rows, up to
-    and including bar t. The feed carries forward the last rate stamped before each bar's close.
+    and including bar t; a rate is attached to a bar only when it was stamped before the bar's close (feed
+    funding_rate: window 0, delay 0; the causality guard of DataManager refuses a later one).
     """
 
     consumes_feeds = ("funding_rate",)
@@ -15064,6 +15075,60 @@ class LiquidationShareComponent(SubStrategyComponent):
             self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
             return
         self._raw_value = float(liq.sum() / vol.sum())
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
+
+
+class PerpBuyShareComponent(SubStrategyComponent):
+    """
+    The share of the venue perpetual's traded volume bought by takers over the last `period` bars, minus one half:
+
+        raw_value = sum(perp_buy_volume) / sum(perp_buy_volume + perp_sell_volume) - 0.5   (the last `period` rows)
+
+    Takers are the orders that crossed the spread; a buying taker pays the ask. Above 0 when buyers were the more
+    aggressive side on the coin's Kraken Futures perpetual (PF_<COIN>USD, the live bot's own market), below 0 when
+    sellers were; volume-weighted over the window (a busy day counts more). One row a day
+    (data/fetchers/kraken_futures_analytics_fetcher.py): daily bars only. Units: share of volume (dimensionless), -0.5
+    to +0.5; wide on a single day (on 5 coins, the 5th to 95th percentile -0.35 to +0.32 at period 1, median -0.02),
+    narrower over a window. Warm-up: `period` rows. NaN: a NaN among the rows read (before the
+    perpetual's first day, from 2022-03 to 2023-05 by coin), a missing column, or no volume. The same measure as
+    TakerBuyShareComponent, read on the venue's own perpetual instead of Binance's spot market.
+
+    WHY THIS CANNOT LEAK: it reads only the two feed columns of the last `period` rows, bar t included; a day's row
+    holds that closed day and is attached only to a bar closing at or after the day's end (feed window one day).
+    """
+
+    consumes_feeds = ("perp_buy_volume", "perp_sell_volume")
+
+    def __init__(self, name="Perpetual buy share", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("PerpBuyShareComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if not all(c in data.columns for c in self.consumes_feeds):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        rows = data[list(self.consumes_feeds)].iloc[-self.period:].apply(pd.to_numeric, errors="coerce")
+        buy = rows["perp_buy_volume"].to_numpy(dtype=float)
+        total = (rows["perp_buy_volume"] + rows["perp_sell_volume"]).to_numpy(dtype=float)
+        if np.isnan(buy).any() or np.isnan(total).any() or total.sum() <= 0:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        self._raw_value = float(buy.sum() / total.sum() - 0.5)
         self.confidence = 1.0
         self.debug_info = {'period': self.period}
 

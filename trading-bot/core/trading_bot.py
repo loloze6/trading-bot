@@ -236,6 +236,13 @@ class TradingBot:
         this bar can never be charged to it (no look-ahead).
         """
         series = self.funding_daily.get(symbol) if self.funding_daily else None
+        if series is None:
+            return None
+        if hasattr(series, "over"):
+            # 2026-12-17: the venue's own file (feed_registry.FundingAccrual): the rates in force over this bar
+            # [T, T + bar), charged at its close; any bar size, nothing after the close.
+            t = pd.Timestamp(data_time)
+            return series.over(t, t + datetime.timedelta(seconds=self.candle_interval_seconds))
         if not series:
             return None
         day = pd.Timestamp(data_time).normalize()

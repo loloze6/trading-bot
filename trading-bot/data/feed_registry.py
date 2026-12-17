@@ -30,6 +30,11 @@ from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_
 # funds on its own id (binance → binance), so the default path is byte-identical.
 _FUNDING_VENUE_MAP = {'kraken': 'krakenfutures'}
 
+
+def funding_venue(exchange) -> str:
+    """The exchange whose funding file a run on `exchange` reads (kraken -> krakenfutures; others: their own)."""
+    return _FUNDING_VENUE_MAP.get(exchange, exchange)
+
 # feed name → lambda(symbols, start, end, data_dir, exchange="binance",
 # localStorage=True) → BaseFetcher instance. `exchange` and `localStorage` are
 # trailing and keyword-defaulted so pre-existing positional callers keep working
@@ -246,7 +251,7 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 # declared per feed like FEED_WINDOW_SECONDS (one entry per feed name in both
 # registries; a missing entry is a KeyError at registration: deny by default).
 #   FEED_AGG  -- how several readings inside ONE bar combine ('last' | 'mean' |
-#                'sum', DataManager.register_feed's `agg`).
+#                'sum' | 'accrue', DataManager.register_feed's `agg`).
 #   FEED_FILL -- what a bar with NO new reading gets:
 #     'carry_forward' -- the last known value, for as long as no new reading
 #                        arrives. For a LEVEL that stays true until it changes
@@ -260,7 +265,10 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 #   With 'carry_forward' a gap in the middle of the feed (a missing print)
 #   is filled with the last value too -- no age limit (operator 2026-09-30).
 # ---------------------------------------------------------------------------
-FEED_AGG = {'funding_rate': 'last', 'fear_greed': 'last'}
+# 'accrue' (2026-12-17): a rate that accrues (the funding rate) is summed over the bar, each rate weighted by the
+# hours it held there (DataManager.accrue_on_grid; the same rule as the cost, FundingAccrual): an hourly bar keeps its
+# hour's rate, a daily bar gets the day's funding (before: the day's last hourly rate only).
+FEED_AGG = {'funding_rate': 'accrue', 'fear_greed': 'last'}
 FEED_AGG.update({name: 'last' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'last' keeps it as it is
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
@@ -385,4 +393,67 @@ def build_daily_funding_series(symbols, data_dir, start, end):
         df = df[(df["day"] >= start_day) & (df["day"] <= end_day)]
         daily = df.groupby("day")["funding_rate"].sum()
         out[symbol] = {day: float(val) for day, val in daily.items()}
+    return out
+
+# ---------------------------------------------------------------------------
+# Funding as a cost on the venue's own funding file, any bar size (2026-12-17)
+# ---------------------------------------------------------------------------
+class FundingAccrual:
+    """The funding a position pays over a span of time, from one funding file.
+
+    The file's rows are rates IN FORCE: a row's rate holds from its stamp until the next row's stamp, and is a rate per
+    the feed's interval (FundingRateFetcher.interval_seconds: one hour on Kraken Futures, whose `relativeFundingRate` is
+    per hour; the declared Binance stand-in rows of the same file were divided to per hour by the capture tool). The
+    funding over [a, b) is the integral of the rate in force, per second, over [a, b): on the venue's hourly rows a
+    daily bar sums its 24 hours, an hourly bar its own hour; on a stand-in's 8-hour rows a 4-hour bar takes half of one.
+
+    Why this can't leak: the rate in force at t is the last row stamped at or before t, and a row is published at its
+    stamp (Kraken: the row stamped H is the ticker's rate from H on, checked 9 of 9 times; Binance: the settlement row
+    at its settlement time). A bar [T, T + bar) is charged, at its close, only rates in force before that close.
+    Before the file's first row nothing is in force (no charge); the window itself is inside the file's coverage
+    (coverage.check, in build_funding_accrual)."""
+
+    def __init__(self, stamps_ns, rates_per_second, sources=None):
+        import numpy as np
+        self.sources = list(sources or [])   # the file's recorded sources over the run (coverage.sources)
+        self._t = np.asarray(stamps_ns, dtype="int64")
+        self._r = np.asarray(rates_per_second, dtype="float64")
+        spans = np.diff(self._t).astype("float64") / 1e9                      # seconds each row is in force
+        self._c = np.concatenate([[0.0], np.cumsum(self._r[:-1] * spans)]) if len(self._t) else np.zeros(0)
+
+    def _integral(self, t_ns: int) -> float:
+        import numpy as np
+        k = int(np.searchsorted(self._t, t_ns, side="right")) - 1
+        if k < 0:
+            return 0.0
+        return float(self._c[k] + self._r[k] * (t_ns - self._t[k]) / 1e9)
+
+    def over(self, start, end):
+        """The funding rate summed over [start, end) (a fraction of the notional; positive: longs pay). None when no
+        rate is in force in the span (before the file's first row)."""
+        a, b = pd.Timestamp(start).value, pd.Timestamp(end).value
+        if not len(self._t) or b <= self._t[0]:
+            return None
+        return self._integral(b) - self._integral(a)
+
+
+def build_funding_accrual(symbols, data_dir, start, end, exchange):
+    """{symbol: FundingAccrual} from the funding file the strategy's own funding feed reads (FEED_REGISTRY's
+    'funding_rate' factory for the run's exchange: Kraken -> local_data/krakenfutures_<SYMBOL>_funding_1h.csv). Local
+    file only, inside its recorded coverage (data/coverage.py; outside it DataNotFetched names the capture tool), like
+    every feed of a backtest. A coin with no rows raises: a funding-costed run must not silently charge nothing."""
+    from data import coverage
+    fetcher = FEED_REGISTRY['funding_rate'](symbols, start, end, data_dir, exchange=exchange, localStorage=True)
+    out = {}
+    for symbol in symbols:
+        name = os.path.basename(fetcher._csv_path(symbol))
+        coverage.check(data_dir, name, fetcher.start_date, fetcher._inclusive_end(fetcher.end_date), fetcher.data_tool)
+        df = fetcher._load_local(symbol)
+        if df is None or df.empty:
+            raise ValueError(f"funding as a cost is on but {name} has no rows")
+        df = df.dropna(subset=["funding_rate"]).sort_values("timestamp")   # a blank rate is no row: the last carries
+        stamps = pd.to_datetime(df["timestamp"]).astype("int64").to_numpy()
+        rates = df["funding_rate"].astype("float64").to_numpy() / float(fetcher.interval_seconds)
+        out[symbol] = FundingAccrual(stamps, rates)
+        out[symbol].sources = coverage.sources(data_dir, name, fetcher.start_date, fetcher.end_date)
     return out

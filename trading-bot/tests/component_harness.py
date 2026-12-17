@@ -242,6 +242,10 @@ def feed_on_bars(name, coin, seconds, start="2020-01-01", end="2020-01-02"):
         return pd.DataFrame(columns=["timestamp", name])
     x = pd.read_csv(f, usecols=["timestamp", name])
     shift = pd.Timedelta(seconds=float(FEED_DELAY_SECONDS[name]))   # usable only from its stamp + the feed's delay
+    if FEED_AGG[name] == "accrue":   # a rate summed over the bar, as the engine does (DataManager.accrue_on_grid)
+        from data.data_manager import accrue_on_grid
+        x["timestamp"] = pd.to_datetime(x["timestamp"]) + shift
+        return accrue_on_grid(x, name, float(fetcher.interval_seconds), seconds)
     x["timestamp"] = (pd.to_datetime(x["timestamp"]) + shift).dt.floor(f"{seconds}s")
     return x.groupby("timestamp", as_index=False)[name].agg(FEED_AGG[name])
 

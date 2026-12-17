@@ -32,8 +32,12 @@ Rules:
         "spot", CUL-287).
   * one vocabulary alias, here only: product "perp" (venue_tradability.yaml)
     == market_type "futures" (cost_model.json, venue_data_capability.yaml).
-  * funding as a COST is not modelled on any non-default venue
-    (`funding_modelled: False`: the engine prices fees and slippage only).
+  * funding as a COST follows cost_model.yaml's `<product>.funding.modeled`
+    (`funding_modelled`; false today: the engine prices fees and slippage
+    only). When true (2026-12-17), the protocol carries `model_funding: true`
+    and the engine charges each bar the venue's funding rates in force over
+    it, from the same local file as the feed below (core/backtester.py,
+    feed_registry.FundingAccrual), any bar size.
     Funding as INFORMATION is a feed like any other (2026-12-17, the data
     map): the protocol drops no feed (`drop_feeds: []`); a strategy whose
     component declares `funding_rate` reads the venue's funding file
@@ -45,7 +49,7 @@ Rules:
     backtest would have fetched it mid-run from the exchange.
 
 Kraken futures (operator decision O-12, option A): Kraken SPOT prices as a
-labelled proxy, Kraken FUTURES fees and slippage, funding not modelled as a cost.
+labelled proxy, Kraken FUTURES fees and slippage, funding as a cost when cost_model.yaml says so (off today).
 """
 from __future__ import annotations
 
@@ -100,6 +104,17 @@ def _fee_bps(exchange: str, market_type: str) -> float:
     return float(fee_bps)
 
 
+COST_MODEL_YAML = _TBOT / "config" / "cost_model.yaml"
+
+
+def funding_modelled(product: str, path=COST_MODEL_YAML) -> bool:
+    """cost_model.yaml's `<product>.funding.modeled` (2026-12-17): when true, a run on this product is charged the
+    venue's funding as a cost (the engine's model_funding, on the venue's own funding file). False or absent: not."""
+    with open(path, encoding="utf-8") as f:
+        block = (yaml.safe_load(f) or {}).get(product) or {}
+    return bool(((block.get("funding") or {}) if isinstance(block, dict) else {}).get("modeled", False))
+
+
 def resolve(venue, product, *, layer1: dict | None = None) -> dict | None:
     """The protocol keys for a brief's (venue, product); None for the default
     venue (nothing written)."""
@@ -133,13 +148,15 @@ def resolve(venue, product, *, layer1: dict | None = None) -> dict | None:
     if not isinstance(venue_block.get(price_market), dict):
         raise VenueResolutionError(
             f"price source {venue}.{price_market} is not in venue_data_capability.yaml")
+    modelled = funding_modelled(product)
     return {
         "exchange": venue,
         "market_type": market_type,
-        "drop_feeds": [],  # no feed dropped; funding_modelled False: funding is not a cost here (module docstring)
+        "drop_feeds": [],  # no feed dropped (module docstring)
+        **({"model_funding": True} if modelled else {}),
         "venue": {"venue": venue, "product": product, "market_type": market_type,
                   "price_source": f"{venue}.{price_market}", "price_proxy": price_proxy,
-                  "funding_modelled": False,
+                  "funding_modelled": modelled,
                   **({"label": label} if label else {})},
     }
 

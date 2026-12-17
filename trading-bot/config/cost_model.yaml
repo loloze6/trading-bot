@@ -174,8 +174,13 @@ perp:
   # NO constant from here; this block is the documented source id + convention that a
   # future funding-costed re-run (a re-pinned protocol, not yet authored) resolves the
   # daily funding series against. No re-cost has been run.
+  # 2026-12-17: `modeled` is the switch read by backtest/venue_resolver.py for every venue run of this product (the
+  # workflow's Kraken perp): true charges each bar the venue's own funding rates in force over it, from the local
+  # file the funding feed reads (local_data/krakenfutures_<SYMBOL>_funding_1h.csv; feed_registry.FundingAccrual),
+  # any bar size. The source_id/cadence lines below describe the earlier Binance-only path (exchange binance,
+  # daily bars), unchanged.
   funding:
-    modeled: false            # mechanism exists but is off by default; no re-cost run
+    modeled: false            # off: no run is funding-costed until the operator turns it on
     source_id: binance_perp_funding_8h
     # Per-symbol 8h Binance funding CSVs on disk (trading-bot/local_data/
     # {symbol}_funding_8h.csv), summed to a daily COST series by

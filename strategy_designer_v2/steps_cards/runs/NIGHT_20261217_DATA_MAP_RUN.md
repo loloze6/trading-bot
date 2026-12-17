@@ -1,5 +1,60 @@
 # Night of 2026-12-17, session 4: the data map (branch `night20261217-data-map`)
 
+## For the operator's review (written 07:45 UTC; the night's record follows, unchanged in substance)
+
+### In one table
+| What | State | Measure |
+|---|---|---|
+| The map of every kind of data beyond a coin's price, volume and calendar | written: `common/data_map.md`, 33 series, each checked on its source | 527 checks (series x coin) on the 24 live coins; point in time measured on 3 snapshots |
+| Series a backtest strategy can read (none live yet) | **6**: funding; the trade count / average trade size; the venue perpetual's liquidations, open interest and taker flow; Fear and Greed; the S&P 500 and the VIX | each with a map row, a no-leak note, a rerun proof, a live need |
+| Fetched, not usable | the Binance spot taker flow; the venue's 2020-2021 inverse-contract history | measured poor (correlation about 0.1 with the venue's own) |
+| Funding as a cost | built, **off** | engine charge within 4 % of a hand sum; one worked day exact to the cent |
+| Proof that what runs today is unchanged | same files on 4 v8 strategies x 2 windows, the whole branch against session 3's head | bot suite 1898 passed, 0 failed (before: 1866 passed); cards suite: the same 6 failures and 2 errors as the base, none new |
+| Research runs on the new data | launched by the designer (funding, trade size) | the funding run found one defect, fixed at 07:40 (`93fdec8ce4a`) |
+
+### The findings, the first one first
+1. **The backtest counts no funding.** The live file (v8, 24 coins) would pay about **2.25 points a year** (yearly
+   44.5 % -> 41.3 %, Sharpe 2.15 -> 2.03; 7.3 points in 2020, 6.0 in 2021; stage C). Every result held today is
+   measured without it.
+2. Kraken keeps only 12 months of its funding history: what is not saved is lost (recorder proposal, item E).
+3. Before 2025-12-10 the funding history is Binance's (a declared stand-in): good on 15 of 25 coins, **poor on 10**
+   (AAVE, ALGO, CRV, FIL, GRT, INJ, LDO, LTC, NEAR, ONDO); marked in `coverage.yaml` and in a funding-costed run's
+   manifest.
+4. A day's taker buying against selling belongs to its contract: Binance spot against the venue 0.10, the venue's old
+   inverse contract against its current one about 0.1 (even in 2022). A flow find on one market does not carry to
+   another.
+5. On daily bars the funding feed carried only the day's last hourly rate (found by the funding run; fixed, item B).
+
+### For the operator's approval: six items, each approvable apart
+The branch is one line of commits; an item is approved by taking its commits (in this order where one needs another).
+| Item | What it does | Commits | Files | Proof | Risk |
+|---|---|---|---|---|---|
+| **A. The map card** | the reference of every data kind: source, coins, history, live check, point in time, state; the ranking; hosts refused | `2a2bbab233f`, `0ce169e70ea`, updates in `cfbc599ebb0` `abf5f74428b` `4ee43b41170` `01842a48d67` `6d96fff0987` `bc75d5b61f4` `161ab546c2d` `c2f756a5457` `2607662b9f0` `93fdec8ce4a` | `steps_cards/common/data_map.md`; scripts and outputs in `runs/night_20261217/data_map/` | 527 checks (`checks.csv`) | none: a card, no code |
+| **B. Each series made usable** (backtest only) | the feed, its local files and data tool, its component(s), a backtest reads feed files only inside their coverage | funding `b696186f6af` (+ stand-in measure `01842a48d67`, the per-bar fix `93fdec8ce4a`); Fear and Greed `27374e32d71`; the perpetual's day `cfbc599ebb0` + `PerpBuyShareComponent` `2607662b9f0`; S&P 500 and VIX `4ee43b41170` + `bc75d5b61f4` | `trading-bot/data/` (fetchers, `feed_registry.py`, `data_manager.py`, `coverage.py`), `core/backtester.py`, `backtest/venue_resolver.py`, `tools/`, `local_data/` (about 31 MB of feed files), components, their tests and catalogue rows | per series: no-leak note and proof in "Each series made usable" below; same files on 4 strategies x 2 windows (6 reruns, the last against session 3's head) | shared code (`trading-bot/`); a strategy reading a feed now runs where it was refused; daily-only for the perpetual's and Binance's feeds; history in the choose years only for funding (stand-in), Fear and Greed, S&P/VIX, trade count |
+| **C. Funding as a cost** (off) | one switch, `cost_model.yaml` `perp.funding.modeled`; on: each bar charged the venue's funding over it; the stand-in days named in the manifest | `a4a6b15eaab`, `dfb8d7c7dc6`, `7ae2f453860` (needs B's funding files and `feed_registry.py`) | `core/backtester.py`, `core/trading_bot.py`, `data/feed_registry.py`, `data/coverage.py`, `reporting/run_artifact.py`, `backtest/run_protocol.py`, `backtest/venue_resolver.py`, `config/cost_model.yaml`, `tests/test_funding_cost_venue.py` | off: same files; on: 6 windows within 4 % of a hand sum, one day exact (-0.6939 USD) | off: none. **Turning it on** is a separate decision: every past result was made without it; the fair comparison is a rerun of the 327 common records (about 76 engine-hours) |
+| **D. The trade-count feed** | `trade_count` on the run's bar, from the price file's own count; `AverageTradeSizeComponent` | `6d96fff0987` | `data/fetchers/trade_count_fetcher.py`, `feed_registry.py`, the component, `tests/test_trade_count_feed.py` | counts equal the files'; a strategy reading it runs on 1d and 1h; same files | shared code; live: Kraken's OHLC gives the count (not wired) |
+| **E. Keep Kraken's funding history** (a proposal, not built) | on the recorder's host a daily timer runs the capture tool (append-only) and the analytics tool | none (improvement 4 below) | would touch `deploy/kraken_recorder/` | n/a | none until built; without it every month older than 12 is lost |
+| **F. "Provided" counts what a strategy is handed** | steps 1 and 2 say what a strategy reads, from `data_available.md`; market-wide feeds counted as the engine reads them; Binance's flow "fetched, not yet usable" | `a3fb89af08a` (merge of session 3's rule `762984d5b46` + the fix + rows) | `common/target_box.py`, `common/data_available.md`, `runs/night_20261217/themes/` | `available_information()` before/after (Fear and Greed, S&P, VIX False -> True); the rendered sentence below | the prompts change for every new run (more information named) |
+
+### Fetched, not usable
+- **Binance spot taker volume** (`taker_buy_volume`, `taker_total_volume`): readable by a backtest, classed "none:
+  fetched, not yet usable": another market's flow (0.10 with the venue's) and no known live source.
+- **The venue's 2020-2021 inverse-contract history** (flow, liquidations, open interest): measured poor, not spliced.
+- Listed in the map, not built: the basis (rounded), hourly versions of the daily series (too large for git), Kraken
+  spot's trades with their side (about 135 hours of paging), on-chain (not point in time), Deribit DVOL (prepared, not
+  built), Wikipedia views, stablecoins.
+
+### Blocked
+- **Live**: the live bot reads no feed (`live/portfolio.py` accepts the market's columns only): every series above is
+  research only until the live path takes feeds (what funding needs: improvement 3).
+- **Hosts refused from here** (not worked around): Binance's API (451), Bybit (403), BitMEX (403), Reddit (403),
+  Yahoo (429).
+- **Keys needed** (listed only, never used): Glassnode, Coinglass, CryptoCompare, Santiment.
+- **On the operator's machine**: the bulk Kraken funding export (`local_data/Kraken_funding_rates/`, from 2022-03-22),
+  the only good funding history for the 10 poor coins.
+
+# The night's record
+
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
 years not used to choose."**
@@ -335,7 +390,7 @@ daily bars, `extend_kraken_daily.py`; hourly needs the same), (2) months: each m
 Kraken's own history, and (3) the operator's bulk Kraken export (from 2022-03-22, on the Windows machine) would give
 Kraken's own rates for 2022-2025 at once, the only good history for the 10 poor-proxy coins.
 
-## Steps 1 and 2 read what is provided (session 3's rule merged, 03:15 to 03:35)
+## Steps 1 and 2 read what is provided (session 3's rule merged, 03:05 to 03:15)
 Session 3's commit `762984d5b46` (the prompts' data sentence derived from `data_available.md`) merged; one conflict
 (`target_box.py`: session 3's version kept, with `workflow_venue` and `feed_files`, which the information catalogue
 reads). Two changes here:
@@ -363,11 +418,11 @@ macro and other markets, calendar. **The rendered sentence** (steps 1 and 2, `{{
 > options; the news; another single coin's own bars.
 
 Themes: `runs/night_20261217/themes/tradesize.theme.txt` (new); `flow.theme.txt` now names the venue perpetual's
-flow (the Binance one is not provided). The runs are the designer's (commands sent at 03:35).
+flow (the Binance one is not provided). The runs are the designer's (commands sent at 03:15).
 
-## Funding as a cost (improvement 2; 02:55 to 03:20)
+## Funding as a cost (improvement 2; 02:50 to 03:25; the designer's yes, with conditions)
 **Why:** the step back of the night (the reading, below): the live file would pay about 2.25 points a year of funding
-that no backtest counts. **Asked** of the designer at 02:55; built meanwhile in a separate tree, **off by default**.
+that no backtest counts. **Asked** of the designer; their yes came with conditions (own commits, proof off and on, the side that pays with one worked day, the stand-in years named in the output, the live bot's own number); built in a separate tree, then brought in as its own commits, **off by default**.
 
 **What it is.** One switch, `cost_model.yaml` `perp.funding.modeled` (false: off, as before). When true,
 `backtest/venue_resolver.py` writes `model_funding: true` into the protocol, `run_protocol.py` passes it to the engine,
@@ -396,7 +451,75 @@ tested).
   over the bar, each payment grown by the book's return to the end); the engine's charge agrees within 4 %.
 - The four months of 2021 cost a 1-hour ADA strategy 7.6 points, a 4-hour XRP one 4.9: the same order as stage C's
   2020-2021 numbers. Every v8 strategy here is long when it holds, so funding is a cost; a short would receive it.
-- Off (the switch as it is): same files on the 4 strategies x 2 windows (see below); the tests: see the final state.
+- Off (the switch as it is): same files on the 4 strategies x 2 windows, rerun on the final code (`proof.json`, against
+  `a3fb89af08a`, the commit before); the tests: see the final state. On: the same numbers on the final code.
+
+**Which side pays (the engine's sign, `execution/portfolio_info.py` `apply_funding`):** cash flow = - side x position
+value x the rates over the bar; a positive rate takes from a long and gives to a short. **One worked day** (031-01, ETH,
+daily bars, 2021-01-02): the strategy went long at the close of 2021-01-01 at 0.35574 of 999.80 USD, 0.48665 ETH at
+730.85; at the close of 2021-01-02 (775.01) the position is worth 377.16 USD. The file's rates that day are the
+stand-in's three 8-hour rates, 0.025572 %, 0.049233 %, 0.109186 % (stored per hour: / 8), 0.183991 % in all. Charge:
+-(+1) x 377.16 x 0.00183991 = **-0.6939 USD**. The two runs' values that evening: 1021.2949 without, 1020.6010 with:
+**0.6939 apart**.
+
+**The stand-in years, named in the output:** a funding-costed run's `manifest.json` gets a `funding_cost.sources`
+block: per coin, the funding file's sources over the run (`data/coverage.py` `sources`): e.g. ETH in 2021-01 to 04:
+"Binance USD-M perpetual ETHUSDT ... (a stand-in before Kraken's own history)"; from 2025-12-10 Kraken's own; the 10
+poor coins' stand-in marked "POOR STAND-IN" as in the feed's coverage. Off: no block, the manifest unchanged.
+
+**The live bot's own accounting:** no record of funding paid since 2026-12-09 is in the repository: the live run's
+session files stay on the host (`live_preparation/02_records.md`: only the portfolio copies and `summary.md` are
+committed) and "funding paid per coin (from Kraken's account log)" is parked there. A real number needs that log
+from the host.
+
+**Not done:** the earlier path (Binance's 8-hour files, daily bars) is kept as it was rather than folded into this one
+rule (its 5 test files assert its daily-only guard); folding it is a small later change.
+
+## The venue's 2020-2021 perpetual history, and the venue's own flow (03:25 to 03:55)
+**Why:** the need is judged on years not used to choose; the venue's flow, liquidations and open interest start in
+2022-03 (check half only). Kraken Futures' older inverse perpetuals (`PI_<COIN>USD`) hold them from 2020-02-26 on BTC,
+ETH, LTC, XRP and BCH: the only venue history in the choose years.
+**Measured before any splice** (`inverse_overlap.py`, the funding stand-in's rule: poor below 0.3 correlation or 60 %
+same sign), against the current contracts on the days both exist: daily buy share correlation 0.07 to 0.11, same sign
+56 to 59 %; liquidation share 0.02 to 0.17; open interest change -0.01 to 0.10: **poor on every coin and measure**. By
+year, already in 2022 when the inverse was still large (BTC: 40 M USD a day; 256 M in 2021, 2 M in 2025): buy share
+0.06 on BTC, 0.06 on ETH: not a thin-market effect. **Not spliced** (map card, "The venue's older inverse contracts").
+A finding for the research: a day's aggressor share belongs to its contract (two contracts of one venue agree at about
+0.1, Binance spot and the venue at 0.10): a flow finding on one market does not carry to another.
+
+**The venue's own flow made readable:** the flow theme now names the venue perpetual's flow, and no component read
+it. `PerpBuyShareComponent` (the buyers' share of the perpetual's taker volume over `period` days, minus one half; the
+same measure as `TakerBuyShareComponent`, on the live bot's own market), by the components step's standards: catalogue
+row (196 classes), classing row, build record, INDEX line, spec; standard checks passed (172 of 172 in
+`test_built_components.py`); real data on 41 coins as LiquidationShareComponent (gaps only on days the perpetual had no
+volume); on 5 coins at the default: median -0.02, 5th to 95th percentile -0.35 to +0.32. A strategy reading it runs
+(`reads_perp_flow_1d.json`, BTC and ETH, 2023-01 and 2024-05: 79, 65, 82, 69 trades, the perpetual's feeds registered).
+The Binance row of the catalogue now says its feed is not provided and names this class.
+**Proof of the branch as it stands** (03:55, `proof.json`): against session 3's head `762984d5b46` (without this
+branch), the same 4 v8 strategies x 2 windows give the same files (the only key apart: `feeds.dropped`, the change
+itself); the funding-reading config was refused there (`FeedRequirementError`: the venue dropped the feed) and runs here.
+
+## The funding a bar reads: summed over the bar (07:15 to 07:40; a defect found by the funding run)
+**Found by** the designer's funding run (`n1217_funding_run`: 6 of its first 7 ideas stopped at step 3): on daily bars
+the funding feed carried only each day's **last hourly rate** (FEED_AGG 'last'), so no plan could read a day's funding
+paid. **The rule, for any feed of a rate that accrues, any bar size:** a bar [T, T + bar) reads the rates in force
+during it, summed, each weighted by the share of its period it held there (`data/data_manager.py` `accrue_on_grid`,
+FEED_AGG `'accrue'`; the same rule as funding as a cost). A rate stamped at the bar's close belongs to the next bar
+(the same choice as the cost). So an hourly bar keeps its hour's rate (one row, weight 1: unchanged), a daily bar reads
+the day's funding, a stand-in's 8-hour rows count 8 hours each.
+**Why this can't leak:** a rate is published at its stamp; a bar sums only rates in force before its close.
+**Proofs:** on BTC's real file, the hourly values equal the file's rows exactly on Kraken's own 8,397 hours, and each
+day's value equals the sum of its 24 hourly values (to 1e-18, 2,543 days); a test of the rule (hourly unchanged, the
+day = its hours, the stand-in day = its three 8-hour rates, the row at the close goes to the next bar, a 4-hour bar
+takes 4 of a stand-in row's 8 hours); the no-lookahead test rewritten to the rule (a bar between two off-hour rows
+holds half of each; nothing stamped at or after its close). Same files: the 4 v8 strategies x 2 windows against
+`2607662b9f0`; **a strategy reading funding on 1h bars: identical files** (BTC, 2021-01 and 2023-01); on 1d bars it
+changes, as intended. `FundingRateComponent`: `period` N is now the mean of N bars' funding; measured (12 portfolio
+coins, 2020-2026, bp, before its sign flip): 1h median +0.13 (5th to 95th percentile -0.23 to +0.69), 1d median +2.5
+(-4.3 to +16.0), written in its catalogue row so step 3 sets thresholds the measure reaches.
+**Noted from the run, nothing fixed tonight:** its 12 research coins hold 6 of the 10 poor-proxy coins (their funding
+before 2025-12-10 is Binance's, a poor stand-in: the map's table); 2 ideas were untestable because their outcome is the
+coin against the market (session 3's topic 76).
 
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
@@ -425,14 +548,13 @@ tested).
    their coverage; the Kraken venue drops no feed; six feeds' files and tools; four components. Proof: same files on 4
    strategies x 2 windows, the tests as before (stage D). It extends the operator's 2026-11-18 rule (a backtest reads
    local files only) from prices to feeds.
-2. **Count funding as a cost in the backtest and the portfolio** (not built): the live file would pay 2.25 points a year
-   that no measure counts today (stage C; 7.3 points in 2020). What exists (read at 02:50, not run): the engine's
-   flag `model_funding` (`core/launcher.py`, off by default) charges each bar's funding on the held position
-   (`execution/portfolio_info.py` `apply_funding`), but on **daily bars only** and from Binance's 8-hour files
-   (`{symbol}_funding_8h.csv`, `data/feed_registry.py` `build_daily_funding_series`); step 4's wrapper never sets it
-   (`cost_model.yaml` `perp.funding modeled: false`). What it would take: read the venue's hourly files of stage D
-   (summed per bar, settled before the bar's close: no lookahead), allow any bar size, and set the flag in the
-   wrapper. The measure: the portfolio's measures rerun with it, by year, against stage C's 2.25 points.
+2. **Count funding as a cost (built, OFF; its own commits `a4a6b15eaab` and `dfb8d7c7dc6`, separable from the feeds;
+   section "Funding as a cost" above).** The live file would pay 2.25 points a year that no measure counts (stage C;
+   7.3 in 2020). The decision asked: **turn it on** (`trading-bot/config/cost_model.yaml`, `perp.funding.modeled:
+   true`). What it changes: every result held today was measured without funding, so a result made after the switch
+   is not comparable with one made before; the honest comparison is a rerun of the common records with it on (327
+   records, about 76 engine-hours as their index recorded them; the funding adds no measurable engine time: 23 s
+   either way on the 1-hour ADA case). The measure: the portfolio's yearly return and worst fall, with and without.
 3. **The live bot reads feeds** (session 3 designs the live path for the market; not built). Until then a find on
    these series can be researched, not traded. **What funding needs live, exactly:**
    - the source: Kraken Futures' public `historicalfundingrates?symbol=PF_<COIN>USD` (or `tickers`, one call for all
@@ -494,5 +616,12 @@ average trade size (the designer's message of 02:30). The research runs on them 
 **The step back (what one change would a practitioner make next?):** count funding as a cost (improvement 2): it is
 the only item of the night that changes every result already held, and it needs no new data.
 
-**Final state** (branch `night20261217-data-map`): (filled at the end: the last commit, the final suites' counts.)
+**Final state** (branch `night20261217-data-map`, 07:40 UTC): code at `93fdec8ce4a`, pushed. The bot's suite: **1898
+passed, 0 failed** (session 3's head `3fa0a58`: 1866 passed). The cards' suite: 6 failed, 657 passed, 2 collection
+errors, **the same tests as on session 3's head `762984d5b46`** (improvement 7), none of this branch's. The container
+was paused from about 04:02 to 07:14 UTC (the account's usage limit stopped every session; a test run died with it;
+rerun). A report went to the designer at 07:40; the designer then moved the end to 10:00 UTC (the operator asked to
+continue), with the review section at the top of this record.
+Not done: the DVOL feed (Deribit, BTC's implied volatility, rank 7) was prepared outside the repository and not
+built; the funding cost's Binance daily path is not folded into the one rule.
 

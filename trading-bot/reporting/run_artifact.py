@@ -169,6 +169,7 @@ def write_manifest(
     lookback: int,
     warmup: int,
     feeds: dict | None = None,
+    funding_cost: dict | None = None,
 ) -> None:
     canonical = json.dumps(config, sort_keys=True, separators=(",", ":"))
     manifest = {
@@ -192,6 +193,8 @@ def write_manifest(
     }
     if feeds is not None:
         manifest["feeds"] = feeds
+    if funding_cost is not None:   # 2026-12-17: a funding-costed run (model_funding on the venue's file) only
+        manifest["funding_cost"] = funding_cost
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
 
 

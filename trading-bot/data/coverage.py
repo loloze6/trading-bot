@@ -101,6 +101,21 @@ def check(data_dir, file_name: str, start, end, tool: str | None = None) -> None
                              f"local data only; fetch these days first with the data tool, {tool or DATA_TOOL}")
 
 
+def sources(data_dir, file_name: str, start, end) -> list:
+    """The file's recorded sources over [start, end] (both included): [{"start", "end", "source"}, ...] for each
+    coverage entry that overlaps the span, clipped to it, in date order (2026-12-17: a funding-costed run names which of
+    its days the venue's own rates cover and which a declared stand-in does)."""
+    lo, hi = _day(start), _day(end)
+    out = []
+    for e in load(data_dir).get(file_name) or []:
+        s = dt.date.min if e.get("start") is None else _day(e["start"])
+        f = _day(e["end"])
+        if f < lo or s > hi:
+            continue
+        out.append({"start": str(max(s, lo)), "end": str(min(f, hi)), "source": e.get("source")})
+    return sorted(out, key=lambda x: x["start"])
+
+
 _UNIT = {"m": 60, "h": 3600, "d": 86400, "w": 604800}
 
 

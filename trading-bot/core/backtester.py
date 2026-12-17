@@ -11,8 +11,15 @@ from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
     BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
+    build_funding_accrual, funding_venue,
 )
 from data.data_manager import Candle
+
+
+def _funding_by_accrual(exchange) -> bool:
+    """True when the run's funding file is not Binance's 8-hour file: funding is then accrued per bar from the venue's
+    own file (feed_registry.FundingAccrual), any bar size."""
+    return funding_venue(exchange) != "binance"
 from execution.portfolio_info import flatten_dict_columns
 from reporting.run_artifact import (
     new_run_dir, write_manifest, write_bars_csv, write_trades_json,
@@ -150,7 +157,10 @@ class BacktestEngine:
         # decision time (look-ahead) -- hence the guard below. Default False: no funding
         # series is built and the hook is never entered, so output is byte-identical to
         # before this parameter existed (see tests/test_model_funding_bit_identical.py).
-        if model_funding and candle_interval_seconds != 86400:
+        # 2026-12-17: on a venue whose funding file is not Binance's 8-hour file (Kraken: the hourly file of
+        # FundingRateFetcher), funding is accrued per bar from the rates in force (feed_registry.FundingAccrual), so
+        # any bar size is sound; the daily-bar rule below stays for the Binance file's daily-summed series.
+        if model_funding and candle_interval_seconds != 86400 and not _funding_by_accrual(exchange):
             raise ValueError(
                 "model_funding requires daily bars (candle_interval_seconds=86400); got "
                 f"{candle_interval_seconds}. The daily-summed funding series would "
@@ -319,7 +329,22 @@ class BacktestEngine:
         
         self.logger.debug("Initiate Trading bot...")
         funding_daily = None
-        if self.model_funding:
+        if self.model_funding and _funding_by_accrual(self.exchange):
+            # 2026-12-17: the venue's own funding file, accrued per bar (feed_registry.build_funding_accrual: local file,
+            # inside its coverage). Its window is the traded bars only: warm-up bars never touch the portfolio
+            # (TradingBot returns before the funding hook), so the file need not cover them.
+            core_dir = os.path.dirname(os.path.abspath(__file__))
+            frames = self.data_manager.historical_data.values()
+            first_bar = min(df["timestamp"].min() for df in frames)
+            if self.warmup_cutoff_timestamp is not None:
+                first_bar = max(first_bar, pd.Timestamp(self.warmup_cutoff_timestamp))
+            funding_daily = build_funding_accrual(
+                self.symbols, os.path.join(os.path.dirname(core_dir), "local_data"),
+                start=first_bar,
+                end=max(df["timestamp"].max() for df in frames), exchange=self.exchange,
+            )
+            self._funding_accrual = funding_daily
+        elif self.model_funding:
             core_dir = os.path.dirname(os.path.abspath(__file__))
             project_dir = os.path.dirname(core_dir)
             frames = self.data_manager.historical_data.values()
@@ -618,6 +643,11 @@ class BacktestEngine:
             lookback=self.strategy.strategy_engine.lookback,
             warmup=self.strategy.strategy_engine._warmup,
             feeds=feeds,
+            # 2026-12-17: a run charged the venue's funding names, per coin, the sources of the rates it charged (the
+            # funding file's coverage over the run: the venue's own, or a declared stand-in, marked POOR where
+            # measured so). Off (the default) or the Binance daily path: None, the manifest unchanged.
+            funding_cost=({"sources": {sym: acc.sources for sym, acc in self._funding_accrual.items()}}
+                          if getattr(self, "_funding_accrual", None) else None),
         )
 
         # Write trades JSON
