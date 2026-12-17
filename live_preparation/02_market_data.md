@@ -36,6 +36,23 @@ each decides. Then ETH, and so on. At 01:00 only the 1h strategies have a bar to
 **Why this cannot leak:** only candles whose whole hour has passed are fetched; a bar is closed only when all its
 hours are in.
 
+## The market's coins (2026-12-17, branch `night20261217-market-layer`; awaiting the operator's go)
+Only when a strategy of the portfolio reads one of the market's columns (`market_return`, `market_coins`,
+`coin_rank`: `trading-bot/data/market.py`, the average move of the 25 portfolio-group coins):
+1. **More requests:** each hour, the same request for each market coin the portfolio does not trade (v8's 12 coins:
+   13 more, 38 an hour in all), with the same one retry; at launch, the same warm-up fetch.
+2. **Recorded like the traded coins:** `candles/<COIN>.csv` (what a restart, a replay and the mock read).
+3. **The market's rows:** for each market-reading strategy and coin, computed by the backtest's own function from those
+   candles (`live/portfolio_run.py`, `market_rows`), and given to the strategy only for bars that have ended
+   (`Fed.advance`), attached by its `DataManager` through the backtest's feed transform and causality guard
+   (`push_feed_rows`).
+4. **A late coin:** a market coin whose last hour is still missing after the retry does not count in that hour's market
+   (`market_coins` one lower); the decision is not delayed. Its next candle measures its move since its last close.
+A portfolio that reads no market column fetches and computes nothing more (tested).
+Proven (`tests/test_live_market.py`): the backtest mode's records equal the engine's (Test 2); a mock run and a paper
+run replay identically (the replay computes the market from the recorded candles); no market row is given before its
+bar has ended.
+
 ## The source
 Kraken Futures hourly candles of the linear perpetual (`PF_<COIN>USD`): the price the bot trades. The research used
 Kraken spot: the gap is known and accepted (topic 09: on 321 days, 5 decisions differ, all at the 0.2 band's edge).
