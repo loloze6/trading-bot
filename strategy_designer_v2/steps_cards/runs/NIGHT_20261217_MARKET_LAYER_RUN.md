@@ -435,3 +435,22 @@ stale value after the market's last row); the attach lookup equal to `merge_asof
 live push (no row before its bar ends, NaN after the last pushed row); the three caches (copies returned, keys by
 modification time and size, per process under fork); `load_data` unchanged for feeds declared in seconds; no import
 cycle.
+
+---
+
+## The reading (against the outcomes expected before the night)
+**Outcome (a): designed, built, proven** (same files today, live unchanged for a portfolio that reads no market, no
+leak), and more than planned: the live side is built and proven too, instead of designed only.
+| Expected | Measured |
+|---|---|
+| a layer of the bot, one code path for backtest and live | the market is three auxiliary feeds (the bot's one mechanism for other data), computed by one function (`data/market.py`) from the files in a backtest and from the fetched candles live |
+| a strategy that does not read the market unchanged | 8 v8 reruns (4 strategies, one hourly) identical with the base commit on every record file, on the final code; live tests 103 of 103 |
+| no lookahead | cutting the other coins after a day changes no value and no decision before it; the market at a bar does not depend on the window's start; the guard checks a one-bar window; an independent review found none |
+| the three kinds testable | 3 components; "macro and other markets" now derived as provided; a trial idea went through steps 3 to 7; step 1 still refuses the kinds until its wording changes (item 6, the designer's call; the evidence: today's prompt refuses, the proposed one writes a brief) |
+**What the need gains, and what is not known yet:** the layer opens the kinds the portfolio lacks (the market's move,
+the coin against the market, the coin among the coins); whether one of them raises the live portfolio's yearly
+return at the accepted fall is the research run's question, not answered tonight. The trial's one idea was not real
+on its coins (t 1.20), and topic 76 shows why such ideas need scoring against the market.
+**The step back:** the one change a practitioner would make next is topic 76's option A: score a relative-value idea
+on the coin's return minus the market's (the trial's own records: correlation +0.040 against +0.024 on the coin's
+return), before spending on a run of such ideas judged on the wrong target.
