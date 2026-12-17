@@ -2,4 +2,5 @@
 133-01_fitted-autocorrelation-next-day-forecast_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-02.c1_positive-autocorrelation-day-reverses_1d: 3 ideas (2 explorations)
 133-02_positive-autocorrelation-continuation_1d: 2 ideas (2 explorations)
+134-01.d1_rising-market-shock-next-day-premium_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01_absolute-shock-next-day-premium_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)

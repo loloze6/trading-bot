@@ -10,21 +10,22 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.b1_positive-autocorrelation-day-reverses | 133-01_fitted-autocorrelation-next-day-forecast | plan | no effect (+0.62) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.b1.c1_fitted-dependence-predicts-reversal, 133-01.b1.c2_rising-market-negative-correlation-follow-through; 7.g: no ideas: About 70 cells were read across the coefficient, the size of the move, volatility, regime, weekday, year, coin, window half and the book's extreme days. None stands out beyond chance for that many looks: the strongest has |t| 2.78, not clustered by day, and it is unstable by window. The one consistent pattern, the rebound after sharp falls in agitated markets, is already held on the regime map (falling agitated long). The brief's own claim, that the fitted coefficient's sign persists, shows no grading at all (F1), so its effect is not in the data. | 1.11 | 16.0 |
 | 133-02.c1_positive-autocorrelation-day-reverses | 133-02_positive-autocorrelation-continuation | plan | no effect (-0.09) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1.c1_fitted-autocorrelation-flips-next-day, 133-02.c1.c2_falling-market-positive-autocorrelation-fade, 133-02.c1.c3_positive-autocorrelation-three-day-reversal; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.16 | 13.4 |
 | 134-01_absolute-shock-next-day-premium | - | plan | confirmed (+2.71) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.d: 134-01.d1_rising-market-shock-next-day-premium, 134-01.d2_choppy-market-shock-next-day-premium; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.30 | 13.6 |
+| 134-01.d1_rising-market-shock-next-day-premium | 134-01_absolute-shock-next-day-premium | plan | inconclusive (+2.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 134-01.d1.b1_shock-premium-more-coins; 7.g: 134-01.d1.g1_rising-market-up-shock-continuation, 134-01.d1.g2_choppy-market-down-shock-rebound | 1.32 | 13.8 |
 
 ## Consumption
-6 ideas, 5.09 USD, 72.5 minutes in all.
+7 ideas, 6.42 USD, 86.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.63 | 2.9 |
-| step4_backtest | 0.00 | 56.5 |
-| step5_verdict | 0.99 | 3.4 |
-| step6_check | 0.00 | 0.4 |
+| step3_plan | 0.77 | 3.8 |
+| step4_backtest | 0.00 | 66.4 |
+| step5_verdict | 1.19 | 4.0 |
+| step6_check | 0.00 | 0.5 |
 | chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.27 | 3.1 |
+| step7_7.g | 1.71 | 4.3 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.55 | 1.2 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.25 | 3.3 |
-| step7_7.b | 0.41 | 1.1 |
+| step7_7.b | 0.95 | 2.4 |
 | similarity_check | 0.00 | 0.2 |
