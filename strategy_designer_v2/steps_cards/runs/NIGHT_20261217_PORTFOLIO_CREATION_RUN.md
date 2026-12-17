@@ -1253,3 +1253,23 @@ paths: on C2-like sets (the wider pool at step k, minimum-degree order with rand
 **Expected outcomes:** O31a ERC above rule 5 on >= 15 of 20 C2-like paths over 9-32 and on both sub-periods:
 proposed with C2 (one more change, its reason: no return estimated once the admission is honest, equal risk per
 member); O31b mixed: rule 5 stays, ERC noted.
+**Numbers** (`iter31_honest_erc.py`, `iter31_output.txt`; honest frame; 20 paired paths; yearly at a 20 % fall):
+| Sets | Span | rule 5, 10 / 50 / 90 % | ERC, 10 / 50 / 90 % | paths ERC above | mean difference | Sharpe above | ERC windows won, pooled |
+|---|---|---|---|---|---|---|---|
+| C2-like (wider pool at step k, fewest relations first, random ties) | 9-32 | +35.2 / +38.5 / +41.7 % | **+55.5 / +60.1 / +63.1 %** | **20 of 20** | **+21.1** | 20 | 366 of 480 (76 %) |
+| | 9-18 | +104.1 / +115.6 / +130.1 % | +131.9 / +142.2 / +154.5 % | 20 of 20 | +27.8 | 20 | 128 of 200 |
+| | 19-32 | +26.5 / +28.2 / +30.2 % | +29.5 / +32.2 / +36.1 % | 19 of 20 | +4.0 | 20 | 155 of 280 |
+| today's (rule 4's random orders) | 9-32 | +25.0 / +29.9 / +36.0 % | +27.8 / +29.8 / +34.7 % | 8 of 20 | +0.7 | 20 | 254 of 480 (53 %) |
+| | 9-18 / 19-32 | | | 16 / 13 of 20 | +13.9 / +0.9 | 20 / 20 | |
+**Reading: O31a on C2's sets.** Without the admission's lookahead, **ERC beats rule 5 on every C2-like path** over
+2018-2026 (+21 points on the median), on both sub-periods, and in three windows in four; on today's sets it only ties
+(its Sharpe is higher on every path of both). The weighting verdict of iterations 5, 8, 11 and 22 (rule 5 first) was
+read with the lookahead, which made every admitted book a known winner of 2018-2025 and favoured near-equal weights.
+**Its business reason:** once the admission cannot see the years it is judged on, the members' returns cannot be
+estimated (2026-12-04: a strategy's result on one half says nothing of the other), and the textbook allocation is
+equal risk contribution: each distinct bet takes the same share of the portfolio's risk, a member that diversifies
+the others gets more money, none is chosen by its return. With C2's many distinct bets it has something to balance;
+on today's fewer and more alike strategies it has little.
+**Step back.** A candidate C2+ERC appears in the honest frame (one rule more: rule 5's crowding replaced by ERC). It was
+a tilt on the splits with the lookahead (iteration 8). The four splits in the honest frame decide (iteration 32,
+running).
