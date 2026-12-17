@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9998528374684548,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of drift-adjusted 8-bar forward return on forecast, pooled grid",
+    "value": 4.665536943093853e-05,
+    "statistic": {
+      "name": "OLS t of slope",
+      "value": 4.632358202582336
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and check passes; reject: slope < 0 with t <= -2 or raw coefficient t <= -2"
+  },
+  "supporting_check": {
+    "name": "t of raw value coefficient in regression of drift-adjusted 8-bar return on raw value and plain reversal",
+    "value": -0.9018366515682912,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases": 86143,
+    "supporting check grid cases": 64303,
+    "active bars": 686316
+  },
+  "decided_by": "Inconclusive: main t >= 2 but the supporting check's t is not >= 2.",
+  "reading": "Situation side taken as the opposite of the sign of the past 4-bar close-to-close return within the window (raw value's sign on the first 4 rows); drift is the coin's mean 8-bar return on the non-overlapping grid of all its windows; the main regression uses every grid bar with a forward return (forecast 0 included) with intercept and OLS t; the plain reversal's 720-bar mean absolute 4-bar return includes bar t; the 500-case minimum is applied to the main grid cases.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +4.632 (not below 1), 64303 cases (30 needed)",
+    "t_in_idea_direction": 4.632358202582336,
+    "cases": 64303
+  }
+}
