@@ -32,6 +32,7 @@ import cslib as lib
 
 DATA = lib.HERE.parents[4] / "trading-bot/local_data"
 BINANCE_VOLUME = {"CFX", "AXS"}
+TRAIT_NAMES = ["follow", "beta", "idio", "vol", "volume", "age", "autocorr", "costS", "past", "rel365", "rel180", "rel90"]
 
 
 def bars(c):
@@ -52,6 +53,7 @@ first = {c: b.index[b.quote_asset_volume.fillna(0) > 0].min() for c, b in B.item
 
 
 def traits_at(d0):
+    d0 = pd.Timestamp(d0)
     lo = pd.Timestamp(d0) - pd.Timedelta(days=365)
     r, m, v = R[(R.index >= lo) & (R.index < d0)], M[(M.index >= lo) & (M.index < d0)], V[(V.index >= lo) & (V.index < d0)]
     out = {}
@@ -68,7 +70,11 @@ def traits_at(d0):
                   "volume": np.nan if c in BINANCE_VOLUME else np.log(v[c].dropna().median()),
                   "age": (d0 - first[c]).days, "autocorr": x.autocorr(1),
                   "costS": (t.mean() * 365 * T["cost1"][c]) / (g.std() * np.sqrt(365)) if len(g) > 100 else np.nan,
-                  "past": past.mean() / past.std() * np.sqrt(365)}
+                  "past": past.mean() / past.std() * np.sqrt(365),
+                  # added in iteration 8: the coin's drift against the market (log return less the market's)
+                  "rel365": np.log1p(x).sum() - np.log1p(mm).sum(),
+                  "rel180": np.log1p(x[x.index >= d0 - pd.Timedelta(days=180)]).sum() - np.log1p(mm[mm.index >= d0 - pd.Timedelta(days=180)]).sum(),
+                  "rel90": np.log1p(x[x.index >= d0 - pd.Timedelta(days=90)]).sum() - np.log1p(mm[mm.index >= d0 - pd.Timedelta(days=90)]).sum()}
     return pd.DataFrame(out).T
 
 
@@ -89,7 +95,7 @@ def study(dates):
         tr["date"] = d0
         panel.append(tr)
         row = {"date": d0.date(), "coins": len(tr)}
-        for k in ["follow", "beta", "idio", "vol", "volume", "age", "autocorr", "costS", "past"]:
+        for k in TRAIT_NAMES:
             z = tr[[k, "outcome"]].dropna()
             row[k] = spearmanr(z[k], z.outcome)[0] if len(z) >= 6 else np.nan
         rows.append(row)
@@ -98,7 +104,7 @@ def study(dates):
 
 def summary(ic):
     out = {}
-    for k in ["follow", "beta", "idio", "vol", "volume", "age", "autocorr", "costS", "past"]:
+    for k in TRAIT_NAMES:
         s = ic[k].dropna()
         out[k] = {"mean_ic": round(s.mean(), 3), "t": round(s.mean() / s.std() * np.sqrt(len(s)), 2) if len(s) > 2 else np.nan,
                   "same_sign": round(float((np.sign(s) == np.sign(s.mean())).mean()), 2), "dates": len(s)}

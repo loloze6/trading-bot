@@ -303,3 +303,63 @@ Kraken, and less market-like; none of these alone separated them (iteration 6).
 on coins that lag the market, a coin's relative strength measured before a date should predict, and a screen on it
 should separate the weak new coins. This is cross-sectional momentum, a known crypto effect; it is also what "past
 profit" partly carried in iteration 1.
+
+### Iteration 8 (01:00): the coin's own drift against the market (`iter2_traits.py` rerun with three traits added; `iter8_drift.py`)
+**Hypothesis and business reason (before).** v8 is long most of the time (77 % of its exposure kept before falls; the
+long side carries the new coins' gap). On a coin whose price drifts down against the market (supply released over
+years, use fading, holders leaving), the long side earns less; the drift persists for months (cross-sectional
+momentum, a known effect in crypto). So the coin's return against the market over the past year (rel365; also 180 and
+90 days), known at the previous close, should predict what v8 earns on it next. Mechanism: the screen of iteration 6
+(out when worse than the present coins' lower percentile), and the half cut of iteration 3, on rel365.
+**Expected:** (a) rel365's IC positive on both parts (above +0.1, t above 2), and a screen on it at p 25 above the present
+choice across the band (p 10, 25, 40), luck <= 5 %. (b) IC positive but the screen within the present choice's
+noise. (c) no IC: the new coins' gap is not their drift either. Prior: (b).
+**Read:** as iterations 2, 3, 6 (pool 28, traits on the 365 days before each date, judged after).
+
+**Numbers** (`iter2_traits.json`, rerun: the earlier traits' figures unchanged): mean IC, before 2022 / from 2022 (t):
+rel365 +0.03 (0.2) / −0.00 (−0.0); rel180 +0.09 (0.5) / +0.01 (0.2); rel90 +0.05 (0.3) / +0.00 (0.0).
+**Reading.** Outcome (c): **a coin's past drift against the market does not predict what v8 earns on it.** The new
+coins' weaker long side came from drifts that were not foreseeable from their past drift. No screen was run on it
+(an IC of zero cannot pay for the diversification it removes).
+**Step back.** Five traits measured, one predicts (follow), and no rule from it beats the present choice. Before
+another trait, question the reference itself, word by word: "beats the present choice ... on years not used to
+choose". The present choice is the research universe of `common/coins.md`, drawn on 2026-11-26 with **a liquidity test
+on the 12 months before that date** (median traded value on Kraken at least 100,000 USD a day) and at least 3 years of
+data then. That is information from the end of the judge part: coins that did well in 2022-2026 kept their volume and
+passed; coins that faded did not. So the present choice's figure on 2022-2026 is flattered by its own date of choice
+(survivorship), and part of the replay coins' gap may be that flattery. Next: the same universe rule applied point in
+time (each review with the data before it), to see how much of the present choice's advantage is hindsight, and
+whether that rule is the standard one to keep.
+
+### Iteration 9 (01:10): the universe's rule point in time (`iter9_universe_pit.py`)
+**Hypothesis (before).** The present choice is `coins.md`'s universe rule (liquid on Kraken, at least 3 years old)
+applied once, in 2026-11, with the last 12 months' volume. Applied at each review with only the data before it, the
+same rule (a) keeps most tested coins and few new ones, (b) earns less than the present choice on 2022-2026 (the
+hindsight removed), but (c) more than random lists and than all 28: a liquid, mature market is a real, standard and
+nameable reason (cheaper, fewer jumps, more market-like). Band: 50,000 / 100,000 / 200,000 USD a day; 2 / 3 / 4 years.
+**Expected:** the point-in-time rule 1 to 4 points a year under the present choice at a 20 % fall, several points above
+all 28 and the random lists (luck <= 10 %). If it equals the present choice, there was little hindsight.
+**Read:** pool 28 (CFX, AXS out of this rule: no Kraken volume history in our files), judged 2022-01 to 2026-08.
+
+**Numbers** (`iter9_universe_pit.json`; judged 2022-01 to 2026-08; Sharpe / return at a 20 % fall; luck against 300
+random lists of the rule's size; present choice 1.34 / 28.1 %; all 28 1.12 / 21.3 %):
+| Liquidity \ age | 2 years | **3 years (coins.md)** | 4 years |
+|---|---|---|---|
+| 50,000 USD a day | 1.28 / 27.3 % (18.8 coins; luck 2.3 %) | 1.41 / 29.4 % (15.1; 3.7 %) | 1.36 / 29.0 % (11.2; 4.0 %) |
+| **100,000 (coins.md)** | 1.31 / 28.2 % (18.4; 2.3 %) | **1.45 / 30.5 %** (14.8; 1.3 %) | 1.40 / 31.0 % (11.0; 5.3 %) |
+| 200,000 | 1.24 / 26.5 % (17.3; 6.7 %) | 1.40 / 29.9 % (14.1; 2.0 %) | 1.40 / 32.5 % (10.6; 2.0 %) |
+Picks at 100,000 and 3 years: 6 coins in 2022-01 (BTC ETH LTC XRP BCH ADA), 12 by 2023-09, 16 in 2024, 22 from
+2025-09 (all 19 tested coins and ICP, PAXG, QNT; ARB from 2026-05). New coins held: 1.5 on average.
+
+**Reading.** Not the expected outcome: the point-in-time rule does not fall below the present choice, it **beats it**,
+with fewer coins: at the coins.md setting 1.45 / 30.5 % against 1.34 / 28.1 % (+2.4 points a year at a 20 % fall), luck
+1.3 %; 6 of the 9 cells are above; every cell at 3 or 4 years is above, every cell at 2 years is not. So the hindsight in
+the present choice is not what flatters it; what pays is **the age threshold**: the rule kept out, in 2022 and 2023,
+the coins that were then under 3 years old (AAVE, AVAX, CRV, DOT, FIL, GRT, INJ, LDO, NEAR, then the replay coins),
+and those years were the young coins' worst. Its settings were fixed by `coins.md` (2026-11-26) for data reasons, not
+from these results, so the 3-year cell was not chosen on the judge part; but the band on the age (2, 3, 4 years) is
+not all above: by change.md's test it is a setting until the age effect is shown on the other part too.
+**Step back.** A practitioner would ask: is "a coin's first years are bad for v8" a fact of the coins or of 2022-23? It
+has a business reason (a young coin's price is still being discovered: listing pumps then long bleeds, team and early
+investors' tokens released over 1 to 4 years, few holders), so it should show before 2022 too, on the coins that were
+young then. Next: v8's earnings by the coin's age, on both parts, and the age rule alone.
