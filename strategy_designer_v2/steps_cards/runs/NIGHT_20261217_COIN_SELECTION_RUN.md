@@ -727,3 +727,33 @@ the index world weights by it for the same reasons (capacity, cost, stability). 
 better spent on the largest markets. Whether it is a coin choice or a sizing: a weight per coin is the coin's money
 (`sizing.md`'s coin factor times a lean), so it is a sizing of the coin choice: the list stays the present one (or
 grows), the money leans. The independent check is the unseen outside coins (iteration 16, engine running).
+
+### Iteration 23: the lean in the judge's frame, all years and the judge part (`iter23_judge_frame.py`)
+**Step back.** Iterations 20 to 22 scaled each list to a 20 % fall on 2022-2026 itself. The judge (`change.md`) sizes a
+portfolio from its worst fall over all years and asks for a higher return at that size on all years AND on the judge
+part, at every setting of the band. Before 2022 only 3 to 12 tested coins had a record, mostly the large ones, so the
+lean changes little there; it must at least not lose.
+**Expected (before):** every lean and top N above equal weights from 2022 (as before, a few points less after the
+all-years sizing); on all years above or level; 2018-2021 level (few coins).
+**Read:** the tested coins and the pool 26, reviews from 2018, 2018-01 to 2026-08.
+**Numbers** (`iter23_judge_frame.json`; yearly return with the size set from each portfolio's own worst fall over all
+years, 0.40 / (2 x fall); Sharpe in brackets; the tested coins; the worst fall of every row fell in 2022-2026, so the
+judge part's figures equal iteration 22's):
+| Weights | All years (2018-2026-08) | Judge part (2022-2026-08) | 2018-2021 | After costs and funding: all years / judge part |
+|---|---|---|---|---|
+| equal (the present way) | 50.3 % (1.84) | 28.1 % (1.34) | 81.0 % (2.43) | 45.3 % / 26.1 % |
+| rank^1 | 62.0 % | 34.4 % | 101.5 % (2.44) | 54.9 % / 31.2 % |
+| **rank^2** | **72.8 %** | **41.2 %** | 118.6 % (2.45) | **63.6 % / 36.9 %** |
+| rank^3 | 80.9 % (2.05) | 47.3 % (1.65) | 129.9 % (2.44) | 71.3 % / 42.7 % |
+| square root of the traded value | 73.1 % (2.07) | 45.1 % (1.65) | 112.7 % (2.49) | 64.5 % / 40.8 % |
+| the traded value | 73.0 % (2.03) | 49.6 % (1.67) | 105.0 % (2.39) | 64.3 % / 44.6 % |
+| top 3 / 5 / 8, equal within | 94.5 / 82.0 / 64.7 % | 62.5 / 54.7 / 39.4 % | 139.9 / 120.0 / 100.2 % | 82.8 / 72.8 / 56.9 %; 56.0 / 49.9 / 35.4 % |
+(Pool 26: the same order; equal 48.1 % / 22.9 %, rank^2 69.3 % / 37.6 %, square root 77.2 % / 46.0 %.)
+
+**Reading.** **By the judge's own test the lean helps: higher on all years and on the judge part, at every setting of
+its band (rank^1, ^2, ^3; and the value forms), after costs and after funding.** Before 2022 the Sharpe is level (2.39
+to 2.49 against 2.43: the few coins then were mostly the large ones), so the gain is not paid for by the earlier years;
+the higher return there comes from the size (each portfolio's own, smaller, worst fall).
+**Step back.** The coins measured tonight say: the present list is right as a list, the money spread across it is not;
+more money on the largest markets. Before proposing it: the independent check on coins never used (iteration 16),
+then the choice of the form (how strong a lean), with its business reason and its risks.
