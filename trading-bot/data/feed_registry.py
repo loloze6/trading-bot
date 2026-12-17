@@ -16,6 +16,8 @@ import pandas as pd
 
 from data.fetchers import FundingRateFetcher, FearGreedFetcher, MarketFetcher, TakerVolumeFetcher, WhaleFootprintFetcher
 from data.fetchers.taker_volume_fetcher import COLUMNS as _TAKER_COLUMNS
+from data.fetchers import KrakenFuturesAnalyticsFetcher
+from data.fetchers.kraken_futures_analytics_fetcher import COLUMNS as _PERP_COLUMNS
 from data.market import MARKET_COLUMNS
 from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_BAR_SECONDS
 
@@ -134,6 +136,26 @@ FEED_REGISTRY.update({
 FEED_WINDOW_SECONDS.update({name: 86400 for name in TAKER_FEEDS})
 
 # ---------------------------------------------------------------------------
+# THE VENUE PERPETUAL'S DAY (2026-12-17, the data map, series 3): four
+# columns, one fetcher (data/fetchers/kraken_futures_analytics_fetcher.py),
+# Kraken Futures' analytics of the coin's perpetual PF_<COIN>USD, closed days:
+#   perp_buy_volume, perp_sell_volume -- the takers' buying and selling volume
+#   liquidation_volume                -- positions closed by force
+#   open_interest                     -- contracts open at the day's end
+# One row per day stamped at its start, holding [day, day + 1 day): window
+# 86400 (daily bars only), delay 0; volumes: agg 'sum', fill 'none' (per-day
+# counts); open interest: agg 'last', fill 'carry_forward' (a level).
+# ---------------------------------------------------------------------------
+PERP_FEEDS = _PERP_COLUMNS
+
+FEED_REGISTRY.update({
+    name: (lambda symbols, start, end, data_dir, exchange="binance", localStorage=True:
+           KrakenFuturesAnalyticsFetcher(start, end, symbols=symbols, localStorage=localStorage, data_dir=data_dir))
+    for name in PERP_FEEDS
+})
+FEED_WINDOW_SECONDS.update({name: 86400 for name in PERP_FEEDS})
+
+# ---------------------------------------------------------------------------
 # RESERVED FEEDS — a SECOND registry, deliberately not merged into the first.
 #
 # `FEED_REGISTRY` is not an opt-in menu. `launcher.py:311` and `launcher.py:596`
@@ -207,11 +229,13 @@ FEED_AGG = {'funding_rate': 'last', 'fear_greed': 'last'}
 FEED_AGG.update({name: 'last' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'last' keeps it as it is
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
+FEED_AGG.update({name: ('last' if name == 'open_interest' else 'sum') for name in PERP_FEEDS})
 
 FEED_FILL = {'funding_rate': 'carry_forward', 'fear_greed': 'carry_forward'}
 FEED_FILL.update({name: 'none' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no market value stays empty, never the last
 FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty
+FEED_FILL.update({name: ('carry_forward' if name == 'open_interest' else 'none') for name in PERP_FEEDS})
 
 # ---------------------------------------------------------------------------
 # FEED_DELAY_SECONDS (CUL-356) -- publication delay: a reading stamped T is
@@ -247,6 +271,7 @@ FEED_DELAY_SECONDS = {'funding_rate': 0, 'fear_greed': 86400}
 FEED_DELAY_SECONDS.update({name: 0 for name in WHALE_FOOTPRINT_FEEDS})
 FEED_DELAY_SECONDS.update({name: 0 for name in MARKET_FEEDS})   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the day's end: its window says so (1 day)
+FEED_DELAY_SECONDS.update({name: 0 for name in PERP_FEEDS})     # known at the day's end: its window says so (1 day)
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

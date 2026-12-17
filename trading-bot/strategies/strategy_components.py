@@ -15007,3 +15007,111 @@ class TakerBuyShareComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period
+
+
+# ============================================================================
+# COMPONENTS: THE VENUE PERPETUAL'S DAY (2026-12-17, the data map, series 3: liquidations and open interest)
+# ============================================================================
+
+class LiquidationShareComponent(SubStrategyComponent):
+    """
+    The share of the venue perpetual's traded volume that was liquidated over the last `period` bars:
+
+        raw_value = sum(liquidation_volume) / sum(perp_buy_volume + perp_sell_volume)   (the last `period` rows)
+
+    A liquidation is a position closed by force when its margin runs out: selling it does not reflect a view, so a
+    high share marks forced flow (a cascade), after which prices often come back. Volumes of the coin's Kraken Futures
+    perpetual (PF_<COIN>USD, the live bot's market), one row a day (data/fetchers/kraken_futures_analytics_fetcher.py):
+    daily bars only. Units: share of volume (dimensionless), 0 and up; usually below 0.05. No direction (it says how
+    forced the trading was, not which way; the price says which way). Warm-up: `period` rows. NaN: a NaN among the rows
+    read (before the perpetual's first day, from 2022-03 to 2023-05 by coin), a missing column, or no volume.
+
+    WHY THIS CANNOT LEAK: it reads only the three feed columns of the last `period` rows, bar t included; a day's row
+    holds that closed day and is attached only to a bar closing at or after the day's end (feed window one day).
+    """
+
+    consumes_feeds = ("liquidation_volume", "perp_buy_volume", "perp_sell_volume")
+
+    def __init__(self, name="Liquidation share", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("LiquidationShareComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if not all(c in data.columns for c in self.consumes_feeds):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        rows = data[list(self.consumes_feeds)].iloc[-self.period:].apply(pd.to_numeric, errors="coerce")
+        liq = rows["liquidation_volume"].to_numpy(dtype=float)
+        vol = (rows["perp_buy_volume"] + rows["perp_sell_volume"]).to_numpy(dtype=float)
+        if np.isnan(liq).any() or np.isnan(vol).any() or vol.sum() <= 0:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        self._raw_value = float(liq.sum() / vol.sum())
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
+
+
+class OpenInterestChangeComponent(SubStrategyComponent):
+    """
+    How much the venue perpetual's open interest changed over the last `period` bars, in log terms:
+
+        raw_value = log(open_interest[t] / open_interest[t - period])
+
+    Open interest is the number of contracts open (in coins) at a day's end: it rises when new positions (and leverage)
+    are added, and falls when positions are closed, by choice or by force. Rising open interest with a rising price is
+    the crowd adding longs; a crowded side is the fuel of a squeeze. The coin's Kraken Futures perpetual
+    (PF_<COIN>USD), one row a day (data/fetchers/kraken_futures_analytics_fetcher.py): daily bars only. Units: log
+    change (0.10 is about +10.5 %). No direction by itself (the price says which side was added). Warm-up: `period` + 1
+    rows. NaN: either value missing (before 2023-03-07, the API's first open interest, or the perpetual's first day) or
+    not above 0, or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads only the open_interest column of rows t and t - period; a day's value is the open
+    interest at that day's end, attached only to a bar closing at or after it (feed window one day).
+    """
+
+    consumes_feeds = ("open_interest",)
+
+    def __init__(self, name="Open interest change", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("OpenInterestChangeComponent", self.parameters.get("period", 7))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "open_interest" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'open_interest_missing'}
+            return
+        now = pd.to_numeric(data["open_interest"].iloc[-1], errors="coerce")
+        then = pd.to_numeric(data["open_interest"].iloc[-1 - self.period], errors="coerce")
+        if not (now > 0 and then > 0):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'open_interest_missing'}
+            return
+        self._raw_value = float(np.log(now / then))
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1

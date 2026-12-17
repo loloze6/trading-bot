@@ -119,9 +119,11 @@ def _replay(tmp_dir: Path, data_dir: Path):
 
 
 def test_outside_source_is_declared_by_each_fetcher():
-    from data.fetchers import FearGreedFetcher, MarketFetcher, TakerVolumeFetcher, WhaleFootprintFetcher
+    from data.fetchers import (FearGreedFetcher, KrakenFuturesAnalyticsFetcher, MarketFetcher, TakerVolumeFetcher,
+                               WhaleFootprintFetcher)
     assert FundingRateFetcher.outside_source is True
     assert TakerVolumeFetcher.outside_source is True
+    assert KrakenFuturesAnalyticsFetcher.outside_source is True
     assert FearGreedFetcher.outside_source is True
     assert MarketFetcher.outside_source is False
     assert WhaleFootprintFetcher.outside_source is False
@@ -219,3 +221,10 @@ def test_taker_volume_a_day_is_read_by_that_days_daily_bar_and_refused_on_hourly
     hours = pd.DataFrame({"timestamp": pd.date_range("2024-01-02", periods=48, freq="h"), "close": 1.0})
     with pytest.raises(AuxFeedCausalityError):
         _taker_dm(3600)._premerge_aux_feeds(SYMBOL, hours)
+
+
+def test_every_daily_feed_is_refused_on_hourly_bars():
+    """The taker volume's and the perpetual's feeds hold one day each: declared with a one-day window, so the causality
+    guard can refuse them on a shorter bar (the test above shows it does)."""
+    from data.feed_registry import FEED_WINDOW_SECONDS, PERP_FEEDS, TAKER_FEEDS
+    assert all(FEED_WINDOW_SECONDS[n] == 86400 for n in (*TAKER_FEEDS, *PERP_FEEDS))

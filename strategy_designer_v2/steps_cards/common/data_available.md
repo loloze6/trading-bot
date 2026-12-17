@@ -54,6 +54,10 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | funding_rate | derivatives | the perpetual's funding rate per hour, a feed read from `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` on the Kraken venue (2026-12-17) |
 | taker_buy_volume | trades and the order book | the volume bought by takers (the aggressor side) per day on the coin's Binance spot pair, a feed read from `local_data/binance_<PAIR>_taker_1d.csv` (2026-12-17; daily bars only) |
 | taker_total_volume | volume | the whole volume per day on the same pair, the same feed's second column |
+| perp_buy_volume | trades and the order book | the takers' buying volume per day on the coin's Kraken Futures perpetual, a feed read from `local_data/krakenfutures_<SYMBOL>_analytics_1d.csv` (2026-12-17; daily bars only) |
+| perp_sell_volume | trades and the order book | the takers' selling volume per day on the same perpetual, the same feed's file |
+| liquidation_volume | derivatives | the volume of positions closed by force per day on the same perpetual |
+| open_interest | derivatives | the contracts open at each day's end on the same perpetual (from 2023-03-07) |
 | fear_greed | sentiment and news | the Fear and Greed index, a feed read from `local_data/fear_greed_daily.csv` (2018-02-01 on; written 2026-12-17 by `tools/fetch_fear_greed.py`), used one day after its date |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.
 Measured 2026-12-04 (85 Kraken files, 19 coins): values in timestamp, open, high, low, close, volume, close_time,

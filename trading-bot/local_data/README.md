@@ -300,6 +300,18 @@ bars carry no aggressor side (`data/fetchers/taker_volume_fetcher.py`). Feeds `t
 a row stamped D holds [D, D + 1 day), attached only to a bar closing at or after D + 1 day: **daily bars only**.
 **Why this can't leak:** a day's volumes are that day's trades, final at its end; the archive's files are not revised.
 
+### 3.3d The venue perpetual's day — `krakenfutures_<SYMBOL>_analytics_1d.csv` (2026-12-17)
+
+What the coin's Kraken Futures perpetual (`PF_<COIN>USD`, the live bot's market) recorded each closed day, from Kraken
+Futures' public analytics API (no key, whole history kept): `perp_buy_volume`, `perp_sell_volume` (takers' buying and
+selling volume, coins), `liquidation_volume` (positions closed by force, coins), `open_interest` (contracts open at the
+day's end, coins; from 2023-03-07). From 2022-03-23 for the first coins, 2023 for INJ, LDO, SHIB, SUI; 48 files.
+Written by `tools/fetch_kraken_futures_analytics.py`, append-only, closed days only, coverage recorded. Feeds of the
+same names: a row stamped D holds [D, D + 1 day), attached only to a bar closing at or after D + 1 day: **daily bars
+only**. Left out: the API's `cvd` (a running total from the query's start: not a history) and its basis (rounded to
+0.01 %; the funding rate carries it). **Why this can't leak:** closed days only; closed buckets are not revised
+(checked twice 30 minutes apart, 2026-12-17).
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,
