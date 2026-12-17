@@ -846,39 +846,6 @@ kept while it is admitted and unrelated to the others held (replacing it by the 
 and costs operations and its live record), and new bets are added. Running now (iteration 21), starting from C1's set
 and from today's set (a migration path from v24).
 
----
-# Summary (written at 02:20 UTC; updated at the end of the night)
-
-## Every rule tried, with its numbers
-Yearly return at a 20 % worst fall. **Split** = every rule input read on windows 1-18, judged on 19-32 (its own scale),
-against today's rules built the same way (T18: +21.0 %; T's random orders +18.5 / +23.0 / +28.8 %). **Walk-forward** =
-rebuilt on windows 1..k, run on window k+1, windows 9-32 joined at one scale (the live reading; today's rules
-+50.2 %, their random orders +44.0 / +50.5 / +62.0 %). "Both ways" = the four splits (1-18→19-32, 19-32→1-18, odd→even,
-even→odd).
-| # | Rule (what changes from today's) | Business reason tested | Split 19-32 | Walk-forward 9-32 | Other tests | Verdict |
-|---|---|---|---|---|---|---|
-| 1 | v14 / v16 / v18 / v24 as stored (today's records) | the "wrong turn" | +32.4 / +30.3 / +25.6 / +26.8 % (inputs all windows) | | 028-04 alone: -3.8 % on 2022-26 | the drop is the records' rerun; the rules' part is 028-04 (6 points) |
-| 2 | admission: shown to earn in its boxes (t >= 2) | evidence of earning | +20.2 % (6 of 14) | | | noise; removes shorts that help |
-| 3 | admission: every box's sign > 0 | v16's form | +25.5 % (9 of 14) | | | noise, drops both shorts |
-| 4 | admission: wider pool + shown to earn | does "earns on the portfolio coins" replace "pays alone"? | +20.3 % | | | same as with "pays alone" |
-| 5 | rule 4 in random orders (100) | the timeline | +18.5 / +23.0 / +28.8 % | +44.0 / +50.5 / +62.0 % | brief at the 30th / 35th percentile | **the timeline costs nothing measurable** |
-| 6 | rule 4 greedy, best Sharpe on 1-18 first | the better-proven variant (A37) | +16.6 % (4 of 14) | | | worse: a variant better on 1-18 is not better after |
-| 7 | no rule 4 (every admitted, rule 5) | one bet many places | +23.3 % (52nd pct) | +38.1 % (5th pct) | | **rule 4's purpose carries walk-forward** |
-| 8 | one bet = complete-linkage cluster, medoid / split | order-free "one bet" | +23.0 / +23.2 % | +46.1 % (15th) / +51.2 % (57th) | 0th / 5th pct on 9-18 | no: representatives can be related |
-| 9 | weights: equal | | +17.2 % | +41.3 % | below rule 5 on all four splits | **rule 5 carries** |
-| 10 | weights: inverse volatility | allocate by risk, returns do not carry | +28.0 % | +52.1 % brief; 1 of 21 paths above rule 5 | wins 2 of 4 splits; Sharpe higher | a tilt to the period; not at the operator's measure |
-| 11 | weights: equal risk contribution | the same | +29.2 % | 3 of 21 paths above | Sharpe higher in 21 of 21 paths | the same |
-| 12 | weights: inverse volatility on days in position | risk per day traded | -1.6 points (19 of 101 sets) | | below both ways | no |
-| 13 | weights: tail parity (ES, ES20) | risk where the fall is | | | ill-posed with hedges (0.98 to one short) | defect of my build; set aside |
-| 14 | weights: HRP | standard hierarchical risk parity | +24.9 % / +28.4 % | | whole below | no (chains) |
-| 15 | wider pool (paying + A2's 111: step 6 failed on Calmar alone), rule 4 random orders | topic 74's hedge; A2 | above T in 65 / 75 of 101 orders (two halves) | below on 15 of 21 paths | order-free without independent set: below 9 of 12 | **not alone** |
-| 16 | no box exclusion | | identical on 1-18 | +47.4 % (MD frame) | | the exclusion carries |
-| 17 | portfolio volatility target (60 days, cap 2) | losses cluster | -3.0 points (6 of 101) | | +25.8 on 19-32→1-18 only | not a rule here (falls came as jumps) |
-| 18 | rule 4 in minimum-degree order (paying pool) | as many distinct bets as possible | +26.0 % (75th) | +52.1 % (57th) | 36th to 75th on the splits | order-free at no cost |
-| 19 | rule 4 bar 0.5 / 0.7 | the card's provisional bar | | +62.4 / +47.3 % (one path) | 0.5 above 0.6 on 11 of 21 paired paths, 1 of 4 splits | **0.5 and 0.6 cannot be told apart** |
-| 20 | **C1: wider pool (A2's books added) + rule 4 in minimum-degree order** | distinct bets, whether or not each pays alone | **+29.1 % (90th; 10 of 14, luck 9 %)** | **+62.0 % (86th; 18 of 24, luck 1.1 %)** | 75th, 75th, 47th on the other splits; random tie-breaks 20 of 20 above; most-connected-first +40.3 % | **beats today's** |
-| 21 | **C2: wider pool (A2's books added) + rule 4 as the exact largest independent set** | the same, stated exactly | **+30.3 % (10 of 14)** | **+65.9 % (18 of 24, luck 1.1 %)** | splits +78.3 / +38.1 / +70.3 % against today's +87.1 / +38.1 / +54.5 % | **recommended** |
-
 ## A check on the wider pool's identity (02:20 UTC) — it narrows the candidate
 **What "the wider pool" really is.** Step 9 makes a common record only for candidates (`paying`); the 111 books of
 kind `confirmed` that have one were made by hand for **A2's test** (2026-11-29, `A2_TEST_RUN.md`): every one of the 111
@@ -1023,3 +990,124 @@ is about today's. **Numbers** (`iter26_decompose.py`, `iter26_output.txt`; walk-
 pool has few distinct bets left to find (24 at most); A2's books bring new bets (C2 holds 37), but a random or
 historical order lets them take the place of paying versions of bets already held; the largest-set rule lets them in
 only as new bets. **One rule, two parts, inseparable.**
+
+---
+# Summary (03:05 UTC; updated at the end of the night)
+
+## The answer, in five lines
+1. **A rule beats today's on years not used to choose: C2.** Rule 2 admits a strategy that passes step 6 on every
+   check but its Calmar (its return over its own worst fall), and rule 4 holds **the largest set of admitted
+   strategies no two of which are the same bet** (exact, order-free) instead of the first found. Rules 1 and 5 unchanged.
+2. Rebuilt and run forward window by window over 2018-2026 (the way versions are built), at the operator's measure:
+   **+65.9 % a year at a 20 % fall against +50.2 %**, 18 of 24 windows (luck 1.1 %), Sharpe 1.78 against 1.68. On
+   2022-2026: +30.4 % against +22.6 %, 10 of 14 windows (luck 9 %).
+3. The reason: the portfolio's return at its accepted fall grows with the number of **really distinct** bets it holds
+   (C2 holds about 37, today's rules 21); "pays alone" refused real bets whose own fall alone was too deep, and the
+   brief order let a weak version take a bet's place. The two parts carry only together.
+4. Today's other rules are now justified by measure, both ways: rule 5 (against equal and risk weights), "one strategy
+   per bet" (against none), the box exclusion, the boxes in rule 4's measure. The timeline costs nothing measurable.
+5. The v14 → v18 "drop" was mostly the records' rerun; the rules' own part was 028-04's entry (6 points).
+
+## The recommended rule (C2), as a card would state it
+| # | Rule | Business reason | Standard mechanism | Number |
+|---|---|---|---|---|
+| 1 | Place: unchanged | | | 10 % |
+| 2 | **Admit:** step 5 confirmed (own run and common record); step 6 profitable enough on its own run **on every check except the Calmar** (Sharpe above 0, above holding, above 0 with any window left out, trades at least 0.01 a day); not shown to lose in any of its boxes (t above -2) | a member must have an edge where it trades (step 5, step 6's Sharpe checks, its boxes); its **own** worst fall is a property of the strategy run alone, diluted in a portfolio of distinct bets | the checks the workflow already has, one removed | none new |
+| 4 | **One place per bet:** the held strategies are **the largest set of admitted strategies no two of which are related** (rule 4's test unchanged: correlation 0.6 or more on 365 or more days of a shared box); among sets of that size, the one whose members are least correlated with the strategies they are related to | as many distinct bets as possible, each once; the same answer whatever the order the strategies were found in (the operator's objection) | the maximum independent set of a graph, solved exactly by integer programming (`mis.py`, under a second per version) | 0.6 (stays; 0.7 breaks it) |
+| 5 | Weights: unchanged (1 / the strategies of its most crowded box) | measured best at the accepted fall | | |
+| option | **Incumbency (C3):** keep the held strategies while admitted and unrelated to each other; add the largest set of new distinct bets | replacing a held strategy by another version of the same bet gains nothing and costs operations and its live record | the same integer program with the held strategies fixed | |
+
+## Its proof (all inputs read on the years before those judged; the final coins never read)
+| Test | today's rules | **C2** | C2 won windows (luck) | other forms |
+|---|---|---|---|---|
+| walk-forward 2018-2026 (windows 9-32), one scale | +50.2 % | **+65.9 %** | 18 of 24 (1.1 %) | C1 (minimum-degree order) +62.0 %; 20 random tie-breaks +60.4 to +66.9 %, all above; C3 +64.7 %; migration heuristic +62.5 % (19 of 24) |
+| walk-forward 2018-2021 / 2022-2026 | +143.1 / +22.6 % | +143.6 / +30.4 % | 4 of 10 / 10 of 14 (9 %) | migration 2022-26: +32.9 %, 11 of 14 (2.9 %) |
+| split 1-18 → 19-32 | +21.0 % | +30.3 % | 10 of 14 (9 %) | C1 at the 90th percentile of today's 100 orders |
+| split 19-32 → 1-18 | +87.1 % (89th percentile of its own orders) | +78.3 % | 7 of 18 | C1 at the 47th percentile |
+| split odd → even | +38.1 % | +38.1 % | 6 of 16 | C1 at the 75th |
+| split even → odd | +54.5 % | +70.3 % | 13 of 16 (1.1 %) | C1 at the 75th |
+| Sharpe, all four splits | | higher on 4 of 4 (C1) | | |
+| controls | | most-connected-first on the same pool +40.3 %; A2's books with random orders below on 15 of 21 paths; largest set on the paying pool alone +48.0 %; bar 0.7 +48.6 %; plain correlation +49.2 % | | every control below: the reason, not the draw |
+
+## Its risks
+- **It reverses a closed decision:** A2 (the same books) was closed on 2026-11-29 (worse, in sample, under brief order
+  and rule 3). Tonight agrees with that closure under those rules; C2's rule 4 is what reverses it.
+- **Two parts, inseparable:** adopting one without the other is at today's level or below (iteration 26).
+- **More strategies live:** about 32-37 against 18; built today C2 would hold 32 (18 paying alone, 14 from A2's list),
+  11 of v24's 18 among them (`iter16_c1_today_books.csv`, C1's form).
+- **Churn:** order-free, about one strategy in seven changes per version (twice today's); C3 / incumbency brings it
+  back to today's level at no loss walk-forward, but its one-step migration is weaker on the splits.
+- **One split at or below today's** (19-32 → 1-18, where today's brief order is itself at the top of its spread);
+  2018-2021 walk-forward equal.
+- **The bar must not be loosened** (0.7 loses the gain).
+- **On Sharpe, C2 + ERC weights is better** (2.03 against 1.78); rule 5 wins only on the operator's one-fall measure.
+
+## What is untested
+- **The confirmed books that fail another check of step 6** (about 180): no common record (step 9 runs for paying
+  books only). C2 is proven on A2's population (Calmar alone) and nothing wider.
+- **Step 5's and step 6's verdicts read on the whole record**: the one input of every test that is not split (as in
+  every test since 2026-12-04). C2 reads one fewer of them than today's rules.
+- **The final coins** (never read; step 12 is the operator's act).
+- **Live costs of more strategies:** the records charge each strategy's own trades; live nets them per coin (so the
+  records, if anything, overstate C2's costs). Not measured.
+- **Exact C2 with incumbency over many versions on the splits** (C3 tested one step).
+
+## Today's rules: what carried, and why (the "justified" part of the need)
+| Rule | Carries? | Test | Its reason, as the numbers show it |
+|---|---|---|---|
+| 1 place by box, 10 % | yes, through rules 4 and 5 | plain correlation without boxes loses C2's gain | two strategies compete only where both trade |
+| 2 step 5 on the common record | not tested alone (kept) | | real on the coins traded |
+| 2 not shown to lose in a box | yes | without it -4.7 points walk-forward, 8 of 24 | |
+| 2 pays alone | **yes under brief order; no under C2's rule 4 (its Calmar check)** | iterations 7, 15, 26 | |
+| 4 one strategy per bet | yes | no rule 4: 5th percentile walk-forward | a bet in many versions takes many places |
+| 4 brief order | **no reason, no measured cost** (35th percentile of random orders) | iteration 3, 10 | replaced by the largest set |
+| 4 bar 0.6 | 0.5 and 0.6 indistinguishable; 0.7 breaks C2 | iterations 14, 23 | |
+| 5 weights by crowding | yes | equal weights below on every test; IV, ERC below at one scale on 20 and 18 of 21 paths | it earns more in the rising years per unit of the worst fall (a property of the period or lasting: not known) |
+
+## Every rule tried, with its numbers
+(The table of 02:20 UTC, with the rows added since; split 19-32 = inputs on 1-18; walk-forward = 9-32 at one scale.)
+| # | Rule (what changes from today's) | Split 19-32 | Walk-forward 9-32 | Other tests | Verdict |
+|---|---|---|---|---|---|
+| 1 | v14 / v16 / v18 / v24 as stored (today's records) | +32.4 / +30.3 / +25.6 / +26.8 % (inputs all windows) | | 028-04 alone -3.8 % on 2022-26 | the drop is the records' rerun; the rules' part is 028-04 |
+| 2 | admission: shown to earn in its boxes (t >= 2) | +20.2 % (6 of 14) | | | noise |
+| 3 | admission: every box's sign > 0 | +25.5 % (9 of 14) | | | noise |
+| 4 | wider pool + shown to earn | +20.3 % | | | as "pays alone" |
+| 5 | rule 4, 100 random orders | +18.5 / +23.0 / +28.8 % | +44.0 / +50.5 / +62.0 % | brief at 30th / 35th | timeline: no measured cost |
+| 6 | rule 4, best Sharpe on 1-18 first | +16.6 % | | | worse (A37: no) |
+| 7 | no rule 4 | +23.3 % | +38.1 % (5th) | | rule 4's purpose carries |
+| 8 | complete-linkage bets: medoid / split | +23.0 / +23.2 % | +46.1 / +51.2 % | 0th / 5th on 9-18 | no |
+| 9 | equal weights | +17.2 % | +41.3 % | below on all four splits | rule 5 carries |
+| 10 | inverse volatility | +28.0 % | 1 of 21 paths above rule 5 | wins 2 of 4 splits | a tilt |
+| 11 | ERC | +29.2 % | 3 of 21 paths above | Sharpe higher, 21 of 21 | a tilt at the operator's measure |
+| 12 | inverse volatility on days in position | below (19 of 101 sets) | | below both ways | no |
+| 13 | tail parity (ES, ES20) | | | ill-posed with hedges | defect of the build |
+| 14 | HRP | +24.9 % | | whole below | no |
+| 15 | A2's books added, rule 4 random orders | above in 65 / 75 of 101 orders (halves) | median +46.8 %, below on 15 of 21 | order-free without one per bet: below 9 of 12 | not alone |
+| 16 | no box exclusion | identical on 1-18 | +47.4 % | | exclusion carries |
+| 17 | portfolio volatility target (60 days, cap 2) | 6 of 101 sets above | | +25.8 on 19-32→1-18 only | not a rule here |
+| 18 | rule 4 in minimum-degree order (paying pool) | +26.0 % (75th) | +52.1 % (57th) | 36th-75th on splits | order-free, no cost |
+| 19 | rule 4 bar 0.5 / 0.7 (today's set) | | 11 of 21 paired paths (0.5 vs 0.6) | | indistinguishable |
+| 20 | C1: A2's books + minimum-degree | +29.1 % (90th) | +62.0 % (18 of 24) | 3 of 4 splits above median | beats today's |
+| 21 | C1 with incumbency (from C1 / from today's set) | | +60.5 / **+62.5 %** (20 / 19 of 24) | churn at today's level | the low-churn form |
+| 22 | **C2: A2's books + largest independent set** | **+30.3 %** | **+65.9 % (18 of 24)** | splits +78.3 / +38.1 / +70.3 % | **recommended** |
+| 23 | C2 with ERC / IV / equal weights | | +59.3 / +50.5 / +48.2 % | ERC Sharpe 2.03 | rule 5 stays |
+| 24 | C2 at bar 0.5 / 0.7 | | +63.9 / +48.6 % | | 0.7 breaks it |
+| 25 | C3: today's set kept, largest set of new bets added | +21.9 % | +64.7 % (18 of 24) | splits at20 above on 2 of 4, Sharpe 4 of 4 | the low-churn option |
+| 26 | C2 with a plain correlation (no boxes) | | +49.2 % | | the boxes carry |
+| 27 | largest independent set, paying pool alone | | +48.0 % | | not alone |
+
+## Improvements for the operator's approval (a list; nothing changed tonight in `combine`)
+1. **Rule 4: the largest set of admitted strategies no two of which are related**, replacing brief order (`combine.py`,
+   `choose`; shared code: proof on fixed inputs, the operator's go). Answers topic 74's timeline objection and topic 73.
+2. **Rule 2: step 6 without its Calmar check for admission** (reopens A2 under rule 1's new rule 4; only together with 1).
+3. **Step 9 for A2-type books:** `run_idea` makes the common record when step 5 confirms and step 6 fails on the Calmar
+   alone (today only for paying books); engine time per book as a candidate's.
+4. **Optional, incumbency (C3):** keep held strategies while admitted and distinct, to keep churn at today's level.
+5. **The judge of any portfolio rule: walk-forward at one scale, paired over rule 4's orders**, with the four splits
+   as the robustness check (the halves at their own scale mis-ranked the risk weightings: iteration 11).
+6. **Rule 4's bar:** keep 0.6 provisional (0.5 and 0.6 cannot be told apart out of sample); never above 0.6 under C2.
+7. **Topic 73 / A37 answered:** a variant better on 1-18 is not better after (iteration 3, G-best); under C2 a variant
+   enters when it is a distinct bet, not because it is newer or better.
+8. **Topic 74 / A38:** under C2, 6 of the premise-test strategies would enter (built today).
+9. **Not to adopt:** risk weightings (IV, ERC, HRP), a portfolio volatility target, cluster representatives, evidence
+   bars on admission (each measured, each below at the operator's measure or within noise).
