@@ -447,3 +447,20 @@ about half or above: it acts on the falls, not on every window): proposed for th
 only; O9c it lowers it (the portfolio's volatility does not lead its falls: the falls come as jumps).
 **Why this cannot leak:** sigma_60 at day d reads returns up to d-1's close only (what the live bot would know);
 sigma_ref is read on the estimation windows; no return is used to choose.
+**Numbers** (`iter9_vol_target.py`, `iter9_output.txt`; the target against the fixed mix, paired over 101 orders:
+orders above / mean difference in points / windows won pooled):
+| Split | 60 days (fixed before) | 20 days (band) | 120 days (band) | mean exposure (60); days at the cap |
+|---|---|---|---|---|
+| 1-18 → 19-32 | 6 / -3.0 / 38 % | 0 / -8.1 / 35 % | 54 / +0.1 / 46 % | 1.38; 19 % |
+| 19-32 → 1-18 | 79 / **+25.8** / 67 % | 48 / +2.9 / 54 % | 97 / +30.0 / 66 % | 1.00; 11 % |
+| odd → even | 48 / -0.6 / 47 % | 9 / -8.8 / 37 % | 88 / +5.1 / 53 % | 1.29; 20 % |
+| even → odd | 51 / -1.0 / 55 % | 12 / -8.7 / 45 % | 0 / -14.6 / 30 % | 1.34; 21 % |
+**Reading: O9b.** The target helps a great deal on 2016-2021 (+25.8 points: its falls, 2018 and the crashes of 2020
+and 2021, came after the portfolio's volatility had risen) and not on the other splits (2022-2026's falls came as
+jumps: the target, levered up to its cap in the quiet months before them, made them worse). The band is not even
+(20 days loses everywhere; 120 days flips sign between the alternating splits). **Not proposed.** The portfolio's
+recent volatility does not lead its falls reliably on these records.
+**Step back.** Every test so far fixes the rules on one block of years. The portfolio is not built that way: a
+version is rebuilt on all the records so far and runs forward. The standard test of an allocation rule as it is used
+is **walk-forward**: rebuild on windows 1..k, run window k+1, for every k. It also answers the condition left on ERC
+(estimated on mixed years, as in live). Next.
