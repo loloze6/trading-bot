@@ -9,7 +9,7 @@
 | Series a backtest strategy can read (none live yet) | **7**: funding; the trade count / average trade size; the venue perpetual's liquidations, open interest and taker flow; Fear and Greed; the S&P 500 and the VIX; crypto's own implied volatility (DVOL) | each with a map row, a no-leak note, a rerun proof, a live need |
 | Fetched, not usable | the Binance spot taker flow; the venue's 2020-2021 inverse-contract history | measured poor (correlation about 0.1 with the venue's own) |
 | Funding as a cost | built, **off** | engine charge within 4 % of a hand sum; one worked day exact to the cent |
-| Proof that what runs today is unchanged | same files on 4 v8 strategies x 2 windows, the whole branch against session 3's head | bot suite 1898 passed, 0 failed (before: 1866 passed); cards suite: the same 6 failures and 2 errors as the base, none new |
+| Proof that what runs today is unchanged | same files on 4 v8 strategies x 2 windows, the whole branch against session 3's head | bot suite 1901 passed, 0 failed (before: 1866 passed); cards suite: the same 6 failures and 2 errors as the base, none new |
 | Research runs on the new data | launched by the designer (funding, trade size) | the funding run found one defect, fixed at 07:40 (`93fdec8ce4a`) |
 
 ### The findings, the first one first
@@ -35,7 +35,7 @@ The branch is one line of commits; an item is approved by taking its commits (in
 | **D. The trade-count feed** | `trade_count` on the run's bar, from the price file's own count; `AverageTradeSizeComponent` | `6d96fff0987` | `data/fetchers/trade_count_fetcher.py`, `feed_registry.py`, the component, `tests/test_trade_count_feed.py` | counts equal the files'; a strategy reading it runs on 1d and 1h; same files | shared code; live: Kraken's OHLC gives the count (not wired) |
 | **E. Keep Kraken's funding history** (a proposal, not built) | on the recorder's host a daily timer runs the capture tool (append-only) and the analytics tool | none (improvement 4 below) | would touch `deploy/kraken_recorder/` | n/a | none until built; without it every month older than 12 is lost |
 | **F. "Provided" counts what a strategy is handed** | steps 1 and 2 say what a strategy reads, from `data_available.md`; market-wide feeds counted as the engine reads them; Binance's flow "fetched, not yet usable" | `a3fb89af08a` (merge of session 3's rule `762984d5b46` + the fix + rows) | `common/target_box.py`, `common/data_available.md`, `runs/night_20261217/themes/` | `available_information()` before/after (Fear and Greed, S&P, VIX False -> True); the rendered sentence below | the prompts change for every new run (more information named) |
-| **G. Crypto's own implied volatility (DVOL)** | feed `dvol` (Deribit's index of bitcoin, one value a day, every coin), its data tool and file, `DvolLevelComponent` | (this morning's commit, below) | `data/fetchers/dvol_fetcher.py`, `tools/fetch_dvol.py`, `feed_registry.py`, `local_data/deribit_DVOL_BTC_1d.csv` (60 KB), the component, its tests and rows | same files on 4 v8 strategies x 2 windows; a strategy reading it runs; two fetches agree on 2,093 days | shared code; history from 2021-03-24 (the choose half: 2021 only); live not wired |
+| **G. Crypto's own implied volatility (DVOL)** | feed `dvol` (Deribit's index of bitcoin, one value a day, every coin), its data tool and file, `DvolLevelComponent` | `cb954a8d5bf` | `data/fetchers/dvol_fetcher.py`, `tools/fetch_dvol.py`, `feed_registry.py`, `local_data/deribit_DVOL_BTC_1d.csv` (60 KB), the component, its tests and rows | same files on 4 v8 strategies x 2 windows; a strategy reading it runs; two fetches agree on 2,093 days | shared code; history from 2021-03-24 (the choose half: 2021 only); live not wired |
 
 ### Fetched, not usable
 - **Binance spot taker volume** (`taker_buy_volume`, `taker_total_volume`): readable by a backtest, classed "none:
@@ -633,12 +633,10 @@ average trade size (the designer's message of 02:30). The research runs on them 
 **The step back (what one change would a practitioner make next?):** count funding as a cost (improvement 2): it is
 the only item of the night that changes every result already held, and it needs no new data.
 
-**Final state** (branch `night20261217-data-map`, 07:40 UTC): code at `93fdec8ce4a`, pushed. The bot's suite: **1898
-passed, 0 failed** (session 3's head `3fa0a58`: 1866 passed). The cards' suite: 6 failed, 657 passed, 2 collection
-errors, **the same tests as on session 3's head `762984d5b46`** (improvement 7), none of this branch's. The container
-was paused from about 04:02 to 07:14 UTC (the account's usage limit stopped every session; a test run died with it;
-rerun). A report went to the designer at 07:40; the designer then moved the end to 10:00 UTC (the operator asked to
-continue), with the review section at the top of this record.
-Not done: the DVOL feed (Deribit, BTC's implied volatility, rank 7) was prepared outside the repository and not
-built; the funding cost's Binance daily path is not folded into the one rule.
+**Final state** (branch `night20261217-data-map`, 08:00 UTC): code at `cb954a8d5bf`, pushed. The bot's suite: **1901
+passed, 0 failed** (session 3's head `3fa0a58`: 1866 passed; the 35 more are this branch's). The cards' suite: 6 failed,
+657 passed, 2 collection errors, **the same tests as on session 3's head `762984d5b46`** (improvement 7), none of this
+branch's. Every session was stopped by the account's usage limit from about 04:00 to 07:15 UTC (a test run died with
+it; rerun). A report went to the designer at 07:40; the designer then set the end at 10:00 UTC, with the review
+section at the top of this record. Not done: the funding cost's Binance daily path is not folded into the one rule.
 
