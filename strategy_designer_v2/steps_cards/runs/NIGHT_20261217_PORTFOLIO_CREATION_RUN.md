@@ -547,3 +547,46 @@ The medoid: in 234 bets of 3 or more over the 24 steps, above its bet's median d
 test. What is left of the operator's objection is the order of rule 4. The standard order-free way to choose an
 independent set with a reason is the **minimum-degree greedy** (a textbook heuristic for the largest independent
 set): take first the strategy related to the fewest others, so that as many distinct bets as possible enter. Next.
+
+## Iteration 12 (01:00 UTC): the order of rule 4, replaced by the minimum-degree rule
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Rules 2, 4 and 5 are justified walk-forward; rule 4's result must be an independent set (no two held
+strategies related: N4 and the cluster representatives lost early). Only its order (the time each was found) is left
+without a reason. Word: *which strategies*, which one of a related set.
+**Hypothesis (business reason).** Of several strategies that are the same bet, the portfolio should keep the one that
+leaves room for the most other bets: take first the strategy related to the fewest others (its degree in the graph of
+rule 4's relations), so that the held set holds as many distinct bets as possible. This is the **minimum-degree
+greedy**, the textbook heuristic for the largest independent set: deterministic, order-free (the degree is a property
+of the pool, not of the history), and it reads no result. A tie (same degree) goes to the lower sum of its
+correlations with its related strategies (less like the others), then the key.
+**Control (fixed before):** the maximum-degree greedy (the most connected first): if degree matters, the two should
+bracket the random orders.
+**Test.** Walk-forward (k = 8..31; 9-32 at one scale, 9-18, 19-32), placed among rule 4's 21 paths (brief + 20 random);
+and the four splits, placed among rule 4's 101 orders. Rule 5 on the set; inputs on the estimation windows.
+**Expected outcomes:** O12a the minimum-degree rule at or above the median of rule 4's orders on the walk-forward and
+on most splits, with more books held: the order-free replacement of brief order, with a reason; O12b inside the
+spread but below the median: free of the timeline at a small, unmeasurable cost (the same reading as brief order);
+O12c at the bottom: degree is the wrong reason.
+**Numbers** (`iter12_min_degree.py`, `iter12_output.txt`; percentile among rule 4's orders, yearly at a 20 % fall):
+| Test | rule 4's orders 10 / 50 / 90 % | brief | **min-degree** | max-degree (control) |
+|---|---|---|---|---|
+| walk-forward 9-32, one scale | +44.0 / +50.5 / +62.0 % | +50.2 % (35th) | **+52.1 % (57th)**, Sharpe 1.67 | +42.1 % (5th) |
+| walk-forward 9-18 | +103.5 / +120.2 / +155.3 % | +143.1 % | +135.8 % (71st) | +150.5 % (86th) |
+| walk-forward 19-32 | +19.2 / +22.7 / +28.4 % | +22.6 % | +24.2 % (62nd) | +15.5 % (5th) |
+| books held, mean over the 24 steps | 21.3 | | **23.8** | 18.9 |
+| split 1-18 → 19-32 | +18.5 / +23.0 / +28.8 % | | +26.0 % (75th) | +22.3 % (43rd) |
+| split 19-32 → 1-18 | +57.1 / +70.7 / +90.7 % | | +69.8 % (46th) | +62.2 % (22nd) |
+| split odd → even | +28.7 / +35.1 / +41.1 % | | +33.1 % (36th) | +39.4 % (83rd) |
+| split even → odd | +55.3 / +64.4 / +76.5 % | | +63.9 % (48th) | +61.6 % (34th) |
+The relation graph is dense: on the splits a strategy is related to 50 to 60 of the 110 to 118 admitted on average.
+**Reading: O12b, at the edge of O12a.** The minimum-degree order sits in the middle of rule 4's orders everywhere
+(36th to 75th percentile; above the median on the three walk-forward readings, 57th on the live reading) and holds
+more strategies (23.8 against 21.3: the distinct bets it was built to keep). It does not beat today's rules beyond
+the noise of an order; it **removes the timeline at no measurable cost, with a reason and a standard mechanism**. The
+control (most connected first) is at the 5th percentile on the live reading: the degree is not neutral, and taking the
+least connected first is the right side of it.
+**Step back.** The rule set is now: rule 2 (pays alone; real on the portfolio coins; not shown to lose in a box), rule
+4 as an independent set taken in minimum-degree order, rule 5. Each has been through the live-like test except two
+parts measured only on the splits: "pays alone" and the box exclusion; and rule 4's provisional bar (0.6, "to be
+confirmed": topic of the card) has never been read out of sample. Next: those three, walk-forward, with the
+minimum-degree order (no order to draw).
